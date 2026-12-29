@@ -299,6 +299,19 @@
       ],
       "document": "patterns.md",
       "heading": "CSE equivalence paths (diagnostic)"
+    },
+    {
+      "id": "originalasm",
+      "keywords": [
+        "assembly module",
+        "original assembly",
+        "m4a_1.s",
+        "hand-written assembly",
+        "SDK assembly",
+        "kind assembly"
+      ],
+      "document": "verification-and-integration.md",
+      "heading": "Original library assembly"
     }
   ]
 }

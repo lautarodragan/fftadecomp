@@ -99,6 +99,19 @@ source lists must include the actual dependency closure. Do not merely edit a
 hash to accept a candidate. Validate the exact final files through the same
 compiler and complete retail comparison. Imported attribution is separate metadata.
 
+## Original library assembly
+
+A routine that was hand-written assembly in the original library (m4a_1.s of
+the sound driver, SDK start-up/interrupt code) is not recovered as C. Select it
+as `kind: "assembly"` only with `original_assembly` evidence naming the public
+reference file it is adapted from; the builder rejects raw data directives and
+includes outside `include/**.inc`, and progress counts it as original assembly,
+not as source coverage. Start from the reference text, assemble at the ROM
+address and fix the differences against the ROM (FFTA's m4a is an older,
+mono revision: `ply_note` lacks one store, the SoundMainRAM mixing loops differ).
+Counterexample: a game function that merely resists C matching is not
+original assembly; it stays C, mixed or `undone/`.
+
 ## One coherent image and final hash
 
 Follow `docs/build-completed-sources.md` for complete prerequisites and scope:

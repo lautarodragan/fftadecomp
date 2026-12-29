@@ -142370,6 +142370,45 @@
       "binary_sha256": "1addb8be644cbaa9421a91f6cd6d91407907e9c92320f56ae49804b98fc29a81"
     },
     {
+      "name": "M4aSoundMainAsm",
+      "kind": "assembly",
+      "offset": 1328400,
+      "size": 948,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/libraries/m4a/m4a_1_soundmain.s",
+      "origin": "vendor_source_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08144510.s",
+      "functions": [
+        {
+          "name": "SoundMain",
+          "offset": 1328400,
+          "size": 132
+        },
+        {
+          "name": "SoundMainRAM",
+          "offset": 1328532,
+          "size": 816
+        }
+      ],
+      "component": "audio",
+      "original_assembly": {
+        "library": "MusicPlayer2000 (m4a) sound driver, m4a_1.s",
+        "reference_repository": "https://github.com/pret/pokeruby",
+        "reference_revision": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+        "reference_path": "src/libs/m4a_1.s",
+        "routines": [
+          "SoundMain",
+          "SoundMainRAM"
+        ]
+      },
+      "binary_sha256": "9d958b9ac8a181246f320f33da9e10242ef470d60103f48dd520af6b680783c3"
+    },
+    {
       "name": "Library42Clear64Bytes",
       "kind": "mixed",
       "offset": 1329348,
@@ -142978,6 +143017,45 @@
       "binary_sha256": "5e7622d6abce963758619b7ca6e60fae50ea5677d8590b39b031e2027f349797"
     },
     {
+      "name": "M4aMPlayMainAsm",
+      "kind": "assembly",
+      "offset": 1329964,
+      "size": 684,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/libraries/m4a/m4a_1_mplaymain.s",
+      "origin": "vendor_source_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08144b2c.s",
+      "functions": [
+        {
+          "name": "MPlayMain",
+          "offset": 1329964,
+          "size": 616
+        },
+        {
+          "name": "TrackStop",
+          "offset": 1330580,
+          "size": 68
+        }
+      ],
+      "component": "audio",
+      "original_assembly": {
+        "library": "MusicPlayer2000 (m4a) sound driver, m4a_1.s",
+        "reference_repository": "https://github.com/pret/pokeruby",
+        "reference_revision": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+        "reference_path": "src/libs/m4a_1.s",
+        "routines": [
+          "MPlayMain",
+          "TrackStop"
+        ]
+      },
+      "binary_sha256": "5f12b402b9b956162c1674bdc9063f2d1dcca4104ffe82f673604aba803294c8"
+    },
+    {
       "name": "CoreLibrary42_00144DD8",
       "kind": "mixed",
       "offset": 1330648,
@@ -143008,6 +143086,39 @@
         }
       ],
       "binary_sha256": "04988bf8e911a12b477d9aafa24342b68e83960a06796e555869cc67b24bd4d2"
+    },
+    {
+      "name": "M4aPlyNoteAsm",
+      "kind": "assembly",
+      "offset": 1330696,
+      "size": 512,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/libraries/m4a/m4a_1_ply_note.s",
+      "origin": "vendor_source_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08144e08.s",
+      "functions": [
+        {
+          "name": "ply_note",
+          "offset": 1330696,
+          "size": 512
+        }
+      ],
+      "component": "audio",
+      "original_assembly": {
+        "library": "MusicPlayer2000 (m4a) sound driver, m4a_1.s",
+        "reference_repository": "https://github.com/pret/pokeruby",
+        "reference_revision": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+        "reference_path": "src/libs/m4a_1.s",
+        "routines": [
+          "ply_note"
+        ]
+      },
+      "binary_sha256": "714a01b18d134b27d7dfce89cd3df71c478b73b7fb42c0bf6c5d2ab17a818fe2"
     },
     {
       "name": "AudioChannelReleaseCallback",

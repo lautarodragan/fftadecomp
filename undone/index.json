@@ -357,26 +357,6 @@
       "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
     },
     {
-      "address": "0x08144D94",
-      "rom_offset": 1330580,
-      "original_bytes": 68,
-      "module": "CoreLibrary42_00144D94",
-      "source": "undone/08144D94.c",
-      "source_sha256": "c407fc3cd808607e90917121ececbcbb06b509d3d1590816ef9b40f242ff4fd2",
-      "status": "unmatched_candidate",
-      "note": "m4a_1.s TrackStop: hand-written assembly in the original MusicPlayer2000 library; needs an assembly module kind."
-    },
-    {
-      "address": "0x08144E08",
-      "rom_offset": 1330696,
-      "original_bytes": 512,
-      "module": "CoreLibrary42_00144E08",
-      "source": "undone/08144E08.c",
-      "source_sha256": "568ef70e5ac39931eae715b606e7bdcbdd3eff3c0ad51067e1489e5ddf727eb9",
-      "status": "unmatched_candidate",
-      "note": "m4a_1.s ply_note (MP2K_event_nxx): hand-written assembly in the original MusicPlayer2000 library (see SA2/pokeemerald m4a_1.s); a C body is not the original operation. Needs an assembly module kind."
-    },
-    {
       "address": "0x08A38FC8",
       "rom_offset": 10719176,
       "original_bytes": 300,
@@ -398,13 +378,6 @@
       "rom_offset": 252,
       "original_bytes": 344,
       "module": "RetailIrqDispatcher"
-    },
-    {
-      "address": "08144B2C",
-      "rom_offset": 1329964,
-      "original_bytes": 616,
-      "module": "CoreLibrary42_00144B2C",
-      "note": "m4a_1.s MPlayMain (MP2KPlayerMain): hand-written assembly in the original MusicPlayer2000 library; needs an assembly module kind."
     }
   ]
 }

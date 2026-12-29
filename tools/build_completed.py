@@ -24,8 +24,10 @@ def validate(reference, config, index):
         raise ValueError('Build selection differs from completed source index')
     last = 0
     for m in sorted(selected.values(), key=lambda x:x['offset']):
-        if m['kind'] not in ('c', 'mixed') or m.get('match_policy','exact') != 'exact':
-            raise ValueError('Only exact C/mixed modules may be built')
+        if m['kind'] not in ('c', 'mixed', 'assembly') or m.get('match_policy','exact') != 'exact':
+            raise ValueError('Only exact C/mixed modules and original library assembly may be built')
+        if m['kind'] == 'assembly' and not isinstance(m.get('original_assembly'), dict):
+            raise ValueError('Assembly modules need original_assembly evidence: '+m['name'])
         if m['offset'] < last or m['size'] <= 0 or m['offset']+m['size'] > len(reference):
             raise ValueError('Invalid/overlapping module span')
         last = m['offset']+m['size']

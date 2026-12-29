@@ -181,10 +181,26 @@ pre-existing `undone/` candidates were not rechecked against the new selection
   needed SDK bodies and the GBA register subset are adapted into
   `src/libraries/{flash,m4a}` and `include/libraries/{flash,m4a}` with
   attribution and "no license grant inferred", like the shubshub imports.
-* m4a_1.s routines (`SoundMain`/`SoundMainRAM` `0x08144510`, `MPlayMain`
-  `0x08144B2C`, `TrackStop` `0x08144D94`, `ply_note` `0x08144E08`) are
-  hand-written assembly in the original library; they stay retained code
-  until the build gains an assembly module kind.
+* **Original library assembly** (owner decision, 2026-12-29). Routines that
+  were hand-written assembly in the original SDK or library object are
+  selected as `kind: "assembly"` modules. Rules:
+  - only objects documented as assembly in the original library, with a public
+    reference source named in the module's `original_assembly` evidence
+    (`library`, `reference_repository`, `reference_revision`,
+    `reference_path`, `routines`), adapted with attribution like the C imports;
+  - source under `src/**.s`; `.incbin` and byte/halfword/string/fill data
+    directives are rejected, `.include` may only name an attributed
+    definitions file under `include/**.inc` (`tools/build_rom.py`
+    `validate_original_assembly`, `tests/test_original_assembly.py`);
+  - built, linked and compared like every other module, but counted as its own
+    category: `data/published-source-progress.json` reports
+    `original_assembly_bytes` separately and `published_original_bytes` /
+    `percent` count C and mixed modules only.
+  First modules: the m4a_1.s routines `SoundMain`/`SoundMainRAM`
+  (`0x08144510`, 948 B, FFTA's older mono mixer), `MPlayMain`/`TrackStop`
+  (`0x08144B2C`, 684 B) and `ply_note` (`0x08144E08`, 512 B), adapted from
+  pret/pokeruby `src/libs/m4a_1.s`. The other m4a_1.s handlers stay the mixed
+  C modules already selected.
 
 ## 2. Plan
 

@@ -4,31 +4,31 @@
   "output_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "whole_image_identical": true,
   "rom_bytes": 16777216,
-  "compiled_original_bytes": 1228144,
-  "retained_original_bytes": 15549072,
-  "compiler_starts": 5498,
+  "compiled_original_bytes": 1230288,
+  "retained_original_bytes": 15546928,
+  "compiler_starts": 5501,
   "module_cache_hits": 0,
-  "elapsed_seconds": 498.0208277949996,
+  "elapsed_seconds": 278.2413775290006,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
     "bytes": 16777216,
     "sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19"
   },
-  "compilation_driver_sha256": "b9a1f3363cb66c7543ddb2b73ee651e37df211c87787fe88010ff26e92f67465",
-  "validation_note": "Near-miss sweep: 0x0804C044, 0x080BF7C4, 0x080223B4, 0x080224E8",
+  "compilation_driver_sha256": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
+  "validation_note": "Complete final-path build of the master selection: every selected module compiled with zero cache hits, each complete original range was compared, one image was written and its on-disk hash verified.",
   "verified_date": "2026-12-29",
-  "source_module_count": 5498,
+  "source_module_count": 5501,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "5c0eeb4d5db6f0c05210ff4cdcfd9e3b54b5d8621fba394c00277144421610f5",
-    "config/completed-build.json": "01307cc22d54011ae19ba62dbdd29f5200d667246b7ce512168b8dbf09525566",
-    "tools/build_rom.py": "4f0752ff9f15b2e52089ed887274a3bccd09421bfb1e3ebf8d6482efd1129f80",
-    "tools/build_completed.py": "b9a1f3363cb66c7543ddb2b73ee651e37df211c87787fe88010ff26e92f67465",
+    "src/completed-index.json": "dbbb8516036aa78cd5f7963b78516820a3c0703903b1de51dba7445c3d2a2fe1",
+    "config/completed-build.json": "61c316dc6f8e35e19b01aaf811166e38fc7f2cb6f4873b00560b67e1444c9bcf",
+    "tools/build_rom.py": "ff7b90573d3ec50de68da2ad8047e3f2a3658c1603f801877fec8e6a6c99288b",
+    "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
     "tools/verify_completed_rom.py": "24ce6181dd7d0f47e8cf5f73f6aa3989aad84ba0e27b21d2afa692d95730565e",
-    "data/completed-module-hashes.json": "dd382641a87d2e7fce516719d2268cc12e2acbdf9fbfc40c50527321b10a588b",
-    "data/completed-function-hashes.csv": "e914985e99d574368514a9c86100abc9ce41fa0b180d33f7f32d958c6cdb5f44",
-    "config/source-layout.json": "9bee07496b293ed61ad6d6cdb2ec7167dd1f702f62c300f7b428029ccf358ccb"
+    "data/completed-module-hashes.json": "1cf20a82b7d0b9c23e8867c44434de2bd3ac7a3401af0ead9630d3dcdf90eb99",
+    "data/completed-function-hashes.csv": "379246bd268bc2cc345fe4af8739b263c925aff0280c2234a4df8dc51423f14a",
+    "config/source-layout.json": "31a748b42fadfcdfb55f0e47b571535da226b67a880c27559c0540c9dc2caea3"
   },
   "historical_contribution": {
     "contributor": "gg",
@@ -40,16 +40,16 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "5a520b7fd6b64f28d6b08d2d32b13e7ba1e19ac1",
-    "compiler_sha256": "ac166f484a0f982b83c92681289864d7a77e5cbc50c0369961c1b58ca1e8d764",
+    "agbcc_revision": "da598c1d918402c42c0c0d7128ba14567f3175e9",
+    "compiler_sha256": "029ad12b10587d3c4b21440ad9bd124b440705024159a2e1ef37d0450d09f71b",
     "old_compiler_sha256": "293683b522d2ed6c9a35e8da86a62012342578fb069ed4eaaea813dc15e8b396"
   },
-  "build_jobs": 1,
+  "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "5a520b7fd6b64f28d6b08d2d32b13e7ba1e19ac1",
+    "commit": "dd4097ccc78a53c4e93913798a5861d2927ffc3f",
     "path": "data/completed-build-validation.json",
-    "sha256": "91017dc511d0eb2eaf8045cf55094d046c6abfcd66ea5cfbebd26a648cd15749",
-    "source_module_count": 5494,
-    "compiled_original_bytes": 1224544
+    "sha256": "a29c45b3c4c7116214ddb0c26a5d8ad692fc2161c8d3c2b3c258b10ad9db53a5",
+    "source_module_count": 5498,
+    "compiled_original_bytes": 1228144
   }
 }

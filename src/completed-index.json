@@ -59850,6 +59850,16 @@
       "origin": "collaborative_native_reconstruction"
     },
     {
+      "name": "M4aSoundMainAsm",
+      "entry": "0x08144510",
+      "rom_offset": 1328400,
+      "original_bytes": 948,
+      "kind": "assembly",
+      "source": "src/libraries/m4a/m4a_1_soundmain.s",
+      "source_sha256": "53a676e5870821f79026216cd7725acd12270d2b6b282d99ac96e8bd3a2ca03c",
+      "origin": "vendor_source_adaptation"
+    },
+    {
       "name": "Library42Clear64Bytes",
       "entry": "0x081448C4",
       "rom_offset": 1329348,
@@ -60053,6 +60063,16 @@
       "origin": "native_reconstruction"
     },
     {
+      "name": "M4aMPlayMainAsm",
+      "entry": "0x08144B2C",
+      "rom_offset": 1329964,
+      "original_bytes": 684,
+      "kind": "assembly",
+      "source": "src/libraries/m4a/m4a_1_mplaymain.s",
+      "source_sha256": "e629879262fed176034ca427404e2d26c545957c9e043c70d4dcae3d49916a2e",
+      "origin": "vendor_source_adaptation"
+    },
+    {
       "name": "CoreLibrary42_00144DD8",
       "entry": "0x08144DD8",
       "rom_offset": 1330648,
@@ -60065,6 +60085,16 @@
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
       "upstream_source": "Parked/08144DD8/08144DD8.c",
       "upstream_source_sha256": "7f049eec65bb38ac536bb7b79575cd9f1fd86d9dc78cf015b5f1d1ebb117ce60"
+    },
+    {
+      "name": "M4aPlyNoteAsm",
+      "entry": "0x08144E08",
+      "rom_offset": 1330696,
+      "original_bytes": 512,
+      "kind": "assembly",
+      "source": "src/libraries/m4a/m4a_1_ply_note.s",
+      "source_sha256": "94d6b72dd98fb4217aab0c64bbe26539db95fda5e453d396d98f7ba200811a89",
+      "origin": "vendor_source_adaptation"
     },
     {
       "name": "AudioChannelReleaseCallback",
@@ -72031,6 +72061,10 @@
       "sha256": "f12f8b00d13c0730d6c127fec7745ea9594ac3d9c4a255e4d7b794d06d60c734"
     },
     {
+      "path": "asm/interfaces/08144510.s",
+      "sha256": "7fecf91a21a3848190fe5632ac24f30c6f3cb5f15f1349570078c13881d0f643"
+    },
+    {
       "path": "asm/interfaces/081448fc.s",
       "sha256": "7d14df7a7b7bb6ae64a0236c4ca11242a231ffa6503727074ea55bc1a9b79f37"
     },
@@ -72101,6 +72135,14 @@
     {
       "path": "asm/interfaces/08144af0.s",
       "sha256": "5b445847449ff7bb679dfd89f1f6a399e76d47d4c6c274f08afe237d15c86e34"
+    },
+    {
+      "path": "asm/interfaces/08144b2c.s",
+      "sha256": "003ed2daf6f3685024336fb561a245f02ed7c63599e17e0d0b05e5f55aa26130"
+    },
+    {
+      "path": "asm/interfaces/08144e08.s",
+      "sha256": "300d10a0dfac73d2cc768640d04f7dd47631af1da4358f46d27d48b96e6e7f61"
     },
     {
       "path": "asm/interfaces/08145070.s",
@@ -73469,6 +73511,10 @@
     {
       "path": "include/libraries/flash/agb_flash.h",
       "sha256": "cf6e8fafb64c24b86a2334f5f7d812b901c42c41cbf950399d329ef36b3065d8"
+    },
+    {
+      "path": "include/libraries/m4a/m4a_1.inc",
+      "sha256": "472f8165267a203e92abdac43b6eec227f6f99cf01f285ba2f2bed638a96b9f8"
     },
     {
       "path": "include/libraries/m4a/m4a_gba.h",
@@ -77345,6 +77391,18 @@
     {
       "path": "src/libraries/m4a/m4a.c",
       "sha256": "c763bff792963c53abb6499f6110c74f2de1151149767d4484dec2efb664006a"
+    },
+    {
+      "path": "src/libraries/m4a/m4a_1_mplaymain.s",
+      "sha256": "e629879262fed176034ca427404e2d26c545957c9e043c70d4dcae3d49916a2e"
+    },
+    {
+      "path": "src/libraries/m4a/m4a_1_ply_note.s",
+      "sha256": "94d6b72dd98fb4217aab0c64bbe26539db95fda5e453d396d98f7ba200811a89"
+    },
+    {
+      "path": "src/libraries/m4a/m4a_1_soundmain.s",
+      "sha256": "53a676e5870821f79026216cd7725acd12270d2b6b282d99ac96e8bd3a2ca03c"
     },
     {
       "path": "src/link/serial/08004ac0.c",

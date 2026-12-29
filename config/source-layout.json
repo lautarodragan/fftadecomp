@@ -48233,6 +48233,15 @@
       "previous_source_sha256": null
     },
     {
+      "name": "M4aSoundMainAsm",
+      "entry": "0x08144510",
+      "source": "src/libraries/m4a/m4a_1_soundmain.s",
+      "domain": "libraries/m4a",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Library42Clear64Bytes",
       "entry": "0x081448C4",
       "source": "src/audio/m4a/081448c4.c",
@@ -48422,6 +48431,15 @@
       "previous_source_sha256": "8ed8a6911d17206063664770c7ab48aaa444d3c2b8a250ea7390be608b637aa0"
     },
     {
+      "name": "M4aMPlayMainAsm",
+      "entry": "0x08144B2C",
+      "source": "src/libraries/m4a/m4a_1_mplaymain.s",
+      "domain": "libraries/m4a",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreLibrary42_00144DD8",
       "entry": "0x08144DD8",
       "source": "src/audio/music-player/08144dd8.c",
@@ -48429,6 +48447,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/audio/music-player/08144dd8.c",
       "previous_source_sha256": "9c73a7447598f6247febed4a2ffda926cd3b660d350fc0dc4a21b92e1d6f4c04"
+    },
+    {
+      "name": "M4aPlyNoteAsm",
+      "entry": "0x08144E08",
+      "source": "src/libraries/m4a/m4a_1_ply_note.s",
+      "domain": "libraries/m4a",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "AudioChannelReleaseCallback",

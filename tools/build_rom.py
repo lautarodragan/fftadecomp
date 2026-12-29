@@ -1482,6 +1482,38 @@ def normalize_compiler_switch_literal(assembly, policy):
     }
 
 
+# Original library assembly. Some routines of the vendor libraries linked into
+# the game were hand-written assembly in the original SDK (for example the m4a
+# sound driver's m4a_1.s). Such a module is selected as kind "assembly" only
+# with "original_assembly" evidence naming the public reference source it was
+# adapted from. It is counted separately from recovered C and may not carry
+# raw data blobs: .incbin and byte/halfword data directives are rejected, and
+# .include may only name an attributed definitions file under include/.
+ORIGINAL_ASSEMBLY_FIELDS = {"library", "reference_repository", "reference_revision",
+                            "reference_path", "routines"}
+
+
+def validate_original_assembly(module, source):
+    name = module.get("name", "<unnamed>")
+    evidence = module.get("original_assembly")
+    if (not isinstance(evidence, dict) or set(evidence) != ORIGINAL_ASSEMBLY_FIELDS
+            or not all(isinstance(evidence[k], str) and evidence[k].strip()
+                       for k in ORIGINAL_ASSEMBLY_FIELDS - {"routines"})
+            or not isinstance(evidence["routines"], list) or not evidence["routines"]):
+        raise SystemExit(f"{name}: original assembly needs complete reference evidence")
+    if not str(module.get("source", "")).startswith("src/") or not str(source).endswith(".s"):
+        raise SystemExit(f"{name}: original assembly source must be src/**/*.s")
+    text = Path(source).read_text()
+    code = re.sub(r"@[^\n]*", "", text)
+    if re.search(r"(?mi)^\s*\.(incbin|byte|hword|short|2byte|ascii|asciz|fill|space|zero)\b", code):
+        raise SystemExit(f"{name}: original assembly may not embed raw data")
+    for include in re.findall(r'(?mi)^\s*\.include\s+"([^"]+)"', code):
+        target = (ROOT / "include" / include).resolve()
+        if (not target.is_relative_to((ROOT / "include").resolve()) or not target.is_file()
+                or target.suffix != ".inc"):
+            raise SystemExit(f"{name}: original assembly include must be include/**/*.inc")
+
+
 # Compiler profiles. "agbcc" is the pinned normal compiler for game code.
 # "old_agbcc" is the same pinned agbcc tree built with `make old`
 # (-DOLD_COMPILER); pret/agbcc's libgcc/Makefile builds the libgcc C objects
@@ -1546,8 +1578,10 @@ def external_symbol_supplement(module):
     value = module.get("external_symbol_supplement")
     if value is None:
         return None
-    if module.get("kind") not in ("c", "mixed") or not isinstance(value, str):
-        raise ValueError("symbol supplement requires a C module and path")
+    if (not isinstance(value, str) or
+            not (module.get("kind") in ("c", "mixed") or
+                 (module.get("kind") == "assembly" and module.get("original_assembly") is not None))):
+        raise ValueError("symbol supplement requires a C or original-assembly module and path")
     path = (ROOT / value).resolve()
     if not path.is_relative_to(ROOT.resolve()) or not path.is_file():
         raise ValueError("symbol supplement is outside the source root or missing")
@@ -2562,8 +2596,13 @@ def compile_module(module, work, base, assets_dir, reference=None,
     obj = work / (name + ".o")
     elf = work / (name + ".elf")
     binary = work / (name + ".bin")
+    if module["kind"] == "assembly" and module.get("original_assembly") is not None:
+        validate_original_assembly(module, source)
+    include_flags = (["-I", str(ROOT / "include")]
+                     if module["kind"] == "assembly" else [])
     timed("assembly", lambda: run(
-        [assembler, "-mcpu=arm7tdmi", "-mthumb-interwork", str(asm), "-o", str(obj)]))
+        [assembler, "-mcpu=arm7tdmi", "-mthumb-interwork", *include_flags,
+         str(asm), "-o", str(obj)]))
     link_objects = [str(obj)]
     if module.get("external_symbols", module["kind"] in ("c", "mixed")):
         external_obj = work / (name + "_external.o")

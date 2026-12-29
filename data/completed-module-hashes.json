@@ -32157,6 +32157,12 @@
       "sha256": "1addb8be644cbaa9421a91f6cd6d91407907e9c92320f56ae49804b98fc29a81"
     },
     {
+      "name": "M4aSoundMainAsm",
+      "rom_offset": 1328400,
+      "original_bytes": 948,
+      "sha256": "9d958b9ac8a181246f320f33da9e10242ef470d60103f48dd520af6b680783c3"
+    },
+    {
       "name": "Library42Clear64Bytes",
       "rom_offset": 1329348,
       "original_bytes": 24,
@@ -32283,10 +32289,22 @@
       "sha256": "5e7622d6abce963758619b7ca6e60fae50ea5677d8590b39b031e2027f349797"
     },
     {
+      "name": "M4aMPlayMainAsm",
+      "rom_offset": 1329964,
+      "original_bytes": 684,
+      "sha256": "5f12b402b9b956162c1674bdc9063f2d1dcca4104ffe82f673604aba803294c8"
+    },
+    {
       "name": "CoreLibrary42_00144DD8",
       "rom_offset": 1330648,
       "original_bytes": 48,
       "sha256": "04988bf8e911a12b477d9aafa24342b68e83960a06796e555869cc67b24bd4d2"
+    },
+    {
+      "name": "M4aPlyNoteAsm",
+      "rom_offset": 1330696,
+      "original_bytes": 512,
+      "sha256": "714a01b18d134b27d7dfce89cd3df71c478b73b7fb42c0bf6c5d2ab17a818fe2"
     },
     {
       "name": "AudioChannelReleaseCallback",
@@ -32991,8 +33009,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "75af3e6f8a61d6db6f63c4a92d6c7e7268c6e1761046960a58127c98b2762a09",
-  "function_table_sha256": "e914985e99d574368514a9c86100abc9ce41fa0b180d33f7f32d958c6cdb5f44",
-  "function_range_count": 5777,
+  "module_set_sha256": "6f23c9b21e5f0924dd7c93aa04a14fe0dc5d3749dca2948c26112b6f675bfabd",
+  "function_table_sha256": "379246bd268bc2cc345fe4af8739b263c925aff0280c2234a4df8dc51423f14a",
+  "function_range_count": 5782,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
