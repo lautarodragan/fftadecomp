@@ -194,6 +194,20 @@
       ],
       "document": "reconstruction.md",
       "heading": "Control flow, phases and loops"
+    },
+    {
+      "id": "spill",
+      "keywords": [
+        "spill",
+        "slot",
+        "stack slot",
+        "frame order",
+        "pseudo order",
+        "溢出",
+        "栈槽"
+      ],
+      "document": "patterns.md",
+      "heading": "Spill slots"
     }
   ]
 }

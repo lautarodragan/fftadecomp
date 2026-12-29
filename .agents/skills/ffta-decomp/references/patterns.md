@@ -84,3 +84,16 @@ it is not a general permission to remove the last two bytes. Original owned
 alignment and literals remain part of whole matching. Scattered equal bytes,
 a fitting shorter prefix, semantic fixture success and imported verification
 claims cannot replace complete original-range byte equality and input pins.
+
+## Spill slots
+
+Spilled pseudos get frame slots in pseudo-number order (reload's `alter_reg`
+loop), so the slot order is evidence about the source. Pseudos created by loop
+invariant motion are numbered after every source variable; a source variable
+whose only set the loop pass moves out of the loop keeps its own number.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x0806F994 (296 B): a pointer spilled to the last slot, after three hoisted loop invariants | Are the "invariants" source variables assigned in the loop body, declared before the late variable? Doing so reproduced the whole slot order | Declaring the late variable last alone only moved it after the earlier source variables; the hoisted temporaries stayed after it |
+| Same function: a pointer set on both arms of a test reached by a shared tail call | Is the variable assigned in each arm (also on the arm that skips the loop)? That gave the original duplicated `add r2,#52; str` on the early arm | Folding the test into `count = 0` or relying on GCSE/loop hoisting of `&menu->list` did not thread the early arm |
+| 0x0808C630 (916 B): callee-saved r6/r7 swapped for one record pointer live across calls | Check the widths of values computed next to it: a u16 cost instead of u32 fixed the pointer's register | Moving the declarations into inner scopes or reordering them did not change the choice |

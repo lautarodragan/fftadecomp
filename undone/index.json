@@ -163,8 +163,9 @@
       "original_bytes": 296,
       "module": "CoreRegion_0006F994",
       "source": "undone/0806F994.c",
-      "source_sha256": "f76368695b80c41d00adacca57433ad3f600ca86f2e05074cea7f61cdc6a45cc",
-      "status": "unmatched_candidate"
+      "source_sha256": "7f3a5923287d1526694e964bf2b692971ea8956cea6e4193af004a1d503c49f4",
+      "status": "unmatched_candidate",
+      "note": "Pure C, same size, one residual: a post-store byte reread the source folds (see file header)."
     },
     {
       "address": "0x0807A094",
@@ -173,7 +174,8 @@
       "module": "CoreScene34_0007A094",
       "source": "undone/0807A094.c",
       "source_sha256": "54d2d4e1d6b2c227cb6bb98ccb48f944421cba250fb9a5ef275e3d13d3c96bb2",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618)."
     },
     {
       "address": "0x0807C28C",
