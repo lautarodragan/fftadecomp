@@ -17712,6 +17712,16 @@
       "upstream_source_sha256": "6f34283226b0da459ca7fe8af579721bc03e190738eec8e1bc0d116edf5abe45"
     },
     {
+      "name": "func_080443F0",
+      "entry": "0x080443F0",
+      "rom_offset": 279536,
+      "original_bytes": 458,
+      "kind": "c",
+      "source": "src/unknown/080443f0.c",
+      "source_sha256": "1d00c7f157f63c132d05900c8ec8b28d1d35008725ef606653882fc5f8621a25",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_080445BC",
       "entry": "0x080445BC",
       "rom_offset": 279996,
@@ -83382,6 +83392,10 @@
     {
       "path": "src/unknown/0804413c.c",
       "sha256": "c89274967336712bbf026e75d6b705becf3e3572cf4acafc317f3fca80e5c289"
+    },
+    {
+      "path": "src/unknown/080443f0.c",
+      "sha256": "1d00c7f157f63c132d05900c8ec8b28d1d35008725ef606653882fc5f8621a25"
     },
     {
       "path": "src/unknown/080445bc.c",

@@ -13637,6 +13637,15 @@
       "previous_source_sha256": "1a6af1dcb316d15876f793c0b5f0d911919bb4bd689215d4e34151f08908db4b"
     },
     {
+      "name": "func_080443F0",
+      "entry": "0x080443F0",
+      "source": "src/unknown/080443f0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_080445BC",
       "entry": "0x080445BC",
       "source": "src/unknown/080445bc.c",

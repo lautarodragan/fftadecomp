@@ -40592,6 +40592,28 @@
       "binary_sha256": "8ae9977300420e7f9999263485b642357b09a868708415742f2c8c8596e78abd"
     },
     {
+      "name": "func_080443F0",
+      "kind": "c",
+      "offset": 279536,
+      "size": 458,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080443f0.c",
+      "origin": "collaborative_native_reconstruction",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_080443F0",
+          "offset": 279536,
+          "size": 458
+        }
+      ],
+      "binary_sha256": "0fac3055b12d158cb963983500a4b8e289c85b87da87a4f3fbd650ae189290a7"
+    },
+    {
       "name": "func_080445BC",
       "kind": "c",
       "offset": 279996,
