@@ -1,77 +1,185 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct {s16 x,y;} Point;
-typedef struct {u16 phase,pad;const Point *source,*target;u8 *shared;u8 pad16[4];u16 kind;u8 hold,pad23;} Event;
-typedef struct {u16 timer;u8 angle,kind,next,hold,pad6[2];u8 *shared;void *main,*children[3];u8 motionA[80],motionB[80];Point source,target;void *motion;} Work;
-extern u8 BytesView0850873C[] __asm__("Import_0810D728_Bytes0850873C");
-extern u8 BytesView08149F24[] __asm__("Import_0810D728_Bytes08149F24");
-extern u8 BytesView08149F27[] __asm__("Import_0810D728_Bytes08149F27");
-extern u8 BytesView08149F2A[] __asm__("Import_0810D728_Bytes08149F2A");
-extern u8 BytesView08149F2D[] __asm__("Import_0810D728_Bytes08149F2D");
-extern u32 Angle(int,int) __asm__("Import_0810D728_Angle");
-extern u32 Root(u32) __asm__("Import_0810D728_Root");
-extern void Copy(void*,const void*,u32) __asm__("Import_0810D728_Copy");
-extern void *Sprite(const void*,int,int,int,int,int,void*) __asm__("Import_0810D728_Sprite");
-extern void Mode(void*,int) __asm__("Import_0810D728_Mode");
-extern void Visible(void*,int) __asm__("Import_0810D728_Visible");
-extern void *Motion(void**,const Point*,const Point*,int,int,int,void*,void*,int,int,int,void*) __asm__("Import_0810D728_Motion");
-extern u32 Started(void*) __asm__("Import_0810D728_Started");
-extern u32 Complete(void*) __asm__("Import_0810D728_Complete");
-extern void Stop(void*) __asm__("Import_0810D728_Stop");
-extern void Position(void*,u16*,u16*,u16*) __asm__("Import_0810D728_Position");
-extern void ChildMode(void*,int) __asm__("Import_0810D728_ChildMode");
-extern void Activate(void*) __asm__("Import_0810D728_Activate");
-extern void *Tick(void*) __asm__("Import_0810D728_Tick");
-extern u32 PollAll(void**,int) __asm__("Import_0810D728_PollAll");
-extern void Destroy(void*) __asm__("Import_0810D728_Destroy");
-extern const u16 SpawnTimes[] __asm__("Import_0810D728_SpawnTimes");
-u32 RemainingBand43_0010D728(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0810D728.c
+ * Original SHA-256: fe3dd5ef47d14cf4841ac9b32c65aa2cd3d9082abb196c0107b2f2b852f85555
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Complete [0x0810D728, 0x0810DA58), 816 bytes.
+ * The child callback that func_0810DA58 starts three times, once per slot
+ * (0, 1, 2): it moves an object from start to end and leaves up to three
+ * more objects at its position on the frames data_083A2920 lists
+ * (10, 20 and 30).
+ * func_0810BB70 is the same callback with other tables and graphics.
+ * The four 3-byte tables are indexed by the slot. */
+
+typedef struct {
+    s16 x;
+    s16 y;
+} Point;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    Point *start;
+    Point *end;
+    u8 *status;
+    u32 unknown_10;
+    u16 slot;
+    u8 delay;
+} ChildDescriptor;
+
+typedef struct {
+    u16 timer;
+    u8 direction;
+    u8 slot;
+    u8 trail_count;
+    u8 delay;
+    u8 unknown_06[2];
+    u8 *status;
+    void *object;
+    void *trails[3];
+    s16 x_values[40];
+    s16 y_values[40];
+    Point start;
+    Point end;
+    void *motion;
+} ChildState;
+
+extern const u8 data_08149F24[3];
+extern const u8 data_08149F27[3];
+extern const u8 data_08149F2A[3];
+extern const u8 data_08149F2D[3];
+extern const u8 data_0850873C[];
+extern const u16 data_083A2920[3];
+
+extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern u16 func_08141860(s16 horizontal, s16 vertical);
+extern u16 func_08141898(u32 value);
+extern void *func_080D5DD4(const void *header, u16 index, s16 x, s16 y,
+                           u16 height, u8 mode, u8 palette);
+extern void func_0801121C(void *object, s16 value);
+extern void func_0801115C(void *object, u8 enabled);
+extern void func_080111A8(void *object, u8 enabled);
+extern void func_08011198(void *object);
+extern void func_08011428(void *object);
+extern void *func_080D6334(void *object_reference, const Point *start,
+                           const Point *end, u16 value_0C, u16 value_0E,
+                           u16 count, const s16 *x_values,
+                           const s16 *y_values, u16 value_14, u8 option_01,
+                           u8 option_00, void *parent);
+extern u8 func_080D63C8(void *task);
+extern u8 func_080D6478(void *task);
+extern void *func_080D6530(void *task);
+extern u8 func_080D5F24(void **objects, u16 count);
+extern u32 func_080D5C20(void *task);
+
+u32 func_0810D728(void *task, ChildDescriptor *descriptor, ChildState *state)
 {
- switch(event->phase) {
- case 0:{register const Point *source __asm__("r3")=event->source;register const Point *target __asm__("r3");u8 *shared;__asm__("" : "+r"(source));
- work->source.x=source->x;{s16 y=source->y;register s16 *destination __asm__("r3")=&work->source.y;__asm__("" : "+r"(destination));*destination=y;}
- target=event->target;__asm__("" : "+r"(target));work->target.x=target->x;{s16 y=target->y;register s16 *destination __asm__("r3")=&work->target.y;__asm__("" : "+r"(destination));*destination=y;}
- shared=event->shared;work->shared=shared;work->kind=event->kind;work->hold=event->hold+1;*shared=0;break;}
- case 1:break;
- case 256:{void *created;
- register u32 dx __asm__("r0")=(u32)&work->target.x;
- register const s16 *sourceX __asm__("r5")=&work->source.x;
- register u32 scratchX __asm__("r1");
- register u32 dy __asm__("r1");
- register const s16 *sourceY __asm__("r6");
- register u32 scratchY __asm__("r2");
- __asm__("ldrh %0, [%0]\n\tldrh %1, [%2]\n\tsub %0, %0, %1" : "+l"(dx), "=&l"(scratchX) : "l"(sourceX) : "cc", "memory");
- dy=(u32)&work->target.y;sourceY=&work->source.y;
- __asm__("ldrh %0, [%0]\n\tldrh %1, [%2]\n\tsub %0, %0, %1" : "+l"(dy), "=&l"(scratchY) : "l"(sourceY) : "cc", "memory");
- work->angle=(u16)Angle((s16)dx,(s16)dy)>>12;
- created=Sprite((void*)BytesView0850873C,0,*sourceX,*sourceY,1021,6,0);work->main=created;
- Mode(created,-1);Visible(work->main,0);++event->phase;break;}
- case 257:{u8 a[3],b[3],c[3],d[3];u32 squareX,squareY;s32 distance;u16 duration;
- Copy(a,(void*)BytesView08149F24,3);Copy(b,(void*)BytesView08149F27,3);Copy(c,(void*)BytesView08149F2A,3);Copy(d,(void*)BytesView08149F2D,3);
- {u32 dx=(s32)work->target.x-work->source.x;squareX=dx*dx;}
- {u32 dy=(s32)work->target.y-work->source.y;squareY=dy*dy;}
- distance=(u16)Root((squareX+squareY)<<8)>>4;
- if(distance>b[work->kind])duration=c[work->kind];
- else duration=b[work->kind]+c[work->kind]-distance;
- if((s16)duration>d[work->kind])duration=d[work->kind];
- work->motion=Motion(&work->main,&work->source,&work->target,0,0,40,work->motionA,work->motionB,0,a[work->kind],(u8)duration,parent);
- ++event->phase;break;}
- case 258:
- if((u8)Started(work->motion)){*work->shared=1;++event->phase;}break;
- case 259:
- if(*work->shared==2){u8 remaining=--work->hold;
- if(!remaining){Visible(work->main,1);Stop(work->motion);work->timer=remaining;++event->phase;}}
- break;
- case 260:
- if(work->next<=2 && work->timer==SpawnTimes[work->next]) {u16 x,y,z;
- Position(work->main,&x,&y,&z);
- work->children[work->next]=Sprite((void*)BytesView0850873C,0,(s16)x,(s16)y,1021,6,0);
- ChildMode(work->children[work->next],1);Activate(work->children[work->next]);++work->next;
- }
- ++work->timer;
- if((u8)Complete(work->motion)){*work->shared=3;++event->phase;}break;
- case 261:{void *motion=Tick(work->motion);work->motion=motion;
- if(!motion&&(u8)PollAll(work->children,3)){Destroy(work->main);work->main=motion;*work->shared=4;event->phase=2;}
- break;}
- }
- return 0;
+    u8 option[3];
+    u8 range[3];
+    u8 minimum[3];
+    u8 maximum[3];
+    u16 x, y, z;
+    s32 distance;
+    s16 value;
+    u8 *status;
+    Point *point;
+    s16 dx, dy;
+
+    switch (descriptor->phase) {
+    case 0:
+        point = descriptor->start;
+        state->start.x = point->x;
+        state->start.y = point->y;
+        point = descriptor->end;
+        state->end.x = point->x;
+        state->end.y = point->y;
+        status = descriptor->status;
+        state->status = status;
+        state->slot = descriptor->slot;
+        state->delay = descriptor->delay + 1;
+        *status = 0;
+        break;
+    case 1:
+        break;
+    case 0x100:
+        dx = state->end.x - state->start.x;
+        dy = state->end.y - state->start.y;
+        state->direction = func_08141860(dx, dy) >> 12;
+        state->object = func_080D5DD4(data_0850873C, 0, state->start.x,
+                                      state->start.y, 0x3FD, 6, 0);
+        func_0801121C(state->object, -1);
+        func_0801115C(state->object, 0);
+        descriptor->phase++;
+        break;
+    case 0x101:
+        func_081443FC(option, data_08149F24, 3);
+        func_081443FC(range, data_08149F27, 3);
+        func_081443FC(minimum, data_08149F2A, 3);
+        func_081443FC(maximum, data_08149F2D, 3);
+        distance = func_08141898(
+            ((state->end.x - state->start.x) * (state->end.x - state->start.x)
+             + (state->end.y - state->start.y) * (state->end.y - state->start.y))
+            << 8) >> 4;
+        if (distance > range[state->slot])
+            value = minimum[state->slot];
+        else
+            value = range[state->slot] + minimum[state->slot] - distance;
+        if (value > maximum[state->slot])
+            value = maximum[state->slot];
+        state->motion = func_080D6334(&state->object, &state->start,
+            &state->end, 0, 0, 40, state->x_values, state->y_values, 0,
+            option[state->slot], value, task);
+        descriptor->phase++;
+        break;
+    case 0x102:
+        if (func_080D63C8(state->motion)) {
+            *state->status = 1;
+            descriptor->phase++;
+        }
+        break;
+    case 0x103:
+        if (*state->status == 2) {
+            if (--state->delay == 0) {
+                func_0801115C(state->object, 1);
+                func_080D5C20(state->motion);
+                state->timer = 0;
+                descriptor->phase++;
+            }
+        }
+        break;
+    case 0x104:
+        if (state->trail_count <= 2
+            && state->timer == data_083A2920[state->trail_count]) {
+            func_08011040((Struct08011040 *)state->object, &x, &y, &z);
+            state->trails[state->trail_count] =
+                func_080D5DD4(data_0850873C, 0, x, y, 0x3FD, 6, 0);
+            func_080111A8(state->trails[state->trail_count], 1);
+            func_08011198(state->trails[state->trail_count]);
+            state->trail_count++;
+        }
+        state->timer++;
+        if (func_080D6478(state->motion)) {
+            *state->status = 3;
+            descriptor->phase++;
+        }
+        break;
+    case 0x105:
+        state->motion = func_080D6530(state->motion);
+        if (state->motion == 0) {
+            if (func_080D5F24(state->trails, 3)) {
+                func_08011428(state->object);
+                state->object = 0;
+                *state->status = 4;
+                descriptor->phase = 2;
+            }
+        }
+        break;
+    }
+    return 0;
 }

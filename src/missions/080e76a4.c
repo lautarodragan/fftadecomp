@@ -1,267 +1,307 @@
-typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct TaskNode TaskNode;
-struct CoordinateCurve {s32 from_x,from_y,to_x,to_y,sign_x,sign_y;u32 delta_x,delta_y;s32 error,half_delta_y;u32 full_delta_y;};
-struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
-struct ChildEvent {u32 unknown00;void *record;u8 unknown08[12];u16 ordinal;u8 unknown16[6];};
-struct SequenceWork {s16 x,y;u8 kind,variant,count,ordinal,delay,palette_step;u8 unknown0a[2];struct CoordinateCurve curve;TaskNode *children[2];u8 positioned_output[12];TaskNode *positioned,*auxiliary,*palettes[5],*last_palette,*opening;void *owner;TaskNode *stage;};
-extern TaskNode * CreateDefinitionEffectTask(void *,const void *,u8,u32,const void *,TaskNode *);
-extern void FinishDefinitionSequence(void);
-extern TaskNode * PollDefinitionEffectTask(TaskNode *);
-extern void CopyCountedPaletteGroupsToShadow(const void *,u32,u32,u32,u32);
-extern u32 CountDefinitionTargets(void *,u16);
-extern void InitializeCoordinateCurve(struct CoordinateCurve *,s32,s32,s32,s32);
-extern void AdvanceCoordinateCurve(struct CoordinateCurve *);
-extern void ConfigureDefinitionResource(const void *,u32,u32,s32,s32,u32);
-extern void ConfigureDefinitionResourceShape(const void *,u8,s32,s32,s32,s32,u32);
-extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
-extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
-extern void MergeDisplayShadowControlByte(u8);
-extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
-extern u32 PollDefinitionPaletteArray(TaskNode **,u16);
-extern void SetDefinitionPaletteHalfword(TaskNode *,u16);
-extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
-extern void ReleaseDefinitionPaletteArray(TaskNode **,u16);
-extern u32 ReadDisplayHighMaskWord(u8);
-extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
-extern void SetDefinitionAuxiliaryBytes(TaskNode *,u8,u8);
-extern TaskNode * CreatePositionedDefinitionTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
-extern TaskNode * PollDefinitionPalette(TaskNode *);
-extern TaskNode * PollAndReleasePositionedDefinitionTask(TaskNode *);
-extern u32 PollDefinitionTaskArray(TaskNode **,u16);
-extern void * GetDefinitionTargetRecord(void *,u32);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
-extern u16 DisplayHalfwordsView[] __asm__("Import_080E76A4_DisplayHalfwords");
-extern const u8 gOpeningSequence[],gSpecialPalette6[],gSpecialPalette7[],gResource0[],gResource1[],gPaletteNormal0[],gPaletteSpecial0[],gAuxiliary0[],gStageSequence[],gLastPaletteNormal[],gLastPaletteSpecial[],gFinalPaletteNormal[],gFinalPaletteSpecial[],gPaletteNormal1[],gPaletteSpecial1[],gAuxiliary1[],gPositionSequence[],gChildEntry[];
-extern const s16 gResourceScales[];
-typedef char WorkSize[sizeof(struct SequenceWork)==120?1:-1];
-typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
-typedef char ChildSize[sizeof(struct ChildEvent)==28?1:-1];
-/* Mixed: preserve the original operand order of this real slot address. */
-static __inline__ TaskNode *ReadPaletteSlotAtOriginalAddress(TaskNode **base,u32 slot)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080E76A4.c
+ * Original SHA-256: 5e133d040df9fabcb035a6e09ef46f27fbc9068a76189226a352f55135b284e2
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Target: 0x080E76A4..0x080E7B04, 1120 bytes, 457 reachable instructions.
+ * f0b5474680b48bb0071c8846151c0b880648834200d1dbe083420edc012b3bd0012b05dc
+ * 002b17d013e200000101000080204000834232d00be20648834200d1c9e1834200da8fe1
+ * 0130834200d1f5e1ffe10000030100002b7140461422815e9c204000814201d101202871
+ * 4646f08a687174682c6707220006002800d00022044900930197201c0123f8f763fee866
+ * dfe100002c783908ecf7baf8d9e1e86ef8f74affe866002800d0d2e12c79012c0dd10d48
+ * 0094062101220123ecf736ff0a480094072101220123ecf72fff6e79002e0fd001202872
+ * 286f0021f1f76af8a8710348b3e10000f8a18e08f8a68e08030100007820288050206880
+ * 281c0c3080231b0296210091002100221ff70cff134c0022ab5e0221685e00900196201c
+ * 00210222eff7f0fd0023ea5e0226ab5f0c49e879400040180026805f0090e87940004018
+ * 0021405e0190a8890290201c0221eff71bfb2879002807d1024806e0984f8f08e0783908
+ * 1c9494080e48391cecf776ff6865012068721b2028720b48391cecf739fb286501201bf7
+ * f7fe08480097022104220023f8f7a6fa68672879002809d1034808e088c09408dcd89408
+ * 207a3908a0af94080448391cecf750ffa866424610880130108042e1bcc094082c1c5434
+ * 201c0521edf72ef8697a261c06293ed8287a00283bd0013828720006002836d1481c6872
+ * 1b2028720024686d2a7900280ad0311c601c0006040e042c04d8a000081800680028f5d1
+ * 687a05280ad9002a04d101480fe000003098940800480ae0a4c094081006002804d10148
+ * 03e000001c9494082c48391cecf708ffa200b1180860b0180068697a7031ecf761ffe879
+ * 94281ed80130e871281c0c301ff7c4fe22480023ea5e0223e95e8c46204ce97949000919
+ * 0023c95e0091e979490009190023c95e0191a989029102216346eff773fa286decf7dcfa
+ * 041c2c65002c00d0cde0301c0521ecf7ebff782028806020688002201bf71cfe0e4a1188
+ * 814311800d480026ab5f0222a95e0091019401210322eff749fc00201bf746fe28790028
+ * 0ed106480de0000088c09408984f8f08e078390840090003dc538f08bc9394081148391c
+ * ecf7a2fe68651048391cecf769fa28650c21ff22ecf7d8fa0023e85e0226a95f03220092
+ * 2a1c40320192084a0292039700220023eef752fbe8644146088801307ae0000028c09408
+ * 9cd6940880783908686decf7b1fe686500286ed1a86eecf7abfea866002868d1286decf7
+ * 6ffa2865002862d1e86ceef77ffbe86400285cd103201bf7b3fd0a4a1188814300231180
+ * 01202872eb71286f0021f0f7fffea8710006002806d1822040004246108044e040090003
+ * 43461888013018803de02e1c3836301c0221f8f775fd287a013828720006002831d1a86b
+ * 44420443e40f04a9e8798882286fe979f5f7fefc05900c48202104aa3b1c1ef75bf8a400
+ * 3419206028202872e8790130e8710006000ead79a84212d146463088013030800de00000
+ * b9750e08281c38300221f8f743fd0006002802d002204146088000200bb008bc9846f0bc
+ * 02bc0847
+ */
+
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+typedef struct Descriptor {
+    u16 state;
+    u16 unknown_02;
+    void *object;
+    u32 unknown_08;
+    u32 unknown_0c;
+    u32 unknown_10;
+    s16 index;
+    u16 option;
+    u32 unknown_18;
+} Descriptor;
+
+typedef struct LineState {
+    s32 x;
+    s32 y;
+    s32 endX;
+    s32 endY;
+    s32 stepX;
+    s32 stepY;
+    s32 deltaX;
+    s32 deltaY;
+    s32 accumulator;
+    s32 error;
+    s32 remaining;
+} LineState;
+
+typedef struct State {
+    s16 x;
+    s16 y;
+    u8 mode;
+    u8 option;
+    u8 count;
+    u8 counter;
+    u8 timer;
+    u8 step;
+    u8 unknown_0a[2];
+    LineState rotation;
+    void *children[2];
+    u8 unknown_40[12];
+    void *particle;
+    void *animation;
+    void *overlays[5];
+    void *overlay_68;
+    void *transition;
+    void *object;
+    void *controller;
+} State;
+
+extern const u8 data_0839782C[];
+extern const u8 data_088EA1F8[];
+extern const u8 data_088EA6F8[];
+extern const u8 data_088F4F98[];
+extern const s16 data_083978E0[];
+extern const u8 data_0894941C[];
+extern const u8 data_0894C088[];
+extern const u8 data_0894D8DC[];
+extern const u8 data_08397A20[];
+extern const u8 data_0894AFA0[];
+extern const u8 data_0894C0BC[];
+extern const u8 data_08949830[];
+extern const u8 data_0894C0A4[];
+extern const u8 data_088F53DC[];
+extern const u8 data_089493BC[];
+extern const u8 data_0894C028[];
+extern const u8 data_0894D69C[];
+extern const u8 data_08397880[];
+
+typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
+
+extern u32 func_080E75B8(void *task, void *descriptor, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                           void *descriptor, void *parent);
+extern void *func_080E03F8(void *, const void *, int, int, int, void *);
+extern void func_080D38B4(void);
+extern void *func_080E05DC(void *);
+extern void func_080D45D0(const void *, u8, u8, u8, u8);
+extern u8 func_080D8858(void *, int);
+extern void func_080075CC(LineState *, s32, s32, s32, s32);
+extern void func_080076A0(LineState *);
+extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
+extern void func_080D6E30(const void *, u8, s16, s16, s16, s16, u16);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080D3E9C(const void *, void *);
+extern void func_08003620(u8);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern u8 func_080D48DC(void **, u16);
+extern void func_080D47C8(void *, u16);
+extern void *func_080D3F08(void *);
+extern void func_080D4938(void **, u16);
+extern u16 func_080035A8(u8);
+extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
+extern void func_080D3F84(void *, u8, u8);
+extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
+extern void *func_080D4774(void *);
+extern void *func_080D6134(void *);
+extern u8 func_080E0570(void **, u16);
+extern void *func_080DD4A4(void *, u8);
+
+int func_080E76A4(void *context, Descriptor *desc, State *state)
 {
- register u32 address __asm__("r0")=slot<<2;
- __asm__("add %0,%1,%0" : "+l"(address) : "l"(base) : "cc");
- return *(TaskNode **)address;
-}
-s32 AdvanceAuthoredStagedPaletteTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E76A4");
-s32 AdvanceAuthoredStagedPaletteTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
-{
- TaskNode *parent=input_parent;
- struct SequenceEvent *phase_source=input_event;
- register struct SequenceEvent *event __asm__("r8")=input_event;
- register struct SequenceWork *work __asm__("r5")=input_work;
- register u32 phase __asm__("r3");
- struct ChildEvent child;
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=phase_source->phase;__asm__("" : "+r"(phase));
- switch((s32)phase) {
- case 0: {
-  register void *owner __asm__("r4");
-  register struct SequenceEvent *capture __asm__("r6");
-  u32 count;u16 variant;
-  work->kind=phase;
-  if(event->definition==312)work->kind=1;
-  capture=event;__asm__("" : "+r"(capture));
-  variant=capture->variant;work->variant=variant;
-  owner=capture->owner;__asm__("" : "+r"(owner));work->owner=owner;
-  count=7;if((u8)variant!=0)count=0;
-  /* Phase R3 is the real initialized zero transported as the fifth word. */
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
-  break;
- }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  register u32 kind __asm__("r4");
-  register u32 variant __asm__("r6");
-  register const void *palette __asm__("r0");
-  register const void *resource __asm__("r4");
-  s32 shape_x,shape_y;
-  work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  kind=work->kind;__asm__("" : "+r"(kind));
-  if(kind==1){
-   CopyCountedPaletteGroupsToShadow(gSpecialPalette6,6,1,1,kind);
-   CopyCountedPaletteGroupsToShadow(gSpecialPalette7,7,1,1,kind);
-  }
-  variant=work->variant;__asm__("" : "+r"(variant));
-  if(variant!=0){
-   register u32 next_phase __asm__("r0");
-   work->delay=1;work->count=CountDefinitionTargets(work->owner,0);
-   next_phase=259;__asm__("" : "+r"(next_phase));event->phase=next_phase;break;
-  }
-  work->x=120;work->y=80;
-  InitializeCoordinateCurve(&work->curve,0,0,32768,150);
-  resource=gResource0;__asm__("" : "+r"(resource));
-  {
-   register s32 call_x __asm__("r3");
-   /* Mixed: the actual zero-index signed x read; r2 is defined here. */
-   __asm__("mov r2,#0\n\tldsh %0,[%1,r2]" : "=l"(call_x)
-           : "l"(work), "m"(work->x) : "r2", "cc");
-   ConfigureDefinitionResource(resource,0,2,call_x,work->y,variant);
-  }
-  /* Two actual fresh ordinal reads feed two separate signed table reads.
-     The volatile views are confined to these observed access sites. */
-  shape_x=work->x;shape_y=work->y;
-  ConfigureDefinitionResourceShape(resource,2,shape_x,shape_y,
-    gResourceScales[*(volatile u8 *)&work->ordinal],
-    gResourceScales[*(volatile u8 *)&work->ordinal],*(u16 *)&work->curve.from_x);
-  if(work->kind==0){palette=gPaletteNormal0;__asm__("" : "+r"(palette));}
-  else {palette=gPaletteSpecial0;__asm__("" : "+r"(palette));}
-  work->palettes[0]=CreateDefinitionPaletteTask(palette,parent);
-  work->palette_step=1;work->delay=27;
-  work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliary0,parent);
-  MergeDisplayShadowControlByte(1);
-  work->stage=CreateDefinitionStageTask(gStageSequence,2,4,0,parent);
-  if(work->kind==0){palette=gLastPaletteNormal;__asm__("" : "+r"(palette));}
-  else {palette=gLastPaletteSpecial;__asm__("" : "+r"(palette));}
-  work->last_palette=CreateDefinitionPaletteTask(palette,parent);
-  {
-   register struct SequenceEvent *update __asm__("r2")=event;
-   __asm__("" : "+r"(update));++update->phase;
-  }
-  break;
- }
- case 257: {
-  register TaskNode **base __asm__("r4")=work->palettes;
-  register TaskNode **palettes __asm__("r6");
-  register u32 slot __asm__("r4");
-  register TaskNode *completed __asm__("r4");
-  register const void *sequence __asm__("r0");
-  u32 step,curve_ordinal;u32 mask;u16 *shadow;
-  PollDefinitionPaletteArray(base,5);
-  step=work->palette_step;
-  __asm__("" : "+r"(base) : "r"(step));
-  palettes=base;__asm__("" : "+r"(palettes));
-  if(step<=6){
-   u32 delay=work->delay;
-   if(delay!=0 && (work->delay=(u8)(delay-1))==0){
-   TaskNode *head,*created;
-   register u32 kind __asm__("r2");
-   register u32 offset __asm__("r2");TaskNode *volatile *cell;
-   work->palette_step=step+1;work->delay=27;
-   slot=0;__asm__("" : "+r"(slot));
-   head=work->palettes[0];kind=work->kind;__asm__("" : "+r"(kind));
-   if(head!=0){
-    register TaskNode **scan_base __asm__("r1")=palettes;
-    __asm__("" : "+r"(scan_base));
-    do {
-     register u32 next __asm__("r0")=slot+1;
-     __asm__("" : "+r"(next));slot=(u8)next;
-    }while(slot<=4 && ReadPaletteSlotAtOriginalAddress(scan_base,slot)!=0);
-   }
-   if(work->palette_step>5){
-    if(kind==0){sequence=gFinalPaletteNormal;__asm__("" : "+r"(sequence));}
-    else {sequence=gFinalPaletteSpecial;__asm__("" : "+r"(sequence));}
-   }else{
-    register u32 kind_projection __asm__("r0");
-    /* Mixed: LOW8 zero test uses the actual R0 working projection. */
-    __asm__("lsl %0,%1,#24" : "=l"(kind_projection) : "l"(kind) : "cc");
-    if(kind_projection==0){sequence=gPaletteNormal0;__asm__("" : "+r"(sequence));}
-    else {sequence=gPaletteSpecial0;__asm__("" : "+r"(sequence));}
-   }
-   created=CreateDefinitionPaletteTask(sequence,parent);
-   offset=slot<<2;__asm__("" : "+r"(offset));
-   /* Native can produce slot5: integer byte addressing retains the actual
-      adjoining last_palette field instead of inventing a capacity guard. */
-   cell=(TaskNode *volatile *)((u32)palettes+offset);*cell=created;
-   __asm__("" : "+r"(palettes));
-   {
-    register TaskNode *volatile *reload_address __asm__("r0")=(TaskNode *volatile *)((u32)palettes+offset);
-    __asm__("" : "+r"(reload_address));
-    {
-     register TaskNode *reloaded __asm__("r0")=*reload_address;
-     __asm__("" : "+r"(reloaded));
-     SetDefinitionPaletteHalfword(reloaded,work->palette_step+112);
+    Descriptor child;
+    int mode;
+    u8 i;
+    u8 slot;
+
+    switch (desc->state) {
+    case 0:
+        state->mode = 0;
+        if (desc->index == 0x138)
+            state->mode = 1;
+        state->option = desc->option;
+        state->object = desc->object;
+        mode = 7;
+        if (state->option)
+            mode = 0;
+        state->transition = func_080E03F8(state->object, data_0839782C, mode, 1, 0, context);
+        break;
+    case 1:
+        func_080D38B4();
+        break;
+    case 0x100:
+        state->transition = func_080E05DC(state->transition);
+        if (state->transition)
+            break;
+        if (state->mode == 1) {
+            func_080D45D0(data_088EA1F8, 6, 1, 1, 1);
+            func_080D45D0(data_088EA6F8, 7, 1, 1, 1);
+        }
+        if (state->option) {
+            state->timer = 1;
+            state->count = func_080D8858(state->object, 0);
+            desc->state = 0x103;
+            break;
+        }
+        state->x = 0x78;
+        state->y = 0x50;
+        func_080075CC(&state->rotation, 0, 0, 0x8000, 0x96);
+        func_080D73AC(data_088F4F98, 0, 2, state->x, state->y, 0);
+        func_080D6E30(data_088F4F98, 2, state->x, state->y,
+                      data_083978E0[state->counter], data_083978E0[state->counter],
+                      state->rotation.x);
+        /* The ROM loads each resource in its own arm (0x080E7800 and
+         * 0x080E7810); the arms share the call at 0x080E7812. */
+        if (state->mode == 0)
+            state->overlays[0] = func_080D4704(data_0894941C, context);
+        else
+            state->overlays[0] = func_080D4704(data_0894C088, context);
+        state->step = 1;
+        state->timer = 0x1B;
+        state->animation = func_080D3E9C(data_0894D8DC, context);
+        func_08003620(1);
+        state->controller = func_080DFD8C(data_08397A20, 2, 4, 0, context);
+        if (state->mode == 0)
+            state->overlay_68 = func_080D4704(data_0894AFA0, context);
+        else
+            state->overlay_68 = func_080D4704(data_0894C0BC, context);
+        desc->state++;
+        break;
+    case 0x101:
+        func_080D48DC(state->overlays, 5);
+        if (state->step <= 6 && state->timer != 0) {
+            if (--state->timer == 0) {
+                state->step++;
+                state->timer = 0x1B;
+                /* The scan has no case for five slots in use: it then ends
+                 * with i == 5 (0x080E78B2-B4), and the store at
+                 * 0x080E78F4-F8 has no test of its own, so it would address
+                 * overlay_68. */
+                for (i = 0; i < 5; i++) {
+                    if (!state->overlays[i])
+                        break;
+                }
+                /* The ROM loads the four resources in four arms (0x080E78CA,
+                 * 0x080E78D4, 0x080E78E2 and 0x080E78EC) that share the call
+                 * at 0x080E78EE; the handle is read back from the slot at
+                 * 0x080E78FA. */
+                if (state->step > 5) {
+                    if (state->mode == 0)
+                        state->overlays[i] = func_080D4704(data_08949830, context);
+                    else
+                        state->overlays[i] = func_080D4704(data_0894C0A4, context);
+                } else {
+                    if (state->mode == 0)
+                        state->overlays[i] = func_080D4704(data_0894941C, context);
+                    else
+                        state->overlays[i] = func_080D4704(data_0894C088, context);
+                }
+                func_080D47C8(state->overlays[i], state->step + 0x70);
+            }
+        }
+        if (state->counter <= 0x94) {
+            state->counter++;
+            func_080076A0(&state->rotation);
+            func_080D6E30(data_088F4F98, 2, state->x, state->y,
+                          data_083978E0[state->counter], data_083978E0[state->counter],
+                          state->rotation.x);
+        }
+        state->animation = func_080D3F08(state->animation);
+        if (state->animation)
+            break;
+        func_080D4938(state->overlays, 5);
+        state->x = 0x78;
+        state->y = 0x60;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        func_080D7220(data_088F53DC, 1, 3, state->x, state->y, 0);
+        func_08003620(0);
+        if (state->mode == 0)
+            state->overlays[0] = func_080D4704(data_089493BC, context);
+        else
+            state->overlays[0] = func_080D4704(data_0894C028, context);
+        state->animation = func_080D3E9C(data_0894D69C, context);
+        func_080D3F84(state->animation, 0xC, 0xFF);
+        state->particle = func_080D6098(state->x, state->y, 0, 0, 3, state->unknown_40,
+                                        data_08397880, context);
+        desc->state++;
+        break;
+    case 0x102:
+        state->overlays[0] = func_080D4774(state->overlays[0]);
+        if (state->overlays[0])
+            break;
+        state->overlay_68 = func_080D4774(state->overlay_68);
+        if (state->overlay_68)
+            break;
+        state->animation = func_080D3F08(state->animation);
+        if (state->animation)
+            break;
+        state->particle = func_080D6134(state->particle);
+        if (state->particle)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(3);
+        state->timer = 1;
+        state->counter = 0;
+        state->count = func_080D8858(state->object, 0);
+        if (!state->count) {
+            desc->state = 0x104;
+            break;
+        }
+        desc->state++;
+        break;
+    case 0x103:
+        func_080E0570(state->children, 2);
+        if (--state->timer)
+            break;
+        slot = state->children[0] != 0;
+        child.index = state->counter;
+        child.object = func_080DD4A4(state->object, state->counter);
+        state->children[slot] = func_08005B6C(func_080E75B8, 0x20, &child, context);
+        state->timer = 0x28;
+        state->counter++;
+        if (state->counter == state->count)
+            desc->state++;
+        break;
+    case 0x104:
+        if (func_080E0570(state->children, 2))
+            desc->state = 2;
+        break;
     }
-   }
-   }
-  }
-  curve_ordinal=work->ordinal;
-  if(curve_ordinal<=148){
-   register const void *resource __asm__("r0");
-   s32 shape_x,shape_y;
-   work->ordinal=curve_ordinal+1;AdvanceCoordinateCurve(&work->curve);
-   resource=gResource0;__asm__("" : "+r"(resource));
-   shape_x=work->x;shape_y=work->y;
-   ConfigureDefinitionResourceShape(resource,2,shape_x,shape_y,
-     gResourceScales[*(volatile u8 *)&work->ordinal],
-     gResourceScales[*(volatile u8 *)&work->ordinal],*(u16 *)&work->curve.from_x);
-  }
-  completed=PollDefinitionAuxiliary(work->auxiliary);__asm__("" : "+r"(completed));
-  work->auxiliary=completed;if(completed!=0)break;
-  ReleaseDefinitionPaletteArray(palettes,5);
-  work->x=120;work->y=96;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)DisplayHalfwordsView;
-  {
-   register u32 previous __asm__("r1")=*shadow;
-   __asm__("" : "+r"(previous));previous&=~mask;*shadow=previous;
-  }
-  PlaceDefinitionResource(gResource1,1,3,work->x,work->y,(u32)completed);
-  MergeDisplayShadowControlByte(0);
-  if(work->kind==0){sequence=gPaletteNormal1;__asm__("" : "+r"(sequence));}
-  else {sequence=gPaletteSpecial1;__asm__("" : "+r"(sequence));}
-  work->palettes[0]=CreateDefinitionPaletteTask(sequence,parent);
-  work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliary1,parent);
-  SetDefinitionAuxiliaryBytes(work->auxiliary,12,255);
-  work->positioned=CreatePositionedDefinitionTask(work->x,work->y,0,0,3,work->positioned_output,gPositionSequence,parent);
-  {
-   register struct SequenceEvent *update __asm__("r1")=event;
-   __asm__("" : "+r"(update));++update->phase;
-  }
-  break;
- }
- case 258: {
-  u32 mask,count;u16 *shadow;
-  register u32 previous __asm__("r1");
-  register u32 reset_zero __asm__("r3");
-  work->palettes[0]=PollDefinitionPalette(work->palettes[0]);if(work->palettes[0]!=0)break;
-  work->last_palette=PollDefinitionPalette(work->last_palette);if(work->last_palette!=0)break;
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);if(work->positioned!=0)break;
-  mask=ReadDisplayHighMaskWord(3);shadow=(u16 *)DisplayHalfwordsView;
-  previous=*shadow;__asm__("" : "+r"(previous));previous&=~mask;
-  reset_zero=0;__asm__("" : "+r"(reset_zero));*shadow=previous;
-  work->delay=1;work->ordinal=reset_zero;
-  count=CountDefinitionTargets(work->owner,0);work->count=count;
-  if((u8)count==0){
-   register u32 next_phase __asm__("r0")=260;
-   register struct SequenceEvent *update __asm__("r2");
-   __asm__("" : "+r"(next_phase));update=event;
-   __asm__("" : "+r"(update));update->phase=next_phase;
-  }else{
-   register struct SequenceEvent *update __asm__("r3")=event;
-   __asm__("" : "+r"(update));++update->phase;
-  }
-  break;
- }
- case 259: {
-  register TaskNode **children __asm__("r6")=work->children;
-  register u32 working __asm__("r4");
-  u32 pointer_snapshot,ordinal,shifted_ordinal;TaskNode *created;
-  __asm__("" : "+r"(children));PollDefinitionTaskArray(children,2);
-  if(--work->delay!=0)break;
-  pointer_snapshot=(u32)work->children[0];working=0U-pointer_snapshot;
-  __asm__("" : "+r"(working));working|=pointer_snapshot;working>>=31;
-  child.ordinal=work->ordinal;
-  child.record=GetDefinitionTargetRecord(work->owner,*(volatile u8 *)&work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,32,&child,parent);
-  working<<=2;
-  /* Mixed: original base-plus-shifted-slot order, actual created-child store. */
-  __asm__("add %0,%1,%0" : "+l"(working) : "l"(children) : "cc");
-  *(TaskNode **)working=created;
-  work->delay=40;
-  ordinal=work->ordinal+1;work->ordinal=ordinal;shifted_ordinal=ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
-  if((shifted_ordinal>>24)==work->count){
-   register struct SequenceEvent *update __asm__("r6")=event;
-   __asm__("" : "+r"(update));++update->phase;
-  }
-  break;
- }
- case 260:
-  if((u8)PollDefinitionTaskArray(work->children,2)!=0){
-   register u32 next_phase __asm__("r0")=2;
-   __asm__("" : "+r"(next_phase));event->phase=next_phase;
-  }
-  break;
- }
- return 0;
+    return 0;
 }

@@ -1,123 +1,117 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct AuthoredLayerRampEvent {u16 phase,unknown2;void *word4;u32 opaque8[5];} AuthoredLayerRampEvent;
-typedef struct AuthoredLayerCoordinateRamp {u16 value;s16 remaining,error;u16 step,period,magnitude;} AuthoredLayerCoordinateRamp;
-typedef struct AuthoredLayerRampWork {u32 unknown0[2];void *opaque,*sprite,*auxiliary,*first_palette,*second_palette;AuthoredLayerCoordinateRamp ramp;void *stage;} AuthoredLayerRampWork;
-void *CreateDefinitionResourceObject(const void*,u16,u16,u16,u16,u8,u8,u32) __asm__("RetailCall_080d5cc0");
-void SetDefinitionObjectByte25(void*,u16) __asm__("RetailCall_08011100");
-u32 GetDisplayShadowLowBitMaskA(u8) __asm__("RetailCall_080035d0");
-u32 GetDisplayShadowHighBitMask(u8) __asm__("RetailCall_080035a8");
-void BiosCpuSet(const void*,void*,u32) __asm__("RetailCall_0814186c");
-void ConfigureDefinitionBackground(const void*,u8,u8,u8,u16,u16) __asm__("RetailCall_080d7220");
-void *CreateDefinitionAuxiliaryTask(const void*,void*) __asm__("RetailCall_080d3e9c");
-void *CreateDefinitionPaletteTask(const void*,void*) __asm__("RetailCall_080d4704");
-void InitializeDefinitionRamp(AuthoredLayerCoordinateRamp*,s32,s32,u16) __asm__("RetailCall_080e0608");
-void *CreateDefinitionStageTask(const void*,u8,u16,u16,void*) __asm__("RetailCall_080dfd8c");
-void AdvanceDefinitionRamp(AuthoredLayerCoordinateRamp*) __asm__("RetailCall_080e064c");
-void ApplyDefinitionBackgroundOffset(const void*,u8,u16,s32) __asm__("RetailCall_080d7468");
-u32 IsDefinitionRampComplete(const AuthoredLayerCoordinateRamp*) __asm__("RetailCall_080e0690");
-void *PollAndReleaseDefinitionPaletteTask(void*) __asm__("RetailCall_080d4774");
-void *PollAndReleaseDefinitionTask(void*) __asm__("RetailCall_080d3f08");
-void UnlinkDefinitionObject(void*) __asm__("RetailCall_08011428");
-s32 StepAuthoredLayerRampAndTaskCleanup(void*,AuthoredLayerRampEvent*,AuthoredLayerRampWork*) __asm__("RemainingBand43_0011360C");
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811360C.c
+ * Original SHA-256: b9c2edb4efe43fe90d5de66dc55c9d2a3b0980524a4dd9073021dc048afcbed1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-enum AuthoredLayerRampPhase {
-    LAYER_RAMP_CREATE_OBJECT = 0,
-    LAYER_RAMP_IDLE = 1,
-    LAYER_RAMP_DONE = 2,
-    LAYER_RAMP_START_TASKS = 256,
-    LAYER_RAMP_POLL_PALETTES = 257,
-    LAYER_RAMP_RELEASE_AUXILIARY = 258
-};
+typedef struct InterpolationState {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} InterpolationState;
 
-extern const u8 gAuthoredRampObjectDefinition[];
-extern const u8 gAuthoredRampBackgroundDefinition[];
-extern const u8 gAuthoredRampAuxiliarySequence[];
-extern const u8 gAuthoredRampFirstPaletteSequence[];
-extern const u8 gAuthoredRampSecondPaletteSequence[];
-extern const u8 gAuthoredRampStageSequence[];
-extern u16 gAuthoredRampPaletteFillDestination[];
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    u32 value;
+} Descriptor0811360C;
 
-typedef char AuthoredRampValueOffset[((u32)&((AuthoredLayerRampWork *)0)->ramp.value == 28) ? 1 : -1];
+typedef struct {
+    u8 unknown_00[8];
+    u32 value;
+    void *sprite;
+    void *timeline;
+    void *first_overlay;
+    void *second_overlay;
+    InterpolationState motion;
+    void *record_task;
+} Payload0811360C;
 
-extern volatile u8 AuthoredRampDisplay[];
-#define CONTROL (*(volatile u16*)AuthoredRampDisplay)
-/* Authored resource ramp; keep actual phase and returned cleanup snapshots. */
-s32 StepAuthoredLayerRampAndTaskCleanup(void *parent,AuthoredLayerRampEvent *event,AuthoredLayerRampWork *work)
+extern const u8 data_085055D0[];
+extern const u8 data_088F5F08[];
+extern const u8 data_0894D69C[];
+extern const u8 data_0894BDD8[];
+extern const u8 data_0894BDB4[];
+extern const u8 data_083A37D0[];
+extern u8 data_03003920[];
+extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
+extern void func_08011100(void *, u8);
+extern u16 func_080035D0(u8);
+extern u16 func_080035A8(u8);
+extern void func_0814186C(const void *, void *, u32);
+extern void func_080D7220(const void *, u8, u8, u16, u16, u16);
+extern void *func_080D3E9C(const void *, void *);
+extern void *func_080D3F08(void *);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080D4774(void *);
+extern void func_080E0608(InterpolationState *, s16, s16, s16);
+extern void func_080E064C(InterpolationState *);
+extern u8 func_080E0690(InterpolationState *);
+extern void func_080D7468(const void *, u8, s16, s16);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern void func_08011428(void *);
+
+/* Complete [0x0811360C, 0x081137BC): 432 bytes, 167 instructions. */
+u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
+                  Payload0811360C *payload)
 {
-    u16 palette_fill;
-    register u32 phase asm("r4")=event->phase;
-    /* Actual captured phase remains live through phase0 calls and fill storage. */
-    asm("" : "+r"(phase));
-    switch((s32)phase) {
-    case LAYER_RAMP_CREATE_OBJECT:
-        work->opaque=event->word4;
-        work->sprite=CreateDefinitionResourceObject(gAuthoredRampObjectDefinition,1,120,112,664,6,1,phase);
-        SetDefinitionObjectByte25(work->sprite,2);
-        AuthoredRampDisplay[68]=63&~GetDisplayShadowLowBitMaskA(2);
-        AuthoredRampDisplay[69]=63;
-        /* Mixed island,12 instruction bytes: exactly one volatile H0 |= 0x8000.
-           Base is unchanged; scratch R0/R1/R2, flags and H0 memory are modified. */
-        asm volatile("ldrh r1,[%0]\n"
-                     "mov r2,#128\n"
-                     "lsl r2,r2,#8\n"
-                     "add r0,r2,#0\n"
-                     "orr r0,r1\n"
-                     "strh r0,[%0]\n"
-                     : : "r"(AuthoredRampDisplay) : "r0","r1","r2","cc","memory");
-        palette_fill=phase;
-        BiosCpuSet(&palette_fill,gAuthoredRampPaletteFillDestination,0x01000010);
-        break;
-    case LAYER_RAMP_IDLE: break;
-    case LAYER_RAMP_START_TASKS:
-        ConfigureDefinitionBackground(gAuthoredRampBackgroundDefinition,0,2,0,0,0);
-        work->auxiliary=CreateDefinitionAuxiliaryTask(gAuthoredRampAuxiliarySequence,parent);
-        work->first_palette=CreateDefinitionPaletteTask(gAuthoredRampFirstPaletteSequence,parent);
-        work->second_palette=CreateDefinitionPaletteTask(gAuthoredRampSecondPaletteSequence,parent);
-        InitializeDefinitionRamp(&work->ramp,0,-1,5);
-        work->stage=CreateDefinitionStageTask(gAuthoredRampStageSequence,1,4,0,parent);
-        event->phase++;
-        break;
-    case LAYER_RAMP_POLL_PALETTES:
-        AdvanceDefinitionRamp(&work->ramp);
-        ApplyDefinitionBackgroundOffset(gAuthoredRampBackgroundDefinition,2,0,(s16)work->ramp.value);
-        if((u8)IsDefinitionRampComplete(&work->ramp)!=0) {
-            register s32 ramp_start asm("r1");
-            /* Mixed island,4 instruction bytes: signed H28 read, original R2 index.
-               Read exactly work->ramp.value; output is genuinely instruction-defined. */
-            asm volatile("mov r2,#28\nldrsh %0,[%1,r2]"
-                         : "=r"(ramp_start) : "r"(work),"m"(work->ramp.value) : "r2","cc");
-            InitializeDefinitionRamp(&work->ramp,ramp_start,(s16)(work->ramp.value-1),5);
-        }
-        work->first_palette=PollAndReleaseDefinitionPaletteTask(work->first_palette);
-        if(work->first_palette!=0) break;
-        work->second_palette=PollAndReleaseDefinitionPaletteTask(work->second_palette);
-        if(work->second_palette!=0) break;
-        event->phase++;
-        break;
-    case LAYER_RAMP_RELEASE_AUXILIARY: {
-        void *completed=PollAndReleaseDefinitionTask(work->auxiliary);
-        work->auxiliary=completed;
-        if(completed!=0) break;
-        UnlinkDefinitionObject(work->sprite);
-        work->sprite=completed;
+    switch (descriptor->phase) {
+    case 0:
+        payload->value = descriptor->value;
+        payload->sprite = func_080D5CC0(data_085055D0, 1, 120, 112, 664, 6, 1, 0);
+        func_08011100(payload->sprite, 2);
+        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
+        g_control_flags_03000940.winout_hi = 0x3F;
+        g_control_flags_03000940.display |= 0x8000;
         {
-            u32 mask=GetDisplayShadowHighBitMask(2);
-            u32 retained_control=CONTROL&~mask;
-            register u32 final_zero asm("r3");
-            /* Mixed island,2 instruction bytes: define actual zero after BIC,
-               preserving the initialized control working value through this phase. */
-            asm volatile("mov %0,#0" : "=r"(final_zero) : "r"(retained_control) : "cc");
-            {
-                register u32 final_mask asm("r0")=0x7fff;
-                /* Actual full-word mask working value, consumed once after zero. */
-                asm("" : "+r"(final_mask));
-                CONTROL=retained_control&final_mask;
-            }
-            AuthoredRampDisplay[74]=final_zero;
+            /* CpuFill16(0, data_03003920, 0x20) */
+            u16 zero = 0;
+
+            func_0814186C(&zero, data_03003920, 0x01000010);
         }
-        event->phase=LAYER_RAMP_DONE;
         break;
-    }
+    case 0x100:
+        func_080D7220(data_088F5F08, 0, 2, 0, 0, 0);
+        payload->timeline = func_080D3E9C(data_0894D69C, task);
+        payload->first_overlay = func_080D4704(data_0894BDD8, task);
+        payload->second_overlay = func_080D4704(data_0894BDB4, task);
+        func_080E0608(&payload->motion, 0, -1, 5);
+        payload->record_task = func_080DFD8C(data_083A37D0, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x101:
+        func_080E064C(&payload->motion);
+        func_080D7468(data_088F5F08, 2, 0, payload->motion.current);
+        if (func_080E0690(&payload->motion))
+            func_080E0608(&payload->motion, payload->motion.current,
+                          payload->motion.current - 1, 5);
+        payload->first_overlay = func_080D4774(payload->first_overlay);
+        if (!payload->first_overlay) {
+            payload->second_overlay = func_080D4774(payload->second_overlay);
+            if (!payload->second_overlay)
+                descriptor->phase++;
+        }
+        break;
+    case 0x102:
+        payload->timeline = func_080D3F08(payload->timeline);
+        if (!payload->timeline) {
+            func_08011428(payload->sprite);
+            payload->sprite = 0;
+            g_control_flags_03000940.display &= ~func_080035A8(2);
+            g_control_flags_03000940.display &= 0x7FFF;
+            g_control_flags_03000940.bldcnt_lo = 0;
+            descriptor->phase = 2;
+        }
+        break;
     }
     return 0;
 }

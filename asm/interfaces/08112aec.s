@@ -1,40 +1,54 @@
 .syntax unified
 .thumb
-.global RetailCall_08000b20
-.thumb_set RetailCall_08000b20, 0x08000b21
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_0801ba20
-.thumb_set RetailCall_0801ba20, 0x0801ba21
-.global RetailCall_0801bdb0
-.thumb_set RetailCall_0801bdb0, 0x0801bdb1
-.global RetailCall_0801cae0
-.thumb_set RetailCall_0801cae0, 0x0801cae1
-.global RetailCall_0801db78
-.thumb_set RetailCall_0801db78, 0x0801db79
-.global RetailCall_0801e610
-.thumb_set RetailCall_0801e610, 0x0801e611
-.global RetailCall_0801e6f0
-.thumb_set RetailCall_0801e6f0, 0x0801e6f1
-.global RetailCall_080d3af8
-.thumb_set RetailCall_080d3af8, 0x080d3af9
-.global RetailCall_080d3e9c
-.thumb_set RetailCall_080d3e9c, 0x080d3e9d
-.global RetailCall_080d3f08
-.thumb_set RetailCall_080d3f08, 0x080d3f09
-.global RetailCall_080d7220
-.thumb_set RetailCall_080d7220, 0x080d7221
-.global RetailCall_080d89d0
-.thumb_set RetailCall_080d89d0, 0x080d89d1
-.global RetailCall_080d8aec
-.thumb_set RetailCall_080d8aec, 0x080d8aed
-.global RetailCall_080d8b18
-.thumb_set RetailCall_080d8b18, 0x080d8b19
-.global RetailCall_080dbed4
-.thumb_set RetailCall_080dbed4, 0x080dbed5
-.global RetailCall_080dfd8c
-.thumb_set RetailCall_080dfd8c, 0x080dfd8d
-.global RetailCall_08115a1c
-.thumb_set RetailCall_08115a1c, 0x08115a1d
-.global display_shadow
-.set display_shadow, 0x03000940
+.global data_03003860
+.set data_03003860, 0x03003860
+.global data_06007000
+.set data_06007000, 0x06007000
+.global data_06007800
+.set data_06007800, 0x06007800
+.global data_0600CC00
+.set data_0600CC00, 0x0600cc00
+.global data_083A3798
+.set data_083A3798, 0x083a3798
+.global data_088F5F08
+.set data_088F5F08, 0x088f5f08
+.global data_0894DBF4
+.set data_0894DBF4, 0x0894dbf4
+.global func_08000B20
+.thumb_set func_08000B20, 0x08000b21
+.global func_080035A8
+.thumb_set func_080035A8, 0x080035a9
+.global func_0801BA20
+.thumb_set func_0801BA20, 0x0801ba21
+.global func_0801BDB0
+.thumb_set func_0801BDB0, 0x0801bdb1
+.global func_0801CAE0
+.thumb_set func_0801CAE0, 0x0801cae1
+.global func_0801DB78
+.thumb_set func_0801DB78, 0x0801db79
+.global func_0801E610
+.thumb_set func_0801E610, 0x0801e611
+.global func_0801E6F0
+.thumb_set func_0801E6F0, 0x0801e6f1
+.global func_080D3AF8
+.thumb_set func_080D3AF8, 0x080d3af9
+.global func_080D3E9C
+.thumb_set func_080D3E9C, 0x080d3e9d
+.global func_080D3F08
+.thumb_set func_080D3F08, 0x080d3f09
+.global func_080D7220
+.thumb_set func_080D7220, 0x080d7221
+.global func_080D89D0
+.thumb_set func_080D89D0, 0x080d89d1
+.global func_080D8AEC
+.thumb_set func_080D8AEC, 0x080d8aed
+.global func_080D8B18
+.thumb_set func_080D8B18, 0x080d8b19
+.global func_080DBED4
+.thumb_set func_080DBED4, 0x080dbed5
+.global func_080DFD8C
+.thumb_set func_080DFD8C, 0x080dfd8d
+.global func_08115A1C
+.thumb_set func_08115A1C, 0x08115a1d
+.global g_control_flags_03000940
+.set g_control_flags_03000940, 0x03000940

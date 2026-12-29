@@ -1,86 +1,128 @@
-#define ADDRESS_03003860 0x03003860
-#define ADDRESS_083A3798 0x083a3798
-#define ADDRESS_088F5F08 0x088f5f08
-#define ADDRESS_0894DBF4 0x0894dbf4
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08112AEC.c
+ * Original SHA-256: a1c186880c8fce4b9ced7cb9ccbfcd6a2d514af2819638e6f5d46ce1b486e7eb
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;u16 *out_x,*out_y;u32 opaque[4];} Event;
-typedef struct Rect {u16 x,y,opaque4,opaque6,width,height;} Rect;
-typedef struct Work {u8 opaque0[6];u16 child_value;u16 *out_x,*out_y;void *background,*tile_stage,*extra;} Work;
-void RetailCall_0801e6f0(u16*,u16*);void RetailCall_0801ba20(s32,s32,u32);u32 RetailCall_0801bdb0(void);
-void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*);void RetailCall_0801e610(u8*,u8*);u32 RetailCall_080035a8(u32);
-void RetailCall_080dbed4(u32,u32,u32,u32);void RetailCall_0801cae0(Rect*);
-void *RetailCall_080d89d0(u32,u8,u8,u8,u32,u32,void*,void*,u32,u8,u8,u8,u8,void*);
-void RetailCall_080d8b18(void*,u16*);void *RetailCall_080d8aec(void*);void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);
-const u16 *RetailCall_0801dc7c(s32);const u16 *RetailCall_0801dc5c(void);void RetailCall_0801dcb8(const u16*);
-void RetailCall_08148318(const u16*,u16*,u16,u8);void *RetailCall_080d3af8(void);void RetailCall_08000b20(void*,u32,void*,u32);
-void RetailCall_08115a1c(u32,u32,u32,u16*,u16*);
+/* Registered by 08113CE0 with a 0x1C-byte payload.
+ * Complete Thumb function [0x08112AEC, 0x08112CCC), including literal pools. */
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    s16 *x_out;
+    s16 *y_out;
+} Descriptor;
 
+typedef union {
+    s16 values[6];
+    struct {
+        s16 left, top, right, bottom;
+        u16 width, height;
+    } rect;
+} MapBounds;
 
-void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);void RetailCall_0801db78(void);
+typedef struct {
+    u8 unknown_00[6];
+    u16 rows;
+    s16 *x_out;
+    s16 *y_out;
+    void *script;
+    void *map_task;
+    void *sound_task;
+} Payload;
 
-extern volatile u8 display_shadow[];
+extern const u8 data_083A3798[];
+extern const u8 data_088F5F08[];
+extern const u8 data_0894DBF4[];
+extern u8 data_0600CC00[], data_06007000[], data_06007800[];
+extern u16 data_03003860[];
+extern void func_0801E6F0(u16 *, u16 *);
+extern u16 func_0801BA20(s16, s16, u16);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern u8 func_0801BDB0(void);
+extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
+extern void *func_080D3E9C(const void *, void *);
+extern void func_0801E610(u8 *, u8 *);
+extern u16 func_080035A8(u8);
+extern void func_080DBED4(u8, u8, void *, void *);
+extern void func_0801CAE0(s16 *);
+extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
+                           u8, u8, u8, u8, void *);
+extern void func_080D8B18(u32, u32);
+extern void *func_080D3F08(void *);
+extern void *func_080D8AEC(void *);
+extern void func_08115A1C(u32, u16, u16, s16 *, s16 *);
+extern void *func_080D3AF8(void);
+extern void func_08000B20(void *, u16, u32, u16);
+extern void func_0801DB78(void);
 
-#define CONTROL (*(volatile u16*)display_shadow)
-s32 RemainingBand43_00112AEC(void *parent,Event *event,Work *work)
+static inline void get_map_bounds(MapBounds *bounds)
 {
-    u16 camera_x,camera_y;
-    u8 layer_a,layer_b;
-    switch(event->phase) {
+    func_0801CAE0(bounds->values);
+}
+
+u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
+{
+    u16 x, y;
+    u8 first_layer, second_layer;
+    s32 pan_y;
+
+    switch (descriptor->phase) {
     case 0:
-        work->out_x=event->out_x;
-        work->out_y=event->out_y;
+        payload->x_out = descriptor->x_out;
+        payload->y_out = descriptor->y_out;
         break;
     case 1:
         break;
-    case 256: {
-        register s32 camera_target __asm__("r1");
-        RetailCall_0801e6f0(&camera_x,&camera_y);
-        camera_target=-192;
-        __asm__("" : "+r"(camera_target));
-        camera_y=camera_target;
-        RetailCall_0801ba20((s16)camera_x,camera_target,8);
-        work->extra=RetailCall_080dfd8c((const void*)ADDRESS_083A3798,1,4,0,parent);
-        event->phase++;
-        return 0;
-    }
-    case 257: {
-        u32 pending=(u8)RetailCall_0801bdb0();
-        if(pending!=0) break;
-        RetailCall_080d7220((const void*)ADDRESS_088F5F08,0,2,0,pending,pending);
-        work->background=RetailCall_080d3e9c((const void*)ADDRESS_0894DBF4,parent);
-        RetailCall_0801e610(&layer_a,&layer_b);
-        CONTROL&=~RetailCall_080035a8(layer_a);
-        CONTROL&=~RetailCall_080035a8(layer_b);
-        RetailCall_080dbed4(0,0,0,0);
+    case 0x100:
+        func_0801E6F0(&x, &y);
+        pan_y = -192;
+        y = pan_y;
+        func_0801BA20((s16)x, pan_y, 8);
+        payload->sound_task = func_080DFD8C(data_083A3798, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x101:
+        if (func_0801BDB0())
+            break;
+        func_080D7220(data_088F5F08, 0, 2, 0, 0, 0);
+        payload->script = func_080D3E9C(data_0894DBF4, task);
+        func_0801E610(&first_layer, &second_layer);
+        g_control_flags_03000940.display &= ~func_080035A8(first_layer);
+        g_control_flags_03000940.display &= ~func_080035A8(second_layer);
+        func_080DBED4(0, 0, 0, 0);
         {
-            Rect rect;
-            void *tile;
-            register Rect *rect_fields __asm__("r1")=&rect;
-            __asm__ volatile("add r0, sp, #48\n\tbl RetailCall_0801cae0" : : : "r0", "r1", "r2", "r3", "r12", "lr", "cc", "memory");
-            tile=RetailCall_080d89d0(4,4,0,0,608,310,(void*)0x0600cc00,(void*)0x06007000,1023,
-                (u8)((s16)({register Rect *first_rect __asm__("r1"); __asm__ volatile("add %0, sp, #48" : "=r"(first_rect)); first_rect->x;})>>3),
-                (u8)((s16)rect_fields->y>>3),(u8)(rect_fields->width>>3),(u8)(rect_fields->height>>3),parent);
-            work->tile_stage=tile;
-            RetailCall_080d8b18(tile,&work->child_value);
+            MapBounds bounds;
+            get_map_bounds(&bounds);
+            payload->map_task = func_080D89D0(4, 4, 0, 0, 0x260, 0x136,
+                data_0600CC00, data_06007000, 0x3FF,
+                bounds.rect.left >> 3, bounds.rect.top >> 3,
+                bounds.rect.width >> 3, bounds.rect.height >> 3, task);
         }
-        event->phase++;
-        return 0;
-    }
-    case 258:
-        work->background=RetailCall_080d3f08(work->background);
-        if(work->background!=0) break;
-        work->tile_stage=RetailCall_080d8aec(work->tile_stage);
-        if(work->tile_stage!=0) break;
-        RetailCall_08115a1c(120,112,work->child_value,work->out_x,work->out_y);
-        RetailCall_08000b20(RetailCall_080d3af8(),1023,(void*)0x06007800,1024);
-        RetailCall_0801db78();
-        event->phase++;
-        return 0;
-    case 259:
-        *(volatile u16*)ADDRESS_03003860=({register u32 final_word __asm__("r0")=0x65c9; __asm__("" : "+r"(final_word)); final_word;});
-        CONTROL&=~RetailCall_080035a8(2);
-        event->phase=2;
+        func_080D8B18((u32)payload->map_task, (u32)&payload->rows);
+        descriptor->phase++;
+        break;
+    case 0x102:
+        payload->script = func_080D3F08(payload->script);
+        if (payload->script)
+            break;
+        payload->map_task = func_080D8AEC(payload->map_task);
+        if (payload->map_task)
+            break;
+        func_08115A1C(120, 112, payload->rows, payload->x_out, payload->y_out);
+        func_08000B20(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
+        func_0801DB78();
+        descriptor->phase++;
+        break;
+    case 0x103:
+        data_03003860[0] = 0x65C9;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        descriptor->phase = 2;
         break;
     }
     return 0;

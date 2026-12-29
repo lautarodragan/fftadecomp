@@ -1,627 +1,511 @@
-#include "graphics/interfaces/0810ef0c_signed_ramp_start_view.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0810EF0C.c
+ * Original SHA-256: bca186fc929107049280486d25732abc4d8b3906acb43e6612408c0de640ca65
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505; the array initializer is a packed-struct initialization from its ROM constant (no local .rodata).
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-/* A fixed, game-authored sequence; the specific scene/ability name is unknown.
- * The task work is allocated as 488 bytes by its original registering caller.
- * Graphics/task/tween backends retain their existing implementations. */
-typedef char WorkSizeIs488[sizeof(struct FixedSceneWork) == 488 ? 1 : -1];
-typedef char RampSizeIs12[sizeof(struct SceneRamp) == 12 ? 1 : -1];
-typedef char EventSizeIs28[sizeof(struct SceneEvent) == 28 ? 1 : -1];
+/* Complete [0x0810EF0C, 0x0810FAF8): 3052 bytes, 1316 instructions, including
+ * literal pools.  Task callback that func_0810FBF8 schedules with a 488-byte
+ * payload: a background scroll-in, then a wobbling circular window that opens,
+ * shrinks and is reshaped from the data_083A2DDC row tables, and finally the
+ * restore of the palette it saved in phase 0x100. */
 
-extern volatile u8 SceneDisplayShadowBytes[] asm("g_control_flags_03000940");
-extern u16 ScenePaletteHalfwords[] asm("data_03003862");
-extern const u8 SceneScrollResourceBytes[] asm("data_088F5D1C");
-extern u8 SceneChildEntryBytes[] asm("func_0810EC04");
-extern const u8 SceneSpriteDescriptorBytes[] asm("data_08504B98");
-extern const u8 SceneSound0Bytes[] asm("data_083A2E08");
-extern const u8 ScenePaletteEffect0Bytes[] asm("data_0894DB94");
-extern const u8 SceneSound1Bytes[] asm("data_083A2E10");
-extern const u8 SceneSound2Bytes[] asm("data_083A2E18");
-extern const u8 ScenePaletteEffect1Bytes[] asm("data_0894D97C");
-extern const u8 ScenePaletteEffect2Bytes[] asm("data_0894D79C");
-extern const u8 *const ScenePalettePairs[] asm("data_083A2DDC");
-extern const u8 SceneSound3Bytes[] asm("data_083A2E20");
-extern const u8 ScenePositionOffsetBytes[] asm("data_08149F34");
-extern const u8 SceneMotionDescriptorBytes[] asm("data_083A2DC4");
-extern const u8 SceneFinalEffectBytes[] asm("data_0894B9DC");
-extern volatile u8 ScenePaletteControlBytes[] asm("data_03003860");
-extern const u8 SceneFinalProgramBytes[] asm("data_088F46CC");
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *argument;
+} Request;
 
-#define SH8(n) (*(volatile u8 *)((u32)SceneDisplayShadowBytes + (n)))
-#define SH16(n) (*(volatile u16 *)((u32)SceneDisplayShadowBytes + (n)))
-#define STORE_SHADOW_BYTE(n,v) do { (void)SH8(n); SH8(n) = (v); } while (0)
-#define STORE_BASE_BYTE(base,n,v) do { (void)(base)[n]; (base)[n] = (v); } while (0)
-#define ADVANCE_SCROLL() do { \
-    s16 *scroll_x = &work->scroll_x; \
-    s16 *scroll_y = &work->scroll_y; \
-    asm("" : "+r" (scroll_x), "+r" (scroll_y)); \
-    --work->scroll_phase; \
-    if (work->scroll_phase == 0) { \
-        work->scroll_phase = 1; \
-        --*scroll_x; \
-        ++*scroll_y; \
-        RetailCall_080d7468(SceneScrollResourceBytes, 2, \
-                            *scroll_x, *scroll_y); \
-    } \
-} while (0)
+/* The child's request: func_0810EC04 reads only +4 (0x0810EC6A). */
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    u8 *done;
+    u8 unknown_08[0x14];
+} Descriptor;
 
-u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
-                            struct FixedSceneWork *work)
+typedef union {
+    s16 values[6];
+    struct {
+        s16 left, top, right, bottom;
+        u16 width, height;
+    } rect;
+} MapBounds;
+
+typedef struct {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} InterpolationState;
+
+/* One WIN0H row of the window task's scanline payload, as src/0811435C.c
+ * declares it.  volatile: the ROM loads each edge just before it stores it and
+ * never uses the value (0x0810F6DE, 0x0810F6E6, 0x0810F850, 0x0810F858). */
+typedef struct __attribute__((packed)) {
+    volatile u8 right : 8;
+    volatile u8 left : 8;
+} WindowLine;
+
+/* A row table of data_083A2DDC: a row count, then a left and right edge per
+ * row.  The ROM reads the count a byte at a time (0x0810F6C2, 0x0810F6C4)
+ * and compares it unsigned (bhs at 0x0810F6CC), and it addresses the rows
+ * from the table + 2 and + 3 (0x0810F6CE, 0x0810F6D0). */
+typedef struct __attribute__((packed)) {
+    u16 count;
+    struct __attribute__((packed)) {
+        u8 left;
+        u8 right;
+    } rows[1];
+} WindowShape;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 timer;
+    u8 x_phase;
+    u8 y_phase;
+    u16 palette[0x60];
+    u8 unknown_C8[0xC0];
+    s16 bg_x;
+    s16 bg_y;
+    u8 shape;
+    u8 bg_delay;
+    u8 done;
+    u8 unknown_18F;
+    void *child;
+    void *script;
+    void *overlay;
+    void *sprite;
+    u8 unknown_1A0[4];
+    void *effect;
+    void *windows[2];
+    void *record;
+    void *argument;
+    InterpolationState scroll;
+    InterpolationState scroll_y;
+    InterpolationState sprite_y;
+    InterpolationState radius;
+} State;
+
+typedef u32 (*TaskCallback)(void *task, void *request, void *payload);
+
+/* The initializer of `offsets` {4, 2, 1, 0, 1}, at its ROM address; a packed struct keeps
+ * the original memcpy copy and stack slot. */
+typedef struct {
+    u16 v[5];
+} __attribute__((packed)) InitOffsets_08149F34;
+extern const InitOffsets_08149F34 data_08149F34;
+extern const u8 data_08504B98[];
+extern const u8 data_083A2E08[];
+extern const u8 data_083A2E10[];
+extern const u8 data_083A2E18[];
+extern const u8 data_083A2E20[];
+extern const u8 data_0894DB94[];
+extern const u8 data_0894D97C[];
+extern const u8 data_088F5D1C[];
+extern const u8 data_0894D79C[];
+extern const WindowShape *const data_083A2DDC[];
+extern const u8 data_083A2DC4[];
+extern const u8 data_0894B9DC[];
+extern const u8 data_088F46CC[];
+extern u16 data_03003860[];
+extern u8 data_03003862[];
+extern u8 data_06008000[];
+extern u8 data_06007000[];
+
+extern u32 func_0810EC04(void *task, void *request, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                           void *descriptor, void *parent);
+extern void func_0801CAE0(s16 *out);
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void *func_080D3904(void);
+extern void func_080E0608(InterpolationState *, s16, s16, s16);
+extern void func_080E064C(InterpolationState *);
+extern u8 func_080E0690(InterpolationState *);
+extern void func_080D74E0(u8, u8, u8, s16, s16, void *, void *);
+extern u16 func_080035A8(u8);
+extern u16 func_080035D0(u8);
+extern void func_08003508(s16, u8);
+extern void func_08003558(s16, u8);
+extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern void func_080107D4(void *, s16, s16, u8);
+extern void *func_080E051C(void *);
+extern void *func_080DAB84(u8, u8, u8, void *);
+extern void *func_080D3E9C(const void *, void *);
+extern void func_080DAC40(void *, s16, s16, u16);
+extern void func_080D9B98(void *);
+extern void func_080DADFC(void *);
+extern void func_080D3FF8(void *, u8);
+extern void *func_080D3F08(void *);
+extern void *func_080D9B64(void *);
+extern void *func_080DAD94(s16, s16, u8, void *);
+extern void func_080DADE8(void *, u8);
+extern void *func_080DAE44(void *);
+extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
+extern void *func_080DABB4(void *task);
+extern void func_080D7468(const void *, u8, s16, s16);
+extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080D4774(void *);
+extern void *func_080D6134(void *);
+extern void func_08011428(void *);
+
+/* Steps the BG2 layer of data_088F5D1C one pixel left and down whenever the
+ * delay runs out.  The ROM repeats this block in phases 0x109-0x10C
+ * (0x0810F760, 0x0810F89A, 0x0810F938, 0x0810F9CC), each copy computing the
+ * three field addresses before the test. */
+static inline void scroll_background(s16 *x, s16 *y, u8 *delay)
 {
-    struct SceneBounds bounds;
-    u32 child_event[7];
-    u16 position_offsets[5];
-    u16 sprite_x, sprite_y, sprite_z;
-    s32 state = event->state;
+    if (--*delay == 0) {
+        *delay = 1;
+        (*x)--;
+        (*y)++;
+        func_080D7468(data_088F5D1C, 2, *x, *y);
+    }
+}
 
-    switch (state) {
+/* Loads row table `index` into the window's rows from scanline 32.  The ROM
+ * repeats it in phases 0x108 and 0x109 (0x0810F6A2, 0x0810F816), each copy
+ * reading the window once and passing that value to both calls
+ * (sp+0x54 at 0x0810F6AE/0x0810F6FC, sl at 0x0810F820/0x0810F86E). */
+static inline void set_window_shape(void *window, u8 index)
+{
+    const WindowShape *shape;
+    WindowLine *lines;
+    u16 i;
+
+    shape = data_083A2DDC[index];
+    lines = func_080DABB4(window);
+    for (i = 0; i < shape->count; i++) {
+        lines[i + 32].left = shape->rows[i].left;
+        lines[i + 32].right = shape->rows[i].right;
+    }
+    func_080D9B98(window);
+}
+
+u32 func_0810EF0C(void *owner, Request *request, State *s)
+{
+    MapBounds bounds;
+    Descriptor descriptor;
+
+    switch (request->phase) {
     case 0:
-        work->event_payload = event->payload;
-        RetailCall_0801cae0(&bounds);
-        work->center_x = (bounds.left + (bounds.width >> 1)) >> 2;
-        work->center_y = (bounds.top + (bounds.height >> 1)) >> 2;
+        s->argument = request->argument;
+        func_0801CAE0(bounds.values);
+        s->x = (bounds.rect.left + (bounds.rect.width >> 1)) >> 2;
+        s->y = (bounds.rect.top + (bounds.rect.height >> 1)) >> 2;
         break;
-
     case 1:
-        /* The retail dispatcher explicitly retains this inert selector edge. */
         break;
-    case 256:
-        child_event[1] = (u32)&work->child_flag;
-        work->coordinate_child = RetailCall_08005b6c(SceneChildEntryBytes,
-                                            760, child_event, parent);
-        RetailCall_0814186c(ScenePaletteHalfwords, work->saved_palette, 95);
-        RetailCall_0814186c(RetailCall_080d3904(), ScenePaletteHalfwords, 95);
-        work->timer = 33;
-        ++event->state;
+    case 0x100:
+        descriptor.done = &s->done;
+        s->child = func_08005B6C(func_0810EC04, 0x2F8, &descriptor, owner);
+        func_0814186C(data_03003862, s->palette, 0x5F);
+        func_0814186C(func_080D3904(), data_03003862, 0x5F);
+        s->timer = 0x21;
+        request->phase++;
         break;
-
-    case 257:
-        --work->timer;
-        if (work->timer != 0)
+    case 0x101:
+        if (--s->timer != 0)
             break;
-        RetailCall_080e0608(&work->x_ramp, 224, 80, 80);
-        RetailCall_080d74e0(1, 2, 2, (s16)(work->center_x - 120),
-                            (s16)(work->center_y - work->x_ramp.value),
-                            (void *)0x06008000, (void *)0x06007000);
-        {
-            u32 mask = ReadAuthoredDisplayMaskHigh(1);
-            register u32 shadow asm("r1") = SH16(0);
-            /* The freshly loaded H0 is the real fullword OR accumulator. */
-            asm("" : "+r" (shadow));
-            shadow |= mask;
-            SH16(0) = shadow;
-        }
-        work->timer = 20;
-        ++event->state;
+        func_080E0608(&s->scroll, 0xE0, 0x50, 0x50);
+        func_080D74E0(1, 2, 2, s->x - 0x78, s->y - s->scroll.current,
+                      data_06008000, data_06007000);
+        g_control_flags_03000940.display |= func_080035A8(1);
+        s->timer = 0x14;
+        request->phase++;
         break;
-
-    case 258:
-        if ((u8)RetailCall_080e0690(&work->x_ramp) == 0) {
-            RetailCall_080e064c(&work->x_ramp);
-            ApplyAuthoredSignedOffsetY((s16)(work->center_y - work->x_ramp.value), 1);
+    case 0x102:
+        if (!func_080E0690(&s->scroll)) {
+            func_080E064C(&s->scroll);
+            func_08003558(s->y - s->scroll.current, 1);
             break;
         }
-        if (work->child_flag == 0)
+        if (s->done == 0)
             break;
-        if (work->timer != 0) {
-            --work->timer;
-            if (work->timer != 0)
+        if (s->timer != 0) {
+            if (--s->timer != 0)
                 break;
         }
-        RetailCall_080e0608(&work->x_ramp, 120, 56, 56);
-        RetailCall_080e0608(&work->y_ramp, 80, 112, 56);
-        InitializeAuthoredSignedRamp(&work->sprite_y_ramp, -32, 70, 56);
-        work->sprite = RetailCall_080d5cc0(SceneSpriteDescriptorBytes,
-                            0, 186, work->sprite_y_ramp.value, 908, 6, 2, 0);
-        work->sound = RetailCall_080dfd8c(SceneSound0Bytes,
-                                         1, 4, 0, parent);
-        work->child_flag = 2;
-        ++event->state;
+        func_080E0608(&s->scroll, 0x78, 0x38, 0x38);
+        func_080E0608(&s->scroll_y, 0x50, 0x70, 0x38);
+        func_080E0608(&s->sprite_y, -0x20, 0x46, 0x38);
+        s->sprite = func_080D5CC0(data_08504B98, 0, 0xBA, s->sprite_y.current,
+                                  0x38C, 6, 2, 0);
+        s->record = func_080DFD8C(data_083A2E08, 1, 4, 0, owner);
+        s->done = 2;
+        request->phase++;
         break;
-
-    case 259:
-        RetailCall_080e064c(&work->x_ramp);
-        RetailCall_080e064c(&work->y_ramp);
-        RetailCall_080e064c(&work->sprite_y_ramp);
-        ApplyAuthoredSignedOffsetX((s16)(work->center_x - work->x_ramp.value), 1);
-        ApplyAuthoredSignedOffsetY((s16)(work->center_y - work->y_ramp.value), 1);
-        RetailCall_080107d4(work->sprite, 186, work->sprite_y_ramp.value, 0);
-        if ((u8)RetailCall_080e0690(&work->x_ramp) == 0)
+    case 0x103:
+        func_080E064C(&s->scroll);
+        func_080E064C(&s->scroll_y);
+        func_080E064C(&s->sprite_y);
+        func_08003508(s->x - s->scroll.current, 1);
+        func_08003558(s->y - s->scroll_y.current, 1);
+        func_080107D4(s->sprite, 0xBA, s->sprite_y.current, 0);
+        if (!func_080E0690(&s->scroll))
             break;
-        if ((u8)RetailCall_080e0690(&work->y_ramp) == 0)
+        if (!func_080E0690(&s->scroll_y))
             break;
-        if ((u8)RetailCall_080e0690(&work->sprite_y_ramp) == 0)
+        if (!func_080E0690(&s->sprite_y))
             break;
-        work->timer = 1;
-        ++event->state;
+        s->timer = 1;
+        request->phase++;
         break;
+    case 0x104: {
+        /* As src/0811B888.c's `bar`: the second window is stored at
+         * [r6, #4] off the first one's address (0x0810F25C, 0x0810F27C). */
+        void **windows;
 
-    case 260:
-        {
-            volatile u8 *shadow;
-            TaskNode **created_layer_slot;
-        work->coordinate_child = RetailCall_080e051c(work->coordinate_child);
-        if (work->coordinate_child != 0)
+        s->child = func_080E051C(s->child);
+        if (s->child != 0)
             break;
-        --work->timer;
-        if (work->timer != 0)
+        if (--s->timer != 0)
             break;
-        created_layer_slot = &work->first_layer;
-        /* This real pair base precedes both creators and later reloads. */
-        asm("" : "+r" (created_layer_slot));
-        *created_layer_slot = RetailCall_080dab84(1, 0, 0, parent);
-        *(TaskNode **)((u32)created_layer_slot + 4) =
-            RetailCall_080dab84(0, 0, 0, parent);
-        shadow = SceneDisplayShadowBytes;
-        /* Original shared base survives the mask queries below. */
-        asm("" : "+r" (shadow));
-        STORE_BASE_BYTE(shadow, 59, 0);
-        STORE_BASE_BYTE(shadow, 58, 0);
-        STORE_BASE_BYTE(shadow, 63, 0);
-        {
-            register u32 horizontal_extent asm("r1");
-            (void)shadow[62];
-            horizontal_extent = 160;
-            /* One actual extent value survives the following byte writes. */
-            asm("" : "+r" (horizontal_extent));
-            shadow[62] = horizontal_extent;
-        STORE_BASE_BYTE(shadow, 61, 0);
-        STORE_BASE_BYTE(shadow, 60, 0);
-        STORE_BASE_BYTE(shadow, 65, 0);
-        STORE_BASE_BYTE(shadow, 64, horizontal_extent);
-        }
-        {
-            u32 retained_plane_mask;
-            (void)shadow[66];
-            retained_plane_mask = 63;
-            /* Separate the long-lived mask from the byte-store value. */
-            asm("" : "+r" (retained_plane_mask));
-            shadow[66] = 63;
-            {
-                u32 other;
-                {
-                    register u32 mask asm("r0") =
-                        retained_plane_mask & ~ReadAuthoredDisplayMaskLow(3);
-                    /* Actual fullword masked byte, dead after the following RMW. */
-                    asm("" : "+r" (mask));
-                    STORE_BASE_BYTE(shadow, 67, mask);
-                }
-                other = ReadAuthoredDisplayMaskLow(2);
-                other |= ReadAuthoredDisplayMaskLow(3);
-                {
-                    register u32 combined_mask asm("r4") = other | 32;
-                    /* This real combined result dies at the following mask update. */
-                    asm("" : "+r" (combined_mask));
-                    retained_plane_mask &= ~combined_mask;
-                }
-                STORE_BASE_BYTE(shadow, 68, retained_plane_mask);
-            }
-        }
-        (*(volatile u16 *)shadow) |= 0x6000;
-        work->palette_effect = RetailCall_080d3e9c(ScenePaletteEffect0Bytes, parent);
-        RetailCall_080dac40(*created_layer_slot, 130, 48, work->layer_ramp.value);
-        RetailCall_080d9b98(*created_layer_slot);
-        work->timer = 30;
-        RetailCall_080e0608(&work->layer_ramp, 210, 10, 37);
-        ++event->state;
+        windows = s->windows;
+        windows[0] = func_080DAB84(1, 0, 0, owner);
+        windows[1] = func_080DAB84(0, 0, 0, owner);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xA0;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = 0xA0;
+        g_control_flags_03000940.winin_lo = 0x3F;
+        g_control_flags_03000940.winin_hi = 0x3F & ~func_080035D0(3);
+        g_control_flags_03000940.winout_lo =
+            0x3F & ~(func_080035D0(2) | func_080035D0(3) | 0x20);
+        g_control_flags_03000940.display |= 0x6000;
+        s->script = func_080D3E9C(data_0894DB94, owner);
+        func_080DAC40(windows[0], 0x82, 0x30, s->radius.current);
+        func_080D9B98(windows[0]);
+        s->timer = 0x1E;
+        func_080E0608(&s->radius, 0xD2, 0xA, 0x25);
+        request->phase++;
         break;
-        }
-
-    case 261:
-        if (work->timer != 0) {
-            --work->timer;
-            if (work->timer != 0)
+    }
+    case 0x105:
+        if (s->timer != 0) {
+            if (--s->timer != 0)
                 break;
-            work->sound = RetailCall_080dfd8c(SceneSound1Bytes,
-                                             1, 4, 0, parent);
+            s->record = func_080DFD8C(data_083A2E10, 1, 4, 0, owner);
         }
-        RetailCall_080e064c(&work->layer_ramp);
-        RetailCall_080dadfc(work->first_layer);
-        RetailCall_080dac40(work->first_layer, 130, 48,
-                            work->layer_ramp.value);
-        RetailCall_080d9b98(work->first_layer);
-        if ((u8)RetailCall_080e0690(&work->layer_ramp) == 0)
+        func_080E064C(&s->radius);
+        func_080DADFC(s->windows[0]);
+        func_080DAC40(s->windows[0], 0x82, 0x30, s->radius.current);
+        func_080D9B98(s->windows[0]);
+        if (!func_080E0690(&s->radius))
             break;
-        RetailCall_080d3ff8(work->palette_effect, 1);
-        work->sound = RetailCall_080dfd8c(SceneSound2Bytes,
-                                         1, 4, 50, parent);
-        work->timer = 60;
-        work->x_phase = 11;
-        work->y_phase = 13;
-        RetailCall_080e0608(&work->layer_ramp, 10, 3, 30);
-        {
-            volatile u8 *phase_shadow = SceneDisplayShadowBytes;
-            asm("" : "+r" (phase_shadow));
-            (void)phase_shadow[78];
-            phase_shadow[78] = 12;
-        }
-        ++event->state;
+        func_080D3FF8(s->script, 1);
+        s->record = func_080DFD8C(data_083A2E18, 1, 4, 0x32, owner);
+        s->timer = 0x3C;
+        s->x_phase = 0xB;
+        s->y_phase = 0xD;
+        func_080E0608(&s->radius, 0xA, 3, 0x1E);
+        g_control_flags_03000940.bldy_lo = 0xC;
+        request->phase++;
         break;
+    case 0x106: {
+        u8 size;
+        u8 phase;
+        s16 x;
+        s16 y;
 
-    case 262:
-        {
-            u8 value;
-            u8 x_phase_now;
-            s32 y_phase_now;
-            u16 x, y;
-            if (work->timer <= 30)
-                RetailCall_080e064c(&work->layer_ramp);
-            value = work->layer_ramp.value;
-            if (work->timer & 2)
-                value -= 3;
-            --work->x_phase;
-            --work->y_phase;
-            x_phase_now = *(volatile u8 *)&work->x_phase;
-            x = 130;
-            if (x_phase_now == 1) x = 131;
-            else if (x_phase_now == 3) x = 129;
-            else if (x_phase_now == 6) x = 132;
-            else if (x_phase_now == 9) x = 128;
-            y_phase_now = *(volatile u8 *)&work->y_phase;
-            y = 48;
-            if (y_phase_now == 0) y = 47;
-            else if (y_phase_now == 2) y = 49;
-            else if (y_phase_now == 5) y = 50;
-            else if (y_phase_now == 8) y = 46;
-            if (*(volatile u8 *)&work->x_phase == 0) work->x_phase = 11;
-            if (*(volatile u8 *)&work->y_phase == 0) work->y_phase = 13;
-            RetailCall_080dadfc(work->first_layer);
-            RetailCall_080dac40(work->first_layer, x, y, value);
-            RetailCall_080d9b98(work->first_layer);
-            --work->timer;
-            if (work->timer != 0)
-                break;
-            RetailCall_080d3ff8(work->palette_effect, 0);
-            RetailCall_080e0608(&work->layer_ramp, 3, 0, 3);
-            ++event->state;
+        if (s->timer <= 0x1E)
+            func_080E064C(&s->radius);
+        size = s->radius.current;
+        if (s->timer & 2)
+            size -= 3;
+        s->x_phase--;
+        s->y_phase--;
+        /* The ROM reloads each phase after the stores above and before the
+         * default position (0x0810F438 then 0x0810F43A; 0x0810F45C then
+         * 0x0810F45E). */
+        phase = s->x_phase;
+        x = 0x82;
+        if (phase == 1)
+            x = 0x83;
+        else if (phase == 3)
+            x = 0x81;
+        else if (phase == 6)
+            x = 0x84;
+        else if (phase == 9)
+            x = 0x80;
+        phase = s->y_phase;
+        y = 0x30;
+        if (phase == 0)
+            y = 0x2F;
+        else if (phase == 2)
+            y = 0x31;
+        else if (phase == 5)
+            y = 0x32;
+        else if (phase == 8)
+            y = 0x2E;
+        if (s->x_phase == 0)
+            s->x_phase = 0xB;
+        if (s->y_phase == 0)
+            s->y_phase = 0xD;
+        func_080DADFC(s->windows[0]);
+        func_080DAC40(s->windows[0], x, y, size);
+        func_080D9B98(s->windows[0]);
+        if (--s->timer != 0)
             break;
-        }
-
-    case 263:
-        RetailCall_080e064c(&work->layer_ramp);
-        RetailCall_080dadfc(work->first_layer);
-        RetailCall_080dac40(work->first_layer, 130, 48, work->layer_ramp.value);
-        RetailCall_080d9b98(work->first_layer);
-        if ((u8)RetailCall_080e0690(&work->layer_ramp) == 0)
-            break;
-        work->palette_effect = RetailCall_080d3f08(work->palette_effect);
-        if (work->palette_effect != 0)
-            break;
-        work->first_layer = RetailCall_080d9b64(work->first_layer);
-        if (work->first_layer != 0)
-            break;
-        work->second_layer = RetailCall_080d9b64(work->second_layer);
-        if (work->second_layer != 0)
-            break;
-        work->first_layer = RetailCall_080dad94(130, 48, 1, parent);
-        RetailCall_080dade8(work->first_layer, 1);
-        work->palette_effect = RetailCall_080d3e9c(ScenePaletteEffect1Bytes, parent);
-        work->timer = 28;
-        ++event->state;
+        func_080D3FF8(s->script, 0);
+        func_080E0608(&s->radius, 3, 0, 3);
+        request->phase++;
         break;
-
-    case 264:
-        {
-            TaskNode **palette_slot;
-            TaskNode **layer_slot;
-            volatile u8 *shadow;
-            if (work->timer != 0) {
-                --work->timer;
-                if (work->timer == 0) {
-                    volatile u8 *control_shadow = SceneDisplayShadowBytes;
-                    asm("" : "+r" (control_shadow));
-                    (*(volatile u16 *)control_shadow) &= 0x9fff;
-                    (void)control_shadow[74];
-                    control_shadow[74] = 0;
-                }
-            }
-            palette_slot = &work->palette_effect;
-            /* This actual field address survives the following callbacks. */
-            asm("" : "+r" (palette_slot));
-            (*palette_slot) = RetailCall_080d3f08((*palette_slot));
-            if ((*palette_slot) != 0)
-                break;
-            {
-                register TaskNode **initial_layer_slot asm("r2") = &work->first_layer;
-                TaskNode *polled_layer;
-                layer_slot = initial_layer_slot;
-                /* Both initialized address values feed separate real consumers. */
-                asm("" : "+r" (layer_slot), "+r" (initial_layer_slot));
-                polled_layer = RetailCall_080dae44(*initial_layer_slot);
-                {
-                    register TaskNode **completed_layer_slot asm("r3") = layer_slot;
-                    asm("" : : "r" (completed_layer_slot));
-                    *completed_layer_slot = polled_layer;
-                }
-                /* Native tests the same fresh result that was just published. */
-                if (polled_layer != 0)
-                    break;
-            }
-            /* Calls produce R0 before these short output-address definitions. */
-            *({
-                register TaskNode **created_slot asm("r1") = layer_slot;
-                asm("" : : "r" (created_slot));
-                created_slot;
-            }) = RetailCall_080dab84(1, 0, 0, parent);
-            *(({
-                register TaskNode **created_slot asm("r2") = layer_slot;
-                asm("" : : "r" (created_slot));
-                created_slot;
-            }) + 1) = RetailCall_080dab84(0, 0, 0, parent);
-            shadow = SceneDisplayShadowBytes;
-        /* Original shared base survives the mask queries below. */
-        asm("" : "+r" (shadow));
-        STORE_BASE_BYTE(shadow, 59, 0);
-            STORE_BASE_BYTE(shadow, 58, 0);
-            STORE_BASE_BYTE(shadow, 63, 0);
-            {
-            register u32 horizontal_extent asm("r1");
-            (void)shadow[62];
-            horizontal_extent = 160;
-            /* One actual extent value survives the following byte writes. */
-            asm("" : "+r" (horizontal_extent));
-            shadow[62] = horizontal_extent;
-            STORE_BASE_BYTE(shadow, 61, 0);
-            STORE_BASE_BYTE(shadow, 60, 0);
-            STORE_BASE_BYTE(shadow, 65, 0);
-            STORE_BASE_BYTE(shadow, 64, horizontal_extent);
-        }
-            {
-                u32 retained_plane_mask;
-                (void)shadow[66];
-                retained_plane_mask = 63;
-                /* Separate the long-lived mask from the byte-store value. */
-                asm("" : "+r" (retained_plane_mask));
-                shadow[66] = 63;
-                {
-                    u32 other;
-                    {
-                        register u32 working_mask asm("r3") =
-                            retained_plane_mask & ~ReadAuthoredDisplayMaskLow(3);
-                        register u32 mask asm("r0") = working_mask;
-                        /* Keep the actual masked working value through its final copy. */
-                        asm("" : "+r" (mask) : "r" (working_mask));
-                        STORE_BASE_BYTE(shadow, 67, mask);
-                    }
-                    other = ReadAuthoredDisplayMaskLow(2);
-                    other |= ReadAuthoredDisplayMaskLow(3);
-                    {
-                        register u32 combined_mask asm("r4") = other | 32;
-                        /* This real combined result dies at the following mask update. */
-                        asm("" : "+r" (combined_mask));
-                        retained_plane_mask &= ~combined_mask;
-                    }
-                    STORE_BASE_BYTE(shadow, 68, retained_plane_mask);
-                }
-            }
-            {
-                /* Here H0 is an input; the constant is the OR accumulator. */
-                register u32 display_value asm("r1") = *(volatile u16 *)shadow;
-                {
-                    register u32 enabled_planes asm("r2") = 0x6000u;
-                    /* Both real inputs remain live at this single production point. */
-                    asm("" : "+r" (enabled_planes) : "r" (display_value));
-                    {
-                        register u32 display_result asm("r0") = enabled_planes | display_value;
-                        asm("" : "+r" (display_result));
-                        *(volatile u16 *)shadow = display_result;
-                    }
-                }
-            }
-            RetailCall_080d72c8(SceneScrollResourceBytes, 0, 2, 0, 0, 0, 1);
-            *({
-                register TaskNode **created_slot asm("r3") = palette_slot;
-                asm("" : : "r" (created_slot));
-                created_slot;
-            }) = RetailCall_080d3e9c(ScenePaletteEffect2Bytes, parent);
-            {
-                u32 pair_index = work->palette_step;
-                TaskNode *layer;
-                {
-                    register TaskNode **produced_slot asm("r1") = layer_slot;
-                    TaskNode *produced_layer;
-                    /* Mixed: one real 2-byte word load; matching operands share R1.
-                     * The memory input tracks exactly the slot read by this load. */
-                    asm("ldr %0, [%1]"
-                        : "=l" (produced_layer)
-                        : "0" (produced_slot), "m" (*produced_slot));
-                    layer = produced_layer;
-                }
-                {
-                register const u8 *const *pair_table asm("r1") =
-                    ScenePalettePairs;
-                /* Actual table base is produced before scaling the saved index. */
-                asm("" : "+r" (pair_table));
-                {
-                const u8 *pairs = pair_table[pair_index];
-                u8 *resource = (u8 *)RetailCall_080dabb4(layer);
-                register u32 ordinal asm("r5") = 0;
-                u32 low;
-                u32 count;
-                asm("" : "+r" (ordinal));
-                low = pairs[0];
-                count = (u32)pairs[1] << 8;
-                count |= low;
-                if (ordinal < count) {
-                    const u8 *first_bytes = pairs + 2;
-                    const u8 *second_bytes = pairs + 3;
-                    /* Native loop keeps both actual payload bases separately. */
-                    asm("" : "+r" (first_bytes), "+r" (second_bytes));
-                    do {
-                        u32 byte_offset = ordinal * 2;
-                        volatile u8 *entry = (volatile u8 *)(byte_offset + (u32)resource + 64);
-                        u8 source_byte = first_bytes[byte_offset];
-                        (void)entry[1];
-                        entry[1] = source_byte;
-                        source_byte = second_bytes[byte_offset];
-                        (void)entry[0];
-                        entry[0] = source_byte;
-                        {
-                            register u32 next_ordinal asm("r0") = ordinal + 1;
-                            /* Raw fullword addition precedes the actual low16 counter update. */
-                            asm("" : "+r" (next_ordinal));
-                            ordinal = (u16)next_ordinal;
-                        }
-                        low = pairs[0];
-                        count = (u32)pairs[1] << 8;
-                        count |= low;
-                    } while (ordinal < count);
-                }
-                RetailCall_080d9b98(layer);
-                }
-                }
-            }
-            work->sound = RetailCall_080dfd8c(SceneSound3Bytes,
-                                             1, 4, 0, parent);
-            work->timer = 3;
-            work->scroll_phase = 1;
-            work->x_phase = 0;
-            ++event->state;
+    }
+    case 0x107:
+        func_080E064C(&s->radius);
+        func_080DADFC(s->windows[0]);
+        func_080DAC40(s->windows[0], 0x82, 0x30, s->radius.current);
+        func_080D9B98(s->windows[0]);
+        if (!func_080E0690(&s->radius))
             break;
-
-        }
-
-    case 265:
-        RetailCall_081443fc(position_offsets, ScenePositionOffsetBytes, 10);
-        ADVANCE_SCROLL();
-        if (work->x_phase <= 4) {
-            RetailCall_08011040(work->sprite, &sprite_x, &sprite_y, &sprite_z);
-            sprite_x += position_offsets[work->x_phase];
-            sprite_y -= position_offsets[work->x_phase];
-            RetailCall_080107d4(work->sprite, (s16)sprite_x, (s16)sprite_y, 0);
-            ++work->x_phase;
-        }
-        --work->timer;
-        if (work->timer != 0)
+        s->script = func_080D3F08(s->script);
+        if (s->script != 0)
             break;
-        ++work->palette_step;
-        if (work->palette_step <= 5) {
-            u32 pair_index = work->palette_step;
-            TaskNode *layer = work->first_layer;
-            register const u8 *const *pair_table asm("r1") =
-                ScenePalettePairs;
-            /* Actual table base is produced before scaling the saved index. */
-            asm("" : "+r" (pair_table));
-            {
-            const u8 *pairs = pair_table[pair_index];
-            u8 *resource = (u8 *)RetailCall_080dabb4(layer);
-            register u32 ordinal asm("r5") = 0;
-            u32 low;
-            u32 count;
-            asm("" : "+r" (ordinal));
-            low = pairs[0];
-            count = (u32)pairs[1] << 8;
-            count |= low;
-            if (ordinal < count) {
-                const u8 *first_bytes = pairs + 2;
-                const u8 *second_bytes = pairs + 3;
-                /* Native loop keeps both actual payload bases separately. */
-                asm("" : "+r" (first_bytes), "+r" (second_bytes));
-                do {
-                    u32 byte_offset = ordinal * 2;
-                    volatile u8 *entry = (volatile u8 *)(byte_offset + (u32)resource + 64);
-                    u8 source_byte = first_bytes[byte_offset];
-                    (void)entry[1];
-                    entry[1] = source_byte;
-                    source_byte = second_bytes[byte_offset];
-                    (void)entry[0];
-                    entry[0] = source_byte;
-                    {
-                        register u32 next_ordinal asm("r0") = ordinal + 1;
-                        /* Raw fullword addition precedes the actual low16 counter update. */
-                        asm("" : "+r" (next_ordinal));
-                        ordinal = (u16)next_ordinal;
-                    }
-                    low = pairs[0];
-                    count = (u32)pairs[1] << 8;
-                    count |= low;
-                } while (ordinal < count);
-            }
-            RetailCall_080d9b98(layer);
-            }
-            work->timer = 3;
+        s->windows[0] = func_080D9B64(s->windows[0]);
+        if (s->windows[0] != 0)
             break;
-        }
-        work->timer = 12;
-        ++event->state;
+        s->windows[1] = func_080D9B64(s->windows[1]);
+        if (s->windows[1] != 0)
+            break;
+        s->windows[0] = func_080DAD94(0x82, 0x30, 1, owner);
+        func_080DADE8(s->windows[0], 1);
+        s->script = func_080D3E9C(data_0894D97C, owner);
+        s->timer = 0x1C;
+        request->phase++;
         break;
+    case 0x108: {
+        /* As in phase 0x104: the second window goes to [sb, #4]
+         * (0x0810F5C6, 0x0810F5F8). */
+        void **windows;
 
-    case 266:
-        ADVANCE_SCROLL();
-        --work->timer;
-        if (work->timer != 0)
-            break;
-        work->final_motion = RetailCall_080d6098(64, 112, 0, 1, 1,
-                                &work->output_parameter,
-                                SceneMotionDescriptorBytes, parent);
-        work->final_effect = RetailCall_080d4704(SceneFinalEffectBytes, parent);
-        work->timer = 60;
-        ++event->state;
-        break;
-
-    case 267:
-        ADVANCE_SCROLL();
-        --work->timer;
-        if (work->timer != 0)
-            break;
-        {
-            volatile u8 *palette_control = ScenePaletteControlBytes;
-            /* Original forms this store from the shared palette-control base. */
-            asm("" : "+r" (palette_control));
-            palette_control += 226;
-            /* The actual destination is formed before the stored constant. */
-            asm("" : "+r" (palette_control));
-            {
-                register u32 control_value asm("r1") = 0x7fff;
-                asm("" : "+r" (control_value) : "r" (palette_control));
-                *(volatile u16 *)palette_control = control_value;
+        if (s->timer != 0) {
+            if (--s->timer == 0) {
+                g_control_flags_03000940.display &= 0x9FFF;
+                g_control_flags_03000940.bldcnt_lo = 0;
             }
         }
-        RetailCall_080d72c8(SceneFinalProgramBytes, 1, 3, 0, 0, 0, 0);
-        RetailCall_080e0608(&work->layer_ramp, 0, 210, 60);
-        {
-            /* Retail reloads this event pointer in R3 only for this update. */
-            register struct SceneEvent *advance_event asm("r3") = event;
-            asm("" : "+r" (advance_event));
-            ++advance_event->state;
-        }
-        break;
-
-    case 268:
-        ADVANCE_SCROLL();
-        RetailCall_080e064c(&work->layer_ramp);
-        RetailCall_080dac40(work->second_layer, 64, 112, work->layer_ramp.value);
-        RetailCall_080d9b98(work->second_layer);
-        if ((u8)RetailCall_080e0690(&work->layer_ramp) == 0)
+        s->script = func_080D3F08(s->script);
+        if (s->script != 0)
             break;
-        {
-            u32 mask = ReadAuthoredDisplayMaskHigh(2);
-            u32 shadow = SH16(0);
-            shadow &= ~mask;
-            shadow &= 0x9fff;
-            SH16(0) = shadow;
+        s->windows[0] = func_080DAE44(s->windows[0]);
+        if (s->windows[0] != 0)
+            break;
+        windows = s->windows;
+        windows[0] = func_080DAB84(1, 0, 0, owner);
+        windows[1] = func_080DAB84(0, 0, 0, owner);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xA0;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = 0xA0;
+        g_control_flags_03000940.winin_lo = 0x3F;
+        g_control_flags_03000940.winin_hi = 0x3F & ~func_080035D0(3);
+        g_control_flags_03000940.winout_lo =
+            0x3F & ~(func_080035D0(2) | func_080035D0(3) | 0x20);
+        g_control_flags_03000940.display |= 0x6000;
+        func_080D72C8(data_088F5D1C, 0, 2, 0, 0, 0, 1);
+        s->script = func_080D3E9C(data_0894D79C, owner);
+        set_window_shape(windows[0], s->shape);
+        s->record = func_080DFD8C(data_083A2E20, 1, 4, 0, owner);
+        s->timer = 3;
+        s->bg_delay = 1;
+        s->x_phase = 0;
+        request->phase++;
+        break;
+    }
+    case 0x109: {
+        InitOffsets_08149F34 offsets = data_08149F34;
+        u16 x, y, z;
+
+        scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
+        if (s->x_phase < 5) {
+            func_08011040(s->sprite, &x, &y, &z);
+            x += offsets.v[s->x_phase];
+            y -= offsets.v[s->x_phase];
+            func_080107D4(s->sprite, x, y, 0);
+            s->x_phase++;
         }
-        ++event->state;
+        if (--s->timer != 0)
+            break;
+        if (++s->shape < 6) {
+            set_window_shape(s->windows[0], s->shape);
+            s->timer = 3;
+            break;
+        }
+        s->timer = 0xC;
+        request->phase++;
         break;
-
-    case 269:
-        work->palette_effect = RetailCall_080d3f08(work->palette_effect);
-        if (work->palette_effect != 0) break;
-        work->final_effect = RetailCall_080d4774(work->final_effect);
-        if (work->final_effect != 0) break;
-        work->final_motion = RetailCall_080d6134(work->final_motion);
-        if (work->final_motion != 0) break;
-        work->first_layer = RetailCall_080d9b64(work->first_layer);
-        if (work->first_layer != 0) break;
-        work->second_layer = RetailCall_080d9b64(work->second_layer);
-        if (work->second_layer != 0) break;
-        RetailCall_08011428(work->sprite);
-        work->sprite = 0;
-        RetailCall_0814186c(work->saved_palette, ScenePaletteHalfwords, 95);
-        event->state = 2;
+    }
+    case 0x10A:
+        scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
+        if (--s->timer != 0)
+            break;
+        s->effect = func_080D6098(0x40, 0x70, 0, 1, 1, s->unknown_1A0,
+                                  data_083A2DC4, owner);
+        s->overlay = func_080D4704(data_0894B9DC, owner);
+        s->timer = 0x3C;
+        request->phase++;
         break;
-
+    case 0x10B:
+        scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
+        if (--s->timer != 0)
+            break;
+        data_03003860[0x71] = 0x7FFF;
+        func_080D72C8(data_088F46CC, 1, 3, 0, 0, 0, 0);
+        func_080E0608(&s->radius, 0, 0xD2, 0x3C);
+        request->phase++;
+        break;
+    case 0x10C:
+        scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
+        func_080E064C(&s->radius);
+        func_080DAC40(s->windows[1], 0x40, 0x70, s->radius.current);
+        func_080D9B98(s->windows[1]);
+        if (!func_080E0690(&s->radius))
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        g_control_flags_03000940.display &= 0x9FFF;
+        request->phase++;
+        break;
+    case 0x10D:
+        s->script = func_080D3F08(s->script);
+        if (s->script != 0)
+            break;
+        s->overlay = func_080D4774(s->overlay);
+        if (s->overlay != 0)
+            break;
+        s->effect = func_080D6134(s->effect);
+        if (s->effect != 0)
+            break;
+        s->windows[0] = func_080D9B64(s->windows[0]);
+        if (s->windows[0] != 0)
+            break;
+        s->windows[1] = func_080D9B64(s->windows[1]);
+        if (s->windows[1] != 0)
+            break;
+        func_08011428(s->sprite);
+        s->sprite = 0;
+        func_0814186C(s->palette, data_03003862, 0x5F);
+        request->phase = 2;
+        break;
     }
     return 0;
 }
-
-/* Existing typed helper bindings; directives emit no instructions. */

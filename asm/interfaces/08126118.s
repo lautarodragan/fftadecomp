@@ -1,48 +1,54 @@
 .syntax unified
 .thumb
-.global Import_08126118_ActivateSubsystem
-.thumb_set Import_08126118_ActivateSubsystem, 0x08145799
-.global Import_08126118_BankA
-.set Import_08126118_BankA, 0x03000990
-.global Import_08126118_BankB
-.set Import_08126118_BankB, 0x030008b0
-.global Import_08126118_Bytes030039A0
-.set Import_08126118_Bytes030039A0, 0x030039a0
-.global Import_08126118_CallClear
-.thumb_set Import_08126118_CallClear, 0x0814224d
-.global Import_08126118_ClearSchedulerGroup
-.thumb_set Import_08126118_ClearSchedulerGroup, 0x08006be1
-.global Import_08126118_CompleteSceneSubsystem
-.thumb_set Import_08126118_CompleteSceneSubsystem, 0x080231c1
-.global Import_08126118_ConfigureDisplayMode
-.thumb_set Import_08126118_ConfigureDisplayMode, 0x0801339d
-.global Import_08126118_ConfigureLayer
-.thumb_set Import_08126118_ConfigureLayer, 0x0801e459
-.global Import_08126118_ConfigureResource
-.thumb_set Import_08126118_ConfigureResource, 0x0801174d
-.global Import_08126118_ConfigureSubsystemMode
-.thumb_set Import_08126118_ConfigureSubsystemMode, 0x0802292d
-.global Import_08126118_CreateResource
-.thumb_set Import_08126118_CreateResource, 0x08121b65
-.global Import_08126118_CurrentClearFunction
-.set Import_08126118_CurrentClearFunction, 0x0836d4b8
-.global Import_08126118_DisplayShadow
-.set Import_08126118_DisplayShadow, 0x03000940
-.global Import_08126118_InitializeFill
-.thumb_set Import_08126118_InitializeFill, 0x08000b69
-.global Import_08126118_InitializeTransfer
-.thumb_set Import_08126118_InitializeTransfer, 0x08000b21
-.global Import_08126118_PrepareSceneSubsystem
-.thumb_set Import_08126118_PrepareSceneSubsystem, 0x0801db79
-.global Import_08126118_PrepareSecondarySubsystem
-.thumb_set Import_08126118_PrepareSecondarySubsystem, 0x08148541
-.global Import_08126118_PrimaryScheduler
-.set Import_08126118_PrimaryScheduler, 0x03002710
-.global Import_08126118_RefreshSubsystem
-.thumb_set Import_08126118_RefreshSubsystem, 0x081452f5
-.global Import_08126118_ReleaseResource
-.thumb_set Import_08126118_ReleaseResource, 0x08121b79
-.global Import_08126118_ResourceReady
-.thumb_set Import_08126118_ResourceReady, 0x08011861
-.global Import_08126118_SecondaryScheduler
-.set Import_08126118_SecondaryScheduler, 0x030027e0
+.global data_030008B0
+.set data_030008B0, 0x030008b0
+.global data_03000990
+.set data_03000990, 0x03000990
+.global data_03002710
+.set data_03002710, 0x03002710
+.global data_030027E0
+.set data_030027E0, 0x030027e0
+.global data_030039A0
+.set data_030039A0, 0x030039a0
+.global data_06005000
+.set data_06005000, 0x06005000
+.global data_06005800
+.set data_06005800, 0x06005800
+.global data_06008000
+.set data_06008000, 0x06008000
+.global func_08000B20
+.thumb_set func_08000B20, 0x08000b21
+.global func_08000B68
+.thumb_set func_08000B68, 0x08000b69
+.global func_08006BE0
+.thumb_set func_08006BE0, 0x08006be1
+.global func_0801174C
+.thumb_set func_0801174C, 0x0801174d
+.global func_08011860
+.thumb_set func_08011860, 0x08011861
+.global func_0801339C
+.thumb_set func_0801339C, 0x0801339d
+.global func_0801DB78
+.thumb_set func_0801DB78, 0x0801db79
+.global func_0801E458
+.thumb_set func_0801E458, 0x0801e459
+.global func_0802292C
+.thumb_set func_0802292C, 0x0802292d
+.global func_080231C0
+.thumb_set func_080231C0, 0x080231c1
+.global func_08121B64
+.thumb_set func_08121B64, 0x08121b65
+.global func_08121B78
+.thumb_set func_08121B78, 0x08121b79
+.global func_0814224C
+.thumb_set func_0814224C, 0x0814224d
+.global func_081452F4
+.thumb_set func_081452F4, 0x081452f5
+.global func_08145798
+.thumb_set func_08145798, 0x08145799
+.global func_08148540
+.thumb_set func_08148540, 0x08148541
+.global g_callbacks_0836D4B8
+.set g_callbacks_0836D4B8, 0x0836d4b8
+.global g_control_flags_03000940
+.set g_control_flags_03000940, 0x03000940

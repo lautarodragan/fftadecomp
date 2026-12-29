@@ -243,6 +243,20 @@
       ],
       "document": "patterns.md",
       "heading": "Library objects and their original toolchain"
+    },
+    {
+      "id": "upstreamhead",
+      "keywords": [
+        "upstream",
+        "shubshub",
+        "parked",
+        "import",
+        "newer commit",
+        "mixed replacement",
+        "pin headers"
+      ],
+      "document": "contribution-imports.md",
+      "heading": "Re-check the upstream head, including parked files"
     }
   ]
 }

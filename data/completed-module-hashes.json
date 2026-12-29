@@ -32968,7 +32968,7 @@
     }
   ],
   "module_set_sha256": "997e1e59041a24f9837008c93457803f9a38f689a1a182a0387f7cc091349f53",
-  "function_table_sha256": "6b0abddb348ae2b47de096d9c6dc456248c85994be993d35012beb54c17b7c38",
+  "function_table_sha256": "942386c01b021b270193135cd52e8214668d4fba92f001eb2e63d1d64ce08951",
   "function_range_count": 5773,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

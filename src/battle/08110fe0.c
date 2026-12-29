@@ -1,128 +1,223 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,unknown2;void *record;u32 word8,word12,word16;u16 id,mode;u32 word24;} Event;
-typedef struct BoundsView {u16 first; s16 y; u16 remaining[4];} BoundsView;
-typedef u32(*Callback)(void*,Event*,void*);
-typedef struct Work {u8 unknown0[4];u8 timer,variant,signal,mode;u8 unknown8[512];void *first,*second,*third,*request,*initial,*record,*record_effect,*fade;} Work;
-extern const u8 ResourceBytes083A2E70[] __asm__("Import_08110FE0_Bytes083A2E70");
-extern u32 CallbackView0810FD78(void*,Event*,void*) __asm__("Import_08110FE0_Callback0810FD78");
-extern u32 CallbackView081101DC(void*,Event*,void*) __asm__("Import_08110FE0_Callback081101DC");
-extern u32 CallbackView08110888(void*,Event*,void*) __asm__("Import_08110FE0_Callback08110888");
-void *RetailCall_080e03f8(void*,const void*,u8,u8,const void*,void*);
-void RetailCall_080d38b4(void);
-void *RetailCall_080e05dc(void*);
-void *RetailCall_080dfd68(u8,u16,void*);
-void *RetailCall_080dfed8(void*);
-void *RetailCall_08005b6c(Callback,u16,const Event*,void*);
-void RetailCall_0801cae0(u16*);
-void *RetailCall_080d89d0(u32,u32,u32,u32,u32,u32,void*,void*,u32,u32,u32,u32,u32,void*);
-void *RetailCall_080d8aec(void*);
-void *RetailCall_080e051c(void*);
-void *RetailCall_08115ae4(void*,u32,void*);
-void *RetailCall_08115b40(void*);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08110FE0.c
+ * Original SHA-256: 509aa01227bfd9382b47554b2845598d6acc2c3fbd9443687a3bff2471f1634a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
+/* Complete Thumb function [0x08110FE0, 0x081112A0), 704 bytes including the
+ * literal pools: a phased window task (phases 0, 1, 0x100-0x107).
+ * Shares the Request/scheduler shape of src/0810FBF8.c. */
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *argument;
+    u8 unknown_08[0xC];
+    s16 unknown_14;
+    u16 mode;
+} Request;
+
+typedef struct {
+    u8 unknown_00[4];
+    u8 delay;
+    u8 size;
+    u8 flags;
+    u8 mode;
+    u8 unknown_08[0x200];
+    void *task0;
+    void *task1;
+    void *task2;
+    void *window;
+    void *object;
+    void *argument;
+    void *task3;
+    void *task4;
+} State;
+
+typedef struct {
+    u32 unknown_00;
+    void *flags;
+    void *argument;
+    u8 unknown_0C[8];
+    u16 size;
+    u8 unknown_16[6];
+} Descriptor;
+
+typedef union {
+    s16 values[6];
+    struct {
+        s16 left, top, right, bottom;
+        u16 width, height;
+    } rect;
+} MapBounds;
+
+typedef u32 (*TaskCallback)(void *task, void *request, void *payload);
+
+extern const u8 data_083A2E70[];
+extern u8 data_0600CC00[];
+extern u8 data_06005000[];
+extern u32 func_0810FD78(void *task, void *request, void *payload);
+extern u32 func_081101DC(void *task, void *request, void *payload);
+extern u32 func_08110888(void *task, void *request, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                           void *descriptor, void *parent);
+extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
+extern void *func_080E05DC(void *);
+extern void *func_080E051C(void *);
+extern void *func_080DFD68(u8, s16, void *);
+extern void *func_080DFED8(void *);
+extern void *func_08115AE4(void *, u8, void *);
+extern void *func_08115B40(void *);
+extern void func_080D38B4(void);
+extern void func_0801CAE0(s16 *);
+
+extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
+                           u8, u8, u8, u8, void *);
+extern void *func_080D8AEC(void *);
+
+/* Shared text with src/08112AEC.c and src/08113FEC.c. */
+static inline void get_map_bounds(MapBounds *bounds)
 {
-    Event first_event;
-    u16 bounds[6];
-    Event second_event,third_event;
-    switch((s32)event->phase) {
-    case 0: {
-        u8 count;
-        register void *record asm("r4");
-        work->mode=event->mode;
-        asm volatile("mov r1, #135\n\tlsl r1, r1, #2\n\tadd r0, %2, r1\n\tldr %0, [%1, #4]\n\tstr %0, [r0]"
-                     : "=&l"(record) : "l"(event), "l"(work) : "r0", "r1", "cc", "memory");
-        count=7;
-        if(work->mode!=0) count=0;
-        work->initial=RetailCall_080e03f8(record,(const void*)ResourceBytes083A2E70,count,4,0,parent);
+    func_0801CAE0(bounds->values);
+}
+
+/* The map height, or 0x137 when it is 0x138 or more.  Nothing reads the
+ * result.  Both ROM functions keep only the compare's operand loads after
+ * func_0801CAE0: movs r2, #0x9c; lsls r2, r2, #1; ldrh r1, [r0, #0xa] at
+ * 0x0812096E-0x08120972 (081208C8) and 0x08111122-0x08111126 (08110FE0).
+ * Neither compares r1 with r2, branches on them or decrements r2: the else
+ * arm leaves no instruction, and both registers are written again before
+ * any read (from 0x081209B2; from 0x0811112A). */
+static inline u32 clamp_height(MapBounds *b)
+{
+    u32 height = 0x138;
+
+    if (b->rect.height < height)
+        height = b->rect.height;
+    else
+        height--;
+    return height;
+}
+
+u32 func_08110FE0(void *owner, Request *request, State *state)
+{
+    Descriptor first;
+    MapBounds bounds;
+    Descriptor second;
+    Descriptor third;
+    u32 kind;
+    /* u8, as func_080D89D0 takes both.  The ROM builds table_index in r2
+     * (0x08111134, 0x08111140, 0x08111148) and copies it to r1 for the
+     * call (adds r1, r2, #0 at 0x08111180). */
+    u8 table_index;
+    u8 height;
+    u32 rows;
+    u8 *p;
+    s32 y;
+
+    switch (request->phase) {
+    case 0:
+        state->mode = request->mode;
+        state->argument = request->argument;
+        kind = 7;
+        if (state->mode)
+            kind = 0;
+        state->object = func_080E03F8(state->argument, data_083A2E70, kind, 4, 0,
+                                      owner);
         break;
-    }
-    case 1: RetailCall_080d38b4();break;
-    case 256:
-        if(work->mode!=0) {
-            work->initial=RetailCall_080e05dc(work->initial);
-            if(work->initial==0) event->phase=261;
+    case 1:
+        func_080D38B4();
+        break;
+    case 0x100:
+        if (state->mode) {
+            state->object = func_080E05DC(state->object);
+            if (state->object == 0)
+                request->phase = 0x105;
         } else {
-            if(work->fade==0) work->fade=RetailCall_080dfd68(1,30,parent);
-            work->initial=RetailCall_080e05dc(work->initial);
-            if(work->initial==0) {
-                first_event.record=&work->signal;
-                work->first=RetailCall_08005b6c((Callback)CallbackView0810FD78,68,&first_event,parent);
-                event->phase++;
+            if (state->task4 == 0)
+                state->task4 = func_080DFD68(1, 30, owner);
+            state->object = func_080E05DC(state->object);
+            if (state->object == 0) {
+                first.flags = &state->flags;
+                state->task0 = func_08005B6C(func_0810FD78, 0x44, &first, owner);
+                request->phase++;
             }
         }
         break;
-    case 257: {
-        u32 height,parameter,extent;
-        s32 grid_y;
-        register u8 *variant_ptr asm("r4");
-        register BoundsView *bounds_ip asm("r12");
-        register u32 signal asm("r0");
-        work->fade=RetailCall_080dfed8(work->fade);
-        if(work->fade!=0) break;
-        signal=work->signal;
-        asm("" : "+r"(signal));
-        if(signal!=1) break;
-        variant_ptr=&work->variant;
-        asm("" : "+r"(variant_ptr));
-        RetailCall_0801cae0(bounds);
-        {
-            register u32 height_word asm("r0");
-            asm volatile("add %0, sp, #68\n\tmov r2, #156\n\tlsl r2, r2, #1\n\tldrh r1, [%0, #10]\n\tmov %1, %0\n\tmov r1, %1\n\tldrh %0, [r1, #10]\n\tlsr %0, %0, #3"
-                         : "=&l"(height_word), "=r"(bounds_ip) : : "r1", "r2", "cc", "memory");
-            height=height_word;
+    case 0x101:
+        state->task4 = func_080DFED8(state->task4);
+        if (state->task4 == 0 && state->flags == 1) {
+            p = &state->size;
+            get_map_bounds(&bounds);
+            clamp_height(&bounds);
+            rows = bounds.rect.height >> 3;
+            if (rows >= 48) {
+                table_index = 0;
+                height = 0x40;
+                *p = 0;
+            } else if (rows >= 32) {
+                table_index = 4;
+                height = 0x30;
+                *p = 1;
+            } else {
+                table_index = 3;
+                height = 0x20;
+                *p = 2;
+            }
+            y = bounds.rect.top >> 3;
+            state->window = func_080D89D0(3, table_index, 1, 0x10, 0x30, 0xbe,
+                                          data_0600CC00, data_06005000, 0xff, 0x14,
+                                          y, 0x18, height, owner);
+            state->delay = 30;
+            request->phase++;
         }
-        if(height>47) {
-            parameter=0;extent=64;*variant_ptr=0;
-        } else if(height>31) {
-            parameter=4;extent=48;*variant_ptr=1;
-        } else {
-            parameter=3;extent=32;*variant_ptr=2;
+        break;
+    case 0x102:
+        if (state->delay) {
+            if (--state->delay)
+                break;
         }
-        grid_y=bounds_ip->y>>3;
-        work->request=RetailCall_080d89d0(3,parameter,1,16,48,190,
-            (void*)0x0600cc00,(void*)0x06005000,255,20,(u8)grid_y,24,extent,parent);
-        work->timer=30;
-        event->phase++;
+        state->window = func_080D8AEC(state->window);
+        if (state->window != 0)
+            break;
+        state->flags = 2;
+        state->task1 = func_08005B6C(func_081101DC, 0x10, &second, owner);
+        request->phase++;
         break;
-    }
-    case 258:
-        if(work->timer!=0) {
-            work->timer--;
-            if(work->timer!=0) break;
+    case 0x103:
+        state->task1 = func_080E051C(state->task1);
+        if (state->task1 == 0)
+            request->phase++;
+        break;
+    case 0x104:
+        third.size = state->size;
+        third.flags = &state->flags;
+        third.argument = state->argument;
+        state->task2 = func_08005B6C(func_08110888, 800, &third, owner);
+        request->phase++;
+        break;
+    case 0x105:
+        state->task0 = func_080E051C(state->task0);
+        if (state->task0 == 0) {
+            state->flags = 6;
+            request->phase++;
         }
-        work->request=RetailCall_080d8aec(work->request);
-        if(work->request!=0) break;
-        work->signal=2;
-        work->second=RetailCall_08005b6c((Callback)CallbackView081101DC,16,&second_event,parent);
-        event->phase++;
         break;
-    case 259:
-        work->second=RetailCall_080e051c(work->second);
-        if(work->second==0) event->phase++;
+    case 0x106:
+        state->task2 = func_080E051C(state->task2);
+        if (state->task2 == 0) {
+            state->task3 = func_08115AE4(state->argument, 1, owner);
+            request->phase++;
+        }
         break;
-    case 260:
-        third_event.id=work->variant;
-        third_event.record=&work->signal;
-        third_event.word8=(u32)work->record;
-        work->third=RetailCall_08005b6c((Callback)CallbackView08110888,800,&third_event,parent);
-        event->phase++;
-        break;
-    case 261:
-        work->first=RetailCall_080e051c(work->first);
-        if(work->first!=0) break;
-        work->signal=6;
-        event->phase++;
-        break;
-    case 262:
-        work->third=RetailCall_080e051c(work->third);
-        if(work->third!=0) break;
-        work->record_effect=RetailCall_08115ae4(work->record,1,parent);
-        event->phase++;
-        break;
-    case 263:
-        work->record_effect=RetailCall_08115b40(work->record_effect);
-        if(work->record_effect==0) event->phase=2;
+    case 0x107:
+        state->task3 = func_08115B40(state->task3);
+        if (state->task3 == 0)
+            request->phase = 2;
         break;
     }
     return 0;

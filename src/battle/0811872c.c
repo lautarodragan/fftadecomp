@@ -1,146 +1,174 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;typedef signed short s16;
-typedef void (*Callback)(void*,u16*,void*);
-typedef struct Work {u16 unknown0,unknown2,unknown4;u8 count,timer,index,mode,unknown10,unknown11;u8 done[5];u8 unknown17[7];void *row_children[5],*second,*first,*record,*initial,*target_children[5],*sequence;} Work;
-extern const u8 ResourceBytes083A6068[] __asm__("Import_0811872C_Bytes083A6068");
-extern const u8 ResourceBytes083A60B8[] __asm__("Import_0811872C_Bytes083A60B8");
-extern const u8 ResourceBytes083A60A4[] __asm__("Import_0811872C_Bytes083A60A4");
-extern void CallbackView0811836C(void*,u16*,void*) __asm__("Import_0811872C_Callback0811836C");
-extern void CallbackView08118500(void*,u16*,void*) __asm__("Import_0811872C_Callback08118500");
-extern void CallbackView08118590(void*,u16*,void*) __asm__("Import_0811872C_Callback08118590");
-extern volatile u16 PaletteHalfwordView[] __asm__("Import_0811872C_PaletteHalfwords");
-void *RetailCall_080e03f8(void*,const void*,u8,u8,const s16*,void*);
-void RetailCall_080d38b4(void);
-void *RetailCall_080e05dc(void*);
-u32 RetailCall_080dd494(void*);
-u32 RetailCall_080d8924(void*,u16,u16,void*);
-void *RetailCall_08005b6c(Callback,u16,const u32*,void*);
-void *RetailCall_080dfd8c(const void*,u8,u16,u16,void*);
-void RetailCall_080e0540(void**,u16);
-u8 RetailCall_080dbab8(void**,u32);
-void *RetailCall_080dd4a4(void*,u8);
-void *RetailCall_080dcfe4(void*,const void*,u8,u16,u16,void*,u16);
-/* This alias is used only on the branch where its seventh stack word is zero. */
-void *RetailCall_080dcfe4_zero_word(void*,const void*,u8,u16,u16,void*,u32);
-void *RetailCall_080e051c(void*);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811872C.c
+ * Original SHA-256: 9a549cbda99aba1d916e2bb821513c67ee566668cee7926f6aa4a7c4d340257a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-s32 OriginalActionCallback_0011872C(void *parent,u16 *event,Work *work)
+/* Complete target: [0x0811872C, 0x0811896C), 576 bytes. */
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *actor;
+    u8 unknown_08[14];
+    u16 mode;
+} Event0811872C;
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 count;
+    u8 timer;
+    u8 index;
+    u8 mode;
+    u8 unknown_0A[2];
+    u8 ready[5];
+    u8 unknown_11[7];
+    void *children[5];
+    void *glow;
+    void *banner;
+    void *actor;
+    void *loading;
+    void *objects[5];
+    void *overlay;
+} State0811872C;
+
+typedef struct {
+    u32 unknown_00;
+    void *actor;
+    u8 *ready;
+    u32 unknown_0C[2];
+    u16 slot;
+    u16 unknown_16;
+    u32 unknown_18;
+} Request0811872C;
+
+typedef struct {
+    u32 unknown_00;
+    void *actor;
+    u8 *ready;
+    u32 unknown_0C[4];
+} Banner0811872C;
+
+typedef u32 TaskCallback0811872C(void *, void *, void *);
+
+extern const u8 data_083A6068[];
+extern const u8 data_083A60A4[];
+extern const u8 data_083A60B8[];
+extern u16 data_03003860[];
+extern TaskCallback0811872C func_0811836C, func_08118500, func_08118590;
+extern void *func_08005B6C(TaskCallback0811872C *callback, u16 payload_size,
+                           void *descriptor, void *parent);
+extern void *func_080E03F8(void *object, const void *resource, u32 kind,
+                           u32 value, u32 flags, void *context);
+extern void func_080D38B4(void);
+extern void *func_080E05DC(void *object);
+extern u8 func_080DD494(void *group);
+extern u8 func_080D8924(void *object, u16 flags, u16 delay, void *parent);
+extern void *func_080DFD8C(const void *events, u8 count, u16 flags, u16 delay,
+                           void *parent);
+extern void func_080E0540(void **objects, u16 count);
+extern u8 func_080DBAB8(void **objects, u32 count);
+extern void *func_080DD4A4(void *group, u8 index);
+extern void *func_080DCFE4(void *object, const void *record, u8 count,
+                           u16 delay, u16 flags, void *parent, s16 value);
+extern void *func_080E051C(void *object);
+
+u32 func_0811872C(void *task, Event0811872C *event, State0811872C *s)
 {
-    u32 row_event[7], paired_event[7];
-    switch ((s32)event[0]) {
+    Request0811872C request;
+    Banner0811872C banner;
+    u8 i;
+
+    switch (event->phase) {
     case 0: {
-        u8 mode;
-        u16 incoming_mode=event[11];
-        work->mode=incoming_mode;
-        work->record=((void**)event)[1];
-        mode=5;
-        if ((u8)incoming_mode!=0) mode=0;
-        work->initial=RetailCall_080e03f8(work->record,(const void*)ResourceBytes083A6068,mode,1,0,parent);
-        {
-            register volatile u16 *palette_base asm("r0")=PaletteHalfwordView;
-            asm("" : "+r"(palette_base));
-            palette_base+=113;
-            asm("" : "+r"(palette_base));
-            {
-                register u32 palette_color asm("r1")=0x39ce;
-                asm("" : "+r"(palette_color));
-                *palette_base=palette_color;
-            }
-        }
+        u32 kind;
+
+        s->mode = event->mode;
+        s->actor = event->actor;
+        kind = 5;
+        if (s->mode)
+            kind = 0;
+        s->loading = func_080E03F8(s->actor, data_083A6068, kind, 1, 0, task);
+        data_03003860[0x71] = 0x39CE;
         break;
     }
-    case 1: RetailCall_080d38b4();break;
-    case 256:
-        work->initial=RetailCall_080e05dc(work->initial);
-        if(work->initial!=0) break;
-        work->count=RetailCall_080dd494(work->record);
-        if(work->mode!=0) {
-            work->timer=1;
-            RetailCall_080d8924(work->record,0,20,parent);
-            work->timer=1;
-            if(work->count==0) {
-                register u32 phase_value asm("r0")=261;
-                asm("" : "+r"(phase_value));
-                event[0]=phase_value;
-            } else {
-                register u32 phase_value asm("r0")=260;
-                asm("" : "+r"(phase_value));
-                event[0]=phase_value;
-            }
-        } else event[0]++;
+    case 1:
+        func_080D38B4();
         break;
-    case 257: {
-        register u32 index asm("r4");
-        asm volatile("ldr r0, [%2, #52]\n\tstr r0, %1\n\tmov %0, #0"
-                     : "=l"(index), "=m"(row_event[1])
-                     : "l"(work), "m"(work->record) : "r0", "cc");
-        if(index<work->count) {
-            do {
-                row_event[2]=(u32)&work->done[index];
-                ((u16*)row_event)[10]=index;
-                work->row_children[index]=RetailCall_08005b6c((Callback)CallbackView0811836C,28,row_event,parent);
-                asm volatile("add r0, %0, #1\n\tlsl r0, r0, #24\n\tlsr %0, r0, #24"
-                             : "+l"(index) : : "r0", "cc");
-            } while(index<work->count);
-        }
-        event[0]++;
-        break;
-    }
-    case 258:
-        if(work->done[work->count-1]==0) break;
-        paired_event[1]=(u32)work->record;
-        paired_event[2]=(u32)work->done;
-        work->first=RetailCall_08005b6c((Callback)CallbackView08118500,20,paired_event,parent);
-        work->second=RetailCall_08005b6c((Callback)CallbackView08118590,60,paired_event,parent);
-        work->sequence=RetailCall_080dfd8c((const void*)ResourceBytes083A60B8,2,4,0,parent);
-        event[0]++;
-        break;
-    case 259:
-        if(work->done[0]==0) break;
-        RetailCall_080e0540(work->row_children,5);
-        work->timer=30;
-        event[0]++;
-        break;
-    case 260: {
-        void *cell,*child;
-        register void **targets asm("r8");
-        register void **target_argument asm("r0");
-        u32 variant;
-        u32 index;
-        asm volatile("mov %0, #60\n\tadd %0, %0, %2\n\tmov %1, %0"
-                     : "=&l"(target_argument), "=r"(targets)
-                     : "l"(work) : "cc");
-        RetailCall_080dbab8(target_argument,5);
-        {
-        register u32 narrowed_remaining asm("r4");
-        asm volatile("ldrb r0, [%2, #7]\n\tsub r0, #1\n\tstrb r0, [%2, #7]\n\tlsl r0, r0, #24\n\tlsr %0, r0, #24"
-                     : "=l"(narrowed_remaining), "+m"(work->timer)
-                     : "l"(work) : "r0", "cc");
-        if(narrowed_remaining!=0) break;
-        cell=RetailCall_080dd4a4(work->record,work->index);
-        {
-        register u32 actual_index asm("r1")=work->index;
-        register u32 parity asm("r0")=1;
-        asm("" : "+r"(actual_index), "+r"(parity));
-        parity &= actual_index;
-        asm("" : "+r"(parity));
-        variant=2;
-        if(parity) variant=4;
-        }
-        child=RetailCall_080dcfe4_zero_word(cell,(const void*)ResourceBytes083A60A4,12,0,variant|8,parent,narrowed_remaining);
-        targets[work->index]=child;
-        index=(u32)work->index+1;
-        work->index=index;
-        if((u8)index<work->count) work->timer=40;
-        else event[0]++;
+    case 0x100:
+        s->loading = func_080E05DC(s->loading);
+        if (s->loading)
+            break;
+        s->count = func_080DD494(s->actor);
+        if (s->mode) {
+            s->timer = 1;
+            func_080D8924(s->actor, 0, 0x14, task);
+            /* Stored again after the call: strb r4, [r5, #7] at 0x081187E0
+             * and at 0x081187EE. */
+            s->timer = 1;
+            if (s->count == 0)
+                event->phase = 0x105;
+            else
+                event->phase = 0x104;
+        } else {
+            event->phase++;
         }
         break;
-    }
-    case 261:
-        work->first=RetailCall_080e051c(work->first);
-        if(work->first!=0) break;
-        work->second=RetailCall_080e051c(work->second);
-        if(work->second!=0) break;
-        if((u8)RetailCall_080dbab8(work->target_children,5)!=0) event[0]=2;
+    case 0x101:
+        request.actor = s->actor;
+        for (i = 0; i < s->count; i++) {
+            request.ready = &s->ready[i];
+            request.slot = i;
+            s->children[i] = func_08005B6C(func_0811836C, 0x1C, &request, task);
+        }
+        event->phase++;
+        break;
+    case 0x102:
+        if (s->ready[s->count - 1]) {
+            banner.actor = s->actor;
+            banner.ready = s->ready;
+            s->banner = func_08005B6C(func_08118500, 0x14, &banner, task);
+            s->glow = func_08005B6C(func_08118590, 0x3C, &banner, task);
+            s->overlay = func_080DFD8C(data_083A60B8, 2, 4, 0, task);
+            event->phase++;
+        }
+        break;
+    case 0x103:
+        if (s->ready[0]) {
+            func_080E0540(s->children, 5);
+            s->timer = 30;
+            event->phase++;
+        }
+        break;
+    case 0x104:
+        func_080DBAB8(s->objects, 5);
+        if (--s->timer == 0) {
+            void *child = func_080DD4A4(s->actor, s->index);
+            u16 flags = (s->index & 1) ? 4 : 2;
+
+            s->objects[s->index] = func_080DCFE4(child, data_083A60A4, 0xC, 0,
+                                                 flags | 8, task, 0);
+            s->index++;
+            if (s->index < s->count)
+                s->timer = 40;
+            else
+                event->phase++;
+        }
+        break;
+    case 0x105:
+        s->banner = func_080E051C(s->banner);
+        if (s->banner)
+            break;
+        s->glow = func_080E051C(s->glow);
+        if (s->glow)
+            break;
+        if (func_080DBAB8(s->objects, 5))
+            event->phase = 2;
         break;
     }
     return 0;

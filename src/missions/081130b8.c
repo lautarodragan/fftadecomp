@@ -1,76 +1,100 @@
-#include "missions/interfaces/081130b8_bindings.h"
-void AdvanceAuthoredWindowRecords(struct AuthoredWindowRecord *records,u8 count) __asm__("RemainingBand43_001130B8");
-void AdvanceAuthoredWindowRecords(struct AuthoredWindowRecord *records,u8 count)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/081130B8.c
+ * Original SHA-256: 1eb62c7c7649c8b88a2f0ff0a521634de686863e4df47bd4b9fd7c3198a2773c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Complete [0x081130B8, 0x08113220): 360 bytes, 180 instructions.
+ * Steps the two interpolations of each live record, moves its object, starts
+ * a fresh overshooting leg when a leg ends, and culls the object once it has
+ * left the screen.
+ */
+
+/* The interpolation state of func_080E0608/064C/0690, as their definitions
+ * (src/080E0608.c) name it. */
+typedef struct {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} InterpolationState;
+
+typedef struct {
+    u8 mode;
+    u8 unknown_01[3];
+    Struct08011040 *object;
+    u8 unknown_08[2];
+    s16 delta_x;
+    s16 delta_y;
+    u8 duration_x;
+    u8 duration_y;
+    InterpolationState x;
+    InterpolationState y;
+} Record081130B8;
+
+extern void func_080E0608(InterpolationState *state, s16 start, s16 end,
+                          s16 duration);
+extern void func_080E064C(InterpolationState *state);
+extern u8 func_080E0690(InterpolationState *state);
+extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
+extern void func_08011428(void *object);
+
+void func_081130B8(Record081130B8 *records, u8 count)
 {
-    u16 z_coordinate,y_coordinate,x_coordinate;
     u8 index;
-    for (index=0;index<count;index++) {
-        struct AuthoredWindowRecord *record=(struct AuthoredWindowRecord *)(index*40u+(u32)records);
-        struct DefinitionRamp *x,*y;
-        s16 screen_x,screen_y;
-        if (!record->object) continue;
-        x=&record->x;
-        AdvanceCoordinateRamp(x);
-        y=&record->y;
-        AdvanceCoordinateRamp(y);
-        if (record->scaled_coordinates) {
-            SetResourceCoordinates(record->object,(s16)x->value>>6,(s16)y->value>>6,0);
-            if ((u8)CoordinateRampComplete(x)) {
-                register s32 start asm("r1")=(s16)record->x.value;
-                u16 delta;
-                asm("" : "+r"(start));
-                delta=record->x_delta;
-                InitializeCoordinateRamp(x,start,
-                    (s16)(delta+((s16)delta>>2)+record->x.value),record->x_duration);
+
+    for (index = 0; index < count; ++index) {
+        if (records[index].object != 0) {
+            u16 x;
+            u16 y;
+            u16 z;
+
+            func_080E064C(&records[index].x);
+            func_080E064C(&records[index].y);
+            if (records[index].mode) {
+                func_080107D4(records[index].object,
+                    records[index].x.current >> 6,
+                    records[index].y.current >> 6, 0);
+                if (func_080E0690(&records[index].x))
+                    func_080E0608(&records[index].x, records[index].x.current,
+                        records[index].delta_x + (records[index].delta_x >> 2) +
+                        records[index].x.current, records[index].duration_x);
+                if (func_080E0690(&records[index].y))
+                    func_080E0608(&records[index].y, records[index].y.current,
+                        records[index].delta_y + (records[index].delta_y >> 2) +
+                        records[index].y.current, records[index].duration_y);
+            } else {
+                func_080107D4(records[index].object,
+                    records[index].x.current, records[index].y.current, 0);
+                if (func_080E0690(&records[index].x))
+                    func_080E0608(&records[index].x, records[index].x.current,
+                        records[index].x.current + records[index].delta_x,
+                        records[index].duration_x);
+                if (func_080E0690(&records[index].y))
+                    func_080E0608(&records[index].y, records[index].y.current,
+                        records[index].y.current + records[index].delta_y,
+                        records[index].duration_y);
             }
-            if ((u8)CoordinateRampComplete(y)) {
-                register s32 start asm("r1")=(s16)record->y.value;
-                u16 delta;
-                asm("" : "+r"(start));
-                delta=record->y_delta;
-                InitializeCoordinateRamp(y,start,
-                    (s16)(delta+((s16)delta>>2)+record->y.value),record->y_duration);
+            func_08011040(records[index].object, &x, &y, &z);
+            /* Two culling rules with one removal in the ROM: the block at
+             * 0x081131FA is entered from the left/bottom tests (0x081131E2,
+             * 0x081131EA) and from the right/top-in-mode test (0x081131F8),
+             * and addresses the record through r4 from 0x081131C4 on every
+             * entry. */
+            if ((s16)x < -8 || (s16)y > 167) {
+                func_08011428(records[index].object);
+                records[index].object = 0;
+            } else if (((s16)x > 247 || (s16)y < -8) && records[index].mode) {
+                func_08011428(records[index].object);
+                records[index].object = 0;
             }
-        } else {
-            SetResourceCoordinates(record->object,(s16)x->value,(s16)y->value,0);
-            if ((u8)CoordinateRampComplete(x)) {
-                register s32 start asm("r1");
-                register u32 delta asm("r2");
-                register u32 current asm("r3");
-                /* Original raw-x input phase: signed start, then two U16
-                   sources. Calculating/normalizing the target remains C. */
-                asm("movs r0,#16\n\t"
-                    "ldrsh %0,[%3,r0]\n\t"
-                    "ldrh %1,[%3,#10]\n\t"
-                    "ldrh %2,[%3,#16]"
-                    : "=&r"(start), "=&r"(delta), "=&r"(current)
-                    : "r"(record) : "r0", "cc", "memory");
-                InitializeCoordinateRamp(x,start,
-                    (s16)(delta+current),record->x_duration);
-            }
-            if ((u8)CoordinateRampComplete(y)) {
-                register s32 start asm("r1");
-                register u32 delta asm("r2");
-                register u32 current asm("r3");
-                /* Original raw-y input phase: signed start, then two U16
-                   sources. Calculating/normalizing the target remains C. */
-                asm("movs r0,#28\n\t"
-                    "ldrsh %0,[%3,r0]\n\t"
-                    "ldrh %1,[%3,#12]\n\t"
-                    "ldrh %2,[%3,#28]"
-                    : "=&r"(start), "=&r"(delta), "=&r"(current)
-                    : "r"(record) : "r0", "cc", "memory");
-                InitializeCoordinateRamp(y,start,
-                    (s16)(delta+current),record->y_duration);
-            }
-        }
-        record=(struct AuthoredWindowRecord *)(index*40u+(u32)records);
-        ReadResourceCoordinates(record->object,&x_coordinate,&y_coordinate,&z_coordinate);
-        screen_x=x_coordinate;
-        if (screen_x < -8 || ((screen_y=y_coordinate)>167) ||
-            ((screen_x>247 || screen_y < -8) && record->scaled_coordinates)) {
-            RemoveResource(record->object);
-            record->object=0;
         }
     }
 }

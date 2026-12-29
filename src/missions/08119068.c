@@ -1,230 +1,324 @@
-#include "ffta/types.h"
-typedef struct TaskNode TaskNode;
-struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;};
-struct RowEvent {u16 phase,unknown02;void *actor;u8 unknown08[12];s16 definition_id;u16 variant;u8 unknown18[4];};
-struct RowWork {u8 variant,unknown01;u16 counter;s16 x,y;u8 completion,unknown09[3];void *actor,*record,*target,*view;TaskNode *opening,*auxiliary,*palettes[3],*motion,*layer,*record_sequence;struct Ramp first_ramp,second_ramp;TaskNode *object,*row_object,*stage;};
-struct DisplayShadow {u16 control;u8 unknown02[56];volatile u8 byte58,byte59;u8 unknown60[2];volatile u8 byte62,byte63;u8 unknown64[2];volatile u8 byte66;u8 unknown67;volatile u8 byte68;u8 unknown69[5];volatile u8 byte74;};
-typedef char RampSize[sizeof(struct Ramp)==12?1:-1];
-typedef char WorkSize[sizeof(struct RowWork)==96?1:-1];
-typedef char EventSize[sizeof(struct RowEvent)==28?1:-1];
-extern const u8 gOpening[],gRecordPhase[],gRecordSequence[],gBackground[],gAuxiliaryA[],gPaletteA[],gPaletteB[],gPaletteC[],gStageA[],gStageB[],gStageC[],gStageD[],gStageE[],gAuxiliaryB[],gAuxiliaryC[],gOffsetMotion[],gThresholds[],gRowSteps[],gResource[];
-extern u16 gPaletteShadow[];
-extern struct DisplayShadow gDisplayShadow;
-extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u8,const s16 *,TaskNode *);
-extern void CleanupDefinitionInputs(void);
-extern TaskNode *PollDefinitionEffect(TaskNode *);
-extern u32 ReadSceneBlocked(void *);
-extern TaskNode *CreateRecordPhaseTask(void *,void **,u32,u32,u8 *,const void *,u32,u32,TaskNode *);
-extern void ProjectRecordPosition(const void *,s16 *,s16 *);
-extern u32 QueryRecordDirection(void *);
-extern void ConfigureBackgroundRecord(const void *,u32,u32,s32,s32,u32);
-extern TaskNode *CreateAuxiliaryTask(const void *,TaskNode *);
-extern TaskNode *CreatePaletteTask(const void *,TaskNode *);
-extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
-extern u32 PollPaletteGroup(TaskNode **,u8);
-extern TaskNode *PollAuxiliary(TaskNode *);
-extern u32 ReadDisplayMaskWord(u8);
-extern void SelectRecordFlag(void *,u8);
-extern void StopRecordMotion(TaskNode *);
-extern TaskNode *CreateRecordSequence(void *,u8,u8 *,const void *,u32,u32,TaskNode *);
-extern void *GetTargetRecord(void *,u8);
-extern void *ProjectActor(void *,s16 *,s16 *,u16 *);
-extern void ApplyRecordValue(void *,u16);
-extern void *NextTransferRequest(void);
-extern void ConfigureTransferRequest(void *,u32,void *,u32);
-extern u32 ReadRecordState(void *);
-extern TaskNode *CreateActorLayer(void *,void *,void *,u8,TaskNode *);
-extern void LoadSceneResource(const void *,u32,u32,s32,s32,u32,u32);
-extern u32 ReadLowDisplayMask(u8);
-extern void InitializeRamp(struct Ramp *,u16,u16,u16);
-extern void AdvanceRamp(struct Ramp *);
-extern u32 IsRampComplete(const struct Ramp *);
-extern TaskNode *CreateDefinitionObject(u8,u8,u8,TaskNode *);
-extern void SetDefinitionObjectMode(TaskNode *,u8);
-extern void ApplyObjectCoordinates(TaskNode *,s32,s32,u32);
-extern TaskNode *PollRecordMotion(TaskNode *);
-extern TaskNode *PollPalette(TaskNode *);
-extern TaskNode *CreateRowObject(u8,u8,TaskNode *);
-extern u16 *GetRowBuffer(TaskNode *);
-extern u32 ReadRecordFlag20(void *);
-extern void *CopyBytes(void *,const void *,u32);
-extern void RefreshRowObject(TaskNode *);
-extern TaskNode *PollDefinitionObject(TaskNode *);
-extern void SetRecordFlag(void *,u8);
-extern void RefreshRecordDirection(void *);
-extern TaskNode *CreateOffsetMotion(void *,const void *,s32,u32,u32,TaskNode *,u32);
-extern u32 PollRecordHandles(void *);
-enum AuthoredRowSequencePhase {
-    ROW_SEQUENCE_START_OPENING = 0,
-    ROW_SEQUENCE_CLEANUP_INPUTS = 1,
-    ROW_SEQUENCE_WAIT_OPENING = 256,
-    ROW_SEQUENCE_WAIT_RECORD_PHASE = 257,
-    ROW_SEQUENCE_WAIT_PALETTE_GROUP = 258,
-    ROW_SEQUENCE_WAIT_RECORD_COMPLETION = 259,
-    ROW_SEQUENCE_WAIT_TRANSFER_DELAY = 260,
-    ROW_SEQUENCE_WAIT_TARGET_STATE_TWO = 261,
-    ROW_SEQUENCE_WAIT_RAMP_AND_LAYER = 262,
-    ROW_SEQUENCE_ANIMATE_ROWS = 263,
-    ROW_SEQUENCE_WAIT_FINAL_AUXILIARY = 264,
-    ROW_SEQUENCE_START_OFFSET_MOTION = 265,
-    ROW_SEQUENCE_WAIT_OFFSET_MOTION = 266
-};
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08119068.c
+ * Original SHA-256: 14a4c6d732ed9d8396fd3ebb453d846c5efcb6e5f19d8b2680551339fa14c195
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505; the array initializer is a packed-struct initialization from its ROM constant (no local .rodata).
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/effect_task.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-s32 AdvanceAuthoredRecordRowSequence(TaskNode *,struct RowEvent *,struct RowWork *) __asm__("OriginalActionCallback_00119068");
-s32 AdvanceAuthoredRecordRowSequence(TaskNode *parent,struct RowEvent *event,struct RowWork *work)
+/* Target: complete [0x08119068, 0x081195F8), 1424 bytes including the
+ * literal pools.  Local offset views; the original declarations are unknown.
+ */
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *object;
+    u8 unknown_08[0xE];
+    u16 flag;
+} Descriptor08119068;
+
+typedef struct {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} InterpolationState;
+
+typedef struct {
+    u8 flag;
+    u8 unknown_01;
+    u16 counter;
+    s16 x;
+    s16 y;
+    u8 ready;
+    u8 unknown_09[3];
+    void *object;
+    void *output;
+    void *source;
+    void *target;
+    void *setup_child;
+    void *script;
+    void *tasks[2];
+    void *resource_child;
+    void *effect_child;
+    void *transfer_child;
+    void *output_child;
+    InterpolationState fade;
+    InterpolationState window;
+    void *window_task;
+    void *scanline_task;
+    void *record_child;
+} State08119068;
+
+/* The initializer of `widths` {40, 44}, at its ROM address; a packed struct keeps
+ * the original memcpy copy and stack slot. */
+typedef struct {
+    u8 v[2];
+} __attribute__((packed)) InitWidths_08149F74;
+extern const InitWidths_08149F74 data_08149F74;
+extern const u8 data_083A6274[];
+extern const u8 data_083A62A4[];
+extern const u8 data_083A62B8[];
+extern const u8 data_083A62BC[];
+extern const u8 data_083A62C0[];
+extern const u8 data_083A62C8[];
+extern const u8 data_083A62D0[];
+extern const u8 data_083A62D8[];
+extern const u8 data_083A62E0[];
+extern const u8 data_088F46CC[];
+extern const u8 data_088F58E0[];
+extern const u8 data_0894AB00[];
+extern const u8 data_0894BED8[];
+extern const u8 data_0894BF00[];
+extern const u8 data_0894D69C[];
+extern const u8 data_0894DA50[];
+extern const u8 data_0894DD18[];
+extern u16 data_03003860[];
+extern u8 data_06005000[];
+extern u8 data_06005800[];
+extern u8 data_0600F940[];
+
+extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
+extern void func_080D38B4(void);
+extern void *func_080E05DC(void *);
+extern u8 func_080D3B54(void *);
+extern void *func_080DDF68(void *, void **, u16, u8, u8 *, const void *, u16,
+                           u16, void *);
+extern void func_080DBDC8(void *, s16 *, s16 *);
+extern s8 func_080DBC88(void *);
+extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
+extern void *func_080D3E9C(const void *, void *);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern u8 func_080D48DC(void **, u16);
+extern void *func_080D3F08(void *);
+extern u16 func_080035A8(u8);
+extern void func_080DE3BC(void *, u8);
+extern void func_080DBA50(void *);
+extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
+extern void *func_080DD4A4(void *, u8);
+extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
+extern void func_080DE10C(void *, u16);
+extern void *func_080D3AF8(void);
+extern void func_08000B20(void *, u16, void *, u16);
+extern s8 func_080DE4A0(void *);
+extern void *func_080DC268(void *, const void *, const void *, u8, void *);
+extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
+extern u16 func_080035D0(u8);
+extern void func_080E0608(InterpolationState *, s16, s16, s16);
+extern void func_080E064C(InterpolationState *);
+extern u8 func_080E0690(InterpolationState *);
+extern void *func_080DAB84(u8, u8, u8, void *);
+extern void func_080D9BA8(void *, u8);
+extern void func_080DAC40(void *, s16, s16, u16);
+extern void *func_080DBA5C(void *);
+extern void *func_080D4774(void *);
+extern void *func_080D9914(u8, u8, void *);
+extern u16 *func_080D996C(void *);
+extern u8 func_080DF8B0(void *);
+extern void func_080D9B98(void *);
+extern void *func_080D9B64(void *);
+extern void func_080DBEB4(void *, u8);
+extern void func_080DE268(void *);
+extern u8 func_080DE1F0(void *);
+
+u32 func_08119068(void *task, Descriptor08119068 *descriptor,
+                  State08119068 *state)
 {
- u8 thresholds[2];
- u16 phase=event->phase;
- switch(phase) {
- case ROW_SEQUENCE_START_OPENING: {
-  u16 variant=event->variant;void *actor;u8 count;
-  work->variant=(u8)variant;actor=event->actor;work->actor=actor;
-  count=4;if((u8)variant!=0)count=0;
-  work->opening=CreateDefinitionEffectTask(actor,gOpening,count,7,(const s16 *)(u32)phase,parent);break;
- }
- case ROW_SEQUENCE_CLEANUP_INPUTS:CleanupDefinitionInputs();break;
- case ROW_SEQUENCE_WAIT_OPENING: {
-  u32 blocked;
-  work->opening=PollDefinitionEffect(work->opening);if(work->opening!=0)break;
-  blocked=(u8)ReadSceneBlocked(work->actor);
-  if(blocked!=0){event->phase=2;break;}
-  work->record_sequence=CreateRecordPhaseTask(work->actor,&work->record,84,1,&work->completion,gRecordPhase,2,blocked,parent);
-  ProjectRecordPosition(work->record,&work->x,&work->y);
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_WAIT_RECORD_PHASE:
-  if(work->completion==0)break;
-  QueryRecordDirection(work->record);
-  ConfigureBackgroundRecord(gBackground,0,2,work->x,work->y,0);
-  work->auxiliary=CreateAuxiliaryTask(gAuxiliaryA,parent);
-  work->palettes[0]=CreatePaletteTask(gPaletteA,parent);
-  work->palettes[1]=CreatePaletteTask(gPaletteB,parent);
-  work->stage=CreateSequenceStage(gStageA,1,4,0,parent);
-  ++event->phase;break;
- case ROW_SEQUENCE_WAIT_PALETTE_GROUP: {
-  TaskNode *remaining;struct DisplayShadow *shadow;u32 mask;
-  if((u8)PollPaletteGroup(&work->palettes[0],2)==0)break;
-  remaining=PollAuxiliary(work->auxiliary);work->auxiliary=remaining;if(remaining!=0)break;
-  shadow=&gDisplayShadow;shadow->byte74=(u8)(u32)remaining;
-  mask=ReadDisplayMaskWord(2);shadow->control&=~mask;
-  SelectRecordFlag(work->record,0);StopRecordMotion(work->record_sequence);
-  work->record_sequence=CreateRecordSequence(work->record,1,&work->completion,gRecordSequence,(u32)remaining,(u32)remaining,parent);
-  work->view=GetTargetRecord(work->actor,0);
-  work->target=ProjectActor(work->view,&work->x,&work->y,0);
-  work->stage=CreateSequenceStage(gStageB,1,4,0,parent);
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_WAIT_RECORD_COMPLETION:
-  if(work->completion==0)break;
-  work->palettes[2]=CreatePaletteTask(gPaletteC,parent);
-  work->counter=8;++event->phase;break;
- case ROW_SEQUENCE_WAIT_TRANSFER_DELAY:
-  if(--work->counter!=0)break;
-  ApplyRecordValue(work->target,8);
-  ConfigureTransferRequest(NextTransferRequest(),0x63fa,(void *)0x06005800,1024);
-  ++event->phase;break;
- case ROW_SEQUENCE_WAIT_TARGET_STATE_TWO: {
-  register u32 bits __asm__("r4");
-  struct DisplayShadow *shadow;
-  register volatile u8 *byte66 __asm__("r1");
-  register u32 store_value __asm__("r0");
-  if((s8)ReadRecordState(work->target)!=2)break;
-  SelectRecordFlag(work->target,1);
-  work->layer=CreateActorLayer(work->target,(void *)0x0600f940,(void *)0x06005000,0,parent);
-  LoadSceneResource(gResource,0,2,0,0,0,1);
-  gPaletteShadow[97]=0x65c9;
-  shadow=&gDisplayShadow;__asm__("" : "+r"(shadow));
-  byte66=&shadow->byte66;
-  (void)*byte66;
-  bits=63;__asm__("" : "+r"(bits));
-  store_value=63;
-  /* Mixed: exact byte store; its original volatile pre-read remains above. */
-  __asm__ __volatile__("strb %1,[%2]" : "=m"(*byte66)
-                       : "l"(store_value), "l"(byte66));
-  bits&=~ReadLowDisplayMask(2);shadow->byte68=(u8)bits;
-  shadow->byte59=0;shadow->byte58=0;shadow->byte63=0;shadow->byte62=255;
-  shadow->control|=0x2000;
-  InitializeRamp(&work->second_ramp,0,20,25);
-  work->object=CreateDefinitionObject(0,0,0,parent);
-  SetDefinitionObjectMode(work->object,1);
-  work->stage=CreateSequenceStage(gStageC,1,4,0,parent);
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_WAIT_RAMP_AND_LAYER: {
-  u16 *rows;u16 fill;u8 row;s32 start;
-  register u32 row_origin __asm__("r0");struct Ramp *next_ramp;
-  AdvanceRamp(&work->second_ramp);
-  ApplyObjectCoordinates(work->object,work->x,(s16)(work->y-12),work->second_ramp.value);
-  work->layer=PollRecordMotion(work->layer);if(work->layer!=0)break;
-  if((u8)IsRampComplete(&work->second_ramp)==0)break;
-  work->palettes[2]=PollPalette(work->palettes[2]);if(work->palettes[2]!=0)break;
-  work->row_object=CreateRowObject(3,0,parent);rows=GetRowBuffer(work->row_object);
-  fill=(u16)(16-(u16)work->x);
-  row_origin=(u32)(u16)work->y-48;__asm__("" : "+r"(row_origin));
-  row=0;next_ramp=&work->first_ramp;start=(s16)row_origin;
-  do {rows[start+row]=fill;++row;}while(row<=56);
-  work->auxiliary=CreateAuxiliaryTask(gAuxiliaryB,parent);
-  InitializeRamp(next_ramp,0,16,30);
-  work->stage=CreateSequenceStage(gStageD,1,4,0,parent);
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_ANIMATE_ROWS: {
-  u32 selected;u16 *rows;s32 start;u8 row;
-  register u32 row_origin __asm__("r0");
-  CopyBytes(thresholds,gThresholds,2);
-  selected=((u8)ReadRecordFlag20(work->target)!=0);
-  AdvanceRamp(&work->first_ramp);
-  rows=GetRowBuffer(work->row_object);
-  row_origin=(u32)(u16)work->y-48;__asm__("" : "+r"(row_origin));
-  row=0;start=(s16)row_origin;
-  do {
-   u32 subtract=0;
-   if(row>=thresholds[selected])subtract=1;
-   if(subtract!=0) {
-    register u32 byte_offset __asm__("r1")=(u32)(start+row)<<1;
-    register u16 *out __asm__("r1");u8 step;u16 value;
-    /* Mixed: original shifted-row offset plus actual row-buffer base. */
-    __asm__("add %0,%1,%2" : "=l"(out) : "l"(byte_offset), "l"(rows) : "cc");
-    step=gRowSteps[work->counter];value=*out;
-    *out=value-step;
-   } else {
-    register u32 byte_offset __asm__("r2")=(u32)(start+row)<<1;
-    register u16 *out __asm__("r2");
-    register const u8 *delta_address __asm__("r1");
-    u16 value;u8 step;
-    /* Mixed: keep the original row offset before buffer base operand. */
-    __asm__("add %0,%1,%2" : "=l"(out) : "l"(byte_offset), "l"(rows) : "cc");
-    delta_address=gRowSteps+work->counter;
-    __asm__("" : "+r"(delta_address));
-    value=*out;step=*delta_address;
-    *out=value+step;
-   }
-   ++row;
-  }while(row<=56);
-  ++work->counter;RefreshRowObject(work->row_object);
-  work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  {u32 mask=ReadDisplayMaskWord(3);gDisplayShadow.control&=~mask;}
-  work->row_object=PollDefinitionObject(work->row_object);if(work->row_object!=0)break;
-  SelectRecordFlag(work->record,0);
-  work->auxiliary=CreateAuxiliaryTask(gAuxiliaryC,parent);
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_WAIT_FINAL_AUXILIARY: {
-  struct DisplayShadow *shadow;u32 mask;
-  work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  shadow=&gDisplayShadow;shadow->control&=0xdfff;shadow->byte74=0;
-  mask=ReadDisplayMaskWord(2);shadow->control&=~mask;
-  work->object=PollDefinitionObject(work->object);if(work->object!=0)break;
-  ++event->phase;break;
- }
- case ROW_SEQUENCE_START_OFFSET_MOTION:
-  SetRecordFlag(work->target,1);RefreshRecordDirection(work->target);
-  work->motion=CreateOffsetMotion(work->view,gOffsetMotion,12,0,12,parent,0);
-  ++event->phase;break;
- case ROW_SEQUENCE_WAIT_OFFSET_MOTION:
-  if((u8)PollRecordHandles(work->record)==0)break;
-  work->motion=PollRecordMotion(work->motion);if(work->motion!=0)break;
-  event->phase=2;break;
- }
- return 0;
+    u8 mode;
+
+    switch (descriptor->phase) {
+    case 0:
+        state->flag = descriptor->flag;
+        state->object = descriptor->object;
+        mode = 4;
+        if (state->flag)
+            mode = 0;
+        state->setup_child = func_080E03F8(state->object, data_083A6274,
+                                           mode, 7, 0, task);
+        break;
+    case 1:
+        func_080D38B4();
+        break;
+    case 0x100:
+        state->setup_child = func_080E05DC(state->setup_child);
+        if (state->setup_child)
+            break;
+        if (func_080D3B54(state->object)) {
+            descriptor->phase = 2;
+            break;
+        }
+        state->output_child = func_080DDF68(state->object, &state->output,
+            0x54, 1, &state->ready, data_083A62B8, 2, 0, task);
+        func_080DBDC8(state->output, &state->x, &state->y);
+        descriptor->phase++;
+        break;
+    case 0x101:
+        if (!state->ready)
+            break;
+        func_080DBC88(state->output);
+        func_080D7220(data_088F58E0, 0, 2, state->x, state->y, 0);
+        state->script = func_080D3E9C(data_0894D69C, task);
+        state->tasks[0] = func_080D4704(data_0894BED8, task);
+        state->tasks[1] = func_080D4704(data_0894BF00, task);
+        state->record_child = func_080DFD8C(data_083A62C0, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x102:
+        if (!func_080D48DC(state->tasks, 2))
+            break;
+        state->script = func_080D3F08(state->script);
+        if (state->script)
+            break;
+        g_control_flags_03000940.bldcnt_lo = 0;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        func_080DE3BC(state->output, 0);
+        func_080DBA50(state->output_child);
+        state->output_child = func_080DE4F4(state->output, 1, &state->ready,
+                                            data_083A62BC, 0, 0, task);
+        state->target = func_080DD4A4(state->object, 0);
+        state->source = func_080DD748(state->target, &state->x, &state->y, 0);
+        state->record_child = func_080DFD8C(data_083A62C8, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x103:
+        if (!state->ready)
+            break;
+        state->resource_child = func_080D4704(data_0894AB00, task);
+        state->counter = 8;
+        descriptor->phase++;
+        break;
+    case 0x104:
+        if (--state->counter)
+            break;
+        func_080DE10C(state->source, 8);
+        func_08000B20(func_080D3AF8(), 0x63FA, data_06005800, 0x400);
+        descriptor->phase++;
+        break;
+    case 0x105:
+        if (func_080DE4A0(state->source) != 2)
+            break;
+        func_080DE3BC(state->source, 1);
+        state->transfer_child = func_080DC268(state->source, data_0600F940,
+                                              data_06005000, 0, task);
+        func_080D72C8(data_088F46CC, 0, 2, 0, 0, 0, 1);
+        data_03003860[0x61] = 0x65C9;
+        g_control_flags_03000940.winin_lo = 0x3F;
+        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xFF;
+        g_control_flags_03000940.display |= 0x2000;
+        func_080E0608(&state->window, 0, 20, 25);
+        state->window_task = func_080DAB84(0, 0, 0, task);
+        func_080D9BA8(state->window_task, 1);
+        state->record_child = func_080DFD8C(data_083A62D0, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x106: {
+        u16 *buffer;
+        u16 value;
+        s16 line;
+        u8 i;
+
+        func_080E064C(&state->window);
+        func_080DAC40(state->window_task, state->x, state->y - 12,
+                      state->window.current);
+        state->transfer_child = func_080DBA5C(state->transfer_child);
+        if (state->transfer_child)
+            break;
+        if (!func_080E0690(&state->window))
+            break;
+        state->resource_child = func_080D4774(state->resource_child);
+        if (state->resource_child)
+            break;
+        state->scanline_task = func_080D9914(3, 0, task);
+        buffer = func_080D996C(state->scanline_task);
+        value = 16 - state->x;
+        line = state->y - 48;
+        for (i = 0; i <= 56; i++)
+            buffer[line + i] = value;
+        state->script = func_080D3E9C(data_0894DA50, task);
+        func_080E0608(&state->fade, 0, 16, 30);
+        state->record_child = func_080DFD8C(data_083A62D8, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    }
+    case 0x107: {
+        /* The initialiser is the two bytes 28 2C at 0x08149F74, copied to
+         * sp+0x14 by func_081443FC at 0x08119476. */
+        InitWidths_08149F74 widths = data_08149F74;
+        u16 *buffer;
+        s16 line;
+        u8 wide;
+        u8 i;
+
+        wide = func_080DF8B0(state->source) != 0;
+        func_080E064C(&state->fade);
+        buffer = func_080D996C(state->scanline_task);
+        line = state->y - 48;
+        for (i = 0; i <= 56; i++) {
+            /* The ROM keeps the flag: movs r1,#0 at 0x081194A8, movs r1,#1
+             * at 0x081194B6, and cmp r1,#0 / beq at 0x081194B8. */
+            u8 outside = 0;
+
+            if (i >= widths.v[wide])
+                outside = 1;
+            if (outside)
+                buffer[line + i] -= data_083A62E0[state->counter];
+            else
+                buffer[line + i] += data_083A62E0[state->counter];
+        }
+        state->counter++;
+        func_080D9B98(state->scanline_task);
+        state->script = func_080D3F08(state->script);
+        if (state->script)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(3);
+        state->scanline_task = func_080D9B64(state->scanline_task);
+        if (state->scanline_task)
+            break;
+        func_080DE3BC(state->output, 0);
+        state->script = func_080D3E9C(data_0894DD18, task);
+        descriptor->phase++;
+        break;
+    }
+    case 0x108:
+        state->script = func_080D3F08(state->script);
+        if (state->script)
+            break;
+        g_control_flags_03000940.display &= 0xDFFF;
+        g_control_flags_03000940.bldcnt_lo = 0;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        state->window_task = func_080D9B64(state->window_task);
+        if (state->window_task)
+            break;
+        descriptor->phase++;
+        break;
+    case 0x109:
+        func_080DBEB4(state->source, 1);
+        func_080DE268(state->source);
+        state->effect_child = func_080DCFE4(state->target, data_083A62A4,
+                                            12, 0, 12, task, 0);
+        descriptor->phase++;
+        break;
+    case 0x10A:
+        if (!func_080DE1F0(state->output))
+            break;
+        state->effect_child = func_080DBA5C(state->effect_child);
+        if (state->effect_child)
+            break;
+        descriptor->phase = 2;
+        break;
+    }
+    return 0;
 }

@@ -1,126 +1,126 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;u32 opaque4[6];} Event;
-typedef struct Work {u8 source[512],expanded[1024];} Work;
-typedef struct AffineSource {s32 texture_x,texture_y;s16 screen_x,screen_y,scale_x,scale_y;u16 angle;} AffineSource;
-typedef struct AffineMatrix {s16 pa,pb,pc,pd;s32 dx,dy;} AffineMatrix;
-void RetailCall_0814186c(const void*,void*,u32);void RetailCall_08141864(const AffineSource*,AffineMatrix*,u32);
-void *RetailCall_080d3af8(void);void RetailCall_08000a98(void*,const void*,void*,u32);void RetailCall_0801db78(void);u32 RetailCall_08003620(u32);
-u32 RetailCall_08003a74(const void*);u32 RetailCall_08003a80(const void*);void RetailCall_080034b8(u16,u32);void RetailCall_080032f8(const AffineMatrix*,u32);void RetailCall_0801e610(u8*,u8*);u32 RetailCall_080035d0(u32);
-s32 RemainingBand43_001102F4(void*,Event*,Work*);
-extern volatile u16 DisplayWordView __asm__("Import_081102F4_Halfword03003860");
-extern volatile u8 display_shadow[];
-typedef char SourceMustBe20[sizeof(AffineSource)==20?1:-1];
-typedef char MatrixMustBe16[sizeof(AffineMatrix)==16?1:-1];
-typedef char WorkMustBe1536[sizeof(Work)==1536?1:-1];
-s32 RemainingBand43_001102F4(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/081102F4.c
+ * Original SHA-256: b2b2f38cdd868b2c373561a865875d8e472e49cc47a4bbb1296846ca276f5989
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Replaces the earlier mixed C/inline-asm source of this module.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+// Target: complete [0x081102F4, 0x081104DA), 486 bytes.
+typedef struct {
+    u16 state;
+} Event;
+
+typedef struct {
+    u16 first[16][16];
+    u16 second[16][32];
+} Work;
+
+typedef struct {
+    s32 origin_x;
+    s32 origin_y;
+    s16 display_x;
+    s16 display_y;
+    s16 scale_x;
+    s16 scale_y;
+    u16 angle;
+} AffineSource;
+
+typedef struct {
+    s16 pa;
+    s16 pb;
+    s16 pc;
+    s16 pd;
+    s32 x;
+    s32 y;
+} AffineTransform;
+
+extern u16 data_03003860;
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void func_0801DB78(void);
+extern void *func_080D3AF8(void);
+extern void func_08000A98(void *record, const void *source, void *destination,
+                          u32 count);
+extern void func_08003620(u8 value);
+extern u32 func_08003A74(u32 packed);
+extern u32 func_08003A80(u32 packed);
+extern void func_080034B8(u16 control, u8 layer);
+extern void func_08141864(const AffineSource *source,
+                          AffineTransform *destination, u32 count);
+extern void func_080032F8(const AffineTransform *transform, u8 layer);
+extern void func_0801E610(u8 *first, u8 *second);
+extern u16 func_080035D0(u8);
+
+int func_081102F4(void *unused, Event *event, Work *work)
 {
-    volatile u16 fill;
-    AffineSource affine;
-    AffineMatrix matrix;
-    u8 layer_a,layer_b;
-    u16 phase;
-    register u32 next_phase asm("r0");
-    register Event *event_root asm("r6")=event;
-    register Work *work_root asm("r5")=work;
-    asm("" : "+r"(event_root), "+r"(work_root));
-    phase=event_root->phase;
-    switch(phase) {
-    case 0:
-        fill=0xffff;
-        RetailCall_0814186c((const void*)&fill,work_root->expanded,0x01000200);
+    switch (event->state) {
+    case 0: {
+        /* CpuFill16(0xFFFF, work->second, 0x400): the SDK's vu16
+         * temporary, spelled through a pointer until fftadecomp-kit#164.
+         * The ROM loads 0xFFFF into r2 and copies it to r0 before the
+         * store (0x08110346-0x0811034A). */
+        u16 fill;
+        u16 *source = &fill;
+        *source = 0xFFFF;
+        func_0814186C(source, work->second, 0x01000200);
         break;
+    }
     case 1:
         break;
-    case 256:
-        RetailCall_0801db78();
-        DisplayWordView=0;
-        RetailCall_08000a98(RetailCall_080d3af8(),(const void*)0x06005000,work_root,phase);
-        next_phase=event_root->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    case 257: {
-        u32 i=0;
-        do {
-            RetailCall_0814186c(work_root->source+(i<<5),work_root->expanded+(i<<6),6);
-            i=(u8)(i+1);
-        } while(i<=15);
-        next_phase=event_root->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
+    case 0x100:
+        func_0801DB78();
+        data_03003860 = 0;
+        func_08000A98(func_080D3AF8(), (void *)0x06005000, work, 0x100);
+        event->state++;
+        break;
+    case 0x101: {
+        u8 i;
+
+        for (i = 0; i < 16; i++)
+            func_0814186C(work->first[i], work->second[i], 6);
+        event->state++;
+        break;
     }
-    case 258: {
-        void *slot=RetailCall_080d3af8();
-        register u32 count asm("r4");
-        const void *data;
-        count=512;
-        asm("" : "+r"(count));
-        data=(u8*)work_root+count;
-        RetailCall_08000a98(slot,data,(void*)0x06005000,count);
-        RetailCall_08000a98(RetailCall_080d3af8(),data,(void*)0x06005400,count);
-        next_phase=event_root->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
+    case 0x102:
+        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005000, 0x200);
+        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005400, 0x200);
+        event->state++;
+        break;
+    case 0x103: {
+        AffineSource source;
+        AffineTransform transform;
+        u8 first;
+        u8 second;
+        u32 control;
+
+        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005800, 0x200);
+        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005C00, 0x200);
+        func_08003620(1);
+        control = func_08003A74(0x06005000);
+        func_080034B8((u16)func_08003A80(0x0600C000) | 0x8000 | control | 0x80, 2);
+        source.origin_x = 0x3000;
+        source.origin_y = 0x3000;
+        source.display_x = 0x78;
+        source.display_y = 0x50;
+        source.scale_x = 0x100;
+        source.scale_y = 0x100;
+        source.angle = 0;
+        func_08141864(&source, &transform, 1);
+        func_080032F8(&transform, 2);
+        g_control_flags_03000940.bldcnt_lo = 0x84;
+        g_control_flags_03000940.bldy_lo = 0x10;
+        func_0801E610(&first, &second);
+        g_control_flags_03000940.winin_lo =
+            0x3F & ~(func_080035D0(first) | func_080035D0(second));
+        g_control_flags_03000940.winout_lo = 0x10;
+        event->state++;
+        break;
     }
-    case 259: {
-        register u32 character asm("r4");
-        register u32 screen asm("r0");
-        u32 masks;
-        register u32 blend asm("r8");
-        {
-            void *slot=RetailCall_080d3af8();
-            register u32 count asm("r4");
-            const void *data;
-            count=512;
-            asm("" : "+r"(count));
-            data=(u8*)work_root+count;
-            RetailCall_08000a98(slot,data,(void*)0x06005800,count);
-            RetailCall_08000a98(RetailCall_080d3af8(),data,(void*)0x06005c00,count);
-        }
-        RetailCall_08003620(1);
-        character=RetailCall_08003a74((const void*)0x06005000);
-        screen=RetailCall_08003a80((const void*)0x0600c000);
-        asm volatile("mov r2, #128\n\tlsl r2, r2, #8\n\tadd r1, r2, #0\n\torr %0, r1\n\torr %0, %1\n\tmov r1, #128\n\torr %0, r1"
-                     : "+l"(screen) : "l"(character) : "r1", "r2", "cc");
-        RetailCall_080034b8((u16)screen,2);
-        affine.texture_x=12288;
-        affine.texture_y=12288;
-        affine.screen_x=120;
-        affine.screen_y=80;
-        affine.scale_x=256;
-        affine.scale_y=256;
-        affine.angle=0;
-        RetailCall_08141864(&affine,&matrix,1);
-        RetailCall_080032f8(&matrix,2);
-        display_shadow[74]=132;
-        {
-            u8 discarded=display_shadow[78];
-            (void)discarded;
-            blend=16;
-            asm("" : "+r"(blend));
-            ((u8 *)display_shadow)[78]=blend;
-        }
-        RetailCall_0801e610(&layer_a,&layer_b);
-        masks=RetailCall_080035d0(layer_a);
-        masks|=RetailCall_080035d0(layer_b);
-        display_shadow[66]=63&~masks;
-        asm("" : "+r"(blend));
-        {
-            register u8 *byte_address asm("r0")=(u8 *)display_shadow+68;
-            register u32 stored_value asm("r1");
-            asm("" : "+r"(byte_address));
-            (void)*(volatile u8 *)byte_address;
-            stored_value=blend;
-            asm("" : "+r"(stored_value));
-            *byte_address=stored_value;
-        }
-        next_phase=event_root->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    }
-    case 260:
-        next_phase=2;
-    store_phase:
-        event_root->phase=next_phase;
+    case 0x104:
+        event->state = 2;
         break;
     }
     return 0;

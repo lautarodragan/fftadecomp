@@ -48,6 +48,22 @@ source hash, local adaptation, license and validation result. Update
 original ranges, and report attributed imports separately from independent work.
 Do not inflate progress by counting variant files, repeated gates or overlap.
 
+### Re-check the upstream head, including parked files
+
+The pinned import commits go stale. Before reconstructing an uncovered or mixed
+range, list the upstream head's `src/` and `Parked/` for that address and
+compile the file as it is (pin its headers under
+`include/abi/upstream/shubshub/pin-<commit8>/`). Case, 2026-12-29 at shubshub
+`ee15e505`: in lane F alone this gave 17 uncovered functions and 16 pure-C
+replacements for mixed modules, byte-exact after at most an initializer fix;
+five more `Parked/` files were byte-identical (parked for upstream's own proof
+tooling, which this repository does not use) or one volatile qualifier away.
+Counterexample: a parked file can be parked because it really does not match
+(0x080FD6E8 was 12 bytes short until its pair bytes were made volatile), so
+each file still needs the full local and integrated proof. Local `.rodata` from
+array initializers must be replaced first (patterns: "Library objects and
+their original toolchain").
+
 ## Deliver a reviewable change
 
 Submit source, required headers/bindings, selection/index updates and compact
