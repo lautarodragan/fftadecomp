@@ -98,3 +98,18 @@ whose only set the loop pass moves out of the loop keeps its own number.
 | 0x0806F994 (296 B): a pointer spilled to the last slot, after three hoisted loop invariants | Are the "invariants" source variables assigned in the loop body, declared before the late variable? Doing so reproduced the whole slot order | Declaring the late variable last alone only moved it after the earlier source variables; the hoisted temporaries stayed after it |
 | Same function: a pointer set on both arms of a test reached by a shared tail call | Is the variable assigned in each arm (also on the arm that skips the loop)? That gave the original duplicated `add r2,#52; str` on the early arm | Folding the test into `count = 0` or relying on GCSE/loop hoisting of `&menu->list` did not thread the early arm |
 | 0x0808C630 (916 B): callee-saved r6/r7 swapped for one record pointer live across calls | Check the widths of values computed next to it: a u16 cost instead of u32 fixed the pointer's register | Moving the declarations into inner scopes or reordering them did not change the choice |
+
+## Narrowing at call sites and counters
+
+Where a value is narrowed (prototype parameter type, explicit cast, or a
+full-width temporary compared through a cast) changes more than the narrowing
+instructions: an extra LSL/ASR pair or AND-255 creates pseudos that shift the
+register allocation of the whole function. Read every call's argument setup
+for which arguments are actually re-narrowed before deciding the prototype.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x080A84E8 (466 B): a call where only two of ten arguments are sign-narrowed (LSL/ASR #16) and the others are passed as computed | Is the callee declared with full-width parameters and the caller casting only those two (`(s16)(x * 32 + 16)`)? That matched pure C; the earlier candidate needed five inline-asm statements | Declaring the same callee with `s16` parameters narrowed every argument and moved x/abs/step values between r1/r3/r6 and stack slots across the whole loop above the call |
+| 0x080BEAC8 (1,120 B): a byte cursor incremented, stored, and compared as LSL/LSR #24 then `CMP #15; BLS` | Does the source keep `cursor + 1` in a full-width temporary, store it, and compare `(u8)next > 15`? | `if (++cursor > 15)` on a u8 field produced `MOVS r1,#255; ANDS` instead and moved the following stores |
+| Same function: `MOVS r4,#0` scheduled between the two LDRH of a halfword-pair compare | Is the first halfword read into a local before the Boolean is cleared (`u16 p = *(u16 *)&unit->x; allow = 0; if (p == pair) allow = 1;`)? | Reading both halfwords inside the `if` placed `MOVS r4,#0` before the first load; `allow = (a == b)` changed the branch shape |
+| Same function: a grid-end path that returns straight to the shared `return 1` from inside a `do { } while (flag)` | Does the source `return 1` there rather than `break` out of the loop and the switch? `break` made agbcc rotate the loop test to the top | Writing the loop as `for (;;) { ... if (!flag) break; }` made no difference |

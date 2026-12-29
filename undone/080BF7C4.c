@@ -1,3 +1,13 @@
+/* Lane E (2026-12-29) status: one register choice away from exact.
+ * Pure C, no inline asm.  The weapon_19 / selection arms now store their
+ * status directly and `return 1` (the original cross-jumps the first arm into
+ * the shared `strh r0,[r2]` at 0x080BFD90); the per-arm phase locals are what
+ * let loop optimization hoist &PHASE into r8.  Remaining difference, case 4
+ * "previous < distance" block (0x080BFD18): the original loads 0x20E into r0
+ * and builds 0x204 with MOVS/LSLS; this source loads 0x20E into r4 and
+ * reload CSE derives 0x204 as `subs r4,#10`, which shifts the rest by 4 bytes.
+ * Tried without effect: statement order in that block, a local positions
+ * pointer, `positions + index` forms, local types/order in case 4. */
 /* Upstream reuse/adaptation: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c Parked/080BF7C4/080BF7C4.c; retained T04 adaptation. Complete 1516-byte range, currently nonexact. */
 #ifndef GUARD_BATTLE_POSITION_SEARCH_H
 #define GUARD_BATTLE_POSITION_SEARCH_H
@@ -252,26 +262,19 @@ aligned_position:
                 continue;
             if (saved_distance(search) >= distance)
                 continue;
-            {
-                u16 next_status;
-                u16 *status_destination;
-                if (WEAPON(search).weapon_19) {
-                    SearchPhase *phase = &PHASE(search);
-                    WEAPON(search).phase_stack[phase->depth++] = phase->status;
-                    status_destination = &phase->status;
-                    next_status = 3;
-                } else {
-                    SearchPhase *phase;
-                    func_080A84E8(WEAPON(search).selection, search->actor, search->target,
-                                  CURRENT(search).x, CURRENT(search).y, WEAPON(search).range, 0);
-                    phase = &PHASE(search);
-                    WEAPON(search).phase_stack[phase->depth++] = phase->status;
-                    status_destination = &phase->status;
-                    next_status = 2;
-                }
-                *status_destination = next_status;
-                goto running;
+            if (WEAPON(search).weapon_19) {
+                SearchPhase *phase = &PHASE(search);
+                WEAPON(search).phase_stack[phase->depth++] = phase->status;
+                phase->status = 3;
+            } else {
+                SearchPhase *phase;
+                func_080A84E8(WEAPON(search).selection, search->actor, search->target,
+                              CURRENT(search).x, CURRENT(search).y, WEAPON(search).range, 0);
+                phase = &PHASE(search);
+                WEAPON(search).phase_stack[phase->depth++] = phase->status;
+                phase->status = 2;
             }
+            return 1;
         }
         if (WEAPON(search).index >= search->count)
             return 0;

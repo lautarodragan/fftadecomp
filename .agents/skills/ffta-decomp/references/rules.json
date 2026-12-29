@@ -208,6 +208,21 @@
       ],
       "document": "patterns.md",
       "heading": "Spill slots"
+    },
+    {
+      "id": "callnarrow",
+      "keywords": [
+        "call narrowing",
+        "prototype",
+        "argument narrowing",
+        "cast at call",
+        "counter compare",
+        "and 255",
+        "zero-extend compare",
+        "参数截断"
+      ],
+      "document": "patterns.md",
+      "heading": "Narrowing at call sites and counters"
     }
   ]
 }

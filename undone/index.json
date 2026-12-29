@@ -265,32 +265,12 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080A84E8",
-      "rom_offset": 689384,
-      "original_bytes": 466,
-      "module": "CoreRegion30_000A84E8",
-      "source": "undone/080A84E8.c",
-      "source_sha256": "cdc14473efb1279aee3db7d14ef5ed0d12697881a9feb1dde487f2ada5eceaf5",
-      "status": "snapshot_nonexact",
-      "snapshot_source": "reconstruction/src/battle/motion/080a84e8.c",
-      "note": "Snapshot source is nonexact: mismatch: generated 468/466 bytes, 8 differ, first at +0xca"
-    },
-    {
       "address": "0x080A92E4",
       "rom_offset": 692964,
       "original_bytes": 280,
       "module": "CoreConsumer_000A92E4",
       "source": "undone/080A92E4.c",
       "source_sha256": "7aab89b2eaaa8e2ac4b296346f3699371162274c54850b3d2e6876f18d0c8112",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x080AC05C",
-      "rom_offset": 704604,
-      "original_bytes": 3016,
-      "module": "CoreRegionRepair_000AC05C",
-      "source": "undone/080AC05C.c",
-      "source_sha256": "68d5e29223a8b321456b57351624548766ebef53ca0e1fc29d371792f20d1a67",
       "status": "unmatched_candidate"
     },
     {
@@ -348,22 +328,14 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080BEAC8",
-      "rom_offset": 781000,
-      "original_bytes": 1120,
-      "module": "CoreRegion30_000BEAC8",
-      "source": "undone/080BEAC8.c",
-      "source_sha256": "51a81d02ab00f4ca4c750ff89bd1458b87a78b5d3fae71ce4a40a26f4755e8e2",
-      "status": "unmatched_candidate"
-    },
-    {
       "address": "0x080BF7C4",
       "rom_offset": 784324,
       "original_bytes": 1516,
       "module": "CoreRegion30_000BF7C4",
       "source": "undone/080BF7C4.c",
-      "source_sha256": "f9ed802c0b56b51342cb2d04bd07a0cc34cea35ffd7a0caaf5246bbed7551a87",
-      "status": "unmatched_candidate"
+      "source_sha256": "aa2fef174e8e545919d9d72eba93e9500bfdae44ba39bbac9b848e579b756f4f",
+      "status": "unmatched_candidate",
+      "note": "Pure-C candidate, 4 bytes short; one constant register choice differs (see the source header)."
     },
     {
       "address": "0x080D241C",

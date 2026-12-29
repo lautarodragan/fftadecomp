@@ -16455,6 +16455,18 @@
       "sha256": "12afc11b331189fe0a133555d44e0227dd56ec1b8c1077b13eb2539896e1ead9"
     },
     {
+      "name": "func_080A8498",
+      "rom_offset": 689304,
+      "original_bytes": 80,
+      "sha256": "a6b3965c63d1541521d60c98ffd79ef4dab77c0473b1bde9eda54ea1a6d1aeef"
+    },
+    {
+      "name": "CoreRegion30_000A84E8",
+      "rom_offset": 689384,
+      "original_bytes": 466,
+      "sha256": "9a8cc82224e4b5f63dc33fb86b9505a0ef5e96a57a50b47dfddf9e83d792cce9"
+    },
+    {
       "name": "Upstream351_080A86BC",
       "rom_offset": 689852,
       "original_bytes": 48,
@@ -16945,6 +16957,12 @@
       "rom_offset": 737848,
       "original_bytes": 52,
       "sha256": "eda59448cda6fddbb3e6b1db7ad67c8a4c828df668ef3f2854e302aa3cbf8e50"
+    },
+    {
+      "name": "func_080B426C",
+      "rom_offset": 737900,
+      "original_bytes": 12,
+      "sha256": "fcf8fa3d5a5a2e1439423ef4a4d5a5f554f9c0ac245218406ce6cdcc8d854bca"
     },
     {
       "name": "BattleStateDependency_000B4278",
@@ -17773,6 +17791,12 @@
       "rom_offset": 780784,
       "original_bytes": 216,
       "sha256": "193962b3cd752296e2d93409e74d0e3b72bb605eaafcd4677a64212dff264049"
+    },
+    {
+      "name": "CoreRegion30_000BEAC8",
+      "rom_offset": 781000,
+      "original_bytes": 1120,
+      "sha256": "d0101fe4ae244b647b0d4654d19e2763dbbb6c0765ee52237199525cdd21ea47"
     },
     {
       "name": "CoreRegion30_000BEF28",
@@ -32859,8 +32883,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "6b36f20c1ee6b47ac910cfc45d45b7576ae44ed873c4b75133b2806caa3319db",
-  "function_table_sha256": "96652992a90f0eb74f1b55595517e0cece076a8dfd639c729859386da6e683cd",
-  "function_range_count": 5624,
+  "module_set_sha256": "14c689b94d41fe11a9f3613820e06cc14b1844a8ad8fd64256c2bb5883bfc47d",
+  "function_table_sha256": "48a1d4b28bdeb5f817603719f204ea57586303bd1359ad7ccd9ccdd83cd88b70",
+  "function_range_count": 5628,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
