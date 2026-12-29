@@ -927,6 +927,32 @@
       "binary_sha256": "9b66e36f26b094d61539c4790834bd83d102e90433cf5b7e443c268cabbf8c64"
     },
     {
+      "name": "func_080014C8",
+      "kind": "c",
+      "offset": 5320,
+      "size": 524,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/graphics/sprites/080014c8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "func_080014C8"
+      ],
+      "external_symbol_supplement": "asm/interfaces/080014c8.s",
+      "functions": [
+        {
+          "name": "func_080014C8",
+          "offset": 5320,
+          "size": 524
+        }
+      ],
+      "binary_sha256": "6be04b5192e1a3e6776819aa834b155911206bc53444ba3bde476d7b2b14063f"
+    },
+    {
       "name": "func_080016D4",
       "kind": "c",
       "offset": 5844,
@@ -67948,6 +67974,29 @@
       "external_symbol_supplement": "asm/interfaces/08098ce8.s",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "a897285ea11b861c7bee0a53c5d091b43273ea7412457c072057f44e06ab1915"
+    },
+    {
+      "name": "FindUnoccupiedDisplacementPoint",
+      "kind": "c",
+      "offset": 626300,
+      "size": 494,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/battle/08098e7c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "FindUnoccupiedDisplacementPoint",
+          "offset": 626300,
+          "size": 494
+        }
+      ],
+      "binary_sha256": "eea78c3abc460bc746eb516239a2f2383f94a7f49d96331788778580a850dc31"
     },
     {
       "name": "func_0809906C",

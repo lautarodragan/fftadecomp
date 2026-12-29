@@ -245,6 +245,15 @@
       "previous_source_sha256": "269dc7446d4e6dbff9c4b4105c90b6ee7994306de0d89d16cc5026f686fcdb02"
     },
     {
+      "name": "func_080014C8",
+      "entry": "0x080014C8",
+      "source": "src/graphics/sprites/080014c8.c",
+      "domain": "graphics/sprites",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_080016D4",
       "entry": "0x080016D4",
       "source": "src/graphics/sprites/080016d4.c",
@@ -22824,6 +22833,15 @@
       "basis": "existing_declared_native_subsystem",
       "previous_source": "reconstruction/src/jobs/08098ce8.c",
       "previous_source_sha256": "7dbff7696f0a406f88ef7edb9840ef1e3b9f582b330804ddde8066dc541cfb0b"
+    },
+    {
+      "name": "FindUnoccupiedDisplacementPoint",
+      "entry": "0x08098E7C",
+      "source": "src/battle/08098e7c.c",
+      "domain": "battle",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0809906C",

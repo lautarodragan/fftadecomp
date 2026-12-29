@@ -274,6 +274,16 @@
       "upstream_source_sha256": "a6773cef0bd6f67c8e1f02eb3612914bc88652d43e00f5c1fa2a862c48564d83"
     },
     {
+      "name": "func_080014C8",
+      "entry": "0x080014C8",
+      "rom_offset": 5320,
+      "original_bytes": 524,
+      "kind": "c",
+      "source": "src/graphics/sprites/080014c8.c",
+      "source_sha256": "0b5084fba8aa671f4ae2a9be0b334b9d455ec71e35d1b550111f120871eca48d",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_080016D4",
       "entry": "0x080016D4",
       "rom_offset": 5844,
@@ -29323,6 +29333,16 @@
       "kind": "c",
       "source": "src/jobs/08098ce8.c",
       "source_sha256": "7dbff7696f0a406f88ef7edb9840ef1e3b9f582b330804ddde8066dc541cfb0b"
+    },
+    {
+      "name": "FindUnoccupiedDisplacementPoint",
+      "entry": "0x08098E7C",
+      "rom_offset": 626300,
+      "original_bytes": 494,
+      "kind": "c",
+      "source": "src/battle/08098e7c.c",
+      "source_sha256": "f7f633b9b129c7db4caf533c82afe9eddfc735e07c8c0b5edb590f42c078d011",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "func_0809906C",
@@ -62519,6 +62539,10 @@
       "sha256": "6ca32ed4e1d6f018713a2934f99ad3c771eb5e193fe613cfbad37f66a3bd2097"
     },
     {
+      "path": "asm/interfaces/080014c8.s",
+      "sha256": "0614350d876867402d9d18f922255dc73be0a0c30c2d70f12ed1038fb71517bd"
+    },
+    {
       "path": "asm/interfaces/080016d4.s",
       "sha256": "0614350d876867402d9d18f922255dc73be0a0c30c2d70f12ed1038fb71517bd"
     },
@@ -75003,6 +75027,10 @@
       "sha256": "7330bfce4276911b6a65d42a6ad379c4b1869834bca0907475e396f3e871f20e"
     },
     {
+      "path": "src/battle/08098e7c.c",
+      "sha256": "f7f633b9b129c7db4caf533c82afe9eddfc735e07c8c0b5edb590f42c078d011"
+    },
+    {
       "path": "src/battle/08099494.c",
       "sha256": "c62dbdfdd8bf605abe17574b77a3acb06f63067414c496293b9c417c8391b2eb"
     },
@@ -77465,6 +77493,10 @@
     {
       "path": "src/graphics/scrolling/080d9528.c",
       "sha256": "a4e1eae7599f0a68aa56b8f38284f8db1cb1a39781a31d7b8ad04af473de4f69"
+    },
+    {
+      "path": "src/graphics/sprites/080014c8.c",
+      "sha256": "0b5084fba8aa671f4ae2a9be0b334b9d455ec71e35d1b550111f120871eca48d"
     },
     {
       "path": "src/graphics/sprites/080016d4.c",

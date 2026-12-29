@@ -8,7 +8,17 @@
       "source": "undone/08001244.c",
       "source_sha256": "a3d8aa63d2f8f2d41afa8ff38e4ff21725fe21abaa49d7bb88b20dc993491da7",
       "status": "unmatched_candidate",
-      "note": "shubshub ee15e505 src/08001244.c, pinned includes. Pure C, 6 of 120 bytes differ: the loop-invariant addresses of data_03002F58 and data_03003168 get r5/r6 swapped (global-alloc ties at 3 refs over 58 insns; the lower pseudo, data_03002F58, wins). Temporaries, statement order, chained-store order and declaration order did not change the tie."
+      "note": "shubshub ee15e505 src/08001244.c, pinned includes. Pure C, 6 of 120 bytes differ: the loop-invariant addresses of data_03002F58 and data_03003168 get r5/r6 swapped (global-alloc ties at 3 refs over 58 insns; the lower pseudo, data_03002F58, wins). Temporaries, statement order, chained-store order and declaration order did not change the tie. Near-miss lane 2026-12-29: the tie is decided by the translation unit's constant-label counter (GCSE hashes the .LCn names); the function is exact after 9-12 or 16-19 (mod 10) earlier labels, and the current sources of the -O2 functions from 0x080007C8 to 0x08001194 force 72, so the original object most likely starts at 0x080007C8. Selecting it needs that object as one translation unit (patterns.md, \"Constant-pool label numbering\")."
+    },
+    {
+      "address": "0x080018A0",
+      "rom_offset": 6304,
+      "original_bytes": 796,
+      "module": "func_080018A0",
+      "source": "undone/080018A0.c",
+      "source_sha256": "2d324b042f5ac4dcfc193c0731ced6f20d36f216208c5649bea0737e1e8527fb",
+      "status": "unmatched_candidate",
+      "note": "Near-miss lane 2026-12-29: shubshub ee15e505 Parked/080018A0 adapted (volatile OAM views, 0x08A3915C sibling types, in-body matrix copy); 796 bytes, 95 instructions differ, register and stack-slot choices only (details in the file header). The catalogue row stops at 0x08001AF8."
     },
     {
       "address": "0x08005088",
@@ -27,7 +37,7 @@
       "source": "undone/080198D4.c",
       "source_sha256": "f6ab9f8c5a9c2f5898d735938ab250078b664b1f0247180414028b6e2d02f004",
       "status": "unmatched_candidate",
-      "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file."
+      "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file. Near-miss lane 2026-12-29: `(s16)glyph & 0x7FFF` reproduces the mask copy (HImode AND, patterns.md); the ORRS destination (r0 = low byte) still differs; a bounded permuter run (6,000 iterations) found nothing."
     },
     {
       "address": "0x08046A4C",
@@ -105,15 +115,6 @@
       "source_sha256": "24a4c40bb1e193b047ccb7906bf316a64378e0236386f5fb60bcec1bbc37f07d",
       "status": "unmatched_candidate",
       "note": "The retained source is not this function: it defines func_0808CBDC, which src/inventory/0808cbdc.c already covers exactly. 0x0808D624 (6,224 B) has no real candidate: a task step taking (index, &state) with an if-tree over about 13 states (frame 0xA0, state pointer spilled to sp+0x88)."
-    },
-    {
-      "address": "0x08098E7C",
-      "rom_offset": 626300,
-      "original_bytes": 494,
-      "module": "EffectDirect_00098E7C",
-      "source": "undone/08098E7C.c",
-      "source_sha256": "dda3059a9386433407fadd4cd546617897a069a666e6b2177ffe3ba19e8a0b30",
-      "status": "unmatched_candidate"
     },
     {
       "address": "0x0809B88C",

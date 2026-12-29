@@ -165,6 +165,12 @@
       "sha256": "9b66e36f26b094d61539c4790834bd83d102e90433cf5b7e443c268cabbf8c64"
     },
     {
+      "name": "func_080014C8",
+      "rom_offset": 5320,
+      "original_bytes": 524,
+      "sha256": "6be04b5192e1a3e6776819aa834b155911206bc53444ba3bde476d7b2b14063f"
+    },
+    {
       "name": "func_080016D4",
       "rom_offset": 5844,
       "original_bytes": 460,
@@ -15217,6 +15223,12 @@
       "rom_offset": 625896,
       "original_bytes": 402,
       "sha256": "a897285ea11b861c7bee0a53c5d091b43273ea7412457c072057f44e06ab1915"
+    },
+    {
+      "name": "FindUnoccupiedDisplacementPoint",
+      "rom_offset": 626300,
+      "original_bytes": 494,
+      "sha256": "eea78c3abc460bc746eb516239a2f2383f94a7f49d96331788778580a850dc31"
     },
     {
       "name": "func_0809906C",
@@ -33417,8 +33429,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "dd07fb3ef360a67fd660732c0b5fa4e5ae5e8464d3eb894905b9a8760a6f09e0",
-  "function_table_sha256": "8241e8164e5e2a15f5a4bf5becb1f2788dd1dab8cff5f6c0914aa43f993688b9",
-  "function_range_count": 5850,
+  "module_set_sha256": "6f1b0f51d5c3fde421f0cb7d2a618e9b9bd1161af2b237ac900ecbbbb939dbd0",
+  "function_table_sha256": "6ec584005c9dcd67f185afcd0defc70be8135052dfb7ea14170979297249d8ce",
+  "function_range_count": 5852,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
