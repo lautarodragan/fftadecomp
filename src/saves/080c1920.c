@@ -6,7 +6,7 @@ extern u8 CoreFrontier_0009AA10(void *object);
 extern u8 BattleDependency_00133BC4(void *unit);
 extern void *CoreFrontier_000970E8(void *owner, void *unit);
 extern u8 contextFlags;
-asm(".global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n.global CoreFrontier_0009AA10\n.thumb_set CoreFrontier_0009AA10,0x0809aa11\n.global BattleDependency_00133BC4\n.thumb_set BattleDependency_00133BC4,0x08133bc5\n.global CoreFrontier_000970E8\n.thumb_set CoreFrontier_000970E8,0x080970e9\n.global contextFlags\n.set contextFlags,0x030028a0\n");
+
 
 int ContextPassesRelatedUnitRule(struct Context *context)
 {

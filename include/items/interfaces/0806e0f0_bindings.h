@@ -18,8 +18,3 @@ extern const struct ItemPriceRow gChoicePriceRows[];
 extern struct ItemChoiceController *gItemChoiceController;
 /* Existing retail sound entry consumes low16 of a full caller register. */
 extern void PlayChoiceFeedbackSound(u32);
-__asm__(".global gChoiceEconomyState\n.set gChoiceEconomyState,0x02000000");
-__asm__(".global gChoicePriceDefinitions\n.set gChoicePriceDefinitions,0x0851d180");
-__asm__(".global gChoicePriceRows\n.set gChoicePriceRows,0x08528968");
-__asm__(".global gItemChoiceController\n.set gItemChoiceController,0x0200f428");
-__asm__(".global PlayChoiceFeedbackSound\n.thumb_set PlayChoiceFeedbackSound,0x08141541");

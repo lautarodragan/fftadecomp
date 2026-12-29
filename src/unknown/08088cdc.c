@@ -6,7 +6,7 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
 /* 0x08088CDC - 274 bytes: generate a sampled, vertically scaled ring. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     s32 x;

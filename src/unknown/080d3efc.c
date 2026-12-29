@@ -5,4 +5,3 @@ void ReleaseOwnedEffectTask(TaskNode *node)
 {
     RemoveCurrentGroupTask(node);
 }
-__asm__(".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x08005b59");

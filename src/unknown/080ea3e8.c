@@ -1,11 +1,13 @@
+#define ADDRESS_08398A80 0x08398A80
+
 #include "ffta/unsigned_types.h"
 typedef struct { u16 counter, padding; void *child; } TimedChildWork;
-extern void ReadLayers(u8 *, u8 *) __asm__("0x0801E610");
-extern void *CreateTimedChild(u32,u32,u32,const void *,void *) __asm__("0x080D979C");
-extern void ConfigureTimedChild(void *,u32,u32,u32) __asm__("0x080D984C");
-extern void BeginChildClose(void *) __asm__("0x080D9B38");
-extern void CloseChild(void *) __asm__("0x080D9B58");
-extern void MarkScrollDirty(void) __asm__("0x0801B878");
+extern void ReadLayers(u8 *, u8 *) __asm__("ReadLayers");
+extern void *CreateTimedChild(u32,u32,u32,const void *,void *) __asm__("CreateTimedChild");
+extern void ConfigureTimedChild(void *,u32,u32,u32) __asm__("ConfigureTimedChild");
+extern void BeginChildClose(void *) __asm__("BeginChildClose");
+extern void CloseChild(void *) __asm__("CloseChild");
+extern void MarkScrollDirty(void) __asm__("MarkScrollDirty");
 u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
 {
     switch (*phase) {
@@ -22,7 +24,7 @@ u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
             __asm__("" : "+r" (firstValue));
             layer=second;
             if (layer>*firstValue) layer=*firstValue;
-            work->child=CreateTimedChild(2,layer,0,(const void *)0x08398A80,parent);
+            work->child=CreateTimedChild(2,layer,0,(const void *)ADDRESS_08398A80,parent);
             ConfigureTimedChild(work->child,0,16,143);
             work->counter=210;
             ++*phase;

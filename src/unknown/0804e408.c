@@ -18,7 +18,7 @@ extern void ExitMessagePanel(void *);
 extern void RefreshMessageSelection(void *);
 extern void RestoreMessageMenu(void *);
 extern void UpdateMessageMenu(void *);
-__asm__(".global gMessageMenuRoot\n.set gMessageMenuRoot,0x201f548\n.global InitializeMessageMenu\n.thumb_set InitializeMessageMenu,0x804ed6d\n.global WaitMessageMenu\n.thumb_set WaitMessageMenu,0x804ef69\n.global QueryMessageExit\n.thumb_set QueryMessageExit,0x8050e15\n.global QueryMessageContinue\n.thumb_set QueryMessageContinue,0x804ef91\n.global ResetMessageMenu\n.thumb_set ResetMessageMenu,0x804f061\n.global WaitMessageTransition\n.thumb_set WaitMessageTransition,0x804f0f5\n.global UpdateMessageInput\n.thumb_set UpdateMessageInput,0x804f14d\n.global TickMessageMenu\n.thumb_set TickMessageMenu,0x804f371\n.global ExitMessagePanel\n.thumb_set ExitMessagePanel,0x8050de9\n.global RefreshMessageSelection\n.thumb_set RefreshMessageSelection,0x8050e1d\n.global RestoreMessageMenu\n.thumb_set RestoreMessageMenu,0x8050e29");
+
 unsigned StepMenuMessage(void *ignored,struct MenuMessage *message,struct MessageMenuContext *ctx) {
  struct MessageSelectionRecord *record;
  switch(message->state) {

@@ -1,9 +1,9 @@
 #include "ffta/unsigned_types.h"
-extern u8 * volatile JobMenuOwner asm("0x03002818");
-extern void *JobMenuResources[] asm("0x03000e30");
+extern u8 * volatile JobMenuOwner asm("JobMenuOwner");
+extern void *JobMenuResources[] asm("JobMenuResources");
 extern u16 *ResolveJobMenuCell(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void PrepareJobMenuObject(void*,u32) asm("RetailCall_0804c7a0");
-asm(".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n.global RetailCall_0804c7a0\n.thumb_set RetailCall_0804c7a0,0x0804c7a1\n");
+
 void InitializeJobSelectionRow(void) asm("CoreScene34_00080E00");
 void InitializeJobSelectionRow(void)
 {

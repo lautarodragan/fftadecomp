@@ -28,20 +28,20 @@ typedef char EntranceLayout[sizeof(struct Entrance)==68?1:-1];
 typedef char ActorHeightOffset[OFF(struct Actor,height)==10?1:-1];
 typedef char ActorVariantOffset[OFF(struct Actor,variant)==31?1:-1];
 typedef char ActorObjectOffset[OFF(struct Actor,object)==84?1:-1];
-asm(".global content_bank\n.set content_bank,0x854cd54");
-asm(".global display_shadow\n.set display_shadow,0x3000940");
-asm(".global update_object\n.set update_object,0x8394034");
-asm(".global ReadUnitStatusBit12\n.thumb_set ReadUnitStatusBit12,0x80c8299");
-asm(".global FindUnitPoolSlot\n.thumb_set FindUnitPoolSlot,0x80c83a5");
-asm(".global InitializeUnitFromTemplate\n.thumb_set InitializeUnitFromTemplate,0x80c9645");
-asm(".global FindOrCreateActor\n.thumb_set FindOrCreateActor,0x8092441");
-asm(".global SetActorState\n.thumb_set SetActorState,0x809836d");
-asm(".global PlayEnabledSound\n.thumb_set PlayEnabledSound,0x8141521");
-asm(".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x8096d7d");
-asm(".global CollectContextListPayloadsAt10\n.thumb_set CollectContextListPayloadsAt10,0x8099cdd");
-asm(".global ReadContentValue0\n.thumb_set ReadContentValue0,0x80c84f5");
-asm(".global ReadContentValue1\n.thumb_set ReadContentValue1,0x80c8531");
-asm(".global __divsi3\n.thumb_set __divsi3,0x81426b9");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* The observed pointer is word1 of the bank link at base+1160. */
 struct TemplateBankLink {u32 unknown; const struct UnitTemplate *templates;};
 

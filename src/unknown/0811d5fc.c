@@ -75,23 +75,3 @@ u32 AdvanceActorSevenFrameTwelveEffect(void *owner,struct SceneContext *context,
     }
     return 0;
 }
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080D49FC\n.thumb_set RetailCall_080D49FC,0x080d49fd");
-__asm__(".global RetailCall_080D4B64\n.thumb_set RetailCall_080D4B64,0x080d4b65");
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8,0x080035a9");
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C,0x080d3e9d");
-__asm__(".global RetailCall_080D3F84\n.thumb_set RetailCall_080D3F84,0x080d3f85");
-__asm__(".global RetailCall_080D4704\n.thumb_set RetailCall_080D4704,0x080d4705");
-__asm__(".global RetailCall_080DBB14\n.thumb_set RetailCall_080DBB14,0x080dbb15");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_080D4D2C\n.thumb_set RetailCall_080D4D2C,0x080d4d2d");
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08,0x080d3f09");
-__asm__(".global RetailCall_080D4774\n.thumb_set RetailCall_080D4774,0x080d4775");
-__asm__(".global RetailCall_080D4020\n.thumb_set RetailCall_080D4020,0x080d4021");
-__asm__(".global RetailCall_080DBA5C\n.thumb_set RetailCall_080DBA5C,0x080dba5d");
-__asm__(".global gSceneDisplayFlags\n.set gSceneDisplayFlags,0x03000940");
-__asm__(".global gSceneObjectDefinition\n.set gSceneObjectDefinition,0x088f1b54");
-__asm__(".global gEffectResource\n.set gEffectResource,0x0894d6a8");
-__asm__(".global gSecondaryA\n.set gSecondaryA,0x0894c9b0");
-__asm__(".global gSecondaryB\n.set gSecondaryB,0x0894ac90");
-__asm__(".global gSceneOverlay\n.set gSceneOverlay,0x083a70ac");

@@ -5,7 +5,7 @@ struct ChoiceTaskEvent { u16 code; u8 unspecified2_27[26]; };
 typedef char ChoiceTaskEventSize28[sizeof(struct ChoiceTaskEvent)==28?1:-1];
 extern struct ChoicePayload *GetTaskPayload(struct TaskNode *);
 extern u32 InvokeTaskCallback(struct TaskNode *,void *);
-asm(".global GetTaskPayload\n.thumb_set GetTaskPayload,0x08005bfd\n.global InvokeTaskCallback\n.thumb_set InvokeTaskCallback,0x08005c05");
+;
 void AdvanceApplicationChildChoice(struct TaskNode *node)
 {
     struct ChoicePayload *payload = GetTaskPayload(node);

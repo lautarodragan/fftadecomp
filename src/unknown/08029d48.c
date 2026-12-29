@@ -2,7 +2,7 @@
 struct Surface { u8 unknown00[20]; u16 *buffer20; };
 extern struct Surface gSurface;
 extern void RenderNumber(struct Surface*,u8,u8,u8,u32,u8);
-__asm__(".global gSurface\n.set gSurface,0x030008b0\n.global RenderNumber\n.thumb_set RenderNumber,0x08029689");
+
 
 void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette) __asm__("CoreGlobal36_00029D48");
 void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette)

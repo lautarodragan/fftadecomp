@@ -9,4 +9,3 @@ void ConcatenateFiveEncodedText(u8 *out, const u8 *a, const u8 *b, const u8 *c, 
     out += (u16)CopyEncodedText(out, d);
     CopyEncodedText(out, e);
 }
-asm(".thumb_set CopyEncodedText,0x08018c25\n");

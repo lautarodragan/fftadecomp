@@ -1,10 +1,11 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_02001F30 0x02001F30
 
 u32 CountRandomItemSlots(void)
 {
     u8 slot_index = 0;
     u8 nonempty_slot_count = 0;
-    const u16 *const random_item_choices = (const u16 *)0x02001F30;
+    const u16 *const random_item_choices = (const u16 *)ADDRESS_02001F30;
 
     do {
         if (random_item_choices[slot_index] != 0)

@@ -89,25 +89,25 @@ u32 AdvancePositionedActorOptionRestoreSequence(TaskNode *task,struct RestoreEve
     }
     return 0;
 }
-__asm__(".global CreateRestoreInitial\n.thumb_set CreateRestoreInitial,0x80e03f9");
-__asm__(".global CleanupRestoreInputs\n.thumb_set CleanupRestoreInputs,0x80d38b5");
-__asm__(".global PollRestoreInitial\n.thumb_set PollRestoreInitial,0x80e05dd");
-__asm__(".global CountRestoreTargets\n.thumb_set CountRestoreTargets,0x80d8859");
-__asm__(".global GetRestoreTarget\n.thumb_set GetRestoreTarget,0x80dd4a5");
-__asm__(".global ProjectRestoreTarget\n.thumb_set ProjectRestoreTarget,0x80dd749");
-__asm__(".global CreateRestorePositioned\n.thumb_set CreateRestorePositioned,0x80d6099");
-__asm__(".global CreateRestoreSecondary\n.thumb_set CreateRestoreSecondary,0x80dcfe5");
-__asm__(".global CreateRestoreStage\n.thumb_set CreateRestoreStage,0x80dfd8d");
-__asm__(".global ReadProjectedOption\n.thumb_set ReadProjectedOption,0x80dbc59");
-__asm__(".global TestRestoreTargetBit7\n.thumb_set TestRestoreTargetBit7,0x80dd581");
-__asm__(".global CreateRestoreAuxiliary\n.thumb_set CreateRestoreAuxiliary,0x80d4705");
-__asm__(".global SetRestoreActorMode\n.thumb_set SetRestoreActorMode,0x80de10d");
-__asm__(".global PollRestorePositioned\n.thumb_set PollRestorePositioned,0x80d6135");
-__asm__(".global PollRestoreAuxiliary\n.thumb_set PollRestoreAuxiliary,0x80d4775");
-__asm__(".global PollRestoreSecondary\n.thumb_set PollRestoreSecondary,0x80dba5d");
-__asm__(".global WriteProjectedOption\n.thumb_set WriteProjectedOption,0x80dbc19");
-__asm__(".global RestoreInitialResource\n.set RestoreInitialResource,0x839ea24");
-__asm__(".global RestorePositionedResource\n.set RestorePositionedResource,0x839ea3c");
-__asm__(".global RestoreStageResource\n.set RestoreStageResource,0x839ea9c");
-__asm__(".global RestoreAuxiliaryResource\n.set RestoreAuxiliaryResource,0x894bdf8");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

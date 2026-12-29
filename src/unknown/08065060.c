@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4BC 0x0836d4bc
+
 #include "engine/tasks/task_tree.h"
 typedef signed short s16;
 union ChoiceSlot {
@@ -13,8 +15,8 @@ struct ChoicePayload {
 };
 typedef void (*CopyChoiceBytes)(void *, const void *, u32);
 extern struct ChoicePayload *GetChoicePayload(TaskNode *);
-asm(".global GetChoicePayload\n.thumb_set GetChoicePayload,0x08005bfd\n");
-#define COPY_CHOICE_BYTES (*(CopyChoiceBytes *)0x0836d4bc)
+
+#define COPY_CHOICE_BYTES (*(CopyChoiceBytes *)ADDRESS_0836D4BC)
 /* Application menu result codec. The narrow unsigned decrement is preserved
  * before each arm's SIGNED16 index interpretation; no zero-selection guard.
  * Copy arms reload owner after the actual opaque copy callback.

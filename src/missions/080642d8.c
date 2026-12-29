@@ -10,7 +10,6 @@ extern struct SaveImage live_save;
 extern union ControllerState *controller;
 extern void WriteSaveByte(u16,u8);
 extern void ResetSceneHardware(void);
-asm(".global live_save\n.set live_save,0x02000000\n.global controller\n.set controller,0x0200f450\n.global ResetSceneHardware\n.thumb_set ResetSceneHardware,0x08004c41");
 typedef char SaveLayout[sizeof(struct SaveImage)==0x21a0?1:-1];
 
 void ResetSaveModeAndScheduleSelection(void)

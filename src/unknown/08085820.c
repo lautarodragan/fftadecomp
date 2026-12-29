@@ -10,14 +10,7 @@ extern s32 SignedRemainder(s32, s32);
 extern void SortJobRowKeys(u16 *, s32, s32);
 extern void ConfigureJobRow(void *, u16, u32, u8, u8, u32, u32,
                             const u8 *, const u8 *, u16, s8);
-__asm__(".global JobMenuOwner\n.set JobMenuOwner,0x03002818\n"
-        ".global JobMenuResources\n.set JobMenuResources,0x03000e30\n"
-        ".global JobRowFrames\n.set JobRowFrames,0x0894eae0\n"
-        ".global JobRowGraphics\n.set JobRowGraphics,0x0894eb6c\n"
-        ".global PrepareJobRow\n.thumb_set PrepareJobRow,0x0804c7a1\n"
-        ".global SignedRemainder\n.thumb_set SignedRemainder,0x08142951\n"
-        ".global SortJobRowKeys\n.thumb_set SortJobRowKeys,0x0808a159\n"
-        ".global ConfigureJobRow\n.thumb_set ConfigureJobRow,0x0804c525");
+
 #define WORD_AT(p,o) (*(s32 *)((u8 *)(p)+(o)))
 u32 UpdateJobRowsAndSlide(void) __asm__("CoreScene34_00085820");
 u32 UpdateJobRowsAndSlide(void)

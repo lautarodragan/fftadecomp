@@ -41,7 +41,3 @@ s32 OriginalActionCallback_0011896C(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global gAuthoredCallbacks\n.set gAuthoredCallbacks,0x083a60c8\n.global gAuthoredPayloadSizes\n.set gAuthoredPayloadSizes,0x083a60dc\n");
-asm(".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n");
-asm(".global RetailCall_080d38b4\n.thumb_set RetailCall_080d38b4,0x080d38b5\n");
-asm(".global RetailCall_080e051c\n.thumb_set RetailCall_080e051c,0x080e051d\n");

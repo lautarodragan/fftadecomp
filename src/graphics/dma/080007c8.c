@@ -1,6 +1,7 @@
 #include "graphics/dma.h"
 
 enum {
+    DMA_NON_CARTRIDGE_ADDRESS_LIMIT = 0x07FFFFFF,
     DMA_REQUEST_MODE1_DEFER = 1,
     DMA_REQUEST_FIXED_SOURCE = 2,
     DMA_REQUEST_COMPLETE = 0x80,
@@ -38,7 +39,7 @@ void ProcessDmaQueue(void)
             loaded_source = request->source;
             /* Keep the retail load and live source copy distinct for agbcc. */
             __asm__ volatile ("" : "+r" (loaded_source));
-            cartridge_limit = 0x07ffffff;
+            cartridge_limit = DMA_NON_CARTRIDGE_ADDRESS_LIMIT;
             source = loaded_source;
             if (source > cartridge_limit ||
                 request->destination > cartridge_limit) {

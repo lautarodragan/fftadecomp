@@ -3,9 +3,7 @@ extern const u32 SceneRelativeBook[];
 extern u8 EwramSceneState[];
 extern u8 *LookupSceneScriptRecord(u32);
 extern u32 UnsignedRemainder(u32, u32);
-__asm__(".global EwramSceneState\n.set EwramSceneState,0x02000000\n.global SceneRelativeBook\n.set SceneRelativeBook,0x089c1484\n"
-        ".global LookupSceneScriptRecord\n.thumb_set LookupSceneScriptRecord,0x08009a15\n"
-        ".global UnsignedRemainder\n.thumb_set UnsignedRemainder,0x08142ab1");
+
 static inline u16 CurrentSceneRecordId(void)
 {
     register u32 root __asm__("r0") = (u32)EwramSceneState;

@@ -18,5 +18,3 @@ void QueueSceneAction44(struct SceneCommandOwner *owner)
     seed.owner=owner;
     CreateSceneCommandTask(ProcessSceneAction44,68,(const u32 *)&seed,0);
 }
-__asm__(".global ProcessSceneAction44\n.thumb_set ProcessSceneAction44,0x0812ba09\n"
-        ".global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

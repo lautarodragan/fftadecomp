@@ -20,7 +20,3 @@ void RestoreBattleRecordDirections(u8 selector, struct Record *excluded, void *f
 }
 
 /* Original Thumb call-site identities; aliases emit no instructions. */
-__asm__(".global RetailCall_0800a654\n.thumb_set RetailCall_0800a654, 0x800a655");
-__asm__(".global RetailCall_0800a668\n.thumb_set RetailCall_0800a668, 0x800a669");
-__asm__(".global RetailCall_080dcd08\n.thumb_set RetailCall_080dcd08, 0x80dcd09");
-__asm__(".global RetailCall_080de278\n.thumb_set RetailCall_080de278, 0x80de279");

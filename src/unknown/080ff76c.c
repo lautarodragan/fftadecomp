@@ -119,26 +119,26 @@ u32 AdvanceTargetFlagSelectedResourceSequence(TaskNode *task,struct FlagSequence
     }
     return 0;
 }
-__asm__(".global CreateFlagInitial\n.thumb_set CreateFlagInitial,0x80e03f9");
-__asm__(".global CleanupFlagInputs\n.thumb_set CleanupFlagInputs,0x80d38b5");
-__asm__(".global PollFlagInitial\n.thumb_set PollFlagInitial,0x80e05dd");
-__asm__(".global ShouldSkipFlagSequence\n.thumb_set ShouldSkipFlagSequence,0x80d3b55");
-__asm__(".global CreateFlagActorSequence\n.thumb_set CreateFlagActorSequence,0x80ddf69");
-__asm__(".global ConfigureFlagRecord\n.thumb_set ConfigureFlagRecord,0x80dc12d");
-__asm__(".global IsFlagQueueBusy\n.thumb_set IsFlagQueueBusy,0x80d8b4d");
-__asm__(".global CountFlagTargets\n.thumb_set CountFlagTargets,0x80d8859");
-__asm__(".global GetFlagTarget\n.thumb_set GetFlagTarget,0x80dd4a5");
-__asm__(".global ProjectFlagTarget\n.thumb_set ProjectFlagTarget,0x80dd749");
-__asm__(".global TestFlagTargetBit7\n.thumb_set TestFlagTargetBit7,0x80dd581");
-__asm__(".global CreateFlagPositioned\n.thumb_set CreateFlagPositioned,0x80d6099");
-__asm__(".global CreateFlagSecondary\n.thumb_set CreateFlagSecondary,0x80dcfe5");
-__asm__(".global CreateFlagStage\n.thumb_set CreateFlagStage,0x80dfd8d");
-__asm__(".global PollFlagPositioned\n.thumb_set PollFlagPositioned,0x80d6135");
-__asm__(".global IsFlagActorFinished\n.thumb_set IsFlagActorFinished,0x80de245");
-__asm__(".global PollFlagSecondary\n.thumb_set PollFlagSecondary,0x80dba5d");
-__asm__(".global FlagCopiedResources\n.set FlagCopiedResources,0x8149dd0");
-__asm__(".global FlagInitialResource\n.set FlagInitialResource,0x839e3c0");
-__asm__(".global FlagSetupResource\n.set FlagSetupResource,0x839e41c");
-__asm__(".global FlagSecondaryResource\n.set FlagSecondaryResource,0x839e408");
-__asm__(".global FlagStageRows\n.set FlagStageRows,0x839e420");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

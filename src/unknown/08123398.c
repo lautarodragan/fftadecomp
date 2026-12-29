@@ -1,46 +1,32 @@
+/* Source reuse/adaptation: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c, Parked/08123398/08123398.c, Git blob 4cccab0307025b9966c8b54054c86e20831685a8. Upstream contributors; Original upstream notices retained. Minimal header-path/entry-name and normal declarative link bindings; no independent authored recovery credit. */
 #include "ffta/types.h"
-typedef union SceneMotionFirstWord {
-    struct { u32 selector : 8; u32 unused : 24; } selector_view;
-    struct { u8 selector, mode; s16 delta_x; } fields;
-    u32 word;
-} SceneMotionFirstWord;
-typedef union SceneMotionSecondWord {
-    struct { s16 delta_y; u16 argument; } fields;
-    u32 word;
-} SceneMotionSecondWord;
-typedef char first_word_size[sizeof(SceneMotionFirstWord)==4 ? 1:-1];
-typedef char second_word_size[sizeof(SceneMotionSecondWord)==4 ? 1:-1];
-extern void ComputeSceneMotionDeltas(u32, s32, s32, s16 *, s16 *);
-extern void CreateSceneMotionTask(void *, u32, u32);
 
-typedef struct SceneMotionPayload {
-    SceneMotionFirstWord first;
-    SceneMotionSecondWord second;
-} SceneMotionPayload;
+/* Complete [0x08123398, 0x081233F8): 96 bytes, 42 instructions and the
+ * literal words 0xFFFFFF00 and 0x00000115.  The eight-byte argument record
+ * is built on the stack, its coordinates are resolved in place by
+ * func_08124E74 (&x in r3, &y in the outgoing stack word), and it is passed
+ * by value in r1/r2 to func_08127B80, as func_08123320 does. */
 
-/* The constructor copies the physical first word, then replaces only selector. */
-static inline SceneMotionFirstWord WithMotionSelector(u8 selector, SceneMotionFirstWord first)
+typedef struct {
+    u32 selector : 8;
+    u32 mode : 8;
+    s16 x;
+    s16 y;
+    u16 value;
+} ScriptArguments;
+
+void func_08124E74(u8 selector, s8 x, s8 y, s16 *out_x, s16 *out_y);
+void func_08127B80(void *context, ScriptArguments arguments);
+
+u32 Scene51_00123398(void *context, const u8 *script)
 {
-    first.selector_view.selector = selector;
-    return first;
-}
+    ScriptArguments arguments;
 
-u32 Scene51_00123398(void *context, const u8 *command)
-{
-    SceneMotionPayload payload;
-    u32 selector = command[1];
-    u32 preserve_upper_bytes = 0xffffff00u;
-    /* The original prepares selector and its preserve mask before copying the
-       physical word. Both are initialized inputs; this emits no instructions. */
-    asm("" : : "r"(selector), "r"(preserve_upper_bytes));
-    payload.first = WithMotionSelector(selector, payload.first);
-    ComputeSceneMotionDeltas(payload.first.fields.selector,
-                             (s8)command[2], (s8)command[3],
-                             &payload.first.fields.delta_x, &payload.second.fields.delta_y);
-    payload.first.fields.mode = command[4];
-    payload.second.fields.argument = command[5] | ((u32)command[6] << 8);
-    CreateSceneMotionTask(context, payload.first.word, payload.second.word);
+    arguments.selector = script[1];
+    func_08124E74(arguments.selector, (s8)script[2], (s8)script[3],
+                  &arguments.x, &arguments.y);
+    arguments.mode = script[4];
+    arguments.value = script[5] | (script[6] << 8);
+    func_08127B80(context, arguments);
     return 0x115;
 }
-asm(".global ComputeSceneMotionDeltas\n.thumb_set ComputeSceneMotionDeltas,0x08124e75\n"
-    ".global CreateSceneMotionTask\n.thumb_set CreateSceneMotionTask,0x08127b81");

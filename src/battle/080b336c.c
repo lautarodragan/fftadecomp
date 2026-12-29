@@ -86,14 +86,20 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
         int x=node->x;
         sources[1]=GetDirectionalTransfer(shifted_x,z,x,z);
     }
-    root->owned_buffer=AllocateTransferBuffer(512);
     {
+        u8 *allocation;
+        register u8 **store_cell asm("r1");
         register u8 **buffer_cell asm("r5");
-        /* Actual zero index and buffer-cell pointer copy, before the source
-         * cursor definition. The C compiler owns the stack-object address. */
-        asm volatile("mov %0,#0\n\tadd %1,%2,#0"
-                     : "=&l"(index), "=&l"(buffer_cell)
-                     : "l"(&root->owned_buffer) : "cc");
+        allocation=AllocateTransferBuffer(512);
+        /* The original full address first serves the allocation store in R1.
+         * Only after that store and zero-index definition does its copy become
+         * the saved cell used for per-frame post-call reloads. */
+        store_cell=&root->owned_buffer;
+        asm("" : "+l"(store_cell));
+        *store_cell=allocation;
+        index=0;
+        buffer_cell=store_cell;
+        asm("" : "+l"(index), "+l"(buffer_cell));
         source_cursor=sources;
         do {
             ExtractTransferFrame(*source_cursor++,*buffer_cell+128*index,(u16)angle,1);
@@ -112,15 +118,3 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
         } while(index<root->target_count);
     }
 }
-asm(".thumb_set QuantizeTransferAngle,0x080a8431\n"
-    ".thumb_set GetTransferRegistry,0x08099c31\n"
-    ".thumb_set GetTransferOwner,0x08021b1d\n"
-    ".thumb_set SelectTransferRange,0x08021c91\n"
-    ".thumb_set GetTransferHandle,0x08021b9d\n"
-    ".thumb_set SetTransferHandleRange,0x08021c85\n"
-    ".thumb_set GetDirectionalTransfer,0x080a83ed\n"
-    ".thumb_set AllocateTransferBuffer,0x08022841\n"
-    ".thumb_set ExtractTransferFrame,0x08005319\n"
-    ".thumb_set QueueActorTransfer,0x08000add\n"
-    ".thumb_set CollectTransferTargets,0x08099cdd\n"
-    ".thumb_set GetTargetHandleWord,0x08021de1\n");

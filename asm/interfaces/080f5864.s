@@ -1,0 +1,50 @@
+.syntax unified
+.thumb
+.global AlternatingTargetChild
+.thumb_set AlternatingTargetChild, 0x080f5711
+.global CancelAlternatingActorSequence
+.thumb_set CancelAlternatingActorSequence, 0x080dba51
+.global CleanupAlternatingInputs
+.thumb_set CleanupAlternatingInputs, 0x080d38b5
+.global CountAlternatingRecordEntries
+.thumb_set CountAlternatingRecordEntries, 0x080dd495
+.global CountAlternatingTargets
+.thumb_set CountAlternatingTargets, 0x080d8859
+.global CreateAlternatingActorSequence
+.thumb_set CreateAlternatingActorSequence, 0x080ddf69
+.global CreateAlternatingInitial
+.thumb_set CreateAlternatingInitial, 0x080e03f9
+.global CreateAlternatingMotion
+.thumb_set CreateAlternatingMotion, 0x080dcfe5
+.global CreateAlternatingProjected
+.thumb_set CreateAlternatingProjected, 0x080d6099
+.global CreateAlternatingSequence
+.thumb_set CreateAlternatingSequence, 0x080d4725
+.global CreateAlternatingStage
+.thumb_set CreateAlternatingStage, 0x080dfd8d
+.global CreateAlternatingTask
+.thumb_set CreateAlternatingTask, 0x08005b6d
+.global GetAlternatingTarget
+.thumb_set GetAlternatingTarget, 0x080dd4a5
+.global IsAlternatingActionBusy
+.thumb_set IsAlternatingActionBusy, 0x080d8b4d
+.global IsAlternatingActorFinished
+.thumb_set IsAlternatingActorFinished, 0x080de1f1
+.global PollAlternatingChildren
+.thumb_set PollAlternatingChildren, 0x080e0571
+.global PollAlternatingInitial
+.thumb_set PollAlternatingInitial, 0x080e05dd
+.global PollAlternatingMotion
+.thumb_set PollAlternatingMotion, 0x080dba5d
+.global PollAlternatingProjected
+.thumb_set PollAlternatingProjected, 0x080d6135
+.global PollAlternatingSequence
+.thumb_set PollAlternatingSequence, 0x080d4775
+.global ProjectAlternatingActor
+.thumb_set ProjectAlternatingActor, 0x080dbdc9
+.global ReplaceAlternatingActorSequence
+.thumb_set ReplaceAlternatingActorSequence, 0x080de4f5
+.global SetAlternatingActorPhase
+.thumb_set SetAlternatingActorPhase, 0x080de3bd
+.global TouchAlternatingTarget
+.thumb_set TouchAlternatingTarget, 0x080dbffd

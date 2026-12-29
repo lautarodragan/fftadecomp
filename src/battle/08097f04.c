@@ -29,18 +29,18 @@ struct CoordinateSearch {
 };
 typedef void (*ObjectWordCallback)(struct BattleObject *, s32);
 typedef u32 (*NodeVisitor)(void *, void *);
+extern const ObjectWordCallback ObjectWordCallbackSlot __asm__("Import_08097F04_ObjectWordCallback");
 extern void UpdateObjectCoordinates(struct BattleObject *, s32, s32, s32);
 extern s32 ReadAdmissibleBattleCell(s32, s32);
 extern void VisitBattleRecords(struct ListOwner *, NodeVisitor, void *);
 extern u32 SelectActorAtCoordinates(void *, void *);
-__asm__(".global UpdateObjectCoordinates\n.thumb_set UpdateObjectCoordinates,0x0808efcd\n.global ReadAdmissibleBattleCell\n.thumb_set ReadAdmissibleBattleCell,0x0809d79d\n.global VisitBattleRecords\n.thumb_set VisitBattleRecords,0x080c7cc1\n.global SelectActorAtCoordinates\n.thumb_set SelectActorAtCoordinates,0x0809abb1\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");
 typedef char registry_offset_check[(u32)&((struct BattleActorView *)0)->registry==128?1:-1];
 /* Keep the observed first halfword load out of combine's commuted PLUSmem.
  * The initialized HI operand constraint emits no instructions. */
 #define READ_COORD_OFFSET(field) ({ u16 offset_value = (field); __asm__("" : "+r"(offset_value)); offset_value; })
-/* Original post-callback X operand occupies R5 while R2 becomes signed Y. */
-#define READ_POST_X(field) ({ register u32 post_x __asm__("r5"); \
-    __asm__("ldrh %0,%1" : "=l"(post_x) : "m"(field)); post_x; })
+/* Actual post-callback halfword is zero-extended to the machine-word
+ * working value before the signed sum consumer. No empty template here. */
+#define READ_POST_X(field) ({ register u32 post_x __asm__("r5") = (u32)(field); post_x; })
 /* Preserve the original signed-cell extraction and distinct live reloads. */
 u32 UpdateBattleActorObjects(struct BattleActorView *, struct BattleRegistry *)
     __asm__("CoreClosure31_00097F04");
@@ -95,9 +95,9 @@ u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistr
     search.x = query_x;
     search.y = query_y;
     VisitBattleRecords(search_registry->records, SelectActorAtCoordinates, &search);
-    /* Actual initialized query result read; SI memory operand carries the
-     * compiler's real SP8 address, not a hard-coded stack offset. */
-    __asm__("ldr %0,%1" : "=l"(found) : "m"(search.found));
+    /* Fresh full pointer written by the real visitor; its actual lifetime
+     * ends at the found Y read, with no intervening callback. */
+    found = search.found;
     if (found != 0 && found != actor) {
         actor_y = actor->y;
         found_y = found->y;
@@ -107,7 +107,7 @@ u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistr
     }
     if (actor->flags & 4)
         goto done;
-    (*(const ObjectWordCallback *)0x08394040)(actor->secondary_object, -2);
+    (ObjectWordCallbackSlot)(actor->secondary_object, -2);
     UpdateObjectCoordinates(actor->secondary_object,
                             (s16)(READ_COORD_OFFSET(actor->x_offset) + READ_POST_X(actor->x)),
                             (s16)((u32)cell_value << 4),

@@ -17,22 +17,7 @@ extern u32 TestRecordFlag7(const void *);
 extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
 extern const u8 gOpeningSequence[],gFirstChildEntry[],gSecondChildEntry[],gThirdChildEntry[],gStageSequence[];
-__asm__(
- ".global gOpeningSequence\n.set gOpeningSequence,0x0839753c\n"
- ".global gFirstChildEntry\n.set gFirstChildEntry,0x080e6a49\n"
- ".global gSecondChildEntry\n.set gSecondChildEntry,0x080e6b11\n"
- ".global gThirdChildEntry\n.set gThirdChildEntry,0x080e6d55\n"
- ".global gStageSequence\n.set gStageSequence,0x08397664\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x080d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x080e05dd\n"
- ".global PollDefinitionChild\n.thumb_set PollDefinitionChild,0x080e051d\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x080d8859\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x080dd4a5\n"
- ".global TestRecordFlag7\n.thumb_set TestRecordFlag7,0x080dd581\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x08005b6d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080dfd8d\n"
-);
+
 s32 AdvanceAuthoredPairedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E6E10");
 s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {

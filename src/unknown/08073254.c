@@ -1,6 +1,6 @@
 #include "ffta/unsigned_types.h"
 extern u8 *volatile gEquipmentMenuOwner;
-__asm__(".global gEquipmentMenuOwner\n.set gEquipmentMenuOwner,0x03002818");
+
 void AdvanceEquipmentPreviewTransitions(void) __asm__("CoreScene34_00073254");
 void AdvanceEquipmentPreviewTransitions(void)
 {

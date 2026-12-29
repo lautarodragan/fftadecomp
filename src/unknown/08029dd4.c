@@ -42,6 +42,3 @@ void FormatNativeShopDecimalTiles(u16 *output_in,u32 width_in,u32 value_in,u32 t
         } while (width);
     }
 }
-__asm__(".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_08142b28\n.thumb_set RetailCall_08142b28,0x08142b29\n"
-        ".global RetailCall_08142ab0\n.thumb_set RetailCall_08142ab0,0x08142ab1\n");

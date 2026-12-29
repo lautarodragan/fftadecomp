@@ -6,4 +6,3 @@ void OriginalOpcode309_0000A4EC(ScriptContext *context,const SceneSkipCommand *c
 {
  TestSceneSlotAndSkip(context,command);
 }
-asm(".global TestSceneSlotAndSkip\n.thumb_set TestSceneSlotAndSkip,0x0800A491");

@@ -14,7 +14,7 @@ extern void ReleaseCommand(void *command);
 extern void SetUnitState(void *unit, u8 value);
 extern void ApplyOwnerState(struct OwnerRecord *owner, u32 mode, int value, u32 zero);
 
-asm(".global BeginController\n.thumb_set BeginController,0x80d376d\n.global ControllerReady\n.thumb_set ControllerReady,0x80d37f9\n.global PollControllerFirst\n.thumb_set PollControllerFirst,0x80d39b1\n.global BeginControllerFinal\n.thumb_set BeginControllerFinal,0x80d37ad\n.global PollControllerFinal\n.thumb_set PollControllerFinal,0x80d37c5\n.global CreateControllerCommand\n.thumb_set CreateControllerCommand,0x80d3509\n.global CommandReady\n.thumb_set CommandReady,0x80d3879\n.global ReleaseCommand\n.thumb_set ReleaseCommand,0x80d3865\n.global SetUnitState\n.thumb_set SetUnitState,0x80cdfc1\n.global ApplyOwnerState\n.thumb_set ApplyOwnerState,0x809836d");
+
 u32 AdvanceUnitOwnerCommandController(struct Controller *controller)
 {
     u32 ready;

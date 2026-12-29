@@ -1,3 +1,6 @@
+#define ADDRESS_0839AF04 0x0839AF04
+#define ADDRESS_0839AF28 0x0839AF28
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef struct TaskNode TaskNode;
@@ -45,7 +48,7 @@ u32 AdvanceNotifiedActorActionChild(TaskNode *task,struct NotifiedActionEvent *e
         work->record=event->record;
         count=3;
         if(work->variant!=0) count=0;
-        work->initial=CreateNotifiedInitial(work->record,(const void *)0x0839AF04,count,0,0,task);
+        work->initial=CreateNotifiedInitial(work->record,(const void *)ADDRESS_0839AF04,count,0,0,task);
         break;
     }
     case 1:
@@ -61,7 +64,7 @@ u32 AdvanceNotifiedActorActionChild(TaskNode *task,struct NotifiedActionEvent *e
             break;
         }
         work->sequence=CreateNotifiedActorSequence(work->record,&work->actor,0x8007,2,
-                                                   &work->complete,(const void *)0x0839AF28,
+                                                   &work->complete,(const void *)ADDRESS_0839AF28,
                                                    5,blocked,task);
         event->phase++;
         break;
@@ -86,14 +89,14 @@ u32 AdvanceNotifiedActorActionChild(TaskNode *task,struct NotifiedActionEvent *e
     return 0;
 }
 
-__asm__(".global CreateNotifiedInitial\n.thumb_set CreateNotifiedInitial,0x080e03f9");
-__asm__(".global CleanupNotifiedInputs\n.thumb_set CleanupNotifiedInputs,0x080d38b5");
-__asm__(".global PollNotifiedInitial\n.thumb_set PollNotifiedInitial,0x080e05dd");
-__asm__(".global IsNotifiedRecordBlocked\n.thumb_set IsNotifiedRecordBlocked,0x080d3b55");
-__asm__(".global CreateNotifiedActorSequence\n.thumb_set CreateNotifiedActorSequence,0x080ddf69");
-__asm__(".global IsNotifiedTargetEligible\n.thumb_set IsNotifiedTargetEligible,0x080d8859");
-__asm__(".global Definition84VariantChild\n.thumb_set Definition84VariantChild,0x080e9e29");
-__asm__(".global CreateNotifiedTask\n.thumb_set CreateNotifiedTask,0x08005b6d");
-__asm__(".global PollNotifiedChild\n.thumb_set PollNotifiedChild,0x080e051d");
+
+
+
+
+
+
+
+
+
 /* The complete original owns zero fill up to the next four-byte entry. */
 __asm__(".balign 4,0");

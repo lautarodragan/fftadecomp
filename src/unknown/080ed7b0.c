@@ -23,33 +23,7 @@ extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
 extern const u8 gOpeningSequence[],gResourceRecord[],gPaletteSequence[],gAuxiliarySequence[],gEndingSequence[];
 extern void AdvanceFirstAuthoredChild(TaskNode *,void *,void *);
 extern void AdvanceSecondAuthoredChild(TaskNode *,void *,void *);
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CreateDefinitionFadeTask\n.thumb_set CreateDefinitionFadeTask,0x80dfd69\n"
- ".global PollDefinitionFadeTask\n.thumb_set PollDefinitionFadeTask,0x80dfed9\n"
- ".global ConfigureDefinitionRecordResource\n.thumb_set ConfigureDefinitionRecordResource,0x80d7221\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global SetDefinitionPaletteEnabled\n.thumb_set SetDefinitionPaletteEnabled,0x80d47a1\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x8005bb1\n"
- ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x8005b59\n"
- ".global RemoveDefinitionPaletteTask\n.thumb_set RemoveDefinitionPaletteTask,0x80d4769\n"
- ".global ClearRelatedRecordFlags\n.thumb_set ClearRelatedRecordFlags,0x80edb81\n"
- ".global CheckDefinitionOwnerReadiness\n.thumb_set CheckDefinitionOwnerReadiness,0x80d8859\n"
- ".global CreateAuthoredFollowup\n.thumb_set CreateAuthoredFollowup,0x80edb99\n"
- ".global PollAndReleaseActionEffectChild\n.thumb_set PollAndReleaseActionEffectChild,0x80edbdd\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8399288\n"
- ".global gResourceRecord\n.set gResourceRecord,0x88f4d7c\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x894904c\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gEndingSequence\n.set gEndingSequence,0x894d720\n"
- ".global AdvanceFirstAuthoredChild\n.thumb_set AdvanceFirstAuthoredChild,0x80ed4e9\n"
- ".global AdvanceSecondAuthoredChild\n.thumb_set AdvanceSecondAuthoredChild,0x80ed045\n"
-);
+
 typedef char WorkSize[sizeof(struct SequenceWork)==356?1:-1];
 typedef char PartialEventSize[sizeof(struct PartialEvent)==28?1:-1];
 s32 AdvanceAuthoredSharedOutputSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000ED7B0");

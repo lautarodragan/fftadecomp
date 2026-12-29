@@ -1,3 +1,9 @@
+#define ADDRESS_02003CB0 0x02003cb0u
+#define ADDRESS_02009188 0x02009188u
+#define ADDRESS_08008DFD 0x08008dfdu
+#define ADDRESS_0836D4BC 0x0836d4bcu
+#define ADDRESS_0836D4C4 0x0836d4c4u
+
 #include "ffta/unsigned_types.h"
 
 void RetailCall_08142250(u8 *destination, u32 source_address, u32 count, u32 source_word);
@@ -11,12 +17,12 @@ extern u8 Menu286_8D50_UnknownBase[];
 
 void CoreFrontier_00008D50(void)
 {
-    u32 *root_slot = (u32 *)0x02009188u;
+    u32 *root_slot = (u32 *)ADDRESS_02009188;
     u8 *record_root = (u8 *)*root_slot;
     u8 *record_a = record_root + 0x2b4u;
     u8 *record_b = record_root + 0x2c4u;
-    const u32 *source_word_base = (const u32 *)0x0836d4bcu;
-    const u8 *copy_source = (const u8 *)0x0836d4c4u;
+    const u32 *source_word_base = (const u32 *)ADDRESS_0836D4BC;
+    const u8 *copy_source = (const u8 *)ADDRESS_0836D4C4;
     u32 source_word = *source_word_base;
 
     RetailCall_08142250(record_a, (u32)copy_source, 16u, source_word);
@@ -34,19 +40,12 @@ void CoreFrontier_00008D50(void)
     }
 
     Menu286_8D50_UnknownBase[174] = (u8)(record_b[19] - 5u);
-    RetailCall_08013b7c(record_a, record_b, 0x02003cb0u);
+    RetailCall_08013b7c(record_a, record_b, ADDRESS_02003CB0);
     RetailCall_08016c90(record_b, record_a[8]);
 
     {
-        u32 result = RetailCall_080098f4(0x08008dfdu, 0u);
+        u32 result = RetailCall_080098f4(ADDRESS_08008DFD, 0u);
         u8 *result_root = (u8 *)*root_slot;
         result_root[32] = (u8)result;
     }
 }
-
-asm(".global Menu286_8D50_UnknownBase\n.set Menu286_8D50_UnknownBase,0x020020D0\n"
-    ".global RetailCall_08142250\n.thumb_set RetailCall_08142250,0x08142251\n"
-    ".global RetailCall_08017424\n.thumb_set RetailCall_08017424,0x08017425\n"
-    ".global RetailCall_08013b7c\n.thumb_set RetailCall_08013b7c,0x08013b7d\n"
-    ".global RetailCall_08016c90\n.thumb_set RetailCall_08016c90,0x08016c91\n"
-    ".global RetailCall_080098f4\n.thumb_set RetailCall_080098f4,0x080098f5\n");

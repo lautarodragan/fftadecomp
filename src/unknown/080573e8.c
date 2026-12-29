@@ -20,4 +20,3 @@ void HighlightThreeRowMenu(void)
  } while(index<=2);
  CommitMenuPanel(view);
 }
-asm(".global gMenuContext\n.set gMenuContext,0x0200f428\n.global ApplyMenuRowStyle\n.thumb_set ApplyMenuRowStyle,0x08058349\n.global CommitMenuPanel\n.thumb_set CommitMenuPanel,0x0802b109");

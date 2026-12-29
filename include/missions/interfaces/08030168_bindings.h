@@ -13,5 +13,5 @@ typedef char flags_offset[(unsigned long)&((struct ShiftedLocationView*)0)->flag
 typedef char current_offset[(unsigned long)&((struct PersistentLocationView*)0)->current==0x2e54?1:-1];
 extern struct SceneRootView *gLocationScene;
 extern u8 gLocationSave[];
-__asm__(".global gLocationScene\n.set gLocationScene,0x03002810\n.global gLocationSave\n.set gLocationSave,0x02000000");
+
 #endif

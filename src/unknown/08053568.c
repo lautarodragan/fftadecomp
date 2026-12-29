@@ -23,6 +23,3 @@ void CoreClosure31_00053568(u8 *selected_count, u8 *nominal_total)
         index++;
     } while (index <= 19);
 }
-asm(".global gOfferSelectionScene\n.set gOfferSelectionScene,0x0200F428\n"
-    ".global gPendingOfferIds\n.set gPendingOfferIds,0x02001F3C\n"
-    ".global ReadOfferNominalValue\n.thumb_set ReadOfferNominalValue,0x080CCA21\n");

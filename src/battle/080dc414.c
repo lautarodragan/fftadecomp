@@ -1,67 +1,55 @@
-#include "ffta/types.h"
-extern void *ResolveActorIdentity(void *);
-extern void *ReadActorResource(void *, u8 *, u8 *);
-extern void AssignActorResource(void *, void *);
-extern void AssignActorFirstByte(void *, u32);
-extern void AssignActorSecondByte(void *, u32);
-extern u32 ReadActorHandleValue(void *);
-extern void AssignActorSignedValue(void *, s32);
-extern u32 ReadActorPalette(void *);
-extern void AssignActorPalette(void *, s32);
-extern void CopyActorPalette(const void *, void *, u32);
-extern u16 ActorPaletteBuffer[];
-void InitializeActorDefinition(void *, void *, u8) __asm__("RemainingBand43_000DC414");
-void InitializeActorDefinition(void *actor, void *destination, u8 override)
+/* Target 0x080DC414..0x080DC498, 132 bytes including the literal at 0x080DC494:
+ * 70b581b0041c0d1c1206160e00f096ff69466a460132bdf7ebfb011c281c34f783ff
+ * 68460178281c34f76cfe684601300178281c34f76afe201c00f07fffbdf7cffb011c
+ * 09040914281c34f777fe201cbdf7d4fb0006000eff2e08d04001084a801871018918
+ * 102265f0f6f9301c01060916281c34f75afe01b070bc01bc0047603a0003
+ */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DC414.c; SHA256 73d200317cd560a6bf87e1934639de3399bc0fd15d465f36bbd36fda73133cce; upstream contributors; original notices retained; no additional license grant inferred. */
+
+struct ActorResourceOwnerView;
+
+extern u16 gDefinitionPaletteRows[][16] __asm__("data_03003A60");
+
+extern void *DefinitionRecordIdentity(void *object) __asm__("func_080DD350");
+extern u32 ReadActorResourceFlags(const struct ActorResourceOwnerView *owner, u8 *first, u8 *second) __asm__("func_08099C04");
+extern u16 ReadActorHandleValue16(void *object) __asm__("func_08099BF4");
+extern void SetDefinitionObjectWord04AndFlags06(void *object, u32 value) __asm__("func_0801133C");
+extern void SetDefinitionObjectOption(void *object, u8 value) __asm__("func_08011118");
+extern void SetDefinitionSecondaryOption(void *object, u8 value) __asm__("func_08011120");
+extern void SetHandleHalfword44(void *object, s16 value) __asm__("func_08011150");
+extern u8 ReadActorPaletteIndex(const void *object) __asm__("func_08099C10");
+extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void SetHandleByte43(void *object, s8 value) __asm__("func_08011140");
+
+enum DefinitionPaletteSelection { DEFINITION_PALETTE_KEEP_SOURCE = 0xFF };
+
+/* An inlined copy of func_080DBD30 (src/080DBD30.c). */
+static inline u32 ReadDefinitionActorResourceFlags(void *object, u8 *first, u8 *second)
 {
-    u8 first, second;
-    u32 palette;
-    void *handle = ResolveActorIdentity(actor);
-    u8 *first_out;
-    u8 *second_out;
-    void *resource;
-    /* Native defines the first OUT address before the second. Each real
-     * address is initialized and consumed by the following helper only. */
-    first_out = &first;
-    __asm__("" : "+r" (first_out));
-    second_out = &second;
-    __asm__("" : "+r" (second_out));
-    resource = ReadActorResource(handle, first_out, second_out);
-    AssignActorResource(destination, resource);
-    {
-        register const u8 *address __asm__("r0") = &first;
-        register u32 value __asm__("r1");
-        /* Island 1, 2B: unconditional physical byte read. ReadActorResource
-         * can leave this actual stack byte unwritten; no C scalar read/default. */
-        __asm__ volatile ("ldrb %0, [%1]" : "=l" (value)
-                          : "l" (address), "m" (*address));
-        AssignActorFirstByte(destination, value);
-    }
-    {
-        register const u8 *address __asm__("r0") = &second;
-        register u32 value __asm__("r1");
-        /* Island 2, 2B: same defined load for the independent second byte. */
-        __asm__ volatile ("ldrb %0, [%1]" : "=l" (value)
-                          : "l" (address), "m" (*address));
-        AssignActorSecondByte(destination, value);
-    }
-    AssignActorSignedValue(destination, (s16)ReadActorHandleValue(
-        ResolveActorIdentity(actor)));
-    palette = (u8)ReadActorPalette(actor);
-    if (override != 255) {
-        CopyActorPalette((u8 *)ActorPaletteBuffer + (palette << 5),
-                         (u8 *)ActorPaletteBuffer + ((u32)override << 5), 16);
-        palette = override;
-    }
-    AssignActorPalette(destination, (s8)palette);
+    return ReadActorResourceFlags(DefinitionRecordIdentity(object), first, second);
 }
-__asm__(".global ResolveActorIdentity\n.thumb_set ResolveActorIdentity,0x080dd351\n"
-        ".global ReadActorResource\n.thumb_set ReadActorResource,0x08099c05\n"
-        ".global AssignActorResource\n.thumb_set AssignActorResource,0x0801133d\n"
-        ".global AssignActorFirstByte\n.thumb_set AssignActorFirstByte,0x08011119\n"
-        ".global AssignActorSecondByte\n.thumb_set AssignActorSecondByte,0x08011121\n"
-        ".global ReadActorHandleValue\n.thumb_set ReadActorHandleValue,0x08099bf5\n"
-        ".global AssignActorSignedValue\n.thumb_set AssignActorSignedValue,0x08011151\n"
-        ".global ReadActorPalette\n.thumb_set ReadActorPalette,0x08099c11\n"
-        ".global AssignActorPalette\n.thumb_set AssignActorPalette,0x08011141\n"
-        ".global CopyActorPalette\n.thumb_set CopyActorPalette,0x0814186d\n"
-        ".global ActorPaletteBuffer\n.set ActorPaletteBuffer,0x03003a60\n");
+
+/* An inlined copy of func_080DBD48 (src/080DBD48.c). */
+static inline u16 ReadDefinitionActorHandleValue16(void *object)
+{
+    return ReadActorHandleValue16(DefinitionRecordIdentity(object));
+}
+
+void CopyActorResourceToDefinitionObject(void *source, void *destination, u8 palette) __asm__("func_080DC414");
+void CopyActorResourceToDefinitionObject(void *source, void *destination, u8 palette)
+{
+    u8 first;
+    u8 second;
+    u8 current;
+
+    SetDefinitionObjectWord04AndFlags06(destination, ReadDefinitionActorResourceFlags(source, &first, &second));
+    SetDefinitionObjectOption(destination, first);
+    SetDefinitionSecondaryOption(destination, second);
+    SetHandleHalfword44(destination, ReadDefinitionActorHandleValue16(source));
+    current = ReadActorPaletteIndex(source);
+    if (palette != DEFINITION_PALETTE_KEEP_SOURCE) {
+        BiosCpuSet(gDefinitionPaletteRows[current], gDefinitionPaletteRows[palette], 16);
+        current = palette;
+    }
+    SetHandleByte43(destination, current);
+}

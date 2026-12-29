@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ChangePendingHandleFlags": {
-      "address": 134356453,
-      "kind": "thumb"
-    }
-  }
-}

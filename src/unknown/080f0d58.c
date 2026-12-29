@@ -6,7 +6,7 @@
  * No additional license grant is inferred.
  */
 /* Complete target [0x080F0D58, 0x080F0EF2), 410 bytes including pools. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     void *sprite;

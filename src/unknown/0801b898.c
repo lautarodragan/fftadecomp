@@ -51,7 +51,3 @@ check_completion:
         request->target_y == CoordinateState.current_y)
         request->active = 0;
 }
-asm(".global CoordinateRequest\n.set CoordinateRequest,0x02007f74\n"
-    ".global CoordinateState\n.set CoordinateState,0x02007f40\n"
-    ".global AdvanceCoordinateCurveBy\n.thumb_set AdvanceCoordinateCurveBy,0x0800777d\n"
-    ".global SetCurrentCoordinates\n.thumb_set SetCurrentCoordinates,0x0801e5e1\n");

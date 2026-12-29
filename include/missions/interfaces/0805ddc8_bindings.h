@@ -12,4 +12,3 @@ typedef char SelectedMissionSize[sizeof(struct SelectedMission)==16?1:-1];
 typedef char StatusRecordsOffset[(u32)&((struct MissionSelectionContext*)0)->status_records==0x1248?1:-1];
 typedef char SelectedMissionOffset[(u32)&((struct MissionSelectionContext*)0)->selected_mission==0x1450?1:-1];
 extern struct MissionSelectionContext *gMissionSelectionContext;
-__asm__(".global gMissionSelectionContext\n.set gMissionSelectionContext,0x0200f448");

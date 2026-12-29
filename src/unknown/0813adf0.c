@@ -17,4 +17,3 @@ u32 CalculateSaveImageChecksum(const u8 *bytes,u32 length,u32 seed)
         return final_checksum;
     }
 }
-asm(".global SaveChecksumTable\n.set SaveChecksumTable,0x08393318\n");

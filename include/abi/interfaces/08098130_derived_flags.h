@@ -26,8 +26,8 @@ extern u8 RetailCall_080cdaac(const void *unit);
 #define HasEABit5 RetailCall_080cdaac
 extern u8 UnitStateEAHasBit6(const void *unit);
 #define HasEABit6 UnitStateEAHasBit6
-extern u8 HasE9Bit6(const void *unit) __asm__("0x080cd9ec");
-extern u8 HasE9Bit5(const void *unit) __asm__("0x080cd9d4");
+extern u8 HasE9Bit6(const void *unit) __asm__("HasE9Bit6");
+extern u8 HasE9Bit5(const void *unit) __asm__("HasE9Bit5");
 extern u8 BattleCalculationCall_080CDA4C(const void *unit);
 #define HasECBit1 BattleCalculationCall_080CDA4C
 extern u32 ReadUnitField(const void *unit,u8 selector);

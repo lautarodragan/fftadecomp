@@ -12,9 +12,9 @@ typedef char CodeOffsetCheck[(u32)&((struct ItemCodes *)0)->codes == 26 ? 1 : -1
 extern const struct ItemCodes gItemCodes[];
 extern u32 ReadUnitField(const struct Unit *unit, u8 selector);
 extern int RemapClassification(s8 value);
-__asm__(".global gItemCodes\n.set gItemCodes, 0x0851d180");
-__asm__(".global ReadUnitField\n.thumb_set ReadUnitField, 0x080c7ea5");
-__asm__(".global RemapClassification\n.thumb_set RemapClassification, 0x0812f8e9");
+
+
+
 
 
 /* Apply the original item-code remaps in equipped-slot order. */

@@ -6,4 +6,3 @@ u32 HandleSceneOpcode5(void *context, const void *command)
     ClearSceneHandles(context, command);
     return 272;
 }
-asm(".thumb_set ClearSceneHandles,0x08125885\n");

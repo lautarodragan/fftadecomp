@@ -4,7 +4,7 @@ extern int UnitField19IsZero(const u8 *unit);
 extern u32 HasEquippedItemStateProperty(const u8 *unit, u16 property);
 extern void SetUnitStateE8Bit5(u8 *unit, u8 set);
 extern void SetUnitStateE8Bit2(u8 *unit, u8 set);
-__asm__(".global HasEquippedItemStateProperty\n.thumb_set HasEquippedItemStateProperty, 0x0812ed05");
+
 
 
 /* Each equipment predicate runs after any preceding state-bit update. */

@@ -70,11 +70,3 @@ void RenderMenuCategoryText(struct MenuTileRows *rows, void *text_context,
     text = *(const u8 *const *)(content_archive + text_offset);
     ProcessText(text_context, text_tiles, text, glyph, 1);
 }
-__asm__(".global MenuTileLayer\n.set MenuTileLayer,0x030008B0\n"
-        ".global MenuContentArchive\n.set MenuContentArchive,0x08526680\n"
-        ".global LoadItemIconGraphic\n.thumb_set LoadItemIconGraphic,0x080CB981\n"
-        ".global QuerySelectionIndex\n.thumb_set QuerySelectionIndex,0x08017B69\n"
-        ".global SignedModulo\n.thumb_set SignedModulo,0x08142951\n"
-        ".global ClearTileUnits\n.thumb_set ClearTileUnits,0x08013A89\n"
-        ".global BiosCpuSet\n.thumb_set BiosCpuSet,0x0814186D\n"
-        ".global ProcessText\n.thumb_set ProcessText,0x08015111\n");

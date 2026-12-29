@@ -75,18 +75,3 @@ u32 AdvanceActorMotionAndRange(void *owner,struct SceneContext *context,struct A
     }
     return 0;
 }
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080DFAD0\n.thumb_set RetailCall_080DFAD0,0x080dfad1");
-__asm__(".global RetailCall_080DC224\n.thumb_set RetailCall_080DC224,0x080dc225");
-__asm__(".global RetailCall_08003508\n.thumb_set RetailCall_08003508,0x08003509");
-__asm__(".global RetailCall_08003558\n.thumb_set RetailCall_08003558,0x08003559");
-__asm__(".global RetailCall_080DBEB4\n.thumb_set RetailCall_080DBEB4,0x080dbeb5");
-__asm__(".global RetailCall_080D6098\n.thumb_set RetailCall_080D6098,0x080d6099");
-__asm__(".global RetailCall_08147EC8\n.thumb_set RetailCall_08147EC8,0x08147ec9");
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608,0x080e0609");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C,0x080e064d");
-__asm__(".global RetailCall_081484CC\n.thumb_set RetailCall_081484CC,0x081484cd");
-__asm__(".global RetailCall_080D6134\n.thumb_set RetailCall_080D6134,0x080d6135");
-__asm__(".global gActorMotionDefinition\n.set gActorMotionDefinition,0x083a6f2c");
-__asm__(".global gSceneOverlay\n.set gSceneOverlay,0x083a70b4");

@@ -40,5 +40,3 @@ void CoreRegion_0004F470(struct MarkerCycleState *state)
   DrawPositionedMarker(&state->second);
  }
 }
-asm(".global gSelectionContext\n.set gSelectionContext,0x020020D0");
-asm(".global DrawPositionedMarker\n.thumb_set DrawPositionedMarker,0x08017FE9");

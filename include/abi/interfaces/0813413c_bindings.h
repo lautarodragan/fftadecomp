@@ -16,4 +16,3 @@ typedef char ability_stride[(sizeof(struct AbilityChanceDefinition) == 28) ? 1 :
 typedef char ability_chance_offset[(OFFSET_OF(struct AbilityChanceDefinition, chance) == 26) ? 1 : -1];
 extern const struct JobChanceDefinition JobChanceDefinitions[];
 extern const struct AbilityChanceDefinition AbilityChanceDefinitions[];
-__asm__(".set JobChanceDefinitions, 0x08521A14\n.set AbilityChanceDefinitions, 0x0855187C");

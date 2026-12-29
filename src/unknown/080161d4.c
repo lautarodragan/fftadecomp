@@ -10,5 +10,3 @@ void RenderEncodedTextWithNativeFont(u32 argument0, u32 argument1, u32 argument2
                              argument3, argument4, argument5, argument6,
                              NativeTextFontPreset, 2048);
 }
-__asm__(".global NativeTextFontPreset\n.set NativeTextFontPreset,0x030008B0\n"
-        ".global RetailCall_080154D8\n.thumb_set RetailCall_080154D8,0x080154D9");

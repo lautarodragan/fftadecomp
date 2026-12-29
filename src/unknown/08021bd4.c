@@ -14,4 +14,3 @@ void RemoveRecordMemberships(struct RecordGroup *group, void *record)
     UnlinkRecordNode(manager->records, node);
     ReleaseRecord(manager->pool, record);
 }
-asm(".global FindRecordNode\n.thumb_set FindRecordNode,0x080c7bf5\n.global UnlinkRecordNode\n.thumb_set UnlinkRecordNode,0x080c7a35\n.global ReleaseRecord\n.thumb_set ReleaseRecord,0x08007171\n");

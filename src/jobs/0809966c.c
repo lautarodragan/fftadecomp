@@ -7,7 +7,8 @@ extern void RetailCall_08022854(void *);
 extern void RetailCall_0814224c(void *,u32,u32);
 extern s32 RetailCall_08099d34(void *,struct BattleRecordView **);
 extern u32 RetailCall_080c82b8(const u8 *);
-asm(".global RetailCall_08022840\n.thumb_set RetailCall_08022840,0x08022841\n.global RetailCall_08022854\n.thumb_set RetailCall_08022854,0x08022855\n.global RetailCall_0814224c\n.thumb_set RetailCall_0814224c,0x0814224d\n.global RetailCall_08099d34\n.thumb_set RetailCall_08099d34,0x08099d35\n.global RetailCall_080c82b8\n.thumb_set RetailCall_080c82b8,0x080c82b9");
+extern const u32 gClearDispatchWord_0836D4B8;
+
 
 struct BattleRecordView *SelectFirstStatus14Actor(void *context)
     __asm__("CoreClosure31_0009966C");
@@ -21,7 +22,7 @@ struct BattleRecordView *SelectFirstStatus14Actor(void *context)
     struct BattleRecordView **cursor;
     /* Keep the actual allocated array root across collection/selection/free. */
     asm("" : "+r"(records));
-    RetailCall_0814224c(records,52,*(const u32 *)0x0836d4b8);
+    RetailCall_0814224c(records,52,gClearDispatchWord_0836D4B8);
     count=RetailCall_08099d34(context,records);
     selected=records[0];
     index=0;

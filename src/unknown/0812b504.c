@@ -9,4 +9,3 @@ void DrawSceneWidthPositionedSprite(void *context)
     u32 x = (u16)MeasureSceneEncodedPairs(context);
     AppendSprite(SceneSpriteTemplate,x+92,149,0,0,0,0,0,0,0,0);
 }
-asm(".set SceneSpriteTemplate,0x0851ba62\n.thumb_set MeasureSceneEncodedPairs,0x0812b185\n.thumb_set AppendSprite,0x08001cf1\n");

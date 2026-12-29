@@ -5,8 +5,10 @@ struct BattleGridContext {
     const volatile u8 *cell_bytes;
     u8 width;
 };
+extern volatile const struct BattleGridContext data_02007F10;
+
 #define BATTLE_GRID_CONTEXT \
-    (*(volatile const struct BattleGridContext *)0x02007f10)
+    (*(volatile const struct BattleGridContext *)(&data_02007F10))
 
 u8 ReadBattleGridCellHighByte(u32 x, u32 y)
 {

@@ -38,4 +38,3 @@ int BattleStateDependency_000A8430(struct Triplet *first, struct Triplet *second
     asm("" : "+r" (dividend));
     return dividend/16;
 }
-asm(".global RetailCall_08141860\n.thumb_set RetailCall_08141860,0x08141861\n");

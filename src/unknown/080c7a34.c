@@ -15,4 +15,3 @@ void UnlinkAndFreeListNode(struct ListOwner *owner, struct ListNode *node)
     }
     ReleaseListNodeAllocation(owner->pool, node);
 }
-asm(".global ReleaseListNodeAllocation\n.thumb_set ReleaseListNodeAllocation,0x08007171\n");

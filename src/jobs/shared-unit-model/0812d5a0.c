@@ -5,7 +5,7 @@ extern const struct ItemRecord gItemRecords[];
 extern u32 ReadUnitField(const void *unit, u8 selector);
 
 /* Original fixed item-table base, declaration only. */
-asm(".global gItemRecords\n.set gItemRecords,0x0851d180");
+
 u8 CountEquipmentWithAbility60(const void *unit)
 {
     int matches = 0;

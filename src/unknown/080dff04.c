@@ -62,7 +62,3 @@ u32 AdvanceDefinitionEffectChild(TaskNode *task,
     }
     return 0;
 }
-
-asm(".global QueryDefinitionEffectReadiness\n.thumb_set QueryDefinitionEffectReadiness,0x080D8B4D\n"
-    ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x080D7A71\n"
-    ".global PollAndReleaseEffectFollowup\n.thumb_set PollAndReleaseEffectFollowup,0x080D7ABD\n");

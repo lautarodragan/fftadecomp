@@ -1,0 +1,14 @@
+.syntax unified
+.thumb
+.global CopyDefinitionWindowScanlines
+.thumb_set CopyDefinitionWindowScanlines, 0x080dae71
+.global CreateDefinitionScanlineObject
+.thumb_set CreateDefinitionScanlineObject, 0x0800c3cd
+.global DestroyDefinitionScanlineObject
+.thumb_set DestroyDefinitionScanlineObject, 0x0800c669
+.global ReadDefinitionObjectDataWord
+.thumb_set ReadDefinitionObjectDataWord, 0x0800c615
+.global RequestDefinitionScanlinePublish
+.thumb_set RequestDefinitionScanlinePublish, 0x0800c6c1
+.global gDefinitionWindowTargets
+.set gDefinitionWindowTargets, 0x08149b2c

@@ -1,71 +1,115 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;u32 opaque4[4];u16 x,y;u32 opaque24;} Event;
-typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u16 opaque0,x,y,pad6;Ramp x_path,y_path;u32 opaque32;} Work;
-void RetailCall_080d74e0(u32,u32,u32,s32,s32,void*,void*);
-void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
-u32 RetailCall_080035d0(u32);u32 RetailCall_080035a8(u32);void RetailCall_08003508(s32,u32);void RetailCall_08003558(s32,u32);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08114DBC.c
+ * Original SHA-256: aaa10e9af9ba1b40aad5aabfa5c698b4595ac2f4ebbb9b30ed2a4e2976cddbed
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/control_flags.h"
 
-extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
-#define CONTROL (*(volatile u16*)display_shadow)
-s32 RemainingBand43_00114DBC(void *parent,Event *event,Work *work)
+struct Descriptor {
+    u16 phase;
+    u8 unknown_02[0x12];
+    u16 x;
+    u16 y;
+};
+
+struct InterpolationState {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+};
+
+struct Payload {
+    u16 unknown_00;
+    u16 x;
+    u16 y;
+    u16 unknown_06;
+    struct InterpolationState x_motion;
+    struct InterpolationState y_motion;
+};
+
+extern u8 gBackgroundSlideTiles[] __asm__("data_06008000");
+extern u8 gBackgroundSlideTilemap[] __asm__("data_06007000");
+
+extern void ConfigureBackgroundLayerControlAndOffsets(u8, u8, u8, s16, s16, void *, void *) __asm__("func_080D74E0");
+extern void InitializeDefinitionRamp(struct InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
+extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080E064C");
+extern u8 IsDefinitionRampComplete(struct InterpolationState *) __asm__("func_080E0690");
+extern u16 GetBackgroundWindowBitMask(u8) __asm__("func_080035D0");
+extern u16 GetDisplayShadowHighBitMask(u8) __asm__("func_080035A8");
+extern void SetBackgroundHorizontalOffset(s16, u8) __asm__("func_08003508");
+extern void SetBackgroundVerticalOffset(s16, u8) __asm__("func_08003558");
+
+/* Complete target [0x08114DBC, 0x08114F1A), 350 bytes, 153 instructions.
+ * Observed offset views; original complete object extents are unknown.
+ * Target bytes:
+ * f0b583b00e1c141c318880204000814213d0814202dc00290ad09be003488142
+ * 5ad00130814200d192e093e001010000b08a6080f08aa0808ce0638858331b04
+ * 1b14a088e8380004001400901f4801901f480290012002210122c2f763fb201c
+ * 08305821494278221e23cbf7effb201c1430e82170221e23cbf7e8fb154d291c
+ * 3b310878002008702a1c3a3211781070053211781070291c3e310878a0200870
+ * 043108783f243f2008700120eef6b2fb8443281c443001780470298880229201
+ * 101c084328803088013042e00080000600700006400900030120eef687fb1a4d
+ * 298801432980271c0837381ccbf7d0fb201c1430cbf7ccfb21890822a05e0028
+ * 05dda27888182a1c3a321178107060882189401a000400140121eef617fba088
+ * a18a401a000400140121eef637fb381ccbf7d0fb000600280cd0288803490140
+ * 29803088013004e040090003ffdf000002203080002003b0f0bc02bc0847
+ */
+enum BackgroundSlidePhase {
+    BACKGROUND_SLIDE_CAPTURE = 0,
+    BACKGROUND_SLIDE_INITIALIZE = 0x100,
+    BACKGROUND_SLIDE_UPDATE = 0x101,
+    BACKGROUND_SLIDE_FINISH = 0x102,
+    BACKGROUND_SLIDE_COMPLETE = 2
+};
+
+u32 StepWindowedBackgroundSlide(void *task, struct Descriptor *descriptor,
+                  struct Payload *payload) __asm__("func_08114DBC");
+u32 StepWindowedBackgroundSlide(void *task, struct Descriptor *descriptor,
+                  struct Payload *payload)
 {
-    register u32 next_phase asm("r0");
-    switch(event->phase) {
-    case 0:
-        work->x=event->x;
-        work->y=event->y;
+    switch (descriptor->phase) {
+    case BACKGROUND_SLIDE_CAPTURE:
+        payload->x = descriptor->x;
+        payload->y = descriptor->y;
         break;
-    case 256:
-        RetailCall_080d74e0(1,2,1,(s16)(work->x+88),(s16)(work->y-232),(void*)0x06008000,(void*)0x06007000);
-        RetailCall_080e0608(&work->x_path,-88,120,30);
-        RetailCall_080e0608(&work->y_path,232,112,30);
-        display_shadow[59]=0;
-        display_shadow[58]=0;
-        display_shadow[63]=0;
-        display_shadow[62]=160;
-        display_shadow[66]=63;
-        display_shadow[68]=63&~RetailCall_080035d0(1);
-        {
-            register volatile u8 *base asm("r5")=display_shadow;
-            asm volatile("ldrh r1,[%0]\nmov r2,#128\nlsl r2,r2,#6\nmov r0,r2\norr r0,r1\nstrh r0,[%0]" : : "r"(base) : "r0","r1","r2","cc","memory");
+    case BACKGROUND_SLIDE_INITIALIZE:
+        ConfigureBackgroundLayerControlAndOffsets(1, 2, 1, (s16)(payload->x + 88),
+                       (s16)(payload->y - 232),
+                       gBackgroundSlideTiles, gBackgroundSlideTilemap);
+        InitializeDefinitionRamp(&payload->x_motion, -88, 120, 30);
+        InitializeDefinitionRamp(&payload->y_motion, 232, 112, 30);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 160;
+        g_control_flags_03000940.winin_lo = 0x3f;
+        g_control_flags_03000940.winout_lo =
+            0x3f & ~GetBackgroundWindowBitMask(1);
+        g_control_flags_03000940.display |= 0x2000;
+        descriptor->phase++;
+        break;
+    case BACKGROUND_SLIDE_UPDATE:
+        g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(1);
+        AdvanceDefinitionRamp(&payload->x_motion);
+        AdvanceDefinitionRamp(&payload->y_motion);
+        if (payload->x_motion.current > 0)
+            g_control_flags_03000940.win0h_lo =
+                payload->x_motion.current + (u8)payload->x;
+        SetBackgroundHorizontalOffset((s16)(payload->x - payload->x_motion.current), 1);
+        SetBackgroundVerticalOffset((s16)(payload->y - payload->y_motion.current), 1);
+        if (IsDefinitionRampComplete(&payload->x_motion)) {
+            g_control_flags_03000940.display &= 0xdfff;
+            descriptor->phase++;
         }
-        next_phase=event->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    case 257: {
-        Ramp *x_path;
-        u16 x_value;
-        register volatile u8 *stage_base asm("r5");
-        {
-            register u32 mask asm("r0")=RetailCall_080035a8(1);
-            stage_base=display_shadow;
-            asm volatile("ldrh r1,[%0]\norr r1,%1\nstrh r1,[%0]" : : "r"(stage_base),"r"(mask) : "r1","cc","memory");
-        }
-        x_path=&work->x_path;
-        RetailCall_080e064c(x_path);
-        RetailCall_080e064c(&work->y_path);
-        x_value=work->x_path.value;
-        if(*(s16*)&work->x_path.value>0) {
-            register u32 consumed_x asm("r1")=x_value;
-            asm volatile("ldrb r2,[%1,#2]\nadd r0,%0,r2\nmov r2,%2\nadd r2,#58\nldrb %0,[r2]\nstrb r0,[r2]"
-                : "+r"(consumed_x) : "l"(work),"r"(stage_base) : "r0","r2","cc","memory");
-        }
-        RetailCall_08003508((s16)(work->x-work->x_path.value),1);
-        RetailCall_08003558((s16)(work->y-work->y_path.value),1);
-        if((u8)RetailCall_080e0690(x_path)==0) break;
-        *(volatile u16*)stage_base=0xdfff&*(volatile u16*)stage_base;
-        next_phase=event->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    }
-    case 258:
-        next_phase=2;
-    store_phase:
-        event->phase=next_phase;
+        break;
+    case BACKGROUND_SLIDE_FINISH:
+        descriptor->phase = BACKGROUND_SLIDE_COMPLETE;
         break;
     }
     return 0;
 }
-asm(".global RetailCall_08003508\n.thumb_set RetailCall_08003508, 0x08003509\n.global RetailCall_08003558\n.thumb_set RetailCall_08003558, 0x08003559\n.global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_080035d0\n.thumb_set RetailCall_080035d0, 0x080035d1\n.global RetailCall_080d74e0\n.thumb_set RetailCall_080d74e0, 0x080d74e1\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608, 0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c, 0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690, 0x080e0691\n");

@@ -20,17 +20,7 @@ extern void RenderSelectionText(const u8 *, void *, u32, u32);
  * consumes only the first two arguments; no meaning is assigned to the extra. */
 extern void ApplySceneKeyIfResolved(void *, u16, ...);
 
-__asm__(
-    ".global gMenuOwner\n.set gMenuOwner,0x0200f428\n"
-    ".global gMenuKeyShadow\n.set gMenuKeyShadow,0x03000000\n"
-    ".global gSelectionState\n.set gSelectionState,0x02000000\n"
-    ".global gCommonTextPointers\n.set gCommonTextPointers,0x085567f0\n"
-    ".global PreserveMenuScrollObject\n.thumb_set PreserveMenuScrollObject,0x08017fbd\n"
-    ".global QueryClampedSelectionIndex\n.thumb_set QueryClampedSelectionIndex,0x08017b69\n"
-    ".global ReadMappedJobContentPointer\n.thumb_set ReadMappedJobContentPointer,0x080ccb69\n"
-    ".global RenderSelectionText\n.thumb_set RenderSelectionText,0x0805c3d5\n"
-    ".global ApplySceneKeyIfResolved\n.thumb_set ApplySceneKeyIfResolved,0x08017885\n"
-);
+
 
 void RefreshMappedJobList(void) __asm__("CoreClosure31_0005ABB0");
 

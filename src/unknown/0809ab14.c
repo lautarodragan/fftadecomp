@@ -7,5 +7,3 @@ void UsePrimaryBattleRecordBuffer(void *context)
 {
     ProcessBattleRecordsWithBuffer(context, gPrimaryBattleRecordBuffer);
 }
-asm(".global ProcessBattleRecordsWithBuffer\n.thumb_set ProcessBattleRecordsWithBuffer,0x080992e1\n");
-asm(".global gPrimaryBattleRecordBuffer\n.set gPrimaryBattleRecordBuffer,0x02000000\n");

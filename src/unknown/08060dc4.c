@@ -6,7 +6,7 @@ struct NativeMenuPanelSelection {
     s16 selection;
 };
 extern struct NativeMenuPanelSelection *gNativeMenuPanel;
-__asm__(".global gNativeMenuPanel\n.set gNativeMenuPanel,0x0200F44C\n");
+
 int ReadNativeMenuSelection(void) __asm__("CoreFrontier_00060DC4");
 int ReadNativeMenuSelection(void)
 {

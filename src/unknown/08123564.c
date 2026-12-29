@@ -22,4 +22,3 @@ u32 ApplyScenePathMergeOperands(void *unused_context, const u8 *command)
     MergeScenePaths_081257D0(first_slot, packed, destination_slot);
     return 0x110;
 }
-asm(".global MergeScenePaths_081257D0\n.thumb_set MergeScenePaths_081257D0,0x081257d1\n");

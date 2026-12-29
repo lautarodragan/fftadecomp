@@ -4,7 +4,7 @@ extern u32 GetGameFlag(u16);
 extern u32 UnitStateEAHasBit3(const u8 *);
 extern u32 UnitStateEBHasBit7(const u8 *);
 extern u32 UnitStateEBHasBit6(const u8 *);
-asm(".global GetGameFlag\n.thumb_set GetGameFlag,0x080c9541\n.global UnitStateEAHasBit3\n.thumb_set UnitStateEAHasBit3,0x080cdbcd\n.global UnitStateEBHasBit7\n.thumb_set UnitStateEBHasBit7,0x080cdb9d\n.global UnitStateEBHasBit6\n.thumb_set UnitStateEBHasBit6,0x080cdb85");
+
 
 u32 UnitPassesSideFlagRule(const u8 *unit)
 {

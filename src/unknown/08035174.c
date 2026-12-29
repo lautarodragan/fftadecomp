@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x08035174, 824 bytes. State dispatch and palette-transition updates. */
 typedef struct {

@@ -1,0 +1,20 @@
+.syntax unified
+.thumb
+.global AdvanceActorDisposalSequence
+.thumb_set AdvanceActorDisposalSequence, 0x080bc40d
+.global BeginBattleCoordinateTransition
+.thumb_set BeginBattleCoordinateTransition, 0x08096f3d
+.global BeginManagedRecordRequest
+.thumb_set BeginManagedRecordRequest, 0x08025689
+.global DisposeBattleContentActor
+.thumb_set DisposeBattleContentActor, 0x080995c1
+.global InitializeActorDisposalSequence
+.thumb_set InitializeActorDisposalSequence, 0x080bc3b1
+.global PollBattleCoordinateTransition
+.thumb_set PollBattleCoordinateTransition, 0x08096f7d
+.global ResetBattleActorAndLinkedStateBits
+.thumb_set ResetBattleActorAndLinkedStateBits, 0x08099bad
+.global ServiceManagedRecordResult
+.thumb_set ServiceManagedRecordResult, 0x08025465
+.global SetManagedRecordHalfwords
+.thumb_set SetManagedRecordHalfwords, 0x08029515

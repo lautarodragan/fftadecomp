@@ -1,11 +1,11 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/0811A488.c
  * Original SHA-256: 79e8bd9978e7d01c3d4ed006ddc75d8c45b47e85a60295d14cfd0afb555f079d
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 /* Target: complete [0x0811A488, 0x0811A66A), 482 bytes including literals. */
 typedef struct {

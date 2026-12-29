@@ -67,8 +67,3 @@ void SetDefinitionResourceCoordinates(void *object_pointer,u16 x,u16 y,u16 z)
         ReinsertDefinitionObject(object);
     }
 }
-asm(".global ReinsertDefinitionObject\n.thumb_set ReinsertDefinitionObject,0x080105c5\n"
-    ".global gDefinitionObjectList0\n.set gDefinitionObjectList0,0x02009178\n"
-    ".global gDefinitionObjectList1\n.set gDefinitionObjectList1,0x0200917c\n"
-    ".global gDefinitionObjectList2\n.set gDefinitionObjectList2,0x02009174\n"
-    ".global gDefinitionObjectList3\n.set gDefinitionObjectList3,0x02009180\n");

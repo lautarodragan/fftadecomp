@@ -25,7 +25,6 @@ extern void SetActiveInputRecord(void *);
 extern u8 *GetTaskPayload(void *);
 extern void SetGameFlag(u16, u8);
 /* Declaration-only bindings to verified original direct targets. */
-asm(".global AdvancePendingInput\n.thumb_set AdvancePendingInput,0x08011861\n.global ApplyRecordInputFlags\n.thumb_set ApplyRecordInputFlags,0x08017d19\n.global RefreshRecordCursor\n.thumb_set RefreshRecordCursor,0x08017e29\n.global SetActiveInputRecord\n.thumb_set SetActiveInputRecord,0x08013391\n.global SetGameFlag\n.thumb_set SetGameFlag,0x080c9575\n.global GetTaskPayload\n.thumb_set GetTaskPayload,0x08005bfd");
 
 
 u32 FinalizePendingRecordSelection(struct SelectionContext *context)

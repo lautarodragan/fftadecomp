@@ -7,4 +7,3 @@ u32 ReadDefinitionUnitFieldThree(const struct DefinitionUnitRecordPrefix *record
 {
     return (u16)ReadUnitField(record->unit,3);
 }
-asm(".global ReadUnitField\n.thumb_set ReadUnitField,0x080c7ea5\n");

@@ -44,6 +44,3 @@ u32 RefreshNativeWindowTargetSize(NativeWindowSurface *surface)
         ready = 1;
     return ready;
 }
-__asm__(".global RetailCall_080161A0\n.thumb_set RetailCall_080161A0,0x080161A1");
-__asm__(".global RetailCall_08016A98\n.thumb_set RetailCall_08016A98,0x08016A99");
-__asm__(".global RetailCall_08016A08\n.thumb_set RetailCall_08016A08,0x08016A09");

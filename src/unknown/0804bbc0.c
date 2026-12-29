@@ -1,92 +1,87 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-struct RouteNode { u8 bytes[20]; };
-struct RouteEdge { u8 weight; u8 rest[7]; };
-extern const struct RouteNode gRouteNodes[];
-extern const struct RouteEdge gRouteEdges[];
+/* Upstream reuse/adaptation; original upstream authorship retained.
+ * Repository: https://github.com/shubshub/fftadecomp
+ * Commit: f6df61ff17768901c47265fab4b261ca541e802c
+ * Path: Parked/0804BBC0/0804BBC0.c
+ * Git blob: 61d62cf364415e01ded48a7cfd44b6552c18f40e
+ * Adaptation: repository primitive types and original symbol bindings.
+ */
+#include "ffta/types.h"
+
+typedef struct {
+    u8 route;
+    u8 node;
+    u8 unknown_02[2];
+} __attribute__((packed)) MapEdge;
+
+typedef struct {
+    u8 x, y;
+    MapEdge edges[4];
+    u8 unknown_12[2];
+} MapNode;
+
+typedef struct {
+    u8 count;
+    u8 unknown_01[3];
+    const s8 *coordinates;
+} CoordinateSequence;
+
+extern const MapNode gRouteNodes[];
+extern const CoordinateSequence gRouteEdges[];
 extern u8 gRouteProgress;
-void ComputeProgressGatedRoutes(u8,u8*,u8*) __asm__("CoreRegion_0004BBC0");
-void ComputeProgressGatedRoutes(u8 initial,u8 *distance,u8 *predecessor)
+
+void CoreRegion_0004BBC0(u8 start, u8 *distance, u8 *previous)
 {
-    u8 targets[4];
-    u8 edge_ids[4];
-    u16 costs[32];
-    u16 index;
-    u16 current;
-    u16 stop;
-    for(index=0;index<=31;index++) {
-        u8 *distance_slot=&distance[index];
-        predecessor[index]=255;
-        *distance_slot=255;
-        costs[index]=0xEFFF;
+    u8 neighbors[4];
+    u8 routes[4];
+    u16 cost[32];
+    s16 current, last;
+    u16 i;
+
+    for (i = 0; i < 32; i++) {
+        distance[i] = previous[i] = 0xff;
+        cost[i] = 0xefff;
     }
-    current=initial;
-    stop=(u16)(s16)current;
-    distance[(s16)current]=0;
-    costs[(s16)current]=0;
+    current = start;
+    last = current;
+    distance[current] = 0;
+    cost[current] = 0;
+    /* Stop after a full scan without updating a predecessor. */
     do {
-        s16 node=(s16)current;
-        if(distance[node]!=255) {
-            const struct RouteNode *record=&gRouteNodes[node];
-            targets[0]=record->bytes[3];
-            targets[1]=record->bytes[7];
-            targets[2]=record->bytes[11];
-            targets[3]=record->bytes[15];
-            edge_ids[0]=record->bytes[2];
-            edge_ids[1]=record->bytes[6];
-            edge_ids[2]=record->bytes[10];
-            edge_ids[3]=record->bytes[14];
-            for(index=0;index<=3;index++) {
-                u32 progress=gRouteProgress;
-                u8 *edge;
-                u8 *target;
-                u8 *current_distance;
-                u8 target_id;
-                s32 next_distance;
-                if(!(progress&1) && targets[index]==8)continue;
-                {
-                    /* Native second gate updates its actual mask carrier,
-                     * not the already captured progress word. */
-                    register u32 second_mask asm("r0")=2;
-                    asm volatile("" : "+r"(second_mask));
-                    second_mask &= progress;
-                    if(!second_mask && targets[index]==27)continue;
+        if (distance[current] != 0xff) {
+            const MapNode *node = &gRouteNodes[current];
+
+            neighbors[0] = node->edges[0].node;
+            neighbors[1] = node->edges[1].node;
+            neighbors[2] = node->edges[2].node;
+            neighbors[3] = node->edges[3].node;
+            routes[0] = node->edges[0].route;
+            routes[1] = node->edges[1].route;
+            routes[2] = node->edges[2].route;
+            routes[3] = node->edges[3].route;
+            for (i = 0; i < 4; i++) {
+                if (!(gRouteProgress & 1) && neighbors[i] == 8)
+                    continue;
+                if (!(gRouteProgress & 2) && neighbors[i] == 27)
+                    continue;
+                if (routes[i] == 0)
+                    continue;
+                if (distance[current] + 1 > distance[neighbors[i]])
+                    continue;
+                /* The tie-break cost is written only for equal-hop routes. */
+                if (distance[current] + 1 == distance[neighbors[i]]) {
+                    s32 next_cost = cost[current] + gRouteEdges[routes[i] - 1].count;
+
+                    if (next_cost >= cost[neighbors[i]])
+                        continue;
+                    cost[neighbors[i]] = next_cost;
                 }
-                edge=&edge_ids[index];
-                if(*edge==0)continue;
-                current_distance=&distance[(s16)current];
-                next_distance=(s32)*current_distance+1;
-                target=&targets[index];
-                target_id=*target;
-                if(next_distance>distance[target_id])continue;
-                if(next_distance==distance[target_id]) {
-                    s32 next_cost=(s32)costs[(s16)current]+gRouteEdges[*edge-1].weight;
-                    if(next_cost>=costs[target_id])continue;
-                    costs[target_id]=(u16)next_cost;
-                }
-                {
-                    u8 *destination=&distance[*target];
-                    *destination=*current_distance+1;
-                }
-                predecessor[*target]=(u8)current;
-                stop=(u16)(s16)current;
+                distance[neighbors[i]] = distance[current] + 1;
+                previous[neighbors[i]] = current;
+                last = current;
             }
         }
-        {
-            /* The original increments the shifted working word first.
-             * Its signed high half controls wrap, its unsigned high half
-             * becomes the next circular ordinal. Neither view is truncated
-             * before the comparison. */
-            u32 latch_current=current;
-            u32 next_high;
-            /* Original takes a fresh working copy here, separate from the
-             * earlier shifted value retained through edge processing. */
-            asm volatile("" : "+r"(latch_current));
-            next_high=(latch_current<<16)+0x10000;
-            current=(u16)(next_high>>16);
-            if(((s32)next_high>>16)>31)current=0;
-        }
-    } while(stop!=current);
+        current++;
+        if (current > 31)
+            current = 0;
+    } while (last != current);
 }
-__asm__(".global gRouteNodes\n.set gRouteNodes,0x08391e40\n.global gRouteEdges\n.set gRouteEdges,0x083931b0\n.global gRouteProgress\n.set gRouteProgress,0x02002e58\n");

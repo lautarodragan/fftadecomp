@@ -7,4 +7,3 @@ void *GetSceneBattleWorkBuffer(void)
 {
     return gSceneOwner->work;
 }
-asm(".global gSceneOwner\n.set gSceneOwner,0x020159cc\n");

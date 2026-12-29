@@ -13,14 +13,5 @@ extern u32 IsUnitAbilityListEntryAvailable(AbilityUnit *unit, u8 index);
 extern u32 AbilityOutputContains(u16 ability, u16 *output, u32 count);
 extern u32 CanUseAbilityInCollectionMode(AbilityUnit *unit, u16 ability, s8 mode);
 typedef char list_record_stride_is_eight[(sizeof(AbilityListRecord)==8)?1:-1];
-asm(
-    ".global UnitAbilityCollectionBlocked\n.thumb_set UnitAbilityCollectionBlocked,0x080c8299\n"
-    ".global ReadUnitAbilityList\n.thumb_set ReadUnitAbilityList,0x080cce61\n"
-    ".global UnitUsesInventoryAbilityMapping\n.thumb_set UnitUsesInventoryAbilityMapping,0x08133bc5\n"
-    ".global ReadAbilityInventoryItem\n.thumb_set ReadAbilityInventoryItem,0x080cb389\n"
-    ".global HasAbilityInventoryItem\n.thumb_set HasAbilityInventoryItem,0x080cb2b5\n"
-    ".global IsUnitAbilityListEntryAvailable\n.thumb_set IsUnitAbilityListEntryAvailable,0x080cd561\n"
-    ".global AbilityOutputContains\n.thumb_set AbilityOutputContains,0x08133f49\n"
-    ".global CanUseAbilityInCollectionMode\n.thumb_set CanUseAbilityInCollectionMode,0x08133e19\n"
-);
+
 #endif

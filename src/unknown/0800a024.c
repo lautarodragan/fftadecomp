@@ -5,7 +5,7 @@ struct ContentIndexView {
     u16 preferred_index;
 };
 extern struct ContentIndexView gContentIndices;
-asm(".global gContentIndices\n.set gContentIndices,0x020020d0");
+
 
 u32 ReadContentIndexOrFallback(void)
 {

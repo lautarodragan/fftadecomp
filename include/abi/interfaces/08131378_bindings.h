@@ -129,24 +129,23 @@ void ResolutionClear_0CE488(void *unit, u8 value);
 
 #endif
 
-__asm__(".global EffectResolutionCall_0812F2CC\n.thumb_set EffectResolutionCall_0812F2CC,0x0812F2CD");
 
-__asm__(".global EffectResolutionCall_0812F124\n.thumb_set EffectResolutionCall_0812F124,0x0812F125");
 
-__asm__(".global EffectResolutionCall_08133A58\n.thumb_set EffectResolutionCall_08133A58,0x08133A59");
 
-__asm__(".global BattleRecordProperty_080CCD50\n.thumb_set BattleRecordProperty_080CCD50,0x080CCD51");
 
-__asm__(".global RetailCall_0812e6a4\n.thumb_set RetailCall_0812e6a4,0x0812E6A5");
 
-__asm__(".global RetailCall_0812f0e4\n.thumb_set RetailCall_0812f0e4,0x0812F0E5");
 
-__asm__(".global UnitStateEAHasBit1\n.thumb_set UnitStateEAHasBit1,0x080CDA65");
 
-__asm__(".global GetItemProperty\n.thumb_set GetItemProperty,0x080CA7A5");
 
-__asm__(".global CompilerCallViaR1\n.thumb_set CompilerCallViaR1,0x08142249");
+
+
+
+
+
+
+
+
+
 
 /* Original ROM table; its complete runtime index domain remains unknown. */
 extern EffectCallback volatile BattleEffectRateCallbacks[];
-__asm__(".global BattleEffectRateCallbacks\n.set BattleEffectRateCallbacks,0x083A8678");

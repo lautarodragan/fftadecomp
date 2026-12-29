@@ -1,3 +1,9 @@
+#define ADDRESS_08017E81 0x08017e81
+#define ADDRESS_08017F05 0x08017f05
+#define ADDRESS_0804FAE5 0x0804fae5
+#define ADDRESS_0804FB39 0x0804fb39
+#define ADDRESS_0804FB85 0x0804fb85
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -22,7 +28,7 @@ extern void TickPolicyPanel(void *);
 extern void ShowPolicyCursor(void *,unsigned);
 extern void InitializePolicyAlternate(void *);
 extern void InitializePolicyModeEight(void *);
-__asm__(".global InitializePolicyPanel\n.thumb_set InitializePolicyPanel,0x08016211\n.global SetPolicyCallback\n.thumb_set SetPolicyCallback,0x08017ac5\n.global QueryPolicyRows\n.thumb_set QueryPolicyRows,0x08017b51\n.global PopulatePolicyRow\n.thumb_set PopulatePolicyRow,0x080505bd\n.global RefreshPolicyList\n.thumb_set RefreshPolicyList,0x08017ad9\n.global MarkPolicyRow\n.thumb_set MarkPolicyRow,0x08017af5\n.global AdjustPolicyRow\n.thumb_set AdjustPolicyRow,0x08050b9d\n.global SetPolicyContinuation\n.thumb_set SetPolicyContinuation,0x08015d59\n.global SetPolicyCursor\n.thumb_set SetPolicyCursor,0x08017fb1\n.global TickPolicyPanel\n.thumb_set TickPolicyPanel,0x08016235\n.global ShowPolicyCursor\n.thumb_set ShowPolicyCursor,0x08017d19\n.global InitializePolicyAlternate\n.thumb_set InitializePolicyAlternate,0x0804fbb1\n.global InitializePolicyModeEight\n.thumb_set InitializePolicyModeEight,0x080503e5");
+
 void InitializeMenuRowPolicy(struct MenuContext *ctx) {
  struct MenuPanel *panel;
  struct MenuDescriptor *descriptor;
@@ -49,9 +55,9 @@ void InitializeMenuRowPolicy(struct MenuContext *ctx) {
   snapshots.cursor=cursor;
   __asm__("" : "+r"(mode), "+m"(snapshots.cursor));
   switch(mode) {
-   case 3:SetPolicyCallback(list,(void *)0x0804fae5,ctx);break;
-   case 4:SetPolicyCallback(list,(void *)0x0804fb39,ctx);break;
-   case 5:SetPolicyCallback(list,(void *)0x0804fb85,ctx);break;
+   case 3:SetPolicyCallback(list,(void *)ADDRESS_0804FAE5,ctx);break;
+   case 4:SetPolicyCallback(list,(void *)ADDRESS_0804FB39,ctx);break;
+   case 5:SetPolicyCallback(list,(void *)ADDRESS_0804FB85,ctx);break;
   }
   list->value=record->value;
   count=QueryPolicyRows(list);
@@ -67,12 +73,12 @@ void InitializeMenuRowPolicy(struct MenuContext *ctx) {
    for(i=0;i<ctx->count;++i) AdjustPolicyRow(ctx,(u8)i,1);
   }
   if(list->visible<descriptor->count) {
-   new_continuation=(void *)0x08017f05;
+   new_continuation=(void *)ADDRESS_08017F05;
    __asm__("" : "+r"(new_continuation));
    snapshots.continuation=new_continuation;
   }
   else ctx->flags|=16;
-  continuation_function=(void *)0x08017e81;
+  continuation_function=(void *)ADDRESS_08017E81;
   continuation_panel=panel;
   __asm__("" : "+r"(continuation_function), "+r"(continuation_panel));
   SetPolicyContinuation(continuation_panel,continuation_function,snapshots.continuation);

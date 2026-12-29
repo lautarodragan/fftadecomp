@@ -9,31 +9,25 @@ extern void CopyPreviewTemplate(const u16 *, u16 *, u32, u32);
 extern u16 *GetPreviewTilePosition(u32, u32, s32, s32);
 /* The existing renderer consumes LOW16 of each of its six numeric inputs. */
 extern void RenderPreviewNumber(u16 *, u32, u32, u32, u32, u32, u32);
-extern u32 ReadUnitEquipmentValue16(const u8 *);
-extern u32 RefreshAndReadUnitDerivedByte(u8 *);
-extern u32 ReadUnitEquipmentValue15(const u8 *);
-extern u32 GetUnitStat20Capped(const u8 *);
-extern u32 GetUnitStat22Capped(const u8 *);
-extern u32 GetUnitStat24Capped(const u8 *);
-extern u32 GetUnitStat26Capped(const u8 *);
-extern u32 ReadUnitEquipmentValue14(const u8 *);
+extern u32 ReadDisplayedMove(const u8 *) __asm__("ReadUnitEquipmentValue16");
+extern u32 ReadDisplayedJump(u8 *) __asm__("RefreshAndReadUnitDerivedByte");
+extern u32 ReadDisplayedEvasion(const u8 *) __asm__("ReadUnitEquipmentValue15");
+extern u32 ReadDisplayedWeaponAttack(const u8 *) __asm__("GetUnitStat20Capped");
+extern u32 ReadDisplayedWeaponDefense(const u8 *) __asm__("GetUnitStat22Capped");
+extern u32 ReadDisplayedMagicPower(const u8 *) __asm__("GetUnitStat24Capped");
+extern u32 ReadDisplayedMagicResistance(const u8 *) __asm__("GetUnitStat26Capped");
+extern u32 ReadDisplayedSpeed(const u8 *) __asm__("ReadUnitEquipmentValue14");
 
-__asm__(
-    ".global gPreviewTemplate\n.set gPreviewTemplate,0x0894f7dc\n"
-    ".global gTileRenderers\n.set gTileRenderers,0x030009e0\n"
-    ".global gPreviewContext\n.set gPreviewContext,0x03002818\n"
-    ".global CopyPreviewTemplate\n.thumb_set CopyPreviewTemplate,0x08035579\n"
-    ".global GetPreviewTilePosition\n.thumb_set GetPreviewTilePosition,0x0808b8e5\n"
-    ".global RenderPreviewNumber\n.thumb_set RenderPreviewNumber,0x080899ad\n"
-    ".global ReadUnitEquipmentValue16\n.thumb_set ReadUnitEquipmentValue16,0x080ca395\n"
-    ".global RefreshAndReadUnitDerivedByte\n.thumb_set RefreshAndReadUnitDerivedByte,0x080ca611\n"
-    ".global ReadUnitEquipmentValue15\n.thumb_set ReadUnitEquipmentValue15,0x080ca5c5\n"
-    ".global GetUnitStat20Capped\n.thumb_set GetUnitStat20Capped,0x080ca521\n"
-    ".global GetUnitStat22Capped\n.thumb_set GetUnitStat22Capped,0x080ca551\n"
-    ".global GetUnitStat24Capped\n.thumb_set GetUnitStat24Capped,0x080ca539\n"
-    ".global GetUnitStat26Capped\n.thumb_set GetUnitStat26Capped,0x080ca569\n"
-    ".global ReadUnitEquipmentValue14\n.thumb_set ReadUnitEquipmentValue14,0x080ca581\n"
-);
+
+
+#define PREVIEW_PREVIOUS_MOVE_OFFSET 0x1cec
+#define PREVIEW_PREVIOUS_JUMP_OFFSET 0x1cee
+#define PREVIEW_PREVIOUS_EVASION_OFFSET 0x1cf0
+#define PREVIEW_PREVIOUS_WEAPON_ATTACK_OFFSET 0x1cf8
+#define PREVIEW_PREVIOUS_WEAPON_DEFENSE_OFFSET 0x1cfa
+#define PREVIEW_PREVIOUS_MAGIC_POWER_OFFSET 0x1cfc
+#define PREVIEW_PREVIOUS_MAGIC_RESISTANCE_OFFSET 0x1cfe
+#define PREVIEW_PREVIOUS_SPEED_OFFSET 0x1d00
 
 /* Each row is a distinct original call sequence. Only the unsigned value is
  * printed; its signed LOW16 projection is used for the comparison attribute. */
@@ -96,12 +90,12 @@ void RenderEquipmentPreviewStats(u8 *unit)
     __asm__("" : "+r"(renderer));
     CopyPreviewTemplate(source, *(u16 **)(renderer + 256), 192, 254);
 
-    GLOBAL_STRIDE_ROW(ReadUnitEquipmentValue16, 0x1cec, 6, 1, 100, 1);
-    FIXED_STRIDE_ROW(RefreshAndReadUnitDerivedByte, 0x1cee, 6, 9, 120, 1);
-    GLOBAL_STRIDE_ROW(ReadUnitEquipmentValue15, 0x1cf0, 12, 2, 120, 3);
-    GLOBAL_STRIDE_ROW(GetUnitStat20Capped, 0x1cf8, 11, 4, 120, 3);
-    GLOBAL_STRIDE_ROW(GetUnitStat22Capped, 0x1cfa, 11, 6, 100, 3);
-    FIXED_STRIDE_ROW(GetUnitStat24Capped, 0x1cfc, 11, 14, 120, 3);
-    GLOBAL_STRIDE_ROW(GetUnitStat26Capped, 0x1cfe, 11, 9, 100, 3);
-    FIXED_STRIDE_ROW(ReadUnitEquipmentValue14, 0x1d00, 11, 17, 120, 3);
+    GLOBAL_STRIDE_ROW(ReadDisplayedMove, PREVIEW_PREVIOUS_MOVE_OFFSET, 6, 1, 100, 1);
+    FIXED_STRIDE_ROW(ReadDisplayedJump, PREVIEW_PREVIOUS_JUMP_OFFSET, 6, 9, 120, 1);
+    GLOBAL_STRIDE_ROW(ReadDisplayedEvasion, PREVIEW_PREVIOUS_EVASION_OFFSET, 12, 2, 120, 3);
+    GLOBAL_STRIDE_ROW(ReadDisplayedWeaponAttack, PREVIEW_PREVIOUS_WEAPON_ATTACK_OFFSET, 11, 4, 120, 3);
+    GLOBAL_STRIDE_ROW(ReadDisplayedWeaponDefense, PREVIEW_PREVIOUS_WEAPON_DEFENSE_OFFSET, 11, 6, 100, 3);
+    FIXED_STRIDE_ROW(ReadDisplayedMagicPower, PREVIEW_PREVIOUS_MAGIC_POWER_OFFSET, 11, 14, 120, 3);
+    GLOBAL_STRIDE_ROW(ReadDisplayedMagicResistance, PREVIEW_PREVIOUS_MAGIC_RESISTANCE_OFFSET, 11, 9, 100, 3);
+    FIXED_STRIDE_ROW(ReadDisplayedSpeed, PREVIEW_PREVIOUS_SPEED_OFFSET, 11, 17, 120, 3);
 }

@@ -6,5 +6,3 @@ void DestroyBattleGrid(void *grid)
     ResetBattleGrid(grid);
     ReleaseGameBlock(grid);
 }
-__asm__(".global ResetBattleGrid\n.thumb_set ResetBattleGrid,0x080BDBAD\n"
-        ".global ReleaseGameBlock\n.thumb_set ReleaseGameBlock,0x08022855");

@@ -4,4 +4,3 @@ void BattleRuntimeDependency_000A8390(int first, int second, s8 *first_output, s
 {
     CompareDirectionPair((s8)first, (s8)second, first_output, second_output);
 }
-asm(".global RetailCall_080a1d84\n.thumb_set RetailCall_080a1d84,0x080a1d85\n");

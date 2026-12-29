@@ -68,11 +68,3 @@ u32 AdvanceSceneActorCoordinateAndSequence(struct SceneProgressState *state)
     }
     return phase;
 }
-asm(".global AdvanceSceneStep\n.thumb_set AdvanceSceneStep,0x080076f5\n"
-    ".global IsSceneStepComplete\n.thumb_set IsSceneStepComplete,0x08007895\n"
-    ".global AdvanceSceneHeightSample\n.thumb_set AdvanceSceneHeightSample,0x08127c95\n"
-    ".global ReadMapCellPrimaryByte\n.thumb_set ReadMapCellPrimaryByte,0x0801cc19\n"
-    ".global UpdateBattlePendingHandleFlags\n.thumb_set UpdateBattlePendingHandleFlags,0x0809a571\n"
-    ".global QueryActorSequenceIndex\n.thumb_set QueryActorSequenceIndex,0x0809a53d\n"
-    ".global SelectSceneUnitModeByDistance\n.thumb_set SelectSceneUnitModeByDistance,0x08127381\n"
-    ".global SetActorSequenceCursor\n.thumb_set SetActorSequenceCursor,0x0809a531\n");

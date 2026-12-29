@@ -80,14 +80,3 @@ void InitNativeSaveRestoreDialog(void)
         FillNativeTileSequence(pattern,cell,count,1);
     }
 }
-__asm__(".global NativeDialogScratch\n.set NativeDialogScratch,0x02003CB0\n"
-        ".global DialogResourceRoot\n.set DialogResourceRoot,0x030027D8\n"
-        ".global DialogWorkspaceState\n.set DialogWorkspaceState,0x03002740\n"
-        ".global NativeDialogState\n.set NativeDialogState,0x030009E0\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_08016344\n.thumb_set RetailCall_08016344,0x08016345\n"
-        ".global RetailCall_08016560\n.thumb_set RetailCall_08016560,0x08016561\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_08018524\n.thumb_set RetailCall_08018524,0x08018525\n"
-        ".global RetailCall_08035678\n.thumb_set RetailCall_08035678,0x08035679\n");

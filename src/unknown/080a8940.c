@@ -7,7 +7,7 @@ struct UnitProgressResultView {
 };
 typedef char ProgressEntriesOffset[((u32)&((struct UnitProgressResultView *)0)->entries == 60) ? 1 : -1];
 extern void ReleaseProgressAllocation(void *allocation);
-__asm__(".global ReleaseProgressAllocation\n.thumb_set ReleaseProgressAllocation,0x08022855\n");
+
 void ReleaseUnitProgressResults(struct UnitProgressResultView *result)
     __asm__("CoreFrontier_000A8940");
 

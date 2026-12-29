@@ -18,4 +18,3 @@ s32 AdvanceNativeWindowRow(NativeWindowScrollPrefix *window, u32 input_mask)
         window->row_offset--;
     return (s16)(window->row_offset * 2);
 }
-__asm__(".global RetailCall_08017A90\n.thumb_set RetailCall_08017A90,0x08017A91");

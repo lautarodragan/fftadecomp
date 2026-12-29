@@ -1,3 +1,4 @@
+#include "text/mission_pair_text.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08019574.c
@@ -5,53 +6,66 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
 
 typedef struct __attribute__((packed)) {
-    u16 identifier : 10;
+    u16 mission_id : 10;
     u16 unknown_0A : 6;
     u8 unknown_02[10];
-    u16 options[2];
-} Unit;
+    u16 paired_text_ids[2];
+} MissionMappedTextRecordView;
 
 typedef struct {
-    const Unit *unit;
-} MenuState;
+    const MissionMappedTextRecordView *record;
+} MissionMappedTextSelectionView;
 
-extern MenuState g_state_020020D0;
-extern const char *const g_table_085567F0[];
-extern const char *const g_table_08526680[];
-extern u32 func_080CE4DC(u16 identifier, u32 selector);
-extern u8 func_080C9540(u16 index);
-extern const char *func_080CB4E0(u32 identifier);
-extern void func_08018C24(void *display, const char *text);
+extern MissionMappedTextSelectionView MissionMappedTextSelection __asm__("g_state_020020D0");
+extern const char *const RequirementContentTextPointersCharView[] __asm__("g_table_085567F0");
+extern const char *const ContentTextPointersCharView[] __asm__("g_table_08526680");
+extern u32 ReadMissionPropertyWideSelectorView(u16 identifier, u32 selector) __asm__("func_080CE4DC");
+extern u8 ReadGameFlag(u16 index) __asm__("func_080C9540");
+extern const char *LookupPairedTextByWideIdCharView(u32 identifier) __asm__("func_080CB4E0");
+extern void CopyEncodedTextVoidCharView(void *display, const char *text) __asm__("func_08018C24");
+
+/* The current record carries a ten-bit mission ID. The selected getter's
+ * selectors test mission flag bits; their UI wording remains unconfirmed.
+ * Keep this source's partial record layout and call-site type views. */
+enum {
+    MAPPED_PAIR_FIRST_TEXT_CODE = 0x84,
+    MISSION_MAPPED_PAIR_FLAG_A_PROPERTY = 63,
+    MISSION_MAPPED_PAIR_FLAG_B_PROPERTY = 64,
+    REQUIREMENT_PLACEHOLDER_TEXT_INDEX = 38,
+    MAPPED_PAIR_TEXT_GAME_FLAG = 0x207
+};
 
 /* 08019574..080195F2: 126 bytes, 49 instructions. */
-u32 func_08019574(void *display, u8 action)
+
+u32 WriteSelectedMissionMappedBytePairText(void *display, u8 code)
 {
-    const Unit *unit = g_state_020020D0.unit;
+    const MissionMappedTextRecordView *record = MissionMappedTextSelection.record;
     u32 index;
     u32 selector;
     const char *text;
 
-    if (action == 0x84) {
+    if (code == MAPPED_PAIR_FIRST_TEXT_CODE) {
         index = 0;
-        selector = 0x3F;
+        selector = MISSION_MAPPED_PAIR_FLAG_A_PROPERTY;
     } else {
         index = 1;
-        selector = 0x40;
+        selector = MISSION_MAPPED_PAIR_FLAG_B_PROPERTY;
     }
 
-    if (func_080CE4DC(unit->identifier, selector)) {
-        text = g_table_085567F0[38];
+    if (ReadMissionPropertyWideSelectorView(record->mission_id, selector)) {
+        text = RequirementContentTextPointersCharView[REQUIREMENT_PLACEHOLDER_TEXT_INDEX];
     } else {
-        u8 identifier = unit->options[index];
+        /* Only the low byte of the selected halfword is used. */
+        u8 identifier = record->paired_text_ids[index];
 
-        if (!identifier || !func_080C9540(0x207))
-            text = g_table_08526680[0];
+        if (!identifier || !ReadGameFlag(MAPPED_PAIR_TEXT_GAME_FLAG))
+            text = ContentTextPointersCharView[0];
         else
-            text = func_080CB4E0(identifier);
+            text = LookupPairedTextByWideIdCharView(identifier);
     }
-    func_08018C24(display, text);
+    CopyEncodedTextVoidCharView(display, text);
     return 0;
 }

@@ -13,7 +13,7 @@ typedef char FirstOffset[(u32)&((struct BattleRecordedTargets *)0)->first_x == 0
 typedef char SecondOffset[(u32)&((struct BattleRecordedTargets *)0)->second_x == 0x54b2 ? 1 : -1];
 typedef char ActionsOffset[(u32)&((struct BattleRecordedTargets *)0)->actions == 0x54c2 ? 1 : -1];
 extern struct BattleRecordedTargets gBattleRecordedTargets;
-__asm__(".global gBattleRecordedTargets\n.set gBattleRecordedTargets,0x020101f8");
+
 u32 ReadBattleRecordedTarget(u8 slot, u8 *x_out, u8 *y_out)
 {
     if (slot == 0) {

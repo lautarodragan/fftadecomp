@@ -28,5 +28,3 @@ u8 CountOccupiedSelectionRecordIds(void)
     }
     return count;
 }
-
-asm(".global UnitPairGameState\n.set UnitPairGameState, 0x02000000\n");

@@ -1,11 +1,13 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/08106DA0.c
  * Original SHA-256: 9a423a58fd00404ae751736f362e8948c7ec19e51a874b16202dd48f8be3e8da
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
 typedef signed short s16;
 
 /* Target: complete [0x08106DA0, 0x08106F38), 408 bytes, 167 instructions.

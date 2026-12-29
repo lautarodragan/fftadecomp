@@ -5,7 +5,7 @@ struct ExchangeResultState {
     u16 result_code, result_detail;
 };
 extern struct ExchangeResultState *gExchangeResultState;
-asm(".global gExchangeResultState\n.set gExchangeResultState,0x0200f450");
+
 void PublishExchangeResultAndResume(void)
 {
     struct ExchangeResultState *state = gExchangeResultState;

@@ -14,6 +14,3 @@ extern s32 RunBattleTurnManager(u8 *state);
 #define TURN_HALF(base, offset) (*(volatile u16 *)((u8 *)(base) + (offset)))
 
 #endif
-
-__asm__(".global RetailCall_08096d7c\n.thumb_set RetailCall_08096d7c,0x08096d7d\n"
-        ".global CollectBattleTurnUnitPointers_0809F78C\n.thumb_set CollectBattleTurnUnitPointers_0809F78C,0x0809f78d\n");

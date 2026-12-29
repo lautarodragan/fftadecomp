@@ -32,45 +32,8 @@ extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
 extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
+extern u8 DisplayBytesView[] __asm__("Import_080EB740_DisplayBytes");
 extern const u8 gOpeningSequence[],gResource[],gPaletteSet[],gStageSequence[],gChildEntry[],gAuxiliarySequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CreateDefinitionFadeTask\n.thumb_set CreateDefinitionFadeTask,0x80dfd69\n"
- ".global PollDefinitionFadeTask\n.thumb_set PollDefinitionFadeTask,0x80dfed9\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionPaletteSet\n.thumb_set CreateDefinitionPaletteSet,0x80d4871\n"
- ".global SetDefinitionPaletteMode\n.thumb_set SetDefinitionPaletteMode,0x80d47a1\n"
- ".global RemoveDefinitionPaletteSet\n.thumb_set RemoveDefinitionPaletteSet,0x80d4939\n"
- ".global CreateDefinitionObjectTask\n.thumb_set CreateDefinitionObjectTask,0x80dab85\n"
- ".global ReadDefinitionObjectDataWord\n.thumb_set ReadDefinitionObjectDataWord,0x80dabb5\n"
- ".global UpdateDefinitionObjectShape\n.thumb_set UpdateDefinitionObjectShape,0x80dac81\n"
- ".global CommitDefinitionObjectUpdate\n.thumb_set CommitDefinitionObjectUpdate,0x80d9b99\n"
- ".global InitializeCoordinateCurve\n.thumb_set InitializeCoordinateCurve,0x80075cd\n"
- ".global AdvanceCoordinateCurve\n.thumb_set AdvanceCoordinateCurve,0x80076a1\n"
- ".global IsCoordinateCurveComplete\n.thumb_set IsCoordinateCurveComplete,0x8007881\n"
- ".global ReadDisplayLowMaskByte\n.thumb_set ReadDisplayLowMaskByte,0x80035d1\n"
- ".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x8005bb1\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global ClearRelatedRecordFlags\n.thumb_set ClearRelatedRecordFlags,0x80edb81\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global BeginDefinitionControlRelease\n.thumb_set BeginDefinitionControlRelease,0x80d9b39\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x8005b59\n"
- ".global RemoveDefinitionControlTask\n.thumb_set RemoveDefinitionControlTask,0x80d9b59\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global CreateActionEffectChild\n.thumb_set CreateActionEffectChild,0x80edb99\n"
- ".global PollAndReleaseActionEffectChild\n.thumb_set PollAndReleaseActionEffectChild,0x80edbdd\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8398ea0\n"
- ".global gResource\n.set gResource,0x88f4ea8\n"
- ".global gPaletteSet\n.set gPaletteSet,0x8398f0c\n"
- ".global gStageSequence\n.set gStageSequence,0x8398fc4\n"
- ".global gChildEntry\n.set gChildEntry,0x80eb515\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d720\n"
-);
 typedef char WorkSize[sizeof(struct SequenceWork)==136?1:-1];
 typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
 s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EB740");
@@ -156,7 +119,7 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *input_parent,struct Sequenc
   __asm__("" : "+r"(shape_control), "+r"(first_value), "+r"(second_word));
   UpdateDefinitionObjectShape(shape_control,120,80,first_value,(u16)second_word);
   /* Exact observed shadow reads and ordered byte writes; no blanket volatile work state. */
-  shadow=(volatile u8 *)0x03000940;__asm__("" : "+r"(shadow));
+  shadow=(volatile u8 *)DisplayBytesView;__asm__("" : "+r"(shadow));
   (void)shadow[66];zero=0;__asm__("" : "+r"(zero));
   mask=63;__asm__("" : "+r"(mask));shadow[66]=63;
   mask&=~ReadDisplayLowMaskByte(2);(void)shadow[68];shadow[68]=mask;
@@ -208,7 +171,7 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *input_parent,struct Sequenc
   if(child!=0&&IsTaskStateTwo(child)!=0){RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)remaining;}
   RemoveDefinitionPaletteSet(work->palettes,3);
   BeginDefinitionControlRelease(work->control);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)DisplayBytesView;
   previous=*shadow;__asm__("" : "+r"(previous));previous&=~mask;previous&=0xdfff;*shadow=previous;
   work->fade=CreateDefinitionFadeTask(0,30,parent);
   ClearRelatedRecordFlags(work->owner);++event->phase;break;

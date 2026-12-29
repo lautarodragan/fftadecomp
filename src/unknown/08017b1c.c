@@ -9,4 +9,3 @@ void ApplyNativeWindowRowWidth(u8 *window, u32 input_row, u32 input_value)
     if (!(*(u16 *)(window + 16) & 1))
         ApplyNativeWindowRowValue(window, (s8)row, value, window[18]);
 }
-__asm__(".global RetailCall_0801799C\n.thumb_set RetailCall_0801799C,0x0801799D");

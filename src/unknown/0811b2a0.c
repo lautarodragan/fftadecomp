@@ -1,3 +1,6 @@
+#define ADDRESS_083A6A08 0x083A6A08
+#define ADDRESS_088EB4A4 0x088EB4A4
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 struct SceneContext {u16 state;};
@@ -9,7 +12,7 @@ struct InterpolatedSceneEffect {
 };
 struct SceneDisplay {u16 control;};
 extern struct SceneDisplay gSceneDisplay;
-__asm__(".global gSceneDisplay\n.set gSceneDisplay,0x03000940");
+
 extern u32 SetSceneResource(const void*,u32,u32,u32,u32) asm("RetailCall_080D45D0");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *StartSceneChild(u32,void*) asm("RetailCall_0811ECD0");
@@ -30,7 +33,7 @@ u32 AdvanceInterpolatedSceneEffect(void *owner,struct SceneContext *context,stru
 {
     switch(context->state) {
     case 0:
-        SetSceneResource((void*)0x088EB4A4,6,0,0,1);
+        SetSceneResource((void*)ADDRESS_088EB4A4,6,0,0,1);
         break;
     case 1:
         ResumeScene();
@@ -44,7 +47,7 @@ u32 AdvanceInterpolatedSceneEffect(void *owner,struct SceneContext *context,stru
         if(work->child) break;
         work->object=CreateSceneEffectObject(owner);
         InitializeSceneInterpolation(&work->interpolation,0,145,60);
-        work->overlay=StartSceneOverlay((void*)0x083A6A08,1,4,0,owner);
+        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6A08,1,4,0,owner);
         context->state++;
         break;
     case 258:
@@ -74,29 +77,3 @@ u32 AdvanceInterpolatedSceneEffect(void *owner,struct SceneContext *context,stru
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9");
-
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9");
-
-__asm__(".global RetailCall_080D45D0\n.thumb_set RetailCall_080D45D0, 0x080d45d1");
-
-__asm__(".global RetailCall_080D8D78\n.thumb_set RetailCall_080D8D78, 0x080d8d79");
-
-__asm__(".global RetailCall_080D9B64\n.thumb_set RetailCall_080D9B64, 0x080d9b65");
-
-__asm__(".global RetailCall_080DAC40\n.thumb_set RetailCall_080DAC40, 0x080dac41");
-
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d");
-
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608, 0x080e0609");
-
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C, 0x080e064d");
-
-__asm__(".global RetailCall_080E0690\n.thumb_set RetailCall_080E0690, 0x080e0691");
-
-__asm__(".global RetailCall_0811EC30\n.thumb_set RetailCall_0811EC30, 0x0811ec31");
-
-__asm__(".global RetailCall_0811ECD0\n.thumb_set RetailCall_0811ECD0, 0x0811ecd1");
-
-__asm__(".global RetailCall_0811ED14\n.thumb_set RetailCall_0811ED14, 0x0811ed15");

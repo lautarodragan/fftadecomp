@@ -27,4 +27,3 @@ int SelectBattlePayloadAtCoordinates(void *node, struct BattleCoordinateSearch *
     }
     return 1;
 }
-asm(".global GetCoordinateNodePayload\n.thumb_set GetCoordinateNodePayload,0x080c7b75\n");

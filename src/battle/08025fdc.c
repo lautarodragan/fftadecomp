@@ -1,5 +1,5 @@
 #include "battle/interfaces/08025fdc_bindings.h"
-asm(".global gContext\n.set gContext,0x0200f438\n.global GetOptions\n.thumb_set GetOptions,0x80cce61\n.global GetContentContext\n.thumb_set GetContentContext,0x8096d7d\n.global FindRecord\n.thumb_set FindRecord,0x80970e9\n.global CheckOption\n.thumb_set CheckOption,0x80cd561\n.global ReadOptionProperty\n.thumb_set ReadOptionProperty,0x80ccd51\n");
+
 u8 Source52_00025FDC(u8 mode)
 {
     u8 range[2];

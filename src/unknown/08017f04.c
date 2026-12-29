@@ -52,12 +52,3 @@ void AdvanceAndDrawManagedSelectionBlink(struct SelectionBlinkWidget *widget)
                                          SelectionDrawingState.tile_offset, 0, 0);
     }
 }
-
-asm(".global SelectionDrawingState\n.set SelectionDrawingState, 0x020020d0\n"
-    ".global SelectionBlinkSprite\n.set SelectionBlinkSprite, 0x0851ba62\n"
-    ".global ReadManagedSelectionShiftedByte\n"
-    ".thumb_set ReadManagedSelectionShiftedByte, 0x08017b49\n"
-    ".global SubmitSelectionPlainSprite\n"
-    ".thumb_set SubmitSelectionPlainSprite, 0x08001dad\n"
-    ".global SubmitSelectionTransformedSprite\n"
-    ".thumb_set SubmitSelectionTransformedSprite, 0x08001cf1\n");

@@ -1,3 +1,5 @@
+#define ADDRESS_0200918C 0x0200918c
+
 #include "ffta/types.h"
 struct DialogCommandContext {
     u8 *destination;
@@ -41,7 +43,7 @@ extern u8 gDialogSharedFields[];
 extern const s8 gDialogRowFieldValues[];
 extern void (* const gDialogBufferInitializer)(void *,u32);
 #define CURRENT (*current_dialog_cell)
-#define LIVE_DIALOG (*(struct DialogCommandContext **)0x0200918c)
+#define LIVE_DIALOG (*(struct DialogCommandContext **)ADDRESS_0200918C)
 #define TEXT (CURRENT->text_object)
 extern void InitializeTextContext(void *,const void *);
 extern void InitializeTextContextWithByteFields(void *,const void *,u32,u32);
@@ -63,35 +65,12 @@ extern u32 UsesAlternateStreamSurface(u8);
 extern u32 IsAlternateStreamProfile(u8);
 extern u32 DispatchTextCallback(void *,u32);
 extern void PlayDialogCue(u32);
-__asm__(
- ".global InitializeTextContext\n.thumb_set InitializeTextContext,0x08013529\n"
- ".global InitializeTextContextWithByteFields\n.thumb_set InitializeTextContextWithByteFields,0x08013571\n"
- ".global AdvanceTextContextPointerByStoredStride\n.thumb_set AdvanceTextContextPointerByStoredStride,0x080135b9\n"
- ".global AdjustTextContextOffset\n.thumb_set AdjustTextContextOffset,0x08013729\n"
- ".global SetTextContextColorStyle\n.thumb_set SetTextContextColorStyle,0x080137c1\n"
- ".global ClearManagedSelectionTextCells\n.thumb_set ClearManagedSelectionTextCells,0x08013a89\n"
- ".global AdjustDialogSelector\n.thumb_set AdjustDialogSelector,0x08013aad\n"
- ".global ReadTextMetricForPrefix\n.thumb_set ReadTextMetricForPrefix,0x08014779\n"
- ".global FindTextMarkerByOpcode\n.thumb_set FindTextMarkerByOpcode,0x08014f11\n"
- ".global RenderDialogRecord\n.thumb_set RenderDialogRecord,0x080153fd\n"
- ".global ConfigureDialogText\n.thumb_set ConfigureDialogText,0x08016071\n"
- ".global ExpandDialogTableToken\n.thumb_set ExpandDialogTableToken,0x0801624d\n"
- ".global UsesExtendedStreamProfile\n.thumb_set UsesExtendedStreamProfile,0x0801843d\n"
- ".global IsStreamProfileNine\n.thumb_set IsStreamProfileNine,0x08018471\n"
- ".global UsesAlternateStreamSurface\n.thumb_set UsesAlternateStreamSurface,0x08018485\n"
- ".global IsAlternateStreamProfile\n.thumb_set IsAlternateStreamProfile,0x080184d1\n"
- ".global DispatchTextCallback\n.thumb_set DispatchTextCallback,0x08018ced\n"
- ".global PlayDialogCue\n.thumb_set PlayDialogCue,0x08141541\n"
- ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
- ".global gRuntimeDialogFields\n.set gRuntimeDialogFields,0x02000000\n"
- ".global gDialogSharedFields\n.set gDialogSharedFields,0x020020d0\n"
- ".global gDialogRowFieldValues\n.set gDialogRowFieldValues,0x0836d630\n"
- ".global gDialogBufferInitializer\n.set gDialogBufferInitializer,0x0836d4b8");
+
 u32 DispatchActiveDialogCommand(void) __asm__("Frame54_000120F0");
 u32 DispatchActiveDialogCommand(void)
 {
     u32 operation=(u32)LIVE_DIALOG->cursor[1]-33;
-    struct DialogCommandContext **current_dialog_cell=(struct DialogCommandContext **)0x0200918c;
+    struct DialogCommandContext **current_dialog_cell=(struct DialogCommandContext **)ADDRESS_0200918C;
     asm volatile("" : "+r"(current_dialog_cell) : "r"(operation));
     switch (operation) {
     case 110-33: {
@@ -177,7 +156,7 @@ u32 DispatchActiveDialogCommand(void)
             if (context->cursor[1]==97) context->flags&=0xfffe;
             else context->flags|=1;
             {
-                struct DialogCommandContext **parameter_cell=(struct DialogCommandContext **)0x0200918c;
+                struct DialogCommandContext **parameter_cell=(struct DialogCommandContext **)ADDRESS_0200918C;
                 if ((*parameter_cell)->flags&1) {
                     u8 selector=(u8)AdjustDialogSelector((*parameter_cell)->selector,(*parameter_cell)->text_flags);
                     s32 preceding_rows;

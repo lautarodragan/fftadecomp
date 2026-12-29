@@ -12,7 +12,8 @@ struct Unit {
 extern struct Unit gPrimaryUnits[];
 extern u32 NextRandom(void);
 extern int SignedModulo(int dividend, int divisor);
-asm(".global gPrimaryUnits\n.set gPrimaryUnits,0x02000080\n.global NextRandom\n.thumb_set NextRandom,0x08002805\n.global SignedModulo\n.thumb_set SignedModulo,0x08142951");
+extern const u32 gCandidateWords_085680DC[];
+
 void CoreConsumer_000C9E00(struct Unit *unit)
 {
     int retries=3;
@@ -24,7 +25,11 @@ void CoreConsumer_000C9E00(struct Unit *unit)
     struct Unit *cursor;
     primary=gPrimaryUnits;
     asm("" : "+r"(primary));
-    secondary=(struct Unit *)((u8 *)primary+0x2f44);
+    {
+        register struct Unit *secondary_base asm("r1") = (struct Unit *)((u8 *)primary+0x2f44);
+        asm("" : "+r"(secondary_base));
+        secondary=secondary_base;
+    }
     asm("" : "+r"(secondary));
     root=(u8 *)primary-128;
     asm("" : "+r"(root));
@@ -43,7 +48,10 @@ choose:
         base=0;
         range=310;
     }
-    candidate=((const u32 *)0x085680dc)[base+SignedModulo((s16)NextRandom(),range)];
+    {
+        u32 byte_offset = (u32)(base + SignedModulo((s16)NextRandom(), range)) * sizeof(u32);
+        candidate = *(const u32 *)((const u8 *)gCandidateWords_085680DC + byte_offset);
+    }
     index=0;
     {
         register struct Unit *first_read asm("r1")=primary;

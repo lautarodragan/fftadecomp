@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete target: 0x0804BDC4..0x0804BDDA, 22 bytes. */
 u8 func_0804BDC4(u8 first, u8 second)

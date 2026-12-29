@@ -1,10 +1,11 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_03002810 0x03002810
 
 extern u32 GetSceneSelectorValueByIndex(u32 selector);
 extern u32 GetSceneRecordPixelX(u32 record_index);
 extern u32 GetSceneRecordPixelY(u32 record_index);
 
-#define SCENE_STATE_POINTER ((u32 *)0x03002810)
+#define SCENE_STATE_POINTER ((u32 *)ADDRESS_03002810)
 
 /* Resolve a one-based selector before writing the current scene position.
  * Retail reads the selector three times: once for the gate and once per

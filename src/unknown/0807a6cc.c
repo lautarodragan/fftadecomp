@@ -8,9 +8,9 @@ struct EquipmentSelectionContext {
 };
 typedef char SlotOffset[(u32)&((struct EquipmentSelectionContext *)0)->selected_slot==0xc1d?1:-1];
 typedef char AvailabilityOffset[(u32)&((struct EquipmentSelectionContext *)0)->slot_available==0xc5c?1:-1];
-extern struct EquipmentSelectionContext *EquipmentSelectionOwner asm("0x03002818");
+extern struct EquipmentSelectionContext *EquipmentSelectionOwner asm("EquipmentSelectionOwner");
 extern void RequestSelectionChange(u32) asm("RetailCall_08141540");
-asm(".global RetailCall_08141540\n.thumb_set RetailCall_08141540,0x08141541\n");
+
 u32 SelectNextEnabledEquipmentSlot(void) asm("CoreScene34_0007A6CC");
 u32 SelectNextEnabledEquipmentSlot(void)
 {

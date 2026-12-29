@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "BuildUnitProgressResults": {
-      "address": 134902073,
-      "kind": "thumb"
-    }
-  }
-}

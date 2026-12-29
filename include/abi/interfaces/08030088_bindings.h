@@ -33,13 +33,3 @@ extern void ResetRegionRecords(void);
 extern void ClearMissionWorkingRecords(void);
 extern void ResetMissionRecordMode(void);
 extern void RefreshProgressionState(void);
-__asm__(".global gSceneProgress\n.set gSceneProgress,0x03002810\n"
-        ".global gSceneProgressData\n.set gSceneProgressData,0x02002c10\n"
-        ".global gSceneConfiguration67c\n.set gSceneConfiguration67c,0x08391e40\n"
-        ".global gSceneConfiguration680\n.set gSceneConfiguration680,0x083931b0\n"
-        ".global InitializeSceneSlot\n.thumb_set InitializeSceneSlot,0x08030045\n"
-        ".global SelectInitialProgressRegion\n.thumb_set SelectInitialProgressRegion,0x08043f65\n"
-        ".global ResetRegionRecords\n.thumb_set ResetRegionRecords,0x08043f91\n"
-        ".global ClearMissionWorkingRecords\n.thumb_set ClearMissionWorkingRecords,0x080d2e25\n"
-        ".global ResetMissionRecordMode\n.thumb_set ResetMissionRecordMode,0x080d2e61\n"
-        ".global RefreshProgressionState\n.thumb_set RefreshProgressionState,0x08035e05\n");

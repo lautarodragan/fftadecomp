@@ -6,4 +6,3 @@ void SetManagedDialogOutputFlags(u16 flags)
 {
     ManagedDialogContextCell->output_flags = flags | 1;
 }
-asm(".set ManagedDialogContextCell, 0x0200918c\n");

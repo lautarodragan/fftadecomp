@@ -3,8 +3,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 extern u8 ReadRuleStateChannel(u32 rule_index, s32 state_index, u8 channel);
-__asm__(".global ReadRuleStateChannel\n"
-        ".thumb_set ReadRuleStateChannel,0x081339cd\n");
+
 
 /* This local predicate preserves the observed normalized bit-reader join. */
 static inline u8 required_state_selected(const u8 *mask, s32 state_index)

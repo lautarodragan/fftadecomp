@@ -1,3 +1,5 @@
+#define ADDRESS_03003B20 0x03003b20
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct UnitRecord;
@@ -42,7 +44,7 @@ extern void PreparePrimaryTransfer(struct PrimaryUnitPayload *);
 extern void DrawPrimaryContents(struct PrimaryUnitPayload *);
 extern struct TaskVisualRecord *TakeUnitTaskRingRecord(void);
 extern void QueuePrimaryTransfer(struct TaskVisualRecord *, void *, const void *, u32);
-__asm__(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200f440\n.global gLayer2\n.set gLayer2,0x030008b0\n.global gLayer3\n.set gLayer3,0x03000990\n.global gDisplayShadow\n.set gDisplayShadow,0x03000940\n.global gMemoryCopy\n.set gMemoryCopy,0x0836d4bc\n.global ConfigureLayer\n.thumb_set ConfigureLayer,0x0801e459\n.global PreparePrimaryContents\n.thumb_set PreparePrimaryContents,0x0802cabd\n.global UpdatePrimaryContents\n.thumb_set UpdatePrimaryContents,0x0802cbd5\n.global ClearPrimaryContents\n.thumb_set ClearPrimaryContents,0x0802cead\n.global RestorePrimaryContents\n.thumb_set RestorePrimaryContents,0x0802cfb1\n.global PreparePrimaryTransfer\n.thumb_set PreparePrimaryTransfer,0x0802d015\n.global DrawPrimaryContents\n.thumb_set DrawPrimaryContents,0x0802d05d\n.global TakeUnitTaskRingRecord\n.thumb_set TakeUnitTaskRingRecord,0x0802ba09\n.global QueuePrimaryTransfer\n.thumb_set QueuePrimaryTransfer,0x08000add\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");
+
 typedef char transfer_offset_check[(u32)&((struct PrimaryUnitPayload *)0)->destination==28?1:-1];
 /* Original request continuations remain separate; helpers may change payload fields. */
 u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
@@ -117,7 +119,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
             payload->source += payload->transfer_bytes;
             payload->destination += payload->transfer_bytes;
             if (++payload->transfer_index == payload->transfer_count)
-                gMemoryCopy((void *)0x03003b20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
+                gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
         }
         if (payload->x >= 0 && payload->transfer_index == payload->transfer_count) {
             payload->x = 0;
@@ -158,7 +160,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
                 /* The queue/copy helper may replace the live count; obtain it again. */
                 __asm__("" : "+r"(advanced_index) : "r"(current_count));
                 if (advanced_index == current_count)
-                    gMemoryCopy((void *)0x03003b20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
+                    gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
             }
             }
         }

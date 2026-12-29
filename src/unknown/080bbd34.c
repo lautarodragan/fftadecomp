@@ -17,8 +17,7 @@ struct CoordinateCadence {
  * implementation consumes LOW16 coordinates and LOW8 parameters. */
 extern void EmitCoordinateCadenceEffect(struct Task *,s32,s32,s32,u32,s32);
 extern u32 PollTaskStateByte(const struct Task *);
-asm(".global EmitCoordinateCadenceEffect\n.thumb_set EmitCoordinateCadenceEffect,0x080e2c01\n"
-    ".global PollTaskStateByte\n.thumb_set PollTaskStateByte,0x080d3879\n");
+
 u32 UpdateCoordinateEffectCadence(struct CoordinateCadence *rows,s32 count,
                                    struct Task *owner)
     __asm__("CoreFrontier_000BBD34");

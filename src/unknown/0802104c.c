@@ -6,7 +6,7 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
 /* Target bytes (8): 00 48 70 47 7c 2e 85 08 */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 extern const u8 data_08852E7C[];
 

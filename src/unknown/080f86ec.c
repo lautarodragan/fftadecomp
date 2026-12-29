@@ -1,3 +1,12 @@
+#define ADDRESS_0839C030 0x0839C030
+#define ADDRESS_0839C078 0x0839C078
+#define ADDRESS_0839C104 0x0839C104
+#define ADDRESS_0839C108 0x0839C108
+#define ADDRESS_088F58BC 0x088F58BC
+#define ADDRESS_0894A130 0x0894A130
+#define ADDRESS_0894ABF0 0x0894ABF0
+#define ADDRESS_0894D92C 0x0894D92C
+
 #include "ffta/types.h"
 typedef struct TaskNode TaskNode;
 struct CadencedEvent {
@@ -61,7 +70,7 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
         work->record=event->record;
         count=6;
         if(work->variant!=0) count=0;
-        work->initial=CreateCadencedInitial(work->record,(const void *)0x0839C030,count,0,0,task);
+        work->initial=CreateCadencedInitial(work->record,(const void *)ADDRESS_0839C030,count,0,0,task);
         break;
     }
     case 1:
@@ -77,17 +86,17 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
             break;
         }
         work->actor_sequence=CreateCadencedActorSequence(work->record,&work->actor,148,1,
-                                   &work->ready,(const void *)0x0839C104,0,0,task);
+                                   &work->ready,(const void *)ADDRESS_0839C104,0,0,task);
         ProjectCadencedActor(work->actor,&work->x,&work->y);
         event->phase++;
         break;
     case 257:
         if(work->ready==0) break;
         work->projected=CreateCadencedProjected(work->x,work->y,0,1,3,&work->resources[0],
-                                                (const void *)0x0839C078,task);
+                                                (const void *)ADDRESS_0839C078,task);
         if((s8)GetCadencedActorMode(work->actor)>1)
             SetCadencedProjectedOption(work->projected,1);
-        work->stage=CreateCadencedStage((const void *)0x0839C108,2,4,0,task);
+        work->stage=CreateCadencedStage((const void *)ADDRESS_0839C108,2,4,0,task);
         work->phase_counter=21;
         event->phase++;
         break;
@@ -98,10 +107,10 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
         work->phase_counter=raw_counter;
         remaining=raw_counter;
         if(remaining!=0) break;
-        CreateCadencedPositionedSequence((const void *)0x088F58BC,0,2,work->x,work->y,remaining);
-        work->sequence_a=CreateCadencedSequence((const void *)0x0894A130,task);
-        work->sequence_b=CreateCadencedSequence((const void *)0x0894ABF0,task);
-        work->filter=CreateCadencedFilter((const void *)0x0894D92C,task);
+        CreateCadencedPositionedSequence((const void *)ADDRESS_088F58BC,0,2,work->x,work->y,remaining);
+        work->sequence_a=CreateCadencedSequence((const void *)ADDRESS_0894A130,task);
+        work->sequence_b=CreateCadencedSequence((const void *)ADDRESS_0894ABF0,task);
+        work->filter=CreateCadencedFilter((const void *)ADDRESS_0894D92C,task);
         event->phase++;
         break;
     }
@@ -153,27 +162,3 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
     }
     return 0;
 }
-__asm__(".global CreateCadencedInitial\n.thumb_set CreateCadencedInitial,0x80e03f9");
-__asm__(".global CleanupCadencedInputs\n.thumb_set CleanupCadencedInputs,0x80d38b5");
-__asm__(".global PollCadencedInitial\n.thumb_set PollCadencedInitial,0x80e05dd");
-__asm__(".global CountCadencedDirectTargets\n.thumb_set CountCadencedDirectTargets,0x80dd495");
-__asm__(".global CreateCadencedActorSequence\n.thumb_set CreateCadencedActorSequence,0x80ddf69");
-__asm__(".global ProjectCadencedActor\n.thumb_set ProjectCadencedActor,0x80dbdc9");
-__asm__(".global CreateCadencedProjected\n.thumb_set CreateCadencedProjected,0x80d6099");
-__asm__(".global GetCadencedActorMode\n.thumb_set GetCadencedActorMode,0x80dbc89");
-__asm__(".global SetCadencedProjectedOption\n.thumb_set SetCadencedProjectedOption,0x80d6195");
-__asm__(".global CreateCadencedStage\n.thumb_set CreateCadencedStage,0x80dfd8d");
-__asm__(".global CreateCadencedPositionedSequence\n.thumb_set CreateCadencedPositionedSequence,0x80d7221");
-__asm__(".global CreateCadencedSequence\n.thumb_set CreateCadencedSequence,0x80d4705");
-__asm__(".global CreateCadencedFilter\n.thumb_set CreateCadencedFilter,0x80d3e9d");
-__asm__(".global IsCadencedActorFinished\n.thumb_set IsCadencedActorFinished,0x80de1f1");
-__asm__(".global CountCadencedEligibleTargets\n.thumb_set CountCadencedEligibleTargets,0x80d8859");
-__asm__(".global PollCadencedChildren\n.thumb_set PollCadencedChildren,0x80e0571");
-__asm__(".global GetCadencedTarget\n.thumb_set GetCadencedTarget,0x80dd4a5");
-__asm__(".global CadencedTargetChild\n.thumb_set CadencedTargetChild,0x80f8609");
-__asm__(".global CreateCadencedTask\n.thumb_set CreateCadencedTask,0x8005b6d");
-__asm__(".global PollCadencedProjected\n.thumb_set PollCadencedProjected,0x80d6135");
-__asm__(".global PollCadencedFilter\n.thumb_set PollCadencedFilter,0x80d3f09");
-__asm__(".global CadencedControlMask\n.thumb_set CadencedControlMask,0x80035a9");
-__asm__(".global PollCadencedSequence\n.thumb_set PollCadencedSequence,0x80d4775");
-__asm__(".global CadencedDisplayFlags\n.set CadencedDisplayFlags,0x03000940");

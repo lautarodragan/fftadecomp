@@ -34,13 +34,3 @@ void DrawNativeMenuRow(void *object, s8 input_row)
                              text, mode, 1);
     FinishNativeMenuRow(object, destination, index);
 }
-
-asm(".set gSelectionRuntimeWords, 0x030008B0\n"
-    ".set gNativeMenuRoot, 0x0200F44C\n"
-    ".thumb_set GetManagedSelectionTileOffset, 0x08017B9D\n"
-    ".thumb_set ClearManagedSelectionTextCells, 0x08013A89\n"
-    ".thumb_set GetManagedSelectionIndex, 0x08017B69\n"
-    ".thumb_set GetNativeMenuRowText, 0x0805FD39\n"
-    ".thumb_set PrepareNativeMenuRowGraphic, 0x0805FEA9\n"
-    ".thumb_set ProcessEncodedTextStream, 0x08015111\n"
-    ".thumb_set FinishNativeMenuRow, 0x0805FFF1\n");

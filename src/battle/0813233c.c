@@ -3,7 +3,6 @@
 /* Symbol-only binding for the descriptor table address loaded by the original. */
 extern const ApplicationDescriptor gEffectApplicationDescriptors[]
     __asm__("gEffectApplicationDescriptors");
-__asm__(".global gEffectApplicationDescriptors\n.set gEffectApplicationDescriptors, 0x083a87b0");
 
 void EffectCallback_0013233C(ApplicationContext *context)
 {

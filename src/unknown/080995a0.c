@@ -1,3 +1,5 @@
+#define ADDRESS_0809AB5D 0x0809ab5d
+
 #ifndef WORKER2_BATTLE_ACTOR_SEARCH_H
 #define WORKER2_BATTLE_ACTOR_SEARCH_H
 typedef unsigned char u8;
@@ -19,7 +21,6 @@ void *FindContext20BattleActor(struct BattleActorContext20 *context,void *unit)
  struct ActorSearch search;
  search.unit=unit;
  search.found=0;
- VisitBattleActorList(context->actors,(ActorNodeVisitor)0x0809ab5d,&search);
+ VisitBattleActorList(context->actors,(ActorNodeVisitor)ADDRESS_0809AB5D,&search);
  return search.found;
 }
-__asm__(".global VisitBattleActorList\n.thumb_set VisitBattleActorList,0x080c7cc1\n");

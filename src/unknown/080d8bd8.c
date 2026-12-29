@@ -13,10 +13,10 @@ extern void ProjectMapCellCoordinates(s16 column, s16 height, s16 row,
                                      s16 *out_x, s16 *out_height, s16 *out_y);
 extern void ProjectBattlePoint(s16 x, s16 height, s16 y,
                               u16 *out_x, u16 *out_y, u16 *out_depth);
-__asm__(".thumb_set GetRecordPositionReference,0x080a880d");
-__asm__(".thumb_set ReadMapCellPrimaryByte,0x0801cc19");
-__asm__(".thumb_set ProjectMapCellCoordinates,0x0801ca79");
-__asm__(".thumb_set ProjectBattlePoint,0x0801c919");
+
+
+
+
 void ProjectRecordMapPosition(const void *record, u16 *out_x,
                               u16 *out_y, u16 *out_depth)
     __asm__("RemainingBand43_000D8BD8");

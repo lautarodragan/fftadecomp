@@ -12,6 +12,8 @@ struct Action {
     u16 feedback_x,feedback_y,feedback_z;u8 feedback_mode,pad263[43];s8 dx,dz;u8 pad308[2];s16 target_x,target_z;u8 pad314[2];u16 state;
 };
 typedef void (*HandleRoutine)(void*,u32,u32,u32,u32,u32);
+extern volatile u8 DisplayShadowBytesView[] __asm__("Import_080B264C_DisplayShadowBytes");
+extern void *ClearCallbackTarget __asm__("gDmaRamInitRoutineAddress");
 extern HandleRoutine const gHandleRoutine;
 extern void AdvanceStep(struct Particle*);
 extern u32 Random(void);
@@ -35,8 +37,8 @@ extern struct Particle *AdmitParticle(struct Particle*,s32,s32,s32,s32);
 extern struct Particle *AdmitDirectedParticle(struct Particle*,s32,s32,s32,s32,s32);
 extern s32 CellPolicy(struct Actor*,s32,s32);
 #define RANDOM_MOD(n) SignedRemainder((s16)Random(),(n))
-#define SHADOW ((volatile u8*)0x03000940)
-#define CLEAR_CALLBACK (*(void**)0x0836D4B8)
+#define SHADOW ((volatile u8*)DisplayShadowBytesView)
+#define CLEAR_CALLBACK (ClearCallbackTarget)
 int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,void *sink)
 {
     int pending=0;
@@ -332,8 +334,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                 asm("ldrh %0, [%1, #10]" : "=l"(coordinate)
                     : "l"(read_parent), "m"(other->height));
                 action->effect_height=coordinate+80;
-                asm("ldrh %0, [%1, #12]" : "=l"(coordinate)
-                    : "l"(read_parent), "m"(other->z));
+                coordinate=read_parent->z;
                 action->effect_z=coordinate;
             }
             action->effect_a=4;action->effect_b=0;
@@ -385,26 +386,3 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
     }
     return 1;
 }
-asm(".global AdvanceStep\n.thumb_set AdvanceStep,0x08007ad1\n");
-asm(".global Random\n.thumb_set Random,0x08002805\n");
-asm(".global SignedRemainder\n.thumb_set SignedRemainder,0x08142951\n");
-asm(".global Draw\n.thumb_set Draw,0x080018a1\n");
-asm(".global Project\n.thumb_set Project,0x0801c985\n");
-asm(".global Emit\n.thumb_set Emit,0x080e2c01\n");
-asm(".global Cue\n.thumb_set Cue,0x08141521\n");
-asm(".global Animate\n.thumb_set Animate,0x0809836d\n");
-asm(".global ChangeFlags\n.thumb_set ChangeFlags,0x0809a571\n");
-asm(".global PollTask\n.thumb_set PollTask,0x080d3879\n");
-asm(".global PublishCoordinates\n.thumb_set PublishCoordinates,0x080e2849\n");
-asm(".global DirectionStep\n.thumb_set DirectionStep,0x0809d66d\n");
-asm(".global Allocate\n.thumb_set Allocate,0x08022841\n");
-asm(".global Free\n.thumb_set Free,0x08022855\n");
-asm(".global Clear\n.thumb_set Clear,0x0814224d\n");
-asm(".global MoveActor\n.thumb_set MoveActor,0x080a9e6d\n");
-asm(".global PendingCode\n.thumb_set PendingCode,0x08099c35\n");
-asm(".global PollHandles\n.thumb_set PollHandles,0x08099c65\n");
-asm(".global AdmitParticle\n.thumb_set AdmitParticle,0x080a96b1\n");
-asm(".global AdmitDirectedParticle\n.thumb_set AdmitDirectedParticle,0x080a97ed\n");
-asm(".global CellPolicy\n.thumb_set CellPolicy,0x08099c1d\n");
-asm(".global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n");
-asm(".global gHandleRoutine\n.set gHandleRoutine,0x08394034\n");

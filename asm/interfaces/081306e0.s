@@ -1,0 +1,20 @@
+.syntax unified
+.thumb
+.global ActionSimulation
+.set ActionSimulation, 0x0200f3f0
+.global Import_081306E0_Call_0812F0D8
+.thumb_set Import_081306E0_Call_0812F0D8, 0x0812f0d9
+.global Import_081306E0_Call_0812F2A4
+.thumb_set Import_081306E0_Call_0812F2A4, 0x0812f2a5
+.global Import_081306E0_Call_0812F328
+.thumb_set Import_081306E0_Call_0812F328, 0x0812f329
+.global Import_081306E0_Call_0812F34C
+.thumb_set Import_081306E0_Call_0812F34C, 0x0812f34d
+.global Import_081306E0_Call_0812F358
+.thumb_set Import_081306E0_Call_0812F358, 0x0812f359
+.global Import_081306E0_Call_0812F39C
+.thumb_set Import_081306E0_Call_0812F39C, 0x0812f39d
+.global Import_081306E0_Call_08130FBC
+.thumb_set Import_081306E0_Call_08130FBC, 0x08130fbd
+.global Import_081306E0_Call_08131B20
+.thumb_set Import_081306E0_Call_08131B20, 0x08131b21

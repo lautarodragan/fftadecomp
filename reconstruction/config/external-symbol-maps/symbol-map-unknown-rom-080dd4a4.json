@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "LookupDefinitionRecord": {
-      "address": 134907921,
-      "kind": "thumb"
-    }
-  }
-}

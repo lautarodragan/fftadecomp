@@ -5,4 +5,3 @@ void *CoreRegion_00121DF8(void)
 {
  return gSceneRoot+0x8A0;
 }
-asm(".global gSceneRoot\n.set gSceneRoot,0x020159CC");

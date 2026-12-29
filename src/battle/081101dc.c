@@ -1,68 +1,66 @@
-typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;u32 opaque4[6];} Event;
-typedef struct Work {void *background,*sequence,*window,*extra;} Work;
-void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);void *RetailCall_080d4704(const void*,void*);void *RetailCall_080d4774(void*);void *RetailCall_080dad94(u32,u32,u32,void*);void *RetailCall_080dae44(void*);void *RetailCall_080dfd8c(const void*,u8,u16,u16,void*);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/081101DC.c
+ * Original SHA-256: f6504a40d5f500864435b8caad1317be3678ce7771e2755268eb5e21acaa457d
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/control_flags.h"
+/* Target bytes: f0b581b0061c0f1c151c3c88012c7ad0012c02dc002c05d075e080204000844254d070e02548311cc3f74afe2860782050210022331ccaf7bffda860204a111c423108783f200870131c433319781870111c443108781f200870093908780c70013908780c70053108780c700139ff200870013908780c70101c3c3001780470111c413108780c70013908780120404208701188c023db01181c0843108009480096012104220023cff782fde8600648311cc4f739fa686025e000007cd9940840090003f82e3a08c8a994082868c3f72dfe2860002816d16868c4f75dfa6860002810d1a868caf7bffda86000280ad107490a8807481040002208804a3108780a7002203880002001b0f0bc02bc084740090003ff9f0000 */
+typedef struct { u16 phase; } Command;
+typedef struct { void *auxiliary_task; void *palette_task; void *window_task; void *stage_task; } Payload;
+extern const u8 gWindowTransitionAuxiliarySequence[] __asm__("data_0894D97C");
+extern const u8 gWindowTransitionStageSequence[] __asm__("data_083A2EF8");
+extern const u8 gWindowTransitionPaletteSequence[] __asm__("data_0894A9C8");
+extern void *CreateDefinitionAuxiliaryTask(const void *, void *) __asm__("func_080D3E9C");
+extern void *CreateAuthoredWindowChild(int, int, int, void *) __asm__("func_080DAD94");
+extern void *CreateDefinitionStageTask(const void *, int, int, int, void *) __asm__("func_080DFD8C");
+extern void *CreateDefinitionPaletteTask(const void *, void *) __asm__("func_080D4704");
+extern void *PollAndReleaseDefinitionAuxiliaryTask(void *) __asm__("func_080D3F08");
+extern void *PollAndReleaseDefinitionPaletteTask(void *) __asm__("func_080D4774");
+extern void *PollAndReleaseAuthoredWindowChild(void *) __asm__("func_080DAE44");
+enum WindowedDefinitionTransitionPhase {
+    WINDOW_TRANSITION_INITIALIZE = 0,
+    WINDOW_TRANSITION_IDLE = 1,
+    WINDOW_TRANSITION_WAIT_RELEASES = 0x100,
+    WINDOW_TRANSITION_COMPLETE = 2
+};
 
-extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
-#define CONTROL (*(volatile u16*)display_shadow)
-s32 RemainingBand43_001101DC(void *parent,Event *event,Work *work)
+u32 StepWindowedDefinitionTransition(void *task, Command *command, Payload *payload) __asm__("func_081101DC");
+u32 StepWindowedDefinitionTransition(void *task, Command *command, Payload *payload)
 {
-    u16 phase=event->phase;
-    switch(phase) {
-    case 0:
-        work->background=RetailCall_080d3e9c((const void*)0x0894d97c,parent);
-        work->window=RetailCall_080dad94(120,80,0,parent);
-        display_shadow[66]=63;
-        display_shadow[67]=63;
-        display_shadow[68]=31;
-        display_shadow[59]=phase;
-        display_shadow[58]=phase;
-        display_shadow[63]=phase;
-        ((u8*)display_shadow)[62]=255;
-        display_shadow[61]=phase;
-        display_shadow[60]=phase;
-        display_shadow[65]=phase;
-        (void)display_shadow[64];
-        {
-            register s32 all_bits asm("r0")=-1;
-            asm("" : "+r"(all_bits));
-            ((s8*)display_shadow)[64]=all_bits;
-        }
-        {
-            register volatile u8 *base asm("r2")=display_shadow;
-            asm volatile("ldrh r1,[%0]\nmov r3,#192\nlsl r3,r3,#7\nmov r0,r3\norr r0,r1\nstrh r0,[%0]" : : "r"(base) : "r0","r1","r3","cc","memory");
-        }
-        work->extra=RetailCall_080dfd8c((const void*)0x083a2ef8,1,4,0,parent);
-        work->sequence=RetailCall_080d4704((const void*)0x0894a9c8,parent);
+    switch (command->phase) {
+    case WINDOW_TRANSITION_INITIALIZE:
+        payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gWindowTransitionAuxiliarySequence, task);
+        payload->window_task = CreateAuthoredWindowChild(120, 80, 0, task);
+        g_control_flags_03000940.winin_lo = 63;
+        g_control_flags_03000940.winin_hi = 63;
+        g_control_flags_03000940.winout_lo = 31;
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 255;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = 255;
+        g_control_flags_03000940.display |= 0x6000;
+        payload->stage_task = CreateDefinitionStageTask(gWindowTransitionStageSequence, 1, 4, 0, task);
+        payload->palette_task = CreateDefinitionPaletteTask(gWindowTransitionPaletteSequence, task);
         break;
-    case 1:
+    case WINDOW_TRANSITION_IDLE:
         break;
-    case 256:
-        work->background=RetailCall_080d3f08(work->background);
-        if(work->background!=0) break;
-        work->sequence=RetailCall_080d4774(work->sequence);
-        if(work->sequence!=0) break;
-        work->window=RetailCall_080dae44(work->window);
-        if(work->window!=0) break;
-        {
-            register volatile u8 *base asm("r1")=display_shadow;
-            register u32 final_control asm("r0");
-            register u32 prior_control asm("r2");
-            register u32 clear asm("r2");
-            prior_control=*(volatile u16*)base;
-            asm("" : "+r"(prior_control) : "r"(base));
-            final_control=0x9fff&prior_control;
-            clear=0;
-            asm("" : "+r"(clear) : "r"(final_control));
-            *(volatile u16*)base=final_control;
-            base+=74;
-            (void)*base;
-            *base=clear;
-        }
-        event->phase=2;
+    case WINDOW_TRANSITION_WAIT_RELEASES:
+        payload->auxiliary_task = PollAndReleaseDefinitionAuxiliaryTask(payload->auxiliary_task);
+        if (payload->auxiliary_task) break;
+        payload->palette_task = PollAndReleaseDefinitionPaletteTask(payload->palette_task);
+        if (payload->palette_task) break;
+        payload->window_task = PollAndReleaseAuthoredWindowChild(payload->window_task);
+        if (payload->window_task) break;
+        g_control_flags_03000940.display &= 0x9fff;
+        g_control_flags_03000940.bldcnt_lo = 0;
+        command->phase = WINDOW_TRANSITION_COMPLETE;
         break;
     }
     return 0;
 }
-asm(".global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c, 0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08, 0x080d3f09\n.global RetailCall_080d4704\n.thumb_set RetailCall_080d4704, 0x080d4705\n.global RetailCall_080d4774\n.thumb_set RetailCall_080d4774, 0x080d4775\n.global RetailCall_080dad94\n.thumb_set RetailCall_080dad94, 0x080dad95\n.global RetailCall_080dae44\n.thumb_set RetailCall_080dae44, 0x080dae45\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c, 0x080dfd8d\n");

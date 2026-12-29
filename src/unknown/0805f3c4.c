@@ -24,8 +24,3 @@ void InitializeNativeMenuStorage(u32 bytes)
 }
 
 /* Original object/callback addresses and declaration-only native linkage. */
-asm(".global NativeMenuRoot\n.set NativeMenuRoot, 0x0200f44c\n"
-    ".global NativeMenuClear\n.set NativeMenuClear, 0x0836d4b8\n"
-    ".global AllocateNativeMenuStorage\n.thumb_set AllocateNativeMenuStorage, 0x08022841\n"
-    ".global CreateNativeTaskGroupStorage\n.thumb_set CreateNativeTaskGroupStorage, 0x08005c15\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2, 0x0814224d");

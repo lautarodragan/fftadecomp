@@ -48,4 +48,3 @@ u32 AdvanceActorRequestTask(struct Task *task,struct Event *event,struct Work *w
     }
     return 0;
 }
-__asm__(".global RequestActorValue\n.thumb_set RequestActorValue,0x080de12d\n.global RequestActorValueWithExtra\n.thumb_set RequestActorValueWithExtra,0x080de169\n.global PollActorHandles\n.thumb_set PollActorHandles,0x080de1f1");

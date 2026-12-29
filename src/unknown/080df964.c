@@ -1,6 +1,6 @@
 #include "ffta/unsigned_types.h"
 
-__asm__(".global SceneActionDependency_00005BFC\n.thumb_set SceneActionDependency_00005BFC, 0x08005bfd");
+
 extern u8 *SceneActionDependency_00005BFC(u8 *object);
 void RemainingBand43_000DF964(u8 *object, u32 value) __asm__("RemainingBand43_000DF964");
 

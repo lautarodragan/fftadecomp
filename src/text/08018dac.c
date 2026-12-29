@@ -5,7 +5,9 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
+#include "text/content_text.h"
+#include "items/property_access.h"
 
 typedef struct TextState {
     u8 unknown_00[0x0E];
@@ -14,18 +16,21 @@ typedef struct TextState {
 
 extern TextState g_state_020020D0;
 extern const u8 *g_table_08526680[];
-extern u16 func_080CA7A4(u16 identifier, u32 mode);
-extern u16 func_08018C24(u8 *destination, const u8 *source);
+/* Preserve this caller's original halfword return and word selector ABI. */
+extern u16 GetItemProperty(u16 identifier, u32 mode)
+    __asm__("func_080CA7A4");
+extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source)
+    __asm__("func_08018C24");
 
 /* 08018DAC..08018DF0: 68 bytes, 26 instructions. */
-u32 func_08018DAC(u8 *destination)
+u32 WriteItemOrExtendedContentText(u8 *destination)
 {
     u16 index;
 
     if (g_state_020020D0.identifier <= 0x178)
-        index = func_080CA7A4(g_state_020020D0.identifier, 0);
+        index = ReadItemNameId(g_state_020020D0.identifier);
     else
         index = g_state_020020D0.identifier + 0x7B;
-    func_08018C24(destination, g_table_08526680[index]);
+    CopyEncodedTextToBuffer(destination, g_table_08526680[index]);
     return 0;
 }

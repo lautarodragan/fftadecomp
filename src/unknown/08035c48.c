@@ -14,4 +14,3 @@ void RefreshCurrencyPanel(void) {
  DrawPanelNumber(buffer,8,currency,0xd000);
  RefreshPanel(2,2);
 }
-asm(".global gSave\n.set gSave,0x02000000\n.global GetPanelBuffer\n.thumb_set GetPanelBuffer,0x0808b8e5\n.global DrawPanelNumber\n.thumb_set DrawPanelNumber,0x08035bd5\n.global RefreshPanel\n.thumb_set RefreshPanel,0x0808a605");

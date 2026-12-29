@@ -1,96 +1,81 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct DialogResource { u8 unknown00[20]; const void *data; };
-struct MessageDialog {
-    struct DialogResource *resource;
-    void *second_resource;
-    u8 phase, next_phase, profile, unknown0b;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08011B30.c
+ * Original SHA-256: c86a48c407ff63184dc9ea1a4100825eb5ea828dc5e6f37490604f5d51b268d1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+/* 0x08011B30: complete 304-byte owner. */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x14];
+    u16 *tilemap;
+} WindowParent;
+
+typedef struct {
+    WindowParent *parent;
+    u8 unknown_04[4];
+    u8 state;
+    u8 unknown_09;
+    u8 kind;
+    u8 unknown_0b;
     u16 flags;
-    u8 column, row, width, row_count;
-    u16 parameter;
-    u8 unknown14[6];
-    u8 stride;
-    u8 unknown1b[15];
-    u8 reset_count;
-    u8 unknown2b[725];
-    u8 *text_origin, *current_row, *cursor;
-    u8 command_prefix[2];
-    u8 expanded_text[510];
+    s8 column;
+    s8 row;
+    u8 width;
+    u8 height;
+    u16 tile;
+    u8 unknown_14[6];
+    u8 base_width;
+    u8 unknown_1b[0x0f];
+    u8 pending;
+    u8 unknown_2b[0x2d5];
+    u8 *pixels;
+    u8 unknown_304[4];
+    u8 *current_data;
+    u8 data_tag;
+    u8 data_limit;
+    u8 data_body[0x1fe];
     u8 scratch[0];
-};
-#define OFF(t,f) ((u32)&((t *)0)->f)
-typedef char CheckOrigin[OFF(struct MessageDialog,text_origin)==768?1:-1];
-typedef char CheckCursor[OFF(struct MessageDialog,cursor)==776?1:-1];
-typedef char CheckPrefix[OFF(struct MessageDialog,command_prefix)==780?1:-1];
-typedef char CheckScratch[OFF(struct MessageDialog,scratch)==1292?1:-1];
-#define CURRENT (*(struct MessageDialog **)0x0200918c)
-extern const u8 *ConfigureMessageOption(struct MessageDialog *,u8,u16 *);
-extern u16 ExpandIndexedText(void *,const u8 *,void *,u16,u8 *,u8 *);
-extern u32 UsesExtendedStreamProfile(u8);
-extern u32 IsAlternateStreamProfile(u8);
-extern u32 IsStreamProfileNine(u8);
-extern void ClearTextCells(void *,u32);
-extern void CopyDialogRows(const void *,u8,u8,u8,u32,u32,u16,u32);
-__asm__(".global ConfigureMessageOption\n.thumb_set ConfigureMessageOption,0x080182cd\n"
-        ".global ExpandIndexedText\n.thumb_set ExpandIndexedText,0x08013e9d\n"
-        ".global UsesExtendedStreamProfile\n.thumb_set UsesExtendedStreamProfile,0x0801843d\n"
-        ".global IsAlternateStreamProfile\n.thumb_set IsAlternateStreamProfile,0x080184d1\n"
-        ".global IsStreamProfileNine\n.thumb_set IsStreamProfileNine,0x08018471\n"
-        ".global ClearTextCells\n.thumb_set ClearTextCells,0x08013a89\n"
-        ".global CopyDialogRows\n.thumb_set CopyDialogRows,0x08015859");
-void PresentDialogMessage(u8,u16) __asm__("CoreFrontier_00011B30");
-void PresentDialogMessage(u8 kind,u16 incoming_message)
+} WindowObject;
+
+extern WindowObject *data_0200918C;
+extern const u8 *func_080182CC(WindowObject *, u8, u16 *);
+extern u16 func_08013E9C(u8 *, const u8 *, u8 *, u16, u8 *, u8 *);
+extern u8 func_0801843C(u8);
+extern u8 func_080184D0(u8);
+extern u8 func_08018470(u8);
+extern void func_08013A88(void *, u16);
+extern void func_08015858(u16 *, u8, u8, u8, u8, u8, u16, u8);
+
+void func_08011B30(u8 kind, u16 entry)
 {
-    u16 message=incoming_message;
-    struct MessageDialog *initial_context=CURRENT;
-    struct MessageDialog *expansion_context;
-    struct MessageDialog *publication_context;
-    register u32 clear_stride __asm__("r8")=(u32)initial_context->stride*2;
-    const u8 *bank;
-    u32 vertical_margin;
-    u32 margin_mask;
-    register u32 margin_working __asm__("r2");
-    /* Original cached width remains in R8 through the last row clear. */
-    __asm__("" : "+r"(clear_stride));
-    bank=ConfigureMessageOption(initial_context,kind,&message);
-    CURRENT->command_prefix[0]=64;
-    CURRENT->command_prefix[1]=99;
-    expansion_context=CURRENT;
-    ExpandIndexedText(expansion_context->expanded_text,bank,expansion_context->scratch,message,0,0);
-    publication_context=CURRENT;
-    /* Actual short snapshot is consumed before the first profile helper. */
-    __asm__("" : "+r"(publication_context));
-    publication_context->cursor=publication_context->command_prefix;
-    margin_mask=publication_context->flags&192;
-    margin_working=1;
-    if(margin_mask) margin_working=2;
-    vertical_margin=margin_working;
-    /* The joined margin is saved across helpers until the actual row input. */
-    __asm__("" : "+r"(vertical_margin) : "r"(margin_working));
-    if((u8)UsesExtendedStreamProfile(publication_context->profile) ||
-       (u8)IsAlternateStreamProfile(CURRENT->profile)) {
-        CURRENT->phase=4;
-    } else if((u8)IsStreamProfileNine(CURRENT->profile)) {
-        s32 i;
-        struct MessageDialog *copy_context;
-        register const void *copy_source __asm__("r0");
-        register u32 copy_column __asm__("r1");
-        register u32 row_working __asm__("r2");
-        for(i=1;i<(CURRENT->row_count>>1);i++) {
-            struct MessageDialog *row_context=CURRENT;
-            ClearTextCells(row_context->text_origin+((i*row_context->stride)<<6),clear_stride);
-        }
-        copy_context=CURRENT;
-        copy_source=copy_context->resource->data;
-        copy_column=(u8)(copy_context->column+1);
-        row_working=copy_context->row;
-        /* Own the original two-byte ADD operand order; no memory effect. */
-        __asm__(".Lw4_11b30_row_add_begin:\n\tadd %0,%1,%0\n.Lw4_11b30_row_add_end:"
-                : "+l"(row_working)
-                : "l"(vertical_margin), "r"(copy_source), "r"(copy_column) : "cc");
-        CopyDialogRows(copy_source,(u8)copy_column,
-                       (u8)row_working,copy_context->stride,
-                       copy_context->row_count>>1,32,copy_context->parameter,12);
+    const u8 *table;
+    u16 clear_width = data_0200918C->base_width * 2;
+    u8 row_offset;
+    s32 i;
+
+    table = func_080182CC(data_0200918C, kind, &entry);
+    data_0200918C->data_tag = 0x40;
+    data_0200918C->data_limit = 0x63;
+    func_08013E9C(data_0200918C->data_body, table,
+                  data_0200918C->scratch, entry, 0, 0);
+    data_0200918C->current_data = &data_0200918C->data_tag;
+    row_offset = (data_0200918C->flags & 0xc0) ? 2 : 1;
+    if (func_0801843C(data_0200918C->kind) ||
+        func_080184D0(data_0200918C->kind)) {
+        data_0200918C->state = 4;
+    } else if (func_08018470(data_0200918C->kind)) {
+        WindowObject *object;
+
+        for (i = 1; i < (data_0200918C->height >> 1); i++)
+            func_08013A88(data_0200918C->pixels +
+                         i * data_0200918C->base_width * 64, clear_width);
+        object = data_0200918C;
+        func_08015858(object->parent->tilemap, object->column + 1,
+                      object->row + row_offset, object->base_width,
+                      object->height >> 1, 0x20, object->tile, 0x0c);
     }
-    CURRENT->reset_count=0;
+    data_0200918C->pending = 0;
 }

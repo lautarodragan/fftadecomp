@@ -7,4 +7,3 @@ u32 LoadScenePathFromCommand(void *unused_context, const u8 *command)
     LoadSceneCoordinatePath(path_id, slot);
     return 0x110;
 }
-asm(".global LoadSceneCoordinatePath\n.thumb_set LoadSceneCoordinatePath,0x08124df1\n");

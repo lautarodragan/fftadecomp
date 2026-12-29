@@ -9,23 +9,6 @@ extern const u8 *const gTexts[];
 extern void InitializeSceneRequests(u32),InitializeSceneObjects(u32),ReleaseSceneObjects(void),ReleaseSceneRequests(void),SetSceneRequest(u8);
 extern u8 ReadSceneRequest(void);
 extern u32 HandleSceneRequest(u8),AdvanceModal(void),AdvanceScene17(void),AdvanceScene18(void),AdvanceScene19(void),AdvanceScene20(void),AdvanceScene21(void);
-__asm__(".global InitializeSceneRequests\n.thumb_set InitializeSceneRequests,0x8025325");
-__asm__(".global InitializeSceneObjects\n.thumb_set InitializeSceneObjects,0x802b63d");
-__asm__(".global ReleaseSceneObjects\n.thumb_set ReleaseSceneObjects,0x802b6a1");
-__asm__(".global ReleaseSceneRequests\n.thumb_set ReleaseSceneRequests,0x8025375");
-__asm__(".global SetSceneRequest\n.thumb_set SetSceneRequest,0x8025449");
-__asm__(".global ReadSceneRequest\n.thumb_set ReadSceneRequest,0x80254a1");
-__asm__(".global HandleSceneRequest\n.thumb_set HandleSceneRequest,0x80233a1");
-__asm__(".global AdvanceModal\n.thumb_set AdvanceModal,0x8023489");
-__asm__(".global AdvanceScene17\n.thumb_set AdvanceScene17,0x8023561");
-__asm__(".global AdvanceScene18\n.thumb_set AdvanceScene18,0x8023989");
-__asm__(".global AdvanceScene19\n.thumb_set AdvanceScene19,0x8023a41");
-__asm__(".global AdvanceScene20\n.thumb_set AdvanceScene20,0x8023aa1");
-__asm__(".global AdvanceScene21\n.thumb_set AdvanceScene21,0x8023af5");
-__asm__(".global gScene\n.set gScene,0x200f390");
-__asm__(".global gGame\n.set gGame,0x20020d0");
-__asm__(".global gDefinitions\n.set gDefinitions,0x855187c");
-__asm__(".global gTexts\n.set gTexts,0x85567f0");
 
 void AdvanceSceneRequestOwner(void *unused,u8 *state)
 {

@@ -1,3 +1,6 @@
+#define ADDRESS_0200F430 0x0200f430
+#define ADDRESS_020159C0 0x020159c0
+
 #include "engine/tasks/task_tree.h"
 
 struct TaskDefinition {
@@ -22,12 +25,7 @@ extern const struct TaskDefinition ExtendedDefinitions[];
 extern u32 IsDefinitionUnitGateBlocked(void *context, u16 definition_id);
 extern u32 HasRecordFlagBitThree(void *context);
 extern void SpecialDefinitionTask(TaskNode *, u16 *, void *);
-__asm__(".global StandardDefinitions\n.set StandardDefinitions, 0x083947d8\n"
-        ".global ExtendedDefinitions\n.set ExtendedDefinitions, 0x08395280\n"
-        ".global IsDefinitionUnitGateBlocked\n.thumb_set IsDefinitionUnitGateBlocked, 0x080d3b99\n"
-        ".global HasRecordFlagBitThree\n.thumb_set HasRecordFlagBitThree, 0x080d3b39\n"
-        ".global SpecialDefinitionTask\n.thumb_set SpecialDefinitionTask, 0x080e2399\n"
-        ".global CreateTaskNode_08005954\n.thumb_set CreateTaskNode_08005954, 0x08005955");
+
 
 TaskNode *CreateDefinitionTaskRequest(u16 definition_id, void *owner, u32 argument)
     __asm__("CoreStateDirect_000D3508");
@@ -88,8 +86,8 @@ TaskNode *CreateDefinitionTaskRequest(u16 definition_id, void *owner, u32 argume
         }
     }
     /* Preserve unwritten event bytes and the constructor's actual side effects. */
-    created = CreateTaskNode_08005954(*(TaskGroup **)0x0200f430, callback,
+    created = CreateTaskNode_08005954(*(TaskGroup **)ADDRESS_0200F430, callback,
                                      payload_size, (const u32 *)&event,
-                                     *(TaskNode **)0x020159c0);
+                                     *(TaskNode **)ADDRESS_020159C0);
     return created;
 }

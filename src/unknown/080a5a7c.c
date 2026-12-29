@@ -33,7 +33,7 @@ extern u32 SequenceAdvanceSession(void);
 extern void *SequenceCreateTask(u16, u32, struct EffectNode *);
 extern u32 SequenceTaskReady(void *);
 extern void SequenceEndTask(void *);
-asm(".global SequenceSpawnEffect\n.thumb_set SequenceSpawnEffect,0x080a92e5\n.global SequenceApplyNodeOperation\n.thumb_set SequenceApplyNodeOperation,0x0809836d\n.global SequencePollNode\n.thumb_set SequencePollNode,0x08099c65\n.global SequenceLaunchSession\n.thumb_set SequenceLaunchSession,0x080d376d\n.global SequenceSessionReady\n.thumb_set SequenceSessionReady,0x080d37f9\n.global SequenceAdvanceSession\n.thumb_set SequenceAdvanceSession,0x080d39b1\n.global SequenceCreateTask\n.thumb_set SequenceCreateTask,0x080d3509\n.global SequenceTaskReady\n.thumb_set SequenceTaskReady,0x080d3879\n.global SequenceEndTask\n.thumb_set SequenceEndTask,0x080d3865");
+
 
 /* Each call performs one stage; stage5 reports completion without redispatch. */
 u32 AdvanceBattleRecordEffectSequence(struct BattleEffectRoot *root,

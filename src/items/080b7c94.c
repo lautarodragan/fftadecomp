@@ -1,17 +1,17 @@
 /* Method-local interface declarations from the frozen build. */
+#include "items/property_access.h"
 #ifndef WORKER3_CORE_REGION30_000B7C94_INTERFACES_H
 #define WORKER3_CORE_REGION30_000B7C94_INTERFACES_H
 
 #include "ffta/unsigned_types.h"
-#include "items/property_access.h"
 
 extern u32 CheckAbilityItemOverride(u16 ability_id, u16 item_id);
 extern u32 GetItemProperty(u16 item_id, u8 selector);
 extern u32 GetAbilityProperty(u16 ability_id, u8 selector);
 
 /* Stable source ASM helper; the alias emits no machine instructions. */
-__asm__(".global CheckAbilityItemOverride\n.thumb_set CheckAbilityItemOverride, 0x080b448d");
-__asm__(".global GetAbilityProperty\n.thumb_set GetAbilityProperty, 0x080ccd51");
+
+
 
 #endif
 
@@ -36,7 +36,7 @@ u8 ClassifyAbilityItemPair(u16 ability_id, u16 item_id, u32 return_raw_code)
                 if ((u32)(item_category - 13) <= 1 || item_category == 19)
                     code = 1;
                 else
-                    code = GetItemProperty(item_id, 5);
+                    code = ReadItemRangeByte(item_id);
             }
         } else {
             u16 property_four = (u16)GetAbilityProperty(ability_id, 4);
@@ -73,7 +73,7 @@ u8 ClassifyAbilityItemPair(u16 ability_id, u16 item_id, u32 return_raw_code)
             if ((u32)(item_category - 13) <= 1 || item_category == 19)
                 code = 1;
             else
-                code = GetItemProperty(item_id, 5);
+                code = ReadItemRangeByte(item_id);
         }
     } else {
         u16 property_four = (u16)GetAbilityProperty(ability_id, 4);

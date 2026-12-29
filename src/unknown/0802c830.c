@@ -24,9 +24,3 @@ void FormatUnitTaskMagnitude(void *destination, s16 signed_value)
     digit_offset = (magnitude % 10) << 5;
     gMemoryCopy(output + 64, digits + digit_offset, 32);
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n"
-    ".global gMemoryCopy\n.set gMemoryCopy,0x0836D4BC\n"
-    ".global __divsi3\n.thumb_set __divsi3,0x081426B9\n"
-    ".global __modsi3\n.thumb_set __modsi3,0x08142951\n"
-    ".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224D\n");

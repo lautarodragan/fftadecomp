@@ -20,6 +20,3 @@ void RemainingBand43_000D8B7C(const s8 *record,
     height = ReadMapCellPrimaryByte(*(u8 *)&coordinate[0], (u8)*y);
     ProjectMapPosition(coordinate[0], height, *y, out_x, out_height, out_y);
 }
-asm(".global GetContinuationRecord\n.thumb_set GetContinuationRecord,0x080a880d\n"
-    ".global ReadMapCellPrimaryByte\n.thumb_set ReadMapCellPrimaryByte,0x0801cc19\n"
-    ".global ProjectMapPosition\n.thumb_set ProjectMapPosition,0x0801ca79");

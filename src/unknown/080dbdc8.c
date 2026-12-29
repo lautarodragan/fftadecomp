@@ -11,5 +11,3 @@ void ProjectDefinitionRecordPosition(const void *record, s16 *screen_x, s16 *scr
     s16 z = ((const s16 *)record)[6];
     ProjectDefinitionCoordinates(x, y, z, screen_x, screen_y);
 }
-
-asm(".global ProjectDefinitionCoordinates\n.thumb_set ProjectDefinitionCoordinates,0x801c985\n");

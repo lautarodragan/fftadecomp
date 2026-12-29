@@ -5,9 +5,7 @@ typedef struct { u32 field_00; void *record_pool; } NativeRecordControlPrefix;
 extern u8 *gNativePanelState;
 extern NativeRecordControlPrefix gNativeRecordControl;
 extern void SetNativeRecordBytePair(void *,u8,u8,u8);
-__asm__(".global gNativePanelState\n.set gNativePanelState,0x03002818\n"
-        ".global gNativeRecordControl\n.set gNativeRecordControl,0x03000e30\n"
-        ".global SetNativeRecordBytePair\n.thumb_set SetNativeRecordBytePair,0x0804c789");
+
 void HideNativePanelOptionalWidgets(u8 *pane) __asm__("CoreGlobal36_00088F5C");
 void HideNativePanelOptionalWidgets(u8 *pane)
 {

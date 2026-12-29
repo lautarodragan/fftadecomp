@@ -84,45 +84,7 @@ extern TaskNode *CreateTargetMotion(void *,const struct TargetMotionRecord *,u8,
 extern TaskNode *PollPaletteSequence(TaskNode *);
 extern TaskNode *PollRecordContinuation(TaskNode *);
 extern TaskNode *PollDefinitionObject(TaskNode *);
-__asm__(
- ".global gOpening\n.set gOpening,0x0839d498\n"
- ".global gSpecialPalette\n.set gSpecialPalette,0x088eacd8\n"
- ".global gLayerResource\n.set gLayerResource,0x088f46cc\n"
- ".global gOpeningStage\n.set gOpeningStage,0x0839d4f0\n"
- ".global gTargetResource\n.set gTargetResource,0x08502c00\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x0894aab0\n"
- ".global gTargetMotions\n.set gTargetMotions,0x0839d4c8\n"
- ".global gDisplayShadow\n.set gDisplayShadow,0x03000940\n"
- ".global gLayerContext\n.set gLayerContext,0x03003860\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x080e05dd\n"
- ".global CopyPaletteGroups\n.thumb_set CopyPaletteGroups,0x080d45d1\n"
- ".global CreateRecordContinuation\n.thumb_set CreateRecordContinuation,0x080fde59\n"
- ".global GetDefinitionTarget\n.thumb_set GetDefinitionTarget,0x080dd4a5\n"
- ".global ProjectTargetActor\n.thumb_set ProjectTargetActor,0x080dd749\n"
- ".global CreateActorLayer\n.thumb_set CreateActorLayer,0x080dc269\n"
- ".global LoadLayerResource\n.thumb_set LoadLayerResource,0x080d72c9\n"
- ".global CreateDefinitionObject\n.thumb_set CreateDefinitionObject,0x080dab85\n"
- ".global InitializeRamp\n.thumb_set InitializeRamp,0x080e0609\n"
- ".global ReadCurrentBytePair\n.thumb_set ReadCurrentBytePair,0x0801e611\n"
- ".global ReadLowDisplayMask\n.thumb_set ReadLowDisplayMask,0x080035d1\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
- ".global IsRampComplete\n.thumb_set IsRampComplete,0x080e0691\n"
- ".global AdvanceRamp\n.thumb_set AdvanceRamp,0x080e064d\n"
- ".global ConfigureDefinitionObject\n.thumb_set ConfigureDefinitionObject,0x080dac81\n"
- ".global UpdateDefinitionObject\n.thumb_set UpdateDefinitionObject,0x080d9b99\n"
- ".global PollAndReleaseMotion\n.thumb_set PollAndReleaseMotion,0x080dba5d\n"
- ".global CreateTargetResource\n.thumb_set CreateTargetResource,0x080d5cc1\n"
- ".global CreatePaletteSequence\n.thumb_set CreatePaletteSequence,0x080d4705\n"
- ".global PollResourceArray\n.thumb_set PollResourceArray,0x080d5f25\n"
- ".global CreateLayerExit\n.thumb_set CreateLayerExit,0x080dc2f1\n"
- ".global ClearDefinitionObject\n.thumb_set ClearDefinitionObject,0x080dadfd\n"
- ".global ReadHighDisplayMask\n.thumb_set ReadHighDisplayMask,0x080035a9\n"
- ".global CreateTargetMotion\n.thumb_set CreateTargetMotion,0x080dcfe5\n"
- ".global PollPaletteSequence\n.thumb_set PollPaletteSequence,0x080d4775\n"
- ".global PollRecordContinuation\n.thumb_set PollRecordContinuation,0x080fdebd\n"
- ".global PollDefinitionObject\n.thumb_set PollDefinitionObject,0x080d9b65");
+
 s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *,struct LayeredTargetEvent *,struct LayeredTargetWork *)
     __asm__("OriginalActionCallback_000FCB90");
 s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEvent *event,

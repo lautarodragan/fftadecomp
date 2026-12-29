@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern u32 ExistingSceneTaskOperation(u32, u32, u32, u32, u32, u32, u32);
-__asm__(".global ExistingSceneTaskOperation\n.thumb_set ExistingSceneTaskOperation,0x08021619");
+
 
 void SceneTaskDependency_00029CD8(u8 *record, u32 first, u32 second)
 {

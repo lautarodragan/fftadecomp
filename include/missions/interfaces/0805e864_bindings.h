@@ -21,7 +21,3 @@ extern u8 ReadMissionSelectorResult(void);
 extern s16 ReadMissionSelectedIndex(void);
 /* Existing ASM consumes low8 of the caller's full mode register. */
 extern u32 QueryMissionChoice(u32);
-__asm__(".global gMissionChoiceContext\n.set gMissionChoiceContext,0x0200f448");
-__asm__(".global ReadMissionSelectorResult\n.thumb_set ReadMissionSelectorResult,0x08060dd5");
-__asm__(".global ReadMissionSelectedIndex\n.thumb_set ReadMissionSelectedIndex,0x08060dc5");
-__asm__(".global QueryMissionChoice\n.thumb_set QueryMissionChoice,0x0805d1c1");

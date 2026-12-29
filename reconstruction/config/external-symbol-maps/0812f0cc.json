@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "GatherAbilityEquipmentItems": {
-      "address": 135455989,
-      "kind": "thumb"
-    }
-  }
-}

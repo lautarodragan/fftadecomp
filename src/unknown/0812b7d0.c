@@ -9,4 +9,3 @@ void StartSceneOpcode5C(u8 *context, u32 value)
     ((u16 *)event)[10] = value;
     CreateSceneGroup(SceneOpcode5CCallback, 176, event, 0);
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set SceneOpcode5CCallback,0x0812b5f9\n");

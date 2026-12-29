@@ -25,7 +25,7 @@ typedef struct {
     u32 flags;
 } ContentState;
 typedef char FlagsOffset[((u32)&(((ContentState *)0)->flags) == 0x3c24) ? 1 : -1];
-extern ContentState gContentState;
+extern ContentState gContentState asm("gEwramBase");
 extern u32 ReadSaveByte(u32);
 extern u32 Query_08009C94(void);
 extern u32 Query_08009DD0(void);
@@ -38,20 +38,7 @@ extern u32 Query_0809A848(void *);
 extern u32 CanUseCurrentContent(u32);
 extern void ActivateContentCode(u32);
 
-asm(".global gContentSelection\n.set gContentSelection,0x020020d0\n"
-    ".global gContentRecords\n.set gContentRecords,0x0854cd54\n"
-    ".global gContentState\n.set gContentState,0x02000000\n"
-    ".global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n"
-    ".global Query_08009C94\n.thumb_set Query_08009C94,0x08009c95\n"
-    ".global Query_08009DD0\n.thumb_set Query_08009DD0,0x08009dd1\n"
-    ".global Query_08009CE0\n.thumb_set Query_08009CE0,0x08009ce1\n"
-    ".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x08096d7d\n"
-    ".global Query_0809A7B8\n.thumb_set Query_0809A7B8,0x0809a7b9\n"
-    ".global Query_0809A8C8\n.thumb_set Query_0809A8C8,0x0809a8c9\n"
-    ".global Query_0809A77C\n.thumb_set Query_0809A77C,0x0809a77d\n"
-    ".global Query_0809A848\n.thumb_set Query_0809A848,0x0809a849\n"
-    ".global CanUseCurrentContent\n.thumb_set CanUseCurrentContent,0x080ced5d\n"
-    ".global ActivateContentCode\n.thumb_set ActivateContentCode,0x08009afd\n");
+
 
 
 /* Resolve content interaction outcome; unestablished type meanings stay numeric. */

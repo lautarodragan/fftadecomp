@@ -8,6 +8,3 @@ typedef char CommandSize[(sizeof(ConditionalUnitSkip)==4)?1:-1];
 extern u8 *FindUnitPoolRecordById(u32);
 extern int UnitField27HasBit13(const UnitStatusFlagView *);
 extern int UnitField27HasBit15(const UnitStatusFlagView *);
-__asm__(".thumb_set FindUnitPoolRecordById, 0x080c83cd");
-__asm__(".thumb_set UnitField27HasBit13, 0x080c8261");
-__asm__(".thumb_set UnitField27HasBit15, 0x080c8241");

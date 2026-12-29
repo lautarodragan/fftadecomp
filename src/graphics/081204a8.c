@@ -1,160 +1,143 @@
-#include "ffta/unsigned_types.h"
-typedef struct {u32 unknown0;void *output;u32 unknown8,unknown12,unknown16;u16 h20,h22,h24,h26;} Event;
-typedef struct {u16 flags;u8 unknown2[6];u8 variant,signal;u16 unknown10;void *handle;void *objects[4];void *entry_child;void *children[4];void *step_child,*script,*sync;} Work;
-typedef struct {u16 control;u8 reserved2[66];volatile u8 byte68,byte69;} Shadow;
-extern Shadow DisplayShadow __asm__("0x03000940");
-extern const void *VariantScripts[] __asm__("0x083A7A20");
-extern const u8 VariantOffsets[] __asm__("0x083A7A0C");
-extern void *CreateSync(const void *,u32,void *) __asm__("0x080D7A70");
-extern void *PollSync(void *) __asm__("0x080D7ABC");
-extern void *CreateTask(u32,u32,Event *,void *) __asm__("0x08005B6C");
-extern void RunVariant(const void *,u32,u32,u32,u32) __asm__("0x080D45D0");
-extern void DestroyObjects(void **,u32) __asm__("0x080D5F74");
-extern void *PollChild(void *) __asm__("0x080E051C");
-extern u32 PollChildren(void **,u32) __asm__("0x080E0570");
-extern void *CreateScript(const void *,void *) __asm__("0x080D3E9C");
-extern void *PollScript(void *) __asm__("0x080D3F08");
-extern void Fade(u32,u32,u32,u32,u32,u32) __asm__("0x080D4A28");
-extern void *CreateResource(u32,const void *,u32,u32) __asm__("0x080D4B64");
-extern void PrepareResource(void) __asm__("0x0800BD7C");
-extern void SetResourceMode(void *,u32) __asm__("0x0800BDF8");
-extern u32 LayerMask(u32) __asm__("0x080035A8");
-extern void ReleaseResource(void *,u32) __asm__("0x080D4D14");
-#define SHADOW_CONTROL (*(volatile u16 *)&DisplayShadow.control)
-#define ADVANCE() do { store_event=event; __asm__("" : "+r"(store_event)); next=(u32)*store_event+1; __asm__ volatile("" : "+r"(next)); goto store_phase; } while(0)
-u32 AdvanceFiveVariantSceneSequence(void *parent,u16 *event,Work *work)
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/081204A8.c; SHA256 99d3c9d54a7ca3dea8124422810a5f5a9a85cff4dba14d3ee25332e957e8e194; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/control_flags.h"
+
+/* Complete [0x081204A8, 0x08120722): 634 bytes, 264 reachable instructions. */
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    void *output;
+    u8 unknown_08[0xC];
+    u16 category;
+    u16 variant;
+    u16 delay;
+    u16 unknown_1a;
+} ObjectScript;
+
+typedef struct {
+    u16 flags;
+    u8 unknown_02[6];
+    u8 index;
+    u8 pending;
+    u8 unknown_0a[2];
+    void *sprite;
+    void *objects[4];
+    void *loader;
+    void *children[4];
+    void *group;
+    void *fade;
+    void *startup;
+} Payload081204A8;
+
+extern const u8 data_083A7498[];
+extern const void *const data_083A7A20[];
+extern const u8 data_083A7A0C[][4];
+extern const u8 data_0894DF44[];
+extern const u8 data_088F3D90[];
+
+typedef u32 (*ObjectCallback)(void *, ObjectScript *, void *);
+extern void *func_08005B6C(ObjectCallback callback, u16 size,
+                           ObjectScript *script, void *parent);
+extern u32 func_0811F95C(void *, ObjectScript *, void *);
+extern u32 func_0811FFD8(void *, ObjectScript *, void *);
+extern u32 func_08120398(void *, ObjectScript *, void *);
+extern void *func_080D7A70(const void *data, u8 mode, void *parent);
+extern void *func_080D7ABC(void *startup);
+extern void func_080D45D0(const void *, u8, u8, u8, u8);
+extern void func_080D5F74(void **objects, u16 count);
+extern void *func_080E051C(void *task);
+extern u8 func_080E0570(void **children, u16 count);
+extern void *func_080D3E9C(const void *data, void *parent);
+extern void *func_080D3F08(void *task);
+extern void func_080D4A28(u8 first, u8 second, u16 third, s16 fourth, s16 fifth, u32 mode);
+extern void *func_080D4B64(u8, const void *, u16, u8);
+extern void func_0800BD7C(void *sprite);
+extern void func_0800BDF8(void *sprite, u16 value);
+extern void func_080D4D14(void *sprite, u8 mode);
+extern u16 func_080035A8(u8 layer);
+
+u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
 {
-    Event first,step;
-    register u32 flags __asm__("r1")=work->flags;
-    u32 high_mask=0x8000;
-    register u32 masked_working __asm__("r0");
-    register u32 clear __asm__("r4");
-    u32 next,phase;
-    register u16 *store_event __asm__("r1");
-    register u32 repeat_phase __asm__("r6");
-    register u32 upper_phase __asm__("r0");
-    __asm__("" : "+r"(high_mask));
-    masked_working=high_mask;
-    __asm__("" : "+r"(masked_working));
-    masked_working&=flags;
-    __asm__("" : "+r"(masked_working));
-    clear=(u16)masked_working;
-    __asm__("" : "+r"(clear));
-    if(clear!=0)return 0;
-    /* The native carries this actual zero across calls to its later clears. */
-    __asm__("" : "+r"(clear));
-    phase=*event;
-    repeat_phase=257;
-    __asm__("" : "+r"(repeat_phase) : "r"(phase));
-    if(phase==repeat_phase)goto phase_257;
-    if((int)phase>(int)repeat_phase)goto dispatch_upper;
-    if(phase==1)goto done;
-    if((int)phase>1)goto dispatch_lower_high;
-    if(phase==0)goto phase_0;
-    goto done;
-dispatch_lower_high:
-    if(phase==256)goto phase_256;
-    goto done;
-dispatch_upper:
-    upper_phase=259;
-    __asm__("" : "+r"(upper_phase));
-    if(phase==upper_phase)goto phase_259;
-    if((int)phase<(int)upper_phase)goto phase_258;
-    ++upper_phase;
-    if(phase==upper_phase)goto phase_260;
-    ++upper_phase;
-    if(phase==upper_phase)goto phase_261;
-    goto done;
-phase_0:
-        work->sync=CreateSync((const void *)0x083A7498,9,parent);
-        goto done;
-phase_1:goto done;
-phase_256: {
-        u32 control;
-        work->sync=PollSync(work->sync);
-        if(work->sync)goto done;
-        work->flags|=1;
-        DisplayShadow.byte68=63;
-        DisplayShadow.byte69=47;
-        control=SHADOW_CONTROL;
-        {
-            register u32 mask_working __asm__("r0")=high_mask;
-            __asm__("" : "+r"(mask_working) : "r"(control));
-            mask_working|=control;
-            SHADOW_CONTROL=(u16)mask_working;
+    ObjectScript loader;
+    ObjectScript child;
+    u8 i;
+
+    if (payload->flags & 0x8000)
+        return 0;
+
+    switch (script->state) {
+    case 0:
+        payload->startup = func_080D7A70(data_083A7498, 9, parent);
+        break;
+    case 1:
+        break;
+    case 0x100:
+        payload->startup = func_080D7ABC(payload->startup);
+        if (payload->startup != 0)
+            break;
+        payload->flags |= 1;
+        g_control_flags_03000940.winout_lo = 0x3F;
+        g_control_flags_03000940.winout_hi = 0x2F;
+        g_control_flags_03000940.display |= 0x8000;
+        script->state++;
+        break;
+    case 0x101:
+        loader.category = payload->index;
+        loader.output = &payload->pending;
+        payload->loader = func_08005B6C(func_0811F95C, 0x103C, &loader, parent);
+        script->state++;
+        break;
+    case 0x102:
+        if (payload->pending) {
+            func_080D45D0(data_083A7A20[payload->index], 6, 1, 0, 1);
+            func_080D5F74(payload->objects, 4);
+            payload->pending = 0;
         }
-        ADVANCE();
+        payload->loader = func_080E051C(payload->loader);
+        if (payload->loader != 0)
+            break;
+        child.category = payload->index;
+        payload->group = func_08005B6C(func_0811FFD8, 0x44, &child, parent);
+        for (i = 0; i < 4; i++) {
+            child.category = payload->index;
+            child.variant = i;
+            child.delay = data_083A7A0C[payload->index][i] + 0x50;
+            child.output = &payload->objects[i];
+            payload->children[i] = func_08005B6C(func_08120398, 0x18, &child, parent);
+        }
+        script->state++;
+        break;
+    case 0x103:
+        payload->group = func_080E051C(payload->group);
+        if (payload->group != 0)
+            break;
+        if (!func_080E0570(payload->children, 4))
+            break;
+        if (++payload->index <= 4) {
+            script->state = 0x101;
+            break;
+        }
+        g_control_flags_03000940.display &= 0x7FFF;
+        payload->fade = func_080D3E9C(data_0894DF44, parent);
+        script->state++;
+        break;
+    case 0x104:
+        payload->fade = func_080D3F08(payload->fade);
+        if (payload->fade != 0)
+            break;
+        func_080D5F74(payload->objects, 4);
+        func_080D4A28(0, 2, 0, 0, 0, 1);
+        payload->sprite = func_080D4B64(0, data_088F3D90, 0x19C, 8);
+        func_0800BD7C(payload->sprite);
+        func_0800BDF8(payload->sprite, 5);
+        g_control_flags_03000940.display |= func_080035A8(2);
+        script->state++;
+        break;
+    case 0x105:
+        func_080D4D14(payload->sprite, 0);
+        payload->sprite = 0;
+        script->state = 2;
+        break;
     }
-phase_257:
-        first.h20=work->variant;
-        first.output=&work->signal;
-        work->entry_child=CreateTask(0x0811F95D,4156,&first,parent);
-        ADVANCE();
-phase_258: {
-        u8 i;
-        void **children;
-        if(work->signal) {
-            RunVariant(VariantScripts[work->variant],6,1,0,1);
-            DestroyObjects(work->objects,4);
-            work->signal=clear;
-        }
-        work->entry_child=PollChild(work->entry_child);
-        if(work->entry_child)goto done;
-        step.h20=work->variant;
-        work->step_child=CreateTask(0x0811FFD9,68,&step,parent);
-        i=0;
-        {
-            register void **initial_children __asm__("r0");
-            /* Actual work+36 address; offset first, as in the native. */
-            __asm__ volatile("mov %0,#36\n\tadd %0,%0,%1"
-                             : "=&l"(initial_children) : "l"(work) : "cc");
-            children=initial_children;
-        }
-        for(;i<4;++i) {
-            step.h20=work->variant;
-            step.h22=i;
-            step.h24=80+VariantOffsets[i+work->variant*4];
-            step.output=&work->objects[i];
-            children[i]=CreateTask(0x08120399,24,&step,parent);
-        }
-        ADVANCE();
-    }
-phase_259:
-        work->step_child=PollChild(work->step_child);
-        if(work->step_child)goto done;
-        if(!(u8)PollChildren(work->children,4))goto done;
-        ++work->variant;
-        if(work->variant<=4) {*event=(u16)repeat_phase;goto done;}
-        SHADOW_CONTROL&=0x7FFF;
-        work->script=CreateScript((const void *)0x0894DF44,parent);
-        ADVANCE();
-phase_260: {
-        u32 mask;
-        work->script=PollScript(work->script);
-        if(work->script)goto done;
-        DestroyObjects(work->objects,4);
-        Fade(0,2,0,0,clear,1);
-        work->handle=CreateResource(0,(const void *)0x088F3D90,412,8);
-        PrepareResource();
-        SetResourceMode(work->handle,5);
-        mask=LayerMask(2);
-        {
-            register u32 control __asm__("r1")=SHADOW_CONTROL;
-            __asm__("" : "+r"(control));
-            control|=mask;
-            SHADOW_CONTROL=(u16)control;
-        }
-        ADVANCE();
-    }
-phase_261:
-        ReleaseResource(work->handle,0);
-        work->handle=(void *)clear;
-        next=2;__asm__ volatile("" : "+r"(next));
-        store_event=event;__asm__("" : "+r"(store_event));
-        goto store_phase;
-done:
-    return 0;
-store_phase:
-    *store_event=(u16)next;
     return 0;
 }

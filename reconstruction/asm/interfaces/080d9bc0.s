@@ -1,2 +1,0 @@
-.global RetailCall_08141864
-.thumb_set RetailCall_08141864,0x08141865

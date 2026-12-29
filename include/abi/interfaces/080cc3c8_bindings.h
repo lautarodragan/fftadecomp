@@ -15,4 +15,3 @@ struct PackedProgressionRow {
 } __attribute__((packed));
 typedef char row_size_must_be_7[(sizeof(struct PackedProgressionRow)==7)?1:-1];
 extern const struct PackedProgressionRow gProgressionRows[];
-__asm__(".global gProgressionRows\n.set gProgressionRows,0x08528c24");

@@ -5,8 +5,9 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
+#include "symbol-map/unknown_rom.h"
 #include "ffta/unsigned_types.h"
-typedef signed short s16;
+
 
 typedef struct {
     u16 phase;
@@ -57,13 +58,13 @@ u32 func_080F2574(void *task, Descriptor080F2574 *descriptor,
         break;
     case 0x100:
         payload->coordinate_task = func_080D6098(payload->x, payload->y,
-            0, 1, 2, &payload->unknown_08, (const void *)0x0839A79C, task);
-        func_080D7220((const void *)0x088F5B4C, 1, 3, 120, 128, 0);
-        payload->timeline_task = func_080D3E9C((const void *)0x0894DAE0, task);
+            0, 1, 2, &payload->unknown_08, (const void *)data_0839A79C, task);
+        func_080D7220((const void *)data_088F5B4C, 1, 3, 120, 128, 0);
+        payload->timeline_task = func_080D3E9C((const void *)data_0894DAE0, task);
         func_080D3F84(payload->timeline_task, 8, 0xFF);
-        payload->child_task = func_080D4704((const void *)0x0894B3B0, task);
+        payload->child_task = func_080D4704((const void *)data_0894B3B0, task);
         func_080D47DC(payload->child_task, 7);
-        payload->result = func_080DFD8C((const void *)0x0839A8B8,
+        payload->result = func_080DFD8C((const void *)data_0839A8B8,
                                       2, 4, 0, task);
         descriptor->phase++;
         break;

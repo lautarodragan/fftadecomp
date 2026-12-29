@@ -1,0 +1,10 @@
+.syntax unified
+.thumb
+.global JobChangeReadCombinedEquipmentValue
+.thumb_set JobChangeReadCombinedEquipmentValue, 0x080ca5c5
+.global JobChangeReadEquipmentValue16
+.thumb_set JobChangeReadEquipmentValue16, 0x080ca395
+.global JobChangeRefreshDerivedByte
+.thumb_set JobChangeRefreshDerivedByte, 0x080ca611
+.global JobChangeUpdateDerivedBytes
+.thumb_set JobChangeUpdateDerivedBytes, 0x080ca2e9

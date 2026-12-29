@@ -37,13 +37,7 @@ extern u32 NextRandom15(void);
 extern s32 SignedModulo(s32 value, s32 divisor);
 
 /* Existing implementations only: no helper bodies or emitted inline instructions. */
-__asm__(".global MissionDefinitions\n.set MissionDefinitions,0x0855ae4c\n"
-        ".global ClearMissionRecord\n.set ClearMissionRecord,0x0836d4b8\n"
-        ".global ReadMissionProgressFlag\n.thumb_set ReadMissionProgressFlag,0x080c9541\n"
-        ".global NextRandom15\n.thumb_set NextRandom15,0x08002805\n"
-        ".global SignedModulo\n.thumb_set SignedModulo,0x08142951\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-        ".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n");
+
 
 
 u32 GenerateType3MissionRecords(struct MissionRecord *output)

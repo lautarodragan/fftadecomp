@@ -46,10 +46,3 @@ unsigned ProcessActorPaletteScript(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RefreshActorDirection\n.thumb_set RefreshActorDirection,0x080de269\n"
-    ".global CopyActorPaletteToSlot\n.thumb_set CopyActorPaletteToSlot,0x080dbc59\n"
-    ".global ExchangeActorPaletteSlot\n.thumb_set ExchangeActorPaletteSlot,0x080dbc19\n"
-    ".global CreateActorScript\n.thumb_set CreateActorScript,0x080d4705\n"
-    ".global BindActorScriptPalette\n.thumb_set BindActorScriptPalette,0x080d47dd\n"
-    ".global ReleaseCompletedActorScript\n.thumb_set ReleaseCompletedActorScript,0x080d4775\n"
-    ".global ActorPaletteScripts\n.set ActorPaletteScripts,0x083a107c\n");

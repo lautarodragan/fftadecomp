@@ -1,3 +1,15 @@
+#define ADDRESS_02003CB0 0x02003cb0
+#define ADDRESS_0200F390 0x0200f390
+#define ADDRESS_0200F438 0x0200f438
+#define ADDRESS_030008B0 0x030008b0
+#define ADDRESS_03000990 0x03000990
+#define ADDRESS_08028B95 0x08028b95
+#define ADDRESS_08028BA9 0x08028ba9
+#define ADDRESS_08028BBD 0x08028bbd
+#define ADDRESS_08028BDD 0x08028bdd
+#define ADDRESS_08028C35 0x08028c35
+#define ADDRESS_08028C85 0x08028c85
+
 #include "ffta/unsigned_types.h"
 struct ManagedWidget {
     u8 unknown_00[8];
@@ -25,7 +37,7 @@ extern void BuildManagedSelectionText(void *, u16, void *, void *);
 extern void RegisterManagedSelectionHooks(u32, u32);
 extern void RestoreManagedWidgetMode(struct ManagedWidget *, u8);
 extern void WriteManagedEffectByte(u8);
-#define CURRENT_SELECTION (*(struct SelectionWorkspace **)0x0200f438)
+#define CURRENT_SELECTION (*(struct SelectionWorkspace **)ADDRESS_0200F438)
 
 void PrepareManagedSelectionTransition(void *state)
 {
@@ -40,26 +52,26 @@ void PrepareManagedSelectionTransition(void *state)
     primary = (struct ManagedWidget *)((u32)state + 88);
     secondary = (struct ManagedWidget *)((u32)state + 108);
     before_mode_reset = CURRENT_SELECTION;
-    input_state = (u8 *)0x0200f390;
+    input_state = (u8 *)ADDRESS_0200F390;
     before_mode_reset->saved_input_mode = input_state[32];
     RestoreManagedBattleRecordMode((struct BattleModeRecord *)(input_state + 28), 0);
     current = CURRENT_SELECTION;
-    buffer = (void *)0x02003cb0;
+    buffer = (void *)ADDRESS_02003CB0;
     current->text_buffer = buffer;
-    BuildManagedSelectionText(buffer, current->choice, (void *)0x030008b0,
-                              (void *)0x03000990);
+    BuildManagedSelectionText(buffer, current->choice, (void *)ADDRESS_030008B0,
+                              (void *)ADDRESS_03000990);
     mode = CURRENT_SELECTION->mode;
     switch (mode) {
     case 3:
-        RegisterManagedSelectionHooks(0x08028bbd, 0x08028bdd);
+        RegisterManagedSelectionHooks(ADDRESS_08028BBD, ADDRESS_08028BDD);
         break;
     case 13:
     case 14:
     case 15:
-        RegisterManagedSelectionHooks(0x08028c35, 0x08028c85);
+        RegisterManagedSelectionHooks(ADDRESS_08028C35, ADDRESS_08028C85);
         break;
     default:
-        RegisterManagedSelectionHooks(0x08028b95, 0x08028ba9);
+        RegisterManagedSelectionHooks(ADDRESS_08028B95, ADDRESS_08028BA9);
         break;
     }
     CURRENT_SELECTION->saved_primary_mode = primary->flags;
@@ -74,8 +86,3 @@ void PrepareManagedSelectionTransition(void *state)
     }
     WriteManagedEffectByte(2);
 }
-asm(".thumb_set RestoreManagedBattleRecordMode, 0x08024abd\n"
-    ".thumb_set BuildManagedSelectionText, 0x08019a8d\n"
-    ".thumb_set RegisterManagedSelectionHooks, 0x08013405\n"
-    ".thumb_set RestoreManagedWidgetMode, 0x08017d19\n"
-    ".thumb_set WriteManagedEffectByte, 0x080a9479\n");

@@ -12,6 +12,3 @@ TaskNode *CreateDefinitionObjectTask(u8 mode,u8 variant,u8 flags,TaskNode *paren
     event[12] = flags;
     return CreateTaskInCurrentGroup(DefinitionObjectCallback,8,(const u32 *)event,parent);
 }
-
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global DefinitionObjectCallback\n.thumb_set DefinitionObjectCallback,0x80d9c59\n");

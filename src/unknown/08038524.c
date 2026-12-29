@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u8 gSavedImage[];
-__asm__(".global gSavedImage\n.set gSavedImage,0x02000000");
+
 void SetMissionItemOccupancy(unsigned occupied,unsigned index_word)
 {
     register unsigned value __asm__("r2")=occupied;

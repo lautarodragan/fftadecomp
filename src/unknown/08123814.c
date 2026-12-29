@@ -14,8 +14,3 @@ u32 Scene51_00123814(void *scene_context, const u8 *command)
         FilterSceneEntitiesForTransition(command[1]);
     return 0x110;
 }
-
-__asm__(".global UpdateSceneEntityActions\n"
-        ".thumb_set UpdateSceneEntityActions,0x081247b5\n"
-        ".global FilterSceneEntitiesForTransition\n"
-        ".thumb_set FilterSceneEntitiesForTransition,0x08124851\n");

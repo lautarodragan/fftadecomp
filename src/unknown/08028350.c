@@ -33,7 +33,3 @@ u32 DeliverManagedSelectionPendingCommand(struct SelectionState *state)
     }
     return 0;
 }
-asm(".thumb_set PollManagedSelectionInput, 0x08017181\n"
-    ".thumb_set UpdateManagedSelectionState, 0x08025dc9\n"
-    ".thumb_set GetManagedUnitTaskHandle, 0x0802d72d\n"
-    ".thumb_set QueueManagedUnitTaskTransition, 0x0802b895\n");

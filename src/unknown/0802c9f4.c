@@ -26,7 +26,3 @@ void QueueUnitTaskKindContents(struct Payload *payload)
     request = TakeUnitTaskRingRecord();
     QueueDmaCopy32(request, (u32)(source + 128), 0x06009b60, 24);
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n"
-    ".global ReadTaskUnitField\n.thumb_set ReadTaskUnitField,0x080C7EA5\n"
-    ".global TakeUnitTaskRingRecord\n.thumb_set TakeUnitTaskRingRecord,0x0802BA09\n"
-    ".global QueueDmaCopy32\n.thumb_set QueueDmaCopy32,0x08000ADD\n");

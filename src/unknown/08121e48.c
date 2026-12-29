@@ -14,7 +14,3 @@ void CreateSceneTaskPool(void)
     gSceneTaskPool = pool;
     gSceneTaskPoolBacking = backing;
 }
-asm(".global AllocateGlobalPoolBytes\n.thumb_set AllocateGlobalPoolBytes,0x08022841\n"
-    ".global InitializePool_080070C8\n.thumb_set InitializePool_080070C8,0x080070c9\n"
-    ".global gSceneTaskPool\n.set gSceneTaskPool,0x020159c4\n"
-    ".global gSceneTaskPoolBacking\n.set gSceneTaskPoolBacking,0x020159c8\n");

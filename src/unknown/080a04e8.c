@@ -70,4 +70,3 @@ void CoreRegion30_000A04E8(ProjectedSegment *segment,
 }
 
 /* Callable Thumb binding only; the retained adapter body is not reproduced here. */
-__asm__(".global RetailCall_080a7fc4\n.thumb_set RetailCall_080a7fc4,0x080a7fc5");

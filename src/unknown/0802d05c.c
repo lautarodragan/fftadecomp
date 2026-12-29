@@ -12,7 +12,7 @@ struct PrimaryTaskGraphic {
 };
 extern void SubmitTaskGraphic(void *, int, int, u32, u32, u32, u32, u32,
                               u32, u32, u32);
-__asm__(".global SubmitTaskGraphic\n.thumb_set SubmitTaskGraphic,0x08001cf1");
+
 /* Truncate the optional displacement before the outgoing signed-halfword conversion. */
 void DrawPrimaryUnitTaskGraphic(struct PrimaryTaskGraphic *payload)
 {

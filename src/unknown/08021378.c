@@ -6,7 +6,7 @@ struct Record { u16 preceding[9]; u16 order, previous_order, extent; };
 struct RangeScan { u16 cursor, limit, width, flags; };
 struct NodeWords { struct Record *record; u32 key; };
 extern void CopyRangeNodeWords(struct TreeNode *, struct Record **, u32 *);
-__asm__(".global CopyRangeNodeWords\n.thumb_set CopyRangeNodeWords,0x080c7b79");
+
 u32 ScanRecordRange(struct TreeNode *node, struct RangeScan *scan)
 {
     struct NodeWords words;

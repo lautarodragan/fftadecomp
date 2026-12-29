@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x08063660..0x0806379E: 318 bytes. */
-typedef void (*CommandCallback)(s32 value);
+typedef void (*SceneSelectionChangeCallback)(s32 value);
 
 typedef struct {
     u16 current;
@@ -16,7 +16,7 @@ typedef struct {
     u16 entries[34];
     u8 unknown_48[5];
     u8 marker;
-    u16 mode;
+    u16 message_id;
     u8 unknown_50[4];
     u32 flags;
     s32 previous;
@@ -25,39 +25,40 @@ typedef struct {
     u16 field_64;
     u16 field_66;
     u8 unknown_68[0x84];
-    CommandCallback callback;
+    SceneSelectionChangeCallback callback;
     u8 unknown_f0[0x798];
     u32 record;
-} CommandState;
+} SceneSelectionFollowupState;
 
 typedef struct {
     u32 first;
     s32 second;
-} CommandRecord;
+} SceneSelectionTransferPair;
 
 typedef struct {
     u8 unknown_00[0x1F64];
-    u32 balance;
-} GameState;
+    u32 currency;
+} SceneSelectionCurrencyState;
 
-extern CommandState *data_0200F450;
-extern CommandRecord g_state_020020D0;
-extern GameState g_state_02000000;
-extern void func_08061E70(s32 value);
-extern void func_08066120(u8 marker);
+extern SceneSelectionFollowupState *gSceneSelectionFollowupState __asm__("data_0200F450");
+extern SceneSelectionTransferPair gSceneSelectionTransferPair __asm__("g_state_020020D0");
+extern SceneSelectionCurrencyState gSceneSelectionCurrencyState __asm__("g_state_02000000");
+extern void ApplyCategorizedSelectionChange(s32 value) __asm__("func_08061E70");
+extern void ClearCategorySelection(u8 marker) __asm__("func_08066120");
 
-void func_08063660(void)
+void QueueSceneSelectionExchangeFollowup(void) __asm__("func_08063660");
+void QueueSceneSelectionExchangeFollowup(void)
 {
-    g_state_020020D0.first = data_0200F450->record;
-    if (data_0200F450->selection != -1 && data_0200F450->previous != -1) {
-        CommandState *state;
+    gSceneSelectionTransferPair.first = gSceneSelectionFollowupState->record;
+    if (gSceneSelectionFollowupState->selection != -1 && gSceneSelectionFollowupState->previous != -1) {
+        SceneSelectionFollowupState *state;
 
-        g_state_020020D0.second = data_0200F450->previous;
-        func_08061E70(0);
-        data_0200F450->callback = func_08061E70;
-        func_08066120(data_0200F450->marker);
-        state = data_0200F450;
-        state->mode = 0xBC;
+        gSceneSelectionTransferPair.second = gSceneSelectionFollowupState->previous;
+        ApplyCategorizedSelectionChange(0);
+        gSceneSelectionFollowupState->callback = ApplyCategorizedSelectionChange;
+        ClearCategorySelection(gSceneSelectionFollowupState->marker);
+        state = gSceneSelectionFollowupState;
+        state->message_id = 0xBC;
         state->field_64 = 0x9001;
         state->field_66 = 0x1234;
         state->current = 0x1D;
@@ -70,17 +71,17 @@ void func_08063660(void)
         state->entries[state->count++] = state->current;
         state->current = 0x35;
     } else {
-        CommandState *state;
+        SceneSelectionFollowupState *state;
 
-        if (data_0200F450->flags & 0x40) {
-            g_state_02000000.balance += 5000;
-            data_0200F450->flags &= ~0x40;
+        if (gSceneSelectionFollowupState->flags & 0x40) {
+            gSceneSelectionCurrencyState.currency += 5000;
+            gSceneSelectionFollowupState->flags &= ~0x40;
         }
-        if (data_0200F450->selection == -1)
-            data_0200F450->mode = 0xC8;
+        if (gSceneSelectionFollowupState->selection == -1)
+            gSceneSelectionFollowupState->message_id = 0xC8;
         else
-            data_0200F450->mode = 0xC7;
-        state = data_0200F450;
+            gSceneSelectionFollowupState->message_id = 0xC7;
+        state = gSceneSelectionFollowupState;
         state->current = 0x1C;
         state->entries[state->count++] = state->current;
         state->current = 0x34;

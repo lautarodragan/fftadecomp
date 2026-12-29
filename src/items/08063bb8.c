@@ -10,7 +10,7 @@ extern u32 PollDialog(void);
 extern u32 ReadDialogResult(void);
 extern void CloseDialog(void);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global gGame\n.set gGame,0x02000000\n.global PollDialog\n.thumb_set PollDialog,0x8011861\n.global ReadDialogResult\n.thumb_set ReadDialogResult,0x8013381\n.global CloseDialog\n.thumb_set CloseDialog,0x8013365");
+
 void AdvanceSelectionConfirmation(void)
 {
     if ((u16)PollDialog()) {

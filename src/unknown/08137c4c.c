@@ -48,4 +48,3 @@ void CopySaveRestoreSelectedResourcePair(void)
     }
     *(u16 *)(*context_cell+first_offset)=0;
 }
-__asm__(".global gSaveSelectedResourceTable\n.set gSaveSelectedResourceTable,0x083a8e44\n.global gSavePairLiveImage\n.set gSavePairLiveImage,0x02000000\n.global gSavePairContext\n.set gSavePairContext,0x030027d8\n.global RetailCall_0814186C\n.thumb_set RetailCall_0814186C,0x0814186d");

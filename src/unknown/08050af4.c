@@ -29,4 +29,3 @@ void MoveMenuPage(u8 *context,u8 direction) {
   PlayMenuSound(109);RefreshPage(context);
  }
 }
-asm(".global RetailCall_08017be8\n.thumb_set RetailCall_08017be8,0x08017be9\n.global RetailCall_08141540\n.thumb_set RetailCall_08141540,0x08141541\n.global RetailCall_0804f948\n.thumb_set RetailCall_0804f948,0x0804f949\n");

@@ -29,4 +29,3 @@ visit_slot:
         goto visit_slot;
     FreeGlobalPoolBytes(state);
 }
-asm(".global FreeGlobalPoolBytes\n.thumb_set FreeGlobalPoolBytes,0x08022855\n");

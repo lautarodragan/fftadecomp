@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "RunTaskGroup": {
-      "address": 134244853,
-      "kind": "thumb"
-    }
-  }
-}

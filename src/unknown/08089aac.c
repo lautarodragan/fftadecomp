@@ -12,6 +12,3 @@ void ClearAndDrawNativeTextSpan(void *output,const u8 *text,u32 length,u32 style
         ProcessNativeTextSpan(NativeAlternateTextRoot+1676,(u32)output,text,1,1);
     }
 }
-__asm__(".global NativeAlternateTextRoot\n.set NativeAlternateTextRoot,0x03002818\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n");

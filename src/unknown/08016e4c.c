@@ -7,7 +7,7 @@ struct ControlResourceRouteView {
     u8 second_tag;
 };
 extern u8 BuildControlResourceTiles_08018524(u8 *data, u16 base_tile, u8 resource_tag);
-__asm__(".global BuildControlResourceTiles_08018524\n.thumb_set BuildControlResourceTiles_08018524,0x08018525");
+
 void BindControlBranchResource(struct ControlResourceRouteView *control,
     u8 *data, u8 first) __asm__("CoreFrontier_00016E4C");
 void BindControlBranchResource(struct ControlResourceRouteView *control,

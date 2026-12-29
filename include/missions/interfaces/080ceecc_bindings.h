@@ -12,7 +12,5 @@ extern RequirementProgressSave gRequirementProgress;
 extern u32 ReadMissionRequirementProperty(u32 mission, u32 property);
 typedef char item_stride_is_four[(sizeof(RequirementItem) == 4) ? 1 : -1];
 typedef char progress_stride_is_two[(sizeof(RequirementProgress) == 2) ? 1 : -1];
-asm(".global gRequirementItems\n.set gRequirementItems,0x02000000\n"
-    ".global gRequirementProgress\n.set gRequirementProgress,0x02000000\n"
-    ".global ReadMissionRequirementProperty\n.thumb_set ReadMissionRequirementProperty,0x080ce4dd\n");
+
 #endif

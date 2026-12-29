@@ -8,8 +8,7 @@ typedef struct EffectSelectionRecord {
 typedef void (*RecordCopy)(void *, const void *, u32);
 extern RecordCopy gRecordCopy;
 extern void CallRecordCopy(void *, const void *, u32, RecordCopy);
-__asm__(".global gRecordCopy\n.set gRecordCopy,0x0836d4bc\n"
-        ".global CallRecordCopy\n.thumb_set CallRecordCopy,0x08142251\n");
+
 
 /* A tie keeps the earlier winner; a zero candidate does not read the winner. */
 void RetainHigherRankEffectRecord(EffectSelectionRecord *winner,

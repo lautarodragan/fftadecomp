@@ -41,5 +41,3 @@ u32 RequestCoordinateAxisTransition(u16 target_x,u16 target_y,u16 duration)
     }
     return duration;
 }
-asm(".global CoordinateTransition\n.set CoordinateTransition,0x02007f40\n"
-    ".global InitializeCoordinateCurve\n.thumb_set InitializeCoordinateCurve,0x080075cd\n");

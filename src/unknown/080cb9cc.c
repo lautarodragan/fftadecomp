@@ -18,5 +18,3 @@ u32 GetFollowupGraphicsIndexNibble(u16 entry_id)
     byte_offset += sizeof(gMissionCategoryTable.unknown_prefix);
     return table_bytes[byte_offset] >> 4;
 }
-
-asm(".global gMissionCategoryTable\n.set gMissionCategoryTable,0x083d3d14\n");

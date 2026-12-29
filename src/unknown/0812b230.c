@@ -21,4 +21,3 @@ void StartSecondaryNameEditor(u8 *caller)
     /* The native event leaves the other transport bytes unspecified. */
     CreateSceneCommandTask((TaskCallback)AdvanceSaveNameEditor,820,(const u32 *)&event,(TaskNode *)0);
 }
-asm(".global AdvanceSaveNameEditor\n.thumb_set AdvanceSaveNameEditor,0x0812a085\n.global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

@@ -1,3 +1,4 @@
+#include "symbol-map/unknown_rom.h"
 #include "ffta/unsigned_types.h"
 struct TaskNode;
 struct SequenceEvent {
@@ -24,21 +25,6 @@ struct SequenceParentWork {
 };
 typedef u32 (*SequenceCallback)(struct TaskNode *, struct SequenceEvent *, void *);
 
-#define RETAIL_ALIAS(name, address) \
-    __asm__(".global " #name "\n.thumb_set " #name ", " address "\n")
-RETAIL_ALIAS(CreateDefinitionEffect, "0x080e03f9");
-RETAIL_ALIAS(ReadCurrentCoordinates, "0x0801e6f1");
-RETAIL_ALIAS(ResetSequenceDisplay, "0x080d38b5");
-RETAIL_ALIAS(PollDefinitionEffect, "0x080e05dd");
-RETAIL_ALIAS(CreateSequenceTimer, "0x080dfd69");
-RETAIL_ALIAS(PollSequenceTimer, "0x080dfed9");
-RETAIL_ALIAS(CreateSequenceChild, "0x08005b6d");
-RETAIL_ALIAS(AdvanceFirstSequenceChild, "0x0810ea79");
-RETAIL_ALIAS(AdvanceSecondSequenceChild, "0x0810ef0d");
-RETAIL_ALIAS(AdvanceThirdSequenceChild, "0x0810faf9");
-RETAIL_ALIAS(PollSequenceChild, "0x080e051d");
-RETAIL_ALIAS(CreateRecordEffect, "0x08115ae5");
-RETAIL_ALIAS(PollRecordEffect, "0x08115b41");
 /* This call provides full-word 0/8 in R2; the retail callee captures LOW8. */
 extern struct TaskNode *CreateDefinitionEffect(void *, const void *, u32, u8,
                                               const void *, struct TaskNode *);
@@ -78,7 +64,7 @@ u32 AdvanceAuthoredSequenceParent(struct TaskNode *parent,
         count = 8;
         if ((u8)input_flag != 0)
             count = 0;
-        work->definition = CreateDefinitionEffect(record, (const void *)0x083a2d64,
+        work->definition = CreateDefinitionEffect(record, (const void *)data_083A2D64,
                                                   count, 7, 0, parent);
         ReadCurrentCoordinates(&work->x, &work->y);
         break;

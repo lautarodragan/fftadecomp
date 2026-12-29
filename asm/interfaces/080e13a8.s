@@ -1,0 +1,58 @@
+.syntax unified
+.thumb
+.global ApplyDefinitionRecordCurrentValue
+.thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
+.global CopyDefinitionBytes
+.thumb_set CopyDefinitionBytes, 0x081443fd
+.global CopyDefinitionRecordCoordinates
+.thumb_set CopyDefinitionRecordCoordinates, 0x080dbd5d
+.global CopyOrFillFastWords
+.thumb_set CopyOrFillFastWords, 0x08141869
+.global CopyOrFillHalfwords
+.thumb_set CopyOrFillHalfwords, 0x0814186d
+.global CreateDefinitionRecordTask
+.thumb_set CreateDefinitionRecordTask, 0x080de4b1
+.global CreateDefinitionStageTask
+.thumb_set CreateDefinitionStageTask, 0x080dfd8d
+.global CreatePositionedDefinitionResource
+.thumb_set CreatePositionedDefinitionResource, 0x080d5e81
+.global CreatePositionedDefinitionTaskAtPoint
+.thumb_set CreatePositionedDefinitionTaskAtPoint, 0x080d6099
+.global PollAndReleaseDefinitionObject
+.thumb_set PollAndReleaseDefinitionObject, 0x08011485
+.global PollAndReleasePositionedDefinitionTask
+.thumb_set PollAndReleasePositionedDefinitionTask, 0x080d6135
+.global ProjectDefinitionRecordPosition
+.thumb_set ProjectDefinitionRecordPosition, 0x080dbdc9
+.global ReadActorSignedDirection
+.thumb_set ReadActorSignedDirection, 0x080dbc89
+.global RestoreActorMotionPresentation
+.thumb_set RestoreActorMotionPresentation, 0x080de391
+.global SetDefinitionObjectOption
+.thumb_set SetDefinitionObjectOption, 0x08011119
+.global SetDefinitionObjectSortKey
+.thumb_set SetDefinitionObjectSortKey, 0x08011059
+.global gDefinitionDirectionOptions
+.set gDefinitionDirectionOptions, 0x08149c10
+.global gDefinitionDirectionOrder
+.set gDefinitionDirectionOrder, 0x08149c0c
+.global gDefinitionEarlySetupSequence
+.set gDefinitionEarlySetupSequence, 0x08395b9c
+.global gDefinitionPointOffsets
+.set gDefinitionPointOffsets, 0x08149c14
+.global gDefinitionPositionCounts
+.set gDefinitionPositionCounts, 0x08395aa8
+.global gDefinitionPositionSequences
+.set gDefinitionPositionSequences, 0x08395a4c
+.global gDefinitionResourceOffsets
+.set gDefinitionResourceOffsets, 0x08149c24
+.global gDefinitionResourceTypeSeven
+.set gDefinitionResourceTypeSeven, 0x084fe0d8
+.global gDefinitionResourceTypeSeventeen
+.set gDefinitionResourceTypeSeventeen, 0x084f29f8
+.global gDefinitionShadows
+.set gDefinitionShadows, 0x03003920
+.global gDefinitionTileTail
+.set gDefinitionTileTail, 0x0600ffc0
+.global gDefinitionTypeSetupSequences
+.set gDefinitionTypeSetupSequences, 0x08395adc

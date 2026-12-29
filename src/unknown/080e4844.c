@@ -173,27 +173,3 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
     }
     return 0;
 }
-
-__asm__(
-    ".global ProjectRecord\n.thumb_set ProjectRecord,0x080dd749\n"
-    ".global CopyPalette\n.thumb_set CopyPalette,0x080d45d1\n"
-    ".global CreateProjection\n.thumb_set CreateProjection,0x080d6099\n"
-    ".global CreateRecordEffect\n.thumb_set CreateRecordEffect,0x080dcfe5\n"
-    ".global CreateIntroPalette\n.thumb_set CreateIntroPalette,0x080d4725\n"
-    ".global EmitDefinition\n.thumb_set EmitDefinition,0x080d7221\n"
-    ".global CreatePalette\n.thumb_set CreatePalette,0x080d4705\n"
-    ".global CreateAuxiliary\n.thumb_set CreateAuxiliary,0x080d3e9d\n"
-    ".global DisplayMask\n.thumb_set DisplayMask,0x080035a9\n"
-    ".global CreateTimedEffect\n.thumb_set CreateTimedEffect,0x080dfd8d\n"
-    ".global PollProjection\n.thumb_set PollProjection,0x080d6135\n"
-    ".global PollPalette\n.thumb_set PollPalette,0x080d4775\n"
-    ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x080d3f09\n"
-    ".global PollRecordEffect\n.thumb_set PollRecordEffect,0x080dba5d\n"
-    ".global gDisplayShadow\n.set gDisplayShadow,0x03000940\n"
-    ".global InitialPalettes\n.set InitialPalettes,0x08396cdc\n"
-    ".global IntroPalettes\n.set IntroPalettes,0x08396cec\n"
-    ".global EmissionDefinitions\n.set EmissionDefinitions,0x08396ce4\n"
-    ".global TimedDefinitions\n.set TimedDefinitions,0x08396d04\n"
-    ".global ProjectionDefinition\n.set ProjectionDefinition,0x08396cc4\n"
-    ".global PaletteSequence\n.set PaletteSequence,0x08948d38\n"
-    ".global AuxiliarySequence\n.set AuxiliarySequence,0x0894d6d4\n");

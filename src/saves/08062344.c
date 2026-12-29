@@ -6,7 +6,7 @@ struct Game {u8 gap[114];u8 live_save;};
 extern struct Selection *gSelection;
 extern struct Game gGame;
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global gGame\n.set gGame,0x02000000");
+
 void ScheduleInitialSaveSelectionMessage(void)
 {
     if (gGame.live_save) {

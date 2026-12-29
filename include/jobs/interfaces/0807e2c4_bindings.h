@@ -29,5 +29,3 @@ extern void ResetAbilitySelectionDisplay(void);
 extern u32 BeginAbilityWindowOperation(u32 index, unsigned short operation);
 extern void AttachAbilityChoiceCallback(struct TaskGroup*, u8, TaskCallback);
 extern void StepAbilityCategoryChoices(u8 slot, u8 *state);
-__asm__(".global gAbilitySelection\n.set gAbilitySelection,0x03002818\n.global gAbilityChoiceTasks\n.set gAbilityChoiceTasks,0x03002730\n.global gAbilitySelectionWindows\n.set gAbilitySelectionWindows,0x030009e0\n.global gAbilityWaitWindowIndex\n.set gAbilityWaitWindowIndex,0x0200f23b\n.global gAbilityWaitContinuation\n.set gAbilityWaitContinuation,0x0200f23a");
-__asm__(".global PrepareAbilityCategory\n.thumb_set PrepareAbilityCategory,0x0807d96d\n.global ResetAbilitySelectionDisplay\n.thumb_set ResetAbilitySelectionDisplay,0x0807b859\n.global BeginAbilityWindowOperation\n.thumb_set BeginAbilityWindowOperation,0x0808a605\n.global AttachAbilityChoiceCallback\n.thumb_set AttachAbilityChoiceCallback,0x08006add\n.global StepAbilityCategoryChoices\n.thumb_set StepAbilityCategoryChoices,0x0807c7e9");

@@ -16,4 +16,3 @@ void ComposeMenuModeLayout(void) {
   CopyRectangle(descriptor,gMenuContext+0x1ce8,14,0,10,8);
  }
 }
-asm(".global MenuContext\n.set MenuContext,0x0200f428\n.global RetailCall_0806e59c\n.thumb_set RetailCall_0806e59c,0x0806e59d\n.global RetailCall_0806fe14\n.thumb_set RetailCall_0806fe14,0x0806fe15\n.global RetailCall_0802b108\n.thumb_set RetailCall_0802b108,0x0802b109\n.global RetailCall_08070070\n.thumb_set RetailCall_08070070,0x08070071\n");

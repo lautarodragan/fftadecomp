@@ -4,8 +4,8 @@ struct ContentGameState {
     u8 field_3c32; /* Role beyond this content-action threshold remains unproved. */
 };
 extern struct ContentGameState ContentState __asm__("ContentStateBase");
-__asm__(".set ContentStateBase, 0x02000000");
-extern unsigned int CheckCurrentContentMode(u8) __asm__("0x080ced5c");
+
+extern unsigned int CheckCurrentContentMode(u8) __asm__("CheckCurrentContentMode");
 int IsContentActionGateOpen(void)
 {
     int open;

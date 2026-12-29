@@ -11,4 +11,3 @@ const struct NativeWindowDescriptor *GetNativeWindowDescriptor(u32 index)
     address+=(u32)gNativeWindowDescriptors;
     return (const struct NativeWindowDescriptor*)address;
 }
-__asm__(".global gNativeWindowDescriptors\n.set gNativeWindowDescriptors,0x0836d6e4");

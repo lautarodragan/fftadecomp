@@ -8,4 +8,3 @@ void BeginBattleCoordinateTransition(s16 first_coordinate, s16 second_coordinate
     ConfigureCoordinateTransition(&gBattleCoordinateTransition, first_coordinate,
         second_coordinate, third_coordinate, -120, -86, 4, 100);
 }
-asm(".global gBattleCoordinateTransition\n.set gBattleCoordinateTransition,0x0200F4C0\n.global ConfigureCoordinateTransition\n.thumb_set ConfigureCoordinateTransition,0x080922cd\n");

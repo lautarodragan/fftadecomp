@@ -19,4 +19,3 @@ struct CollectionSave {
 };
 typedef char CollectionRecordSize[(sizeof(struct CollectionRecord)==16)?1:-1];
 extern struct CollectionSave gCollectionSave;
-__asm__(".global gCollectionSave\n.set gCollectionSave,0x02000000");

@@ -18,5 +18,3 @@ u32 ReadItemCategoryHighNibble(u16 item_id)
     byte_offset += sizeof(gItemNibbleTable.unknown_prefix);
     return table_bytes[byte_offset] >> 4;
 }
-
-asm(".global gItemNibbleTable\n.set gItemNibbleTable,0x083c7fe4\n");

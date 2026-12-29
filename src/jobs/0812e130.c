@@ -11,7 +11,7 @@ extern u8 CheckAbilityState(const u8 *flags, u16 ability_id);
 extern s16 ReadRandomValue(void);
 extern s16 EvaluateRandomValue(s16 value, int bound);
 
-asm(".global gAbilityProperties\n.set gAbilityProperties,0x0852736c\n.global UnitPredicate_000C8298\n.thumb_set UnitPredicate_000C8298,0x080c8299\n.global CheckAbilityState\n.thumb_set CheckAbilityState,0x08133b3d\n.global ReadRandomValue\n.thumb_set ReadRandomValue,0x08002805\n.global EvaluateRandomValue\n.thumb_set EvaluateRandomValue,0x08142951");
+
 int ReadBoundedAbilityRuleValue(const struct UnitView *unit, u32 unused, u32 options)
 {
     const struct AbilityEntry *entry;

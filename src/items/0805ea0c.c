@@ -19,11 +19,11 @@ extern struct NumericFeedbackContext gMissionNumericFeedback;
  * low16 of column/row; it does not require caller extension of these constants. */
 extern void BeginCurrencyFeedback(s32,struct NumericFeedbackContext*,void*,u32,u32);
 extern void CloseCurrencyFeedback(void);
-__asm__(".global gMissionController\n.set gMissionController,0x0200f448");
-__asm__(".global gMissionCurrencyState\n.set gMissionCurrencyState,0x02000000");
-__asm__(".global gMissionNumericFeedback\n.set gMissionNumericFeedback,0x030008b0");
-__asm__(".global BeginCurrencyFeedback\n.thumb_set BeginCurrencyFeedback,0x08029f19");
-__asm__(".global CloseCurrencyFeedback\n.thumb_set CloseCurrencyFeedback,0x08013365");
+
+
+
+
+
 
 void AdvanceMissionFeeCommit(void);
 void AdvanceMissionFeeCommit(void)

@@ -10,4 +10,3 @@ void InitializeBank9MenuRecord(void *record,u32 ordinal)
  SetWindowRectangle(0,0,0,0);
  InitializeDialogRecord(record,9,record_ordinal,gDialogOutput,gDialogState,2,1,24,16,448);
 }
-asm(".global gDialogOutput\n.set gDialogOutput,0x030008b0\n.global gDialogState\n.set gDialogState,0x03000990\n.global SetWindowRectangle\n.thumb_set SetWindowRectangle,0x0802a2c1\n.global InitializeDialogRecord\n.thumb_set InitializeDialogRecord,0x0801174d");

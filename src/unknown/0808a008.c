@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x0808A008 .. 0x0808A084: 124 bytes, including literal pool. */
 void func_0808A008(u16 *tiles, u16 start, u16 stride, u16 end,

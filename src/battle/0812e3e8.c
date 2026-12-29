@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct
 {
@@ -14,20 +14,23 @@ typedef struct
     u8 terrain_movement;
 } Unit;
 
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
+extern u8 IsBattleGridCellPopulated(u8 column, u8 row) __asm__("func_0801CC7C");
+extern u8 ReadBattleGridCellHighByte(u8 column, u8 row) __asm__("func_0801CD08");
+
+enum { BATTLE_MOVEMENT_COORDINATE_MAX = 15 };
 
 /* Complete target: 0x0812E3E8..0x0812E46E, 134 bytes. */
-u32 func_0812E3E8(const Unit *unit, s8 column, s8 row)
+u32 CheckUnitBattleTileMovement(const Unit *unit, s8 column, s8 row) __asm__("func_0812E3E8");
+u32 CheckUnitBattleTileMovement(const Unit *unit, s8 column, s8 row)
 {
     u8 flags;
 
-    if (column < 0 || row < 0 || column > 15 || row > 15)
+    if (column < 0 || row < 0 || column > BATTLE_MOVEMENT_COORDINATE_MAX || row > BATTLE_MOVEMENT_COORDINATE_MAX)
         return 0;
-    if (!func_0801CC7C(column, row))
+    if (!IsBattleGridCellPopulated(column, row))
         return 0;
 
-    flags = func_0801CD08(column, row);
+    flags = ReadBattleGridCellHighByte(column, row);
     if (flags & 1)
         return 0;
     if (flags & 8)

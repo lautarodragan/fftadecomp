@@ -159,29 +159,4 @@ u32 AdvanceDefinitionResourceStage(TaskNode *task,
     return 0;
 }
 
-asm(".global ApplyDefinitionRecordCurrentValue\n.thumb_set ApplyDefinitionRecordCurrentValue,0x080DE10D\n"
-    ".global CreateDefinitionRecordTask\n.thumb_set CreateDefinitionRecordTask,0x080DE4B1\n"
-    ".global ProjectDefinitionRecordPosition\n.thumb_set ProjectDefinitionRecordPosition,0x080DBDC9\n"
-    ".global ConfigureDefinitionResourceCoordinates\n.thumb_set ConfigureDefinitionResourceCoordinates,0x080D49FD\n"
-    ".global CreateDefinitionResource\n.thumb_set CreateDefinitionResource,0x080D4B65\n"
-    ".global ReadDefinitionDisplayMask\n.thumb_set ReadDefinitionDisplayMask,0x080035A9\n"
-    ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x080D3E9D\n"
-    ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x080D4705\n"
-    ".global CreatePositionedDefinitionTaskAtPoint\n.thumb_set CreatePositionedDefinitionTaskAtPoint,0x080D6099\n"
-    ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080DFD8D\n"
-    ".global PollAndReleaseDefinitionResource\n.thumb_set PollAndReleaseDefinitionResource,0x080D4D2D\n"
-    ".global PollAndReleaseDefinitionAuxiliary\n.thumb_set PollAndReleaseDefinitionAuxiliary,0x080D3F09\n"
-    ".global PollAndReleaseDefinitionPalette\n.thumb_set PollAndReleaseDefinitionPalette,0x080D4775\n"
-    ".global PollAndReleasePositionedDefinitionTask\n.thumb_set PollAndReleasePositionedDefinitionTask,0x080D6135\n"
-    ".global PollAndReleaseDefinitionMotion\n.thumb_set PollAndReleaseDefinitionMotion,0x080DBA5D\n"
-    ".global CopyOrFillHalfwords\n.thumb_set CopyOrFillHalfwords,0x0814186D\n"
-    ".global CopyOrFillFastWords\n.thumb_set CopyOrFillFastWords,0x08141869\n"
-    ".global gDefinitionResourceRecord\n.set gDefinitionResourceRecord,0x088F1870\n"
-    ".global gDefinitionAuxiliarySequence\n.set gDefinitionAuxiliarySequence,0x0894D690\n"
-    ".global gDefinitionPaletteSequence\n.set gDefinitionPaletteSequence,0x0894C5F0\n"
-    ".global gDefinitionPositionCounts\n.set gDefinitionPositionCounts,0x08395AA8\n"
-    ".global gDefinitionPositionSequences\n.set gDefinitionPositionSequences,0x08395A4C\n"
-    ".global gDefinitionSetupSequence\n.set gDefinitionSetupSequence,0x08395BAC\n"
-    ".global gDefinitionDisplayShadow\n.set gDefinitionDisplayShadow,0x03000940\n"
-    ".global gDefinitionShadows\n.set gDefinitionShadows,0x03003920\n"
-    ".global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600FFC0\n");
+asm("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600FFC0\n");

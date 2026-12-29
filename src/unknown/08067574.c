@@ -25,5 +25,3 @@ u32 ReadThresholdEntryCategory(struct ThresholdEntryOwner **owner, u32 slot)
         --item_id;
     return (u8)ReadItemCategory(item_id) + 13;
 }
-
-asm(".global ReadItemCategory\n.thumb_set ReadItemCategory,0x080cb99d\n");

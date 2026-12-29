@@ -9,7 +9,7 @@ struct MissionRecord {
 } __attribute__((packed));
 typedef char RecordStride[(sizeof(struct MissionRecord)==16)?1:-1];
 extern u8 ReadMissionProgressFlag(u16 flag);
-__asm__(".global ReadMissionProgressFlag\n.thumb_set ReadMissionProgressFlag,0x080c9541");
+
 
 u32 SelectEligibleMissionRecords(struct MissionRecord *base, s32 input_count,
                                 struct MissionRecord **output, u32 remaining)

@@ -1,74 +1,101 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;void **pair;u32 opaque8[5];} Event;
-typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u16 delay;u8 pad2[6];Ramp y_a,y_b,size_a,size_b;void *child;void **pair;} Work;
-void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
-void RetailCall_080dadfc(void*);void RetailCall_080dac80(void*,u32,s32,u32,u16);
-extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
-#define CONTROL (*(volatile u16*)display_shadow)
-s32 RemainingBand43_00111DE8(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08111DE8.c
+ * Original SHA-256: ae29fa1699d169c1a3cd004e79a0d0071bc97c837d3324fcd25814111c5b31c4
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+// Target: complete [0x08111DE8, 0x08111F60), 376 bytes.
+#include "abi/upstream/shubshub/control_flags.h"
+
+typedef struct {
+    s16 current, remaining, error, step, period, distance;
+} InterpolationState;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *object;
+} Descriptor;
+
+typedef struct {
+    void *first;
+    void *second;
+} ObjectPair;
+
+typedef struct {
+    u16 second_delay;
+    u8 unknown_02[6];
+    InterpolationState first_center_y;
+    InterpolationState second_center_y;
+    InterpolationState first_width;
+    InterpolationState second_width;
+    void *auxiliary_task;
+    ObjectPair *pair;
+} Payload;
+
+extern const u8 gEllipseTransitionAuxiliarySequence[] __asm__("data_0894DBB0");
+extern void *CreateDefinitionAuxiliaryTask(const void *resource, void *parent) __asm__("func_080D3E9C");
+extern void *PollAndReleaseDefinitionAuxiliaryTask(void *auxiliary_task) __asm__("func_080D3F08");
+extern void InitializeDefinitionRamp(InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
+extern void AdvanceDefinitionRamp(InterpolationState *) __asm__("func_080E064C");
+extern u8 IsDefinitionRampComplete(InterpolationState *) __asm__("func_080E0690");
+extern void ClearEllipseWindowDrawingBuffer(void *) __asm__("func_080DADFC");
+extern void DrawEllipseWindowMask(void *, s16, s16, u16, u16) __asm__("func_080DAC80");
+
+enum EllipseTransitionPhase {
+    ELLIPSE_TRANSITION_INITIALIZE = 0,
+    ELLIPSE_TRANSITION_IDLE = 1,
+    ELLIPSE_TRANSITION_UPDATE = 0x100,
+    ELLIPSE_TRANSITION_COMPLETE = 2
+};
+
+u32 StepStaggeredEllipseWindowTransition(void *parent, Descriptor *descriptor, Payload *payload) __asm__("func_08111DE8");
+u32 StepStaggeredEllipseWindowTransition(void *parent, Descriptor *descriptor, Payload *payload)
 {
-    switch(event->phase) {
-    case 0:
-        work->pair=event->pair;
-        display_shadow[66]=31;
-        display_shadow[67]=63;
-        display_shadow[68]=31;
-        {
-            register volatile u8 *base asm("r3")=display_shadow;
-            asm volatile("ldrh r1,[%0]\nmov r2,#192\nlsl r2,r2,#7\nmov r0,r2\norr r0,r1\nstrh r0,[%0]"
-                : : "r"(base) : "r0","r1","r2","cc","memory");
-        }
-        work->child=RetailCall_080d3e9c((const void*)0x0894dbb0,parent);
-        RetailCall_080e0608(&work->y_a,124,124,39);
-        RetailCall_080e0608(&work->size_a,4,120,39);
-        work->delay=8;
-        RetailCall_080e0608(&work->y_b,124,127,35);
-        RetailCall_080e0608(&work->size_b,4,120,35);
+    switch (descriptor->phase) {
+    case ELLIPSE_TRANSITION_INITIALIZE:
+        payload->pair = descriptor->object;
+        g_control_flags_03000940.winin_lo = 0x1F;
+        g_control_flags_03000940.winin_hi = 0x3F;
+        g_control_flags_03000940.winout_lo = 0x1F;
+        g_control_flags_03000940.display |= 0x6000;
+        payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gEllipseTransitionAuxiliarySequence, parent);
+        InitializeDefinitionRamp(&payload->first_center_y, 0x7C, 0x7C, 0x27);
+        InitializeDefinitionRamp(&payload->first_width, 4, 0x78, 0x27);
+        payload->second_delay = 8;
+        InitializeDefinitionRamp(&payload->second_center_y, 0x7C, 0x7F, 0x23);
+        InitializeDefinitionRamp(&payload->second_width, 4, 0x78, 0x23);
         break;
-    case 1:
+    case ELLIPSE_TRANSITION_IDLE:
         break;
-    case 256: {
-        Ramp *size_a;
-        void *child;
-        if(work->delay!=0) work->delay--;
-        RetailCall_080dadfc(work->pair[0]);
-        if(work->delay==0) RetailCall_080dadfc(work->pair[1]);
-        {
-            void *window=work->pair[0];
-            register s32 y asm("r2")=(s16)work->y_a.value;
-            u16 size;
-            asm("" : "+r"(y));
-            size=work->size_a.value;
-            RetailCall_080dac80(window,120,y,size,(u16)((s16)size>>2));
+    case ELLIPSE_TRANSITION_UPDATE:
+        if (payload->second_delay != 0)
+            payload->second_delay--;
+        ClearEllipseWindowDrawingBuffer(payload->pair->first);
+        if (payload->second_delay == 0)
+            ClearEllipseWindowDrawingBuffer(payload->pair->second);
+        DrawEllipseWindowMask(payload->pair->first, 0x78, payload->first_center_y.current,
+                      payload->first_width.current,
+                      (u16)(payload->first_width.current >> 2));
+        if (payload->second_delay == 0)
+            DrawEllipseWindowMask(payload->pair->second, 0x78, payload->second_center_y.current,
+                          payload->second_width.current,
+                          (u16)(payload->second_width.current >> 2));
+        AdvanceDefinitionRamp(&payload->first_center_y);
+        AdvanceDefinitionRamp(&payload->first_width);
+        if (payload->second_delay == 0) {
+            AdvanceDefinitionRamp(&payload->second_center_y);
+            AdvanceDefinitionRamp(&payload->second_width);
         }
-        if(work->delay==0) {
-            void *window=work->pair[1];
-            register s32 y asm("r2")=(s16)work->y_b.value;
-            u16 size;
-            asm("" : "+r"(y));
-            size=work->size_b.value;
-            RetailCall_080dac80(window,120,y,size,(u16)((s16)size>>2));
+        payload->auxiliary_task = PollAndReleaseDefinitionAuxiliaryTask(payload->auxiliary_task);
+        if (payload->auxiliary_task == 0 && IsDefinitionRampComplete(&payload->first_width) &&
+            IsDefinitionRampComplete(&payload->second_width)) {
+            g_control_flags_03000940.bldcnt_lo = 0;
+            g_control_flags_03000940.display &= 0x9FFF;
+            descriptor->phase = ELLIPSE_TRANSITION_COMPLETE;
         }
-        RetailCall_080e064c(&work->y_a);
-        size_a=&work->size_a;
-        RetailCall_080e064c(size_a);
-        if(work->delay==0) {
-            RetailCall_080e064c(&work->y_b);
-            RetailCall_080e064c(&work->size_b);
-        }
-        child=RetailCall_080d3f08(work->child);
-        work->child=child;
-        if(child!=0) break;
-        if((u8)RetailCall_080e0690(size_a)==0) break;
-        if((u8)RetailCall_080e0690(&work->size_b)==0) break;
-        display_shadow[74]=(u32)child;
-        CONTROL=0x9fff&CONTROL;
-        event->phase=2;
         break;
-    }
     }
     return 0;
 }
-asm(".global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c,0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08,0x080d3f09\n.global RetailCall_080dac80\n.thumb_set RetailCall_080dac80,0x080dac81\n.global RetailCall_080dadfc\n.thumb_set RetailCall_080dadfc,0x080dadfd\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n");

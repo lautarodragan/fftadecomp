@@ -1,11 +1,11 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/08148684.c
  * Original SHA-256: edd2dfbe0aa3f7419a3d21d58793cde826aa8cf8a81d17fcf14e33d2ac9861ce
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 struct ObjectState {
     u16 state;

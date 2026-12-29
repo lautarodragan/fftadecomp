@@ -7,9 +7,9 @@ typedef struct AbilityRecord { u8 unknown0[4]; u16 ability; u8 unknown6; u8 thre
 extern u32 ReadAbilityProperty(u32,u32);
 extern u32 FindUnitAbilityIndex(UnitAbilityView *, const AbilityRecord *);
 extern const AbilityRecord *ReadAbilityListEntry(u32,u32);
-__asm__(".global ReadAbilityProperty\n.thumb_set ReadAbilityProperty,0x080ccd51");
-__asm__(".global FindUnitAbilityIndex\n.thumb_set FindUnitAbilityIndex,0x08132ddd");
-__asm__(".global ReadAbilityListEntry\n.thumb_set ReadAbilityListEntry,0x080cd481");
+
+
+
 
 u32 FindFirstIncompleteUnitAbility(UnitAbilityView *,const AbilityRecord **,s32,s32 *);
 u32 FindFirstIncompleteUnitAbility(UnitAbilityView *unit,const AbilityRecord **records,s32 count,s32 *ordinal)

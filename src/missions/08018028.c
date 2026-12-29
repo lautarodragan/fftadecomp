@@ -58,14 +58,6 @@ extern u32 GetMissionProperty(u32 mission_id, u32 selector);
 extern u32 ReadSaveByte(u32 selector);
 extern u32 CanUseCurrentContent(u32 kind);
 
-asm(".global gFixedTextPointers\n.set gFixedTextPointers,0x0836d678\n"
-    ".global gMissionTextContext\n.set gMissionTextContext,0x020020d0\n"
-    ".global gEwramTextState\n.set gEwramTextState,0x02000000\n"
-    ".global LookupCodeText\n.thumb_set LookupCodeText,0x08009a25\n"
-    ".global RemapCode\n.thumb_set RemapCode,0x08009a91\n"
-    ".global GetMissionProperty\n.thumb_set GetMissionProperty,0x080ce4dd\n"
-    ".global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n"
-    ".global CanUseCurrentContent\n.thumb_set CanUseCurrentContent,0x080ced5d\n");
 
 
 /* Select text/style and adjust mission-context codes; meanings remain provisional. */

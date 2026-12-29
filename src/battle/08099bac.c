@@ -8,7 +8,7 @@ extern void SetUnitStateEABit3(u8 *, u8);
 extern void SetUnitStateEDBit3(u8 *, u8);
 extern u8 *SelectLowestEligibleBattleNode(const u8 *, u8 **) __asm__("BattleRecordReplacement_08099494");
 extern struct BattleActor *SelectLowestMatchingEDNode(const u8 *, const u8 *);
-__asm__(".global SelectLowestMatchingEDNode\n.thumb_set SelectLowestMatchingEDNode, 0x080970e9");
+
 
 
 void ResetBattleActorAndLinkedStateBits(struct BattleActor *actor);

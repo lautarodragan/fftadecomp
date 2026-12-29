@@ -1,3 +1,11 @@
+#define ADDRESS_0200F440 0x0200F440
+#define ADDRESS_083916D0 0x083916D0
+#define ADDRESS_083916E4 0x083916E4
+#define ADDRESS_083916F2 0x083916F2
+#define ADDRESS_083916FA 0x083916FA
+#define ADDRESS_08391714 0x08391714
+#define ADDRESS_08391722 0x08391722
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 extern void SetDescriptorByte29(void *, u32);
@@ -5,7 +13,7 @@ extern void DrawOwnedList(void *, int, int, u32, u32, u32, u32, u32, u32, u32);
 extern void DrawBank(const void *, int, int, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void DrawActive(const void *, int, int, u32, u32, u32, u32, u32, u32, u32, u32);
 extern u32 UnitBit14(const void *);
-__asm__(".global SetDescriptorByte29\n.thumb_set SetDescriptorByte29, 0x08021E65\n.global DrawOwnedList\n.thumb_set DrawOwnedList, 0x08021F19\n.global DrawBank\n.thumb_set DrawBank, 0x08001CF1\n.global DrawActive\n.thumb_set DrawActive, 0x08001F35\n.global UnitBit14\n.thumb_set UnitBit14, 0x080C82B9");
+
 void TaskConstructor45_0002C398(u8 *view)
 {
     register u32 flags __asm__("r2") = *(u16 *)(view + 16);
@@ -19,14 +27,14 @@ void TaskConstructor45_0002C398(u8 *view)
     list_mode = mask >> 16;
     __asm__("" : "+r"(list_mode));
     if (list_mode != 0) {
-        u8 *context = *(u8 **)0x0200F440;
+        u8 *context = *(u8 **)ADDRESS_0200F440;
         register u8 *reloaded_context __asm__("r0");
         SetDescriptorByte29(*(void **)(context + 928), context[936]);
-        reloaded_context = *(u8 **)0x0200F440;
+        reloaded_context = *(u8 **)ADDRESS_0200F440;
         __asm__("" : : "r"(reloaded_context));
         DrawOwnedList(*(void **)(reloaded_context + 932), *(s16 *)(view + 4) + 44, *(s16 *)(view + 6) + 16, 0, 0, 0, 0, 0, 0, 0);
-        DrawActive((void *)0x08391714, *(s16 *)(view + 4) + 28, *(s16 *)(view + 6) + 8, 0, 0, 0, 0, 0, 0, 0, 12);
-        DrawActive((void *)0x08391722, *(s16 *)(view + 4) + 20, *(s16 *)(view + 6), 1, 0, 0, 0, 0, 0, 1, 11);
+        DrawActive((void *)ADDRESS_08391714, *(s16 *)(view + 4) + 28, *(s16 *)(view + 6) + 8, 0, 0, 0, 0, 0, 0, 0, 12);
+        DrawActive((void *)ADDRESS_08391722, *(s16 *)(view + 4) + 20, *(s16 *)(view + 6), 1, 0, 0, 0, 0, 0, 1, 11);
     } else {
         u32 palette = 12;
         u16 x = *(u16 *)(view + 4);
@@ -42,10 +50,10 @@ void TaskConstructor45_0002C398(u8 *view)
         }
         if (flags & 2)
             palette = 11;
-        DrawBank((void *)0x083916D0, (s16)x, *(s16 *)(view + 6) - 16, 0, list_mode, list_mode, list_mode, list_mode, list_mode, list_mode, palette);
-        DrawBank((void *)0x083916E4, *(s16 *)(view + 4), *(s16 *)(view + 6), 0, list_mode, list_mode, list_mode, list_mode, list_mode, list_mode, 12);
+        DrawBank((void *)ADDRESS_083916D0, (s16)x, *(s16 *)(view + 6) - 16, 0, list_mode, list_mode, list_mode, list_mode, list_mode, list_mode, palette);
+        DrawBank((void *)ADDRESS_083916E4, *(s16 *)(view + 4), *(s16 *)(view + 6), 0, list_mode, list_mode, list_mode, list_mode, list_mode, list_mode, 12);
         if ((u8)UnitBit14(*(void **)(view + 12)) != 0) {
-            register const void *asset __asm__("r3") = (void *)0x083916F2;
+            register const void *asset __asm__("r3") = (void *)ADDRESS_083916F2;
             register int x_position __asm__("r1");
             __asm__("" : : "r"(asset));
             if (*(u16 *)(view + 16) & 64) {
@@ -60,7 +68,7 @@ void TaskConstructor45_0002C398(u8 *view)
             DrawBank(asset, x_position, *(s16 *)(view + 6), 0, 0, 0, 0, 0, 0, 0, 12);
         }
         {
-            register const void *asset __asm__("r6") = (void *)0x083916FA;
+            register const void *asset __asm__("r6") = (void *)ADDRESS_083916FA;
             register int x_position __asm__("r4");
             register u32 current_flags __asm__("r1");
             __asm__("" : : "r"(asset));

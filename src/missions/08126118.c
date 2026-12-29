@@ -5,21 +5,22 @@ typedef struct {SceneOwner *owner;u32 unknown4;void *resource;u8 timer,first_var
 typedef struct {volatile u16 control;u8 unknown2[72];volatile u8 first,second;u8 unknown76[2];volatile u8 third;}Shadow;
 typedef struct {u8 unknown0[16];u8 *first,*second;}BufferBank;
 typedef void (*ClearFunction)(void*,u32);
-extern Shadow DisplayShadow asm("0x03000940");
-extern BufferBank BankA asm("0x03000990"),BankB asm("0x030008b0");
-extern ClearFunction const CurrentClearFunction asm("0x0836d4b8");
-extern u8 PrimaryScheduler[1] asm("0x03002710"),SecondaryScheduler[4] asm("0x030027e0");
-extern void PrepareSceneSubsystem(void) asm("0x0801db79"),RefreshSubsystem(void) asm("0x081452f5"),PrepareSecondarySubsystem(void) asm("0x08148541"),CompleteSceneSubsystem(void) asm("0x080231c1"),ActivateSubsystem(void) asm("0x08145799");
-extern void ConfigureSubsystemMode(u32) asm("0x0802292d");
-extern void CallClear(void*,u32,ClearFunction) asm("0x0814224d");
-extern void InitializeFill(void*,u32,void*,u32) asm("0x08000b69"),InitializeTransfer(void*,void*,void*,u32) asm("0x08000b21");
-extern void ClearSchedulerGroup(void*,u32) asm("0x08006be1");
-extern void ConfigureLayer(u32,u32,u32,u32,u32,void*,void*) asm("0x0801e459");
-extern void *CreateResource(u32) asm("0x08121b65");
-extern void ReleaseResource(void*) asm("0x08121b79");
-extern void ConfigureResource(void*,u32,u32,void*,void*,u32,u32,u32,u32,u32) asm("0x0801174d");
-extern u32 ResourceReady(void) asm("0x08011861");
-extern void ConfigureDisplayMode(u32) asm("0x0801339d");
+extern u8 gBytes_030039A0_08126118[] asm("Import_08126118_Bytes030039A0");
+extern Shadow DisplayShadow asm("Import_08126118_DisplayShadow");
+extern BufferBank BankA asm("Import_08126118_BankA"),BankB asm("Import_08126118_BankB");
+extern ClearFunction const CurrentClearFunction asm("Import_08126118_CurrentClearFunction");
+extern u8 PrimaryScheduler[1] asm("Import_08126118_PrimaryScheduler"),SecondaryScheduler[4] asm("Import_08126118_SecondaryScheduler");
+extern void PrepareSceneSubsystem(void) asm("Import_08126118_PrepareSceneSubsystem"),RefreshSubsystem(void) asm("Import_08126118_RefreshSubsystem"),PrepareSecondarySubsystem(void) asm("Import_08126118_PrepareSecondarySubsystem"),CompleteSceneSubsystem(void) asm("Import_08126118_CompleteSceneSubsystem"),ActivateSubsystem(void) asm("Import_08126118_ActivateSubsystem");
+extern void ConfigureSubsystemMode(u32) asm("Import_08126118_ConfigureSubsystemMode");
+extern void CallClear(void*,u32,ClearFunction) asm("Import_08126118_CallClear");
+extern void InitializeFill(void*,u32,void*,u32) asm("Import_08126118_InitializeFill"),InitializeTransfer(void*,void*,void*,u32) asm("Import_08126118_InitializeTransfer");
+extern void ClearSchedulerGroup(void*,u32) asm("Import_08126118_ClearSchedulerGroup");
+extern void ConfigureLayer(u32,u32,u32,u32,u32,void*,void*) asm("Import_08126118_ConfigureLayer");
+extern void *CreateResource(u32) asm("Import_08126118_CreateResource");
+extern void ReleaseResource(void*) asm("Import_08126118_ReleaseResource");
+extern void ConfigureResource(void*,u32,u32,void*,void*,u32,u32,u32,u32,u32) asm("Import_08126118_ConfigureResource");
+extern u32 ResourceReady(void) asm("Import_08126118_ResourceReady");
+extern void ConfigureDisplayMode(u32) asm("Import_08126118_ConfigureDisplayMode");
 s32 AdvanceSceneTransitionCommand(void*,Event*,Work*) asm("CoreRegion_00126118");
 s32 AdvanceSceneTransitionCommand(void *unused,Event *event,Work *work)
 {
@@ -37,7 +38,7 @@ s32 AdvanceSceneTransitionCommand(void *unused,Event *event,Work *work)
   ConfigureSubsystemMode(2);
   {
    ClearFunction const *clear_cell=&CurrentClearFunction;
-   void *destination=(void*)0x030039a0;
+   void *destination=gBytes_030039A0_08126118;
    CallClear(destination,32,*clear_cell);
   }
   InitializeFill(work->fill72,0x11111111,BankA.first+32,8);

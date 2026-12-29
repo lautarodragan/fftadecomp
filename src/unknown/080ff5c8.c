@@ -109,22 +109,22 @@ u32 AdvanceVariantDelayedTargetChild(TaskNode *task,struct DelayedEvent *event,s
     }
     return 0;
 }
-__asm__(".global CreateDelayedInitial\n.thumb_set CreateDelayedInitial,0x80e03f9");
-__asm__(".global CleanupDelayedInputs\n.thumb_set CleanupDelayedInputs,0x80d38b5");
-__asm__(".global PollDelayedInitial\n.thumb_set PollDelayedInitial,0x80e05dd");
-__asm__(".global ShouldSkipDelayedSequence\n.thumb_set ShouldSkipDelayedSequence,0x80d3b55");
-__asm__(".global CreateDelayedActorSequence\n.thumb_set CreateDelayedActorSequence,0x80ddf69");
-__asm__(".global ConfigureDelayedRecord\n.thumb_set ConfigureDelayedRecord,0x80dc12d");
-__asm__(".global IsDelayedQueueBusy\n.thumb_set IsDelayedQueueBusy,0x80d8b4d");
-__asm__(".global CountDelayedTargets\n.thumb_set CountDelayedTargets,0x80d8859");
-__asm__(".global GetDelayedTarget\n.thumb_set GetDelayedTarget,0x80dd4a5");
-__asm__(".global DelayedVariantChild\n.thumb_set DelayedVariantChild,0x80ff2c5");
-__asm__(".global CreateDelayedChild\n.thumb_set CreateDelayedChild,0x8005b6d");
-__asm__(".global CreateDelayedSecondary\n.thumb_set CreateDelayedSecondary,0x80dcfe5");
-__asm__(".global PollDelayedChild\n.thumb_set PollDelayedChild,0x80e051d");
-__asm__(".global IsDelayedActorFinished\n.thumb_set IsDelayedActorFinished,0x80de245");
-__asm__(".global PollDelayedSecondary\n.thumb_set PollDelayedSecondary,0x80dba5d");
-__asm__(".global DelayedInitialResource\n.set DelayedInitialResource,0x839e2bc");
-__asm__(".global DelayedSetupResource\n.set DelayedSetupResource,0x839e354");
-__asm__(".global DelayedSecondaryResource\n.set DelayedSecondaryResource,0x839e340");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

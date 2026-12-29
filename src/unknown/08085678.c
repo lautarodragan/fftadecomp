@@ -50,11 +50,3 @@ void InitializeNativeJobMenuWindow(u32 configuration)
     CopyNativeJobMenuHalfwords(&zero,(void *)0x0600B4E0,0x010002C0);
     WriteNativeJobMenuTilePairs(4,ResolveNativeJobMenuTilemap(4,1,0,0),423,12,0xC000);
 }
-__asm__(".global gNativeJobMenuOwner\n.set gNativeJobMenuOwner,0x03002818\n"
-        ".global gNativeJobMenuBuffers\n.set gNativeJobMenuBuffers,0x03002740\n"
-        ".global gNativeJobMenuDisplays\n.set gNativeJobMenuDisplays,0x030009e0\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b858\n.thumb_set RetailCall_0808b858,0x0808b859\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n");

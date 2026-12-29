@@ -9,5 +9,3 @@ void ConfigureDefinitionResourceCoordinates(u8 slot, u8 mode, u16 parameter,
 {
     ConfigureDefinitionResource(slot,mode,parameter,x,y,0);
 }
-
-asm(".global ConfigureDefinitionResource\n.thumb_set ConfigureDefinitionResource,0x80d4a29\n");

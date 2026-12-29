@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x0805868C..0x080586E0: 84 bytes / 36 instructions. */
 extern void func_0814186C(const void *source, void *destination, u32 control);

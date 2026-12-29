@@ -83,23 +83,23 @@ u32 AdvanceActorPositionedSecondarySequence(TaskNode *task,struct PositionedEven
     }
     return 0;
 }
-__asm__(".global CreatePositionedInitial\n.thumb_set CreatePositionedInitial,0x80e03f9");
-__asm__(".global CleanupPositionedInputs\n.thumb_set CleanupPositionedInputs,0x80d38b5");
-__asm__(".global PollPositionedInitial\n.thumb_set PollPositionedInitial,0x80e05dd");
-__asm__(".global ShouldSkipPositionedSequence\n.thumb_set ShouldSkipPositionedSequence,0x80d3b55");
-__asm__(".global GetPositionedActor\n.thumb_set GetPositionedActor,0x80dd47d");
-__asm__(".global SetPositionedActorMode\n.thumb_set SetPositionedActorMode,0x80de10d");
-__asm__(".global SetPositionedActorOption\n.thumb_set SetPositionedActorOption,0x80de3bd");
-__asm__(".global ProjectPositionedActor\n.thumb_set ProjectPositionedActor,0x80dbdc9");
-__asm__(".global CreatePositionedSequence\n.thumb_set CreatePositionedSequence,0x80d6099");
-__asm__(".global CreatePositionedStage\n.thumb_set CreatePositionedStage,0x80dfd8d");
-__asm__(".global CountPositionedTargets\n.thumb_set CountPositionedTargets,0x80d8859");
-__asm__(".global PollPositionedSequence\n.thumb_set PollPositionedSequence,0x80d6135");
-__asm__(".global GetPositionedTarget\n.thumb_set GetPositionedTarget,0x80dd4a5");
-__asm__(".global CreatePositionedSecondary\n.thumb_set CreatePositionedSecondary,0x80dcfe5");
-__asm__(".global PollPositionedSecondary\n.thumb_set PollPositionedSecondary,0x80dba5d");
-__asm__(".global PositionedInitialResource\n.set PositionedInitialResource,0x839e20c");
-__asm__(".global PositionedTaskResource\n.set PositionedTaskResource,0x839e230");
-__asm__(".global PositionedStageResource\n.set PositionedStageResource,0x839e274");
-__asm__(".global PositionedSecondaryResource\n.set PositionedSecondaryResource,0x839e260");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

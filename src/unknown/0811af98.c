@@ -1,3 +1,13 @@
+#define ADDRESS_083A688C 0x083A688C
+#define ADDRESS_083A68C8 0x083A68C8
+#define ADDRESS_083A6988 0x083A6988
+#define ADDRESS_083A6992 0x083A6992
+#define ADDRESS_083A699C 0x083A699C
+#define ADDRESS_08507828 0x08507828
+#define ADDRESS_088F46CC 0x088F46CC
+#define ADDRESS_08949F18 0x08949F18
+#define ADDRESS_0894C744 0x0894C744
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct SceneContext {u16 state; u8 unknown02[18]; u8 definition;};
@@ -13,12 +23,12 @@ struct VariantSceneRecord {u8 bytes[12];};
 extern const struct CoordinatePair gVariantCoordinates[4];
 extern const u8 gVariantObjectCodes[4];
 extern const struct VariantSceneRecord gVariantSceneRecords[4];
-__asm__(".global gVariantCoordinates\n.set gVariantCoordinates,0x083A69A4\n.global gVariantObjectCodes\n.set gVariantObjectCodes,0x083A69B4\n.global gVariantSceneRecords\n.set gVariantSceneRecords,0x083A69B8");
+
 struct SequencePalette {u8 unknown00[194]; u16 white;};
 struct SequenceDisplay {u16 control;u8 unknown02[66]; volatile u8 inside,outside;u8 unknown46[4];volatile u8 blend;};
 extern struct SequencePalette gSequencePalette;
 extern struct SequenceDisplay gSequenceDisplay;
-__asm__(".global gSequencePalette\n.set gSequencePalette,0x03003860\n.global gSequenceDisplay\n.set gSequenceDisplay,0x03000940");
+
 extern void *StartSequenceTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern void ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *PollSequenceTransition(void*) asm("RetailCall_080D7ABC");
@@ -48,7 +58,7 @@ u32 AdvanceFourVariantSceneSequence(void *owner,struct SceneContext *context,str
     switch(context->state) {
     case 0:
         work->variant=context->definition-107;
-        work->initial_transition=StartSequenceTransition((void*)0x083A688C,5,owner);
+        work->initial_transition=StartSequenceTransition((void*)ADDRESS_083A688C,5,owner);
         gSequencePalette.white=32767;
         break;
     case 1:
@@ -59,9 +69,9 @@ u32 AdvanceFourVariantSceneSequence(void *owner,struct SceneContext *context,str
         pending=PollSequenceTransition(work->initial_transition);
         work->initial_transition=pending;
         if(pending) break;
-        LoadSequenceContent((void*)0x088F46CC,0,2,0,0,0);
-        work->script=StartSceneScript((void*)0x083A6988,owner);
-        work->first_asset=StartSceneAsset((void*)0x0894C744,owner);
+        LoadSequenceContent((void*)ADDRESS_088F46CC,0,2,0,0,0);
+        work->script=StartSceneScript((void*)ADDRESS_083A6988,owner);
+        work->first_asset=StartSceneAsset((void*)ADDRESS_0894C744,owner);
         {
             /* Actual ROM root is defined before the variant read in native. */
             register const struct CoordinatePair *root asm("r0") = gVariantCoordinates;
@@ -71,14 +81,14 @@ u32 AdvanceFourVariantSceneSequence(void *owner,struct SceneContext *context,str
                 ((u32)(work->variant * sizeof(*root)) + (u32)root);
         }
         ConvertSceneCoordinates(coordinates->x,coordinates->y,&work->x,&work->y);
-        work->motion=CreateSequenceMotion(work->x,work->y,0,1,8,work->motion_state,(void*)0x083A68C8,owner);
-        work->object=CreateSceneObject((void*)0x08507828,gVariantObjectCodes[work->variant],work->x,work->y,844,0,0,0);
+        work->motion=CreateSequenceMotion(work->x,work->y,0,1,8,work->motion_state,(void*)ADDRESS_083A68C8,owner);
+        work->object=CreateSceneObject((void*)ADDRESS_08507828,gVariantObjectCodes[work->variant],work->x,work->y,844,0,0,0);
         SetSceneObjectState(work->object,2);
         mask=SceneLayerMask(2);
         gSequenceDisplay.inside=63&~mask;
         gSequenceDisplay.outside=63;
         gSequenceDisplay.control|=32768;
-        work->transition=StartSequenceOverlay((void*)0x083A699C,1,4,64,owner);
+        work->transition=StartSequenceOverlay((void*)ADDRESS_083A699C,1,4,64,owner);
         context->state++;
         break;
     }
@@ -87,8 +97,8 @@ u32 AdvanceFourVariantSceneSequence(void *owner,struct SceneContext *context,str
         if(work->script) break;
         SetVariantSceneRecord(gVariantSceneRecords+work->variant,0);
         CommitVariantSceneRecord();
-        work->script=StartSceneScript((void*)0x083A6992,owner);
-        work->second_asset=StartSceneAsset((void*)0x08949F18,owner);
+        work->script=StartSceneScript((void*)ADDRESS_083A6992,owner);
+        work->second_asset=StartSceneAsset((void*)ADDRESS_08949F18,owner);
         context->state++;
         break;
     case 258: {
@@ -119,5 +129,3 @@ u32 AdvanceFourVariantSceneSequence(void *owner,struct SceneContext *context,str
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9\n.global RetailCall_080035D0\n.thumb_set RetailCall_080035D0, 0x080035d1\n.global RetailCall_08011100\n.thumb_set RetailCall_08011100, 0x08011101\n.global RetailCall_08011484\n.thumb_set RetailCall_08011484, 0x08011485\n.global RetailCall_0801B798\n.thumb_set RetailCall_0801B798, 0x0801b799\n.global RetailCall_0801B878\n.thumb_set RetailCall_0801B878, 0x0801b879\n.global RetailCall_0801C960\n.thumb_set RetailCall_0801C960, 0x0801c961\n.global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9\n.global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C, 0x080d3e9d\n.global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08, 0x080d3f09\n.global RetailCall_080D4704\n.thumb_set RetailCall_080D4704, 0x080d4705\n.global RetailCall_080D4774\n.thumb_set RetailCall_080D4774, 0x080d4775\n.global RetailCall_080D5CC0\n.thumb_set RetailCall_080D5CC0, 0x080d5cc1\n.global RetailCall_080D6098\n.thumb_set RetailCall_080D6098, 0x080d6099\n.global RetailCall_080D6134\n.thumb_set RetailCall_080D6134, 0x080d6135\n.global RetailCall_080D7220\n.thumb_set RetailCall_080D7220, 0x080d7221\n.global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70, 0x080d7a71\n.global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC, 0x080d7abd\n.global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d\n");

@@ -6,4 +6,3 @@ void WriteManagedTransitionRequestByte(u32 value)
 {
     gManagedTransitionRequest.value = value;
 }
-asm(".global gManagedTransitionRequest\n.set gManagedTransitionRequest, 0x0200ffc8\n");

@@ -32,15 +32,7 @@ extern struct LinkedNode *AppendMember(struct ListOwner *, struct BattleNode *);
 extern void *InsertKeyedMember(struct ListOwner *, struct BattleNode *, u32);
 extern u32 TestUnitCondition8298(u8 *);
 extern u32 TestUnitCondition8240(u8 *);
-asm(".global VisitLinkedNodes\n.thumb_set VisitLinkedNodes,0x080c7cc1\n"
-    ".global VisitListOwnerWord\n.thumb_set VisitListOwnerWord,0x0809abe9\n"
-    ".global ContentAppendCallback\n.thumb_set ContentAppendCallback,0x0809ac21\n"
-    ".global RemoveBattleNodeMemberships\n.thumb_set RemoveBattleNodeMemberships,0x080971f9\n"
-    ".global FindMember\n.thumb_set FindMember,0x080c7bf5\n"
-    ".global AppendMember\n.thumb_set AppendMember,0x080c7a75\n"
-    ".global InsertKeyedMember\n.thumb_set InsertKeyedMember,0x080c7ab5\n"
-    ".global TestUnitCondition8298\n.thumb_set TestUnitCondition8298,0x080c8299\n"
-    ".global TestUnitCondition8240\n.thumb_set TestUnitCondition8240,0x080c8241\n");
+
 typedef char CheckNodeLayout[(sizeof(struct BattleNode)==132)?1:-1];
 #endif
 

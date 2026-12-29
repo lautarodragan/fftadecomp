@@ -37,5 +37,3 @@ void SetDialogRecordAndSide(const void *record,u8 side,u32 parameter)
     }
     if(!record) gActiveTextState->flags=0;
 }
-__asm__(".global RetailCall_080CB928\n.thumb_set RetailCall_080CB928,0x080CB929");
-__asm__(".global gActiveTextState\n.set gActiveTextState,0x0200918C");

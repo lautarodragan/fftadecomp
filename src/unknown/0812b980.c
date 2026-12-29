@@ -14,4 +14,3 @@ u32 CoreRegion_0012B980(u32 ignored,Event *event,Workspace *work){
  }
  return 0;
 }
-asm(".global Registry\n.thumb_set Registry,0x8096d7d\n.global Create\n.thumb_set Create,0x80bca25\n.global Poll\n.thumb_set Poll,0x80bca41\n.global Destroy\n.thumb_set Destroy,0x80bca55\n.global Input\n.set Input,0x3000000\n");

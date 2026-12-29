@@ -1,44 +1,31 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-extern void GenerateWorldRouteParents(u32,u8*,u8*);
-__asm__(".global GenerateWorldRouteParents\n.thumb_set GenerateWorldRouteParents,0x0804bbc1");
-u32 BuildWorldPathRoute(u32 start,u32 destination,u8 *parents) __asm__("CoreRegion_0004BB5C");
-u32 BuildWorldPathRoute(u32 start,u32 destination,u8 *parents)
+/* Source: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c, Parked/0804BB5C/0804BB5C.c; blob 334532278a0eefc988d8bf971f9d8d96ab2ee93e. ASM-free reuse for P0; ordinary recovery credit0. */
+#include "ffta/types.h"
+
+extern void func_0804BBC0(u8 start, u8 *distance, u8 *previous);
+
+/* 0x0804BB5C..0x0804BBC0: a 32-byte array first stores distances, then the reverse path. */
+u8 CoreRegion_0004BB5C(s32 start, s32 destination, u8 *previous)
 {
-    u8 route[32];
-    /* Original R3 carries the initialized backtrack length, then the countdown. */
-    register s32 length __asm__("r3");
-    s32 output_index;
-    register u32 current __asm__("r2");
-    register u8 *route_parents __asm__("r6");
-    register u8 *parent_address __asm__("r0");
+    u8 distance[32];
+    u8 *path;
+    s32 current;
+    s32 length;
+
     if (destination == start)
         return 0;
-    /* Original captures its surviving pointer only after the equality exit. */
-    route_parents = parents;
-    __asm__("" : "+r"(route_parents));
-    GenerateWorldRouteParents((u8)start,route,parents);
-    if (route[destination] == 255)
+    path = previous;
+    func_0804BBC0(start, distance, previous);
+    if (distance[destination] == 0xFF)
         return 0;
     length = 0;
-    __asm__("" : "+r"(length));
     current = destination;
-    __asm__("" : "+r"(current));
     do {
-        route[length] = (u8)current;
-        /* Original full address is defined separately from the byte result. */
-        parent_address = route_parents+current;
-        __asm__("" : "+r"(parent_address));
-        current = *parent_address;
-        ++length;
+        distance[length] = current;
+        current = path[current];
+        length++;
     } while (current != start);
-    route[length] = (u8)current;
-    output_index = 0;
-    while (length >= 0) {
-        route_parents[output_index] = route[length];
-        ++output_index;
-        --length;
-    }
-    return (u8)(output_index-1);
+    distance[length] = current;
+    for (current = 0; length >= 0; current++, length--)
+        path[current] = distance[length];
+    return current - 1;
 }

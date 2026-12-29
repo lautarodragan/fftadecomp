@@ -4,7 +4,7 @@ struct SceneUnitContext {
     void *unit_record_group;
 };
 extern struct SceneUnitContext *gSceneUnitContext;
-asm(".global gSceneUnitContext\n.set gSceneUnitContext,0x020159cc");
+
 void *PublishSceneUnitRecordGroup(void *group) asm("Remaining38_00121E08");
 void *PublishSceneUnitRecordGroup(void *group)
 {

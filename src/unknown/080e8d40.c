@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -33,39 +35,7 @@ extern void ReleaseDefinitionPalette(TaskNode *);
 extern TaskNode *PollPositionedDefinitionTask(TaskNode *);
 extern TaskNode *PollDefinitionMotion(TaskNode *);
 extern const u8 gOpeningSequence[],gModelResource[],gPaletteSequence[],gAuxiliarySequence[],gStageParameters[],gMotionSequence[],gInitialSequence[],gPositionedSequence[],gDelayedSequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global ProjectDefinitionRecord\n.thumb_set ProjectDefinitionRecord,0x80dd749\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global ConfigureDefinitionPalette\n.thumb_set ConfigureDefinitionPalette,0x80d47a1\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionStage\n.thumb_set CreateDefinitionStage,0x80d979d\n"
- ".global ConfigureDefinitionStage\n.thumb_set ConfigureDefinitionStage,0x80d984d\n"
- ".global CreateDefinitionMotion\n.thumb_set CreateDefinitionMotion,0x80dcfe5\n"
- ".global CreateDefinitionSequence\n.thumb_set CreateDefinitionSequence,0x80dfd8d\n"
- ".global TestDefinitionRecord\n.thumb_set TestDefinitionRecord,0x80dd581\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global PollDefinitionStage\n.thumb_set PollDefinitionStage,0x80d9b65\n"
- ".global ReleaseDefinitionPalette\n.thumb_set ReleaseDefinitionPalette,0x80d4769\n"
- ".global PollPositionedDefinitionTask\n.thumb_set PollPositionedDefinitionTask,0x80d6135\n"
- ".global PollDefinitionMotion\n.thumb_set PollDefinitionMotion,0x80dba5d\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8398304\n"
- ".global gModelResource\n.set gModelResource,0x88f4f14\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x89491b4\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d740\n"
- ".global gStageParameters\n.set gStageParameters,0x8398370\n"
- ".global gMotionSequence\n.set gMotionSequence,0x8398374\n"
- ".global gInitialSequence\n.set gInitialSequence,0x8398388\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x8398340\n"
- ".global gDelayedSequence\n.set gDelayedSequence,0x8398390\n"
-);
+
 s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E8D40");
 s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
@@ -131,7 +101,7 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct Sequen
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0)break;
   mask=ReadDisplayHighMaskWord(2);
-  display=(u16 *)0x03000940;value=*display;value&=~mask;*display=value;
+  display=(u16 *)ADDRESS_03000940;value=*display;value&=~mask;*display=value;
   stage=PollDefinitionStage(work->stage);work->stage=stage;
   if(stage!=0)break;
   /* The native returned NULL is stored after the opaque palette release. */

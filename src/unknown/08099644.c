@@ -1,3 +1,5 @@
+#define ADDRESS_0809ABB1 0x0809abb1
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed int s32;
@@ -9,7 +11,7 @@ struct CoordinateSearch {
     void *found;
 };
 extern void WalkActorList(void *, void *, struct CoordinateSearch *);
-asm(".global WalkActorList\n.thumb_set WalkActorList,0x080c7cc1");
+
 
 void *FindBattleActorAtUnitCoordinates(struct BattleContext *context, s32 x, s32 y)
 {
@@ -17,6 +19,6 @@ void *FindBattleActorAtUnitCoordinates(struct BattleContext *context, s32 x, s32
     search.found = 0;
     search.x = x;
     search.y = y;
-    WalkActorList(context->primary_actors, (void *)0x0809abb1, &search);
+    WalkActorList(context->primary_actors, (void *)ADDRESS_0809ABB1, &search);
     return search.found;
 }

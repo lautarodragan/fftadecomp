@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_000[0xC6E];
@@ -15,16 +15,17 @@ typedef struct {
 } SelectionState;
 
 typedef struct {
-    u16 current;
-    u16 count;
-    u16 entries[34];
-} CommandState;
+    u16 selector;
+    u16 depth;
+    u16 continuations[34];
+} SceneContinuationStack;
 
 extern SelectionState g_state_02002FC4;
-extern CommandState *data_0200F450;
+extern SceneContinuationStack *gSceneContinuationStack __asm__("data_0200F450");
 
 /* Complete target: [0x08063060, 0x080630C4), 100 bytes, 42 instructions. */
-void func_08063060(void)
+void CountSelectionEntriesAndResumeScene(void) __asm__("func_08063060");
+void CountSelectionEntriesAndResumeScene(void)
 {
     SelectionState *selection = &g_state_02002FC4;
     s32 index;
@@ -35,5 +36,6 @@ void func_08063060(void)
             selection->count++;
     }
     selection->total = selection->count + 1;
-    data_0200F450->current = data_0200F450->entries[--data_0200F450->count];
+    gSceneContinuationStack->selector =
+        gSceneContinuationStack->continuations[--gSceneContinuationStack->depth];
 }

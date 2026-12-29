@@ -7,8 +7,6 @@ typedef char DefinitionSize[sizeof(struct SceneDefinition)==12?1:-1];
 typedef char FlagsOffset[(u32)&((struct SceneDefinition *)0)->flags==8?1:-1];
 extern const struct SceneDefinition gSceneDefinitions[];
 extern struct SceneProgressState gSceneProgress;
-__asm__(".global gSceneDefinitions\n.set gSceneDefinitions,0x08563a70");
-__asm__(".global gSceneProgress\n.set gSceneProgress,0x02000000");
 
 u32 AddSceneOffsetWhenDefinitionFlag1(struct SceneCommandState *scene,
     const u8 *command);

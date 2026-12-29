@@ -12,4 +12,3 @@ int ReadContentUnitCoordinateValue(struct BattleActorRecord *actor, int x, int y
     int signed_y = (s8)y;
     return ReadUnitCellPolicyFromSignedCoordinates(unit, signed_x, signed_y);
 }
-asm(".global ReadUnitCellPolicyFromSignedCoordinates\n.thumb_set ReadUnitCellPolicyFromSignedCoordinates,0x08131BE1\n");

@@ -18,5 +18,3 @@ struct MissionQueueSave {
 };
 extern struct MissionQueueSave gMissionQueueSave;
 extern int IsMissionRequirementStateSatisfied(u16);
-__asm__(".global gMissionQueueSave\n.set gMissionQueueSave,0x02000000");
-__asm__(".global IsMissionRequirementStateSatisfied\n.thumb_set IsMissionRequirementStateSatisfied,0x080ceecd");

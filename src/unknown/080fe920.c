@@ -1,11 +1,11 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080FE920.c
  * Original SHA-256: 7f4b81cea1b0b82d69f49b212dcd4e1092b9dbec295e960a1a7e8856b6b5ce65
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 /* 0x080FE920 .. 0x080FEBDC: 700 bytes, 288 instructions.
  * Offset views describe the accesses in this callback, not original layouts.

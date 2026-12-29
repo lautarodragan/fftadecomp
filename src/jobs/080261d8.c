@@ -13,19 +13,23 @@ extern u32 Call_080260e0(u8 *, u16 *);
 extern u32 Call_080c8240(u8 *);
 extern u32 Call_080cd4c0(u8 *);
 
-__asm__(".global Call_08096d7c\n.thumb_set Call_08096d7c, 0x08096d7d");
-__asm__(".global Call_080970e8\n.thumb_set Call_080970e8, 0x080970e9");
-__asm__(".global Call_080c7ea4\n.thumb_set Call_080c7ea4, 0x080c7ea5");
-__asm__(".global Call_080c9540\n.thumb_set Call_080c9540, 0x080c9541");
-__asm__(".global Call_08025fdc\n.thumb_set Call_08025fdc, 0x08025fdd");
-__asm__(".global Call_08025f8c\n.thumb_set Call_08025f8c, 0x08025f8d");
-__asm__(".global Call_080c95a8\n.thumb_set Call_080c95a8, 0x080c95a9");
-__asm__(".global Call_080161bc\n.thumb_set Call_080161bc, 0x080161bd");
-__asm__(".global Call_080260e0\n.thumb_set Call_080260e0, 0x080260e1");
-__asm__(".global Call_080c8240\n.thumb_set Call_080c8240, 0x080c8241");
-__asm__(".global Call_080cd4c0\n.thumb_set Call_080cd4c0, 0x080cd4c1");
 
-#define ROOT (*(u8 **)0x0200f438)
+
+
+
+
+
+
+
+
+
+
+
+extern u8 *gContextSlot_0200F438;
+extern const u32 gItemWords_085567F0[];
+extern const u8 gPropertyBytes_08527244[];
+
+#define ROOT (gContextSlot_0200F438)
 #define LIVE_UNIT ((u8 *)WORD(ROOT, 24))
 #define HALF(base, off) (*(u16 *)((base) + (off)))
 #define WORD(base, off) (*(u32 *)((base) + (off)))
@@ -33,12 +37,12 @@ __asm__(".global Call_080cd4c0\n.thumb_set Call_080cd4c0, 0x080cd4c1");
 /* The ROM row is accessed as two individual bytes in the original. */
 #define UPDATE_MAXIMUM(number) \
     { \
-        register const u32 *item_bank asm("r2") = (const u32 *)0x085567f0; \
+        register const u32 *item_bank asm("r2") = gItemWords_085567F0; \
         register const u8 *property_row asm("r0"); \
         register u32 index asm("r0"); \
         u32 item, result; \
         asm("" : "+r"(item_bank)); \
-        property_row = (const u8 *)(0x08527244 + 4 * (number)); \
+        property_row = (gPropertyBytes_08527244 + 4 * (number)); \
         asm("" : "+r"(property_row)); \
         index = property_row[0] | ((u32)property_row[1] << 8); \
         asm("" : "+r"(index)); \

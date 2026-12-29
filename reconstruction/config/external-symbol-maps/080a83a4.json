@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "AdvanceCoordinateRecord": {
-      "address": 134872513,
-      "kind": "thumb"
-    }
-  }
-}

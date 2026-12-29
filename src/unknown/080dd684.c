@@ -6,4 +6,3 @@ u32 ReadBattleRecordSelectorByte(const struct BattleFlagRecord *record, u8 selec
 {
     return (u8)TestExistingBattleRecordSelector(record, selector);
 }
-asm(".global TestExistingBattleRecordSelector\n.thumb_set TestExistingBattleRecordSelector,0x080a8859\n");

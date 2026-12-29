@@ -20,9 +20,3 @@ extern u32 CoordinateRampComplete(const struct DefinitionRamp*) __asm__("RetailC
 extern void SetResourceCoordinates(void*,s32,s32,s32) __asm__("RetailCall_080107d4");
 extern u32 ReadResourceCoordinates(const void*,u16*,u16*,u16*) __asm__("RetailCall_08011040");
 extern void RemoveResource(void*) __asm__("RetailCall_08011428");
-asm(".global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n"
-    ".global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n"
-    ".global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n"
-    ".global RetailCall_080107d4\n.thumb_set RetailCall_080107d4,0x080107d5\n"
-    ".global RetailCall_08011040\n.thumb_set RetailCall_08011040,0x08011041\n"
-    ".global RetailCall_08011428\n.thumb_set RetailCall_08011428,0x08011429\n");

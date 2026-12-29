@@ -16,9 +16,7 @@ extern void VisitLinkedNodes(const struct ListOwner *owner,
 extern u32 VisitListOwnerWord(struct LinkedNode *node, void *context);
 extern u32 CoreRegion30_0009AD1C(u32 owner_word, void *argument);
 
-asm(".global VisitLinkedNodes\n.thumb_set VisitLinkedNodes, 0x080c7cc1\n"
-    ".global VisitListOwnerWord\n.thumb_set VisitListOwnerWord, 0x0809abe9\n"
-    ".global CoreRegion30_0009AD1C\n.thumb_set CoreRegion30_0009AD1C, 0x0809ad1d\n");
+
 
 void VisitBattlePhaseOwnerList(u8 *owner_list_record, u32 callback_argument)
 {

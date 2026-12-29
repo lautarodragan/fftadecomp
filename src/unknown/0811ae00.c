@@ -31,29 +31,7 @@ extern void RunAuthoredSecondChild(TaskNode *,u16 *,void *);
 extern TaskNode *PollPositionedTask(TaskNode *);
 extern TaskNode *PollAndReleaseMotion(TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
-__asm__(
- ".global gOpening\n.set gOpening,0x83a6810\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x83a6834\n"
- ".global gOpeningStage\n.set gOpeningStage,0x83a684c\n"
- ".global gChildStage\n.set gChildStage,0x83a6854\n"
- ".global gBufferBase\n.set gBufferBase,0x3003a80\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x80d38b5\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x80e05dd\n"
- ".global ApplyBufferOperation\n.thumb_set ApplyBufferOperation,0x81482d5\n"
- ".global GetActorNestedRecord\n.thumb_set GetActorNestedRecord,0x80dd47d\n"
- ".global ConfigureRecordDelay\n.thumb_set ConfigureRecordDelay,0x80de10d\n"
- ".global CreateRecordMotion\n.thumb_set CreateRecordMotion,0x80de4b1\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x80dbdc9\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x80d6099\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x80dfd8d\n"
- ".global CreateOppositePhaseChild\n.thumb_set CreateOppositePhaseChild,0x8005b6d\n"
- ".global RunAuthoredFirstChild\n.thumb_set RunAuthoredFirstChild,0x811ab45\n"
- ".global RunAuthoredSecondChild\n.thumb_set RunAuthoredSecondChild,0x811acf5\n"
- ".global PollPositionedTask\n.thumb_set PollPositionedTask,0x80d6135\n"
- ".global PollAndReleaseMotion\n.thumb_set PollAndReleaseMotion,0x80dba5d\n"
- ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x80e051d\n"
- "");
+
 s32 AdvanceAuthoredPairedChildSequence(TaskNode *,struct PairedChildEvent *,struct PairedChildWork *) __asm__("OriginalActionCallback_0011AE00");
 s32 AdvanceAuthoredPairedChildSequence(TaskNode *parent,struct PairedChildEvent *event,struct PairedChildWork *work)
 {

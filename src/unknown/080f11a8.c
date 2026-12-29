@@ -11,4 +11,4 @@ struct Task *CreateActionCopySequence(u8 mode,struct Source **source_slot,struct
     event.source_slot=source_slot;
     return CreateTask(gActionCopySequenceEntry,28,&event,parent);
 }
-__asm__(".global RemainingBand43_000F11A8\n.thumb_set RemainingBand43_000F11A8, CreateActionCopySequence\n.global CreateTask\n.thumb_set CreateTask, 0x08005b6d\n.global gActionCopySequenceEntry\n.set gActionCopySequenceEntry, 0x080f0d59");
+asm(".global RemainingBand43_000F11A8\n.thumb_set RemainingBand43_000F11A8, CreateActionCopySequence\n\n");

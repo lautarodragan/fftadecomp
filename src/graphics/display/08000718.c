@@ -1,11 +1,13 @@
+#define DISPLAY_ADDRESS_03000942 0x03000942
+#define DISPLAY_ADDRESS_03000940 0x03000940
 #include "graphics/display.h"
 
 typedef unsigned int u32;
 
-/* Copy the display shadow block with DMA3, then restore DISPCNT. */
+/* Copy the LCD shadow with DMA0; refresh saved display control for restoration. */
 void ApplyDisplayRegistersDma(void)
 {
-    u32 source = 0x03000942;
+    u32 source = DISPLAY_ADDRESS_03000942;
     volatile u32 *dma = (volatile u32 *)0x040000b0;
     dma[0] = source;
     dma[1] = 0x04000008;
@@ -16,5 +18,5 @@ void ApplyDisplayRegistersDma(void)
     dma = (volatile u32 *)0x040000b0;
     while (dma[2] & 0x80000000) {
     }
-    gSavedDisplayControl = *(volatile u16 *)0x03000940;
+    gSavedDisplayControl = *(volatile u16 *)DISPLAY_ADDRESS_03000940;
 }

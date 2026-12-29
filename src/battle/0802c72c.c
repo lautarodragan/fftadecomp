@@ -1,57 +1,47 @@
-#include "ffta/unsigned_types.h"
-typedef void (*CopyCallback)(void *, const void *, int);
-typedef void (*ClearCallback)(void *, int);
-extern void CallCopy(void *, const void *, int, CopyCallback);
-extern void CallClear(void *, int, ClearCallback);
-extern void Overlay(u8 *, const u8 *);
-extern void *NextRequest(void);
-extern void QueueCopy32(void *, const void *, void *, u16);
-__asm__(".global CallCopy\n.thumb_set CallCopy, 0x08142251\n.global CallClear\n.thumb_set CallClear, 0x0814224D\n.global Overlay\n.thumb_set Overlay, 0x0802BD45\n.global NextRequest\n.thumb_set NextRequest, 0x0802BA09\n.global QueueCopy32\n.thumb_set QueueCopy32, 0x08000ADD");
-void CoreFrontier_0002C72C(u8 *scratch, u16 offset, u8 alternate)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/0802C72C.c
+ * Original SHA-256: 10a973c999dbab26885645205c1ecef7d72965fb457ad05335e7418ad002fb16
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct TransferRecord TransferRecord;
+typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
+typedef void (*BufferInitializer)(void *destination, u32 size);
+
+extern u8 *data_0200F440;
+extern BufferCopier data_0836D4BC[];
+extern BufferInitializer g_callbacks_0836D4B8[];
+extern void func_0802BD44(void *destination, const void *source);
+extern TransferRecord *func_0802BA08(void);
+extern void func_08000ADC(TransferRecord *entry, const void *source,
+                          void *destination, u16 words);
+
+/* Complete [0x0802C72C, 0x0802C7E0): 180 bytes.
+ * f0b557464e464546e0b4071c0904090c8a46120621480068214944189026f600002a00d0
+ * 403e1f4989461f490918884648460368381c202215f174fd1b4d381c20302a68202115f1
+ * 6bfd381c1030a419211cfff7e1fa381c403049460b684146202215f15ffd381c60302a68
+ * 202115f157fd381c50302034211cfff7cdfafff72df90b4a5244391c2023d4f791f938bc
+ * 9846a146aa46f0bc01bc004740f400025c060000bcd436087c0a0000b8d4360840940006
+ */
+void func_0802C72C(u8 *buffer, u16 offset, u8 alternate)
 {
-    u8 *context = *(u8 **)0x0200F440;
-    register u8 *overlay_source __asm__("r4") = context + 0x65C;
-    register int overlay_offset __asm__("r6") = 1152;
-    register CopyCallback *copy_cell __asm__("r9");
-    register u8 *base_tile __asm__("r8");
-    register u8 *first_base __asm__("r1");
-    register CopyCallback *first_cell __asm__("r1");
-    register u32 source_offset __asm__("r1");
-    register u8 *context_input __asm__("r0");
-    register ClearCallback *clear_cell __asm__("r5");
-    if (alternate != 0)
-        overlay_offset -= 64;
-    /* Native bases begin after the selector-dependent offset is established. */
-    __asm__("" : "+r"(overlay_source), "+r"(overlay_offset));
-    first_cell = (CopyCallback *)0x0836D4BC;
-    __asm__("" : "+r"(first_cell));
-    copy_cell = first_cell;
-    source_offset = 0xA7C;
-    __asm__("" : "+r"(source_offset));
-    context_input = context;
-    __asm__("add %0, %0, %1" : "+l" (source_offset) : "l" (context_input) : "cc");
-    first_base = (u8 *)source_offset;
-    __asm__("" : "+r"(first_base));
-    base_tile = first_base;
-    __asm__("" : "+r"(copy_cell));
-    CallCopy(scratch, first_base, 32, *copy_cell);
-    clear_cell = (ClearCallback *)0x0836D4B8;
-    __asm__("" : "+r"(clear_cell));
-    CallClear(scratch + 32, 32, ({ ClearCallback actual = *clear_cell; __asm__("" : "+l" (actual)); actual; }));
-    {
-        register u8 *destination __asm__("r0") = scratch + 16;
-        __asm__("" : "+r" (destination));
-        overlay_source += overlay_offset;
-        Overlay(destination, overlay_source);
-    }
-    CallCopy(scratch + 64, base_tile, 32, *copy_cell);
-    CallClear(scratch + 96, 32, ({ ClearCallback actual = *clear_cell; __asm__("" : "+l" (actual)); actual; }));
-    {
-        register u8 *destination __asm__("r0") = scratch + 80;
-        __asm__("" : "+r" (destination));
-        overlay_source += 32;
-        __asm__("" : "+r" (overlay_source));
-        Overlay(destination, overlay_source);
-    }
-    QueueCopy32(NextRequest(), scratch, (void *)(0x06009440 + offset), 32);
+    u8 *state = data_0200F440;
+    u8 *source = state + 0x65C;
+    s32 select = 0x480;
+
+    if (alternate)
+        select -= 0x40;
+
+    data_0836D4BC[0](buffer, state + 0xA7C, 0x20);
+    g_callbacks_0836D4B8[0](buffer + 0x20, 0x20);
+    func_0802BD44(buffer + 0x10, source + select);
+
+    data_0836D4BC[0](buffer + 0x40, state + 0xA7C, 0x20);
+    g_callbacks_0836D4B8[0](buffer + 0x60, 0x20);
+    func_0802BD44(buffer + 0x50, source + select + 0x20);
+
+    func_08000ADC(func_0802BA08(), buffer, (u8 *)0x06009440 + offset, 0x20);
 }

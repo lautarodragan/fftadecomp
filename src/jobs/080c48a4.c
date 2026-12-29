@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef int s32;
 struct ActionSelection { void *actor; void *target; void *affected; u8 unknown_0c[26]; u16 flags; };
 typedef char FlagsOffset[((u32)&((struct ActionSelection *)0)->flags == 38) ? 1 : -1];
-extern struct ActionSelection gActionSelection __asm__("0x0200f3f0");
+extern struct ActionSelection gActionSelection;
 extern s32 CollectEquipment(void *unit, u16 *equipment) __asm__("RetailCall_0812f0d8");
 extern int UnitField19IsZero(const void *unit) __asm__("RetailCall_080c8280");
 extern u32 GetAbilityProperty(u16 ability, u8 selector) __asm__("RetailCall_080ccd50");

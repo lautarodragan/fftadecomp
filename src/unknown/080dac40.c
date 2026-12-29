@@ -11,7 +11,3 @@ void ApplyDefinitionTaskCoordinateValue(TaskNode *task,u16 x,u16 y,u16 value)
     u32 data = ReadDefinitionObjectDataWord(((const void *const *)payload)[1]);
     ApplyDefinitionCoordinates((s16)x,(s16)y,value,data,0);
 }
-
-asm(".global GetTaskPayload\n.thumb_set GetTaskPayload,0x8005bfd\n"
-    ".global ReadDefinitionObjectDataWord\n.thumb_set ReadDefinitionObjectDataWord,0x800c615\n"
-    ".global ApplyDefinitionCoordinates\n.thumb_set ApplyDefinitionCoordinates,0x80d9f61\n");

@@ -1,10 +1,13 @@
 #include "jobs/interfaces/08026d44_bindings.h"
 extern u8 gInitialSaveImage[0x3ca8];
-asm(".global gInitialSaveImage\n.set gInitialSaveImage,0x02000000\n");
 
-#define GLOBAL_CONTEXT (*(u8 **)0x0200f438)
-#define ABILITY_ROWS ((const u8 *)0x0855187c)
-#define CONTENT_POINTERS ((const u8 *const *)0x085567f0)
+
+extern u8 *gContextSlot_0200F438;
+#define GLOBAL_CONTEXT (gContextSlot_0200F438)
+extern const u8 gDefinitionBytes_0855187C[];
+#define ABILITY_ROWS (&gDefinitionBytes_0855187C[0])
+extern const u8 *const gContentPointers_085567F0[];
+#define CONTENT_POINTERS (&gContentPointers_085567F0[0])
 
 /* Preserve the separate decisions and callback-visible loads for each row. */
 void Source52_00026D44(StageContext *context, StageState *state)

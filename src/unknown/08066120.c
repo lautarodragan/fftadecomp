@@ -9,9 +9,7 @@ typedef void (*ClearCallback)(void *, unsigned);
 extern struct SelectionContext *selection_context;
 extern ClearCallback clear_callback;
 extern void InvokeClearCallback(void *, unsigned, ClearCallback);
-__asm__(".global selection_context\n.set selection_context,0x0200f454\n"
-        ".global clear_callback\n.set clear_callback,0x0836d4b8\n"
-        ".global InvokeClearCallback\n.thumb_set InvokeClearCallback,0x0814224d");
+
 
 void ClearCategorySelection(u8 category) __asm__("RemainingCore48_00066120");
 void ClearCategorySelection(u8 category)

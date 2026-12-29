@@ -25,9 +25,3 @@ void ProcessSaveSlotSectors(u32 slot_raw)
     }
     DiscoverSaveSlotsAndSectorMap();
 }
-asm(".global gSaveSectorMap\n.set gSaveSectorMap,0x030027b0\n"
-    ".global gSaveSectorAction\n.set gSaveSectorAction,0x0200f37c\n"
-    ".global WaitSaveRetry\n.thumb_set WaitSaveRetry,0x080033c9\n"
-    ".global DiscoverSaveSlotsAndSectorMap\n.thumb_set DiscoverSaveSlotsAndSectorMap,0x0813ae31\n");
-
-asm(".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n");

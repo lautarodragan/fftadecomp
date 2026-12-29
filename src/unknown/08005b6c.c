@@ -9,4 +9,3 @@ TaskNode *Remaining38_00005B6C(TaskCallback callback, u16 payload_size,
     node->phase = CURRENT_GROUP->phase ^ 1U;
     return node;
 }
-asm(".global CreateTaskNode_08005954\n.thumb_set CreateTaskNode_08005954,0x08005955");

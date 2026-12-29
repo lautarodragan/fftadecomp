@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target: complete [0x080387F4, 0x08038820), 44 bytes, 18 instructions. */
 typedef struct {

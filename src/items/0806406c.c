@@ -4,7 +4,7 @@ struct Selection {u16 state,depth;u16 stack[32];void *window;u8 gap[12];u32 flag
 extern struct Selection *gSelection;
 extern void ResetSelectionWindow(void *);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global ResetSelectionWindow\n.thumb_set ResetSelectionWindow,0x8066029");
+
 void ResetSelectionWindowAndContinuation(void)
 {
     struct Selection *selection = gSelection;

@@ -1,12 +1,25 @@
+#define ADDRESS_0839B368 0x0839B368
+#define ADDRESS_0839B3B0 0x0839B3B0
+#define ADDRESS_0839B3C8 0x0839B3C8
+#define ADDRESS_088E9DBC 0x088E9DBC
+#define ADDRESS_088F46D8 0x088F46D8
+#define ADDRESS_08948D38 0x08948D38
+#define ADDRESS_0894D6D4 0x0894D6D4
+#define ADDRESS_08948684 0x08948684
+#define ADDRESS_088E9DD8 0x088E9DD8
+#define ADDRESS_088F46E4 0x088F46E4
+#define ADDRESS_0894AD30 0x0894AD30
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F543C.c
  * Original SHA-256: d6e225513a0d29d1e2636ca9dacc7275b337caac9b1f98aab0cb38c4028ccdf5
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
 typedef signed short s16;
+typedef unsigned int u32;
 
 typedef struct {
     u16 phase;
@@ -81,7 +94,7 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             if (payload->mode)
                 mode = 0;
             payload->initial_task = func_080E03F8(payload->input,
-                (const void *)0x0839B368, mode, 0, 0, task);
+                (const void *)ADDRESS_0839B368, mode, 0, 0, task);
         }
         break;
     case 1:
@@ -101,8 +114,8 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
         func_080DBDC8(payload->object, &payload->x, &payload->y);
         payload->coordinate_task = func_080D6098(payload->x,
             (s16)(payload->y + 16), 0, 1, 1, &payload->unknown_10,
-            (const void *)0x0839B3B0, task);
-        payload->retained_task = func_080DFD8C((const void *)0x0839B3C8,
+            (const void *)ADDRESS_0839B3B0, task);
+        payload->retained_task = func_080DFD8C((const void *)ADDRESS_0839B3C8,
                                              3, 4, 0, task);
         descriptor->phase++;
         break;
@@ -114,12 +127,12 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             payload->coordinate_task = coordinate_task;
             if (coordinate_task)
                 break;
-            func_080D45D0((const void *)0x088E9DBC, 6, 0, 0, 1);
-            func_080D7220((const void *)0x088F46D8, 0, 2,
+            func_080D45D0((const void *)ADDRESS_088E9DBC, 6, 0, 0, 1);
+            func_080D7220((const void *)ADDRESS_088F46D8, 0, 2,
                 payload->x, payload->y, (u32)coordinate_task);
-            payload->timeline_task = func_080D4704((const void *)0x08948D38,
+            payload->timeline_task = func_080D4704((const void *)ADDRESS_08948D38,
                                                   task);
-            payload->resource_task = func_080D3E9C((const void *)0x0894D6D4,
+            payload->resource_task = func_080D3E9C((const void *)ADDRESS_0894D6D4,
                                                   task);
             {
                 u32 mask = func_080035A8(2);
@@ -142,7 +155,7 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             g_control_flags_03000940 &= ~mask;
         }
         payload->object_task = func_080DBB14(payload->object, 5, 12, 0, task);
-        payload->later_timeline_task = func_080D4704((const void *)0x08948684,
+        payload->later_timeline_task = func_080D4704((const void *)ADDRESS_08948684,
                                                     task);
         descriptor->phase++;
         break;
@@ -157,12 +170,12 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             payload->object_task = object_task;
             if (object_task)
                 break;
-            func_080D45D0((const void *)0x088E9DD8, 6, 0, 0, 1);
-            func_080D7220((const void *)0x088F46E4, 1, 3,
+            func_080D45D0((const void *)ADDRESS_088E9DD8, 6, 0, 0, 1);
+            func_080D7220((const void *)ADDRESS_088F46E4, 1, 3,
                 payload->x, payload->y, (u32)object_task);
         }
-        payload->timeline_task = func_080D4704((const void *)0x08948D38, task);
-        payload->resource_task = func_080D3E9C((const void *)0x0894D6D4, task);
+        payload->timeline_task = func_080D4704((const void *)ADDRESS_08948D38, task);
+        payload->resource_task = func_080D3E9C((const void *)ADDRESS_0894D6D4, task);
         func_080D3F84(payload->resource_task, 8, 255);
         {
             u32 mask = func_080035A8(3);
@@ -184,7 +197,7 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             g_control_flags_03000940 &= ~mask;
         }
         payload->object_task = func_080DBB14(payload->object, 8, 12, 0, task);
-        payload->later_timeline_task = func_080D4704((const void *)0x0894AD30,
+        payload->later_timeline_task = func_080D4704((const void *)ADDRESS_0894AD30,
                                                     task);
         descriptor->phase++;
         break;

@@ -9,8 +9,7 @@ struct PendingFlowPrefix {
 };
 extern struct PendingFlowPrefix *gPendingFlow;
 extern signed short ReadSelectionTaskCounter(TaskNode *task);
-asm(".global gPendingFlow\n.set gPendingFlow,0x0201f544\n"
-    ".global ReadSelectionTaskCounter\n.thumb_set ReadSelectionTaskCounter,0x0804e1e1\n");
+
 u32 ArePendingFlowChildrenReady(void) __asm__("IsolatedCore57_0004D5F4");
 /* Poll every selected child, even after a prior zero. Each helper may affect
  * the next global owner/mask. The first signed16 value is normalized; later

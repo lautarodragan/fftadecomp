@@ -13,6 +13,3 @@ void InitializeBattleSelectionDialogRecord(void *object, u16 record_id,
         first_data, second_data, 2, 2, 24, 4, 928);
     SetDialogOutputFlags_0801339C(2);
 }
-asm(".thumb_set ResolveDialogRecordLocation_08019A50, 0x08019a51\n");
-asm(".thumb_set InitializeDialogRecordObject_0801174C, 0x0801174d\n");
-asm(".thumb_set SetDialogOutputFlags_0801339C, 0x0801339d\n");

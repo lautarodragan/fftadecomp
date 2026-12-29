@@ -19,6 +19,3 @@ struct BattleTargetResultRecord *CreateBattleTargetResultRecord(void *target_con
     result->target_context = target_context;
     return result;
 }
-
-asm(".global AllocateBattleRecordBytes\n.thumb_set AllocateBattleRecordBytes,0x08022841\n"
-    ".global gBattleRecordClearFunction\n.set gBattleRecordClearFunction,0x0836d4b8\n");

@@ -34,4 +34,3 @@ void UpdateSlotMenuSelection(u32 slot,u32 direction,u32 selection,u32 refresh)
   SetMenuRowStyle(*cell+block+120,(s8)(*cell)[stride+0x2d31],11,11);
  }
 }
-asm(".global gMenuContext\n.set gMenuContext,0x03002818\n.global ResetSelectionPlaceholder\n.thumb_set ResetSelectionPlaceholder,0x08017fbd\n.global SetSelection\n.thumb_set SetSelection,0x08017fb1\n.global ResolveMenuSelection\n.thumb_set ResolveMenuSelection,0x08017b69\n.global ApplyPanelDirection\n.thumb_set ApplyPanelDirection,0x08017885\n.global SetMenuRowStyle\n.thumb_set SetMenuRowStyle,0x08080f69\n.global RefreshSlotContent\n.thumb_set RefreshSlotContent,0x080835a5");

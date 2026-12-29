@@ -1,10 +1,15 @@
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_088F46CC 0x088f46cc
+#define ADDRESS_0894C514 0x0894c514
+#define ADDRESS_0894D69C 0x0894d69c
+
 #include "ffta/types.h"
 struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;};
 struct Event {u16 phase,unknown2;void *record;};
 struct Work {u16 unknown0;s16 x,y;u16 unknown6;void *record,*aux,*sequence;struct Ramp first,second;void *child1,*child2;};
 typedef char WorkSize[sizeof(struct Work)==52?1:-1];
 struct Shadow {u16 control;u8 unknown2[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63;volatile s8 b64;volatile u8 b65,b66,b67,b68;};
-#define SHADOW ((struct Shadow *)0x03000940)
+#define SHADOW ((struct Shadow *)ADDRESS_03000940)
 extern void ProjectRecord(void *,s16 *,s16 *);
 extern u32 ReadLowMask(u32);
 extern u32 ReadHighMask(u32);
@@ -44,10 +49,10 @@ u32 AdvanceAuthoredInitialTarget(void *parent,struct Event *event,struct Work *w
         work->child2=CreateObject(0,0,0,parent);
         SetChildFlag(work->child1,1);
         SetChildFlag(work->child2,1);
-        ConfigureResource((const void *)0x088f46cc,1,3,0,0,0);
-        work->aux=CreateAux((const void *)0x0894d69c,parent);
+        ConfigureResource((const void *)ADDRESS_088F46CC,1,3,0,0,0);
+        work->aux=CreateAux((const void *)ADDRESS_0894D69C,parent);
         ConfigureAux(work->aux,8,255);
-        work->sequence=CreateSequence((const void *)0x0894c514,parent);
+        work->sequence=CreateSequence((const void *)ADDRESS_0894C514,parent);
         ++event->phase;
         break;
     case 257: {
@@ -82,4 +87,3 @@ u32 AdvanceAuthoredInitialTarget(void *parent,struct Event *event,struct Work *w
     }
     return 0;
 }
-asm(".global ProjectRecord\n.thumb_set ProjectRecord,0x080dbdc9\n.global ReadLowMask\n.thumb_set ReadLowMask,0x080035d1\n.global ReadHighMask\n.thumb_set ReadHighMask,0x080035a9\n.global InitializeRamp\n.thumb_set InitializeRamp,0x080e0609\n.global AdvanceRamp\n.thumb_set AdvanceRamp,0x080e064d\n.global RampComplete\n.thumb_set RampComplete,0x080e0691\n.global CreateObject\n.thumb_set CreateObject,0x080dab85\n.global SetChildFlag\n.thumb_set SetChildFlag,0x080d9ba9\n.global ConfigureResource\n.thumb_set ConfigureResource,0x080d7221\n.global CreateAux\n.thumb_set CreateAux,0x080d3e9d\n.global ConfigureAux\n.thumb_set ConfigureAux,0x080d3f85\n.global CreateSequence\n.thumb_set CreateSequence,0x080d4705\n.global RefreshChild\n.thumb_set RefreshChild,0x080dadfd\n.global ApplyWindow\n.thumb_set ApplyWindow,0x080dac81\n.global PollChild\n.thumb_set PollChild,0x080d9b65\n.global PollAux\n.thumb_set PollAux,0x080d3f09\n.global PollSequence\n.thumb_set PollSequence,0x080d4775\n");

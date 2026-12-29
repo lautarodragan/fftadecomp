@@ -222,4 +222,3 @@ void TaskConstructor45_000280F4(u8 *object_argument)
         widget->y = adjusted;
     }
 }
-asm(".set ActionRootCell,0x0200f438\n.set ActionScratch,0x02003cb0\n.set ActionSecondConverted,0x02004530\n.set ActionPalette,0x03003bc0\n.set ActionWordBank,0x085567f0\n.set ActionCoordinateBank,0x08391454\n.set ActionCopyCell,0x0836d4bc\n.set ActionClearCell,0x0836d4b8\n.thumb_set GetActionPalette_080CBABC,0x080cbabd\n.thumb_set QueueActionDma_08000ADC,0x08000add\n.thumb_set WriteActionPrefix_08018CB8,0x08018cb9\n.thumb_set CopyActionText_08018C24,0x08018c25\n.thumb_set RenderActionText_08015110,0x08015111\n.thumb_set ReorderActionText_0802807C,0x0802807d\n.thumb_set GetActionSelection_08027D10,0x08027d11\n.thumb_set InitializeActionWidget_08017C28,0x08017c29\n.thumb_set DrawActionWidget_08017E80,0x08017e81\n.thumb_set _call_via_r2,0x0814224d\n.thumb_set _call_via_r3,0x08142251\n");

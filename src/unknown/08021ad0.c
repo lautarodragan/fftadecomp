@@ -6,11 +6,7 @@ extern u32 ReleaseNodeOwnedContainer(void *, void *);
 extern u32 ReleaseNodeAllocation(void *, void *);
 extern void *DestroyTreeContainer(void *);
 extern void ReleasePoolAllocation(void *, void *);
-__asm__(".global VisitLinkedNodes\n.thumb_set VisitLinkedNodes, 0x080c7cc1\n"
-        ".global ReleaseNodeOwnedContainer\n.thumb_set ReleaseNodeOwnedContainer, 0x080220b5\n"
-        ".global ReleaseNodeAllocation\n.thumb_set ReleaseNodeAllocation, 0x080220cd\n"
-        ".global DestroyTreeContainer\n.thumb_set DestroyTreeContainer, 0x080c7909\n"
-        ".global ReleasePoolAllocation\n.thumb_set ReleasePoolAllocation, 0x08007171");
+
 void *DestroyActorQueueLists(struct ActorQueueLists *queue)
     __asm__("CoreDependency29_00021AD0");
 void *DestroyActorQueueLists(struct ActorQueueLists *queue)

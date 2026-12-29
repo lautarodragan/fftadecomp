@@ -1,11 +1,14 @@
+#define ADDRESS_02015738 0x02015738
+#define ADDRESS_030028A0 0x030028a0
+
 #include "ffta/unsigned_types.h"
 extern u32 PollSerialSession(void);
-__asm__(".global PollSerialSession\n.thumb_set PollSerialSession, 0x08004d69");
+
 
 u32 IsBattleWorkContinuationBlocked(void) __asm__("CoreFrontier_000C72F8");
 u32 IsBattleWorkContinuationBlocked(void)
 {
-    register u8 *region __asm__("r1") = (u8 *)0x02015738;
+    register u8 *region __asm__("r1") = (u8 *)ADDRESS_02015738;
     u32 flags;
     register u32 masked_flags __asm__("r0");
     register u8 *flags_address __asm__("r0");
@@ -27,7 +30,7 @@ u32 IsBattleWorkContinuationBlocked(void)
     __asm__("" : "+r"(masked_flags) : "r"(flags));
     masked_flags &= flags;
     if (masked_flags != 0 || region[172] > 13) {
-        register u8 *serial_state __asm__("r2") = (u8 *)0x030028a0;
+        register u8 *serial_state __asm__("r2") = (u8 *)ADDRESS_030028A0;
         register u32 counter_offset __asm__("r3");
         /* Keep the native serial-state base separate from its 288/290 offsets. */
         __asm__("" : "+r"(serial_state));

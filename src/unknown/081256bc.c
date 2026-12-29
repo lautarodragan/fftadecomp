@@ -5,4 +5,3 @@ void UpdateAllSceneEntityActions(void)
 {
  UpdateSceneEntityActions(255);
 }
-asm(".global UpdateSceneEntityActions\n.thumb_set UpdateSceneEntityActions,0x081247B5");

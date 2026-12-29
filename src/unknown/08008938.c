@@ -9,8 +9,8 @@ struct SavedOptionsCloseFields {
 struct SavedOptionsContext;
 extern struct SavedOptionsCloseFields gSavedOptionsCloseFields;
 extern struct SavedOptionsContext *gSavedOptionsContext;
-__asm__(".global gSavedOptionsCloseFields\n.set gSavedOptionsCloseFields,0x020020d0");
-__asm__(".global gSavedOptionsContext\n.set gSavedOptionsContext,0x02009188");
+
+
 
 void ClearSavedOptionsContext(void)
 {

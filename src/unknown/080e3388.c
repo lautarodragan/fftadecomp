@@ -30,34 +30,7 @@ extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollAuxiliary(TaskNode *);
 extern void SetRecordFlag(void *,u8);
 extern TaskNode *PollPositioned(TaskNode *);
-__asm__(
- ".global gOpeningDescriptor\n.set gOpeningDescriptor,0x83960a8\n"
- ".global gFirstAuxiliary\n.set gFirstAuxiliary,0x83960f8\n"
- ".global gSecondAuxiliary\n.set gSecondAuxiliary,0x8396102\n"
- ".global gPositionedSequences\n.set gPositionedSequences,0x83960f0\n"
- ".global gStage\n.set gStage,0x839610c\n"
- ".global gDisplayControl\n.set gDisplayControl,0x3000940\n"
- ".global RefreshRecordDirection\n.thumb_set RefreshRecordDirection,0x80de269\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x80d38b5\n"
- ".global ReadRecordPhaseStatus\n.thumb_set ReadRecordPhaseStatus,0x80de489\n"
- ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x80d7a71\n"
- ".global PollManagedTaskChild\n.thumb_set PollManagedTaskChild,0x80d7abd\n"
- ".global StartRecordLayerTask\n.thumb_set StartRecordLayerTask,0x80dc1e9\n"
- ".global PollRecordLayer\n.thumb_set PollRecordLayer,0x80dba5d\n"
- ".global ExtractFirstControlBits\n.thumb_set ExtractFirstControlBits,0x8003a75\n"
- ".global ExtractSecondControlBits\n.thumb_set ExtractSecondControlBits,0x8003a81\n"
- ".global SetDisplayGroupA\n.thumb_set SetDisplayGroupA,0x80034b9\n"
- ".global ReadDisplayMaskWord\n.thumb_set ReadDisplayMaskWord,0x80035a9\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x80dbdc9\n"
- ".global ComputeRecordCenter\n.thumb_set ComputeRecordCenter,0x80dc225\n"
- ".global SetDisplayGroupB\n.thumb_set SetDisplayGroupB,0x8003509\n"
- ".global SetDisplayGroupC\n.thumb_set SetDisplayGroupC,0x8003559\n"
- ".global CreateAuxiliaryTask\n.thumb_set CreateAuxiliaryTask,0x80d3e9d\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x80d6099\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x80dfd8d\n"
- ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x80d3f09\n"
- ".global SetRecordFlag\n.thumb_set SetRecordFlag,0x80dbeb5\n"
- ".global PollPositioned\n.thumb_set PollPositioned,0x80d6135\n");
+
 s32 AdvanceAuthoredRecordLayerTransition(TaskNode *,struct LayerEvent *,struct LayerWork *) __asm__("OriginalActionCallback_000E3388");
 s32 AdvanceAuthoredRecordLayerTransition(TaskNode *parent,struct LayerEvent *event,struct LayerWork *work)
 {

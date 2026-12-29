@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "AdvanceTargetCandidateEnumeration": {
-      "address": 135014509,
-      "kind": "thumb"
-    }
-  }
-}

@@ -13,7 +13,7 @@ struct SelectionBranchGateView {
 };
 extern void SetControlBranchResourceTags_08016E1C(struct SelectionControl *, u8 first, u8 second);
 extern void BindControlBranchResource_08016E4C(struct SelectionControl *, u8 *data, u8 first);
-__asm__(".global SetControlBranchResourceTags_08016E1C\n.thumb_set SetControlBranchResourceTags_08016E1C,0x08016e1d\n.global BindControlBranchResource_08016E4C\n.thumb_set BindControlBranchResource_08016E4C,0x08016e4d");
+
 void ConfigureSelectionBranchResources(struct SelectionBranchGateView *gate,
     struct SelectionControl *control, u8 *data) __asm__("CoreFrontier_00013B7C");
 void ConfigureSelectionBranchResources(struct SelectionBranchGateView *gate,

@@ -15,8 +15,6 @@ typedef char SceneFlagsOffset[(unsigned)&((struct SceneTransactionFrame *)0)->fl
 typedef char TransactionValueOffset[(unsigned)&((struct SceneTransactionRoot *)0)->transaction_value==8?1:-1];
 extern struct SceneTransactionFrame *gSceneFrame;
 extern struct SceneTransactionRoot gSceneTransaction;
-__asm__(".global gSceneFrame\n.set gSceneFrame, 0x0200f450");
-__asm__(".global gSceneTransaction\n.set gSceneTransaction, 0x020020d0");
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \

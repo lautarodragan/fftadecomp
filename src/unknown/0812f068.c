@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 extern s32 QueryPairRate(void *, void *, unsigned int, unsigned int);
-asm(".global QueryPairRate\n.thumb_set QueryPairRate,0x0812c8dd");
+
 
 /* Compare the signed result only after the original wrapping word shift. */
 s32 ReadDoubleEffectPairRate(void *actor, void *target)

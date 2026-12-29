@@ -40,7 +40,7 @@ struct SelectionCacheValuesView {
 extern struct ManagedSelectionCacheView *gManagedSelection;
 extern void SetSelectionControlMode_08017508(void *control, u32 mode);
 extern void BeginManagedSelectionMode_080253B0(u8 mode, struct TaskNode *parent);
-__asm__(".global gManagedSelection\n.set gManagedSelection,0x0200f438\n.global SetSelectionControlMode_08017508\n.thumb_set SetSelectionControlMode_08017508,0x08017509\n.global BeginManagedSelectionMode_080253B0\n.thumb_set BeginManagedSelectionMode_080253B0,0x080253b1");
+
 typedef char cache_offset_check[(u32)&((struct ManagedSelectionCacheView *)0)->cached == 0x444 ? 1 : -1];
 typedef char choice_offset_check[(u32)&((struct SelectionPayloadView *)0)->choice == 82 ? 1 : -1];
 typedef char option_offset_check[(u32)&((struct SelectionPayloadView *)0)->option == 105 ? 1 : -1];

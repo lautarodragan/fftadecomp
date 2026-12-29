@@ -25,10 +25,10 @@ extern u32 NextRandom(void);
 extern u32 ExcludedUnitStateA(const CoordinateUnit *);
 extern u32 ExcludedUnitStateB(const CoordinateUnit *);
 extern u32 DirectionFromDeltas(s8,s8);
-__asm__(".global NextRandom\n.thumb_set NextRandom, 0x08002805");
-__asm__(".global ExcludedUnitStateA\n.thumb_set ExcludedUnitStateA, 0x080c8281");
-__asm__(".global ExcludedUnitStateB\n.thumb_set ExcludedUnitStateB, 0x080cd92d");
-__asm__(".global DirectionFromDeltas\n.thumb_set DirectionFromDeltas, 0x0809d6bd");
+
+
+
+
 
 
 /* Select a direction toward the first strictly nearest eligible candidate.

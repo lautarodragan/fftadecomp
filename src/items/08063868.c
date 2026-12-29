@@ -13,8 +13,8 @@ typedef char ChoiceOffset[(unsigned)&((struct SceneRecoveryFrame *)0)->choice_ob
 typedef char FlagsOffset[(unsigned)&((struct SceneRecoveryFrame *)0)->flags==84?1:-1];
 extern u32 gSceneFrameAddress;
 extern void ResetSceneChoiceObject(void *object);
-__asm__(".global gSceneFrameAddress\n.set gSceneFrameAddress, 0x0200f450");
-__asm__(".global ResetSceneChoiceObject\n.thumb_set ResetSceneChoiceObject, 0x08066029");
+
+
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \

@@ -25,11 +25,9 @@ typedef char previous_offset_check[((unsigned long)&((ChoiceFlowContext *)0)->pr
 typedef char record_offset_check[((unsigned long)&((ChoiceFlowContext *)0)->associated_record == 2184) ? 1 : -1];
 extern ChoiceFlowContext * volatile gChoiceFlowContext;
 extern void * volatile gContentState;
-__asm__(".global gChoiceFlowContext\n.set gChoiceFlowContext, 0x0200f450");
 extern u8 PollChoiceFlowInput(void *input);
 extern void RequestFlowMode(u16 mode);
 extern void *SelectFlowContentRecord(void);
-__asm__(".global PollChoiceFlowInput\n.thumb_set PollChoiceFlowInput, 0x080c73d9\n.global RequestFlowMode\n.thumb_set RequestFlowMode, 0x080c71b5\n.global SelectFlowContentRecord\n.thumb_set SelectFlowContentRecord, 0x08061c9d");
 extern u8 GetGameFlag(u16 flag);
 extern void SetGameFlag(u16 flag, u16 value);
 #endif

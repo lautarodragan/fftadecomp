@@ -23,4 +23,3 @@ int ContentUnitCoordinateSelectCallback(void *list_node,
     }
     return 1;
 }
-asm(".global ReadListOwnerPayloadWord\n.thumb_set ReadListOwnerPayloadWord,0x080C7B75\n");

@@ -11,7 +11,7 @@ struct BattleTransitionHalfwordView {
     u8 flags;
 };
 extern struct BattleTransitionHalfwordView gBattleTransition;
-asm(".global gBattleTransition\n.set gBattleTransition,0x0200ffc8");
+
 
 void BeginBattleTransition(void)
 {

@@ -23,4 +23,3 @@ void StartSceneOpcode12Dialog(u8 *scene,u32 raw_mode,u32 raw_message)
     event.message=message;
     CreateSceneGroup(SceneDialogCallback,180,&event,*(void **)(scene+8));
 }
-asm(".global CreateSceneGroup\n.thumb_set CreateSceneGroup,0x08121b8d\n.global SceneDialogCallback\n.thumb_set SceneDialogCallback,0x08125fa9\n");

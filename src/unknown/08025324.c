@@ -1,3 +1,6 @@
+#define ADDRESS_0200F438 0x0200f438U
+#define ADDRESS_0836D4B8 0x0836d4b8U
+
 typedef unsigned int u32;
 typedef struct TaskGroup TaskGroup;
 typedef struct SceneTaskStorage {
@@ -8,9 +11,9 @@ typedef struct SceneTaskStorage {
 extern void *AllocateGlobalPoolBytes(u32 amount);
 extern TaskGroup *CreateTaskGroup(void *storage, u32 amount);
 extern void CallClearViaR2(void *storage, u32 amount, void (*clear)(void *, u32));
-__asm__(".global AllocateGlobalPoolBytes\n.thumb_set AllocateGlobalPoolBytes, 0x08022841\n.global CreateTaskGroup\n.thumb_set CreateTaskGroup, 0x08005c15\n.global CallClearViaR2\n.thumb_set CallClearViaR2, 0x0814224d");
-#define CURRENT_STORAGE (*(SceneTaskStorage **)0x0200f438U)
-#define CLEAR_CALLBACK (*(void (**)(void *, u32))0x0836d4b8U)
+
+#define CURRENT_STORAGE (*(SceneTaskStorage **)ADDRESS_0200F438)
+#define CLEAR_CALLBACK (*(void (**)(void *, u32))ADDRESS_0836D4B8)
 void InitializeSceneTaskStorage(u32 amount) __asm__("SceneRegisteredRoot_00025324");
 void InitializeSceneTaskStorage(u32 amount)
 {
@@ -18,7 +21,7 @@ void InitializeSceneTaskStorage(u32 amount)
     u32 storage_bytes;
     CURRENT_STORAGE = (SceneTaskStorage *)allocation;
     {
-        register void (**clear_cell)(void *, u32) __asm__("r0") = (void (**)(void *, u32))0x0836d4b8U;
+        register void (**clear_cell)(void *, u32) __asm__("r0") = (void (**)(void *, u32))ADDRESS_0836D4B8;
         register u32 clear_amount __asm__("r1") = 1160;
         /* Defined call operands: retain the original cell/count setup before
            dereferencing the callback; the retained count remains ordinary C. */

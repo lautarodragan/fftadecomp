@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ResolutionCommonRule": {
-      "address": 135467553,
-      "kind": "thumb"
-    }
-  }
-}

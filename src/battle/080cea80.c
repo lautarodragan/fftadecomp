@@ -1,33 +1,63 @@
-#include "battle/interfaces/080cea80_bindings.h"
-void RefreshModeRandomStateAndUnitReferences(u8 mode) __asm__("CoreDependency29_000CEA80");
-void RefreshModeRandomStateAndUnitReferences(u8 mode)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080CEA80.c
+ * Original SHA-256: 8ec0d535066fa09e6e8262a84b2107175a6480de05649a72e91216a52273e6cc
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x98];
+    u32 primary_random;
+    u32 secondary_random;
+    u16 index;
+    u16 override_index;
+    u8 unknown_A4[2];
+    u8 values[2];
+    u8 record_indices[3];
+} SelectionState;
+
+extern SelectionState g_state_020020D0;
+typedef struct {
+    u8 unknown_00[0x438];
+    u16 count;
+} CountView;
+
+extern const CountView g_table_0854CD7C;
+extern const u16 g_table_085273D8[][7];
+
+u32 func_08002804(void);
+void func_080C9574(u16 bitIndex, u16 enabled);
+s32 func_080C7EA4(const void *object, u32 selector);
+void func_080C9E00(void *object);
+
+void func_080CEA80(u8 flag)
 {
-    u32 seed = (s16)NextRandom15();
-    seed |= NextRandom15() << 16;
-    if (mode != 0) {
-        struct ModeRandomState *state = &gModeRandomState;
-        u8 *unit;
-        u32 count;
-        state->active_seed = seed;
-        if (NextRandom15() & 1)
-            SetGameFlag(0x5a5, 1);
-        /* Original save-region-relative base of the primary unit roster. */
-        unit = (u8 *)((u32)state - 0x2050);
-        count = gContentBank.unit_count;
+    u32 random_value = (s16)func_08002804();
+
+    random_value |= func_08002804() << 16;
+    if (flag) {
+        u8 *record;
+        u16 count;
+
+        g_state_020020D0.primary_random = random_value;
+        if (func_08002804() & 1)
+            func_080C9574(0x5A5, 1);
+        record = (u8 *)((u32)&g_state_020020D0 - 0x2050);
+        count = g_table_0854CD7C.count;
         if (count != 0) {
-            u32 remaining = count;
+            s32 remaining = count;
             do {
-            if (((const struct UnitCategoryRecord *)0x085273d8)[ReadUnitField(unit, 1)].category == 0)
-                AssignUnitReferenceAvoidingRosterDuplicates(unit);
-            --remaining;
-            /* Original caller-saved r0 materializes the264-byte roster stride. */
-            __asm__ volatile ("mov r0, #132\n\tlsl r0, r0, #1\n\tadd %0, %0, r0"
-                              : "+r" (unit) : : "r0", "cc");
+            if (*(const u8 *)g_table_085273D8[func_080C7EA4(record, 1)] == 0)
+                func_080C9E00(record);
+            remaining--;
+            record += 0x108;
             } while (remaining != 0);
         }
     } else {
-        gModeRandomState.other_seed = seed;
-        if (NextRandom15() & 1)
-            SetGameFlag(0x5a6, 1);
+        g_state_020020D0.secondary_random = random_value;
+        if (func_08002804() & 1)
+            func_080C9574(0x5A6, 1);
     }
 }

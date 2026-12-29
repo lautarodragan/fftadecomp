@@ -28,11 +28,13 @@ typedef struct {
 #define ApplicationHalf(object, offset) (*(volatile u16 *)((u8 *)(object) + (offset)))
 #define ApplicationWord(object, offset) (*(volatile u32 *)((u8 *)(object) + (offset)))
 #define ApplicationAmount(context) (*(volatile s16 *)((u8 *)(context) + 32 + 2 * (context)->amount_index))
+#define FFTA_APPLICATION_COPY_SLOT_ADDRESS_0836D4BC 0x0836d4bc
+#define FFTA_APPLICATION_CLEAR_SLOT_ADDRESS_0836D4B8 0x0836d4b8
 /* Runtime IWRAM copy/clear pointers are loaded on every call. */
 #define ApplicationCopy(destination, source, count) \
-    (*(void (**)(void *, const void *, u32))0x0836d4bc)((destination), (source), (count))
+    (*(void (**)(void *, const void *, u32))FFTA_APPLICATION_COPY_SLOT_ADDRESS_0836D4BC)((destination), (source), (count))
 #define ApplicationClear(destination, count) \
-    (*(void (**)(void *, u32))0x0836d4b8)((destination), (count))
+    (*(void (**)(void *, u32))FFTA_APPLICATION_CLEAR_SLOT_ADDRESS_0836D4B8)((destination), (count))
 
 u32 IP03_RandomWord(void);
 void * RetailCall_08022840(u32 bytes);

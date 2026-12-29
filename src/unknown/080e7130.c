@@ -62,4 +62,3 @@ u32 RemainingBand43_000E7130(Task *task,Event *event,Work *work)
  }
  return 0;
 }
-__asm__(".global project\n.thumb_set project,0x080dd749\n.global model\n.thumb_set model,0x080d5e81\n.global depth\n.thumb_set depth,0x08011059\n.global record_flag\n.thumb_set record_flag,0x080dd685\n.global record_value\n.thumb_set record_value,0x080dd4d5\n.global optional\n.thumb_set optional,0x080df90d\n.global create\n.thumb_set create,0x080dcfe5\n.global script\n.thumb_set script,0x080dfd8d\n.global finish_models\n.thumb_set finish_models,0x080d5f25\n.global poll\n.thumb_set poll,0x080dba5d\n.global ModelDefinition\n.set ModelDefinition,0x084f6130\n.global EffectSequences\n.set EffectSequences,0x08397790\n.global ScriptSequence\n.set ScriptSequence,0x083977dc");

@@ -32,7 +32,3 @@ void ApplyActorVariantAction(struct ActorActionView *actor_argument, u32 directi
     asm("" : "+r"(direction));
     RefreshActorDirectionForFlags(actor, (s8)direction);
 }
-asm(".global ResolveActor\n.thumb_set ResolveActor,0x080dd351\n"
-    ".global ApplyMappedActorDefaultAction\n.thumb_set ApplyMappedActorDefaultAction,0x080de33d\n"
-    ".global ReadActorFlag15\n.thumb_set ReadActorFlag15,0x080dd73d\n"
-    ".global RefreshActorDirectionForFlags\n.thumb_set RefreshActorDirectionForFlags,0x080de279\n");

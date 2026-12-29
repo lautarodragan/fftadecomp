@@ -8,5 +8,3 @@ typedef struct EffectContext {
 } EffectContext;
 extern void RecordEffectMetadata(EffectContext *context, s32 index);
 extern void SetUnitStateEDBit0(void *unit, u32 value);
-__asm__(".thumb_set RecordEffectMetadata, 0x08131dd5\n"
-        ".thumb_set SetUnitStateEDBit0, 0x080ce285\n");

@@ -1,3 +1,7 @@
+#define ADDRESS_0839BAA8 0x0839BAA8
+#define ADDRESS_0839BAF0 0x0839BAF0
+#define ADDRESS_0839BB08 0x0839BB08
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -48,7 +52,7 @@ u32 AdvanceActorSetupAndChildSequence(TaskNode *task,struct ActorSetupEvent *eve
         work->record=event->record;
         count=6;
         if(work->variant!=0) count=0;
-        work->initial=CreateActorSetupInitial(work->record,(const void *)0x0839BAA8,count,0,0,task);
+        work->initial=CreateActorSetupInitial(work->record,(const void *)ADDRESS_0839BAA8,count,0,0,task);
         break;
     }
     case 1:
@@ -66,8 +70,8 @@ u32 AdvanceActorSetupAndChildSequence(TaskNode *task,struct ActorSetupEvent *eve
         SetActorSetupPhase(work->actor,1);
         ProjectActorSetupPosition(work->actor,&x,&y);
         work->projected=CreateActorSetupProjected(x,y,0,1,1,&work->resource,
-                                                 (const void *)0x0839BAF0,task);
-        work->stage=CreateActorSetupStage((const void *)0x0839BB08,1,4,0,task);
+                                                 (const void *)ADDRESS_0839BAF0,task);
+        work->stage=CreateActorSetupStage((const void *)ADDRESS_0839BB08,1,4,0,task);
         work->timer=20;
         event->phase++;
         break;
@@ -97,19 +101,19 @@ u32 AdvanceActorSetupAndChildSequence(TaskNode *task,struct ActorSetupEvent *eve
     return 0;
 }
 
-__asm__(".global CreateActorSetupInitial\n.thumb_set CreateActorSetupInitial,0x080e03f9");
-__asm__(".global CleanupActorSetupInputs\n.thumb_set CleanupActorSetupInputs,0x080d38b5");
-__asm__(".global PollActorSetupInitial\n.thumb_set PollActorSetupInitial,0x080e05dd");
-__asm__(".global IsActorSetupUnavailable\n.thumb_set IsActorSetupUnavailable,0x080d3b55");
-__asm__(".global GetActorSetupActor\n.thumb_set GetActorSetupActor,0x080dd47d");
-__asm__(".global SetActorSetupParameter\n.thumb_set SetActorSetupParameter,0x080de10d");
-__asm__(".global SetActorSetupPhase\n.thumb_set SetActorSetupPhase,0x080de3bd");
-__asm__(".global ProjectActorSetupPosition\n.thumb_set ProjectActorSetupPosition,0x080dbdc9");
-__asm__(".global CreateActorSetupProjected\n.thumb_set CreateActorSetupProjected,0x080d6099");
-__asm__(".global CreateActorSetupStage\n.thumb_set CreateActorSetupStage,0x080dfd8d");
-__asm__(".global CountActorSetupTargets\n.thumb_set CountActorSetupTargets,0x080d8859");
-__asm__(".global ActorSetupChild\n.thumb_set ActorSetupChild,0x080e4055");
-__asm__(".global CreateActorSetupTask\n.thumb_set CreateActorSetupTask,0x08005b6d");
-__asm__(".global PollActorSetupProjected\n.thumb_set PollActorSetupProjected,0x080d6135");
-__asm__(".global PollActorSetupChild\n.thumb_set PollActorSetupChild,0x080e051d");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

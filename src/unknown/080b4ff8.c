@@ -67,5 +67,3 @@ void StepBattleColorOscillation(struct BattleColorOscillation *state, u32 bank)
         color++;
     } while (entry <= 15);
 }
-
-asm(".global BattleColorShadow\n.set BattleColorShadow, 0x03003a64\n");

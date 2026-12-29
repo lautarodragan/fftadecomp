@@ -1,150 +1,166 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,pad;void *record;} Event;
-typedef struct Tween {u32 current;u8 opaque4[40];} Tween;
-typedef struct Work {u8 active,pad1;u16 timer,seed,rows[160];u8 step_a,step_b;u16 phase,unknown330;void *record;Tween motion,fade_a,fade_b;void *scan_a,*scan_b,*aux_a,*aux_b;} Work;
-typedef struct Template {u8 opaque0[16];const u16 *seed;u8 opaque20[12];} Template;
-extern const Template InitialTemplate __asm__("0x08149CE8");
-typedef struct Shadow {u16 control;u8 pad2[72];volatile u8 b74,b75,b76,b77;} Shadow;
-#define SHADOW ((Shadow*)0x03000940)
-u32 RemainingBand43_000ED4E8(void *,Event *,Work *);
-void *RetailCall_080d9914(u32,u32,void *);void RetailCall_080d9ba8(void *,u32);void *RetailCall_080d9a24(u32,u32,u32,u32,void *);
-void RetailCall_0801e610(u8 *,u8 *);u32 RetailCall_080035f8(u32);u32 RetailCall_080035a8(u32);
-void RetailCall_080075cc(Tween *,s32,s32,s32,s32);void RetailCall_080076a0(Tween *);u32 RetailCall_08007880(Tween *);
-void *RetailCall_080dfd8c(const void *,u32,u32,u32,void *);void RetailCall_080d9b38(void *);
-void RetailCall_080ed308(Work *);void RetailCall_080ed3b8(Work *);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080ED4E8.c
+ * Original SHA-256: aa13c2f5a15e2b317b226d8b9490ae7e7eb95eb2ef6a0b5e0b0ba3c8bd5e3d74
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+#include "abi/upstream/shubshub/control_flags.h"
 
-u32 RemainingBand43_000ED4E8(void *parent_in,Event *event_in,Work *work_in) {
-    register void *parent asm("r9") = parent_in;
-    register Event *event asm("r6") = event_in;
-    Work *work = work_in;
-    s32 phase,next_phase;
-    asm("" : "+r"(parent), "+r"(event));
-    phase=event->phase;
-    switch(phase) {
-    case 0: {
-        Template initial=InitialTemplate;
-        volatile u8 layer_a,layer_b;
-        u32 seed_value,mask,initial_layer;
-        register u32 shadow_zero asm("r10");
-        void *scan_a,*scan_b;
-        u16 row,value;
-        register Shadow *shadow asm("r8");
-        register Shadow *first_shadow asm("r3");
-        seed_value=*initial.seed;
-        shadow_zero=0;
-        asm("" : "+r"(shadow_zero));
-        work->seed=seed_value;
-        scan_a=RetailCall_080d9914(2,0,parent);
-        RetailCall_080d9ba8(scan_a,1);
-        work->scan_a=scan_a;
-        scan_b=RetailCall_080d9a24(0,16,0,0,parent);
-        asm volatile("add r0, sp, #36\n\tmov r1, sp\n\tadd r1, #37\n\tbl RetailCall_0801e610" : : : "r0", "r1", "r2", "r3", "lr", "cc", "memory");
-        initial_layer=RetailCall_080035f8(2);
-        first_shadow=SHADOW;
-        shadow=first_shadow;
-        asm("" : "+r"(first_shadow), "+r"(shadow));
-        first_shadow->b74=initial_layer|64;
-        mask=RetailCall_080035f8(layer_a);
-        mask|=RetailCall_080035f8(layer_b);
-        { register u32 actual_mask asm("r4") = mask;
-          asm volatile("mov r0, #48\n\tmov r2, r8\n\tadd r2, #75\n\tldrb r1, [r2]\n\torr r4, r0\n\tstrb r4, [r2]\n\tmov r0, r8\n\tadd r0, #76\n\tldrb r1, [r0]\n\tmov r4, r10\n\tstrb r4, [r0]" : "+r"(actual_mask) : "r"(shadow), "r"(shadow_zero) : "r0", "r1", "r2", "cc", "memory"); }
-        asm volatile("mov r1, r8\n\tadd r1, #77\n\tldrb r0, [r1]\n\tmov r0, #16\n\tstrb r0, [r1]" : : "r"(shadow) : "r0", "r1", "cc", "memory");
-        asm volatile("mov r1, #236\n\tlsl r1, r1, #1\n\tadd r0, %0, r1\n\tstr %1, [r0]" : : "r"(work), "r"(scan_b) : "r0", "r1", "cc", "memory");
-        { register Tween *actual_motion asm("r0");
-          asm volatile("mov r2, #168\n\tlsl r2, r2, #1\n\tadd %0, %1, r2" : "=r"(actual_motion) : "r"(work) : "r2", "cc");
-          RetailCall_080075cc(actual_motion,160,0,-31,30); }
-        work->active=1;
-        value=0;row=0;
-        do {
-            work->rows[row]=value;
-            if(row&1)value=(u16)(value-1);
-            row=(u16)(row+1);
-        }while(row<=159);
-        work->record=event->record;
-        work->aux_a=RetailCall_080dfd8c((void*)0x083993AC,1,4,0,parent);
+// 0x080ED4E8..0x080ED7AE: 710 bytes, 355 instructions plus literal pools.
+
+typedef struct {
+    u16 step;
+    u16 unknown_02;
+    u16 *samples;
+} Command080ED4E8;
+
+typedef struct LineState {
+    s32 x;
+    s32 y;
+    s32 endX;
+    s32 endY;
+    s32 stepX;
+    s32 stepY;
+    s32 deltaX;
+    s32 deltaY;
+    s32 accumulator;
+    s32 error;
+    s32 remaining;
+} LineState;
+
+typedef struct {
+    u8 active;
+    u8 unknown_01;
+    u16 timer;
+    s16 base;
+    s16 offsets[160];
+    u8 phase_a;
+    u8 phase_b;
+    u16 phase_c;
+    u8 unknown_14A[2];
+    u16 *samples;
+    LineState fade;
+    LineState first;
+    LineState second;
+    void *scanline_task;
+    void *window;
+    void *effect;
+    void *closing;
+} Wave080ED4E8;
+
+/* data_08149CE8 holds &g_control_flags_03000940.bg0hofs .. .bg3vofs. */
+typedef struct {
+    u16 *registers[8];
+} ScrollRegisters;
+
+extern const ScrollRegisters data_08149CE8;
+extern const u8 data_083993AC[];
+extern const u8 data_083993B4[];
+extern void *func_080D9914(u8 first, u8 second, void *parent);
+extern void func_080D9BA8(void *task, u8 value);
+extern void *func_080D9A24(u8 first, u8 second, u8 count, const void *entries, void *parent);
+extern void func_0801E610(u8 *first, u8 *second);
+extern u16 func_080035F8(u8 layer);
+extern u16 func_080035A8(u8 layer);
+extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void func_080076A0(LineState *state);
+extern u32 func_08007880(const void *state);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern void func_080D9B38(void *);
+extern void func_080ED308(Wave080ED4E8 *);
+extern void func_080ED3B8(Wave080ED4E8 *);
+
+static inline void set_blend_targets(void)
+{
+    u8 first;
+    u8 second;
+
+    func_0801E610(&first, &second);
+    g_control_flags_03000940.bldcnt_lo = 0x40 | func_080035F8(2);
+    g_control_flags_03000940.bldcnt_hi =
+        func_080035F8(first) | func_080035F8(second) | 0x30;
+}
+
+u32 func_080ED4E8(void *owner, Command080ED4E8 *command, Wave080ED4E8 *wave)
+{
+    ScrollRegisters registers;
+    u16 offset;
+    u16 i;
+    u16 line;
+    void *task;
+    void *window;
+
+    switch (command->step) {
+    case 0:
+        registers = data_08149CE8;
+        wave->base = *registers.registers[4];
+        task = func_080D9914(2, 0, owner);
+        func_080D9BA8(task, 1);
+        wave->scanline_task = task;
+        window = func_080D9A24(0, 16, 0, 0, owner);
+        set_blend_targets();
+        g_control_flags_03000940.bldalpha_lo = 0;
+        g_control_flags_03000940.bldalpha_hi = 16;
+        wave->window = window;
+        func_080075CC(&wave->fade, 160, 0, -31, 30);
+        wave->active = 1;
+        offset = 0;
+        for (i = 0; i < 160; i++) {
+            wave->offsets[i] = offset;
+            if (i & 1)
+                offset--;
+        }
+        wave->samples = command->samples;
+        wave->effect = func_080DFD8C(data_083993AC, 1, 4, 0, owner);
         break;
-    }
-    case 1:break;
-    case 256: {
-        Tween *motion=&work->motion;
-        RetailCall_080076a0(motion);
-        RetailCall_080ed308(work);
-        if(RetailCall_08007880(motion)) {
-            register s32 advanced_phase asm("r0");
-            work->timer=210;
-            RetailCall_080d9b38(work->scan_b);
-            advanced_phase=event->phase+1;
-            asm("" : "+r"(advanced_phase));
-            next_phase=advanced_phase;goto store_phase;
+    case 1:
+        break;
+    case 0x100:
+        func_080076A0(&wave->fade);
+        func_080ED308(wave);
+        if (func_08007880(&wave->fade)) {
+            wave->timer = 210;
+            func_080D9B38(wave->window);
+            command->step++;
         }
         break;
-    }
-    case 257: {
-        register s32 advanced_phase asm("r0");
-        SHADOW->b76=16;SHADOW->b77=16;
-        advanced_phase=event->phase+1;
-        asm("" : "+r"(advanced_phase));
-        next_phase=advanced_phase;goto store_phase;
-    }
-    case 258: {
-        u32 remaining=work->timer-1;
-        work->timer=remaining;
-        if(!(u16)remaining) {
-            register s32 advanced_phase asm("r0");
-            work->timer=10;
-            RetailCall_080075cc(&work->fade_a,16,0,0,15);
-            RetailCall_080075cc(&work->fade_b,16,0,16,15);
-            work->aux_b=RetailCall_080dfd8c((void*)0x083993B4,3,4,0,parent);
-            advanced_phase=event->phase+1;
-            asm("" : "+r"(advanced_phase));
-            next_phase=advanced_phase;goto store_phase;
+    case 0x101:
+        g_control_flags_03000940.bldalpha_lo = 16;
+        g_control_flags_03000940.bldalpha_hi = 16;
+        command->step++;
+        break;
+    case 0x102:
+        if (--wave->timer == 0) {
+            wave->timer = 10;
+            func_080075CC(&wave->first, 16, 0, 0, 15);
+            func_080075CC(&wave->second, 16, 0, 16, 15);
+            wave->closing = func_080DFD8C(data_083993B4, 3, 4, 0, owner);
+            command->step++;
         }
         break;
-    }
-    case 259: {
-        u16 row=0;
-        u32 remaining;
-        Tween *fade_a;
-        register Shadow *fade_shadow asm("r4");
-        do {
-            work->rows[row]+=4;
-            row=(u16)(row+1);
-        }while(row<=159);
-        remaining=work->timer;
-        if(!remaining) goto fade_now;
-        --remaining;work->timer=remaining;
-        if(!(u16)remaining) {
-fade_now:
-            RetailCall_080076a0(&work->fade_a);
-            RetailCall_080076a0(&work->fade_b);
+    case 0x103:
+        for (line = 0; line < 160; line++)
+            wave->offsets[line] += 4;
+        if (wave->timer == 0 || --wave->timer == 0) {
+            func_080076A0(&wave->first);
+            func_080076A0(&wave->second);
         }
-        fade_shadow=SHADOW;
-        asm("" : "+r"(fade_shadow));
-        fade_a=&work->fade_a;
-        fade_shadow->b76=fade_a->current;
-        { register u32 fade_b_value asm("r1") = work->fade_b.current;
-          register volatile u8 *fade_byte asm("r3") = &fade_shadow->b77;
-          asm("" : "+r"(fade_b_value), "+r"(fade_byte));
-          (void)*fade_byte;
-          *fade_byte=fade_b_value; }
-        if(RetailCall_08007880(fade_a)) {
-            register s32 advanced_phase asm("r0");
-            fade_shadow->control&=~RetailCall_080035a8(2);
-            advanced_phase=event->phase+1;
-            asm("" : "+r"(advanced_phase));
-            next_phase=advanced_phase;goto store_phase;
+        g_control_flags_03000940.bldalpha_lo = wave->first.x;
+        g_control_flags_03000940.bldalpha_hi = wave->second.x;
+        if (func_08007880(&wave->first)) {
+            g_control_flags_03000940.display &= ~func_080035A8(2);
+            command->step++;
         }
         break;
-    }
-    case 260:
-        work->active=0;
-        RetailCall_080d9b38(work->scan_a);
-        next_phase=2;
-store_phase:
-        event->phase=next_phase;
+    case 0x104:
+        wave->active = 0;
+        func_080D9B38(wave->scanline_task);
+        command->step = 2;
         break;
     }
-    if(work->active)RetailCall_080ed3b8(work);
+    if (wave->active)
+        func_080ED3B8(wave);
     return 0;
 }
-asm(".global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_080035f8\n.thumb_set RetailCall_080035f8, 0x080035f9\n.global RetailCall_080075cc\n.thumb_set RetailCall_080075cc, 0x080075cd\n.global RetailCall_080076a0\n.thumb_set RetailCall_080076a0, 0x080076a1\n.global RetailCall_08007880\n.thumb_set RetailCall_08007880, 0x08007881\n.global RetailCall_0801e610\n.thumb_set RetailCall_0801e610, 0x0801e611\n.global RetailCall_080d9914\n.thumb_set RetailCall_080d9914, 0x080d9915\n.global RetailCall_080d9a24\n.thumb_set RetailCall_080d9a24, 0x080d9a25\n.global RetailCall_080d9b38\n.thumb_set RetailCall_080d9b38, 0x080d9b39\n.global RetailCall_080d9ba8\n.thumb_set RetailCall_080d9ba8, 0x080d9ba9\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c, 0x080dfd8d\n.global RetailCall_080ed308\n.thumb_set RetailCall_080ed308, 0x080ed309\n.global RetailCall_080ed3b8\n.thumb_set RetailCall_080ed3b8, 0x080ed3b9\n");

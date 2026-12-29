@@ -11,19 +11,6 @@ extern void *AllocateModal(u32);
 extern void ReleaseModal(void*),BeginTransition(void),BeginModal(void*),RebuildBattleState(void),CallCopyViaR3(void*,const void*,u32,u32);
 extern u8 TransitionReady(void),ModalReady(void);
 extern const u8 *GetModeRecord(u8);
-__asm__(".global gScene\n.set gScene,0x0200F390");
-__asm__(".global gGame\n.set gGame,0x020020D0");
-__asm__(".global gCopyRoutine\n.set gCopyRoutine,0x0836D4BC");
-__asm__(".global gCopyScratch\n.set gCopyScratch,0x030039F8");
-__asm__(".global AllocateModal\n.thumb_set AllocateModal,0x08022841");
-__asm__(".global ReleaseModal\n.thumb_set ReleaseModal,0x08022855");
-__asm__(".global BeginTransition\n.thumb_set BeginTransition,0x080A9549");
-__asm__(".global BeginModal\n.thumb_set BeginModal,0x0800975D");
-__asm__(".global RebuildBattleState\n.thumb_set RebuildBattleState,0x08023131");
-__asm__(".global CallCopyViaR3\n.thumb_set CallCopyViaR3,0x08142251");
-__asm__(".global TransitionReady\n.thumb_set TransitionReady,0x080A9589");
-__asm__(".global ModalReady\n.thumb_set ModalReady,0x08008881");
-__asm__(".global GetModeRecord\n.thumb_set GetModeRecord,0x080CBA85");
 
 u32 AdvanceSavedModeSelection(void)
 {

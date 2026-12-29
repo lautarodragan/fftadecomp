@@ -12,7 +12,7 @@ extern const struct AbilityName *const gAbilityNameLists[];
 extern const u16 gCatalogCodes[],gOtherCodes[];
 extern const struct PackedCode gPackedCodes[];
 extern u32 GetItemProperty(u16,u8);
-__asm__(".global gCodeSelectionRoot\n.set gCodeSelectionRoot,0x0200f438\n.global gAbilityNameLists\n.set gAbilityNameLists,0x0851ba84\n.global gCatalogCodes\n.set gCatalogCodes,0x0852a13e\n.global gOtherCodes\n.set gOtherCodes,0x0852a212\n.global gPackedCodes\n.set gPackedCodes,0x08527244\n.global GetItemProperty\n.thumb_set GetItemProperty,0x080ca7a5");
+
 typedef char check_cell4[sizeof(union SelectionCell)==4?1:-1];
 typedef char check_name8[sizeof(struct AbilityName)==8?1:-1];
 typedef char check_cellsoffset[(u32)&((struct SelectionContext *)0)->cells==148?1:-1];

@@ -42,12 +42,3 @@ u32 ProcessSceneActorHeightTransition(TaskNode *unused_task,
     }
     return 0;
 }
-
-asm(".global ResolveSceneUnit\n.thumb_set ResolveSceneUnit,0x08125579\n"
-    ".global GetBattleActionRegistry\n.thumb_set GetBattleActionRegistry,0x08096d7d\n"
-    ".global FindPrimaryActor\n.thumb_set FindPrimaryActor,0x08099561\n"
-    ".global SquareRootWord\n.thumb_set SquareRootWord,0x08141899\n"
-    ".global DivideSignedWord\n.thumb_set DivideSignedWord,0x081426b9\n"
-    ".global InitializeSceneStep\n.thumb_set InitializeSceneStep,0x08007621\n"
-    ".global AdvanceSceneStep\n.thumb_set AdvanceSceneStep,0x080076f5\n"
-    ".global IsSceneStepComplete\n.thumb_set IsSceneStepComplete,0x08007895\n");

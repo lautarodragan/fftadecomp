@@ -1,3 +1,4 @@
+#define ADDRESS_03000940 0x03000940
 typedef unsigned short u16;
 typedef struct {
     u16 displayControl;
@@ -11,7 +12,7 @@ typedef struct {
  * Selective volatile fields preserve the original ordered halfword accesses. */
 void CoreGlobal36_00089540(void)
 {
-    RosterDisplayShadow *shadow = (RosterDisplayShadow *)0x03000940;
+    RosterDisplayShadow *shadow = (RosterDisplayShadow *)ADDRESS_03000940;
     shadow->layer0 = 0xAE0B;
     shadow->layer1 = 0xAC0A;
     shadow->layer2 = 0x2B09;

@@ -5,12 +5,11 @@ struct OccupancyOwner { u8 unknown_00[16]; void *actors; };
 struct Actor { u8 unknown_00[60]; void *grid; u8 unknown_40[64]; struct OccupancyOwner *occupancy; };
 struct RouteCell { s8 x, y; u8 unknown_02[2]; };
 struct OccupancyQuery { u32 unknown_00; s8 x, y; u16 unknown_06; struct Actor *occupant; };
-extern int ReadGridCell(void *, int, int) __asm__("0x08149384");
-extern int TraceRoute(void *, struct RouteCell *, int, int) __asm__("0x081492d0");
-extern int CheckBattleCoordinateGate(struct Actor *, int, int, int) __asm__("0x08097504");
+extern int ReadGridCell(void *, int, int) __asm__("Import_080989AC_ReadGridCell");
+extern int TraceRoute(void *, struct RouteCell *, int, int) __asm__("Import_080989AC_TraceRoute");
+extern int CheckBattleCoordinateGate(struct Actor *, int, int, int) __asm__("Import_080989AC_CheckCoordinateGate");
 extern int FindCoordinateOccupant(void *, struct OccupancyQuery *) __asm__("CoordinateOccupantCallback");
-__asm__(".thumb_set CoordinateOccupantCallback, 0x0809abb1");
-extern void VisitActors(void *, int (*)(void *, struct OccupancyQuery *), struct OccupancyQuery *) __asm__("0x080c7cc0");
+extern void VisitActors(void *, int (*)(void *, struct OccupancyQuery *), struct OccupancyQuery *) __asm__("Import_080989AC_VisitActors");
 int SelectUsableRoutePrefix(struct Actor *actor, u8 initial_x, u8 initial_y, u8 limit, struct RouteCell *route) __asm__("CoreFrontier_000989AC");
 int SelectUsableRoutePrefix(struct Actor *actor, u8 initial_x, u8 initial_y, u8 limit, struct RouteCell *route)
 {

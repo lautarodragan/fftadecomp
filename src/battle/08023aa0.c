@@ -1,40 +1,53 @@
-#include "ffta/unsigned_types.h"
-typedef short s16;
-struct PairSceneState { u8 unused0, active, result_flags, kind, unused4, unused5, stage; };
-extern struct PairSceneState PairSceneState;
-extern void CreatePairChooser_0802F400(u32);
-extern u32 PollPairChooser_0802F560(void);
-u32 SceneRegisteredRoot_00023AA0(void)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08023AA0.c
+ * Original SHA-256: 30a66305aa54e9f295650ad622552e08da899bafe9e9083e089487d56af2cc55
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+enum PairedRecordPanelPhase {
+    RECORD_PANEL_INITIALIZE = 0,
+    RECORD_PANEL_POLL = 1
+};
+
+typedef struct PairedRecordPanelCallerState {
+    u8 state;
+    u8 active;
+    u8 phase;
+    u8 sound;
+    u16 selection;
+    u8 mode;
+} PairedRecordPanelCallerState;
+
+extern PairedRecordPanelCallerState gPairedRecordPanelCallerState __asm__("g_state_0200F390");
+extern void InitializePairedRecordSelectionPanel(u32 size) __asm__("func_0802F400");
+extern s16 PollPairedRecordSelectionPanel(void) __asm__("func_0802F560");
+
+/* 08023AA0..08023AF4: 84 bytes, 35 instructions. */
+u32 StepPairedRecordSelectionPanel(void) __asm__("func_08023AA0");
+u32 StepPairedRecordSelectionPanel(void)
 {
-    struct PairSceneState *state = &PairSceneState;
-    switch (state->stage) {
-    case 0:
-        CreatePairChooser_0802F400(7168);
-        state->stage = 1;
+    switch (gPairedRecordPanelCallerState.mode) {
+    case RECORD_PANEL_INITIALIZE:
+        InitializePairedRecordSelectionPanel(0x1c00);
+        gPairedRecordPanelCallerState.mode = RECORD_PANEL_POLL;
         break;
-    case 1:
+    case RECORD_PANEL_POLL:
         {
-            register u32 shifted asm("r0") = PollPairChooser_0802F560();
-            register u32 result asm("r1");
-            /* Two original Thumb instructions retain both low16 << 16 for
-               the zero test and zero-extended low16 for the signed outcome.
-               R0 has the real full helper result; R1 is defined by LSRS.
-               This 4-byte island is 4/74 original instruction bytes (5.41%). */
-            asm("lsl %0, %0, #16\n\tlsr %1, %0, #16"
-                : "+r" (shifted), "=r" (result) : : "cc");
-            if (shifted != 0) {
-                register u32 sign_bits asm("r0") = result << 16;
-                asm("" : : "r" (sign_bits));
-                if ((int)sign_bits < 0)
-                    state->result_flags = 128;
+            s16 result;
+
+            if ((result = PollPairedRecordSelectionPanel()) != 0) {
+                if (result < 0)
+                    gPairedRecordPanelCallerState.phase = 0x80;
                 else
-                    state->result_flags = 0;
-                PairSceneState.active = 0;
+                    gPairedRecordPanelCallerState.phase = 0;
+                gPairedRecordPanelCallerState.active = 0;
                 return 1;
             }
         }
         break;
     }
-    return 20;
+    return 0x14;
 }
-asm(".set PairSceneState,0x0200f390\n.thumb_set CreatePairChooser_0802F400,0x0802f401\n.thumb_set PollPairChooser_0802F560,0x0802f561\n");

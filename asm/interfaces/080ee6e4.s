@@ -1,0 +1,66 @@
+.syntax unified
+.thumb
+.global ConfigureDefinitionResourceCoordinates
+.thumb_set ConfigureDefinitionResourceCoordinates, 0x080d49fd
+.global CopyDefinitionRecordCoordinates
+.thumb_set CopyDefinitionRecordCoordinates, 0x080dbd5d
+.global CreateAuthoredOwnerOpening
+.thumb_set CreateAuthoredOwnerOpening, 0x080eeef1
+.global CreateDefinitionAuxiliaryTask
+.thumb_set CreateDefinitionAuxiliaryTask, 0x080d3e9d
+.global CreateDefinitionEffectTask
+.thumb_set CreateDefinitionEffectTask, 0x080e03f9
+.global CreateDefinitionMotionTask
+.thumb_set CreateDefinitionMotionTask, 0x080dcfe5
+.global CreateDefinitionObject
+.thumb_set CreateDefinitionObject, 0x080d5e81
+.global CreateDefinitionResource
+.thumb_set CreateDefinitionResource, 0x080d4b65
+.global CreateDefinitionStageTask
+.thumb_set CreateDefinitionStageTask, 0x080dfd8d
+.global CreatePositionedDefinitionTask
+.thumb_set CreatePositionedDefinitionTask, 0x080d6099
+.global CreateProjectedAuthoredSequence
+.thumb_set CreateProjectedAuthoredSequence, 0x080eee51
+.global FinishDefinitionSequence
+.thumb_set FinishDefinitionSequence, 0x080d38b5
+.global GetDefinitionTargetRecord
+.thumb_set GetDefinitionTargetRecord, 0x080dd4a5
+.global IsActionEffectChildAtState258
+.thumb_set IsActionEffectChildAtState258, 0x080eef31
+.global PollAndReleaseAuthoredOperation
+.thumb_set PollAndReleaseAuthoredOperation, 0x080eef6d
+.global PollAndReleaseDefinitionMotion
+.thumb_set PollAndReleaseDefinitionMotion, 0x080dba5d
+.global PollAndReleaseDefinitionObject
+.thumb_set PollAndReleaseDefinitionObject, 0x08011485
+.global PollAndReleaseDefinitionResource
+.thumb_set PollAndReleaseDefinitionResource, 0x080d4d2d
+.global PollAndReleasePositionedDefinitionTask
+.thumb_set PollAndReleasePositionedDefinitionTask, 0x080d6135
+.global PollDefinitionAuxiliary
+.thumb_set PollDefinitionAuxiliary, 0x080d3f09
+.global PollDefinitionEffectTask
+.thumb_set PollDefinitionEffectTask, 0x080e05dd
+.global ProjectActorWithDefaultTransition
+.thumb_set ProjectActorWithDefaultTransition, 0x080dd749
+.global ReadDefinitionTargetRowCount
+.thumb_set ReadDefinitionTargetRowCount, 0x080dd495
+.global ReadDisplayHighMaskWord
+.thumb_set ReadDisplayHighMaskWord, 0x080035a9
+.global SetDefinitionObjectSortKey
+.thumb_set SetDefinitionObjectSortKey, 0x08011059
+.global gAuxiliarySequence
+.set gAuxiliarySequence, 0x0894d834
+.global gMotionRow
+.set gMotionRow, 0x08399870
+.global gObjectResource
+.set gObjectResource, 0x084fc91c
+.global gOpeningSequence
+.set gOpeningSequence, 0x08399834
+.global gPaletteResource
+.set gPaletteResource, 0x088eea08
+.global gPositionedSequence
+.set gPositionedSequence, 0x08399858
+.global gStageSequence
+.set gStageSequence, 0x08399884

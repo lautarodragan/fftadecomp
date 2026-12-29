@@ -9,6 +9,6 @@ typedef struct UnitHealthView {
 extern u32 DivideUnsigned(u32 dividend, u32 divisor);
 extern u32 ApplyEffectMode(UnitHealthView *unit, void *other, u32 mode, u32 flags);
 /* Stable retail interfaces; these declarations introduce no helper bodies. */
-__asm__(".global DivideUnsigned\n.thumb_set DivideUnsigned, 0x08142ab1");
-__asm__(".global ApplyEffectMode\n.thumb_set ApplyEffectMode, 0x0812c8dd");
+
+
 #endif

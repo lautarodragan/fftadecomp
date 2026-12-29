@@ -15,20 +15,7 @@ extern void BuildPairTileRow(void *, u8, u8, u8, u8, u8, u16, u8);
 extern struct DmaRequest *TakePairRequest(void);
 extern void QueuePairTiles(struct DmaRequest *, u32, u32, u16);
 extern void InitializePairMarker(void);
-__asm__(".global PairContext\n.set PairContext,0x0200f444\n"
-        ".global WorkTiles\n.set WorkTiles,0x02004270\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-        ".global PairBank\n.set PairBank,0x02000000\n"
-        ".global Definitions\n.set Definitions,0x08528f34\n"
-        ".global FallbackText\n.set FallbackText,0x085567f0\n"
-        ".global TransferBank\n.set TransferBank,0x030008b0\n"
-        ".global ClearBytesCell\n.set ClearBytesCell,0x0836d4b8\n"
-        ".global LookupPairLabel\n.thumb_set LookupPairLabel,0x080cb4e1\n"
-        ".global RenderPairLabel\n.thumb_set RenderPairLabel,0x08015111\n"
-        ".global BuildPairTileRow\n.thumb_set BuildPairTileRow,0x080157a9\n"
-        ".global TakePairRequest\n.thumb_set TakePairRequest,0x0802dfcd\n"
-        ".global QueuePairTiles\n.thumb_set QueuePairTiles,0x08000add\n"
-        ".global InitializePairMarker\n.thumb_set InitializePairMarker,0x0802e009\n");
+
 
 /* Each pair has two separately rendered labels. Helpers may replace the live
  * context/count; only the selected primary ID survives those calls. */

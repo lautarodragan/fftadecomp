@@ -1,9 +1,10 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_03002810 0x03002810
 
 extern u32 GetSceneRecordPixelX(u32 record_index);
 extern u32 GetSceneRecordPixelY(u32 record_index);
 
-#define SCENE_STATE_POINTER ((u32 *)0x03002810)
+#define SCENE_STATE_POINTER ((u32 *)ADDRESS_03002810)
 
 /* Place a scene record using the observed 20-byte source coordinate table.
  * The selector is one-based. The destination halfwords at +6 and +8 are

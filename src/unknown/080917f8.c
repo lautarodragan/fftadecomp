@@ -18,7 +18,7 @@ struct BattleStateView {
 };
 extern struct BattleStateView gBattleState;
 extern void FreeSnapshot(void *snapshot);
-asm(".global gBattleState\n.set gBattleState,0x03000940\n.global FreeSnapshot\n.thumb_set FreeSnapshot,0x08022855");
+
 void ReleaseBattleStateSnapshot(struct BattleStateSnapshot *snapshot)
 {
     u8 first;

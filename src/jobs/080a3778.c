@@ -13,7 +13,7 @@ extern int ReadA77C(void *);
 extern void SelectEffect(u8);
 extern u8 ResolveEffect(void);
 
-asm(".global gContext\n.set gContext,0x0200f390\n.global gTargets\n.set gTargets,0x0200f3f0\n.global PrepareEffects\n.thumb_set PrepareEffects,0x812f2a5\n.global Check8240\n.thumb_set Check8240,0x80c8241\n.global ReadA740\n.thumb_set ReadA740,0x809a741\n.global ReadA77C\n.thumb_set ReadA77C,0x809a77d\n.global SelectEffect\n.thumb_set SelectEffect,0x812f329\n.global ResolveEffect\n.thumb_set ResolveEffect,0x8131025\n");
+
 void AppendFirstQualifyingEffectRecord(struct State *state, void *context, u8 option)
 {
     int index = 0;

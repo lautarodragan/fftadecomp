@@ -1,10 +1,11 @@
+#include "jobs/unit_property_access.h"
 #include "jobs/shared-unit-model/interfaces/080ca2e8_update_unit_derived_bytes_exact_types.h"
 void UpdateUnitDerivedBytes(Unit *unit)
 {
  DerivedBytes *derived;
  u8 first=UnitProperty(unit,34);
  u8 second=UnitProperty(unit,35);
- u8 third=UnitProperty(unit,31);
+ u8 third=UnitProperty(unit, JOB_PROPERTY_BASE_JUMP);
  if ((u8)StateGate(unit)!=0 && first!=1) first=1;
  switch (unit->mode) {
  case 2: ++third; break;
@@ -17,6 +18,6 @@ void UpdateUnitDerivedBytes(Unit *unit)
  derived=&unit->derived;
  derived->first=first;
  derived->second=second;
- derived->third=third;
+ derived->jump_cache=third;
  derived->complement=~third;
 }

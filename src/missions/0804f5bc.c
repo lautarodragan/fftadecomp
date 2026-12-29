@@ -26,22 +26,6 @@ extern void MilestoneMenuCallback(void *);
 typedef char DescriptorLayout[sizeof(struct MenuDescriptor)==16?1:-1];
 typedef char RegionLayout[sizeof(struct ListRegion)==32?1:-1];
 typedef char FrameLayout[sizeof(struct MilestoneMenu)==152?1:-1];
-asm(".global clear_bytes\n.set clear_bytes,0x0836d4b8");
-asm(".global copy_bytes\n.set copy_bytes,0x0836d4bc");
-asm(".global fill_bytes\n.set fill_bytes,0x0836d4c0");
-asm(".global descriptor_template\n.set descriptor_template,0x08393798");
-asm(".global milestone_ids\n.set milestone_ids,0x08529ee4");
-asm(".global display_state\n.set display_state,0x030008b0");
-asm(".global GetSelectedFlagMilestoneCount\n.thumb_set GetSelectedFlagMilestoneCount,0x080ced2d");
-asm(".global AllocateBytes\n.thumb_set AllocateBytes,0x08005b29");
-asm(".global GetGameFlag\n.thumb_set GetGameFlag,0x080c9541");
-asm(".global NormalizeMenuDescriptor\n.thumb_set NormalizeMenuDescriptor,0x08013b51");
-asm(".global GetTileOffset\n.thumb_set GetTileOffset,0x080161a1");
-asm(".global InitializeWindow\n.thumb_set InitializeWindow,0x08017491");
-asm(".global ApplyWindowEdges\n.thumb_set ApplyWindowEdges,0x08013b7d");
-asm(".global AnimateWindow\n.thumb_set AnimateWindow,0x08016c91");
-asm(".global RegisterMenuTask\n.thumb_set RegisterMenuTask,0x080098f5");
-asm(".global MilestoneMenuCallback\n.thumb_set MilestoneMenuCallback,0x0804f939");
 
 void InitializeMilestoneMenuWindow(struct MilestoneMenu *menu)
 {

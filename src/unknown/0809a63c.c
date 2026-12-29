@@ -12,5 +12,3 @@ void ApplyBattleNodeObjectState(struct BattleNodeObjectPair *node, u8 state)
     gBattleObjectStateOperation(node->primary_object, state);
     gBattleObjectStateOperation(node->secondary_object, state);
 }
-asm(".global gBattleObjectStateOperation\n.set gBattleObjectStateOperation,0x08394048\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224D\n");

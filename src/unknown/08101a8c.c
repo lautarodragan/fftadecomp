@@ -119,31 +119,3 @@ u32 AdvanceDirectionalActorResourceSequence(TaskNode *task,struct DirectionEvent
     }
     return 0;
 }
-__asm__(".global CreateDirectionInitial\n.thumb_set CreateDirectionInitial,0x80e03f9");
-__asm__(".global CleanupDirectionInputs\n.thumb_set CleanupDirectionInputs,0x80d38b5");
-__asm__(".global PollDirectionInitial\n.thumb_set PollDirectionInitial,0x80e05dd");
-__asm__(".global CreateDirectionBridge\n.thumb_set CreateDirectionBridge,0x8102b49");
-__asm__(".global CopyDirectionTable\n.thumb_set CopyDirectionTable,0x81443fd");
-__asm__(".global GetDirectionActor\n.thumb_set GetDirectionActor,0x80dd47d");
-__asm__(".global GetDirectionTarget\n.thumb_set GetDirectionTarget,0x80dd4a5");
-__asm__(".global ProjectDirectionTarget\n.thumb_set ProjectDirectionTarget,0x80dd749");
-__asm__(".global CompareProjectedDirection\n.thumb_set CompareProjectedDirection,0x80dbcd5");
-__asm__(".global CreateDirectionResource\n.thumb_set CreateDirectionResource,0x80d5cc1");
-__asm__(".global SetDirectionResourceVariant\n.thumb_set SetDirectionResourceVariant,0x8011119");
-__asm__(".global CreateDirectionStage\n.thumb_set CreateDirectionStage,0x80dfd8d");
-__asm__(".global PollDirectionResource\n.thumb_set PollDirectionResource,0x8011485");
-__asm__(".global TestDirectionTargetBit7\n.thumb_set TestDirectionTargetBit7,0x80dd581");
-__asm__(".global CreateDirectionPositioned\n.thumb_set CreateDirectionPositioned,0x80d6099");
-__asm__(".global CreateDirectionFollowup\n.thumb_set CreateDirectionFollowup,0x80dcfe5");
-__asm__(".global PollDirectionPositioned\n.thumb_set PollDirectionPositioned,0x80d6135");
-__asm__(".global PollDirectionBridge\n.thumb_set PollDirectionBridge,0x8102ba9");
-__asm__(".global PollDirectionFollowup\n.thumb_set PollDirectionFollowup,0x80dba5d");
-__asm__(".global DirectionInitialResource\n.set DirectionInitialResource,0x839ed34");
-__asm__(".global DirectionPrimaryResource\n.set DirectionPrimaryResource,0x8502560");
-__asm__(".global DirectionSecondaryResource\n.set DirectionSecondaryResource,0x8502ed8");
-__asm__(".global DirectionPositionedResource\n.set DirectionPositionedResource,0x839ed64");
-__asm__(".global DirectionFollowupResource\n.set DirectionFollowupResource,0x839ed7c");
-__asm__(".global DirectionInitialStage\n.set DirectionInitialStage,0x839ed90");
-__asm__(".global DirectionFollowupStage\n.set DirectionFollowupStage,0x839ed98");
-__asm__(".global DirectionImageTable\n.set DirectionImageTable,0x8149dd8");
-__asm__(".global DirectionVariantTable\n.set DirectionVariantTable,0x8149ddc");

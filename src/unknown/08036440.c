@@ -1,8 +1,9 @@
+#define ADDRESS_03002810 0x03002810
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 static volatile u32 *const gSceneSelectorStatePointer =
-    (volatile u32 *)0x03002810;
+    (volatile u32 *)ADDRESS_03002810;
 
 /* Test a selector against the active scene or six 52-byte state records.
  * Named registers and empty constraints retain the retail load/compare order

@@ -3,12 +3,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 extern u8 UnitField01Equals(const u8 *unit, u8 expected);
+extern const u8 gRosterBytes_02000080[];
 
 
 u8 CountOccupiedRosterUnitsExceptField01Values2And8(void);
 u8 CountOccupiedRosterUnitsExceptField01Values2And8(void)
 {
-    const u8 *unit = (const u8 *)0x02000080;
+    const u8 *unit = gRosterBytes_02000080;
     u32 count = 0;
     s32 remaining;
 

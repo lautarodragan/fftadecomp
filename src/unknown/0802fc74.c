@@ -1,3 +1,6 @@
+#define ADDRESS_0802F255 0x0802f255
+#define ADDRESS_0802F269 0x0802f269
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -27,7 +30,7 @@ extern void Call_08019A8C(void *,u32,void *,void *);
 extern void Call_08013404(u32,u32);
 extern void Call_08017FE8(void *);
 extern u32 Call_08011860(void);
-__asm__(".global PairContext\n.set PairContext,0x200f444\n.global InputState\n.set InputState,0x3000000\n.global WorkRam\n.set WorkRam,0x2000000\n.global EligibilityRecords\n.set EligibilityRecords,0x8528f34\n.global PaletteWork\n.set PaletteWork,0x30039c8\n.global ResourceBankA\n.set ResourceBankA,0x30008b0\n.global ResourceBankB\n.set ResourceBankB,0x3000990\n.global CopyRoutineCell\n.set CopyRoutineCell,0x836d4bc\n.global Call_0802E160\n.thumb_set Call_0802E160,0x802e161\n.global Call_0802F4F4\n.thumb_set Call_0802F4F4,0x802f4f5\n.global Call_0802E3E0\n.thumb_set Call_0802E3E0,0x802e3e1\n.global Call_0802E520\n.thumb_set Call_0802E520,0x802e521\n.global Call_0802A2C0\n.thumb_set Call_0802A2C0,0x802a2c1\n.global Call_0802E070\n.thumb_set Call_0802E070,0x802e071\n.global Call_080A9478\n.thumb_set Call_080A9478,0x80a9479\n.global Call_08141540\n.thumb_set Call_08141540,0x8141541\n.global Call_08141570\n.thumb_set Call_08141570,0x8141571\n.global Call_080023D0\n.thumb_set Call_080023D0,0x80023d1\n.global Call_0802F35C\n.thumb_set Call_0802F35C,0x802f35d\n.global Call_080CBA84\n.thumb_set Call_080CBA84,0x80cba85\n.global Call_08142250\n.thumb_set Call_08142250,0x8142251\n.global Call_08019A8C\n.thumb_set Call_08019A8C,0x8019a8d\n.global Call_08013404\n.thumb_set Call_08013404,0x8013405\n.global Call_08017FE8\n.thumb_set Call_08017FE8,0x8017fe9\n.global Call_08011860\n.thumb_set Call_08011860,0x8011861\n");
+
 u32 Source52_0002FC74(void)
 {
  register u8 *context __asm__("r2")=PairContext;
@@ -155,7 +158,7 @@ movement:
    record=(u16)sum;
    if(context[15]!=0) record=(u16)(record+262);
    Call_08019A8C(context+0x844,record,ResourceBankA,ResourceBankB);
-   Call_08013404(0x0802f255,0x0802f269);
+   Call_08013404(ADDRESS_0802F255,ADDRESS_0802F269);
    PairContext[4]=18;
    Call_08017FE8(PairContext+0x1248);
    break;

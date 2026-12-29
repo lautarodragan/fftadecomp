@@ -10,7 +10,7 @@ extern s32 CheckActionPositions(const struct UnitPosition *actor, const struct U
 extern u8 ReadTargetKind(const struct UnitPosition *target);
 extern s32 CoreContinuation_0012C8DC(const struct UnitPosition *actor, const struct UnitPosition *target, u8 mode, s32 value);
 
-asm(".global gActionList49\n.set gActionList49,0x083a8472\n.global gActionList65\n.set gActionList65,0x083a844c\n.global MatchTargetList\n.thumb_set MatchTargetList,0x0812d425\n.global CheckActionPositions\n.thumb_set CheckActionPositions,0x0812d1dd\n.global ReadTargetKind\n.thumb_set ReadTargetKind,0x080cd50d\n.global CoreContinuation_0012C8DC\n.thumb_set CoreContinuation_0012C8DC,0x0812c8dd");
+
 s32 CalculateEquipmentTargetRule(const struct UnitPosition *actor, const struct UnitPosition *target, s32 action_id)
 {
     s32 allowed;

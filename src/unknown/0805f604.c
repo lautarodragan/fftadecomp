@@ -2,7 +2,7 @@ typedef unsigned char u8;
 struct MenuPanelContext { void *parent; void *opaque4; void *panels[2]; u8 flags[2]; };
 extern struct MenuPanelContext *gMenuContext;
 extern u8 *GetPanelData(void *);
-__asm__(".global gMenuContext\n.set gMenuContext,0x0200f44c\n.global GetPanelData\n.thumb_set GetPanelData,0x08005bfd");
+
 unsigned QueryMenuCompletion(void)
 {
     unsigned busy=0;

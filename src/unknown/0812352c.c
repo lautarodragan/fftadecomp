@@ -27,4 +27,3 @@ u32 ApplyScenePackedPathRange(struct SceneCommandOwner *owner, const u8 *command
     CreateScenePathRequest(owner, unit_selector, path_selector, repetitions, command[3], 0);
     return 0x115;
 }
-asm(".global CreateScenePathRequest\n.thumb_set CreateScenePathRequest,0x08127af9\n");

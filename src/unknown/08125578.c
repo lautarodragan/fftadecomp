@@ -37,6 +37,3 @@ encoded_selector:
 done:
     return result;
 }
-asm(".global gUnitRecords\n.set gUnitRecords,0x02000080\n"
-    ".global FindUnitPoolRecordById\n.thumb_set FindUnitPoolRecordById,0x080c83cd\n"
-    ".global ResolveSceneUnitByEncodedId\n.thumb_set ResolveSceneUnitByEncodedId,0x08121cb5\n");

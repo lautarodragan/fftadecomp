@@ -19,7 +19,7 @@ extern void CopyDisplayBytes(void *,const void *,u32);
 extern void InitializeManagedDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
 extern void SetManagedDialogOutputFlags(u16);
 extern u32 PollManagedDialog(void);
-asm(".global gDisplayShadow\n.set gDisplayShadow,0x03000940\n.global gDialogFirstData\n.set gDialogFirstData,0x030008b0\n.global gDialogSecondData\n.set gDialogSecondData,0x03000990\n.global AllocateSceneTaskBytes\n.thumb_set AllocateSceneTaskBytes,0x08121b65\n.global ReleaseSceneTaskAllocation\n.thumb_set ReleaseSceneTaskAllocation,0x08121b79\n.global CopyDisplayBytes\n.thumb_set CopyDisplayBytes,0x081443fd\n.global InitializeManagedDialog\n.thumb_set InitializeManagedDialog,0x0801174d\n.global SetManagedDialogOutputFlags\n.thumb_set SetManagedDialogOutputFlags,0x0801339d\n.global PollManagedDialog\n.thumb_set PollManagedDialog,0x08011861");
+
 u32 AdvanceManagedSceneDialog(void *node,struct DialogEvent *event,struct DialogWorkspace *workspace) asm("CoreRegion_00125FA8");
 u32 AdvanceManagedSceneDialog(void *node,struct DialogEvent *event,struct DialogWorkspace *workspace)
 {

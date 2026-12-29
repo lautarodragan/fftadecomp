@@ -23,25 +23,7 @@ extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern u32 PollDefinitionRecordHandles(void *);
 extern const u8 gOpeningCounts[],gChildDelays[],gRecordPhaseSequence[],gChildEntry[];
 extern const void *const gOpeningSequences[];
-__asm__(
- ".global CreateDefinitionEffectTaskWordMode\n.thumb_set CreateDefinitionEffectTaskWordMode,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global ReadSceneBlocked\n.thumb_set ReadSceneBlocked,0x80d3b55\n"
- ".global CreateRecordPhaseTask\n.thumb_set CreateRecordPhaseTask,0x80ddf69\n"
- ".global QueryRecordPositionBoundary\n.thumb_set QueryRecordPositionBoundary,0x80d8cd5\n"
- ".global QueryDefinitionReadiness\n.thumb_set QueryDefinitionReadiness,0x80d8b4d\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global PollDefinitionRecordHandles\n.thumb_set PollDefinitionRecordHandles,0x80de1f1\n"
- ".global gOpeningCounts\n.set gOpeningCounts,0x8397c00\n"
- ".global gOpeningSequences\n.set gOpeningSequences,0x8397bf4\n"
- ".global gRecordPhaseSequence\n.set gRecordPhaseSequence,0x8397cfc\n"
- ".global gChildDelays\n.set gChildDelays,0x8397ce0\n"
- ".global gChildEntry\n.set gChildEntry,0x80e7d21\n"
-);
+
 s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E7F4C");
 s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {

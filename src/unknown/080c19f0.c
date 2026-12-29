@@ -4,7 +4,7 @@ typedef unsigned int u32;
 struct BattleActionOptionView { u8 prefix[0x54d5]; u8 action_option; };
 typedef char OptionOffset[(u32)&((struct BattleActionOptionView *)0)->action_option == 0x54d5 ? 1 : -1];
 extern struct BattleActionOptionView gBattleActionOptionView;
-__asm__(".global gBattleActionOptionView\n.set gBattleActionOptionView,0x020101f8");
+
 u32 ReadBattleActionOption(void)
 {
     return gBattleActionOptionView.action_option;

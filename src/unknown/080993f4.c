@@ -24,14 +24,7 @@ extern void *DestroyTreeContainer(void *);
 extern void VisitLinkedNodes(void *, NodeVisitor, void *);
 extern u32 ReleaseRegistryNodePayload(void *, void *);
 extern void ClearBattleObjectStateFlag(void *);
-__asm__(".global ReleaseManagedTaskWorkBuffer\n.thumb_set ReleaseManagedTaskWorkBuffer, 0x0808f7cd\n"
-        ".global ReleasePoolAllocation\n.thumb_set ReleasePoolAllocation, 0x08007171\n"
-        ".global DestroyActorQueueLists\n.thumb_set DestroyActorQueueLists, 0x08021ad1\n"
-        ".global ClearFirstWord\n.thumb_set ClearFirstWord, 0x0800718d\n"
-        ".global DestroyTreeContainer\n.thumb_set DestroyTreeContainer, 0x080c7909\n"
-        ".global VisitLinkedNodes\n.thumb_set VisitLinkedNodes, 0x080c7cc1\n"
-        ".global ReleaseRegistryNodePayload\n.thumb_set ReleaseRegistryNodePayload, 0x0809ab25\n"
-        ".global ClearBattleObjectStateFlag\n.thumb_set ClearBattleObjectStateFlag, 0x0814941d");
+
 void *ReleaseBattleActionRegistry(struct BattleActionRegistry *input)
     __asm__("CoreDependency29_000993F4");
 void *ReleaseBattleActionRegistry(struct BattleActionRegistry *input)

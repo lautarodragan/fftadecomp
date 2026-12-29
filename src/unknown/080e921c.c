@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -21,24 +23,7 @@ extern void *GetDefinitionTargetRecord(void *,u8);
 extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern u32 ReadDisplayHighMaskWord(u8);
 extern const u8 gOpeningSequence[],gPalette01[],gPalette2[],gChildEntry[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global GetDefinitionResourceBuffer\n.thumb_set GetDefinitionResourceBuffer,0x80d3af9\n"
- ".global TransferDefinitionResource\n.thumb_set TransferDefinitionResource,0x8000b69\n"
- ".global CopyPaletteGroups\n.thumb_set CopyPaletteGroups,0x80d45d1\n"
- ".global MergeDisplayControlByte\n.thumb_set MergeDisplayControlByte,0x8003621\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x83983d8\n"
- ".global gPalette01\n.set gPalette01,0x88ea0d8\n"
- ".global gPalette2\n.set gPalette2,0x88e9c14\n"
- ".global gChildEntry\n.set gChildEntry,0x80e8f3d\n"
-);
+
 s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E921C");
 s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
@@ -107,7 +92,7 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
  case 258:
   if((u8)PollDefinitionTaskArray(work->children,2)!=0) {
    u32 mask=ReadDisplayHighMaskWord(2);
-   u16 *display=(u16 *)0x03000940;
+   u16 *display=(u16 *)ADDRESS_03000940;
    u16 value=*display;value&=~mask;*display=value;
    event->phase=2;
   }

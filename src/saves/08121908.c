@@ -30,7 +30,7 @@ extern void ApplyQueuedSceneState(void);
 extern void DestroySceneState(void);
 extern void DestroyScenePool(void);
 /* Symbol-only bindings to the original helpers and state objects. */
-asm(".global GetContentFlag21F\n.thumb_set GetContentFlag21F,0x08009fbd\n.global CopySaveHalfword2194To2192AndSetFlag21F\n.thumb_set CopySaveHalfword2194To2192AndSetFlag21F,0x08009fd1\n.global ClearContentFlag21F\n.thumb_set ClearContentFlag21F,0x08009ff9\n.global CreateScenePool\n.thumb_set CreateScenePool,0x08121e49\n.global InitializeSceneState\n.thumb_set InitializeSceneState,0x08121e9d\n.global CreateSceneScriptTask\n.thumb_set CreateSceneScriptTask,0x0812237d\n.global RunSceneTaskGroup\n.thumb_set RunSceneTaskGroup,0x08005a25\n.global PollSceneRecordHandle\n.thumb_set PollSceneRecordHandle,0x08121c39\n.global ReleaseSceneRecordHandle\n.thumb_set ReleaseSceneRecordHandle,0x08121c19\n.global ClearSceneHandles\n.thumb_set ClearSceneHandles,0x08121f81\n.global ShiftSceneContentQueue\n.thumb_set ShiftSceneContentQueue,0x08121f39\n.global ApplyQueuedSceneState\n.thumb_set ApplyQueuedSceneState,0x08121a49\n.global DestroySceneState\n.thumb_set DestroySceneState,0x08121ef1\n.global DestroyScenePool\n.thumb_set DestroyScenePool,0x08121e75\n.global gSceneContentSave\n.set gSceneContentSave,0x02000000\n.global gSceneLifecycle\n.set gSceneLifecycle,0x020159cc\n.global gSceneSystem\n.set gSceneSystem,0x0200f390");
+
 
 
 /* One lifecycle step per invocation; phase updates never redispatch here.

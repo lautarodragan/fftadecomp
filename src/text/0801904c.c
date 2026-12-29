@@ -1,3 +1,4 @@
+#include "jobs/definition_properties.h"
 #include "ffta/unsigned_types.h"
 #include "missions/definition.h"
 
@@ -14,10 +15,14 @@ typedef struct {
     u16 context_mission_id;
 } TextMissionRecordContext;
 
-#define TEXT_CONTEXT ((volatile TextMissionRecordContext *)0x020020d0)
-#define JOB_CONTENT_POINTERS ((const u8 *const *)0x085567f0)
-#define CONTENT_POINTERS ((const u8 *const *)0x08526680)
-#define DEFAULT_MISSION_TEXT (*(const u8 * volatile *)0x02006680)
+#define ADDRESS_020020D0 0x020020d0
+#define ADDRESS_085567F0 0x085567f0
+#define ADDRESS_08526680 0x08526680
+#define ADDRESS_02006680 0x02006680
+#define TEXT_CONTEXT ((volatile TextMissionRecordContext *)ADDRESS_020020D0)
+#define JOB_CONTENT_POINTERS ((const u8 *const *)ADDRESS_085567F0)
+#define CONTENT_POINTERS ((const u8 *const *)ADDRESS_08526680)
+#define DEFAULT_MISSION_TEXT (*(const u8 * volatile *)ADDRESS_02006680)
 
 extern const u8 *const gJobContentPointers[];
 /* Selectors 46 and 48 are packed in four and six bits respectively. */
@@ -85,8 +90,7 @@ u32 WriteMissionProperty48MappedJobText(u8 *output)
         : TEXT_CONTEXT->context_mission_id;
     u32 property_value = GetMissionProperty(mission_id, 48);
     u32 mapped_job_id = FindJobMappingKey(property_value);
-    u16 content_index = (u16)GetJobProperty(
-        mapped_job_id, mapped_job_id, 0);
+    u16 content_index = (u16)ReadJobNameId(mapped_job_id, mapped_job_id);
     const u8 *const *content_table = gJobContentPointers;
 
     CopyEncodedTextToBuffer(output, content_table[content_index]);

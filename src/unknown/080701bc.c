@@ -4,10 +4,7 @@ extern u32 ReadNativeShopIconPalette(u32);
 extern void LoadNativeShopIconPixels(u8 *,u32);
 extern void CopyNativeShopIconPixels(const void *,void *,u32);
 extern void FillNativeShopIconTiles(u16 *,u16,u8,u16);
-__asm__(".global ReadNativeShopIconPalette\n.thumb_set ReadNativeShopIconPalette,0x080CBA15\n"
-        ".global LoadNativeShopIconPixels\n.thumb_set LoadNativeShopIconPixels,0x080CB9E1\n"
-        ".global CopyNativeShopIconPixels\n.thumb_set CopyNativeShopIconPixels,0x0814186D\n"
-        ".global FillNativeShopIconTiles\n.thumb_set FillNativeShopIconTiles,0x0802ACA1\n");
+
 void DrawNativeShopResourceIcon(struct NativeShopIconSurface *,void *,u32,u8,u8,u8)
     __asm__("SceneTaskDependency_000701BC");
 void DrawNativeShopResourceIcon(struct NativeShopIconSurface *surface,void *destination,

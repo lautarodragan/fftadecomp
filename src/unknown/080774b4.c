@@ -1,8 +1,7 @@
 #include "ffta/unsigned_types.h"
 extern u16 *ResolveEquipmentRowTilemap(u32,u32,u32,u32);
 extern void DrawEquipmentRowText(u32,u16*,u32,u32,u32);
-__asm__(".global ResolveEquipmentRowTilemap\n.thumb_set ResolveEquipmentRowTilemap,0x0808b8e5\n"
-".global DrawEquipmentRowText\n.thumb_set DrawEquipmentRowText,0x0808b7c1");
+
 void RenderEquipmentRowLabels(u8 *context,u32 alternate_layout) __asm__("CoreScene34_000774B4");
 void RenderEquipmentRowLabels(u8 *context,u32 alternate_layout)
 {

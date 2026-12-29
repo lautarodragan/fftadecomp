@@ -1,7 +1,8 @@
-#include "abi/interfaces/080ca268_unit_model_c01.h"
+#include "abi/interfaces/080ca150_unit_model_c01.h"
 
 extern u32 AdjustInventoryReservedQuantity(u16 item_id, u32 quantity);
 typedef void (*EquipmentCopy)(u8 *, const u8 *, u32);
+extern EquipmentCopy const gEquipmentCopyEntry_0836D4BC;
 
 void LoadUnitContentEquipment(u8 *unit, const u8 *content)
 {
@@ -10,7 +11,7 @@ void LoadUnitContentEquipment(u8 *unit, const u8 *content)
     s32 remaining_slots;
 
     /* The retail copy entry is loaded from an initialized IWRAM dispatch slot. */
-    (*(EquipmentCopy const *)0x0836d4bc)(unit + 0x2a, content + 8, 10);
+    gEquipmentCopyEntry_0836D4BC(unit + 0x2a, content + 8, 10);
     if ((u8)UnitField27HasBit15(unit) != 0 ||
         (u8)UnitField27HasBit13(unit) != 0)
         eligible = 0;

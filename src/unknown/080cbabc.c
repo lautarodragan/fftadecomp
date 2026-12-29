@@ -35,11 +35,3 @@ const u8 *GetUnitPairPalette(u8 index)
             return PairDefaultPalettesHigh + (u32)(index - 16) * 32;
     }
 }
-
-asm(".global PairPaletteGameState\n.set PairPaletteGameState, 0x02000000\n"
-    ".global PairVariantTwoPalettesLow\n.set PairVariantTwoPalettesLow, 0x0841ac60\n"
-    ".global PairVariantTwoPalettesHigh\n.set PairVariantTwoPalettesHigh, 0x0841ae60\n"
-    ".global PairVariantOnePalettesLow\n.set PairVariantOnePalettesLow, 0x0841b740\n"
-    ".global PairVariantOnePalettesHigh\n.set PairVariantOnePalettesHigh, 0x0841b940\n"
-    ".global PairDefaultPalettesLow\n.set PairDefaultPalettesLow, 0x0841a160\n"
-    ".global PairDefaultPalettesHigh\n.set PairDefaultPalettesHigh, 0x0841a360\n");

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gFlagFlowContext": {
-      "address": 33616976,
-      "kind": "data"
-    }
-  }
-}

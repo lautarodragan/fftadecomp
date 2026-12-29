@@ -55,4 +55,3 @@ publish:
   UpdateSelectionStyle(menu,selected,0);
  }
 }
-asm(".global gInputState\n.set gInputState,0x03000000\n.global ResetInputState\n.thumb_set ResetInputState,0x080023d1\n.global PageMenu\n.thumb_set PageMenu,0x08050af5\n.global ClearSelection\n.thumb_set ClearSelection,0x08050bf1\n.global PlaySound\n.thumb_set PlaySound,0x08141541\n.global SetCursor\n.thumb_set SetCursor,0x08017fb1\n.global UpdateSelectionStyle\n.thumb_set UpdateSelectionStyle,0x08050b9d");

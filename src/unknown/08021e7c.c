@@ -21,8 +21,8 @@ typedef char BookmarkOffset[(u32)&((struct BattleVisitState *)0)->bookmark == 48
 extern struct LinkedNode *FindNode(struct ListOwner *, u32) __asm__("RetailCall_080c7bf4");
 extern void VisitAll(struct ListOwner *, ListVisitor, void *) __asm__("RetailCall_080c7cc0");
 extern void VisitFrom(struct ListOwner *, struct LinkedNode *, ListVisitor, void *) __asm__("RetailCall_080c7ce4");
-extern u32 VisitInnerNode(void *, void *) __asm__("0x08021485");
-extern u32 ResetOuterList(void *, void *) __asm__("0x08022129");
+extern u32 VisitInnerNode(void *, void *) ;
+extern u32 ResetOuterList(void *, void *) ;
 
 void SceneTaskDependency_00021E7C(struct BattleVisitState *state)
 {
@@ -48,7 +48,3 @@ visited_inner:
         state->index = 0;
     state->samples[state->index] = 0;
 }
-
-__asm__(".global RetailCall_080c7bf4\n.thumb_set RetailCall_080c7bf4,0x080c7bf5\n"
-        ".global RetailCall_080c7cc0\n.thumb_set RetailCall_080c7cc0,0x080c7cc1\n"
-        ".global RetailCall_080c7ce4\n.thumb_set RetailCall_080c7ce4,0x080c7ce5");

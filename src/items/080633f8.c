@@ -15,11 +15,11 @@ extern s8 GetConfirmation(void);
 extern void ClearConfirmation(void);
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 typedef char SaveLayout[sizeof(struct SaveImage)==0x20d8?1:-1];
-asm(".global live_save\n.set live_save,0x02000000");
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global PollDisplayCompletion\n.thumb_set PollDisplayCompletion,0x08011861");
-asm(".global GetConfirmation\n.thumb_set GetConfirmation,0x08013381");
-asm(".global ClearConfirmation\n.thumb_set ClearConfirmation,0x08013365");
+
+
+
+
+
 
 void AdvanceSelectionConfirmation(void)
 {

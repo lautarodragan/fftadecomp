@@ -42,4 +42,3 @@ u32 AdvanceTargetPositionEffect(struct Task *task,struct Event *event,struct Wor
     }
     return 0;
 }
-__asm__(".global gPositionSequence\n.set gPositionSequence,0x083988f8\n.global gStageSequence\n.set gStageSequence,0x08398958\n.global ResolveRecordPosition\n.thumb_set ResolveRecordPosition,0x080dd749\n.global CreatePositioned\n.thumb_set CreatePositioned,0x080d6099\n.global CreateRecordEffect\n.thumb_set CreateRecordEffect,0x080dcfe5\n.global CreateStage\n.thumb_set CreateStage,0x080dfd8d\n.global PollPositioned\n.thumb_set PollPositioned,0x080d6135\n.global PollAuxiliary\n.thumb_set PollAuxiliary,0x080dba5d");

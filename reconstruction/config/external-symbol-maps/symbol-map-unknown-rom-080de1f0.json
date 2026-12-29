@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "PollBattleRecordHandles": {
-      "address": 134847589,
-      "kind": "thumb"
-    }
-  }
-}

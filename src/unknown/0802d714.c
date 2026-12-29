@@ -11,4 +11,3 @@ void NotifyUnitTaskWorkspaceEnded(void)
 {
     gUnitTaskContext->completion_notification = 1;
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n");

@@ -9,7 +9,7 @@ extern u8 UnitPredicate_000C8260(const void *unit);
 extern u8 UnitPredicate_0012C960(const void *unit);
 extern s32 DivideSigned(s32 numerator, s32 denominator);
 
-asm(".global gStateSlots\n.set gStateSlots,0x02002e78\n.global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9\n.global UnitPredicate_000C8260\n.thumb_set UnitPredicate_000C8260,0x080c8261\n.global UnitPredicate_0012C960\n.thumb_set UnitPredicate_0012C960,0x0812c961\n.global DivideSigned\n.thumb_set DivideSigned,0x081426b9");
+
 static inline u8 HasFreeStateSlot(const struct StateSlot *slots)
 {
     int index;

@@ -2,8 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 CapturePrimaryBattleRecords(u32 *);
 extern u32 CaptureSecondaryBattleRecords(u32 *);
-asm(".global CapturePrimaryBattleRecords\n.thumb_set CapturePrimaryBattleRecords,0x080dd3f1\n"
-    ".global CaptureSecondaryBattleRecords\n.thumb_set CaptureSecondaryBattleRecords,0x080dd435\n");
+
 u32 CollectBattleRegistryRecordAddresses(u32 *output)
     __asm__("RemainingBand43_000DD3C4");
 u32 CollectBattleRegistryRecordAddresses(u32 *output)

@@ -7,6 +7,3 @@ void *ProjectActorWithDefaultTransition(void *record,u16 *x,u16 *y,u16 *z)
 {
     return ProjectActorAndApplyValue(record,x,y,z,-2);
 }
-
-__asm__(".global ProjectActorAndApplyValue\n"
-        ".thumb_set ProjectActorAndApplyValue,0x080dd761\n");

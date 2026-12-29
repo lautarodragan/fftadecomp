@@ -12,7 +12,7 @@ typedef char ChoiceSize20[(sizeof(struct Choice)==20)?1:-1];
 typedef char Entry8Size8[(sizeof(struct Entry8)==8)?1:-1];
 typedef char Entry36Size36[(sizeof(struct Entry36)==36)?1:-1];
 
-asm(".global gChoices\n.set gChoices,0x08391d1c\n.global gDescriptors\n.set gDescriptors,0x085668b0\n.global gCategory3\n.set gCategory3,0x08391b20\n.global gCategory4\n.set gCategory4,0x08391a6c\n.global gCategory5\n.set gCategory5,0x08391b48\n.global gCategory6\n.set gCategory6,0x08391b50\n.global gCategory7\n.set gCategory7,0x08391b58\n.global GetGameFlag\n.thumb_set GetGameFlag,0x80c9541");
+
 void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
 {
     int count = *count_out;

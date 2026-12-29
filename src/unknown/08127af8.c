@@ -37,5 +37,3 @@ void CreateScenePathRequest(struct SceneCommandOwner *owner, u8 unit_selector,
     CreateSceneCommandTask((TaskCallback)ProcessScenePathCommand, 16,
                            (const u32 *)&event, owner->parent);
 }
-asm(".global ProcessScenePathCommand\n.thumb_set ProcessScenePathCommand,0x08126fcd\n"
-    ".global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef signed short s16;
 extern int ReadRandomValue(void);
-asm(".global ReadRandomValue\n.thumb_set ReadRandomValue,0x08002805\n.global __modsi3\n.thumb_set __modsi3,0x08142951");
+
 
 /* Signed RNG remainders are preserved before each unsigned halfword wrap. */
 unsigned RollBattleProbability(u16 probability)

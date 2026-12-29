@@ -1,4 +1,5 @@
 #include "battle/effect-application/interfaces/0813388c_apply_effect_descriptor_exact_types.h"
+extern const EffectDescriptor ApplyEffectDescriptors[] __asm__("Import_0813388C_Descriptors");
 
 void ApplyBattleEffectDescriptor(void)
 {
@@ -8,7 +9,7 @@ void ApplyBattleEffectDescriptor(void)
  context->flags &= 0xffdf;
  if ((u8)Compatible(context->affected, context->descriptor[1]) == 0)
   return;
- descriptors = (const EffectDescriptor *)0x083a87b0;
+ descriptors = ApplyEffectDescriptors;
  descriptors[context->descriptor[1]].apply(context);
  /* The callback may replace the descriptor and affected unit. */
  if (context->descriptor[1] == 70)

@@ -1,0 +1,8 @@
+.syntax unified
+.thumb
+.global InitializeDialogRecordObject_0801174C
+.thumb_set InitializeDialogRecordObject_0801174C, 0x0801174d
+.global ResolveDialogRecordLocation_08019A50
+.thumb_set ResolveDialogRecordLocation_08019A50, 0x08019a51
+.global SetDialogOutputFlags_0801339C
+.thumb_set SetDialogOutputFlags_0801339C, 0x0801339d

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ReadSaveByte": {
-      "address": 135042473,
-      "kind": "thumb"
-    }
-  }
-}

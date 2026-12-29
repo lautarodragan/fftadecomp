@@ -1,3 +1,5 @@
+#include "abi/symbolized/080fb0b4.h"
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -48,9 +50,9 @@ extern u32 IsDirectionActorFinished(void *);
 extern TaskNode *PollDirectionSequence(TaskNode *);
 extern void *PollDirectionProjection(void *);
 
-u32 AdvanceRelativeDirectionTargetSequence(TaskNode *,struct DirectionEvent *,struct DirectionWork *)
-    __asm__("OriginalActionCallback_000FB0B4");
-u32 AdvanceRelativeDirectionTargetSequence(TaskNode *task,struct DirectionEvent *event,
+u32 OriginalActionCallback_000FB0B4(TaskNode *,struct DirectionEvent *,struct DirectionWork *)
+    ;
+u32 OriginalActionCallback_000FB0B4(TaskNode *task,struct DirectionEvent *event,
                                           struct DirectionWork *work)
 {
     switch(event->phase) {
@@ -114,12 +116,12 @@ u32 AdvanceRelativeDirectionTargetSequence(TaskNode *task,struct DirectionEvent 
         direction=(u8)ChooseDirectionFromByteDifference(
              (s8)(*(u8 *)&record0-*(u8 *)&actor0),
              (s8)(*(u8 *)&record1-*(u8 *)&actor2));
-        work->projected=CreateDirectionProjection((const void *)0x08502560,
+        work->projected=CreateDirectionProjection((const void *)data_08502560,
              *(u8 *)((u32)choices+(u32)direction),work->x,work->y,993,6,queued,1);
         ConfigureDirectionProjection(work->projected,*(u8 *)((u32)option_base+(u32)direction));
         work->auxiliary=CreateDirectionAuxiliary(work->target,11,0,task);
         if(work->auxiliary!=0) {
-            work->sequence=CreateDirectionSequence((const void *)0x0894848C,task);
+            work->sequence=CreateDirectionSequence((const void *)data_0894848C,task);
             work->stage=CreateDirectionStage(DirectionStageResource,1,4,0,task);
         }
         event->phase++;
@@ -147,33 +149,33 @@ u32 AdvanceRelativeDirectionTargetSequence(TaskNode *task,struct DirectionEvent 
     }
     return 0;
 }
-__asm__(".global CreateDirectionInitial\n.thumb_set CreateDirectionInitial,0x80e03f9");
-__asm__(".global CleanupDirectionInputs\n.thumb_set CleanupDirectionInputs,0x80d38b5");
-__asm__(".global PollDirectionInitial\n.thumb_set PollDirectionInitial,0x80e05dd");
-__asm__(".global ShouldSkipDirectionSequence\n.thumb_set ShouldSkipDirectionSequence,0x80d3b55");
-__asm__(".global CreateDirectionActorSequence\n.thumb_set CreateDirectionActorSequence,0x80ddf69");
-__asm__(".global ConfigureDirectionRecord\n.thumb_set ConfigureDirectionRecord,0x80dbffd");
-__asm__(".global CopyDirectionTable\n.thumb_set CopyDirectionTable,0x81443fd");
-__asm__(".global IsDirectionQueueBusy\n.thumb_set IsDirectionQueueBusy,0x80d8b4d");
-__asm__(".global CountDirectionTargets\n.thumb_set CountDirectionTargets,0x80d8859");
-__asm__(".global GetDirectionTarget\n.thumb_set GetDirectionTarget,0x80dd4a5");
-__asm__(".global ProjectDirectionTarget\n.thumb_set ProjectDirectionTarget,0x80dd749");
-__asm__(".global GetDirectionRecordCoordinates\n.thumb_set GetDirectionRecordCoordinates,0x80d8b5d");
-__asm__(".global GetDirectionActorCoordinates\n.thumb_set GetDirectionActorCoordinates,0x80dbd79");
-__asm__(".global ChooseDirectionFromByteDifference\n.thumb_set ChooseDirectionFromByteDifference,0x809d6bd");
-__asm__(".global CreateDirectionProjection\n.thumb_set CreateDirectionProjection,0x80d5cc1");
-__asm__(".global ConfigureDirectionProjection\n.thumb_set ConfigureDirectionProjection,0x8011119");
-__asm__(".global CreateDirectionAuxiliary\n.thumb_set CreateDirectionAuxiliary,0x80df9e5");
-__asm__(".global CreateDirectionSequence\n.thumb_set CreateDirectionSequence,0x80d4705");
-__asm__(".global CreateDirectionStage\n.thumb_set CreateDirectionStage,0x80dfd8d");
-__asm__(".global PollDirectionAuxiliary\n.thumb_set PollDirectionAuxiliary,0x80dba5d");
-__asm__(".global CreateDirectionSecondary\n.thumb_set CreateDirectionSecondary,0x80dcfe5");
-__asm__(".global IsDirectionActorFinished\n.thumb_set IsDirectionActorFinished,0x80de1f1");
-__asm__(".global PollDirectionSequence\n.thumb_set PollDirectionSequence,0x80d4775");
-__asm__(".global PollDirectionProjection\n.thumb_set PollDirectionProjection,0x8011485");
-__asm__(".global DirectionInitialResource\n.set DirectionInitialResource,0x839cbb4");
-__asm__(".global DirectionSetupResource\n.set DirectionSetupResource,0x839cbe0");
-__asm__(".global DirectionStageResource\n.set DirectionStageResource,0x839cbe4");
-__asm__(".global DirectionSecondaryResource\n.set DirectionSecondaryResource,0x839cbcc");
-__asm__(".global DirectionChoices\n.set DirectionChoices,0x8149d78");
-__asm__(".global DirectionOptions\n.set DirectionOptions,0x8149d7c");
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;

@@ -4,7 +4,7 @@ struct RecordBuffer {
     void *buffer;
 };
 extern void ReleaseGlobalPoolAllocation(void *allocation);
-__asm__(".global ReleaseGlobalPoolAllocation\n.thumb_set ReleaseGlobalPoolAllocation, 0x08022855");
+
 
 void ReleaseRecordBuffer(struct RecordBuffer *record)
     __asm__("CoreRegion30_000C746C");

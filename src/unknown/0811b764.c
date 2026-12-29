@@ -20,27 +20,7 @@ extern TaskNode *PollPalette(TaskNode *);
 extern u32 ReadDisplayMaskWord(u8);
 extern void SetSceneMode(u16);
 extern TaskNode *PollDefinitionObject(TaskNode *);
-__asm__(
- ".global gOpeningDescriptor\n.set gOpeningDescriptor,0x83a6ab4\n"
- ".global gPaletteShadow\n.set gPaletteShadow,0x3003920\n"
- ".global gPositionRecord\n.set gPositionRecord,0x88f4d34\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x894c770\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gObjectSequence\n.set gObjectSequence,0x83a6acc\n"
- ".global gDisplayShadow\n.set gDisplayShadow,0x3000940\n"
- ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x80d7a71\n"
- ".global CpuSet\n.thumb_set CpuSet,0x814186d\n"
- ".global RestoreSceneStage\n.thumb_set RestoreSceneStage,0x80d35d9\n"
- ".global PollManagedTaskChild\n.thumb_set PollManagedTaskChild,0x80d7abd\n"
- ".global ConfigureBackgroundRecord\n.thumb_set ConfigureBackgroundRecord,0x80d7221\n"
- ".global CreatePaletteTask\n.thumb_set CreatePaletteTask,0x80d4705\n"
- ".global CreateAuxiliaryTask\n.thumb_set CreateAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionObject\n.thumb_set CreateDefinitionObject,0x80d98d5\n"
- ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x80d3f09\n"
- ".global PollPalette\n.thumb_set PollPalette,0x80d4775\n"
- ".global ReadDisplayMaskWord\n.thumb_set ReadDisplayMaskWord,0x80035a9\n"
- ".global SetSceneMode\n.thumb_set SetSceneMode,0x80d3ac1\n"
- ".global PollDefinitionObject\n.thumb_set PollDefinitionObject,0x80d9b65\n");
+
 s32 AdvanceAuthoredPaletteObjectSequence(TaskNode *,u16 *,struct SequenceWork *) __asm__("OriginalActionCallback_0011B764");
 s32 AdvanceAuthoredPaletteObjectSequence(TaskNode *parent,u16 *event,struct SequenceWork *work)
 {

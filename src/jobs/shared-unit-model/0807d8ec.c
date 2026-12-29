@@ -3,7 +3,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 RetailCall_080c9078(void *);
 extern void RetailCall_080cce60(void *,u32,u8 *,u8 *);
-asm(".global RetailCall_080c9078\n.thumb_set RetailCall_080c9078,0x080c9079\n.global RetailCall_080cce60\n.thumb_set RetailCall_080cce60,0x080cce61");
+extern u8 *gChoiceRootSlot_03002818;
+
 
 u32 UnitChoiceHasEnabledAbility(u8 choice)
 {
@@ -16,7 +17,7 @@ u32 UnitChoiceHasEnabledAbility(u8 choice)
     void *query;
     if (choice==1)
         return 1;
-    root=(u8 **)0x03002818;
+    root=&gChoiceRootSlot_03002818;
     (*root)[0x1c1a]=choice;
     (*root)[0x1bec]=RetailCall_080c9078(*root+0x1be4);
     query=*root+0x1be4;

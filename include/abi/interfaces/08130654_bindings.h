@@ -8,4 +8,3 @@ struct ItemDefinitionView {
 typedef char ItemSize[(sizeof(struct ItemDefinitionView)==32)?1:-1];
 typedef char AttributeOffset[((u32)&((struct ItemDefinitionView *)0)->attributes==26)?1:-1];
 extern const struct ItemDefinitionView ItemDefinitionsForAttributeRule[];
-__asm__(".global ItemDefinitionsForAttributeRule\n.set ItemDefinitionsForAttributeRule,0x0851d180");

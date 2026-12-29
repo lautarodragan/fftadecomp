@@ -1,152 +1,252 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef struct Event { u32 w0; void *record; void *w8; void *w12; u32 w16; u16 h20,h22;u32 w24; } Event;
-typedef struct Work { s16 x,y;u16 outx,outy;u8 mode,signal;u16 pad;void *palette;void *cell;void *child1,*child2,*child3,*child4,*child5,*child6,*child7;void *initial,*record,*last,*fade; } Work;
-extern u32 GetDisplayShadowHighBitMask(u32) __asm__("0x080035a8");
-extern void *Remaining38_00005B6C(u32,u32,Event *,void *) __asm__("0x08005b6c");
-extern void *CoreGlobal36_0000A654(u32) __asm__("0x0800a654");
-extern void ReleaseCurrentSceneResource(void *) __asm__("0x0800a668");
-extern void CoreGlobal36_0001B878(void) __asm__("0x0801b878");
-extern void CoreGlobal36_0001E2A4(void) __asm__("0x0801e2a4");
-extern void BattleDependency_0001E5E0(int,int) __asm__("0x0801e5e0");
-extern void CoreGlobal36_0001E610(u8 *,u8 *) __asm__("0x0801e610");
-extern void BattleDependency_0001E6F0(s16 *,s16 *) __asm__("0x0801e6f0");
-extern void RemainingBand43_000D38B4(void) __asm__("0x080d38b4");
-extern const void *RemainingBand43_000D3904(void) __asm__("0x080d3904");
-extern void *RemainingBand43_000DFD68(u32,u32,void *) __asm__("0x080dfd68");
-extern void *RemainingBand43_000DFED8(void *) __asm__("0x080dfed8");
-extern void *CreateDefinitionEffectTask(void *,const void *,u32,u32,void *,void *) __asm__("0x080e03f8");
-extern void *PollAndReleaseDefinitionChild(void *) __asm__("0x080e051c");
-extern void *RemainingBand43_000E05DC(void *) __asm__("0x080e05dc");
-extern void RemainingBand43_00115ACC(void *) __asm__("0x08115acc");
-extern void *RemainingBand43_00115AE4(void *,u32,void *) __asm__("0x08115ae4");
-extern void *RemainingBand43_00115B40(void *) __asm__("0x08115b40");
-extern void BiosCpuSet(const void *,void *,u32) __asm__("0x0814186c");
-u32 AdvanceAuthoredTargetSequence(void *parent,Event *event_input,Work *work)
+/* Source: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c, Parked/08112734/08112734.c; blob 99d72eea49fce7623bdccd231ceffbb065872941.
+ * P0 shard7 ASM-free source reuse; original author attribution preserved.
+ * Adaptation: pinned local header path and existing export identity only.
+ * No ordinary exact credit; full selected range must be freshly verified. */
+#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h"
+#include "abi/upstream/shubshub/pin-f6df61ff/control_flags.h"
+
+// Target 0x08112734..0x08112A60, 812 bytes including literal pools:
+// f0b5474680b4b6b080460f1c161c3b8882204000834200d1c0e0834230dc043883426ad0
+// 834204dc002b49d0012b61d075e181204000834200d17de0834200dd8ee0f06bcdf7aefb
+// f063002800d066e1301c0930039007300490311d34a80160b11d4160059005482c2102aa
+// 4346f3f6e3f970613888013050e10000a11211080748834200d1dde083420bdc02388342
+// 00d199e00130834200d1bbe03fe10000070100000548834200d11be1834200dadee00130
+// 834200d129e130e109010000f88a30727c6874630b220006002800d00022074900934046
+// 0190201c0723cdf7f1fd3063b11c301c0bf768ff17e10000e0313a08c1f744f811e1307a
+// 00280bd0306bcdf7d1fe3063002800d007e1014804e1000009010000306bcdf7c5fe3063
+// 002800d0fbe001201e214246cdf782faf06338880130f1e0707a002800d1eee009aa301c
+// 1030506004488021c9004346f3f672f9b06138880130dfe06d1611087069cdf741fe7061
+// 002800d0d7e0b069cdf73afeb061002800d0d0e010aa301c103050600448cc2189004346
+// f3f654f9f06138880130c1e05d1a1108f069cdf723fef061002800d0b9e017aa301c1030
+// 5060044850214346f3f63ef9306238880130abe0cd201108306acdf70dfe3062002800d0
+// a3e0c020f7f6a2fe011cf1600a4c201c5f222ef0a7ffc0f7f1ff211c5f222ef0a1ff0648
+// 1eaa30214346f3f61bf970623888013088e000006238000361231108706acdf7e7fd7062
+// 002800d07de025aab0889082f088d08204482c214346f3f601f9b062388801306ee00000
+// 95251108b06acdf7cffdb062002866d12caa301c09305060044814214346f3f6ebf8f062
+// 3888013058e00000612a1108707a002853d00bf77bfc33ac6d46cd35201c291c0bf72afe
+// 2078f0f6f3fd134c2188014321802878f0f6ecfd2188014321800021705e0222b15e0bf7
+// fffd08f749ff706b03f070f800201e214246cdf7b9f9f063f06806495f222ef035fff068
+// f7f630fe3888013020e000004009000362380003f06bcdf75dfaf063002816d1f06acdf7
+// 79fdf062002810d1706b0221424603f055f8b0633888013006e0b06b03f07cf8b0630028
+// 01d102203880002036b008bc9846f0bc02bc0847
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *argument;
+    u8 unknown_08[0xE];
+    u16 mode;
+} Request;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
+    u8 mode;
+    u8 ready;
+    u8 unknown_0A[2];
+    void *buffer;
+    u8 unknown_10[4];
+    void *task0;
+    void *task1;
+    void *task2;
+    void *task3;
+    void *task4;
+    void *task5;
+    void *task6;
+    void *object;
+    void *argument;
+    void *task7;
+    void *fade;
+} State;
+
+typedef struct {
+    u16 *width;
+    u16 *height;
+} Extent;
+
+typedef struct {
+    u32 unknown_00;
+    void *first;
+    void *second;
+    Extent *extent;
+    u8 unknown_10[4];
+    u16 width;
+    u16 height;
+    u8 unknown_18[4];
+} Descriptor;
+
+typedef u32 (*TaskCallback)(void *task, void *request, void *payload);
+
+extern const u8 data_083A31E0[];
+extern u8 data_03003862[];
+extern u32 func_081112A0(void *task, void *request, void *payload);
+extern u32 func_0811166C(void *task, void *request, void *payload);
+extern u32 func_08111A5C(void *task, void *request, void *payload);
+extern u32 func_081120CC(void *task, void *request, void *payload);
+extern u32 func_08112360(void *task, void *request, void *payload);
+extern u32 func_08112594(void *task, void *request, void *payload);
+extern u32 func_08112A60(void *task, void *request, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                         void *descriptor, void *parent);
+extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
+extern void *func_080E05DC(void *);
+extern void *func_080E051C(void *);
+extern void *func_080DFD68(int, int, void *);
+extern void *func_080DFED8(void *);
+extern void *func_08115AE4(void *, int, void *);
+extern void *func_08115B40(void *);
+extern void func_08115ACC(void *);
+extern void func_080D38B4(void);
+extern void *func_080D3904(void);
+extern void func_0801E6F0(s16 *first, s16 *second);
+extern void *func_0800A654(u32 size);
+extern void func_0800A668(void *allocation);
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void func_0801E2A4(void);
+extern void func_0801E610(u8 *first, u8 *second);
+extern u16 func_080035A8(u8 index);
+extern void func_0801E5E0(s16 x, s16 y);
+extern void func_0801B878(void);
+
+u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
 {
- Event *event=event_input;
- Event a,b,c,d,e,f,g;
- u8 outa,outb;
- u16 *pair[2];
- u32 next;
- __asm__("" : "+r"(event));
- switch (*(u16 *)event) {
- case 0: {
-  u16 mode=event->h22;
-  void *record;
-  u32 index;
-  work->mode=mode;
-  record=event->record;
-  work->record=record;
-  index=11;
-  if ((u8)mode!=0) index=0;
-  work->initial=CreateDefinitionEffectTask(record,(const void *)0x083a31e0,index,7,0,parent);
-  BattleDependency_0001E6F0(&work->x,&work->y);
-  break;
- }
- case 1:
-  RemainingBand43_000D38B4();break;
- case 256:
-  if (work->mode!=0) {
-   work->initial=RemainingBand43_000E05DC(work->initial);
-   if (work->initial!=0) break;
-   next=265;__asm__ volatile("" : "+r"(next));goto set_phase;
-  }
-  work->initial=RemainingBand43_000E05DC(work->initial);
-  if (work->initial!=0) break;
-  work->fade=RemainingBand43_000DFD68(1,30,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 257:
-  work->fade=RemainingBand43_000DFED8(work->fade);
-  if (work->fade!=0) break;
-  a.record=&work->signal;
-  a.w8=&work->cell;
-  pair[0]=&work->outx;pair[1]=&work->outy;
-  a.w12=pair;
-  work->child1=Remaining38_00005B6C(0x081112a1,44,&a,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 258:
-  if (work->signal==0) break;
-  b.record=&work->cell;
-  work->child2=Remaining38_00005B6C(0x0811166d,1024,&b,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 259:
-  work->child1=PollAndReleaseDefinitionChild(work->child1);
-  if (work->child1!=0) break;
-  work->child2=PollAndReleaseDefinitionChild(work->child2);
-  if (work->child2!=0) break;
-  c.record=&work->cell;
-  work->child3=Remaining38_00005B6C(0x08111a5d,816,&c,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 260:
-  work->child3=PollAndReleaseDefinitionChild(work->child3);
-  if (work->child3!=0) break;
-  d.record=&work->cell;
-  work->child4=Remaining38_00005B6C(0x081120cd,80,&d,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 261: {
-  void *palette;
-  work->child4=PollAndReleaseDefinitionChild(work->child4);
-  if (work->child4!=0) break;
-  palette=CoreGlobal36_0000A654(192);
-  work->palette=palette;
-  BiosCpuSet((const void *)0x03003862,palette,95);
-  BiosCpuSet(RemainingBand43_000D3904(),(void *)0x03003862,95);
-  work->child5=Remaining38_00005B6C(0x08112361,48,&e,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- }
- case 262:
-  work->child5=PollAndReleaseDefinitionChild(work->child5);
-  if (work->child5!=0) break;
-  f.h20=work->outx;f.h22=work->outy;
-  work->child6=Remaining38_00005B6C(0x08112595,44,&f,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 263:
-  work->child6=PollAndReleaseDefinitionChild(work->child6);
-  if (work->child6!=0) break;
-  g.record=&work->signal;
-  work->child7=Remaining38_00005B6C(0x08112a61,20,&g,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 264: {
-  u32 mask;
-  register u32 control __asm__("r1");
-  volatile u16 *shadow;
-  if (work->signal==0) break;
-  CoreGlobal36_0001E2A4();
-  CoreGlobal36_0001E610(&outa,&outb);
-  mask=GetDisplayShadowHighBitMask(outa);
-  shadow=(volatile u16 *)0x03000940;
-  control=*shadow;
-  __asm__("" : "+r"(control));
-  control|=mask;
-  *shadow=(u16)control;
-  mask=GetDisplayShadowHighBitMask(outb);
-  control=*shadow;
-  __asm__("" : "+r"(control));
-  control|=mask;
-  *shadow=(u16)control;
-  BattleDependency_0001E5E0(work->x,work->y);
-  CoreGlobal36_0001B878();
-  RemainingBand43_00115ACC(work->record);
-  work->fade=RemainingBand43_000DFD68(0,30,parent);
-  BiosCpuSet(work->palette,(void *)0x03003862,95);
-  ReleaseCurrentSceneResource(work->palette);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- }
- case 265:
-  work->fade=RemainingBand43_000DFED8(work->fade);
-  if (work->fade!=0) break;
-  work->child7=PollAndReleaseDefinitionChild(work->child7);
-  if (work->child7!=0) break;
-  work->last=RemainingBand43_00115AE4(work->record,2,parent);
-  next=*(u16 *)event+1;__asm__ volatile("" : "+r"(next));goto set_phase;
- case 266:
-  work->last=RemainingBand43_00115B40(work->last);
-  if (work->last!=0) break;
-  next=2;__asm__ volatile("" : "+r"(next));goto set_phase;
- }
- return 0;
-set_phase:
- *(u16 *)event=next;
- return 0;
+    Descriptor d0;
+    Descriptor d1;
+    Descriptor d2;
+    Descriptor d3;
+    Descriptor d4;
+    Descriptor d5;
+    Descriptor d6;
+    Extent extent;
+    u32 kind;
+
+    switch (request->phase) {
+    case 0:
+        state->mode = request->mode;
+        state->argument = request->argument;
+        kind = 11;
+        if (state->mode)
+            kind = 0;
+        state->object = func_080E03F8(state->argument, data_083A31E0, kind, 7, 0,
+                                      owner);
+        func_0801E6F0(&state->x, &state->y);
+        break;
+    case 1:
+        func_080D38B4();
+        break;
+    case 0x100:
+        if (state->mode) {
+            state->object = func_080E05DC(state->object);
+            if (state->object == 0)
+                request->phase = 0x109;
+        } else {
+            state->object = func_080E05DC(state->object);
+            if (state->object == 0) {
+                state->fade = func_080DFD68(1, 30, owner);
+                request->phase++;
+            }
+        }
+        break;
+    case 0x101:
+        state->fade = func_080DFED8(state->fade);
+        if (state->fade == 0) {
+            d0.first = &state->ready;
+            d0.second = state->unknown_10;
+            extent.width = &state->width;
+            extent.height = &state->height;
+            d0.extent = &extent;
+            state->task0 = func_08005B6C(func_081112A0, 0x2C, &d0, owner);
+            request->phase++;
+        }
+        break;
+    case 0x102:
+        if (state->ready) {
+            d1.first = state->unknown_10;
+            state->task1 = func_08005B6C(func_0811166C, 0x400, &d1, owner);
+            request->phase++;
+        }
+        break;
+    case 0x103:
+        state->task0 = func_080E051C(state->task0);
+        if (state->task0 == 0) {
+            state->task1 = func_080E051C(state->task1);
+            if (state->task1 == 0) {
+                d2.first = state->unknown_10;
+                state->task2 = func_08005B6C(func_08111A5C, 0x330, &d2, owner);
+                request->phase++;
+            }
+        }
+        break;
+    case 0x104:
+        state->task2 = func_080E051C(state->task2);
+        if (state->task2 == 0) {
+            d3.first = state->unknown_10;
+            state->task3 = func_08005B6C(func_081120CC, 0x50, &d3, owner);
+            request->phase++;
+        }
+        break;
+    case 0x105:
+        state->task3 = func_080E051C(state->task3);
+        if (state->task3 == 0) {
+            state->buffer = func_0800A654(0xC0);
+            func_0814186C(data_03003862, state->buffer, 0x5F);
+            func_0814186C(func_080D3904(), data_03003862, 0x5F);
+            state->task4 = func_08005B6C(func_08112360, 0x30, &d4, owner);
+            request->phase++;
+        }
+        break;
+    case 0x106:
+        state->task4 = func_080E051C(state->task4);
+        if (state->task4 == 0) {
+            d5.width = state->width;
+            d5.height = state->height;
+            state->task5 = func_08005B6C(func_08112594, 0x2C, &d5, owner);
+            request->phase++;
+        }
+        break;
+    case 0x107:
+        state->task5 = func_080E051C(state->task5);
+        if (state->task5 == 0) {
+            d6.first = &state->ready;
+            state->task6 = func_08005B6C(func_08112A60, 0x14, &d6, owner);
+            request->phase++;
+        }
+        break;
+    case 0x108:
+        if (state->ready) {
+            u8 first;
+            u8 second;
+
+            func_0801E2A4();
+            func_0801E610(&first, &second);
+            g_control_flags_03000940.display |= func_080035A8(first);
+            g_control_flags_03000940.display |= func_080035A8(second);
+            func_0801E5E0(state->x, state->y);
+            func_0801B878();
+            func_08115ACC(state->argument);
+            state->fade = func_080DFD68(0, 30, owner);
+            func_0814186C(state->buffer, data_03003862, 0x5F);
+            func_0800A668(state->buffer);
+            request->phase++;
+        }
+        break;
+    case 0x109:
+        state->fade = func_080DFED8(state->fade);
+        if (state->fade == 0) {
+            state->task6 = func_080E051C(state->task6);
+            if (state->task6 == 0) {
+                state->task7 = func_08115AE4(state->argument, 2, owner);
+                request->phase++;
+            }
+        }
+        break;
+    case 0x10A:
+        state->task7 = func_08115B40(state->task7);
+        if (state->task7 == 0)
+            request->phase = 2;
+        break;
+    }
+    return 0;
 }

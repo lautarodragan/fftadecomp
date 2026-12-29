@@ -3,11 +3,10 @@ typedef unsigned char u8;
 struct Unit {u8 data[264];};
 struct Reference {unsigned int unknown;struct Unit *unit;};
 struct View {u8 gap[168];u8 selection[3];};
-extern struct View gView;
-extern struct Unit gSecondary[];
-extern struct Reference *GetSceneReference(u8);
+extern struct View gView __asm__("gContentState");
+extern struct Unit gSecondary[] __asm__("gUnitPoolA");
+extern struct Reference *GetSceneReference(u8) __asm__("PlacementHelper_08121C70");
 
-asm(".global gView\n.set gView,0x020020d0\n.global gSecondary\n.set gSecondary,0x02002fc4\n.global GetSceneReference\n.thumb_set GetSceneReference,0x8121c71");
 unsigned int SetSceneReferenceFromSavedSelection(void *unused,u8 *command)
 {
     u8 index = 0;

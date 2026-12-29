@@ -13,19 +13,7 @@ extern void ConfigureAbilityMenuSurface(void*,u32,u32,u32,u32,u32,u32);
 extern void ConfigureAbilityMenuFrame(void*,u32,u32,u32,u32,u32,u32);
 extern u32 ReadAbilityMenuTitle(void*,u32,u32);
 extern void DrawAbilityMenuTitle(u32,u16*,u32,u32);
-__asm__(".global gAbilityMenuOwner\n.set gAbilityMenuOwner,0x03002818\n"
-".global gAbilityMenuBufferRoot\n.set gAbilityMenuBufferRoot,0x03002740\n"
-".global gAbilityMenuDisplay\n.set gAbilityMenuDisplay,0x030009e0\n"
-".global gAbilityMenuTitleWork\n.set gAbilityMenuTitleWork,0x02003cb0\n"
-".global ResolveAbilityMenuTilemap\n.thumb_set ResolveAbilityMenuTilemap,0x0808b8e5\n"
-".global FillAbilityMenuRow\n.thumb_set FillAbilityMenuRow,0x0808b859\n"
-".global ConfigureAbilityMenuGroup\n.thumb_set ConfigureAbilityMenuGroup,0x0808a269\n"
-".global CpuSetAbilityMenu\n.thumb_set CpuSetAbilityMenu,0x0814186d\n"
-".global BuildAbilityMenuContents\n.thumb_set BuildAbilityMenuContents,0x0808136d\n"
-".global ConfigureAbilityMenuSurface\n.thumb_set ConfigureAbilityMenuSurface,0x08016345\n"
-".global ConfigureAbilityMenuFrame\n.thumb_set ConfigureAbilityMenuFrame,0x08016561\n"
-".global ReadAbilityMenuTitle\n.thumb_set ReadAbilityMenuTitle,0x08018525\n"
-".global DrawAbilityMenuTitle\n.thumb_set DrawAbilityMenuTitle,0x08035679");
+
 void InitializeAbilityAssignmentList(u32 mode) __asm__("CoreScene34_0007DC24");
 void InitializeAbilityAssignmentList(u32 mode)
 {

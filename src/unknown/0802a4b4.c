@@ -10,7 +10,7 @@ struct NativeShopWindowShadow {
     volatile u8 byte74,byte75,byte76,byte77;
 };
 extern struct NativeShopWindowShadow gNativeShopWindowShadow;
-__asm__(".global gNativeShopWindowShadow\n.set gNativeShopWindowShadow,0x03000940\n");
+
 void ConfigureNativeShopPixelWindow(u8,u8,u8,u8) __asm__("SceneTaskDependency_0002A4B4");
 void ConfigureNativeShopPixelWindow(u8 left,u8 top,u8 right,u8 bottom)
 {

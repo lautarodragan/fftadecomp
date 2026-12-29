@@ -32,27 +32,3 @@ extern void (*gCopyRecordMemory)(void *,const void *,u32);
 void UpdateSceneEntityActions_081247B4(u32);
 void FilterSceneEntitiesForTransition_08124850(u8);
 #endif
-
-__asm__(".global GetSceneActionContextBase\n.thumb_set GetSceneActionContextBase,0x08096D7D");
-
-__asm__(".global CountBattleUnitRecords\n.thumb_set CountBattleUnitRecords,0x08099CDD");
-
-__asm__(".global UnsignedDivide\n.thumb_set UnsignedDivide,0x08142AB1");
-
-__asm__(".global ApplySceneEntityStateMasks\n.thumb_set ApplySceneEntityStateMasks,0x0809A571");
-
-__asm__(".global EntityHelper_080C8240\n.thumb_set EntityHelper_080C8240,0x080C8241");
-
-__asm__(".global EntityHelper_080C8260\n.thumb_set EntityHelper_080C8260,0x080C8261");
-
-__asm__(".global EntityHelper_080C8298\n.thumb_set EntityHelper_080C8298,0x080C8299");
-
-__asm__(".global EntityHelper_080C8280\n.thumb_set EntityHelper_080C8280,0x080C8281");
-
-__asm__(".global EntityHelper_080CD92C\n.thumb_set EntityHelper_080CD92C,0x080CD92D");
-
-__asm__(".global EntityHelper_080CDADC\n.thumb_set EntityHelper_080CDADC,0x080CDADD");
-
-__asm__(".global EntityHelper_080CDA04\n.thumb_set EntityHelper_080CDA04,0x080CDA05");
-
-__asm__(".global EntityHelper_080CDB24\n.thumb_set EntityHelper_080CDB24,0x080CDB25");

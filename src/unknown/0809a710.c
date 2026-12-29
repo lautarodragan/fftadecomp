@@ -16,5 +16,3 @@ void ApplyBattleNodeObjectOperation(struct BattleNodeObjectPair *node)
     if (object != 0)
         gBattleObjectUnaryOperation(object);
 }
-asm(".global gBattleObjectUnaryOperation\n.set gBattleObjectUnaryOperation,0x0839403C\n"
-    ".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n");

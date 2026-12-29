@@ -19,8 +19,6 @@ typedef char SceneResultOffset[(unsigned)&((struct SceneContinuationFrame *)0)->
 typedef char TransactionModeOffset[(unsigned)&((struct SceneSelectionRoot *)0)->transaction_mode==12?1:-1];
 extern struct SceneContinuationFrame *gSceneFrame;
 extern struct SceneSelectionRoot gSceneSelection;
-__asm__(".global gSceneFrame\n.set gSceneFrame, 0x0200f450");
-__asm__(".global gSceneSelection\n.set gSceneSelection, 0x020020d0");
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \

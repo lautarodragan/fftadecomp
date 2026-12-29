@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "AllocatePoolBytes": {
-      "address": 134246713,
-      "kind": "thumb"
-    }
-  }
-}

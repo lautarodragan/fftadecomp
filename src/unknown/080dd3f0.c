@@ -12,4 +12,3 @@ unsigned CopyBattleRegistryRecords(u32 *output) {
  FreeRecordWorkspace(temporary);
  return count;
 }
-__asm__(".global AllocateRecordWorkspace\n.thumb_set AllocateRecordWorkspace,0x0800a655\n.global FreeRecordWorkspace\n.thumb_set FreeRecordWorkspace,0x0800a669\n.global GetActorRecordRegistry\n.thumb_set GetActorRecordRegistry,0x08096d7d\n.global CaptureActorRecordAddresses\n.thumb_set CaptureActorRecordAddresses,0x08099d09");

@@ -33,4 +33,4 @@ void InitializeFlaggedSceneGraphics(void)
             RefreshSceneTiles(root + 0x1ffc,288,1);
     }
 }
-asm(".set SceneBaseGraphics,0x083be6b4\n.set SceneFlagGraphics,0x083bef08\n.set SceneVramBase,0x06015c00\n.set SceneVramFlag,0x06016440\n.set SceneRuntime,0x0200f390\n.set SceneResourceRoot,0x0200f440\n.thumb_set CopySceneWords,0x08141869\n.thumb_set ReadGameFlag,0x080c9541\n.thumb_set RefreshSceneTiles,0x0802c72d\n");
+asm("\n\n.set SceneVramBase,0x06015c00\n.set SceneVramFlag,0x06016440\n\n\n\n\n");

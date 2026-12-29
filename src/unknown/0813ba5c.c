@@ -40,5 +40,3 @@ u32 SelectSaveHeaderSummaryValue(u8 *image,u8 selector)
         return record->value;
     }
 }
-asm(".global PrimarySummaryRecords\n.set PrimarySummaryRecords,0x08563a70\n"
-    ".global SecondarySummaryRecords\n.set SecondarySummaryRecords,0x08564670\n");

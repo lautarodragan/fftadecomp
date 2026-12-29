@@ -13,5 +13,3 @@ unsigned int PollSceneBattleWorkset(void)
         result = (u8)StepBattleWorkset(workset);
     return result;
 }
-asm(".global gSceneBattleWork\n.set gSceneBattleWork,0x020159cc\n"
-    ".global StepBattleWorkset\n.thumb_set StepBattleWorkset,0x0809d2f9\n");

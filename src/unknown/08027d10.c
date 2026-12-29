@@ -1,3 +1,4 @@
+#define ADDRESS_0200F438 0x0200f438
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -12,7 +13,7 @@ u32 SelectBattleStateAction_08027D10(void)
 {
     u32 action = 0;
     struct BattleActionSelection *selection =
-        *(struct BattleActionSelection **)0x0200f438;
+        *(struct BattleActionSelection **)ADDRESS_0200F438;
 
     switch (selection->selector) {
     case 1:

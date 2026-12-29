@@ -26,10 +26,3 @@ void DrawNativeWidgetLabelAndNumber(u8 *widget,void *context,u32 number_input)
     FillNativeWidgetRuns(widget+44,0,*row_index,widget[18],*row_width,widget[75],1);
     CopyNativeWidgetRows(widget,*(u16 **)(widget+56),(u8)(widget[16]+1),widget[17],widget[19]);
 }
-__asm__(".global NativeRowBufferWorkspace\n.set NativeRowBufferWorkspace,0x030008b0\n"
-        ".global NativeWidgetLabelPointer\n.set NativeWidgetLabelPointer,0x083937f8\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_0802979c\n.thumb_set RetailCall_0802979c,0x0802979d\n"
-        ".global RetailCall_0802ab64\n.thumb_set RetailCall_0802ab64,0x0802ab65\n"
-        ".global RetailCall_0802ac14\n.thumb_set RetailCall_0802ac14,0x0802ac15\n");

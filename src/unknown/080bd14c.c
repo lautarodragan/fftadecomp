@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 #include "ffta/unsigned_types.h"
 struct BattlePhaseSequence {
     u8 unknown0[4];
@@ -6,12 +8,12 @@ struct BattlePhaseSequence {
     u16 queue[34];
 };
 typedef void (*ClearMemory)(void *, u32);
-__asm__(".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");
+
 typedef char size_check[sizeof(struct BattlePhaseSequence)==76?1:-1];
 /* Keep the seven original store/postincrement pairs distinct. */
 void InitializeBattlePhaseSequence(struct BattlePhaseSequence *state)
 {
-    (*(const ClearMemory *)0x0836d4b8)(state, 76);
+    (*(const ClearMemory *)ADDRESS_0836D4B8)(state, 76);
     state->phase = 0;
     state->queue[state->count++] = 0;
     state->phase = 8;

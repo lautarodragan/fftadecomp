@@ -1,0 +1,52 @@
+.syntax unified
+.thumb
+.global ApplyDefinitionRecordCurrentValue
+.thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
+.global ConfigureDefinitionResourceCoordinates
+.thumb_set ConfigureDefinitionResourceCoordinates, 0x080d49fd
+.global CopyOrFillFastWords
+.thumb_set CopyOrFillFastWords, 0x08141869
+.global CopyOrFillHalfwords
+.thumb_set CopyOrFillHalfwords, 0x0814186d
+.global CreateDefinitionAuxiliaryTask
+.thumb_set CreateDefinitionAuxiliaryTask, 0x080d3e9d
+.global CreateDefinitionPaletteTask
+.thumb_set CreateDefinitionPaletteTask, 0x080d4705
+.global CreateDefinitionRecordTask
+.thumb_set CreateDefinitionRecordTask, 0x080de4b1
+.global CreateDefinitionResource
+.thumb_set CreateDefinitionResource, 0x080d4b65
+.global CreateDefinitionStageTask
+.thumb_set CreateDefinitionStageTask, 0x080dfd8d
+.global CreatePositionedDefinitionTaskAtPoint
+.thumb_set CreatePositionedDefinitionTaskAtPoint, 0x080d6099
+.global PollAndReleaseDefinitionAuxiliary
+.thumb_set PollAndReleaseDefinitionAuxiliary, 0x080d3f09
+.global PollAndReleaseDefinitionMotion
+.thumb_set PollAndReleaseDefinitionMotion, 0x080dba5d
+.global PollAndReleaseDefinitionPalette
+.thumb_set PollAndReleaseDefinitionPalette, 0x080d4775
+.global PollAndReleaseDefinitionResource
+.thumb_set PollAndReleaseDefinitionResource, 0x080d4d2d
+.global PollAndReleasePositionedDefinitionTask
+.thumb_set PollAndReleasePositionedDefinitionTask, 0x080d6135
+.global ProjectDefinitionRecordPosition
+.thumb_set ProjectDefinitionRecordPosition, 0x080dbdc9
+.global ReadDefinitionDisplayMask
+.thumb_set ReadDefinitionDisplayMask, 0x080035a9
+.global gDefinitionAuxiliarySequence
+.set gDefinitionAuxiliarySequence, 0x0894d690
+.global gDefinitionDisplayShadow
+.set gDefinitionDisplayShadow, 0x03000940
+.global gDefinitionPaletteSequence
+.set gDefinitionPaletteSequence, 0x0894c5f0
+.global gDefinitionPositionCounts
+.set gDefinitionPositionCounts, 0x08395aa8
+.global gDefinitionPositionSequences
+.set gDefinitionPositionSequences, 0x08395a4c
+.global gDefinitionResourceRecord
+.set gDefinitionResourceRecord, 0x088f1870
+.global gDefinitionSetupSequence
+.set gDefinitionSetupSequence, 0x08395bac
+.global gDefinitionShadows
+.set gDefinitionShadows, 0x03003920

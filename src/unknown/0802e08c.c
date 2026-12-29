@@ -3,7 +3,7 @@ struct RowIndicator {u16 x;u16 y;u8 *asset;};
 extern u8 *PairContext;
 extern u8 StyleEnabledAsset[];
 extern u8 StyleDisabledAsset[];
-__asm__(".global PairContext\n.set PairContext,0x0200F444\n.global StyleEnabledAsset\n.set StyleEnabledAsset,0x0839176A\n.global StyleDisabledAsset\n.set StyleDisabledAsset,0x08391772");
+
 void CoreFrontier_0002E08C(u32 incoming_row,u32 input_style)
 {
  register u32 row __asm__("r4")=incoming_row;

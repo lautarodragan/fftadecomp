@@ -7,5 +7,3 @@ u32 UpdateNativeDialogSimpleClose(void)
 {
     return (u8)UpdateNativeDialogControl(gNativeDialogContext+20);
 }
-__asm__(".global gNativeDialogContext\n.set gNativeDialogContext,0x02009190\n"
-        ".global RetailCall_080172f0\n.thumb_set RetailCall_080172f0,0x080172f1\n");

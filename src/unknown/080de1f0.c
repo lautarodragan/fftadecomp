@@ -8,5 +8,3 @@ u32 PollDefinitionRecordHandles(void *record)
 {
     return (u8)PollBattleRecordHandles(record);
 }
-
-asm(".global PollBattleRecordHandles\n.thumb_set PollBattleRecordHandles,0x8099c65\n");

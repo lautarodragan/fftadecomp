@@ -15,8 +15,6 @@ extern void InitializeBattleUnitRecord(void *,const void *,u32,u32);
 extern void SetGameFlagInBuffer(u16,u16,u8 *);
 typedef char SaveImageCopySize[sizeof(struct SaveImage)==0x3ca8?1:-1];
 typedef char ControllerSize[sizeof(struct ControllerState)==0x4534?1:-1];
-asm(".global controller\n.set controller,0x0200f450\n.global live_save\n.set live_save,0x02000000\n.global copy_options\n.set copy_options,0x0836d4bc");
-asm(".global SetGameFlagInBuffer\n.thumb_set SetGameFlagInBuffer,0x080c960d");
 
 void CaptureClearedControllerSaveSnapshot(void)
 {

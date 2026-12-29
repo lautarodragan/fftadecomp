@@ -13,4 +13,3 @@ void ComposeSaveRestoreSlotTileRows(u32 layer,u16 tile)
     WriteNativeTilePairs(layer,NativeLayerCell(layer,1,1,8),(u16)(tile+44),11,0xC000);
     WriteNativeTilePairs(layer,NativeLayerCell(layer,1,8,11),(u16)(tile+66),3,0xC000);
 }
-__asm__(".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n.global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5");

@@ -1,3 +1,5 @@
+#define ADDRESS_0839B278 0x0839b278
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
 typedef struct Timed {u16 value;u8 unknown2[10];} Timed;
 typedef struct Event {u16 phase,pad2;void *record;u8 unknown8[20];} Event;
@@ -7,7 +9,7 @@ void RetailCall_080dbdc8(void*,s16*,s16*);void RetailCall_080e0608(Timed*,s32,s3
 void *RetailCall_080dab84(u32,u32,u32,void*);void RetailCall_080d9ba8(void*,u32);void *RetailCall_080d3ec0(const void*,u32,void*);
 void RetailCall_080dac80(void*,s32,s32,u32,u16);void *RetailCall_080d9b64(void*);void *RetailCall_080d3f08(void*);
 extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
+
 typedef char WorkSize48[sizeof(Work)==48?1:-1];
 s32 RemainingBand43_000F4A70(void *parent,Event *event,Work *work)
 {
@@ -48,7 +50,7 @@ s32 RemainingBand43_000F4A70(void *parent,Event *event,Work *work)
         work->second_window=RetailCall_080dab84(0,0,0,parent);
         RetailCall_080d9ba8(work->first_window,1);
         RetailCall_080d9ba8(work->second_window,1);
-        work->script=RetailCall_080d3ec0((const void*)0x0839b278,16,parent);
+        work->script=RetailCall_080d3ec0((const void*)ADDRESS_0839B278,16,parent);
         next_phase=event->phase+1;
         asm("" : "+r"(next_phase));
         goto store_phase;
@@ -93,4 +95,3 @@ s32 RemainingBand43_000F4A70(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RetailCall_080d3ec0\n.thumb_set RetailCall_080d3ec0, 0x080d3ec1\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08, 0x080d3f09\n.global RetailCall_080d9b64\n.thumb_set RetailCall_080d9b64, 0x080d9b65\n.global RetailCall_080d9ba8\n.thumb_set RetailCall_080d9ba8, 0x080d9ba9\n.global RetailCall_080dab84\n.thumb_set RetailCall_080dab84, 0x080dab85\n.global RetailCall_080dac80\n.thumb_set RetailCall_080dac80, 0x080dac81\n.global RetailCall_080dbdc8\n.thumb_set RetailCall_080dbdc8, 0x080dbdc9\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608, 0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c, 0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690, 0x080e0691\n");

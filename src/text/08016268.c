@@ -5,26 +5,38 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
+
+enum { TEXT_FRAME_SHAPED_END = 0x20, TEXT_FRAME_EIGHT_TILE_BORDER = 0x800,
+       TEXT_FRAME_FLIPPED_CORNERS = 0x400 };
 
 /* 0x08016268..0x08016344: 220 bytes. */
-extern void func_080165C4(void *, u8, u8, u16, u8, u16, u16, u8);
-extern void func_08016800(void *, u8, u8, u16, u8, u16, u16, u8);
-extern void func_0801692C(void *, u8, u8, u16, u8, u16, u16, u8);
-extern void func_08016344(void *, u8, u8, u16, u8, u16, u8);
-extern void func_08016560(void *, u8, u8, u16, u8, u16, u8);
+extern void DrawEightRowTextFrameEnd(void *, u8, u8, u16, u8, u16, u16, u8)
+    __asm__("func_080165C4");
+extern void DrawTextFrameWithEightTileBorder(void *, u8, u8, u16, u8, u16, u16, u8)
+    __asm__("func_08016800");
+extern void DrawTextFrameWithFlippedCorners(void *, u8, u8, u16, u8, u16, u16, u8)
+    __asm__("func_0801692C");
+extern void DrawTextFrameBorderTiles(void *, u8, u8, u16, u8, u16, u8)
+    __asm__("func_08016344");
+extern void FillTextFrameInteriorRows(void *, u8, u8, u16, u8, u16, u8)
+    __asm__("func_08016560");
 
-void func_08016268(void *primary, void *secondary, u8 first, u8 second,
-                  u16 flags, u8 mode, u16 third, u16 fourth, u8 fifth)
+void RenderTextTileRectangle(void *primary, void *secondary, u8 width, u8 height,
+                  u16 flags, u8 stride, u16 border_tile, u16 fill_tile, u8 palette)
+    __asm__("func_08016268");
+
+void RenderTextTileRectangle(void *primary, void *secondary, u8 width, u8 height,
+                  u16 flags, u8 stride, u16 border_tile, u16 fill_tile, u8 palette)
 {
-    if (flags & 0x20) {
-        func_080165C4(secondary, first, second, flags, mode, third, fourth, fifth);
-    } else if (flags & 0x800) {
-        func_08016800(secondary, first, second, flags, mode, third, fourth, fifth);
-    } else if (flags & 0x400) {
-        func_0801692C(secondary, first, second, flags, mode, third, fourth, fifth);
+    if (flags & TEXT_FRAME_SHAPED_END) {
+        DrawEightRowTextFrameEnd(secondary, width, height, flags, stride, border_tile, fill_tile, palette);
+    } else if (flags & TEXT_FRAME_EIGHT_TILE_BORDER) {
+        DrawTextFrameWithEightTileBorder(secondary, width, height, flags, stride, border_tile, fill_tile, palette);
+    } else if (flags & TEXT_FRAME_FLIPPED_CORNERS) {
+        DrawTextFrameWithFlippedCorners(secondary, width, height, flags, stride, border_tile, fill_tile, palette);
     } else {
-        func_08016344(primary, first, second, flags, mode, third, 12);
-        func_08016560(secondary, first, second, flags, mode, fourth, fifth);
+        DrawTextFrameBorderTiles(primary, width, height, flags, stride, border_tile, 12);
+        FillTextFrameInteriorRows(secondary, width, height, flags, stride, fill_tile, palette);
     }
 }

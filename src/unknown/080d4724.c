@@ -24,10 +24,3 @@ TaskNode *CreateDefinitionPaletteTask(const void *sequence,TaskNode *parent,
     SetDefinitionPaletteParameter(created,parameter);
     return created;
 }
-
-__asm__(".global AdvanceDefinitionPaletteTask\n"
-        ".thumb_set AdvanceDefinitionPaletteTask,0x080d449d\n"
-        ".global CreateTaskInCurrentGroup\n"
-        ".thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-        ".global SetDefinitionPaletteParameter\n"
-        ".thumb_set SetDefinitionPaletteParameter,0x080d4821\n");

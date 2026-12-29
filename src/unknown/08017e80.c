@@ -61,9 +61,3 @@ void DrawManagedSelectionPhase(struct SelectionPhaseWidget *widget)
                                         0, 0, ((u8)flags >> 3) & 1, 0, 0, 0, 0);
     }
 }
-
-asm(".global SelectionPhaseDrawingState\n.set SelectionPhaseDrawingState, 0x020020d0\n"
-    ".global SelectionPhasePlainSprite\n.set SelectionPhasePlainSprite, 0x0851ba5a\n"
-    ".global SelectionPhaseTransformedSprite\n.set SelectionPhaseTransformedSprite, 0x0851ba52\n"
-    ".global SubmitSelectionPhasePlain\n.thumb_set SubmitSelectionPhasePlain, 0x08001dad\n"
-    ".global SubmitSelectionPhaseTransformed\n.thumb_set SubmitSelectionPhaseTransformed, 0x08001cf1\n");

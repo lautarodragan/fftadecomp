@@ -1,3 +1,6 @@
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_0894D97C 0x0894d97c
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -5,7 +8,7 @@ struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;};
 struct Work {u16 delay;u8 unknown2[6];void *aux;struct Ramp first,second;void *child1,*child2;u32 unknown44;};
 typedef char WorkSize[sizeof(struct Work)==48?1:-1];
 struct Shadow {u16 control;u8 unknown2[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63;volatile s8 b64;volatile u8 b65,b66,b67,b68;u8 unknown69[5];volatile u8 b74;};
-#define SHADOW ((struct Shadow *)0x03000940)
+#define SHADOW ((struct Shadow *)ADDRESS_03000940)
 extern void InitializeRamp(struct Ramp *,u16,u16,u16);
 extern void AdvanceRamp(struct Ramp *);
 extern u32 RampComplete(struct Ramp *);
@@ -32,7 +35,7 @@ u32 AdvanceAuthoredPairedWindow(void *parent,u16 *phase,struct Work *work)
         work->child2=CreateObject(0,0,0,parent);
         SetChildFlag(work->child1,1);
         SetChildFlag(work->child2,1);
-        work->aux=CreateAux((const void *)0x0894d97c,parent);
+        work->aux=CreateAux((const void *)ADDRESS_0894D97C,parent);
         ++*phase;
         break;
     case 257: {
@@ -67,4 +70,3 @@ u32 AdvanceAuthoredPairedWindow(void *parent,u16 *phase,struct Work *work)
     }
     return 0;
 }
-asm(".global InitializeRamp\n.thumb_set InitializeRamp,0x080e0609\n.global AdvanceRamp\n.thumb_set AdvanceRamp,0x080e064d\n.global RampComplete\n.thumb_set RampComplete,0x080e0691\n.global CreateObject\n.thumb_set CreateObject,0x080dab85\n.global SetChildFlag\n.thumb_set SetChildFlag,0x080d9ba9\n.global CreateAux\n.thumb_set CreateAux,0x080d3e9d\n.global ApplyCoordinates\n.thumb_set ApplyCoordinates,0x080dac41\n.global PollChild\n.thumb_set PollChild,0x080d9b65\n.global PollAux\n.thumb_set PollAux,0x080d3f09\n");

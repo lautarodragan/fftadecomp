@@ -1,3 +1,5 @@
+#define ADDRESS_02001F3C 0x02001f3c
+#define ADDRESS_080CB63D 0x080cb63d
 typedef unsigned char u8;
 
 extern u8 CountPendingHalfwordRecords(void);
@@ -13,7 +15,7 @@ void CompactPendingHalfwordRecordsAndDispatch(void *context)
 
     if (count != 0) {
         CompactPendingHalfwordRecords();
-        DispatchCompactSaveRecords(context, (const void *)0x02001f3c,
-                                   count, 2, (const void *)0x080cb63d);
+        DispatchCompactSaveRecords(context, (const void *)ADDRESS_02001F3C,
+                                   count, 2, (const void *)ADDRESS_080CB63D);
     }
 }

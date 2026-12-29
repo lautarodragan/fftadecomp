@@ -7,4 +7,3 @@ u32 VisitBattleContextEquipmentState(u32 owner_word, void *unused_argument)
     ApplyEquippedItemStateBits(context->unit);
     return 1;
 }
-asm(".global ApplyEquippedItemStateBits\n.thumb_set ApplyEquippedItemStateBits,0x0812ed59\n");

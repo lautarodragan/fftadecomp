@@ -5,10 +5,7 @@ extern const s8 gSelectedRecordStatTable[];
 extern u32 ResolveSelectedRecordOrdinal(void*,s32);
 extern const u8 *ResolveSelectedRecordControl(u32);
 extern void DrawSelectedRecordStat(u32,u32,u32,u32);
-__asm__(".global gSelectedRecordStatTable\n.set gSelectedRecordStatTable,0x0851d180\n"
-".global ResolveSelectedRecordOrdinal\n.thumb_set ResolveSelectedRecordOrdinal,0x08017b69\n"
-".global ResolveSelectedRecordControl\n.thumb_set ResolveSelectedRecordControl,0x08005bfd\n"
-".global DrawSelectedRecordStat\n.thumb_set DrawSelectedRecordStat,0x080684b5");
+
 void RenderSelectedRecordSignedStats(u8 *panel) __asm__("RemainingCore48_00068548");
 void RenderSelectedRecordSignedStats(u8 *panel)
 {

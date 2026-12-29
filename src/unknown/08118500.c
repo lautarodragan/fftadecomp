@@ -3,9 +3,9 @@ typedef signed short s16;
 typedef signed int s32;
 typedef struct {u16 phase,pad;void *record;u8 *completion;} Event;
 typedef struct {s16 x,y;void *child;u32 untouched;u8 *completion;void *record;} ChildWork;
-extern void ReadRecordPosition(void *,s16 *,s16 *) __asm__("0x080D8C58");
-extern void *CreateSceneChild(u32,s32,s32,u32,u32,u32,u32,u8 *,void *) __asm__("0x08116480");
-extern void *PollChild(void *) __asm__("0x081164E8");
+extern void ReadRecordPosition(void *,s16 *,s16 *) ;
+extern void *CreateSceneChild(u32,s32,s32,u32,u32,u32,u32,u8 *,void *) ;
+extern void *PollChild(void *) ;
 u32 RemainingBand43_00118500(void *parent,Event *event,ChildWork *work)
 {
     switch(event->phase) {

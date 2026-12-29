@@ -1,3 +1,4 @@
+#define ADDRESS_0200F3F0 0x0200f3f0
 typedef unsigned int u32;
 
 typedef struct BattleEffectContextPrefix {
@@ -12,6 +13,6 @@ typedef char BattleEffectContextPrefixSize[
 void SetBattleEffectSubject(u32 subject_pointer)
 {
     volatile BattleEffectContextPrefix *context =
-        (volatile BattleEffectContextPrefix *)0x0200f3f0;
+        (volatile BattleEffectContextPrefix *)ADDRESS_0200F3F0;
     context->subject = subject_pointer;
 }

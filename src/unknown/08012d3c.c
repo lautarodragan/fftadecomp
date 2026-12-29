@@ -1,3 +1,5 @@
+#define ADDRESS_0200918C 0x0200918c
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -22,7 +24,7 @@ struct DialogControlContext {
 typedef char CheckRowIndex[(FIELD_OFFSET(struct DialogControlContext,row_index)==64)?1:-1];
 typedef char CheckRowPointer[(FIELD_OFFSET(struct DialogControlContext,current_row)==772)?1:-1];
 typedef char CheckCursor[(FIELD_OFFSET(struct DialogControlContext,cursor)==776)?1:-1];
-#define CURRENT_DIALOG (*(struct DialogControlContext **)0x0200918c)
+#define CURRENT_DIALOG (*(struct DialogControlContext **)ADDRESS_0200918C)
 #define DIALOG_TEXT_OBJECT ((u8 *)CURRENT_DIALOG+112)
 extern void InitializeTextContext(void*,const void*);
 extern void AdvanceTextContextPointerByStoredStride(void*,u32);
@@ -31,13 +33,7 @@ extern void SetTextContextColorStyle(void*,u8);
 extern u32 UsesExtendedStreamProfile(u8);
 extern u32 UsesAlternateStreamSurface(u8);
 extern const s8 gDialogRowFieldValues[];
-__asm__(".global InitializeTextContext\n.thumb_set InitializeTextContext,0x08013529\n"
-        ".global AdvanceTextContextPointerByStoredStride\n.thumb_set AdvanceTextContextPointerByStoredStride,0x080135b9\n"
-        ".global AdjustTextContextOffset\n.thumb_set AdjustTextContextOffset,0x08013729\n"
-        ".global SetTextContextColorStyle\n.thumb_set SetTextContextColorStyle,0x080137c1\n"
-        ".global UsesExtendedStreamProfile\n.thumb_set UsesExtendedStreamProfile,0x0801843d\n"
-        ".global UsesAlternateStreamSurface\n.thumb_set UsesAlternateStreamSurface,0x08018485\n"
-        ".global gDialogRowFieldValues\n.set gDialogRowFieldValues,0x0836d630");
+
 void ProcessLeadingDialogControls(void) __asm__("Source52_00012D3C");
 void ProcessLeadingDialogControls(void)
 {

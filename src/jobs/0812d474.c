@@ -1,4 +1,5 @@
 #include "jobs/interfaces/0812d474_bindings.h"
+#include "symbol-map/jobs.h"
 u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule) __asm__("CoreContinuation_0012D474");
 u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
 {
@@ -10,23 +11,23 @@ u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
     switch (rule) {
     case 15:
         count = 3;
-        categories = (const u16 *)0x083a8472;
+        categories = (const u16 *)gActionList49;
         break;
     case 27:
         count = 1;
-        categories = (const u16 *)0x083a8482;
+        categories = (const u16 *)data_083A8482;
         break;
     case 16:
         count = 3;
-        categories = (const u16 *)0x083a847c;
+        categories = (const u16 *)data_083A847C;
         break;
     case 37:
         count = 19;
-        categories = (const u16 *)0x083a844c;
+        categories = (const u16 *)gActionList65;
         break;
     case 7:
         count = 2;
-        categories = (const u16 *)0x083a8478;
+        categories = (const u16 *)data_083A8478;
         break;
     case 9:
         if (!IsPrimaryRosterUnit(target))

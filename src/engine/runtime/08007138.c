@@ -1,4 +1,4 @@
-#include "engine/runtime/interfaces/08007138_pool_abi.h"
+#include "engine/runtime/interfaces/08006da0_pool_abi.h"
 
 void *Allocate_08007138(void *storage, u32 byte_count)
 {

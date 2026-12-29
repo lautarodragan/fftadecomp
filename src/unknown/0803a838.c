@@ -31,7 +31,3 @@ u32 CoreRegion_0003A838(u8 *out_index,const u8 *values)
  }
  return 0;
 }
-asm(".global gFourMatchRules\n.set gFourMatchRules,0x08391BBC");
-asm(".global gThreeMatchRules\n.set gThreeMatchRules,0x08391BD0");
-asm(".global gTwoMatchRules\n.set gTwoMatchRules,0x08391BE8");
-asm(".global CountNeighborCategory\n.thumb_set CountNeighborCategory,0x0803A7C1");

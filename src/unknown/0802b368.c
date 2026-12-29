@@ -2,8 +2,7 @@ typedef unsigned char u8;
 struct NativeShopIndicatorControl;
 extern void SetNativeShopIndicatorTags(struct NativeShopIndicatorControl *,u8,u8);
 extern void BindNativeShopIndicatorResource(struct NativeShopIndicatorControl *,u8 *,u8);
-__asm__(".global SetNativeShopIndicatorTags\n.thumb_set SetNativeShopIndicatorTags,0x08016E1D\n"
-        ".global BindNativeShopIndicatorResource\n.thumb_set BindNativeShopIndicatorResource,0x08016E4D\n");
+
 void ConfigureNativeShopIndicators(struct NativeShopIndicatorControl *,u8 *,u8,u8)
     __asm__("SceneTaskDependency_0002B368");
 void ConfigureNativeShopIndicators(struct NativeShopIndicatorControl *control,

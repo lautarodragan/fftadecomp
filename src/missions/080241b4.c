@@ -1,24 +1,61 @@
 #include "missions/interfaces/080241b4_bindings.h"
-u32 CoreGlobal36_000241B4(void)
+/* These helpers suspend/resume task slots and own a 0xC600-byte buffer.
+ * The original header names are retained as assembler bindings only. */
+extern void SuspendSceneTasksAndAllocateBuffer(u8 reset) __asm__("SetSceneLayer");
+extern void ResumeSceneTasksAndReleaseBuffer(u8 reset) __asm__("SetSceneOverlay");
+
+/* Keep the existing site-specific ABI views and adjacency of context getter,
+ * ResetNode and no-argument readiness/preparation calls. Their provider views
+ * differ; naming these states does not normalize those calling conventions. */
+enum SceneSuspendResumeState {
+ SCENE_TRANSITION_RETURN_254 = 8,
+ SCENE_TRANSITION_INITIALIZE_AND_REGISTER_SLOT3 = 10,
+ SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR = 11,
+ SCENE_TRANSITION_SET_CONTEXT_BIT14 = 12,
+ SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET = 13,
+ SCENE_TRANSITION_WAIT_BRIGHTNESS15_TO_STATE0 = 15,
+ SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_EXIT = 16,
+ SCENE_TRANSITION_REQUEST_BRIGHTNESS16_EXIT = 17,
+ SCENE_TRANSITION_REQUEST_CONTEXT_EXIT = 18,
+ SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_SUSPEND = 19,
+ SCENE_TRANSITION_SUSPEND_TASKS_WITH_RESET = 20,
+ SCENE_TRANSITION_REGISTER_RESET_SLOT8 = 21,
+ SCENE_TRANSITION_WAIT_RESET_SUSPEND_DELAY = 22,
+ SCENE_TRANSITION_WAIT_RESET_SLOT8_FF = 23,
+ SCENE_TRANSITION_RESUME_TASKS_WITH_RESET = 24,
+ SCENE_TRANSITION_WAIT_RESET_RESOURCES_READY = 25,
+ SCENE_TRANSITION_CLEAR_AND_PREPARE_RESET_RESOURCES = 26,
+ SCENE_TRANSITION_WAIT_PALETTE16_BEFORE_SUSPEND = 27,
+ SCENE_TRANSITION_SUSPEND_TASKS_WITHOUT_RESET = 28,
+ SCENE_TRANSITION_REGISTER_RETAINED_SLOT8 = 29,
+ SCENE_TRANSITION_WAIT_RETAINED_SLOT8 = 30,
+ SCENE_TRANSITION_RESUME_TASKS_WITHOUT_RESET = 31,
+ SCENE_TRANSITION_WAIT_RETAINED_RESOURCES_READY = 32,
+ SCENE_TRANSITION_WAIT_PALETTE15_TO_STATE0 = 33,
+ SCENE_TRANSITION_CLEAR_AND_PREPARE_RETAINED_RESOURCES = 34
+};
+
+u32 StepSceneSuspendResumeTransitions(void) __asm__("CoreGlobal36_000241B4");
+u32 StepSceneSuspendResumeTransitions(void)
 {
- u8 primary,secondary;u16 fill_a,fill_b,fill_c,fill_d;
+ u8 first_display_mask_index,second_display_mask_index;u16 fill_a,fill_b,fill_c,fill_d;
  struct Node *node;
  if(ReadSave(13)==1 && (gScene.flags&1024)) return 2;
  switch(gScene.state) {
- case 8:return 254;
- case 10:
-  InitializeScene(ReadSave(7),0);RegisterTask(&gTasks,3,CallbackA);gScene.state=11;break;
- case 11:
+ case SCENE_TRANSITION_RETURN_254:return 254;
+ case SCENE_TRANSITION_INITIALIZE_AND_REGISTER_SLOT3:
+  InitializeScene(ReadSave(7),0);RegisterTask(&gTasks,3,CallbackA);gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR;break;
+ case SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR:
   if(!PollEnter()) break;
-  BeginEnter();GetChoices(&primary,&secondary);
+  BeginEnter();GetChoices(&first_display_mask_index,&second_display_mask_index);
   if(PollPrimary()) {
-   u32 mask=ChoiceMask(primary);
+   u32 mask=ChoiceMask(first_display_mask_index);
    register u32 merged __asm__("r1")=gDisplayFlags|mask;
    __asm__ volatile("" : "+r"(merged) : "r"(mask));
    gDisplayFlags=merged;
   }
   if(PollSecondary()) {
-   u32 mask=ChoiceMask(secondary);
+   u32 mask=ChoiceMask(second_display_mask_index);
    register u32 merged __asm__("r1")=gDisplayFlags|mask;
    __asm__ volatile("" : "+r"(merged) : "r"(mask));
    gDisplayFlags=merged;
@@ -35,27 +72,27 @@ u32 CoreGlobal36_000241B4(void)
    gDisplayFlags=merged_control;
   }
   SetMode(6);gKeys.flags|=1;gScene.state=14;break;
- case 12:BeginExit();gScene.state=13;break;
- case 13:
+ case SCENE_TRANSITION_SET_CONTEXT_BIT14:BeginExit();gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET;break;
+ case SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET:
   if(!PollExit()) break;
-  FinishExit();if(gScene.return_early) gScene.state=8;else gScene.state=14;break;
- case 15:if(PollTransition(15)) gScene.state=0;break;
- case 16:if(PollTransition(16)) gScene.state=12;break;
- case 17:gScene.return_early=1;SetTransition(16,16);gScene.state=16;break;
- case 18:gScene.return_early=1;gScene.state=12;break;
- case 19:if(PollTransition(16)) gScene.state=20;break;
- case 20:gScene.timer=8;SetSceneLayer(1);gScene.state=22;break;
- case 22:
+  FinishExit();if(gScene.return_early) gScene.state=SCENE_TRANSITION_RETURN_254;else gScene.state=14;break;
+ case SCENE_TRANSITION_WAIT_BRIGHTNESS15_TO_STATE0:if(PollTransition(15)) gScene.state=0;break;
+ case SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_EXIT:if(PollTransition(16)) gScene.state=SCENE_TRANSITION_SET_CONTEXT_BIT14;break;
+ case SCENE_TRANSITION_REQUEST_BRIGHTNESS16_EXIT:gScene.return_early=1;SetTransition(16,16);gScene.state=SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_EXIT;break;
+ case SCENE_TRANSITION_REQUEST_CONTEXT_EXIT:gScene.return_early=1;gScene.state=SCENE_TRANSITION_SET_CONTEXT_BIT14;break;
+ case SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_SUSPEND:if(PollTransition(16)) gScene.state=SCENE_TRANSITION_SUSPEND_TASKS_WITH_RESET;break;
+ case SCENE_TRANSITION_SUSPEND_TASKS_WITH_RESET:gScene.timer=8;SuspendSceneTasksAndAllocateBuffer(1);gScene.state=SCENE_TRANSITION_WAIT_RESET_SUSPEND_DELAY;break;
+ case SCENE_TRANSITION_WAIT_RESET_SUSPEND_DELAY:
   if(gScene.timer) {if(--gScene.timer) break;}
-  gScene.state=21;break;
- case 21:RegisterTask(&gTasks,8,CallbackB);gScene.state=23;break;
- case 23:if(gTasks.states[8]==255)gScene.state=24;break;
- case 24:SetSceneOverlay(1);gScene.state=26;break;
- case 26:
+  gScene.state=SCENE_TRANSITION_REGISTER_RESET_SLOT8;break;
+ case SCENE_TRANSITION_REGISTER_RESET_SLOT8:RegisterTask(&gTasks,8,CallbackB);gScene.state=SCENE_TRANSITION_WAIT_RESET_SLOT8_FF;break;
+ case SCENE_TRANSITION_WAIT_RESET_SLOT8_FF:if(gTasks.states[8]==255)gScene.state=SCENE_TRANSITION_RESUME_TASKS_WITH_RESET;break;
+ case SCENE_TRANSITION_RESUME_TASKS_WITH_RESET:ResumeSceneTasksAndReleaseBuffer(1);gScene.state=SCENE_TRANSITION_CLEAR_AND_PREPARE_RESET_RESOURCES;break;
+ case SCENE_TRANSITION_CLEAR_AND_PREPARE_RESET_RESOURCES:
   fill_a=0;CpuSet(&fill_a,(void*)0x0600E000,0x01000800);
   fill_b=0;CpuSet(&fill_b,(void*)0x06005000,0x01000800);
-  ResetNode(GetActor());PrepareAssets();gScene.state=25;break;
- case 25:
+  ResetNode(GetActor());PrepareAssets();gScene.state=SCENE_TRANSITION_WAIT_RESET_RESOURCES_READY;break;
+ case SCENE_TRANSITION_WAIT_RESET_RESOURCES_READY:
   ResetNode(GetActor());if(!PollAssets()) break;
   ClearAssets();FinishAssets();
   if(gPending) {
@@ -63,23 +100,23 @@ u32 CoreGlobal36_000241B4(void)
    if(node)ApplyNode(node,10,node->direction,0);
    gPending=0;
   }
-  SetTransition(8,15);gScene.state=15;break;
- case 27:if(PollTransitionOut(16))gScene.state=28;break;
- case 28:SetSceneLayer(0);gScene.state=29;break;
- case 29:RegisterTask(&gTasks,8,CallbackB);gScene.state=30;break;
- case 30:
-  if(ReadFlag(74)) {if(gTasks.states[8]==253)gScene.state=31;}
-  else {if(gTasks.states[8]==255)gScene.state=31;}
+  SetTransition(8,15);gScene.state=SCENE_TRANSITION_WAIT_BRIGHTNESS15_TO_STATE0;break;
+ case SCENE_TRANSITION_WAIT_PALETTE16_BEFORE_SUSPEND:if(PollTransitionOut(16))gScene.state=SCENE_TRANSITION_SUSPEND_TASKS_WITHOUT_RESET;break;
+ case SCENE_TRANSITION_SUSPEND_TASKS_WITHOUT_RESET:SuspendSceneTasksAndAllocateBuffer(0);gScene.state=SCENE_TRANSITION_REGISTER_RETAINED_SLOT8;break;
+ case SCENE_TRANSITION_REGISTER_RETAINED_SLOT8:RegisterTask(&gTasks,8,CallbackB);gScene.state=SCENE_TRANSITION_WAIT_RETAINED_SLOT8;break;
+ case SCENE_TRANSITION_WAIT_RETAINED_SLOT8:
+  if(ReadFlag(74)) {if(gTasks.states[8]==253)gScene.state=SCENE_TRANSITION_RESUME_TASKS_WITHOUT_RESET;}
+  else {if(gTasks.states[8]==255)gScene.state=SCENE_TRANSITION_RESUME_TASKS_WITHOUT_RESET;}
   break;
- case 31:SetSceneOverlay(0);gScene.state=34;break;
- case 34:
+ case SCENE_TRANSITION_RESUME_TASKS_WITHOUT_RESET:ResumeSceneTasksAndReleaseBuffer(0);gScene.state=SCENE_TRANSITION_CLEAR_AND_PREPARE_RETAINED_RESOURCES;break;
+ case SCENE_TRANSITION_CLEAR_AND_PREPARE_RETAINED_RESOURCES:
   fill_c=0;CpuSet(&fill_c,(void*)0x0600E000,0x01000800);
   fill_d=0;CpuSet(&fill_d,(void*)0x06005000,0x01000800);
-  ResetNode(GetActor());PrepareAssets();gScene.state=32;break;
- case 32:
+  ResetNode(GetActor());PrepareAssets();gScene.state=SCENE_TRANSITION_WAIT_RETAINED_RESOURCES_READY;break;
+ case SCENE_TRANSITION_WAIT_RETAINED_RESOURCES_READY:
   ResetNode(GetActor());if(!PollAssets())break;
-  SetTransitionOut(8,15);gScene.state=33;break;
- case 33:if(PollTransitionOut(15))gScene.state=0;break;
+  SetTransitionOut(8,15);gScene.state=SCENE_TRANSITION_WAIT_PALETTE15_TO_STATE0;break;
+ case SCENE_TRANSITION_WAIT_PALETTE15_TO_STATE0:if(PollTransitionOut(15))gScene.state=0;break;
  case 0:case 1:case 2:case 3:case 4:case 5:case 6:case 7:case 9:case 14:break;
  }
  return 2;

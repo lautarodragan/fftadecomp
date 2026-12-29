@@ -28,4 +28,3 @@ u32 GetManagedSelectionTileOffset(struct SelectionTileRows *list, u32 input_row)
     asm("" : "+r" (row_stride));
     return (u16)(remainder * row_stride + list->tile_base);
 }
-asm(".thumb_set SelectionRowSignedModulo, 0x08142951\n");

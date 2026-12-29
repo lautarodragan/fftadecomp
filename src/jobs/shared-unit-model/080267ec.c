@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 struct UnitEquipmentView { u8 unknown[42]; u16 equipment[5]; };
 extern u32 GetItemProperty(u16,u8);
 

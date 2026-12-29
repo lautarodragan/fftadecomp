@@ -66,4 +66,3 @@ unsigned ProcessActorPaletteOverride(void *ignored,u16 *state,struct ActorPalett
  }
  return 0;
 }
-__asm__(".global ResolveOverrideUnit\n.thumb_set ResolveOverrideUnit,0x08125579\n.global GetOverrideActorRegistry\n.thumb_set GetOverrideActorRegistry,0x08096d7d\n.global FindOverrideActor\n.thumb_set FindOverrideActor,0x08099561\n.global ConfigureActorPaletteOverride\n.thumb_set ConfigureActorPaletteOverride,0x081265b9\n.global MarkActorPaletteHandle\n.thumb_set MarkActorPaletteHandle,0x08148601\n.global OverrideUnsignedRemainder\n.thumb_set OverrideUnsignedRemainder,0x08142b29\n.global GetActorPaletteSlotEntry\n.thumb_set GetActorPaletteSlotEntry,0x08121c99\n.global ReadOverrideUnitPropertyAndSlot\n.thumb_set ReadOverrideUnitPropertyAndSlot,0x08022239");

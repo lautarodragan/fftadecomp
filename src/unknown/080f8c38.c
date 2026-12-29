@@ -1,11 +1,14 @@
+#include "symbol-map/unknown_rom.h"
+extern const u8 gLatePalette[];
+
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F8C38.c
  * Original SHA-256: da84c0c268b6e2492cbf58c28765c2a7b74af8beded4fd02837bdb40b19d4c07
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target [0x080F8C38, 0x080F8E3A), 514 bytes. */
 
@@ -71,7 +74,7 @@ u32 func_080F8C38(void *task, Descriptor080F8C38 *descriptor,
         if (payload->mode != 0)
             mode = 0;
         payload->initial_child = func_080E03F8(payload->source,
-            (const void *)0x0839C230, mode, 0, 0, task);
+            (const void *)data_0839C230, mode, 0, 0, task);
         break;
     case 1:
         func_080D38B4();
@@ -86,7 +89,7 @@ u32 func_080F8C38(void *task, Descriptor080F8C38 *descriptor,
         }
         payload->animation_child = func_080DDF68(payload->source,
             &payload->object, 0x8007, 2, &payload->ready,
-            (const void *)0x0839C2A4, 0, 0, task);
+            (const void *)data_0839C2A4, 0, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
@@ -111,9 +114,9 @@ u32 func_080F8C38(void *task, Descriptor080F8C38 *descriptor,
         payload->coordinate_result = func_080DD748(payload->selected_object,
             &payload->x, &payload->y, 0);
         payload->coordinate_child = func_080D6098(payload->x, payload->y,
-            0, 1, 3, payload->unknown_20, (const void *)0x0839C248, task);
-        payload->effect_child = func_080D4704((const void *)0x0894ABF0, task);
-        payload->record_child = func_080DFD8C((const void *)0x0839C2AC,
+            0, 1, 3, payload->unknown_20, (const void *)data_0839C248, task);
+        payload->effect_child = func_080D4704((const void *)gLatePalette, task);
+        payload->record_child = func_080DFD8C((const void *)data_0839C2AC,
             3, 4, 0, task);
         payload->countdown = 24;
         descriptor->phase++;
@@ -130,7 +133,7 @@ u32 func_080F8C38(void *task, Descriptor080F8C38 *descriptor,
         if (payload->object_child != 0)
             break;
         payload->object_child = func_080DCFE4(payload->selected_object,
-            (const void *)0x0839C290, 12, 0, 12, task, 0);
+            (const void *)data_0839C290, 12, 0, 12, task, 0);
         descriptor->phase++;
         break;
     case 0x105:

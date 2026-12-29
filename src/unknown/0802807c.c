@@ -46,4 +46,3 @@ void TaskConstructor45_0002807C(u8 *destination_arg, const u8 *source_arg)
         group = saved_group;
     } while (group <= 1);
 }
-asm(".set PairBlockCopyCell,0x0836d4bc\n.thumb_set _call_via_r3,0x08142251\n");

@@ -6,8 +6,8 @@ extern int UnitField27HasBit14(const struct Unit *);
 extern u8 UnitField01Equals(const struct Unit *,u8);
 extern u8 GetGameFlag(u16);
 extern u8 UnitProperty22HasHighBit(const struct Unit *);
-asm(".global UnitProperty22HasHighBit\n.thumb_set UnitProperty22HasHighBit,0x0812c961");
-asm(".global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9");
+
+
 
 
 u8 ResolveUnitActionProperty22(const struct Unit *unit, u16 action, u32 *value)

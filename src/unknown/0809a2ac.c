@@ -12,5 +12,3 @@ void UpdateBattleActorAction(struct BattleActor *actor, u16 value,
     ApplyExistingActorVisual(actor, value, direction, automatic);
     RefreshExistingActorValues(actor, value, direction);
 }
-asm(".global ApplyExistingActorVisual\n.thumb_set ApplyExistingActorVisual,0x080975dd\n"
-    ".global RefreshExistingActorValues\n.thumb_set RefreshExistingActorValues,0x08097705\n");

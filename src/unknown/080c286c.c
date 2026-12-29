@@ -57,4 +57,3 @@ int AdvanceBattleCandidateSets(Context *context)
     }
     return 1;
 }
-asm(".global RetailCall_0812f0d8\n.thumb_set RetailCall_0812f0d8,0x0812f0d9\n.global RetailCall_080c26ec\n.thumb_set RetailCall_080c26ec,0x080c26ed\n");

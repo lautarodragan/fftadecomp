@@ -14,7 +14,9 @@ struct BattleGridContext {
     u8 vertical_extent;
 };
 
-#define BATTLE_GRID ((volatile struct BattleGridContext *)0x02007f10)
+extern volatile struct BattleGridContext data_02007F10;
+
+#define BATTLE_GRID ((volatile struct BattleGridContext *)(&data_02007F10))
 
 /* Copy the current grid bounds into caller-provided bytes. */
 void ReadBattleGridBounds(u8 *horizontal_extent, u8 *vertical_extent,

@@ -20,4 +20,3 @@ u32 PollBattleRecordHandles(struct BattleHandleContext *context)
     } while (ordinal <= 1);
     return 1;
 }
-asm(".global QueryBattleHandleProgress\n.thumb_set QueryBattleHandleProgress,0x08021C5D\n");

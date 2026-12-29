@@ -5,7 +5,7 @@ extern u8 UnitPredicate_0012C960(const void *unit);
 extern u32 ReadUnitField(const void *unit, u8 selector);
 extern u8 ItemPredicate_0012D07C(const void *unit, u16 item_id, u32 value);
 
-asm(".global UnitPredicate_0012C960\n.thumb_set UnitPredicate_0012C960,0x0812c961\n.global ItemPredicate_0012D07C\n.thumb_set ItemPredicate_0012D07C,0x0812d07d");
+
 u32 EvaluateHeightEquipmentRule(const struct UnitHeightView *actor, const struct UnitHeightView *target, u32 value)
 {
     /* The checked scalar is reused for the subsequent equipment property. */

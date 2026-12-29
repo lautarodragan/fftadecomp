@@ -1,8 +1,9 @@
 #include "ffta/unsigned_types.h"
 struct MappedRuleView { u32 descriptor; u8 unknown04[12]; } __attribute__((packed));
 typedef char MappedRuleSizeCheck[sizeof(struct MappedRuleView)==16?1:-1];
+extern const struct MappedRuleView gMappedRuleViews_02002E78[];
 extern u32 RetailCall_080ccad8(u32);
-asm(".global RetailCall_080ccad8\n.thumb_set RetailCall_080ccad8,0x080ccad9");
+
 
 void CoreFrontier_000C9208(u32 incoming_job_id,u8 *destination)
 {
@@ -35,7 +36,14 @@ void CoreFrontier_000C9208(u32 incoming_job_id,u8 *destination)
             return;
         }
         mapped_id=*cursor;
-        selected=((const struct MappedRuleView *)0x02002e78)[mapped_id].descriptor;
+        {
+            u32 byte_offset = mapped_id * sizeof(struct MappedRuleView);
+            /* Retail scales the ordinal before materializing the table base.
+             * Keep this real initialized offset at that definition boundary. */
+            asm("" : "+r"(byte_offset));
+            selected=((const struct MappedRuleView *)
+                ((const u8 *)gMappedRuleViews_02002E78 + byte_offset))->descriptor;
+        }
         if(selected != 0)
             selected=RetailCall_080ccad8(mapped_id);
         *cursor=selected;

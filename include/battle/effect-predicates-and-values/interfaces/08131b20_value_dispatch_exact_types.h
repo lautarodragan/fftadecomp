@@ -7,4 +7,4 @@ typedef s32 (*ValueCallback)(EffectContext*);
 s32 EffectMultiplier(void) __asm__("RetailCall_08133988");
 u32 EffectKind(void) __asm__("RetailCall_0812f358");
 u32 PairGate(void*,void*) __asm__("RetailCall_08130868");
-extern ValueCallback EffectValueCallbacks[] __asm__("0x083a86f8");
+extern ValueCallback EffectValueCallbacks[] __asm__("Import_08131B20_ValueCallbacks");

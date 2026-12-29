@@ -2,23 +2,29 @@ typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typ
 typedef struct {s16 x,y;} Point;
 typedef struct {u16 phase,pad;const Point *source,*target;u8 *shared;u8 pad16[4];u16 kind;u8 hold,pad23;} Event;
 typedef struct {u16 timer;u8 angle,kind,next,hold,pad6[2];u8 *shared;void *main,*children[3];u8 motionA[80],motionB[80];Point source,target;void *motion;} Work;
-extern u32 Angle(int,int) __asm__("0x08141860");
-extern u32 Root(u32) __asm__("0x08141898");
-extern void Copy(void*,const void*,u32) __asm__("0x081443FC");
-extern void *Sprite(const void*,int,int,int,int,int,void*) __asm__("0x080D5DD4");
-extern void Mode(void*,int) __asm__("0x0801121C");
-extern void Visible(void*,int) __asm__("0x0801115C");
-extern void *Motion(void**,const Point*,const Point*,int,int,int,void*,void*,int,int,int,void*) __asm__("0x080D6334");
-extern u32 Started(void*) __asm__("0x080D63C8");
-extern u32 Complete(void*) __asm__("0x080D6478");
-extern void Stop(void*) __asm__("0x080D5C20");
-extern void Position(void*,u16*,u16*,u16*) __asm__("0x08011040");
-extern void ChildMode(void*,int) __asm__("0x080111A8");
-extern void Activate(void*) __asm__("0x08011198");
-extern void *Tick(void*) __asm__("0x080D6530");
-extern u32 PollAll(void**,int) __asm__("0x080D5F24");
-extern void Destroy(void*) __asm__("0x08011428");
-extern const u16 SpawnTimes[] __asm__("0x083A22E0");
+extern u8 BytesView084FBE7C[] __asm__("Import_0810BB70_Bytes084FBE7C");
+extern u8 BytesView08149F14[] __asm__("Import_0810BB70_Bytes08149F14");
+extern u8 BytesView08149F17[] __asm__("Import_0810BB70_Bytes08149F17");
+extern u8 BytesView08149F1A[] __asm__("Import_0810BB70_Bytes08149F1A");
+extern u8 BytesView08149F1D[] __asm__("Import_0810BB70_Bytes08149F1D");
+extern u8 BytesView084FBA40[] __asm__("Import_0810BB70_Bytes084FBA40");
+extern u32 Angle(int,int) __asm__("Import_0810BB70_Angle");
+extern u32 Root(u32) __asm__("Import_0810BB70_Root");
+extern void Copy(void*,const void*,u32) __asm__("Import_0810BB70_Copy");
+extern void *Sprite(const void*,int,int,int,int,int,void*) __asm__("Import_0810BB70_Sprite");
+extern void Mode(void*,int) __asm__("Import_0810BB70_Mode");
+extern void Visible(void*,int) __asm__("Import_0810BB70_Visible");
+extern void *Motion(void**,const Point*,const Point*,int,int,int,void*,void*,int,int,int,void*) __asm__("Import_0810BB70_Motion");
+extern u32 Started(void*) __asm__("Import_0810BB70_Started");
+extern u32 Complete(void*) __asm__("Import_0810BB70_Complete");
+extern void Stop(void*) __asm__("Import_0810BB70_Stop");
+extern void Position(void*,u16*,u16*,u16*) __asm__("Import_0810BB70_Position");
+extern void ChildMode(void*,int) __asm__("Import_0810BB70_ChildMode");
+extern void Activate(void*) __asm__("Import_0810BB70_Activate");
+extern void *Tick(void*) __asm__("Import_0810BB70_Tick");
+extern u32 PollAll(void**,int) __asm__("Import_0810BB70_PollAll");
+extern void Destroy(void*) __asm__("Import_0810BB70_Destroy");
+extern const u16 SpawnTimes[] __asm__("Import_0810BB70_SpawnTimes");
 u32 RemainingBand43_0010BB70(void *parent,Event *event,Work *work)
 {
  switch(event->phase) {
@@ -38,10 +44,10 @@ u32 RemainingBand43_0010BB70(void *parent,Event *event,Work *work)
  dy=(u32)&work->target.y;sourceY=&work->source.y;
  __asm__("ldrh %0, [%0]\n\tldrh %1, [%2]\n\tsub %0, %0, %1" : "+l"(dy), "=&l"(scratchY) : "l"(sourceY) : "cc", "memory");
  work->angle=(u16)Angle((s16)dx,(s16)dy)>>12;
- created=Sprite((void*)0x084FBE7C,2,*sourceX,*sourceY,991,8,0);work->main=created;
+ created=Sprite((void*)BytesView084FBE7C,2,*sourceX,*sourceY,991,8,0);work->main=created;
  Mode(created,-1);Visible(work->main,0);++event->phase;break;}
  case 257:{u8 a[3],b[3],c[3],d[3];u32 squareX,squareY;s32 distance;u16 duration;
- Copy(a,(void*)0x08149F14,3);Copy(b,(void*)0x08149F17,3);Copy(c,(void*)0x08149F1A,3);Copy(d,(void*)0x08149F1D,3);
+ Copy(a,(void*)BytesView08149F14,3);Copy(b,(void*)BytesView08149F17,3);Copy(c,(void*)BytesView08149F1A,3);Copy(d,(void*)BytesView08149F1D,3);
  {u32 dx=(s32)work->target.x-work->source.x;squareX=dx*dx;}
  {u32 dy=(s32)work->target.y-work->source.y;squareY=dy*dy;}
  distance=(u16)Root((squareX+squareY)<<8)>>4;
@@ -59,7 +65,7 @@ u32 RemainingBand43_0010BB70(void *parent,Event *event,Work *work)
  case 260:
  if(work->next<=2 && work->timer==SpawnTimes[work->next]) {u16 x,y,z;
  Position(work->main,&x,&y,&z);
- work->children[work->next]=Sprite((void*)0x084FBA40,3,(s16)x,(s16)y,850,8,0);
+ work->children[work->next]=Sprite((void*)BytesView084FBA40,3,(s16)x,(s16)y,850,8,0);
  ChildMode(work->children[work->next],1);Activate(work->children[work->next]);++work->next;
  }
  ++work->timer;

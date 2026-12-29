@@ -10,7 +10,7 @@ struct NativeShopGridBuffer {
     u16 cleared26;
 };
 extern void FillNativeShopHalfwords(const void *, void *, u32);
-__asm__(".global FillNativeShopHalfwords\n.thumb_set FillNativeShopHalfwords,0x0814186D\n");
+
 void ResetNativeShopGridBuffer(struct NativeShopGridBuffer *grid)
     __asm__("SceneTaskDependency_0006F67C");
 void ResetNativeShopGridBuffer(struct NativeShopGridBuffer *grid)

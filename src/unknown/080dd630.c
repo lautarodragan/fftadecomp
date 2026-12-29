@@ -12,4 +12,3 @@ void SetPendingRecordControl(PendingRecord *record,u8 control)
 {
  if(HasReference(record))SetRecordControl(record->reference,control);
 }
-__asm__(".global SetRecordControl\n.thumb_set SetRecordControl,0x0809d8d1\n");

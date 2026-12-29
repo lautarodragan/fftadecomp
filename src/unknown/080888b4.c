@@ -1,3 +1,6 @@
+#define ADDRESS_08393ECA 0x08393eca
+#define ADDRESS_08393ED2 0x08393ed2
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct Context {u8 unknown0[8];void *resource_pool;u8 unknown12[0x434-12];u8 content,palette;s16 x,y;u8 draw_mode,unknown43b,selection,previous_selection;u8 unknown43e[2];void *sprite,*animation,*node;u8 unknown44c[0x1d09-0x44c];u8 marker_flags;};
@@ -45,8 +48,8 @@ void AdvanceMenuPreview(void *task,u8 *state)
    if((u32)(x+16)>240)return;
    DrawPreview(gContext->animation,x+16,draw_y,0,0,0,0,0,gContext->palette,gContext->draw_mode);
    if(gContext->marker_flags&1) {
-    if(gContext->marker_flags&4)DrawMarker((void *)0x08393eca,x,y-9,0,0,0,0,0,0,1,0);
-    else if(gContext->marker_flags&24)DrawMarker((void *)0x08393ed2,x,y-9,0,0,0,0,0,0,1,0);
+    if(gContext->marker_flags&4)DrawMarker((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
+    else if(gContext->marker_flags&24)DrawMarker((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
    }
   }
   break;
@@ -67,8 +70,8 @@ void AdvanceMenuPreview(void *task,u8 *state)
    if((u32)(x+16)>240)return;
    DrawPreview(gContext->animation,x+16,draw_y,0,0,0,0,0,gContext->palette,gContext->draw_mode);
    if(gContext->marker_flags&1) {
-    if(gContext->marker_flags&4)DrawMarker((void *)0x08393eca,x,y-9,0,0,0,0,0,0,1,0);
-    else if(gContext->marker_flags&24)DrawMarker((void *)0x08393ed2,x,y-9,0,0,0,0,0,0,1,0);
+    if(gContext->marker_flags&4)DrawMarker((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
+    else if(gContext->marker_flags&24)DrawMarker((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
    }
   }
   break;
@@ -93,4 +96,4 @@ void AdvanceMenuPreview(void *task,u8 *state)
  }
 }
 
-__asm__(".global CoreRegion_000888B4\n.thumb_set CoreRegion_000888B4, AdvanceMenuPreview\n.global CreateSprite\n.thumb_set CreateSprite,0x8021a3d\n.global FillPalette\n.thumb_set FillPalette,0x814186d\n.global GetSpriteAnimation\n.thumb_set GetSpriteAnimation,0x8021b1d\n.global SetAnimationMode\n.thumb_set SetAnimationMode,0x8021df9\n.global ReleaseAnimationNode\n.thumb_set ReleaseAnimationNode,0x8021bd5\n.global StartAnimation\n.thumb_set StartAnimation,0x8021619\n.global TickSprite\n.thumb_set TickSprite,0x8021e7d\n.global FreeSprite\n.thumb_set FreeSprite,0x8021ad1\n.global DrawPreview\n.thumb_set DrawPreview,0x8021f19\n.global DrawMarker\n.thumb_set DrawMarker,0x8001cf1\n.global gContext\n.set gContext,0x03002818\n.global gPreviewContinuation\n.set gPreviewContinuation,0x0200f292\n");
+__asm__(".global CoreRegion_000888B4\n.thumb_set CoreRegion_000888B4, AdvanceMenuPreview\n");

@@ -88,20 +88,6 @@ extern u8 CollectUnlinkedStatusRecords(StatusRecord **output);
 extern StatusRecord *FindStatusRecordForItem(u16 item_id);
 extern u32 QueryNextMissionState(u8 enabled);
 
-asm(".global gMissionController\n.set gMissionController,0x0200f448\n"
-    ".global gMissionDataBase\n.set gMissionDataBase,0x02000000\n"
-    ".global gMissionMessage\n.set gMissionMessage,0x020020d0\n"
-    ".global gMissionClearEntry\n.set gMissionClearEntry,0x0836d4b8\n"
-    ".global GetMissionProperty\n.thumb_set GetMissionProperty,0x080ce4dd\n"
-    ".global CollectEligibleUnits\n.thumb_set CollectEligibleUnits,0x080611f1\n"
-    ".global ResetSelectionPair\n.thumb_set ResetSelectionPair,0x08060ded\n"
-    ".global ResolveCurrentSceneSelector\n.thumb_set ResolveCurrentSceneSelector,0x08036351\n"
-    ".global CountStatusRecordsWithBits0And1\n.thumb_set CountStatusRecordsWithBits0And1,0x080cecf5\n"
-    ".global CalculateMissionCost\n.thumb_set CalculateMissionCost,0x080cec79\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-    ".global CollectUnlinkedStatusRecords\n.thumb_set CollectUnlinkedStatusRecords,0x080612c9\n"
-    ".global FindStatusRecordForItem\n.thumb_set FindStatusRecordForItem,0x0805dd0d\n"
-    ".global QueryNextMissionState\n.thumb_set QueryNextMissionState,0x0805d1c1\n");
 
 
 /* Prepare the selected mission's eligible records and continuation state. */

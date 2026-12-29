@@ -15,7 +15,6 @@ extern int Check8298(struct Unit *);
 extern int ReadProperty(struct Unit *,int);
 extern struct Unit * ResolveSceneUnit(u8);
 
-asm(".global gGame\n.set gGame,0x02000000\n.global GetContentContext\n.thumb_set GetContentContext,0x8096d7d\n.global FindUnit\n.thumb_set FindUnit,0x8125579\n.global FindRecord\n.thumb_set FindRecord,0x8099561\n.global CollectRecords\n.thumb_set CollectRecords,0x8099cdd\n.global Check8240\n.thumb_set Check8240,0x80c8241\n.global Check8260\n.thumb_set Check8260,0x80c8261\n.global Check8298\n.thumb_set Check8298,0x80c8299\n.global ReadProperty\n.thumb_set ReadProperty,0x80c7ea5\n.global ResolveSceneUnit\n.thumb_set ResolveSceneUnit,0x8121cb5\n");
 unsigned int Scene51_0012260C(void *unused,u8 *command)
 {
     struct Record *records[13];

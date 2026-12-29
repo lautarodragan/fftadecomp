@@ -1,4 +1,4 @@
-#include "abi/interfaces/080ca268_unit_model_c01.h"
+#include "abi/interfaces/080ca150_unit_model_c01.h"
 
 u32 SelectUnitEquippedStat20Or24Capped(const u8 *unit, u32 selector_raw)
 {

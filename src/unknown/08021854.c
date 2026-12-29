@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 struct TreeNode;
@@ -20,7 +22,7 @@ extern u32 SelectRecordForIterator(struct ListNode *, struct SelectionContext *)
 extern u32 CountSelectionTree(struct Container *);
 extern u32 CollectSelectionTree(struct Container *, struct TreeNode **);
 extern void CopyTreeNodeWords(struct TreeNode *, struct Record **, u32 *);
-__asm__(".global ClearSelectionTree\n.thumb_set ClearSelectionTree,0x080c79e1\n.global CountOwnerList\n.thumb_set CountOwnerList,0x080c7b09\n.global AllocateIteratorMemory\n.thumb_set AllocateIteratorMemory,0x08007139\n.global FreeIteratorMemory\n.thumb_set FreeIteratorMemory,0x08007171\n.global VisitOwnerList\n.thumb_set VisitOwnerList,0x080c7cc1\n.global SelectRecordForIterator\n.thumb_set SelectRecordForIterator,0x08022165\n.global CountSelectionTree\n.thumb_set CountSelectionTree,0x080c7b21\n.global CollectSelectionTree\n.thumb_set CollectSelectionTree,0x080c7b9d\n.global CopyTreeNodeWords\n.thumb_set CopyTreeNodeWords,0x080c7b79\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");
+
 struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 alternate)
 {
     register struct Owner *entry __asm__("r0") = entry_owner;
@@ -45,7 +47,7 @@ struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 altern
         goto finished;
     }
     iterator = AllocateIteratorMemory(owner->pool, 28);
-    (*(const MemoryClear *)0x0836d4b8)(iterator, 28);
+    (*(const MemoryClear *)ADDRESS_0836D4B8)(iterator, 28);
     iterator->owner = owner;
     if (bounds_mode != 0) {
         iterator->lower = owner->alternate_lower;

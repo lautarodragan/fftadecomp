@@ -1,3 +1,5 @@
+#define ADDRESS_02000080 0x02000080
+
 #ifndef GAMEPLAY_INITIALIZATION_INTERFACES_H
 #define GAMEPLAY_INITIALIZATION_INTERFACES_H
 #include "ffta/unsigned_types.h"
@@ -24,22 +26,7 @@ extern void ConstructInitialUnit(void *destination, const void *source, u8 level
 extern void InitializeValuationCategoryPairs(void);
 extern int AddInventoryItem(u16 item, u8 quantity);
 /* Link existing implementations and real objects; no helper bodies or stubs. */
-__asm__(
-".global gInitialSaveImage\n.set gInitialSaveImage,0x02000000\n"
-".global gInitialSecondaryRegion\n.set gInitialSecondaryRegion,0x02003CB0\n"
-".global gInitialUnitRecords\n.set gInitialUnitRecords,0x02000080\n"
-".global gInitialSaveTemplate\n.set gInitialSaveTemplate,0x0851BA4E\n"
-".global gInitialRosterDefinition\n.set gInitialRosterDefinition,0x0854CD7C\n"
-".global gClearBytesFunction\n.set gClearBytesFunction,0x0836D4B8\n"
-".global gInitializationByte284C\n.set gInitializationByte284C,0x0300284C\n"
-".global gInitializationByte280C\n.set gInitializationByte280C,0x0300280C\n"
-".global SeedRandom\n.thumb_set SeedRandom,0x08002825\n"
-".global CopyBytes\n.thumb_set CopyBytes,0x081443FD\n"
-".global EnableFixedJobFlags\n.thumb_set EnableFixedJobFlags,0x080C9341\n"
-".global InitializePersistentFields099C4\n.thumb_set InitializePersistentFields099C4,0x080099C5\n"
-".global ConstructInitialUnit\n.thumb_set ConstructInitialUnit,0x080C9645\n"
-".global InitializeValuationCategoryPairs\n.thumb_set InitializeValuationCategoryPairs,0x080CC0DD\n"
-".global AddInventoryItem\n.thumb_set AddInventoryItem,0x080CA901\n");
+
 typedef char initial_definition_count_offset[((u32)&((struct InitialRosterDefinition *)0)->count==0x438)?1:-1];
 typedef char initial_definition_records_offset[((u32)&((struct InitialRosterDefinition *)0)->records==0x43c)?1:-1];
 #endif
@@ -83,7 +70,7 @@ void InitializeGameplayState(void)
         asm("" : "+r"(definition));
         unit_offset = 0;
         do {
-            register u32 unit_address asm("r0") = 0x02000080;
+            register u32 unit_address asm("r0") = ADDRESS_02000080;
             register u32 stride asm("r2");
             asm("" : "+r"(unit_address));
             unit_address = unit_offset + unit_address;

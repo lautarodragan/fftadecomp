@@ -60,8 +60,3 @@ struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject 
     }
     return pending;
 }
-
-asm(".global gDefinitionObjectList0\n.set gDefinitionObjectList0,0x2009178\n"
-    ".global gDefinitionObjectList1\n.set gDefinitionObjectList1,0x200917c\n"
-    ".global gDefinitionObjectList2\n.set gDefinitionObjectList2,0x2009174\n"
-    ".global gDefinitionObjectList3\n.set gDefinitionObjectList3,0x2009180\n");

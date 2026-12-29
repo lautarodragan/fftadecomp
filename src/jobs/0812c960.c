@@ -3,7 +3,7 @@ typedef unsigned int u32;
 extern u32 GetUnitProperty(const u8 *,u8);
 
 
-asm(".global GetUnitProperty\n.thumb_set GetUnitProperty,0x080c92f1");
+
 u32 HasUnitJobProperty22Flag80(const u8 *) asm("CoreContinuation_0012C960");
 
 /* Both original branches define a full-word numeric return before the join.

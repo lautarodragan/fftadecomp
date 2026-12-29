@@ -60,41 +60,7 @@ extern s32 RunThirdStageChild(TaskNode *,u16 *,void *);
 extern s32 RunFourthStageChild(TaskNode *,u16 *,void *);
 extern const u8 gAuthoredOpeningStage[],gAuthoredSecondStage[],gAuthoredPalette[];
 extern const u8 gAuthoredTargetMotion[];
-__asm__(".global ReadDefinitionTargetCount\n.thumb_set ReadDefinitionTargetCount,0x080dd495\n"
- ".global GetDefinitionTargetComponent\n.thumb_set GetDefinitionTargetComponent,0x080dd4b5\n"
- ".global RefreshDefinitionTarget\n.thumb_set RefreshDefinitionTarget,0x080de269\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
- ".global GetActorNestedRecord\n.thumb_set GetActorNestedRecord,0x080dd47d\n"
- ".global SetNestedRecordCurrentValue\n.thumb_set SetNestedRecordCurrentValue,0x080de10d\n"
- ".global CreateNestedRecordTask\n.thumb_set CreateNestedRecordTask,0x080de4b1\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
- ".global CreatePaletteTask\n.thumb_set CreatePaletteTask,0x080d4705\n"
- ".global PollAndReleasePalette\n.thumb_set PollAndReleasePalette,0x080d4775\n"
- ".global CreateRecordMotionTask\n.thumb_set CreateRecordMotionTask,0x080df9ad\n"
- ".global PollAndReleaseMotion\n.thumb_set PollAndReleaseMotion,0x080dba5d\n"
- ".global CreateOppositePhaseChild\n.thumb_set CreateOppositePhaseChild,0x08005b6d\n"
- ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x080e051d\n"
- ".global SelectActorFlag256\n.thumb_set SelectActorFlag256,0x080de3bd\n"
- ".global GetDefinitionValues\n.thumb_set GetDefinitionValues,0x080d3905\n"
- ".global AllocateSequenceBuffer\n.thumb_set AllocateSequenceBuffer,0x0800a655\n"
- ".global MapDefinitionValues\n.thumb_set MapDefinitionValues,0x08148319\n"
- ".global BeginSavedRangeTransition\n.thumb_set BeginSavedRangeTransition,0x08147d2d\n"
- ".global ReleaseCompletedRangeRequest\n.thumb_set ReleaseCompletedRangeRequest,0x081484cd\n"
- ".global FreeSequenceBuffer\n.thumb_set FreeSequenceBuffer,0x0800a669\n"
- ".global GetDefinitionTarget\n.thumb_set GetDefinitionTarget,0x080dd4a5\n"
- ".global ReadOptionalTargetObject\n.thumb_set ReadOptionalTargetObject,0x080dd4c5\n"
- ".global SelectObjectViewport\n.thumb_set SelectObjectViewport,0x080db839\n"
- ".global QuerySequenceReadiness\n.thumb_set QuerySequenceReadiness,0x080d8b4d\n"
- ".global PollMotionArray\n.thumb_set PollMotionArray,0x080dbab9\n"
- ".global CreateTargetMotion\n.thumb_set CreateTargetMotion,0x080dcfe5\n"
- ".global RunFirstStageChild\n.thumb_set RunFirstStageChild,0x08118a09\n"
- ".global RunSecondStageChild\n.thumb_set RunSecondStageChild,0x08118ac1\n"
- ".global RunThirdStageChild\n.thumb_set RunThirdStageChild,0x08118b95\n"
- ".global RunFourthStageChild\n.thumb_set RunFourthStageChild,0x08118c4d\n"
- ".global gAuthoredOpeningStage\n.set gAuthoredOpeningStage,0x083a624c\n"
- ".global gAuthoredSecondStage\n.set gAuthoredSecondStage,0x083a6254\n"
- ".global gAuthoredPalette\n.set gAuthoredPalette,0x0894c358\n"
- ".global gAuthoredTargetMotion\n.set gAuthoredTargetMotion,0x083a6238");
+
 s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *,struct AuthoredSequenceEvent *,struct AuthoredSequenceWork *)
     __asm__("OriginalActionCallback_00118D20");
 s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSequenceEvent *event,

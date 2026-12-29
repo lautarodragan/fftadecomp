@@ -5,7 +5,7 @@ struct EffectContext { void *actor; void *target; };
 extern u32 TargetExclusionPredicate(const void *);
 extern u32 UnitModePredicate(const void *);
 extern u32 TargetFinalExclusion(const void *);
-asm(".global TargetExclusionPredicate\n.thumb_set TargetExclusionPredicate,0x080c8281\n.global UnitModePredicate\n.thumb_set UnitModePredicate,0x080c8241\n.global TargetFinalExclusion\n.thumb_set TargetFinalExclusion,0x080c8385");
+
 
 u32 EffectTargetHasDifferentUnitMode(struct EffectContext *effect)
 {

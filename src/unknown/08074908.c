@@ -1,3 +1,5 @@
+#define ADDRESS_02003CB0 0x02003cb0
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 struct ItemTextRow { u16 name;u8 other[30]; };
@@ -16,20 +18,7 @@ extern void DecodeItemPreview(void*,u32);
 extern void CopyItemPreview(const void*,void*,u32);
 extern void DrawPreviewTiles(u32,u32,u32,u32,u32,u32,u32);
 extern void DrawPreviewName(void*,const void*,u32,u32);
-__asm__(".global gEquipmentMenuOwner\n.set gEquipmentMenuOwner,0x03002818\n"
-".global gEquipmentDisplay\n.set gEquipmentDisplay,0x030009e0\n"
-".global gItemTextRows\n.set gItemTextRows,0x0851d180\n"
-".global gItemNames\n.set gItemNames,0x08526680\n"
-".global ClearPreviewArea\n.thumb_set ClearPreviewArea,0x08016345\n"
-".global FillPreviewArea\n.thumb_set FillPreviewArea,0x08016561\n"
-".global ResolvePreviewTilemap\n.thumb_set ResolvePreviewTilemap,0x0808b8e5\n"
-".global DecodePreviewResource\n.thumb_set DecodePreviewResource,0x08018525\n"
-".global TransferPreviewResource\n.thumb_set TransferPreviewResource,0x08035679\n"
-".global ReadItemPreviewVariant\n.thumb_set ReadItemPreviewVariant,0x080cb99d\n"
-".global DecodeItemPreview\n.thumb_set DecodeItemPreview,0x080cb981\n"
-".global CopyItemPreview\n.thumb_set CopyItemPreview,0x0814186d\n"
-".global DrawPreviewTiles\n.thumb_set DrawPreviewTiles,0x08089249\n"
-".global DrawPreviewName\n.thumb_set DrawPreviewName,0x08089aad");
+
 void RenderEquipmentItemLabels(const u8 *) __asm__("CoreScene34_00074908");
 void RenderEquipmentItemLabels(const u8 *record)
 {
@@ -53,7 +42,7 @@ void RenderEquipmentItemLabels(const u8 *record)
  transfer_tag=0xc03e;
  __asm__("" : "+r"(transfer_tag));
  tilemap=ResolvePreviewTilemap(4,1,1,1);
- decoded=DecodePreviewResource((void*)0x02003cb0,62,28);
+ decoded=DecodePreviewResource((void*)ADDRESS_02003CB0,62,28);
  TransferPreviewResource(transfer_tag,tilemap,decoded,1);
  {
   register u32 zero __asm__("r2")=0;
@@ -107,12 +96,12 @@ void RenderEquipmentItemLabels(const u8 *record)
        tile_flags,1,(u8)(row_offset+2),2,2);
   }
   {
-   register void *decode_scratch __asm__("r0")=(void*)0x02003cb0;
+   register void *decode_scratch __asm__("r0")=(void*)ADDRESS_02003CB0;
    __asm__("" : "+r"(decode_scratch));
    DecodeItemPreview(decode_scratch,item);
   }
   {
-   register const void *copy_scratch __asm__("r0")=(const void*)0x02003cb0;
+   register const void *copy_scratch __asm__("r0")=(const void*)ADDRESS_02003CB0;
    __asm__("" : "+r"(copy_scratch));
    CopyItemPreview(copy_scratch,texture_destination,64);
   }

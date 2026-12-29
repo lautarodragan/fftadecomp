@@ -6,4 +6,3 @@ u32 PollMenuPanelExit(u8 *context)
 {
     return (u8)UpdateExitPanel(context + 28);
 }
-__asm__(".global UpdateExitPanel\n.thumb_set UpdateExitPanel,0x08017181\n");

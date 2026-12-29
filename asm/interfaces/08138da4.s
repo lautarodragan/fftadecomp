@@ -1,0 +1,6 @@
+.syntax unified
+.thumb
+.global RetailCall_0808b7c0
+.thumb_set RetailCall_0808b7c0, 0x0808b7c1
+.global RetailCall_0808b8e4
+.thumb_set RetailCall_0808b8e4, 0x0808b8e5

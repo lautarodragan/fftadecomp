@@ -1,8 +1,8 @@
 #include "ffta/unsigned_types.h"
 
-extern void *AllocateScratch(u32 bytes) __asm__("0x08022840");
+extern void *AllocateScratch(u32 bytes) __asm__("AllocateScratch");
 extern void RetailCall_080b5278(void *workspace, u32 argument0, u16 argument1,
-    u16 argument2, u8 argument3, u8 argument4, u8 argument5) __asm__("0x080b5278");
+    u16 argument2, u8 argument3, u8 argument4, u8 argument5) __asm__("RetailCall_080b5278");
 
 void *CoreFrontier_000B7E1C(u32 argument0, u32 argument1, u32 argument2,
     u32 argument3, u32 argument4, u32 argument5) {

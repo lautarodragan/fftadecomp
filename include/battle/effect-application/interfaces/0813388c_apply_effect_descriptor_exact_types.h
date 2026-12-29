@@ -17,7 +17,7 @@ void Normalize(void *) __asm__("RetailCall_08131c58");
 void Refresh(void *) __asm__("UnitModelCall_CA2E8");
 
 /* Shared fixed-address battle transaction object, not an entry ABI. */
-extern EffectContext BattleEffectContext __asm__("0x0200f3f0");
+extern EffectContext BattleEffectContext __asm__("Import_0813388C_Context");
 
 /* GNU trailing-array view: base32 and signed halfword stride are proven;
  * no total slot capacity is asserted or used in sizeof/allocation. */

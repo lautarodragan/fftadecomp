@@ -1,70 +1,115 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;void **holder;u32 opaque8[5];} Event;
-typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u16 tick;u8 pad2[4];u16 owner_index,echo_a,echo_b;s16 y_values[8];void **holder;void *echo;} Work;
-void RetailCall_08011040(void*,u16*,u16*,u16*);void *RetailCall_080d5cc0(const void*,u32,s32,s32,u16,u8,u8,u8);void RetailCall_08011058(void*,s32);
-void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
-void RetailCall_080107d4(void*,s32,s32,s32);void RetailCall_08011428(void*);
-typedef char WorkAccessedExtent36[(sizeof(Work)==36)?1:-1];
-s32 RemainingBand43_00111F60(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08111F60.c
+ * Original SHA-256: d3c1596e7f2a5187775b79abf77c0bd5bf84ac991f5316dda53757da60953b99
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct {
+    s16 current, remaining, error, step, period, distance;
+} InterpolationState;
+
+struct Resource080D5CC0;
+struct Struct08011058;
+struct ListNode;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    Struct08011040 **owner;
+} Descriptor;
+
+typedef struct {
+    u16 counter;
+    u8 unknown_02[4];
+    s16 owner_position_index;
+    s16 even_position_index;
+    s16 odd_position_index;
+    s16 positions[8];
+    Struct08011040 **owner;
+    Struct08011040 *created_object;
+} Payload;
+
+extern u8 ReadDefinitionResourceCoordinates(Struct08011040 *, u16 *, u16 *, u16 *) __asm__("func_08011040");
+extern const struct Resource080D5CC0 gStaggeredRemovalObjectResource __asm__("data_08504C6C");
+/* Conditional coordinate ABI: the actual entries discard the upper 16 bits. */
+extern u32 CreateDefinitionResourceObject(const struct Resource080D5CC0 *, u16, s16, s16,
+                        u16, u8, u8, u8) __asm__("func_080D5CC0");
+extern void SetDefinitionObjectSortKey(struct Struct08011058 *, s16) __asm__("func_08011058");
+extern void InitializeDefinitionRamp(InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
+extern void AdvanceDefinitionRamp(InterpolationState *) __asm__("func_080E064C");
+extern u8 IsDefinitionRampComplete(InterpolationState *) __asm__("func_080E0690");
+extern void SetDefinitionResourceCoordinates(void *, u16, s16, u16) __asm__("func_080107D4");
+extern void UnlinkDefinitionObjectListNode(struct ListNode *) __asm__("func_08011428");
+
+enum StaggeredRemovalPhase {
+    STAGGERED_REMOVAL_CAPTURE_OWNER = 0,
+    STAGGERED_REMOVAL_IDLE = 1,
+    STAGGERED_REMOVAL_BUILD_POSITIONS = 0x100,
+    STAGGERED_REMOVAL_UPDATE = 0x101,
+    STAGGERED_REMOVAL_COMPLETE = 2
+};
+
+/* 0x08111F60: complete 364-byte target, including its middle literal pool. */
+u32 StepStaggeredDefinitionObjectRemoval(void *task, Descriptor *descriptor, Payload *payload) __asm__("func_08111F60");
+u32 StepStaggeredDefinitionObjectRemoval(void *task, Descriptor *descriptor, Payload *payload)
 {
-    Ramp path_ramp;
-    u16 x,y,z;
-    switch(event->phase) {
-    case 0:
-        work->holder=event->holder;
+    switch (descriptor->phase) {
+    case STAGGERED_REMOVAL_CAPTURE_OWNER:
+        payload->owner = descriptor->owner;
         break;
-    case 1:
+    case STAGGERED_REMOVAL_IDLE:
         break;
-    case 256: {
+    case STAGGERED_REMOVAL_BUILD_POSITIONS: {
+        InterpolationState motion;
+        u16 x, y, z;
         u8 index;
-        s16 *path;
-        RetailCall_08011040(*work->holder,&x,&y,&z);
-        work->echo=RetailCall_080d5cc0((const void*)0x08504c6c,0,(s16)x,(s16)y,911,6,1,0);
-        RetailCall_08011058(work->echo,1);
-        RetailCall_080e0608(&path_ramp,(s16)y,-64,7);
-        index=0;
-        work->y_values[0]=path_ramp.value;
-        path=work->y_values;
+
+        ReadDefinitionResourceCoordinates(*payload->owner, &x, &y, &z);
+        payload->created_object = (Struct08011040 *)CreateDefinitionResourceObject(
+            &gStaggeredRemovalObjectResource, 0, (s16)x, (s16)y, 0x38F, 6, 1, 0);
+        SetDefinitionObjectSortKey((struct Struct08011058 *)payload->created_object, 1);
+        InitializeDefinitionRamp(&motion, (s16)y, -64, 7);
+        index = 0;
+        payload->positions[index] = motion.current;
         do {
             index++;
-            RetailCall_080e064c(&path_ramp);
-            {
-                register u32 slot_address asm("r1")=(u32)index*2;
-                /* Actual byte offset becomes the actual path-slot address. */
-                asm("add %0,%1,%0" : "+l"(slot_address) : "l"(path) : "cc");
-                *(s16*)slot_address=path_ramp.value;
-            }
-        } while((u8)RetailCall_080e0690(&path_ramp)==0);
-        work->owner_index=0;
-        work->echo_a=0xfffd;
-        work->echo_b=0xfffa;
-        event->phase++;
+            AdvanceDefinitionRamp(&motion);
+            payload->positions[index] = motion.current;
+        } while (!IsDefinitionRampComplete(&motion));
+        payload->owner_position_index = 0;
+        payload->even_position_index = -3;
+        payload->odd_position_index = -6;
+        descriptor->phase++;
         break;
     }
-    case 257: {
-        u32 owner=work->owner_index+1;
-        s16 selected;
-        work->owner_index=owner;
-        work->echo_a++;
-        work->echo_b++;
-        work->tick++;
-        if((s16)owner<=7)
-            RetailCall_080107d4(*work->holder,120,work->y_values[(s16)work->owner_index],0);
-        selected=work->echo_a;
-        if(work->tick&1) selected=work->echo_b;
-        if((u16)selected<=7)
-            RetailCall_080107d4(work->echo,120,work->y_values[(s16)selected],0);
-        if((s16)work->owner_index>7 && (s16)work->echo_a>7 && (s16)work->echo_b>7) {
-            RetailCall_08011428(*work->holder);
-            *work->holder=0;
-            RetailCall_08011428(work->echo);
-            work->echo=0;
-            event->phase=2;
+    case STAGGERED_REMOVAL_UPDATE: {
+        s16 index;
+
+        payload->owner_position_index++;
+        payload->even_position_index++;
+        payload->odd_position_index++;
+        payload->counter++;
+        if (payload->owner_position_index <= 7)
+            SetDefinitionResourceCoordinates(*payload->owner, 120,
+                payload->positions[payload->owner_position_index], 0);
+        index = payload->even_position_index;
+        if (payload->counter & 1)
+            index = payload->odd_position_index;
+        if ((u16)index <= 7)
+            SetDefinitionResourceCoordinates(payload->created_object, 120, payload->positions[index], 0);
+        if (payload->owner_position_index > 7 && payload->even_position_index > 7 &&
+            payload->odd_position_index > 7) {
+            UnlinkDefinitionObjectListNode((struct ListNode *)*payload->owner);
+            *payload->owner = 0;
+            UnlinkDefinitionObjectListNode((struct ListNode *)payload->created_object);
+            payload->created_object = 0;
+            descriptor->phase = STAGGERED_REMOVAL_COMPLETE;
         }
         break;
     }
     }
     return 0;
 }
-asm(".global RetailCall_080107d4\n.thumb_set RetailCall_080107d4,0x080107d5\n.global RetailCall_08011040\n.thumb_set RetailCall_08011040,0x08011041\n.global RetailCall_08011058\n.thumb_set RetailCall_08011058,0x08011059\n.global RetailCall_08011428\n.thumb_set RetailCall_08011428,0x08011429\n.global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n");

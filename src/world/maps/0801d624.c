@@ -1,3 +1,6 @@
+#define ADDRESS_081498F4 0x081498f4
+#define ADDRESS_08149904 0x08149904
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -8,8 +11,8 @@ typedef struct {
     s16 y;
 } MapCornerOffset;
 
-#define MAP_PIXEL_CORNERS ((const MapCornerOffset *)0x08149904)
-#define MAP_CLIPPING_CORNERS ((const MapCornerOffset *)0x081498f4)
+#define MAP_PIXEL_CORNERS ((const MapCornerOffset *)ADDRESS_08149904)
+#define MAP_CLIPPING_CORNERS ((const MapCornerOffset *)ADDRESS_081498F4)
 
 extern u8 ReadMapCellPrimaryByte(u8 column, u8 row);
 extern void ProjectMapCellCoordinates(s16 column, s16 primary, s16 row,

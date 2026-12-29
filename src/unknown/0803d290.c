@@ -30,4 +30,3 @@ void ChoosePanelText(void) {
  ClearRows(4,GridPointer(4,1,1,2),0,20);
  FillRows(4,GridPointer(4,1,1,2),203,16,0xc000);
 }
-asm(".global PanelContext\n.set PanelContext,0x03002810\n.global TextEntries\n.set TextEntries,0x08526680\n.global DefaultText\n.set DefaultText,0x085668b0\n.global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n.global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n.global RetailCall_0808b858\n.thumb_set RetailCall_0808b858,0x0808b859\n.global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n");

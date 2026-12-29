@@ -11,7 +11,7 @@ typedef struct ContextChoiceRow {
 } ContextChoiceRow;
 typedef char ChoiceRowSize[(sizeof(ContextChoiceRow) == 20) ? 1 : -1];
 extern const ContextChoiceRow gContextChoiceRows[];
-asm(".global gContextChoiceRows\n.set gContextChoiceRows,0x08391e40\n");
+
 u32 LookupContextChoiceValue(u8 row_id, u8 key) asm("CoreRegion_0004BB10");
 u32 LookupContextChoiceValue(u8 row_id, u8 key)
 {

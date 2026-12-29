@@ -57,15 +57,3 @@ unsigned ProcessPendingDirectionEffect(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global ResolveRecord\n.thumb_set ResolveRecord,0x080dd749\n"
-".global CopyBytes\n.thumb_set CopyBytes,0x081443fd\n"
-".global ReadCoordinates\n.thumb_set ReadCoordinates,0x080d8b5d\n"
-".global ProjectActor\n.thumb_set ProjectActor,0x080dbd79\n"
-".global CreateEffect\n.thumb_set CreateEffect,0x080d5cc1\n"
-".global SetEffectDirection\n.thumb_set SetEffectDirection,0x08011119\n"
-".global CreatePending\n.thumb_set CreatePending,0x080df9e5\n"
-".global PollEffect\n.thumb_set PollEffect,0x08011485\n"
-".global PollPending\n.thumb_set PollPending,0x080dba5d\n"
-".global DirectionModes\n.set DirectionModes,0x08149d24\n"
-".global DirectionFrames\n.set DirectionFrames,0x08149d28\n"
-".global EffectAsset\n.set EffectAsset,0x08502560\n");

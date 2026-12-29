@@ -6,11 +6,11 @@ extern u32 UnitField(const struct Unit *, u8);
 extern u8 SaveByte(u16);
 extern s32 StatusBit15(const struct Unit *);
 extern u8 MissionPercentage(u8);
-__asm__(".thumb_set UnitField, 0x080c7ea5");
-__asm__(".thumb_set SaveByte, 0x080c95a9");
-__asm__(".thumb_set StatusBit15, 0x080c8241");
-__asm__(".thumb_set MissionPercentage, 0x080d2bf5");
-__asm__(".thumb_set __divsi3, 0x081426b9");
+
+
+
+
+
 
 
 /* Select field24/26 and apply the source-proven mission percentage gate. */

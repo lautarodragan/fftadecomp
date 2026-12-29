@@ -9,4 +9,3 @@ void SelectActorFlag256(struct Actor *actor, u8 alternate)
     else
         ApplyActorFlagMasks(actor, 256, 0);
 }
-asm(".global ApplyActorFlagMasks\n.thumb_set ApplyActorFlagMasks,0x0809a571\n");

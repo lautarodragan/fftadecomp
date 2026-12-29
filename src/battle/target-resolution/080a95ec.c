@@ -13,11 +13,11 @@ extern s32 ReadUnitEffectOutput(void *,u16 *);
 extern u32 TestUnitCoordinates(void *,u8,u8,u8,u8,u16,u8);
 extern s32 ReadUnitEffectValue(void *,void *,u8);
 extern u32 TestEffectChance(u16);
-__asm__(".global ReadUnitEffectOutput\n.thumb_set ReadUnitEffectOutput,0x0812f0d9");
-__asm__(".global TestUnitCoordinates\n.thumb_set TestUnitCoordinates,0x0812e1a9");
-__asm__(".global ReadUnitEffectValue\n.thumb_set ReadUnitEffectValue,0x0812e131");
-__asm__(".global TestEffectChance\n.thumb_set TestEffectChance,0x0812f1dd");
-__asm__(".global UnitField03InRange6To18\n.thumb_set UnitField03InRange6To18,0x080c8385");
+
+
+
+
+
 
 u32 AppendEligibleBattleActor(Actor *,ActorSelection *);
 u32 AppendEligibleBattleActor(Actor *actor,ActorSelection *selection)

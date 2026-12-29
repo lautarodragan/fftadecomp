@@ -6,4 +6,3 @@ void *ReadSceneEventField8D4(void)
 {
     return gSceneEventRoot->field8d4;
 }
-__asm__(".global gSceneEventRoot\n.set gSceneEventRoot,0x020159cc");

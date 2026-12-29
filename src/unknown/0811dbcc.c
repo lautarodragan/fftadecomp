@@ -101,31 +101,3 @@ u32 AdvanceTwoCoordinatePhases(void *owner,struct SceneContext *context,struct C
     }
     return 0;
 }
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70,0x080d7a71");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC,0x080d7abd");
-__asm__(".global RetailCall_080D7220\n.thumb_set RetailCall_080D7220,0x080d7221");
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C,0x080d3e9d");
-__asm__(".global RetailCall_080D6098\n.thumb_set RetailCall_080D6098,0x080d6099");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608,0x080e0609");
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C,0x080e064d");
-__asm__(".global RetailCall_080D7468\n.thumb_set RetailCall_080D7468,0x080d7469");
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08,0x080d3f09");
-__asm__(".global RetailCall_080D6134\n.thumb_set RetailCall_080D6134,0x080d6135");
-__asm__(".global RetailCall_080E0690\n.thumb_set RetailCall_080E0690,0x080e0691");
-__asm__(".global RetailCall_080D4704\n.thumb_set RetailCall_080D4704,0x080d4705");
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8,0x080035a9");
-__asm__(".global RetailCall_080DBEB4\n.thumb_set RetailCall_080DBEB4,0x080dbeb5");
-__asm__(".global RetailCall_080D4774\n.thumb_set RetailCall_080D4774,0x080d4775");
-__asm__(".global gDisplayFlags\n.set gDisplayFlags,0x03000940");
-__asm__(".global gActorPrelude\n.set gActorPrelude,0x083a711c");
-__asm__(".global gFirstProgram\n.set gFirstProgram,0x088f668c");
-__asm__(".global gFirstResource\n.set gFirstResource,0x0894ddd0");
-__asm__(".global gFirstPositioned\n.set gFirstPositioned,0x083a7170");
-__asm__(".global gSceneOverlay\n.set gSceneOverlay,0x083a7218");
-__asm__(".global gSecondProgram\n.set gSecondProgram,0x088f46f0");
-__asm__(".global gSecondResourceA\n.set gSecondResourceA,0x0894d690");
-__asm__(".global gSecondResourceB\n.set gSecondResourceB,0x0894cb14");
-__asm__(".global gSecondPositioned\n.set gSecondPositioned,0x083a7200");

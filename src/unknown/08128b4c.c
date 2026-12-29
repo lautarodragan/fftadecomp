@@ -95,4 +95,3 @@ u32 AdvanceSceneEncodedText(u8 *context)
     }
     return 0;
 }
-asm(".thumb_set LayoutGlyph,0x0801360d\n.thumb_set AdjustText,0x08013729\n.thumb_set PlayTextSound,0x08141571\n");

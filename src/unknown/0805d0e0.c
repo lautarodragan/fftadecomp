@@ -14,5 +14,3 @@ void AdvancePubPanelLifetime(void *unused_context,u8 *state)
         break;
     }
 }
-__asm__(".global RetailCall_0805F3C4\n.thumb_set RetailCall_0805F3C4,0x0805F3C5");
-__asm__(".global RetailCall_0805F414\n.thumb_set RetailCall_0805F414,0x0805F415");

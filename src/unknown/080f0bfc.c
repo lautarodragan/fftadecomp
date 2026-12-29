@@ -1,17 +1,19 @@
+#define ADDRESS_0839A4D4 0x0839A4D4
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct {u16 value,opaque[5];} Curve;
 typedef struct {u16 phase,pad;void **output;u8 rest[12];u16 mode;} Event;
 typedef struct {u8 mode,pad[3];void **output;void *objects[4];Curve firstCurve,secondCurve;void *aux;} Work;
-extern const void * const ObjectResources[] __asm__("0x0839A3C0");
-extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("0x080D5CC0");
-extern void SetObjectFlag(void *,u32) __asm__("0x080111A8");
-extern void SetObjectDepth(void *,s32) __asm__("0x0801121C");
-extern void SetOutputVisible(void *,u32) __asm__("0x0801115C");
-extern void InitCurve(Curve *,s32,s32,u32) __asm__("0x080E0608");
-extern u32 UpdateOrbit(Work *) __asm__("0x080F0AC0");
-extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("0x080DFD8C");
-extern void CloseObjects(void **,u32) __asm__("0x080D5F74");
+extern const void * const ObjectResources[] __asm__("ObjectResources");
+extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
+extern void SetObjectFlag(void *,u32) __asm__("SetObjectFlag");
+extern void SetObjectDepth(void *,s32) __asm__("SetObjectDepth");
+extern void SetOutputVisible(void *,u32) __asm__("SetOutputVisible");
+extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
+extern u32 UpdateOrbit(Work *) __asm__("UpdateOrbit");
+extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("CreateAux");
+extern void CloseObjects(void **,u32) __asm__("CloseObjects");
 u32 RemainingBand43_000F0BFC(void *parent,Event *event,Work *work)
 {
  switch(event->phase) {
@@ -32,7 +34,7 @@ u32 RemainingBand43_000F0BFC(void *parent,Event *event,Work *work)
   InitCurve(&work->firstCurve,60,0,40);
   InitCurve(&work->secondCurve,224,384,40);
   UpdateOrbit(work);
-  work->aux=CreateAux((const void *)0x0839A4D4,1,4,0,parent);
+  work->aux=CreateAux((const void *)ADDRESS_0839A4D4,1,4,0,parent);
   ++event->phase;
   break;
  }

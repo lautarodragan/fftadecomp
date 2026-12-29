@@ -7,4 +7,3 @@ void OriginalOpcode309_0000A1D0(void *context,const u8 *command)
 {
  WriteSaveByte(command[1] | (command[2]<<8),command[3]);
 }
-asm(".global WriteSaveByte\n.thumb_set WriteSaveByte, 0x080C95C1");

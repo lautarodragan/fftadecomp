@@ -5,24 +5,26 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     const void *source;
     void *destination;
     u32 control;
-} DmaRegisters08147A44;
+} PaletteDmaRegisters;
 
-extern DmaRegisters08147A44 data_040000B0;
-extern u8 data_03003860[];
+extern PaletteDmaRegisters PaletteDma0 __asm__("data_040000B0");
+extern u8 PaletteBuffer[] __asm__("data_03003860");
 
 /* Complete [0x08147A44, 0x08147A7C): 56 bytes, 21 instructions. */
-void func_08147A44(void)
-{
-    /* plausible: DMA0 MMIO requires word writes, control readback and completion polling. */
-    volatile DmaRegisters08147A44 *dma = &data_040000B0;
+void UploadPaletteBufferDma0(void) __asm__("func_08147A44");
 
-    dma->source = data_03003860;
+void UploadPaletteBufferDma0(void)
+{
+    /* Preserve source/destination/control writes, readback and busy polling. */
+    volatile PaletteDmaRegisters *dma = &PaletteDma0;
+
+    dma->source = PaletteBuffer;
     dma->destination = (void *)0x05000000;
     dma->control = 0x84000100;
     (void)dma->control;

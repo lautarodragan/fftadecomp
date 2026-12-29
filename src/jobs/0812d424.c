@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed int s32;
 extern u32 ReadUnitField(const u8 *unit, u8 selector);
 extern u32 GetItemProperty(u16 item, u8 selector);

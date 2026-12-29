@@ -5,4 +5,3 @@ u8 ReadMapCornerStateFlag(void)
 {
     return MapCornerState.flag;
 }
-asm(".set MapCornerState,0x02007f40\n");

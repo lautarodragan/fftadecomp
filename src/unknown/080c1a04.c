@@ -18,7 +18,7 @@ typedef char SecondTargetOffset[(u32)&((struct BattleActionRequests *)0)->second
 typedef char FirstActionOffset[(u32)&((struct BattleActionRequests *)0)->first_action == 0x54dc ? 1 : -1];
 typedef char SecondActionOffset[(u32)&((struct BattleActionRequests *)0)->second_action == 0x54de ? 1 : -1];
 extern struct BattleActionRequests gBattleActionRequests;
-__asm__(".global gBattleActionRequests\n.set gBattleActionRequests,0x020101f8");
+
 void StoreBattleActionRequest(u8 slot, u16 action, u8 x, u8 y)
 {
     if (slot == 0) {

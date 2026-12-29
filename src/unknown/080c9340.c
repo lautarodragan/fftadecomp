@@ -1,5 +1,5 @@
+#include "jobs/definition_properties.h"
 #include "ffta/unsigned_types.h"
-#include "jobs/property_access.h"
 
 typedef struct {
     u8 key;
@@ -110,8 +110,8 @@ u8 FindJobForAbilityRange(u8 category, u16 ability)
         const JobCategoryRecord *job = &gJobs[index];
         if (job->category == category) {
             u8 job_id = index;
-            u16 first = ReadJobFirstAbilityIndex(job_id, job_id);
-            u16 last = ReadJobLastAbilityIndex(job_id, job_id);
+            u16 first = ReadJobAbilityFirstIndex(job_id, job_id);
+            u16 last = ReadJobAbilityLastIndex(job_id, job_id);
             if (first <= ability && last >= ability) return job_id;
         }
     }

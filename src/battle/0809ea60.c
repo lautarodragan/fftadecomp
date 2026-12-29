@@ -1,106 +1,142 @@
 /* Method-local interface declarations from the frozen build. */
 #include "ffta/unsigned_types.h"
-struct UnitEffectView {u8 unknown00[40];u32 status;};
-struct EffectProgress {u16 current,count;u16 history[0];};
-struct EffectSequence {const struct UnitEffectView *unit;u8 unknown04[96];u32 random_seed;u8 unknown68[100];struct EffectProgress progress;};
-typedef char SeedOffset[(u32)&((struct EffectSequence*)0)->random_seed==100?1:-1];
-typedef char ProgressOffset[(u32)&((struct EffectSequence*)0)->progress==204?1:-1];
-typedef char HistoryOffset[(u32)&((struct EffectSequence*)0)->progress.history==208?1:-1];
+/* ED38 reads these flags from the subject at +0x28, not from its unit. */
+struct BattleEffectSubjectView {
+    u8 unknown00[40];
+    u32 events;
+};
+struct BattleEffectReturnStack {
+    u16 current;
+    u16 depth;
+    u16 return_states[0];
+};
+struct BattleEffectSequenceInitView {
+    const struct BattleEffectSubjectView *subject;
+    u8 unknown04[96];
+    u32 saved_random_seed;
+    u8 unknown68[100];
+    struct BattleEffectReturnStack progress;
+};
+typedef char SeedOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->saved_random_seed==100?1:-1];
+typedef char ProgressOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->progress==204?1:-1];
+typedef char HistoryOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->progress.return_states==208?1:-1];
 extern void (*const ClearEffectSequence)(void *,int);
 extern volatile u32 *GetRandomSeedAddress(void);
 extern u32 ReadSaveByte(u16);
-__asm__(".global ClearEffectSequence\n.set ClearEffectSequence,0x0836d4b8\n.global GetRandomSeedAddress\n.thumb_set GetRandomSeedAddress,0x08002831\n.global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");
 
-static inline void SaveEffectState(struct EffectSequence *sequence)
+
+/* These state values agree with StepBattleEffectSequence. Other states
+ * retain numeric identities until their helper contracts are established. */
+enum BattleEffectInitialState {
+    BATTLE_EFFECT_RECOVER_HP = 2,
+    BATTLE_EFFECT_APPLY_RANDOM_DAMAGE = 5,
+    BATTLE_EFFECT_SET_HALF_MAX_HP = 8,
+    BATTLE_EFFECT_CHECK_EVENTS_0006 = 10,
+    BATTLE_EFFECT_CHECK_EVENTS_0008 = 11,
+    BATTLE_EFFECT_CHECK_EVENTS_0010 = 12,
+    BATTLE_EFFECT_CHECK_EVENTS_0020 = 13,
+    BATTLE_EFFECT_CHECK_EVENTS_0040 = 14,
+    BATTLE_EFFECT_CHECK_EVENTS_0080 = 15,
+    BATTLE_EFFECT_CHECK_EVENTS_0300 = 16,
+    BATTLE_EFFECT_CHECK_EVENTS_0400 = 17,
+    BATTLE_EFFECT_CHECK_EVENTS_0800 = 18,
+    BATTLE_EFFECT_CHECK_EVENTS_1000 = 19,
+    BATTLE_EFFECT_CHECK_EVENTS_4000 = 20,
+    BATTLE_EFFECT_START_EVENT8000_ACTION = 32,
+    BATTLE_EFFECT_FINISH = 39
+};
+
+static inline void PushBattleEffectReturnState(struct BattleEffectSequenceInitView *sequence)
 {
-    struct EffectProgress *progress=&sequence->progress;
-    progress->history[progress->count++]=progress->current;
+    struct BattleEffectReturnStack *progress=&sequence->progress;
+    /* The consumer restores current from return_states[--depth]. */
+    progress->return_states[progress->depth++]=progress->current;
 }
-void InitializeBattleEffectSequence(struct EffectSequence *sequence,const struct UnitEffectView *unit);
-void InitializeBattleEffectSequence(struct EffectSequence *sequence,const struct UnitEffectView *unit)
+void InitializeBattleEffectSequence(struct BattleEffectSequenceInitView *sequence,const struct BattleEffectSubjectView *subject);
+void InitializeBattleEffectSequence(struct BattleEffectSequenceInitView *sequence,const struct BattleEffectSubjectView *subject)
 {
     ClearEffectSequence(sequence,276);
-    sequence->random_seed=*GetRandomSeedAddress();
-    sequence->unit=unit;
-    sequence->progress.current=39;
-    SaveEffectState(sequence);
+    sequence->saved_random_seed=*GetRandomSeedAddress();
+    sequence->subject=subject;
+    sequence->progress.current=BATTLE_EFFECT_FINISH;
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=31;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=38;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=26;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=24;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=6;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=4;
-    SaveEffectState(sequence);
-    sequence->progress.current=5;
-    SaveEffectState(sequence);
-    sequence->progress.current=2;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
+    sequence->progress.current=BATTLE_EFFECT_APPLY_RANDOM_DAMAGE;
+    PushBattleEffectReturnState(sequence);
+    sequence->progress.current=BATTLE_EFFECT_RECOVER_HP;
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=6;
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=0;
-    if (sequence->unit->status&6) {
-        SaveEffectState(sequence);
-        sequence->progress.current=10;
+    if (sequence->subject->events&0x0006) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0006;
     }
-    if (sequence->unit->status&8) {
-        SaveEffectState(sequence);
-        sequence->progress.current=11;
+    if (sequence->subject->events&0x0008) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0008;
     }
-    if (sequence->unit->status&16) {
-        SaveEffectState(sequence);
-        sequence->progress.current=12;
+    if (sequence->subject->events&0x0010) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0010;
     }
-    if (sequence->unit->status&32) {
-        SaveEffectState(sequence);
-        sequence->progress.current=13;
+    if (sequence->subject->events&0x0020) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0020;
     }
-    if (sequence->unit->status&64) {
-        SaveEffectState(sequence);
-        sequence->progress.current=14;
+    if (sequence->subject->events&0x0040) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0040;
     }
-    if (sequence->unit->status&128) {
-        SaveEffectState(sequence);
-        sequence->progress.current=15;
+    if (sequence->subject->events&0x0080) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0080;
     }
-    if (sequence->unit->status&768) {
-        SaveEffectState(sequence);
-        sequence->progress.current=16;
+    if (sequence->subject->events&0x0300) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0300;
     }
-    if (sequence->unit->status&1024) {
-        SaveEffectState(sequence);
-        sequence->progress.current=17;
+    if (sequence->subject->events&0x0400) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0400;
     }
-    if (sequence->unit->status&2048) {
-        SaveEffectState(sequence);
-        sequence->progress.current=18;
+    if (sequence->subject->events&0x0800) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_0800;
     }
-    if (sequence->unit->status&4096) {
-        SaveEffectState(sequence);
-        sequence->progress.current=19;
+    if (sequence->subject->events&0x1000) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_1000;
     }
-    if (sequence->unit->status&8192) {
-        SaveEffectState(sequence);
-        sequence->progress.current=8;
-        SaveEffectState(sequence);
+    if (sequence->subject->events&0x2000) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_SET_HALF_MAX_HP;
+        PushBattleEffectReturnState(sequence);
         sequence->progress.current=22;
     }
-    if (sequence->unit->status&16384) {
-        SaveEffectState(sequence);
-        sequence->progress.current=20;
+    if (sequence->subject->events&0x4000) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_CHECK_EVENTS_4000;
     }
-    if (sequence->unit->status&32768) {
-        SaveEffectState(sequence);
-        sequence->progress.current=32;
+    if (sequence->subject->events&0x8000) {
+        PushBattleEffectReturnState(sequence);
+        sequence->progress.current=BATTLE_EFFECT_START_EVENT8000_ACTION;
     }
-    SaveEffectState(sequence);
+    PushBattleEffectReturnState(sequence);
     sequence->progress.current=36;
     if ((u8)ReadSaveByte(13)) {
-        SaveEffectState(sequence);
+        PushBattleEffectReturnState(sequence);
         sequence->progress.current=40;
     }
 }

@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u16 mode;
@@ -41,69 +41,80 @@ typedef struct {
 
 typedef void (*CopyCallback)(void *destination, const void *source, u32 size);
 
-extern const CopyCallback data_0836D4BC[];
-extern u8 data_030039C8[];
-extern MenuControl *data_0200F438;
+extern const CopyCallback gMenuPaletteCopyCallbacks[] __asm__("data_0836D4BC");
+extern u8 gMenuPaletteRestoreBuffer[] __asm__("data_030039C8");
+extern MenuControl *gMenuWindowControl __asm__("data_0200F438");
 
-void func_08027DA0(MenuWork *work);
-void func_080282D4(MenuWork *work);
-void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
-u8 *func_080CBA84(u32 index);
-void func_0802800C(MenuWork *work);
-u8 func_080172F0(TileRegion *region);
-void func_08025DC8(MenuWork *work, u32 update);
-void func_08017508(TileRegion *region, u8 appearance);
+void InitializeBattleMenuLayoutAndBuffers(MenuWork *work) __asm__("func_08027DA0");
+void InitializeBattleMenuWindow(MenuWork *work) __asm__("func_080282D4");
+void ConfigureWindow0TileBounds(u8 x, u8 y, u8 width, u8 height) __asm__("func_0802A2C0");
+u8 *GetSelectionPalette(u32 index) __asm__("func_080CBA84");
+void CommitSelectionCacheAndFinishRoot(MenuWork *work) __asm__("func_0802800C");
+u8 RefreshNativeWindowTargetSize(TileRegion *region) __asm__("func_080172F0");
+void RebuildManagedSelectionState(MenuWork *work, u32 update) __asm__("func_08025DC8");
+void SetSelectionControlMode(TileRegion *region, u8 appearance) __asm__("func_08017508");
+
+enum BattleMenuWindowPhase {
+    MENU_WINDOW_CAPTURE = 0,
+    MENU_WINDOW_IDLE = 1,
+    MENU_WINDOW_INITIALIZE = 0x100,
+    MENU_WINDOW_WAIT_SIZE = 0x101,
+    MENU_WINDOW_WAIT_PENDING = 0x102,
+    MENU_WINDOW_WAIT_FINAL_SIZE = 0x103,
+    MENU_WINDOW_RESTORE_PALETTE = 0x104
+};
 
 /* Complete [0x08029188, 0x080292A0): 280 bytes. */
-u32 func_08029188(void *owner, MenuEvent *event, MenuWork *work)
+u32 StepBattleMenuWindowLifecycle(void *owner, MenuEvent *event, MenuWork *work) __asm__("func_08029188");
+u32 StepBattleMenuWindowLifecycle(void *owner, MenuEvent *event, MenuWork *work)
 {
     switch (event->mode) {
-    case 0:
+    case MENU_WINDOW_CAPTURE:
         work->owner = owner;
         work->timer = 0;
         work->selection = event->selection;
         break;
-    case 1:
+    case MENU_WINDOW_IDLE:
         break;
-    case 0x100:
+    case MENU_WINDOW_INITIALIZE:
         {
             WindowBounds *bounds = &work->bounds;
 
-            func_08027DA0(work);
-            func_080282D4(work);
-            func_0802A2C0(bounds->x, bounds->y, bounds->width, bounds->height);
-            event->mode = 0x101;
+            InitializeBattleMenuLayoutAndBuffers(work);
+            InitializeBattleMenuWindow(work);
+            ConfigureWindow0TileBounds(bounds->x, bounds->y, bounds->width, bounds->height);
+            event->mode = MENU_WINDOW_WAIT_SIZE;
         }
         break;
-    case 0x104:
+    case MENU_WINDOW_RESTORE_PALETTE:
         {
             const CopyCallback *callbacks;
             u8 *destination;
 
-            func_0802A2C0(0, 0, 0, 0);
-            callbacks = data_0836D4BC;
-            destination = data_030039C8;
-            callbacks[0](destination, func_080CBA84(11) + 8, 6);
+            ConfigureWindow0TileBounds(0, 0, 0, 0);
+            callbacks = gMenuPaletteCopyCallbacks;
+            destination = gMenuPaletteRestoreBuffer;
+            callbacks[0](destination, GetSelectionPalette(11) + 8, 6);
             destination += 0x12;
-            callbacks[0](destination, func_080CBA84(11) + 0x1A, 6);
-            func_0802800C(work);
+            callbacks[0](destination, GetSelectionPalette(11) + 0x1A, 6);
+            CommitSelectionCacheAndFinishRoot(work);
             event->mode = 3;
         }
         break;
-    case 0x101:
-        if (func_080172F0(&work->region)) {
-            func_08025DC8(work, 1);
-            event->mode = 0x102;
+    case MENU_WINDOW_WAIT_SIZE:
+        if (RefreshNativeWindowTargetSize(&work->region)) {
+            RebuildManagedSelectionState(work, 1);
+            event->mode = MENU_WINDOW_WAIT_PENDING;
         }
         break;
-    case 0x103:
-        if (func_080172F0(&work->region))
-            event->mode = 0x104;
+    case MENU_WINDOW_WAIT_FINAL_SIZE:
+        if (RefreshNativeWindowTargetSize(&work->region))
+            event->mode = MENU_WINDOW_RESTORE_PALETTE;
         break;
-    case 0x102:
-        if (data_0200F438->pending == 0) {
-            func_08017508(&work->region, 0x10);
-            event->mode = 0x103;
+    case MENU_WINDOW_WAIT_PENDING:
+        if (gMenuWindowControl->pending == 0) {
+            SetSelectionControlMode(&work->region, 0x10);
+            event->mode = MENU_WINDOW_WAIT_FINAL_SIZE;
         }
         break;
     }

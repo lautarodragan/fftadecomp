@@ -1,0 +1,8 @@
+.syntax unified
+.thumb
+.global ApplyDefinitionRecordSignedValue
+.thumb_set ApplyDefinitionRecordSignedValue, 0x080de12d
+.global ApplyMappedActorDefaultAction
+.thumb_set ApplyMappedActorDefaultAction, 0x080de33d
+.global ReadDefinitionRecordDirection
+.thumb_set ReadDefinitionRecordDirection, 0x080dbc89

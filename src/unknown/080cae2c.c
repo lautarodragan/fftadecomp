@@ -1,5 +1,5 @@
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed char s8;
 
 typedef struct {
@@ -36,7 +36,10 @@ extern u8 CheckEquipmentSet(EquipmentView *unit, const u16 *equipment,
  * unlearned abilities; the original slot value is restored before return.
  * The observed return bits 2, 4, and 8 refer to three selected ability slots.
  */
-u32 InspectEquipment(EquipmentView *unit, u16 replacement_item, u8 slot, u8 mode)
+u32 InspectEquipmentReplacement(EquipmentView *unit, u16 replacement_item, u8 slot, u8 mode)
+    ;
+
+u32 InspectEquipmentReplacement(EquipmentView *unit, u16 replacement_item, u8 slot, u8 mode)
 {
     u16 equipment[5];
     u8 result_flags = 0;
@@ -47,7 +50,7 @@ u32 InspectEquipment(EquipmentView *unit, u16 replacement_item, u8 slot, u8 mode
     if (current_item == 0) {
         equipment[slot] = replacement_item;
     } else {
-        const ItemAbilitySet *ability_set = &gItemAbilitySets[ReadItemAbilitySetIndex(current_item)];
+        const ItemAbilitySet *ability_set = &gItemAbilitySets[ReadItemAbilitySetId(current_item)];
         u8 *selected = (u8 *)unit + 0x34;
         u16 previous = unit->equipment[slot];
         unit->equipment[slot] = 0;

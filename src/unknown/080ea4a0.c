@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed int s32;typedef unsigned int u32;typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
 struct SequenceWork {TaskNode *child;u8 variant,unknown05[3];u16 timer,unknown0a;void *owner;TaskNode *positioned;u8 output[32];TaskNode *auxiliary,*palette,*control,*opening,*followup,*stage,*fade;};
@@ -26,40 +28,7 @@ extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
 extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
 extern const u8 gOpeningSequence[],gResource[],gPositionSequence[],gAuxiliarySequence[],gPaletteSequence[],gControlSequence[],gChildEntry[],gStageSequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CreateDefinitionFadeTask\n.thumb_set CreateDefinitionFadeTask,0x80dfd69\n"
- ".global PollDefinitionFadeTask\n.thumb_set PollDefinitionFadeTask,0x80dfed9\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global CreateDefinitionControlTask\n.thumb_set CreateDefinitionControlTask,0x80d979d\n"
- ".global SetDefinitionControlPair\n.thumb_set SetDefinitionControlPair,0x80d984d\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global ClearRelatedRecordFlags\n.thumb_set ClearRelatedRecordFlags,0x80edb81\n"
- ".global PollAndReleasePositionedDefinitionTask\n.thumb_set PollAndReleasePositionedDefinitionTask,0x80d6135\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global BeginDefinitionControlRelease\n.thumb_set BeginDefinitionControlRelease,0x80d9b39\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x8005b59\n"
- ".global RemoveDefinitionControlTask\n.thumb_set RemoveDefinitionControlTask,0x80d9b59\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global CreateActionEffectChild\n.thumb_set CreateActionEffectChild,0x80edb99\n"
- ".global PollAndReleaseActionEffectChild\n.thumb_set PollAndReleaseActionEffectChild,0x80edbdd\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8398988\n"
- ".global gResource\n.set gResource,0x88f46fc\n"
- ".global gPositionSequence\n.set gPositionSequence,0x83989b8\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x8948da8\n"
- ".global gControlSequence\n.set gControlSequence,0x8398a78\n"
- ".global gChildEntry\n.set gChildEntry,0x80ea3e9\n"
- ".global gStageSequence\n.set gStageSequence,0x8398a90\n"
-);
+
 typedef char WorkSize[sizeof(struct SequenceWork)==80?1:-1];
 s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EA4A0");
 s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
@@ -124,7 +93,7 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct Sequence
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)ready=0;
   if(ready==0)break;
   BeginDefinitionControlRelease(work->control);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;__asm__("" : "+r"(previous));previous&=~mask;
   clear_zero=0;__asm__("" : "+r"(clear_zero));*shadow=previous;
   RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)clear_zero;

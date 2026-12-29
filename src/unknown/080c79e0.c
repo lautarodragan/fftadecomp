@@ -5,7 +5,7 @@ typedef char ParentAt8[(u32)&((struct TreeNode *)0)->parent == 8 ? 1 : -1];
 typedef char LeftAt12[(u32)&((struct TreeNode *)0)->left == 12 ? 1 : -1];
 typedef char RightAt16[(u32)&((struct TreeNode *)0)->right == 16 ? 1 : -1];
 extern void ReleaseTreeAllocation(void *pool, void *node);
-__asm__(".global ReleaseTreeAllocation\n.thumb_set ReleaseTreeAllocation,0x08007171");
+
 /* The private allocator preserves the payload parent link after release.
  * Keep that parent read after the call, as in the original traversal. */
 void FreeTreeNodes(struct TreeContainer *container)

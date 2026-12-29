@@ -5,13 +5,15 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
-extern u8 func_080CD8CC(void *unit);
+extern u8 IsUnitStateE8Bit2Set(void *unit) __asm__("func_080CD8CC");
 
-u8 func_0812F17C(void *unit)
+/* The callee tests bit 2 at unit +0xE8; no wider state meaning is assumed. */
+u8 ReadNormalizedUnitStateE8Bit2(void *unit) __asm__("func_0812F17C");
+u8 ReadNormalizedUnitStateE8Bit2(void *unit)
 {
-    if (func_080CD8CC(unit) != 0)
+    if (IsUnitStateE8Bit2Set(unit) != 0)
         return 1;
     return 0;
 }

@@ -31,10 +31,3 @@ void BuildPageGrid(u8 *ctx) {
  src=*(u8**)(view+8)+2*pos;
  Page(src,(*(u8**)ctx)[0x560]+1);
 }
-asm(".global RetailCall_0804fdf4\n.thumb_set RetailCall_0804fdf4,0x0804fdf5\n");
-asm(".global RetailCall_0804ffb8\n.thumb_set RetailCall_0804ffb8,0x0804ffb9\n");
-asm(".global RetailCall_0804ff48\n.thumb_set RetailCall_0804ff48,0x0804ff49\n");
-asm(".global RetailCall_080161a0\n.thumb_set RetailCall_080161a0,0x080161a1\n");
-asm(".global RetailCall_0804ca8c\n.thumb_set RetailCall_0804ca8c,0x0804ca8d\n");
-asm(".global RetailCall_08000bac\n.thumb_set RetailCall_08000bac,0x08000bad\n");
-asm(".global RetailCall_0804fd24\n.thumb_set RetailCall_0804fd24,0x0804fd25\n");

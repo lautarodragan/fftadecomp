@@ -1,3 +1,5 @@
+#define ADDRESS_080D82E1 0x080d82e1
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -46,7 +48,7 @@ unsigned TriggerRecordPositionEffect(void *record,u16 mask,u16 delay,void *paren
    event.point=world;
    event.delay=delay;
    event.mask=mask;
-   CreateDelayedEffectTask((void *)0x080d82e1,12,&event,parent);
+   CreateDelayedEffectTask((void *)ADDRESS_080D82E1,12,&event,parent);
    return 0;
   }
  }
@@ -55,4 +57,3 @@ fallback:
 narrow_result:
  return (u8)effect_result;
 }
-__asm__(".global TriggerImmediateRecordEffect\n.thumb_set TriggerImmediateRecordEffect,0x080d8859\n.global RecordHasEffectFlag\n.thumb_set RecordHasEffectFlag,0x080dd699\n.global GetEffectRecordIdentity\n.thumb_set GetEffectRecordIdentity,0x080a880d\n.global ReadGridHeight\n.thumb_set ReadGridHeight,0x0801cc19\n.global ConvertEffectGridToWorld\n.thumb_set ConvertEffectGridToWorld,0x0801ca79\n.global CreateDelayedEffectTask\n.thumb_set CreateDelayedEffectTask,0x08005b6d\n.global ReadEffectTargetRowCount\n.thumb_set ReadEffectTargetRowCount,0x080dd495");

@@ -1,11 +1,11 @@
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
-extern void ProjectRecord(s32,s32,s32,s16*,s16*) __asm__("0x0801C984");
-extern void SubmitRecord(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32) __asm__("0x08001F34");
-extern void SubmitAffineRecord(void*,s32,s32,u32,u32,u32,s32,u32,s32,u32,u32,u32,u32) __asm__("0x080018A0");
-extern void UpdateRecord(void*) __asm__("0x080A9A48");
-extern void ContinueRecord(void*) __asm__("0x080A9C80");
+extern void ProjectRecord(s32,s32,s32,s16*,s16*) __asm__("ProjectRecord");
+extern void SubmitRecord(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32) __asm__("SubmitRecord");
+extern void SubmitAffineRecord(void*,s32,s32,u32,u32,u32,s32,u32,s32,u32,u32,u32,u32) __asm__("SubmitAffineRecord");
+extern void UpdateRecord(void*) __asm__("UpdateRecord");
+extern void ContinueRecord(void*) __asm__("ContinueRecord");
 #define H(p,n) (*(u16*)((p)+(n)))
 #define S(p,n) (*(s16*)((p)+(n)))
 void UpdateBattleRecordViews(u8 *root)

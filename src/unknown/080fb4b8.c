@@ -1,3 +1,7 @@
+#define ADDRESS_088EF398 0x088EF398
+#define ADDRESS_0894AAB0 0x0894AAB0
+#define ADDRESS_0894D90C 0x0894D90C
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef struct TaskNode TaskNode;
@@ -84,16 +88,16 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
         SetResourceTransitionActorMode(work->actor,36);
         ProjectResourceTransitionActor(work->actor,&x,&y);
         ConfigureResourceTransitionCoordinates(0,2,0,x,y);
-        work->resource=CreateResourceTransitionResource(0,(const void *)0x088EF398,959,6);
+        work->resource=CreateResourceTransitionResource(0,(const void *)ADDRESS_088EF398,959,6);
         mask=ResourceTransitionMask(2);
         control=ResourceTransitionDisplayFlags;
         __asm__("" : "+r"(control));
         control|=mask;
         ResourceTransitionDisplayFlags=control;
-        work->sequence=CreateResourceTransitionSequence((const void *)0x0894D90C,task);
+        work->sequence=CreateResourceTransitionSequence((const void *)ADDRESS_0894D90C,task);
         work->positioned=CreateResourceTransitionPositioned(x,y,0,1,1,work->positioned_output,
                                                          ResourceTransitionPositionedFirst,task);
-        work->palette=CreateResourceTransitionPalette((const void *)0x0894AAB0,task,15);
+        work->palette=CreateResourceTransitionPalette((const void *)ADDRESS_0894AAB0,task,15);
         work->stage=CreateResourceTransitionStage(ResourceTransitionStageFirst,1,4,0,task);
         event->phase++;
         break;
@@ -148,39 +152,39 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
     }
     return 0;
 }
-__asm__(".global CreateResourceTransitionInitial\n.thumb_set CreateResourceTransitionInitial,0x80e03f9");
-__asm__(".global CleanupResourceTransitionInputs\n.thumb_set CleanupResourceTransitionInputs,0x80d38b5");
-__asm__(".global PollResourceTransitionInitial\n.thumb_set PollResourceTransitionInitial,0x80e05dd");
-__asm__(".global SkipResourceTransition\n.thumb_set SkipResourceTransition,0x80d3b55");
-__asm__(".global GetResourceTransitionActor\n.thumb_set GetResourceTransitionActor,0x80dd47d");
-__asm__(".global SetResourceTransitionActorMode\n.thumb_set SetResourceTransitionActorMode,0x80de10d");
-__asm__(".global ProjectResourceTransitionActor\n.thumb_set ProjectResourceTransitionActor,0x80dbdc9");
-__asm__(".global ConfigureResourceTransitionCoordinates\n.thumb_set ConfigureResourceTransitionCoordinates,0x80d49fd");
-__asm__(".global CreateResourceTransitionResource\n.thumb_set CreateResourceTransitionResource,0x80d4b65");
-__asm__(".global ResourceTransitionMask\n.thumb_set ResourceTransitionMask,0x80035a9");
-__asm__(".global CreateResourceTransitionSequence\n.thumb_set CreateResourceTransitionSequence,0x80d3e9d");
-__asm__(".global CreateResourceTransitionPositioned\n.thumb_set CreateResourceTransitionPositioned,0x80d6099");
-__asm__(".global CreateResourceTransitionPalette\n.thumb_set CreateResourceTransitionPalette,0x80d4725");
-__asm__(".global CreateResourceTransitionStage\n.thumb_set CreateResourceTransitionStage,0x80dfd8d");
-__asm__(".global PollResourceTransitionResource\n.thumb_set PollResourceTransitionResource,0x80d4d2d");
-__asm__(".global PollResourceTransitionSequence\n.thumb_set PollResourceTransitionSequence,0x80d3f09");
-__asm__(".global PollResourceTransitionPalette\n.thumb_set PollResourceTransitionPalette,0x80d4775");
-__asm__(".global PollResourceTransitionPositioned\n.thumb_set PollResourceTransitionPositioned,0x80d6135");
-__asm__(".global CreateResourceTransitionActorSequence\n.thumb_set CreateResourceTransitionActorSequence,0x80ddf69");
-__asm__(".global ConfigureResourceTransitionRecord\n.thumb_set ConfigureResourceTransitionRecord,0x80dbffd");
-__asm__(".global ResourceTransitionQueueBusy\n.thumb_set ResourceTransitionQueueBusy,0x80d8b4d");
-__asm__(".global CountResourceTransitionTargets\n.thumb_set CountResourceTransitionTargets,0x80d8859");
-__asm__(".global GetResourceTransitionTarget\n.thumb_set GetResourceTransitionTarget,0x80dd4a5");
-__asm__(".global ProjectResourceTransitionTarget\n.thumb_set ProjectResourceTransitionTarget,0x80dd749");
-__asm__(".global CreateResourceTransitionSecondary\n.thumb_set CreateResourceTransitionSecondary,0x80dcfe5");
-__asm__(".global IsResourceTransitionActorFinished\n.thumb_set IsResourceTransitionActorFinished,0x80de1f1");
-__asm__(".global PollResourceTransitionSecondary\n.thumb_set PollResourceTransitionSecondary,0x80dba5d");
-__asm__(".global ResourceTransitionInitial\n.set ResourceTransitionInitial,0x839ccd0");
-__asm__(".global ResourceTransitionPositionedFirst\n.set ResourceTransitionPositionedFirst,0x839cd00");
-__asm__(".global ResourceTransitionPositionedTarget\n.set ResourceTransitionPositionedTarget,0x839cd18");
-__asm__(".global ResourceTransitionActor\n.set ResourceTransitionActor,0x839cd74");
-__asm__(".global ResourceTransitionSecondary\n.set ResourceTransitionSecondary,0x839cd60");
-__asm__(".global ResourceTransitionStageFirst\n.set ResourceTransitionStageFirst,0x839cd78");
-__asm__(".global ResourceTransitionStageTarget\n.set ResourceTransitionStageTarget,0x839cd80");
-__asm__(".global ResourceTransitionDisplayFlags\n.set ResourceTransitionDisplayFlags,0x03000940");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

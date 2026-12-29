@@ -6,4 +6,3 @@ void StoreBattleDirectionParameter(u32 value)
 {
     BattleDirectionParameter.value = value;
 }
-asm(".set BattleDirectionParameter,0x0200f8a8\n");

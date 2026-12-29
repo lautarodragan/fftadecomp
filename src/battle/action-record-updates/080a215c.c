@@ -7,8 +7,8 @@ extern BattleCounterMemory BattleCounters;
 extern u8 ReadSaveByte(u16);
 extern s32 UnitField27HasBit15(const void *);
 extern u32 ActorUsesFirstTwoRecords(Actor *);
-__asm__(".global BattleCounters\n.set BattleCounters,0x02000000");
-__asm__(".global ActorUsesFirstTwoRecords\n.thumb_set ActorUsesFirstTwoRecords,0x0809aa11");
+
+
 #define OFF(T,F) ((u32)&(((T *)0)->F))
 typedef char counter_offset[OFF(BattleCounterMemory,ordinary_count)==0x3c9e?1:-1];
 

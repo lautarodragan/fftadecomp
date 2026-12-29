@@ -6,7 +6,7 @@ struct BattleWorkspaceMode {
     u16 selector;
 };
 extern struct BattleWorkspaceMode gBattleWorkspaceMode;
-asm(".global gBattleWorkspaceMode\n.set gBattleWorkspaceMode,0x0200f390");
+
 void SetBattleWorkspaceMode17(void)
 {
     gBattleWorkspaceMode.selector = 3;

@@ -7,4 +7,3 @@ struct SelectedBattleActor *GetContentContextPointerAt4(void)
 {
     return gBattlePhase->actor;
 }
-asm(".global gBattlePhase\n.set gBattlePhase,0x0200F4A8\n");

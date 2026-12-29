@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct UnitState;
 extern u8 ReadUnitStateEABit5(const struct UnitState *unit);
-asm(".global ReadUnitStateEABit5\n.thumb_set ReadUnitStateEABit5,0x080cdaad");
+
 
 
 /* Selector and action names remain neutral pending content-table naming. */

@@ -15,7 +15,3 @@ void *PollAndReleaseDefinitionResource(void *handle, u8 group)
     }
     return handle;
 }
-
-asm(".global IsDefinitionResourceStateOne\n.thumb_set IsDefinitionResourceStateOne,0x800c149\n"
-    ".global UnlinkDefinitionResource\n.thumb_set UnlinkDefinitionResource,0x800c225\n"
-    ".global ReleaseDefinitionResourceGroup\n.thumb_set ReleaseDefinitionResourceGroup,0x800c1c9\n");

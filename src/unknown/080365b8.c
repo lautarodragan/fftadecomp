@@ -1,4 +1,6 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_03002810 0x03002810
+#define ADDRESS_03000E30 0x03000e30
 
 /* Field roles are inferred from accesses; unknown bytes remain unnamed. */
 typedef struct ScenePositionRecord {
@@ -18,12 +20,12 @@ typedef struct ScenePositionRecord {
 extern void SetDisplayRecordPosition(void *display, u16 slot, u8 y, u8 height);
 
 /* The state pointer is reread at the observed boundaries. */
-#define SCENE ((u8 *)*(volatile u32 *)0x03002810)
+#define SCENE ((u8 *)*(volatile u32 *)ADDRESS_03002810)
 #define RECORD ((ScenePositionRecord *)*(u32 *)(SCENE + 4))
 
 static __inline__ void *GetActiveDisplayRecords(void)
 {
-    register void **display_base __asm__("r0") = (void **)0x03000e30;
+    register void **display_base __asm__("r0") = (void **)ADDRESS_03000E30;
     /* Keep the base load followed by a +4 field load, as in retail. */
     __asm__ volatile("" : "+r" (display_base));
     return display_base[1];
@@ -95,7 +97,7 @@ void UpdateScenePositionRecord(void)
 after_display:
     {
         register u32 scene_address __asm__("r0") =
-            *(volatile u32 *)0x03002810;
+            *(volatile u32 *)ADDRESS_03002810;
         u8 *counter;
         __asm__ volatile("" : "+r" (scene_address));
         counter = (u8 *)(scene_address + 0xf3e);

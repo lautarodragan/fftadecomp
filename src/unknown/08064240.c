@@ -3,7 +3,7 @@ extern u8 *gChoiceContext;
 extern u8 gSavedExchangePayload[];
 extern void RequestPolicyMode(u16);
 extern void InitializePayloadPlan(void *,const void *,u16,u8);
-__asm__(".global gChoiceContext\n.set gChoiceContext,0x0200f450\n.global gSavedExchangePayload\n.set gSavedExchangePayload,0x02003c34\n.global RequestPolicyMode\n.thumb_set RequestPolicyMode,0x080c71b5\n.global InitializePayloadPlan\n.thumb_set InitializePayloadPlan,0x080c73c5");
+
 void StartMultiplayerSavedPayload(void)
 {
     u8 *state;

@@ -7,7 +7,7 @@ extern u8 *GetPanelData(void *);
 extern unsigned QueryMenuRow(void *,int);
 extern void UpdateModeFourChild(void *);
 extern void SendMenuMessage(void *,struct MenuMessage *);
-__asm__(".global GetPanelData\n.thumb_set GetPanelData,0x08005bfd\n.global QueryMenuRow\n.thumb_set QueryMenuRow,0x08017b69\n.global UpdateModeFourChild\n.thumb_set UpdateModeFourChild,0x080670b5\n.global SendMenuMessage\n.thumb_set SendMenuMessage,0x08005c05");
+
 void UpdateMenuChildSelection(u8 *context) {
  struct MenuMessage message;
  if(context[8]==4) {

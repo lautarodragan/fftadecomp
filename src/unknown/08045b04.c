@@ -10,17 +10,7 @@ extern u16 *NativeLayerCell(u32,u32,u32,u32);
 extern void WriteNativeTilePairs(u32,u16*,u16,u16,u16);
 extern void CopyNativeHalfwords(const void*,void*,u32);
 extern u32 ProcessNativeEncodedText(void*,u32,const u8*,u32,u32);
-__asm__(".global gNativeDetailContext\n.set gNativeDetailContext,0x03002810\n"
-        ".global gNativeMenuGraphics\n.set gNativeMenuGraphics,0x03002740\n"
-        ".global gNativeMenuDisplay\n.set gNativeMenuDisplay,0x030009e0\n"
-        ".global gNativeCaptionResources\n.set gNativeCaptionResources,0x085668b0\n"
-        ".global ConfigureNativeMenuWindow\n.thumb_set ConfigureNativeMenuWindow,0x0808a269\n"
-        ".global SnapshotNativeWindowRectangle\n.thumb_set SnapshotNativeWindowRectangle,0x0808aa19\n"
-        ".global DrawNativeTextFrame\n.thumb_set DrawNativeTextFrame,0x08016801\n"
-        ".global NativeLayerCell\n.thumb_set NativeLayerCell,0x0808b8e5\n"
-        ".global WriteNativeTilePairs\n.thumb_set WriteNativeTilePairs,0x0808b7c1\n"
-        ".global CopyNativeHalfwords\n.thumb_set CopyNativeHalfwords,0x0814186d\n"
-        ".global ProcessNativeEncodedText\n.thumb_set ProcessNativeEncodedText,0x08015111");
+
 void InitializeNativeDetailCaptionPanel(void) __asm__("CoreRegion_00045B04");
 void InitializeNativeDetailCaptionPanel(void)
 {

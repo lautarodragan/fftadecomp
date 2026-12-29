@@ -24,4 +24,3 @@ struct Task *CreateActorRequest(void *actor,u8 mode,u16 value,u16 delay,struct T
         return CreateTask(callback,payload_size,event,parent);
     }
 }
-__asm__(".global CreateTask\n.thumb_set CreateTask,0x08005b6d\n.global gActorRequestEntry\n.set gActorRequestEntry,0x080dd901");

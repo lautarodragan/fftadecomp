@@ -1,109 +1,136 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,unknown2;void **external_cell;u32 opaque8[5];} Event;
-typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u16 timer,delay;u8 unknown4[4];void **external_cell;void *center_sprite,*particles[28];Ramp center,x[28],y[28];void *stage;} Work;
-typedef struct SpawnCue {u8 time,mode;s16 x,y;u16 unknown6;} SpawnCue;
-void RetailCall_080e0608(Ramp*,s32,s32,u16);
-u32 RetailCall_080e0690(const Ramp*);
-void RetailCall_080e064c(Ramp*);
-void RetailCall_080107d4(void*,s32,s32,u16);
-void *RetailCall_080dfd8c(const void*,u8,u16,u16,void*);
-void *RetailCall_080d5cc0(const void*,u32,s32,s32,u16,u8,u8,u8);
-void RetailCall_08011428(void*);
-void *RetailCall_08011484(void*);
-u32 RetailCall_080d5f24(void**,u16);
-s32 RemainingBand43_00111A5C(void*,Event*,Work*);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08111A5C.c
+ * Original SHA-256: 877922d4f34d444bed72bbd539aa654a0a7c46cf8f8089504fe1c470b6c90cc6
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
 
-typedef char AuthoredConvergenceWorkMustBe816[sizeof(Work)==816?1:-1];
-#define CUES ((const SpawnCue*)0x083a33f8)
-/* Authored convergence: native guarded delays and two post-tested U8 loops. */
-s32 RemainingBand43_00111A5C(void *parent,Event *event,Work *work)
+enum TimedPieceConvergenceCount { TIMED_PIECE_COUNT = 28 };
+
+struct Descriptor {
+    u16 phase;
+    u16 unknown_02;
+    struct Actor *actor;
+};
+
+struct Actor {
+    void *object;
+};
+
+struct InterpolationState {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+};
+
+struct Payload {
+    u16 counter;
+    u16 delay;
+    u32 unknown_04;
+    struct Actor *actor;
+    void *center_object;
+    void *pieces[TIMED_PIECE_COUNT];
+    struct InterpolationState actor_y;
+    struct InterpolationState x_motion[TIMED_PIECE_COUNT];
+    struct InterpolationState y_motion[TIMED_PIECE_COUNT];
+    void *stage_task;
+};
+
+struct TimedPieceDefinition {
+    u8 time;
+    u8 resource_index;
+    s16 x;
+    s16 y;
+    u16 unknown_06;
+};
+
+extern const u8 gPieceConvergenceStageSequence[] __asm__("data_083A33C4");
+extern const u8 gPieceConvergenceObjectResource[] __asm__("data_08504D8C");
+extern const struct TimedPieceDefinition gTimedPieceDefinitions[] __asm__("data_083A33F8");
+extern void InitializeDefinitionRamp(struct InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
+extern u8 IsDefinitionRampComplete(struct InterpolationState *) __asm__("func_080E0690");
+extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080E064C");
+extern void SetDefinitionResourceCoordinates(void *, s16, s16, u8) __asm__("func_080107D4");
+extern void *CreateDefinitionStageTask(const void *, u8, u16, u16, void *) __asm__("func_080DFD8C");
+extern void *CreateDefinitionResourceObject(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
+extern void UnlinkDefinitionObjectListNode(void *) __asm__("func_08011428");
+extern void *PollAndReleaseDefinitionObject(void *) __asm__("func_08011484");
+extern u8 PollAndReleaseDefinitionWorkset(void **, u8) __asm__("func_080D5F24");
+
+enum TimedPieceConvergencePhase {
+    PIECE_CONVERGENCE_INITIALIZE = 0,
+    PIECE_CONVERGENCE_IDLE = 1,
+    PIECE_CONVERGENCE_WAIT_START = 0x100,
+    PIECE_CONVERGENCE_UPDATE = 0x101,
+    PIECE_CONVERGENCE_COMPLETE = 2
+};
+
+/* Complete target: [0x08111A5C, 0x08111C7C), 544 bytes. */
+u32 StepTimedDefinitionPieceConvergence(void *task, struct Descriptor *descriptor, struct Payload *payload) __asm__("func_08111A5C");
+u32 StepTimedDefinitionPieceConvergence(void *task, struct Descriptor *descriptor, struct Payload *payload)
 {
-    switch((s32)event->phase) {
-    case 0:
-        work->external_cell=event->external_cell;
-        RetailCall_080e0608(&work->center,64,64,20);
-        work->timer=30;
+    u8 index;
+
+    switch (descriptor->phase) {
+    case PIECE_CONVERGENCE_INITIALIZE:
+        payload->actor = descriptor->actor;
+        InitializeDefinitionRamp(&payload->actor_y, 64, 64, 20);
+        payload->counter = 30;
         break;
-    case 1: break;
-    case 256:
-        if((u8)RetailCall_080e0690(&work->center)==0) {
-            RetailCall_080e064c(&work->center);
-            RetailCall_080107d4(*work->external_cell,120,(s16)work->center.value,0);
-        } else {
-            u32 remaining=work->timer-1;
-            work->timer=remaining;
-            if((u16)remaining!=0) break;
-            work->stage=RetailCall_080dfd8c((const void*)0x083a33c4,1,4,0,parent);
-            work->delay=30;
-            event->phase++;
+    case PIECE_CONVERGENCE_IDLE:
+        break;
+    case PIECE_CONVERGENCE_WAIT_START:
+        if (!IsDefinitionRampComplete(&payload->actor_y)) {
+            AdvanceDefinitionRamp(&payload->actor_y);
+            SetDefinitionResourceCoordinates(payload->actor->object, 120, payload->actor_y.current, 0);
+        } else if (--payload->counter == 0) {
+            payload->stage_task = CreateDefinitionStageTask(gPieceConvergenceStageSequence, 1, 4, 0, task);
+            payload->delay = 30;
+            descriptor->phase++;
         }
         break;
-    case 257: {
-        u8 index;
-        void **particles;
-        const SpawnCue *cues;
-        if(work->delay!=0) {
-            u32 remaining=work->delay-1;
-            work->delay=remaining;
-            if((u16)remaining==0)
-                work->center_sprite=RetailCall_080d5cc0((const void*)0x08504d8c,2,120,124,779,8,0,0);
+    case PIECE_CONVERGENCE_UPDATE:
+        if (payload->delay != 0) {
+            if (--payload->delay == 0)
+                payload->center_object = CreateDefinitionResourceObject(gPieceConvergenceObjectResource, 2, 120, 124,
+                                               0x30B, 8, 0, 0);
         }
-        index=0;
-        particles=work->particles;
-        do {
-            void **slot=&particles[index];
-            if(*slot!=0) {
-                register Ramp *x asm("r5");
-                u32 stride=(u32)index*sizeof(Ramp);
-                /* Actual address definition, with R0 scratch and no memory access. */
-                asm volatile("add r0,%1,#0\nadd r0,#140\nadd %0,%2,r0"
-                    : "=l"(x) : "l"(stride),"l"(work) : "r0","cc");
-                if((u8)RetailCall_080e0690(x)!=0) {
-                    RetailCall_08011428(*slot);
-                    *slot=0;
+        for (index = 0; index < TIMED_PIECE_COUNT; index++) {
+            if (payload->pieces[index] != 0) {
+                if (IsDefinitionRampComplete(&payload->x_motion[index])) {
+                    UnlinkDefinitionObjectListNode(payload->pieces[index]);
+                    payload->pieces[index] = 0;
                 } else {
-                    RetailCall_080e064c(x);
-                    RetailCall_080e064c(&work->y[index]);
-                    RetailCall_080107d4(*slot,(s16)work->x[index].value,(s16)work->y[index].value,0);
+                    AdvanceDefinitionRamp(&payload->x_motion[index]);
+                    AdvanceDefinitionRamp(&payload->y_motion[index]);
+                    SetDefinitionResourceCoordinates(payload->pieces[index],
+                        payload->x_motion[index].current,
+                        payload->y_motion[index].current, 0);
                 }
             }
-            index++;
-        } while(index<=27);
-        index=0;
-        do {
-            const SpawnCue *cue;
-            u32 cue_offset;
-            cues=CUES;
-            /* Actual ROM base is refreshed per iteration and survives its calls
-               through the final completion threshold after the loop. */
-            asm volatile("" : "+r"(cues));
-            cue_offset=(u32)index*sizeof(SpawnCue);
-            asm volatile("add %0,%1,%2"
-                : "=l"(cue) : "l"(cue_offset),"l"(cues) : "cc");
-            if(work->timer==cue->time) {
-                particles[index]=RetailCall_080d5cc0((const void*)0x08504d8c,cue->mode,cue->x,cue->y,779,8,0,0);
-                RetailCall_080e0608(&work->x[index],cue->x,120,24);
-                RetailCall_080e0608(&work->y[index],cue->y,124,24);
+        }
+        for (index = 0; index < TIMED_PIECE_COUNT; index++) {
+            if (payload->counter == gTimedPieceDefinitions[index].time) {
+                const struct TimedPieceDefinition *definition = &gTimedPieceDefinitions[index];
+                payload->pieces[index] = CreateDefinitionResourceObject(gPieceConvergenceObjectResource,
+                    definition->resource_index, definition->x, definition->y,
+                    0x30B, 8, 0, 0);
+                InitializeDefinitionRamp(&payload->x_motion[index], definition->x, 120, 24);
+                InitializeDefinitionRamp(&payload->y_motion[index], definition->y, 124, 24);
             }
-            index++;
-        } while(index<=27);
-        work->timer++;
-        work->center_sprite=RetailCall_08011484(work->center_sprite);
-        if(work->center_sprite!=0) break;
-        if(work->timer<cues[27].time+24) break;
-        if((u8)RetailCall_080d5f24(particles,28)!=0) event->phase=2;
+        }
+        payload->counter++;
+        payload->center_object = PollAndReleaseDefinitionObject(payload->center_object);
+        if (payload->center_object == 0 &&
+            payload->counter >= gTimedPieceDefinitions[27].time + 24 &&
+            PollAndReleaseDefinitionWorkset(payload->pieces, TIMED_PIECE_COUNT))
+            descriptor->phase = PIECE_CONVERGENCE_COMPLETE;
         break;
-    }
     }
     return 0;
 }
-asm(".global RetailCall_080107d4\n.thumb_set RetailCall_080107d4,0x080107d5\n");
-asm(".global RetailCall_08011428\n.thumb_set RetailCall_08011428,0x08011429\n");
-asm(".global RetailCall_08011484\n.thumb_set RetailCall_08011484,0x08011485\n");
-asm(".global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n");
-asm(".global RetailCall_080d5f24\n.thumb_set RetailCall_080d5f24,0x080d5f25\n");
-asm(".global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c,0x080dfd8d\n");
-asm(".global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n");
-asm(".global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n");
-asm(".global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n");

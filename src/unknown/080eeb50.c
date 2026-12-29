@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
 struct SequenceWork {u16 timer;u8 variant,unknown03;s16 x,y;void *projection;TaskNode *auxiliary,*palette,*first_object,*second_object,*opening;void *owner;TaskNode *motion,*stage;};
@@ -23,36 +25,7 @@ extern u32 ReadDisplayHighMaskWord(u8);
 extern TaskNode * PollAndReleaseDefinitionMotion(TaskNode *);
 extern TaskNode * PollDefinitionObjectTask(TaskNode *);
 extern const u8 gOpeningSequence[],gMotionRow[],gResourceRecord[],gAuxiliarySequence[],gPaletteSequence[],gObjectSequence[],gStageSequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CheckDefinitionOwnerReadiness\n.thumb_set CheckDefinitionOwnerReadiness,0x80d8859\n"
- ".global ProjectActorWithDefaultTransition\n.thumb_set ProjectActorWithDefaultTransition,0x80dd749\n"
- ".global ReadProjectedRecordFlag15\n.thumb_set ReadProjectedRecordFlag15,0x80dd73d\n"
- ".global CreateDefinitionMotionTask\n.thumb_set CreateDefinitionMotionTask,0x80dcfe5\n"
- ".global ConfigureDefinitionRecordResource\n.thumb_set ConfigureDefinitionRecordResource,0x80d7221\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global CreateDefinitionObjectTask\n.thumb_set CreateDefinitionObjectTask,0x80dab85\n"
- ".global SetDefinitionObjectTaskPosition\n.thumb_set SetDefinitionObjectTaskPosition,0x80dad3d\n"
- ".global ReadDisplayLowMaskWord\n.thumb_set ReadDisplayLowMaskWord,0x80035d1\n"
- ".global CreateDefinitionOverlayTask\n.thumb_set CreateDefinitionOverlayTask,0x80d98d5\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global PollAndReleaseDefinitionMotion\n.thumb_set PollAndReleaseDefinitionMotion,0x80dba5d\n"
- ".global PollDefinitionObjectTask\n.thumb_set PollDefinitionObjectTask,0x80d9b65\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x839992c\n"
- ".global gMotionRow\n.set gMotionRow,0x8399954\n"
- ".global gResourceRecord\n.set gResourceRecord,0x88f5544\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d8b8\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x894ac90\n"
- ".global gObjectSequence\n.set gObjectSequence,0x8399950\n"
- ".global gStageSequence\n.set gStageSequence,0x8399968\n"
-);
+
 typedef char WorkSize[sizeof(struct SequenceWork)==44?1:-1];
 s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EEB50");
 s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
@@ -94,7 +67,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
   work->first_object=CreateDefinitionObjectTask(0,0,0,parent);
   SetDefinitionObjectTaskPosition(work->first_object,work->x,work->y,32);
-  shadow=(u8 *)0x03000940;
+  shadow=(u8 *)ADDRESS_03000940;
   /* Preserve each original observed shadow-byte read, including overwritten values. */
   (void)*(volatile u8 *)(shadow+66);
   window_mask=63;__asm__("" : "+r"(window_mask));shadow[66]=63;
@@ -131,7 +104,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
   register u32 filter __asm__("r0");
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;__asm__("" : "+r"(previous));
   previous&=~mask;__asm__("" : "+r"(previous));
   filter=0xdfff;__asm__("" : "+r"(filter));*shadow=previous&filter;

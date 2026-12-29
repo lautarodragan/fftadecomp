@@ -1,3 +1,7 @@
+#define ADDRESS_0200F43C 0x0200f43cU
+#define ADDRESS_0839169C 0x0839169c
+#define ADDRESS_083916AA 0x083916aa
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed int s32;
@@ -30,22 +34,7 @@ extern u16 ReadPreviewSelectorValue(u32);
 extern void DrawPreviewRecord(void *, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void DrawPreviewSpriteList(const u8 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void SetPreviewWindowMode(void *, u32);
-__asm__(".global RefreshPreviewWindowFrame\n.thumb_set RefreshPreviewWindowFrame,0x08017181\n"
-        ".global InitializePreviewPool\n.thumb_set InitializePreviewPool,0x080070c9\n"
-        ".global CreatePreviewOwner\n.thumb_set CreatePreviewOwner,0x08021a3d\n"
-        ".global ClearPreviewWord\n.set ClearPreviewWord,0x0836d4b8\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-        ".global CreatePreviewGroup\n.thumb_set CreatePreviewGroup,0x08021b1d\n"
-        ".global RemovePreviewRecord\n.thumb_set RemovePreviewRecord,0x08021bd5\n"
-        ".global CreatePreviewRecord\n.thumb_set CreatePreviewRecord,0x08021619\n"
-        ".global UpdatePreviewFlags\n.thumb_set UpdatePreviewFlags,0x08021df9\n"
-        ".global SetPreviewSequenceCursor\n.thumb_set SetPreviewSequenceCursor,0x08021e29\n"
-        ".global DrawPreviewQuantity\n.thumb_set DrawPreviewQuantity,0x08029d49\n"
-        ".global AdvancePreviewOwner\n.thumb_set AdvancePreviewOwner,0x08021e7d\n"
-        ".global ReadPreviewSelectorValue\n.thumb_set ReadPreviewSelectorValue,0x08021055\n"
-        ".global DrawPreviewRecord\n.thumb_set DrawPreviewRecord,0x08021f19\n"
-        ".global DrawPreviewSpriteList\n.thumb_set DrawPreviewSpriteList,0x08001f35\n"
-        ".global SetPreviewWindowMode\n.thumb_set SetPreviewWindowMode,0x08017509");
+
 
 u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *)
     __asm__("SceneTaskDependency_0002995C");
@@ -94,7 +83,7 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         DrawPreviewQuantity(window->x, (u8)(vertical + window->y),
             window->span, 13);
         window->phase = 1;
-        *(u8 *)0x0200f43cU = 0;
+        *(u8 *)ADDRESS_0200F43C = 0;
         break;
     }
     case 1: {
@@ -136,10 +125,10 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         mode_address = &window->render_mode;
         if (*mode_address == 2) {
             if (ReadPreviewSelectorValue(window->selector) == 16)
-                DrawPreviewSpriteList((const u8 *)0x0839169c, horizontal,
+                DrawPreviewSpriteList((const u8 *)ADDRESS_0839169C, horizontal,
                     vertical, 0, 0, 0, 1, 0, 0, 0, 0);
             else
-                DrawPreviewSpriteList((const u8 *)0x083916aa, horizontal,
+                DrawPreviewSpriteList((const u8 *)ADDRESS_083916AA, horizontal,
                     vertical, 0, 0, 0, 1, 0, 0, 0, 0);
         } else {
             DrawPreviewRecord(window->group, horizontal, vertical,
@@ -151,10 +140,10 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
             if (overlay == 0 || overlay == 12 || overlay == 16)
                 break;
             if (ReadPreviewSelectorValue(window->selector) == 16)
-                DrawPreviewSpriteList((const u8 *)0x0839169c, horizontal,
+                DrawPreviewSpriteList((const u8 *)ADDRESS_0839169C, horizontal,
                     vertical, 0, 0, 0, mode, 0, 0, 0, 0);
             else
-                DrawPreviewSpriteList((const u8 *)0x083916aa, horizontal,
+                DrawPreviewSpriteList((const u8 *)ADDRESS_083916AA, horizontal,
                     vertical, 0, 0, 0, mode, 0, 0, 0, 0);
         }
         break;

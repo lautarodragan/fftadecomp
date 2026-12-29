@@ -16,5 +16,5 @@ typedef char assert_flags_offset[((u32)&((EffectContext *)0)->flags==0x26)?1:-1]
 /* The metadata helper uses index>>3 arithmetically; setters narrow internally. */
 void RecordEffectMetadata(EffectContext *context, s32 index);
 void SetUnitStateE8Bit2(EffectUnit *unit, u32 enabled);
-__asm__(".global RecordEffectMetadata\n.thumb_set RecordEffectMetadata,0x08131dd5\n.global SetUnitStateE8Bit2\n.thumb_set SetUnitStateE8Bit2,0x080cdd41\n");
+
 #endif

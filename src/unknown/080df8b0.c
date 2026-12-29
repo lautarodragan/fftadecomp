@@ -19,4 +19,3 @@ u32 ReadDefinitionRecordFlag20(void *record)
     }
     return result;
 }
-asm(".global DefinitionRecordIdentity\n.thumb_set DefinitionRecordIdentity,0x080dd351\n");

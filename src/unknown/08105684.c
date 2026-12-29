@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target: complete [0x08105684, 0x0810578C), 264 bytes, 108 instructions.
  * These are offset views, not recovered original object declarations or extents.

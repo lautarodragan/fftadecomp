@@ -54,10 +54,3 @@ void DiscoverSaveSlotsAndSectorMap(void)
     if(selected_slot!=255)gCurrentSaveSlot=*(u8 *)&selected_slot;
     else gCurrentSaveSlot=0;
 }
-asm(".global gHighestSaveVersion\n.set gHighestSaveVersion,0x03000860\n"
-    ".global gPresentSaveSlots\n.set gPresentSaveSlots,0x030009c8\n"
-    ".global gSaveSectorMap\n.set gSaveSectorMap,0x030027b0\n"
-    ".global gCurrentSaveSlot\n.set gCurrentSaveSlot,0x030009cc\n"
-    ".global gSaveSignature\n.set gSaveSignature,0x08149ff8\n"
-    ".global ReadFlashSector\n.thumb_set ReadFlashSector,0x08141b15\n"
-    ".global CompareBytes\n.thumb_set CompareBytes,0x081443b1\n");

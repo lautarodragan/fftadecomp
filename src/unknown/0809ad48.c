@@ -12,4 +12,3 @@ int CountFlag14EligibleBattleActor(UnitNode *node,EligibilityCounter *counter)
     else result=1;
     return result;
 }
-asm(".global RetailCall_08098bb0\n.thumb_set RetailCall_08098bb0,0x08098bb1\n");

@@ -44,4 +44,3 @@ void InitializeSaveRestoreHeaderWindow(void)
         DrawNativeTextFrame(output,columns,rows,0x800,columns,13,3,11);
     }
 }
-__asm__(".global gSaveWindowContext\n.set gSaveWindowContext,0x030027d8\n.global gSaveWindowDisplay\n.set gSaveWindowDisplay,0x030009e0\n.global gSaveWindowGraphics\n.set gSaveWindowGraphics,0x03002740\n.global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n.global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n.global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n.global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n.global RetailCall_08016800\n.thumb_set RetailCall_08016800,0x08016801");

@@ -16,7 +16,7 @@ extern void ConfigureSelectionRecord(void *record,u8 layout,u16 code,
     void *output,void *state,u16 first,u16 second,u8 width,u8 option,u16 limit);
 extern void SetSelectionState(u16 state);
 extern void SetSelectionCallbacks(const void *first,const void *second);
-asm(".global gBattleStateFlags\n.set gBattleStateFlags,0x03000940\n.global gTurnSelectionWorkspace\n.set gTurnSelectionWorkspace,0x0200f438\n.global gSelectionOutput\n.set gSelectionOutput,0x030008b0\n.global gSelectionState\n.set gSelectionState,0x03000990\n.global gFirstSelectionCallback\n.set gFirstSelectionCallback,0x08028b95\n.global gSecondSelectionCallback\n.set gSecondSelectionCallback,0x08028ba9\n.global AllocateSelectionMemory\n.thumb_set AllocateSelectionMemory,0x08005b01\n.global ConfigureSelectionRecord\n.thumb_set ConfigureSelectionRecord,0x0801174d\n.global SetSelectionState\n.thumb_set SetSelectionState,0x0801339d\n.global SetSelectionCallbacks\n.thumb_set SetSelectionCallbacks,0x08013405");
+
 void ConfigureBattleSelectionRecord(u8 mode)
 {
     int expanded = 0;

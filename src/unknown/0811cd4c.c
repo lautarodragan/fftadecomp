@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target 0x0811CD4C..0x0811CDCC (128 bytes), including the literal
  * at 0x0811CDA8 containing the data address 0x03003A60. */

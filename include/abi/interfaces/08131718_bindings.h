@@ -14,4 +14,3 @@ typedef char flags_offset[(OFFSET_OF(struct EffectRandomContext,flags)==38)?1:-1
 typedef char target_value_offset[(OFFSET_OF(struct TargetByte10View,value)==10)?1:-1];
 extern u32 EffectNextRandom(void);
 extern s32 EffectSignedRemainder(s32 numerator, s32 denominator);
-__asm__(".thumb_set EffectNextRandom, 0x08002805\n.thumb_set EffectSignedRemainder, 0x08142951");

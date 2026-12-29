@@ -21,19 +21,9 @@ extern u16 ReadItemAdjustmentEntry(u32 selector, u32 index);
 extern u8 CountStatusRecordsWithBits0And1(void);
 extern const u8 gSaveRam[];
 extern const struct ItemDefinition gItemDefinitions[];
+extern const u8 gCategoryChoicesByClass_08393B40[];
 
-__asm__(
-    ".global ClassifyValueByTens\n"
-    ".thumb_set ClassifyValueByTens,0x080cc8b5\n"
-    ".global GetInventoryItemClass\n"
-    ".thumb_set GetInventoryItemClass,0x080cbd35\n"
-    ".global ReadItemAdjustmentEntry\n"
-    ".thumb_set ReadItemAdjustmentEntry,0x080cc9f1\n"
-    ".global CountStatusRecordsWithBits0And1\n"
-    ".thumb_set CountStatusRecordsWithBits0And1,0x080cecf5\n"
-    ".global gSaveRam\n.set gSaveRam,0x02000000\n"
-    ".global gItemDefinitions\n.set gItemDefinitions,0x0851d180\n"
-);
+
 
 void BuildShopCategoryChoices(struct CategoryChoices *, u8)
     __asm__("SceneTaskDependency_0006ED30");
@@ -109,7 +99,7 @@ void BuildShopCategoryChoices(struct CategoryChoices *choices, u8 selector)
     do {
         if (present[index] == 1) {
             choices->entries[choices->count] =
-                ((const u8 *)0x08393b40)[index];
+                gCategoryChoicesByClass_08393B40[index];
             ++choices->count;
         }
         ++index;

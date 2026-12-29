@@ -10,5 +10,3 @@ struct ProgressChoiceRoot {
 typedef char ProgressPendingOffset[((u32)&((struct ProgressChoiceRoot *)0)->pending_state == 0x1d44) ? 1 : -1];
 extern struct ProgressChoiceRoot *gProgressChoiceRoot;
 extern void PlayProgressChoiceCue(u32);
-__asm__(".global gProgressChoiceRoot\n.set gProgressChoiceRoot,0x0200f428\n"
-        ".global PlayProgressChoiceCue\n.thumb_set PlayProgressChoiceCue,0x08141541\n");

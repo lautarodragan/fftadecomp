@@ -7,7 +7,7 @@ struct DialogRecordRange {
     u16 unknown_06;
 };
 extern const struct DialogRecordRange DialogRecordRanges[];
-__asm__(".global DialogRecordRanges\n.set DialogRecordRanges,0x0836da1c");
+
 /* Failure leaves both output objects untouched. The first output is a byte,
  * and its store precedes the range-base reload and halfword output store. */
 void SplitDialogRecordId(u32 raw_id, u8 *bank, u16 *record)

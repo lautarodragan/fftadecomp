@@ -10,8 +10,8 @@ extern void ConfigureAuthoredChannel(u32,u8,void *,void *,u16 *,u16 *,void *,voi
 extern void CopyAuthoredTileContent(const u16 *,u16 *,u32,u16);
 extern u16 *GetAuthoredTilePointer(u32,u32,u32,u32);
 extern void FillAuthoredTileRegion(u16 *,u16,u16,u16,u16,u16,u32);
-__asm__(".global gSceneResources\n.set gSceneResources,0x03002818\n.global gRenderBuffers\n.set gRenderBuffers,0x03002740\n.global gAuthoredChannels\n.set gAuthoredChannels,0x030009E0\n.global gAuthoredTiles\n.set gAuthoredTiles,0x0894F95C");
-__asm__(".global ConfigureAuthoredChannel\n.thumb_set ConfigureAuthoredChannel,0x0808A269\n.global CopyAuthoredTileContent\n.thumb_set CopyAuthoredTileContent,0x08035579\n.global GetAuthoredTilePointer\n.thumb_set GetAuthoredTilePointer,0x0808B8E5\n.global FillAuthoredTileRegion\n.thumb_set FillAuthoredTileRegion,0x08089F99");
+
+
 void InitializeAuthoredSceneChannelTwo(void) __asm__("CoreRegion_0008BA08");
 
 /* Authored channel-two layout; keep the existing entry and helper interfaces. */

@@ -16,5 +16,3 @@ void QueueUnitTaskTransitionCommand(struct TaskNode *task, u8 action, u8 paramet
         SetQueuedUnitTaskState(task, 264);
     }
 }
-asm(".thumb_set GetQueuedUnitTaskPayload, 0x08005bfd\n"
-    ".thumb_set SetQueuedUnitTaskState, 0x08005ba9\n");

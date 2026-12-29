@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080ceb34_script_entry.h"
+#include "abi/interfaces/080ceb34_upstream_script_entry.h"
 
 typedef struct {
     u8 unknown_0000[0x3C28];

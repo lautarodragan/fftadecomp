@@ -4,7 +4,7 @@ extern u8 *PairContext;
 extern u8 IndicatorAsset[];
 extern void Call_08017FE8(void *);
 extern void Call_08001CF0(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-__asm__(".global PairContext\n.set PairContext,0x0200F444\n.global IndicatorAsset\n.set IndicatorAsset,0x0839177A\n.global Call_08017FE8\n.thumb_set Call_08017FE8,0x08017FE9\n.global Call_08001CF0\n.thumb_set Call_08001CF0,0x08001CF1");
+
 void CoreFrontier_0002F35C(u32 advance)
 {
  u8 *context;

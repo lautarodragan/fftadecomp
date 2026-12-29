@@ -22,5 +22,3 @@ extern struct SceneContinuationRam gSceneContinuationRam;
 extern void WriteContinuationParameters(u16 first, u16 second);
 extern const u8 *FindSceneDefinition(u16 continuation);
 extern void ActivateSceneContinuation(u16 continuation);
-__asm__(".global gSceneContinuationRecords\n.set gSceneContinuationRecords,0x085644fc\n.global gSceneContinuationRam\n.set gSceneContinuationRam,0x02000000");
-__asm__(".global WriteContinuationParameters\n.thumb_set WriteContinuationParameters,0x08009c05\n.global FindSceneDefinition\n.thumb_set FindSceneDefinition,0x08009a15\n.global ActivateSceneContinuation\n.thumb_set ActivateSceneContinuation,0x08009afd");

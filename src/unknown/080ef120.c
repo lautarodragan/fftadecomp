@@ -1,14 +1,17 @@
+#define ADDRESS_080EEF99 0x080eef99
+#define ADDRESS_083999E0 0x083999e0
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct { u16 phase,pad; void *actor;u32 unknown8,flags,unknown16;u16 definition,variant;u32 unknown24;} Event;
 typedef struct {u8 count,ordinal,delay,variant;void *actor,*children[2],*opening;} Work;
-extern void *OpenSequence(void*,const void*,u32,u32,const void*,void*) asm("0x080e03f9");
-extern void Cleanup(void) asm("0x080d38b5");
-extern void *Poll(void*) asm("0x080e05dd");
-extern u32 CountTargets(void*,u32) asm("0x080d8859");
-extern u32 PollChildren(void**,u32) asm("0x080e0571");
-extern void *GetTarget(void*,u32) asm("0x080dd4a5");
-extern void *CreateCallback(void*,u32,const void*,void*) asm("0x08005b6d");
+extern void *OpenSequence(void*,const void*,u32,u32,const void*,void*) asm("OpenSequence");
+extern void Cleanup(void) asm("Cleanup");
+extern void *Poll(void*) asm("Poll");
+extern u32 CountTargets(void*,u32) asm("CountTargets");
+extern u32 PollChildren(void**,u32) asm("PollChildren");
+extern void *GetTarget(void*,u32) asm("GetTarget");
+extern void *CreateCallback(void*,u32,const void*,void*) asm("CreateCallback");
 #define ADVANCE() do {register s32 advanced_phase asm("r0")=event->phase+1;asm volatile("" : "+r"(advanced_phase));next_phase=advanced_phase;goto store_phase;}while(0)
 s32 OriginalAuthoredAction_000EF120(void *parent,Event *event,Work *work)
 {
@@ -24,7 +27,7 @@ s32 OriginalAuthoredAction_000EF120(void *parent,Event *event,Work *work)
   work->actor=actor;
   count=3;
   if((u8)variant!=0)count=0;
-  work->opening=OpenSequence(actor,(void*)0x083999e0,count,1,(void*)phase,parent);
+  work->opening=OpenSequence(actor,(void*)ADDRESS_083999E0,count,1,(void*)phase,parent);
   break;
  }
  case 1:Cleanup();break;
@@ -53,7 +56,7 @@ s32 OriginalAuthoredAction_000EF120(void *parent,Event *event,Work *work)
    Event *child_event_out=&child_event;
    child_event_out->definition=work->ordinal;
    child_event_out->actor=GetTarget(work->actor,work->ordinal);
-   created=CreateCallback((void*)0x080eef99,44,child_event_out,parent);
+   created=CreateCallback((void*)ADDRESS_080EEF99,44,child_event_out,parent);
   }
   {
    void **destination=children+slot;

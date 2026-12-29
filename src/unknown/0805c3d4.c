@@ -7,11 +7,7 @@ extern u8 *gSceneStateRoot;
 extern u32 QuerySelectionTileOffset(struct SelectionTextData *,u32);
 extern void ClearTextCells(void *,u16);
 extern u32 ProcessText(void *,u32,const u8 *,u32,u32);
-asm(".global gSelectionTextWorkspace\n.set gSelectionTextWorkspace,0x03000990\n"
-    ".global gSceneStateRoot\n.set gSceneStateRoot,0x0200f428\n"
-    ".global QuerySelectionTileOffset\n.thumb_set QuerySelectionTileOffset,0x08017b9d\n"
-    ".global ClearTextCells\n.thumb_set ClearTextCells,0x08013a89\n"
-    ".global ProcessText\n.thumb_set ProcessText,0x08015111\n");
+
 void RenderSelectionText(const u8 *text,struct SelectionTextData *data,
                             s8 row,u8 glyph)
     asm("SceneTaskDependency_0005C3D4");

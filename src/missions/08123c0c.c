@@ -6,8 +6,6 @@ struct RegionDefinition {u8 unknown00[8];u16 flags;u8 unknown0a[2];};
 extern struct GameState game_state;
 extern const struct RegionDefinition region_definitions[];
 typedef char RegionStride[sizeof(struct RegionDefinition)==12?1:-1];
-asm(".global game_state\n.set game_state,0x02000000");
-asm(".global region_definitions\n.set region_definitions,0x08563a70");
 
 
 u32 SkipSceneBytesForRegionFlags(struct Scene *scene, const u8 *command)

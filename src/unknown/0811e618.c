@@ -1,111 +1,114 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-struct ActorSequenceContext {u16 state;u8 unknown02[2];void **actors;};
-struct ActorActionOutput {u8 unknown00[52];u16 action;};
-struct ThreeActorSequence {
-    u16 timer;u8 completed;u8 unknown03[5];
-    void **source;void *actors[3];void *resources[3];void *prelude,*overlay;
-};
-extern const u8 gPrelude[],gStartFrames[3],gEndFrames[3],gOverlay[];
-extern const u16 gActorParameters[3];
+/* Upstream reuse/adaptation; original upstream authorship retained.
+ * Repository: https://github.com/shubshub/fftadecomp
+ * Commit: f6df61ff17768901c47265fab4b261ca541e802c
+ * Path: Parked/0811E618/0811E618.c
+ * Git blob: 04828abf79599950ca5f9987217fdfb6a75dd55a
+ * Adaptation: repository primitive types and original symbol bindings.
+ */
+#include "ffta/types.h"
+
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    void *units;
+} Task0811E618;
+
+typedef struct {
+    u16 step;
+    u8 count;
+    u8 unknown_03;
+    u8 unknown_04[4];
+    void **sources;
+    void *units[3];
+    void *effects[3];
+    void *startup;
+    void *flash;
+} State0811E618;
+
+typedef struct {
+    u8 unknown_00[0x34];
+    u16 value;
+} Unit0811E618;
+
+extern const u8 gPrelude[];
+extern const u8 gOverlay[];
 extern const u8 gActorEffect[];
-extern void *StartScenePrelude(const void*,u32,void*) asm("RetailCall_080D7A70");
-extern void RestoreSceneStage(void) asm("RetailCall_080D35D8");
-extern void *PollScenePrelude(void*) asm("RetailCall_080D7ABC");
-extern void *RetainActorRecord(void*) asm("RetailCall_080DD34C");
-extern struct ActorActionOutput *GetActorActionOutput(void*) asm("RetailCall_080DD350");
-extern void ReadActorCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
-extern void *CreateSceneObject(const void*,u32,s16,s16,u32,u32,u32,u32) asm("RetailCall_080D5CC0");
-extern void EnableDefinitionResourceFlagEight(void*) asm("RetailCall_08011198");
-extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
-extern u32 PollAndReleaseDefinitionWorkset(void**,u16) asm("RetailCall_080D5F24");
-extern void RestoreActorMotionPresentation(void*) asm("RetailCall_080DE390");
-extern void *CopyBytes(void*,const void*,u32) asm("RetailCall_081443FC");
-typedef char WorkSize[(sizeof(struct ThreeActorSequence)==44)?1:-1];
-u32 AdvanceDefinition402ThreeActorSequence(void*,struct ActorSequenceContext*,struct ThreeActorSequence*) asm("OriginalSceneDefinitionQuestion_0011E618");
-u32 AdvanceDefinition402ThreeActorSequence(void *owner,struct ActorSequenceContext *context,struct ThreeActorSequence *work)
+extern const u8 gStartFrames[];
+extern const u8 gEndFrames[];
+extern const u8 gActorParameters[];
+
+extern void *CopyBytes(void *destination, const void *source, u32 bytes);
+extern void *StartScenePrelude(const void *data, u32 mode, void *parent);
+extern void *PollScenePrelude(void *startup);
+extern void *RetainActorRecord(void *source);
+extern Unit0811E618 *GetActorActionOutput(void *unit);
+extern void RestoreSceneStage(void);
+extern void ReadActorCoordinates(void *unit, s16 *x, s16 *y);
+extern void *CreateSceneObject(const void *resource, u16 kind, s16 x, s16 y,
+                           s16 depth, u8 a6, u8 a7, u8 a8);
+extern void EnableDefinitionResourceFlagEight(void *object);
+extern void *StartSceneOverlay(const void *, u8, u16, u16, void *);
+extern void RestoreActorMotionPresentation(void *unit);
+extern u8 PollAndReleaseDefinitionWorkset(void **objects, u16 count);
+
+// Complete [0x0811E618, 0x0811E7E0), 456 bytes.
+u32 OriginalSceneDefinitionQuestion_0011E618(void *parent, Task0811E618 *task, State0811E618 *state)
 {
-    s32 state=context->state;
-    switch(state) {
+    switch (task->phase) {
     case 0: {
-        u8 index;
-        work->source=context->actors;
-        work->prelude=StartScenePrelude(gPrelude,2,owner);
-        index=0;
-        do {
-            work->actors[index]=RetainActorRecord(work->source[index]);
-        } while(++index<=2);
+        u8 i;
+
+        state->sources = task->units;
+        state->startup = StartScenePrelude(gPrelude, 2, parent);
+        for (i = 0; i < 3; i++)
+            state->units[i] = RetainActorRecord(state->sources[i]);
         break;
     }
     case 1:
         RestoreSceneStage();
         break;
-    case 256:
-        work->prelude=PollScenePrelude(work->prelude);
-        if(work->prelude) break;
-        context->state++;
+    case 0x100:
+        state->startup = PollScenePrelude(state->startup);
+        if (state->startup == 0)
+            task->phase++;
         break;
-    case 257: {
-        u8 start_frames[3];
-        u8 end_frames[3];
-        u16 parameters[3];
-        u8 index;
-        CopyBytes(start_frames,gStartFrames,3);
-        CopyBytes(end_frames,gEndFrames,3);
-        CopyBytes(parameters,gActorParameters,6);
-        index=0;
-        do {
-            if(work->timer==start_frames[index]) {
-                s16 x,y;
-                u32 flags;
-                void *actor=work->actors[index];
-                register s16 *x_out asm("r4")=&x;
-                register s16 *y_out asm("r5")=&y;
-                /* Native defines these two stack addresses in the selected
-                 * actor branch, then consumes both after the coordinate call.
-                 * The initialized read/write addresses depend on this actual
-                 * actor evaluation; no value is invented by the annotation. */
-                asm("" : "+r"(x_out), "+r"(y_out) : "r"(actor));
-                ReadActorCoordinates(actor,x_out,y_out);
-                work->resources[index]=CreateSceneObject(gActorEffect,0,*x_out,*y_out,945,6,0,0);
-                EnableDefinitionResourceFlagEight(work->resources[index]);
-                flags=(index&1)?16:8;
-                flags|=4;
-                work->overlay=StartSceneOverlay(gOverlay,1,flags,0,owner);
+    case 0x101: {
+        u8 start[3];
+        u8 finish[3];
+        u16 values[3];
+        s16 x;
+        s16 y;
+        u32 count;
+        u8 i;
+
+        CopyBytes(start, gStartFrames, 3);
+        CopyBytes(finish, gEndFrames, 3);
+        CopyBytes(values, gActorParameters, 6);
+        for (i = 0; i < 3; i++) {
+            if (state->step == start[i]) {
+                ReadActorCoordinates(state->units[i], &x, &y);
+                state->effects[i] = CreateSceneObject(gActorEffect, 0, x, y,
+                                                  0x3B1, 6, 0, 0);
+                EnableDefinitionResourceFlagEight(state->effects[i]);
+                count = (i & 1) ? 0x10 : 8;
+                state->flash = StartSceneOverlay(gOverlay, 1, count | 4, 0,
+                                             parent);
             }
-            if(work->timer==end_frames[index]) {
-                struct ActorActionOutput *output=GetActorActionOutput(work->actors[index]);
-                output->action=parameters[index];
-                RestoreActorMotionPresentation(work->actors[index]);
-                work->completed++;
+            if (state->step == finish[i]) {
+                GetActorActionOutput(state->units[i])->value = values[i];
+                RestoreActorMotionPresentation(state->units[i]);
+                state->count++;
             }
-        } while(++index<=2);
-        work->timer++;
-        if(work->completed>2) context->state++;
+        }
+        state->step++;
+        if (state->count > 2)
+            task->phase++;
         break;
     }
-    case 258:
-        if((u8)PollAndReleaseDefinitionWorkset(work->resources,3)) context->state=2;
+    case 0x102:
+        if (PollAndReleaseDefinitionWorkset(state->effects, 3))
+            task->phase = 2;
         break;
     }
     return 0;
 }
-__asm__(".global RetailCall_08011198\n.thumb_set RetailCall_08011198,0x08011199");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D5CC0\n.thumb_set RetailCall_080D5CC0,0x080d5cc1");
-__asm__(".global RetailCall_080D5F24\n.thumb_set RetailCall_080D5F24,0x080d5f25");
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70,0x080d7a71");
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC,0x080d7abd");
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080DD34C\n.thumb_set RetailCall_080DD34C,0x080dd34d");
-__asm__(".global RetailCall_080DD350\n.thumb_set RetailCall_080DD350,0x080dd351");
-__asm__(".global RetailCall_080DE390\n.thumb_set RetailCall_080DE390,0x080de391");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_081443FC\n.thumb_set RetailCall_081443FC,0x081443fd");
-__asm__(".global gPrelude\n.set gPrelude,0x083a734c");
-__asm__(".global gStartFrames\n.set gStartFrames,0x08149fc4");
-__asm__(".global gEndFrames\n.set gEndFrames,0x08149fc7");
-__asm__(".global gActorParameters\n.set gActorParameters,0x08149fca");
-__asm__(".global gActorEffect\n.set gActorEffect,0x084faaa4");
-__asm__(".global gOverlay\n.set gOverlay,0x083a7364");

@@ -6,7 +6,7 @@ extern u8 UnitField01Equals(const void *unit, u8 value);
 extern u8 ReadGameFlag(u32 index);
 extern u32 ReadUnitField(const void *unit, u8 selector);
 
-asm(".global ReadGameFlag\n.thumb_set ReadGameFlag,0x080c9541");
+
 u32 ClassifyFlaggedUnitRule(const struct UnitView *unit)
 {
     if (!unit)

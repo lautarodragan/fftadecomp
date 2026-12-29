@@ -4,7 +4,7 @@ struct MissionRecord { u16 identifier:10; u16 other:6; } __attribute__((packed))
 struct MissionCollectionState { u8 unknown00[36]; struct MissionRecord *cached[16]; };
 struct MissionCollectionRoot { unsigned int unknown00; struct MissionCollectionState *state; };
 extern struct MissionCollectionRoot *MissionCollectionRoot;
-asm(".global MissionCollectionRoot\n.set MissionCollectionRoot,0x03002810");
+
 
 int StoreCachedMissionRecord(struct MissionRecord *record) __asm__("CoreRegion_000301B0");
 int StoreCachedMissionRecord(struct MissionRecord *record)

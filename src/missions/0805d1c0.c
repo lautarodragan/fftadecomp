@@ -1,46 +1,44 @@
-/* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct ProgressChoiceRecord {
-    u8 tag;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/0805D1C0.c
+ * Original SHA-256: c066038e1622bb33bcc4496f81773ee0b887e6c5c212345647cbecdd2333b696
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+/* 0x0805D1C0..0x0805D23C: 124 bytes. */
+typedef struct {
+    u8 record_id;
     u8 flags;
-    u16 value;
-};
-struct ProgressChoiceContext {
-    u8 prefix[0x11aa];
-    u8 selected;
-    u8 reserved[157];
-    struct ProgressChoiceRecord *records[0];
-};
-extern struct ProgressChoiceContext *gProgressChoiceContext;
-extern u8 GetGameFlag(u16 flag);
-__asm__(".global gProgressChoiceContext\n.set gProgressChoiceContext, 0x0200f448");
+    u16 mission_id;
+} MissionStatusRecord;
 
+typedef struct {
+    u8 unknown_00[0x11AA];
+    u8 status_count;
+    u8 unknown_11AB[0x9D];
+    MissionStatusRecord *status_records[0];
+} MissionStatusSelection;
 
-/* Resolve the policy code from two selected records, the mode and flag0x202. */
-u32 ResolveProgressChoiceCode(u8 mode)
+extern MissionStatusSelection *data_0200F448;
+extern u32 func_080C9540(u32);
+
+u32 QueryNextMissionState(u8 option) __asm__("func_0805D1C0");
+u32 QueryNextMissionState(u8 option)
 {
-    s32 index = 0;
-    struct ProgressChoiceContext *context = gProgressChoiceContext;
-    u32 selection_offset = context->selected * sizeof(struct ProgressChoiceRecord *);
-    struct ProgressChoiceRecord **table = context->records;
-    struct ProgressChoiceRecord **cursor;
-    /* Preserve the retail Thumb ADD operand encoding at 0805D1D8. Both
-     * pointer inputs are read before the output; only condition codes change.
-     * The surrounding selection and policy remain ordinary C. */
-    __asm__("add %0, %1, %2" : "=l" (cursor)
-            : "l" (selection_offset), "l" (table) : "cc");
+    int i = 0;
+    MissionStatusSelection *state = data_0200F448;
 
-    do {
-        struct ProgressChoiceRecord *record = *cursor;
-        if (record != 0 && record->value != 0 && (record->flags & 1))
-            return 84;
-        ++cursor;
-        ++index;
-    } while (index <= 1);
-    if (!GetGameFlag(0x202) && mode != 0)
-        return 88;
-    if (GetGameFlag(0x202) == 0)
-        return 89;
-    return 77;
+    for (; i < 2; i++) {
+        MissionStatusRecord *entry = state->status_records[state->status_count + i];
+
+        if (entry && entry->mission_id && (entry->flags & 1))
+            return 0x54;
+    }
+    if (!(u8)func_080C9540(0x202) && option)
+        return 0x58;
+    if (!(u8)func_080C9540(0x202))
+        return 0x59;
+    return 0x4D;
 }

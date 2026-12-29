@@ -21,4 +21,3 @@ void RemainingBand43_000DC224(void *object,u32 x,u32 y,s16 *out_x,s16 *out_y)
   if((u16)object_id(object)==81)*out_y-=4;
  }
 }
-__asm__(".global object_id\n.thumb_set object_id,0x080dd6e1");

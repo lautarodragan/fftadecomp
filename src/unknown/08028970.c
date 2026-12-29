@@ -14,7 +14,7 @@ extern u32 Call_08028708(u8 *,u32);
 extern u32 Call_08028584(u8 *,u32,u32);
 extern void Call_08141540(u32);
 extern void Call_08141570(u32,u32);
-__asm__(".global InputState\n.set InputState,0x03000000\n.global ContextCell\n.set ContextCell,0x0200F438\n.global ChoiceTables\n.set ChoiceTables,0x0851BA84\n.global Call_08017B68\n.thumb_set Call_08017B68,0x8017b69\n.global Call_08028824\n.thumb_set Call_08028824,0x8028825\n.global Call_080287F0\n.thumb_set Call_080287F0,0x80287f1\n.global Call_080287C4\n.thumb_set Call_080287C4,0x80287c5\n.global Call_08016D64\n.thumb_set Call_08016D64,0x8016d65\n.global Call_08017D18\n.thumb_set Call_08017D18,0x8017d19\n.global Call_08028708\n.thumb_set Call_08028708,0x8028709\n.global Call_08028584\n.thumb_set Call_08028584,0x8028585\n.global Call_08141540\n.thumb_set Call_08141540,0x8141541\n.global Call_08141570\n.thumb_set Call_08141570,0x8141571");
+
 u32 TaskConstructor45_00028970(u8 *input_request)
 {
  register u8 *request __asm__("r4")=input_request;

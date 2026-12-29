@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 type;
@@ -23,12 +23,19 @@ typedef struct {
 
 extern MenuState *data_0200F44C;
 
+enum NativePanelSelectionMode {
+    PANEL_SELECT_TRAILING_TWO_RECORDS = 5,
+    PANEL_REQUIRE_MATCHING_RECORD = 6
+};
+
 /* Complete target: [0x08060468, 0x08060542), 218 bytes, 104 instructions. */
-s16 func_08060468(const u8 *mode, s16 selection, u8 *confirmed)
+s16 ValidateNativePanelSelection(const u8 *mode, s16 selection,
+                                 u8 *confirmed) __asm__("func_08060468");
+s16 ValidateNativePanelSelection(const u8 *mode, s16 selection, u8 *confirmed)
 {
     switch (*mode)
     {
-    case 5:
+    case PANEL_SELECT_TRAILING_TWO_RECORDS:
         {
             u32 count;
             MenuRecord *selected;
@@ -60,7 +67,7 @@ s16 func_08060468(const u8 *mode, s16 selection, u8 *confirmed)
             }
         }
         break;
-    case 6:
+    case PANEL_REQUIRE_MATCHING_RECORD:
         {
             MenuState *state = data_0200F44C;
             MenuRecord *selected = state->records[selection];

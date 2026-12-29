@@ -1,10 +1,11 @@
+#define ADDRESS_03000940 0x03000940
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 /* Opcode 0x08 initializes four bytes in the IWRAM display shadow. */
 u32 InitializeSceneDisplayShadow(void *scene_context, const u8 *command)
 {
-    volatile u8 *shadow = (volatile u8 *)0x03000940;
+    volatile u8 *shadow = (volatile u8 *)ADDRESS_03000940;
 
     (void)scene_context;
     (void)command;

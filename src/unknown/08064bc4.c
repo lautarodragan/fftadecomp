@@ -12,4 +12,3 @@ void RemainingCore48_00064BC4(void){
  context->depth=depth;
  context->selector=context->entries[(u16)depth];
 }
-asm(".global ContextPtr\n.set ContextPtr,0x0200f450\n.global MenuDescriptor\n.set MenuDescriptor,0x030008b0\n.global UpdateCurrencyPanel\n.thumb_set UpdateCurrencyPanel,0x08029e49\n");

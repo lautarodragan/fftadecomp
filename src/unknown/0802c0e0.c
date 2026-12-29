@@ -61,12 +61,3 @@ void RefreshUnitTaskRecord(struct BattleUnit *unit)
     state->entry = CreateOrRefreshRecord(state->group, state->entry, 0, 20, state->property, 0, 0);
     SetRecordGroupCoordinates(state->group, 0, 2);
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n"
-    ".global gMemoryCopy\n.set gMemoryCopy,0x0836D4BC\n"
-    ".global gUnitTaskPalettes\n.set gUnitTaskPalettes,0x03003A60\n"
-    ".global ReadUnitRecordPropertyAndSlot\n.thumb_set ReadUnitRecordPropertyAndSlot,0x08022239\n"
-    ".global GetUnitPalette\n.thumb_set GetUnitPalette,0x080CBA3D\n"
-    ".global TransformPalette\n.thumb_set TransformPalette,0x08148105\n"
-    ".global CreateOrRefreshRecord\n.thumb_set CreateOrRefreshRecord,0x08021619\n"
-    ".global SetRecordGroupCoordinates\n.thumb_set SetRecordGroupCoordinates,0x08021DF9\n"
-    ".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n");

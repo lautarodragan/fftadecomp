@@ -3,6 +3,10 @@ typedef struct Event {u16 phase,unknown2;void *record;u32 word8,word12,word16;u1
 typedef struct BoundsView {u16 first; s16 y; u16 remaining[4];} BoundsView;
 typedef u32(*Callback)(void*,Event*,void*);
 typedef struct Work {u8 unknown0[4];u8 timer,variant,signal,mode;u8 unknown8[512];void *first,*second,*third,*request,*initial,*record,*record_effect,*fade;} Work;
+extern const u8 ResourceBytes083A2E70[] __asm__("Import_08110FE0_Bytes083A2E70");
+extern u32 CallbackView0810FD78(void*,Event*,void*) __asm__("Import_08110FE0_Callback0810FD78");
+extern u32 CallbackView081101DC(void*,Event*,void*) __asm__("Import_08110FE0_Callback081101DC");
+extern u32 CallbackView08110888(void*,Event*,void*) __asm__("Import_08110FE0_Callback08110888");
 void *RetailCall_080e03f8(void*,const void*,u8,u8,const void*,void*);
 void RetailCall_080d38b4(void);
 void *RetailCall_080e05dc(void*);
@@ -30,7 +34,7 @@ s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
                      : "=&l"(record) : "l"(event), "l"(work) : "r0", "r1", "cc", "memory");
         count=7;
         if(work->mode!=0) count=0;
-        work->initial=RetailCall_080e03f8(record,(const void*)0x083a2e70,count,4,0,parent);
+        work->initial=RetailCall_080e03f8(record,(const void*)ResourceBytes083A2E70,count,4,0,parent);
         break;
     }
     case 1: RetailCall_080d38b4();break;
@@ -43,7 +47,7 @@ s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
             work->initial=RetailCall_080e05dc(work->initial);
             if(work->initial==0) {
                 first_event.record=&work->signal;
-                work->first=RetailCall_08005b6c((Callback)0x0810fd79,68,&first_event,parent);
+                work->first=RetailCall_08005b6c((Callback)CallbackView0810FD78,68,&first_event,parent);
                 event->phase++;
             }
         }
@@ -90,7 +94,7 @@ s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
         work->request=RetailCall_080d8aec(work->request);
         if(work->request!=0) break;
         work->signal=2;
-        work->second=RetailCall_08005b6c((Callback)0x081101dd,16,&second_event,parent);
+        work->second=RetailCall_08005b6c((Callback)CallbackView081101DC,16,&second_event,parent);
         event->phase++;
         break;
     case 259:
@@ -101,7 +105,7 @@ s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
         third_event.id=work->variant;
         third_event.record=&work->signal;
         third_event.word8=(u32)work->record;
-        work->third=RetailCall_08005b6c((Callback)0x08110889,800,&third_event,parent);
+        work->third=RetailCall_08005b6c((Callback)CallbackView08110888,800,&third_event,parent);
         event->phase++;
         break;
     case 261:
@@ -123,15 +127,3 @@ s32 OriginalAuthoredSequence_00110FE0(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n");
-asm(".global RetailCall_0801cae0\n.thumb_set RetailCall_0801cae0,0x0801cae1\n");
-asm(".global RetailCall_080d38b4\n.thumb_set RetailCall_080d38b4,0x080d38b5\n");
-asm(".global RetailCall_080d89d0\n.thumb_set RetailCall_080d89d0,0x080d89d1\n");
-asm(".global RetailCall_080d8aec\n.thumb_set RetailCall_080d8aec,0x080d8aed\n");
-asm(".global RetailCall_080dfd68\n.thumb_set RetailCall_080dfd68,0x080dfd69\n");
-asm(".global RetailCall_080dfed8\n.thumb_set RetailCall_080dfed8,0x080dfed9\n");
-asm(".global RetailCall_080e03f8\n.thumb_set RetailCall_080e03f8,0x080e03f9\n");
-asm(".global RetailCall_080e051c\n.thumb_set RetailCall_080e051c,0x080e051d\n");
-asm(".global RetailCall_080e05dc\n.thumb_set RetailCall_080e05dc,0x080e05dd\n");
-asm(".global RetailCall_08115ae4\n.thumb_set RetailCall_08115ae4,0x08115ae5\n");
-asm(".global RetailCall_08115b40\n.thumb_set RetailCall_08115b40,0x08115b41\n");

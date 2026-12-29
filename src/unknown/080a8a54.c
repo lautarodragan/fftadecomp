@@ -8,4 +8,3 @@ void MergeBattleActionResultWorkspace(struct BattleResultWorkspace *target,
 {
     AppendActionResultEntries(source, target);
 }
-asm(".global AppendActionResultEntries\n.thumb_set AppendActionResultEntries,0x080A7A81\n");

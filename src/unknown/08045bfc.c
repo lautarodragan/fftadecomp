@@ -46,13 +46,3 @@ void InitializeNativeTwoRowTextWindow(void)
     *zero_address=0;
     FillNativeWindowHalfwords(&zero,(void *)0x0600c9e0,0x01000780);
 }
-__asm__(".global NativeWindowContext\n.set NativeWindowContext,0x03002810\n"
-        ".global NativeWindowBufferState\n.set NativeWindowBufferState,0x03002740\n"
-        ".global NativeWindowLayouts\n.set NativeWindowLayouts,0x030009e0\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0808aa18\n.thumb_set RetailCall_0808aa18,0x0808aa19\n"
-        ".global RetailCall_08016800\n.thumb_set RetailCall_08016800,0x08016801\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-);

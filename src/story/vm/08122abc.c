@@ -31,4 +31,3 @@ u32 RunSceneCommandLoop_08122ABC(struct SceneCommandContext *context)
  } while(status==0x110);
  return status;
 }
-asm(".global gSceneCommandDescriptors\n.set gSceneCommandDescriptors,0x083A7EE4\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");

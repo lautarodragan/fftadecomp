@@ -1,11 +1,11 @@
+#include "items/property_access.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
 extern u32 ReadItemProperty(u32 item_id, u32 property);
 extern void PlayGameCue(u32 cue);
-asm(".global ReadItemProperty\n.thumb_set ReadItemProperty,0x080ca7a5\n"
-    ".global PlayGameCue\n.thumb_set PlayGameCue,0x08141521\n");
+
 
 void PlayItemCategoryCue(u32 raw_item_id) asm("BattleRuntimeDependency_000A7EC4");
 void PlayItemCategoryCue(u32 raw_item_id)
@@ -15,7 +15,7 @@ void PlayItemCategoryCue(u32 raw_item_id)
     if (item_id == 0)
         category = -1;
     else
-        category = ReadItemProperty(item_id, 3);
+        category = ReadItemProperty(item_id, ITEM_PROPERTY_EQUIPMENT_CATEGORY);
 
     switch (category) {
     case 1: case 2: case 3: case 4:

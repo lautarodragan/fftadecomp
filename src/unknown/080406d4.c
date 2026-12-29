@@ -36,4 +36,3 @@ void UpdateMenuRowMode(u32 slot,u8 flags,u8 rowArgument,u8 mode) {
   SetRowStyle(root+0x954+204*slot+120,(s8)root[204*slot+0x9fd],11);
  }
 }
-asm(".global Context\n.set Context,0x03002810\n.global RetailCall_08017fbc\n.thumb_set RetailCall_08017fbc,0x8017fbd\n.global RetailCall_08017b68\n.thumb_set RetailCall_08017b68,0x8017b69\n.global RetailCall_08017af4\n.thumb_set RetailCall_08017af4,0x8017af5\n.global RetailCall_08017fb0\n.thumb_set RetailCall_08017fb0,0x8017fb1\n.global RetailCall_08037df0\n.thumb_set RetailCall_08037df0,0x8037df1\n.global RetailCall_08040b70\n.thumb_set RetailCall_08040b70,0x8040b71\n.global RetailCall_08017884\n.thumb_set RetailCall_08017884,0x8017885\n");

@@ -11,4 +11,3 @@ void PadEditedSaveName(u8 *name)
         token[1] = 0x73;
     }
 }
-asm(".global NameByteLength\n.thumb_set NameByteLength,0x081444b9\n");

@@ -134,27 +134,3 @@ u32 AdvanceCoordinatedActorRequestSequence(TaskNode *task,struct RequestEvent *e
     }
     return 0;
 }
-__asm__(".global CreateRequestInitial\n.thumb_set CreateRequestInitial,0x80e03f9");
-__asm__(".global CleanupRequestInputs\n.thumb_set CleanupRequestInputs,0x80d38b5");
-__asm__(".global PollRequestInitial\n.thumb_set PollRequestInitial,0x80e05dd");
-__asm__(".global ShouldSkipRequestSequence\n.thumb_set ShouldSkipRequestSequence,0x80d3b55");
-__asm__(".global GetRequestTarget\n.thumb_set GetRequestTarget,0x80dd4a5");
-__asm__(".global RequestMotionChild\n.thumb_set RequestMotionChild,0x8100ef1");
-__asm__(".global CreateRequestChild\n.thumb_set CreateRequestChild,0x8005b6d");
-__asm__(".global GetRequestActor\n.thumb_set GetRequestActor,0x80dd47d");
-__asm__(".global SetRequestActorMode\n.thumb_set SetRequestActorMode,0x80de10d");
-__asm__(".global RestoreRequestActorMotion\n.thumb_set RestoreRequestActorMotion,0x80de391");
-__asm__(".global CountRequestTargets\n.thumb_set CountRequestTargets,0x80d8859");
-__asm__(".global ReadRequestActorCoordinates\n.thumb_set ReadRequestActorCoordinates,0x80dbd79");
-__asm__(".global CreateRequestSpecial\n.thumb_set CreateRequestSpecial,0x80dfa31");
-__asm__(".global ProjectRequestTarget\n.thumb_set ProjectRequestTarget,0x80dd749");
-__asm__(".global CreateRequestPositioned\n.thumb_set CreateRequestPositioned,0x80d6099");
-__asm__(".global CreateRequestSecondary\n.thumb_set CreateRequestSecondary,0x80dcfe5");
-__asm__(".global CreateRequestStage\n.thumb_set CreateRequestStage,0x80dfd8d");
-__asm__(".global PollRequestChild\n.thumb_set PollRequestChild,0x80e051d");
-__asm__(".global PollRequestPositioned\n.thumb_set PollRequestPositioned,0x80d6135");
-__asm__(".global PollRequestSecondary\n.thumb_set PollRequestSecondary,0x80dba5d");
-__asm__(".global RequestInitialResource\n.set RequestInitialResource,0x839ead4");
-__asm__(".global RequestPositionedResource\n.set RequestPositionedResource,0x839eb04");
-__asm__(".global RequestSecondaryResource\n.set RequestSecondaryResource,0x839eb34");
-__asm__(".global RequestStageResource\n.set RequestStageResource,0x839eb50");

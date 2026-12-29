@@ -6,12 +6,15 @@ struct InventoryRecord { u16 item_id; u8 count; u8 unknown; };
 typedef char RecordSize[(sizeof(struct InventoryRecord)==4)?1:-1];
 typedef char ContextSize[(sizeof(struct SelectionContext)==100)?1:-1];
 extern struct SelectionContext *gCapacitySelectionContext;
-asm(".global gCapacitySelectionContext\n.set gCapacitySelectionContext,0x0200f450");
+
+extern const struct InventoryRecord FirstInventoryRecords[] asm("data_02001940");
+extern const struct InventoryRecord SecondInventoryRecords[] asm("data_02001EE4");
+
 #define ACTIVE_CONTEXT gCapacitySelectionContext
 extern s32 RetailCall_080caa74(void);
 extern u32 RetailCall_080cca80(void);
-asm(".global RetailCall_080caa74\n.thumb_set RetailCall_080caa74,0x080caa75");
-asm(".global RetailCall_080cca80\n.thumb_set RetailCall_080cca80,0x080cca81");
+
+
 
 /* Capacity rejection for the selected inventory/queue category. */
 u32 SelectedCategoryAtCapacity(void)
@@ -22,13 +25,13 @@ u32 SelectedCategoryAtCapacity(void)
     switch (category) {
     case 0: {
         u16 item_id = ACTIVE_CONTEXT->requested;
-        const struct InventoryRecord *record = (const struct InventoryRecord *)0x02001940;
+        const struct InventoryRecord *record = FirstInventoryRecords;
         int index;
         for (index = 0; index < 361; index++, record++) {
             if (record->item_id == item_id)
                 return record->count == 99;
         }
-        record = (const struct InventoryRecord *)0x02001ee4;
+        record = SecondInventoryRecords;
         for (index = 0; index < 14; index++, record++) {
             if (record->item_id == item_id)
                 return record->count == 99;

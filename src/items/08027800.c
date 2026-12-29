@@ -8,9 +8,9 @@ struct ItemListContext { u8 prefix[128]; struct ListDescriptor list; u32 *item_i
 typedef char ListDescriptorSize[(sizeof(struct ListDescriptor) == 20) ? 1 : -1];
 typedef char ItemIdsOffset[((u32)&((struct ItemListContext *)0)->item_ids == 148) ? 1 : -1];
 typedef char ResourceBufferOffset[((u32)&((struct ItemListContext *)0)->resource_buffer == 160) ? 1 : -1];
-extern struct ActiveSelection *gActiveSelection __asm__("0x0200f438");
-extern const u8 gItemListResource[] __asm__("0x083a9ca4");
-extern const u8 gSmallListLayouts[] __asm__("0x0839144e");
+extern struct ActiveSelection *gActiveSelection;
+extern const u8 gItemListResource[];
+extern const u8 gSmallListLayouts[];
 extern void *AllocateContextBuffer(u32 size) __asm__("AllocateCurrentTaskBytes_08005B28");
 extern void LoadResourceRange(const void *source, void *destination, u16 first, u16 count) __asm__("DecodeA7IndexedGraphics");
 extern struct InventoryRecord *GetInventoryPartition(u16 item_id, s32 *count);
@@ -19,7 +19,7 @@ extern u8 UnitItemCategoryAllowed(const void *unit, u16 item_id);
 extern u8 InspectEquipmentMode0(const void *unit, u16 item_id, u8 slot);
 
 /* Declaration-only linkage to the existing exact Thumb helper. */
-__asm__(".global InspectEquipmentMode0\n.thumb_set InspectEquipmentMode0, 0x080cb48d");
+
 
 
 /* Build the eligible equipment choices and preserve caller-initialized flags. */

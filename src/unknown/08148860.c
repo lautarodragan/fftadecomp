@@ -72,5 +72,3 @@ attached:
         }
     }
 }
-asm(".global gMovementWorkQueue\n.set gMovementWorkQueue,0x03005f30\n"
-    ".global QueryBattleObjectStateFour\n.thumb_set QueryBattleObjectStateFour,0x08149369\n");

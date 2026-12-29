@@ -12,6 +12,3 @@ TaskNode *CreateDefinitionPaletteTask(const void *sequence, TaskNode *parent)
     event[1] = (u32)sequence;
     return CreateTaskInCurrentGroup(DefinitionPaletteCallback,24,event,parent);
 }
-
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global DefinitionPaletteCallback\n.thumb_set DefinitionPaletteCallback,0x80d449d\n");

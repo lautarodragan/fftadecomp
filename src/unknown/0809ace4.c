@@ -24,5 +24,3 @@ u32 SetBattleNodeEffectStateAndContinue(struct BattleNodeEffectPair *node,
     }
     return 1;
 }
-asm(".global gBattleObjectEffect\n.set gBattleObjectEffect,0x08394054\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224D\n");

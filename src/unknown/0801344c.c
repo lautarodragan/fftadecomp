@@ -23,8 +23,3 @@ u32 LoadNativeGlyphBitmap(void *destination, s16 glyph_index)
 }
 
 /* Actual original object bases and Thumb R3 trampoline, no instructions. */
-asm(".global NativeGlyphBitmaps\n.set NativeGlyphBitmaps, 0x08433330\n"
-    ".global NativeGlyphWidths\n.set NativeGlyphWidths, 0x084966b0\n"
-    ".global NativeTextState\n.set NativeTextState, 0x020020d0\n"
-    ".global NativeGlyphCopySlot\n.set NativeGlyphCopySlot, 0x0836d4bc\n"
-    ".global _call_via_r3\n.thumb_set _call_via_r3, 0x08142251");

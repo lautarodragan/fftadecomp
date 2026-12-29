@@ -6,7 +6,7 @@ struct CoordinateState {
     u16 projection_x, projection_y;
 };
 extern struct CoordinateState gCoordinateState;
-asm(".global gCoordinateState\n.set gCoordinateState,0x02007f40");
+
 
 void ProjectBattlePoint(s16 x, s16 height, s16 y,
                        u16 *out_x, u16 *out_y, u16 *out_depth)

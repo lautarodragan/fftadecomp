@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete [0x0800C2C0, 0x0800C2FC): 60 bytes, 17 instructions. */
 typedef void (*BufferInitializer0800C2C0)(void *destination, u32 size);

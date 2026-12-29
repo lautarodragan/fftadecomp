@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ProjectActorAndApplyValue": {
-      "address": 135124833,
-      "kind": "thumb"
-    }
-  }
-}

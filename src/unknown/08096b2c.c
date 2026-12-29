@@ -27,12 +27,7 @@ typedef char PhaseRoute[(FIELD_OFFSET(struct BattlePhaseInitialState,route)==68)
 typedef char PhasePending[(FIELD_OFFSET(struct BattlePhaseInitialState,pending)==200)?1:-1];
 typedef char PhaseFlags[(FIELD_OFFSET(struct BattlePhaseInitialState,policy_flags)==208)?1:-1];
 typedef char PhaseSelector[(FIELD_OFFSET(struct BattlePhaseInitialState,selector)==220)?1:-1];
-__asm__(
-".global gBattlePhaseInitialState\n.set gBattlePhaseInitialState,0x0200F4E8\n"
-".global gBattlePhaseClear\n.set gBattlePhaseClear,0x0836D4B8\n"
-".global CreateBattleRouteRecord\n.thumb_set CreateBattleRouteRecord,0x0809D429\n"
-".global SetBattleRegistryFlag8\n.thumb_set SetBattleRegistryFlag8,0x0809A5C1\n"
-".global ReadGameFlag\n.thumb_set ReadGameFlag,0x080C95A9\n");
+
 #endif
 
 

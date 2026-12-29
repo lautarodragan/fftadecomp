@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete [0x08035578, 0x0803559E): 38 bytes, 19 instructions. */
 void func_08035578(const u16 *source, u16 *destination, u32 count, u16 offset)

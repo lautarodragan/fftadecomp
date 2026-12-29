@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "symbol-map/unknown_rom.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target 0x080ECCDC, complete [0x080ECCDC, 0x080ECD8C), 176 bytes:
  * f0b584b0161c0988012906d0012947dd8020400081422bd042e0301d0821e9f73bf93de0381c0821e9f74ef9051c2d042d0c0e486178a278e378ee24a400009407240194002402940394e8f7cbff2d04ad137d192860718849420904091424f78df970880130708017e00000c4cb4f08341d201c0821e9f7e7f87188271c2b290bd80a4b32888800c41820788242c9d0481c0004010c2b29f5d9308801303080002004b0f0bc02bc084700008c913908
@@ -58,7 +59,7 @@ u32 func_080ECCDC(void *task, Descriptor080ECCDC *descriptor,
             event = &events[index];
             if (payload->counter == event->time) {
                 slot = func_080D5FA4(payload->slots, 8);
-                object = func_080D5CC0((const void *)0x084FCBC4,
+                object = func_080D5CC0((const void *)data_084FCBC4,
                                      event->kind, event->x, event->y,
                                      0x3B8, 7, 0, 0);
                 payload->slots[(s16)slot] = object;

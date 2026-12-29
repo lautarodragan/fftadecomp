@@ -9,7 +9,7 @@ extern s32 RetailCall_08099cdc(u32,struct UnitCandidateView **);
 extern u32 RetailCall_080cdca4(const u8 *);
 extern u32 RetailCall_080ce410(const u8 *);
 extern u32 RetailCall_0812e4a8(const u8 *);
-asm(".global RetailCall_08099cdc\n.thumb_set RetailCall_08099cdc,0x08099cdd\n.global RetailCall_080cdca4\n.thumb_set RetailCall_080cdca4,0x080cdca5\n.global RetailCall_080ce410\n.thumb_set RetailCall_080ce410,0x080ce411\n.global RetailCall_0812e4a8\n.thumb_set RetailCall_0812e4a8,0x0812e4a9");
+
 
 struct UnitCandidateView *FindLowestEligibleUnitRecord(u32 selector,const struct UnitCategoryView *target)
 {

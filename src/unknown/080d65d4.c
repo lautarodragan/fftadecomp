@@ -37,6 +37,3 @@ u32 AdvanceDefinitionIconTransfer(TaskNode *task,u16 *event,
     }
     return 0;
 }
-asm(".global LoadItemIconGraphic\n.thumb_set LoadItemIconGraphic,0x080cb981\n"
-    ".global NextManagedTaskTransferRequest\n.thumb_set NextManagedTaskTransferRequest,0x080d3af9\n"
-    ".global QueueDmaCopy16\n.thumb_set QueueDmaCopy16,0x08000a99\n");

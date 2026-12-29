@@ -29,12 +29,6 @@ extern void WriteSaveByte(u16 index, u8 value);
 extern void ResetSelectionState(void);
 extern void RequestSaveGatedMode(u16 mode);
 extern void _call_via_r3(void *destination, const void *source, u32 bytes, u32 target);
-__asm__(".global gSceneFrameAddress\n.set gSceneFrameAddress, 0x0200f450");
-__asm__(".global gLiveSelection\n.set gLiveSelection, 0x020020d0");
-__asm__(".global gCopyBytesTarget\n.set gCopyBytesTarget, 0x0836d4bc");
-__asm__(".global ResetSelectionState\n.thumb_set ResetSelectionState, 0x080c7261");
-__asm__(".global RequestSaveGatedMode\n.thumb_set RequestSaveGatedMode, 0x080c71b5");
-__asm__(".global _call_via_r3\n.thumb_set _call_via_r3, 0x08142251");
 
 void CaptureSceneSelectionSnapshot(void);
 void CaptureSceneSelectionSnapshot(void)

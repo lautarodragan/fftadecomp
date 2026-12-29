@@ -7,4 +7,3 @@ u32 ReadNativeWindowDescriptorSpan(u32 index)
 {
     return GetNativeWindowDescriptor((u8)index)->span;
 }
-__asm__(".global RetailCall_08018518\n.thumb_set RetailCall_08018518,0x08018519");

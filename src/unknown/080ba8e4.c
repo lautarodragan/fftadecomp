@@ -195,15 +195,3 @@ complete:
 pending:
     return 1;
 }
-asm(".set TransitionShadow,0x03000940\n"
-    ".set TransitionObjectFields,0x08394034\n"
-    ".thumb_set StartTransitionCoordinates,0x08096f3d\n"
-    ".thumb_set PollTransitionCoordinates,0x08096f7d\n"
-    ".thumb_set ApplyTransitionNodeOperation,0x0809836d\n"
-    ".thumb_set PlayTransitionSound,0x08141521\n"
-    ".thumb_set SetTransitionNodeDuration,0x0809a299\n"
-    ".thumb_set CreateTransitionEffect,0x08091ac9\n"
-    ".thumb_set PollTransitionEffect,0x08091bb1\n"
-    ".thumb_set DestroyTransitionEffect,0x08092231\n"
-    ".thumb_set DivideTransitionSigned,0x081426b9\n"
-    ".thumb_set _call_via_r4,0x08142255\n");

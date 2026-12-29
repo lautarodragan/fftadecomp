@@ -1,11 +1,15 @@
 #include "battle/interfaces/08124560_bindings.h"
+
+/* Reuse the existing canonical data bindings with the original local views. */
+extern struct SceneUnit gUnitPoolB[];
+extern const struct ContentPlacementRecord gContentRecords[];
 void PlaceSceneUnitAtContentPosition(u8 encoded_id, u8 placement_slot) __asm__("SceneActionDependency_00124560");
 void PlaceSceneUnitAtContentPosition(u8 encoded_id, u8 placement_slot)
 {
     struct SceneUnit *unit;
     struct SceneActor *actor;
     if (encoded_id == 255) {
-        struct SceneUnit *cursor = (struct SceneUnit *)0x02000080;
+        struct SceneUnit *cursor = gUnitPoolB;
         s32 index = 0;
         register u32 selection_mask asm("r4") = 0x400;
         asm("" : "+r"(selection_mask));
@@ -36,7 +40,7 @@ unit_selected:
         const u8 *position;
         struct SceneActor *reference;
         s32 position_offset;
-        content = &((const struct ContentPlacementRecord *)0x0854cd54)[ReadCurrentContentIndex()];
+        content = &gContentRecords[ReadCurrentContentIndex()];
         position = content->positions;
         position_offset = placement_slot * 2 - 2;
         position += position_offset;

@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 extern void ApplyMenuContent(unsigned,unsigned);
 extern void SetMenuContentClass(unsigned);
-__asm__(".global ApplyMenuContent\n.thumb_set ApplyMenuContent,0x08011b31\n.global SetMenuContentClass\n.thumb_set SetMenuContentClass,0x0801339d");
+
 void ApplyClassifiedMenuContent(u8 content) {
  ApplyMenuContent(4,content);
  switch(content) {

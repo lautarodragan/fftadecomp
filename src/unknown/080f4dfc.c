@@ -38,48 +38,7 @@ extern u32 PollRecordHandles(void *);
 extern TaskNode *PollRecordMotion(TaskNode *);
 extern s32 CellActionCallback(TaskNode *,void *,void *);
 extern s32 ActorActionCallback(TaskNode *,void *,void *);
-__asm__(
- ".global gOpening\n.set gOpening,0x0839b1f0\n"
- ".global gRecordPhase\n.set gRecordPhase,0x0839b240\n"
- ".global gRecordSequence\n.set gRecordSequence,0x0839b244\n"
- ".global gPositionSequence\n.set gPositionSequence,0x0839b214\n"
- ".global gOffsetMotion\n.set gOffsetMotion,0x0839b22c\n"
- ".global gStageFirst\n.set gStageFirst,0x0839b248\n"
- ".global gStageMode0\n.set gStageMode0,0x0839b250\n"
- ".global gStageMode1\n.set gStageMode1,0x0839b258\n"
- ".global gStageMode2\n.set gStageMode2,0x0839b268\n"
- ".global gResource\n.set gResource,0x088eaa30\n"
- ".global gPalette\n.set gPalette,0x0894a9c8\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x80d38b5\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x80e05dd\n"
- ".global LoadDefinitionResource\n.thumb_set LoadDefinitionResource,0x80d45d1\n"
- ".global CreateRecordPhaseTask\n.thumb_set CreateRecordPhaseTask,0x80ddf69\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x80dbdc9\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global PollPositionedDefinitionTask\n.thumb_set PollPositionedDefinitionTask,0x80d6135\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x80dfd8d\n"
- ".global SelectRecordFlag\n.thumb_set SelectRecordFlag,0x80de3bd\n"
- ".global StopRecordMotion\n.thumb_set StopRecordMotion,0x80dba51\n"
- ".global CreateRecordSequence\n.thumb_set CreateRecordSequence,0x80de4f5\n"
- ".global ReadRecordTileCoordinates\n.thumb_set ReadRecordTileCoordinates,0x80dbd79\n"
- ".global BuildNeighborCells\n.thumb_set BuildNeighborCells,0x80d8709\n"
- ".global FindRecordAtCell\n.thumb_set FindRecordAtCell,0x80dd6b9\n"
- ".global RefreshRecordDirection\n.thumb_set RefreshRecordDirection,0x80de269\n"
- ".global ReadCellEligibility\n.thumb_set ReadCellEligibility,0x80d8d09\n"
- ".global CreateActionTask\n.thumb_set CreateActionTask,0x8005b6d\n"
- ".global CreatePaletteTask\n.thumb_set CreatePaletteTask,0x80d4725\n"
- ".global PollDefinitionGroup\n.thumb_set PollDefinitionGroup,0x80e0571\n"
- ".global PollActorTask\n.thumb_set PollActorTask,0x80e051d\n"
- ".global PollPalette\n.thumb_set PollPalette,0x80d4775\n"
- ".global ReadActorTargetCount\n.thumb_set ReadActorTargetCount,0x80d8859\n"
- ".global GetTargetRecord\n.thumb_set GetTargetRecord,0x80dd4a5\n"
- ".global CreateOffsetMotion\n.thumb_set CreateOffsetMotion,0x80dcfe5\n"
- ".global PollRecordHandles\n.thumb_set PollRecordHandles,0x80de1f1\n"
- ".global PollRecordMotion\n.thumb_set PollRecordMotion,0x80dba5d\n"
- ".global CellActionCallback\n.thumb_set CellActionCallback,0x80f4c6d\n"
- ".global ActorActionCallback\n.thumb_set ActorActionCallback,0x80f4a71\n"
-);
+
 s32 AdvanceAuthoredAdjacentRecordSequence(TaskNode *,struct AdjacentEvent *,struct AdjacentWork *) __asm__("OriginalActionCallback_000F4DFC");
 s32 AdvanceAuthoredAdjacentRecordSequence(TaskNode *parent,struct AdjacentEvent *event,struct AdjacentWork *work)
 {

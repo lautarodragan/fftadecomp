@@ -46,11 +46,3 @@ u32 AdvanceTimedActorAction43Sequence(void *owner,struct ActorSequenceContext *c
     }
     return 0;
 }
-__asm__(".global RetailCall_080DD350\n.thumb_set RetailCall_080DD350,0x080dd351");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D4704\n.thumb_set RetailCall_080D4704,0x080d4705");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_080DE10C\n.thumb_set RetailCall_080DE10C,0x080de10d");
-__asm__(".global RetailCall_080D4774\n.thumb_set RetailCall_080D4774,0x080d4775");
-__asm__(".global gActionPalette\n.set gActionPalette,0x0894c898");
-__asm__(".global gActionOverlay\n.set gActionOverlay,0x083a736c");

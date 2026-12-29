@@ -14,4 +14,3 @@ void ClearContainerList(struct ListOwner *owner)
     }
     owner->head = 0;
 }
-asm(".global FreeRemainingListNodes\n.thumb_set FreeRemainingListNodes,0x080c7dc9\n.global ReleaseHeadAllocation\n.thumb_set ReleaseHeadAllocation,0x08007171\n");

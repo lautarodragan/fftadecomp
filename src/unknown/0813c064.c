@@ -1,3 +1,4 @@
+#define ADDRESS_02040000 0x02040000
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0813C064.c
@@ -5,7 +6,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef void (*BufferInitializer0813C064)(void *destination, u32 size);
 
@@ -25,7 +26,7 @@ void func_0813C064(void)
         start &= ~3;
         start += 4;
     }
-    size = 0x02040000 - start;
+    size = ADDRESS_02040000 - start;
     g_callbacks_0836D4B8[0]((void *)start, size);
     heap = func_080070C8((u8 *)start, size);
     data_0200F3BC = heap;

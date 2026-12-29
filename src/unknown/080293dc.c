@@ -49,4 +49,3 @@ u32 TaskConstructor45_000293DC(u32 origin, struct ActionStage *stage, u8 *object
     }
     return 0;
 }
-asm(".set ActionStageRootCell,0x0200f438\n.set ActionStageScratch,0x02003cb0\n.set ActionStageSource,0x08418f14\n.thumb_set DecodeActionStage_0800543C,0x0800543d\n.thumb_set CreateActionChoice_080280F4,0x080280f5\n.thumb_set SoundActionStage_08141540,0x08141541\n.thumb_set MoveActionChoice_080292A0,0x080292a1\n.thumb_set DrawActionChoice_080292E0,0x080292e1\n.thumb_set HandleActionChoice_08029350,0x08029351\n.thumb_set UpdateActionWidget_08017C68,0x08017c69\n");

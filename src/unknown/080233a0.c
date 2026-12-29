@@ -40,4 +40,3 @@ u32 RouteSelectedSceneCommand(u8 command)
   return 1;
  }
 }
-asm(".global gSceneRequest\n.set gSceneRequest,0x0200f390\n.global GetSceneTask\n.thumb_set GetSceneTask,0x0802d72d\n.global RequestSceneTaskClose\n.thumb_set RequestSceneTaskClose,0x0802d705");

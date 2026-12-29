@@ -10,5 +10,3 @@ void SetDefinitionPaletteParameter(TaskNode *task,u16 parameter)
 {
     GetTaskPayload(task)->parameter = parameter;
 }
-
-__asm__(".global GetTaskPayload\n.thumb_set GetTaskPayload,0x08005bfd\n");

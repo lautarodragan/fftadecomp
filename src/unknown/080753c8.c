@@ -88,12 +88,3 @@ void InitializeNativePairedLabelPanels(void)
     layout_state[278]=16;
     layout_state[279]=19;
 }
-__asm__(".global NativeLabelPanelContext\n.set NativeLabelPanelContext,0x03002818\n"
-        ".global NativeLabelPanelWorkspace\n.set NativeLabelPanelWorkspace,0x03002740\n"
-        ".global NativeLabelPanelLayouts\n.set NativeLabelPanelLayouts,0x030009e0\n"
-        ".global NativeLabelPanelMap\n.set NativeLabelPanelMap,0x0894fd14\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n"
-        ".global RetailCall_08035678\n.thumb_set RetailCall_08035678,0x08035679\n");

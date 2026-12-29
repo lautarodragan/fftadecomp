@@ -1,5 +1,5 @@
-#ifndef FFTA_FE2E8_DRIVER_SEQUENCE_ARRAYS_H
-#define FFTA_FE2E8_DRIVER_SEQUENCE_ARRAYS_H
+#ifndef WORKER6_FE2E8_DRIVER_SEQUENCE_ARRAYS_H
+#define WORKER6_FE2E8_DRIVER_SEQUENCE_ARRAYS_H
 #include "ffta/types.h"
 typedef struct TaskNode TaskNode;
 typedef struct ActorModel ActorModel;

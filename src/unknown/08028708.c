@@ -4,9 +4,9 @@ extern void Call_08017AF4(u8 *, int, u32);
 extern void Call_08017FB0(u8 *, u32);
 extern void Call_080023D0(u8 *);
 extern void Call_08141540(u32);
-__asm__(".global Call_08017AF4\n.thumb_set Call_08017AF4,0x08017AF5\n.global Call_08017FB0\n.thumb_set Call_08017FB0,0x08017FB1\n.global Call_080023D0\n.thumb_set Call_080023D0,0x080023D1\n.global Call_08141540\n.thumb_set Call_08141540,0x08141541");
+
 extern u8 InputState[];
-__asm__(".global InputState\n.set InputState,0x03000000");
+
 u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
 {
     register u8 *request __asm__("r5") = input_request;

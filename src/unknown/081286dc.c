@@ -9,8 +9,7 @@ struct MissionNoticeEvent {
 typedef u32 (*MissionNoticeCallback)(u32,void *,void *);
 extern u32 AdvanceSelectedMissionNotice(u32,void *,void *);
 extern void *CreateMissionNoticeTask(MissionNoticeCallback,u32,const struct MissionNoticeEvent *,u32);
-__asm__(".global AdvanceSelectedMissionNotice\n.thumb_set AdvanceSelectedMissionNotice,0x0812803d\n"
-        ".global CreateMissionNoticeTask\n.thumb_set CreateMissionNoticeTask,0x08121b8d");
+
 void BeginSelectedMissionNotice(u8 *owner,u32 incoming_mode) __asm__("Scene51_001286DC");
 void BeginSelectedMissionNotice(u8 *owner,u32 incoming_mode)
 {

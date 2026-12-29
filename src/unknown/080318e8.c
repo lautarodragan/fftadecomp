@@ -60,6 +60,3 @@ void InitializeNativeMapBuffers(void)
     workspace[7]=*(u32 *)root_field+4768;
     workspace[12]=resource_address;
 }
-__asm__(".global NativeMapBufferWorkspace\n.set NativeMapBufferWorkspace,0x03002740\n"
-        ".global NativeMapBufferRoot\n.set NativeMapBufferRoot,0x03002810\n"
-        ".global NativeMapBufferResource\n.set NativeMapBufferResource,0x02003cb0\n");

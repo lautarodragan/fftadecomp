@@ -1,3 +1,5 @@
+#define ADDRESS_084C3798 0x084c3798
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -22,7 +24,7 @@ extern void DrawTextNumber(void *,unsigned,unsigned,unsigned);
 extern void DrawPanelNumber(void *,unsigned,unsigned,unsigned,unsigned);
 extern void *QueryTextTransfer(void);
 extern void ScheduleTextTransfer(void *,void *,void *,unsigned,unsigned,unsigned,unsigned);
-__asm__(".global gTextState\n.set gTextState,0x20020d0\n.global gTextChannel\n.set gTextChannel,0x30008b0\n.global TextIds\n.set TextIds,0x8529ee4\n.global TextDefaults\n.set TextDefaults,0x85567f0\n.global QueryTextSelection\n.thumb_set QueryTextSelection,0x80502ed\n.global ClearTextDestination\n.thumb_set ClearTextDestination,0x8013a89\n.global AllocateText\n.thumb_set AllocateText,0x8005b29\n.global ComposeFixedText\n.thumb_set ComposeFixedText,0x8013e9d\n.global CopyTextName\n.thumb_set CopyTextName,0x8018c25\n.global RenderText\n.thumb_set RenderText,0x8015111\n.global ReleaseText\n.thumb_set ReleaseText,0x8005b41\n.global DrawTextNumber\n.thumb_set DrawTextNumber,0x804fdf5\n.global DrawPanelNumber\n.thumb_set DrawPanelNumber,0x804ffb9\n.global QueryTextTransfer\n.thumb_set QueryTextTransfer,0x804ca8d\n.global ScheduleTextTransfer\n.thumb_set ScheduleTextTransfer,0x8000bad");
+
 void InitializeMenuDynamicText(struct TextContext *ctx) {
  struct TextPanel *panel=&ctx->panel;
  u16 selected=(u16)QueryTextSelection(ctx);
@@ -44,7 +46,7 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
   __asm__("" : "+r"(tail_offset));
   tail=buffer+tail_offset;
   __asm__("" : "+r"(tail));
-  ComposeFixedText(buffer,(void *)0x084c3798,tail,9,0,0);
+  ComposeFixedText(buffer,(void *)ADDRESS_084C3798,tail,9,0,0);
  }
  else {
   buffer[0]=64;buffer[1]=103;buffer[2]=0;

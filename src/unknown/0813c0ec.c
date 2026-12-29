@@ -1,3 +1,22 @@
+#define ADDRESS_0200F3A0 0x0200F3A0
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_083A8EAC 0x083A8EAC
+#define ADDRESS_083A8FE0 0x083A8FE0
+#define ADDRESS_083A8FE8 0x083A8FE8
+#define ADDRESS_083A8FF0 0x083A8FF0
+#define ADDRESS_083A8FF8 0x083A8FF8
+#define ADDRESS_083A9000 0x083A9000
+#define ADDRESS_083A9008 0x083A9008
+#define ADDRESS_083A9010 0x083A9010
+#define ADDRESS_083A9018 0x083A9018
+#define ADDRESS_083A9020 0x083A9020
+#define ADDRESS_083A9028 0x083A9028
+#define ADDRESS_083A9030 0x083A9030
+#define ADDRESS_083A9038 0x083A9038
+#define ADDRESS_083A9040 0x083A9040
+#define ADDRESS_083A9048 0x083A9048
+#define ADDRESS_083A9050 0x083A9050
+
 /* Original5044B authored timeline. Raw helper declarations retain each physical caller argument. */
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
@@ -8,17 +27,17 @@ struct Rectangle {u16 left,top,right,bottom;};
 #define HALF_AT(p,o) (*(u16 *)((u8 *)(p)+(o)))
 #define WORD_AT(p,o) (*(u32 *)((u8 *)(p)+(o)))
 struct DisplayShadow {u8 gap0[10];volatile u16 h10,h12;u8 gap14[52];volatile u8 b66,b67;u8 gap68[10];volatile u8 b78;};
-#define SHADOW ((struct DisplayShadow *)0x03000940)
+#define SHADOW ((struct DisplayShadow *)ADDRESS_03000940)
 #define SHADOW_B(o) SHADOW->b##o
 #define SHADOW_H(o) SHADOW->h##o
 struct SceneBufferGlobals { u8 prefix[20]; void *first; u8 between[28]; void *second; };
-extern struct SceneBufferGlobals scene_buffers __asm__("0x03000E60");
-extern struct SceneBufferGlobals scene_buffers_second __asm__("0x03000E80");
+extern struct SceneBufferGlobals scene_buffers __asm__("scene_buffers");
+extern struct SceneBufferGlobals scene_buffers_second __asm__("scene_buffers_second");
 extern u8 *scene_workspace;
 extern void *clear_callback;
 extern u8 scene_mode,local_exit_flag;
 struct SceneInputState { u16 prior; u16 pressed; };
-extern struct SceneInputState scene_input_state __asm__("0x03000000");
+extern struct SceneInputState scene_input_state __asm__("scene_input_state");
 extern const u8 cue_table[],cue_selectors[];
 extern u8 scene_palette_buffer[];
 extern const u32 cue_timestamps[];
@@ -163,8 +182,8 @@ void AdvanceAuthoredSceneTimeline(void *unused, u8 *state) {
         SetOwnerActive((*workspace_cell) + 0x94C0, 0);
         SetOwnerActive((*workspace_cell) + 0xA67C, 0);
         SetOwnerActive((*workspace_cell) + 0xB838, 0);
-        InitializeRectangle((*workspace_cell) + 0x8B8C, (const void *)0x083A9008, 0, 0);
-        InitializeRectangle((*workspace_cell) + 0x8BB0, (const void *)0x083A9008, 1, 0);
+        InitializeRectangle((*workspace_cell) + 0x8B8C, (const void *)ADDRESS_083A9008, 0, 0);
+        InitializeRectangle((*workspace_cell) + 0x8BB0, (const void *)ADDRESS_083A9008, 1, 0);
         BindRectangle((*workspace_cell) + 0x8B8C, 0, 0);
         SHADOW_H(10) = 0xFFB0U;
         SHADOW_H(12) = 0xFFF8U;
@@ -298,8 +317,8 @@ block_51:
             __asm__("" : "+r"(clear_address), "+r"(cleared));
             *clear_address = cleared;
             SetOwnerActive(scene_workspace + 0x94C0, 1);
-            InitializeOwner(scene_workspace + 0x94C0, (const void *)0x083A8FE0, 0, 0x2BC, 0x19, cleared, cleared, cleared, 2, -1, cleared, cleared);
-            BindOwnerSequence(scene_workspace + 0x94C0, (const void *)0x083A8EAC);
+            InitializeOwner(scene_workspace + 0x94C0, (const void *)ADDRESS_083A8FE0, 0, 0x2BC, 0x19, cleared, cleared, cleared, 2, -1, cleared, cleared);
+            BindOwnerSequence(scene_workspace + 0x94C0, (const void *)ADDRESS_083A8EAC);
         }
         if (BYTE_AT((scene_workspace), 0x91D4) != 0) {
             QueueTransition(BeginTransition(1, 0xEF, 0x19));
@@ -312,7 +331,7 @@ block_51:
         if (BYTE_AT((scene_workspace), 0x91D6) != 0) {
             SceneOperation_13fc8c();
             QueueTransition(BeginSavedTransition(1, 0xEF, 0x19, scene_workspace + 0x8BDA));
-            InitializeOwner(scene_workspace + 0xA67C, (const void *)0x083A8FE8, 6, 0x2BC, 0x19, 4, 1, 2, 2, -1, 0, 0);
+            InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A8FE8, 6, 0x2BC, 0x19, 4, 1, 2, 2, -1, 0, 0);
             SetOwnerActive(scene_workspace + 0xA67C, 1);
             BYTE_AT((scene_workspace), 0x91D6) = 0U;
         }
@@ -324,7 +343,7 @@ block_51:
         }
         snapshot_29 = scene_workspace;
         if (BYTE_AT(snapshot_29, 0x91D8) != 0) {
-            ConfigureRectangle(snapshot_29 + 0x8B8C, (const void *)0x083A9010, 0x32);
+            ConfigureRectangle(snapshot_29 + 0x8B8C, (const void *)ADDRESS_083A9010, 0x32);
             BYTE_AT((scene_workspace), 0x91D8) = 0U;
         }
         if (BYTE_AT((scene_workspace), 0x91D9) != 0) {
@@ -388,7 +407,7 @@ block_51:
         SceneOperation_13f794();
         SetOwnerState(scene_workspace + 0x94C0, 0);
         Cue(9);
-        InitializeOwner(scene_workspace + 0xA67C, (const void *)0x083A9018, 6, 0xFA, 0x32, 4, 1, 1, (s32) entry_phase, -1, 0, 0);
+        InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A9018, 6, 0xFA, 0x32, 4, 1, 1, (s32) entry_phase, -1, 0, 0);
         ConfigureOwnerMotion(scene_workspace + 0xA67C, 0x64, 0x46, 0x100, 0x10);
         *state_slot = 3;
         break;}
@@ -408,15 +427,15 @@ block_51:
         } while ((u32) event_index <= 0x27U);
         snapshot_30 = scene_workspace;
         if (BYTE_AT(snapshot_30, 0x91D0) != 0) {
-            BindRectangle(snapshot_30 + 0x8B8C, (const void *)0x083A9018, 0);
+            BindRectangle(snapshot_30 + 0x8B8C, (const void *)ADDRESS_083A9018, 0);
             SetOwnerActive(scene_workspace + 0xA67C, 1);
             ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x3C);
             BYTE_AT((scene_workspace), 0x91D0) = 0U;
         }
         snapshot_4 = scene_workspace;
         if (BYTE_AT(snapshot_4, 0x91D1) != 0) {
-            InitializeRectangle(snapshot_4 + 0x8B8C, (const void *)0x083A9018, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9020, 0xB4);
+            InitializeRectangle(snapshot_4 + 0x8B8C, (const void *)ADDRESS_083A9018, 0, 0);
+            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9020, 0xB4);
             BYTE_AT((scene_workspace), 0x91D1) = 0U;
         }
         snapshot_5 = scene_workspace;
@@ -472,11 +491,11 @@ block_51:
         if (BYTE_AT((scene_workspace), 0x91DA) != 0) {
             SceneOperation_13fcf0();
             Cue(2);
-            InitializeOwner(scene_workspace + 0xB838, (const void *)0x083A8FF0, 6, 0xFA, 0x19, 4, 1, 1, 2, 1, 0x88, 0x10);
+            InitializeOwner(scene_workspace + 0xB838, (const void *)ADDRESS_083A8FF0, 6, 0xFA, 0x19, 4, 1, 1, 2, 1, 0x88, 0x10);
             ConfigureOwnerMotion(scene_workspace + 0xB838, 0x64, 0x46, 0x100, 0xC);
             SetOwnerActive(scene_workspace + 0xB838, 1);
-            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)0x083A9028, 1, 0);
-            BindRectangle(scene_workspace + 0x8BB0, (const void *)0x083A9028, 0);
+            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9028, 1, 0);
+            BindRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9028, 0);
             ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD2, 0x28);
             SHADOW_B(66) &= 0xDF;
             SHADOW_B(67) |= 0x20;
@@ -520,11 +539,11 @@ block_51:
         if (BYTE_AT((scene_workspace), 0x91E1) != 0) {
             SceneOperation_13f898();
             Cue(2);
-            InitializeOwner(scene_workspace + 0xA67C, (const void *)0x083A8FF8, 6, 0xFA, 0x19, 4, 1, 1, 2, 0, 0x20, 0x28);
+            InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A8FF8, 6, 0xFA, 0x19, 4, 1, 1, 2, 0, 0x20, 0x28);
             ConfigureOwnerMotion(scene_workspace + 0xA67C, 0x64, 0x46, 0x100, 0xC);
             SetOwnerActive(scene_workspace + 0xA67C, 1);
-            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9030, 0, 0);
-            BindRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9030, 0);
+            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9030, 0, 0);
+            BindRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9030, 0);
             ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x28);
             SHADOW_B(67) = (u8) (0xDF & SHADOW_B(67));
             SHADOW_B(66) = (u8) (0x20 | SHADOW_B(66));
@@ -565,11 +584,11 @@ block_51:
         if (BYTE_AT((scene_workspace), 0x91E7) != 0) {
             SceneOperation_13f934();
             Cue(0xB);
-            InitializeOwner(scene_workspace + 0xB838, (const void *)0x083A9000, 6, 0xFA, 0x32, 4, 1, 1, 2, 1, 0x58, 8);
+            InitializeOwner(scene_workspace + 0xB838, (const void *)ADDRESS_083A9000, 6, 0xFA, 0x32, 4, 1, 1, 2, 1, 0x58, 8);
             ConfigureOwnerMotion(scene_workspace + 0xB838, 0x64, 0x46, 0x100, 0x10);
             SetOwnerActive(scene_workspace + 0xB838, 1);
-            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)0x083A9038, 1, 0);
-            BindRectangle(scene_workspace + 0x8BB0, (const void *)0x083A9038, 0);
+            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9038, 1, 0);
+            BindRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9038, 0);
             ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD2, 0x3C);
             BYTE_AT((scene_workspace), 0x91E7) = 0U;
         }
@@ -615,8 +634,8 @@ block_51:
         }
         snapshot_21 = scene_workspace;
         if (BYTE_AT(snapshot_21, 0x91F0) != 0) {
-            InitializeRectangle(snapshot_21 + 0x8B8C, (const void *)0x083A9040, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9048, 0xB4);
+            InitializeRectangle(snapshot_21 + 0x8B8C, (const void *)ADDRESS_083A9040, 0, 0);
+            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9048, 0xB4);
             ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x64);
             BYTE_AT((scene_workspace), 0x91F0) = 0U;
         }
@@ -630,8 +649,8 @@ block_51:
             ActivateTransition(BeginTransition(0x190, 0x30, 0x3C));
             ActivateTransition(BeginTransition(0xFE, 1, 0x3C));
             SetOwnerMode(scene_workspace + 0x8874, 2);
-            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9048, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)0x083A9050, 0x3C);
+            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9048, 0, 0);
+            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9050, 0x3C);
             BYTE_AT((scene_workspace), 0x91F3) = 0U;
         }
         snapshot_22 = scene_workspace;
@@ -664,7 +683,7 @@ block_51:
         ReleaseSceneWorkspace(scene_workspace);
         RemoveHook(0);
         RemoveHook(3);
-        ReleaseSceneTask((void *)0x0200F3A0);
+        ReleaseSceneTask((void *)ADDRESS_0200F3A0);
         break;
     case 0xFF:
         ResetSceneResources();
@@ -672,7 +691,7 @@ block_51:
         ReleaseSceneWorkspace(scene_workspace);
         RemoveHook(0);
         RemoveHook(3);
-        ReleaseSceneTask((void *)0x0200F3A0);
+        ReleaseSceneTask((void *)ADDRESS_0200F3A0);
         break;
     }
     DrawOwner(scene_workspace + 0x94C0, 0x64, 0x40, 0x100);
@@ -714,5 +733,3 @@ block_51:
     }
     AdvanceTransition(scene_workspace + 0x8B84);
 }
-
-asm(".global scene_palette_buffer\n.set scene_palette_buffer,0x03003860\n.global Cue\n.thumb_set Cue,0x08002825\n.global RemoveHook\n.thumb_set RemoveHook,0x08000d91\n.global ReleaseSceneTask\n.thumb_set ReleaseSceneTask,0x08006b9d\n.global ReadSceneFlag\n.thumb_set ReadSceneFlag,0x080c9541\n.global RequestSceneWorkspace\n.thumb_set RequestSceneWorkspace,0x0813c0c5\n.global ReleaseSceneWorkspace\n.thumb_set ReleaseSceneWorkspace,0x0813c0d9\n.global SetAuthoredSelector\n.thumb_set SetAuthoredSelector,0x0813d4a1\n.global RefreshSceneAux\n.thumb_set RefreshSceneAux,0x0813d519\n.global AdvanceSceneCue\n.thumb_set AdvanceSceneCue,0x0813d6a1\n.global QueueTransition\n.thumb_set QueueTransition,0x0813dafd\n.global AdvanceRectangle\n.thumb_set AdvanceRectangle,0x0813db45\n.global AdvanceCoordinateCue\n.thumb_set AdvanceCoordinateCue,0x0813dd59\n.global ConfigureOwnerMotion\n.thumb_set ConfigureOwnerMotion,0x0813e1dd\n.global DrawOwner\n.thumb_set DrawOwner,0x0813e349\n.global BeginCueObject\n.thumb_set BeginCueObject,0x0813e9f5\n.global AdvanceCueObject\n.thumb_set AdvanceCueObject,0x0813ead5\n.global AdvanceTransition\n.thumb_set AdvanceTransition,0x0813eb65\n.global InitializeRectangle\n.thumb_set InitializeRectangle,0x0813ebc1\n.global ConfigureRectangle\n.thumb_set ConfigureRectangle,0x0813ec05\n.global BindRectangle\n.thumb_set BindRectangle,0x0813ec29\n.global SetRectangleActive\n.thumb_set SetRectangleActive,0x0813ec5d\n.global ReadRectangle\n.thumb_set ReadRectangle,0x0813ec65\n.global SetOwnerMode\n.thumb_set SetOwnerMode,0x0813ee19\n.global InitializeOwner\n.thumb_set InitializeOwner,0x0813ee21\n.global BindOwnerSequence\n.thumb_set BindOwnerSequence,0x0813eef9\n.global SetOwnerState\n.thumb_set SetOwnerState,0x0813ef2d\n.global SetOwnerActive\n.thumb_set SetOwnerActive,0x0813ef35\n.global SetOwnerRectangle\n.thumb_set SetOwnerRectangle,0x0813ef39\n.global InitializeCueObject\n.thumb_set InitializeCueObject,0x0813f125\n.global StopCueObject\n.thumb_set StopCueObject,0x0813f12d\n.global InitializeTransition\n.thumb_set InitializeTransition,0x0813f135\n.global SetTransitionMode\n.thumb_set SetTransitionMode,0x0813f13d\n.global ConfigureTransition\n.thumb_set ConfigureTransition,0x0813f141\n.global ShowSceneText\n.thumb_set ShowSceneText,0x081416dd\n.global ReadSceneConnection\n.thumb_set ReadSceneConnection,0x0814180d\n.global CopyHalfwords\n.thumb_set CopyHalfwords,0x0814186d\n.global CallClearViaR2\n.thumb_set CallClearViaR2,0x0814224d\n.global BeginTransitionVariant\n.thumb_set BeginTransitionVariant,0x08147a7d\n.global BeginTransition\n.thumb_set BeginTransition,0x08147ad1\n.global BeginSavedTransition\n.thumb_set BeginSavedTransition,0x08147d2d\n.global ResetSceneResources\n.thumb_set ResetSceneResources,0x08148541\n.global ActivateTransition\n.thumb_set ActivateTransition,0x08148601\n.global SceneOperation_13f438\n.thumb_set SceneOperation_13f438,0x0813f439\n.global SceneOperation_13f794\n.thumb_set SceneOperation_13f794,0x0813f795\n.global SceneOperation_13fc24\n.thumb_set SceneOperation_13fc24,0x0813fc25\n.global SceneOperation_13fc8c\n.thumb_set SceneOperation_13fc8c,0x0813fc8d\n.global SceneOperation_1457fc\n.thumb_set SceneOperation_1457fc,0x081457fd\n.global SceneOperation_13f22c\n.thumb_set SceneOperation_13f22c,0x0813f22d\n.global SceneOperation_13f604\n.thumb_set SceneOperation_13f604,0x0813f605\n.global SceneOperation_13fcf0\n.thumb_set SceneOperation_13fcf0,0x0813fcf1\n.global SceneOperation_13f898\n.thumb_set SceneOperation_13f898,0x0813f899\n.global SceneOperation_13f934\n.thumb_set SceneOperation_13f934,0x0813f935\n.global SceneOperation_13f9f8\n.thumb_set SceneOperation_13f9f8,0x0813f9f9\n.global SceneOperation_13faa0\n.thumb_set SceneOperation_13faa0,0x0813faa1\n.global scene_workspace\n.set scene_workspace,0x0200f3b0\n.global clear_callback\n.set clear_callback,0x0836d4b8\n.global scene_mode\n.set scene_mode,0x0200f390\n.global local_exit_flag\n.set local_exit_flag,0x0300280c\n.global pressed_keys\n.set pressed_keys,0x03000002\n.global cue_table\n.set cue_table,0x083a8efc\n.global cue_selectors\n.set cue_selectors,0x083a9218\n.global cue_timestamps\n.set cue_timestamps,0x083a9240\n");

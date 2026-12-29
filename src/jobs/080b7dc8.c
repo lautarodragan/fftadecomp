@@ -3,7 +3,7 @@
 extern u32 GetUnitProperty(const u8 *unit, u8 selector);
 /* Existing exact ASM decides a byte code from ability/item properties. */
 extern u8 SelectAbilityItemCode(u16 ability_id, u16 item_id, u32 mode);
-__asm__(".global SelectAbilityItemCode\n.thumb_set SelectAbilityItemCode, 0x080b7c95");
+
 
 
 u32 SelectUnitAbilityItemCode(const u8 *unit, u16 ability_id, u16 item_id, u32 mode);

@@ -6,7 +6,7 @@ extern struct Selection *gSelection;
 extern u8 PollPersistenceOperation(void *);
 extern void RequestSaveGatedPolicyMode(u16);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global PollPersistenceOperation\n.thumb_set PollPersistenceOperation,0x80c73d9\n.global RequestSaveGatedPolicyMode\n.thumb_set RequestSaveGatedPolicyMode,0x80c71b5");
+
 void AdvanceSelectionPersistenceOperation(void)
 {
     u8 result = PollPersistenceOperation(&gSelection->operation_start);

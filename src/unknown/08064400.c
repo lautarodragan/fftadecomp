@@ -4,7 +4,7 @@ struct ChoiceState { u16 state, count, stack[0]; };
 extern struct ChoiceState *gChoiceContext;
 extern unsigned int IsChoiceMessageComplete(void);
 extern void ReleaseChoiceResource(void *);
-__asm__(".global gChoiceContext\n.set gChoiceContext,0x0200f450\n.global IsChoiceMessageComplete\n.thumb_set IsChoiceMessageComplete,0x08011861\n.global ReleaseChoiceResource\n.thumb_set ReleaseChoiceResource,0x08022855");
+
 void WaitMultiplayerChoiceMessage(void)
 {
     void *resource;

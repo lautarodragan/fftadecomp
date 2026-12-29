@@ -17,8 +17,8 @@ struct BattleActionContext {
 };
 extern struct BattleActionContext gBattleActionContext;
 extern u32 ReadDefaultActionKind(u32 type);
-__asm__(".global gBattleActionContext\n.set gBattleActionContext, 0x0200f3f0");
-__asm__(".global ReadDefaultActionKind\n.thumb_set ReadDefaultActionKind, 0x08133971");
+
+
 
 #endif
 

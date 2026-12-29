@@ -13,7 +13,7 @@ typedef char NodeXOffset[(u32)&((struct BattlePositionNode *)0)->position_x == 8
 typedef char NodeYOffset[(u32)&((struct BattlePositionNode *)0)->position_y == 12 ? 1 : -1];
 extern void FindBattleProbePosition(void *battle, struct BattlePositionNode *previous,
     struct BattlePositionNode *current, u8 *x_out, u8 *y_out, u8 *direction_out);
-__asm__(".global FindBattleProbePosition\n.thumb_set FindBattleProbePosition,0x080c127d");
+
 void ProbeBattlePositionAtNodeCoordinates(void *battle, struct BattlePositionNode *previous,
     struct BattlePositionNode *current, u8 *x_out, u8 *y_out, u8 *direction_out)
 {

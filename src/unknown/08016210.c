@@ -9,4 +9,3 @@ void SetManagedControllerData(struct ManagedControllerExtent *controller, void *
     SetManagedControllerDataExtent(controller, buffer, controller->extent_x,
                                    controller->extent_y, first_value, second_value);
 }
-asm(".thumb_set SetManagedControllerDataExtent, 0x08015c91\n");

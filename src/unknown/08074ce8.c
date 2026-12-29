@@ -55,9 +55,3 @@ void InitializeNativeModeChoiceWindow(u32 mode)
         previous_y=next_y;
     } while (previous_y<=9);
 }
-__asm__(".global NativeChoiceWindowContext\n.set NativeChoiceWindowContext,0x03002818\n"
-        ".global NativeChoiceWindowWorkspace\n.set NativeChoiceWindowWorkspace,0x03002740\n"
-        ".global NativeChoiceWindowLayouts\n.set NativeChoiceWindowLayouts,0x030009e0\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n");

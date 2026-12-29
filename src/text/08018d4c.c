@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
+#include "text/content_text.h"
 
 typedef struct NameSelection {
     u8 unknown_00[0x0E];
@@ -21,13 +22,14 @@ typedef struct NameRecord {
 extern NameSelection g_state_020020D0;
 extern const NameRecord data_08528968[];
 extern const u8 *const g_table_085567F0[];
-extern u16 func_08018C24(u8 *destination, const u8 *source);
+extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source)
+    __asm__("func_08018C24");
 
 /* 08018D4C..08018D80: 52 bytes, 17 instructions. */
-u32 func_08018D4C(u8 *destination)
+u32 WriteMappedContentTextFromContextIndex(u8 *destination)
 {
     const NameRecord *entry = data_08528968 + g_state_020020D0.table_index;
 
-    func_08018C24(destination, g_table_085567F0[entry->text_index + 0x2AF]);
+    CopyEncodedTextToBuffer(destination, g_table_085567F0[entry->text_index + 0x2AF]);
     return 0;
 }

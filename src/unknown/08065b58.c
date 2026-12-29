@@ -18,20 +18,7 @@ extern void SetDialogFlag1(void);
 extern void ClearChoiceViewport(u32, u32, u32, u32);
 extern void RequestFixedDefinition(u32);
 extern void RequestDefinitionRoute(int, int);
-__asm__(".global choice_owner\n.set choice_owner,0x0200f454\n"
-        ".global message_state\n.set message_state,0x020020d0\n"
-        ".global choice_text_bank\n.set choice_text_bank,0x084c3e60\n"
-        ".global dialog_resource\n.set dialog_resource,0x030008b0\n"
-        ".global dialog_auxiliary\n.set dialog_auxiliary,0x03000990\n"
-        ".global AllocateChoiceWork\n.thumb_set AllocateChoiceWork,0x08005b29\n"
-        ".global FreeChoiceWork\n.thumb_set FreeChoiceWork,0x08005b41\n"
-        ".global InitializeDialogContext\n.thumb_set InitializeDialogContext,0x080185c9\n"
-        ".global OpenChoiceDialog\n.thumb_set OpenChoiceDialog,0x08018625\n"
-        ".global PollChoiceDialog\n.thumb_set PollChoiceDialog,0x08018791\n"
-        ".global SetDialogFlag1\n.thumb_set SetDialogFlag1,0x08018aa9\n"
-        ".global ClearChoiceViewport\n.thumb_set ClearChoiceViewport,0x0802a2c1\n"
-        ".global RequestFixedDefinition\n.thumb_set RequestFixedDefinition,0x08141541\n"
-        ".global RequestDefinitionRoute\n.thumb_set RequestDefinitionRoute,0x08141571");
+
 u32 AdvanceMode11ChoiceDialog(void *, struct ChoiceEvent *, struct Mode11Work *) __asm__("RemainingCore48_00065B58");
 u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode11Work *work)
 {

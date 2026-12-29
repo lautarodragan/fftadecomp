@@ -1,65 +1,114 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,pad2;void *record;u8 *ready;u8 unknown12[16];} Event;
-typedef struct Work {s16 x,y;u16 unknown4;u8 phase,pad7;u8 *ready;void *sprite,*resource,*palette,*effect,*record;} Work;
-s32 RemainingBand43_00115B6C(void*,Event*,Work*);
-void *RetailCall_080dd4a4(void*,u32);void *RetailCall_080dd748(void*,s16*,s16*,u32);void RetailCall_080dbc18(void*,u32);void RetailCall_08011428(void*);u32 RetailCall_080de488(void*);u32 RetailCall_080dbc58(void*,u32);
-void *RetailCall_08147d94(u32,u32,u32,u32,u32,u32);void *RetailCall_080d4704(const void*,void*);void *RetailCall_081484cc(void*);
-const void *RetailCall_080dbd30(void*,u8*,u8*);u32 RetailCall_080dbd48(void*);
-void *RetailCall_08011348(const void*,u32,u32,u32,s32,s32,u32,s32,u32,u32);
-void RetailCall_08011118(void*,u32);void RetailCall_08011120(void*,u32);void RetailCall_08011138(void*,u32);
-void *RetailCall_08147d2c(u32,u32,u32,const void*);void *RetailCall_080d4774(void*);
-typedef char WorkSize32[sizeof(Work)==32?1:-1];
-s32 RemainingBand43_00115B6C(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08115B6C.c
+ * Original SHA-256: b34a7182588013f6c6e4d7c872104f3c6dca1d0299893a0f3ebf71c87a321290
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct ActorPaletteEffectDescriptor {
+    u16 phase;
+    u16 unknown_02;
+    void *actor;
+    u8 *object_ready;
+} ActorPaletteEffectDescriptor;
+typedef struct ActorPaletteEffectPayload {
+    s16 x, y;
+    u8 unknown_04[2];
+    u8 palette;
+    u8 unknown_07;
+    u8 *object_ready;
+    u8 *object;
+    void *actor;
+    void *palette_transition;
+    void *resource;
+    void *input_actor_record;
+} ActorPaletteEffectPayload;
+typedef struct { u16 colors[16]; } ActorPaletteBank;
+
+extern const u8 ActorPaletteEffectResource[] __asm__("data_0894AC90");
+extern const ActorPaletteBank ActorPaletteBanks[] __asm__("data_03003A60");
+extern void *GetActorTargetRecord(void *, u8) __asm__("func_080DD4A4");
+extern void *ProjectActorWithDefaultTransition(void *, s16 *, s16 *, s16 *) __asm__("func_080DD748");
+extern u8 ExchangeActorPaletteSlot(void *, u32) __asm__("func_080DBC18");
+extern void ReleaseDefinitionObject(void *) __asm__("func_08011428");
+/* The caller supplies an actor word; the retained callee ignores that word. */
+extern int ReadEffectStartGate(void *) __asm__("func_080DE488");
+extern u8 ExchangeActorPaletteSlotAndCopyBank(void *, u32) __asm__("func_080DBC58");
+extern void *BeginPaletteReferenceTransition(u16, u16, u16, u16, u8, u8) __asm__("func_08147D94");
+extern void *CreatePaletteEffectResourceTask(const void *, void *) __asm__("func_080D4704");
+extern void *ReleaseCompletedPaletteTransition(void *) __asm__("func_081484CC");
+extern u32 ReadActorResourceAndOptionBytes(void *, u8 *, u8 *) __asm__("func_080DBD30");
+extern u16 ReadActorHandleValue(void *) __asm__("func_080DBD48");
+extern u32 CreateDefinitionObject(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16) __asm__("func_08011348");
+extern void SetDefinitionOptionByte(u8 *, u8) __asm__("func_08011118");
+extern void SetDefinitionSecondaryOptionByte(u8 *, u8) __asm__("func_08011120");
+extern void SetDefinitionOption2AByte(u8 *, u8) __asm__("func_08011138");
+extern void *BeginSavedPaletteTransition(u16, u16, u16, const u16 *) __asm__("func_08147D2C");
+extern void *ReleaseCompletedPaletteResourceTask(void *) __asm__("func_080D4774");
+
+/* The byte signals object creation, before the final palette/resource release.
+ * Helper signatures retain the original caller views, including narrowed
+ * palette arguments and the unused word supplied to the global start gate. */
+u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *descriptor,
+    ActorPaletteEffectPayload *payload) __asm__("func_08115B6C");
+u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *descriptor, ActorPaletteEffectPayload *payload)
 {
-    u8 variant_a,variant_b;
-    switch(event->phase) {
+    u8 primary_option, secondary_option;
+    u32 resource;
+    u16 handle_value;
+
+    switch (descriptor->phase) {
     case 0:
-        work->record=event->record;
-        work->ready=event->ready;
-        *work->ready=0;
-        work->resource=RetailCall_080dd748(RetailCall_080dd4a4(work->record,0),&work->x,&work->y,0);
+        payload->input_actor_record = descriptor->actor;
+        payload->object_ready = descriptor->object_ready;
+        *payload->object_ready = 0;
+        payload->actor = ProjectActorWithDefaultTransition(GetActorTargetRecord(payload->input_actor_record, 0),
+                                     &payload->x, &payload->y, 0);
         break;
     case 1:
-        if(work->resource)RetailCall_080dbc18(work->resource,work->phase);
-        if(work->sprite) {
-            RetailCall_08011428(work->sprite);
-            work->sprite=0;
+        if (payload->actor)
+            ExchangeActorPaletteSlot(payload->actor, payload->palette);
+        if (payload->object) {
+            ReleaseDefinitionObject(payload->object);
+            payload->object = 0;
         }
         break;
-    case 256:
-        if(!(u8)RetailCall_080de488(work->resource))break;
-        work->phase=RetailCall_080dbc58(work->resource,7);
-        work->palette=RetailCall_08147d94(368,16,12,0x7fff,16,16);
-        work->effect=RetailCall_080d4704((const void*)0x0894ac90,parent);
-        goto advance;
-    case 257: {
-        void *completed=RetailCall_081484cc(work->palette);
-        const void *descriptor;
-        u32 depth;
-        work->palette=completed;
-        if(completed)break;
-        descriptor=RetailCall_080dbd30(work->resource,&variant_a,&variant_b);
-        depth=RetailCall_080dbd48(work->resource);
-        work->sprite=RetailCall_08011348(descriptor,0,0,0,work->x,(s16)(work->y+8),(u32)completed,(s16)depth,7,6);
-        RetailCall_08011118(work->sprite,variant_a);
-        RetailCall_08011120(work->sprite,variant_b);
-        RetailCall_08011138(work->sprite,1);
-        work->palette=RetailCall_08147d2c(368,16,20,(const void*)(0x03003a60+(work->phase<<5)));
-        *work->ready=1;
-        asm volatile("mov r1, %0\n\tldrh r0, [r1]\n\tadd r0, r0, #1\n\tstrh r0, [r1]" : : "h" (event) : "r0", "r1", "cc", "memory");
+    case 0x100:
+        if ((u8)ReadEffectStartGate(payload->actor)) {
+            payload->palette = ExchangeActorPaletteSlotAndCopyBank(payload->actor, 7);
+            payload->palette_transition = BeginPaletteReferenceTransition(0x170, 16, 12, 0x7FFF, 16, 16);
+            payload->resource = CreatePaletteEffectResourceTask(ActorPaletteEffectResource, task);
+            descriptor->phase++;
+        }
         break;
-    }
-    case 258:
-        work->palette=RetailCall_081484cc(work->palette);
-        if(work->palette)break;
-        work->effect=RetailCall_080d4774(work->effect);
-        if(work->effect)break;
-    advance:
-        asm volatile("mov r2, %0\n\tldrh r0, [r2]\n\tadd r0, r0, #1\n\tstrh r0, [r2]" : : "h" (event) : "r0", "r2", "cc", "memory");
+    case 0x101:
+        payload->palette_transition = ReleaseCompletedPaletteTransition(payload->palette_transition);
+        if (!payload->palette_transition) {
+            resource = ReadActorResourceAndOptionBytes(payload->actor, &primary_option, &secondary_option);
+            handle_value = ReadActorHandleValue(payload->actor);
+            payload->object = (u8 *)CreateDefinitionObject(resource, 0, 0, 0,
+                payload->x, (s16)(payload->y + 8), 0, (s16)handle_value, 7, 6);
+            SetDefinitionOptionByte(payload->object, primary_option);
+            SetDefinitionSecondaryOptionByte(payload->object, secondary_option);
+            SetDefinitionOption2AByte(payload->object, 1);
+            payload->palette_transition = BeginSavedPaletteTransition(0x170, 16, 20,
+                ActorPaletteBanks[payload->palette].colors);
+            *payload->object_ready = 1;
+            descriptor->phase++;
+        }
         break;
-    case 259:
+    case 0x102:
+        payload->palette_transition = ReleaseCompletedPaletteTransition(payload->palette_transition);
+        if (!payload->palette_transition) {
+            payload->resource = ReleaseCompletedPaletteResourceTask(payload->resource);
+            if (!payload->resource)
+                descriptor->phase++;
+        }
+        break;
+    case 0x103:
         break;
     }
     return 0;
 }
-asm(".global RetailCall_08011118\n.thumb_set RetailCall_08011118, 0x08011119\n.global RetailCall_08011120\n.thumb_set RetailCall_08011120, 0x08011121\n.global RetailCall_08011138\n.thumb_set RetailCall_08011138, 0x08011139\n.global RetailCall_08011348\n.thumb_set RetailCall_08011348, 0x08011349\n.global RetailCall_08011428\n.thumb_set RetailCall_08011428, 0x08011429\n.global RetailCall_080d4704\n.thumb_set RetailCall_080d4704, 0x080d4705\n.global RetailCall_080d4774\n.thumb_set RetailCall_080d4774, 0x080d4775\n.global RetailCall_080dbc18\n.thumb_set RetailCall_080dbc18, 0x080dbc19\n.global RetailCall_080dbc58\n.thumb_set RetailCall_080dbc58, 0x080dbc59\n.global RetailCall_080dbd30\n.thumb_set RetailCall_080dbd30, 0x080dbd31\n.global RetailCall_080dbd48\n.thumb_set RetailCall_080dbd48, 0x080dbd49\n.global RetailCall_080dd4a4\n.thumb_set RetailCall_080dd4a4, 0x080dd4a5\n.global RetailCall_080dd748\n.thumb_set RetailCall_080dd748, 0x080dd749\n.global RetailCall_080de488\n.thumb_set RetailCall_080de488, 0x080de489\n.global RetailCall_08147d2c\n.thumb_set RetailCall_08147d2c, 0x08147d2d\n.global RetailCall_08147d94\n.thumb_set RetailCall_08147d94, 0x08147d95\n.global RetailCall_081484cc\n.thumb_set RetailCall_081484cc, 0x081484cd\n");

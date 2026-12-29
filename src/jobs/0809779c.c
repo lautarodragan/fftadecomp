@@ -12,10 +12,7 @@ extern u32 TestStatus12(const void *);
 extern u32 UnitField27HasBit15(const void *);
 /* The caller supplies eight words; the selected grid implementation consumes seven. */
 extern void SetGridCell(void *, s16, s16, u8, u16, u8, u8, u32);
-__asm__(".global ReadScaledEquipment\n.thumb_set ReadScaledEquipment,0x080ca3ed\n"
-        ".global DivideUnsigned\n.thumb_set DivideUnsigned,0x08142ab1\n"
-        ".global TestStatus12\n.thumb_set TestStatus12,0x080c8299\n"
-        ".global SetGridCell\n.thumb_set SetGridCell,0x081491c1\n");
+
 
 /* Mark the actor's unit position when the observed equipment/status gates allow it. */
 u32 MarkActorGridCell(BattleActor *actor, GridSelection *selection)

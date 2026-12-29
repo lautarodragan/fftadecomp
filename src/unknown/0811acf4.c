@@ -57,4 +57,3 @@ u32 AdvanceAuthoredPairedEnvelope(void *parent,u16 *phase,struct Work *work)
     }
     return 0;
 }
-asm(".global ReadChannels\n.thumb_set ReadChannels,0x0801e611\n.global SetChannelMode\n.thumb_set SetChannelMode,0x080d4d59\n.global SetChannels\n.thumb_set SetChannels,0x080d4da1\n.global InitializeRamp\n.thumb_set InitializeRamp,0x080e0609\n.global AdvanceRamp\n.thumb_set AdvanceRamp,0x080e064d\n.global RampComplete\n.thumb_set RampComplete,0x080e0691\n");

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "AdvancePanel": {
-      "address": 134312321,
-      "kind": "thumb"
-    }
-  }
-}

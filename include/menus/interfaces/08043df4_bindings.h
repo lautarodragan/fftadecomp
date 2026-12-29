@@ -31,11 +31,11 @@ extern void *CopyChoiceBytes(void *destination, const void *source, u32 size);
 extern u8 GetGameFlag(u16 flag);
 extern const u16 gChoiceIds[5];
 extern const void *const gChoiceContents[];
-#define CHOICE_METRICS ((const u16 *)0x0852a13e)
+extern const u16 gChoiceTable_0852A13E[];
+#define CHOICE_METRICS (&gChoiceTable_0852A13E[0])
 extern const u8 gChoiceHeaderContent[];
-__asm__(".global gChoiceIds\n.set gChoiceIds, 0x081499ac");
-__asm__(".global gChoiceContents\n.set gChoiceContents, 0x085567f0");
-__asm__(".global gChoiceHeaderContent\n.set gChoiceHeaderContent, 0x08526680");
+
+
+
 typedef char row_stride_is20[sizeof(struct ChoiceRow) == 20 ? 1 : -1];
 typedef char storage_starts_at560[sizeof(struct ChoiceRows) == 560 ? 1 : -1];
-__asm__(".global CopyChoiceBytes\n.thumb_set CopyChoiceBytes, 0x081443fd");

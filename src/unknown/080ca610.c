@@ -1,6 +1,8 @@
-#include "abi/interfaces/080ca268_unit_model_c01.h"
+#include "abi/interfaces/080ca150_unit_model_c01.h"
 
-u32 RefreshAndReadUnitDerivedByte(u8 *unit)
+u32 RefreshAndReadUnitJump(u8 *unit) __asm__("RefreshAndReadUnitDerivedByte");
+
+u32 RefreshAndReadUnitJump(u8 *unit)
 {
     const signed char *unit_bytes_at_fc;
 

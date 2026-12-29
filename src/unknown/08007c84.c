@@ -140,10 +140,3 @@ u32 AdvancePathInterpolation(struct PathInterpolationState *state,
     }
     return 1;
 }
-
-asm(".global __adddf3\n.thumb_set __adddf3,0x08143081\n"
-    ".global __subdf3\n.thumb_set __subdf3,0x081430b5\n"
-    ".global __muldf3\n.thumb_set __muldf3,0x081430f1\n"
-    ".global __divdf3\n.thumb_set __divdf3,0x0814339d\n"
-    ".global __floatsidf\n.thumb_set __floatsidf,0x0814383d\n"
-    ".global __negdf2\n.thumb_set __negdf2,0x08143931\n");

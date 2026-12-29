@@ -7,7 +7,7 @@ extern const u8 gUnitSelectionState[];
 extern void ReadUnitIndices(u8 selector, u8 *indices);
 extern u32 ReadUnitField(const void *unit, u8 selector);
 
-asm(".global gUnitSelectionState\n.set gUnitSelectionState,0x020020d0\n.global ReadUnitIndices\n.thumb_set ReadUnitIndices,0x08071dc9");
+
 int CollectPolicyEligibleUnitPointers(struct UnitRecord **output)
 {
     u8 indices[24];

@@ -1,0 +1,28 @@
+.syntax unified
+.thumb
+.global AdjustManagedSavedSelection
+.thumb_set AdjustManagedSavedSelection, 0x08025d15
+.global BindManagedControllerCallbacks
+.thumb_set BindManagedControllerCallbacks, 0x08015d59
+.global BindManagedSelectionRowCallback
+.thumb_set BindManagedSelectionRowCallback, 0x08017ac5
+.global FinalizeManagedController
+.thumb_set FinalizeManagedController, 0x08016235
+.global GetManagedSelectionVisibleCount
+.thumb_set GetManagedSelectionVisibleCount, 0x08017b51
+.global QueryManagedSelectionIndex
+.thumb_set QueryManagedSelectionIndex, 0x08017b69
+.global RefreshManagedSelectionList
+.thumb_set RefreshManagedSelectionList, 0x08017ad9
+.global RenderManagedSelectionRow
+.thumb_set RenderManagedSelectionRow, 0x08025b55
+.global SetManagedControllerData
+.thumb_set SetManagedControllerData, 0x08016211
+.global SetManagedSelectionListFlags
+.thumb_set SetManagedSelectionListFlags, 0x080175e1
+.global SetManagedSelectionRowAttribute
+.thumb_set SetManagedSelectionRowAttribute, 0x08017af5
+.global SetManagedWidgetMode
+.thumb_set SetManagedWidgetMode, 0x08017d19
+.global SetManagedWidgetRow
+.thumb_set SetManagedWidgetRow, 0x08017fb1

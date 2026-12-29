@@ -15,7 +15,7 @@ typedef char FrameSize[(sizeof(struct UnitCollectionFrame)==16)?1:-1];
 extern void VisitBattleUnitList(void *owner, RecordNodeVisitor visit, void *argument);
 extern u32 VisitBattleUnitNodeWord(void *node, void *argument);
 extern u32 AppendCollectedBattleRecord(u32 record_address, void *argument);
-__asm__(".global VisitBattleUnitList\n.thumb_set VisitBattleUnitList, 0x080c7cc1\n.global VisitBattleUnitNodeWord\n.thumb_set VisitBattleUnitNodeWord, 0x0809abe9\n.global AppendCollectedBattleRecord\n.thumb_set AppendCollectedBattleRecord, 0x0809ac21");
+
 /* Capacity remains the caller's obligation; the original entry has no bound. */
 u32 CollectBattleUnitRecordAddresses(const struct BattleUnitListContext *context,
                                     u32 *record_addresses)

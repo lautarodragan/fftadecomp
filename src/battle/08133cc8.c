@@ -7,7 +7,7 @@ extern const struct AbilityEntry *GetAbilityListEntry(u8 list, u8 index);
 extern u16 RejectAbility(u16 id);
 extern u32 ReadAbilityProperty(u16 id, u32 selector);
 
-asm(".global RejectAbility\n.thumb_set RejectAbility,0x08133c01\n.global ReadAbilityProperty\n.thumb_set ReadAbilityProperty,0x080ccd51");
+
 u16 CollectMasteredAbilityEntries(const struct AbilityEntry **output, const struct UnitAbilityView *unit)
 {
     u32 limit = unit->count;

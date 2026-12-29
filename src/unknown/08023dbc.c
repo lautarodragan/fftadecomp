@@ -79,10 +79,3 @@ u32 HandleMissionChoiceInput(void)
 handled:
     return 1;
 }
-__asm__(".global KeyState\n.set KeyState,0x03000000\n"
-        ".global MissionMenu\n.set MissionMenu,0x0200f390\n"
-        ".global MissionChoice\n.set MissionChoice,0x020020d0\n"
-        ".global RequestDefinitionRoute\n.thumb_set RequestDefinitionRoute,0x08141571\n"
-        ".global RequestFixedDefinition\n.thumb_set RequestFixedDefinition,0x08141541\n"
-        ".global ResetDialogTextState\n.thumb_set ResetDialogTextState,0x08013365\n"
-        ".global RenderDialogRecord\n.thumb_set RenderDialogRecord,0x08011b31\n");

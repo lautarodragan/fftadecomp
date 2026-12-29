@@ -1,6 +1,7 @@
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
-extern u8 *Scene __asm__("0x03002818");extern u8 MessageState[] __asm__("0x020020d0");extern u8 Next __asm__("0x0200f28e"),TaskIndex __asm__("0x0200f28f");extern u8 TaskRecords[] __asm__("0x030009e0");extern volatile u16 Display[] __asm__("0x03000940");extern volatile u16 DisplayAux __asm__("0x030027f0");extern u8 DisplayState __asm__("0x030027a4");extern u16 Input[] __asm__("0x03000000");extern u8 Graphics[] __asm__("0x03000990"),Render[] __asm__("0x030008b0"),PromptGraphics[] __asm__("0x03000e80");
+extern u8 *Scene;extern u8 MessageState[];extern u8 Next,TaskIndex;extern u8 TaskRecords[];extern volatile u16 Display[];extern volatile u16 DisplayAux;extern u8 DisplayState;extern u16 Input[];extern u8 Graphics[],Render[],PromptGraphics[];
 void Sound(u32) __asm__("RetailCall_08141540");void SoundStop(u32) __asm__("RetailCall_08141520");u16 DialogTick(void) __asm__("RetailCall_08011860");void DialogClose(void) __asm__("RetailCall_08013364");s8 Confirmation(void) __asm__("RetailCall_08013380");void DialogInit(void*,u8,u16,void*,void*,u32,u16,u8,u8,u16) __asm__("RetailCall_0801174c");void DialogText(void*,u8,u32) __asm__("RetailCall_08013210");u8 UnitPredicate(void*,u32) __asm__("RetailCall_080c8194");s16 Random(void) __asm__("RetailCall_08002804");int SignedModulo(int,int) __asm__("RetailCall_08142950");void SetFlag(u32,u32) __asm__("RetailCall_080c9574");void SetUnitClass(void*,u8) __asm__("RetailCall_080c8c24");void CpuSet(const void*,void*,u32) __asm__("RetailCall_0814186c");void UpdateRoster(u8,void*) __asm__("RetailCall_08072130");void Cleanup(u8) __asm__("RetailCall_08087b30");void RestoreMenu(u8) __asm__("RetailCall_08076420");void UpdateDialog(void) __asm__("RetailCall_08011c60");
+extern u8 gUnitDialogScratch_02003CB0[];
 /* One real inlined definition preserves the argument preparation boundary
  * while allowing the equivalent message tails to share their typed call. */
 static __inline__ void SubmitUnitDialogRecord(void *record)
@@ -37,7 +38,7 @@ void CoreScene34_000868D4(u32 unused,u8 *state)
  case 0:
   Sound(101);BYTE(0xbf5)=5;BYTE(0x1d04)=0;*(s8 *)(Scene+0x95e)&=~1;Next=3;terminal_resume_value=12;goto publish_terminal_state;
  case 12:{
-  register void *dialog_buffer __asm__("r0")=(void*)0x02003cb0;
+  register void *dialog_buffer __asm__("r0")=gUnitDialogScratch_02003CB0;
   /* Retail defines this real first argument before the context publications. */
   __asm__("" : "+r"(dialog_buffer));
   {u8 previous_overlay=BYTE(0x43a);BYTE(0x43b)=previous_overlay;}
@@ -255,5 +256,3 @@ update_dialog:
   if(flag_owner[flag_offset]&1)UpdateDialog();
  }
 }
-
-__asm__(".global RetailCall_08002804\n.thumb_set RetailCall_08002804, 0x08002805\n.global RetailCall_0801174c\n.thumb_set RetailCall_0801174c, 0x0801174d\n.global RetailCall_08011860\n.thumb_set RetailCall_08011860, 0x08011861\n.global RetailCall_08011c60\n.thumb_set RetailCall_08011c60, 0x08011c61\n.global RetailCall_08013210\n.thumb_set RetailCall_08013210, 0x08013211\n.global RetailCall_08013364\n.thumb_set RetailCall_08013364, 0x08013365\n.global RetailCall_08013380\n.thumb_set RetailCall_08013380, 0x08013381\n.global RetailCall_08072130\n.thumb_set RetailCall_08072130, 0x08072131\n.global RetailCall_08076420\n.thumb_set RetailCall_08076420, 0x08076421\n.global RetailCall_08087b30\n.thumb_set RetailCall_08087b30, 0x08087b31\n.global RetailCall_080c8194\n.thumb_set RetailCall_080c8194, 0x080c8195\n.global RetailCall_080c8c24\n.thumb_set RetailCall_080c8c24, 0x080c8c25\n.global RetailCall_080c9574\n.thumb_set RetailCall_080c9574, 0x080c9575\n.global RetailCall_08141520\n.thumb_set RetailCall_08141520, 0x08141521\n.global RetailCall_08141540\n.thumb_set RetailCall_08141540, 0x08141541\n.global RetailCall_0814186c\n.thumb_set RetailCall_0814186c, 0x0814186d\n.global RetailCall_08142950\n.thumb_set RetailCall_08142950, 0x08142951\n");

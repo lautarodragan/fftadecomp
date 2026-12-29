@@ -4,7 +4,7 @@ struct RecordFlags {
     u16 flags;
 };
 extern struct RecordFlags *GetRecordIdentity(void *record);
-__asm__(".global GetRecordIdentity\n.thumb_set GetRecordIdentity, 0x080a880d");
+
 
 u32 HasRecordFlagBitThree(void *record) __asm__("CoreContinuation_000D3B38");
 u32 HasRecordFlagBitThree(void *record)

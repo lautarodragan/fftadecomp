@@ -42,4 +42,3 @@ u32 AdvanceModeEightMenu(void *task, struct MenuControl *control, u8 *menu)
  UpdateMenuMarkerWidgets(menu);
  return 0;
 }
-asm(".global gMenuOwner\n.set gMenuOwner,0x0201f548\n.global InitializeModeEight\n.thumb_set InitializeModeEight,0x0804f5bd\n.global WaitForMenuOpening\n.thumb_set WaitForMenuOpening,0x0804ef69\n.global MenuReadyForInput\n.thumb_set MenuReadyForInput,0x08050e15\n.global ProcessModeEightInput\n.thumb_set ProcessModeEightInput,0x0804f745\n.global ReleaseFinishedMenuResources\n.thumb_set ReleaseFinishedMenuResources,0x0804ef91\n.global ResetMenuResourceRequest\n.thumb_set ResetMenuResourceRequest,0x08050efd\n.global BeginMenuClosing\n.thumb_set BeginMenuClosing,0x08050de9\n.global UpdateMenuMarkerWidgets\n.thumb_set UpdateMenuMarkerWidgets,0x0804f8a5");

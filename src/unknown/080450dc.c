@@ -4,7 +4,7 @@ struct ProgressionLink { u8 unknown00[2]; u8 enabled; u8 target; };
 struct ProgressionCandidate { struct ProgressionLink links[4]; u8 unknown10[4]; };
 struct ProgressionLinkContext { u8 unknown000[0x67c]; const struct ProgressionCandidate * volatile candidates; };
 extern struct ProgressionLinkContext * volatile progression_link_context;
-asm(".global progression_link_context\n.set progression_link_context,0x03002810");
+
 
 u8 IsProgressionCandidateLinked(u32 candidate_input,u32 target_input)
 {

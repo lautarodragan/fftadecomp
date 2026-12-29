@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "QueryBattleCoordinateCandidates": {
-      "address": 134842797,
-      "kind": "thumb"
-    }
-  }
-}

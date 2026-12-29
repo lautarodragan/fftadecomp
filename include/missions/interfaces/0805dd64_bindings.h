@@ -24,4 +24,3 @@ typedef char ReservationItemsOffset[((u32)&((struct MissionReservationContext*)0
 typedef char ReservationMissionOffset[((u32)&((struct MissionReservationContext*)0)->mission == 0x1450) ? 1 : -1];
 extern struct MissionReservationContext *gMissionReservations;
 extern void (*const gMissionReservationClear)(u8 *, s32);
-__asm__(".global gMissionReservations\n.set gMissionReservations,0x0200f448\n.global gMissionReservationClear\n.set gMissionReservationClear,0x0836d4b8\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");

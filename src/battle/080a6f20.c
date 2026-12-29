@@ -1,61 +1,102 @@
-#include "battle/interfaces/080a6f20_bindings.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080A6F20.c
+ * Original SHA-256: f9f5a0da085cd4c480a02e1559b50413aa9b4e6789ba10a328cab51ba7591a8b
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
 
-static inline struct Row *GetLiveRow(struct Block *block, int index)
-{
-    if (block->count < index)
-        return 0;
-    return (struct Row *)(block->row_storage + 44 * index);
-}
+/* 0x080A6F20: 286 bytes. */
+typedef struct {
+    void *data;
+} Object;
 
-/* Snapshot loop bounds, but preserve live row eligibility and pointer reloads. */
-int CoreFrontier_000A6F20(struct Context *context)
+typedef struct {
+    Object *object;
+    u8 unknown_04[5];
+    u8 status;
+    u16 unknown_0a;
+    u16 flags;
+    u16 unknown_0e;
+    union {
+        u32 conditions;
+        struct {
+            u16 type;
+            u16 unknown_12;
+        } fields;
+    } value;
+    u8 unknown_14[0x0c];
+} SelectionInfo;
+
+typedef struct {
+    SelectionInfo info;
+    u8 unknown_20[0x0c];
+} SelectionEntry;
+
+typedef struct {
+    Object *object;
+    u8 unknown_04[0x1c];
+    SelectionEntry entries[15];
+    u8 unknown_2b4[0x0c];
+    u8 count;
+} SelectionState;
+
+typedef struct {
+    SelectionState states[14];
+    u8 unknown_26b8[5];
+    u8 count;
+} SelectionCollection;
+
+u8 ReadSaveByte(u32 id) __asm__("func_080C95A8");
+u8 GetGameFlag(u32 id) __asm__("func_080C9540");
+u8 UnitField27HasBit15(const void *object) __asm__("func_080C8240");
+u8 IsReservedBattleUnitRecord(const Object *object) __asm__("func_0809AA10");
+u8 UnitField19IsZero(const void *object) __asm__("func_080C8280");
+u8 UnitPassesSaveGatedStatusPair(const void *object) __asm__("func_08130834");
+
+u8 CollectionHasSaveGatedStatusPairTarget(SelectionCollection *collection) __asm__("func_080A6F20");
+u8 CollectionHasSaveGatedStatusPairTarget(SelectionCollection *collection)
 {
-    int block_count;
-    int block_index;
-    int row_count;
-    int row_index;
-    struct Block *block;
-    struct Row *row;
-    if ((u8)ReadSaveByte(13) == 0)
+    s32 i, j;
+    s32 state_count, entry_count;
+    SelectionState *state;
+    SelectionInfo *info;
+    SelectionInfo *entry;
+
+    if (!ReadSaveByte(13) || !GetGameFlag(65))
         return 0;
-    if ((u8)GetGameFlag(65) == 0)
-        return 0;
-    block_count = context->count;
-    for (block_index = 0; block_index < block_count; ++block_index) {
-        block = &context->blocks[block_index];
-        /* Retail A6F68 snapshots a distinct header view before either node
-         * load. Keep that single pointer definition; no fixed register, memory
-         * clobber or extra volatile access is required. ADD updates flags. */
-        __asm__("add %0, %1, #0" : "=l"(row) : "l"(block) : "cc");
-        if (!block->node)
+
+    state_count = collection->count;
+    for (i = 0; i < state_count; i++) {
+        state = &collection->states[i];
+        info = (SelectionInfo *)state;
+        if (state->object == 0 || UnitField27HasBit15(state->object->data))
             continue;
-        if ((u8)UnitField27HasBit15(block->node->unit) != 0)
-            continue;
-        if ((u8)IsSpecialNode(block->node) != 0) {
-            if ((u8)GetGameFlag(66) == 1)
+        if (IsReservedBattleUnitRecord(state->object)) {
+            if (GetGameFlag(66) == 1)
                 continue;
         } else {
-            if ((u8)GetGameFlag(66) == 0)
+            if (GetGameFlag(66) == 0)
                 continue;
         }
-        if (row->kind == 11)
+        if (info->status == 11)
             continue;
-        if (row->kind == 12)
+        if (info->status == 12)
             continue;
-        if (row->payload.action == 265)
+        if (info->value.fields.type == 0x109)
             continue;
-        row_count = block->count;
-        for (row_index = 0; row_index < row_count; ++row_index) {
-            row = GetLiveRow(block, row_index);
-            if (!(row->flags & 128))
-                continue;
-            if ((u8)UnitField19IsZero(row->node->unit) != 0)
-                continue;
-            if (row->flags & 64)
-                continue;
-            if (row->payload.properties & 2048)
-                continue;
-            if ((u8)CheckUnitContinuation(row->node->unit) != 0)
+
+        entry_count = state->count;
+        for (j = 0; j < entry_count; j++) {
+            if (state->count < j)
+                entry = 0;
+            else
+                entry = &state->entries[j].info;
+            if ((entry->flags & 0x80) &&
+                !UnitField19IsZero(entry->object->data) &&
+                !(entry->flags & 0x40) && !(entry->value.conditions & 0x800) &&
+                UnitPassesSaveGatedStatusPair(entry->object->data))
                 return 1;
         }
     }

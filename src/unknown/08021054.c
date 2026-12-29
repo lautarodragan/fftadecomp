@@ -8,4 +8,3 @@ u16 ReadBattleLookupHalfword(u32 index)
     u32 byte_offset = index << 1;
     return *(const u16 *)(table_address + byte_offset);
 }
-asm(".global gBattleHalfwordLookup\n.set gBattleHalfwordLookup,0x08391224\n");

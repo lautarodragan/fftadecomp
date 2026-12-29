@@ -152,4 +152,3 @@ void Source52_000273DC(struct RecordState *state)
     }
     }
 }
-asm(".set RecordRootCell,0x0200f438\n.set RecordCopyCell,0x0836d4bc\n.set RecordPalette,0x030039c8\n.set PackedRecordBank,0x08497418\n.set RecordTextWords,0x085567f0\n.thumb_set RecordPaletteSource_080CBABC,0x080cbabd\n.thumb_set AllocateRecordBuffer_08005B28,0x08005b29\n.thumb_set DecodePackedRecord_08013E9C,0x08013e9d\n.thumb_set GetRecordProperty_080CCD50,0x080ccd51\n.thumb_set CopyRecordText_08018C24,0x08018c25\n.thumb_set _call_via_r3,0x08142251\n");

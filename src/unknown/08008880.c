@@ -4,10 +4,7 @@ extern struct SavedOptionContext *SavedOptionsContext;
 extern void InitializeSavedOptionCells(void);
 extern u32 AdvanceSavedOptionMenu(void);
 extern void ReleaseSavedOptionMenu(void);
-asm(".global SavedOptionsContext\n.set SavedOptionsContext,0x02009188\n"
-    ".thumb_set InitializeSavedOptionCells,0x080088d9\n"
-    ".thumb_set AdvanceSavedOptionMenu,0x08008955\n"
-    ".thumb_set ReleaseSavedOptionMenu,0x08008939\n");
+
 
 u32 RunSavedOptions(void)
 {

@@ -9,12 +9,6 @@ extern u16 CountSelectedRecordFlags(void);
 extern u32 CountNonzeroFourByteRecords(void *output);
 extern u32 CountNonzeroSavedHalfwords(void *output);
 extern u32 CountActiveContextRecords(struct OptionContext *context, void *output);
-__asm__(".global GetGameFlag\n.thumb_set GetGameFlag, 0x80c9541");
-__asm__(".global CountAvailableMissionRecords\n.thumb_set CountAvailableMissionRecords, 0x80d0ab1");
-__asm__(".global CountSelectedRecordFlags\n.thumb_set CountSelectedRecordFlags, 0x80ce8a9");
-__asm__(".global CountNonzeroFourByteRecords\n.thumb_set CountNonzeroFourByteRecords, 0x8050c75");
-__asm__(".global CountNonzeroSavedHalfwords\n.thumb_set CountNonzeroSavedHalfwords, 0x8050ca5");
-__asm__(".global CountActiveContextRecords\n.thumb_set CountActiveContextRecords, 0x8050ce9");
 
 u32 RefreshContextOptionAvailability(struct OptionContext *context);
 u32 RefreshContextOptionAvailability(struct OptionContext *context)

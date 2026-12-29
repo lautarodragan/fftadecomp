@@ -1,3 +1,6 @@
+#define ADDRESS_083A6C10 0x083A6C10
+#define ADDRESS_0894DD84 0x0894DD84
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -13,7 +16,7 @@ struct RecordLayerSceneSequence {
 struct SceneDisplayShadow {u16 control;};
 extern struct SceneDisplayShadow gSceneDisplay;
 extern const struct SceneCoordinates gLayerSceneStartingCoordinates[2];
-__asm__(".global gSceneDisplay\n.set gSceneDisplay,0x03000940\n.global gLayerSceneStartingCoordinates\n.set gLayerSceneStartingCoordinates,0x083A6C18");
+
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *StartRecordLayerResource(void*,u32,u32,u32,void*,void*,void*) asm("RetailCall_080DC1E8");
 extern void *PollRecordLayerResource(void*) asm("RetailCall_080DBA5C");
@@ -82,8 +85,8 @@ u32 AdvanceRecordLayerSceneSequence(void *owner,struct SceneContext *context,str
         ProjectRecordCoordinates(work->record,work->record_x,work->record_y,&destination_x,&destination_y);
         InitializeSceneInterpolation(&work->horizontal,x,destination_x,90);
         InitializeSceneInterpolation(&work->vertical,y,destination_y,90);
-        work->script=StartSceneScript((void*)0x0894DD84,owner);
-        work->overlay=StartSceneOverlay((void*)0x083A6C10,1,4,0,owner);
+        work->script=StartSceneScript((void*)ADDRESS_0894DD84,owner);
+        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6C10,1,4,0,owner);
         work->delay=40;
         context->state++;
         break;
@@ -124,43 +127,3 @@ u32 AdvanceRecordLayerSceneSequence(void *owner,struct SceneContext *context,str
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080034B8\n.thumb_set RetailCall_080034B8, 0x080034b9");
-
-__asm__(".global RetailCall_08003508\n.thumb_set RetailCall_08003508, 0x08003509");
-
-__asm__(".global RetailCall_08003558\n.thumb_set RetailCall_08003558, 0x08003559");
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9");
-
-__asm__(".global RetailCall_08003A74\n.thumb_set RetailCall_08003A74, 0x08003a75");
-
-__asm__(".global RetailCall_08003A80\n.thumb_set RetailCall_08003A80, 0x08003a81");
-
-__asm__(".global RetailCall_0801C960\n.thumb_set RetailCall_0801C960, 0x0801c961");
-
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9");
-
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C, 0x080d3e9d");
-
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08, 0x080d3f09");
-
-__asm__(".global RetailCall_080D4020\n.thumb_set RetailCall_080D4020, 0x080d4021");
-
-__asm__(".global RetailCall_080DBA5C\n.thumb_set RetailCall_080DBA5C, 0x080dba5d");
-
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8, 0x080dbdc9");
-
-__asm__(".global RetailCall_080DBEB4\n.thumb_set RetailCall_080DBEB4, 0x080dbeb5");
-
-__asm__(".global RetailCall_080DC1E8\n.thumb_set RetailCall_080DC1E8, 0x080dc1e9");
-
-__asm__(".global RetailCall_080DC224\n.thumb_set RetailCall_080DC224, 0x080dc225");
-
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d");
-
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608, 0x080e0609");
-
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C, 0x080e064d");
-
-__asm__(".global RetailCall_080E0690\n.thumb_set RetailCall_080E0690, 0x080e0691");

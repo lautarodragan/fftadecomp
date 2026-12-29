@@ -20,6 +20,3 @@ void RefreshBattleNodeStatus(struct BattleStatusNode *node)
     if ((node->flags & 64) != 0)
         node->status_code = 15;
 }
-
-asm(".global RefreshNodeBaseStatus\n"
-    ".thumb_set RefreshNodeBaseStatus, 0x0809801d\n");

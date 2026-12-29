@@ -5,40 +5,44 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
 
-typedef struct __attribute__((packed)) SelectedResource {
-    u16 id : 10;
+typedef struct __attribute__((packed)) PackedTextMissionIdView {
+    u16 mission_id : 10;
     u16 unknown_0a : 6;
-} SelectedResource;
+} PackedTextMissionIdView;
 
-typedef struct ResourceSelection {
-    const SelectedResource *current;
+typedef struct TextMissionScriptSelectionView {
+    const PackedTextMissionIdView *current;
     u32 unknown_04;
     u32 unknown_08;
-    u16 id;
+    u16 mission_id;
     u8 unknown_0e[0xa4];
-    u8 name_mode;
+    u8 script_text_mode;
     u8 unknown_b3;
-    u8 alternate_name;
-} ResourceSelection;
+    u8 use_script_text;
+} TextMissionScriptSelectionView;
 
-extern ResourceSelection g_state_020020D0;
-extern const u8 *const g_table_0855A64C[];
-extern const u8 *func_080CEB34(u8 mode);
-extern u16 func_08018C24(u8 *destination, const u8 *text);
+extern TextMissionScriptSelectionView TextMissionScriptSelection __asm__("g_state_020020D0");
+extern const u8 *const MissionIndexedTextPointers[] __asm__("g_table_0855A64C");
+/* Retain this caller pointer view of the selected producer U32 return. */
+extern const u8 *LookupSelectedScriptTextPointer(u8 mode) __asm__("func_080CEB34");
+extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *text)
+    __asm__("func_08018C24");
 
-#define CURRENT_RESOURCE_ID \
-    (g_state_020020D0.current \
-        ? g_state_020020D0.current->id : g_state_020020D0.id)
+#define CURRENT_TEXT_MISSION_ID \
+    (TextMissionScriptSelection.current \
+        ? TextMissionScriptSelection.current->mission_id : TextMissionScriptSelection.mission_id)
 
 /* 080191B0..0801920A: 90 bytes, 38 instructions. */
-u32 func_080191B0(u8 *destination)
+u32 WriteSelectedMissionOrScriptText(u8 *destination) __asm__("func_080191B0");
+
+u32 WriteSelectedMissionOrScriptText(u8 *destination)
 {
-    if (g_state_020020D0.alternate_name != 0) {
-        func_08018C24(destination, func_080CEB34(g_state_020020D0.name_mode));
+    if (TextMissionScriptSelection.use_script_text != 0) {
+        CopyEncodedTextToBuffer(destination, LookupSelectedScriptTextPointer(TextMissionScriptSelection.script_text_mode));
     } else {
-        func_08018C24(destination, g_table_0855A64C[CURRENT_RESOURCE_ID]);
+        CopyEncodedTextToBuffer(destination, MissionIndexedTextPointers[CURRENT_TEXT_MISSION_ID]);
     }
     return 0;
 }

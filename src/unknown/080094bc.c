@@ -27,12 +27,12 @@ extern int CompareSavedSettingsBytes(const void *, const void *, int);
 extern void ApplySavedCursorSpeed(u8);
 extern u32 ReadOptionSelectionRow(void *, s8);
 extern void RetailCopyBytes(void *, const void *, u32);
-__asm__(".global gSavedOptionsContext\n.set gSavedOptionsContext,0x02009188");
-__asm__(".global gDefaultSavedSettings\n.set gDefaultSavedSettings,0x0851ba4e");
-__asm__(".global CompareSavedSettingsBytes\n.thumb_set CompareSavedSettingsBytes,0x080096b1");
-__asm__(".global ApplySavedCursorSpeed\n.thumb_set ApplySavedCursorSpeed,0x08009921");
-__asm__(".global ReadOptionSelectionRow\n.thumb_set ReadOptionSelectionRow,0x08017b69");
-__asm__(".global RetailCopyBytes\n.thumb_set RetailCopyBytes,0x081443fd");
+
+
+
+
+
+
 
 /* Query the working copy, or apply the selected value to that same snapshot.
  * A callback may replace the context; retain the original settings pointer. */

@@ -25,7 +25,7 @@ extern void PrepareSelectionDisplay(u32 ignored_mode_index);
 extern const u8 *GetSelectionPalette(u8 index);
 extern void (*gCopySelectionBytes)(void *, const void *, u32);
 extern u16 gSelectionPaletteColor;
-__asm__(".global gManagedSelection\n.set gManagedSelection,0x0200f438\n.global CreateTaskNode\n.thumb_set CreateTaskNode,0x08005955\n.global CheckSavedSelectionEligibility\n.thumb_set CheckSavedSelectionEligibility,0x08028ff5\n.global RunSelectionController\n.thumb_set RunSelectionController,0x08028de1\n.global PrepareSelectionDisplay\n.thumb_set PrepareSelectionDisplay,0x08022b25\n.global GetSelectionPalette\n.thumb_set GetSelectionPalette,0x080cba85\n.global gCopySelectionBytes\n.set gCopySelectionBytes,0x0836d4bc\n.global gSelectionPaletteColor\n.set gSelectionPaletteColor,0x030039f8\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");
+
 typedef char template_size_check[sizeof(struct SelectionStartTemplate) == 28 ? 1 : -1];
 typedef char mode_offset_check[(u32)&((struct SelectionStartTemplate *)0)->mode_index == 20 ? 1 : -1];
 void BeginManagedSelectionMode(u8 mode, struct TaskNode *parent) __asm__("CoreFrontier_000253B0");

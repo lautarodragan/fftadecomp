@@ -17,9 +17,9 @@ extern u32 ReadRowRule(ActorRow *,u32);
 extern FoundNode *FindMarkedActor(void *,Actor *);
 extern void SetUnitStateEABit3(Unit *,u32);
 extern void RefreshActor(Actor *);
-__asm__(".global ReadRowRule\n.thumb_set ReadRowRule,0x080a8859");
-__asm__(".global FindMarkedActor\n.thumb_set FindMarkedActor,0x08099495");
-__asm__(".global RefreshActor\n.thumb_set RefreshActor,0x080995c1");
+
+
+
 
 void ClearActorSelectionAndApplyRowFlags(ActorRows *);
 void ClearActorSelectionAndApplyRowFlags(ActorRows *rows)

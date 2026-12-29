@@ -138,18 +138,3 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
     }
     return 0;
 }
-
-asm(".global CreateDefinitionStartupRawCount\n.thumb_set CreateDefinitionStartupRawCount,0x080E03F9\n"
-    ".global ClearDefinitionDisplay\n.thumb_set ClearDefinitionDisplay,0x080D38B5\n"
-    ".global PollDefinitionStartup\n.thumb_set PollDefinitionStartup,0x080E05DD\n"
-    ".global GetDefinitionTargetCount\n.thumb_set GetDefinitionTargetCount,0x080D8859\n"
-    ".global CreateDefinitionAuxiliary\n.thumb_set CreateDefinitionAuxiliary,0x080D3E9D\n"
-    ".global GetDefinitionDisplayMask\n.thumb_set GetDefinitionDisplayMask,0x080035A9\n"
-    ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x080E0571\n"
-    ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x080DD4A5\n"
-    ".global CreateDefinitionChild\n.thumb_set CreateDefinitionChild,0x08005B6D\n"
-    ".global AdvanceDefinitionEffect\n.thumb_set AdvanceDefinitionEffect,0x080E3E85\n"
-    ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x080D3F09\n"
-    ".global gDefinitionStartupSequence\n.set gDefinitionStartupSequence,0x08396884\n"
-    ".global gDefinitionAuxiliarySequence\n.set gDefinitionAuxiliarySequence,0x0894D690\n"
-    ".global gDefinitionDisplayShadow\n.set gDefinitionDisplayShadow,0x03000940\n");

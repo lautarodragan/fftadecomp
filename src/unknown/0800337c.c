@@ -3,13 +3,15 @@ typedef unsigned int u32;
 
 extern void ResetOamAndAffineMatrices(void);
 
+#define ADDRESS_03000940 0x03000940
+
 #if defined(DISPLAY_CONTROL_DEFAULTS)
 /* Keep the IWRAM mirror and hardware display control in sync. */
 void InitializeDisplayControlDefaults(void)
 {
     *(u16 *)0x05000000 = 0;
     {
-        u16 *display_mirror = (u16 *)0x03000940;
+        u16 *display_mirror = (u16 *)ADDRESS_03000940;
         u16 display_control = 0x0140;
         *display_mirror = display_control;
         *(u16 *)0x04000000 = display_control;

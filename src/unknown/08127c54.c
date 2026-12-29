@@ -48,5 +48,3 @@ void CreateSceneActorHeightTransition(struct SceneCommandOwner *owner,
     CreateSceneCommandTask((TaskCallback)ProcessSceneActorHeightTransition,320,
                           (const u32 *)&event,owner->parent);
 }
-asm(".global ProcessSceneActorHeightTransition\n.thumb_set ProcessSceneActorHeightTransition,0x08127a1d\n"
-    ".global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

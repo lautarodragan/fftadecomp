@@ -1,3 +1,12 @@
+#define ADDRESS_0839C3E0 0x0839C3E0
+#define ADDRESS_0839C43C 0x0839C43C
+#define ADDRESS_0839C444 0x0839C444
+#define ADDRESS_088F58BC 0x088F58BC
+#define ADDRESS_08949AFC 0x08949AFC
+#define ADDRESS_08949CB8 0x08949CB8
+#define ADDRESS_0894ABF0 0x0894ABF0
+#define ADDRESS_0894D690 0x0894D690
+
 #include "ffta/types.h"
 typedef struct TaskNode TaskNode;
 struct MotionGateEvent {
@@ -59,7 +68,7 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
         work->record=event->record;
         count=4;
         if(work->variant!=0) count=0;
-        work->initial=CreateMotionGateInitial(work->record,(const void *)0x0839C3E0,count,0,0,task);
+        work->initial=CreateMotionGateInitial(work->record,(const void *)ADDRESS_0839C3E0,count,0,0,task);
         break;
     }
     case 1:
@@ -75,7 +84,7 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
             break;
         }
         work->actor_sequence=CreateMotionGateActorSequence(work->record,&work->actor,152,2,
-                                 &work->ready,(const void *)0x0839C43C,0,0,task);
+                                 &work->ready,(const void *)ADDRESS_0839C43C,0,0,task);
         ProjectMotionGateActor(work->actor,&work->x,&work->y);
         event->phase++;
         break;
@@ -90,12 +99,12 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
         work->motion=motion;
         if(motion!=0) break;
         if(work->trigger==0) break;
-        CreateMotionGatePositionedSequence((const void *)0x088F58BC,0,2,work->x,work->y,(u32)motion);
-        work->sequences[0]=CreateMotionGateSequence((const void *)0x08949AFC,task);
-        work->sequences[1]=CreateMotionGateSequence((const void *)0x08949CB8,task);
-        work->timed=CreateMotionGateTimedSequence((const void *)0x0894ABF0,task,20);
-        work->filter=CreateMotionGateFilter((const void *)0x0894D690,task);
-        work->stage=CreateMotionGateStage((const void *)0x0839C444,1,4,0,task);
+        CreateMotionGatePositionedSequence((const void *)ADDRESS_088F58BC,0,2,work->x,work->y,(u32)motion);
+        work->sequences[0]=CreateMotionGateSequence((const void *)ADDRESS_08949AFC,task);
+        work->sequences[1]=CreateMotionGateSequence((const void *)ADDRESS_08949CB8,task);
+        work->timed=CreateMotionGateTimedSequence((const void *)ADDRESS_0894ABF0,task,20);
+        work->filter=CreateMotionGateFilter((const void *)ADDRESS_0894D690,task);
+        work->stage=CreateMotionGateStage((const void *)ADDRESS_0839C444,1,4,0,task);
         work->phase_counter=60;
         event->phase++;
         break;
@@ -148,27 +157,3 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
     }
     return 0;
 }
-__asm__(".global CreateMotionGateInitial\n.thumb_set CreateMotionGateInitial,0x80e03f9");
-__asm__(".global CleanupMotionGateInputs\n.thumb_set CleanupMotionGateInputs,0x80d38b5");
-__asm__(".global PollMotionGateInitial\n.thumb_set PollMotionGateInitial,0x80e05dd");
-__asm__(".global CountMotionGateDirectTargets\n.thumb_set CountMotionGateDirectTargets,0x80dd495");
-__asm__(".global CreateMotionGateActorSequence\n.thumb_set CreateMotionGateActorSequence,0x80ddf69");
-__asm__(".global ProjectMotionGateActor\n.thumb_set ProjectMotionGateActor,0x80dbdc9");
-__asm__(".global CreateMotionGateActorMotion\n.thumb_set CreateMotionGateActorMotion,0x80dbb15");
-__asm__(".global PollMotionGateMotion\n.thumb_set PollMotionGateMotion,0x80dba5d");
-__asm__(".global CreateMotionGatePositionedSequence\n.thumb_set CreateMotionGatePositionedSequence,0x80d7221");
-__asm__(".global CreateMotionGateSequence\n.thumb_set CreateMotionGateSequence,0x80d4705");
-__asm__(".global CreateMotionGateTimedSequence\n.thumb_set CreateMotionGateTimedSequence,0x80d4725");
-__asm__(".global CreateMotionGateFilter\n.thumb_set CreateMotionGateFilter,0x80d3e9d");
-__asm__(".global CreateMotionGateStage\n.thumb_set CreateMotionGateStage,0x80dfd8d");
-__asm__(".global PollMotionGateSequence\n.thumb_set PollMotionGateSequence,0x80d4775");
-__asm__(".global CountMotionGateEligibleTargets\n.thumb_set CountMotionGateEligibleTargets,0x80d8859");
-__asm__(".global PollMotionGateChildren\n.thumb_set PollMotionGateChildren,0x80e0571");
-__asm__(".global GetMotionGateTarget\n.thumb_set GetMotionGateTarget,0x80dd4a5");
-__asm__(".global MotionGateTargetChild\n.thumb_set MotionGateTargetChild,0x80f9095");
-__asm__(".global CreateMotionGateTask\n.thumb_set CreateMotionGateTask,0x8005b6d");
-__asm__(".global IsMotionGateActorFinished\n.thumb_set IsMotionGateActorFinished,0x80de1f1");
-__asm__(".global PollMotionGateFilter\n.thumb_set PollMotionGateFilter,0x80d3f09");
-__asm__(".global MotionGateControlMask\n.thumb_set MotionGateControlMask,0x80035a9");
-__asm__(".global PollMotionGateSequences\n.thumb_set PollMotionGateSequences,0x80d48dd");
-__asm__(".global MotionGateDisplayFlags\n.set MotionGateDisplayFlags,0x03000940");

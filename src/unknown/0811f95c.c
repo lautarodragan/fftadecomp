@@ -1,3 +1,13 @@
+#define ADDRESS_03003920 0x03003920
+#define ADDRESS_083A77B8 0x083A77B8
+#define ADDRESS_083A77CC 0x083A77CC
+#define ADDRESS_0850903C 0x0850903C
+#define ADDRESS_088F3D90 0x088F3D90
+#define ADDRESS_0894D17C 0x0894D17C
+#define ADDRESS_0894D18C 0x0894D18C
+#define ADDRESS_0894D3B0 0x0894D3B0
+#define ADDRESS_0894D69C 0x0894D69C
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -28,8 +38,8 @@ extern const void *const StageSequencesA[];
 extern const void *const StageSequencesB[];
 extern const u8 *const StageTileSources[];
 extern const u16 StageTileByteCounts[];
-#define StageMapSources ((const u16 *const *)0x083A77B8)
-#define StageMapDimensions ((const MapDimensions *)0x083A77CC)
+#define StageMapSources ((const u16 *const *)ADDRESS_083A77B8)
+#define StageMapDimensions ((const MapDimensions *)ADDRESS_083A77CC)
 extern const s16 StageScales[];
 extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
 extern void SetupStageLayer(u32,u32,u32,u32,u32,void *,void *) asm("RetailCall_080d74e0");
@@ -98,7 +108,7 @@ s32 AdvanceIndexedAuthoredStage(void *parent_in,StageEvent *event_in,IndexedStag
         work->signal = initial_event->signal;
         *work->signal = paused;
         zero_half = paused;
-        clear_base = (u8 *)0x03003920;
+        clear_base = (u8 *)ADDRESS_03003920;
         clear_control = 0x01000010;
         asm("" : "+r"(clear_base), "+r"(clear_control));
         CpuSet(&zero_half,clear_base,clear_control);
@@ -127,8 +137,8 @@ s32 AdvanceIndexedAuthoredStage(void *parent_in,StageEvent *event_in,IndexedStag
         asm("" : "+r"(display_flags));
         display_flags |= layer_mask;
         StageDisplayFlags = display_flags;
-        work->sequences[0] = StartSequence((const void *)0x0894D17C,parent);
-        work->background = StartBackground((const void *)0x0894D69C,parent);
+        work->sequences[0] = StartSequence((const void *)ADDRESS_0894D17C,parent);
+        work->background = StartBackground((const void *)ADDRESS_0894D69C,parent);
         SetBackgroundParameters(work->background,2,63);
         goto shared_increment;
     }
@@ -142,7 +152,7 @@ s32 AdvanceIndexedAuthoredStage(void *parent_in,StageEvent *event_in,IndexedStag
             u32 layer_mask;
             register u32 display_flags asm("r1");
             SetupOptional(0,2,0,0,paused,1);
-            work->optional = CreateOptional(0,(const void *)0x088F3D90,412,8);
+            work->optional = CreateOptional(0,(const void *)ADDRESS_088F3D90,412,8);
             PrepareOptional(work->optional);
             SetOptionalIndex(work->optional,(u16)(READ_INDEX()-1));
             layer_mask = GetStageLayerMask(2);
@@ -261,13 +271,13 @@ s32 AdvanceIndexedAuthoredStage(void *parent_in,StageEvent *event_in,IndexedStag
         break;
     }
     case 260:
-        work->sequences[0] = StartSequence((const void *)0x0894D18C,parent);
+        work->sequences[0] = StartSequence((const void *)ADDRESS_0894D18C,parent);
         work->sequences[1] = StartSequence(StageSequencesA[READ_INDEX()],parent);
         work->sequences[2] = StartSequence(StageSequencesB[READ_INDEX()],parent);
-        work->sequences[3] = StartSequence((const void *)0x0894D3B0,parent);
+        work->sequences[3] = StartSequence((const void *)ADDRESS_0894D3B0,parent);
         work->background = StartBackground(StageBackgrounds[READ_INDEX()],parent);
         SetBackgroundParameters(work->background,2,63);
-        work->sprite = CreateStageSprite((const void *)0x0850903C,READ_INDEX(),120,80,895,7,paused,paused);
+        work->sprite = CreateStageSprite((const void *)ADDRESS_0850903C,READ_INDEX(),120,80,895,7,paused,paused);
         SetSpriteFlag(work->sprite,1);
         {
             AdvanceChunkEventPhase(event);
@@ -334,14 +344,3 @@ shared_increment:
 typedef char WorkSize[(sizeof(IndexedStageWork)==4156)?1:-1];
 typedef char EventSize[(sizeof(StageEvent)==28)?1:-1];
 typedef char DimensionsStride[(sizeof(MapDimensions)==4)?1:-1];
-__asm__(".global StageDisplayFlags\n.set StageDisplayFlags,0x03000940\n"
-        ".global StageBackgrounds\n.set StageBackgrounds,0x083A775C\n"
-        ".global StageSequencesA\n.set StageSequencesA,0x083A7770\n"
-        ".global StageSequencesB\n.set StageSequencesB,0x083A7784\n"
-        ".global StageTileSources\n.set StageTileSources,0x083A7798\n"
-        ".global StageTileByteCounts\n.set StageTileByteCounts,0x083A77AC\n"
-        ".global StageMapSources\n.set StageMapSources,0x083A77B8\n"
-        ".global StageMapDimensions\n.set StageMapDimensions,0x083A77CC\n"
-        ".global StageScales\n.set StageScales,0x083A77E0\n");
-
-__asm__(".global RetailCall_08000a98\n.thumb_set RetailCall_08000a98, 0x08000a99\n.global RetailCall_08000adc\n.thumb_set RetailCall_08000adc, 0x08000add\n.global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_0800bd7c\n.thumb_set RetailCall_0800bd7c, 0x0800bd7d\n.global RetailCall_0800bdf8\n.thumb_set RetailCall_0800bdf8, 0x0800bdf9\n.global RetailCall_080110f8\n.thumb_set RetailCall_080110f8, 0x080110f9\n.global RetailCall_080112cc\n.thumb_set RetailCall_080112cc, 0x080112cd\n.global RetailCall_08011428\n.thumb_set RetailCall_08011428, 0x08011429\n.global RetailCall_080d3af8\n.thumb_set RetailCall_080d3af8, 0x080d3af9\n.global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c, 0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08, 0x080d3f09\n.global RetailCall_080d3f84\n.thumb_set RetailCall_080d3f84, 0x080d3f85\n.global RetailCall_080d4704\n.thumb_set RetailCall_080d4704, 0x080d4705\n.global RetailCall_080d4774\n.thumb_set RetailCall_080d4774, 0x080d4775\n.global RetailCall_080d4a28\n.thumb_set RetailCall_080d4a28, 0x080d4a29\n.global RetailCall_080d4b64\n.thumb_set RetailCall_080d4b64, 0x080d4b65\n.global RetailCall_080d4d14\n.thumb_set RetailCall_080d4d14, 0x080d4d15\n.global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0, 0x080d5cc1\n.global RetailCall_080d74e0\n.thumb_set RetailCall_080d74e0, 0x080d74e1\n.global RetailCall_0814186c\n.thumb_set RetailCall_0814186c, 0x0814186d\n");

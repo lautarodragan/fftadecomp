@@ -1,4 +1,4 @@
-#include "story/vm/interfaces/08121ef0_scene_vm_abi.h"
+#include "story/vm/interfaces/08121e9c_scene_vm_abi.h"
 typedef signed int s32;
 /* Only the root word and the handle tail are accessed by this cleanup. */
 struct SceneHandleState {

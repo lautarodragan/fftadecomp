@@ -72,8 +72,3 @@ rejected:
  }
  return count;
 }
-asm(".global gNeighborOffsetBanks\n.set gNeighborOffsetBanks,0x08395544");
-asm(".global gNeighborOffsetCounts\n.set gNeighborOffsetCounts,0x08395548");
-asm(".global ReadMapCellPrimaryByte\n.thumb_set ReadMapCellPrimaryByte,0x0801CC19");
-asm(".global IsBattleGridCellPopulated\n.thumb_set IsBattleGridCellPopulated,0x0801CC7D");
-asm(".global AreBattleGridCoordinatesWithin16\n.thumb_set AreBattleGridCoordinatesWithin16,0x0801CD7D");

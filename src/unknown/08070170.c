@@ -16,4 +16,3 @@ void DrawMenuRowMarker(struct PanelTileOrigin *panel, struct MenuTileMap *map,
     StoreTileSequence((u16 *)((u8 *)map->tiles + byte_offset
                               + map->stride * 2), 331, 13, 2);
 }
-__asm__(".global StoreTileSequence\n.thumb_set StoreTileSequence,0x0802ACA1\n");

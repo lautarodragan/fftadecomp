@@ -1,57 +1,66 @@
-#include "ffta/unsigned_types.h"
-/* Region content roles remain tentative; offsets are established by native stores. */
-struct ProgressionContext {
- u8 reserved_0000[120];
- void *pool;
- u8 reserved_007c[28];
- void *workspace;
- u8 reserved_009c[2424];
- void *region_1;
- void *region_4;
- void *region_7;
- u8 reserved_0a20[192];
- void *region_2;
- void *region_5;
- void *region_8;
- u8 reserved_0aec[192];
- void *region_3;
- void *region_6;
- void *region_9;
- u8 reserved_0bb8[80];
- void *auxiliary;
-};
-extern u8 gPoolStorage[];
-extern void *gProgressionPool;
-extern struct ProgressionContext *gProgressionContext;
-extern struct { u32 reserved; void *buffer; } gAuxiliaryBuffer;
-extern void *InitializePool(void *storage,u32 bytes);
-extern void *AllocatePoolBytes(void *pool,u32 bytes);
-extern u32 QueryAllocationSize(u32 unused,const u8 *allocation);
-extern void CpuSet(const void *source,void *destination,u32 control);
-/* Compact variant: actual four allocations and three independent fills.
- * The accepted31060 MOV-zero lifetime transfer emits exactly2 instructionbytes.
- * It defines zero truthfully; all storage/call/reload behavior remains C. */
-void CoreRegion_000311B0(void)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080311B0.c
+ * Original SHA-256: 6b2af7edef54fb86571a38028f26cd495cd5c674d67c7a1d65bd091ca08a3248
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+/* 0x080311B0: 180 target bytes, including literal pool. */
+#include "abi/upstream/shubshub/ffta.h"
+typedef struct {
+    u8 unknown_00[0x78];
+    u32 pool;
+    u8 unknown_7c[0x1c];
+    void *buffer_98;
+    u8 unknown_9c[0xb6c];
+    void *buffer_c08;
+} CompactSceneDisplayWorkspace;
+typedef struct {
+    u32 unknown_00;
+    void *allocation;
+} SceneDisplayAuxiliarySlotView;
+extern u8 gSceneDisplayArenaStorage[] __asm__("g_state_0200F390");
+extern void *gSceneDisplayArenaPool __asm__("data_0200F38C");
+extern CompactSceneDisplayWorkspace *gSceneDisplayWorkspace __asm__("g_state_03002810");
+extern SceneDisplayAuxiliarySlotView gSceneDisplayAuxiliarySlot __asm__("data_03000E30");
+extern void *InitializePool(void *, u32) __asm__("func_080070C8");
+extern void *AllocatePoolBytes(void *, u32) __asm__("func_08007138");
+extern void GetPoolAllocationSize(void *, void *) __asm__("func_0800717C");
+extern void BiosCpuSet(const void *, void *, u32) __asm__("func_0814186C");
+void InitializeCompactSceneDisplayWorkspace(void) __asm__("func_080311B0");
+void InitializeCompactSceneDisplayWorkspace(void)
 {
- u16 zero_context, zero_workspace, zero_buffer;
- register u16 *fill_source asm("r0");
- register u32 fill_zero asm("r4");
- gProgressionPool=InitializePool(gPoolStorage,0xB880);
- gProgressionContext=AllocatePoolBytes(gProgressionPool,0x7570);
- fill_source=&zero_context;
- /* Native MOVzero follows source-address materialization; zero spans the three fills. */
- asm("mov %0, #0" : "=l"(fill_zero) : "r"(fill_source) : "cc");
- *fill_source=fill_zero;
- CpuSet(fill_source,gProgressionContext,0x01003AB8);
- gProgressionContext->pool=gProgressionPool;
- gProgressionContext->workspace=AllocatePoolBytes(gProgressionPool,0x1840);
- zero_workspace=fill_zero;
- CpuSet(&zero_workspace,gProgressionContext->workspace,0x01000C20);
- gAuxiliaryBuffer.buffer=AllocatePoolBytes(gProgressionPool,0x740);
- zero_buffer=fill_zero;
- CpuSet(&zero_buffer,gAuxiliaryBuffer.buffer,0x010003A0);
- gProgressionContext->auxiliary=AllocatePoolBytes(gProgressionPool,0xF68);
- QueryAllocationSize((u32)gProgressionContext->pool,(const u8 *)gProgressionContext->workspace);
-
+    u16 first, second, third;
+    void *buffer_98;
+    void **pool;
+    CompactSceneDisplayWorkspace **state;
+    SceneDisplayAuxiliarySlotView *other;
+    gSceneDisplayArenaPool = InitializePool(gSceneDisplayArenaStorage, 0xB880);
+    pool = &gSceneDisplayArenaPool;
+    state = &gSceneDisplayWorkspace;
+    buffer_98 = AllocatePoolBytes(*pool, 0x7570);
+    *state = buffer_98;
+    {
+        u16 *source = &first;
+        *source = 0;
+        BiosCpuSet(source, buffer_98, 0x01003AB8);
+    }
+    (*state)->pool = (u32)*pool;
+    buffer_98 = AllocatePoolBytes(*pool, 0x1840);
+    (*state)->buffer_98 = buffer_98;
+    {
+        u16 *source = &second;
+        *source = 0;
+        BiosCpuSet(source, buffer_98, 0x01000C20);
+    }
+    buffer_98 = AllocatePoolBytes(*pool, 0x740);
+    other = &gSceneDisplayAuxiliarySlot;
+    other->allocation = buffer_98;
+    {
+        u16 *source = &third;
+        *source = 0;
+        BiosCpuSet(source, buffer_98, 0x010003A0);
+    }
+    (*state)->buffer_c08 = AllocatePoolBytes(*pool, 0xF68);
+    GetPoolAllocationSize((void *)(*state)->pool, (*state)->buffer_98);
 }
-asm(".global gPoolStorage\n.set gPoolStorage,0x0200f390\n.global gProgressionPool\n.set gProgressionPool,0x0200f38c\n.global gProgressionContext\n.set gProgressionContext,0x03002810\n.global gAuxiliaryBuffer\n.set gAuxiliaryBuffer,0x03000e30\n.global InitializePool\n.thumb_set InitializePool,0x080070c9\n.global AllocatePoolBytes\n.thumb_set AllocatePoolBytes,0x08007139\n.global QueryAllocationSize\n.thumb_set QueryAllocationSize,0x0800717d\n.global CpuSet\n.thumb_set CpuSet,0x0814186d");

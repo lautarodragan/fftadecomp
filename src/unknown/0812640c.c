@@ -10,4 +10,3 @@ void StartSceneOpcode13(u8 *context, const u8 *command)
     event[1] = (u32)context;
     CreateSceneGroup(SceneOpcode13Callback, 180, event, *(void **)(context + 8));
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set SceneOpcode13Callback,0x08126119\n");

@@ -25,7 +25,3 @@ void CoreClosure31_0006D590(u8 *controller_state)
     }
     (*workspace_cell)[0x446c] = 23;
 }
-
-asm(".global MenuResponseWorkspace\n.set MenuResponseWorkspace,0x0200f428\n"
-    ".global ReadMenuResponseState\n.thumb_set ReadMenuResponseState,0x0806fe15\n"
-    ".global RequestMenuResponseDefinition\n.thumb_set RequestMenuResponseDefinition,0x08141541\n");

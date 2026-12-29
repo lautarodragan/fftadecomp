@@ -8,13 +8,13 @@ extern s16 ReadUnitBasePower(const u8 *unit, u16 category);
 extern s16 AdjustPowerForUnitAbility(const u8 *unit, s16 power, u16 ability_id, u16 item_id, u32 unused);
 extern s32 AdjustPowerForUnitStates(const u8 *unit, u8 category, s16 power);
 extern s32 ApplyTargetDefenseAndVariance(s32 power, const u8 *target, u8 suppress_variance);
-__asm__(".global GetAbilityProperty\n.thumb_set GetAbilityProperty, 0x080ccd51");
-__asm__(".global ReadUnitBasePower\n.thumb_set ReadUnitBasePower, 0x0812f411");
-__asm__(".global AdjustPowerForUnitAbility\n.thumb_set AdjustPowerForUnitAbility, 0x0812f48d");
-__asm__(".global AdjustPowerForUnitStates\n.thumb_set AdjustPowerForUnitStates, 0x0812f529");
-__asm__(".global ApplyTargetDefenseAndVariance\n.thumb_set ApplyTargetDefenseAndVariance, 0x0813010d");
 
-__asm__(".global __divsi3\n.thumb_set __divsi3, 0x081426b9");
+
+
+
+
+
+
 
 
 s32 ComputeAbilityPowerAgainstUnit(const u8 *unit, const u8 *target, u16 ability_id, u8 mode);

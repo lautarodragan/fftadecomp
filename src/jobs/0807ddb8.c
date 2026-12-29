@@ -53,33 +53,33 @@ extern void PlaySound(u16);
 extern void SetChildTask(struct TaskSystem*,u8,void(*)(void*,u8*),u8);
 extern void AbilityChildPrimary(void*,u8*),AbilityChildOther(void*,u8*);
 extern void ResetUnitPreview(int),LoadUnitPreview(struct Unit*),RefreshPane(void*,int);
-__asm__(".global CopyCategoryTypes\n.thumb_set CopyCategoryTypes,0x81443fd");
-__asm__(".global DrawAbilityList\n.thumb_set DrawAbilityList,0x807dc25");
-__asm__(".global BuildAbilityList\n.thumb_set BuildAbilityList,0x807d96d");
-__asm__(".global GetWindowText\n.thumb_set GetWindowText,0x808b8e5");
-__asm__(".global FillWindowText\n.thumb_set FillWindowText,0x808b859");
-__asm__(".global InitializeAbilitySelection\n.thumb_set InitializeAbilitySelection,0x808136d");
-__asm__(".global RefreshAbilityPreview\n.thumb_set RefreshAbilityPreview,0x807b859");
-__asm__(".global ActivatePane\n.thumb_set ActivatePane,0x8089ce5");
-__asm__(".global HidePane\n.thumb_set HidePane,0x8088f5d");
-__asm__(".global SetWindowState\n.thumb_set SetWindowState,0x808a605");
-__asm__(".global PollAbilitySelection\n.thumb_set PollAbilitySelection,0x8084da1");
-__asm__(".global RecalculateUnitByte8\n.thumb_set RecalculateUnitByte8,0x80c9079");
-__asm__(".global PlaySound\n.thumb_set PlaySound,0x8141541");
-__asm__(".global SetChildTask\n.thumb_set SetChildTask,0x8006af9");
-__asm__(".global AbilityChildPrimary\n.thumb_set AbilityChildPrimary,0x807c7e9");
-__asm__(".global AbilityChildOther\n.thumb_set AbilityChildOther,0x807d241");
-__asm__(".global ResetUnitPreview\n.thumb_set ResetUnitPreview,0x8074ce9");
-__asm__(".global LoadUnitPreview\n.thumb_set LoadUnitPreview,0x8074a55");
-__asm__(".global RefreshPane\n.thumb_set RefreshPane,0x80774b5");
-__asm__(".global gAbilityContext\n.set gAbilityContext,0x3002818");
-__asm__(".global gWindows\n.set gWindows,0x30009e0");
-__asm__(".global gTaskSystem\n.set gTaskSystem,0x3002730");
-__asm__(".global gKeys\n.set gKeys,0x3000000");
-__asm__(".global gResumeState\n.set gResumeState,0x200f237");
-__asm__(".global gWaitWindow\n.set gWaitWindow,0x200f238");
-__asm__(".global gEntryCount\n.set gEntryCount,0x200f239");
-__asm__(".global gCategoryTypes\n.set gCategoryTypes,0x81499c0");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void AdvanceAbilityAssignmentSelection(void *unused,u8 *state)
 {

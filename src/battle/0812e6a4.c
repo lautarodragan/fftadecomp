@@ -5,27 +5,28 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0xE8];
-    u8 flags[6];
+    u8 state_bytes[6];
 } Unit;
 
-extern u8 func_080CD4D4(const void *unit);
-extern u8 func_080C8280(const void *unit);
-extern u8 func_08133ADC(const u8 *bits, u32 identifier);
+extern u8 ReadUnit3AIndexedRuleId(const void *unit) __asm__("func_080CD4D4");
+extern u8 UnitField19IsZero(const void *unit) __asm__("func_080C8280");
+extern u8 RequiredStatesAllowedByRule(const u8 *bits, u32 rule_index) __asm__("func_08133ADC");
 
 /* 0812E6A4..0812E6DE: 58 bytes, 26 instructions. */
-u8 func_0812E6A4(const Unit *unit)
+u8 GetEligibleUnitReactionRule(const Unit *unit) __asm__("func_0812E6A4");
+u8 GetEligibleUnitReactionRule(const Unit *unit)
 {
-    u8 identifier = func_080CD4D4(unit);
+    u8 rule_index = ReadUnit3AIndexedRuleId(unit);
 
-    if (identifier == 0)
+    if (rule_index == 0)
         return 0;
-    if (func_080C8280(unit))
+    if (UnitField19IsZero(unit))
         return 0;
-    if (!func_08133ADC(unit->flags, identifier))
+    if (!RequiredStatesAllowedByRule(unit->state_bytes, rule_index))
         return 0;
-    return identifier;
+    return rule_index;
 }

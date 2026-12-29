@@ -6,9 +6,7 @@ struct ChoiceState { u16 state, count, continuation[0]; };
 extern struct ChoiceState *gChoiceContext;
 extern void PrepareChoiceText(void *, unsigned int);
 extern void ApplyChoiceTextFlag(unsigned int);
-asm(".global gChoiceContext\n.set gChoiceContext,0x0200f450\n"
-    ".global PrepareChoiceText\n.thumb_set PrepareChoiceText,0x08061029\n"
-    ".global ApplyChoiceTextFlag\n.thumb_set ApplyChoiceTextFlag,0x080133b1\n");
+
 void RemainingCore48_000643BC(void)
 {
     struct ChoiceState *state;

@@ -1,3 +1,8 @@
+#define ADDRESS_083A6B04 0x083A6B04
+#define ADDRESS_083A6B1C 0x083A6B1C
+#define ADDRESS_088F46CC 0x088F46CC
+#define ADDRESS_0894DDAC 0x0894DDAC
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -17,7 +22,7 @@ struct SceneDisplayShadow {
 };
 extern struct ScenePalette gScenePalette;
 extern struct SceneDisplayShadow gSceneDisplay;
-__asm__(".global gScenePalette\n.set gScenePalette,0x03003860\n.global gSceneDisplay\n.set gSceneDisplay,0x03000940");
+
 extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *PollTransition(void*) asm("RetailCall_080D7ABC");
@@ -45,7 +50,7 @@ u32 AdvanceStaggeredPairedSceneSequence(void *owner,struct SceneContext *context
     asm("" : "+r"(work));
     switch(context->state) {
     case 0:
-        work->transition=StartTransition((void*)0x083A6B04,2,owner);
+        work->transition=StartTransition((void*)ADDRESS_083A6B04,2,owner);
         gScenePalette.sequence_color=0x396D;
         break;
     case 1:
@@ -57,8 +62,8 @@ u32 AdvanceStaggeredPairedSceneSequence(void *owner,struct SceneContext *context
         pending=PollTransition(work->transition);
         work->transition=pending;
         if(pending) break;
-        LoadSceneContent((void*)0x088F46CC,0,2,0,(u32)pending,(u32)pending);
-        work->script=StartSceneScript((void*)0x0894DDAC,owner);
+        LoadSceneContent((void*)ADDRESS_088F46CC,0,2,0,(u32)pending,(u32)pending);
+        work->script=StartSceneScript((void*)ADDRESS_0894DDAC,owner);
         effects=work->effects;
         work->effects[0]=CreateSceneEffect(1,0,0,owner);
         effects[1]=CreateSceneEffect(0,0,0,owner);
@@ -81,7 +86,7 @@ u32 AdvanceStaggeredPairedSceneSequence(void *owner,struct SceneContext *context
         work->delay=8;
         InitializeSceneInterpolation(&work->vertical,0,5,32);
         ConvertSceneCoordinates(208,264,&work->x,&work->y);
-        work->overlay=StartSceneOverlay((void*)0x083A6B1C,1,4,0,owner);
+        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6B1C,1,4,0,owner);
         context->state++;
         break;
     }
@@ -140,37 +145,3 @@ u32 AdvanceStaggeredPairedSceneSequence(void *owner,struct SceneContext *context
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9");
-
-__asm__(".global RetailCall_080035D0\n.thumb_set RetailCall_080035D0, 0x080035d1");
-
-__asm__(".global RetailCall_0801C960\n.thumb_set RetailCall_0801C960, 0x0801c961");
-
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9");
-
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C, 0x080d3e9d");
-
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08, 0x080d3f09");
-
-__asm__(".global RetailCall_080D7220\n.thumb_set RetailCall_080D7220, 0x080d7221");
-
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70, 0x080d7a71");
-
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC, 0x080d7abd");
-
-__asm__(".global RetailCall_080D9B64\n.thumb_set RetailCall_080D9B64, 0x080d9b65");
-
-__asm__(".global RetailCall_080D9BA8\n.thumb_set RetailCall_080D9BA8, 0x080d9ba9");
-
-__asm__(".global RetailCall_080DAB84\n.thumb_set RetailCall_080DAB84, 0x080dab85");
-
-__asm__(".global RetailCall_080DAC80\n.thumb_set RetailCall_080DAC80, 0x080dac81");
-
-__asm__(".global RetailCall_080DBED4\n.thumb_set RetailCall_080DBED4, 0x080dbed5");
-
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d");
-
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608, 0x080e0609");
-
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C, 0x080e064d");

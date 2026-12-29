@@ -23,8 +23,8 @@ typedef char ResultOffset[(unsigned)&((struct SceneRollbackFrame *)0)->selection
  * source-proven alias/reload relationship with the scene's word writes. */
 extern u32 gSceneFrameAddress;
 extern struct RefundState gRefundState;
-__asm__(".global gSceneFrameAddress\n.set gSceneFrameAddress, 0x0200f450");
-__asm__(".global gRefundState\n.set gRefundState, 0x02000000");
+
+
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \

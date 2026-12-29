@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 extern u32 GetUnitProperty(const u8 *unit, u8 property);
 extern u32 GetItemProperty(u16 item_id, u8 property);
 

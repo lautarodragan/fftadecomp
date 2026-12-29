@@ -15,9 +15,6 @@ typedef char StateOffset[(unsigned)&((struct SceneSelectionFrame *)0)->state_4d=
 extern u32 gSceneFrameAddress;
 extern struct LiveSelectionState gLiveSelection;
 extern void CommitSceneSelection(u32 result);
-__asm__(".global gSceneFrameAddress\n.set gSceneFrameAddress, 0x0200f450");
-__asm__(".global gLiveSelection\n.set gLiveSelection, 0x020020d0");
-__asm__(".global CommitSceneSelection\n.thumb_set CommitSceneSelection, 0x08066049");
 
 void CommitSceneSelectionAndContinue(void);
 void CommitSceneSelectionAndContinue(void)

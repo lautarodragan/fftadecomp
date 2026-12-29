@@ -6,7 +6,7 @@ extern const u32 gClearMemory;
 extern u8 ReadSaveByte(u16 index);
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 
-asm(".global gPolicyState\n.set gPolicyState,0x02015744");
+
 void RequestSaveGatedPolicyMode(u16 value)
 {
     u8 mode;

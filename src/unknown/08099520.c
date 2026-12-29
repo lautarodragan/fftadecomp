@@ -7,9 +7,7 @@ struct UnitCategoryView;
 struct BattleNode { struct BattleUnit *unit; };
 extern struct BattleNode *FindLowestEligibleUnitRecord(u32,const struct UnitCategoryView *);
 extern void SetUnitStateEDBit3(struct BattleUnit *,u8 enabled);
-__asm__(
-".global FindLowestEligibleUnitRecord\n.thumb_set FindLowestEligibleUnitRecord,0x080970E9\n"
-".global SetUnitStateEDBit3\n.thumb_set SetUnitStateEDBit3,0x080CE2F1\n");
+
 #endif
 
 

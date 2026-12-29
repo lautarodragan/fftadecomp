@@ -7,4 +7,3 @@ u32 CoreRegion_00121DE4(void)
 {
  return gSceneRoot->field_89c;
 }
-asm(".global gSceneRoot\n.set gSceneRoot,0x020159CC");

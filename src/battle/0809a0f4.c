@@ -25,14 +25,14 @@ extern void (*InitializePolicyBuffer)(void *buffer, void *context);
 extern void (*LoadPolicyData)(void *buffer, const void *data);
 extern const u8 gSelectedPolicy[];
 extern const u8 gDefaultPolicy[];
-__asm__(".global CreateBufferContext\n.thumb_set CreateBufferContext, 0x8021b1d");
-__asm__(".global AllocatePolicyBuffer\n.thumb_set AllocatePolicyBuffer, 0x808f79d");
-__asm__(".global GetUnitProperty\n.thumb_set GetUnitProperty, 0x80c92f1");
-__asm__(".global ReadUnitField\n.thumb_set ReadUnitField, 0x80c7ea5");
-__asm__(".global InitializePolicyBuffer\n.set InitializePolicyBuffer, 0x8394030");
-__asm__(".global LoadPolicyData\n.set LoadPolicyData, 0x8394038");
-__asm__(".global gSelectedPolicy\n.set gSelectedPolicy, 0x8391576");
-__asm__(".global gDefaultPolicy\n.set gDefaultPolicy, 0x8391584");
+
+
+
+
+
+
+
+
 
 
 /* Preserve repeated live unit queries and the original double first-buffer initialization. */

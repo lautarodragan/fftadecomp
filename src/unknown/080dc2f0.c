@@ -25,5 +25,3 @@ TaskNode *RemainingBand43_000DC2F0(void *record, u8 gate, u16 parameter,
     return CreateTaskInCurrentGroup(DefinitionLayerExitCallback, 16,
                                     (const u32 *)&event, parent);
 }
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-    ".global DefinitionLayerExitCallback\n.thumb_set DefinitionLayerExitCallback,0x080db6d1\n");

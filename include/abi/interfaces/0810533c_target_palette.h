@@ -1,5 +1,5 @@
-#ifndef FFTA_10533C_TARGET_PALETTE_H
-#define FFTA_10533C_TARGET_PALETTE_H
+#ifndef WORKER6_10533C_TARGET_PALETTE_H
+#define WORKER6_10533C_TARGET_PALETTE_H
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;

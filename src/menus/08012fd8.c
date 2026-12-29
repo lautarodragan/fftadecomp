@@ -1,67 +1,44 @@
-#include "ffta/types.h"
-struct StreamContext {
-    u8 unaccessed0[12];
-    u16 mode_flags;
-    u8 unaccessed14[22];
-    s16 depth;
-    u8 unaccessed38[14];
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08012FD8.c
+ * Original SHA-256: 0dbd872108c49853a63de1d798be4761224a8e39c5d3469ed8820d5fa97a3002
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x0C];
+    u16 flags_0C;
+    u8 unknown_0E[0x16];
+    s16 value;
+    u8 unknown_26[0x0E];
     u16 x;
     u16 y;
-    u8 phase;
-    u8 unaccessed57;
-    u16 flags;
-};
-extern struct StreamContext *gCurrentStream;
-extern const u8 gCursorOffsets[];
-extern const u8 gCursorDescriptor[];
-extern void SubmitCursor(const void *, u32, s32, u32,
-                         u32, u32, u32, u32, s32, u32, u32);
-__asm__(".global gCurrentStream\n.set gCurrentStream,0x0200918c\n"
-        ".global gCursorOffsets\n.set gCursorOffsets,0x0836d60c\n"
-        ".global gCursorDescriptor\n.set gCursorDescriptor,0x0851ba6a\n"
-        ".global SubmitCursor\n.thumb_set SubmitCursor,0x08001cf1");
-void EmitStreamCursor(void)
+    s8 phase;
+    u8 timer;
+    u16 flags_3A;
+} State08012FD8;
+
+extern State08012FD8 *data_0200918C;
+extern const u8 data_0836D60C[];
+extern const u8 data_0851BA6A[];
+
+void func_08001CF0(const void *source, s32 first, s32 second, u8 mode,
+                  u8 first_flag, u8 second_flag, u8 third_flag, u8 fourth_flag,
+                  u32 value, u8 count, u32 extra);
+
+/* Complete target: [0x08012FD8, 0x08013060), 136 bytes. */
+void func_08012FD8(void)
 {
-    struct StreamContext *initial_context = gCurrentStream;
-    register struct StreamContext *render_context __asm__("r3");
-    u8 *phase;
-    u8 old_phase;
-    u8 vertical_offset;
-    register const u8 *offsets __asm__("r3");
-    if (!(initial_context->flags & 1))
-        return;
-    offsets = gCursorOffsets;
-    __asm__("" : "+r"(offsets));
-    old_phase = initial_context->phase;
-    initial_context->phase = old_phase + 1;
-    {
-        register u32 table_value __asm__("r0") = (s32)(s8)old_phase;
-        /* Real ROM byte read; R0 is the signed index, then address, then byte. */
-        __asm__("add %0, %0, %1\n\tldrb %0, [%0]"
-                : "+r"(table_value) : "r"(offsets) : "cc", "memory");
-        vertical_offset = table_value + 10;
+    if (data_0200918C->flags_3A & 1) {
+        s8 offset = data_0836D60C[data_0200918C->phase++] + 10;
+
+        if (data_0200918C->flags_0C & 0x20)
+            offset -= 4;
+        func_08001CF0(data_0851BA6A, data_0200918C->x,
+                     (s8)offset + data_0200918C->y, 0,
+                     0, 0, 0, 0, data_0200918C->value, 0, 0);
+        data_0200918C->phase &= 0x1F;
     }
-    render_context = gCurrentStream;
-    __asm__("" : "+r"(render_context));
-    if (render_context->mode_flags & 32) {
-        u32 shifted_offset = (u32)vertical_offset << 24;
-        __asm__("" : "+r"(shifted_offset));
-        shifted_offset += 252u << 24;
-        vertical_offset = shifted_offset >> 24;
-    }
-    {
-        register const void *resource __asm__("r0") = gCursorDescriptor;
-        register u32 target_x __asm__("r1") = render_context->x;
-        s32 target_y;
-        u32 outgoing_zero;
-        __asm__("" : "+r"(resource), "+r"(target_x));
-        target_y = (s8)vertical_offset + render_context->y;
-        outgoing_zero = 0;
-        __asm__("" : "+r"(outgoing_zero) : "r"(target_y), "r"(resource), "r"(target_x));
-        SubmitCursor(resource, target_x, target_y, 0,
-                     outgoing_zero, outgoing_zero, outgoing_zero, outgoing_zero,
-                     render_context->depth, outgoing_zero, outgoing_zero);
-    }
-    phase = &gCurrentStream->phase;
-    *phase &= 31;
 }

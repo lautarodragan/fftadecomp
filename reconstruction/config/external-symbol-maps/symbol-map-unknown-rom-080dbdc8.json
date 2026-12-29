@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ProjectDefinitionCoordinates": {
-      "address": 134334853,
-      "kind": "thumb"
-    }
-  }
-}

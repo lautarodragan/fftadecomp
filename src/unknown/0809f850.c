@@ -1,5 +1,7 @@
 #include "abi/interfaces/08099a70_turn_selection.h"
 
+#define ADDRESS_0836D4BC 0x0836d4bc
+
 struct TurnWorkspaceTables { u8 fields_before_nodes[0xd6c]; volatile u32 nodes[26]; volatile u32 values[18]; };
 
 typedef void (*TurnCopyBytes)(void *destination, const void *source, u32 size);
@@ -14,7 +16,7 @@ void *ProcessSelectedBattleTurnRecords_0809F850(const void *setup)
     selected = RunBattleTurnManager(state);
     index = 0;
     if (index < (s32)TURN_WORD(state, 0)) {
-        TurnCopyBytes volatile *copy_cell = (TurnCopyBytes volatile *)0x0836d4bc;
+        TurnCopyBytes volatile *copy_cell = (TurnCopyBytes volatile *)ADDRESS_0836D4BC;
         u8 *source = state + 4;
         do {
             s32 byte_offset = index * 4;

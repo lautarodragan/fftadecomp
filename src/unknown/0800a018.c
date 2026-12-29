@@ -5,7 +5,7 @@ struct CurrentContentState {
     u16 current_index;
 };
 extern struct CurrentContentState gCurrentContentState;
-asm(".global gCurrentContentState\n.set gCurrentContentState,0x020020d0");
+
 u16 ReadCurrentContentIndex(void)
 {
     return gCurrentContentState.current_index;

@@ -14,12 +14,6 @@ extern u32 GetSelectedValue(void *);
 extern void StoreSelectedValue(u32);
 extern void ResetSelectionEvent(void *);
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
-asm(".global transaction\n.set transaction,0x020020d0");
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global GetEventRuntimePayloadField06\n.thumb_set GetEventRuntimePayloadField06,0x08065051");
-asm(".global GetSelectedValue\n.thumb_set GetSelectedValue,0x08065061");
-asm(".global StoreSelectedValue\n.thumb_set StoreSelectedValue,0x0806603d");
-asm(".global ResetSelectionEvent\n.thumb_set ResetSelectionEvent,0x08066029");
 
 void AdvanceSelectionEventContinuation(void)
 {

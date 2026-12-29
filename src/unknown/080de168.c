@@ -18,4 +18,3 @@ void QueueBattleActorCommandWithOptions(void *actor, u16 mode, u16 options,
 {
     QueueActorAction(actor, mode, direction, options);
 }
-__asm__(".global QueueActorAction\n.thumb_set QueueActorAction,0x0809836d\n");

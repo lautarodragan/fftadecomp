@@ -23,5 +23,3 @@ void DrawNativeIntroRow(NativeIntroDrawRow *row)
         }
     }
 }
-__asm__(".global RetailCall_080018a0\n.thumb_set RetailCall_080018a0,0x080018a1\n"
-        ".global RetailCall_08001f34\n.thumb_set RetailCall_08001f34,0x08001f35\n");

@@ -280,51 +280,51 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
     }
     return 0;
 }
-__asm__(".global CreateVariantInitial\n.thumb_set CreateVariantInitial,0x80e03f9");
-__asm__(".global CleanupVariantInputs\n.thumb_set CleanupVariantInputs,0x80d38b5");
-__asm__(".global PollVariantInitial\n.thumb_set PollVariantInitial,0x80e05dd");
-__asm__(".global ShouldSkipVariantSequence\n.thumb_set ShouldSkipVariantSequence,0x80d3b55");
-__asm__(".global GetVariantActor\n.thumb_set GetVariantActor,0x80dd47d");
-__asm__(".global RestoreVariantActorPresentation\n.thumb_set RestoreVariantActorPresentation,0x80de391");
-__asm__(".global ReadVariantActorPosition\n.thumb_set ReadVariantActorPosition,0x80dbdc9");
-__asm__(".global GetVariantTarget\n.thumb_set GetVariantTarget,0x80dd4a5");
-__asm__(".global ReadVariantActorDirection\n.thumb_set ReadVariantActorDirection,0x80dbc89");
-__asm__(".global CopyVariantOffsets\n.thumb_set CopyVariantOffsets,0x81443fd");
-__asm__(".global ReadVariantTargetDefinition\n.thumb_set ReadVariantTargetDefinition,0x80dd56d");
-__asm__(".global CreateVariantIndexedObject\n.thumb_set CreateVariantIndexedObject,0x80d5fd9");
-__asm__(".global CreateVariantObject\n.thumb_set CreateVariantObject,0x80d5cc1");
-__asm__(".global SetVariantObjectVariant\n.thumb_set SetVariantObjectVariant,0x8011119");
-__asm__(".global SetVariantObjectSortKey\n.thumb_set SetVariantObjectSortKey,0x8011059");
-__asm__(".global SetVariantObjectFlag8\n.thumb_set SetVariantObjectFlag8,0x80111a9");
-__asm__(".global SetVariantObjectHidden\n.thumb_set SetVariantObjectHidden,0x801115d");
-__asm__(".global CreateVariantPositioned\n.thumb_set CreateVariantPositioned,0x80d6099");
-__asm__(".global SetVariantPositionedOption\n.thumb_set SetVariantPositionedOption,0x80d6195");
-__asm__(".global CreateVariantStage\n.thumb_set CreateVariantStage,0x80dfd8d");
-__asm__(".global PollVariantPositioned\n.thumb_set PollVariantPositioned,0x80d6135");
-__asm__(".global ReleaseVariantObject\n.thumb_set ReleaseVariantObject,0x8011429");
-__asm__(".global CreateVariantActorSequence\n.thumb_set CreateVariantActorSequence,0x80ddf69");
-__asm__(".global ConfigureVariantRecord\n.thumb_set ConfigureVariantRecord,0x80dc12d");
-__asm__(".global IsVariantSequenceBusy\n.thumb_set IsVariantSequenceBusy,0x80d8b4d");
-__asm__(".global CountVariantTargets\n.thumb_set CountVariantTargets,0x80d8859");
-__asm__(".global ProjectVariantTarget\n.thumb_set ProjectVariantTarget,0x80dd749");
-__asm__(".global TestVariantTargetBit7\n.thumb_set TestVariantTargetBit7,0x80dd581");
-__asm__(".global SetVariantObjectCoordinates\n.thumb_set SetVariantObjectCoordinates,0x80107d5");
-__asm__(".global CreateVariantPalette\n.thumb_set CreateVariantPalette,0x80d4725");
-__asm__(".global PollVariantPalette\n.thumb_set PollVariantPalette,0x80d4775");
-__asm__(".global CreateVariantSecondary\n.thumb_set CreateVariantSecondary,0x80dcfe5");
-__asm__(".global IsVariantActorFinished\n.thumb_set IsVariantActorFinished,0x80de245");
-__asm__(".global PollVariantSecondary\n.thumb_set PollVariantSecondary,0x80dba5d");
-__asm__(".global VariantInitialResource\n.set VariantInitialResource,0x839f31c");
-__asm__(".global VariantOffsetTable\n.set VariantOffsetTable,0x8149e30");
-__asm__(".global VariantIndexTwoObject\n.set VariantIndexTwoObject,0x85028e0");
-__asm__(".global VariantSecondaryObject\n.set VariantSecondaryObject,0x8502630");
-__asm__(".global VariantFirstPositioned\n.set VariantFirstPositioned,0x839f370");
-__asm__(".global VariantInitialStage\n.set VariantInitialStage,0x839f428");
-__asm__(".global VariantActorSequenceResource\n.set VariantActorSequenceResource,0x839f424");
-__asm__(".global VariantPaletteSequence\n.set VariantPaletteSequence,0x894a76c");
-__asm__(".global VariantTargetStage\n.set VariantTargetStage,0x839f430");
-__asm__(".global VariantFollowupPositioned\n.set VariantFollowupPositioned,0x839f3a0");
-__asm__(".global VariantExtraPositioned\n.set VariantExtraPositioned,0x839f3d0");
-__asm__(".global VariantExtraStage\n.set VariantExtraStage,0x839f438");
-__asm__(".global VariantSecondaryRows\n.set VariantSecondaryRows,0x839f3e8");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".global VariantIndexedDestination\n.set VariantIndexedDestination,0x6017c00");

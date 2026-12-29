@@ -28,7 +28,7 @@ struct SelectionPayloadView {
 };
 extern struct ManagedSelectionView *gManagedSelection;
 extern void FreeCurrentTaskGroupAllocation_08005B40(void *allocation);
-__asm__(".global gManagedSelection\n.set gManagedSelection,0x0200f438\n.global FreeCurrentTaskGroupAllocation_08005B40\n.thumb_set FreeCurrentTaskGroupAllocation_08005B40,0x08005b41");
+
 typedef char work_buffer_offset_check[(u32)&((struct SelectionPayloadView *)0)->work_buffer0 == 148 ? 1 : -1];
 typedef char choice_offset_check[(u32)&((struct SelectionPayloadView *)0)->choice == 82 ? 1 : -1];
 typedef char option_offset_check[(u32)&((struct SelectionPayloadView *)0)->option == 105 ? 1 : -1];

@@ -1,3 +1,7 @@
+#define ADDRESS_08398288 0x08398288
+#define ADDRESS_083982A0 0x083982A0
+#define ADDRESS_083982BC 0x083982BC
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
 typedef struct Event {u16 phase,pad;void *record;u8 pad8[12];u16 mode;} Event;
 typedef struct Work {u8 mode,pad1;s16 x,y;u16 unknown6;void *coordinate_child,*record;u32 opaque16;void *window,*secondary,*aux;} Work;
@@ -18,12 +22,12 @@ u32 RemainingBand43_000E8A30(void *parent,Event *event,Work *work) {
         u32 flags;
         register s32 advanced_phase asm("r0");
         if((u8)RetailCall_080dd580(work->record)) {
-            work->window=RetailCall_080d6098(work->x,work->y,0,1,1,&work->opaque16,(void*)0x08398288,parent);
+            work->window=RetailCall_080d6098(work->x,work->y,0,1,1,&work->opaque16,(void*)ADDRESS_08398288,parent);
             flags=(work->mode&1)?16:8;
-            work->aux=RetailCall_080dfd8c((void*)0x083982BC,1,flags|4,0,parent);
+            work->aux=RetailCall_080dfd8c((void*)ADDRESS_083982BC,1,flags|4,0,parent);
         }
         flags=(work->mode&1)?4:2;
-        work->secondary=RetailCall_080dcfe4(work->record,(void*)0x083982A0,12,20,flags,parent,0);
+        work->secondary=RetailCall_080dcfe4(work->record,(void*)ADDRESS_083982A0,12,20,flags,parent,0);
         advanced_phase=event->phase+1;
         asm("" : "+r"(advanced_phase));
         next_phase=advanced_phase;
@@ -44,4 +48,3 @@ store_phase:
     }
     return 0;
 }
-asm(".global RetailCall_080d6098\n.thumb_set RetailCall_080d6098, 0x080d6099\n.global RetailCall_080d6134\n.thumb_set RetailCall_080d6134, 0x080d6135\n.global RetailCall_080dba5c\n.thumb_set RetailCall_080dba5c, 0x080dba5d\n.global RetailCall_080dcfe4\n.thumb_set RetailCall_080dcfe4, 0x080dcfe5\n.global RetailCall_080dd580\n.thumb_set RetailCall_080dd580, 0x080dd581\n.global RetailCall_080dd748\n.thumb_set RetailCall_080dd748, 0x080dd749\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c, 0x080dfd8d\n");

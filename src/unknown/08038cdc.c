@@ -8,4 +8,3 @@ u32 GetOriginalSceneSelectorCategory(u32 selector)
     asm("" : "+r"(shifted_selector));
     return SceneSelectorCategoryTable[(shifted_selector >> 22) - 4];
 }
-asm(".set SceneSelectorCategoryTable,0x08391ca4\n");

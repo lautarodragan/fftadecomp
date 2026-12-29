@@ -34,9 +34,3 @@ void UpdateUnitTaskStatusIndicators(const struct UnitStatusFlagView *unit)
         QueueDmaFixedSource32(request, 0, 0x06013d60, 8);
     }
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n"
-    ".global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080C82B9\n"
-    ".global UnitField27HasBit6\n.thumb_set UnitField27HasBit6,0x080C832D\n"
-    ".global TakeUnitTaskRingRecord\n.thumb_set TakeUnitTaskRingRecord,0x0802BA09\n"
-    ".global QueueDmaCopy32\n.thumb_set QueueDmaCopy32,0x08000ADD\n"
-    ".global QueueDmaFixedSource32\n.thumb_set QueueDmaFixedSource32,0x08000B69\n");

@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct TaskNode TaskNode;
@@ -26,36 +28,7 @@ extern u32 ReadDisplayHighMaskWord(u8);
 extern const u8 gOpeningCounts[],gPositionedIds[],gPaletteParameters[],gInitialOrdinals[],gSpawnDelays[],gStageSequences[];
 extern const void *const gOpeningSequences[],*const gPositionedSequences[],*const gAuxiliarySequences[];
 extern const u8 gModelResource[],gPaletteSequence[],gChildEntry[];
-__asm__(
- ".global gOpeningCounts\n.set gOpeningCounts,0x083965dc\n"
- ".global gOpeningSequences\n.set gOpeningSequences,0x083965d0\n"
- ".global gPositionedIds\n.set gPositionedIds,0x083967d8\n"
- ".global gPositionedSequences\n.set gPositionedSequences,0x083967c0\n"
- ".global gAuxiliarySequences\n.set gAuxiliarySequences,0x083967e4\n"
- ".global gPaletteParameters\n.set gPaletteParameters,0x083967f3\n"
- ".global gInitialOrdinals\n.set gInitialOrdinals,0x083967f0\n"
- ".global gSpawnDelays\n.set gSpawnDelays,0x083967de\n"
- ".global gStageSequences\n.set gStageSequences,0x08396824\n"
- ".global gModelResource\n.set gModelResource,0x088f4674\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x0894aba0\n"
- ".global gChildEntry\n.set gChildEntry,0x080e3ac9\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x080d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x080e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x080d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x080e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x080dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x08005b6d\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x080d7221\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x080d6099\n"
- ".global PollPositionedDefinitionTask\n.thumb_set PollPositionedDefinitionTask,0x080d6135\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x080d3e9d\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x080d3f09\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x080d4725\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x080d4775\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080dfd8d\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x080035a9\n"
-);
+
 s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E3C0C");
 s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
@@ -111,7 +84,7 @@ s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *
   work->palette=PollDefinitionPalette(work->palette);
   if(--work->ordinal!=0)break;
   mask=ReadDisplayHighMaskWord(2);
-  display=(u16 *)0x03000940;
+  display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;*display=value;
   work->delay=1;
   count=CountDefinitionTargets(work->actor,0);work->count=count;

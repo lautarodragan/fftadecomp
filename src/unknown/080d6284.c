@@ -32,4 +32,3 @@ struct TaskNode *CreateDefinitionPointTransition(void *object,const u16 *first_p
     event.parameters=&parameters;
     return CreateDefinitionTask(AdvanceDefinitionPointTransition,76,&event,parent);
 }
-__asm__(".global AdvanceDefinitionPointTransition\n.thumb_set AdvanceDefinitionPointTransition,0x080d5595\n.global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x08005b6d");

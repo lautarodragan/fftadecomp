@@ -11,5 +11,3 @@ struct BattleChoiceContext {
 };
 extern u32 ReadRandomValue(void);
 extern s32 DirectionFromCoordinateDelta(s8, s8);
-__asm__(".global ReadRandomValue\n.thumb_set ReadRandomValue,0x08002805\n"
-        ".global DirectionFromCoordinateDelta\n.thumb_set DirectionFromCoordinateDelta,0x0809d6bd\n");

@@ -14,7 +14,7 @@ extern void PopulateDescriptorPanel(void *,void *,void *);
 extern void SetDescriptorPanelMode(void *,unsigned);
 extern unsigned RegisterDescriptorCallback(void (*)(void),void *);
 extern void DescriptorPanelCallback(void);
-__asm__(".global gDescriptorCopy\n.set gDescriptorCopy,0x0836d4bc\n.global gPanelTemplates\n.set gPanelTemplates,0x08393890\n.global gPanelDimensions\n.set gPanelDimensions,0x08393910\n.global gPanelRoot\n.set gPanelRoot,0x0200f44c\n.global InvokeDescriptorCopy\n.thumb_set InvokeDescriptorCopy,0x08142251\n.global QueryPanelStorage\n.thumb_set QueryPanelStorage,0x08013b51\n.global AllocatePanelStorage\n.thumb_set AllocatePanelStorage,0x08005b29\n.global CreateDescriptorPanel\n.thumb_set CreateDescriptorPanel,0x08017491\n.global PopulateDescriptorPanel\n.thumb_set PopulateDescriptorPanel,0x08013b7d\n.global SetDescriptorPanelMode\n.thumb_set SetDescriptorPanelMode,0x08016c91\n.global RegisterDescriptorCallback\n.thumb_set RegisterDescriptorCallback,0x080098f5\n.global DescriptorPanelCallback\n.thumb_set DescriptorPanelCallback,0x080603f5");
+
 void InitializeMenuPanelDescriptor(u8 *context) {
  CopyFunction *copy_cell=&gDescriptorCopy;
  CopyFunction copy_function;

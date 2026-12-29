@@ -3,13 +3,13 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 extern int CollectContextListPayloadsAt10(const u8 *context, u8 **nodes);
-asm(".global CollectContextListPayloadsAt10\n.thumb_set CollectContextListPayloadsAt10, 0x08099cdd");
+
 extern u8 UnitStateEAHasBit3(const u8 *unit);
-asm(".global UnitStateEAHasBit3\n.thumb_set UnitStateEAHasBit3, 0x080cdbcd");
+
 extern u8 ReadUnitCounterE6(const u8 *unit);
-asm(".global ReadUnitCounterE6\n.thumb_set ReadUnitCounterE6, 0x080ce411");
+
 extern u8 CanBattleUnitTakeTurn(const u8 *unit);
-asm(".global CanBattleUnitTakeTurn\n.thumb_set CanBattleUnitTakeTurn, 0x0812e4a9");
+
 
 u8 *SelectEligibleContextListNode(const u8 *context, u8 **selected_unit)
 {

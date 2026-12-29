@@ -1,10 +1,12 @@
+#define ADDRESS_080EFAB1 0x080efab1
+
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef int s32;
 typedef struct {u16 phase,pad;void *actor;u32 ordinal,flags,unknown16;u16 definition,variant;u32 unknown24;}Event;
 typedef struct {u16 ordinal;u8 count,flag,variant,opaque5[7];void *child,*actor;}Work;
-extern u32 GetTargetCount(void*) asm("0x080dd495");
-extern void Cleanup(void) asm("0x080d38b5");
-extern void *PollChild(void*) asm("0x080e051d");
-extern void *CreateCallback(void*,u32,const void*,void*) asm("0x08005b6d");
+extern u32 GetTargetCount(void*) asm("GetTargetCount");
+extern void Cleanup(void) asm("Cleanup");
+extern void *PollChild(void*) asm("PollChild");
+extern void *CreateCallback(void*,u32,const void*,void*) asm("CreateCallback");
 s32 OriginalAuthoredAction_0010A4B0(void *parent,Event *event,Work *work)
 {
  Event child_event;
@@ -31,7 +33,7 @@ s32 OriginalAuthoredAction_0010A4B0(void *parent,Event *event,Work *work)
    if(work->ordinal==0)child_event.variant=0;
    child_event.actor=work->actor;
    child_event.ordinal=work->ordinal;
-   work->child=CreateCallback((void*)0x080efab1,44,&child_event,parent);
+   work->child=CreateCallback((void*)ADDRESS_080EFAB1,44,&child_event,parent);
   }
   break;
  }

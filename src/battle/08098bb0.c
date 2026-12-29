@@ -9,7 +9,7 @@ extern u32 UnitStateE8HasBit6(const void *);
 extern u32 UnitStateEDBit6(const void *);
 extern u32 UnitField27HasBit13(const void *);
 extern u32 TestUnitC84C0(const void *);
-__asm__(".global TestUnitC84C0\n.thumb_set TestUnitC84C0,0x080c84c1\n");
+
 
 /* Count an actor passing the observed unit gates and caller-specified filters. */
 u32 CountFilteredActor(BattleActor *actor, ActorCountFilter *output)

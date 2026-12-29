@@ -1,3 +1,5 @@
+#define ADDRESS_0200F44C 0x0200F44C
+
 extern void DestroyNativeMenuPanelTask(void *) asm("destroy");
 void ReleaseNativeMenuPanel(unsigned char *) asm("CoreRegion30_0005FD04");
 void ReleaseNativeMenuPanel(unsigned char *panel)
@@ -8,7 +10,7 @@ void ReleaseNativeMenuPanel(unsigned char *panel)
     unsigned offset;
     register unsigned final_index asm("r4");
     DestroyNativeMenuPanelTask(*(void **)(panel + 148));
-    root = *(unsigned char **)0x0200F44C;
+    root = *(unsigned char **)ADDRESS_0200F44C;
     asm("" : "+r"(root));
     offset = 4 * panel[6];
     entries = root + 8;
@@ -21,4 +23,3 @@ void ReleaseNativeMenuPanel(unsigned char *panel)
     asm("" : "+r"(final_index));
     flags[final_index] = 1;
 }
-__asm__(".thumb_set destroy,0x08005b41");

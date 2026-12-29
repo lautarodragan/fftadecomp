@@ -8,5 +8,5 @@ typedef struct {
 typedef char assert_flags_offset[((u32)&((EffectContext *)0)->flags==0x26)?1:-1];
 /* Existing equipment-selection effect; its frame and output remain untouched. */
 void ApplyEquipmentSelectionEffect(EffectContext *context);
-__asm__(".global ApplyEquipmentSelectionEffect\n.thumb_set ApplyEquipmentSelectionEffect,0x0813325d\n");
+
 #endif

@@ -48,7 +48,7 @@ extern void QueueDmaCopy32(struct DmaRequest *, u32, u32, u16);
 extern void QueueDmaSequence16(struct DmaRequest *, u32, u32, u16,
                               u16, u16, u16);
 extern void StageDmaChannelTransfer(u32, u32, u32, u32);
-asm(".global gBattleState\n.set gBattleState,0x03000940\n.global gTransferState\n.set gTransferState,0x030008b0\n.global gDefaultPhaseTable\n.set gDefaultPhaseTable,0x08394088\n.global gCategoryFivePhaseTable\n.set gCategoryFivePhaseTable,0x08394096\n.global gSnapshotContentBank\n.set gSnapshotContentBank,0x083c1834\n.global gSequenceSources\n.set gSequenceSources,0x08394058\n.global gSequenceMetadata\n.set gSequenceMetadata,0x08394070\n.global gPaletteDestination\n.set gPaletteDestination,0x03003920\n.global gClearRoutine\n.set gClearRoutine,0x0836d4b8\n.global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global AllocateSnapshot\n.thumb_set AllocateSnapshot,0x08022841\n.global CallClear\n.thumb_set CallClear,0x0814224d\n.global CallCopy\n.thumb_set CallCopy,0x08142251\n.global LoadSnapshotContent\n.thumb_set LoadSnapshotContent,0x08005319\n.global GetPaletteBank\n.thumb_set GetPaletteBank,0x080cbabd\n.global QueueDmaCopy32\n.thumb_set QueueDmaCopy32,0x08000add\n.global QueueDmaSequence16\n.thumb_set QueueDmaSequence16,0x08000bad\n.global StageDmaChannelTransfer\n.thumb_set StageDmaChannelTransfer,0x08000d49");
+
 
 struct BattlePhaseSnapshot *CreateBattlePhaseSnapshot(
     const struct BattleSnapshotDefinition *definition)

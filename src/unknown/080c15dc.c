@@ -24,7 +24,7 @@ typedef char PositionSize[sizeof(union BattleRecordPosition) == 1 ? 1 : -1];
 typedef char CountOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.count == 0x54d0 ? 1 : -1];
 typedef char PositionOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.position == 0x54d1 ? 1 : -1];
 extern struct BattleActionRecordView gBattleActionRecordView;
-__asm__(".global gBattleActionRecordView\n.set gBattleActionRecordView,0x020101f8");
+
 void RecordBattlePositionTag(u8 x, u8 y, u8 option)
 {
     union BattleRecordCount old_count;

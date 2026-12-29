@@ -9,4 +9,3 @@ void SetPositionedTaskHalfword12(struct Task *task,u16 value)
     struct PositionedTaskPrefix *payload=GetTaskPayload(task);
     payload->halfword12=value;
 }
-__asm__(".global GetTaskPayload\n.thumb_set GetTaskPayload,0x08005bfd");

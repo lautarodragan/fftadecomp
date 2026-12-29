@@ -22,35 +22,7 @@ extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
 extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[],gStageSequence[],gPositionSequence[],gResource[],gAuxiliarySequence[],gPaletteSequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CreateDefinitionFadeTask\n.thumb_set CreateDefinitionFadeTask,0x80dfd69\n"
- ".global PollDefinitionFadeTask\n.thumb_set PollDefinitionFadeTask,0x80dfed9\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x8005bb1\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global ClearRelatedRecordFlags\n.thumb_set ClearRelatedRecordFlags,0x80edb81\n"
- ".global PollAndReleasePositionedDefinitionTask\n.thumb_set PollAndReleasePositionedDefinitionTask,0x80d6135\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x8005b59\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global CreateActionEffectChild\n.thumb_set CreateActionEffectChild,0x80edb99\n"
- ".global PollAndReleaseActionEffectChild\n.thumb_set PollAndReleaseActionEffectChild,0x80edbdd\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8398de8\n"
- ".global gChildEntry\n.set gChildEntry,0x80eafc9\n"
- ".global gStageSequence\n.set gStageSequence,0x8398e48\n"
- ".global gPositionSequence\n.set gPositionSequence,0x8398e18\n"
- ".global gResource\n.set gResource,0x88f4e9c\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gPaletteSequence\n.set gPaletteSequence,0x8949074\n"
-);
+
 typedef char WorkSize[sizeof(struct SequenceWork)==48?1:-1];
 s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EB1D4");
 s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)

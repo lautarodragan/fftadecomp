@@ -16,7 +16,7 @@ struct BattleActorPosition {
 
 typedef char ActorXOffsetCheck[((u32)&((struct BattleActorPosition *)0)->x_fixed == 8) ? 1 : -1];
 extern int ReadActorCellValue(struct BattleActorPosition *actor, int x, int y);
-__asm__(".global ReadActorCellValue\n.thumb_set ReadActorCellValue,0x08099c1d\n");
+
 
 void SetContentEntryPosition(struct BattleActorPosition *actor, s8 x, s8 y)
 {

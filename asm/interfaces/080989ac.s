@@ -1,0 +1,12 @@
+.syntax unified
+.thumb
+.global CoordinateOccupantCallback
+.thumb_set CoordinateOccupantCallback, 0x0809abb1
+.global Import_080989AC_CheckCoordinateGate
+.thumb_set Import_080989AC_CheckCoordinateGate, 0x08097505
+.global Import_080989AC_ReadGridCell
+.thumb_set Import_080989AC_ReadGridCell, 0x08149385
+.global Import_080989AC_TraceRoute
+.thumb_set Import_080989AC_TraceRoute, 0x081492d1
+.global Import_080989AC_VisitActors
+.thumb_set Import_080989AC_VisitActors, 0x080c7cc1

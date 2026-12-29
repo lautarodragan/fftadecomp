@@ -11,4 +11,3 @@ typedef struct EffectContext {
 } EffectContext;
 extern int EvaluateEffectFormula(void *actor, void *target, u16 parameter12,
                                  u16 parameter14, u16 extra, u8 mode);
-asm(".global EvaluateEffectFormula\n.thumb_set EvaluateEffectFormula, 0x081307f5");

@@ -48,8 +48,3 @@ void Source52_00011428(struct DefinitionListNode *node_pointer)
         next->previous = previous;
     node->entry_state = 0;
 }
-
-asm(".global gDefinitionObjectList0\n.set gDefinitionObjectList0,0x02009178\n"
-    ".global gDefinitionObjectList1\n.set gDefinitionObjectList1,0x0200917C\n"
-    ".global gDefinitionObjectList2\n.set gDefinitionObjectList2,0x02009174\n"
-    ".global gDefinitionObjectList3\n.set gDefinitionObjectList3,0x02009180\n");

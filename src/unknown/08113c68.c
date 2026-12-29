@@ -1,3 +1,5 @@
+#define ADDRESS_0894DC00 0x0894DC00
+
 typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
 typedef struct Event {u16 phase;} Event;
 typedef struct Work {u16 timer,pad;u32 unknown4;void *child;} Work;
@@ -16,7 +18,7 @@ u32 RemainingBand43_00113C68(void *parent,Event *event,Work *work) {
         remaining=work->timer-1;
         work->timer=remaining;
         if((u16)remaining!=0) break;
-        work->child=RetailCall_080d3e9c((void *)0x0894DC00,parent);
+        work->child=RetailCall_080d3e9c((void *)ADDRESS_0894DC00,parent);
         advanced_phase=event->phase+1;
         asm("" : "+r"(advanced_phase));
         next_phase=advanced_phase;
@@ -38,4 +40,3 @@ store_phase:
     }
     return 0;
 }
-asm(".global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c,0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08,0x080d3f09\n");

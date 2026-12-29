@@ -5,7 +5,7 @@ struct Selection {u16 state,depth;u16 stack[32];u8 gap[13];u8 pending;u8 gap82[6
 extern struct Selection *gSelection;
 extern u8 IsSelectionUnavailable(void);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global IsSelectionUnavailable\n.thumb_set IsSelectionUnavailable,0x8061dd1");
+
 void ValidateAndQueueSceneSelection(void)
 {
     struct Selection *selection = gSelection;

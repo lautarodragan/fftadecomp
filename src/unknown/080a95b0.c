@@ -13,7 +13,7 @@ struct ProgressRecord {
 };
 
 extern u32 GetListNodeWord(const void *node);
-__asm__(".global GetListNodeWord\n.thumb_set GetListNodeWord, 0x080c7b75");
+
 
 /* Record roles remain tentative. Returning zero stops the real list visitor. */
 u32 QueryPendingRecord(const void *node, u32 *found)

@@ -20,4 +20,3 @@ void SequenceBattleActorDirection(BattleActionActor *actor, s8 direction)
     QueueActorAction(actor, 10, direction, 0);
     QueueActorAction(actor, 9, actor->direction, 0);
 }
-__asm__(".global QueueActorAction\n.thumb_set QueueActorAction,0x0809836d\n");

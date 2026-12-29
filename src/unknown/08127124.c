@@ -90,23 +90,3 @@ u32 ProcessSceneCoordinateCommand(void *unused_context, struct SceneCoordinateCo
     }
     return 0;
 }
-asm(".global ResolveSceneCommandActor\n.thumb_set ResolveSceneCommandActor,0x08125579\n"
-    ".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x08096d7d\n"
-    ".global FindPrimaryBattleActor\n.thumb_set FindPrimaryBattleActor,0x08099561\n"
-    ".global LoadSceneCoordinatePath\n.thumb_set LoadSceneCoordinatePath,0x08124df1\n"
-    ".global AllocateSceneTaskBytes\n.thumb_set AllocateSceneTaskBytes,0x08121b65\n"
-    ".global ReleaseSceneTaskAllocation\n.thumb_set ReleaseSceneTaskAllocation,0x08121b79\n"
-    ".global GetSceneBattleWorkBuffer\n.thumb_set GetSceneBattleWorkBuffer,0x08121be9\n"
-    ".global SubmitSceneWorkPaths\n.thumb_set SubmitSceneWorkPaths,0x0809d129\n"
-    ".global WriteSceneWorkOwnedHalfwords\n.thumb_set WriteSceneWorkOwnedHalfwords,0x0809d98d\n"
-    ".global WriteSceneWorkOwnedByte\n.thumb_set WriteSceneWorkOwnedByte,0x0809d9d9\n"
-    ".global ContainsSceneWorkKey\n.thumb_set ContainsSceneWorkKey,0x0809d96d\n"
-    ".global FillScenePathWords\n.thumb_set FillScenePathWords,0x08126ed9\n"
-    ".global gIWRAMClear\n.set gIWRAMClear,0x0836d4b8\n"
-    ".global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n"
-    ".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-    ".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n"
-    ".global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n"
-    ".global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n"
-    ".global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n");

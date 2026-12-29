@@ -24,8 +24,3 @@ void RefreshActorDirectionForFlags(struct BattleActorView *owner, u8 direction)
         }
     }
 }
-asm(".global ResolveEffectActor\n.thumb_set ResolveEffectActor,0x080dd351\n"
-    ".global UpdateActorActionAutomatic\n.thumb_set UpdateActorActionAutomatic,0x0809a2d9\n"
-    ".global ApplyActorMotionState\n.thumb_set ApplyActorMotionState,0x0809836d\n"
-    ".global ApplyActorFlagMasks\n.thumb_set ApplyActorFlagMasks,0x0809a571\n"
-    ".global RefreshActorPresentation\n.thumb_set RefreshActorPresentation,0x0809a531\n");

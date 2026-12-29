@@ -15,4 +15,3 @@ typedef char MissionItemRecordSize[(sizeof(struct MissionInventoryRecord) == 4) 
 typedef char MissionItemCountOffset[((u32)&((struct MissionItemChoiceContext*)0)->item_count == 0x11aa) ? 1 : -1];
 typedef char MissionItemListOffset[((u32)&((struct MissionItemChoiceContext*)0)->items == 0x1248) ? 1 : -1];
 extern struct MissionItemChoiceContext *gMissionItemChoices;
-__asm__(".global gMissionItemChoices\n.set gMissionItemChoices,0x0200f448");

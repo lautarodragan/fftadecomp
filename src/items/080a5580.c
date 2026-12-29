@@ -3,15 +3,15 @@ typedef struct {u8 unknown0[248];u8 facing;} Unit;
 typedef struct {Unit *unit;u8 unknown4[4];s16 x,y,z;u8 unknown14[17];s8 facing;} Actor;
 typedef struct {Actor *actor;u32 unknown4;void *auxiliary;u16 flags,result;u8 unknown16[14];s16 effect_a,effect_b;u8 unknown34[10];} Result;
 typedef struct {Actor *source;u8 unknown4[6];u8 origin_x,origin_y;u8 unknown12[4];u16 mode,ability;s16 x,y,z;u8 unknown26[6];Result records[15];u8 unknown692[12];u8 count;} Transaction;
-u8 Category(Unit*,u16) __asm__("RetailCall_0812ee98");
-s8 Direction(s8,s8) __asm__("RetailCall_0809d6bc");
-void Action(Actor*,u16,s8,u16) __asm__("RetailCall_0809836c");
-void Reaction(s8,s8,s8*,s8*) __asm__("RetailCall_080a1d84");
-void SetEffect(Actor*,u16,u16) __asm__("RetailCall_0809a570");
-void UpdateDirection(Actor*,s8,u32) __asm__("RetailCall_0809d854");
-void Effect(s32,s32,s32,s32,s32) __asm__("RetailCall_080a92e4");
-s32 AbilityProperty(u32,u32) __asm__("RetailCall_080ca7a4");
-void Sound(u32) __asm__("RetailCall_08141520");void ChannelSound(u32,u32) __asm__("RetailCall_08141570");
+u8 Category(Unit*,u16) ;
+s8 Direction(s8,s8) ;
+void Action(Actor*,u16,s8,u16) ;
+void Reaction(s8,s8,s8*,s8*) ;
+void SetEffect(Actor*,u16,u16) ;
+void UpdateDirection(Actor*,s8,u32) ;
+void Effect(s32,s32,s32,s32,s32) ;
+s32 AbilityProperty(u32,u32) ;
+void Sound(u32) ;void ChannelSound(u32,u32) ;
 /* Coordinates store five fractional bits. Differences narrow to signed bytes
  * before choosing a facing; callbacks require fresh actor/flag loads. */
 void ApplyBattleResultFeedback(Transaction *transaction)
@@ -92,5 +92,3 @@ void ApplyBattleResultFeedback(Transaction *transaction)
  }
 }
 typedef char CheckResult[(sizeof(Result)==44)?1:-1];
-
-asm(".global RetailCall_0809836c\n.thumb_set RetailCall_0809836c,0x0809836d\n.global RetailCall_0809a570\n.thumb_set RetailCall_0809a570,0x0809a571\n.global RetailCall_0809d6bc\n.thumb_set RetailCall_0809d6bc,0x0809d6bd\n.global RetailCall_0809d854\n.thumb_set RetailCall_0809d854,0x0809d855\n.global RetailCall_080a1d84\n.thumb_set RetailCall_080a1d84,0x080a1d85\n.global RetailCall_080a92e4\n.thumb_set RetailCall_080a92e4,0x080a92e5\n.global RetailCall_080ca7a4\n.thumb_set RetailCall_080ca7a4,0x080ca7a5\n.global RetailCall_0812ee98\n.thumb_set RetailCall_0812ee98,0x0812ee99\n.global RetailCall_08141520\n.thumb_set RetailCall_08141520,0x08141521\n.global RetailCall_08141570\n.thumb_set RetailCall_08141570,0x08141571\n");

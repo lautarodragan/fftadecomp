@@ -16,7 +16,7 @@ f0b557464e464546e0b4071c00208246814649468800391c44310d1828680028
 25f79aff002038610124a246f868eaf719fef860504638bc9846a146aa46f0bc
 02bc0847
 */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct MotionInterpolator {
     s32 value;

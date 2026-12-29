@@ -31,7 +31,7 @@ typedef char AdvanceOffset[(u32)&((struct BattleActionRecordView *)0)->window.fi
 typedef char ActionOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.action == 0x54d8 ? 1 : -1];
 typedef char EquipmentOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.equipment == 0x54da ? 1 : -1];
 extern struct BattleActionRecordView gBattleActionRecordView;
-__asm__(".global gBattleActionRecordView\n.set gBattleActionRecordView,0x020101f8");
+
 void RecordBattleActionRequestTag(u8 x, u8 y, u32 action, u32 equipment, u8 option)
 {
     union BattleRecordCount old_count;

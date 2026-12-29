@@ -1,3 +1,7 @@
+#define ADDRESS_083915CC 0x083915cc
+#define ADDRESS_08394038 0x08394038
+#define ADDRESS_08394040 0x08394040
+
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -31,14 +35,14 @@ extern void UpdateObjectCoordinates(struct BattleObject *, s32, s32, s32);
 extern void VisitBattleRecords(struct ListOwner *, NodeCallback, void *);
 extern u32 VisitRecordOwner(const struct ListOwner *, const void *);
 extern u32 UpdateBattleRecordObject(u32, void *);
-__asm__(".global UpdateObjectCoordinates\n.thumb_set UpdateObjectCoordinates,0x0808efcd\n.global VisitBattleRecords\n.thumb_set VisitBattleRecords,0x080c7cc1\n.global VisitRecordOwner\n.thumb_set VisitRecordOwner,0x0809abe9\n.global UpdateBattleRecordObject\n.thumb_set UpdateBattleRecordObject,0x08097f05");
+
 typedef char slot_size_check[sizeof(struct BattleObjectSlot)==16?1:-1];
 typedef char slot_start_check[(u32)&((struct BattleRegistry *)0)->slots==916?1:-1];
 /* Reload slot fields after opaque callbacks; they are live shared RAM. */
 void UpdateBattleActionObjects(struct BattleRegistry *registry)
 {
-    const ObjectWordCallback *first_callback = (const ObjectWordCallback *)0x08394038;
-    const u32 *descriptors = (const u32 *)0x083915cc;
+    const ObjectWordCallback *first_callback = (const ObjectWordCallback *)ADDRESS_08394038;
+    const u32 *descriptors = (const u32 *)ADDRESS_083915CC;
     struct BattleObjectSlot *slot = registry->slots;
     s32 remaining = 1;
     struct RecordVisitContext visit;
@@ -53,7 +57,7 @@ void UpdateBattleActionObjects(struct BattleRegistry *registry)
             /* Original forms the complete word index before byte scaling. */
             __asm__("" : "+r"(descriptor_word_index));
             (*first_callback)(object, descriptors[descriptor_word_index]);
-            (*(const ObjectWordCallback *)0x08394040)(slot->object, 1);
+            (*(const ObjectWordCallback *)ADDRESS_08394040)(slot->object, 1);
             UpdateObjectCoordinates(slot->object, slot->x, slot->y, slot->z);
         }
         ++slot;
@@ -70,5 +74,3 @@ void UpdateBattleActionObjects(struct BattleRegistry *registry)
         VisitBattleRecords(registry->records, VisitRecordOwner, &visit);
     }
 }
-
-__asm__(".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");

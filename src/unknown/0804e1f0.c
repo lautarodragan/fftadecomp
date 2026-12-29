@@ -17,4 +17,3 @@ void ResetMenuTransitionAndCursor(void *task)
  if(menu[8]<=8)EnablePrimaryMenuCursor(menu);
  if(menu[8]==1)RefreshModeOneSelection(menu);
 }
-asm(".global GetMenuTaskPayload\n.thumb_set GetMenuTaskPayload,0x08005bfd\n.global EnablePrimaryMenuCursor\n.thumb_set EnablePrimaryMenuCursor,0x08050e35\n.global RefreshModeOneSelection\n.thumb_set RefreshModeOneSelection,0x08050e55");

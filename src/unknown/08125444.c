@@ -2,7 +2,7 @@
 static inline struct Unit *SelectRestoreUnit(u8 selector)
 {
     if(selector==255) {
-        struct Unit *unit=(struct Unit*)0x02000080;
+        struct Unit *unit=(struct Unit*)ADDRESS_02000080;
         int index;
         for(index=0;index<24;++index,++unit) if(unit->flags40&1024) return unit;
         return 0;

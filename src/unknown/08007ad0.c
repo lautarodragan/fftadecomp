@@ -10,7 +10,7 @@ extern u32 BiosArcTan2(s32, s32);
 extern s32 DivideSigned(s32, s32);
 extern s32 ReadAngleX(u8);
 extern s32 ReadAngleY(u8);
-asm(".global BiosArcTan2\n.thumb_set BiosArcTan2,0x08141861\n.global DivideSigned\n.thumb_set DivideSigned,0x081426b9\n.global ReadAngleX\n.thumb_set ReadAngleX,0x08007a61\n.global ReadAngleY\n.thumb_set ReadAngleY,0x08007a4d");
+
 
 void AdvanceBattleCoordinateStep(struct CoordinateStep *state)
 {

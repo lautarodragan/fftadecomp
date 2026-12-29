@@ -12,7 +12,7 @@ struct RestoredBattleBytes {
 };
 extern struct RestoredBattleBytes gBattleState;
 extern void FreeSavedState(void *memory);
-asm(".global gBattleState\n.set gBattleState,0x03000940\n.global FreeSavedState\n.thumb_set FreeSavedState,0x08022855");
+
 void ReleaseBattleSavedState(struct BattleSavedState *state)
 {
     if (state->owned_allocation != 0)

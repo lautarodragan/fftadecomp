@@ -4,7 +4,7 @@ typedef unsigned short u16;
 extern unsigned UnitField27HasBit14(const void *unit);
 extern unsigned UnitField27HasBit6(const void *unit);
 /* Verified declaration-only original targets; no instructions emitted. */
-asm(".global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9\n.global UnitField27HasBit6\n.thumb_set UnitField27HasBit6,0x080c832d");
+
 
 
 /* These are observed halfword marker codes; the surrounding layout is unknown. */

@@ -18,7 +18,7 @@ typedef char CoordinateSize[sizeof(struct CoordinatePair)==8?1:-1];
 extern s32 SearchCandidate(struct CandidateChoice *,struct Actor *,s32,s32,struct Actor **,struct CoordinatePair *,u32);
 extern u32 HasUnitStatus15(const void *);
 extern u32 NextRandom15(void);
-__asm__(".global SearchCandidate\n.thumb_set SearchCandidate,0x080a0ded\n.global HasUnitStatus15\n.thumb_set HasUnitStatus15,0x080c8241\n.global NextRandom15\n.thumb_set NextRandom15,0x08002805");
+
 
 u32 AdvanceBattleCandidateSelection(struct CandidateChoice *choice,s32 search_limit);
 u32 AdvanceBattleCandidateSelection(struct CandidateChoice *choice,s32 search_limit)

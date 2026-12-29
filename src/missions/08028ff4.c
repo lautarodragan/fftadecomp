@@ -4,9 +4,9 @@ typedef struct {u8 unknown0[0x2190];u8 flow;u8 unknown2191[0x2fc1-0x2191];unsign
 typedef struct {s16 result;u8 done;u8 unknown3[0x480-3];u8 choices[6];} SelectionMenu;
 typedef struct {u16 state;} Task;
 typedef struct {u8 unknown0[7];u8 restrict_selection;u8 unknown8[4];} RegionRule;
-extern SelectionState GameState __asm__("0x02000000");
-extern SelectionMenu *SelectionRuntime __asm__("0x0200f438");
-extern RegionRule RegionRules[] __asm__("0x08563a70");
+extern SelectionState GameState __asm__("Import_08028FF4_StateView");
+extern SelectionMenu *SelectionRuntime __asm__("Import_08028FF4_RuntimePointer");
+extern RegionRule RegionRules[] __asm__("Import_08028FF4_RegionRules");
 u32 TestGameFlag(u32) __asm__("RetailCall_080c9540");
 u32 ReadGameFlag(u32) __asm__("RetailCall_080c95a8");
 u32 SelectionRestricted(void) __asm__("RetailCall_08027ae8");
@@ -70,7 +70,6 @@ u32 CheckSavedSelectionEligibility(void *unused,Task *task)
  return 0;
 }
 /* Exact existing helper linkage only; these directives emit no instructions. */
-asm(".global RetailCall_080c9540\n.thumb_set RetailCall_080c9540,0x080c9541\n.global RetailCall_080c95a8\n.thumb_set RetailCall_080c95a8,0x080c95a9\n.global RetailCall_08027ae8\n.thumb_set RetailCall_08027ae8,0x08027ae9\n.global RetailCall_08141570\n.thumb_set RetailCall_08141570,0x08141571");
 typedef char VerifyChoiceOffset[((u32)&((SelectionMenu *)0)->choices==0x480)?1:-1];
 typedef char VerifyRegionStride[(sizeof(RegionRule)==12)?1:-1];
 typedef char VerifyFlowOffset[((u32)&((SelectionState *)0)->flow==0x2190)?1:-1];

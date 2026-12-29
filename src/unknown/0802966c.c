@@ -8,7 +8,7 @@ struct TurnSelectionWorkspace {
 };
 extern struct TurnSelectionWorkspace *gTurnSelectionWorkspace;
 extern void ReleaseHandleContents(void *handle, void *allocation);
-asm(".global gTurnSelectionWorkspace\n.set gTurnSelectionWorkspace,0x0200f438\n.global ReleaseHandleContents\n.thumb_set ReleaseHandleContents,0x08005b0d");
+
 void ReleaseSelectedBattleHandle(void)
 {
     struct TurnSelectionWorkspace *workspace = gTurnSelectionWorkspace;

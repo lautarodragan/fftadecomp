@@ -1,9 +1,11 @@
+#define ADDRESS_0200F434 0x0200f434
+
 extern void ReleasePoolAllocation(void *storage, void *allocation);
-__asm__(".global ReleasePoolAllocation\n.thumb_set ReleasePoolAllocation, 0x08007171");
+
 
 void ReleaseGlobalPoolAllocation(void *allocation)
     __asm__("BattleDependency_00022854");
 void ReleaseGlobalPoolAllocation(void *allocation)
 {
-    ReleasePoolAllocation(*(void **)0x0200f434, allocation);
+    ReleasePoolAllocation(*(void **)ADDRESS_0200F434, allocation);
 }

@@ -10,6 +10,3 @@ extern const struct RewardItemDefinition gRewardItemDefinitions[];
 extern struct RewardProgressState gRewardProgressState;
 extern u32 NextRandom15(void);
 extern s32 RewardSignedRemainder(s32,s32);
-__asm__(".global gRewardItemDefinitions\n.set gRewardItemDefinitions,0x0851d180");
-__asm__(".global gRewardProgressState\n.set gRewardProgressState,0x02000000");
-__asm__(".global RewardSignedRemainder\n.thumb_set RewardSignedRemainder,0x08142951");

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gSavedCursorKeys": {
-      "address": 50331648,
-      "kind": "data"
-    }
-  }
-}

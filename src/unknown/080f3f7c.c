@@ -1,17 +1,19 @@
+#define ADDRESS_084F6130 0x084f6130
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef struct {u16 x,y;} CoordinatePair;
 typedef struct {u16 phase,unused2;const CoordinatePair *coordinates;u8 unused8[12];u8 delay,unused21;u16 mode;} SceneEvent;
 typedef struct {u16 value;u8 rest[10];} ScalarRamp;
 typedef struct {u8 mode,delay;s16 x,y;u16 unused6;void *handles[2];ScalarRamp ramp;} SceneWork;
-extern void *CreateSceneResource(const void *,u32,int,int,u32,u32,u32,u32) __asm__("0x080d5cc0");
-extern void SetResourceSortKey(void *,u32) __asm__("0x08011058");
-extern void StartRamp(ScalarRamp *,int,int,u32) __asm__("0x080e0608");
-extern void AdvanceRamp(ScalarRamp *) __asm__("0x080e064c");
-extern u32 IsRampComplete(ScalarRamp *) __asm__("0x080e0690");
-extern void *AdvanceResource(void *) __asm__("0x08011484");
-extern void SetResourcePosition(void *,int,int,u32) __asm__("0x080107d4");
-extern void ReleaseResources(void **,u32) __asm__("0x080d5f74");
+extern void *CreateSceneResource(const void *,u32,int,int,u32,u32,u32,u32) __asm__("CreateSceneResource");
+extern void SetResourceSortKey(void *,u32) __asm__("SetResourceSortKey");
+extern void StartRamp(ScalarRamp *,int,int,u32) __asm__("StartRamp");
+extern void AdvanceRamp(ScalarRamp *) __asm__("AdvanceRamp");
+extern u32 IsRampComplete(ScalarRamp *) __asm__("IsRampComplete");
+extern void *AdvanceResource(void *) __asm__("AdvanceResource");
+extern void SetResourcePosition(void *,int,int,u32) __asm__("SetResourcePosition");
+extern void ReleaseResources(void **,u32) __asm__("ReleaseResources");
 u32 RemainingBand43_000F3F7C(void *unused,SceneEvent *event,SceneWork *work)
 {
  switch(event->phase) {
@@ -26,7 +28,7 @@ u32 RemainingBand43_000F3F7C(void *unused,SceneEvent *event,SceneWork *work)
  case 256: {
   u8 remaining=--work->delay;
   if(remaining==0) {
-   const void *resource=(const void *)0x084f6130;
+   const void *resource=(const void *)ADDRESS_084F6130;
    u32 tile;
    u32 sortBase;
    work->handles[0]=CreateSceneResource(resource,6,work->x,work->y,({tile=845;tile;}),6,1,remaining);

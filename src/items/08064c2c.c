@@ -7,7 +7,7 @@ extern struct Game gGame;
 extern u8 gFeedback[];
 extern void UpdateChargeFeedback(int,void *,void *,u16,u16);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global gGame\n.set gGame,0x02000000\n.global gFeedback\n.set gFeedback,0x030008b0\n.global UpdateChargeFeedback\n.thumb_set UpdateChargeFeedback,0x8029f19");
+
 void ChargeSelectionFeeAndResume(void)
 {
     struct Selection *selection;

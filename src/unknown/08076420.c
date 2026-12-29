@@ -8,15 +8,7 @@ extern u16 *ResolvePreviewTilemap(u32,u32,u32,u32);
 extern void TransferPreviewResource(u32,u16*,u32,u32);
 extern void FillPreviewHeader(u16*,u32,u32,u32);
 extern void DrawEquipmentSelectionMarker(void*,u32,u32,u32,u32,u32,u32,const void*,const void*,u32);
-__asm__(".global gEquipmentMenuOwner\n.set gEquipmentMenuOwner,0x03002818\n"
-".global gEquipmentSurfaceRoot\n.set gEquipmentSurfaceRoot,0x03000e30\n"
-".global gEquipmentSelectionTableA\n.set gEquipmentSelectionTableA,0x0894eb14\n"
-".global gEquipmentSelectionTableB\n.set gEquipmentSelectionTableB,0x0894eb94\n"
-".global ReadEquipmentDisplayProperty\n.thumb_set ReadEquipmentDisplayProperty,0x080c95a9\n"
-".global ResolvePreviewTilemap\n.thumb_set ResolvePreviewTilemap,0x0808b8e5\n"
-".global TransferPreviewResource\n.thumb_set TransferPreviewResource,0x08035679\n"
-".global FillPreviewHeader\n.thumb_set FillPreviewHeader,0x08035a69\n"
-".global DrawEquipmentSelectionMarker\n.thumb_set DrawEquipmentSelectionMarker,0x0804c4d5");
+
 void RenderEquipmentRowSelection(u32) __asm__("CoreScene34_00076420");
 void RenderEquipmentRowSelection(u32 selected_row)
 {

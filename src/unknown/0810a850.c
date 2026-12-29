@@ -1,34 +1,40 @@
+#define ADDRESS_0810A6E9 0x0810a6e9
+#define ADDRESS_083A1C60 0x083a1c60
+#define ADDRESS_083A1CA4 0x083a1ca4
+#define ADDRESS_0894AC90 0x0894ac90
+#define ADDRESS_0894DE60 0x0894de60
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
 typedef struct {s16 value;u16 opaque[5];} Curve;
 typedef union {u32 word;struct{s16 x,y;} pair;} Offset;
 typedef struct {u16 phase,pad;void *actor;u32 unknown8,flags;u32 unknown16;u16 definition,variant;u32 unknown24;} Event;
 typedef struct {u16 timer;u8 ordinal,count,variant,flag;s16 x,y;u8 completion,pad;void *children[4],*record,*target,*blend,*palette,*wave0,*wave1;Curve first,second;void *script,*child,*opening,*actor,*stage;} Work;
-extern void *RetailCall_080e03f8(void*,const void*,u32,u32,const void*,void*) __asm__("0x080e03f9");
-extern void RetailCall_080d38b4(void) __asm__("0x080d38b5");
-extern void *RetailCall_080e05dc(void*) __asm__("0x080e05dd");
-extern u32 RetailCall_080dd494(void*) __asm__("0x080dd495");
-extern void *RetailCall_080ddf68(void*,void**,u32,u32,u8*,const void*,u32,u32,void*) __asm__("0x080ddf69");
-extern void *RetailCall_080d3e9c(const void*,void*) __asm__("0x080d3e9d"),*RetailCall_080d3f08(void*) __asm__("0x080d3f09");
-extern void RetailCall_080dbdc8(void*,s16*,s16*) __asm__("0x080dbdc9");
-extern u32 RetailCall_080dbc88(void*) __asm__("0x080dbc89");
-extern void RetailCall_080e0608(Curve*,s32,s32,s32) __asm__("0x080e0609"),RetailCall_080e064c(Curve*) __asm__("0x080e064d");
-extern u32 RetailCall_080e0690(Curve*) __asm__("0x080e0691");
-extern void *RetailCall_080dab84(u32,u32,u32,void*) __asm__("0x080dab85");
-extern void RetailCall_080d9ba8(void*,u32) __asm__("0x080d9ba9"),RetailCall_080dac40(void*,s32,s32,u32) __asm__("0x080dac41");
-extern void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*) __asm__("0x080dfd8d");
-extern void RetailCall_080d4020(void) __asm__("0x080d4021");
-extern void *RetailCall_080d4704(const void*,void*) __asm__("0x080d4705"),*RetailCall_080d4774(void*) __asm__("0x080d4775"),*RetailCall_080d9b64(void*) __asm__("0x080d9b65");
-extern void *RetailCall_080dd214(void*,u32,u32,void*) __asm__("0x080dd215"),*RetailCall_080dd4a4(void*,u32) __asm__("0x080dd4a5"),*RetailCall_080dd4c4(void*) __asm__("0x080dd4c5");
-extern void RetailCall_080db838(void*) __asm__("0x080db839");
-extern u32 RetailCall_080d8b4c(void) __asm__("0x080d8b4d"),RetailCall_080e0570(void**,u32) __asm__("0x080e0571"),RetailCall_080dd580(void*) __asm__("0x080dd581");
-extern void *RetailCall_08005b6c(void*,u32,const void*,void*) __asm__("0x08005b6d"),*RetailCall_080dba5c(void*) __asm__("0x080dba5d");
+extern void *RetailCall_080e03f8(void*,const void*,u32,u32,const void*,void*) __asm__("RetailCall_080e03f8");
+extern void RetailCall_080d38b4(void) __asm__("RetailCall_080d38b4");
+extern void *RetailCall_080e05dc(void*) __asm__("RetailCall_080e05dc");
+extern u32 RetailCall_080dd494(void*) __asm__("RetailCall_080dd494");
+extern void *RetailCall_080ddf68(void*,void**,u32,u32,u8*,const void*,u32,u32,void*) __asm__("RetailCall_080ddf68");
+extern void *RetailCall_080d3e9c(const void*,void*) __asm__("RetailCall_080d3e9c"),*RetailCall_080d3f08(void*) __asm__("RetailCall_080d3f08");
+extern void RetailCall_080dbdc8(void*,s16*,s16*) __asm__("RetailCall_080dbdc8");
+extern u32 RetailCall_080dbc88(void*) __asm__("RetailCall_080dbc88");
+extern void RetailCall_080e0608(Curve*,s32,s32,s32) __asm__("RetailCall_080e0608"),RetailCall_080e064c(Curve*) __asm__("RetailCall_080e064c");
+extern u32 RetailCall_080e0690(Curve*) __asm__("RetailCall_080e0690");
+extern void *RetailCall_080dab84(u32,u32,u32,void*) __asm__("RetailCall_080dab84");
+extern void RetailCall_080d9ba8(void*,u32) __asm__("RetailCall_080d9ba8"),RetailCall_080dac40(void*,s32,s32,u32) __asm__("RetailCall_080dac40");
+extern void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*) __asm__("RetailCall_080dfd8c");
+extern void RetailCall_080d4020(void) __asm__("RetailCall_080d4020");
+extern void *RetailCall_080d4704(const void*,void*) __asm__("RetailCall_080d4704"),*RetailCall_080d4774(void*) __asm__("RetailCall_080d4774"),*RetailCall_080d9b64(void*) __asm__("RetailCall_080d9b64");
+extern void *RetailCall_080dd214(void*,u32,u32,void*) __asm__("RetailCall_080dd214"),*RetailCall_080dd4a4(void*,u32) __asm__("RetailCall_080dd4a4"),*RetailCall_080dd4c4(void*) __asm__("RetailCall_080dd4c4");
+extern void RetailCall_080db838(void*) __asm__("RetailCall_080db838");
+extern u32 RetailCall_080d8b4c(void) __asm__("RetailCall_080d8b4c"),RetailCall_080e0570(void**,u32) __asm__("RetailCall_080e0570"),RetailCall_080dd580(void*) __asm__("RetailCall_080dd580");
+extern void *RetailCall_08005b6c(void*,u32,const void*,void*) __asm__("RetailCall_08005b6c"),*RetailCall_080dba5c(void*) __asm__("RetailCall_080dba5c");
 
 typedef struct {Offset rows[4];} OffsetTable;
-extern const OffsetTable RecordOffsets __asm__("0x08149ef4");
-extern const u8 DefinitionCounts[] __asm__("0x083a1ca0");
-extern const void *const DefinitionResources[] __asm__("0x083a1c98");
+extern const OffsetTable RecordOffsets __asm__("RecordOffsets");
+extern const u8 DefinitionCounts[] __asm__("DefinitionCounts");
+extern const void *const DefinitionResources[] __asm__("DefinitionResources");
 typedef struct {u16 control;u8 pad[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63,b64,b65,b66,b67,b68;} Shadow;
-extern Shadow DisplayShadow __asm__("0x03000940");
+extern Shadow DisplayShadow __asm__("DisplayShadow");
 #define SHADOW (DisplayShadow.control)
 s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
 {
@@ -44,7 +50,7 @@ s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
   count=2;
   if((u8)variant!=0)count=0;
   if(event->flags&2)work->flag=1;
-  work->opening=RetailCall_080e03f8(work->actor,(void*)0x083a1c60,count,7,(void*)phase,parent);
+  work->opening=RetailCall_080e03f8(work->actor,(void*)ADDRESS_083A1C60,count,7,(void*)phase,parent);
   work->count=RetailCall_080dd494(work->actor);
   break;
  }
@@ -69,7 +75,7 @@ s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
   u32 index;
   offsets=RecordOffsets;
   if(work->completion==0)break;
-  work->blend=RetailCall_080d3e9c((void*)0x0894de60,parent);
+  work->blend=RetailCall_080d3e9c((void*)ADDRESS_0894DE60,parent);
   shadow=&DisplayShadow;
   shadow->b66=31;
   shadow->b67=63;
@@ -94,7 +100,7 @@ s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
   work->wave1=RetailCall_080dab84(0,0,0,parent);
   RetailCall_080d9ba8(work->wave0,1);
   RetailCall_080d9ba8(work->wave1,1);
-  work->stage=RetailCall_080dfd8c((void*)0x083a1ca4,1,4,0,parent);
+  work->stage=RetailCall_080dfd8c((void*)ADDRESS_083A1CA4,1,4,0,parent);
   {register s32 advanced_phase asm("r0")=event->phase+1;asm volatile("" : "+r"(advanced_phase));next_phase=advanced_phase;}goto store_phase;
  }
  case 258:{
@@ -116,7 +122,7 @@ s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
    if(blend!=0)break;
    SHADOW&=0x9fff;
    RetailCall_080d4020();
-   work->palette=RetailCall_080d4704((void*)0x0894ac90,parent);
+   work->palette=RetailCall_080d4704((void*)ADDRESS_0894AC90,parent);
    {register s32 advanced_phase asm("r0")=event->phase+1;asm volatile("" : "+r"(advanced_phase));next_phase=advanced_phase;}goto store_phase;
   }
  }
@@ -159,7 +165,7 @@ s32 OriginalAuthoredAction_0010A850(void *parent,Event *event,Work *work)
   child_event.definition=work->ordinal;
   child_event.variant=work->flag;
   child_event.actor=work->target;
-  created=RetailCall_08005b6c((void*)0x0810a6e9,36,&child_event,parent);
+  created=RetailCall_08005b6c((void*)ADDRESS_0810A6E9,36,&child_event,parent);
   children+=slot;
   *children=created;
   ordinal=work->ordinal+1;

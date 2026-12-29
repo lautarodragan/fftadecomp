@@ -9,7 +9,7 @@ struct TaskGroupStorageView {
 };
 extern void *InitializeTaskPool(void *storage, u32 byte_count);
 extern void *AllocateTaskPoolBytes(void *pool, u32 byte_count);
-__asm__(".global InitializeTaskPool\n.thumb_set InitializeTaskPool,0x080070c9\n.global AllocateTaskPoolBytes\n.thumb_set AllocateTaskPoolBytes,0x08007139");
+
 struct TaskGroupStorageView *CreateTaskGroupStorage(void *storage, u32 byte_count)
     __asm__("SceneActionDependency_00005C14");
 struct TaskGroupStorageView *CreateTaskGroupStorage(void *storage, u32 byte_count)

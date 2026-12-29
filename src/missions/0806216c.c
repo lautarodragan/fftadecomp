@@ -16,7 +16,6 @@ typedef char flags_offset_check[((unsigned long)&((FlagFlowContext *)0)->flags =
 extern u8 GetGameFlag(u16 flag);
 extern void SetGameFlag(u16 flag, u16 value);
 extern FlagFlowContext * volatile gFlagFlowContext;
-__asm__(".global gFlagFlowContext\n.set gFlagFlowContext, 0x0200f450");
 #define FLOW_ROOT gFlagFlowContext
 #endif
 

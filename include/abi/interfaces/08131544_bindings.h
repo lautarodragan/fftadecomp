@@ -89,5 +89,3 @@ u32 EffectSuppressionGate(void *actor, void *target);
 u32 EffectCallThroughR1(volatile EffectRuleContext *context, EffectCallback callback);
 
 #endif
-
-__asm__(".global BattleCalculationCall_080CDA4C\n.thumb_set BattleCalculationCall_080CDA4C,0x080CDA4D");

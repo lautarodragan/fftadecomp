@@ -1,3 +1,5 @@
+#define ADDRESS_0200F428 0x0200f428
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u8 PanelTransition(u8 *, int);
@@ -16,8 +18,8 @@ u8 SceneTaskDependency_0006F8DC(u8 *p, u16 selection)
     case 1:
         if (*(u16 *)(p+6) != selection) {
             *(u16 *)(p+6)=selection;
-            LoadSelection(*(u8 **)0x0200f428+0x1a88,*(u16 *)(p+6));
-            DrawSelection(*(u8 **)0x0200f428+0x1a88,*(u16 *)(p+6));
+            LoadSelection(*(u8 **)ADDRESS_0200F428+0x1a88,*(u16 *)(p+6));
+            DrawSelection(*(u8 **)ADDRESS_0200F428+0x1a88,*(u16 *)(p+6));
             i=0;
             flags = p+2;
             for(;i<3;i++) flags[i]=0;
@@ -36,4 +38,3 @@ u8 SceneTaskDependency_0006F8DC(u8 *p, u16 selection)
     }
     return p[0];
 }
-asm(".global PanelTransition\n.thumb_set PanelTransition, 0x0806fe1d\n.global LoadSelection\n.thumb_set LoadSelection, 0x0806fabd\n.global DrawSelection\n.thumb_set DrawSelection, 0x0806fb51\n.global UpdateSelection\n.thumb_set UpdateSelection, 0x0806f995");

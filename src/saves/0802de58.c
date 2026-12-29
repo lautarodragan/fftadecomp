@@ -1,9 +1,5 @@
 #include "saves/interfaces/0802de58_bindings.h"
-asm(".global ReadSaveByte\n.thumb_set ReadSaveByte,0x080C95A9\n"
-    ".global GetBattleContext\n.thumb_set GetBattleContext,0x08096D7D\n"
-    ".global GetContextUnit\n.thumb_set GetContextUnit,0x0809A9C1\n"
-    ".global gPrimaryUnits\n.set gPrimaryUnits,0x02000080\n"
-    ".global gSecondaryUnits\n.set gSecondaryUnits,0x02002FC4\n");
+
 
 
 struct UnitRecord *CoreContinuation_0002DE58(const struct UnitKey *input)

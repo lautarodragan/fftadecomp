@@ -1,6 +1,8 @@
 #include "engine/math.h"
 
-#define RANDOM_SEED (*(volatile u32 *)0x030034b0)
+extern volatile u32 RandomSeedWord __asm__("g_state_030034B0");
+
+#define RANDOM_SEED RandomSeedWord
 
 u32 NextRandom15(void)
 {
@@ -17,5 +19,5 @@ void SeedRandom(u32 seed)
 
 volatile u32 *GetRandomSeedAddress(void)
 {
-    return (volatile u32 *)0x030034b0;
+    return &RandomSeedWord;
 }

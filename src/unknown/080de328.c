@@ -10,4 +10,3 @@ void ApplyCurrentRecordActorAction(struct ActorActionRecord *record)
     shifted <<= 24;
     ApplyRecordActorActionOverride(record, (s32)shifted >> 24);
 }
-asm(".global ApplyRecordActorActionOverride\n.thumb_set ApplyRecordActorActionOverride,0x080ddda1\n");

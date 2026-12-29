@@ -11,14 +11,14 @@ extern u8 IsUnitEligibleForRuleValue(void *unit);
 extern s32 ReadAbilitySlotBBattleAdjustment(const void *unit);
 extern s32 ClassifyRelativePosition(s8 position_a, s8 position_b, s8 position_c, s8 position_d, s8 direction);
 extern const s8 gRelativePositionAdjustments[];
-__asm__(".global InitializeBattleRuleValue\n.thumb_set InitializeBattleRuleValue,0x0812c97d");
-__asm__(".global CheckBattleRuleStatus\n.thumb_set CheckBattleRuleStatus,0x08133a59");
-__asm__(".global CheckEquippedItemRule\n.thumb_set CheckEquippedItemRule,0x0812d07d");
-__asm__(".global IsRuleSelectedForAbilitySlotBValue11\n.thumb_set IsRuleSelectedForAbilitySlotBValue11,0x0812d0bd");
-__asm__(".global IsUnitEligibleForRuleValue\n.thumb_set IsUnitEligibleForRuleValue,0x0812c56d");
-__asm__(".global ReadAbilitySlotBBattleAdjustment\n.thumb_set ReadAbilitySlotBBattleAdjustment,0x0812d1b9");
-__asm__(".global ClassifyRelativePosition\n.thumb_set ClassifyRelativePosition,0x0812c701");
-__asm__(".global gRelativePositionAdjustments\n.set gRelativePositionAdjustments,0x083a8448");
+
+
+
+
+
+
+
+
 
 s32 ComputeBattleRuleComplement(void *source_unit, void *target_unit,
     u8 position_a, u8 position_b, u8 position_c, u8 position_d,

@@ -12,11 +12,11 @@ extern u8 UnitStateEDBit1(const struct UnitStateView *unit);
 extern u8 UnitStateEDBit2(const struct UnitStateView *unit);
 extern u8 UnitStateECBit7(const struct UnitStateView *unit);
 extern u8 UnitStateEDBit0(const struct UnitStateView *unit);
-__asm__(".global UnitStateE9HasBit5\n.thumb_set UnitStateE9HasBit5, 0x80cd9d5");
-__asm__(".global UnitStateEDBit1\n.thumb_set UnitStateEDBit1, 0x80cdc75");
-__asm__(".global UnitStateEDBit2\n.thumb_set UnitStateEDBit2, 0x80cdc8d");
-__asm__(".global UnitStateECBit7\n.thumb_set UnitStateECBit7, 0x80cdc45");
-__asm__(".global UnitStateEDBit0\n.thumb_set UnitStateEDBit0, 0x80cdc5d");
+
+
+
+
+
 
 
 /* Ordered state multipliers; each low-word product is arithmetically shifted. */

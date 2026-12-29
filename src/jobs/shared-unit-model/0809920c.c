@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 
 extern void ReadBattleJobPair(u8 index, u16 *first, u16 *second);
-asm(".global ReadBattleJobPair\n.thumb_set ReadBattleJobPair, 0x0812f195");
+
 extern u32 GetJobProperty(u8 job, u8 fallback, u8 property);
 
 void InitializeBattleJobRecordFields(u8 *record, u8 index)

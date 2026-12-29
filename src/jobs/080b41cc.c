@@ -10,7 +10,7 @@ extern void QueryCallback(void *record, struct QueryContext *query);
 extern void IterateFirst(void *context, void (*callback)(void *, struct QueryContext *), struct QueryContext *query);
 extern void IterateSecond(void *context, void (*callback)(void *, struct QueryContext *), struct QueryContext *query);
 
-asm(".global QueryCallback\n.thumb_set QueryCallback,0x080a95ed\n.global IterateFirst\n.thumb_set IterateFirst,0x08099879\n.global IterateSecond\n.thumb_set IterateSecond,0x0809985d");
+
 u8 QueryUnitRecordTraversalRule(struct UnitRecord *record, u32 first, u32 second, u8 mode)
 {
     struct QueryContext query;

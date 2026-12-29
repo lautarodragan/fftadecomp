@@ -10,4 +10,4 @@ void CommitMenuSelection(struct MenuSelectionContinuation *request)
  *request->state=request->next_state;
  gMenuSelectionContext->selection=request->selection;
 }
-__asm__(".global CoreClosure31_00069548\n.thumb_set CoreClosure31_00069548, CommitMenuSelection\n.global PlayMenuSound\n.thumb_set PlayMenuSound,0x08141541\n.global gMenuSelectionContext\n.set gMenuSelectionContext,0x0200f428\n");
+asm(".global CoreClosure31_00069548\n.thumb_set CoreClosure31_00069548, CommitMenuSelection\n\n");

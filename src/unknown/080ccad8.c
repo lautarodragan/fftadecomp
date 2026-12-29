@@ -1,3 +1,4 @@
+#include "jobs/definition_properties.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -14,7 +15,7 @@ u8 ReadMappedJob(u8 index)
 u8 ReadMappedJobProperty01(u8 index)
 {
     u8 job = gMappedJobIds[index];
-    return (u8)GetJobProperty(job, job, 1);
+    return (u8)ReadJobRaceId(job, job);
 }
 
 u8 ReadMappedJobProperty04(u8 index)
@@ -45,6 +46,6 @@ const void *ReadMappedJobContentPointer(u8 index)
     /* Keep the pointer-table base live across the property lookup. */
     __asm__ volatile("" : "+r"(content_pointers));
     job = gMappedJobIds[index];
-    pointer_index = GetJobProperty(job, job, 0);
+    pointer_index = ReadJobNameId(job, job);
     return content_pointers[pointer_index];
 }

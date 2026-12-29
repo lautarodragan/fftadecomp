@@ -21,4 +21,3 @@ void RefreshPendingRecordIndicators(u8 *panel,const u16 *records)
   index++;
  }
 }
-asm(".global CopyTiles\n.thumb_set CopyTiles,0x0814186d\n.global DrawRecordIndicators\n.thumb_set DrawRecordIndicators,0x08053f09");

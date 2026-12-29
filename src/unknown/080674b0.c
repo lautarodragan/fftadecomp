@@ -1,3 +1,5 @@
+#define CATEGORY_HIGH_BYTE_BIAS 0x0f000000u
+
 #include "ffta/unsigned_types.h"
 
 struct MissionEntry {
@@ -25,7 +27,7 @@ u8 ReadEntryMissionCategory(struct MissionEntryOwner **owner, u32 slot_index)
     /* Original arithmetic adds in the high byte, then extracts that lane. */
     u32 category_lane = property << 24;
     u8 category;
-    category_lane += 0x0f000000u;
+    category_lane += CATEGORY_HIGH_BYTE_BIAS;
     category = category_lane >> 24;
 
     /* The property helper may update the entry; decode its ID again. */
@@ -35,6 +37,3 @@ u8 ReadEntryMissionCategory(struct MissionEntryOwner **owner, u32 slot_index)
         category = 6;
     return (u8)MapMissionCategory(category);
 }
-
-asm(".global ReadMissionProperty\n.thumb_set ReadMissionProperty,0x080ce4dd\n"
-    ".global MapMissionCategory\n.thumb_set MapMissionCategory,0x080cb9cd\n");

@@ -5,4 +5,3 @@ void BeginBattleFollowupSelection(struct BattleFollowupState *state, struct Foll
 {
     InitializeBattleFollowup_080C68EC(state, context);
 }
-asm(".thumb_set InitializeBattleFollowup_080C68EC,0x080c68ed\n");

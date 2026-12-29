@@ -12,5 +12,3 @@ struct ContentUnitRecord *FindContentEntryWithUnitFlag12(void *context)
     VisitContextUnitRecords(context, SelectUnitWithField27Bit12, &selected);
     return selected;
 }
-asm(".global SelectUnitWithField27Bit12\n.thumb_set SelectUnitWithField27Bit12,0x0809AB3D\n"
-    ".global VisitContextUnitRecords\n.thumb_set VisitContextUnitRecords,0x08099841\n");

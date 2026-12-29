@@ -16,4 +16,3 @@ void ClearSceneHandles(void)
         index++;
     } while (index <= 15);
 }
-asm(".thumb_set ReadSceneHandle,0x08121d0d\n.thumb_set ReleaseSceneHandle,0x08121bb9\n.thumb_set WriteSceneHandle,0x08121d21\n");

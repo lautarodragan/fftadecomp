@@ -1,3 +1,12 @@
+#define ADDRESS_083A33AC 0x083a33ac
+#define ADDRESS_083A33B4 0x083a33b4
+#define ADDRESS_083A33E4 0x083a33e4
+#define ADDRESS_083A33EE 0x083a33ee
+#define ADDRESS_08504C6C 0x08504c6c
+#define ADDRESS_088F11D0 0x088f11d0
+#define ADDRESS_088F5D28 0x088f5d28
+#define ADDRESS_0894DBC0 0x0894dbc0
+
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
 typedef struct Event {u16 phase,pad2;u8 *completion;void **sprite_cell;u16 **coordinate_pair;u32 opaque16[3];} Event;
 typedef struct Rect {u16 x,y,opaque4,opaque6,width,height;} Rect;
@@ -16,7 +25,7 @@ void *RetailCall_080d3af8(void);void RetailCall_08000b20(void*,u32,void*,u32);
 void RetailCall_08115a1c(u32,u32,u32,u16*,u16*);u16 *RetailCall_0801dc5c(void);
 void RetailCall_0814186c(const void*,void*,u32);void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);
 extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
+
 #define CONTROL (*(volatile u16*)display_shadow)
 typedef union StageScratch {Rect rect;struct {Ramp red,green,blue;u16 zero,color;} palette;} StageScratch;
 typedef char ScratchMustBe40[(sizeof(StageScratch)==40)?1:-1];
@@ -44,7 +53,7 @@ s32 RemainingBand43_001112A0(void *parent,Event *event,Work *work)
         __asm__("" : "+r"(camera_target));
         camera_y=camera_target;
         RetailCall_0801ba20((s16)camera_x,camera_target,8);
-        created=RetailCall_080dfd8c((const void*)0x083a33ac,1,4,0,parent);
+        created=RetailCall_080dfd8c((const void*)ADDRESS_083A33AC,1,4,0,parent);
         work->extra=created;
         __asm__ volatile("" : : "r"(created));
         goto advance_phase;
@@ -54,8 +63,8 @@ s32 RemainingBand43_001112A0(void *parent,Event *event,Work *work)
         RetailCall_080d49fc(1,3,0,0,0);
         RetailCall_0800bc90(1,0,3);
         RetailCall_0800bd24(1,0);
-        work->raster=RetailCall_080d4b64(1,(const void*)0x088f11d0,930,7);
-        work->background=RetailCall_080d3e9c((const void*)0x0894dbc0,parent);
+        work->raster=RetailCall_080d4b64(1,(const void*)ADDRESS_088F11D0,930,7);
+        work->background=RetailCall_080d3e9c((const void*)ADDRESS_0894DBC0,parent);
         {u32 mask=RetailCall_080035a8(3);
          register u32 control __asm__("r1")=CONTROL;
          __asm__("" : "+r"(control));
@@ -103,11 +112,11 @@ s32 RemainingBand43_001112A0(void *parent,Event *event,Work *work)
         if(completed!=0) break;
         RetailCall_08115a1c(120,106,work->view_value,work->out_x,work->out_y);
         RetailCall_0800bd90(work->raster);
-        work->background=RetailCall_080d3e9c((const void*)0x083a33e4,parent);
-        RetailCall_080d72c8((const void*)0x088f5d28,0,2,0,completed,completed,3);
-        *work->sprite_cell=RetailCall_080d5cc0((const void*)0x08504c6c,0,120,64,911,6,1,completed);
+        work->background=RetailCall_080d3e9c((const void*)ADDRESS_083A33E4,parent);
+        RetailCall_080d72c8((const void*)ADDRESS_088F5D28,0,2,0,completed,completed,3);
+        *work->sprite_cell=RetailCall_080d5cc0((const void*)ADDRESS_08504C6C,0,120,64,911,6,1,completed);
         RetailCall_08000b20(RetailCall_080d3af8(),1023,(void*)0x06007800,1024);
-        work->extra=RetailCall_080dfd8c((const void*)0x083a33b4,1,4,0,parent);
+        work->extra=RetailCall_080dfd8c((const void*)ADDRESS_083A33B4,1,4,0,parent);
         goto advance_phase;
     }
     case 261: {
@@ -155,7 +164,7 @@ s32 RemainingBand43_001112A0(void *parent,Event *event,Work *work)
     case 262:
         work->background=RetailCall_080d3f08(work->background);
         if(work->background!=0) break;
-        work->background=RetailCall_080d3e9c((const void*)0x083a33ee,parent);
+        work->background=RetailCall_080d3e9c((const void*)ADDRESS_083A33EE,parent);
         store_event=event;
         __asm__("" : "+r"(store_event));
         next_phase=store_event->phase+1;
@@ -189,4 +198,3 @@ store_phase:
     }
     return 0;
 }
-asm(".global RetailCall_08000b20\n.thumb_set RetailCall_08000b20,0x08000b21\n.global RetailCall_080035a8\n.thumb_set RetailCall_080035a8,0x080035a9\n.global RetailCall_0800bc90\n.thumb_set RetailCall_0800bc90,0x0800bc91\n.global RetailCall_0800bd24\n.thumb_set RetailCall_0800bd24,0x0800bd25\n.global RetailCall_0800bd7c\n.thumb_set RetailCall_0800bd7c,0x0800bd7d\n.global RetailCall_0800bd90\n.thumb_set RetailCall_0800bd90,0x0800bd91\n.global RetailCall_0801ba20\n.thumb_set RetailCall_0801ba20,0x0801ba21\n.global RetailCall_0801bdb0\n.thumb_set RetailCall_0801bdb0,0x0801bdb1\n.global RetailCall_0801cae0\n.thumb_set RetailCall_0801cae0,0x0801cae1\n.global RetailCall_0801dc5c\n.thumb_set RetailCall_0801dc5c,0x0801dc5d\n.global RetailCall_0801e610\n.thumb_set RetailCall_0801e610,0x0801e611\n.global RetailCall_0801e6f0\n.thumb_set RetailCall_0801e6f0,0x0801e6f1\n.global RetailCall_080d3af8\n.thumb_set RetailCall_080d3af8,0x080d3af9\n.global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c,0x080d3e9d\n.global RetailCall_080d3efc\n.thumb_set RetailCall_080d3efc,0x080d3efd\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08,0x080d3f09\n.global RetailCall_080d49fc\n.thumb_set RetailCall_080d49fc,0x080d49fd\n.global RetailCall_080d4b64\n.thumb_set RetailCall_080d4b64,0x080d4b65\n.global RetailCall_080d4d14\n.thumb_set RetailCall_080d4d14,0x080d4d15\n.global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n.global RetailCall_080d72c8\n.thumb_set RetailCall_080d72c8,0x080d72c9\n.global RetailCall_080d89d0\n.thumb_set RetailCall_080d89d0,0x080d89d1\n.global RetailCall_080d8aec\n.thumb_set RetailCall_080d8aec,0x080d8aed\n.global RetailCall_080d8b18\n.thumb_set RetailCall_080d8b18,0x080d8b19\n.global RetailCall_080dbed4\n.thumb_set RetailCall_080dbed4,0x080dbed5\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c,0x080dfd8d\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n.global RetailCall_08115a1c\n.thumb_set RetailCall_08115a1c,0x08115a1d\n.global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n");

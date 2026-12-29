@@ -24,7 +24,7 @@ extern void CallCopy(void *,const void *,u32,CopyRoutine);
 extern void DecodeRecordData(void *,const void *);
 extern void QueueRecordTransfer(void *,u32,u32,u16);
 extern const void *GetRecordByteSource(u8 index);
-asm(".global gPackedRecordData\n.set gPackedRecordData,0x083c3454\n.global gRecordBank\n.set gRecordBank,0x0841ccb8\n.global gRecordMetadata\n.set gRecordMetadata,0x08420774\n.global gCurrentRecordBytes\n.set gCurrentRecordBytes,0x03003b20\n.global gClearRoutine\n.set gClearRoutine,0x0836d4b8\n.global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global AllocateWorkspace\n.thumb_set AllocateWorkspace,0x08022841\n.global CallClear\n.thumb_set CallClear,0x0814224d\n.global CallCopy\n.thumb_set CallCopy,0x08142251\n.global DecodeRecordData\n.thumb_set DecodeRecordData,0x0800543d\n.global QueueRecordTransfer\n.thumb_set QueueRecordTransfer,0x08000a99\n.global GetRecordByteSource\n.thumb_set GetRecordByteSource,0x080cbabd");
+
 struct BattleRecordWorkspace *CreateBattleRecordWorkspace(void)
 {
     struct BattleRecordWorkspace *workspace = AllocateWorkspace(172);

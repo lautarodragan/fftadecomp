@@ -16,4 +16,3 @@ void *RemainingBand43_001021E8(u8 mode,const s16 *point,void **slots)
  }
  return primary;
 }
-__asm__(".global resource\n.set resource,0x08502ed8\n.global make_model\n.thumb_set make_model,0x080d5e81\n.global f10884\n.thumb_set f10884,0x08010885\n.global f112e8\n.thumb_set f112e8,0x080112e9\n.global f1115c\n.thumb_set f1115c,0x0801115d\n.global f1121c\n.thumb_set f1121c,0x0801121d\n.global f111a8\n.thumb_set f111a8,0x080111a9\n.global f112a4\n.thumb_set f112a4,0x080112a5");

@@ -1,11 +1,11 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/08089EB4.c
  * Original SHA-256: 8492aa34b6c7baf3d814ec0de4307d1adcec748f9546fb9e54b39988150ed2f0
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 /* Complete [0x08089EB4, 0x08089F20): 108 bytes, 54 instructions. */
 void func_08089EB4(u16 *dest, u16 tile, u16 width, u16 height, u16 flags)

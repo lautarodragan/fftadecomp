@@ -4,7 +4,7 @@ struct BattleRecord {
     u8 field_01a;
 };
 extern void ConfigureBattleRecordDisplay(u8 first_selector, u8 second_selector);
-__asm__(".global ConfigureBattleRecordDisplay\n.thumb_set ConfigureBattleRecordDisplay, 0x08022ba5");
+
 
 /* Field meaning is unresolved; its byte clear follows the real display service. */
 void ResetBattleRecordDisplayState(struct BattleRecord *record)

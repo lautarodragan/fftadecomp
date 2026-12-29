@@ -53,4 +53,3 @@ void ConfigureTextPopup(u32 rows)
  text=ResolveTextBuffer(scratch,62,18);
  SubmitPanelText(text_attribute,grid,text,1);
 }
-asm(".global gSceneContext\n.set gSceneContext,0x03002810\n.global gTextScratch\n.set gTextScratch,0x02003cb0\n.global gPopupResources\n.set gPopupResources,0x030009e0\n.global gDisplayControl\n.set gDisplayControl,0x03002740\n.global ConfigurePopup\n.thumb_set ConfigurePopup,0x0808a269\n.global CopyTiles\n.thumb_set CopyTiles,0x0814186d\n.global DrawPopupResource\n.thumb_set DrawPopupResource,0x08016345\n.global DrawPopupFrame\n.thumb_set DrawPopupFrame,0x08016561\n.global GetPanelBuffer\n.thumb_set GetPanelBuffer,0x0808b8e5\n.global FillPanelBuffer\n.thumb_set FillPanelBuffer,0x0808b7c1\n.global ResolveTextBuffer\n.thumb_set ResolveTextBuffer,0x08018525\n.global SubmitPanelText\n.thumb_set SubmitPanelText,0x08035679");

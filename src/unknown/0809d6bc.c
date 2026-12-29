@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 struct DirectionStep { s8 x; s8 y; };
 extern int SignedDivide(int numerator, int denominator);
-asm(".global SignedDivide\n.thumb_set SignedDivide,0x081426b9");
+
 static inline void WriteDirectionStep(s8 direction, s8 *x, s8 *y)
 {
     switch (direction) {

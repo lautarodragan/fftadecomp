@@ -4,7 +4,7 @@ extern u8 GetGameFlag(int);
 extern u32 ReadProperty(void *,int);
 extern u8 Check8240(void *);
 
-asm(".global GetGameFlag\n.thumb_set GetGameFlag,0x80c9541\n.global ReadProperty\n.thumb_set ReadProperty,0x80c7ea5\n.global Check8240\n.thumb_set Check8240,0x80c8241");
+
 u8 SelectFlagUnlockedUnitCommand(void *unit,u16 *value)
 {
     int flag;

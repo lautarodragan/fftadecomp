@@ -44,9 +44,3 @@ use_default:
 finished:
     return;
 }
-asm(".global QueryActionRecord\n.thumb_set QueryActionRecord,0x080dd685\n"
-    ".global ResolveRecordActor\n.thumb_set ResolveRecordActor,0x080dd34d\n"
-    ".global ReadActorFlags\n.thumb_set ReadActorFlags,0x080dd71d\n"
-    ".global ResolveActionActor\n.thumb_set ResolveActionActor,0x080dd351\n"
-    ".global UpdateActorActionAutomatic\n.thumb_set UpdateActorActionAutomatic,0x0809a2d9\n"
-    ".global ApplyDefaultActorAction\n.thumb_set ApplyDefaultActorAction,0x080de33d\n");

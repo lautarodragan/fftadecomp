@@ -16,15 +16,15 @@ extern void *AllocateAuxiliaryVisual(void *);
 extern void SetVisualResource(void *,u16,u16);
 extern void SetVisualMode(void *,u8);
 extern void SetVisualEnabled(void *,u8);
-__asm__(".global ReadResourceVariant\n.thumb_set ReadResourceVariant,0x08021055");
-__asm__(".global UnitStateEDBit5\n.thumb_set UnitStateEDBit5,0x080cdcd5");
-__asm__(".global InstallActorVisual\n.thumb_set InstallActorVisual,0x08021619");
-__asm__(".global SetActorVisualFlags\n.thumb_set SetActorVisualFlags,0x0809a571");
-__asm__(".global SelectContainerVisual\n.thumb_set SelectContainerVisual,0x08021d99");
-__asm__(".global AllocateAuxiliaryVisual\n.thumb_set AllocateAuxiliaryVisual,0x08021b9d");
-__asm__(".global SetVisualResource\n.thumb_set SetVisualResource,0x08021c85");
-__asm__(".global SetVisualMode\n.thumb_set SetVisualMode,0x08021c39");
-__asm__(".global SetVisualEnabled\n.thumb_set SetVisualEnabled,0x08021c09");
+
+
+
+
+
+
+
+
+
 
 static inline u8 UsesAlternateDirection(void *unit)
 {

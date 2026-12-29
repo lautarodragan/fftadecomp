@@ -1,3 +1,5 @@
+#define ADDRESS_085087D8 0x085087D8
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -52,7 +54,7 @@ s32 UpdateAuthoredTrajectory(void *parent,SceneEvent *event,TrajectoryWork *work
         offset = SceneTrajectoryOffsetY[work->ordinal];
         y = event->y;
         y += offset;
-        asset = (const void *)0x085087D8;
+        asset = (const void *)ADDRESS_085087D8;
         asm("" : "+r"(asset), "+r"(x), "+r"(y));
         x = (s16)x;
         y = (s16)y;
@@ -84,15 +86,3 @@ s32 UpdateAuthoredTrajectory(void *parent,SceneEvent *event,TrajectoryWork *work
     }
     return 0;
 }
-__asm__(".global RetailCall_080D5CC0\n.thumb_set RetailCall_080D5CC0,0x080D5CC1\n"
-        ".global RetailCall_08011058\n.thumb_set RetailCall_08011058,0x08011059\n"
-        ".global RetailCall_08011138\n.thumb_set RetailCall_08011138,0x08011139\n"
-        ".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608,0x080E0609\n"
-        ".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C,0x080E064D\n"
-        ".global RetailCall_080107D4\n.thumb_set RetailCall_080107D4,0x080107D5\n"
-        ".global RetailCall_08011484\n.thumb_set RetailCall_08011484,0x08011485");
-
-__asm__(".global SceneTrajectoryMap\n.set SceneTrajectoryMap,0x083A75A8\n"
-        ".global SceneTrajectoryOffsetX\n.set SceneTrajectoryOffsetX,0x083A75E8\n"
-        ".global SceneTrajectoryOffsetY\n.set SceneTrajectoryOffsetY,0x083A7628\n"
-        ".global SceneTrajectories\n.set SceneTrajectories,0x083A7668");

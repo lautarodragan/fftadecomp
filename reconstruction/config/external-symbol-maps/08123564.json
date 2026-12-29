@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "MergeScenePaths_081257D0": {
-      "address": 135419857,
-      "kind": "thumb"
-    }
-  }
-}

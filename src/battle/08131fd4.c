@@ -5,48 +5,49 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x105];
     u8 value_105;
     u8 unknown_106;
     u8 value_107;
-} NestedRecord;
+} UnitEquipmentTailView;
 
 typedef struct {
     u8 unknown_00[8];
-    NestedRecord *nested;
+    UnitEquipmentTailView *unit;
     u8 unknown_0C[2];
-    u16 value_0E;
+    u16 item_id;
     u8 unknown_10[0x16];
     u16 flags;
-} RecordContext;
+} EquipmentActionRecord;
 
-s32 func_080C7EA4(const void *object, u32 selector);
-void func_080CAF78(void *object, u16 value, u8 slot);
-u8 func_080CB54C(void *object, u8 enabled);
-void func_080CA2E8(void *object);
+s32 ReadUnitField(const void *object, u32 selector) __asm__("func_080C7EA4");
+void SetUnitEquipmentSlot(void *object, u16 value, u8 slot) __asm__("func_080CAF78");
+u8 ScanEquipmentMask81(void *object, u8 enabled) __asm__("func_080CB54C");
+void UpdateUnitDerivedBytes(void *object) __asm__("func_080CA2E8");
 
-void func_08131FD4(RecordContext *object)
+void EquipRecordItemInFirstEmptySlot(EquipmentActionRecord *object) __asm__("func_08131FD4");
+void EquipRecordItemInFirstEmptySlot(EquipmentActionRecord *object)
 {
     s32 slot;
 
     if ((object->flags & 0x10) == 0) {
         for (slot = 0; slot < 5; slot++) {
-            u16 value = func_080C7EA4(object->nested, (u8)(slot + 0x1D));
+            u16 value = ReadUnitField(object->unit, (u8)(slot + 0x1D));
 
             if (value == 0) {
-                NestedRecord *nested;
+                UnitEquipmentTailView *unit;
 
-                func_080CAF78(object->nested, object->value_0E, slot);
-                func_080CB54C(object->nested, 1);
-                nested = object->nested;
-                if (object->value_0E == nested->value_105)
-                    nested->value_105 = nested->value_107;
+                SetUnitEquipmentSlot(object->unit, object->item_id, slot);
+                ScanEquipmentMask81(object->unit, 1);
+                unit = object->unit;
+                if (object->item_id == unit->value_105)
+                    unit->value_105 = unit->value_107;
                 break;
             }
         }
-        func_080CA2E8(object->nested);
+        UpdateUnitDerivedBytes(object->unit);
     }
 }

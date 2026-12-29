@@ -77,6 +77,3 @@ u32 AdvanceDefinitionDirectionMotion(TaskNode *task,u16 *event,
     }
     return 0;
 }
-asm(".global ReadDefinitionRecordDirection\n.thumb_set ReadDefinitionRecordDirection,0x080dbc89\n"
-    ".global ApplyDefinitionRecordSignedValue\n.thumb_set ApplyDefinitionRecordSignedValue,0x080de12d\n"
-    ".global ApplyMappedActorDefaultAction\n.thumb_set ApplyMappedActorDefaultAction,0x080de33d\n");

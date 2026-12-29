@@ -63,4 +63,3 @@ u32 DetermineSceneFacing_08124ACC(u8 source_x, u8 source_y, u8 target_x, u8 targ
  facing_zero:
     return 0;
 }
-asm(".global ReadPositionHeight\n.thumb_set ReadPositionHeight,0x0801cc19");

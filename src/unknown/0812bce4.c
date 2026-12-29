@@ -12,4 +12,3 @@ void StartSceneActorEffect(u8 *context, u32 value)
     ((u16 *)event)[10] = actor;
     CreateSceneGroup(SceneActorEffectCallback, 68, event, 0);
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set SceneActorEffectCallback,0x0812b7f1\n");

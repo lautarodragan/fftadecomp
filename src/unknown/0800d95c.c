@@ -6,7 +6,7 @@
  * No additional license grant is inferred.
  */
 /* 0x0800D95C: complete 132-byte owner. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 struct Object0800C614 {
     u8 unknown_00[0x10];

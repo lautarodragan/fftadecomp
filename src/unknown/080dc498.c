@@ -16,4 +16,3 @@ struct Task *CreateActorPaletteRequest(void *actor,u16 duration,u8 palette,u16 d
     event.parameters=&parameters;
     return CreateTask(gActorPaletteEntry,16,&event,parent);
 }
-__asm__(".global CreateTask\n.thumb_set CreateTask,0x08005b6d\n.global gActorPaletteEntry\n.set gActorPaletteEntry,0x080db775");

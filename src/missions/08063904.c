@@ -16,13 +16,6 @@ extern u32 FindSelectedObjectKey(struct SelectedObject *);
 extern u32 GetOriginalSelectedValue(void *);
 extern void ResetSelectionEvent(void *);
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
-asm(".global transaction\n.set transaction,0x020020d0");
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global GetSelectedValue\n.thumb_set GetSelectedValue,0x08065061");
-asm(".global FindSelectedObjectKey\n.thumb_set FindSelectedObjectKey,0x080ca0f9");
-asm(".global GetOriginalSelectedValue\n.thumb_set GetOriginalSelectedValue,0x0806514d");
-asm(".global ResetSelectionEvent\n.thumb_set ResetSelectionEvent,0x08066029");
-asm(".global GetEventRuntimePayloadField06\n.thumb_set GetEventRuntimePayloadField06,0x08065051");
 
 void CommitSelectedObjectContinuation(void)
 {

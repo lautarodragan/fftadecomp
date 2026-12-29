@@ -13,5 +13,3 @@ void DestroyBattleFrameMarkerState(struct BattleMarkerState *state)
     } while (--remaining >= 0);
     ReleaseMarkerState_08022854(state);
 }
-asm(".thumb_set ReleaseMarkerWorkObject_0808F7CC,0x0808f7cd\n");
-asm(".thumb_set ReleaseMarkerState_08022854,0x08022855\n");

@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 08002CB0..08002D04: 84 bytes. Compare bounded halfword strings. */
 s32 func_08002CB0(const u16 *left, const u16 *right, s16 count)

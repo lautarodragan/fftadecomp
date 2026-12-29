@@ -6,7 +6,7 @@ typedef char HeadAt4[(u32)&((struct TreeContainer *)0)->head == 4 ? 1 : -1];
 typedef char RootAt8[(u32)&((struct TreeContainer *)0)->root == 8 ? 1 : -1];
 extern void FreeRemainingListNodes(void *pool, struct ListNode *node);
 extern void ReleaseContainerAllocation(void *pool, void *allocation);
-__asm__(".global FreeRemainingListNodes\n.thumb_set FreeRemainingListNodes,0x080c7dc9\n.global ReleaseContainerAllocation\n.thumb_set ReleaseContainerAllocation,0x08007171");
+
 static inline void ClearContainerListInline(struct TreeContainer *owner)
 {
     struct TreeContainer *clear_owner = owner;

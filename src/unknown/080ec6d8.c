@@ -6,7 +6,8 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
 /* 0x080EC6D8 .. 0x080EC7DC: 260 target bytes, including literal pools. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "symbol-map/battle.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u16 phase;
@@ -69,7 +70,7 @@ u32 func_080EC6D8(void *task, Descriptor080EC6D8 *descriptor,
                 payload->records[index].x = g_events_083990EC[index].x;
                 payload->records[index].initial_y = g_events_083990EC[index].y;
                 payload->records[index].fixed_y = g_events_083990EC[index].y << 8;
-                payload->slots[index] = func_080D5CC0((const void *)0x084F71D8,
+                payload->slots[index] = func_080D5CC0((const void *)data_084F71D8,
                     g_events_083990EC[index].kind,
                     g_events_083990EC[index].x, g_events_083990EC[index].y,
                     0x3CC, 6, 0, 0);

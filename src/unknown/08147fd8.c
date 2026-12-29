@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 extern u32 CreateNativeRangeRequest(u32,u32,u32,u32,u32);
-__asm__(".global CreateNativeRangeRequest\n.thumb_set CreateNativeRangeRequest,0x08146fb9");
+
 u32 CreateBattleRangeRequest(u32 first_word,u32 span_word,u32 identifier_word,u32 extra_word,u32 selector_word) __asm__("CoreFrontier_00147FD8");
 u32 CreateBattleRangeRequest(u32 first_word,u32 span_word,u32 identifier_word,u32 extra_word,u32 selector_word)
 {

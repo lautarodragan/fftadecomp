@@ -1,3 +1,5 @@
+#define RESOURCE_ENTRY_OFFSET_MASK 0x0FFFFFFF
+
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801F548.c
@@ -5,7 +7,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x0801F548..0x0801F62C: 228 bytes, 103 instructions. */
 typedef struct {
@@ -41,7 +43,7 @@ u32 func_0801F548(const s32 *resource, u16 index)
     g_state_02007F40.flags = 0;
     relocation_base = &g_state_02007F40.relocation_base;
     entry = resource[first_index];
-    *relocation_base = (u8 *)resource + (entry & 0x0FFFFFFF);
+    *relocation_base = (u8 *)resource + (entry & RESOURCE_ENTRY_OFFSET_MASK);
     if (entry == -1) {
         *relocation_base = 0;
     } else {

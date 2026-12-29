@@ -22,4 +22,3 @@ void GetRelativeBattleCoordinates(s32 x, s32 y, u16 *out_x, u16 *out_y)
         *out_y = signed_y - current_y;
     }
 }
-asm(".global gRelativeCoordinateState\n.set gRelativeCoordinateState,0x02007f40\n");

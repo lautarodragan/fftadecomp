@@ -19,4 +19,3 @@ void StartUnitCoordinateTransitionByDuration(struct Command *command,s32 packed_
     __asm__("" : : "r"(packed_x), "r"(packed_z));
     CreateUnitTransitionTask(AdvanceUnitCoordinateTransition,320,&event,command->task);
 }
-__asm__(".global AdvanceUnitCoordinateTransition\n.thumb_set AdvanceUnitCoordinateTransition,0x08127991\n.global CreateUnitTransitionTask\n.thumb_set CreateUnitTransitionTask,0x08121b8d");

@@ -10,10 +10,7 @@ extern void *FindActorListSlot(void *list, struct ContentActor *actor);
 extern void RemoveActorListSlot(void *list, void *slot);
 extern void *FindActorIndexSlot(void *list, struct ContentActor *actor);
 extern void RemoveActorIndexSlot(void *list, void *slot);
-asm(".global FindActorListSlot\n.thumb_set FindActorListSlot,0x080c7bf5\n"
-    ".global RemoveActorListSlot\n.thumb_set RemoveActorListSlot,0x080c7a35\n"
-    ".global FindActorIndexSlot\n.thumb_set FindActorIndexSlot,0x080c7c15\n"
-    ".global RemoveActorIndexSlot\n.thumb_set RemoveActorIndexSlot,0x080c7a5d");
+
 
 void DetachBattleActorMemberships(struct ContentActor *actor)
 {

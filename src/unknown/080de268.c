@@ -6,4 +6,3 @@ void RefreshActorCurrentDirection(struct ActorDirectionView *actor)
 {
     RefreshActorDirectionForFlags(actor, actor->direction);
 }
-asm(".global RefreshActorDirectionForFlags\n.thumb_set RefreshActorDirectionForFlags,0x080de279\n");

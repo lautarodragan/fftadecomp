@@ -1,9 +1,8 @@
-#include "graphics/dma_channel_state.h"
-
 #ifndef FFTA_DMA_QUEUE_H
 #define FFTA_DMA_QUEUE_H
 
 #include "ffta/unsigned_types.h"
+#include "graphics/dma_channel_state.h"
 
 /* Layout is verified by instruction offsets; some field roles are inferred. */
 struct DmaRequest {
@@ -23,6 +22,7 @@ struct DmaRequest {
 extern struct DmaRequest *gDmaQueueHead;
 extern u16 gDmaProcessMode;
 extern u32 gDmaFixedSourceValue;
+
 
 void StopCompletedDmaChannels(void);
 void InitializeDmaChannels(void);

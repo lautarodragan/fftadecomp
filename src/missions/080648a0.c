@@ -10,7 +10,6 @@ extern struct TransactionRecord transaction;
 extern struct SceneStatus scene_status;
 extern union ControllerState *controller;
 extern void StopCurrentAudioSequence(void);
-asm(".global transaction\n.set transaction,0x020020d0\n.global controller\n.set controller,0x0200f450\n.global scene_status\n.set scene_status,0x03000ed0\n.global StopCurrentAudioSequence\n.thumb_set StopCurrentAudioSequence,0x08141709");
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 
 void ScheduleResultDependentSceneContinuation(void)

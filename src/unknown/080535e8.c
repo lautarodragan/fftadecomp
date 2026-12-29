@@ -33,8 +33,3 @@ void DrawNativeListTextRow(const u8 *encoded_text,NativeTextList *list,
     ClearNativeTextRow(buffer,2*active_list->row_width);
     ProcessNativeRowText(NativeRowTextRoot+6752,(u32)buffer,content,style,1);
 }
-__asm__(".global NativeRowBufferWorkspace\n.set NativeRowBufferWorkspace,0x030008B0\n"
-        ".global NativeRowTextRoot\n.set NativeRowTextRoot,0x0200F428\n"
-        ".global RetailCall_08017b9c\n.thumb_set RetailCall_08017b9c,0x08017b9d\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n");

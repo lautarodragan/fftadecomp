@@ -1,5 +1,5 @@
-#ifndef FFTA_10781C_HANDSHAKE_ACTOR_H
-#define FFTA_10781C_HANDSHAKE_ACTOR_H
+#ifndef WORKER6_10781C_HANDSHAKE_ACTOR_H
+#define WORKER6_10781C_HANDSHAKE_ACTOR_H
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;

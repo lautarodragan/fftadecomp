@@ -1,3 +1,5 @@
+#define ADDRESS_0839B8A8 0x0839b8a8
+
 #include "ffta/unsigned_types.h"
 typedef struct Task Task;
 typedef struct {u16 state,unused2;void *record;u8 unused8[12];u16 mode;} Event;
@@ -20,7 +22,7 @@ u32 RemainingBand43_000F6490(Task *task,Event *event,Work *work)
   register void *record __asm__("r0");
   register const void *sequence __asm__("r1");
   if(bit)flags=4;
-  record=work->record;sequence=(const void *)0x0839b8a8;
+  record=work->record;sequence=(const void *)ADDRESS_0839B8A8;
   __asm__("" : "+r"(record), "+r"(sequence), "+r"(flags));
   flags|=8;
   work->child=create(record,sequence,12,0,flags,task,0);
@@ -35,4 +37,3 @@ u32 RemainingBand43_000F6490(Task *task,Event *event,Work *work)
  __asm__ volatile ("" : "+r" (task));
  return 0;
 }
-__asm__(".global project\n.thumb_set project,0x080dd749\n.global create\n.thumb_set create,0x080dcfe5\n.global poll\n.thumb_set poll,0x080dba5d");

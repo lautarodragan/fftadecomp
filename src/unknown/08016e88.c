@@ -109,4 +109,3 @@ void WriteNativeWindowDescriptorSpans(struct NativeWindowTileContext *window,u16
         }
     }
 }
-__asm__(".global RetailCall_080185B8\n.thumb_set RetailCall_080185B8,0x080185b9");

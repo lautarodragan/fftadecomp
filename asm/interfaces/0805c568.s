@@ -1,0 +1,8 @@
+.syntax unified
+.thumb
+.global ConfigureNativeRecordWindowFirst
+.thumb_set ConfigureNativeRecordWindowFirst, 0x0802a2c1
+.global ConfigureNativeRecordWindowSecond
+.thumb_set ConfigureNativeRecordWindowSecond, 0x0802a371
+.global ResetNativeRecordWindowBounds
+.thumb_set ResetNativeRecordWindowBounds, 0x0802a425

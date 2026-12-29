@@ -17,7 +17,7 @@ struct BattleCoordinateTransition {
 extern void ProjectBattlePoint(s16, s16, s16, u16 *, u16 *, u16 *);
 extern void ReadCurrentCoordinates(u16 *, u16 *);
 extern u32 BiosArcTan2(s32, s32);
-asm(".global ProjectBattlePoint\n.thumb_set ProjectBattlePoint,0x0801c919\n.global ReadCurrentCoordinates\n.thumb_set ReadCurrentCoordinates,0x0801e6f1\n.global BiosArcTan2\n.thumb_set BiosArcTan2,0x08141861");
+
 
 void InitializeBattleCoordinateTransition(struct BattleCoordinateTransition *state,
     s16 x, s16 height, s16 y, s16 offset_x, s16 offset_y,

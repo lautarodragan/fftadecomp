@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 ReadSharedEffectStateMask(u32 effect_tag, int state_index, u32 channel);
-asm(".global ReadSharedEffectStateMask\n.thumb_set ReadSharedEffectStateMask,0x08133b25");
+
 
 static inline u8 StateBitIsSet(const u8 *states, int state_index)
 {

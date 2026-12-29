@@ -23,4 +23,3 @@ typedef char InventoryChoiceSelectionOffset[((u32)&((struct InventoryChoiceState
 typedef char InventoryChoiceModeOffset[((u32)&((struct InventoryChoiceState*)0)->mode == 8) ? 1 : -1];
 extern struct InventoryChoiceState *GetInventoryChoiceState(void *task);
 extern const u16 gInventoryFixedContentIds[];
-__asm__(".global GetInventoryChoiceState\n.thumb_set GetInventoryChoiceState,0x08005bfd\n.global gInventoryFixedContentIds\n.set gInventoryFixedContentIds,0x08529ee4");

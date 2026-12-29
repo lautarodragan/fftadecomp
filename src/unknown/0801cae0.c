@@ -24,4 +24,3 @@ void ReadBattleScreenBounds(u16 *output)
     output[4] = right - left;
     output[5] = bottom - top;
 }
-asm(".global gBattleScreenGridBounds\n.set gBattleScreenGridBounds,0x02007f40\n");

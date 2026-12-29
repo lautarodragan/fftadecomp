@@ -1,3 +1,8 @@
+#define ADDRESS_03003860 0x03003860
+#define ADDRESS_083A3798 0x083a3798
+#define ADDRESS_088F5F08 0x088f5f08
+#define ADDRESS_0894DBF4 0x0894dbf4
+
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
 typedef struct Event {u16 phase,pad2;u16 *out_x,*out_y;u32 opaque[4];} Event;
 typedef struct Rect {u16 x,y,opaque4,opaque6,width,height;} Rect;
@@ -15,7 +20,7 @@ void RetailCall_08115a1c(u32,u32,u32,u16*,u16*);
 void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);void RetailCall_0801db78(void);
 
 extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
+
 #define CONTROL (*(volatile u16*)display_shadow)
 s32 RemainingBand43_00112AEC(void *parent,Event *event,Work *work)
 {
@@ -35,15 +40,15 @@ s32 RemainingBand43_00112AEC(void *parent,Event *event,Work *work)
         __asm__("" : "+r"(camera_target));
         camera_y=camera_target;
         RetailCall_0801ba20((s16)camera_x,camera_target,8);
-        work->extra=RetailCall_080dfd8c((const void*)0x083a3798,1,4,0,parent);
+        work->extra=RetailCall_080dfd8c((const void*)ADDRESS_083A3798,1,4,0,parent);
         event->phase++;
         return 0;
     }
     case 257: {
         u32 pending=(u8)RetailCall_0801bdb0();
         if(pending!=0) break;
-        RetailCall_080d7220((const void*)0x088f5f08,0,2,0,pending,pending);
-        work->background=RetailCall_080d3e9c((const void*)0x0894dbf4,parent);
+        RetailCall_080d7220((const void*)ADDRESS_088F5F08,0,2,0,pending,pending);
+        work->background=RetailCall_080d3e9c((const void*)ADDRESS_0894DBF4,parent);
         RetailCall_0801e610(&layer_a,&layer_b);
         CONTROL&=~RetailCall_080035a8(layer_a);
         CONTROL&=~RetailCall_080035a8(layer_b);
@@ -73,11 +78,10 @@ s32 RemainingBand43_00112AEC(void *parent,Event *event,Work *work)
         event->phase++;
         return 0;
     case 259:
-        *(volatile u16*)0x03003860=({register u32 final_word __asm__("r0")=0x65c9; __asm__("" : "+r"(final_word)); final_word;});
+        *(volatile u16*)ADDRESS_03003860=({register u32 final_word __asm__("r0")=0x65c9; __asm__("" : "+r"(final_word)); final_word;});
         CONTROL&=~RetailCall_080035a8(2);
         event->phase=2;
         break;
     }
     return 0;
 }
-asm(".global RetailCall_08000b20\n.thumb_set RetailCall_08000b20, 0x08000b21\n.global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_0801ba20\n.thumb_set RetailCall_0801ba20, 0x0801ba21\n.global RetailCall_0801bdb0\n.thumb_set RetailCall_0801bdb0, 0x0801bdb1\n.global RetailCall_0801cae0\n.thumb_set RetailCall_0801cae0, 0x0801cae1\n.global RetailCall_0801db78\n.thumb_set RetailCall_0801db78, 0x0801db79\n.global RetailCall_0801e610\n.thumb_set RetailCall_0801e610, 0x0801e611\n.global RetailCall_0801e6f0\n.thumb_set RetailCall_0801e6f0, 0x0801e6f1\n.global RetailCall_080d3af8\n.thumb_set RetailCall_080d3af8, 0x080d3af9\n.global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c, 0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08, 0x080d3f09\n.global RetailCall_080d7220\n.thumb_set RetailCall_080d7220, 0x080d7221\n.global RetailCall_080d89d0\n.thumb_set RetailCall_080d89d0, 0x080d89d1\n.global RetailCall_080d8aec\n.thumb_set RetailCall_080d8aec, 0x080d8aed\n.global RetailCall_080d8b18\n.thumb_set RetailCall_080d8b18, 0x080d8b19\n.global RetailCall_080dbed4\n.thumb_set RetailCall_080dbed4, 0x080dbed5\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c, 0x080dfd8d\n.global RetailCall_08115a1c\n.thumb_set RetailCall_08115a1c, 0x08115a1d\n");

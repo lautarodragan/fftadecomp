@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern u32 ConfigurePositionTransition(int x, int y, u32 first,
                                       u32 second, u32 third);
-__asm__(".thumb_set ConfigurePositionTransition,0x0801bb95");
+
 u32 RequestFixedPositionTransition(int x_word, int y_word)
     __asm__("RemainingBand43_000D8B28");
 u32 RequestFixedPositionTransition(int x_word, int y_word)

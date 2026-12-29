@@ -6,7 +6,7 @@
  * No additional license grant is inferred.
  */
 /* 0x08009140 - 316 target bytes, including four internal literal words. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x18];

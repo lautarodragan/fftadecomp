@@ -78,22 +78,3 @@ register_slot:
     QueueDmaCopy32(&workspace->transfer, (u32)workspace->buffer,
                    0x06010000U + ((u32)*range_slot << 5), 80);
 }
-asm(".global gIWRAMClear\n.set gIWRAMClear,0x0836d4b8\n"
-    ".global ContainerCreate\n.thumb_set ContainerCreate,0x080c799d\n"
-    ".global AppendListNode\n.thumb_set AppendListNode,0x080c7a75\n"
-    ".global InsertContainerTreeNode\n.thumb_set InsertContainerTreeNode,0x080c7ab5\n"
-    ".global CreateBattleRecordGroup\n.thumb_set CreateBattleRecordGroup,0x08021b1d\n"
-    ".global SelectOwnerRecordRange\n.thumb_set SelectOwnerRecordRange,0x08021c91\n"
-    ".global CreateBattleGroupRecord\n.thumb_set CreateBattleGroupRecord,0x08021b9d\n"
-    ".global SetHandleHalfwords\n.thumb_set SetHandleHalfwords,0x08021c85\n"
-    ".global Allocate_08007138\n.thumb_set Allocate_08007138,0x08007139\n"
-    ".global ReadResourceRecords\n.thumb_set ReadResourceRecords,0x08005319\n"
-    ".global QueueDmaCopy32\n.thumb_set QueueDmaCopy32,0x08000add\n"
-    ".global gBattleActionResource\n.set gBattleActionResource,0x083bc898\n"
-    ".global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n"
-    ".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-    ".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n"
-    ".global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n"
-    ".global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n"
-    ".global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n");

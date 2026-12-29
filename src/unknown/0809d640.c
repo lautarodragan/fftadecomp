@@ -1,4 +1,4 @@
-#include "abi/interfaces/0809d614_bindings.h"
+#include "abi/interfaces/0809b014_bindings.h"
 
 route_u32 QueryBattleRouteNodePending(void *context, void *node)
 {

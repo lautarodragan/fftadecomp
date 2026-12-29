@@ -9,7 +9,7 @@ struct BattleNodeWorkspaceView {
 extern struct BattleNodeWorkspaceView gBattleNodeWorkspace;
 extern MemoryRoutine const gClearBytesRoutine;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
-asm(".global gBattleNodeWorkspace\n.set gBattleNodeWorkspace,0x02010130\n.global gClearBytesRoutine\n.set gClearBytesRoutine,0x0836d4b8\n.global CallMemoryRoutine\n.thumb_set CallMemoryRoutine,0x0814224d");
+
 
 void InitializeBattleNodeWorkspace(void *node)
 {

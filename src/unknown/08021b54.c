@@ -24,4 +24,3 @@ void DestroyRecordGroup(struct RecordGroup *group)
     ReleaseGroup(manager->pool, group);
     UnlinkGroupNode(manager->groups, membership);
 }
-asm(".global VisitRecordNodes\n.thumb_set VisitRecordNodes,0x080c7cc1\n.global RemoveSecondaryMembership\n.thumb_set RemoveSecondaryMembership,0x08022105\n.global ReleaseNodeAllocation\n.thumb_set ReleaseNodeAllocation,0x080220cd\n.global DestroyRecordNodes\n.thumb_set DestroyRecordNodes,0x080c7909\n.global FindGroupNode\n.thumb_set FindGroupNode,0x080c7bf5\n.global ReleaseGroup\n.thumb_set ReleaseGroup,0x08007171\n.global UnlinkGroupNode\n.thumb_set UnlinkGroupNode,0x080c7a35\n");

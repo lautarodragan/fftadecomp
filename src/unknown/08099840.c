@@ -14,5 +14,3 @@ void VisitContextPayloadsAt10(const struct PayloadContext *context,
     visit.callback = callback;
     WalkPayloadNodes(context->owner, VisitPayloadWord, &visit);
 }
-asm(".thumb_set VisitPayloadWord,0x0809abe9\n");
-asm(".thumb_set WalkPayloadNodes,0x080c7cc1\n");

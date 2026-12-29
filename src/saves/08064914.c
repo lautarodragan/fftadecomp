@@ -5,7 +5,7 @@ extern struct Selection *gSelection;
 extern void ResetSelectionWindow(void *);
 extern void PlaySelectionFeedback(u16);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global ResetSelectionWindow\n.thumb_set ResetSelectionWindow,0x8066029\n.global PlaySelectionFeedback\n.thumb_set PlaySelectionFeedback,0x81416dd");
+
 void AdvanceSelectionWindowResponse(void)
 {
     struct Selection *selection;

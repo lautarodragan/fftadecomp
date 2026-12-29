@@ -35,9 +35,3 @@ void RefreshRosterPages(void)
     if(count&3) pages++;
     page_view[0x98a]=pages;
 }
-__asm__(".global gUnitMemory\n.set gUnitMemory,0x02000000\n"
-        ".global gRosterView\n.set gRosterView,0x03002818\n"
-        ".global gRosterScratch\n.set gRosterScratch,0x02003cb0\n"
-        ".global gRosterTileArchive\n.set gRosterTileArchive,0x083b5a5c\n"
-        ".global ReadRosterTileChunk\n.thumb_set ReadRosterTileChunk,0x08005319\n"
-        ".global CopyRosterHalfwords\n.thumb_set CopyRosterHalfwords,0x0814186d\n");

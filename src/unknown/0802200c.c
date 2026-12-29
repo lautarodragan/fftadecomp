@@ -8,7 +8,7 @@ struct BattlePooledNode {
     struct StorageHandle *handle;
 };
 extern void FreePooledAllocation(void *storage,void *allocation);
-asm(".global FreePooledAllocation\n.thumb_set FreePooledAllocation,0x08007171");
+
 void ReleaseBattlePooledNode(struct BattlePooledNode *node)
 {
     FreePooledAllocation(node->handle->storage,node->owned_allocation);

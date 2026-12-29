@@ -5,7 +5,7 @@ union LinkSelectionState {
     struct { u8 fields_before_pending[77]; u8 pending; } command;
 };
 extern union LinkSelectionState *gLinkSelectionState;
-__asm__(".global gLinkSelectionState\n.set gLinkSelectionState,0x0200f450");
+
 
 /* The continuation array denotes its observed prefix, not a capacity claim. */
 void QueueLinkSelectionContinuation(void)

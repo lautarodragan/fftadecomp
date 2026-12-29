@@ -50,14 +50,3 @@ void InitializeNativeFixedPanelWindow(void)
     WriteNativeWindowTilePairs(5,tiles,0x185,10,0xc000);
     BeginNativeFixedPanelOperation(5,2);
 }
-__asm__(".global NativeWindowContext\n.set NativeWindowContext,0x03002810\n"
-        ".global NativeWindowBufferState\n.set NativeWindowBufferState,0x03002740\n"
-        ".global NativeWindowLayouts\n.set NativeWindowLayouts,0x030009e0\n"
-        ".global RetailCall_08016344\n.thumb_set RetailCall_08016344,0x08016345\n"
-        ".global RetailCall_08016560\n.thumb_set RetailCall_08016560,0x08016561\n"
-        ".global RetailCall_0808a604\n.thumb_set RetailCall_0808a604,0x0808a605\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-);

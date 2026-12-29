@@ -11,8 +11,3 @@ extern void *AllocateInventoryScratch(u32 byte_length);
 extern void CompactSaveRecordsAndDispatch(void *context);
 extern void FreeInventoryScratch(void *allocation);
 extern void RefreshInventoryList(u32 mode);
-__asm__(".thumb_set GetSelectedMissionRecord, 0x0804e9d1");
-__asm__(".thumb_set AllocateInventoryScratch, 0x0804ca59");
-__asm__(".thumb_set CompactSaveRecordsAndDispatch, 0x080cb24d");
-__asm__(".thumb_set FreeInventoryScratch, 0x0804ca6d");
-__asm__(".thumb_set RefreshInventoryList, 0x0804e359");

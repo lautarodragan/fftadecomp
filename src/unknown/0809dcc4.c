@@ -8,7 +8,7 @@ typedef struct {
     s16 oscillation_offset, fade_step;
 } StatusCycle;
 extern u32 SelectUnitStateRule(const void *unit, u16 rule);
-__asm__(".global SelectUnitStateRule\n.thumb_set SelectUnitStateRule,0x0809da0d");
+
 void IsolatedCore57_0009DCC4(const void *unit, StatusCycle *cycle)
 {
     /* Native countdown stays in r1 while r0 forms the preserved high bit. */

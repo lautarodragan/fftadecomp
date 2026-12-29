@@ -1,3 +1,5 @@
+#define ADDRESS_0200F9E8 0x0200f9e8
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct TreeNode;
@@ -8,10 +10,10 @@ typedef char EnabledAt1500[(u32)&((struct BattleTreeVisitView *)0)->enabled == 1
 typedef u32 (*TreeVisitor)(struct TreeNode *, void *);
 extern void TraverseBattleTreeReverse(struct Container *, TreeVisitor, void *);
 extern u32 UpdateBattleTreeNode(struct TreeNode *, void *workspace);
-__asm__(".global TraverseBattleTreeReverse\n.thumb_set TraverseBattleTreeReverse,0x080c7d71\n.global UpdateBattleTreeNode\n.thumb_set UpdateBattleTreeNode,0x080a8e0d");
+
 void UpdateEnabledBattleTree(void)
 {
-    register struct BattleTreeVisitView *workspace __asm__("r2") = (struct BattleTreeVisitView *)0x0200f9e8;
+    register struct BattleTreeVisitView *workspace __asm__("r2") = (struct BattleTreeVisitView *)ADDRESS_0200F9E8;
     /* Retain the original base for the guard, tree load and callback userdata. */
     __asm__("" : "+r" (workspace));
     if (workspace->enabled != 0)

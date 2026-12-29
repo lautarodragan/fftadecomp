@@ -1,89 +1,127 @@
-#include "ffta/unsigned_types.h"
-struct SubmissionTransfer { u8 prefix[8]; void *buffer; u8 remainder[84]; };
-struct BattleSubmissionContext { void *record; struct SubmissionTransfer transfer; u16 phase; };
-struct BattleSubmissionFlags { u8 prefix[172]; u8 value; u8 reserved; u8 flags; };
-struct BattleSubmissionInput { u8 prefix[2]; u8 mode; u8 gap[285]; u16 active; u16 value; };
-typedef char TransferAt4[(u32)&((struct BattleSubmissionContext *)0)->transfer == 4 ? 1 : -1];
-typedef char PhaseAt100[(u32)&((struct BattleSubmissionContext *)0)->phase == 100 ? 1 : -1];
-typedef char BufferAt8[(u32)&((struct SubmissionTransfer *)0)->buffer == 8 ? 1 : -1];
-typedef char InputAt288[(u32)&((struct BattleSubmissionInput *)0)->active == 288 ? 1 : -1];
-extern struct BattleSubmissionFlags SubmissionFlags;
-extern struct BattleSubmissionInput SubmissionInput;
-extern u8 SubmissionWaitStart[], SubmissionWaitEnd[];
-extern void BeginBattleSubmissionWait(void);
-extern u32 QueryBattleSubmissionWait(const void *start, const void *end);
-extern u32 QueryBattleSubmissionMode(void);
-extern void InitializeSubmissionTransfer(struct SubmissionTransfer *, void *, u32, u32);
-extern u32 PollSubmissionTransfer(struct SubmissionTransfer *);
-extern void ReleaseSubmissionBuffer(void *);
-__asm__(".global SubmissionFlags\n.set SubmissionFlags,0x02015738\n.global SubmissionInput\n.set SubmissionInput,0x030028a0\n.global SubmissionWaitStart\n.set SubmissionWaitStart,0x08149a70\n.global SubmissionWaitEnd\n.set SubmissionWaitEnd,0x08149a7c\n.global BeginBattleSubmissionWait\n.thumb_set BeginBattleSubmissionWait,0x08005029\n.global QueryBattleSubmissionWait\n.thumb_set QueryBattleSubmissionWait,0x08003b1d\n.global QueryBattleSubmissionMode\n.thumb_set QueryBattleSubmissionMode,0x08004d69\n.global InitializeSubmissionTransfer\n.thumb_set InitializeSubmissionTransfer,0x080c5d61\n.global PollSubmissionTransfer\n.thumb_set PollSubmissionTransfer,0x080c5f95\n.global ReleaseSubmissionBuffer\n.thumb_set ReleaseSubmissionBuffer,0x08022855");
-/* Phase4 alone reports completion. All other phases, including unknown ones,
- * return pending; the transfer helpers remain the original implementations. */
-u32 AdvanceBattleSubmission(struct BattleSubmissionContext *context, u8 mode) __asm__("CoreFrontier_000C7078");
-u32 AdvanceBattleSubmission(struct BattleSubmissionContext *context, u8 mode)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080C7078.c
+ * Original SHA-256: 2b67e317482bd570ca71b7d06e0c69eb9d4d8969e7ba0e474df6b03206a05ae7
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+// Complete target: [0x080C7078, 0x080C71B2), 314 bytes, including the
+// jump table and literal pools.
+
+typedef struct {
+    void *context;
+    u8 unknown_04[4];
+    void *buffer;
+    u8 unknown_0C[4];
+    u16 width;
+    u16 mode;
+    u8 unknown_14;
+    u8 index;
+    u8 blocks;
+    u8 unknown_17;
+    u16 command;
+    u16 count;
+    u16 commands[34];
+} CommandQueue080C5D60;
+
+typedef struct {
+    void *context;
+    CommandQueue080C5D60 queue;
+    u16 phase;
+} State080C7078;
+
+typedef struct {
+    u8 unknown_00[0xAC];
+    u8 count;
+    u8 unknown_AD;
+    u8 flags;
+} InputState;
+
+typedef struct {
+    u8 unknown_00[2];
+    u8 mode;
+    u8 unknown_03[0x11D];
+    u16 busy;
+    u16 ticks;
+} SystemState;
+
+extern InputState data_02015738;
+extern SystemState data_030028A0;
+extern const char gAiCommandDataRequest[] __asm__("data_08149A70");
+extern const char gAiCommandDataAcknowledgement[] __asm__("data_08149A7C");
+extern void ResetLinkExchangeBuffers(void) __asm__("func_08005028");
+extern s32 AdvanceLinkStringHandshake(const char *first, const char *second) __asm__("func_08003B1C");
+extern s32 PollLinkPortStability(void) __asm__("func_08004D68");
+extern void InitializeLinkCommandQueue(CommandQueue080C5D60 *queue, void *context,
+                         u16 width, u8 mode) __asm__("func_080C5D60");
+extern u8 PollLinkCommandQueue(void *context) __asm__("func_080C5F94");
+extern void ReleaseGlobalPoolAllocation(void *allocation) __asm__("func_08022854");
+
+static inline u8 IsAiCommandExchangeBlocked(void)
 {
-    switch (context->phase) {
-    case 0:
-        BeginBattleSubmissionWait();
-        context->phase = 1;
+    if (data_02015738.flags & 0x40) {
+        if (data_02015738.flags & 0x80)
+            return PollLinkPortStability() != 1;
+        return 0;
+    }
+    if (((data_02015738.flags & 0x20) || data_02015738.count > 13) &&
+        (data_030028A0.busy != 0 ||
+         (data_030028A0.mode != 3 && data_030028A0.ticks > 16)))
+        return 1;
+    if (data_02015738.flags & 8)
+        return 1;
+    return 0;
+}
+
+static inline u8 PollAiCommandExchangeQueue(void *context)
+{
+    if (IsAiCommandExchangeBlocked())
+        return 2;
+    return PollLinkCommandQueue(context);
+}
+
+enum AiCommandDataExchangePhase {
+    AI_EXCHANGE_RESET_LINK = 0,
+    AI_EXCHANGE_WAIT_DATA_HANDSHAKE = 1,
+    AI_EXCHANGE_INITIALIZE_QUEUE = 2,
+    AI_EXCHANGE_POLL_QUEUE = 3,
+    AI_EXCHANGE_COMPLETE = 4,
+};
+
+u8 StepAiCommandDataExchange(State080C7078 *state, u8 mode) __asm__("func_080C7078");
+u8 StepAiCommandDataExchange(State080C7078 *state, u8 mode)
+{
+    CommandQueue080C5D60 *queue;
+
+    switch (state->phase) {
+    case AI_EXCHANGE_RESET_LINK:
+        ResetLinkExchangeBuffers();
+        state->phase = AI_EXCHANGE_WAIT_DATA_HANDSHAKE;
         break;
-    case 1:
-        if (QueryBattleSubmissionWait(SubmissionWaitStart, SubmissionWaitEnd) != 0)
-            context->phase = 2;
+    case AI_EXCHANGE_WAIT_DATA_HANDSHAKE:
+        if (AdvanceLinkStringHandshake(gAiCommandDataRequest, gAiCommandDataAcknowledgement))
+            state->phase = AI_EXCHANGE_INITIALIZE_QUEUE;
         break;
-    case 2:
-        if (mode != 0)
-            InitializeSubmissionTransfer(&context->transfer, context->record, 24, 0);
+    case AI_EXCHANGE_INITIALIZE_QUEUE:
+        if (mode)
+            InitializeLinkCommandQueue(&state->queue, state->context, 0x18, 0);
         else
-            InitializeSubmissionTransfer(&context->transfer, context->record, 24, 1);
-        context->phase = 3;
+            InitializeLinkCommandQueue(&state->queue, state->context, 0x18, 1);
+        state->phase = AI_EXCHANGE_POLL_QUEUE;
         break;
-    case 3:
-        {
-            register struct SubmissionTransfer *transfer __asm__("r4") = &context->transfer;
-            register struct SubmissionTransfer *cleanup __asm__("r6");
-            u32 flag64;
-            register u32 pending __asm__("r1");
-            u32 result;
-            flag64 = SubmissionFlags.flags & 64;
-            /* The real copy keeps cleanup alive after R4 becomes the narrowed result. */
-            __asm__("add %0, %1, #0"
-                : "=&l" (cleanup) : "l" (transfer) : "cc");
-            if (flag64) {
-                if (SubmissionFlags.flags & 128)
-                    pending = QueryBattleSubmissionMode() != 1;
-                else
-                    pending = 0;
-            } else {
-                if ((SubmissionFlags.flags & 32) || SubmissionFlags.value > 13) {
-                    if (SubmissionInput.active != 0)
-                        goto forced_pending;
-                    if (SubmissionInput.mode != 3 && SubmissionInput.value > 16)
-                        goto forced_pending;
-                }
-                if (SubmissionFlags.flags & 8) {
-                forced_pending:
-                    pending = 1;
-                } else {
-                    pending = 0;
-                }
+    case AI_EXCHANGE_POLL_QUEUE:
+        if (PollAiCommandExchangeQueue(&state->queue) == 0) {
+            queue = &state->queue;
+            if (queue->buffer) {
+                ReleaseGlobalPoolAllocation(queue->buffer);
+                queue->buffer = 0;
             }
-            /* The actual pending value joins before selecting raw result2 or polling. */
-            __asm__("" : "+r" (pending));
-            if (pending)
-                result = 2;
-            else
-                result = PollSubmissionTransfer(transfer);
-            if ((u8)result == 0) {
-                if (cleanup->buffer != 0) {
-                    ReleaseSubmissionBuffer(cleanup->buffer);
-                    cleanup->buffer = 0;
-                }
-                context->phase = 4;
-            }
+            state->phase = AI_EXCHANGE_COMPLETE;
         }
         break;
-    case 4:
+    case AI_EXCHANGE_COMPLETE:
         return 0;
     }
     return 1;

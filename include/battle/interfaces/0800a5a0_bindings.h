@@ -13,4 +13,3 @@ extern struct ContentConsumerContext *GetContentConsumerContext(void);
 extern u8 CountEligibleScriptUnits(struct ContentConsumerContext *context);
 typedef char EmptyUnitPcOffset[((u32)&((struct NestedEmptyUnitContext *)0)->script_pc == 2) ? 1 : -1];
 typedef char EmptyUnitCommandSize[(sizeof(struct NestedEmptyUnitCommand) == 3) ? 1 : -1];
-__asm__(".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x08096d7d\n.global CountEligibleScriptUnits\n.thumb_set CountEligibleScriptUnits,0x0809a77d");

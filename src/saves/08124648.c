@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x108];
@@ -23,6 +23,7 @@ typedef struct {
 } State;
 
 extern State g_state_02000080;
+extern void (*RecordCallback)(void *, u32) asm("g_callbacks_0836D4B8");
 
 struct SceneObject;
 
@@ -68,7 +69,7 @@ void func_08124648(void)
                     break;
                 }
             }
-            (*(void (**)(void *, u32))0x0836D4B8)(record, sizeof(*record));
+            RecordCallback(record, sizeof(*record));
         }
     }
 }

@@ -50,14 +50,3 @@ void UpdateNativeCounterGlyphTiles(u32 mode_in)
     CpuSet(glyph_tiles+96,(void *)0x06010E20,16);
     if (mode == 1) NotifyCounterMode(3,2);
 }
-__asm__(".global RetailCall_08142950\n.thumb_set RetailCall_08142950,0x08142951\n"
-        ".global RetailCall_08005318\n.thumb_set RetailCall_08005318,0x08005319\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_08035cac\n.thumb_set RetailCall_08035cac,0x08035cad\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_0808a604\n.thumb_set RetailCall_0808a604,0x0808a605\n"
-        ".global NativeCounterScratch\n.set NativeCounterScratch,0x02003CB0\n"
-        ".global NativeCounterFrame\n.set NativeCounterFrame,0x083ACD68\n"
-        ".global NativeCounterVariants\n.set NativeCounterVariants,0x0839195A\n"
-        ".global NativeCounterState\n.set NativeCounterState,0x02000000\n"
-        ".global NativeCounterFontOwner\n.set NativeCounterFontOwner,0x03002810\n");

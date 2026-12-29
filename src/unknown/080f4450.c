@@ -1,12 +1,13 @@
+#include "symbol-map/unknown_rom.h"
+extern const u8 data_0894848C[];
+
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F4450.c
  * Original SHA-256: b14d982935eda5ed1088e2f3da84406edadaf00768075aeeaaaad7ea0311db9a
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
 
 typedef struct {
     u16 phase;
@@ -75,7 +76,7 @@ u32 func_080F4450(void *task, Descriptor080F4450 *descriptor,
             if (payload->mode)
                 mode = 0;
             payload->initial_task = func_080E03F8(payload->input,
-                (const void *)0x0839B04C, mode, 0, 0, task);
+                (const void *)data_0839B04C, mode, 0, 0, task);
         }
         break;
     case 1:
@@ -100,9 +101,9 @@ u32 func_080F4450(void *task, Descriptor080F4450 *descriptor,
         if (payload->countdown)
             break;
         payload->object_task = func_080DBB14(payload->object, 1, 12, 0, task);
-        payload->timeline_task = func_080D4704((const void *)0x0894848C,
+        payload->timeline_task = func_080D4704((const void *)data_0894848C,
                                              task);
-        payload->final_task = func_080DFD8C((const void *)0x0839B07C,
+        payload->final_task = func_080DFD8C((const void *)data_0839B07C,
                                           1, 4, 0, task);
         descriptor->phase++;
         break;
@@ -131,8 +132,8 @@ u32 func_080F4450(void *task, Descriptor080F4450 *descriptor,
         payload->coordinate_result = func_080DD748(
             func_080DD4A4(payload->input, 0), &payload->x, &payload->y, 0);
         payload->coordinate_task = func_080D6098(payload->x, payload->y,
-            0, 1, 1, &payload->unknown_14, (const void *)0x0839B064, task);
-        payload->final_task = func_080DFD8C((const void *)0x0839B084,
+            0, 1, 1, &payload->unknown_14, (const void *)data_0839B064, task);
+        payload->final_task = func_080DFD8C((const void *)data_0839B084,
                                           1, 4, 0, task);
         descriptor->phase++;
         break;

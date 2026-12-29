@@ -9,7 +9,7 @@ extern u8 Check82D8(struct Unit *);
 extern u8 Check8364(struct Unit *);
 extern u8 Check832C(struct Unit *);
 
-asm(".global gUnits\n.set gUnits,0x02000080\n.global GetGameFlag\n.thumb_set GetGameFlag,0x80c9541\n.global Check8348\n.thumb_set Check8348,0x80c8349\n.global Check82D8\n.thumb_set Check82D8,0x80c82d9\n.global Check8364\n.thumb_set Check8364,0x80c8365\n.global Check832C\n.thumb_set Check832C,0x80c832d\n");
+
 void ClearFlaggedRosterStatuses(void)
 {
     struct Unit *unit;

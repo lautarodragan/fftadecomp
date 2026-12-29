@@ -1,10 +1,12 @@
+#define ADDRESS_0200F44C 0x0200f44cU
+
 #include "ffta/unsigned_types.h"
 
 void ResetMissionChooserRequest(u8 slot, u8 request_value)
     __asm__("CoreFrontier_00060DEC");
 void ResetMissionChooserRequest(u8 slot, u8 request_value)
 {
-    u32 context_root_address = 0x0200f44cU;
+    u32 context_root_address = ADDRESS_0200F44C;
     u32 byte_offset;
     u8 *context;
     u16 *request;

@@ -4,7 +4,7 @@ struct HandoffEvent {u16 state;u8 unknown02[2];struct HandoffOwner *owner;};
 struct HandoffWorkspace {struct HandoffOwner *owner;u8 unknown04[4];};
 extern u8 gSceneHandoffMode;
 extern u32 RequestSceneModeTransition(u32,u32);
-asm(".global gSceneHandoffMode\n.set gSceneHandoffMode,0x0200f390\n.global RequestSceneModeTransition\n.thumb_set RequestSceneModeTransition,0x08022cd5");
+
 u32 AdvanceSceneMode15Handoff(void *node,struct HandoffEvent *event,struct HandoffWorkspace *workspace) asm("CoreRegion_00126B9C");
 u32 AdvanceSceneMode15Handoff(void *node,struct HandoffEvent *event,struct HandoffWorkspace *workspace)
 {

@@ -23,5 +23,3 @@ TaskNode *RemainingBand43_000DF978(void *parameter, u16 flags, u16 event_paramet
     event[1] = (u32)&startup;
     return CreateTaskInCurrentGroup(RecordDefinitionCallback, 28, event, parent);
 }
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-    ".global RecordDefinitionCallback\n.thumb_set RecordDefinitionCallback,0x080def91\n");

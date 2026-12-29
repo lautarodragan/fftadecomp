@@ -1,3 +1,6 @@
+#define ADDRESS_0200F3AC 0x0200f3ac
+#define ADDRESS_0200F438 0x0200f438
+
 #include "ffta/unsigned_types.h"
 
 struct ManagedWidget {
@@ -29,9 +32,9 @@ u32 FinishManagedSelectionTransitionIfReady(void *state)
     if ((u16)PollManagedSelectionTransition() == 0)
         return 0;
     /* Retail materializes the first argument before the shared cell address. */
-    mode_record = (struct BattleModeRecord *)0x0200f3ac;
+    mode_record = (struct BattleModeRecord *)ADDRESS_0200F3AC;
     asm("" : "+r" (mode_record));
-    workspace = (struct ManagedSelectionWorkspace **)0x0200f438;
+    workspace = (struct ManagedSelectionWorkspace **)ADDRESS_0200F438;
     RestoreManagedBattleRecordMode(mode_record,
                                   (*workspace)->saved_input_mode);
     RestoreManagedWidgetMode(primary, (*workspace)->saved_primary_mode);
@@ -42,9 +45,3 @@ u32 FinishManagedSelectionTransitionIfReady(void *state)
     WriteManagedEffectByte(0);
     return 1;
 }
-
-asm(".thumb_set PollManagedSelectionTransition, 0x08011861\n"
-    ".thumb_set RestoreManagedBattleRecordMode, 0x08024abd\n"
-    ".thumb_set RestoreManagedWidgetMode, 0x08017d19\n"
-    ".thumb_set RefreshManagedWidget, 0x08017e29\n"
-    ".thumb_set WriteManagedEffectByte, 0x080a9479\n");

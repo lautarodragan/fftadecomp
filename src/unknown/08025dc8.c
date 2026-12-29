@@ -1,3 +1,9 @@
+#define ADDRESS_0200F438 0x0200f438
+#define ADDRESS_08017E81 0x08017e81
+#define ADDRESS_08017F05 0x08017f05
+#define ADDRESS_08025D85 0x08025d85
+#define ADDRESS_08025DAD 0x08025dad
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
@@ -29,7 +35,7 @@ extern void BindManagedControllerCallbacks(void *, u32, u32);
 extern void SetManagedWidgetRow(struct SelectionWidget *, u32);
 extern void SetManagedWidgetMode(struct SelectionWidget *, u32);
 extern void FinalizeManagedController(void *);
-#define CURRENT_SELECTION (*(struct SelectionWorkspace **)0x0200f438)
+#define CURRENT_SELECTION (*(struct SelectionWorkspace **)ADDRESS_0200F438)
 #define OFFSET_OF(type, field) ((u32)&(((type *)0)->field))
 typedef char SelectionListSize[(sizeof(struct SelectionList) == 32) ? 1 : -1];
 typedef char StateListOffset[(OFFSET_OF(struct SelectionState, list) == 56) ? 1 : -1];
@@ -54,7 +60,7 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
 
     list = &state->list;
     options = &state->options;
-    workspace_cell = (struct SelectionWorkspace **)0x0200f438;
+    workspace_cell = (struct SelectionWorkspace **)ADDRESS_0200F438;
     saved_offset = 1092 + (u32)state->slot * 4;
     saved = (struct SavedSelection *)((u8 *)*workspace_cell + saved_offset);
     SetManagedControllerData(state->controller, state->records, 512, options->limit);
@@ -72,11 +78,11 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
         current->previous_choice = state->choices[(u16)item];
         break;
     case 3:
-        BindManagedSelectionRowCallback(list, 0x08025d85, state);
+        BindManagedSelectionRowCallback(list, ADDRESS_08025D85, state);
         break;
     case 13:
     case 14:
-        BindManagedSelectionRowCallback(list, 0x08025dad, state);
+        BindManagedSelectionRowCallback(list, ADDRESS_08025DAD, state);
         break;
     }
     row = 0;
@@ -91,7 +97,7 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
     RefreshManagedSelectionList(list);
     SetManagedSelectionRowAttribute(list, saved->row, 11);
     if (list->visible < options->limit) {
-        callback = 0x08017f05;
+        callback = ADDRESS_08017F05;
         CURRENT_SELECTION->has_single_page = 0;
     } else {
         callback = 0;
@@ -101,23 +107,10 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
         /* Native captures the controller argument before the callback address. */
         register void *controller_argument asm("r0") = controller;
         asm("" : "+r" (controller_argument));
-        BindManagedControllerCallbacks(controller_argument, 0x08017e81, callback);
+        BindManagedControllerCallbacks(controller_argument, ADDRESS_08017E81, callback);
     }
     SetManagedWidgetRow(primary, (u8)saved->row);
     if ((options->flags & 1) != 0)
         SetManagedWidgetMode(primary, 0);
     FinalizeManagedController(controller);
 }
-asm(".thumb_set SetManagedControllerData, 0x08016211\n"
-    ".thumb_set GetManagedSelectionVisibleCount, 0x08017b51\n"
-    ".thumb_set AdjustManagedSavedSelection, 0x08025d15\n"
-    ".thumb_set SetManagedSelectionListFlags, 0x080175e1\n"
-    ".thumb_set QueryManagedSelectionIndex, 0x08017b69\n"
-    ".thumb_set BindManagedSelectionRowCallback, 0x08017ac5\n"
-    ".thumb_set RenderManagedSelectionRow, 0x08025b55\n"
-    ".thumb_set RefreshManagedSelectionList, 0x08017ad9\n"
-    ".thumb_set SetManagedSelectionRowAttribute, 0x08017af5\n"
-    ".thumb_set BindManagedControllerCallbacks, 0x08015d59\n"
-    ".thumb_set SetManagedWidgetRow, 0x08017fb1\n"
-    ".thumb_set SetManagedWidgetMode, 0x08017d19\n"
-    ".thumb_set FinalizeManagedController, 0x08016235\n");

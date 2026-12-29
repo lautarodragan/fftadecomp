@@ -53,5 +53,3 @@ TaskNode *CreateCoordinateTransitionOverride(void **object_cell,
     event.override = &override;
     return CreateDefinitionTask((TaskCallback)CoordinateTransitionCallback,40,&event,parent);
 }
-asm(".global CoordinateTransitionCallback\n.thumb_set CoordinateTransitionCallback,0x080d5a61\n"
-    ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x08005b6d\n");

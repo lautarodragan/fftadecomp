@@ -12,4 +12,3 @@ void StartSceneDisplayCommand(u8 *context, const u8 *command)
     event[2] = (u32)command;
     CreateSceneGroup(SceneDisplayCommandCallback, 264, event, 0);
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set SceneDisplayCommandCallback,0x0812bd4d\n");

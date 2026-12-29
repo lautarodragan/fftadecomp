@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "SelectLowestMatchingEDNode": {
-      "address": 134836457,
-      "kind": "thumb"
-    }
-  }
-}

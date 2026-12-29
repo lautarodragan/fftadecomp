@@ -1,11 +1,19 @@
+#define ADDRESS_0839CF58 0x0839CF58
+#define ADDRESS_0839CF90 0x0839CF90
+#define ADDRESS_088F5AFC 0x088F5AFC
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_0894DA80 0x0894DA80
+#define ADDRESS_0894848C 0x0894848C
+#define ADDRESS_0839CF7C 0x0839CF7C
+#define ADDRESS_0839CF94 0x0839CF94
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080FBC1C.c
  * Original SHA-256: 6b5d4745562047b0edbcc90cde747401d18ce606d093467400ffb402a51fdc8a
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 /* Target 0x080FBC1C, complete [0x080FBC1C, 0x080FBEA0), 644 bytes. */
 
@@ -78,7 +86,7 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
         if (payload->flag != 0)
             animation = 0;
         payload->initial_child = func_080E03F8(actor,
-            (const void *)0x0839CF58, animation, 0, 0, task);
+            (const void *)ADDRESS_0839CF58, animation, 0, 0, task);
         break;
     case 1:
         func_080D38B4();
@@ -94,7 +102,7 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
         }
         payload->output_child = func_080DDF68(payload->actor,
             &payload->output, 0x8007, 1, &payload->ready,
-            (const void *)0x0839CF90, 5, actor_status, task);
+            (const void *)ADDRESS_0839CF90, 5, actor_status, task);
         descriptor->phase++;
         break;
     case 0x101:
@@ -117,15 +125,15 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
         actor_object = func_080DD4A4(payload->actor, 0);
         payload->coordinate_result = func_080DD748(actor_object,
             &payload->x, &payload->y, 0);
-        func_080D73AC((const void *)0x088F5AFC, 0, 2,
+        func_080D73AC((const void *)ADDRESS_088F5AFC, 0, 2,
             payload->x, payload->y, busy);
-        *(u16 *)0x03000940 |= func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 |= func_080035A8(2);
         func_08003620(1);
-        payload->record_child = func_080D3E9C((const void *)0x0894DA80, task);
-        payload->timed_child = func_080D4724((const void *)0x0894848C, task, 120);
+        payload->record_child = func_080D3E9C((const void *)ADDRESS_0894DA80, task);
+        payload->timed_child = func_080D4724((const void *)ADDRESS_0894848C, task, 120);
         payload->effect_child = func_080DCFE4(actor_object,
-            (const void *)0x0839CF7C, 12, 100, 4, task, 100);
-        payload->final_child = func_080DFD8C((const void *)0x0839CF94,
+            (const void *)ADDRESS_0839CF7C, 12, 100, 4, task, 100);
+        payload->final_child = func_080DFD8C((const void *)ADDRESS_0839CF94,
             1, 4, 0, task);
         payload->counter = 60;
         descriptor->phase++;
@@ -135,12 +143,12 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
             descriptor->phase++;
         break;
     case 0x104:
-        func_080D6E30((const void *)0x088F5AFC, 2, payload->x, payload->y,
+        func_080D6E30((const void *)ADDRESS_088F5AFC, 2, payload->x, payload->y,
             data_0839CF9C[payload->counter],
             data_0839D014[payload->counter], 0);
         if (++payload->counter <= 59)
             break;
-        *(u16 *)0x03000940 &= ~func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 &= ~func_080035A8(2);
         descriptor->phase++;
         break;
     case 0x105:

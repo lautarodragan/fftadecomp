@@ -1,21 +1,24 @@
+#define ADDRESS_088F46CC 0x088F46CC
+#define ADDRESS_0894D69C 0x0894D69C
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct {u16 value,opaque[5];} Curve;
 typedef struct {u16 counter,pad;u32 untouched;void *script;Curve firstCurve,secondCurve;void *first,*second;} SequenceWork;
 typedef struct {u16 control;u8 pad[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63,b64,b65,b66,b67,b68;u8 pad69[5];volatile u8 b74;} Shadow;
-extern Shadow DisplayShadow __asm__("0x03000940");
-extern void SetupScene(const void *,u32,u32,u32,u32,u32) __asm__("0x080D7220");
-extern u32 ChannelMask(u32) __asm__("0x080035D0");
-extern u32 LayerMask(u32) __asm__("0x080035A8");
-extern void InitCurve(Curve *,s32,s32,u32) __asm__("0x080E0608");
-extern void TickCurve(Curve *) __asm__("0x080E064C");
-extern u32 CurveDone(Curve *) __asm__("0x080E0690");
-extern void *CreateWave(u32,u32,u32,void *) __asm__("0x080DAB84");
-extern void SetWaveFlag(void *,u32) __asm__("0x080D9BA8");
-extern void SetWavePosition(void *,u32,u32,u32) __asm__("0x080DAC40");
-extern void *PollWave(void *) __asm__("0x080D9B64");
-extern void *CreateScript(const void *,void *) __asm__("0x080D3E9C");
-extern void *PollScript(void *) __asm__("0x080D3F08");
+extern Shadow DisplayShadow __asm__("DisplayShadow");
+extern void SetupScene(const void *,u32,u32,u32,u32,u32) __asm__("SetupScene");
+extern u32 ChannelMask(u32) __asm__("ChannelMask");
+extern u32 LayerMask(u32) __asm__("LayerMask");
+extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
+extern void TickCurve(Curve *) __asm__("TickCurve");
+extern u32 CurveDone(Curve *) __asm__("CurveDone");
+extern void *CreateWave(u32,u32,u32,void *) __asm__("CreateWave");
+extern void SetWaveFlag(void *,u32) __asm__("SetWaveFlag");
+extern void SetWavePosition(void *,u32,u32,u32) __asm__("SetWavePosition");
+extern void *PollWave(void *) __asm__("PollWave");
+extern void *CreateScript(const void *,void *) __asm__("CreateScript");
+extern void *PollScript(void *) __asm__("PollScript");
 u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
 {
     switch(*event) {
@@ -24,7 +27,7 @@ u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
     case 256: {
         Shadow *shadow;
         u32 firstMask;
-        SetupScene((const void *)0x088F46CC,0,2,0,0,0);
+        SetupScene((const void *)ADDRESS_088F46CC,0,2,0,0,0);
         firstMask=ChannelMask(2);
         shadow=&DisplayShadow;
         shadow->b66=63&~firstMask;
@@ -46,7 +49,7 @@ u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
         work->second=CreateWave(0,0,0,parent);
         SetWaveFlag(work->first,1);
         SetWaveFlag(work->second,1);
-        work->script=CreateScript((const void *)0x0894D69C,parent);
+        work->script=CreateScript((const void *)ADDRESS_0894D69C,parent);
         ++*event;
         break;
     }

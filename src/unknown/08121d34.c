@@ -7,4 +7,3 @@ u32 CoreRegion_00121D34(void)
 {
  return gSceneRoot->saved_runtime_control;
 }
-asm(".global gSceneRoot\n.set gSceneRoot,0x020159CC");

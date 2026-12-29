@@ -18,4 +18,3 @@ void PlaceSelectedMarker(void) {
  else if(draw_y>136) draw_y=136;
  ConfigureMarker(gControlRoot[1],3,0,(u8)draw_x,(u8)draw_y,0,1,gMarkerResourceA,gMarkerResourceB,294);
 }
-asm(".global gSceneContext\n.set gSceneContext,0x03002810\n.global gControlRoot\n.set gControlRoot,0x03000e30\n.global gMarkerResourceA\n.set gMarkerResourceA,0x08950d98\n.global gMarkerResourceB\n.set gMarkerResourceB,0x08951550\n.global ConfigureMarker\n.thumb_set ConfigureMarker,0x0804c4d5");

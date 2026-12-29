@@ -5,55 +5,58 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
+
+enum BattleRayCoordinateLimit { BATTLE_RAY_MAX_COORDINATE = 15 };
 
 typedef struct {
     void *unit;
-} MapEntry;
+} BattleRayActorPrefix;
 
-extern MapEntry *func_08099644(void *world, s8 x, s8 y);
-extern u8 func_080CD92C(void *unit);
-extern u8 func_080C8280(void *unit);
+extern BattleRayActorPrefix *FindBattleActorAtUnitCoordinates(void *actor_context, s8 x, s8 y) __asm__("func_08099644");
+extern u8 UnitHasStateE8Bit40(void *unit) __asm__("func_080CD92C");
+extern u8 UnitField19IsZero(void *unit) __asm__("func_080C8280");
 
-static inline u8 occupied_ray(void *world, s8 x, s8 y, s8 step_x,
+static inline u8 BattleRayPassesUnitStateChecks(void *actor_context, s8 x, s8 y, s8 step_x,
                               s8 step_y, s8 length)
 {
-    s8 i;
+    s8 step_index;
 
-    for (i = 0; i < length; i++, x += step_x, y += step_y) {
-        MapEntry *entry;
+    for (step_index = 0; step_index < length; step_index++, x += step_x, y += step_y) {
+        BattleRayActorPrefix *entry;
 
-        if (x < 0 || y < 0 || x > 15 || y > 15)
+        if (x < 0 || y < 0 || x > BATTLE_RAY_MAX_COORDINATE || y > BATTLE_RAY_MAX_COORDINATE)
             return 0;
-        entry = func_08099644(world, x, y);
+        entry = FindBattleActorAtUnitCoordinates(actor_context, x, y);
         if (entry == 0)
             return 0;
-        if (!func_080CD92C(entry->unit) && !func_080C8280(entry->unit))
+        if (!UnitHasStateE8Bit40(entry->unit) && !UnitField19IsZero(entry->unit))
             return 0;
     }
     return 1;
 }
 
 /* 0x080BD35C..0x080BD7D2: 1142 bytes. */
-u8 func_080BD35C(void *world, s8 x, s8 y, s8 length)
+u8 AnyBattleRayPassesUnitStateChecks(void *actor_context, s8 x, s8 y, s8 length) __asm__("func_080BD35C");
+u8 AnyBattleRayPassesUnitStateChecks(void *actor_context, s8 x, s8 y, s8 length)
 {
-    s8 half = length >> 1;
+    s8 half_length = length >> 1;
 
-    if (occupied_ray(world, x - half, y, 1, 0, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x - half_length, y, 1, 0, length))
         return 1;
-    if (occupied_ray(world, x, y, 1, 0, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x, y, 1, 0, length))
         return 1;
-    if (occupied_ray(world, x, y - half, 0, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x, y - half_length, 0, 1, length))
         return 1;
-    if (occupied_ray(world, x, y, 0, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x, y, 0, 1, length))
         return 1;
-    if (occupied_ray(world, x - half, y - half, 1, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x - half_length, y - half_length, 1, 1, length))
         return 1;
-    if (occupied_ray(world, x, y, 1, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x, y, 1, 1, length))
         return 1;
-    if (occupied_ray(world, x + half, y - half, -1, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x + half_length, y - half_length, -1, 1, length))
         return 1;
-    if (occupied_ray(world, x, y, -1, 1, length))
+    if (BattleRayPassesUnitStateChecks(actor_context, x, y, -1, 1, length))
         return 1;
     return 0;
 }

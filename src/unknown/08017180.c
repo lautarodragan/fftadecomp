@@ -82,9 +82,3 @@ u32 RefreshNativeWindowFrame(NativeWindowSurface *surface)
         ready = 1;
     return ready;
 }
-__asm__(".global RetailCall_08016FE4\n.thumb_set RetailCall_08016FE4,0x08016FE5\n"
-        ".global RetailCall_08016B50\n.thumb_set RetailCall_08016B50,0x08016B51\n"
-        ".global RetailCall_080161A0\n.thumb_set RetailCall_080161A0,0x080161A1\n"
-        ".global RetailCall_08016A98\n.thumb_set RetailCall_08016A98,0x08016A99\n"
-        ".global RetailCall_08016268\n.thumb_set RetailCall_08016268,0x08016269\n"
-        ".global RetailCall_08016E88\n.thumb_set RetailCall_08016E88,0x08016E89");

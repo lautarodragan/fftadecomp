@@ -48,7 +48,3 @@ TaskNode *CreatePositionedDefinitionTask(int x, u16 y, int parameter, u8 flags,
     event[1] = (u32)&startup;
     return CreateTaskInCurrentGroup(PositionedDefinitionCallback,28,event,parent);
 }
-
-asm(".global ReadCurrentDefinitionCoordinates\n.thumb_set ReadCurrentDefinitionCoordinates,0x801e6f1\n"
-    ".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global PositionedDefinitionCallback\n.thumb_set PositionedDefinitionCallback,0x80d4ded\n");

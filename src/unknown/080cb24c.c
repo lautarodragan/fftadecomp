@@ -1,3 +1,5 @@
+#define ADDRESS_02002B08 0x02002b08
+#define ADDRESS_080CB635 0x080cb635
 typedef unsigned int u32;
 
 extern int CompactSaveRecords64(void);
@@ -11,7 +13,7 @@ void CompactSaveRecordsAndDispatch(void *context)
     int count = CompactSaveRecords64();
 
     if (count != 0) {
-        DispatchCompactSaveRecords(context, (const void *)0x02002b08,
-                                   count, 4, (const void *)0x080cb635);
+        DispatchCompactSaveRecords(context, (const void *)ADDRESS_02002B08,
+                                   count, 4, (const void *)ADDRESS_080CB635);
     }
 }

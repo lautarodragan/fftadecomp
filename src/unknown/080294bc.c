@@ -9,5 +9,3 @@ void BeginBattleWorkspaceUnit(void *unit)
     BattleWorkspaceActivationCell->mode = 10;
     BattleWorkspaceActivationCell->active = 1;
 }
-asm(".set BattleWorkspaceActivationCell,0x0200f438\n");
-asm(".thumb_set BindWorkspaceUnit_080294E4,0x080294e5\n");

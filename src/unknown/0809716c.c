@@ -1,3 +1,6 @@
+#define ADDRESS_0809AB5D 0x0809ab5d
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 #include "ffta/unsigned_types.h"
 
 struct ActorUnit {
@@ -37,12 +40,7 @@ extern void ClearActorStorage(void *, u32, void *);
 extern u32 ChooseActorIndex(struct BattleContext *);
 extern void AppendActorToList(void *, struct BattleActor *);
 extern void IndexActorInList(void *, struct BattleActor *, u32);
-asm(".global WalkActorList\n.thumb_set WalkActorList,0x080c7cc1\n"
-    ".global AllocateActorStorage\n.thumb_set AllocateActorStorage,0x08007139\n"
-    ".global ClearActorStorage\n.thumb_set ClearActorStorage,0x0814224d\n"
-    ".global ChooseActorIndex\n.thumb_set ChooseActorIndex,0x08099cb9\n"
-    ".global AppendActorToList\n.thumb_set AppendActorToList,0x080c7a75\n"
-    ".global IndexActorInList\n.thumb_set IndexActorInList,0x080c7ab5");
+
 
 struct BattleActor *FindOrCreatePrimaryBattleActor(struct BattleContext *context,
                                                   struct ActorUnit *unit)
@@ -51,12 +49,12 @@ struct BattleActor *FindOrCreatePrimaryBattleActor(struct BattleContext *context
     struct BattleActor *actor;
     search.unit = unit;
     search.found = 0;
-    WalkActorList(context->primary_actors, (void *)0x0809ab5d, &search);
+    WalkActorList(context->primary_actors, (void *)ADDRESS_0809AB5D, &search);
     actor = search.found;
     if (actor == 0) {
         u32 association_flag;
         actor = AllocateActorStorage(context->pool, 132);
-        ClearActorStorage(actor, 132, *(void **)0x0836d4b8);
+        ClearActorStorage(actor, 132, *(void **)ADDRESS_0836D4B8);
         actor->unit = unit;
         actor->index_key = ChooseActorIndex(context);
         actor->unit->actor_index = actor->index_key;

@@ -150,23 +150,4 @@ u32 AdvanceDefinitionEffectStageThree(TaskNode *task,
     }
     return 0;
 }
-asm(".global ApplyDefinitionRecordCurrentValue\n.thumb_set ApplyDefinitionRecordCurrentValue,0x080de10d\n"
-    ".global CreateDefinitionRecordMotion\n.thumb_set CreateDefinitionRecordMotion,0x080de4b1\n"
-    ".global ProjectDefinitionRecordPosition\n.thumb_set ProjectDefinitionRecordPosition,0x080dbdc9\n"
-    ".global CreateProjectedDefinitionEffect\n.thumb_set CreateProjectedDefinitionEffect,0x080d6099\n"
-    ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080dfd8d\n"
-    ".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-    ".global DefinitionStageChild\n.thumb_set DefinitionStageChild,0x080e0cc5\n"
-    ".global RestoreBattleRecordDirections\n.thumb_set RestoreBattleRecordDirections,0x080de2d1\n"
-    ".global PollAndReleaseProjectedEffect\n.thumb_set PollAndReleaseProjectedEffect,0x080d6135\n"
-    ".global PollAndReleaseDefinitionMotion\n.thumb_set PollAndReleaseDefinitionMotion,0x080dba5d\n"
-    ".global PollAndReleaseDefinitionChild\n.thumb_set PollAndReleaseDefinitionChild,0x080e051d\n"
-    ".global CreateDefinitionRecordTask\n.thumb_set CreateDefinitionRecordTask,0x080df9ad\n"
-    ".global CopyOrFillHalfwords\n.thumb_set CopyOrFillHalfwords,0x0814186d\n"
-    ".global CopyOrFillFastWords\n.thumb_set CopyOrFillFastWords,0x08141869\n"
-    ".global gDefinitionEffectCounts\n.set gDefinitionEffectCounts,0x08395aa8\n"
-    ".global gDefinitionEffectObjects\n.set gDefinitionEffectObjects,0x08395a4c\n"
-    ".global gDefinitionStageSequences\n.set gDefinitionStageSequences,0x08395adc\n"
-    ".global gFollowingStageSequence\n.set gFollowingStageSequence,0x08395b7c\n"
-    ".global gDefinitionShadows\n.set gDefinitionShadows,0x03003920\n"
-    ".global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600ffc0\n");
+asm("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600ffc0\n");

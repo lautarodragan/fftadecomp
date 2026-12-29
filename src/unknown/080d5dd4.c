@@ -40,5 +40,3 @@ void *CreatePositionedDefinitionResource(const struct DefinitionResourceHeader *
     SetDefinitionOption(object,option);
     return object;
 }
-asm(".global CreateKindTwoDefinition\n.thumb_set CreateKindTwoDefinition,0x08011349\n"
-    ".global SetDefinitionOption\n.thumb_set SetDefinitionOption,0x08011139\n");

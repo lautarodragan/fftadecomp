@@ -11,16 +11,7 @@ extern void ResetUnitBattleFields(struct UnitRecord *,int count);
 extern void ResetSerialTimerIrq(void);
 extern void QueuePersistentContentRequest(u16 identifier);
 extern void CopySaveHalfword2194To2192AndSetFlag21F(void);
-__asm__(
-".global gProgressionResetSave\n.set gProgressionResetSave,0x02000000\n"
-".global ClearFlaggedRosterStatuses\n.thumb_set ClearFlaggedRosterStatuses,0x0802D935\n"
-".global UpdateRosterProgressFlags\n.thumb_set UpdateRosterProgressFlags,0x0802D825\n"
-".global WriteSaveByte\n.thumb_set WriteSaveByte,0x080C95C1\n"
-".global SetGameFlag\n.thumb_set SetGameFlag,0x080C9575\n"
-".global ResetUnitBattleFields\n.thumb_set ResetUnitBattleFields,0x0809A951\n"
-".global ResetSerialTimerIrq\n.thumb_set ResetSerialTimerIrq,0x08004C41\n"
-".global QueuePersistentContentRequest\n.thumb_set QueuePersistentContentRequest,0x08009AFD\n"
-".global CopySaveHalfword2194To2192AndSetFlag21F\n.thumb_set CopySaveHalfword2194To2192AndSetFlag21F,0x08009FD1\n");
+
 #endif
 
 

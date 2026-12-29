@@ -74,14 +74,3 @@ TaskNode *CreateDefinitionEffectTask(void *record, const void *sequence,
                                   AdvanceDefinitionEffectChild, 12,
                                   event, parent);
 }
-
-asm(".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer,0x080DD47D\n"
-    ".global ProjectNestedRecord\n.thumb_set ProjectNestedRecord,0x080DBDA1\n"
-    ".global QueryRecordBoundary\n.thumb_set QueryRecordBoundary,0x080D8CD5\n"
-    ".global QueryCurrentBoundary\n.thumb_set QueryCurrentBoundary,0x080D85A1\n"
-    ".global QueryNestedBoundary\n.thumb_set QueryNestedBoundary,0x080DC1D1\n"
-    ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x080D8BD9\n"
-    ".global QueryPositionBoundary\n.thumb_set QueryPositionBoundary,0x080D8B29\n"
-    ".global CreateTaskNode_08005954\n.thumb_set CreateTaskNode_08005954,0x08005955\n"
-    ".global gDefinitionEffectTaskGroup\n.set gDefinitionEffectTaskGroup,0x0200F430\n"
-    ".global AdvanceDefinitionEffectChild\n.thumb_set AdvanceDefinitionEffectChild,0x080DFF05\n");

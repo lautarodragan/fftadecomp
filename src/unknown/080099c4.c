@@ -5,11 +5,7 @@ extern u8 gInitialProgressionSave[];
 extern const u8 *const gPrimaryDefaultNames[];
 extern const u8 *const gSecondaryDefaultNames[];
 extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source);
-__asm__(
-".global gInitialProgressionSave\n.set gInitialProgressionSave,0x02000000\n"
-".global gPrimaryDefaultNames\n.set gPrimaryDefaultNames,0x085516D0\n"
-".global gSecondaryDefaultNames\n.set gSecondaryDefaultNames,0x08565F14\n"
-".global CopyEncodedTextToBuffer\n.thumb_set CopyEncodedTextToBuffer,0x08018C25\n");
+
 #endif
 
 

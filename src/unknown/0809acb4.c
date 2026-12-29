@@ -1,3 +1,5 @@
+#define ADDRESS_0839403C 0x0839403c
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct BattleContinuationOwner {
@@ -7,7 +9,7 @@ struct BattleContinuationOwner {
 };
 typedef void (*ContinuationOperation)(void *object);
 struct ContinuationDispatch { ContinuationOperation operation; };
-#define CONTINUATION_DISPATCH ((const struct ContinuationDispatch *)0x0839403c)
+#define CONTINUATION_DISPATCH ((const struct ContinuationDispatch *)ADDRESS_0839403C)
 u32 DispatchBattleContinuationObjects(struct BattleContinuationOwner *owner,
                                       void *unused_visitor_argument)
 {
@@ -20,5 +22,3 @@ u32 DispatchBattleContinuationObjects(struct BattleContinuationOwner *owner,
         CONTINUATION_DISPATCH->operation(object);
     return 1;
 }
-
-asm(".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n");

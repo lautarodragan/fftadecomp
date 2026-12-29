@@ -23,4 +23,3 @@ struct Context *SelectBattleContextFromGridPoints(struct Context *source,struct 
     end.height=((u8)QueryTargetHeight(unit->grid_x,unit->grid_y)*16)+24;
     return SelectContext(source,&start,&end,output);
 }
-__asm__(".global QuerySourceHeight\n.thumb_set QuerySourceHeight,0x08099c1d\n.global QueryTargetHeight\n.thumb_set QueryTargetHeight,0x0801cc19\n.global SelectContext\n.thumb_set SelectContext,0x080a05c5");

@@ -40,4 +40,3 @@ u32 CoreFrontier_0001B938(u16 target_x,u16 target_y)
     gCoordinateMotion.done=0;
     return duration;
 }
-asm(".global gCoordinateMotion\n.set gCoordinateMotion,0x02007f40\n.global BiosSquareRoot\n.thumb_set BiosSquareRoot,0x08141899\n.global BiosDivide\n.thumb_set BiosDivide,0x08141871\n.global BiosRemainder\n.thumb_set BiosRemainder,0x08141875\n.global InitializeCurve\n.thumb_set InitializeCurve,0x080075cd\n");

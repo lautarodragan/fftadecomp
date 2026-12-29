@@ -18,4 +18,3 @@ void CoreStateDirect_0009B7C0(struct Record *record)
     }
     SetCursor(record->actor,record->animation);
 }
-asm(".global RetailCall_0809a53c\n.thumb_set RetailCall_0809a53c,0x0809a53d\n.global RetailCall_0809b120\n.thumb_set RetailCall_0809b120,0x0809b121\n.global RetailCall_0809a570\n.thumb_set RetailCall_0809a570,0x0809a571\n.global RetailCall_0809a530\n.thumb_set RetailCall_0809a530,0x0809a531\n");

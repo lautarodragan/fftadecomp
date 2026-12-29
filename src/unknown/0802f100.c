@@ -55,16 +55,3 @@ void RenderSelectedNativePairRecord(void)
     QueueNativePairWindowCopy(request,(u32)buffer,(u32)destination,176);
     UpdateNativePairWindowObjects();
 }
-__asm__(".global NativeSelectionMemory\n.set NativeSelectionMemory,0x02000000\n"
-        ".global NativePairWindowState\n.set NativePairWindowState,0x0200f444\n"
-        ".global NativePairRecordTable\n.set NativePairRecordTable,0x08528f34\n"
-        ".global NativePairWindowScratch\n.set NativePairWindowScratch,0x02004270\n"
-        ".global NativePairClear\n.set NativePairClear,0x0836d4b8\n"
-        ".global NativePairTextCatalog\n.set NativePairTextCatalog,0x085567f0\n"
-        ".global NativePairWindowLayer\n.set NativePairWindowLayer,0x030008b0\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-        ".global RetailCall_080cb4e0\n.thumb_set RetailCall_080cb4e0,0x080cb4e1\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_0802dfcc\n.thumb_set RetailCall_0802dfcc,0x0802dfcd\n"
-        ".global RetailCall_08000adc\n.thumb_set RetailCall_08000adc,0x08000add\n"
-        ".global RetailCall_0802eb58\n.thumb_set RetailCall_0802eb58,0x0802eb59\n");

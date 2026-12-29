@@ -17,9 +17,3 @@ extern struct MissionRuntime gRetentionMissionRuntime;
 extern void (*const gRetentionMissionClear)(void*,u32);
 /* Caller passes a full register; existing ASM consumes low8 of mode. */
 extern void DetachMissionAssignments(struct MissionRecord*,u32);
-__asm__(".global gRetentionMissionDefinitions\n.set gRetentionMissionDefinitions,0x0855ae4c");
-__asm__(".global gRetentionMissionNodes\n.set gRetentionMissionNodes,0x020025c8");
-__asm__(".global gRetentionMissionRuntime\n.set gRetentionMissionRuntime,0x02000000");
-__asm__(".global gRetentionMissionClear\n.set gRetentionMissionClear,0x0836d4b8");
-__asm__(".global DetachMissionAssignments\n.thumb_set DetachMissionAssignments,0x080cf119");
-__asm__(".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d");

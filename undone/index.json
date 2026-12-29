@@ -262,6 +262,17 @@
       "status": "unmatched_candidate"
     },
     {
+      "address": "0x080A84E8",
+      "rom_offset": 689384,
+      "original_bytes": 466,
+      "module": "CoreRegion30_000A84E8",
+      "source": "undone/080A84E8.c",
+      "source_sha256": "cdc14473efb1279aee3db7d14ef5ed0d12697881a9feb1dde487f2ada5eceaf5",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/battle/motion/080a84e8.c",
+      "note": "Snapshot source is nonexact: mismatch: generated 468/466 bytes, 8 differ, first at +0xca"
+    },
+    {
       "address": "0x080A92E4",
       "rom_offset": 692964,
       "original_bytes": 280,
@@ -361,6 +372,17 @@
       "status": "unmatched_candidate"
     },
     {
+      "address": "0x080D3024",
+      "rom_offset": 864292,
+      "original_bytes": 484,
+      "module": "SceneRegisteredRoot_000D3024",
+      "source": "undone/080D3024.c",
+      "source_sha256": "4bc6b6c971ea99b5c6ad070d6e42c990d631c4b1290dea220167a21666b16d79",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/unknown/080d3024.c",
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
+    },
+    {
       "address": "0x080D9CF4",
       "rom_offset": 892148,
       "original_bytes": 618,
@@ -413,6 +435,17 @@
       "source": "undone/080F29B4.c",
       "source_sha256": "5fac95292ead75b95a720ab8ab4ba1c15c160ef8826104c31837235acb6703ea",
       "status": "unmatched_candidate"
+    },
+    {
+      "address": "0x080F7720",
+      "rom_offset": 1013536,
+      "original_bytes": 788,
+      "module": "OriginalActionCallback_000F7720",
+      "source": "undone/080F7720.c",
+      "source_sha256": "5edb6ece8348edf725f2e494e3e870cde670b102ddf4187a9eb1ecedfbdad78b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/engine/080f7720.c",
+      "note": "Snapshot source emits a .rodata section outside the module span; the constant must be declared at its original address instead of defined locally. unsupported nonempty allocated/load sections outside .text: .rodata (16 bytes; ALLOC,CONTENTS,DATA,LOAD,READONLY)"
     },
     {
       "address": "0x080F7F70",
@@ -469,6 +502,50 @@
       "status": "unmatched_candidate"
     },
     {
+      "address": "0x081086D0",
+      "rom_offset": 1083088,
+      "original_bytes": 932,
+      "module": "UpstreamEntry_1086D0",
+      "source": "undone/081086D0.c",
+      "source_sha256": "bb984a049e9a407706b87c6b35b2c352beae446d62312bf6eb0862540a65fa94",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/engine/081086d0.c",
+      "note": "Snapshot source emits a .rodata section outside the module span; the constant must be declared at its original address instead of defined locally. unsupported nonempty allocated/load sections outside .text: .rodata (5 bytes; ALLOC,CONTENTS,DATA,LOAD,READONLY)"
+    },
+    {
+      "address": "0x08109B64",
+      "rom_offset": 1088356,
+      "original_bytes": 860,
+      "module": "UpstreamEntry_109B64",
+      "source": "undone/08109B64.c",
+      "source_sha256": "d68376fd1e83a191d06b1eb416e6c3e5c381763dc1fda43488b58906776f7c5b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/engine/08109b64.c",
+      "note": "Snapshot source emits a .rodata section outside the module span; the constant must be declared at its original address instead of defined locally. unsupported nonempty allocated/load sections outside .text: .rodata (16 bytes; ALLOC,CONTENTS,DATA,LOAD,READONLY)"
+    },
+    {
+      "address": "0x08114438",
+      "rom_offset": 1131576,
+      "original_bytes": 1238,
+      "module": "RemainingBand43_00114438",
+      "source": "undone/08114438.c",
+      "source_sha256": "ef58822bed7c3da14d6a33be04b5d94b1e4f15ff81d548b393c2d2d827c2dd07",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/engine/08114438.c",
+      "note": "Snapshot source emits a .rodata section outside the module span; the constant must be declared at its original address instead of defined locally. unsupported nonempty allocated/load sections outside .text: .rodata (20 bytes; ALLOC,CONTENTS,DATA,LOAD,READONLY)"
+    },
+    {
+      "address": "0x08131E90",
+      "rom_offset": 1253008,
+      "original_bytes": 48,
+      "module": "EffectCallback_00131E90",
+      "source": "undone/08131E90.c",
+      "source_sha256": "6af30068a751fbe05086d57ece30de2468be9b571befa5fbbbad27d9b0a4c9bb",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/unknown/08131e90.c",
+      "note": "Snapshot source is nonexact: mismatch: generated 48/48 bytes, 3 differ, first at +0x8"
+    },
+    {
       "address": "0x08134B88",
       "rom_offset": 1264520,
       "original_bytes": 1616,
@@ -476,6 +553,28 @@
       "source": "undone/08134B88.c",
       "source_sha256": "f50276fcf9841bffd278f6acc1fb448a7a17f3e5d65752f5b1c7ce07f88653fa",
       "status": "unmatched_candidate"
+    },
+    {
+      "address": "0x08135D38",
+      "rom_offset": 1269048,
+      "original_bytes": 52,
+      "module": "Registered39_00135D38",
+      "source": "undone/08135D38.c",
+      "source_sha256": "1316e06bc7d4743ccb9c9cfcef64b472ef16bbcbad1f4ae001e143ae66b4f56c",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/engine/08135d38.c",
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
+    },
+    {
+      "address": "0x0813B2A8",
+      "rom_offset": 1290920,
+      "original_bytes": 470,
+      "module": "CoreFrontier_0013B2A8",
+      "source": "undone/0813B2A8.c",
+      "source_sha256": "e6a8e1dcc9a9fb86476445a2b3283d6c71fd71c2783b96c70e74e20958ad17bd",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
     },
     {
       "address": "0x08141860",
@@ -487,6 +586,270 @@
       "status": "unmatched_candidate"
     },
     {
+      "address": "0x0814189C",
+      "rom_offset": 1317020,
+      "original_bytes": 36,
+      "module": "CoreLibrary42_0014189C",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x081418C0",
+      "rom_offset": 1317056,
+      "original_bytes": 154,
+      "module": "CoreLibrary42_001418C0",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x0814195C",
+      "rom_offset": 1317212,
+      "original_bytes": 40,
+      "module": "VendorFlash_FlashTimerIntr",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141984",
+      "rom_offset": 1317252,
+      "original_bytes": 58,
+      "module": "CoreFrontier_00141984",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x081419C0",
+      "rom_offset": 1317312,
+      "original_bytes": 168,
+      "module": "CoreLibrary42_001419C0",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141A68",
+      "rom_offset": 1317480,
+      "original_bytes": 68,
+      "module": "CoreLibrary42_00141A68",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141AAC",
+      "rom_offset": 1317548,
+      "original_bytes": 4,
+      "module": "VendorFlash_ReadFlash1",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141AB0",
+      "rom_offset": 1317552,
+      "original_bytes": 62,
+      "module": "CoreLibrary42_00141AB0",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141B14",
+      "rom_offset": 1317652,
+      "original_bytes": 156,
+      "module": "CoreDependency29_00141B14",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141BE0",
+      "rom_offset": 1317856,
+      "original_bytes": 152,
+      "module": "CoreFrontier_00141BE0",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141C78",
+      "rom_offset": 1318008,
+      "original_bytes": 152,
+      "module": "VendorFlash_VerifyFlashSectorNBytes",
+      "source": "undone/0814189C.c",
+      "source_sha256": "b62a049daafc5ac535abedc09577c8bb65082a6ac0d5f9c3a7774813474c00f8",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141D9C",
+      "rom_offset": 1318300,
+      "original_bytes": 148,
+      "module": "CoreLibrary42_00141D9C",
+      "source": "undone/08141D9C.c",
+      "source_sha256": "f8b960fa6daca27b04a1d2a01cfe881548cf08be90bcbac3ab2f80c3e3d1e16e",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141E30",
+      "rom_offset": 1318448,
+      "original_bytes": 136,
+      "module": "CoreLibrary42_00141E30",
+      "source": "undone/08141D9C.c",
+      "source_sha256": "f8b960fa6daca27b04a1d2a01cfe881548cf08be90bcbac3ab2f80c3e3d1e16e",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141EB8",
+      "rom_offset": 1318584,
+      "original_bytes": 116,
+      "module": "CoreLibrary42_00141EB8",
+      "source": "undone/08141EB8.c",
+      "source_sha256": "0b79f6e49070e6569c107f79059621495cec3fb969fff0654582f4976e853b49",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_le_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141F2C",
+      "rom_offset": 1318700,
+      "original_bytes": 156,
+      "module": "CoreLibrary42_00141F2C",
+      "source": "undone/08141EB8.c",
+      "source_sha256": "0b79f6e49070e6569c107f79059621495cec3fb969fff0654582f4976e853b49",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_le_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08141FC8",
+      "rom_offset": 1318856,
+      "original_bytes": 56,
+      "module": "CoreLibrary42_00141FC8",
+      "source": "undone/08141EB8.c",
+      "source_sha256": "0b79f6e49070e6569c107f79059621495cec3fb969fff0654582f4976e853b49",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_le_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08142000",
+      "rom_offset": 1318912,
+      "original_bytes": 292,
+      "module": "CoreLibrary42_00142000",
+      "source": "undone/08141EB8.c",
+      "source_sha256": "0b79f6e49070e6569c107f79059621495cec3fb969fff0654582f4976e853b49",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_le_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08142160",
+      "rom_offset": 1319264,
+      "original_bytes": 172,
+      "module": "CoreLibrary42_00142160",
+      "source": "undone/08142160.c",
+      "source_sha256": "468514dd52ccc6ff2c436beeb259619f9ee5fc48e5bccadfdc50b8fc92883bab",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/flash/agb_flash_mx_512k.c",
+      "note": "SA2 SDK agb_flash wrapper: needs a pinned vendor/sa2-sdk (SAT-R/sa2 393357f) with its include tree and per-function selection; not available to the build."
+    },
+    {
+      "address": "0x08142BE8",
+      "rom_offset": 1321960,
+      "original_bytes": 332,
+      "module": "CoreLibrary42_00142BE8",
+      "source": "undone/08142BE8.c",
+      "source_sha256": "f10fcec9b494db49570f9eff91cd941eef93f5dd524abe1b2bce139407bc6b7b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_double.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
+      "address": "0x08142D34",
+      "rom_offset": 1322292,
+      "original_bytes": 220,
+      "module": "CoreLibrary42_00142D34",
+      "source": "undone/08142BE8.c",
+      "source_sha256": "f10fcec9b494db49570f9eff91cd941eef93f5dd524abe1b2bce139407bc6b7b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_double.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
+      "address": "0x08142E10",
+      "rom_offset": 1322512,
+      "original_bytes": 624,
+      "module": "CoreLibrary42_00142E10",
+      "source": "undone/08142BE8.c",
+      "source_sha256": "f10fcec9b494db49570f9eff91cd941eef93f5dd524abe1b2bce139407bc6b7b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_double.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
+      "address": "0x081430F0",
+      "rom_offset": 1323248,
+      "original_bytes": 684,
+      "module": "CoreFrontier_001430F0",
+      "source": "undone/08142BE8.c",
+      "source_sha256": "f10fcec9b494db49570f9eff91cd941eef93f5dd524abe1b2bce139407bc6b7b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_double.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
+      "address": "0x08143958",
+      "rom_offset": 1325400,
+      "original_bytes": 38,
+      "module": "CompilerPackDoubleArguments",
+      "source": "undone/08142BE8.c",
+      "source_sha256": "f10fcec9b494db49570f9eff91cd941eef93f5dd524abe1b2bce139407bc6b7b",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_double.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
+      "address": "0x08143CEC",
+      "rom_offset": 1326316,
+      "original_bytes": 360,
+      "module": "CoreLibrary42_00143CEC",
+      "source": "undone/08143CEC.c",
+      "source_sha256": "4aba31c02e2252f481c96344aca855a3fb8deb270ea4e6b901f69fd785f887c1",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/libraries/libgcc/soft_float_single.c",
+      "note": "libgcc fp-bit wrapper: compiles the whole fp-bit-base.c; needs per-routine L_* selection and the documented old agbcc variant, which the pinned build profile does not provide."
+    },
+    {
       "address": "0x08144500",
       "rom_offset": 1328384,
       "original_bytes": 16,
@@ -494,6 +857,17 @@
       "source": "undone/08144500.c",
       "source_sha256": "a17e699a3f615e14da5223ca07a50cbd01b5549015b2ef3f073308791876da4a",
       "status": "unmatched_candidate"
+    },
+    {
+      "address": "0x081448C4",
+      "rom_offset": 1329348,
+      "original_bytes": 24,
+      "module": "Library42Clear64Bytes",
+      "source": "undone/081448C4.c",
+      "source_sha256": "988712fbb1890e70eb7e4c4cfb58265cb55f528838241057851aa66846299a1c",
+      "status": "snapshot_nonexact",
+      "snapshot_source": "reconstruction/src/runtime/081448c4.c",
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
     },
     {
       "address": "0x08144D94",

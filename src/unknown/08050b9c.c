@@ -22,4 +22,3 @@ void UpdateSelectedMenuRowStyle(u8 *menu,u32 selection,u32 skip_empty)
  }
  SetMenuRowStyle(menu+72,(s8)row,style);
 }
-asm(".global ResolveMenuSelection\n.thumb_set ResolveMenuSelection,0x08017b69\n.global SetMenuRowStyle\n.thumb_set SetMenuRowStyle,0x08017af5");

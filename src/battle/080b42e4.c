@@ -4,7 +4,7 @@ typedef signed short s16;
 extern int ReadClassProperty(u16,int);
 extern int ReadItemProperty(u16,int);
 
-asm(".global ReadClassProperty\n.thumb_set ReadClassProperty,0x80ca7a5\n.global ReadItemProperty\n.thumb_set ReadItemProperty,0x80ccd51");
+
 static inline u16 BuildClassDescriptor(u16 class_id)
 {
     s16 category = ReadClassProperty(class_id,3);

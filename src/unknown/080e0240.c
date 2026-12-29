@@ -118,8 +118,3 @@ u32 AdvanceCoordinateTrack(void *task, struct TrackEvent *event,
     }
     return 0;
 }
-
-asm(".global GenerateDefinitionCurve\n.thumb_set GenerateDefinitionCurve,0x080E06A5\n"
-    ".global InitializeDefinitionRamp\n.thumb_set InitializeDefinitionRamp,0x080E0609\n"
-    ".global AdvanceDefinitionRamp\n.thumb_set AdvanceDefinitionRamp,0x080E064D\n"
-    ".global IsDefinitionRampComplete\n.thumb_set IsDefinitionRampComplete,0x080E0691\n");

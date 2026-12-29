@@ -5,17 +5,17 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "graphics/animation.h"
 
-struct FrameTable0801075C {
+struct ObjectAnimationSequenceView {
     u8 unknown_00[8];
-    const u8 *data;
-    u16 current;
+    const u8 *sequences;
+    u16 sequence_index;
     u8 unknown_0e[6];
-    u16 format;
+    u16 flags;
 };
 
-static inline u16 read_le16_0801075C(const u8 *data)
+static inline u16 ReadUnalignedSequenceHalfword(const u8 *data)
 {
     u32 low = data[0];
 
@@ -23,30 +23,33 @@ static inline u16 read_le16_0801075C(const u8 *data)
 }
 
 /* 0x0801075C..0x080107D4: 120 bytes. */
-u16 func_0801075C(const struct FrameTable0801075C *table, u16 index, u16 format)
+u16 CountObjectAnimationSteps(const struct ObjectAnimationSequenceView *table, u16 index, u16 format)
+    __asm__("func_0801075C");
+
+u16 CountObjectAnimationSteps(const struct ObjectAnimationSequenceView *table, u16 index, u16 format)
 {
     u16 count = index;
 
     if ((s16)index == -1)
-        count = table->current;
+        count = table->sequence_index;
     if (format == 0)
-        format = table->format;
-    if (format & 0x4000) {
+        format = table->flags;
+    if (format & ANIMATION_COMPACT_SEQUENCES) {
         s32 selected = (s16)count;
-        const u8 *data = table->data;
+        const u8 *data = table->sequences;
 
         data += ((const u16 *)data)[selected];
-        count = read_le16_0801075C(data);
+        count = ReadUnalignedSequenceHalfword(data);
     } else {
         s32 selected = (s16)count;
-        const u8 *data = table->data;
+        const u8 *data = table->sequences;
         s32 last;
 
         data += ((const u32 *)data)[selected];
-        count = read_le16_0801075C(data);
+        count = ReadUnalignedSequenceHalfword(data);
         last = count - 1;
         data += last * 4;
-        if (read_le16_0801075C(data + 4) == 999)
+        if (ReadUnalignedSequenceHalfword(data + 4) == 999)
             count = last;
     }
     return count;

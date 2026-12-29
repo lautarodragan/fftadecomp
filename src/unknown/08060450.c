@@ -9,5 +9,3 @@ u32 IsNativeMenuCallbackSlotAvailable(const u8 *object)
         return 1;
     return 0;
 }
-
-asm(".thumb_set IsCallbackSlotEmpty, 0x080099A5\n");

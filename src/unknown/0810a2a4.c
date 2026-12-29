@@ -1,3 +1,6 @@
+#define ADDRESS_083A1AD4 0x083a1ad4
+#define ADDRESS_083A1B1C 0x083a1b1c
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef struct Task Task;
@@ -21,9 +24,9 @@ u32 RemainingBand43_0010A2A4(Task *task,Event *event,Work *work)
   register unsigned flags __asm__("r3");
   register void *record __asm__("r0");
   register const void *sequence __asm__("r1");
-  work->positioned=positioned(work->x,work->y,0,1,3,work->opaque16,(const void *)0x083a1ad4,task);
+  work->positioned=positioned(work->x,work->y,0,1,3,work->opaque16,(const void *)ADDRESS_083A1AD4,task);
   bit=work->mode&1;flags=2;if(bit)flags=4;
-  record=work->record;sequence=(const void *)0x083a1b1c;
+  record=work->record;sequence=(const void *)ADDRESS_083A1B1C;
   __asm__("" : "+r"(record), "+r"(sequence), "+r"(flags));
   flags|=8;
   work->effect=create(record,sequence,12,30,flags,task,30);
@@ -39,4 +42,3 @@ u32 RemainingBand43_0010A2A4(Task *task,Event *event,Work *work)
  }
  return 0;
 }
-__asm__(".global project\n.thumb_set project,0x080dd749\n.global create\n.thumb_set create,0x080dcfe5\n.global positioned\n.thumb_set positioned,0x080d6099\n.global poll_position\n.thumb_set poll_position,0x080d6135\n.global poll\n.thumb_set poll,0x080dba5d");

@@ -23,5 +23,3 @@ u32 CollectContextListPayloadsAt18(const struct BattleContextLists *context, u32
     VisitLinkedNodes(context->payloads_at_18, VisitListOwnerWord, &visit_context);
     return capture.count;
 }
-
-__asm__(".global AppendBattleUnitRecordAddress\n.thumb_set AppendBattleUnitRecordAddress,0x0809ac21");

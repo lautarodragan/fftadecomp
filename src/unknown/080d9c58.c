@@ -69,10 +69,3 @@ u32 AdvanceDefinitionWindowStage(TaskNode *task,struct DefinitionWindowEvent *ev
     }
     return 0;
 }
-
-asm(".global CreateDefinitionScanlineObject\n.thumb_set CreateDefinitionScanlineObject,0x0800c3cd\n"
-    ".global ReadDefinitionObjectDataWord\n.thumb_set ReadDefinitionObjectDataWord,0x0800c615\n"
-    ".global DestroyDefinitionScanlineObject\n.thumb_set DestroyDefinitionScanlineObject,0x0800c669\n"
-    ".global RequestDefinitionScanlinePublish\n.thumb_set RequestDefinitionScanlinePublish,0x0800c6c1\n"
-    ".global CopyDefinitionWindowScanlines\n.thumb_set CopyDefinitionWindowScanlines,0x080dae71\n"
-    ".global gDefinitionWindowTargets\n.set gDefinitionWindowTargets,0x08149b2c\n");

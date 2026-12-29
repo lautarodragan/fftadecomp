@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -32,35 +34,7 @@ extern u32 PollDefinitionPaletteArray(TaskNode **,u16);
 extern TaskNode *PollDefinitionPalette(TaskNode *);
 extern const u8 gOpeningCounts[],gModelResource[],gPalette0[],gPalette1[],gPalette2[],gFlaggedPalette[],gAuxiliarySequence[],gStageSequence[],gChildEntry[];
 extern const void *const gOpeningSequences[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global QueryDefinitionTargets\n.thumb_set QueryDefinitionTargets,0x80d8925\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global CreateFlaggedDefinitionPaletteTask\n.thumb_set CreateFlaggedDefinitionPaletteTask,0x80d4725\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global TestEquipmentRecordFlag7\n.thumb_set TestEquipmentRecordFlag7,0x80dd581\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global PollDefinitionPaletteArray\n.thumb_set PollDefinitionPaletteArray,0x80d48dd\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global gOpeningCounts\n.set gOpeningCounts,0x83986c8\n"
- ".global gOpeningSequences\n.set gOpeningSequences,0x83986c0\n"
- ".global gModelResource\n.set gModelResource,0x88f4f6c\n"
- ".global gPalette0\n.set gPalette0,0x8949224\n"
- ".global gPalette1\n.set gPalette1,0x894923c\n"
- ".global gPalette2\n.set gPalette2,0x8949268\n"
- ".global gFlaggedPalette\n.set gFlaggedPalette,0x894ac90\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d754\n"
- ".global gStageSequence\n.set gStageSequence,0x8398710\n"
- ".global gChildEntry\n.set gChildEntry,0x80e97f5\n"
-);
+
 s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E9920");
 s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
@@ -116,7 +90,7 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
  case 257: {
   u32 mask,count;u16 *shadow;
   PlaceDefinitionResource(gModelResource,0,2,120,96,0);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   {
    register u32 previous __asm__("r1")=*shadow;
    __asm__("" : "+r"(previous));
@@ -181,7 +155,7 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
   if((u8)PollDefinitionPaletteArray(work->palettes,3)==0)break;
   work->flagged_palette=PollDefinitionPalette(work->flagged_palette);
   if(work->flagged_palette!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   {
    /* The fresh halfword is the actual initialized BIC destination, not the returned mask. */
    register u32 previous __asm__("r1")=*shadow;

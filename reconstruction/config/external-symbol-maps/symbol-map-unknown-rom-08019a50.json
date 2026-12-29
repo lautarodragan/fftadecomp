@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "DialogRecordRanges": {
-      "address": 137812508,
-      "kind": "data"
-    }
-  }
-}

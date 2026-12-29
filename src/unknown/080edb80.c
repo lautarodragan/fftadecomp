@@ -10,5 +10,3 @@ void ClearRelatedRecordFlags(void *record)
     u32 parameter = (u32)GetRecordNestedPointer(record);
     SetCollectedRecordFlag(5, 1, 0, parameter);
 }
-__asm__(".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer,0x080DD47D\n"
-        ".global SetCollectedRecordFlag\n.thumb_set SetCollectedRecordFlag,0x080DBED5\n");

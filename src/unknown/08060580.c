@@ -5,7 +5,7 @@ struct ContentContext {u8 observed0[27];u8 origin;u8 observed28[4];u8 *entries[0
 extern struct ContentContext *gContentContext;
 extern u16 gMenuContentIds[];
 extern unsigned MapMenuEntryId(unsigned);
-__asm__(".global gContentContext\n.set gContentContext,0x0200f44c\n.global gMenuContentIds\n.set gMenuContentIds,0x0852a13e\n.global MapMenuEntryId\n.thumb_set MapMenuEntryId,0x080cb53d");
+
 u16 ResolveMenuContentId(u8 *context,u16 row) {
  u16 result=0;
  switch(context[0]) {

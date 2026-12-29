@@ -25,7 +25,3 @@ void CreateSceneActorFacingRequest(struct SceneOwner *owner,u8 source_selector,u
     /* No values are invented for the other transport bytes. */
     CreateSceneCommandTask((TaskCallback)ProcessSceneActorDirectionTransition,12,(const u32 *)&event,0);
 }
-asm(".global ResolveSceneUnit\n.thumb_set ResolveSceneUnit,0x08125579\n"
-    ".global DetermineSceneFacing\n.thumb_set DetermineSceneFacing,0x08124acd\n"
-    ".global ProcessSceneActorDirectionTransition\n.thumb_set ProcessSceneActorDirectionTransition,0x08126bfd\n"
-    ".global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

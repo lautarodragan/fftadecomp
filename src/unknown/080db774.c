@@ -9,7 +9,7 @@ extern u32 ExchangeActorPalette(struct Actor *,u8);
 extern void CopyPaletteHalfwords(const void *,void *,u32);
 extern struct RangeRequest *BeginActorPaletteRange(u32,u32,u32,const u16 *);
 extern struct RangeRequest *ReleaseActorPaletteRange(struct RangeRequest *);
-asm(".global ActorPaletteBank\n.set ActorPaletteBank,0x03003a60\n.global ExchangeActorPalette\n.thumb_set ExchangeActorPalette,0x080dbc19\n.global CopyPaletteHalfwords\n.thumb_set CopyPaletteHalfwords,0x0814186d\n.global BeginActorPaletteRange\n.thumb_set BeginActorPaletteRange,0x08147d2d\n.global ReleaseActorPaletteRange\n.thumb_set ReleaseActorPaletteRange,0x081484cd\n");
+
 u32 AdvanceActorPaletteTransition(u32 ignored,struct PaletteEvent *event,struct PaletteWork *work) asm("RemainingBand43_000DB774");
 u32 AdvanceActorPaletteTransition(u32 ignored,struct PaletteEvent *event,struct PaletteWork *work)
 {

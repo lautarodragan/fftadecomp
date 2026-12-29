@@ -1,3 +1,5 @@
+#define ADDRESS_03003920 0x03003920
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -28,7 +30,7 @@ unsigned ProcessVariantEffectSequence(void *parent,Event *event,Work *work)
         work->record=event->record;
         work->actor=ResolveRecord(work->record,&work->x,&work->y,0);
         zero=0;
-        CpuSet(&zero,(void *)0x03003920,0x01000010);
+        CpuSet(&zero,(void *)ADDRESS_03003920,0x01000010);
         if(work->variant==1) LoadVariantAsset(VariantAsset,6,1,1,1);
         break;
     case 256:
@@ -72,25 +74,3 @@ unsigned ProcessVariantEffectSequence(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global ResolveRecord\n.thumb_set ResolveRecord,0x080dd749\n"
-".global CpuSet\n.thumb_set CpuSet,0x0814186d\n"
-".global LoadVariantAsset\n.thumb_set LoadVariantAsset,0x080d45d1\n"
-".global PlaceResource\n.thumb_set PlaceResource,0x080d7221\n"
-".global CreateScript\n.thumb_set CreateScript,0x080d4705\n"
-".global CreateDefinition\n.thumb_set CreateDefinition,0x080dcfe5\n"
-".global CreateContinuation\n.thumb_set CreateContinuation,0x080dfd8d\n"
-".global PollScript\n.thumb_set PollScript,0x080d4775\n"
-".global LayerMask\n.thumb_set LayerMask,0x080035a9\n"
-".global DisplayShadow\n.set DisplayShadow,0x03000940\n"
-".global CreateEffect\n.thumb_set CreateEffect,0x080d6099\n"
-".global PollEffect\n.thumb_set PollEffect,0x080d6135\n"
-".global PollDefinition\n.thumb_set PollDefinition,0x080dba5d\n"
-".global VariantAsset\n.set VariantAsset,0x088ea2d4\n"
-".global BaseResource\n.set BaseResource,0x088f548c\n"
-".global Script0\n.set Script0,0x089494e0\n"
-".global Script1\n.set Script1,0x0894a410\n"
-".global ScriptA\n.set ScriptA,0x08949528\n"
-".global ScriptB\n.set ScriptB,0x0894ac90\n"
-".global DefinitionSequence\n.set DefinitionSequence,0x08396d88\n"
-".global ContinuationSequence\n.set ContinuationSequence,0x08396d9c\n"
-".global EffectSequence\n.set EffectSequence,0x08396d70\n");

@@ -1,14 +1,16 @@
+#define ADDRESS_02007F40 0x02007f40
+
 typedef unsigned short u16;
 typedef signed short s16;
 struct CoordinateState { unsigned char unknown[36]; u16 x; s16 y; };
 extern void RefreshCoordinateState(void);
 extern void RefreshChangedVerticalCoordinate(void);
-__asm__(".global RefreshCoordinateState\n.thumb_set RefreshCoordinateState,0x08019e85\n.global RefreshChangedVerticalCoordinate\n.thumb_set RefreshChangedVerticalCoordinate,0x0801da11");
+
 void SetCurrentCoordinates(int x,s16 y) __asm__("BattleDependency_0001E5E0");
 void SetCurrentCoordinates(int x,s16 y)
 {
     unsigned int changed = 0;
-    struct CoordinateState *state = (struct CoordinateState *)0x02007f40;
+    struct CoordinateState *state = (struct CoordinateState *)ADDRESS_02007F40;
     state->x = x;
     {
     register int current_y __asm__("r0") = state->y;

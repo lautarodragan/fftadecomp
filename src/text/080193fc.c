@@ -7,8 +7,10 @@ extern u16 CountSelectedRecordFlags(void);
 extern u16 GetSelectedFlagMilestoneCount(void);
 
 /* The owner of these EWRAM counters has not been established. */
-#define INDEXED_COUNTER_BYTES ((volatile const u8 *)0x0200216a)
-#define STORED_COUNTER_BYTE (*(volatile const u8 *)0x020021b5)
+#define ADDRESS_0200216A 0x0200216a
+#define ADDRESS_020021B5 0x020021b5
+#define INDEXED_COUNTER_BYTES ((volatile const u8 *)ADDRESS_0200216A)
+#define STORED_COUNTER_BYTE (*(volatile const u8 *)ADDRESS_020021B5)
 
 #if defined(INDEXED_COUNTER)
 u32 WriteIndexedCounterAsNumber(u8 *output, u32 selector)

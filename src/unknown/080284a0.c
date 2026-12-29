@@ -4,7 +4,7 @@ extern u32 Call_08017BE8(u8 *);
 extern u32 Call_08017B68(u8 *,int);
 extern void Call_08141540(u32);
 extern void Call_08025DC8(u8 *,u32);
-__asm__(".global ContextCell\n.set ContextCell,0x0200F438\n.global Call_08017BE8\n.thumb_set Call_08017BE8,0x08017BE9\n.global Call_08017B68\n.thumb_set Call_08017B68,0x08017B69\n.global Call_08141540\n.thumb_set Call_08141540,0x08141541\n.global Call_08025DC8\n.thumb_set Call_08025DC8,0x08025DC9");
+
 void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
 {
  u8 direction=input_direction;

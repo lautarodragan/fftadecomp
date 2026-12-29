@@ -49,7 +49,7 @@ extern const u8 gInitialDefinitionsDefault[];
 extern const u8 gInitialDefinitionsFour[];
 extern const u8 gInitialDefinitionsSix[];
 extern const u8 gInitialDefinitionsSeven[];
-extern void *const gFollowupDefinitionsByType[];
+extern const u8 *const gFollowupDefinitionsByType[];
 extern const u8 gFollowupCountsByType[];
 extern const TaskCallback gDefinitionFinalCallbacks[];
 extern const u16 gDefinitionFinalPayloadSizes[];
@@ -252,31 +252,3 @@ u32 AdvanceDefinitionEffectStages(TaskNode *task,
     }
     return 0;
 }
-
-asm(".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer,0x080DD47D\n"
-    ".global CopyCountedPaletteGroupsToShadow\n.thumb_set CopyCountedPaletteGroupsToShadow,0x080D45D1\n"
-    ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080E03F9\n"
-    ".global CleanupDefinitionEffectInputs\n.thumb_set CleanupDefinitionEffectInputs,0x080D38B5\n"
-    ".global PollAndReleaseEffectStageTask\n.thumb_set PollAndReleaseEffectStageTask,0x080E05DD\n"
-    ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x080D7A71\n"
-    ".global PollAndReleaseEffectFollowup\n.thumb_set PollAndReleaseEffectFollowup,0x080D7ABD\n"
-    ".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005B6D\n"
-    ".global PollAndReleaseDefinitionChild\n.thumb_set PollAndReleaseDefinitionChild,0x080E051D\n"
-    ".global gInitialDefinitionsDefault\n.set gInitialDefinitionsDefault,0x08395720\n"
-    ".global gInitialDefinitionsFour\n.set gInitialDefinitionsFour,0x08395738\n"
-    ".global gInitialDefinitionsSix\n.set gInitialDefinitionsSix,0x08395750\n"
-    ".global gInitialDefinitionsSeven\n.set gInitialDefinitionsSeven,0x0839575C\n"
-    ".global gFollowupDefinitionsByType\n.set gFollowupDefinitionsByType,0x08395840\n"
-    ".global gFollowupCountsByType\n.set gFollowupCountsByType,0x0839589C\n"
-    ".global gDefinitionFinalCallbacks\n.set gDefinitionFinalCallbacks,0x08395C1C\n"
-    ".global gDefinitionFinalPayloadSizes\n.set gDefinitionFinalPayloadSizes,0x08395C3C\n"
-    ".global gCommonEffectPalette\n.set gCommonEffectPalette,0x088EA6D0\n"
-    ".global gParameterEffectPaletteSix\n.set gParameterEffectPaletteSix,0x088EA550\n"
-    ".global gParameterEffectPaletteSeven\n.set gParameterEffectPaletteSeven,0x088EA6D8\n"
-    ".global gEffectPaletteNine\n.set gEffectPaletteNine,0x088E9C70\n"
-    ".global gEffectPaletteTwelve\n.set gEffectPaletteTwelve,0x088E9C60\n"
-    ".global gExtraEffectPaletteThirteen\n.set gExtraEffectPaletteThirteen,0x088EB260\n"
-    ".global gEffectPaletteTwentyOne\n.set gEffectPaletteTwentyOne,0x088EA7F0\n"
-    ".global gDefaultFollowupPalette\n.set gDefaultFollowupPalette,0x088EA66C\n"
-    ".global gFollowupPaletteTwentyOne\n.set gFollowupPaletteTwentyOne,0x088EAFB0\n"
-    ".global gFollowupPaletteTwentyTwo\n.set gFollowupPaletteTwentyTwo,0x088EB650\n");

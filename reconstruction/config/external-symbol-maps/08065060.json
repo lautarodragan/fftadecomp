@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "GetChoicePayload": {
-      "address": 134241277,
-      "kind": "thumb"
-    }
-  }
-}

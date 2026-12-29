@@ -74,8 +74,3 @@ u32 ProcessSceneActorDirectionTransition(TaskNode *unused_task,
     }
     return 0;
 }
-asm(".global ResolveSceneUnit\n.thumb_set ResolveSceneUnit,0x08125579\n"
-    ".global GetBattleActionRegistry\n.thumb_set GetBattleActionRegistry,0x08096d7d\n"
-    ".global FindPrimaryActor\n.thumb_set FindPrimaryActor,0x08099561\n"
-    ".global ApplyBattleActorState\n.thumb_set ApplyBattleActorState,0x0809836d\n"
-    ".global ReapplySceneActorDirection\n.thumb_set ReapplySceneActorDirection,0x08124711\n");

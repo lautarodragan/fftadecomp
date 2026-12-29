@@ -47,5 +47,3 @@ void SetMenuLayoutRequest(u8 layout_id, u8 sub_id, u8 alternate, u32 payload)
         disabled_request->flags_0b &= 0xfd;
     }
 }
-__asm__(".global ActiveMenuLayout\n.set ActiveMenuLayout,0x0200918C\n"
-        ".global GetIndexedGraphicsLayoutRecord\n.thumb_set GetIndexedGraphicsLayoutRecord,0x080CB969\n");

@@ -21,4 +21,3 @@ matched:
 finished:
     return result;
 }
-asm(".global GetIdentityNodePayload\n.thumb_set GetIdentityNodePayload,0x080c7b75\n");

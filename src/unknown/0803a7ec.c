@@ -18,5 +18,3 @@ u32 CoreRegion_0003A7EC(u8 *out_index,const u8 *values)
  }
  return 0;
 }
-asm(".global gNeighborPairTable\n.set gNeighborPairTable,0x08391C08");
-asm(".global CountNeighborCategory\n.thumb_set CountNeighborCategory,0x0803A7C1");

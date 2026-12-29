@@ -11,4 +11,3 @@ u32 GetManagedCategoryRowPalette(struct SelectionCategoryRows *state, u32 row)
         --category;
     return (u8)ReadManagedItemCategoryNibble(category) + 13;
 }
-asm(".thumb_set ReadManagedItemCategoryNibble, 0x080cb99d\n");

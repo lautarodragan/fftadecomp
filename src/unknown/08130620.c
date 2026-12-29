@@ -11,7 +11,7 @@ typedef char ItemEffectsOffset[((u32)&((struct ItemEffectDefinition *)0)->effect
 
 /* Symbol-only fixed ROM object binding; emits no instructions. */
 extern const struct ItemEffectDefinition ItemEffectDefinitions[];
-__asm__(".global ItemEffectDefinitions\n.set ItemEffectDefinitions,0x0851d180");
+
 
 u32 ItemReversesActionAmount(u32 item_id) __asm__("CoreClosure31_00130620");
 u32 ItemReversesActionAmount(u32 item_id)

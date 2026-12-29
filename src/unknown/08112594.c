@@ -1,19 +1,23 @@
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_083A33D4 0x083A33D4
+#define ADDRESS_08504D8C 0x08504D8C
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
 typedef struct {u16 value,opaque[5];} Curve;
 typedef struct {u16 phase,pad[9],x,y;} Event;
 typedef struct {u16 counter,pad[2],x,y,pad10;void *object;Curve scroll,jitter;void *aux;} SequenceWork;
-extern void InitCurve(Curve *,s32,s32,u32) __asm__("0x080E0608");
-extern void TickCurve(Curve *) __asm__("0x080E064C");
-extern u32 CurveDone(Curve *) __asm__("0x080E0690");
-extern void SetupLayer(u32,u32,u32,s32,s32,void *,void *) __asm__("0x080D74E0");
-extern u32 LayerMask(u32) __asm__("0x080035A8");
-extern void SetLayerY(s32,u32) __asm__("0x08003558");
-extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("0x080DFD8C");
-extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("0x080D5CC0");
-extern void SetPosition(void *,s32,s32,u32) __asm__("0x080107D4");
-extern void DestroyObject(void *) __asm__("0x08011428");
+extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
+extern void TickCurve(Curve *) __asm__("TickCurve");
+extern u32 CurveDone(Curve *) __asm__("CurveDone");
+extern void SetupLayer(u32,u32,u32,s32,s32,void *,void *) __asm__("SetupLayer");
+extern u32 LayerMask(u32) __asm__("LayerMask");
+extern void SetLayerY(s32,u32) __asm__("SetLayerY");
+extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("CreateAux");
+extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
+extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
+extern void DestroyObject(void *) __asm__("DestroyObject");
 u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
 {
     switch(event->phase) {
@@ -25,10 +29,10 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
         InitCurve(&work->scroll,224,106,60);
         SetupLayer(1,2,1,(s16)(u16)(work->x-120),(s16)(u16)(work->y-work->scroll.value),(void *)0x06008000,(void *)0x06007000);
         mask=LayerMask(1);
-        combined=*(u16 *)0x03000940|mask;
+        combined=*(u16 *)ADDRESS_03000940|mask;
         __asm__("" : "+r" (combined));
-        *(u16 *)0x03000940=combined;
-        work->aux=CreateAux((const void *)0x083A33D4,1,4,0,parent);
+        *(u16 *)ADDRESS_03000940=combined;
+        work->aux=CreateAux((const void *)ADDRESS_083A33D4,1,4,0,parent);
         work->counter=52;
         break;
     }
@@ -43,7 +47,7 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
         remaining=--work->counter;
         if(!remaining) {
             InitCurve(&work->jitter,12,104,8);
-            work->object=CreateObject((const void *)0x08504D8C,3,120,(s16)work->jitter.value,779,8,remaining,remaining);
+            work->object=CreateObject((const void *)ADDRESS_08504D8C,3,120,(s16)work->jitter.value,779,8,remaining,remaining);
             ++event->phase;
         }
         break;

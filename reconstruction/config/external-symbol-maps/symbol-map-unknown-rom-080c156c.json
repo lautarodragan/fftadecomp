@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "FindBattleProbePosition": {
-      "address": 135008893,
-      "kind": "thumb"
-    }
-  }
-}

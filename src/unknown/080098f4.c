@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 struct CallbackSlot { u32 argument; void (*callback)(void); };
 extern struct CallbackSlot gCallbackSlots[];
-__asm__(".global gCallbackSlots\n.set gCallbackSlots,0x03000890");
+
 u32 RegisterCallbackSlot(void (*callback)(void), u32 argument)
 {
     u32 slot_index = 0;

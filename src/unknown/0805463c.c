@@ -7,4 +7,3 @@ void CoreClosure31_0005463C(struct KeyContinuation *record){
  root=gUI;value=record->returnState;
  root[0x2d38]=value;PlaySound(105);
 }
-asm(".global RootPtr\n.set RootPtr,0x0200f428\n.global PlaySound\n.thumb_set PlaySound,0x08141541\n");

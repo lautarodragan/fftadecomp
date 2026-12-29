@@ -30,12 +30,3 @@ void *ProjectActorAndApplyValue(void *record,
     }
     return record;
 }
-
-__asm__(".global ProjectDefinitionActorPosition\n"
-        ".thumb_set ProjectDefinitionActorPosition,0x080dbdc9\n"
-        ".global CopyDefinitionRecordCoordinates\n"
-        ".thumb_set CopyDefinitionRecordCoordinates,0x080dbd5d\n"
-        ".global ApplyActorDefaultDirection\n"
-        ".thumb_set ApplyActorDefaultDirection,0x080de269\n"
-        ".global ApplyDefinitionRecordCurrentValue\n"
-        ".thumb_set ApplyDefinitionRecordCurrentValue,0x080de10d\n");

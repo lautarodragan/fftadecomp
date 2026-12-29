@@ -1,5 +1,5 @@
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 
 struct ItemAdjustmentDescriptor {
     u32 category_mask;

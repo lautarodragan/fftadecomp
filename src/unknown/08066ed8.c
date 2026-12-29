@@ -129,23 +129,3 @@ register_common:
     if (BYTE(panel, 4) & 1)
         RestoreSelectionFlags(((u8 *)panel) + 112, 1);
 }
-__asm__(".global AlternateCursorLeft\n.set AlternateCursorLeft,0x0851BA72\n"
-        ".global AlternateCursorRight\n.set AlternateCursorRight,0x0851BA7A\n"
-        ".global ModeThreeHandler\n.set ModeThreeHandler,0x080674B1\n"
-        ".global ModeFourHandler\n.set ModeFourHandler,0x08067505\n"
-        ".global ModeFiveHandler\n.set ModeFiveHandler,0x08067529\n"
-        ".global ModeSixHandler\n.set ModeSixHandler,0x08067575\n"
-        ".global SelectionPrimaryCallback\n.set SelectionPrimaryCallback,0x08017E81\n"
-        ".global SelectionMoreCallback\n.set SelectionMoreCallback,0x08017F05\n"
-        ".global SetCursorDescriptor\n.thumb_set SetCursorDescriptor,0x08017FA9\n"
-        ".global SetControllerData\n.thumb_set SetControllerData,0x08016211\n"
-        ".global SetSelectionCallbackContext\n.thumb_set SetSelectionCallbackContext,0x08017AC5\n"
-        ".global QueryVisibleRows\n.thumb_set QueryVisibleRows,0x08017B51\n"
-        ".global ApplySelectionFields\n.thumb_set ApplySelectionFields,0x08017AD9\n"
-        ".global SetRowAttribute\n.thumb_set SetRowAttribute,0x08017AF5\n"
-        ".global DrawMenuRow\n.thumb_set DrawMenuRow,0x080676F9\n"
-        ".global MarkMenuRow\n.thumb_set MarkMenuRow,0x08067E49\n"
-        ".global BindControllerCallbacks\n.thumb_set BindControllerCallbacks,0x08015D59\n"
-        ".global SetSelectionRow\n.thumb_set SetSelectionRow,0x08017FB1\n"
-        ".global UpdateControllerWidgets\n.thumb_set UpdateControllerWidgets,0x08016235\n"
-        ".global RestoreSelectionFlags\n.thumb_set RestoreSelectionFlags,0x08017D19\n");

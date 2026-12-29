@@ -9,12 +9,7 @@ typedef char CheckRecordSize[sizeof(struct TerrainMapRecord)==88?1:-1];
 typedef char CheckTerrainOffset[(u32)&((struct TerrainMapRecord *)0)->terrain_relative==16?1:-1];
 extern const struct TerrainMapRecord gAuthoredMapRecords[];
 extern u8 gMapTerrainCells[],gMapTerrainScratch[];
-__asm__(".global BiosCpuFastSet\n.thumb_set BiosCpuFastSet,0x08141869\n"
-        ".global BiosLz77UnCompWram\n.thumb_set BiosLz77UnCompWram,0x08141891\n"
-        ".global WriteMapTerrainRuns\n.thumb_set WriteMapTerrainRuns,0x0801f099\n"
-        ".global gAuthoredMapRecords\n.set gAuthoredMapRecords,0x08569104\n"
-        ".global gMapTerrainCells\n.set gMapTerrainCells,0x02007cb0\n"
-        ".global gMapTerrainScratch\n.set gMapTerrainScratch,0x02003cb0");
+
 void LoadAuthoredMapTerrainSource(const u8 *) __asm__("Registered39_0001F438");
 void LoadAuthoredMapTerrainSource(const u8 *source)
 {

@@ -6,5 +6,3 @@ u16 ExpandNativeReferenceTextToken(u8 *destination, u8 selector)
 {
     return CopyNativeEncodedText(destination, NativeReferenceTextTable[selector]);
 }
-__asm__(".global NativeReferenceTextTable\n.set NativeReferenceTextTable,0x085516D0\n"
-        ".global RetailCall_08018C24\n.thumb_set RetailCall_08018C24,0x08018C25");

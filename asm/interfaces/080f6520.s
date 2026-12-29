@@ -1,0 +1,64 @@
+.syntax unified
+.thumb
+.global AuthorizeDescriptorTargets
+.thumb_set AuthorizeDescriptorTargets, 0x080d8925
+.global CleanupDescriptorInputs
+.thumb_set CleanupDescriptorInputs, 0x080d38b5
+.global CountDescriptorRecordEntries
+.thumb_set CountDescriptorRecordEntries, 0x080dd495
+.global CreateDescriptorActorMotion
+.thumb_set CreateDescriptorActorMotion, 0x080df8e9
+.global CreateDescriptorActorSequence
+.thumb_set CreateDescriptorActorSequence, 0x080de4b1
+.global CreateDescriptorControlSequence
+.thumb_set CreateDescriptorControlSequence, 0x080d3e9d
+.global CreateDescriptorCue
+.thumb_set CreateDescriptorCue, 0x080d7221
+.global CreateDescriptorDisplayEffect
+.thumb_set CreateDescriptorDisplayEffect, 0x080d4b65
+.global CreateDescriptorInitial
+.thumb_set CreateDescriptorInitial, 0x080e03f9
+.global CreateDescriptorProjected
+.thumb_set CreateDescriptorProjected, 0x080d6099
+.global CreateDescriptorSequence
+.thumb_set CreateDescriptorSequence, 0x080d4705
+.global CreateDescriptorStage
+.thumb_set CreateDescriptorStage, 0x080dfd8d
+.global CreateDescriptorTask
+.thumb_set CreateDescriptorTask, 0x08005b6d
+.global CreateDescriptorTimedSequence
+.thumb_set CreateDescriptorTimedSequence, 0x080d4725
+.global DescriptorDisplayFlagMask
+.thumb_set DescriptorDisplayFlagMask, 0x080035a9
+.global DescriptorDisplayFlags
+.set DescriptorDisplayFlags, 0x03000940
+.global DescriptorTargetChild
+.thumb_set DescriptorTargetChild, 0x080f6491
+.global FinishDescriptorActor
+.thumb_set FinishDescriptorActor, 0x080dd721
+.global GetDescriptorActor
+.thumb_set GetDescriptorActor, 0x080dd47d
+.global GetDescriptorTarget
+.thumb_set GetDescriptorTarget, 0x080dd4a5
+.global PollDescriptorChildren
+.thumb_set PollDescriptorChildren, 0x080e0571
+.global PollDescriptorControlSequence
+.thumb_set PollDescriptorControlSequence, 0x080d3f09
+.global PollDescriptorDisplayEffect
+.thumb_set PollDescriptorDisplayEffect, 0x080d4d2d
+.global PollDescriptorInitial
+.thumb_set PollDescriptorInitial, 0x080e05dd
+.global PollDescriptorMotion
+.thumb_set PollDescriptorMotion, 0x080dba5d
+.global PollDescriptorProjected
+.thumb_set PollDescriptorProjected, 0x080d6135
+.global PollDescriptorSequenceArray
+.thumb_set PollDescriptorSequenceArray, 0x080d48dd
+.global PositionDescriptorDisplay
+.thumb_set PositionDescriptorDisplay, 0x080d49fd
+.global ProjectDescriptorActor
+.thumb_set ProjectDescriptorActor, 0x080dbdc9
+.global SetDescriptorActorParameter
+.thumb_set SetDescriptorActorParameter, 0x080de10d
+.global SetDescriptorActorPhase
+.thumb_set SetDescriptorActorPhase, 0x080de3bd

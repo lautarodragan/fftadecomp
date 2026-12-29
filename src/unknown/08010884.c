@@ -1,3 +1,8 @@
+#define ADDRESS_02009174 0x02009174
+#define ADDRESS_02009178 0x02009178
+#define ADDRESS_0200917C 0x0200917c
+#define ADDRESS_02009180 0x02009180
+
 #include "ffta/unsigned_types.h"
 struct Resource {u8 unknown0[20];u16 flags;u8 unknown22[6];u8 list;u8 mode;u8 unknown30[26];struct Resource *previous,*next;};
 extern void ReconcileDefinitionResource(struct Resource*);
@@ -41,10 +46,10 @@ activeB:
     {
     struct Resource **head=0;
     switch(resource->list) {
-    case 0:head=(struct Resource**)0x02009178;break;
-    case 1:head=(struct Resource**)0x0200917c;break;
-    case 2:head=(struct Resource**)0x02009174;break;
-    case 3:head=(struct Resource**)0x02009180;break;
+    case 0:head=(struct Resource**)ADDRESS_02009178;break;
+    case 1:head=(struct Resource**)ADDRESS_0200917C;break;
+    case 2:head=(struct Resource**)ADDRESS_02009174;break;
+    case 3:head=(struct Resource**)ADDRESS_02009180;break;
     }
     {
         struct Resource *previous=resource->previous;
@@ -56,4 +61,3 @@ activeB:
     ReconcileDefinitionResource(resource);
     }
 }
-__asm__(".global ReconcileDefinitionResource\n.thumb_set ReconcileDefinitionResource,0x080105c5");

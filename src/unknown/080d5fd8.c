@@ -12,7 +12,7 @@ extern struct Task *CreateTask(u32(*)(struct Task*,struct InitEvent*,void*),u16,
 extern struct DefinitionObject *CreateKindTwoDefinition(const void*,const void*,u16,u8,s16,s16,s16,s16,s16,u16) __asm__("RetailCreateKindTwoDefinition");
 extern u8 gPaletteData[];
 extern const u8 gIndexedDefinition[];
-__asm__(".global RetailQueryPaletteIndex\n.thumb_set RetailQueryPaletteIndex,0x080cb99d\n.global RetailCopyHalfwords\n.thumb_set RetailCopyHalfwords,0x0814186d\n.global RetailTransferIndexedDefinition\n.thumb_set RetailTransferIndexedDefinition,0x080d65d5\n.global RetailCreateTask\n.thumb_set RetailCreateTask,0x08005b6d\n.global RetailCreateKindTwoDefinition\n.thumb_set RetailCreateKindTwoDefinition,0x08011349\n.global gPaletteData\n.set gPaletteData,0x03003a60\n.global gIndexedDefinition\n.set gIndexedDefinition,0x083954b8");
+
 struct DefinitionObject *CreateIndexedDefinition(u16 id,u8 mode,u16 x,u16 y,u16 z,void *destination,u8 palette,struct Task *parent) __asm__("RemainingBand43_000D5FD8");
 struct DefinitionObject *CreateIndexedDefinition(u16 id,u8 mode,u16 x,u16 y,u16 z,void *destination,u8 palette,struct Task *parent)
 {

@@ -13,4 +13,3 @@ void ReleaseBattleOwnedRecord(struct BattleOwnedRecord *record)
         ReleaseBattleRecordAllocation(record);
     }
 }
-asm(".global RemoveBattleRecordMembership\n.thumb_set RemoveBattleRecordMembership,0x08021bd5\n.global DestroyBattleRecordGroup\n.thumb_set DestroyBattleRecordGroup,0x08021b55\n.global ReleaseBattleRecordAllocation\n.thumb_set ReleaseBattleRecordAllocation,0x08022855\n");

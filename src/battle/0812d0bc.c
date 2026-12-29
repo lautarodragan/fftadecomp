@@ -2,7 +2,7 @@
 typedef unsigned char u8;
 typedef signed int s32;
 extern u8 ReadAbilitySlotBValue(const u8 *unit);
-__asm__(".global ReadAbilitySlotBValue\n.thumb_set ReadAbilitySlotBValue, 0x080cd50d");
+
 
 u8 IsRuleSelectedForAbilitySlotBValue11(const u8 *unit, s32 rule);
 u8 IsRuleSelectedForAbilitySlotBValue11(const u8 *unit, s32 rule)

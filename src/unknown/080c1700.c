@@ -18,7 +18,7 @@ typedef char CountByteSize[sizeof(union BattleRecordCount) == 1 ? 1 : -1];
 typedef char CountOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.count == 0x54d0 ? 1 : -1];
 typedef char ActionOffset[(u32)&((struct BattleActionRecordView *)0)->window.fields.action == 0x54d8 ? 1 : -1];
 extern struct BattleActionRecordView gBattleActionRecordView;
-__asm__(".global gBattleActionRecordView\n.set gBattleActionRecordView,0x020101f8");
+
 void AppendBattleRecordTag0(u8 value)
 {
     union BattleRecordCount old_count;

@@ -45,6 +45,3 @@ TaskNode *CreateDefinitionTransition(void *object, const u16 *first_point,
     return CreateDefinitionTask((TaskCallback)AdvanceDefinitionTransition,
                                 84, &event, parent);
 }
-
-asm(".global AdvanceDefinitionTransition\n.thumb_set AdvanceDefinitionTransition,0x080d5129\n"
-    ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x08005b6d\n");

@@ -14,7 +14,7 @@ extern u8 CheckD92C(struct Unit *);
 extern struct Unit * FindUnit(int);
 extern void TriggerEvent(int);
 
-asm(".global gUnits\n.set gUnits,0x02000080\n.global gGame\n.set gGame,0x02000000\n.global GetGameFlag\n.thumb_set GetGameFlag,0x80c9541\n.global SetGameFlag\n.thumb_set SetGameFlag,0x80c9575\n.global CheckOption\n.thumb_set CheckOption,0x80ced5d\n.global Check8280\n.thumb_set Check8280,0x80c8281\n.global Check8364\n.thumb_set Check8364,0x80c8365\n.global Check8348\n.thumb_set Check8348,0x80c8349\n.global CheckD92C\n.thumb_set CheckD92C,0x80cd92d\n.global FindUnit\n.thumb_set FindUnit,0x80c83cd\n.global TriggerEvent\n.thumb_set TriggerEvent,0x8009afd\n");
+
 u8 TryTriggerRosterEvent170(void)
 {
     struct Unit *unit;

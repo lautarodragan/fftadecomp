@@ -10,7 +10,7 @@ extern struct BattleAbilityState gBattleState;
 extern struct AbilityDescriptor gAbilityDescriptors[];
 extern int CheckUnitAbility(void *unit, int mode, u16 value, u8 option,
     u8 enabled, u16 extra, int zero, struct AbilityDescriptor *descriptor);
-asm(".global gBattleState\n.set gBattleState,0x02000000\n.global gAbilityDescriptors\n.set gAbilityDescriptors,0x08528f34\n.global CheckUnitAbility\n.thumb_set CheckUnitAbility,0x081343c9");
+
 int CoreFrontier_00135624(void *unit)
 {
     u8 anyEligible = 0;

@@ -2,9 +2,7 @@
 extern u8 EwramSceneState[];
 extern const u8 *LookupSceneScriptRecord(u32);
 extern u32 UnsignedRemainder(u32,u32);
-__asm__(".global EwramSceneState\n.set EwramSceneState,0x02000000\n"
-        ".global LookupSceneScriptRecord\n.thumb_set LookupSceneScriptRecord,0x08009a15\n"
-        ".global UnsignedRemainder\n.thumb_set UnsignedRemainder,0x08142b29");
+
 u32 RemapSceneTextVariant(u32 incoming) __asm__("Remaining38_00009A90");
 u32 RemapSceneTextVariant(u32 incoming)
 {

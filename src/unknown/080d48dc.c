@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 extern u32 IsTaskStateTwo(void*);
 extern void ReleaseTask(void*);
-__asm__(".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x08005bb1\n.global ReleaseTask\n.thumb_set ReleaseTask,0x08005b59");
+
 u32 PollStageHandleArray(void **tasks,u32 count_word) __asm__("RemainingBand43_000D48DC");
 u32 PollStageHandleArray(void **tasks,u32 count_word)
 {

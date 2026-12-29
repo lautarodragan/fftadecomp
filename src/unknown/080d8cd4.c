@@ -6,7 +6,7 @@ typedef signed int s32;
 union PositionPair { s16 half[2]; u8 byte[4]; };
 extern s8 *GetRecordPointer(void *);
 extern u32 QueryPositionBoundary(u32,u32);
-__asm__(".global GetRecordPointer\n.thumb_set GetRecordPointer,0x080a880d\n.global QueryPositionBoundary\n.thumb_set QueryPositionBoundary,0x080d8511");
+
 u32 QueryRecordPositionBoundary(void *handle) __asm__("RemainingBand43_000D8CD4");
 u32 QueryRecordPositionBoundary(void *handle)
 {

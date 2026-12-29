@@ -1,3 +1,5 @@
+#define ADDRESS_03003C60 0x03003C60
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct RangeRecord {
@@ -7,8 +9,7 @@ typedef struct RangeRecord {
 typedef struct { void *pool; RangeRecord *head; } RangeRecords;
 extern RangeRecord *PrepareRangeRemoval(RangeRecord *);
 extern void FreeRangeRecord(void *, RangeRecord *);
-asm(".thumb_set PrepareRangeRemoval, 0x08148739\n"
-    ".thumb_set FreeRangeRecord, 0x08007171\n");
+
 void CoreFrontier_00148498(RangeRecord *input)
 {
     RangeRecord *record;
@@ -22,9 +23,9 @@ void CoreFrontier_00148498(RangeRecord *input)
     if (previous) {
         previous->next = next;
         next->previous = previous;
-        records = (RangeRecords *)0x03003C60;
+        records = (RangeRecords *)ADDRESS_03003C60;
     } else {
-        records = (RangeRecords *)0x03003C60;
+        records = (RangeRecords *)ADDRESS_03003C60;
         records->head = next;
         next->previous = previous;
     }

@@ -1,79 +1,65 @@
-#include "ffta/unsigned_types.h"
-struct HeadingPairContext { u16 x, y; u8 before_count[3]; u8 count; u8 before_text[8]; u8 text_context[1112]; u16 heading_x, heading_y; };
-extern struct HeadingPairContext *HeadingPairContextCell;
-extern u8 HeadingTemporary[];
-extern u8 HeadingPaletteDestination[];
-extern void (*const HeadingClearCell)(void *, u32);
-extern void (*HeadingCopyCell)(void *, const void *, u32);
-extern const u8 *ResolveHeadingText_080CB4E0(u32);
-extern const u8 *ResolveHeadingPalette_080CBABC(u32);
-extern u32 RenderHeadingText_08015110(void *, u32, const u8 *, u32, u32);
-extern void ReorderHeadingBlocks_0802EAE0(u8 *, const u8 *);
-extern void *NextHeadingRequest_0802DFCC(void);
-extern void QueueHeadingDma32_08000ADC(void *, u32, u32, u16);
-void CoreFrontier_0002EC24(u8 record_id)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/0802EC24.c
+ * Original SHA-256: 7974092f8209534416bde0807c3d5351322d04399daf15b9a6cf01797d0ae6ca
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct TransferRecord TransferRecord;
+typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
+typedef void (*BufferInitializer)(void *destination, u32 size);
+
+typedef struct {
+    u8 unknown_000[2];
+    u16 base;
+    u8 unknown_004[3];
+    u8 rows;
+    u8 unknown_008[0x460];
+    u16 x;
+    u16 y;
+} Panel0802EC24;
+
+extern u8 IwramBytesView[] __asm__("Import_0802EC24_Bytes03003B80");
+extern u8 data_02005D30[2][0x300];
+extern Panel0802EC24 *data_0200F444;
+extern BufferCopier data_0836D4BC[];
+extern BufferInitializer g_callbacks_0836D4B8[];
+extern const u8 *func_080CB4E0(u32 identifier);
+extern void func_08015110(void *context, void *destination, const u8 *text,
+                          u32 mode, u32 reset);
+extern void func_0802EAE0(u8 *destination, const u8 *source);
+extern TransferRecord *func_0802DFCC(void);
+extern void func_08000ADC(TransferRecord *entry, const void *source,
+                          void *destination, u16 words);
+extern const u8 *func_080CBABC(u32 index);
+
+/* Complete [0x0802EC24, 0x0802ECEC): 200 bytes.
+ * 70b5464640b481b0041c2406240e1e4dc02080002e181d48c02189000268281c13f102fb
+ * 201c9cf049fc021c184988460868103001210091291c0023e6f756fa301c291cfff73aff
+ * fff7aef9114a311cc023d1f731ff104c104d15209cf01cff011c2368281c202213f1e0fa
+ * 43461a688d20c00011180a480880d079002811d15088023013e00000305d0002b8d43608
+ * 44f40002805c0106bcd43608803b000398ff0000d0790130400051884018c000044bd118
+ * 088001b008bc984670bc01bc004700006a040000
+ */
+void func_0802EC24(u8 identifier)
 {
-    register u8 *temporary asm("r5") = HeadingTemporary;
-    register u32 converted_offset asm("r0") = 768;
-    register u8 *converted asm("r6");
-    const u8 *text;
-    void *request;
-    const u8 *palette;
-    register struct HeadingPairContext **context_cell asm("r8");
-    register struct HeadingPairContext **initial_cell asm("r1");
-    register struct HeadingPairContext **reload_cell asm("r3");
-    register struct HeadingPairContext *context asm("r2");
-    void (**copy_cell)(void *, const void *, u32);
-    u8 *palette_destination;
-    u32 row;
-    asm("" : "+r" (converted_offset));
-    /* Converted buffer = temporary + 768. This original 2-byte ADD fixes
-       operand order; all input pointers/offsets are initialized, R6 is defined.
-       The instruction island is 2/164 instruction bytes (1.22%), with cc set. */
-    asm("add %0, %1, %2" : "=r" (converted)
-        : "r" (temporary), "r" (converted_offset) : "cc");
-    HeadingClearCell(temporary, 768);
-    text = ResolveHeadingText_080CB4E0(record_id);
-    initial_cell = &HeadingPairContextCell;
-    asm("" : "+r" (initial_cell));
-    context_cell = initial_cell;
-    asm("" : : "r" (context_cell));
-    RenderHeadingText_08015110((*initial_cell)->text_context,
-                              (u32)temporary, text, 0, 1);
-    ReorderHeadingBlocks_0802EAE0(converted, temporary);
-    request = NextHeadingRequest_0802DFCC();
-    QueueHeadingDma32_08000ADC(request, (u32)converted, 0x06015c80, 192);
-    copy_cell = &HeadingCopyCell;
-    palette_destination = HeadingPaletteDestination;
-    asm("" : "+r" (copy_cell), "+r" (palette_destination));
-    palette = ResolveHeadingPalette_080CBABC(21);
-    (*copy_cell)(palette_destination, palette, 32);
-    reload_cell = context_cell;
-    asm("" : "+r" (reload_cell));
-    context = *reload_cell;
-    asm("" : "+r" (context));
-    {
-        register u32 x_offset asm("r0") = 1128;
-        register u16 *x_field asm("r1");
-        asm("" : "+r" (x_offset));
-        x_field = (u16 *)((u8 *)context + x_offset);
-        asm("" : "+r" (x_field));
-        /* R0 offset is dead after forming the field address; reuse it for the stored value. */
-        x_offset = 0xff98;
-        asm("" : "+r" (x_offset));
-        *x_field = x_offset;
-    }
-    if (context->count == 0)
-        row = context->y + 2;
+    u8 *text = data_02005D30[0];
+    u8 *tiles = data_02005D30[1];
+    Panel0802EC24 *panel;
+
+    g_callbacks_0836D4B8[0](text, 0x300);
+    func_08015110((u8 *)data_0200F444 + 0x10, text,
+                  func_080CB4E0(identifier), 0, 1);
+    func_0802EAE0(tiles, text);
+    func_08000ADC(func_0802DFCC(), tiles, (void *)0x06015C80, 0xC0);
+    data_0836D4BC[0]((void *)IwramBytesView, func_080CBABC(0x15), 0x20);
+
+    panel = data_0200F444;
+    panel->x = 0xFF98;
+    if (panel->rows == 0)
+        panel->y = (panel->base + 2) * 8;
     else
-        row = (context->count + 1) * 2 + context->y;
-    {
-        register u32 position asm("r0") = row * 8;
-        register u16 *field asm("r1");
-        asm("" : : "r" (position));
-        field = &context->heading_y;
-        asm("" : : "r" (field));
-        *field = position;
-    }
+        panel->y = ((panel->rows + 1) * 2 + panel->base) * 8;
 }
-asm(".set HeadingPairContextCell,0x0200f444\n.set HeadingTemporary,0x02005d30\n.set HeadingPaletteDestination,0x03003b80\n.set HeadingClearCell,0x0836d4b8\n.set HeadingCopyCell,0x0836d4bc\n.thumb_set ResolveHeadingText_080CB4E0,0x080cb4e1\n.thumb_set ResolveHeadingPalette_080CBABC,0x080cbabd\n.thumb_set RenderHeadingText_08015110,0x08015111\n.thumb_set ReorderHeadingBlocks_0802EAE0,0x0802eae1\n.thumb_set NextHeadingRequest_0802DFCC,0x0802dfcd\n.thumb_set QueueHeadingDma32_08000ADC,0x08000add\n.thumb_set _call_via_r2,0x0814224d\n.thumb_set _call_via_r3,0x08142251\n");

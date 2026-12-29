@@ -9,7 +9,7 @@ struct NestedPositionView {
 };
 extern void ProjectBattlePoint(s16 x, s16 height, s16 y,
                               u16 *out_x, u16 *out_y, u16 *out_depth);
-__asm__(".thumb_set ProjectBattlePoint,0x0801c919");
+
 void ProjectNestedRecordPosition(const struct NestedPositionView *record,
                                 u16 *out_x, u16 *out_y, u16 *out_depth)
     __asm__("RemainingBand43_000DBDA0");

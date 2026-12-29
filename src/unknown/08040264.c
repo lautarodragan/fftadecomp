@@ -13,6 +13,3 @@ void CoreRegion_00040264(u32 incoming_r0, u8 *record)
     doubled_field = (u16)(field26 << 1);
     RetailCall_080401f4(record, (u32)doubled_field);
 }
-
-asm(".global RetailCall_0804018c\n.thumb_set RetailCall_0804018c,0x0804018d\n"
-    ".global RetailCall_080401f4\n.thumb_set RetailCall_080401f4,0x080401f5\n");

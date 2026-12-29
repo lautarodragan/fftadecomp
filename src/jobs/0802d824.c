@@ -10,7 +10,7 @@ extern void PrepareUnit(struct Unit *);
 extern int ReadProperty(struct Unit *,int);
 extern void SetGameFlag(int,int);
 
-asm(".global gUnits\n.set gUnits,0x02000080\n.global Check8348\n.thumb_set Check8348,0x80c8349\n.global Check82D8\n.thumb_set Check82D8,0x80c82d9\n.global Check832C\n.thumb_set Check832C,0x80c832d\n.global PrepareUnit\n.thumb_set PrepareUnit,0x80cb4c1\n.global ReadProperty\n.thumb_set ReadProperty,0x80c7ea5\n.global SetGameFlag\n.thumb_set SetGameFlag,0x80c9575\n");
+
 void UpdateRosterProgressFlags(void)
 {
     struct Unit *unit = gUnits;

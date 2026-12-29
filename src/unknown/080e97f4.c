@@ -1,12 +1,10 @@
-/* Upstream import provenance: https://github.com/shubshub/fftadecomp
- * Commit: c9e042201cbff2afeb0108cda849e8eb036ee382
- * Original file: src/080E97F4.c
- * Adapted to local symbol bindings; original authorship/notices retained.
- * No additional license grant inferred. See data/upstream-imports.json.
- */
+#define ADDRESS_083986CC 0x083986CC
+#define ADDRESS_083986FC 0x083986FC
+#define ADDRESS_08398718 0x08398718
+
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
  * Linkage aliases only; no emitted instructions or helper implementations. */
-asm(".global func_08006ADC\n.thumb_set func_08006ADC,0x08006add\n.global func_0800BC08\n.thumb_set func_0800BC08,0x0800bc09\n.global func_0800BC28\n.thumb_set func_0800BC28,0x0800bc29\n.global func_08011040\n.thumb_set func_08011040,0x08011041\n.global func_080112D4\n.thumb_set func_080112D4,0x080112d5\n.global func_08017514\n.thumb_set func_08017514,0x08017515\n.global func_08017AC4\n.thumb_set func_08017AC4,0x08017ac5\n.global func_0801CD4C\n.thumb_set func_0801CD4C,0x0801cd4d\n.global func_0801E68C\n.thumb_set func_0801E68C,0x0801e68d\n.global func_0804C524\n.thumb_set func_0804C524,0x0804c525\n.global func_0804C5F8\n.thumb_set func_0804C5F8,0x0804c5f9\n.global func_0804C788\n.thumb_set func_0804C788,0x0804c789\n.global func_08063F18\n.thumb_set func_08063F18,0x08063f19\n.global func_08064004\n.thumb_set func_08064004,0x08064005\n.global func_08064278\n.thumb_set func_08064278,0x08064279\n.global func_08092084\n.thumb_set func_08092084,0x08092085\n.global func_0809D620\n.thumb_set func_0809D620,0x0809d621\n.global func_080D6098\n.thumb_set func_080D6098,0x080d6099\n.global func_080D6134\n.thumb_set func_080D6134,0x080d6135\n.global func_080DBA5C\n.thumb_set func_080DBA5C,0x080dba5d\n.global func_080DBB14\n.thumb_set func_080DBB14,0x080dbb15\n.global func_080DBD5C\n.thumb_set func_080DBD5C,0x080dbd5d\n.global func_080DBDC8\n.thumb_set func_080DBDC8,0x080dbdc9\n.global func_080DCFE4\n.thumb_set func_080DCFE4,0x080dcfe5\n.global func_080DD580\n.thumb_set func_080DD580,0x080dd581\n.global func_080DD748\n.thumb_set func_080DD748,0x080dd749\n.global func_080DE268\n.thumb_set func_080DE268,0x080de269\n.global func_080DFD8C\n.thumb_set func_080DFD8C,0x080dfd8d\n.global func_0814860C\n.thumb_set func_0814860C,0x0814860d\n.global g_state_02001940\n.set g_state_02001940,0x02001940\n.global g_state_020020D0\n.set g_state_020020D0,0x020020D0\n.global g_table_0854CD54\n.set g_table_0854CD54,0x0854CD54\n.global g_table_08563A70\n.set g_table_08563A70,0x08563A70\n.global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n.global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n.global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n.global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n.global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n.global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
+
 #define func_080E97F4 RemainingBand43_000E97F4
 /* Target 0x080E97F4, complete [0x080E97F4, 0x080E991E), 298 bytes:
 70b584b0061c0d1c141c2988012900d186e0012902dc002908d081e08020400081421dd0013081426cd079e0a88a2070e88a60700006002809d06868e060211da21df2f7c7fae068f4f714fd68e06868a060211da21d0023f3f77cffe0605fe02178012008400221002800d004210b1c6278002a0cd1a06804490093019602920c220023f3f7b4fb09e00000fc863908e06800960a210c220023f2f741f9e0616078002805d1a068f3f770fe0006002820d00421605e0622a15e02220092221c103201920d4a0292039600220123ecf7e9fba0612178012008400822002800d01022074804210a43009601210023f6f753fa20622888013011e00000cc86390818873908a069ecf71bfca061002807d1e069f2f7a9f8e061002801d102202880002004b070bc02bc0847
@@ -246,16 +244,16 @@ u32 func_080E97F4(void *task, Descriptor080E97F4 *descriptor,
         flags = (payload->selector & 1) ? 4 : 2;
         if (payload->input_mode == 0)
             payload->object_task = func_080DCFE4(payload->wrapper,
-                (const void *)0x083986FC, 12, 0, flags, task, 0);
+                (const void *)ADDRESS_083986FC, 12, 0, flags, task, 0);
         else
             payload->object_task = func_080DBB14(payload->underlying,
                                                10, 12, 0, task);
         if (payload->input_mode != 0 || (u8)func_080DD580(payload->wrapper) != 0) {
             payload->coordinate_task = func_080D6098(payload->coordinate_x,
                 payload->coordinate_y, 0, 1, 2, payload->unknown_10,
-                (const void *)0x083986CC, task);
+                (const void *)ADDRESS_083986CC, task);
             flags = (payload->selector & 1) ? 16 : 8;
-            payload->record_task = func_080DFD8C((const void *)0x08398718,
+            payload->record_task = func_080DFD8C((const void *)ADDRESS_08398718,
                 1, flags | 4, 0, task);
         }
         descriptor->phase++;
@@ -271,4 +269,3 @@ u32 func_080E97F4(void *task, Descriptor080E97F4 *descriptor,
     }
     return 0;
 }
-

@@ -5,42 +5,42 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x080BDF9C: 216 bytes. */
 typedef struct {
     u16 id;
     u8 unknown_02[0xA];
-    s16 value;
+    s16 total_value;
     u8 unknown_0E[6];
-} Action;
+} BattleActionValueResult;
 
 typedef struct {
     void *object;
-    Action actions[40];
+    BattleActionValueResult actions[40];
     u16 count;
     u16 unknown_326;
-} Group;
+} BattleTargetValueGroup;
 
 typedef struct {
-    Group groups[13];
+    BattleTargetValueGroup groups[13];
     u16 count;
-} Collection;
+} BattleTargetValueCollection;
 
 typedef struct {
     void *source;
     void *target;
-    u16 action_id;
+    u16 ability_id;
     u16 unknown_0A;
-    Collection *first;
-    Collection *second;
+    BattleTargetValueCollection *first;
+    BattleTargetValueCollection *second;
     u8 unknown_14[0x14];
-    u8 direction;
-} ActionContext;
+    u8 require_nonpositive;
+} BattleActionValueQuery;
 
-extern u32 func_080CCD50(u16 action_id, u8 selector);
+extern u32 GetAbilityProperty(u16 ability_id, u8 selector) __asm__("func_080CCD50");
 
-static inline Group *find_group(Collection *collection, void *object)
+static inline BattleTargetValueGroup *FindTargetValueGroup(BattleTargetValueCollection *collection, void *object)
 {
     s32 i;
 
@@ -51,39 +51,40 @@ static inline Group *find_group(Collection *collection, void *object)
     return 0;
 }
 
-static inline Action *find_action(Group *group, u16 action_id)
+static inline BattleActionValueResult *FindAbilityValueResult(BattleTargetValueGroup *group, u16 ability_id)
 {
     s32 i;
 
     for (i = 0; i < group->count; i++) {
-        if (group->actions[i].id == action_id)
+        if (group->actions[i].id == ability_id)
             return &group->actions[i];
     }
     return 0;
 }
 
-s32 func_080BDF9C(ActionContext *context)
+s32 BattleCandidatePassesTargetAndValueSign(BattleActionValueQuery *context) __asm__("func_080BDF9C");
+s32 BattleCandidatePassesTargetAndValueSign(BattleActionValueQuery *context)
 {
-    Group *group;
-    Action *action;
+    BattleTargetValueGroup *group;
+    BattleActionValueResult *action;
 
-    if (context->action_id == 0 || !func_080CCD50(context->action_id, 11)) {
+    if (context->ability_id == 0 || !GetAbilityProperty(context->ability_id, 11)) {
         if (context->source == context->target)
             return 0;
     }
 
-    group = find_group(context->first, context->target);
+    group = FindTargetValueGroup(context->first, context->target);
     if (group == 0)
-        group = find_group(context->second, context->target);
-    action = find_action(group, context->action_id);
+        group = FindTargetValueGroup(context->second, context->target);
+    action = FindAbilityValueResult(group, context->ability_id);
     if (action == 0)
         return 0;
 
-    if (context->direction) {
-        if (action->value > 0)
+    if (context->require_nonpositive) {
+        if (action->total_value > 0)
             return 0;
     } else {
-        if (action->value < 0)
+        if (action->total_value < 0)
             return 0;
     }
     return 1;

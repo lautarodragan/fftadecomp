@@ -1,3 +1,9 @@
+#define ADDRESS_0200F4A8 0x0200f4a8
+#define ADDRESS_0200F4AC 0x0200f4ac
+#define ADDRESS_0200F4B0 0x0200f4b0
+#define ADDRESS_0200F4B8 0x0200f4b8
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -14,23 +20,12 @@ extern void ReleaseGlobalPoolAllocation(void *);
 extern u32 ComputeBattleRecordPoolBytes(u32);
 extern u32 BattleObjectIndexOffset(u8);
 extern void ReleasePublishedBattleIndicator(void);
-__asm__(".global ReleaseBattleRouteRecord\n.thumb_set ReleaseBattleRouteRecord, 0x0809d459\n"
-        ".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext, 0x08096d7d\n"
-        ".global CollectBattleUnitRecordAddresses\n.thumb_set CollectBattleUnitRecordAddresses, 0x08099cdd\n"
-        ".global DisposeBattleContentActor\n.thumb_set DisposeBattleContentActor, 0x080995c1\n"
-        ".global ReleaseBattleActionRegistry\n.thumb_set ReleaseBattleActionRegistry, 0x080993f5\n"
-        ".global ClearFirstWord\n.thumb_set ClearFirstWord, 0x0800718d\n"
-        ".global GetManagedWorkAllocator\n.thumb_set GetManagedWorkAllocator, 0x0808f77d\n"
-        ".global ReleaseGlobalPoolAllocation\n.thumb_set ReleaseGlobalPoolAllocation, 0x08022855\n"
-        ".global ComputeBattleRecordPoolBytes\n.thumb_set ComputeBattleRecordPoolBytes, 0x08022081\n"
-        ".global BattleObjectIndexOffset\n.thumb_set BattleObjectIndexOffset, 0x0814913d\n"
-        ".global ReleasePublishedBattleIndicator\n.thumb_set ReleasePublishedBattleIndicator, 0x080bd055\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2, 0x0814224d");
+
 void ReleasePublishedBattleRuntime(void) __asm__("CoreDependency29_00096CB8");
 void ReleasePublishedBattleRuntime(void)
 {
     register struct BattlePhaseContext **phase_cell __asm__("r4") =
-        (struct BattlePhaseContext **)0x0200f4a8;
+        (struct BattlePhaseContext **)ADDRESS_0200F4A8;
     u32 actor_addresses[13];
     s32 actor_count;
     register MemoryClear *clear_cell __asm__("r8");
@@ -58,9 +53,9 @@ void ReleasePublishedBattleRuntime(void)
     /* Disposal may change publication; obtain the registry again. */
     ClearFirstWord(ReleaseBattleActionRegistry(GetContentConsumerContext()));
     ClearFirstWord(GetManagedWorkAllocator());
-    clear_cell = (MemoryClear *)0x0836d4b8;
+    clear_cell = (MemoryClear *)ADDRESS_0836D4B8;
     __asm__("" : "+r"(clear_cell));
-    bank_cell = (void **)0x0200f4ac;
+    bank_cell = (void **)ADDRESS_0200F4AC;
     __asm__("" : "+r"(bank_cell));
     {
         register void *bank __asm__("r0") = *bank_cell;
@@ -76,7 +71,7 @@ void ReleasePublishedBattleRuntime(void)
         clear_bytes(bank, bank_bytes);
     }
     ReleaseGlobalPoolAllocation(*bank_cell);
-    backing_cell = (void **)0x0200f4b8;
+    backing_cell = (void **)ADDRESS_0200F4B8;
     __asm__("" : "+r"(backing_cell));
     backing = *backing_cell;
     __asm__("" : "+r"(backing));
@@ -103,7 +98,7 @@ void ReleasePublishedBattleRuntime(void)
     ReleaseGlobalPoolAllocation(*backing_cell);
     ReleasePublishedBattleIndicator();
     {
-        register void **registry_cell __asm__("r1") = (void **)0x0200f4b0;
+        register void **registry_cell __asm__("r1") = (void **)ADDRESS_0200F4B0;
         register u32 cleared __asm__("r0");
         __asm__("" : "+r"(registry_cell));
         cleared = 0;

@@ -9,4 +9,3 @@ struct LiveUnitContentState {
 };
 typedef char UnitContentPrefixSize[(sizeof(struct LiveUnitContentState)==64)?1:-1];
 extern u32 GetUnitProperty(struct LiveUnitContentState *unit, u32 property);
-__asm__(".thumb_set GetUnitProperty, 0x080c92f1");

@@ -15,21 +15,7 @@ extern void RenderUnitPanelFrame(u16 *,u32,u32,u32,u32,u32,u32);
 extern void FillUnitPanelRows(u16 *,u32,u32,u32,u32,u32,u32);
 extern u32 LoadUnitPanelResource(void *,u32,u32);
 extern void WriteUnitPanelTiles(u32,u16 *,u32,u32);
-__asm__(".global SceneDisplayRoot\n.set SceneDisplayRoot,0x03002818\n"
-        ".global PanelBufferState\n.set PanelBufferState,0x03002740\n"
-        ".global PanelLayouts\n.set PanelLayouts,0x030009e0\n"
-        ".global ResourceScratch\n.set ResourceScratch,0x02003cb0\n"
-        ".global UnitMenuLabels\n.set UnitMenuLabels,0x085668b0\n"
-        ".global LabelTileBuffer\n.set LabelTileBuffer,0x0600b4e0\n"
-        ".global ConfigureUnitPanel\n.thumb_set ConfigureUnitPanel,0x0808a269\n"
-        ".global NativeCpuSet\n.thumb_set NativeCpuSet,0x0814186d\n"
-        ".global GetWindowCell\n.thumb_set GetWindowCell,0x0808b8e5\n"
-        ".global DrawWindowTileRun\n.thumb_set DrawWindowTileRun,0x0808b7c1\n"
-        ".global DrawUnitMenuLabel\n.thumb_set DrawUnitMenuLabel,0x08015111\n"
-        ".global RenderUnitPanelFrame\n.thumb_set RenderUnitPanelFrame,0x08016345\n"
-        ".global FillUnitPanelRows\n.thumb_set FillUnitPanelRows,0x08016561\n"
-        ".global LoadUnitPanelResource\n.thumb_set LoadUnitPanelResource,0x08018525\n"
-        ".global WriteUnitPanelTiles\n.thumb_set WriteUnitPanelTiles,0x08035679");
+asm("\n\n\n\n\n.global LabelTileBuffer\n.set LabelTileBuffer,0x0600b4e0\n\n\n\n\n\n\n\n\n");
 u32 InitializeUnitThreeRowPanel(u8 *incoming) __asm__("CoreScene34_000751AC");
 u32 InitializeUnitThreeRowPanel(u8 *incoming)
 {

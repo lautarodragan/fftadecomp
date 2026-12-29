@@ -3,7 +3,7 @@ typedef unsigned short u16;
 struct Selection {u16 state,depth;u16 stack[38];};
 extern struct Selection *gSelection;
 
-asm(".global gSelection\n.set gSelection,0x0200f450");
+
 void ScheduleSelectionCompletionMessages(void)
 {
     struct Selection *selection = gSelection;

@@ -1,12 +1,15 @@
-/* Upstream import provenance: https://github.com/shubshub/fftadecomp
- * Commit: c9e042201cbff2afeb0108cda849e8eb036ee382
- * Original file: src/080E93B4.c
- * Adapted to local symbol bindings; original authorship/notices retained.
- * No additional license grant inferred. See data/upstream-imports.json.
- */
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_083984FC 0x083984FC
+#define ADDRESS_08398538 0x08398538
+#define ADDRESS_08398598 0x08398598
+#define ADDRESS_088F4F80 0x088F4F80
+#define ADDRESS_0894932C 0x0894932C
+#define ADDRESS_0894AC90 0x0894AC90
+#define ADDRESS_0894D6A8 0x0894D6A8
+
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
  * Linkage aliases only; no emitted instructions or helper implementations. */
-asm(".global func_080035A8\n.thumb_set func_080035A8,0x080035a9\n.global func_08006ADC\n.thumb_set func_08006ADC,0x08006add\n.global func_0800BC08\n.thumb_set func_0800BC08,0x0800bc09\n.global func_0800BC28\n.thumb_set func_0800BC28,0x0800bc29\n.global func_08011040\n.thumb_set func_08011040,0x08011041\n.global func_080112D4\n.thumb_set func_080112D4,0x080112d5\n.global func_08017514\n.thumb_set func_08017514,0x08017515\n.global func_08017AC4\n.thumb_set func_08017AC4,0x08017ac5\n.global func_0801CD4C\n.thumb_set func_0801CD4C,0x0801cd4d\n.global func_0801E68C\n.thumb_set func_0801E68C,0x0801e68d\n.global func_0804C524\n.thumb_set func_0804C524,0x0804c525\n.global func_0804C5F8\n.thumb_set func_0804C5F8,0x0804c5f9\n.global func_0804C788\n.thumb_set func_0804C788,0x0804c789\n.global func_08063F18\n.thumb_set func_08063F18,0x08063f19\n.global func_08064004\n.thumb_set func_08064004,0x08064005\n.global func_08064278\n.thumb_set func_08064278,0x08064279\n.global func_08092084\n.thumb_set func_08092084,0x08092085\n.global func_0809D620\n.thumb_set func_0809D620,0x0809d621\n.global func_080D38B4\n.thumb_set func_080D38B4,0x080d38b5\n.global func_080D3E9C\n.thumb_set func_080D3E9C,0x080d3e9d\n.global func_080D3F08\n.thumb_set func_080D3F08,0x080d3f09\n.global func_080D4704\n.thumb_set func_080D4704,0x080d4705\n.global func_080D4724\n.thumb_set func_080D4724,0x080d4725\n.global func_080D4774\n.thumb_set func_080D4774,0x080d4775\n.global func_080D6098\n.thumb_set func_080D6098,0x080d6099\n.global func_080D6134\n.thumb_set func_080D6134,0x080d6135\n.global func_080D7220\n.thumb_set func_080D7220,0x080d7221\n.global func_080D8858\n.thumb_set func_080D8858,0x080d8859\n.global func_080DBA5C\n.thumb_set func_080DBA5C,0x080dba5d\n.global func_080DBD5C\n.thumb_set func_080DBD5C,0x080dbd5d\n.global func_080DCFE4\n.thumb_set func_080DCFE4,0x080dcfe5\n.global func_080DD4A4\n.thumb_set func_080DD4A4,0x080dd4a5\n.global func_080DD748\n.thumb_set func_080DD748,0x080dd749\n.global func_080DFD8C\n.thumb_set func_080DFD8C,0x080dfd8d\n.global func_080E03F8\n.thumb_set func_080E03F8,0x080e03f9\n.global func_080E05DC\n.thumb_set func_080E05DC,0x080e05dd\n.global func_0814860C\n.thumb_set func_0814860C,0x0814860d\n.global g_state_02001940\n.set g_state_02001940,0x02001940\n.global g_state_020020D0\n.set g_state_020020D0,0x020020D0\n.global g_table_0854CD54\n.set g_table_0854CD54,0x0854CD54\n.global g_table_08563A70\n.set g_table_08563A70,0x08563A70\n.global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n.global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n.global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n.global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n.global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n.global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
+
 #define func_080E93B4 Upstream351_080E93B4
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H
@@ -247,7 +250,7 @@ u32 func_080E93B4(void *task, void *descriptor, void *payload)
         if (state->selector != 0)
             count = 0;
         state->setup_child = func_080E03F8(state->wrapper,
-            (const void *)0x083984FC, count, 1, 0, task);
+            (const void *)ADDRESS_083984FC, count, 1, 0, task);
         break;
     case 1:
         func_080D38B4();
@@ -263,16 +266,16 @@ u32 func_080E93B4(void *task, void *descriptor, void *payload)
         selected_wrapper = func_080DD4A4(state->wrapper, 0);
         state->underlying = func_080DD748(selected_wrapper,
             &state->x, &state->y, 0);
-        func_080D7220((const void *)0x088F4F80, 0, 2,
+        func_080D7220((const void *)ADDRESS_088F4F80, 0, 2,
             state->x, state->y, 0);
         state->coordinate_child = func_080D6098(state->x, state->y,
-            0, 1, 4, state->unknown_0C, (const void *)0x08398538, task);
-        state->first_child = func_080D4704((const void *)0x0894932C, task);
-        state->second_child = func_080D4724((const void *)0x0894AC90, task, 36);
-        state->sequence_child = func_080D3E9C((const void *)0x0894D6A8, task);
+            0, 1, 4, state->unknown_0C, (const void *)ADDRESS_08398538, task);
+        state->first_child = func_080D4704((const void *)ADDRESS_0894932C, task);
+        state->second_child = func_080D4724((const void *)ADDRESS_0894AC90, task, 36);
+        state->sequence_child = func_080D3E9C((const void *)ADDRESS_0894D6A8, task);
         state->wrapper_child = func_080DCFE4(selected_wrapper, 0,
             12, 0, 2, task, 120);
-        state->record_child = func_080DFD8C((const void *)0x08398598,
+        state->record_child = func_080DFD8C((const void *)ADDRESS_08398598,
             2, 4, 0, task);
         control->phase++;
         break;
@@ -287,7 +290,7 @@ u32 func_080E93B4(void *task, void *descriptor, void *payload)
         if (state->second_child != 0)
             break;
         mask = func_080035A8(2);
-        *(u16 *)0x03000940 &= ~mask;
+        *(u16 *)ADDRESS_03000940 &= ~mask;
         state->coordinate_child = func_080D6134(state->coordinate_child);
         if (state->coordinate_child != 0)
             break;
@@ -298,4 +301,3 @@ u32 func_080E93B4(void *task, void *descriptor, void *payload)
     }
     return 0;
 }
-

@@ -72,15 +72,3 @@ u32 AdvanceRecordContinuationSequence(TaskNode *parent, EventRecord *event,
     }
     return 0;
 }
-
-__asm__(
- ".global CreateInitialSequence\n.thumb_set CreateInitialSequence,0x080E03F9\n"
- ".global AdvanceCurrentSequenceState\n.thumb_set AdvanceCurrentSequenceState,0x080D38B5\n"
- ".global PollInitialSequence\n.thumb_set PollInitialSequence,0x080E05DD\n"
- ".global CreateRecordEffectContinuation\n.thumb_set CreateRecordEffectContinuation,0x080FDE59\n"
- ".global CreateOppositePhaseTask\n.thumb_set CreateOppositePhaseTask,0x08005B6D\n"
- ".global PollContinuation\n.thumb_set PollContinuation,0x080FDEBD\n"
- ".global PollFollowup\n.thumb_set PollFollowup,0x080E051D\n"
- ".global FollowupCallback\n.thumb_set FollowupCallback,0x080E5F51\n"
- ".global InitialSequenceData\n.set InitialSequenceData,0x0839D798\n"
-);

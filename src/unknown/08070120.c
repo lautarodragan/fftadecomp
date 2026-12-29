@@ -8,7 +8,7 @@ struct NativeShopValuePanel {
     u8 stride;
 };
 extern void FillNativeShopTiles(u16 *, u16, u8, u16);
-__asm__(".global FillNativeShopTiles\n.thumb_set FillNativeShopTiles,0x0802ACA1\n");
+
 void UpdateNativeShopValuePair(struct NativeShopValuePanel *, u16, u16)
     __asm__("SceneTaskDependency_00070120");
 void UpdateNativeShopValuePair(struct NativeShopValuePanel *panel, u16 first, u16 second)

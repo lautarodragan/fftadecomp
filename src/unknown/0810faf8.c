@@ -1,4 +1,6 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_083A2DF4 0x083a2df4
 typedef signed short s16;
 struct TaskNode;
 struct SequenceEvent {
@@ -21,20 +23,6 @@ struct TransitionWork {
     struct TaskNode *timer;
 };
 
-#define RETAIL_ALIAS(name, address) \
-    __asm__(".global " #name "\n.thumb_set " #name ", " address "\n")
-RETAIL_ALIAS(SetSequenceRecord, "0x0801e2a5");
-RETAIL_ALIAS(ReadSequenceMaskIndices, "0x0801e611");
-RETAIL_ALIAS(GetDisplayMask, "0x080035a9");
-RETAIL_ALIAS(SetSequenceCoordinates, "0x0801e5e1");
-RETAIL_ALIAS(CommitSequenceCoordinates, "0x0801b879");
-RETAIL_ALIAS(ReadRecordView, "0x08115acd");
-RETAIL_ALIAS(GetRecordViewData, "0x080d3905");
-RETAIL_ALIAS(ApplySequenceRegion, "0x0801dcb9");
-RETAIL_ALIAS(CreateSequenceDefinition, "0x080d3e9d");
-RETAIL_ALIAS(PollSequenceDefinition, "0x080d3f09");
-RETAIL_ALIAS(CreateSequenceTimer, "0x080dfd69");
-RETAIL_ALIAS(PollSequenceTimer, "0x080dfed9");
 extern void SetSequenceRecord(void *);
 extern void ReadSequenceMaskIndices(u8 *, u8 *);
 extern u32 GetDisplayMask(u8);
@@ -67,20 +55,20 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         mask = GetDisplayMask(first_index);
         __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)0x03000940;
+            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
             __asm__("" : "+r"(control));
             control |= mask;
             __asm__("" : "+r"(control));
-            *(u16 *)0x03000940 = control;
+            *(u16 *)ADDRESS_03000940 = control;
         }
         mask = GetDisplayMask(second_index);
         __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)0x03000940;
+            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
             __asm__("" : "+r"(control));
             control |= mask;
             __asm__("" : "+r"(control));
-            *(u16 *)0x03000940 = control;
+            *(u16 *)ADDRESS_03000940 = control;
         }
         work->countdown = 30;
         break;
@@ -94,7 +82,7 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         ++event->state;
         break;
     case 257:
-        work->definition = CreateSequenceDefinition((const void *)0x083a2df4,
+        work->definition = CreateSequenceDefinition((const void *)ADDRESS_083A2DF4,
                                                     parent);
         work->timer = CreateSequenceTimer(0, 30, parent);
         ++event->state;
@@ -109,11 +97,11 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         mask = GetDisplayMask(3);
         __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)0x03000940;
+            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
             __asm__("" : "+r"(control));
             control &= ~mask;
             __asm__("" : "+r"(control));
-            *(u16 *)0x03000940 = control;
+            *(u16 *)ADDRESS_03000940 = control;
         }
         event->state = 2;
         break;

@@ -9,5 +9,3 @@ void *ReadDefinitionActorResource(struct DefinitionActor *actor,
     return ReadActorResourceFlags(DefinitionRecordIdentity(actor),
                                   horizontal_flag, vertical_flag);
 }
-asm(".global DefinitionRecordIdentity\n.thumb_set DefinitionRecordIdentity,0x080dd351\n"
-    ".global ReadActorResourceFlags\n.thumb_set ReadActorResourceFlags,0x08099c05\n");

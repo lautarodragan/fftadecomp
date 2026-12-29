@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed int s32;
 struct BattleUnitFieldView;

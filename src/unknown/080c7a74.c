@@ -5,7 +5,7 @@ typedef char NodeSize12[sizeof(struct ListNode) == 12 ? 1 : -1];
 typedef char PreviousAt4[(u32)&((struct ListNode *)0)->previous == 4 ? 1 : -1];
 typedef char NextAt8[(u32)&((struct ListNode *)0)->next == 8 ? 1 : -1];
 extern void *AllocateListNode(void *pool, u32 size);
-__asm__(".global AllocateListNode\n.thumb_set AllocateListNode,0x08007139");
+
 /* The original requires successful allocation and an acyclic existing list. */
 struct ListNode *AppendListNode(struct ListContainer *list, void *value)
 {

@@ -3,7 +3,7 @@ typedef unsigned short u16;
 struct MenuSelection { u8 opaque[0xf1c]; u8 count; u8 opaque1[2]; u8 selected; u8 mirror; };
 extern struct MenuSelection *gMenuSelection;
 extern u16 gMenuKeys[];
-__asm__(".global gMenuSelection\n.set gMenuSelection,0x03002810\n.global gMenuKeys\n.set gMenuKeys,0x03000000");
+
 unsigned StepMenuSelection(unsigned unused0,void *unused1,unsigned unused2,unsigned flags)
 {
     unsigned result=0;

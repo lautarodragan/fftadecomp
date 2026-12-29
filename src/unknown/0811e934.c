@@ -56,8 +56,3 @@ u32 AdvanceDefinition409ActorListSequence(void *owner,struct ActorListContext *c
     }
     return 0;
 }
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global InitialDefinitionEffectCallback\n.thumb_set InitialDefinitionEffectCallback,0x080e2399");
-__asm__(".global RemainingRecordsDefinitionCallback\n.thumb_set RemainingRecordsDefinitionCallback,0x080e9921");

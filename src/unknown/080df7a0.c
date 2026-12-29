@@ -26,5 +26,3 @@ TaskNode *CreateDefinitionSetupMotion(void *record,u8 mode,u8 axis,u8 flags,
     ((u16 *)event)[10]=delay;
     return CreateTaskInCurrentGroup(DefinitionSetupCallback,16,event,parent);
 }
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-    ".global DefinitionSetupCallback\n.thumb_set DefinitionSetupCallback,0x080debad\n");

@@ -19,7 +19,3 @@ typedef char FollowupCountOffset[((u32)&((struct BattleFollowupState*)0)->select
 extern void (*const ClearFollowupMemory)(void *, s32);
 extern s32 CollectFollowupRecords(struct FollowupContext *, struct FollowupRecord **);
 extern u32 IsFollowupUnitInRoster(struct FollowupUnit *);
-__asm__(".global ClearFollowupMemory\n.set ClearFollowupMemory,0x0836d4b8\n"
-        ".global CollectFollowupRecords\n.thumb_set CollectFollowupRecords,0x08099cdd\n"
-        ".global IsFollowupUnitInRoster\n.thumb_set IsFollowupUnitInRoster,0x08133bc5\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n");

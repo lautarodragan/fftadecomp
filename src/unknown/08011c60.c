@@ -15,8 +15,7 @@ struct NativeTextAttachmentContext {
 };
 extern struct NativeTextAttachmentContext *gNativeTextAttachmentContext;
 extern void DrawNativeTextAttachment(const u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-__asm__(".global gNativeTextAttachmentContext\n.set gNativeTextAttachmentContext,0x0200918C\n"
-        ".global DrawNativeTextAttachment\n.thumb_set DrawNativeTextAttachment,0x08001F35\n");
+
 void DrawActiveNativeTextAttachment(void) __asm__("SceneRegisteredRoot_00011C60");
 void DrawActiveNativeTextAttachment(void)
 {

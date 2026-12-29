@@ -1,13 +1,16 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080EE2F4.c
  * Original SHA-256: ce55bc60e3bb8c8c75f2b7811738ea4515ffcf9afdb5468346e64e845278621c
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
 
+
+
+
+
+#include "symbol-map/unknown_rom.h"
 typedef struct {
     u16 phase;
     u16 unknown_02;
@@ -74,7 +77,7 @@ u32 func_080EE2F4(void *task, Descriptor *descriptor, Payload *payload)
         mode = 3;
         if (payload->flag)
             mode = 0;
-        payload->stage = func_080E03F8(payload->primary, (const void *)0x08399644,
+        payload->stage = func_080E03F8(payload->primary, (const void *)data_08399644,
                                       mode, 1, 0, task);
         break;
     }
@@ -110,19 +113,19 @@ u32 func_080EE2F4(void *task, Descriptor *descriptor, Payload *payload)
                 descriptor->phase = 2;
         } else if (payload->flag || func_080EEF30(payload->variant_child)) {
             payload->effect = func_080D6098(payload->x, payload->y, 0, 1, 3,
-                                           payload->unknown_10, (const void *)0x08399668, task);
+                                           payload->unknown_10, (const void *)data_08399668, task);
             func_080D49FC(0, 2, 0, payload->x, payload->y);
-            payload->object = func_080D4B64(0, (const void *)0x088EE944, 0x3C8, 6);
+            payload->object = func_080D4B64(0, (const void *)data_088EE944, 0x3C8, 6);
             {
                 u32 mask = func_080035A8(2);
                 u16 flags = g_control_flags_03000940;
                 flags |= mask;
                 g_control_flags_03000940 = flags;
             }
-            payload->resource_child = func_080D3E9C((const void *)0x0894D824, task);
-            payload->entity_child = func_080DCFE4(payload->entity, (const void *)0x083996B0,
+            payload->resource_child = func_080D3E9C((const void *)data_0894D824, task);
+            payload->entity_child = func_080DCFE4(payload->entity, (const void *)data_083996B0,
                                                 12, 40, 10, task, 40);
-            payload->result = func_080DFD8C((const void *)0x083996C4, 1, 4, 0, task);
+            payload->result = func_080DFD8C((const void *)data_083996C4, 1, 4, 0, task);
             descriptor->phase++;
         }
         break;

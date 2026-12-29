@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "jobs/unit_field_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
 typedef struct Actor { void *unit; } Actor;
@@ -20,8 +20,7 @@ extern u16 SelectBucketItem(u32);
 extern u32 UnitField27HasBit15(const void *);
 extern InventoryEntry *GetInventoryPartition(u16,s32 *);
 extern void BuildInteraction(InteractionRecord *,Actor *,Actor *,u16,u16,u16);
-__asm__(".global SelectBucketItem\n.thumb_set SelectBucketItem,0x080d2f79\n"
-        ".global BuildInteraction\n.thumb_set BuildInteraction,0x080c2619\n");
+
 
 /* Prepare one target group's record, filtering random items and signed result direction. */
 u32 PrepareTargetGroupRecord(TargetGroups *targets, Selection *selection,

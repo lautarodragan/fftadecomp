@@ -39,11 +39,3 @@ void InitializeUnitTaskRecordState(void)
     state->group = CreateBattleRecordGroup(owner);
     state->phase = 0;
 }
-asm(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200F440\n"
-    ".global PrepareUnitTaskTransfer\n.thumb_set PrepareUnitTaskTransfer,0x0802C72D\n"
-    ".global ComputeBattleRecordPoolBytes\n.thumb_set ComputeBattleRecordPoolBytes,0x08022081\n"
-    ".global AllocateGlobalPoolBytes\n.thumb_set AllocateGlobalPoolBytes,0x08022841\n"
-    ".global InitializePool\n.thumb_set InitializePool,0x080070C9\n"
-    ".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x08096D7D\n"
-    ".global GetBattleRegistryContextAt8\n.thumb_set GetBattleRegistryContextAt8,0x08099C31\n"
-    ".global CreateBattleRecordGroup\n.thumb_set CreateBattleRecordGroup,0x08021B1D\n");

@@ -1,11 +1,13 @@
+#define ADDRESS_020159C0 0x020159c0
+
 #include "ffta/unsigned_types.h"
 struct TaskNode;
 struct TaskPayload { u16 unaccessed0; u16 flags; };
 extern struct TaskPayload *GetCurrentTaskPayload(struct TaskNode *);
-__asm__(".global GetCurrentTaskPayload\n.thumb_set GetCurrentTaskPayload,0x08005bfd");
+
 void SetCurrentTaskPayloadFlag3(u8 disable)
 {
-    struct TaskPayload *payload = GetCurrentTaskPayload(*(struct TaskNode **)0x020159c0);
+    struct TaskPayload *payload = GetCurrentTaskPayload(*(struct TaskNode **)ADDRESS_020159C0);
     register u32 flags __asm__("r0");
     register u32 previous_flags __asm__("r1");
     if (disable != 0) {

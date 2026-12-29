@@ -15,5 +15,3 @@ u32 VisitBattleOwnerObjectState(u32 owner_word, void *argument)
     gBattleObjectStateOperation(owner->secondary_object, state);
     return 1;
 }
-asm(".global gBattleObjectStateOperation\n.set gBattleObjectStateOperation,0x08394048\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n");

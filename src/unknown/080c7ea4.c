@@ -1,6 +1,6 @@
 /* Reads a value or an address from the observed battle-unit record layout. */
-#include "ffta/unsigned_types.h"
 #include "jobs/unit_field_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed short s16;
 
 struct BattleUnitFieldView {
@@ -38,10 +38,10 @@ u32 ReadUnitField(const struct BattleUnitFieldView *unit, u8 selector)
     case 16: return unit->bytes_04[14];
     case 17: return unit->bytes_04[15];
     case 18: return unit->bytes_04[16];
-    case UNIT_FIELD_CURRENT_HP: return unit->halfwords_18[0];
-    case UNIT_FIELD_MAX_HP: return unit->halfwords_18[1];
-    case UNIT_FIELD_CURRENT_MP: return unit->halfwords_18[2];
-    case UNIT_FIELD_MAX_MP: return unit->halfwords_18[3];
+    case 19: return unit->halfwords_18[0];
+    case 20: return unit->halfwords_18[1];
+    case 21: return unit->halfwords_18[2];
+    case 22: return unit->halfwords_18[3];
     case 23: return unit->halfwords_18[4];
     case 24: return unit->halfwords_18[5];
     case 25: return unit->halfwords_18[6];

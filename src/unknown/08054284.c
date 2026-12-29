@@ -4,7 +4,7 @@ struct ShiftMenuContext {u8 observed0[12];u8 *buffer;u8 observed16[5];u8 width;}
 extern u8 MenuShiftScratch[];
 extern void CopyMenuShift(void *,void *,unsigned);
 extern void DrawMenuShiftRow(void *,unsigned,unsigned);
-__asm__(".global MenuShiftScratch\n.set MenuShiftScratch,0x02003cb0\n.global CopyMenuShift\n.thumb_set CopyMenuShift,0x0814186d\n.global DrawMenuShiftRow\n.thumb_set DrawMenuShiftRow,0x08053f09");
+
 void ShiftMenuContentRow(struct ShiftMenuContext *ctx,u16 id,u8 ordinal,u16 mode) {
  u8 *scratch=MenuShiftScratch;
  unsigned stride;

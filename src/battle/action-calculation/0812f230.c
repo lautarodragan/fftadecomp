@@ -6,7 +6,7 @@ extern const u32 gActionHandlers[];
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 extern const u8 *ReadActionData(u16 id, u32 selector);
 
-asm(".global gActionHandlers\n.set gActionHandlers,0x08553e70\n.global ReadActionData\n.thumb_set ReadActionData,0x080ccd51");
+
 void InitializePreservedActionState(struct ActionState *state, u16 first_id, u16 second_id, u8 mode)
 {
     u16 saved[2];

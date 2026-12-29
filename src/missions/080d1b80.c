@@ -11,8 +11,9 @@ typedef char ContentRuleSize[(sizeof(struct ContentRule)==8)?1:-1];
 typedef void (*ClearRuleOutput)(void *, u32);
 extern u8 GetGameFlag(u16 flag);
 extern u8 ReadSaveByte(u16 index);
-extern const struct ContentRule ContentRules[127] __asm__("0x085573f4");
-#define CLEAR_RULE_OUTPUT (*(ClearRuleOutput *)0x0836d4b8)
+extern const struct ContentRule ContentRules[127] __asm__("Import_080D1B80_ContentRules");
+extern ClearRuleOutput ClearRuleOutputTarget __asm__("gDmaRamInitRoutineAddress");
+#define CLEAR_RULE_OUTPUT (ClearRuleOutputTarget)
 
 
 /* Required and excluded flag tests are deliberately asymmetric. */

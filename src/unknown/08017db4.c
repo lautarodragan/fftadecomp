@@ -29,7 +29,3 @@ void InitializeSecondarySelectionWidget(struct SecondarySelectionWidget *widget,
         UpdateSelectionBoundaryFlags(widget);
     }
 }
-asm(".set ClearWidgetCallbackCell, 0x0836d4b8\n");
-asm(".thumb_set ReadSelectionDataExtra, 0x08017b45\n");
-asm(".thumb_set UpdateSelectionBoundaryFlags, 0x08017e29\n");
-asm(".thumb_set _call_via_r2, 0x0814224d\n");

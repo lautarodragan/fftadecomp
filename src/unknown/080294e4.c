@@ -4,7 +4,7 @@ struct BattleWorkspaceUnitView {
     void *unit;
 };
 extern struct BattleWorkspaceUnitView *gBattleWorkspace;
-asm(".global gBattleWorkspace\n.set gBattleWorkspace,0x0200f438");
+
 
 void BindBattleWorkspaceUnit(void *unit)
 {

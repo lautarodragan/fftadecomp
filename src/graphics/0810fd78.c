@@ -8,7 +8,18 @@ void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);void *RetailCall_080df
 void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
 void RetailCall_0814186c(const void*,void*,u32);u32 RetailCall_080035a8(u32);u32 RetailCall_080035d0(u32);
 extern volatile u8 display_shadow[];
-asm(".global display_shadow\n.set display_shadow,0x03000940");
+extern const u8 BandBackgroundDescriptor[] asm("data_083A2ED2");
+extern u8 BandFirstPaletteBytes[] asm("data_03003920");
+extern const u8 BandProgramBytes[] asm("data_088F46CC");
+extern const u8 BandFirstExtraDescriptor[] asm("data_083A2EE8");
+extern u8 BandSecondPaletteBytes[] asm("data_03003B20");
+extern const u8 BandSpriteDescriptor[] asm("data_08501D1C");
+extern const u8 BandFirstSequenceBytes[] asm("data_0894A8A4");
+extern const u8 BandSecondExtraDescriptor[] asm("data_083A2EF0");
+extern const u8 BandSecondSequenceBytes[] asm("data_0894A8E4");
+extern const u8 BandTimerThresholds[] asm("data_083A2ECB");
+extern const s8 BandVerticalSteps[] asm("data_083A2EC4");
+
 #define CONTROL (*(volatile u16*)display_shadow)
 typedef char WorkMustBe68[sizeof(Work)==68?1:-1];
 s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
@@ -19,11 +30,11 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
     case 0:
         work->handshake=event->handshake;
         *work->handshake=(u8)phase;
-        work->background=RetailCall_080d3e9c((const void*)0x083a2ed2,parent);
+        work->background=RetailCall_080d3e9c(BandBackgroundDescriptor,parent);
         display_shadow[59]=68;
         display_shadow[58]=172;
         palette_a=0x7fff;
-        RetailCall_0814186c((const void*)&palette_a,(void*)0x03003920,0x01000010);
+        RetailCall_0814186c((const void*)&palette_a,BandFirstPaletteBytes,0x01000010);
         display_shadow[66]=63;
         display_shadow[68]=63&~RetailCall_080035d0(2);
         display_shadow[63]=(u8)phase;
@@ -34,8 +45,8 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
          asm("" : "+r"(control), "+r"(mask));
          combined=mask; asm("" : "+r"(combined));
          combined|=control; CONTROL=combined;}
-        RetailCall_080d7220((const void*)0x088f46cc,0,2,0,phase,phase);
-        work->extra=RetailCall_080dfd8c((const void*)0x083a2ee8,1,4,0,
+        RetailCall_080d7220(BandProgramBytes,0,2,0,phase,phase);
+        work->extra=RetailCall_080dfd8c(BandFirstExtraDescriptor,1,4,0,
             ({register void *parent_arg __asm__("r1"); asm("mov %0, %1" : "=l"(parent_arg) : "h"(parent)); parent_arg;}));
         break;
     case 1:
@@ -47,12 +58,12 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
                     register u32 stored __asm__("r1");
                     asm("" : "+r"(value)); stored=value;
                     asm("" : "+r"(stored)); stored;});
-        RetailCall_0814186c((const void*)&palette_b,(void*)0x03003b20,0x01000010);
+        RetailCall_0814186c((const void*)&palette_b,BandSecondPaletteBytes,0x01000010);
         work->x=120;
         work->y=-8;
         work->q16=(u32)(s32)work->y<<16;
         work->velocity=0x2e666;
-        work->sprite=RetailCall_080d5cc0((const void*)0x08501d1c,0,120,work->y,920,6,0,0);
+        work->sprite=RetailCall_080d5cc0(BandSpriteDescriptor,0,120,work->y,920,6,0,0);
         RetailCall_0801121c(work->sprite,-1);
         work->timer=20;
         event->phase++;
@@ -61,9 +72,9 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
         if(work->timer!=0) {
             work->timer--;
             if(work->timer==0) {
-                work->sequence=RetailCall_080d4704((const void*)0x0894a8a4,parent);
+                work->sequence=RetailCall_080d4704(BandFirstSequenceBytes,parent);
                 RetailCall_080e0608(&work->width,52,0,60);
-                work->extra2=RetailCall_080dfd8c((const void*)0x083a2ef0,1,4,0,parent);
+                work->extra2=RetailCall_080dfd8c(BandSecondExtraDescriptor,1,4,0,parent);
             }
         } else {
             Ramp *width=&work->width;
@@ -74,11 +85,11 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
                 display_shadow[58]=120+work->width.value;
                 if((u8)RetailCall_080e0690(width)!=0) {
                     palette_clear=done;
-                    RetailCall_0814186c((const void*)&palette_clear,(void*)0x03003920,0x01000010);
+                    RetailCall_0814186c((const void*)&palette_clear,BandFirstPaletteBytes,0x01000010);
                     display_shadow[74]=0;
                     CONTROL=0xdfff&CONTROL;
                     CONTROL&=~RetailCall_080035a8(2);
-                    work->sequence2=RetailCall_080d4704((const void*)0x0894a8e4,parent);
+                    work->sequence2=RetailCall_080d4704(BandSecondSequenceBytes,parent);
                 }
             }
         }
@@ -107,8 +118,8 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
         register u32 i __asm__("r2")=0;
         u16 timer=work->timer;
         register void *sprite __asm__("r4")=work->sprite;
-        register const u8 *thresholds __asm__("r6")=(const u8*)0x083a2ecb;
-        register const s8 *steps __asm__("r3")=(const s8*)0x083a2ec4;
+        register const u8 *thresholds __asm__("r6")=BandTimerThresholds;
+        register const s8 *steps __asm__("r3")=BandVerticalSteps;
         asm("" : "+r"(sprite), "+r"(thresholds), "+r"(steps));
     search_258:
         if(timer==({register const u8 *address __asm__("r0");
@@ -138,8 +149,8 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
         register u32 i __asm__("r2")=0;
         u16 timer=work->timer;
         register void *sprite __asm__("r4")=work->sprite;
-        register const u8 *thresholds __asm__("r6")=(const u8*)0x083a2ecb;
-        register const s8 *steps __asm__("r3")=(const s8*)0x083a2ec4;
+        register const u8 *thresholds __asm__("r6")=BandTimerThresholds;
+        register const s8 *steps __asm__("r3")=BandVerticalSteps;
         asm("" : "+r"(sprite), "+r"(thresholds), "+r"(steps));
     search_259:
         if(timer==({register const u8 *address __asm__("r0");
@@ -191,4 +202,3 @@ s32 RemainingBand43_0010FD78(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_080035d0\n.thumb_set RetailCall_080035d0, 0x080035d1\n.global RetailCall_080107d4\n.thumb_set RetailCall_080107d4, 0x080107d5\n.global RetailCall_0801121c\n.thumb_set RetailCall_0801121c, 0x0801121d\n.global RetailCall_08011428\n.thumb_set RetailCall_08011428, 0x08011429\n.global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c, 0x080d3e9d\n.global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08, 0x080d3f09\n.global RetailCall_080d4704\n.thumb_set RetailCall_080d4704, 0x080d4705\n.global RetailCall_080d4774\n.thumb_set RetailCall_080d4774, 0x080d4775\n.global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0, 0x080d5cc1\n.global RetailCall_080d7220\n.thumb_set RetailCall_080d7220, 0x080d7221\n.global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c, 0x080dfd8d\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608, 0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c, 0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690, 0x080e0691\n.global RetailCall_0814186c\n.thumb_set RetailCall_0814186c, 0x0814186d\n");

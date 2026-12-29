@@ -5,7 +5,6 @@ extern struct ProgressRecord gProgress[];
 extern void SetIndexedFlag(int,int);
 extern void SetGameFlag(int,int);
 
-asm(".global gProgress\n.set gProgress,0x02002cb4\n.global SetIndexedFlag\n.thumb_set SetIndexedFlag,0x80c95c1\n.global SetGameFlag\n.thumb_set SetGameFlag,0x80c9575");
 void ResetMissionProgressEntry(u8 index)
 {
     unsigned int record_offset = index * 12;

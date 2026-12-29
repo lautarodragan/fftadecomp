@@ -27,7 +27,7 @@ extern void InitializeZeroMode(void *);
 extern void InitializeZeroHighMode(void *);
 extern void InitializeOtherMode(void *);
 extern void InitializeOtherHighMode(void *);
-asm(".global gBattleState\n.set gBattleState,0x03000940\n.global gCurrentCopiedState\n.set gCurrentCopiedState,0x03003860\n.global gClearRoutine\n.set gClearRoutine,0x0836d4b8\n.global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global AllocateSnapshot\n.thumb_set AllocateSnapshot,0x08022841\n.global CallClear\n.thumb_set CallClear,0x0814224d\n.global CallCopy\n.thumb_set CallCopy,0x08142251\n.global InitializeZeroMode\n.thumb_set InitializeZeroMode,0x08090cf9\n.global InitializeZeroHighMode\n.thumb_set InitializeZeroHighMode,0x08090e35\n.global InitializeOtherMode\n.thumb_set InitializeOtherMode,0x08090a81\n.global InitializeOtherHighMode\n.thumb_set InitializeOtherHighMode,0x08090bbd");
+
 struct BattleStateSnapshot *CreateBattleStateSnapshot(u8 mode)
 {
     struct BattleStateSnapshot *snapshot = AllocateSnapshot(1748);

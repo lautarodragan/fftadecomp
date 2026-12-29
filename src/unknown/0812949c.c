@@ -74,15 +74,3 @@ u32 StepNativeSceneIconCaption(u8 *context)
     ApplyNativeSceneDefinition(1,123);
     return 1;
 }
-__asm__(".global NativeSceneIconLayer\n.set NativeSceneIconLayer,0x030008b0\n"
-        ".global RetailCall_08128fc4\n.thumb_set RetailCall_08128fc4,0x08128fc5\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n"
-        ".global RetailCall_08121b64\n.thumb_set RetailCall_08121b64,0x08121b65\n"
-        ".global RetailCall_08121b78\n.thumb_set RetailCall_08121b78,0x08121b79\n"
-        ".global RetailCall_080cb980\n.thumb_set RetailCall_080cb980,0x080cb981\n"
-        ".global RetailCall_080cb99c\n.thumb_set RetailCall_080cb99c,0x080cb99d\n"
-        ".global RetailCall_080161a0\n.thumb_set RetailCall_080161a0,0x080161a1\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_0801539c\n.thumb_set RetailCall_0801539c,0x0801539d\n"
-        ".global RetailCall_08141570\n.thumb_set RetailCall_08141570,0x08141571\n");

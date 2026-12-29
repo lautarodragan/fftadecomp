@@ -113,15 +113,4 @@ u32 AdvanceDefinitionClearingStage(TaskNode *task,
     return 0;
 }
 
-asm(".global ApplyDefinitionRecordCurrentValue\n.thumb_set ApplyDefinitionRecordCurrentValue,0x080DE10D\n"
-    ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080DFD8D\n"
-    ".global ProjectDefinitionRecordPosition\n.thumb_set ProjectDefinitionRecordPosition,0x080DBDC9\n"
-    ".global PollAndReleaseDefinitionMotion\n.thumb_set PollAndReleaseDefinitionMotion,0x080DBA5D\n"
-    ".global PollDefinitionRecordHandles\n.thumb_set PollDefinitionRecordHandles,0x080DE1F1\n"
-    ".global ApplyDefinitionRecordTransition\n.thumb_set ApplyDefinitionRecordTransition,0x080DE151\n"
-    ".global CopyOrFillHalfwords\n.thumb_set CopyOrFillHalfwords,0x0814186D\n"
-    ".global CopyOrFillFastWords\n.thumb_set CopyOrFillFastWords,0x08141869\n"
-    ".global gClearingStageDefinitions\n.set gClearingStageDefinitions,0x08395B94\n"
-    ".global gClearingStageCounts\n.set gClearingStageCounts,0x08395B98\n"
-    ".global gDefinitionShadows\n.set gDefinitionShadows,0x03003920\n"
-    ".global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600FFC0\n");
+asm("\n\n\n\n\n\n\n\n\n\n\n.global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600FFC0\n");

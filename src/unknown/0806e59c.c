@@ -6,7 +6,7 @@ struct MarkerContext {u8 observed_prefix[0x14c0];struct MarkerPanel panel;struct
 extern struct MarkerContext *gMarkerContext;
 extern void DrawMenuRowMarker(void *,int,unsigned,unsigned,unsigned);
 extern unsigned QueryMenuRowCount(void *);
-__asm__(".global gMarkerContext\n.set gMarkerContext,0x0200f428\n.global DrawMenuRowMarker\n.thumb_set DrawMenuRowMarker,0x0802acd5\n.global QueryMenuRowCount\n.thumb_set QueryMenuRowCount,0x08017b51");
+
 void RefreshVariableMenuRowMarkers(void) {
  register struct MarkerPanel *panel __asm__("r4")=&gMarkerContext->panel;
  struct MarkerCursor *cursor=&gMarkerContext->cursor;

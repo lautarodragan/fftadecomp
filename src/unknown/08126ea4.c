@@ -7,7 +7,7 @@ struct ActionEvent {
 };
 extern void *CreateSceneAction(void *,u16,struct ActionEvent *,void *);
 extern u8 UnitActionCallback[];
-asm(".global CreateSceneAction\n.thumb_set CreateSceneAction,0x08121b8d\n.global UnitActionCallback\n.set UnitActionCallback,0x08126d35\n");
+
 void StartUnitSceneAction(u8 *owner,u8 selector,u32 argument,u8 mode) asm("SceneActionDependency_00126EA4");
 void StartUnitSceneAction(u8 *owner,u8 selector,u32 argument,u8 mode)
 {

@@ -25,6 +25,3 @@ typedef char CollectionPendingOffset[((u32)&((struct CollectionFlowRoot *)0)->pe
 extern struct CollectionFlowRoot *gCollectionFlowRoot;
 extern void PlayCollectionCue(u32);
 extern u32 NormalizeCollectionPosition(struct CollectionList *, s8);
-__asm__(".global gCollectionFlowRoot\n.set gCollectionFlowRoot,0x0200f428\n"
-        ".global PlayCollectionCue\n.thumb_set PlayCollectionCue,0x08141541\n"
-        ".global NormalizeCollectionPosition\n.thumb_set NormalizeCollectionPosition,0x08017b69\n");

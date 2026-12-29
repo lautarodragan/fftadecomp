@@ -9,4 +9,3 @@ u32 IsActionEffectChildAtState258(struct Task *task)
         return 1;
     return 0;
 }
-__asm__(".global GetTaskState\n.thumb_set GetTaskState,0x08005bad");

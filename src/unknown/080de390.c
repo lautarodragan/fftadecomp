@@ -11,6 +11,3 @@ void RestoreActorMotionPresentation(struct ActorDirectionView *actor)
     ApplyActorFlagMasks(actor, 0, 256);
     RefreshActorPresentation(actor, 1);
 }
-asm(".global ApplyActorMotionState\n.thumb_set ApplyActorMotionState,0x0809836d\n"
-    ".global ApplyActorFlagMasks\n.thumb_set ApplyActorFlagMasks,0x0809a571\n"
-    ".global RefreshActorPresentation\n.thumb_set RefreshActorPresentation,0x0809a531\n");

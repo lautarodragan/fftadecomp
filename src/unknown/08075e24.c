@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
+#include "menus/equipment/stat_access.h"
 
 typedef struct {
     u8 unknown_000[0x10c];
@@ -13,54 +14,56 @@ typedef struct {
 } Display08075E24;
 
 extern Display08075E24 data_030009E0;
-extern s32 func_080CA394(const void *object);
-extern s32 func_080CA610(void *object);
-extern s32 func_080CA5C4(void *object);
-extern s32 func_080CA520(const void *object);
-extern s32 func_080CA550(const void *object);
-extern s32 func_080CA538(const void *object);
-extern s32 func_080CA568(const void *object);
-extern s32 func_080CA580(const void *object);
+extern s32 ReadDisplayedMove(const void *object);
+extern s32 ReadDisplayedJump(void *object);
+extern s32 ReadDisplayedEvasion(void *object);
+extern s32 ReadDisplayedWeaponAttack(const void *object);
+extern s32 ReadDisplayedWeaponDefense(const void *object);
+extern s32 ReadDisplayedMagicPower(const void *object);
+extern s32 ReadDisplayedMagicResistance(const void *object);
+extern s32 ReadDisplayedSpeed(const void *object);
 extern u32 func_0808B8E4(u32 window, u32 layer, u32 x, u32 y);
 extern void func_080899AC(u32 position, u8 color, u32 spacing, u16 value,
                           u32 digits, u32 alignment, u16 tile);
 
 /* 0x08075E24..0x08075FA8: 388 bytes, 167 instructions. */
-void func_08075E24(void *object)
+void RenderEquipmentCurrentStats(void *object) __asm__("func_08075E24");
+
+void RenderEquipmentCurrentStats(void *object)
 {
     u16 tile = 0xd000;
     s32 value;
     u32 position;
 
-    value = func_080CA394(object);
+    value = ReadDisplayedMove(object);
     position = func_0808B8E4(3, 1, 6, 1);
     func_080899AC(position, data_030009E0.color, 100, value, 1, 0, tile);
 
-    value = func_080CA610(object);
+    value = ReadDisplayedJump(object);
     position = func_0808B8E4(0, 1, 6, 9);
     func_080899AC(position, 0x20, 120, value, 1, 0, tile);
 
-    value = func_080CA5C4(object);
+    value = ReadDisplayedEvasion(object);
     position = func_0808B8E4(3, 1, 12, 2);
     func_080899AC(position, data_030009E0.color, 120, value, 3, 0, tile);
 
-    value = func_080CA520(object);
+    value = ReadDisplayedWeaponAttack(object);
     position = func_0808B8E4(3, 1, 11, 4);
     func_080899AC(position, data_030009E0.color, 120, value, 3, 0, tile);
 
-    value = func_080CA550(object);
+    value = ReadDisplayedWeaponDefense(object);
     position = func_0808B8E4(3, 1, 11, 6);
     func_080899AC(position, data_030009E0.color, 100, value, 3, 0, tile);
 
-    value = func_080CA538(object);
+    value = ReadDisplayedMagicPower(object);
     position = func_0808B8E4(0, 1, 11, 14);
     func_080899AC(position, 0x20, 120, value, 3, 0, tile);
 
-    value = func_080CA568(object);
+    value = ReadDisplayedMagicResistance(object);
     position = func_0808B8E4(3, 1, 11, 9);
     func_080899AC(position, data_030009E0.color, 100, value, 3, 0, tile);
 
-    value = func_080CA580(object);
+    value = ReadDisplayedSpeed(object);
     position = func_0808B8E4(0, 1, 11, 17);
     func_080899AC(position, 0x20, 120, value, 3, 0, tile);
 }

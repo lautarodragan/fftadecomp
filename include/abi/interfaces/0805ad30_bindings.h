@@ -11,6 +11,3 @@ typedef char InventoryPendingOffset[((u32)&((struct InventoryFlowRoot *)0)->pend
 extern struct InventoryFlowRoot *gInventoryFlowRoot;
 extern void PlayInventoryCue(u32);
 extern u32 HasNonzeroExtensionInventoryCount(void);
-__asm__(".global gInventoryFlowRoot\n.set gInventoryFlowRoot,0x0200f428\n"
-        ".global PlayInventoryCue\n.thumb_set PlayInventoryCue,0x08141541\n"
-        ".global HasNonzeroExtensionInventoryCount\n.thumb_set HasNonzeroExtensionInventoryCount,0x08058c0d\n");

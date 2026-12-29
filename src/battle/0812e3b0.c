@@ -5,37 +5,38 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[6];
-    u8 group;
+    u8 ability_list;
     u8 unknown_07[0x35];
-    u8 entry;
-} EntrySelection;
+    u8 slot_c_index;
+} UnitAbilitySlotCView;
 
 typedef struct {
     u8 unknown_00[4];
     u16 table_index;
-} EntryInfo;
+} AbilityListRangeIndexView;
 
 typedef struct {
     u8 unknown_00;
     u8 low;
     u8 high;
     u8 unknown_03;
-} EntryRecord;
+} RangeEncodingRecord;
 
-extern const u8 *func_080CD480(u8 group, u8 entry);
-extern const EntryRecord data_0852736C[];
+extern const u8 *GetAbilityListEntry(u8 ability_list, u8 slot_c_index) __asm__("func_080CD480");
+extern const RangeEncodingRecord gAbilityRangeRecords[] __asm__("data_0852736C");
 
 /* Target: [0x0812E3B0, 0x0812E3E8), 56 bytes. */
-u8 func_0812E3B0(const EntrySelection *selection)
+u8 ReadAbilitySlotCRangeLimit(const UnitAbilitySlotCView *selection) __asm__("func_0812E3B0");
+u8 ReadAbilitySlotCRangeLimit(const UnitAbilitySlotCView *selection)
 {
-    const EntryInfo *info = (const EntryInfo *)func_080CD480(selection->group, selection->entry);
+    const AbilityListRangeIndexView *info = (const AbilityListRangeIndexView *)GetAbilityListEntry(selection->ability_list, selection->slot_c_index);
 
     if (info->table_index != 0) {
-        const EntryRecord *record = &data_0852736C[info->table_index];
+        const RangeEncodingRecord *record = &gAbilityRangeRecords[info->table_index];
         u32 low = record->low >> 5;
         u32 high = record->high;
 

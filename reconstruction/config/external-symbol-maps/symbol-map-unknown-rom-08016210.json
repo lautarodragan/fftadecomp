@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "SetManagedControllerDataExtent": {
-      "address": 134306961,
-      "kind": "thumb"
-    }
-  }
-}

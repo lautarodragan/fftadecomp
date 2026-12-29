@@ -1,12 +1,20 @@
 #include "graphics/dma.h"
 
+enum {
+    DMA_NON_CARTRIDGE_ADDRESS_MAX = 0x07ffffff,
+    DMA_SHADOW_IDLE = 0,
+    DMA_SHADOW_CANCEL = 2,
+    DMA_CONTROL_ENABLE = 0x80000000u,
+    DMA_CONTROL_FIXED_SOURCE = 0x01000000u
+};
+
 /* Start one 16-bit DMA fill using a halfword kept on this call's stack. */
 int TryStartDmaFill16(u16 value, u32 destination, u32 count)
 {
     u16 source_value = value;
     /* The register argument is truncated only when forming DMA control. */
     u16 transfer_count = count;
-    const u32 low_address_limit = 0x07ffffff;
+    const u32 low_address_limit = DMA_NON_CARTRIDGE_ADDRESS_MAX;
     int channel;
     int selected;
 
@@ -21,8 +29,8 @@ int TryStartDmaFill16(u16 value, u32 destination, u32 count)
 
     for (; channel <= 3; channel++) {
         if (gDmaChannelBusy[channel] == 0 &&
-            (gDmaPendingChannels[channel].state == 0 ||
-             gDmaPendingChannels[channel].state == 2)) {
+            (gDmaPendingChannels[channel].state == DMA_SHADOW_IDLE ||
+             gDmaPendingChannels[channel].state == DMA_SHADOW_CANCEL)) {
             selected = channel;
             goto channel_selected;
         }
@@ -31,7 +39,7 @@ int TryStartDmaFill16(u16 value, u32 destination, u32 count)
     selected = -1;
 channel_selected:
     if (selected >= 0) {
-        u32 control = (u32)transfer_count | 0x81000000;
+        u32 control = (u32)transfer_count | (DMA_CONTROL_ENABLE | DMA_CONTROL_FIXED_SOURCE);
         volatile u32 *hardware = gDmaHardwareChannels[selected];
         hardware[0] = (u32)&source_value;
         hardware[1] = destination;

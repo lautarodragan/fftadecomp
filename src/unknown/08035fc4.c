@@ -33,5 +33,3 @@ u32 SavedProgressCounterSnapshotChanged(void)
         return 0;
     return 1;
 }
-__asm__(".global gProgressContext\n.set gProgressContext,0x03002810\n"
-        ".global gSavedProgress\n.set gSavedProgress,0x02000000\n");

@@ -17,4 +17,3 @@ typedef char item_offset[(OFFSET_OF(struct EffectOperandContext, item) == 14) ? 
 typedef char flags_offset[(OFFSET_OF(struct EffectOperandContext, flags) == 38) ? 1 : -1];
 extern s32 EffectCalculateBase(void *actor, void *target, u32 action, u32 item,
                               u32 zero, u32 mode);
-__asm__(".thumb_set EffectCalculateBase, 0x0813079d");

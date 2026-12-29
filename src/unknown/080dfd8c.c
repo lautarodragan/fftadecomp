@@ -32,6 +32,3 @@ TaskNode *CreateDefinitionStageTask(const void *sequence, u8 count, u16 flags,
     event[1] = (u32)&startup;
     return CreateTaskInCurrentGroup(DefinitionStageCallback,16,event,parent);
 }
-
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global DefinitionStageCallback\n.thumb_set DefinitionStageCallback,0x80dfb0d\n");

@@ -1,3 +1,5 @@
+#include "abi/symbolized/080f41c8.h"
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -44,9 +46,9 @@ extern u32 PollOpeningChildren(TaskNode **,u8);
 extern void *GetOpeningTarget(void *,u8);
 extern u32 IsOpeningActorFinished(void *);
 
-u32 AdvanceOpeningTrioAndTargetChildren(TaskNode *,struct OpeningActionEvent *,struct OpeningActionWork *)
-    __asm__("OriginalActionCallback_000F41C8");
-u32 AdvanceOpeningTrioAndTargetChildren(TaskNode *task,struct OpeningActionEvent *event,
+u32 OriginalActionCallback_000F41C8(TaskNode *,struct OpeningActionEvent *,struct OpeningActionWork *)
+    ;
+u32 OriginalActionCallback_000F41C8(TaskNode *task,struct OpeningActionEvent *event,
                                       struct OpeningActionWork *work)
 {
     struct OpeningActionEvent opening_event;
@@ -60,7 +62,7 @@ u32 AdvanceOpeningTrioAndTargetChildren(TaskNode *task,struct OpeningActionEvent
         work->record=event->argument;
         count=4;
         if(work->variant!=0) count=0;
-        work->initial=CreateOpeningInitial(work->record,(const void *)0x0839AF60,count,0,0,task);
+        work->initial=CreateOpeningInitial(work->record,(const void *)data_0839AF60,count,0,0,task);
         break;
     }
     case 1:
@@ -79,53 +81,53 @@ u32 AdvanceOpeningTrioAndTargetChildren(TaskNode *task,struct OpeningActionEvent
             break;
         }
         work->actor_sequence=CreateOpeningActorSequence(work->record,&work->actor,60,2,
-                                                        &work->complete,(const void *)0x0839B01C,
+                                                        &work->complete,(const void *)data_0839B01C,
                                                         variant,variant,task);
         event->phase++;
         break;
     }
     case 257: {
-        register u32 index __asm__("r5");
+        register u32 index ;
         u8 complete;
         u8 *copy_destination;
         u8 *parameters;
         copy_destination=opening_parameters;
-        CopyOpeningParameters(copy_destination,(const void *)0x08149D10,3);
+        CopyOpeningParameters(copy_destination,(const void *)data_08149D10,3);
         complete=work->complete;
         parameters=copy_destination;
         /* The copied buffer gets its distinct post-call reading lifetime. */
-        __asm__("" : "+r"(parameters) : "r"(copy_destination));
+        ;
         if(complete==0) break;
         ProjectOpeningActor(work->actor,&work->x,&work->y);
         work->projected=CreateOpeningProjected(work->x,(s16)((u16)work->y+28),0,1,2,
-                                               work->resources,(const void *)0x0839AF90,task);
+                                               work->resources,(const void *)data_0839AF90,task);
         {
             u32 high_y;
-            register u32 low_x __asm__("r0");
+            register u32 low_x ;
             high_y=(u32)(u16)work->y<<16;
             low_x=(u16)work->x;
             low_x|=high_y;
             /* The original complete packed word, not just its X input,
              * reaches the physical SP80 store through R0. */
-            __asm__("" : "+r"(low_x));
+            ;
             position=low_x;
         }
         opening_event.argument=&position;
         index=0;
         do {
-            register u32 next_index __asm__("r0");
+            register u32 next_index ;
             /* The native carrier is a complete word, narrowed at its update. */
-            __asm__("" : "+r"(index));
+            ;
             opening_event.parameter=parameters[index];
             opening_event.variant=index;
             work->opening[index]=CreateOpeningTask(OpeningPositionChild,28,&opening_event,task);
             next_index=index+1;
             /* Raw ADD result is consumed before publishing the LOW8 index. */
-            __asm__("" : "+r"(next_index));
+            ;
             index=(u8)next_index;
         } while(index<=2);
-        work->sequence=CreateOpeningSequence((const void *)0x08949F18,task,16);
-        work->stage=CreateOpeningStage((const void *)0x0839B024,1,4,0,task);
+        work->sequence=CreateOpeningSequence((const void *)data_08949F18,task,16);
+        work->stage=CreateOpeningStage((const void *)data_0839B024,1,4,0,task);
         event->phase++;
         break;
     }
@@ -165,22 +167,8 @@ u32 AdvanceOpeningTrioAndTargetChildren(TaskNode *task,struct OpeningActionEvent
     return 0;
 }
 
-__asm__(".global CreateOpeningInitial\n.thumb_set CreateOpeningInitial,0x080e03f9");
-__asm__(".global CleanupOpeningInputs\n.thumb_set CleanupOpeningInputs,0x080d38b5");
-__asm__(".global PollOpeningInitial\n.thumb_set PollOpeningInitial,0x080e05dd");
-__asm__(".global CountOpeningTargets\n.thumb_set CountOpeningTargets,0x080d8859");
-__asm__(".global CreateOpeningActorSequence\n.thumb_set CreateOpeningActorSequence,0x080ddf69");
-__asm__(".global CopyOpeningParameters\n.thumb_set CopyOpeningParameters,0x081443fd");
-__asm__(".global ProjectOpeningActor\n.thumb_set ProjectOpeningActor,0x080dbdc9");
-__asm__(".global CreateOpeningProjected\n.thumb_set CreateOpeningProjected,0x080d6099");
-__asm__(".global OpeningPositionChild\n.thumb_set OpeningPositionChild,0x080f3f7d");
-__asm__(".global OpeningTargetChild\n.thumb_set OpeningTargetChild,0x080f40dd");
-__asm__(".global CreateOpeningTask\n.thumb_set CreateOpeningTask,0x08005b6d");
-__asm__(".global CreateOpeningSequence\n.thumb_set CreateOpeningSequence,0x080d4725");
-__asm__(".global CreateOpeningStage\n.thumb_set CreateOpeningStage,0x080dfd8d");
-__asm__(".global PollOpeningSequence\n.thumb_set PollOpeningSequence,0x080d4775");
-__asm__(".global PollOpeningProjected\n.thumb_set PollOpeningProjected,0x080d6135");
-__asm__(".global PollOpeningChildren\n.thumb_set PollOpeningChildren,0x080e0571");
-__asm__(".global GetOpeningTarget\n.thumb_set GetOpeningTarget,0x080dd4a5");
-__asm__(".global IsOpeningActorFinished\n.thumb_set IsOpeningActorFinished,0x080de1f1");
-__asm__(".balign 4,0");
+
+/* The selected 648-byte envelope owns two zero alignment bytes after the
+ * 646-byte returning body, before the next entry at 080F4450. */
+const u16 OpeningActionOwnedAlignment
+    __attribute__((section(".text"), aligned(2))) = 0;

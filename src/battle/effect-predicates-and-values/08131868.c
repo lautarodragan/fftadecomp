@@ -4,7 +4,7 @@ typedef signed int s32;
 struct UnitValues { u8 unknown00[24]; u16 current; u16 maximum; };
 struct EffectContext { struct UnitValues *actor; void *target; };
 extern u32 UnitValueSuppression(const void *);
-asm(".global UnitValueSuppression\n.thumb_set UnitValueSuppression,0x080cda4d");
+
 
 s32 GetUnsuppressedMissingActorValue(struct EffectContext *effect)
 {

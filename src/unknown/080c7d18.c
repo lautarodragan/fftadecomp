@@ -6,7 +6,7 @@ typedef char ParentAt8[(u32)&((struct TreeNode *)0)->parent == 8 ? 1 : -1];
 typedef char LeftAt12[(u32)&((struct TreeNode *)0)->left == 12 ? 1 : -1];
 typedef char RightAt16[(u32)&((struct TreeNode *)0)->right == 16 ? 1 : -1];
 /* This is the existing BX-r7 interworking entry, not an instruction body. */
-__asm__(".global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
+
 void TraverseTreeInOrder(struct TreeContainer *container, TreeVisitor callback, void *data)
 {
     struct TreeNode *node = container->root;

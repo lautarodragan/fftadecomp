@@ -1,0 +1,24 @@
+.syntax unified
+.thumb
+.global BattleObjectIndexOffset
+.thumb_set BattleObjectIndexOffset, 0x0814913d
+.global ClearFirstWord
+.thumb_set ClearFirstWord, 0x0800718d
+.global CollectBattleUnitRecordAddresses
+.thumb_set CollectBattleUnitRecordAddresses, 0x08099cdd
+.global ComputeBattleRecordPoolBytes
+.thumb_set ComputeBattleRecordPoolBytes, 0x08022081
+.global DisposeBattleContentActor
+.thumb_set DisposeBattleContentActor, 0x080995c1
+.global GetContentConsumerContext
+.thumb_set GetContentConsumerContext, 0x08096d7d
+.global GetManagedWorkAllocator
+.thumb_set GetManagedWorkAllocator, 0x0808f77d
+.global ReleaseBattleActionRegistry
+.thumb_set ReleaseBattleActionRegistry, 0x080993f5
+.global ReleaseBattleRouteRecord
+.thumb_set ReleaseBattleRouteRecord, 0x0809d459
+.global ReleaseGlobalPoolAllocation
+.thumb_set ReleaseGlobalPoolAllocation, 0x08022855
+.global ReleasePublishedBattleIndicator
+.thumb_set ReleasePublishedBattleIndicator, 0x080bd055

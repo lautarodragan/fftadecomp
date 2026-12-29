@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "BattleCalculationCall_080CDA4C": {
-      "address": 135060045,
-      "kind": "thumb"
-    }
-  }
-}

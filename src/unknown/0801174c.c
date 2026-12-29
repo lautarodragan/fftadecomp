@@ -84,10 +84,3 @@ void InitializeManagedDialogObject(struct ManagedDialogObject *object,
     ManagedDialogPrepareText(bank, prefix, *record);
     ManagedDialogObject->active = 0;
 }
-
-asm(".global ManagedDialogObject\n.set ManagedDialogObject, 0x0200918c\n"
-    ".set ManagedDialogClearCallback, 0x0836d4b8\n"
-    ".thumb_set _call_via_r2, 0x0814224d\n"
-    ".global ManagedDialogReadFlag\n.thumb_set ManagedDialogReadFlag, 0x080c9541\n"
-    ".global ManagedDialogResolveStyle\n.thumb_set ManagedDialogResolveStyle, 0x08018029\n"
-    ".global ManagedDialogPrepareText\n.thumb_set ManagedDialogPrepareText, 0x08011cd1\n");

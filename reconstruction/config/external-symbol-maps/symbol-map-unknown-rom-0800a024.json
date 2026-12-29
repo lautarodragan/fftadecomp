@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gContentIndices": {
-      "address": 33562832,
-      "kind": "data"
-    }
-  }
-}

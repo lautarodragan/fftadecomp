@@ -11,16 +11,16 @@ extern void MarkMenuRow(u8*,u8);
 extern void MoveMenuCursor(u8*,u8,u32,u8);
 extern void MoveMenuPage(u8*,u8);
 extern void RequestMenuFeedback(u32);
-__asm__(".global gInputState\n.set gInputState,0x03000000");
-__asm__(".global ResetInputRepeat\n.thumb_set ResetInputRepeat,0x80023d1");
-__asm__(".global QueryClampedRow\n.thumb_set QueryClampedRow,0x8017b69");
-__asm__(".global GetDataEndRaw\n.thumb_set GetDataEndRaw,0x8017be9");
-__asm__(".global GetVisibleCount\n.thumb_set GetVisibleCount,0x8017b51");
-__asm__(".global CanShiftSelection\n.thumb_set CanShiftSelection,0x8017a91");
-__asm__(".global MarkMenuRow\n.thumb_set MarkMenuRow,0x8050bf1");
-__asm__(".global MoveMenuCursor\n.thumb_set MoveMenuCursor,0x8050a8d");
-__asm__(".global MoveMenuPage\n.thumb_set MoveMenuPage,0x8050af5");
-__asm__(".global RequestMenuFeedback\n.thumb_set RequestMenuFeedback,0x8141541");
+
+
+
+
+
+
+
+
+
+
 
 u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier) __asm__("CoreRegion_0005093C");
 u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)

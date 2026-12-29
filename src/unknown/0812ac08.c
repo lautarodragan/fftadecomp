@@ -37,4 +37,3 @@ void UpdateSaveNamePage(struct SaveNameContext *context)
     DrawEditorLabel(PageLabelA,24,3,0,0,0,0,0,0,0,0);
     DrawEditorLabel(PageLabelB,152,3,0,0,0,0,0,0,0,0);
 }
-asm(".global InputState\n.set InputState,0x03000000\n.global PageLabelA\n.set PageLabelA,0x083a82e4\n.global PageLabelB\n.set PageLabelB,0x083a82dc\n.global AcknowledgeInput\n.thumb_set AcknowledgeInput,0x080023d1\n.global PlayEditorAction\n.thumb_set PlayEditorAction,0x08141541\n.global GetEditorPage\n.thumb_set GetEditorPage,0x0812b4e1\n.global CopyEditorTiles\n.thumb_set CopyEditorTiles,0x0812b44d\n.global CopyEditorPage\n.thumb_set CopyEditorPage,0x0812b41d\n.global DrawEditorLabel\n.thumb_set DrawEditorLabel,0x08001f35\n");

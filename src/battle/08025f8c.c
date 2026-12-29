@@ -5,7 +5,7 @@ extern struct BattleChoiceContext *BattleChoice;
 extern u32 UnitStateECBit0(void *unit);
 extern u32 UnitStateE9HasBit0(void *unit);
 extern u32 IsAbilityAvailable(void *unit,u32 ability);
-__asm__(".global BattleChoice\n.set BattleChoice,0x0200f438\n.global UnitStateECBit0\n.thumb_set UnitStateECBit0,0x080cdbb5\n.global UnitStateE9HasBit0\n.thumb_set UnitStateE9HasBit0,0x080cd95d\n.global IsAbilityAvailable\n.thumb_set IsAbilityAvailable,0x080cd561");
+
 u32 CanUseBattleChoice(u32 incoming)
 {
  register u32 choice __asm__("r5")=(u8)incoming;

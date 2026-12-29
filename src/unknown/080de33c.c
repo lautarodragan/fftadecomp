@@ -1,3 +1,5 @@
+#define ADDRESS_08149B70 0x08149b70
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed int s32;
@@ -11,7 +13,7 @@ void ApplyMappedActorDefaultAction(struct Actor *actor, u8 direction, u8 variant
     u16 values[2];
     u16 value;
     s32 signed_direction;
-    CopyExistingBytes(values, (const void *)0x08149b70, 4);
+    CopyExistingBytes(values, (const void *)ADDRESS_08149B70, 4);
     value = values[variant];
     signed_direction = (s8)direction;
     ApplyActorMotionState(actor, value, signed_direction, 0);
@@ -19,7 +21,3 @@ void ApplyMappedActorDefaultAction(struct Actor *actor, u8 direction, u8 variant
     if (variant == 0)
         RefreshActorPresentation(actor, 1);
 }
-asm(".global CopyExistingBytes\n.thumb_set CopyExistingBytes,0x081443fd\n"
-    ".global ApplyActorMotionState\n.thumb_set ApplyActorMotionState,0x0809836d\n"
-    ".global ApplyActorFlagMasks\n.thumb_set ApplyActorFlagMasks,0x0809a571\n"
-    ".global RefreshActorPresentation\n.thumb_set RefreshActorPresentation,0x0809a531\n");

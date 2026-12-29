@@ -1,8 +1,7 @@
 #include "ffta/types.h"
 extern u32 *ReadPathSample(u32 *,u32,u32,u32);
 extern u32 BiosPathArcTan2(s32,s32);
-__asm__(".global ReadPathSample\n.thumb_set ReadPathSample,0x0804bd4d\n"
-        ".global BiosPathArcTan2\n.thumb_set BiosPathArcTan2,0x08141861");
+
 u32 GetPathSegmentOrientation(u32 incoming_reverse,u32 incoming_table,u32 incoming_start) __asm__("CoreRegion_00044D90");
 u32 GetPathSegmentOrientation(u32 incoming_reverse,u32 incoming_table,u32 incoming_start)
 {

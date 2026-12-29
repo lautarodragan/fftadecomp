@@ -10,7 +10,7 @@ extern u32 RetailCall_08025f70(const u8 *);
 extern u32 RetailCall_0801cd08(u8,u8);
 extern s32 RetailCall_08099d08(void *,struct BattlePositionView **);
 extern u32 RetailCall_080cdbcc(const u8 *);
-asm(".global RetailCall_08096d7c\n.thumb_set RetailCall_08096d7c,0x08096d7d\n.global RetailCall_08099560\n.thumb_set RetailCall_08099560,0x08099561\n.global RetailCall_08025f70\n.thumb_set RetailCall_08025f70,0x08025f71\n.global RetailCall_0801cd08\n.thumb_set RetailCall_0801cd08,0x0801cd09\n.global RetailCall_08099d08\n.thumb_set RetailCall_08099d08,0x08099d09\n.global RetailCall_080cdbcc\n.thumb_set RetailCall_080cdbcc,0x080cdbcd");
+
 
 u32 UnitPassesPositionAndRelatedRecordRule(const u8 *unit)
 {

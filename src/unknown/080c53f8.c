@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 #include "ffta/unsigned_types.h"
 
 struct AiActionEvaluationContext {
@@ -14,9 +16,7 @@ typedef char AiEvaluationContextSize[(sizeof(struct AiActionEvaluationContext) =
 typedef void (*ClearAiEvaluationBytes)(void *, u32);
 extern void ReleaseAiEvaluationSubcontext(void *subcontext);
 extern void ReleaseAiEvaluationBytes(void *context);
-__asm__(".global ReleaseAiEvaluationSubcontext\n.thumb_set ReleaseAiEvaluationSubcontext,0x080bdb19\n"
-        ".global ReleaseAiEvaluationBytes\n.thumb_set ReleaseAiEvaluationBytes,0x08022855\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n");
+
 
 void ReleaseAiActionEvaluationContext(struct AiActionEvaluationContext *context)
     __asm__("CoreRegion30_000C53F8");
@@ -25,6 +25,6 @@ void ReleaseAiActionEvaluationContext(struct AiActionEvaluationContext *context)
 void ReleaseAiActionEvaluationContext(struct AiActionEvaluationContext *context)
 {
     ReleaseAiEvaluationSubcontext(context->subcontext);
-    (*(ClearAiEvaluationBytes *)0x0836d4b8)(context, 104);
+    (*(ClearAiEvaluationBytes *)ADDRESS_0836D4B8)(context, 104);
     ReleaseAiEvaluationBytes(context);
 }

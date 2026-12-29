@@ -1,4 +1,10 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_020020D0 0x020020d0
+#define ADDRESS_085567F0 0x085567f0
+#define ADDRESS_0855A64C 0x0855a64c
+#define ADDRESS_02002182 0x02002182
+#define ADDRESS_02002184 0x02002184
+#define ADDRESS_02001F69 0x02001f69
 #include "missions/definition.h"
 
 struct MissionPackedId { u16 mission_id:10; u16 other_bits:6; } __attribute__((packed));
@@ -13,12 +19,12 @@ typedef struct {
 #define SELECTED_MISSION_ID(record) \
     ((u16)(((const struct MissionPackedId *)(record))->mission_id))
 
-#define TEXT_CONTEXT ((volatile MissionTextContext *)0x020020d0)
-#define JOB_CONTENT_POINTERS ((const u8 *const *)0x085567f0)
-#define MISSION_CONTENT_POINTERS ((const u8 *const *)0x0855a64c)
-#define CONTEXT_SELECTOR_VALUE (*(volatile const u8 *)0x02002182)
-#define CONTEXT_SELECTOR_ENABLED (*(volatile const u8 *)0x02002184)
-#define SCENE_SELECTOR_VALUE (*(volatile const u8 *)0x02001f69)
+#define TEXT_CONTEXT ((volatile MissionTextContext *)ADDRESS_020020D0)
+#define JOB_CONTENT_POINTERS ((const u8 *const *)ADDRESS_085567F0)
+#define MISSION_CONTENT_POINTERS ((const u8 *const *)ADDRESS_0855A64C)
+#define CONTEXT_SELECTOR_VALUE (*(volatile const u8 *)ADDRESS_02002182)
+#define CONTEXT_SELECTOR_ENABLED (*(volatile const u8 *)ADDRESS_02002184)
+#define SCENE_SELECTOR_VALUE (*(volatile const u8 *)ADDRESS_02001F69)
 
 extern u16 WriteUnsignedNumberText(u8 *output, u32 value);
 extern u16 CopyEncodedTextToBuffer(u8 *output, const u8 *source);

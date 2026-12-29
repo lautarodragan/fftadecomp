@@ -1,36 +1,155 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
-typedef struct{u16 state,pad;void *record;u8 unused[12];u16 flags,variant;}Event;
-typedef struct{u8 flags,variant;u16 x,y,pad;void *record,*actor,*raster,*nodes[3],*coord,*background,*sequences[2],*request,*extra;}Work;
-extern void *ActorPosition(void*,u16*,u16*,u16*);extern void LoadBackground(const void*,u32,u32,u32,u32);extern void PlaceBackground(u32,u32,u32,int,int);extern void *CreateRaster(u32,const void*,u32,u32);extern void SetRaster(void*,u32);extern u32 LayerMask(u32);extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Background(const void*,void*);extern void *Sequence(const void*,void*);extern void SetSequence(void*,u32);extern void *Request(void*,const void*,u32,u32,u32,void*,u32);extern void *Extra(const void*,u32,u32,u32,void*);extern void *PollBackground(void*);extern void StopSequences(void*,u32);extern void StopRaster(void*,u32);extern void *PollCoord(void*);extern void *Poll(void*);
-u32 AdvanceAuthoredVariantBackgroundSequence(void*,Event*,Work*) asm("RemainingBand43_000E6714");
-u32 AdvanceAuthoredVariantBackgroundSequence(void *task,Event *event,Work *work){u32 flags,extra_flags;
-switch(event->state){
-case 0:
- work->flags=event->flags;work->variant=event->variant;work->record=event->record;work->actor=ActorPosition(work->record,&work->x,&work->y,0);
- if(work->variant==0)LoadBackground((const void*)0x088ea31c,6,0,0,1);else LoadBackground((const void*)0x088ea31c,6,0,2,1);break;
-case 1:break;
-case 256:
- PlaceBackground(0,2,0,(s16)work->x,(s16)work->y);
- work->raster=CreateRaster(0,(const void*)0x088edb7c,966,6);SetRaster(work->raster,1);
- {u32 mask=LayerMask(2);register u32 display asm("r1")=*(u16*)0x03000940;asm("" : "+r"(display));display|=mask;*(u16*)0x03000940=display;}
- {int x=(s16)work->x,y=(s16)work->y;const u8 *counts;{register const u8 *phase asm("r3")=(const u8*)0x083974d0;asm("" : "+r"(x),"+r"(y),"+r"(phase));counts=phase;}work->coord=Coordinates(x,y,0,1,({register u32 count_address asm("r2")=work->variant;
- /* One original2B commuted address ADD. Both the LOW8 index and ROM
-    table base are actual initialized inputs; C performs the byte read. */
- asm("add %0, %0, %1" : "+r"(count_address) : "l"(counts) : "cc");
- *(const u8 *)count_address;}),work->nodes,({register const void **base asm("r3")=(const void**)0x083974c8;asm("" : "+r"(base));base[work->variant];}),task);}
- work->background=Background((const void*)0x0894d7bc,task);
- work->sequences[0]=Sequence((const void*)0x08949554,task);work->sequences[1]=Sequence((const void*)0x08949564,task);
- SetSequence(work->sequences[0],1);SetSequence(work->sequences[1],1);
- if(work->flags&1)flags=4;else flags=2;
- work->request=Request(work->record,(const char*)0x083974d4+20*work->variant,12,50,flags,task,50);
- if(work->flags&1)extra_flags=16;else extra_flags=8;
- work->extra=Extra(({register const void **base asm("r1")=(const void**)0x0839750c;asm("" : "+r"(base));base[work->variant];}),1,extra_flags|4,0,task);event->state++;break;
-case 257:
- {u32 old_nonzero=((0u-(u32)work->background)|(u32)work->background)>>31;void *value=PollBackground(work->background);work->background=value;
- if(value)break;
- if(old_nonzero){StopSequences(work->sequences,2);StopRaster(work->raster,0);work->raster=value;{u32 mask=LayerMask(2);*(u16*)0x03000940&=~mask;}}}
- work->coord=PollCoord(work->coord);if(work->coord)break;event->state++;break;
-case 258:work->request=Poll(work->request);if(work->request)break;event->state=2;break;
-}return 0;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080E6714.c
+ * Original SHA-256: ad61c446d37003498f2b7bd536e82b13ec63e136c2454db6483a26ed0274b34e
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+enum VariantDefinitionEffectPhase {
+    VARIANT_EFFECT_INITIALIZE = 0,
+    VARIANT_EFFECT_CREATE_CHILDREN = 256,
+    VARIANT_EFFECT_WAIT_AUXILIARY_AND_POSITIONED = 257,
+    VARIANT_EFFECT_WAIT_EFFECT_TASK = 258,
+    VARIANT_EFFECT_COMPLETE = 2,
+};
+
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    void *object;
+    u8 unknown_08[12];
+    u16 flags;
+    u16 variant;
+} VariantDefinitionEffectEvent;
+
+typedef struct {
+    u8 flags;
+    u8 variant;
+    s16 x;
+    s16 y;
+    u8 unknown_06[2];
+    void *object;
+    void *underlying;
+    void *resource;
+    u8 positioned_task_output[12];
+    void *positioned_task;
+    void *auxiliary_task;
+    void *palette_tasks[2];
+    void *effect_task;
+    void *stage_task;
+} VariantDefinitionEffectWork;
+
+typedef struct PositionSourceLink PositionSourceLink;
+extern PositionSourceLink *ProjectActorWithDefaultTransition(PositionSourceLink *object, s16 *first, s16 *second, s16 *third) __asm__("func_080DD748");
+extern void CopyDefinitionPaletteRows(const void *record, u8 slot, u8 bank, u8 first, u8 count) __asm__("func_080D45D0");
+extern void ConfigureDefinitionResourceCoordinates(u8 first, u8 second, u16 third, s16 x, s16 y) __asm__("func_080D49FC");
+extern void *CreateDefinitionResource(u8 first, const void *record, u16 value, u8 mode) __asm__("func_080D4B64");
+extern void SetDefinitionResourceFlag0100(void *resource, u8 enabled) __asm__("func_0800BDA4");
+extern u32 GetDisplayShadowHighBitMask(u8 index) __asm__("func_080035A8");
+extern void *CreatePositionedDefinitionTask(s16 x, s16 y, s16 z, u8 mode, u16 count,
+                         void *buffer, const void *records, void *parent) __asm__("func_080D6098");
+extern void *CreateDefinitionAuxiliaryTask(const void *record, void *parent) __asm__("func_080D3E9C");
+extern void *CreateDefinitionPaletteTask(const void *record, void *parent) __asm__("func_080D4704");
+extern void SetPaletteTaskPayloadBitZero(void *child, u8 enabled) __asm__("func_080D47A0");
+extern void *CreateScriptedOrDelayedDefinitionEffect(void *object, const void *record, u8 count,
+                         u16 delay, u16 flags, void *parent, s16 value) __asm__("func_080DCFE4");
+extern void *CreateDefinitionStageTask(const void *record, u8 count, u16 flags,
+                         u16 delay, void *parent) __asm__("func_080DFD8C");
+extern void *PollAndReleaseDefinitionTask(void *child) __asm__("func_080D3F08");
+extern void RemoveAndClearTaskHandles(void **children, u16 count) __asm__("func_080D4938");
+extern void func_080D4D14(void *resource, u8 mode);
+extern void *PollAndReleaseProjectedEffect(void *child) __asm__("func_080D6134");
+extern void *PollAndReleaseEffectTask(void *child) __asm__("func_080DBA5C");
+
+extern const u8 gVariantEffectPaletteRows[] __asm__("g_object_088EA31C");
+extern const u8 gVariantEffectResourceDefinition[] __asm__("g_object_088EDB7C");
+extern const u8 gVariantEffectPositionDefinitionIds[] __asm__("g_object_083974D0");
+extern const void *const gVariantEffectPositionSequences[] __asm__("g_object_083974C8");
+extern const u8 gVariantEffectAuxiliarySequence[] __asm__("g_object_0894D7BC");
+extern const u8 gVariantEffectFirstPaletteSequence[] __asm__("g_object_08949554");
+extern const u8 gVariantEffectSecondPaletteSequence[] __asm__("g_object_08949564");
+extern const u8 gVariantEffectScriptRecords[] __asm__("g_object_083974D4");
+extern const void *const gVariantEffectStageSequences[] __asm__("g_object_0839750C");
+extern u16 g_control_flags_03000940;
+
+/* Ordinary helper views are conditional on the complete saved entries.
+ * Symbol names identify observed points; table bounds, object validity and
+ * asynchronous storage lifetime remain caller premises. DD748 retains the
+ * defining pointer-output interface. The child-presence byte is a 0/1 value.
+ */
+u32 StepVariantDefinitionEffect(void *task, void *descriptor_arg, void *payload_arg) __asm__("func_080E6714");
+u32 StepVariantDefinitionEffect(void *task, void *descriptor_arg, void *payload_arg)
+{
+    VariantDefinitionEffectEvent *descriptor = descriptor_arg;
+    VariantDefinitionEffectWork *work = payload_arg;
+    u16 flags;
+    u8 had_auxiliary;
+
+    switch (descriptor->phase) {
+    case VARIANT_EFFECT_INITIALIZE:
+        work->flags = descriptor->flags;
+        work->variant = descriptor->variant;
+        work->object = descriptor->object;
+        work->underlying = ProjectActorWithDefaultTransition(work->object, &work->x, &work->y, 0);
+        if (work->variant == 0)
+            CopyDefinitionPaletteRows(gVariantEffectPaletteRows, 6, 0, 0, 1);
+        else
+            CopyDefinitionPaletteRows(gVariantEffectPaletteRows, 6, 0, 2, 1);
+        break;
+    case VARIANT_EFFECT_CREATE_CHILDREN:
+        ConfigureDefinitionResourceCoordinates(0, 2, 0, work->x, work->y);
+        work->resource = CreateDefinitionResource(0, gVariantEffectResourceDefinition, 0x3C6, 6);
+        SetDefinitionResourceFlag0100(work->resource, 1);
+        {
+            u32 mask = GetDisplayShadowHighBitMask(2);
+            u16 shadow = g_control_flags_03000940;
+            shadow |= mask;
+            g_control_flags_03000940 = shadow;
+        }
+        work->positioned_task = CreatePositionedDefinitionTask(
+            work->x, work->y, 0, 1, gVariantEffectPositionDefinitionIds[work->variant],
+            work->positioned_task_output, gVariantEffectPositionSequences[work->variant], task);
+        work->auxiliary_task = CreateDefinitionAuxiliaryTask(gVariantEffectAuxiliarySequence, task);
+        work->palette_tasks[0] = CreateDefinitionPaletteTask(gVariantEffectFirstPaletteSequence, task);
+        work->palette_tasks[1] = CreateDefinitionPaletteTask(gVariantEffectSecondPaletteSequence, task);
+        SetPaletteTaskPayloadBitZero(work->palette_tasks[0], 1);
+        SetPaletteTaskPayloadBitZero(work->palette_tasks[1], 1);
+        flags = (work->flags & 1) ? 4 : 2;
+        work->effect_task = CreateScriptedOrDelayedDefinitionEffect(
+            work->object, gVariantEffectScriptRecords + 20 * work->variant,
+            12, 50, flags, task, 50);
+        flags = (work->flags & 1) ? 0x10 : 8;
+        work->stage_task = CreateDefinitionStageTask(
+            gVariantEffectStageSequences[work->variant], 1, flags | 4, 0, task);
+        descriptor->phase++;
+        break;
+    case VARIANT_EFFECT_WAIT_AUXILIARY_AND_POSITIONED:
+        had_auxiliary = work->auxiliary_task != 0;
+        work->auxiliary_task = PollAndReleaseDefinitionTask(work->auxiliary_task);
+        if (work->auxiliary_task == 0) {
+            if (had_auxiliary) {
+                RemoveAndClearTaskHandles(work->palette_tasks, 2);
+                func_080D4D14(work->resource, 0);
+                work->resource = 0;
+                {
+                    u32 mask = GetDisplayShadowHighBitMask(2);
+                    u16 shadow = g_control_flags_03000940;
+                    shadow &= ~mask;
+                    g_control_flags_03000940 = shadow;
+                }
+            }
+            work->positioned_task = PollAndReleaseProjectedEffect(work->positioned_task);
+            if (work->positioned_task == 0)
+                descriptor->phase++;
+        }
+        break;
+    case VARIANT_EFFECT_WAIT_EFFECT_TASK:
+        work->effect_task = PollAndReleaseEffectTask(work->effect_task);
+        if (work->effect_task == 0)
+            descriptor->phase = VARIANT_EFFECT_COMPLETE;
+        break;
+    }
+    return 0;
 }
-asm(".global ActorPosition\n.thumb_set ActorPosition,0x80dd749\n.global LoadBackground\n.thumb_set LoadBackground,0x80d45d1\n.global PlaceBackground\n.thumb_set PlaceBackground,0x80d49fd\n.global CreateRaster\n.thumb_set CreateRaster,0x80d4b65\n.global SetRaster\n.thumb_set SetRaster,0x800bda5\n.global LayerMask\n.thumb_set LayerMask,0x80035a9\n.global Coordinates\n.thumb_set Coordinates,0x80d6099\n.global Background\n.thumb_set Background,0x80d3e9d\n.global Sequence\n.thumb_set Sequence,0x80d4705\n.global SetSequence\n.thumb_set SetSequence,0x80d47a1\n.global Request\n.thumb_set Request,0x80dcfe5\n.global Extra\n.thumb_set Extra,0x80dfd8d\n.global PollBackground\n.thumb_set PollBackground,0x80d3f09\n.global StopSequences\n.thumb_set StopSequences,0x80d4939\n.global StopRaster\n.thumb_set StopRaster,0x80d4d15\n.global PollCoord\n.thumb_set PollCoord,0x80d6135\n.global Poll\n.thumb_set Poll,0x80dba5d\n");

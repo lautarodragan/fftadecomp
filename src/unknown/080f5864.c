@@ -1,3 +1,13 @@
+#define ADDRESS_0839B418 0x0839B418
+#define ADDRESS_0839B454 0x0839B454
+#define ADDRESS_0839B46C 0x0839B46C
+#define ADDRESS_0839B49C 0x0839B49C
+#define ADDRESS_0839B4B0 0x0839B4B0
+#define ADDRESS_0839B4B4 0x0839B4B4
+#define ADDRESS_0839B4B8 0x0839B4B8
+#define ADDRESS_0839B4C0 0x0839B4C0
+#define ADDRESS_0894AD30 0x0894AD30
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -60,7 +70,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         work->record=event->argument;
         count=5;
         if(work->variant!=0) count=0;
-        work->initial=CreateAlternatingInitial(work->record,(const void *)0x0839B418,count,0,0,task);
+        work->initial=CreateAlternatingInitial(work->record,(const void *)ADDRESS_0839B418,count,0,0,task);
         break;
     }
     case 1:
@@ -78,7 +88,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
             break;
         }
         work->actor_sequence=CreateAlternatingActorSequence(work->record,&work->actor,144,1,
-                                                            &work->complete,(const void *)0x0839B4B0,
+                                                            &work->complete,(const void *)ADDRESS_0839B4B0,
                                                             variant,variant,task);
         event->phase++;
         break;
@@ -87,8 +97,8 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         if(work->complete==0) break;
         ProjectAlternatingActor(work->actor,&work->x,&work->y);
         work->projected=CreateAlternatingProjected(work->x,work->y,0,1,1,
-                                                   work->resources,(const void *)0x0839B454,task);
-        work->stage=CreateAlternatingStage((const void *)0x0839B4B8,1,4,0,task);
+                                                   work->resources,(const void *)ADDRESS_0839B454,task);
+        work->stage=CreateAlternatingStage((const void *)ADDRESS_0839B4B8,1,4,0,task);
         event->phase++;
         break;
     case 258: {
@@ -99,7 +109,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         SetAlternatingActorPhase(work->actor,0);
         CancelAlternatingActorSequence(work->actor_sequence);
         work->actor_sequence=ReplaceAlternatingActorSequence(work->actor,1,&work->complete,
-                                                             (const void *)0x0839B4B4,
+                                                             (const void *)ADDRESS_0839B4B4,
                                                              (u32)projected,(u32)projected,task);
         event->phase++;
         break;
@@ -107,10 +117,10 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
     case 259:
         if(work->complete==0) break;
         work->projected=CreateAlternatingProjected(work->x,work->y,0,1,2,
-                                                   work->resources,(const void *)0x0839B46C,task);
-        work->stage=CreateAlternatingStage((const void *)0x0839B4C0,1,4,0,task);
+                                                   work->resources,(const void *)ADDRESS_0839B46C,task);
+        work->stage=CreateAlternatingStage((const void *)ADDRESS_0839B4C0,1,4,0,task);
         CancelAlternatingActorSequence(work->actor_sequence);
-        work->sequence=CreateAlternatingSequence((const void *)0x0894AD30,task,10);
+        work->sequence=CreateAlternatingSequence((const void *)ADDRESS_0894AD30,task,10);
         work->timer=20;
         event->phase++;
         break;
@@ -174,7 +184,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         parity=work->ordinal&1;
         flags=2;
         if(parity!=0) flags=4;
-        motion=CreateAlternatingMotion(cell,(const void *)0x0839B49C,(u8)(12-parity),0,
+        motion=CreateAlternatingMotion(cell,(const void *)ADDRESS_0839B49C,(u8)(12-parity),0,
                                         flags|8,task,delay);
         byte_offset=(u32)work->ordinal<<2;
         destination=(TaskNode **)((u8 *)work+60);
@@ -204,28 +214,28 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
     return 0;
 }
 
-__asm__(".global CreateAlternatingInitial\n.thumb_set CreateAlternatingInitial,0x080e03f9");
-__asm__(".global CleanupAlternatingInputs\n.thumb_set CleanupAlternatingInputs,0x080d38b5");
-__asm__(".global PollAlternatingInitial\n.thumb_set PollAlternatingInitial,0x080e05dd");
-__asm__(".global CountAlternatingRecordEntries\n.thumb_set CountAlternatingRecordEntries,0x080dd495");
-__asm__(".global CreateAlternatingActorSequence\n.thumb_set CreateAlternatingActorSequence,0x080ddf69");
-__asm__(".global ProjectAlternatingActor\n.thumb_set ProjectAlternatingActor,0x080dbdc9");
-__asm__(".global CreateAlternatingProjected\n.thumb_set CreateAlternatingProjected,0x080d6099");
-__asm__(".global CreateAlternatingStage\n.thumb_set CreateAlternatingStage,0x080dfd8d");
-__asm__(".global PollAlternatingProjected\n.thumb_set PollAlternatingProjected,0x080d6135");
-__asm__(".global SetAlternatingActorPhase\n.thumb_set SetAlternatingActorPhase,0x080de3bd");
-__asm__(".global CancelAlternatingActorSequence\n.thumb_set CancelAlternatingActorSequence,0x080dba51");
-__asm__(".global ReplaceAlternatingActorSequence\n.thumb_set ReplaceAlternatingActorSequence,0x080de4f5");
-__asm__(".global CreateAlternatingSequence\n.thumb_set CreateAlternatingSequence,0x080d4725");
-__asm__(".global CountAlternatingTargets\n.thumb_set CountAlternatingTargets,0x080d8859");
-__asm__(".global GetAlternatingTarget\n.thumb_set GetAlternatingTarget,0x080dd4a5");
-__asm__(".global AlternatingTargetChild\n.thumb_set AlternatingTargetChild,0x080f5711");
-__asm__(".global CreateAlternatingTask\n.thumb_set CreateAlternatingTask,0x08005b6d");
-__asm__(".global PollAlternatingChildren\n.thumb_set PollAlternatingChildren,0x080e0571");
-__asm__(".global PollAlternatingSequence\n.thumb_set PollAlternatingSequence,0x080d4775");
-__asm__(".global TouchAlternatingTarget\n.thumb_set TouchAlternatingTarget,0x080dbffd");
-__asm__(".global IsAlternatingActionBusy\n.thumb_set IsAlternatingActionBusy,0x080d8b4d");
-__asm__(".global CreateAlternatingMotion\n.thumb_set CreateAlternatingMotion,0x080dcfe5");
-__asm__(".global IsAlternatingActorFinished\n.thumb_set IsAlternatingActorFinished,0x080de1f1");
-__asm__(".global PollAlternatingMotion\n.thumb_set PollAlternatingMotion,0x080dba5d");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

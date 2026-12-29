@@ -1,10 +1,15 @@
 #include "ffta/unsigned_types.h"
 #include "missions/definition.h"
 
-#define TEXT_CONTEXT ((volatile u8 *)0x020020d0)
-#define JOB_CONTENT_POINTERS ((const u32 *)0x085567f0)
-#define CONTEXT_COUNT (*(volatile const u8 *)0x020021c6)
-#define CONTEXT_INDEXED_WORDS ((const u32 *)0x08569034)
+#define ADDRESS_020020D0 0x020020d0
+#define ADDRESS_085567F0 0x085567f0
+#define ADDRESS_020021C6 0x020021c6
+#define ADDRESS_08569034 0x08569034
+#define ADDRESS_08526680 0x08526680
+#define TEXT_CONTEXT ((volatile u8 *)ADDRESS_020020D0)
+#define JOB_CONTENT_POINTERS ((const u32 *)ADDRESS_085567F0)
+#define CONTEXT_COUNT (*(volatile const u8 *)ADDRESS_020021C6)
+#define CONTEXT_INDEXED_WORDS ((const u32 *)ADDRESS_08569034)
 typedef struct __attribute__((packed)) {
     u16 mission_id : 10;
     u16 unknown_id_bits : 6;
@@ -14,7 +19,6 @@ typedef char MissionRecordSize[sizeof(PackedMissionRecord) == 2 ? 1 : -1];
     (((const volatile PackedMissionRecord *)(record))->mission_id)
 
 extern const volatile u32 MissionRequirementContentPointers[];
-__asm__(".global MissionRequirementContentPointers\n.set MissionRequirementContentPointers,0x085567f0\n");
 
 extern u32 DecodeMissionItemId(u8 encoded_item_id);
 extern u32 GetContentPointer123(u16 content_index);
@@ -39,7 +43,7 @@ u32 WriteMissionConditionalByteText(u8 *output)
 
     if (value == 0xff) {
         CopyEncodedTextToBuffer(output,
-            (const u8 *)*(const volatile u32 *)0x08526680);
+            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
         return 8;
     }
 
@@ -85,7 +89,7 @@ u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
     content_index = (u16)DecodeMissionItemId(field);
     if (content_index == 0) {
         CopyEncodedTextToBuffer(cursor,
-            (const u8 *)*(const volatile u32 *)0x08526680);
+            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
         return 0;
     }
 

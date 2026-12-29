@@ -2,7 +2,8 @@
 #define SCENE_CONTEXT_ABI_H
 /* Agbcc/ARM7TDMI ABI; explicitly 8/16/32-bit integer types and 32-bit pointers. */
 #include "ffta/types.h"
-#define SCENE_ROOT_POINTER_ADDRESS ((volatile u32 *)0x020159ccu)
+#define FFTA_SCENE_CONTEXT_ADDRESS_020159CC 0x020159ccu
+#define SCENE_ROOT_POINTER_ADDRESS ((volatile u32 *)FFTA_SCENE_CONTEXT_ADDRESS_020159CC)
 #define SCENE_RUNTIME_CONTROL_OFFSET 0x0cu
 #define SCENE_PATH_BASE_OFFSET 0x58u
 #define SCENE_PATH_SLOT_STRIDE 0x84u

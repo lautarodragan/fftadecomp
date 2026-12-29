@@ -9,15 +9,7 @@ extern u32 QuerySelectedRosterVariant(void *,u32);
 extern void PrepareRosterVariant(void *,u32);
 extern void *GetSelectedRosterReference(void *);
 extern void CopyRosterWords(const void *,void *,u32);
-__asm__(".global RosterDisplayRoot\n.set RosterDisplayRoot,0x03002818\n"
-        ".global RosterResourceScratch\n.set RosterResourceScratch,0x02003cb0\n"
-        ".global RosterPaletteSnapshot\n.set RosterPaletteSnapshot,0x03003860\n"
-        ".global QuerySelectedRosterResource\n.thumb_set QuerySelectedRosterResource,0x080cb809\n"
-        ".global CopySelectedRosterResource\n.thumb_set CopySelectedRosterResource,0x080cb869\n"
-        ".global QuerySelectedRosterVariant\n.thumb_set QuerySelectedRosterVariant,0x080cb7c1\n"
-        ".global PrepareRosterVariant\n.thumb_set PrepareRosterVariant,0x080cb8d5\n"
-        ".global GetSelectedRosterReference\n.thumb_set GetSelectedRosterReference,0x080cb929\n"
-        ".global CopyRosterWords\n.thumb_set CopyRosterWords,0x0814186d");
+
 void PrepareSelectedRosterResources(void) __asm__("CoreScene34_0007478C");
 void PrepareSelectedRosterResources(void)
 {

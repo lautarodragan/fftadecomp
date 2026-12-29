@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct TaskNode TaskNode;
@@ -21,25 +23,7 @@ extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
 extern u32 ReadDisplayLowMaskWord(u8);
 extern u32 ReadDisplayHighMaskWord(u8);
-__asm__(
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x0894d69c\n"
- ".global gModelResource\n.set gModelResource,0x088f46cc\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x080d3e9d\n"
- ".global ConfigureDefinitionAuxiliary\n.thumb_set ConfigureDefinitionAuxiliary,0x080d3f85\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x080d3f09\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x080d7221\n"
- ".global ReadDisplayLowMaskWord\n.thumb_set ReadDisplayLowMaskWord,0x080035d1\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x080035a9\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x08396d34\n"
- ".global gChildEntry\n.set gChildEntry,0x080e4b41\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
-);
+
 
 s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E4CF4");
 s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
@@ -87,7 +71,7 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
   ConfigureDefinitionAuxiliary(auxiliary,12,255);
   PlaceDefinitionResource(gModelResource,1,3,0,(s32)opening,(u32)opening);
   mask=ReadDisplayLowMaskWord(3);
-  display=(u8 *)0x03000940;
+  display=(u8 *)ADDRESS_03000940;
   /* This initialized working mask is overwritten by BIC before its byte
    * store; the later independent literal 63 is defined after the B69 read. */
   value=63;
@@ -146,7 +130,7 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
   if(auxiliary!=0)break;
   if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
   mask=ReadDisplayHighMaskWord(3);
-  display=(u16 *)0x03000940;
+  display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;value&=0x7fff;*display=value;
   event->phase=2;break;
  }

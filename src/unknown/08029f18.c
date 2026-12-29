@@ -1,3 +1,5 @@
+#define ADDRESS_02003CB0 0x02003CB0
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -7,10 +9,7 @@ extern struct CurrencyRam gNativeShopCurrencyRam;
 extern void FormatNativeCurrencyTiles(u16 *,u16,u32,u16);
 extern void QueueNativeDisplayDefinition(int,int);
 extern void CopyNativeCurrencyTiles(const void *,void *,u32);
-__asm__(".global gNativeShopCurrencyRam\n.set gNativeShopCurrencyRam,0x02000000\n"
-        ".global FormatNativeCurrencyTiles\n.thumb_set FormatNativeCurrencyTiles,0x08029DD5\n"
-        ".global QueueNativeDisplayDefinition\n.thumb_set QueueNativeDisplayDefinition,0x08141571\n"
-        ".global CopyNativeCurrencyTiles\n.thumb_set CopyNativeCurrencyTiles,0x0814186D\n");
+
 void RenderNativeCurrencyDelta(u32,struct NativeCurrencySurface *,u16 *,u16,u16)
     __asm__("SceneTaskDependency_00029F18");
 void RenderNativeCurrencyDelta(u32 delta,struct NativeCurrencySurface *surface,
@@ -26,7 +25,7 @@ void RenderNativeCurrencyDelta(u32 delta,struct NativeCurrencySurface *surface,
         buffer = entry_buffer;
     }
     if (!buffer)
-        buffer = (u16 *)0x02003CB0;
+        buffer = (u16 *)ADDRESS_02003CB0;
     index = (s16)y * 32;
     index += 33;
     index += (s16)x;

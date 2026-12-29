@@ -1,0 +1,10 @@
+.syntax unified
+.thumb
+.global ApplyActorDefaultDirection
+.thumb_set ApplyActorDefaultDirection, 0x080de269
+.global ApplyDefinitionRecordCurrentValue
+.thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
+.global CopyDefinitionRecordCoordinates
+.thumb_set CopyDefinitionRecordCoordinates, 0x080dbd5d
+.global ProjectDefinitionActorPosition
+.thumb_set ProjectDefinitionActorPosition, 0x080dbdc9

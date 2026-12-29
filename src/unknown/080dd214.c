@@ -1,3 +1,5 @@
+#define ADDRESS_080DCAD5 0x080dcad5
+
 #ifndef WORKER2_COMMAND_STAGE_H
 #define WORKER2_COMMAND_STAGE_H
 #include "ffta/unsigned_types.h"
@@ -49,6 +51,5 @@ void *CreateActorCommand21(void *actor,u32 options,u32 remaining,void *parent)
  seed_fields->remaining=remaining;
  event.options=options;
  event.seed=seed_fields;
- return CreateBattleTask((void *)0x080dcad5,12,&event,parent);
+ return CreateBattleTask((void *)ADDRESS_080DCAD5,12,&event,parent);
 }
-__asm__(".global CreateBattleTask\n.thumb_set CreateBattleTask,0x08005b6d\n");

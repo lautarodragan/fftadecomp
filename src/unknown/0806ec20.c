@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-
+#include "symbol-map/items.h"
 typedef struct NativeShopGlyphDescriptor {
     u8 selected;
     u8 glyphs[6];
@@ -25,5 +24,5 @@ void SceneTaskDependency_0006EC20(NativeShopGlyphDescriptor *descriptor,
     descriptor->height = height;
     descriptor->count = 6;
     for (index = 0; index < 6; index++)
-        descriptor->glyphs[index] = ((const u8 *)0x08393B40)[index];
+        descriptor->glyphs[index] = ((const u8 *)data_08393B40)[index];
 }

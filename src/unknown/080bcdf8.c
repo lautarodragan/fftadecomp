@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 struct IndicatorNode {
@@ -20,9 +22,7 @@ struct IndicatorContext {
 typedef void (*ClearIndicatorBytes)(void *, u32);
 extern void UpdateIndicatorModeOne(struct IndicatorContext *, u32);
 extern void UpdateIndicatorModeTwo(struct IndicatorContext *, u32);
-__asm__(".global UpdateIndicatorModeOne\n.thumb_set UpdateIndicatorModeOne, 0x080bcb2d\n"
-        ".global UpdateIndicatorModeTwo\n.thumb_set UpdateIndicatorModeTwo, 0x080bcc71\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2, 0x0814224d");
+
 
 void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
     __asm__("Source52_000BCDF8");
@@ -137,7 +137,7 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         saved_requested_mode = *requested_address;
         {
             register ClearIndicatorBytes clear_bytes __asm__("r2") =
-                *(ClearIndicatorBytes *)0x0836d4b8;
+                *(ClearIndicatorBytes *)ADDRESS_0836D4B8;
             register struct IndicatorContext *clear_context __asm__("r0");
             /* Preserve native callback, context, then size argument formation. */
             __asm__("" : "+r"(clear_bytes));

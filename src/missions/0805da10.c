@@ -20,12 +20,6 @@ extern u8 gSelectionPanel[];
 extern u32 ReadSelectionKind(void);
 extern s16 ReadSelectionIndex(void);
 extern void UpdateSelectionPanel(void *panel, u32 unused, void *tiles, s16 column, s16 row, u8 enabled);
-__asm__(".global gSelectionFrameAddress\n.set gSelectionFrameAddress, 0x0200f448");
-__asm__(".global gLiveSelection\n.set gLiveSelection, 0x020020d0");
-__asm__(".global gSelectionPanel\n.set gSelectionPanel, 0x030008b0");
-__asm__(".global ReadSelectionKind\n.thumb_set ReadSelectionKind, 0x08060dd5");
-__asm__(".global ReadSelectionIndex\n.thumb_set ReadSelectionIndex, 0x08060dc5");
-__asm__(".global UpdateSelectionPanel\n.thumb_set UpdateSelectionPanel, 0x08029e49");
 
 int ApplySceneSelectionOptions(u8 option_a, u8 option_b, u8 option_c);
 int ApplySceneSelectionOptions(u8 option_a, u8 option_b, u8 option_c)

@@ -2,10 +2,7 @@
 struct UnitEquipmentView { u8 unknown[42]; u16 equipment[5]; };
 extern u32 RetailCall_080cb1f4(u16);
 extern u32 RetailCall_080cd50c(const struct UnitEquipmentView *);
-asm(".global RetailCall_080cb1f4
-.thumb_set RetailCall_080cb1f4,0x080cb1f5
-.global RetailCall_080cd50c
-.thumb_set RetailCall_080cd50c,0x080cd50d");
+
 
 u32 Source52_000269D8(const struct UnitEquipmentView *unit)
 {

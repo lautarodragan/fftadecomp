@@ -1,11 +1,11 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/08106AF4.c
  * Original SHA-256: acaa5b21cccf62ca7e30c04a4eed3050d6b9fb52e42a256ce3349d65dc942edd
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/upstream/shubshub/ffta.h"
 
 /* Target 0x08106AF4, complete [0x08106AF4, 0x08106C02), 270 bytes:
  * f0b584b0071c0e1c151c3388012b21d0012b02dc002b08d074e08020400083421bd0013083425fd06ce0f08aa87074682c6204220006002800d00022044900930197201c0123d9f75dfce8615ae0000020073a08ccf7b4fe54e0e869d9f744fde86100284ed1286a0021d1f77bfe0006002845d0286a0021d6f79afc041c291daa1d0023d6f7e6fda8600421685e0622a95e032200922a1c0c3201920f4a0292039700220123cff77dfaa8610c490420009001975a200290201c0c225a23d6f717fa686207480097032104220023d9f7e3f8a8623088013013e0000050073a0898073a08ac073a08a869cff7a9faa861002807d1686ad4f737ff6862002801d102203080002004b0f0bc02bc0847

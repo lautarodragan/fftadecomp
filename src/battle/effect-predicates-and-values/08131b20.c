@@ -1,7 +1,8 @@
 #include "battle/effect-predicates-and-values/interfaces/08131b20_value_dispatch_exact_types.h"
+extern EffectContext ValueContextView __asm__("Import_08131B20_ValueContext");
 s32 EvaluateBattleEffectValue(void)
 {
- EffectContext *context=(EffectContext *)0x0200f3f0;
+ EffectContext *context=&ValueContextView;
  s32 amount;
  if (context->actor==0 || context->target==0) return 0;
  amount=EffectValueCallbacks[context->descriptor->value_selector](context);

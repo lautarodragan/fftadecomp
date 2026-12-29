@@ -19,4 +19,3 @@ void ConfigurePanel(u32 index,u32 value) {
  }
 
 }
-asm(".global PanelContext\n.set PanelContext,0x03002810\n");

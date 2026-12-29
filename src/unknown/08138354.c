@@ -16,4 +16,4 @@ void RenderSaveRestoreMessage(const u8 *encoded_text)
     ProcessNativeEncodedTextStream(gSaveRestoreContext+0xF9C,
         (u32)gSaveRestoreMessageTiles,encoded_text,5,1);
 }
-__asm__(".global gSaveRestoreContext\n.set gSaveRestoreContext,0x030027d8\n.global gSaveRestoreMessageTiles\n.set gSaveRestoreMessageTiles,0x0600bae0\n.global RetailCall_0814186C\n.thumb_set RetailCall_0814186C,0x0814186d\n.global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111");
+asm("\n.global gSaveRestoreMessageTiles\n.set gSaveRestoreMessageTiles,0x0600bae0\n\n");

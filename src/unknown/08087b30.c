@@ -1,3 +1,5 @@
+#define ADDRESS_02003CB0 0x02003CB0
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 extern u8 UnitPool[];
@@ -7,13 +9,7 @@ extern const u8 PortraitResource[];
 extern u32 ReadUnitRecordPropertyAndSlot(const void *, u8 *);
 extern void DecodePortraitResource(const void *, void *, u32, u32);
 extern void CopyPortraitCpuSet(const void *, void *, u32);
-__asm__(".global UnitPool\n.set UnitPool,0x02000000\n"
-        ".global JobMenuOwner\n.set JobMenuOwner,0x03002818\n"
-        ".global PortraitVariantRows\n.set PortraitVariantRows,0x08393f0c\n"
-        ".global PortraitResource\n.set PortraitResource,0x083b5a5c\n"
-        ".global ReadUnitRecordPropertyAndSlot\n.thumb_set ReadUnitRecordPropertyAndSlot,0x08022239\n"
-        ".global DecodePortraitResource\n.thumb_set DecodePortraitResource,0x08005319\n"
-        ".global CopyPortraitCpuSet\n.thumb_set CopyPortraitCpuSet,0x0814186d");
+
 struct PortraitOutBytes { u8 all; u8 single; u8 unused[2]; };
 void RefreshJobCompletionPortraits(u32 incoming) __asm__("CoreScene34_00087B30");
 void RefreshJobCompletionPortraits(u32 incoming)
@@ -22,7 +18,7 @@ void RefreshJobCompletionPortraits(u32 incoming)
     register u32 slot __asm__("r2") = (u8)incoming;
     register u8 *workspace __asm__("r9");
     __asm__("" : "+r"(slot));
-    workspace = (u8 *)0x02003CB0;
+    workspace = (u8 *)ADDRESS_02003CB0;
     __asm__("" : "+r"(workspace) : "r"(slot));
     if (slot == 255) {
         s32 index = 0;

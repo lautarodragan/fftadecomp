@@ -1,5 +1,5 @@
-#ifndef FFTA_FC800_APPROACH_SEQUENCE_H
-#define FFTA_FC800_APPROACH_SEQUENCE_H
+#ifndef WORKER6_FC800_APPROACH_SEQUENCE_H
+#define WORKER6_FC800_APPROACH_SEQUENCE_H
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;

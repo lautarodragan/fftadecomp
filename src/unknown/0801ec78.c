@@ -11,4 +11,3 @@ void QuerySpatialDescriptorBatch(u16 x,u16 y,u16 z,u16 extent,u16 threshold,cons
         index++;
     }
 }
-asm(".global QuerySpatialDescriptor\n.thumb_set QuerySpatialDescriptor,0x0801e955\n");

@@ -67,12 +67,3 @@ void InitializeNativeDualResourcePanels(void)
     *zero_address=0;
     TransferNativeDualPanelHalfwords(&zero,*(void **)(layout_state+328),0x0100000f);
 }
-__asm__(".global NativeDualPanelContext\n.set NativeDualPanelContext,0x03002818\n"
-        ".global NativeDualPanelWorkspace\n.set NativeDualPanelWorkspace,0x03002740\n"
-        ".global NativeDualPanelLayouts\n.set NativeDualPanelLayouts,0x030009e0\n"
-        ".global NativeDualPanelUpperMap\n.set NativeDualPanelUpperMap,0x0894fb1c\n"
-        ".global NativeDualPanelLowerMap\n.set NativeDualPanelLowerMap,0x0894fc18\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1\n");

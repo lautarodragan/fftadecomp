@@ -7,8 +7,27 @@ typedef char WorkSizeIs488[sizeof(struct FixedSceneWork) == 488 ? 1 : -1];
 typedef char RampSizeIs12[sizeof(struct SceneRamp) == 12 ? 1 : -1];
 typedef char EventSizeIs28[sizeof(struct SceneEvent) == 28 ? 1 : -1];
 
-#define SH8(n) (*(volatile u8 *)(0x03000940u + (n)))
-#define SH16(n) (*(volatile u16 *)(0x03000940u + (n)))
+extern volatile u8 SceneDisplayShadowBytes[] asm("g_control_flags_03000940");
+extern u16 ScenePaletteHalfwords[] asm("data_03003862");
+extern const u8 SceneScrollResourceBytes[] asm("data_088F5D1C");
+extern u8 SceneChildEntryBytes[] asm("func_0810EC04");
+extern const u8 SceneSpriteDescriptorBytes[] asm("data_08504B98");
+extern const u8 SceneSound0Bytes[] asm("data_083A2E08");
+extern const u8 ScenePaletteEffect0Bytes[] asm("data_0894DB94");
+extern const u8 SceneSound1Bytes[] asm("data_083A2E10");
+extern const u8 SceneSound2Bytes[] asm("data_083A2E18");
+extern const u8 ScenePaletteEffect1Bytes[] asm("data_0894D97C");
+extern const u8 ScenePaletteEffect2Bytes[] asm("data_0894D79C");
+extern const u8 *const ScenePalettePairs[] asm("data_083A2DDC");
+extern const u8 SceneSound3Bytes[] asm("data_083A2E20");
+extern const u8 ScenePositionOffsetBytes[] asm("data_08149F34");
+extern const u8 SceneMotionDescriptorBytes[] asm("data_083A2DC4");
+extern const u8 SceneFinalEffectBytes[] asm("data_0894B9DC");
+extern volatile u8 ScenePaletteControlBytes[] asm("data_03003860");
+extern const u8 SceneFinalProgramBytes[] asm("data_088F46CC");
+
+#define SH8(n) (*(volatile u8 *)((u32)SceneDisplayShadowBytes + (n)))
+#define SH16(n) (*(volatile u16 *)((u32)SceneDisplayShadowBytes + (n)))
 #define STORE_SHADOW_BYTE(n,v) do { (void)SH8(n); SH8(n) = (v); } while (0)
 #define STORE_BASE_BYTE(base,n,v) do { (void)(base)[n]; (base)[n] = (v); } while (0)
 #define ADVANCE_SCROLL() do { \
@@ -20,7 +39,7 @@ typedef char EventSizeIs28[sizeof(struct SceneEvent) == 28 ? 1 : -1];
         work->scroll_phase = 1; \
         --*scroll_x; \
         ++*scroll_y; \
-        RetailCall_080d7468((const void *)0x088f5d1c, 2, \
+        RetailCall_080d7468(SceneScrollResourceBytes, 2, \
                             *scroll_x, *scroll_y); \
     } \
 } while (0)
@@ -47,10 +66,10 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         break;
     case 256:
         child_event[1] = (u32)&work->child_flag;
-        work->coordinate_child = RetailCall_08005b6c((void *)0x0810ec05,
+        work->coordinate_child = RetailCall_08005b6c(SceneChildEntryBytes,
                                             760, child_event, parent);
-        RetailCall_0814186c((const u16 *)0x03003862, work->saved_palette, 95);
-        RetailCall_0814186c(RetailCall_080d3904(), (u16 *)0x03003862, 95);
+        RetailCall_0814186c(ScenePaletteHalfwords, work->saved_palette, 95);
+        RetailCall_0814186c(RetailCall_080d3904(), ScenePaletteHalfwords, 95);
         work->timer = 33;
         ++event->state;
         break;
@@ -91,9 +110,9 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         RetailCall_080e0608(&work->x_ramp, 120, 56, 56);
         RetailCall_080e0608(&work->y_ramp, 80, 112, 56);
         InitializeAuthoredSignedRamp(&work->sprite_y_ramp, -32, 70, 56);
-        work->sprite = RetailCall_080d5cc0((const void *)0x08504b98,
+        work->sprite = RetailCall_080d5cc0(SceneSpriteDescriptorBytes,
                             0, 186, work->sprite_y_ramp.value, 908, 6, 2, 0);
-        work->sound = RetailCall_080dfd8c((const void *)0x083a2e08,
+        work->sound = RetailCall_080dfd8c(SceneSound0Bytes,
                                          1, 4, 0, parent);
         work->child_flag = 2;
         ++event->state;
@@ -132,7 +151,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         *created_layer_slot = RetailCall_080dab84(1, 0, 0, parent);
         *(TaskNode **)((u32)created_layer_slot + 4) =
             RetailCall_080dab84(0, 0, 0, parent);
-        shadow = (volatile u8 *)0x03000940u;
+        shadow = SceneDisplayShadowBytes;
         /* Original shared base survives the mask queries below. */
         asm("" : "+r" (shadow));
         STORE_BASE_BYTE(shadow, 59, 0);
@@ -178,7 +197,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             }
         }
         (*(volatile u16 *)shadow) |= 0x6000;
-        work->palette_effect = RetailCall_080d3e9c((const void *)0x0894db94, parent);
+        work->palette_effect = RetailCall_080d3e9c(ScenePaletteEffect0Bytes, parent);
         RetailCall_080dac40(*created_layer_slot, 130, 48, work->layer_ramp.value);
         RetailCall_080d9b98(*created_layer_slot);
         work->timer = 30;
@@ -192,7 +211,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             --work->timer;
             if (work->timer != 0)
                 break;
-            work->sound = RetailCall_080dfd8c((const void *)0x083a2e10,
+            work->sound = RetailCall_080dfd8c(SceneSound1Bytes,
                                              1, 4, 0, parent);
         }
         RetailCall_080e064c(&work->layer_ramp);
@@ -203,14 +222,14 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         if ((u8)RetailCall_080e0690(&work->layer_ramp) == 0)
             break;
         RetailCall_080d3ff8(work->palette_effect, 1);
-        work->sound = RetailCall_080dfd8c((const void *)0x083a2e18,
+        work->sound = RetailCall_080dfd8c(SceneSound2Bytes,
                                          1, 4, 50, parent);
         work->timer = 60;
         work->x_phase = 11;
         work->y_phase = 13;
         RetailCall_080e0608(&work->layer_ramp, 10, 3, 30);
         {
-            volatile u8 *phase_shadow = (volatile u8 *)0x03000940u;
+            volatile u8 *phase_shadow = SceneDisplayShadowBytes;
             asm("" : "+r" (phase_shadow));
             (void)phase_shadow[78];
             phase_shadow[78] = 12;
@@ -275,7 +294,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             break;
         work->first_layer = RetailCall_080dad94(130, 48, 1, parent);
         RetailCall_080dade8(work->first_layer, 1);
-        work->palette_effect = RetailCall_080d3e9c((const void *)0x0894d97c, parent);
+        work->palette_effect = RetailCall_080d3e9c(ScenePaletteEffect1Bytes, parent);
         work->timer = 28;
         ++event->state;
         break;
@@ -288,7 +307,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             if (work->timer != 0) {
                 --work->timer;
                 if (work->timer == 0) {
-                    volatile u8 *control_shadow = (volatile u8 *)0x03000940u;
+                    volatile u8 *control_shadow = SceneDisplayShadowBytes;
                     asm("" : "+r" (control_shadow));
                     (*(volatile u16 *)control_shadow) &= 0x9fff;
                     (void)control_shadow[74];
@@ -328,7 +347,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
                 asm("" : : "r" (created_slot));
                 created_slot;
             }) + 1) = RetailCall_080dab84(0, 0, 0, parent);
-            shadow = (volatile u8 *)0x03000940u;
+            shadow = SceneDisplayShadowBytes;
         /* Original shared base survives the mask queries below. */
         asm("" : "+r" (shadow));
         STORE_BASE_BYTE(shadow, 59, 0);
@@ -388,12 +407,12 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
                     }
                 }
             }
-            RetailCall_080d72c8((const void *)0x088f5d1c, 0, 2, 0, 0, 0, 1);
+            RetailCall_080d72c8(SceneScrollResourceBytes, 0, 2, 0, 0, 0, 1);
             *({
                 register TaskNode **created_slot asm("r3") = palette_slot;
                 asm("" : : "r" (created_slot));
                 created_slot;
-            }) = RetailCall_080d3e9c((const void *)0x0894d79c, parent);
+            }) = RetailCall_080d3e9c(ScenePaletteEffect2Bytes, parent);
             {
                 u32 pair_index = work->palette_step;
                 TaskNode *layer;
@@ -409,7 +428,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
                 }
                 {
                 register const u8 *const *pair_table asm("r1") =
-                    (const u8 *const *)0x083a2ddc;
+                    ScenePalettePairs;
                 /* Actual table base is produced before scaling the saved index. */
                 asm("" : "+r" (pair_table));
                 {
@@ -451,7 +470,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
                 }
                 }
             }
-            work->sound = RetailCall_080dfd8c((const void *)0x083a2e20,
+            work->sound = RetailCall_080dfd8c(SceneSound3Bytes,
                                              1, 4, 0, parent);
             work->timer = 3;
             work->scroll_phase = 1;
@@ -462,7 +481,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         }
 
     case 265:
-        RetailCall_081443fc(position_offsets, (const void *)0x08149f34, 10);
+        RetailCall_081443fc(position_offsets, ScenePositionOffsetBytes, 10);
         ADVANCE_SCROLL();
         if (work->x_phase <= 4) {
             RetailCall_08011040(work->sprite, &sprite_x, &sprite_y, &sprite_z);
@@ -479,7 +498,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             u32 pair_index = work->palette_step;
             TaskNode *layer = work->first_layer;
             register const u8 *const *pair_table asm("r1") =
-                (const u8 *const *)0x083a2ddc;
+                ScenePalettePairs;
             /* Actual table base is produced before scaling the saved index. */
             asm("" : "+r" (pair_table));
             {
@@ -533,8 +552,8 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
             break;
         work->final_motion = RetailCall_080d6098(64, 112, 0, 1, 1,
                                 &work->output_parameter,
-                                (const void *)0x083a2dc4, parent);
-        work->final_effect = RetailCall_080d4704((const void *)0x0894b9dc, parent);
+                                SceneMotionDescriptorBytes, parent);
+        work->final_effect = RetailCall_080d4704(SceneFinalEffectBytes, parent);
         work->timer = 60;
         ++event->state;
         break;
@@ -545,7 +564,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         if (work->timer != 0)
             break;
         {
-            volatile u8 *palette_control = (volatile u8 *)0x03003860u;
+            volatile u8 *palette_control = ScenePaletteControlBytes;
             /* Original forms this store from the shared palette-control base. */
             asm("" : "+r" (palette_control));
             palette_control += 226;
@@ -557,7 +576,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
                 *(volatile u16 *)palette_control = control_value;
             }
         }
-        RetailCall_080d72c8((const void *)0x088f46cc, 1, 3, 0, 0, 0, 0);
+        RetailCall_080d72c8(SceneFinalProgramBytes, 1, 3, 0, 0, 0, 0);
         RetailCall_080e0608(&work->layer_ramp, 0, 210, 60);
         {
             /* Retail reloads this event pointer in R3 only for this update. */
@@ -597,7 +616,7 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
         if (work->second_layer != 0) break;
         RetailCall_08011428(work->sprite);
         work->sprite = 0;
-        RetailCall_0814186c(work->saved_palette, (u16 *)0x03003862, 95);
+        RetailCall_0814186c(work->saved_palette, ScenePaletteHalfwords, 95);
         event->state = 2;
         break;
 
@@ -606,47 +625,3 @@ u32 RemainingBand43_0010EF0C(TaskNode *parent, struct SceneEvent *event,
 }
 
 /* Existing typed helper bindings; directives emit no instructions. */
-asm(
-    ".global InitializeAuthoredSignedRamp\n.thumb_set InitializeAuthoredSignedRamp,0x080e0609\n"
-    ".global ReadAuthoredDisplayMaskHigh\n.thumb_set ReadAuthoredDisplayMaskHigh,0x080035a9\n"
-    ".global ReadAuthoredDisplayMaskLow\n.thumb_set ReadAuthoredDisplayMaskLow,0x080035d1\n"
-    ".global ApplyAuthoredSignedOffsetX\n.thumb_set ApplyAuthoredSignedOffsetX,0x08003509\n"
-    ".global ApplyAuthoredSignedOffsetY\n.thumb_set ApplyAuthoredSignedOffsetY,0x08003559\n"
-    ".global RetailCall_08003508\n.thumb_set RetailCall_08003508,0x08003509\n"
-    ".global RetailCall_08003558\n.thumb_set RetailCall_08003558,0x08003559\n"
-    ".global RetailCall_080035a8\n.thumb_set RetailCall_080035a8,0x080035a9\n"
-    ".global RetailCall_080035d0\n.thumb_set RetailCall_080035d0,0x080035d1\n"
-    ".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n"
-    ".global RetailCall_080107d4\n.thumb_set RetailCall_080107d4,0x080107d5\n"
-    ".global RetailCall_08011040\n.thumb_set RetailCall_08011040,0x08011041\n"
-    ".global RetailCall_08011428\n.thumb_set RetailCall_08011428,0x08011429\n"
-    ".global RetailCall_0801cae0\n.thumb_set RetailCall_0801cae0,0x0801cae1\n"
-    ".global RetailCall_080d3904\n.thumb_set RetailCall_080d3904,0x080d3905\n"
-    ".global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c,0x080d3e9d\n"
-    ".global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08,0x080d3f09\n"
-    ".global RetailCall_080d3ff8\n.thumb_set RetailCall_080d3ff8,0x080d3ff9\n"
-    ".global RetailCall_080d4704\n.thumb_set RetailCall_080d4704,0x080d4705\n"
-    ".global RetailCall_080d4774\n.thumb_set RetailCall_080d4774,0x080d4775\n"
-    ".global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n"
-    ".global RetailCall_080d6098\n.thumb_set RetailCall_080d6098,0x080d6099\n"
-    ".global RetailCall_080d6134\n.thumb_set RetailCall_080d6134,0x080d6135\n"
-    ".global RetailCall_080d72c8\n.thumb_set RetailCall_080d72c8,0x080d72c9\n"
-    ".global RetailCall_080d7468\n.thumb_set RetailCall_080d7468,0x080d7469\n"
-    ".global RetailCall_080d74e0\n.thumb_set RetailCall_080d74e0,0x080d74e1\n"
-    ".global RetailCall_080d9b64\n.thumb_set RetailCall_080d9b64,0x080d9b65\n"
-    ".global RetailCall_080d9b98\n.thumb_set RetailCall_080d9b98,0x080d9b99\n"
-    ".global RetailCall_080dab84\n.thumb_set RetailCall_080dab84,0x080dab85\n"
-    ".global RetailCall_080dabb4\n.thumb_set RetailCall_080dabb4,0x080dabb5\n"
-    ".global RetailCall_080dac40\n.thumb_set RetailCall_080dac40,0x080dac41\n"
-    ".global RetailCall_080dad94\n.thumb_set RetailCall_080dad94,0x080dad95\n"
-    ".global RetailCall_080dade8\n.thumb_set RetailCall_080dade8,0x080dade9\n"
-    ".global RetailCall_080dadfc\n.thumb_set RetailCall_080dadfc,0x080dadfd\n"
-    ".global RetailCall_080dae44\n.thumb_set RetailCall_080dae44,0x080dae45\n"
-    ".global RetailCall_080dfd8c\n.thumb_set RetailCall_080dfd8c,0x080dfd8d\n"
-    ".global RetailCall_080e051c\n.thumb_set RetailCall_080e051c,0x080e051d\n"
-    ".global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n"
-    ".global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n"
-    ".global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n"
-    ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-    ".global RetailCall_081443fc\n.thumb_set RetailCall_081443fc,0x081443fd\n"
-);

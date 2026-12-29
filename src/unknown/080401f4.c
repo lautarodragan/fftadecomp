@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete 0x080401F4..0x08040264, 112 bytes, 51 instructions.
  * Target: f0b557464e464546e0b4061c09040c0cd7f7a4fc4004717d8846b768050c002d1dd0c146114b9a46f17d4900201c02f195fb0004040c414661434900f0684018391c4a4653461a4001f116fbb07f40003f18013d601c0004040c002de4d138bc9846a146aa46f0bc01bc0047ffff1f00

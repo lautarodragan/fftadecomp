@@ -41,4 +41,4 @@ void AdvancePairedSceneScreen(void *unused,u8 *state)
         break;
     }
 }
-asm(".global scene_screen_token\n.set scene_screen_token,0x0200f3c0\n.global scene_mode\n.set scene_mode,0x0200f390\n.global scene_keys\n.set scene_keys,0x03000000\n.global display_control\n.set display_control,0x03000940\n.global dma_channel3\n.set dma_channel3,0x040000d4\n.global PrepareSceneScreen\n.thumb_set PrepareSceneScreen,0x0813fd79\n.global CreateSceneScreen\n.thumb_set CreateSceneScreen,0x081413f9\n.global PollSceneScreen\n.thumb_set PollSceneScreen,0x0814143d\n.global FinalizeSceneScreen\n.thumb_set FinalizeSceneScreen,0x08141475\n");
+asm("\n\n\n\n.global dma_channel3\n.set dma_channel3,0x040000d4\n\n\n\n");

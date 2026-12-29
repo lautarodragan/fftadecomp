@@ -20,14 +20,21 @@ typedef struct {
 typedef char MissionDefinitionSize[sizeof(MissionDefinitionBytes) == 70 ? 1 : -1];
 typedef char MissionPropertyOffset[(u32)&((MissionDefinitionBytes *)0)->property60 == 69 ? 1 : -1];
 
-#define MISSION_CONTENT_CONTEXT ((volatile MissionContentContext *)0x020020d0)
-#define MISSION_PROPERTY60_ROWS ((const u8 *)0x08563a70)
+extern volatile MissionContentContext MissionProperty60TextContext
+    __asm__("g_state_020020D0");
+#define MISSION_CONTENT_CONTEXT (&MissionProperty60TextContext)
+extern const u8 MissionProperty60Rows[][12] __asm__("g_table_08563A70");
+#define MISSION_PROPERTY60_ROWS ((const u8 *)MissionProperty60Rows)
 
 extern const MissionDefinitionBytes gMissionDefinitions[];
-extern const u8 *const gJobContentPointers[];
+extern const u8 *const ContentTextPointers[] __asm__("gJobContentPointers");
 extern u16 CopyEncodedTextToBuffer(u8 *output, const u8 *source);
 
-u32 WriteMissionProperty60ContentName(u8 *output)
+/* Property 60 meaning is unresolved; retain its row-index mapping. */
+u32 WriteMissionProperty60MappedText(u8 *output)
+    __asm__("WriteMissionProperty60ContentName");
+
+u32 WriteMissionProperty60MappedText(u8 *output)
 {
     volatile MissionContentContext *context = MISSION_CONTENT_CONTEXT;
     const u8 *selected_record = context->selected_record;
@@ -42,7 +49,7 @@ u32 WriteMissionProperty60ContentName(u8 *output)
         definition = &gMissionDefinitions[context->context_mission_id];
     property60 = definition->property60;
     property_row = MISSION_PROPERTY60_ROWS + property60 * 12;
-    name = gJobContentPointers[717 + *property_row];
+    name = ContentTextPointers[717 + *property_row];
 
     CopyEncodedTextToBuffer(output, name);
     return 0;

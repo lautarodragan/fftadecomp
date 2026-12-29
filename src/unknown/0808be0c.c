@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 /* Full channel and two full tile/attribute words; LOW8 coordinates/dimensions. */
 extern void FillNativeWindowTileBlock(u32,u32,u32,u8,u8,u8,u8);
-__asm__(".global FillNativeWindowTileBlock\n.thumb_set FillNativeWindowTileBlock,0x08089249");
+
 void DrawAvailableNativePanelIcons(u32 selected_index, u16 *availability)
     __asm__("Source52_0008BE0C");
 void DrawAvailableNativePanelIcons(u32 selected_index, u16 *availability)

@@ -22,5 +22,3 @@ TaskNode *PollAndReleaseProjectedEffect(TaskNode *task)
     }
     return result;
 }
-asm(".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x08005bb1\n"
-    ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x08005b59\n");

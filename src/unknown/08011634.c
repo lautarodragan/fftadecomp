@@ -6,7 +6,7 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
 /* 0x08011634 - 16 bytes: capture a shared word and its address. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 extern u32 data_02009174;
 

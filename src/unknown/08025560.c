@@ -5,7 +5,7 @@ struct BattleWorkspaceSelectionView {
     s16 selection_value;
 };
 extern struct BattleWorkspaceSelectionView *gBattleWorkspaceSelection;
-asm(".global gBattleWorkspaceSelection\n.set gBattleWorkspaceSelection,0x0200f438");
+
 
 int ClassifyBattleWorkspaceSelection(void)
 {

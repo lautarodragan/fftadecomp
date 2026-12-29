@@ -16,7 +16,7 @@ struct LinkMessage { u16 unknown0, code, payload; };
 extern struct ExchangeState *gExchangeState;
 extern struct LinkStatus gLinkStatus;
 extern struct LinkMessage gLinkReceive, gLinkTransmit;
-asm(".global gExchangeState\n.set gExchangeState,0x0200f450\n.global gLinkStatus\n.set gLinkStatus,0x030028a0\n.global gLinkReceive\n.set gLinkReceive,0x03002890\n.global gLinkTransmit\n.set gLinkTransmit,0x03002b50");
+
 void AdvanceExchangeConfirmation(void)
 {
     if (gLinkStatus.interrupt != 0 || (gLinkStatus.elapsed > 20 && gLinkStatus.type != 3)) {

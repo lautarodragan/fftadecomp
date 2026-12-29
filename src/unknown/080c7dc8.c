@@ -9,4 +9,3 @@ void FreeListNodes(void *pool, struct ListNode *node)
         ReleaseListAllocation(pool, node);
     }
 }
-asm(".global ReleaseListAllocation\n.thumb_set ReleaseListAllocation,0x08007171\n");

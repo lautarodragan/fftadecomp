@@ -29,12 +29,3 @@ void RenderNativeDefaultWindowRow(void)
     destination=queue_layer->buffer+8640+704*(queue_state[7]+queue_state[8]);
     QueueNativeDefaultRowCopy(request,(u32)buffer,(u32)destination,176);
 }
-__asm__(".global NativeDefaultRowState\n.set NativeDefaultRowState,0x0200f444\n"
-        ".global NativeDefaultRowScratch\n.set NativeDefaultRowScratch,0x02004270\n"
-        ".global NativeDefaultRowClear\n.set NativeDefaultRowClear,0x0836d4b8\n"
-        ".global NativeDefaultRowCatalog\n.set NativeDefaultRowCatalog,0x085567f0\n"
-        ".global NativeDefaultRowLayer\n.set NativeDefaultRowLayer,0x030008b0\n"
-        ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_0802dfcc\n.thumb_set RetailCall_0802dfcc,0x0802dfcd\n"
-        ".global RetailCall_08000adc\n.thumb_set RetailCall_08000adc,0x08000add\n");

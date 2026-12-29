@@ -89,4 +89,3 @@ void DrawThreeRowRecordDetails(u8 *panel,u32 ordinal,u32 identifier,u32 mode)
   break;
  }
 }
-asm(".global gRecordData\n.set gRecordData,0x02000000\n.global ResolveMenuRow\n.thumb_set ResolveMenuRow,0x0805871d\n.global GetRecordPalette\n.thumb_set GetRecordPalette,0x080cba15\n.global ConfigureTileArea\n.thumb_set ConfigureTileArea,0x0802ab65\n.global DrawTileCodes\n.thumb_set DrawTileCodes,0x0802aca1\n.global DrawNumberTiles\n.thumb_set DrawNumberTiles,0x08029731");

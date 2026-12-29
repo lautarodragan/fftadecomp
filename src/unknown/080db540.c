@@ -85,28 +85,3 @@ unsigned ProcessActorEffectDisplay(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global CreateChildScript\n.thumb_set CreateChildScript,0x080d4705\n"
-".global CopyDispatch\n.set CopyDispatch,0x0836d4bc\n"
-".global CreateTask\n.thumb_set CreateTask,0x08005b6d\n"
-".global ChildCallback\n.thumb_set ChildCallback,0x080db00d\n"
-".global PollTask\n.thumb_set PollTask,0x080dba5d\n"
-".global CopyBytes\n.thumb_set CopyBytes,0x081443fd\n"
-".global MapBits\n.thumb_set MapBits,0x08003a75\n"
-".global TileBits\n.thumb_set TileBits,0x08003a81\n"
-".global SetLayerControl\n.thumb_set SetLayerControl,0x080034b9\n"
-".global LayerMask\n.thumb_set LayerMask,0x080035a9\n"
-".global DisplayShadow\n.set DisplayShadow,0x03000940\n"
-".global ProjectActor\n.thumb_set ProjectActor,0x080dbdc9\n"
-".global ResolveOffsets\n.thumb_set ResolveOffsets,0x080dc225\n"
-".global SetLayerX\n.thumb_set SetLayerX,0x08003509\n"
-".global SetLayerY\n.thumb_set SetLayerY,0x08003559\n"
-".global CreateScript\n.thumb_set CreateScript,0x080d3e9d\n"
-".global ConfigureScript\n.thumb_set ConfigureScript,0x080d3f85\n"
-".global PollScripts\n.thumb_set PollScripts,0x080d48dd\n"
-".global PollScript\n.thumb_set PollScript,0x080d3f09\n"
-".global SetActorMode\n.thumb_set SetActorMode,0x080dbeb5\n"
-".global LayerModes\n.set LayerModes,0x08149b64\n"
-".global ModeControl\n.set ModeControl,0x08149b68\n"
-".global ScriptResource\n.set ScriptResource,0x0894da30\n"
-".global ScriptA\n.set ScriptA,0x0894a77c\n"
-".global ScriptB\n.set ScriptB,0x0894a7cc\n");

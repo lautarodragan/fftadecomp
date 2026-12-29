@@ -1,84 +1,90 @@
-typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,unknown2;void **first_cell,**second_cell;u32 opaque12[4];} Event;
-typedef struct Ramp {u16 value; s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u32 unknown0[2];void **first_cell,**second_cell;Ramp first,second;u32 unknown40;} Work;
-void *RetailCall_080d5cc0(const void*,u16,u16,u16,u16,u8,u8,u8);
-void RetailCall_08011058(void*,s16);
-void RetailCall_080e0608(Ramp*,u16,u16,u16);
-void RetailCall_080e064c(Ramp*);
-u32 RetailCall_080e0690(const Ramp*);
-void RetailCall_080107d4(void*,s32,u16,u16);
-s32 AdvanceAuthoredDualSpriteEntry(void*,Event*,Work*) asm("RemainingBand43_001141EC");
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/081141EC.c
+ * Original SHA-256: 40d3d10b36aa3f0f9cf36b280dbbfc912d2cda1a3cdc8c424986b376d85ba457
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+// Target: complete [0x081141EC, 0x0811435C), 368 bytes.
+#include "abi/upstream/shubshub/control_flags.h"
 
-#define DISPLAY AuthoredDualSpriteDisplay
-extern volatile u8 AuthoredDualSpriteDisplay[];
-#define CONTROL (*(volatile u16*)AuthoredDualSpriteDisplay)
-/* Authored paired-sprite convergence; preserve fresh cells and native window writes. */
-s32 AdvanceAuthoredDualSpriteEntry(void *unused,Event *event,Work *work)
+struct Descriptor {
+    u16 phase;
+    u8 unknown_02[2];
+    void **first;
+    void **second;
+};
+
+struct InterpolationState {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+};
+
+struct Payload {
+    u8 unknown_00[8];
+    void **first;
+    void **second;
+    struct InterpolationState first_x_motion;
+    struct InterpolationState second_x_motion;
+};
+
+extern const u8 gPairedSlideFirstObjectResource[] __asm__("data_08506970");
+extern const u8 gPairedSlideSecondObjectResource[] __asm__("data_085070E4");
+extern void *CreateDefinitionResourceObject(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
+extern void SetDefinitionObjectSortKey(void *, s16) __asm__("func_08011058");
+extern void InitializeDefinitionRamp(struct InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
+extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080E064C");
+extern u8 IsDefinitionRampComplete(struct InterpolationState *) __asm__("func_080E0690");
+extern void SetDefinitionResourceCoordinates(void *, s16, s16, u8) __asm__("func_080107D4");
+
+enum PairedObjectSlidePhase {
+    PAIRED_OBJECT_SLIDE_CAPTURE = 0,
+    PAIRED_OBJECT_SLIDE_INITIALIZE = 0x100,
+    PAIRED_OBJECT_SLIDE_UPDATE = 0x101,
+    PAIRED_OBJECT_SLIDE_FINISH = 0x102,
+    PAIRED_OBJECT_SLIDE_COMPLETE = 2
+};
+
+u32 StepPairedDefinitionObjectHorizontalSlide(void *task, struct Descriptor *descriptor, struct Payload *payload) __asm__("func_081141EC");
+u32 StepPairedDefinitionObjectHorizontalSlide(void *task, struct Descriptor *descriptor, struct Payload *payload)
 {
-    switch((s32)event->phase) {
-    case 0:
-        work->first_cell=event->first_cell;
-        work->second_cell=event->second_cell;
+    switch (descriptor->phase) {
+    case PAIRED_OBJECT_SLIDE_CAPTURE:
+        payload->first = descriptor->first;
+        payload->second = descriptor->second;
         break;
-    case 1: break;
-    case 256: {
-        void *second;
-        *work->first_cell=RetailCall_080d5cc0((const void*)0x08506970,0,352,160,930,6,1,0);
-        second=RetailCall_080d5cc0((const void*)0x085070e4,0,352,160,650,6,1,0);
-        *work->second_cell=second;
-        RetailCall_08011058(second,-1);
-        RetailCall_080e0608(&work->first,360,240,40);
-        RetailCall_080e0608(&work->second,352,240,40);
-        DISPLAY[59]=0;
-        DISPLAY[58]=120;
-        DISPLAY[63]=0;
-        DISPLAY[62]=160;
-        DISPLAY[66]=47;
-        DISPLAY[68]=63;
-        {
-            register u32 previous_control asm("r1")=CONTROL;
-            /* Actual full-word snapshot after six byte writes; dies at this OR. */
-            asm("" : "+r"(previous_control));
-            {
-                u32 control_mask;
-                register u32 next_control asm("r0");
-                /* Actual mask materialization and merge. These outputs are
-                   defined by MOV/LSL/ADD/OR and consumed inside the island or
-                   the following C halfword store; no value is fabricated. */
-                asm("mov %1, #128\n\t"
-                    "lsl %1, %1, #6\n\t"
-                    "add %0, %1, #0\n\t"
-                    "orr %0, %2"
-                    : "=&l"(next_control), "=&l"(control_mask)
-                    : "l"(previous_control)
-                    : "cc");
-                CONTROL=next_control;
-            }
+    case PAIRED_OBJECT_SLIDE_INITIALIZE:
+        *payload->first = CreateDefinitionResourceObject(gPairedSlideFirstObjectResource, 0, 352, 160, 930, 6, 1, 0);
+        *payload->second = CreateDefinitionResourceObject(gPairedSlideSecondObjectResource, 0, 352, 160, 650, 6, 1, 0);
+        SetDefinitionObjectSortKey(*payload->second, -1);
+        InitializeDefinitionRamp(&payload->first_x_motion, 360, 240, 40);
+        InitializeDefinitionRamp(&payload->second_x_motion, 352, 240, 40);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 120;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 160;
+        g_control_flags_03000940.winin_lo = 47;
+        g_control_flags_03000940.winout_lo = 63;
+        g_control_flags_03000940.display |= 0x2000;
+        descriptor->phase++;
+        break;
+    case PAIRED_OBJECT_SLIDE_UPDATE:
+        AdvanceDefinitionRamp(&payload->first_x_motion);
+        AdvanceDefinitionRamp(&payload->second_x_motion);
+        SetDefinitionResourceCoordinates(*payload->first, payload->first_x_motion.current, 160, 0);
+        SetDefinitionResourceCoordinates(*payload->second, payload->second_x_motion.current, 160, 0);
+        if (IsDefinitionRampComplete(&payload->first_x_motion)) {
+            g_control_flags_03000940.display &= 0xdfff;
+            descriptor->phase++;
         }
-        event->phase++;
         break;
-    }
-    case 257:
-        RetailCall_080e064c(&work->first);
-        RetailCall_080e064c(&work->second);
-        /* Native x carrier is sign-extended; callee stores/compares its low16. */
-        RetailCall_080107d4(*work->first_cell,(s16)work->first.value,160,0);
-        RetailCall_080107d4(*work->second_cell,(s16)work->second.value,160,0);
-        if((u8)RetailCall_080e0690(&work->first)==0) break;
-        CONTROL&=0xdfff;
-        event->phase++;
-        break;
-    case 258:
-        event->phase=2;
+    case PAIRED_OBJECT_SLIDE_FINISH:
+        descriptor->phase = PAIRED_OBJECT_SLIDE_COMPLETE;
         break;
     }
     return 0;
 }
-asm(".global RetailCall_080107d4\n.thumb_set RetailCall_080107d4,0x080107d5\n");
-asm(".global RetailCall_08011058\n.thumb_set RetailCall_08011058,0x08011059\n");
-asm(".global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n");
-asm(".global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n");
-asm(".global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n");
-asm(".global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n");
-asm(".global AuthoredDualSpriteDisplay\n.set AuthoredDualSpriteDisplay,0x03000940\n");

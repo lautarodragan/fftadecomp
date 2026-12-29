@@ -1,32 +1,31 @@
 #include "ffta/unsigned_types.h"
 
 /* These names identify proven retail entry addresses, not inferred effects. */
-#define DECLARE_RULE(name, address) extern u8 name(const u8 *unit) __asm__(address)
-DECLARE_RULE(StateRule01, "0x080cd8fc");
-DECLARE_RULE(StateRule02, "0x080cdaf4");
-DECLARE_RULE(StateRule03, "0x080cdb0c");
-DECLARE_RULE(StateRule04, "0x080cd8cc");
-DECLARE_RULE(StateRule05, "0x080cd8e4");
-DECLARE_RULE(StateRule06, "0x080cd914");
-DECLARE_RULE(StateRule07, "0x080cdb24");
-DECLARE_RULE(StateRule08, "0x080cd98c");
-DECLARE_RULE(StateRule09, "0x080cdb3c");
-DECLARE_RULE(StateRule10, "0x080cdb6c");
-DECLARE_RULE(StateRule11, "0x080cdb84");
-DECLARE_RULE(StateRule12, "0x080cdb9c");
-DECLARE_RULE(StateRule13, "0x080cdbb4");
-DECLARE_RULE(StateRuleShared, "0x080cda94");
-DECLARE_RULE(ReadCounterD9, "0x080ce3a8");
-DECLARE_RULE(FallbackRule, "0x08131030");
-DECLARE_RULE(ReadCounterD8, "0x080ce3a0");
-DECLARE_RULE(StateRule17, "0x080cd9d4");
-DECLARE_RULE(StateRule18, "0x080cd9ec");
-DECLARE_RULE(StateRule19, "0x080cda04");
-DECLARE_RULE(StateRule20, "0x080cdbcc");
-DECLARE_RULE(StateRule21, "0x080cda4c");
-DECLARE_RULE(StateRule22, "0x080cdb54");
-DECLARE_RULE(StateRule23, "0x080c8280");
-DECLARE_RULE(StateRule24, "0x080cdca4");
+extern u8 StateRule01(const u8 *unit);
+extern u8 StateRule02(const u8 *unit);
+extern u8 StateRule03(const u8 *unit);
+extern u8 StateRule04(const u8 *unit);
+extern u8 StateRule05(const u8 *unit);
+extern u8 StateRule06(const u8 *unit);
+extern u8 StateRule07(const u8 *unit);
+extern u8 StateRule08(const u8 *unit);
+extern u8 StateRule09(const u8 *unit);
+extern u8 StateRule10(const u8 *unit);
+extern u8 StateRule11(const u8 *unit);
+extern u8 StateRule12(const u8 *unit);
+extern u8 StateRule13(const u8 *unit);
+extern u8 StateRuleShared(const u8 *unit);
+extern u8 ReadCounterD9(const u8 *unit);
+extern u8 FallbackRule(const u8 *unit);
+extern u8 ReadCounterD8(const u8 *unit);
+extern u8 StateRule17(const u8 *unit);
+extern u8 StateRule18(const u8 *unit);
+extern u8 StateRule19(const u8 *unit);
+extern u8 StateRule20(const u8 *unit);
+extern u8 StateRule21(const u8 *unit);
+extern u8 StateRule22(const u8 *unit);
+extern u8 StateRule23(const u8 *unit);
+extern u8 StateRule24(const u8 *unit);
 
 /* A 1..24 predicate selector. The caller stores the returned low byte. */
 u32 IsolatedCore57_0009DA0C(const u8 *unit, u32 requested_rule)

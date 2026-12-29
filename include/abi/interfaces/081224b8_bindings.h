@@ -9,4 +9,5 @@ extern void RunSceneModeNine(struct SceneContext *);
 extern void RunSceneModeTen(struct SceneContext *);
 extern void RunSceneModeEleven(struct SceneContext *);
 extern void RunSceneModeFourteen(struct SceneContext *);
-#define SceneModeState ((const struct ModeState*)0x0200f390)
+#define FFTA_SCENE_MODE_STATE_ADDRESS_0200F390 0x0200f390
+#define SceneModeState ((const struct ModeState*)FFTA_SCENE_MODE_STATE_ADDRESS_0200F390)

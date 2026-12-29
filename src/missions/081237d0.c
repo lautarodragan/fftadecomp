@@ -7,11 +7,6 @@ extern void PopulateSceneUnitsAtUniquePositions(u16 unit_bank, u16 placement_ban
 extern void PopulateSceneUnitBank(u16 bank);
 extern u16 ReadCurrentContentIndex(void);
 extern u8 ReadSaveByte(u16 index);
-__asm__(".global gScenePopulationContext\n.set gScenePopulationContext, 0x020020d0");
-__asm__(".global PopulateSceneUnitsAtUniquePositions\n.thumb_set PopulateSceneUnitsAtUniquePositions, 0x08124bb5");
-__asm__(".global PopulateSceneUnitBank\n.thumb_set PopulateSceneUnitBank, 0x081256d5");
-__asm__(".global ReadCurrentContentIndex\n.thumb_set ReadCurrentContentIndex, 0x0800a019");
-__asm__(".global ReadSaveByte\n.thumb_set ReadSaveByte, 0x080c95a9");
 
 u32 HandleSceneUnitPopulation(void *unused_state, const u8 *unused_command);
 u32 HandleSceneUnitPopulation(void *unused_state, const u8 *unused_command)

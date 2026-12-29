@@ -19,4 +19,3 @@ u32 ReleaseFinishedMenuResources(u8 *menu)
  }
  return 0;
 }
-asm(".global IsMenuTaskFinished\n.thumb_set IsMenuTaskFinished,0x080099a5\n.global ReleaseMenuResource\n.thumb_set ReleaseMenuResource,0x08005b41");

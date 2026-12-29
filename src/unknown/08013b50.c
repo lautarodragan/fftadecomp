@@ -11,6 +11,3 @@ u16 UpdateRequestBytePairAndReadResult(struct RequestBytePair *request)
     request->second=RequestHelper_08013ACC(request->second,request->selector);
     return RequestHelper_08013B08(request->first,request->second,request->selector);
 }
-asm(".global RequestHelper_08013AAC\n.thumb_set RequestHelper_08013AAC,0x08013aad\n"
-    ".global RequestHelper_08013ACC\n.thumb_set RequestHelper_08013ACC,0x08013acd\n"
-    ".global RequestHelper_08013B08\n.thumb_set RequestHelper_08013B08,0x08013b09\n");

@@ -8,4 +8,3 @@ u32 CoreConsumer_00099C9C(struct BattleHandleContext *context)
         return 1;
     return 0;
 }
-asm(".global GetBattleTargetHandleLowWord\n.thumb_set GetBattleTargetHandleLowWord,0x08021DE1\n");

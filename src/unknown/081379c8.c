@@ -8,4 +8,4 @@ void ClearContentRanges(struct ContentRangeSet *set)
  for(index=0;index<6;index++)
   ClearContentRange(set->entries[index].range);
 }
-__asm__(".global Registered39_001379C8\n.thumb_set Registered39_001379C8,ClearContentRanges\n.global ClearContentRange\n.thumb_set ClearContentRange,0x081378ed\n");
+asm(".global Registered39_001379C8\n.thumb_set Registered39_001379C8,ClearContentRanges\n");

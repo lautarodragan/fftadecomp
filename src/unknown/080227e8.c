@@ -1,3 +1,5 @@
+#define ADDRESS_02040000 0x02040000U
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern u8 gMenuHeapStart[];
@@ -13,11 +15,7 @@ void InitializeMenuTransitionHeap(void)
         base&=~3U;
         base+=4;
     }
-    bytes=0x02040000U-base;
+    bytes=ADDRESS_02040000-base;
     ClearMenuHeapMemory((void *)base,bytes);
     gMenuHeap=InitializeMenuHeapPool((void *)base,bytes);
 }
-__asm__(".global gMenuHeapStart\n.set gMenuHeapStart,0x020159d0\n"
-        ".global gMenuHeap\n.set gMenuHeap,0x0200f434\n"
-        ".global ClearMenuHeapMemory\n.set ClearMenuHeapMemory,0x0836d4b8\n"
-        ".global InitializeMenuHeapPool\n.thumb_set InitializeMenuHeapPool,0x080070c9\n");

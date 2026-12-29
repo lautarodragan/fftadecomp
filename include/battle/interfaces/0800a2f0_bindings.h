@@ -18,4 +18,3 @@ typedef char UnitValuePcOffset[((u32)&((struct NestedUnitValueContext *)0)->scri
 typedef char UnitValueCommandSize[(sizeof(struct NestedUnitValueCommand) == 5) ? 1 : -1];
 extern u8 *ResolveScriptUnit(u8 selector);
 extern struct CurrentScriptUnit *GetContentContextPointerAt4(void);
-__asm__(".global ResolveScriptUnit\n.thumb_set ResolveScriptUnit,0x08125579\n.global GetContentContextPointerAt4\n.thumb_set GetContentContextPointerAt4,0x08096d89");

@@ -1,7 +1,8 @@
-typedef unsigned char u8;
+
 /* The table role is not yet established. Only its observed 30-by-12 layout
  * and the tested byte-1 bit predicate are named here. */
-#define STATUS_RECORD_TABLE ((const u8 *)0x02002cc0)
+#include "symbol-map/abi.h"
+#define STATUS_RECORD_TABLE ((const u8 *)data_02002CC0)
 
 u8 CountStatusRecordsWithBits0And1(void)
 {

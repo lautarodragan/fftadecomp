@@ -40,4 +40,3 @@ TaskNode *CreateSceneDefinitionTask(u16 definition_id,void *owner,u32 argument)
  created=CreateTaskNode_08005954(gSceneDefinitionGroup,callback,payload_size,(const u32 *)&event,gManagedSceneTask);
  return created;
 }
-asm(".global gSceneDefinitions\n.set gSceneDefinitions,0x08395320\n.global gSceneDefinitionGroup\n.set gSceneDefinitionGroup,0x0200F430\n.global gManagedSceneTask\n.set gManagedSceneTask,0x020159C0\n.global CreateTaskNode_08005954\n.thumb_set CreateTaskNode_08005954,0x08005955");

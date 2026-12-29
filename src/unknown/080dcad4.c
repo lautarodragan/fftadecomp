@@ -30,12 +30,7 @@ extern void RequestRecordCommand21(const u16 *);
 extern void RequestRecordCommand(const u16 *,u32);
 extern void DispatchEnabledDefinition(u16);
 extern void RouteDefinitionRequest(s32,s32);
-asm(".global RequestRecordMode0\n.thumb_set RequestRecordMode0,0x080dd249\n"
-    ".global RequestRecordMode1\n.thumb_set RequestRecordMode1,0x080dd289\n"
-    ".global RequestRecordCommand21\n.thumb_set RequestRecordCommand21,0x080dd305\n"
-    ".global RequestRecordCommand\n.thumb_set RequestRecordCommand,0x080dd2c9\n"
-    ".global DispatchEnabledDefinition\n.thumb_set DispatchEnabledDefinition,0x08141521\n"
-    ".global RouteDefinitionRequest\n.thumb_set RouteDefinitionRequest,0x08141571\n");
+
 int ProcessStagedCoordinateCommands(void *unused,struct CommandControl *control,
                                     struct CommandStage *stage)
     __asm__("RemainingBand43_000DCAD4");

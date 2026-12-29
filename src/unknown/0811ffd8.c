@@ -234,13 +234,3 @@ typedef char WorkSize[(sizeof(CurveStageWork)==68)?1:-1];
 typedef char EventSize[(sizeof(SceneEvent)==28)?1:-1];
 typedef char CurveSize[(sizeof(Axis)==12)?1:-1];
 typedef char CoordinateStride[(sizeof(Coordinate)==4)?1:-1];
-__asm__(".global CurveStageDisplay\n.set CurveStageDisplay,0x03000940\n"
-        ".global CurveStarts\n.set CurveStarts,0x083A7928\n"
-        ".global CurveEnds\n.set CurveEnds,0x083A793C\n"
-        ".global StageLayerKinds\n.set StageLayerKinds,0x083A7950\n"
-        ".global StageChildParameters\n.set StageChildParameters,0x083A7955\n"
-        ".global StageChildTimes\n.set StageChildTimes,0x083A795A\n"
-        ".global StageChildDisplacements\n.set StageChildDisplacements,0x083A7960\n"
-        ".global StageRasterChild_0811FD75\n.thumb_set StageRasterChild_0811FD75,0x0811FD75\n");
-
-__asm__(".global RetailCall_08003508\n.thumb_set RetailCall_08003508, 0x08003509\n.global RetailCall_08003558\n.thumb_set RetailCall_08003558, 0x08003559\n.global RetailCall_080035a8\n.thumb_set RetailCall_080035a8, 0x080035a9\n.global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c, 0x08005b6d\n.global RetailCall_080d4020\n.thumb_set RetailCall_080d4020, 0x080d4021\n.global RetailCall_080d74e0\n.thumb_set RetailCall_080d74e0, 0x080d74e1\n.global RetailCall_080e051c\n.thumb_set RetailCall_080e051c, 0x080e051d\n.global RetailCall_080e0608\n.thumb_set RetailCall_080e0608, 0x080e0609\n.global RetailCall_080e064c\n.thumb_set RetailCall_080e064c, 0x080e064d\n.global RetailCall_080e0690\n.thumb_set RetailCall_080e0690, 0x080e0691\n");

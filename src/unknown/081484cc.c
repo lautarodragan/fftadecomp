@@ -12,10 +12,7 @@ extern struct RangeRequestPool gRangeRequestPool;
 extern u32 IsRangeRequestComplete(struct RangeRequestNode *request);
 extern struct RangeRequestNode *GetRangeRequestNode(struct RangeRequestNode *request);
 extern void FreeRangeRequest(void *allocator, struct RangeRequestNode *node);
-__asm__(".set gRangeRequestPool,0x03003c60\n"
-        ".thumb_set IsRangeRequestComplete,0x081485d5\n"
-        ".thumb_set GetRangeRequestNode,0x08148739\n"
-        ".thumb_set FreeRangeRequest,0x08007171");
+
 struct RangeRequestNode *ReleaseCompletedRangeRequest(struct RangeRequestNode *request)
     __asm__("CoreFrontier_001484CC");
 struct RangeRequestNode *ReleaseCompletedRangeRequest(struct RangeRequestNode *request)

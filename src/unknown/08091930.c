@@ -24,7 +24,7 @@ extern u8 gLiveCopiedState[512];
 extern CopyRoutine const gCopyRoutine;
 extern void CallCopy(void *destination, const void *source, u32 length,
                      CopyRoutine routine);
-asm(".global AdvanceOtherSnapshotMode\n.thumb_set AdvanceOtherSnapshotMode,0x080902cd\n.global AdvanceZeroSnapshotMode\n.thumb_set AdvanceZeroSnapshotMode,0x08090f71\n.global BeginConstantRangeTransition\n.thumb_set BeginConstantRangeTransition,0x081473e5\n.global BeginSavedRangeTransition\n.thumb_set BeginSavedRangeTransition,0x08147d2d\n.global IsTransitionTokenComplete\n.thumb_set IsTransitionTokenComplete,0x081485d5\n.global ReleaseTransitionToken\n.thumb_set ReleaseTransitionToken,0x081484cd\n.global gLiveCopiedState\n.set gLiveCopiedState,0x03003860\n.global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global CallCopy\n.thumb_set CallCopy,0x08142251");
+
 u8 AdvanceBattleSnapshotTransition(struct BattleTransitionSnapshot *snapshot)
 {
     if (snapshot->mode != 0)

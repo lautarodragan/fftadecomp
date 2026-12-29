@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 extern void CopyDefinitionRecordCoordinates(const u16*,u16*,u16*,u16*);
 extern void RequestCoordinateCommand(u32,s32,s32,s32,u32);
-asm(".global CopyDefinitionRecordCoordinates\n.thumb_set CopyDefinitionRecordCoordinates,0x080dbd5d\n.global RequestCoordinateCommand\n.thumb_set RequestCoordinateCommand,0x080a92e5\n");
+
 void RequestRecordCoordinateCommand(const u16 *record, u32 command) __asm__("RemainingBand43_000DD2C8");
 void RequestRecordCoordinateCommand(const u16 *record, u32 command)
 {

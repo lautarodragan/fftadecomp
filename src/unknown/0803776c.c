@@ -26,8 +26,3 @@ void RenderNativeIconTilemapAndText(u8 *buffer,u16 *tilemap,u32 icon_id,const u8
     buffer += 128;
     RenderNativeIconText(context,(u32)buffer,text,0,1);
 }
-__asm__(".global NativeIconTileScratch\n.set NativeIconTileScratch,0x02003cb0\n"
-        ".global NativeIconTextRoot\n.set NativeIconTextRoot,0x03002810\n"
-        ".global RetailCall_080cb9b0\n.thumb_set RetailCall_080cb9b0,0x080cb9b1\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n");

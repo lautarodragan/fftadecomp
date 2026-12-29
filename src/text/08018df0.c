@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
+#include "text/content_text.h"
 
 /* 0x08018DF0..0x08018E1E: 46 bytes. */
 typedef struct {
@@ -15,15 +16,16 @@ typedef struct {
 
 extern TextState08018DF0 g_state_020020D0;
 extern const u8 *const g_table_08526680[];
-extern u16 func_08018C24(u8 *destination, const u8 *source);
+extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source)
+    __asm__("func_08018C24");
 
-u32 func_08018DF0(u8 *destination)
+u32 WriteContextOrDefaultContentText(u8 *destination)
 {
     const u8 *const *strings = g_state_020020D0.strings;
 
     if (strings == 0)
-        func_08018C24(destination, g_table_08526680[0]);
+        CopyEncodedTextToBuffer(destination, g_table_08526680[0]);
     else
-        func_08018C24(destination, strings[0]);
+        CopyEncodedTextToBuffer(destination, strings[0]);
     return 0;
 }

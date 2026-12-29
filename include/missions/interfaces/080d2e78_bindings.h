@@ -12,4 +12,3 @@ typedef char MissionIdentitySize[(sizeof(struct MissionIdentity) == 2) ? 1 : -1]
 typedef char MissionDefinitionSize[(sizeof(struct MissionDefinition) == 70) ? 1 : -1];
 typedef char MissionRestrictionOffset[((u32)&((struct MissionDefinition*)0)->restriction_flags == 65) ? 1 : -1];
 extern const struct MissionDefinition gMissionDefinitions[];
-__asm__(".global gMissionDefinitions\n.set gMissionDefinitions,0x0855ae4c");

@@ -1,10 +1,11 @@
+#define ADDRESS_02015738 0x02015738
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 void SetBattleWorkFlagSix(void) __asm__("CoreConsumer_000C7378");
 void SetBattleWorkFlagSix(void)
 {
-    u8 *region = (u8 *)0x02015738;
+    u8 *region = (u8 *)ADDRESS_02015738;
     u32 current_flags;
     register u32 changed_flags __asm__("r1");
     /* Retain the native base literal plus ADD174; a defined read/write operand

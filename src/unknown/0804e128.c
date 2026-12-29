@@ -16,4 +16,3 @@ TaskNode *IsolatedCore57_0004E128(u8 mode)
  default:return create(*(TaskGroup**)(owner+8),other,152,event.words,0);
  }
 }
-__asm__(".global owner\n.set owner,0x0201f548\n.global create\n.thumb_set create,0x08005955\n.global mode10\n.thumb_set mode10,0x0804e6ed\n.global mode11\n.thumb_set mode11,0x0804e5cd\n.global mode8\n.thumb_set mode8,0x0804e859\n.global other\n.thumb_set other,0x0804e409");

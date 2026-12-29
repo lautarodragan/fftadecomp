@@ -135,23 +135,3 @@ u32 AdvanceDefinitionEffect(TaskNode *task, struct DefinitionEvent *event,
     }
     return 0;
 }
-
-asm(".global gPositionSequence\n.set gPositionSequence,0x083968C0\n"
-    ".global gMotionSequences\n.set gMotionSequences,0x08396908\n"
-    ".global gStageSequence\n.set gStageSequence,0x08396944\n"
-    ".global gBackgroundImage\n.set gBackgroundImage,0x088F4680\n"
-    ".global gPaletteSequences\n.set gPaletteSequences,0x08149C88\n"
-    ".global gAccentSequences\n.set gAccentSequences,0x08149C94\n"
-    ".global ProjectActorWithDefaultTransition\n.thumb_set ProjectActorWithDefaultTransition,0x080DD749\n"
-    ".global ApplyDefinitionRecordCurrentValue\n.thumb_set ApplyDefinitionRecordCurrentValue,0x080DE10D\n"
-    ".global SelectActorFlag256\n.thumb_set SelectActorFlag256,0x080DE3BD\n"
-    ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x080D6099\n"
-    ".global CreateDefinitionMotion\n.thumb_set CreateDefinitionMotion,0x080DCFE5\n"
-    ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x080DFD8D\n"
-    ".global SetDefinitionBackground\n.thumb_set SetDefinitionBackground,0x080D7221\n"
-    ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x080D4705\n"
-    ".global CreateDefinitionAccentTask\n.thumb_set CreateDefinitionAccentTask,0x080D4725\n"
-    ".global ResetDefinitionActor\n.thumb_set ResetDefinitionActor,0x080DF8CD\n"
-    ".global PollPositionedDefinition\n.thumb_set PollPositionedDefinition,0x080D6135\n"
-    ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x080D4775\n"
-    ".global PollDefinitionMotion\n.thumb_set PollDefinitionMotion,0x080DBA5D\n");

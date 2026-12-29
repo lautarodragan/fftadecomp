@@ -1,3 +1,5 @@
+#define ADDRESS_0200F438 0x0200f438
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct TaskNode;
@@ -26,25 +28,21 @@ u32 RouteManagedSelectionResult(struct SelectionState *state)
     if ((u8)PollManagedSelectionInput(state->controller) != 0) {
         owner = state->owner;
         if (owner != 0) {
-            result = (*(struct SelectionResult **)0x0200f438)->result;
+            result = (*(struct SelectionResult **)ADDRESS_0200F438)->result;
             if (result > 0)
                 SetManagedTaskState(owner, 259);
             else if (result == -1)
                 SetManagedTaskState(owner, 263);
         } else {
-            current = *(struct SelectionResult **)0x0200f438;
+            current = *(struct SelectionResult **)ADDRESS_0200F438;
             if (current->result == -1)
                 current->mode = 0;
         }
         return 1;
     }
     if ((input->flags & 16) != 0) {
-        if ((*(struct SelectionResult **)0x0200f438)->result <= 0)
+        if ((*(struct SelectionResult **)ADDRESS_0200F438)->result <= 0)
             QueueManagedUnitTaskTransition(GetManagedUnitTaskHandle(1), 1, 0);
     }
     return 0;
 }
-asm(".thumb_set PollManagedSelectionInput, 0x08017181\n"
-    ".thumb_set SetManagedTaskState, 0x08005ba9\n"
-    ".thumb_set GetManagedUnitTaskHandle, 0x0802d72d\n"
-    ".thumb_set QueueManagedUnitTaskTransition, 0x0802b895\n");

@@ -1,7 +1,9 @@
 #include "saves/interfaces/08121a48_bindings.h"
 
-extern u8 SceneSaveImage[];
-asm(".set SceneSaveImage,0x02000000");
+extern u8 SceneSaveImage[] asm("gEwramBase");
+extern u8 *SceneModeOwnerCell asm("gSceneLifecycle");
+extern u8 SceneModeRuntimeBytes[] asm("gSceneRuntimeBase");
+
 
 void CoreRegion_00121A48(void)
 {
@@ -12,7 +14,7 @@ void CoreRegion_00121A48(void)
     u32 context;
 
     {
-    register u8 *mode_owner asm("r0") = *(u8 **)0x020159cc;
+    register u8 *mode_owner asm("r0") = SceneModeOwnerCell;
     asm("" : "+r"(mode_owner));
     mode = mode_owner[12];
     }
@@ -22,7 +24,7 @@ void CoreRegion_00121A48(void)
         goto publish_eighteen;
     case 2:
         EnterSceneMode();
-        *(u8 *)0x0200f390 = 9;
+        SceneModeRuntimeBytes[0] = 9;
         break;
     case 4:
         {
@@ -32,7 +34,7 @@ void CoreRegion_00121A48(void)
         register u32 masked_flags asm("r0");
         register u32 clear_value asm("r2");
         BeginSceneAction(0);
-        status_base = (u8 *)0x0200f390;
+        status_base = SceneModeRuntimeBytes;
         asm("" : "+r"(status_base));
         flags_address = (u16 *)(status_base + 148);
         asm("" : "+r"(flags_address));
@@ -52,7 +54,7 @@ void CoreRegion_00121A48(void)
         ContinueSceneMode(context);
         /* Original call sequence falls through to the mode1 status write. */
     case 1:
-        *(u8 *)0x0200f390 = 0;
+        SceneModeRuntimeBytes[0] = 0;
         break;
     case 5:
     case 7:
@@ -72,7 +74,7 @@ void CoreRegion_00121A48(void)
         }
         }
 publish_eighteen:
-        *(u8 *)0x0200f390 = 18;
+        SceneModeRuntimeBytes[0] = 18;
         break;
     case 12:
         WriteSceneControl(8, 1);
@@ -80,7 +82,7 @@ publish_eighteen:
         NotifySceneCode(162);
         CompleteSceneTransition();
         {
-        register u8 *transition_base asm("r0") = (u8 *)0x0200f390;
+        register u8 *transition_base asm("r0") = SceneModeRuntimeBytes;
         u16 *transition_flags;
         register u32 prior_flags asm("r2");
         register u32 effect_mask asm("r3");
@@ -100,6 +102,6 @@ publish_eighteen:
     default:
         break;
     }
-    state_owner = *(u8 **)0x020159cc;
+    state_owner = SceneModeOwnerCell;
     state_owner[12] = 0;
 }

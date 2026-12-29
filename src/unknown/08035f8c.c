@@ -32,5 +32,3 @@ void CaptureSavedProgressCounterSnapshot(void)
     ((struct ProgressSnapshot *)gProgressContext->snapshot)->outer_counter =
         saved->outer_counter;
 }
-__asm__(".global gProgressContext\n.set gProgressContext,0x03002810\n"
-        ".global gSavedProgress\n.set gSavedProgress,0x02000000\n");

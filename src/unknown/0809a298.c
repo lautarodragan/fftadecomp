@@ -10,4 +10,3 @@ void ApplyAutomaticBattleActorVisual(struct BattleActorVisual *actor, u16 resour
 {
     ApplyActorVisualRegisters_080975DC(actor, resource, direction, 1);
 }
-asm(".thumb_set ApplyActorVisualRegisters_080975DC,0x080975dd\n");

@@ -1,61 +1,63 @@
-typedef unsigned char u8;
-struct MarkerNode { void *object; u8 active, column, row, cell; struct MarkerNode *next; };
-struct MarkerList { struct MarkerNode *head; struct MarkerNode nodes[13]; unsigned int counter; };
-extern u8 ReadMarkerMapCell_0801CC18(u8, u8);
-void CoreClosure31_000BA818(struct MarkerList *state_argument, u8 column, u8 row)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080BA818.c
+ * Original SHA-256: 6971526da8dd695d3e261e6046d0c66cde0ecc02b94ba4b882d8cb06632d2cf2
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+/* 0x080BA818..0x080BA878: 96 bytes, 47 Thumb instructions. */
+typedef struct TileNode TileNode;
+struct TileNode {
+    u32 unknown_00;
+    u8 active;
+    u8 x;
+    u8 y;
+    u8 map_value;
+    TileNode *next;
+};
+
+typedef struct {
+    TileNode *head;
+    TileNode entries[13];
+} TileList;
+
+extern u8 ReadBattleGridCellPayload(u8 x, u8 y) __asm__("func_0801CC18");
+
+static inline TileNode *find_free_node(TileList *list)
 {
-    register struct MarkerList *incoming asm("r0") = state_argument;
-    register struct MarkerList *state asm("r5");
-    register struct MarkerNode *node asm("r4");
-    /* Original 2-byte ADD captures the real state pointer after byte-argument
-       normalization. The output is actually defined; cc is overwritten. */
-    asm("add %0, %1, #0" : "=r" (state) : "r" (incoming) : "cc");
-    {
-        register int index asm("r2") = 0;
-        register u8 *probe asm("r1");
-        register unsigned int offset asm("r4");
-        asm("" : : "r" (index));
-        probe = (u8 *)state;
-        asm("" : : "r" (probe));
-        offset = 0;
-        asm("" : : "r" (offset));
-        do {
-            register unsigned int snapshot asm("r3") = offset;
-            asm("" : : "r" (snapshot));
-            if (probe[8] == 0) {
-                register unsigned int displacement asm("r0") = offset + 4;
-                asm("" : "+r" (displacement));
-                /* Original 2-byte ADD forms node = state + offset + 4. */
-                asm("add %0, %1, %2" : "=r" (node)
-                    : "r" (state), "r" (displacement) : "cc");
-                goto found;
-            }
-            probe += 12;
-            offset += 12;
-            ++index;
-        } while (index <= 12);
+    s32 i;
+    for (i = 0; i < 13; i++) {
+        if (list->entries[i].active == 0) {
+            return &list->entries[i];
+        }
     }
-    node = 0;
-found:
+    return 0;
+}
+
+void AppendBattleTileNode(TileList *list_arg, u32 x_arg, u32 y_arg) __asm__("func_080BA818");
+/* Retail relies on a free slot and preserves the empty-list next field. */
+void AppendBattleTileNode(TileList *list_arg, u32 x_arg, u32 y_arg)
+{
+    u8 x = x_arg;
+    u8 y = y_arg;
+    TileList *list = list_arg;
+    TileNode *node = find_free_node(list);
+    TileNode *tail;
+
     node->active = 1;
-    node->column = column;
-    node->row = row;
-    node->cell = ReadMarkerMapCell_0801CC18(column, row);
-    {
-    register struct MarkerNode *head asm("r0") = state->head;
-    asm("" : : "r" (head));
-    if (head == 0) {
-        state->head = node;
+    node->x = x;
+    node->y = y;
+    node->map_value = ReadBattleGridCellPayload(x, y);
+    if (list->head == 0) {
+        list->head = node;
     } else {
-        register struct MarkerNode *tail asm("r1") = head;
-        asm("" : "+r" (tail));
-        while (tail->next != 0)
+        tail = list->head;
+        while (tail->next != 0) {
             tail = tail->next;
+        }
         tail->next = node;
         node->next = 0;
     }
 }
-
-}
-
-asm(".thumb_set ReadMarkerMapCell_0801CC18,0x0801cc19\n");

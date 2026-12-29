@@ -5,25 +5,31 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
+#include "text/number_text.h"
 
 typedef struct {
     u8 unknown_00;
     u8 value;
-} NumberState080193CC;
+} StoredTextByteView;
 
-extern NumberState080193CC data_020021B4;
-extern u16 func_08018CB8(u8 *destination, s8 width);
-extern u16 func_08018ABC(u8 *destination, u32 value);
+extern StoredTextByteView StoredTextByte __asm__("data_020021B4");
+extern u16 WriteNumericWidthPrefix(u8 *destination, s8 width)
+    __asm__("func_08018CB8");
+extern u16 WriteUnsignedNumberText(u8 *destination, u32 value)
+    __asm__("func_08018ABC");
+
+/* The byte owner is unresolved; keep the reload after the width callback. */
+enum { SINGLE_DIGIT_WIDTH_PREFIX = 8 };
 
 /* Complete [0x080193CC, 0x080193FC): 48 bytes, 19 instructions. */
-u32 func_080193CC(u8 *destination)
+u32 WriteStoredByteNumberText(u8 *destination)
 {
-    NumberState080193CC *state = &data_020021B4;
+    StoredTextByteView *state = &StoredTextByte;
     u8 *cursor = destination;
 
     if (state->value < 10)
-        cursor += func_08018CB8(cursor, 8);
-    func_08018ABC(cursor, state->value);
+        cursor += WriteNumericWidthPrefix(cursor, SINGLE_DIGIT_WIDTH_PREFIX);
+    WriteUnsignedNumberText(cursor, state->value);
     return 0;
 }

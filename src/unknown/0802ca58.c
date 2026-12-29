@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target: complete [0x0802CA58, 0x0802CABC), 100 bytes, 47 instructions. */
 void func_0802CA58(u16 *tiles)

@@ -1,4 +1,5 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_0855187C 0x0855187c
 
 struct AbilityDefinition {
     u16 name_id;
@@ -21,7 +22,7 @@ struct AbilityDefinition {
 typedef char AbilityDefinitionSizeMustBe28[(sizeof(struct AbilityDefinition) == 28) ? 1 : -1];
 
 static const struct AbilityDefinition *const gAbilityDefinitions =
-    (const struct AbilityDefinition *)0x0855187c;
+    (const struct AbilityDefinition *)ADDRESS_0855187C;
 
 /* Names for selector-returned fields are cross-checked against retail callers. */
 u32 GetAbilityProperty(u16 ability_id, u8 selector)

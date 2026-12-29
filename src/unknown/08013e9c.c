@@ -2,9 +2,7 @@
 extern u32 DecodeRecordPayload(void *, const void *);
 extern u16 ExpandRecordA(void *, const void *);
 extern u16 ExpandRecordB(void *, const void *);
-asm(".thumb_set DecodeRecordPayload, 0x0800543D\n"
-    ".thumb_set ExpandRecordA, 0x08013F21\n"
-    ".thumb_set ExpandRecordB, 0x0801407D\n");
+
 u16 SceneTaskDependency_00013E9C(void *destination, const u8 *bank,
     void *scratch, u16 index, u8 *out_a, u8 *out_b)
 {

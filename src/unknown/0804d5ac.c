@@ -9,8 +9,7 @@ struct PendingFlowPrefix {
 };
 extern struct PendingFlowPrefix *gPendingFlow;
 extern void RequestSelectionTaskPhase64(TaskNode *task);
-asm(".global gPendingFlow\n.set gPendingFlow,0x0201f544\n"
-    ".global RequestSelectionTaskPhase64\n.thumb_set RequestSelectionTaskPhase64,0x0804e9b1\n");
+
 /* Store the incoming byte including its upper bits. Each child request can
  * affect the global owner/mask used by the following independent phase.
  * The real helper clears its counter then requests state64; no pointer clear. */

@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -42,46 +44,7 @@ extern u32 ReadDisplayHighMaskWord(u8);
  * BC08 stores LOW16 x/y; full signed words here preserve the native LDRSHs. */
 extern const u8 gOpeningSequence[],gInitialPalette[],gAuxiliarySequence[],gPositionedSequence[],gStageSequence[],gFollowPalette0[],gFollowPalette1[],gFollowPalette2[],gFollowModel[],gChildEntry[];
 extern const struct DefinitionResourceHeader gInitialResource;
-__asm__(
- ".global gOpeningSequence\n.set gOpeningSequence,0x8397718\n"
- ".global gInitialPalette\n.set gInitialPalette,0x8949574\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x8397760\n"
- ".global gStageSequence\n.set gStageSequence,0x83977cc\n"
- ".global gFollowPalette0\n.set gFollowPalette0,0x894959c\n"
- ".global gFollowPalette1\n.set gFollowPalette1,0x89495fc\n"
- ".global gFollowPalette2\n.set gFollowPalette2,0x8948684\n"
- ".global gFollowModel\n.set gFollowModel,0x88f54a0\n"
- ".global gChildEntry\n.set gChildEntry,0x80e7131\n"
- ".global gInitialResource\n.set gInitialResource,0x88ed538\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global InitializeDefinitionRamp\n.thumb_set InitializeDefinitionRamp,0x80e0609\n"
- ".global AdvanceDefinitionRamp\n.thumb_set AdvanceDefinitionRamp,0x80e064d\n"
- ".global IsDefinitionRampComplete\n.thumb_set IsDefinitionRampComplete,0x80e0691\n"
- ".global ConfigureDefinitionResourceCoordinates\n.thumb_set ConfigureDefinitionResourceCoordinates,0x80d49fd\n"
- ".global CreateDefinitionResource\n.thumb_set CreateDefinitionResource,0x80d4b65\n"
- ".global SetDefinitionResourceEnabled\n.thumb_set SetDefinitionResourceEnabled,0x800bda5\n"
- ".global PublishDefinitionResourcePosition\n.thumb_set PublishDefinitionResourcePosition,0x800bc09\n"
- ".global ReleaseDefinitionResource\n.thumb_set ReleaseDefinitionResource,0x80d4d15\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global ConfigureDefinitionAuxiliary\n.thumb_set ConfigureDefinitionAuxiliary,0x80d3f85\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global CreateParameterizedPaletteTask\n.thumb_set CreateParameterizedPaletteTask,0x80d4725\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global PollPaletteArray\n.thumb_set PollPaletteArray,0x80d48dd\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global PollPositionedDefinitionTask\n.thumb_set PollPositionedDefinitionTask,0x80d6135\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
-);
+
 s32 AdvanceAuthoredRampedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E72B4");
 s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
@@ -116,7 +79,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
    work->model=model;
    SetDefinitionResourceEnabled(model,1);
    mask=ReadDisplayHighMaskWord(2);
-   display=(u16 *)0x03000940;
+   display=(u16 *)ADDRESS_03000940;
    value=*display;value|=mask;*display=value;
    work->palettes[0]=CreateDefinitionPaletteTask(gInitialPalette,parent);
    auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -146,7 +109,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   ReleaseDefinitionResource(work->model,0);
   work->model=palette;
   mask=ReadDisplayHighMaskWord(2);
-  display=(u16 *)0x03000940;
+  display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;*display=value;
   PlaceDefinitionResource(gFollowModel,1,3,(s16)work->x,(s16)(work->y-10),(u32)palette);
   work->palettes[0]=CreateDefinitionPaletteTask(gFollowPalette0,parent);
@@ -203,7 +166,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   u32 mask;u16 value;u16 *display;
   if((u8)PollPaletteArray((void **)work->palettes,3)==0)break;
   mask=ReadDisplayHighMaskWord(3);
-  display=(u16 *)0x03000940;
+  display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;*display=value;
   if((u8)PollDefinitionTaskArray(work->children,2)!=0)event->phase=2;
   break;

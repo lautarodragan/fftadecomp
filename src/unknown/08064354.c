@@ -7,8 +7,7 @@ typedef unsigned short u16;
 struct ChoiceState { u16 state, count, continuation[0]; };
 extern struct ChoiceState *gChoiceContext;
 extern void *CreateChoiceMenu(unsigned int mode);
-asm(".global gChoiceContext\n.set gChoiceContext,0x0200f450\n"
-    ".global CreateChoiceMenu\n.thumb_set CreateChoiceMenu,0x08064fa1\n");
+
 void RemainingCore48_00064354(void)
 {
     void *menu;

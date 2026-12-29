@@ -2,7 +2,7 @@ typedef unsigned char u8;
 struct CursorKeyState { u8 prefix[10]; u8 initial_delay; u8 repeat_delay; };
 #define CURSOR_KEYS (&gSavedCursorKeys)
 extern struct CursorKeyState gSavedCursorKeys;
-__asm__(".global gSavedCursorKeys\n.set gSavedCursorKeys,0x03000000");
+
 
 /* Saved Cursor Spd mode selects two ordered key timing bytes. */
 void ApplySavedCursorSpeed(u8 mode)

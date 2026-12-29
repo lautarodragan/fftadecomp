@@ -41,4 +41,3 @@ void RefreshSaveRestoreSlotTileStyles(u8 *context,u32 mode)
         WriteNativeTilePairs(layer,destination,tile,11,0xB000);
     }
 }
-__asm__(".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n.global RetailCall_0808b7c0\n.thumb_set RetailCall_0808b7c0,0x0808b7c1");

@@ -14,4 +14,3 @@ u32 CoreRegion_00126910(u32 ignored,Event *incoming,Work *incoming_work){
  }
  return0: return 0;
 }
-asm(".global Unit\n.thumb_set Unit,0x8125579\n.global Registry\n.thumb_set Registry,0x8096d7d\n.global Actor\n.thumb_set Actor,0x8099561\n.global Prepare\n.thumb_set Prepare,0x8126765\n.global Flag\n.thumb_set Flag,0x8148601\n.global Slot\n.thumb_set Slot,0x8121c99\n.global Value\n.thumb_set Value,0x8022239\n");

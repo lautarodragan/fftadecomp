@@ -17,6 +17,3 @@ void EraseAllSaveSectorsWithRetries(void)
         }
     }
 }
-asm(".global SaveSectorAction\n.set SaveSectorAction,0x0200f37c\n"
-    ".global WaitForVBlankEdges\n.thumb_set WaitForVBlankEdges,0x080033c9\n"
-    ".global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n");

@@ -53,7 +53,7 @@ typedef char Offset_raw_tags[(u32)&((struct BattleRecordPackingView *)0)->raw_ta
 typedef char Offset_raw_count[(u32)&((struct BattleRecordPackingView *)0)->raw_count == 0x54e8 ? 1 : -1];
 extern struct BattleRecordPackingView gBattleRecordPackingView;
 extern void (*const CopyBattleRecordBytes)(void *destination, const void *source, u32 bytes);
-__asm__(".global gBattleRecordPackingView\n.set gBattleRecordPackingView,0x020101f8\n.global CopyBattleRecordBytes\n.set CopyBattleRecordBytes,0x0836d4bc\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");
+
 void PackCurrentBattleActionRecord(void)
 {
     gBattleRecordPackingView.count.fields.low = gBattleRecordPackingView.raw_value;

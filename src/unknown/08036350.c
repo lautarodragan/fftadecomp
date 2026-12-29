@@ -1,3 +1,4 @@
+#define ADDRESS_02002C10 0x02002c10
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -8,7 +9,7 @@ extern volatile u8 gEwramBase[];
 u32 ResolveCurrentSceneSelector(u32 selector_value)
 {
     u8 selector = (u8)selector_value;
-    register volatile u8 *record_table __asm__("r3") = (volatile u8 *)0x02002c10;
+    register volatile u8 *record_table __asm__("r3") = (volatile u8 *)ADDRESS_02002C10;
     register u32 first_flag_offset __asm__("r1");
     register volatile u8 *first_flag_ptr __asm__("r0");
     register volatile u8 *second_base __asm__("r0");

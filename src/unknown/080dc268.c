@@ -20,4 +20,3 @@ void *CreateActorLayer3Effect(void *actor,void *bufferA,void *bufferB,u8 mode,vo
  event.data=&init;
  return CreateTask(ActorEffectCallback,44,&event,parent);
 }
-__asm__(".global CreateTask\n.thumb_set CreateTask,0x08005b6d\n.global ActorEffectCallback\n.thumb_set ActorEffectCallback,0x080db541\n");

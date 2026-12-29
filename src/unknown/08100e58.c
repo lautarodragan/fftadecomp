@@ -43,11 +43,3 @@ u32 AdvanceSelectedRecordChildSequence(TaskNode *parent,SelectedChildEvent *even
  }
  return 0;
 }
-
-__asm__(
- ".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer,0x080DD47D\n"
- ".global AdvanceCurrentSequenceState\n.thumb_set AdvanceCurrentSequenceState,0x080D38B5\n"
- ".global CreateOppositePhaseTask\n.thumb_set CreateOppositePhaseTask,0x08005B6D\n"
- ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x080E051D\n"
- ".global SelectedRecordChildCallback\n.thumb_set SelectedRecordChildCallback,0x080E3789\n"
-);

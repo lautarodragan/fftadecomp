@@ -6,7 +6,7 @@ extern u8 *gMenuContext;
 extern int GetLastMenuRow(void *);
 extern void PlayMenuSound(unsigned);
 extern void RebuildMenuView(void *);
-__asm__(".global gMenuContext\n.set gMenuContext,0x0200f44c\n.global GetLastMenuRow\n.thumb_set GetLastMenuRow,0x08017be9\n.global PlayMenuSound\n.thumb_set PlayMenuSound,0x08141541\n.global RebuildMenuView\n.thumb_set RebuildMenuView,0x0806025d");
+
 void NavigateMenuPage(u8 *view,u8 direction)
 {
     u8 *widget=view+60;

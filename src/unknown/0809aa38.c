@@ -13,7 +13,7 @@ typedef u32 (*NodeVisitor)(struct LinkedNode *, const struct WordVisitor *);
 extern void VisitActorNodes(const struct ListOwner *, NodeVisitor, struct WordVisitor *);
 extern u32 VisitActorNodeWord(struct LinkedNode *, const struct WordVisitor *);
 extern u32 AppendActorPointer(struct Actor *, struct ActorCollection *);
-asm(".global VisitActorNodes\n.thumb_set VisitActorNodes,0x080c7cc1\n.global VisitActorNodeWord\n.thumb_set VisitActorNodeWord,0x0809abe9\n.global AppendActorPointer\n.thumb_set AppendActorPointer,0x0809ac21");
+;
 /* Preserve the original bounded stack extent; list maximum is not established. */
 struct Actor *FindBattleActorByUnitSelector(struct ActorListContext *context,
     u8 selector)

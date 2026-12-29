@@ -16,4 +16,3 @@ void AppendDefinitionTransitionTarget(struct TaskNode *task,void *slot,u16 offse
         state->count++;
     }
 }
-__asm__(".global GetTransitionTaskPayload\n.thumb_set GetTransitionTaskPayload,0x08005bfd");

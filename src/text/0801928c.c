@@ -5,21 +5,24 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "ffta/types.h"
 
-typedef struct TextState {
+typedef struct IndexedTextStateView {
     u8 unknown_0000[0x21C6];
     u8 text_index;
-} TextState;
+} IndexedTextStateView;
 
-extern TextState g_state_02000000;
-extern const u8 *const data_08569034[];
-extern u16 func_08018C24(u8 *destination, const u8 *source);
+extern IndexedTextStateView IndexedTextState __asm__("g_state_02000000");
+extern const u8 *const ContextIndexedTextPointers[] __asm__("data_08569034");
+extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source)
+    __asm__("func_08018C24");
 
 /* 0801928C..080192C0: 52 bytes, 18 instructions. */
-u32 func_0801928C(u8 *destination)
+u32 WriteContextIndexedPointerText(u8 *destination) __asm__("func_0801928C");
+
+u32 WriteContextIndexedPointerText(u8 *destination)
 {
-    if (g_state_02000000.text_index != 0)
-        func_08018C24(destination, data_08569034[g_state_02000000.text_index]);
+    if (IndexedTextState.text_index != 0)
+        CopyEncodedTextToBuffer(destination, ContextIndexedTextPointers[IndexedTextState.text_index]);
     return 0;
 }

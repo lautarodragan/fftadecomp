@@ -9,8 +9,8 @@ typedef char CountOffset[(u32)&((struct InventoryContext*)0)->category_counts==0
 extern struct InventoryContext *gInventoryContext;
 /* The existing ASM sound helper consumes low16 of the caller's full register. */
 extern void PlayInventoryNavigationSound(u32);
-__asm__(".global gInventoryContext\n.set gInventoryContext,0x03002818");
-__asm__(".global PlayInventoryNavigationSound\n.thumb_set PlayInventoryNavigationSound,0x08141541");
+
+
 
 u32 SelectPreviousAvailableInventoryCategory(void);
 u32 SelectPreviousAvailableInventoryCategory(void)

@@ -20,4 +20,3 @@ u32 ApplySceneCoordinatePathOperands(struct SceneCommandOwner *owner, const u8 *
     CreateSceneCoordinateRequest(owner, unit_selector, path_selector, (u8)delay, tail);
     return 0x115;
 }
-asm(".global CreateSceneCoordinateRequest\n.thumb_set CreateSceneCoordinateRequest,0x08127b41\n");

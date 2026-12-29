@@ -1,3 +1,5 @@
+#define ADDRESS_020020D0 0x020020d0
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct TaskNode;
@@ -30,7 +32,7 @@ extern void UpdateSecondaryTaskContents(struct UnitTaskPayload *);
 extern void DrawSecondaryTaskContents(struct UnitTaskPayload *);
 extern void PlayTaskSound(u32);
 extern u32 InvokeTaskCallback(struct TaskNode *, struct UnitTaskRequest *);
-__asm__(".global gUnitTaskContext\n.set gUnitTaskContext,0x0200f440\n.global gInputState\n.set gInputState,0x03000000\n.global InitializeSecondaryTaskPosition\n.thumb_set InitializeSecondaryTaskPosition,0x0802d521\n.global PrepareSecondaryTaskContents\n.thumb_set PrepareSecondaryTaskContents,0x0802c169\n.global UpdateSecondaryTaskContents\n.thumb_set UpdateSecondaryTaskContents,0x0802c271\n.global DrawSecondaryTaskContents\n.thumb_set DrawSecondaryTaskContents,0x0802c399\n.global PlayTaskSound\n.thumb_set PlayTaskSound,0x08141521\n.global InvokeTaskCallback\n.thumb_set InvokeTaskCallback,0x08005c05");
+
 typedef char unit_offset_check[(u32)&((struct UnitTaskPayload *)0)->unit==12?1:-1];
 typedef char status_offset_check[(u32)&((struct UnitTaskPayload *)0)->status==18?1:-1];
 typedef char request_size_check[sizeof(struct UnitTaskRequest)==28?1:-1];
@@ -101,7 +103,7 @@ u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
             PlayTaskSound(156);
             {
                 /* Keep the observed settings root before its byte181 field. */
-                register u8 *selection __asm__("r1") = (u8 *)0x020020d0;
+                register u8 *selection __asm__("r1") = (u8 *)ADDRESS_020020D0;
                 __asm__("" : "+r"(selection));
                 selection += 181;
                 *selection ^= 1;

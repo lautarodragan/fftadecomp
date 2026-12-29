@@ -1,5 +1,7 @@
 #include "abi/interfaces/080bc878_bindings.h"
 
+extern unsigned char gBattleNodeWorkspace[];
+
 void InitializeBattleRecordCallbackContext(void *current_node,
                                            const void *selected_record,
                                            u32 state_word, u32 option_word)
@@ -17,7 +19,7 @@ void InitializeBattleRecordCallbackContext(void *current_node,
     state_byte = (u8)state_word;
     option_byte = (u8)option_word;
     clear_callback_cell = &gBattleCallbackContextClear;
-    context = (u8 *)0x02010130;
+    context = (u8 *)gBattleNodeWorkspace;
 
     (*clear_callback_cell)(context, 192);
     InitializeBattleCallbackContextBody(

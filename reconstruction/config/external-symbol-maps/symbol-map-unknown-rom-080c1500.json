@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gReadBattleRawUnitAttributeView": {
-      "address": 33620472,
-      "kind": "data"
-    }
-  }
-}

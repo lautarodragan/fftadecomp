@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "jobs/unit_field_access.h"
+#include "ffta/unsigned_types.h"
 typedef short s16;
 typedef int s32;
 struct Unit;
@@ -9,11 +9,11 @@ extern int UnitField27HasBit13(const struct Unit *unit);
 extern int UnitField27HasBit15(const struct Unit *unit);
 extern u8 GetGameFlag(u16 flag);
 extern u8 ReadSaveByte(u16 index);
-__asm__(".global ReadUnitField\n.thumb_set ReadUnitField, 0x80c7ea5");
-__asm__(".global UnitField27HasBit13\n.thumb_set UnitField27HasBit13, 0x80c8261");
-__asm__(".global UnitField27HasBit15\n.thumb_set UnitField27HasBit15, 0x80c8241");
-__asm__(".global GetGameFlag\n.thumb_set GetGameFlag, 0x80c9541");
-__asm__(".global ReadSaveByte\n.thumb_set ReadSaveByte, 0x80c95a9");
+
+
+
+
+
 
 
 /* Progression/status eligibility followed by a live-field capped adjustment. */

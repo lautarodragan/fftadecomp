@@ -1,3 +1,6 @@
+#define ADDRESS_0836D4BC 0x0836d4bc
+#define ADDRESS_083A3D20 0x083a3d20
+
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
 typedef struct Event {u16 phase,unknown2;void *record;u32 word8,word12,word16;u16 mode,unknown22;u32 word24;} Event;
 typedef struct Config {u16 unknown0,value;u8 unknown4[5];u8 flag;u8 unknown10[10];} Config;
@@ -20,7 +23,7 @@ s32 RemainingBand43_0011584C(void *parent,Event *event,Work *work)
         work->record=event->record;
         work->count=RetailCall_080d8858(work->record,0);
         if(work->count==0) break;
-        (*(CopyFunction*)0x0836d4bc)(&work->configuration,(const void*)0x083a3d20,20);
+        (*(CopyFunction*)ADDRESS_0836D4BC)(&work->configuration,(const void*)ADDRESS_083A3D20,20);
         switch(work->mode) {
         case 0: break;
         case 1: work->configuration.value=7;break;
@@ -88,12 +91,3 @@ s32 RemainingBand43_0011584C(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RetailCall_080d8858\n.thumb_set RetailCall_080d8858,0x080d8859\n");
-asm(".global RetailCall_080d8b4c\n.thumb_set RetailCall_080d8b4c,0x080d8b4d\n");
-asm(".global RetailCall_080db838\n.thumb_set RetailCall_080db838,0x080db839\n");
-asm(".global RetailCall_080dba5c\n.thumb_set RetailCall_080dba5c,0x080dba5d\n");
-asm(".global RetailCall_080dcfe4\n.thumb_set RetailCall_080dcfe4,0x080dcfe5\n");
-asm(".global RetailCall_080dd4a4\n.thumb_set RetailCall_080dd4a4,0x080dd4a5\n");
-asm(".global RetailCall_080dd4b4\n.thumb_set RetailCall_080dd4b4,0x080dd4b5\n");
-asm(".global RetailCall_08142250\n.thumb_set RetailCall_08142250,0x08142251\n");
-asm(".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n");

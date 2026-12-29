@@ -26,7 +26,3 @@ extern const struct ContentUnitDefinitionBank ContentUnitDefinitionBanks[];
 extern struct ContentUnitRecord ContentUnitPool[12];
 extern u32 LoadContentUnitRecords(const struct ContentUnitDefinitionBank *bank, struct ContentUnitRecord *records, int maximum);
 extern struct PreparedUnitNode *AppendContentUnit(u32 receiver, struct ContentUnitRecord *record);
-__asm__(".global ContentUnitDefinitionBanks\n.set ContentUnitDefinitionBanks, 0x0854cd54\n"
-        ".global ContentUnitPool\n.set ContentUnitPool, 0x02002fc4\n"
-        ".thumb_set LoadContentUnitRecords, 0x080ca745\n"
-        ".thumb_set AppendContentUnit, 0x08092441");

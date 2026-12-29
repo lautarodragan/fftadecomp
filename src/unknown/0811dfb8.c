@@ -35,7 +35,3 @@ u32 AdvanceActorDefinition395(void *owner,struct SceneContext *context,struct De
     }
     return 0;
 }
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global ActorPhaseSequenceCallbackSymbol\n.thumb_set ActorPhaseSequenceCallbackSymbol,0x080e5f51");

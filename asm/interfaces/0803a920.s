@@ -1,0 +1,6 @@
+.syntax unified
+.thumb
+.global CountNeighborCategory
+.thumb_set CountNeighborCategory, 0x0803a7c1
+.global gTwoMatchRules
+.set gTwoMatchRules, 0x08391be8

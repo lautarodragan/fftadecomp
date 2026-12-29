@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gDialogTextContext": {
-      "address": 33591692,
-      "kind": "data"
-    }
-  }
-}

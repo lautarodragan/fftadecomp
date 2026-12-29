@@ -1,0 +1,4 @@
+.syntax unified
+.thumb
+.global ReadUnitCellPolicyFromSignedCoordinates
+.thumb_set ReadUnitCellPolicyFromSignedCoordinates, 0x08131be1

@@ -103,21 +103,21 @@ u32 AdvanceActorSequenceTransitionToFollowUp122(TaskNode *task,struct Transition
     }
     return 0;
 }
-__asm__(".global CreateTransitionInitial\n.thumb_set CreateTransitionInitial,0x80e03f9");
-__asm__(".global CleanupTransitionInputs\n.thumb_set CleanupTransitionInputs,0x80d38b5");
-__asm__(".global PollTransitionInitial\n.thumb_set PollTransitionInitial,0x80e05dd");
-__asm__(".global CountTransitionTargets\n.thumb_set CountTransitionTargets,0x80d8859");
-__asm__(".global CreateTransitionActorSequence\n.thumb_set CreateTransitionActorSequence,0x80ddf69");
-__asm__(".global SetTransitionActorOption\n.thumb_set SetTransitionActorOption,0x80de3bd");
-__asm__(".global DestroyTransitionActorSequence\n.thumb_set DestroyTransitionActorSequence,0x80dba51");
-__asm__(".global ReplaceTransitionActorSequence\n.thumb_set ReplaceTransitionActorSequence,0x80de4f5");
-__asm__(".global CreateTransitionStage\n.thumb_set CreateTransitionStage,0x80dfd8d");
-__asm__(".global IsTransitionActorFinished\n.thumb_set IsTransitionActorFinished,0x80de1f1");
-__asm__(".global TransitionDefinitionChild\n.thumb_set TransitionDefinitionChild,0x80e6e11");
-__asm__(".global CreateTransitionTask\n.thumb_set CreateTransitionTask,0x8005b6d");
-__asm__(".global PollTransitionFollowup\n.thumb_set PollTransitionFollowup,0x80e051d");
-__asm__(".global TransitionInitialResource\n.set TransitionInitialResource,0x839c82c");
-__asm__(".global TransitionSetupResource\n.set TransitionSetupResource,0x839c85c");
-__asm__(".global TransitionReplacementResource\n.set TransitionReplacementResource,0x839c860");
-__asm__(".global TransitionStageResource\n.set TransitionStageResource,0x839c864");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

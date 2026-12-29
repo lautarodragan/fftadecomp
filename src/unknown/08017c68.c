@@ -97,9 +97,3 @@ void AdvanceManagedSelectionWidget(struct SelectionWidget *widget)
         }
     }
 }
-
-asm(".global SelectionPhaseDurations\n.set SelectionPhaseDurations, 0x0836d674\n"
-    ".global SelectionPhaseSteps\n.set SelectionPhaseSteps, 0x0836d644\n"
-    ".global SelectionWidgetUnsignedRemainder\n"
-    ".thumb_set SelectionWidgetUnsignedRemainder, 0x08142b29\n"
-    ".global DispatchSelectionWidget\n.thumb_set DispatchSelectionWidget, 0x08142249\n");

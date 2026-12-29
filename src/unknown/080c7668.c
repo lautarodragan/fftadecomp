@@ -12,7 +12,7 @@ extern u8 gBattlePayloadContext[];
 extern CopyRoutine const gCopyBytesRoutine;
 extern void CallCopyRoutine(void *, const void *, u32, CopyRoutine);
 extern void InitializePayloadOperation(void *, const void *, u16, u8);
-asm(".global gLivePayloadSource\n.set gLivePayloadSource,0x02000000\n.global gBattlePayloadScratch\n.set gBattlePayloadScratch,0x02015960\n.global gBattlePayloadContext\n.set gBattlePayloadContext,0x020158b4\n.global gCopyBytesRoutine\n.set gCopyBytesRoutine,0x0836d4bc\n.global CallCopyRoutine\n.thumb_set CallCopyRoutine,0x08142251\n.global InitializePayloadOperation\n.thumb_set InitializePayloadOperation,0x080c5d61");
+
 
 void BeginBattlePayloadOperation(u8 mode)
 {

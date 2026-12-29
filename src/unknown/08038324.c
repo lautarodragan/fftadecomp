@@ -8,7 +8,7 @@
 /* Complete [0x08038324, 0x080384F0): 460 bytes.
  * Conditional ordinary helper transport and local BIOS source units.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x88];

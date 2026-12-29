@@ -24,6 +24,3 @@ void UpdateAuthoredSceneRing(SceneRingObject *objects,u8 radius)
         entry->angle += 2;
     }
 }
-__asm__(".global RetailCall_08007A60\n.thumb_set RetailCall_08007A60,0x08007A61\n"
-        ".global RetailCall_08007A4C\n.thumb_set RetailCall_08007A4C,0x08007A4D\n"
-        ".global RetailCall_080107D4\n.thumb_set RetailCall_080107D4,0x080107D5");

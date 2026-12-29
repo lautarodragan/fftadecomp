@@ -10,7 +10,7 @@ struct MissionRuntime {
     struct MissionQueueNode *queue_head;
 };
 extern struct MissionRuntime gMissionRuntime;
-asm(".global gMissionRuntime\n.set gMissionRuntime,0x02000000");
+
 
 /* Queue ownership and validity come from the existing mission producer. */
 u8 *FindLiveMissionRecord(u16 identifier)

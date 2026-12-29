@@ -1,7 +1,34 @@
-#include "abi/interfaces/08036034_bindings.h"
+#include "ffta/unsigned_types.h"
+typedef signed int s32;
+/* Read-only view of the packed ID; remaining record fields are not modeled. */
+struct MissionRecord { u16 identifier:10; u16 remaining_bits:6; } __attribute__((packed));
+typedef char PackedIdView[(sizeof(struct MissionRecord)==2)?1:-1];
+struct MissionCollectionState {
+    u8 unknown00[36];
+    struct MissionRecord *cached[16];
+    u8 snapshot100;
+    u8 snapshot101;
+    u8 unknown102[70];
+    u8 collected_count;
+};
+struct MissionCollectionRoot { u32 unknown00; struct MissionCollectionState *state; };
+typedef char CachedOffset[((u32)&((struct MissionCollectionState *)0)->cached==36)?1:-1];
+typedef char SnapshotOffset[((u32)&((struct MissionCollectionState *)0)->snapshot100==100)?1:-1];
+typedef char CountOffset[((u32)&((struct MissionCollectionState *)0)->collected_count==172)?1:-1];
+extern struct MissionCollectionRoot *MissionCollectionRoot;
 
-u32 RefreshMissionRecordCollection(u32 mode) __asm__("CoreRegion_00036034");
-u32 RefreshMissionRecordCollection(u32 mode)
+u32 MissionSnapshotsDiffer(void);
+void ReloadMissionSnapshotFromSave(void);
+u32 CollectUpdatedMissionRecords(struct MissionRecord **output,u32 limit,u32 refresh);
+s32 StoreCachedMissionRecord(struct MissionRecord *record);
+
+
+
+
+
+
+u32 CoreRegion_00036034(u32 mode) ;
+u32 CoreRegion_00036034(u32 mode)
 {
     struct MissionRecord *scratch[16];
     struct MissionRecord **cursor;

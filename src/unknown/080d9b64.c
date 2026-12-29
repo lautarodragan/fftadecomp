@@ -21,7 +21,3 @@ TaskNode *PollAndReleaseDefinitionObjectTask(TaskNode *task)
     }
     return task;
 }
-
-asm(".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x8005bb1\n"
-    ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x8005b59\n"
-    ".global GetTaskPayload\n.thumb_set GetTaskPayload,0x8005bfd\n");

@@ -20,12 +20,8 @@ extern union ControllerState *controller;
 extern void InitializeBattleUnitRecord(void *,const void *,u32,u32);
 extern void SetGameFlagInBuffer(u16,u16,u8 *);
 extern u32 PrepareSaveSlot(u8,struct SaveImage *);
-asm(".global live_save\n.set live_save,0x02000000\n.global snapshot_save\n.set snapshot_save,0x02003cb0\n.global controller\n.set controller,0x0200f450\n.global PrepareSaveSlot\n.thumb_set PrepareSaveSlot,0x0813b0d5");
-asm(".global SetGameFlagInBuffer\n.thumb_set SetGameFlagInBuffer,0x080c960d");
 extern const u32 copy_options;
-asm(".global copy_options\n.set copy_options,0x0836d4bc");
 extern void InvokeControllerCallback(u32,ControllerCallback);
-asm(".global InvokeControllerCallback\n.thumb_set InvokeControllerCallback,0x08142249");
 typedef char SaveImageCopySize[sizeof(struct SaveImage)==0x3ca8?1:-1];
 
 void RestoreSelectedSaveRecordGroups(void)

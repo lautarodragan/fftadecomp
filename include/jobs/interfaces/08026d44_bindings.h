@@ -42,18 +42,6 @@ extern u32 TestDefinitionCode(const void *);
 extern u32 TestDefinitionRange(u16);
 extern u32 TestSpecialContext(const void *);
 
-__asm__(".global QualifiesRecord\n.thumb_set QualifiesRecord,0x080cd561\n"
-        ".global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n"
-        ".global GetAbilityProperty\n.thumb_set GetAbilityProperty,0x080ccd51\n"
-        ".global IsSelectedContextActive\n.thumb_set IsSelectedContextActive,0x080cdb3d\n"
-        ".global MeasureDefinitionValue\n.thumb_set MeasureDefinitionValue,0x080258c5\n"
-        ".global SelectedContextCondition\n.thumb_set SelectedContextCondition,0x080cd95d\n"
-        ".global MetricFromContent\n.thumb_set MetricFromContent,0x080161bd\n"
-        ".global SelectedContextFlag\n.thumb_set SelectedContextFlag,0x080cd95d\n"
-        ".global TestDefinitionClass\n.thumb_set TestDefinitionClass,0x08026a7d\n"
-        ".global TestDefinitionValue\n.thumb_set TestDefinitionValue,0x080267ed\n"
-        ".global TestDefinitionCode\n.thumb_set TestDefinitionCode,0x08026839\n"
-        ".global TestDefinitionRange\n.thumb_set TestDefinitionRange,0x080268dd\n"
-        ".global TestSpecialContext\n.thumb_set TestSpecialContext,0x08026ab9");
+
 
 #endif

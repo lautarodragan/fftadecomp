@@ -4,10 +4,16 @@
 struct MissionPackedId { u16 mission_id:10; u16 other_bits:6; } __attribute__((packed));
 typedef char MissionPackedIdSize[(sizeof(struct MissionPackedId)==2)?1:-1];
 
-#define TEXT_CONTEXT ((volatile u8 *)0x020020d0)
-#define JOB_CONTENT_POINTERS ((const u32 *)0x085567f0)
-#define CONTEXT_COUNT (*(volatile const u8 *)0x020021c6)
-#define CONTEXT_INDEXED_WORDS ((const u32 *)0x08569034)
+#define ADDRESS_020020D0 0x020020d0
+#define ADDRESS_085567F0 0x085567f0
+#define ADDRESS_020021C6 0x020021c6
+#define ADDRESS_08569034 0x08569034
+#define ADDRESS_08526680 0x08526680
+#define ADDRESS_085568F8 0x085568f8
+#define TEXT_CONTEXT ((volatile u8 *)ADDRESS_020020D0)
+#define JOB_CONTENT_POINTERS ((const u32 *)ADDRESS_085567F0)
+#define CONTEXT_COUNT (*(volatile const u8 *)ADDRESS_020021C6)
+#define CONTEXT_INDEXED_WORDS ((const u32 *)ADDRESS_08569034)
 #define SELECTED_RECORD_ID(record) \
     ((u16)(((record)[0] | ((u16)((record)[1] & 3) << 8)) & 0x03ff))
 
@@ -34,7 +40,7 @@ u32 WriteMissionConditionalByteText(u8 *output)
 
     if (value == 0xff) {
         CopyEncodedTextToBuffer(output,
-            (const u8 *)*(const volatile u32 *)0x08526680);
+            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
         return 8;
     }
 
@@ -79,7 +85,7 @@ u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
     content_index = (u16)DecodeMissionItemId(field);
     if (content_index == 0) {
         CopyEncodedTextToBuffer(output,
-            (const u8 *)*(const volatile u32 *)0x08526680);
+            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
         return 0;
     }
 
@@ -99,7 +105,7 @@ u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
     if (GetMissionProperty(SELECTED_RECORD_ID(record),
                            (u8)(selector + 1)) != 0) {
         output += (u16)CopyEncodedTextToBuffer(
-            output, (const u8 *)*(const volatile u32 *)0x085568f8);
+            output, (const u8 *)*(const volatile u32 *)ADDRESS_085568F8);
     }
 
     if (first_property != 0)

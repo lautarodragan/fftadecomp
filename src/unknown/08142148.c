@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete [0x08142148,0x08142160), 24 bytes, 9 reached instructions.
  * The indirect call transports the incoming R0 word under ordinary ARM ABI. */

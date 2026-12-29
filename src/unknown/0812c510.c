@@ -10,4 +10,3 @@ void StartGameImageTransition(u8 *context)
     event[1] = (u32)context;
     CreateSceneGroup(GameImageTransitionCallback, 92, event, 0);
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set GameImageTransitionCallback,0x0812c2b9\n");

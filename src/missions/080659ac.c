@@ -17,7 +17,6 @@ extern u8 ProcessInput(struct State *);
 extern void AdvanceContinuation(struct State *);
 extern void PrepareState(struct State *);
 
-asm(".global gRoot\n.set gRoot,0x0200f454\n.global gView\n.set gView,0x020020d0\n.global AllocateTaskBytes\n.thumb_set AllocateTaskBytes,0x8005b29\n.global FreeTaskBytes\n.thumb_set FreeTaskBytes,0x8005b41\n.global PollDialog\n.thumb_set PollDialog,0x8011861\n.global ReadDialogResult\n.thumb_set ReadDialogResult,0x8013381\n.global SetDialogFrame\n.thumb_set SetDialogFrame,0x8013391\n.global OpenDialog\n.thumb_set OpenDialog,0x8061565\n.global ProcessInput\n.thumb_set ProcessInput,0x8066ad1\n.global AdvanceContinuation\n.thumb_set AdvanceContinuation,0x8066bc5\n.global PrepareState\n.thumb_set PrepareState,0x80688d1\n");
 int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *state)
 {
     u8 result;

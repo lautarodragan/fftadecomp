@@ -15,4 +15,3 @@ void RenderSceneTextAndMarker(u8 *context)
     SpriteBank(*(void **)(context+664),240,154,0,0,1,0,0,576,0,0);
     SpriteActive(SceneMarker,SceneMarkerPositions[*(s8 *)(context+758)],8,0,0,0,0,0,0,0,0);
 }
-asm(".set SceneBackground,0x083a8298\n.set SceneMarker,0x083a82ec\n.set SceneMarkerPositions,0x083a8295\n.thumb_set SpriteActive,0x08001f35\n.thumb_set SpriteBank,0x08001cf1\n.thumb_set RenderEncodedSprites,0x0812addd\n");

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "RefreshActorDirectionForFlags": {
-      "address": 135127673,
-      "kind": "thumb"
-    }
-  }
-}

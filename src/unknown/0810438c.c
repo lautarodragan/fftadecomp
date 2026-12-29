@@ -120,18 +120,3 @@ u32 AdvanceTimedTripleResourceEffectSequence(TaskNode *task,struct TripleEvent *
     }
     return 0;
 }
-__asm__(".global CreateTripleInitial\n.thumb_set CreateTripleInitial,0x80e03f9");
-__asm__(".global CleanupTripleInputs\n.thumb_set CleanupTripleInputs,0x80d38b5");
-__asm__(".global PollTripleInitial\n.thumb_set PollTripleInitial,0x80e05dd");
-__asm__(".global TriggerTriplePositionEffect\n.thumb_set TriggerTriplePositionEffect,0x80d8925");
-__asm__(".global CreateTripleStage\n.thumb_set CreateTripleStage,0x80dfd8d");
-__asm__(".global ReadTripleRecordPosition\n.thumb_set ReadTripleRecordPosition,0x80d8c59");
-__asm__(".global CreateTripleObject\n.thumb_set CreateTripleObject,0x80d5cc1");
-__asm__(".global InitializeTripleRamp\n.thumb_set InitializeTripleRamp,0x80e0609");
-__asm__(".global UpdateTripleResources\n.thumb_set UpdateTripleResources,0x81042c9");
-__asm__(".global TripleFollowupChild\n.thumb_set TripleFollowupChild,0x80e8b25");
-__asm__(".global CreateTripleChild\n.thumb_set CreateTripleChild,0x8005b6d");
-__asm__(".global PollTripleChild\n.thumb_set PollTripleChild,0x80e051d");
-__asm__(".global TripleInitialResource\n.set TripleInitialResource,0x839f488");
-__asm__(".global TripleStageResource\n.set TripleStageResource,0x839f4b8");
-__asm__(".global TripleObjectResource\n.set TripleObjectResource,0x8506ba8");

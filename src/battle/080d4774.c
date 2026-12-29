@@ -1,28 +1,30 @@
-#include "engine/tasks/task_tree.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080D4774.c
+ * Original SHA-256: beb80993cd2175e9769483bc6692df168ce622a689b0368a78943a10fc159471
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
 
-extern u32 IsTaskStateTwo(const TaskNode *task);
-extern void RemoveCurrentGroupTask(TaskNode *task);
+/* 0x080D4774..0x080D47A0: 44 bytes, 20 instructions. */
+extern u32 IsTaskStateTwo(void *task) __asm__("func_08005BB0");
+extern void RemoveCurrentGroupTask(void *task) __asm__("func_08005B58");
 
-TaskNode *PollAndReleaseDefinitionPalette(TaskNode *task)
+static inline u8 PaletteTaskIsStateTwo(void *task)
 {
-    if (task != 0) {
-        u32 completed;
-        if (IsTaskStateTwo(task) != 0) {
-            /* Keep this native assignment after the predicate branch. */
-            asm volatile ("movs %0,#1" : "=r" (completed) : : "cc");
-        } else {
-            /* The native false arm explicitly defines zero before the join. */
-            asm volatile ("movs %0,#0" : "=r" (completed) : : "cc");
-        }
-        /* Preserve the defined full Boolean value at its original shared test. */
-        asm("" : "+r" (completed));
-        if (completed != 0) {
-            RemoveCurrentGroupTask(task);
-            return 0;
-        }
+    if (IsTaskStateTwo(task)) {
+        return 1;
+    }
+    return 0;
+}
+
+void *PollAndReleaseDefinitionPaletteTask(void *task) __asm__("func_080D4774");
+void *PollAndReleaseDefinitionPaletteTask(void *task)
+{
+    if (task && PaletteTaskIsStateTwo(task)) {
+        RemoveCurrentGroupTask(task);
+        return 0;
     }
     return task;
 }
-
-asm(".global IsTaskStateTwo\n.thumb_set IsTaskStateTwo,0x08005BB1\n"
-    ".global RemoveCurrentGroupTask\n.thumb_set RemoveCurrentGroupTask,0x08005B59\n");

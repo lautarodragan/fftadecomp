@@ -71,13 +71,3 @@ void InitializeNativeResourcePanel(void)
     resource=LoadNativePanelResource(scratch,62,3);
     WriteNativePanelTileSequence(tile_flags,tiles,resource,1);
 }
-__asm__(".global NativePanelSceneContext\n.set NativePanelSceneContext,0x03002818\n"
-        ".global NativePanelBufferState\n.set NativePanelBufferState,0x03002740\n"
-        ".global NativePanelLayouts\n.set NativePanelLayouts,0x030009e0\n"
-        ".global NativePanelResourceScratch\n.set NativePanelResourceScratch,0x02003cb0\n"
-        ".global RetailCall_0808a268\n.thumb_set RetailCall_0808a268,0x0808a269\n"
-        ".global RetailCall_08016344\n.thumb_set RetailCall_08016344,0x08016345\n"
-        ".global RetailCall_08016560\n.thumb_set RetailCall_08016560,0x08016561\n"
-        ".global RetailCall_0808b8e4\n.thumb_set RetailCall_0808b8e4,0x0808b8e5\n"
-        ".global RetailCall_08018524\n.thumb_set RetailCall_08018524,0x08018525\n"
-        ".global RetailCall_08035678\n.thumb_set RetailCall_08035678,0x08035679\n");

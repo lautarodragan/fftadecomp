@@ -1,12 +1,14 @@
+#define ADDRESS_02015738 0x02015738
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern void ResetSerialSession(void);
-__asm__(".global ResetSerialSession\n.thumb_set ResetSerialSession, 0x08004cd5");
+
 
 void RequestBattleWorkSerialReset(void) __asm__("CoreFrontier_000C738C");
 void RequestBattleWorkSerialReset(void)
 {
-    register u8 *region __asm__("r0") = (u8 *)0x02015738;
+    register u8 *region __asm__("r0") = (u8 *)ADDRESS_02015738;
     register u8 *flags_address __asm__("r2");
     u32 current_flags;
     register u32 masked_flags __asm__("r0");

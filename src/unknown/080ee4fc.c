@@ -19,31 +19,7 @@ extern TaskNode * PollAndReleaseDefinitionMotion(TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void * CopyBytes(void *,const void *,u32);
 extern const u8 gOpeningSequence[],gOffsets[],gFirstProjection[],gSecondProjection[],gMotionRows[],gStageSequence[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global ReadDefinitionTargetRowCount\n.thumb_set ReadDefinitionTargetRowCount,0x80dd495\n"
- ".global CreateProjectedAuthoredSequence\n.thumb_set CreateProjectedAuthoredSequence,0x80eee51\n"
- ".global CreateAuthoredOwnerOpening\n.thumb_set CreateAuthoredOwnerOpening,0x80eeef1\n"
- ".global IsActionEffectChildAtState258\n.thumb_set IsActionEffectChildAtState258,0x80eef31\n"
- ".global PollAndReleaseAuthoredOperation\n.thumb_set PollAndReleaseAuthoredOperation,0x80eef6d\n"
- ".global ProjectActorWithDefaultTransition\n.thumb_set ProjectActorWithDefaultTransition,0x80dd749\n"
- ".global HasDefinitionTargetNegativeProperty\n.thumb_set HasDefinitionTargetNegativeProperty,0x80dd5ed\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global PollAndReleasePositionedDefinitionTask\n.thumb_set PollAndReleasePositionedDefinitionTask,0x80d6135\n"
- ".global CreateDefinitionMotionTask\n.thumb_set CreateDefinitionMotionTask,0x80dcfe5\n"
- ".global PollAndReleaseDefinitionMotion\n.thumb_set PollAndReleaseDefinitionMotion,0x80dba5d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global CopyBytes\n.thumb_set CopyBytes,0x81443fd\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x83996fc\n"
- ".global gOffsets\n.set gOffsets,0x8149d08\n"
- ".global gFirstProjection\n.set gFirstProjection,0x839972c\n"
- ".global gSecondProjection\n.set gSecondProjection,0x839978c\n"
- ".global gMotionRows\n.set gMotionRows,0x83997d4\n"
- ".global gStageSequence\n.set gStageSequence,0x83997fc\n"
-);
+
 typedef char WorkSize[sizeof(struct SequenceWork)==72?1:-1];
 s32 AdvanceAuthoredTargetPropertySequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EE4FC");
 s32 AdvanceAuthoredTargetPropertySequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)

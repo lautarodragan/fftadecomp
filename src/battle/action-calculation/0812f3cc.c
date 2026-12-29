@@ -7,9 +7,9 @@ typedef char StateOffset[(OFF(struct WorkRamView,state)==0x2190)?1:-1];
 extern struct WorkRamView WorkRam;
 extern u8 SaveByte(u16 index);
 extern u32 UnitField(const struct Unit *,u8 selector);
-__asm__(".global WorkRam\n.set WorkRam,0x02000000");
-__asm__(".thumb_set SaveByte,0x080c95a9");
-__asm__(".thumb_set UnitField,0x080c7ea5");
+
+
+
 
 
 /* The state numbers are preserved; their gameplay labels are not inferred. */

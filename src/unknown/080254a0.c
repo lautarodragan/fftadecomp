@@ -17,8 +17,7 @@ struct SelectionStatus {
 
 extern struct ActiveSelection *gActiveSelection;
 extern struct SelectionStatus gSelectionStatus;
-__asm__(".global gActiveSelection\n.set gActiveSelection,0x0200f438\n"
-        ".global gSelectionStatus\n.set gSelectionStatus,0x0200f390\n");
+
 
 typedef char selection_value_offset[
     ((u32)&((struct ActiveSelection *)0)->selected_value == 20) ? 1 : -1];

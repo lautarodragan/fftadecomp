@@ -25,4 +25,3 @@ void TaskConstructor45_000292E0(u8 *object)
         ++index;
     } while (index <= 1);
 }
-asm(".set ActionPairAssetA,0x08391544\n.set ActionPairAssetB,0x08391530\n.thumb_set DrawActionPair_08001F34,0x08001f35\n");

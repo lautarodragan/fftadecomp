@@ -1,5 +1,5 @@
-#ifndef FFTA_FDAB0_SEQUENCE_H
-#define FFTA_FDAB0_SEQUENCE_H
+#ifndef WORKER6_FDAB0_SEQUENCE_H
+#define WORKER6_FDAB0_SEQUENCE_H
 #include "ffta/unsigned_types.h"
 typedef struct TaskNode TaskNode;
 typedef struct EventRecord {

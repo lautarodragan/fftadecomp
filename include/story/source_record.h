@@ -16,6 +16,7 @@ typedef struct SceneStateSourcePrefix {
     SceneSourceRecord *source_records;
 } SceneStateSourcePrefix;
 
-#define SCENE_STATE_SOURCE_POINTER ((SceneStateSourcePrefix **)0x03002810)
+#define FFTA_SCENE_SOURCE_RECORD_ADDRESS_03002810 0x03002810
+#define SCENE_STATE_SOURCE_POINTER ((SceneStateSourcePrefix **)FFTA_SCENE_SOURCE_RECORD_ADDRESS_03002810)
 
 #endif

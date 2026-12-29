@@ -432,14 +432,6 @@ pop_phase:
     return 1;
 }
 
-asm(".global RetailCall_080cd92c\n.thumb_set RetailCall_080cd92c,0x080cd92d\n"
-    ".global RetailCall_080cdadc\n.thumb_set RetailCall_080cdadc,0x080cdadd\n"
-    ".global RetailCall_08099c1c\n.thumb_set RetailCall_08099c1c,0x08099c1d\n"
-    ".global RetailCall_0809836c\n.thumb_set RetailCall_0809836c,0x0809836d\n"
-    ".global RetailCall_0809a570\n.thumb_set RetailCall_0809a570,0x0809a571\n"
-    ".global RetailCall_080a92e4\n.thumb_set RetailCall_080a92e4,0x080a92e5\n"
-    ".global RetailCall_08141520\n.thumb_set RetailCall_08141520,0x08141521\n"
-    ".global RetailCall_08099c64\n.thumb_set RetailCall_08099c64,0x08099c65\n");
+
 
 /* Standard signed-division runtime, bound to the original Thumb callee. */
-asm(".global __divsi3\n.thumb_set __divsi3,0x081426b9\n");

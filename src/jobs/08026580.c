@@ -1,7 +1,10 @@
 #include "jobs/interfaces/08026580_bindings.h"
-#define GLOBAL_CONTEXT (*(u8 **)0x0200f438)
-#define CONTENT_WORDS ((const u8 *)0x08527244)
-#define CONTENT_POINTERS ((const u8 *const *)0x085567f0)
+extern u8 *gContextSlot_0200F438;
+#define GLOBAL_CONTEXT (gContextSlot_0200F438)
+extern const u8 gContentBytes_08527244[];
+#define CONTENT_WORDS (&gContentBytes_08527244[0])
+extern const u8 *const gContentPointers_085567F0[];
+#define CONTENT_POINTERS (&gContentPointers_085567F0[0])
 
 #define UPDATE_MAXIMUM(number) \
     { \

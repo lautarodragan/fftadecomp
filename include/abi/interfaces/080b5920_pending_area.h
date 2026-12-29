@@ -18,11 +18,11 @@ typedef struct TargetRequest {
     u16 slot,action;
 } TargetRequest;
 typedef struct CandidatePoint {s8 x,y;u8 unknown[2];} CandidatePoint;
-void *AllocateScratch(u32) __asm__("0x08022840");
-void FreeScratch(void*) __asm__("0x08022854");
-u32 DirectionFromDelta(s32,s32) __asm__("0x0809d6bc");
-s32 CollectTargetPoints(TargetRequest*,s32,u32,CandidatePoint*) __asm__("0x080b4a1c");
-Actor *FindTargetAt(void*,s32,s32) __asm__("0x0809961c");
-u32 HasPendingEffect(void*,void*,u32,u32) __asm__("0x080b4c90");
+void *AllocateScratch(u32) __asm__("AllocateScratch");
+void FreeScratch(void*) __asm__("FreeScratch");
+u32 DirectionFromDelta(s32,s32) __asm__("DirectionFromDelta");
+s32 CollectTargetPoints(TargetRequest*,s32,u32,CandidatePoint*) __asm__("CollectTargetPoints");
+Actor *FindTargetAt(void*,s32,s32) __asm__("FindTargetAt");
+u32 HasPendingEffect(void*,void*,u32,u32) __asm__("HasPendingEffect");
 typedef char RequestSize[(sizeof(TargetRequest)==12)?1:-1];
 typedef char WorkspaceOffset[((u32)&((Actor*)0)->workspace==128)?1:-1];

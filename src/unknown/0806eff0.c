@@ -10,7 +10,7 @@ struct NativeShopTextStrip {
     u8 y;
 };
 extern void DrawNativeShopStrip(void *, u32, u32, u32, u32);
-__asm__(".global DrawNativeShopStrip\n.thumb_set DrawNativeShopStrip,0x0802B2E9\n");
+
 void RenderNativeShopTextStrip(struct NativeShopTextStrip *strip)
     __asm__("SceneTaskDependency_0006EFF0");
 void RenderNativeShopTextStrip(struct NativeShopTextStrip *strip)

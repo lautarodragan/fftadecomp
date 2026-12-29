@@ -4,11 +4,7 @@ extern u8 *SceneDisplayRoot;
 extern u16 *GetWindowCell(u32,u32,u32,u32);
 extern void DrawWindowTileRun(u32,u16 *,u32,u32,u32);
 extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
-__asm__(".global UnitMenuLabels\n.set UnitMenuLabels,0x085668b0\n"
-        ".global SceneDisplayRoot\n.set SceneDisplayRoot,0x03002818\n"
-        ".global GetWindowCell\n.thumb_set GetWindowCell,0x0808b8e5\n"
-        ".global DrawWindowTileRun\n.thumb_set DrawWindowTileRun,0x0808b7c1\n"
-        ".global DrawUnitMenuLabel\n.thumb_set DrawUnitMenuLabel,0x08015111");
+
 void RefreshUnitByte6LabelStyle(u8 *unit) __asm__("CoreScene34_000750D8");
 void RefreshUnitByte6LabelStyle(u8 *unit)
 {

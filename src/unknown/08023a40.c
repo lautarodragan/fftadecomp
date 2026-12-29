@@ -43,4 +43,3 @@ finish:
     }
     return 19;
 }
-__asm__(".global gSelectionRequest\n.set gSelectionRequest,0x0200f390\n.global BeginManagedSelection\n.thumb_set BeginManagedSelection,0x0802542d\n.global ServiceManagedSelection\n.thumb_set ServiceManagedSelection,0x08025465");

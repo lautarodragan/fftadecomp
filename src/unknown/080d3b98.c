@@ -10,10 +10,7 @@ extern const struct DefinitionEntry DefinitionEntries[];
 extern struct NestedRecord *GetRecordNestedPointer(void *context);
 extern struct Unit *GetNestedRecordUnit(struct NestedRecord *record);
 extern u8 UnitField03InRange6To18(const struct Unit *unit);
-__asm__(".global DefinitionEntries\n.set DefinitionEntries, 0x083947d8\n"
-        ".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer, 0x080dd47d\n"
-        ".global GetNestedRecordUnit\n.thumb_set GetNestedRecordUnit, 0x080dd479\n"
-        ".global UnitField03InRange6To18\n.thumb_set UnitField03InRange6To18, 0x080c8385");
+
 
 u32 IsDefinitionUnitGateBlocked(void *context, u16 definition_id)
     __asm__("CoreContinuation_000D3B98");

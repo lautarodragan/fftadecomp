@@ -11,8 +11,10 @@ typedef struct {
     u32 word_08;
 } TextCallbackContext;
 
-#define TEXT_CONTEXT ((volatile TextCallbackContext *)0x020020d0)
-#define DEFAULT_CONTENT_TEXT (*(const u8 *const *)0x08526680)
+#define ADDRESS_020020D0 0x020020d0
+#define ADDRESS_08526680 0x08526680
+#define TEXT_CONTEXT ((volatile TextCallbackContext *)ADDRESS_020020D0)
+#define DEFAULT_CONTENT_TEXT (*(const u8 *const *)ADDRESS_08526680)
 
 #if defined(CONTEXT_WORD_08_NUMBER)
 u32 WriteContextWord08AsNumber(u8 *output)

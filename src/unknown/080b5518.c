@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef signed int s32;
 struct BattlePairRecord { u32 actor; u32 unknown4; u16 x; u16 unknown10; u16 y; };
 extern u32 QueryBattlePairCode(u32,u32,u32,s32,s32,s32,s32);
-__asm__(".global QueryBattlePairCode\n.thumb_set QueryBattlePairCode,0x0812eacd");
+
 u32 TestBattlePairCode(struct BattlePairRecord *first,struct BattlePairRecord *second,u16 code) __asm__("CoreRegion30_000B5518");
 u32 TestBattlePairCode(struct BattlePairRecord *first,struct BattlePairRecord *second,u16 code)
 {

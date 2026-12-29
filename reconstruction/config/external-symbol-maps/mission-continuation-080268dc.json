@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gProgressCollectionRecords": {
-      "address": 33566328,
-      "kind": "data"
-    }
-  }
-}

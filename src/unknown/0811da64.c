@@ -73,17 +73,17 @@ u32 AdvanceThreeStageActorSequence(void *owner,struct SceneContext *context,stru
     }
     return 0;
 }
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70,0x080d7a71");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC,0x080d7abd");
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global RetailCall_080DE390\n.thumb_set RetailCall_080DE390,0x080de391");
-__asm__(".global RetailCall_080DE488\n.thumb_set RetailCall_080DE488,0x080de489");
-__asm__(".global RetailCall_080DFA70\n.thumb_set RetailCall_080DFA70,0x080dfa71");
-__asm__(".global FirstActorStageSymbol\n.thumb_set FirstActorStageSymbol,0x0811d5fd");
-__asm__(".global MiddleActorStageSymbol\n.thumb_set MiddleActorStageSymbol,0x0811d73d");
-__asm__(".global FinalActorStageSymbol\n.thumb_set FinalActorStageSymbol,0x0811d8a5");
-__asm__(".global gActorPrelude\n.set gActorPrelude,0x083a6eb4");
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".global gStageVramA\n.set gStageVramA,0x0600d7c0");
 __asm__(".global gStageVramB\n.set gStageVramB,0x06005000");

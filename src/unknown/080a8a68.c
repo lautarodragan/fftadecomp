@@ -10,4 +10,3 @@ u32 PollMergedBattleResultWorkspace(struct BattleResultWorkspace *workspace,
     return (u8)PollBattleResultWorkspace(workspace, (u16)argument1,
                                         (u16)argument2);
 }
-asm(".global PollBattleResultWorkspace\n.thumb_set PollBattleResultWorkspace,0x080A75BD\n");

@@ -1,0 +1,18 @@
+.syntax unified
+.thumb
+.global AbilityOutputContains
+.thumb_set AbilityOutputContains, 0x08133f49
+.global CanUseAbilityInCollectionMode
+.thumb_set CanUseAbilityInCollectionMode, 0x08133e19
+.global HasAbilityInventoryItem
+.thumb_set HasAbilityInventoryItem, 0x080cb2b5
+.global IsUnitAbilityListEntryAvailable
+.thumb_set IsUnitAbilityListEntryAvailable, 0x080cd561
+.global ReadAbilityInventoryItem
+.thumb_set ReadAbilityInventoryItem, 0x080cb389
+.global ReadUnitAbilityList
+.thumb_set ReadUnitAbilityList, 0x080cce61
+.global UnitAbilityCollectionBlocked
+.thumb_set UnitAbilityCollectionBlocked, 0x080c8299
+.global UnitUsesInventoryAbilityMapping
+.thumb_set UnitUsesInventoryAbilityMapping, 0x08133bc5

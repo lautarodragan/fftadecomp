@@ -23,4 +23,3 @@ u32 InitializeReadyPanel(u8 *object) {
  }
  return 0;
 }
-asm(".global PanelOwner\n.set PanelOwner,0x0200f44c\n.global RetailCall_080099a4\n.thumb_set RetailCall_080099a4,0x080099a5\n.global RetailCall_0806025c\n.thumb_set RetailCall_0806025c,0x0806025d\n.global RetailCall_0805f670\n.thumb_set RetailCall_0805f670,0x0805f671\n");

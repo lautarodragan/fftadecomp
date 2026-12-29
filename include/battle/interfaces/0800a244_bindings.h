@@ -23,6 +23,3 @@ extern u8 UnitStateE8HasBit6(const void *unit);
 extern u8 UnitStateE9HasBit0(const void *unit);
 extern u8 UnitStateE9HasBit3(const void *unit);
 extern u8 UnitStateE9HasBit4(const void *unit);
-__asm__(".global ResolveScriptUnit\n.thumb_set ResolveScriptUnit,0x08125579");
-
-__asm__(".global UnitField27HasBit5\n.thumb_set UnitField27HasBit5,0x080c8349\n.global UnitField27HasBit8\n.thumb_set UnitField27HasBit8,0x080c8365\n.global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9");

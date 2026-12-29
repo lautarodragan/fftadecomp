@@ -6,4 +6,3 @@ u8 PollBattleRecordWorkset(struct BattleRecordWorkset *workset)
 {
     return (u8)StepExistingBattleWorkset(workset);
 }
-asm(".global StepExistingBattleWorkset\n.thumb_set StepExistingBattleWorkset,0x080bd8cd\n");

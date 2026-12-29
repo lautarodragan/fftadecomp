@@ -1,3 +1,6 @@
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_08112CCD 0x08112ccd
+
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
 typedef struct Event {u16 phase,unknown2;u32 opaque4[4];u16 x,y;u32 opaque24;} Event;
 typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
@@ -14,7 +17,7 @@ void RetailCall_08003558(s32,u8);
 void *RetailCall_080e051c(void*);
 s32 RemainingBand43_00112E88(void*,Event*,Work*);
 
-#define CONTROL (*(volatile u16*)0x03000940)
+#define CONTROL (*(volatile u16*)ADDRESS_03000940)
 /* Authored captured-coordinate layer sequence; opaque child event is untouched. */
 s32 RemainingBand43_00112E88(void *parent,Event *event,Work *work)
 {
@@ -26,7 +29,7 @@ s32 RemainingBand43_00112E88(void *parent,Event *event,Work *work)
         break;
     case 1: break;
     case 256:
-        work->child=RetailCall_08005b6c((Callback)0x08112ccd,32,&child_event,parent);
+        work->child=RetailCall_08005b6c((Callback)ADDRESS_08112CCD,32,&child_event,parent);
         work->timer=30;
         event->phase++;
         break;
@@ -67,11 +70,3 @@ s32 RemainingBand43_00112E88(void *parent,Event *event,Work *work)
     }
     return 0;
 }
-asm(".global RetailCall_08003558\n.thumb_set RetailCall_08003558,0x08003559\n");
-asm(".global RetailCall_080035a8\n.thumb_set RetailCall_080035a8,0x080035a9\n");
-asm(".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n");
-asm(".global RetailCall_080d74e0\n.thumb_set RetailCall_080d74e0,0x080d74e1\n");
-asm(".global RetailCall_080e051c\n.thumb_set RetailCall_080e051c,0x080e051d\n");
-asm(".global RetailCall_080e0608\n.thumb_set RetailCall_080e0608,0x080e0609\n");
-asm(".global RetailCall_080e064c\n.thumb_set RetailCall_080e064c,0x080e064d\n");
-asm(".global RetailCall_080e0690\n.thumb_set RetailCall_080e0690,0x080e0691\n");

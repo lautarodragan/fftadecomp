@@ -4,7 +4,7 @@ extern u32 ReadMapCellKind(u32,u32);
 extern void ReadMapCellPosition(u32,u32,u32,s16*,s16*,s16*);
 extern void ProjectBattlePoint(s16,s16,s16,u16*,u16*,u16*);
 extern u32 ConfigurePositionTransition(int,int,u32,u32,u32);
-__asm__(".global ReadMapCellKind\n.thumb_set ReadMapCellKind,0x0801cc19\n.global ReadMapCellPosition\n.thumb_set ReadMapCellPosition,0x0801ca79\n.global ProjectBattlePoint\n.thumb_set ProjectBattlePoint,0x0801c919\n.global ConfigurePositionTransition\n.thumb_set ConfigurePositionTransition,0x0801bb95");
+
 u32 QueryTilePositionBoundary(u32 x_word,u32 y_word) __asm__("RemainingBand43_000D8510");
 u32 QueryTilePositionBoundary(u32 x_word,u32 y_word)
 {

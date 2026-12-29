@@ -1,3 +1,7 @@
+#define ADDRESS_0839C4E8 0x0839C4E8
+#define ADDRESS_0839C544 0x0839C544
+#define ADDRESS_0839C54C 0x0839C54C
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef struct TaskNode TaskNode;
@@ -49,7 +53,7 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
         work->record=event->record;
         count=4;
         if(work->variant!=0) count=0;
-        work->initial=CreatePairedTargetInitial(work->record,(const void *)0x0839C4E8,count,0,0,task);
+        work->initial=CreatePairedTargetInitial(work->record,(const void *)ADDRESS_0839C4E8,count,0,0,task);
         break;
     }
     case 1:
@@ -67,7 +71,7 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
             break;
         }
         work->actor_sequence=CreatePairedTargetActorSequence(work->record,&work->actor,32775,2,
-                              &work->ready,(const void *)0x0839C544,3,variant,task);
+                              &work->ready,(const void *)ADDRESS_0839C544,3,variant,task);
         event->phase++;
         break;
     }
@@ -88,7 +92,7 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
         if((u8)IsPairedTargetQueuePending()!=0) break;
         primary_event.record=work->record;
         work->primary=CreatePairedTargetTask(PairedPrimaryChild,52,&primary_event,task);
-        work->stage=CreatePairedTargetStage((const void *)0x0839C54C,1,4,0,task);
+        work->stage=CreatePairedTargetStage((const void *)ADDRESS_0839C54C,1,4,0,task);
         event->phase++;
         break;
     }
@@ -135,19 +139,3 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
     }
     return 0;
 }
-__asm__(".global CreatePairedTargetInitial\n.thumb_set CreatePairedTargetInitial,0x80e03f9");
-__asm__(".global CleanupPairedTargetInputs\n.thumb_set CleanupPairedTargetInputs,0x80d38b5");
-__asm__(".global PollPairedTargetInitial\n.thumb_set PollPairedTargetInitial,0x80e05dd");
-__asm__(".global CountPairedTargetDirect\n.thumb_set CountPairedTargetDirect,0x80dd495");
-__asm__(".global CreatePairedTargetActorSequence\n.thumb_set CreatePairedTargetActorSequence,0x80ddf69");
-__asm__(".global AdvancePairedTargetRecord\n.thumb_set AdvancePairedTargetRecord,0x80d8cd5");
-__asm__(".global IsPairedTargetQueuePending\n.thumb_set IsPairedTargetQueuePending,0x80d8b4d");
-__asm__(".global PairedPrimaryChild\n.thumb_set PairedPrimaryChild,0x80f9525");
-__asm__(".global PairedSecondaryChild\n.thumb_set PairedSecondaryChild,0x80f9839");
-__asm__(".global CreatePairedTargetTask\n.thumb_set CreatePairedTargetTask,0x8005b6d");
-__asm__(".global CreatePairedTargetStage\n.thumb_set CreatePairedTargetStage,0x80dfd8d");
-__asm__(".global PollPairedTargetPrimary\n.thumb_set PollPairedTargetPrimary,0x80e051d");
-__asm__(".global CountPairedTargetEligible\n.thumb_set CountPairedTargetEligible,0x80d8859");
-__asm__(".global PollPairedTargetChildren\n.thumb_set PollPairedTargetChildren,0x80e0571");
-__asm__(".global GetPairedTarget\n.thumb_set GetPairedTarget,0x80dd4a5");
-__asm__(".global IsPairedTargetActorFinished\n.thumb_set IsPairedTargetActorFinished,0x80de1f1");

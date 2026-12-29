@@ -3,9 +3,7 @@ typedef signed short s16;
 extern void SplitNativeDialogRecordId(u32,u8 *,u16 *);
 extern void InitializeNativeDialogRecord(void *,u32,u32,void *,void *,u32,u32,u32,u32,u32);
 extern void SetNativeDialogOutputFlags(u16);
-__asm__(".global SplitNativeDialogRecordId\n.thumb_set SplitNativeDialogRecordId,0x08019A51\n"
-        ".global InitializeNativeDialogRecord\n.thumb_set InitializeNativeDialogRecord,0x0801174D\n"
-        ".global SetNativeDialogOutputFlags\n.thumb_set SetNativeDialogOutputFlags,0x0801339D\n");
+
 void OpenNativeDialogRecordAtY(void *,u16,void *,void *,u16)
     __asm__("SceneTaskDependency_00019AE4");
 void OpenNativeDialogRecordAtY(void *object,u16 record_id,

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "UpdateSelectionWidget": {
-      "address": 134315113,
-      "kind": "thumb"
-    }
-  }
-}

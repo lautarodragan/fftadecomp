@@ -2,7 +2,7 @@
 extern u8 *PairContext;
 extern u8 DisplayShadow[];
 extern void Call_08022854(void *);
-__asm__(".global PairContext\n.set PairContext,0x0200F444\n.global DisplayShadow\n.set DisplayShadow,0x03000940\n.global Call_08022854\n.thumb_set Call_08022854,0x08022855");
+
 void CoreFrontier_0002F4F4(void)
 {
  if(PairContext) {

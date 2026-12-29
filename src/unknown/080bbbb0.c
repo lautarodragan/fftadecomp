@@ -13,7 +13,7 @@ struct BattlePhaseRecord {
 typedef char RecordViewIs84Bytes[sizeof(struct BattlePhaseRecord) == 84 ? 1 : -1];
 extern MemoryRoutine const gClearBytesRoutine;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
-asm(".global gClearBytesRoutine\n.set gClearBytesRoutine,0x0836d4b8\n.global CallMemoryRoutine\n.thumb_set CallMemoryRoutine,0x0814224d");
+
 
 void InitializeBattlePhaseRecord(struct BattlePhaseRecord *record, void *source, u16 value)
 {

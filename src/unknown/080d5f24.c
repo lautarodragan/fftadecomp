@@ -22,5 +22,3 @@ u32 PollAndReleaseDefinitionWorkset(void **resources,u16 count)
     }
     return all_complete;
 }
-asm(".global IsDefinitionResourceComplete\n.thumb_set IsDefinitionResourceComplete,0x08010ff1\n"
-    ".global RemoveDefinitionResource\n.thumb_set RemoveDefinitionResource,0x08011429\n");

@@ -56,4 +56,3 @@ u32 UpdateRepeatSelection(u8 *object) {
  }
  return 0;
 }
-asm(".global Input\n.set Input,0x03000000\n.global Owner\n.set Owner,0x0200f44c\n.global RetailCall_080023d0\n.thumb_set RetailCall_080023d0,0x80023d1\n.global RetailCall_08017b68\n.thumb_set RetailCall_08017b68,0x8017b69\n.global RetailCall_08017be8\n.thumb_set RetailCall_08017be8,0x8017be9\n.global RetailCall_08017b50\n.thumb_set RetailCall_08017b50,0x8017b51\n.global RetailCall_08017af4\n.thumb_set RetailCall_08017af4,0x8017af5\n.global RetailCall_08017a90\n.thumb_set RetailCall_08017a90,0x8017a91\n.global RetailCall_0805f774\n.thumb_set RetailCall_0805f774,0x805f775\n.global RetailCall_0805f708\n.thumb_set RetailCall_0805f708,0x805f709\n.global RetailCall_08141540\n.thumb_set RetailCall_08141540,0x8141541\n");

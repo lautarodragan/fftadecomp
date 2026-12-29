@@ -5,7 +5,7 @@ struct Collection { struct TreeNode **cursor; u32 count; };
 typedef u32 (*CollectionVisitor)(struct TreeNode *, struct Collection *);
 extern u32 AppendCollectedNode(struct TreeNode *, struct Collection *);
 extern void TraverseCollectedNodes(struct Container *, CollectionVisitor, struct Collection *);
-__asm__(".global AppendCollectedNode\n.thumb_set AppendCollectedNode,0x080c7e69\n.global TraverseCollectedNodes\n.thumb_set TraverseCollectedNodes,0x080c7d19");
+
 u32 TreeCollectInOrder(struct Container *container, struct TreeNode **output)
 {
     struct Collection collection;

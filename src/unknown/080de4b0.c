@@ -33,6 +33,3 @@ TaskNode *CreateDefinitionRecordTask(void *record, u8 *completion, u8 mode,
     event[1] = (u32)&startup;
     return CreateTaskInCurrentGroup(DefinitionRecordCallback,16,event,parent);
 }
-
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global DefinitionRecordCallback\n.thumb_set DefinitionRecordCallback,0x80dda95\n");

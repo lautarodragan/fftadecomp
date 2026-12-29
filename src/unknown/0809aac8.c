@@ -9,10 +9,9 @@ struct ActorCollection { s32 count; struct Actor **next; };
 typedef u32 (*ActorCallback)(struct Actor *, struct ActorCollection *);
 struct WordVisitor { struct ActorCollection *argument; ActorCallback callback; };
 typedef u32 (*NodeVisitor)(struct LinkedNode *, const struct WordVisitor *);
-extern void VisitActorNodes(const struct ListOwner *, NodeVisitor, struct WordVisitor *);
-extern u32 VisitActorNodeWord(struct LinkedNode *, const struct WordVisitor *);
-extern u32 AppendActorPointer(struct Actor *, struct ActorCollection *);
-asm(".global VisitActorNodes\n.thumb_set VisitActorNodes,0x080c7cc1\n.global VisitActorNodeWord\n.thumb_set VisitActorNodeWord,0x0809abe9\n.global AppendActorPointer\n.thumb_set AppendActorPointer,0x0809ac21");
+extern void VisitLinkedNodes(const struct ListOwner *, NodeVisitor, struct WordVisitor *);
+extern u32 VisitListOwnerWord(struct LinkedNode *, const struct WordVisitor *);
+extern u32 ContentAppendCallback(struct Actor *, struct ActorCollection *);
 /* Thirteen pointers is the original stack extent, not a proven list maximum. */
 void ClearCollectedBattleActorRecords(struct ActorListContext *context)
 {
@@ -22,10 +21,10 @@ void ClearCollectedBattleActorRecords(struct ActorListContext *context)
     ActorCallback callback;
     collection.count = 0;
     collection.next = actors;
-    callback = AppendActorPointer;
+    callback = ContentAppendCallback;
     visitor.argument = &collection;
     visitor.callback = callback;
-    VisitActorNodes(context->actors, VisitActorNodeWord, &visitor);
+    VisitLinkedNodes(context->actors, VisitListOwnerWord, &visitor);
     if (collection.count > 0) {
         u32 cleared_record = 0;
         struct Actor **cursor = actors;

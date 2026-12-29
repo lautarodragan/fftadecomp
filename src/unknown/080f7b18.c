@@ -1,4 +1,7 @@
-#include "ffta/unsigned_types.h"
+/* Original source snapshot and provenance are retained in this directory. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 typedef struct TaskNode TaskNode;
@@ -49,8 +52,6 @@ extern void *GetActorNestedRecord(void *);
 extern u32 ReadNestedType(void *);
 extern TaskNode *CreateRecordSequence(void *,void **,u16,u8,u8 *,const void *,u16,u16,TaskNode *);
 extern void ProjectRecordPosition(const void *,s16 *,s16 *);
-/* The second scalar travels as the original signed caller word. D6098 consumes
- * its LOW16 as a coordinate; preserve the actual LDRSH argument transport. */
 extern TaskNode *CreatePositionedTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollPositionedTask(TaskNode *);
@@ -74,55 +75,9 @@ extern void *PollResource(void *,u8);
 extern TaskNode *PollAuxiliary(TaskNode *);
 extern TaskNode *PollPaletteSequence(TaskNode *);
 extern u32 PollRecordHandles(void *);
-__asm__(
- ".global gOpening\n.set gOpening,0x0839bd08\n"
- ".global gPaletteA\n.set gPaletteA,0x088ea7f0\n"
- ".global gPaletteB\n.set gPaletteB,0x088ea81c\n"
- ".global gPaletteC\n.set gPaletteC,0x088eab24\n"
- ".global gRecordSequence\n.set gRecordSequence,0x0839bdb4\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x0839bd74\n"
- ".global gStageA\n.set gStageA,0x0839bdbc\n"
- ".global gRecordFollowup\n.set gRecordFollowup,0x0839bdb8\n"
- ".global gResource\n.set gResource,0x088ef44c\n"
- ".global gDisplayControl\n.set gDisplayControl,0x03000940\n"
- ".global gAuxiliary\n.set gAuxiliary,0x0894d91c\n"
- ".global gPaletteSequenceA\n.set gPaletteSequenceA,0x0894abf0\n"
- ".global gPaletteSequenceB\n.set gPaletteSequenceB,0x0894ac40\n"
- ".global gStageB\n.set gStageB,0x0839bdc4\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x080e05dd\n"
- ".global CopyPaletteGroups\n.thumb_set CopyPaletteGroups,0x080d45d1\n"
- ".global ReadDefinitionTargetCount\n.thumb_set ReadDefinitionTargetCount,0x080dd495\n"
- ".global GetActorNestedRecord\n.thumb_set GetActorNestedRecord,0x080dd47d\n"
- ".global ReadNestedType\n.thumb_set ReadNestedType,0x080dd709\n"
- ".global CreateRecordSequence\n.thumb_set CreateRecordSequence,0x080ddf69\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x080dbdc9\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x080d6099\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
- ".global PollPositionedTask\n.thumb_set PollPositionedTask,0x080d6135\n"
- ".global SelectRecordFlag\n.thumb_set SelectRecordFlag,0x080de3bd\n"
- ".global RemoveTaskBranch\n.thumb_set RemoveTaskBranch,0x080dba51\n"
- ".global CreateFollowupSequence\n.thumb_set CreateFollowupSequence,0x080de4f5\n"
- ".global QueryRecordBoundary\n.thumb_set QueryRecordBoundary,0x080d8cd5\n"
- ".global QueryEffectReadiness\n.thumb_set QueryEffectReadiness,0x080d8b4d\n"
- ".global ReadActorCoordinates\n.thumb_set ReadActorCoordinates,0x080d8c59\n"
- ".global ConfigureResourceCoordinates\n.thumb_set ConfigureResourceCoordinates,0x080d49fd\n"
- ".global CreateResource\n.thumb_set CreateResource,0x080d4b65\n"
- ".global ReadDisplayMask\n.thumb_set ReadDisplayMask,0x080035a9\n"
- ".global CreateAuxiliary\n.thumb_set CreateAuxiliary,0x080d3e9d\n"
- ".global CreatePaletteSequence\n.thumb_set CreatePaletteSequence,0x080d4705\n"
- ".global QueryDefinitionTargets\n.thumb_set QueryDefinitionTargets,0x080d8925\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x080e0571\n"
- ".global GetDefinitionTarget\n.thumb_set GetDefinitionTarget,0x080dd4a5\n"
- ".global CreateOppositePhaseChild\n.thumb_set CreateOppositePhaseChild,0x08005b6d\n"
- ".global RunResourceTargetChild\n.thumb_set RunResourceTargetChild,0x080f7a35\n"
- ".global PollResource\n.thumb_set PollResource,0x080d4d2d\n"
- ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x080d3f09\n"
- ".global PollPaletteSequence\n.thumb_set PollPaletteSequence,0x080d4775\n"
- ".global PollRecordHandles\n.thumb_set PollRecordHandles,0x080de1f1");
+
 s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *,struct ResourceSequenceEvent *,struct ResourceSequenceWork *)
-    __asm__("OriginalActionCallback_000F7B18");
+    ;
 s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *parent,struct ResourceSequenceEvent *event,
                                              struct ResourceSequenceWork *work)
 {
@@ -214,13 +169,10 @@ s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *parent,struct ResourceSe
         ConfigureResourceCoordinates(0,2,0,actor_x,actor_y);
         work->resource=CreateResource(0,gResource,0x39d,6);
         {
-            /* The original acquires the shadow address after the mask call. */
             u32 mask=ReadDisplayMask(2);
-            register u32 shadow __asm__("r1")=gDisplayControl;
+            u32 shadow =gDisplayControl;
             shadow|=mask;
-            /* This initialized full-word result is the original R1 store
-             * consumer. No live input home or call crosses this interval. */
-            __asm__("" : "+r"(shadow));
+
             gDisplayControl=(u16)shadow;
         }
         work->auxiliary=CreateAuxiliary(gAuxiliary,parent);
@@ -246,13 +198,10 @@ s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *parent,struct ResourceSe
         work->byte_delay=(u8)remaining;
         if((u8)remaining!=0) break;
         {
-            /* Real late 28-byte template, after the independent OUT coordinates
-             * have become addressable. No fake stack padding or scratch union. */
             struct ResourceTargetEvent child_event;
             struct ResourceTargetEvent *child=&child_event;
             u32 ordinal;
-            /* Materialize the real destination before its original H4 load. */
-            __asm__("" : : "r"(child));
+
             ordinal=work->ordinal;
             child->ordinal=(u16)ordinal;
             child->special=work->special;

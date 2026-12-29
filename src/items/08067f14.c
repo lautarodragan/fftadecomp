@@ -6,7 +6,7 @@ struct InventoryRecord { u16 item_id; u8 owned_count; u8 reserved_count; };
 typedef char InventoryRecordSize[sizeof(struct InventoryRecord) == 4 ? 1 : -1];
 extern struct InventoryRecord *GetInventoryPartition(u16, s32 *);
 extern u8 GetInventoryItemClass(u16);
-extern const u8 gInventoryClassForCategory[] __asm__("0x08393aca");
+extern const u8 gInventoryClassForCategory[];
 
 
 s32 CollectEligibleInventoryClassEntries(struct InventoryRecord **output, u8 category_index);

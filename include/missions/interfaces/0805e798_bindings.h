@@ -27,5 +27,5 @@ extern void OpenMissionChooser(u32 mode);
 extern void SetMissionChooserEntries(void **entries,int count);
 typedef char count_offset[(unsigned long)&((struct MissionOperationView *)0)->operation_count==0x11a9?1:-1];
 typedef char mission_offset[(unsigned long)&((struct MissionOperationView *)0)->selected_mission==0x1450?1:-1];
-__asm__(".global gMissionOperation\n.set gMissionOperation,0x0200f448\n.global gMissionSave\n.set gMissionSave,0x02000000\n.global gMissionRuntime\n.set gMissionRuntime,0x030008b0\n.global ResetSelectedMission\n.thumb_set ResetSelectedMission,0x0805dd65\n.global ResolveCurrentSceneSelector\n.thumb_set ResolveCurrentSceneSelector,0x08036351\n.global EnumerateMissionOperations\n.thumb_set EnumerateMissionOperations,0x080d0591\n.global ConfigureMissionRuntime\n.thumb_set ConfigureMissionRuntime,0x08029e49\n.global SetMissionDisplayOptions\n.thumb_set SetMissionDisplayOptions,0x0802a2c1\n.global OpenMissionChooser\n.thumb_set OpenMissionChooser,0x0805f44d\n.global SetMissionChooserEntries\n.thumb_set SetMissionChooserEntries,0x0805f541");
+
 #endif

@@ -6,9 +6,7 @@ struct BattleUnit;
 struct BattleNode { struct BattleUnit *unit; };
 extern struct BattleNode *SelectEligibleContextListNode(const struct BattleContext *,struct BattleUnit **);
 extern void SetUnitStateEABit3(struct BattleUnit *,u8 enabled);
-__asm__(
-".global SelectEligibleContextListNode\n.thumb_set SelectEligibleContextListNode,0x08099495\n"
-".global SetUnitStateEABit3\n.thumb_set SetUnitStateEABit3,0x080CE1B1\n");
+
 #endif
 
 

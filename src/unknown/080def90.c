@@ -53,4 +53,3 @@ u32 RemainingBand43_000DEF90(TaskNode *task, Event *event, Payload *payload)
     }
     return 0;
 }
-asm(".global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global gToggleSequence\n.set gToggleSequence,0x08395618\n.global CallCopy\n.thumb_set CallCopy,0x08142251\n.global CreateAuxiliary\n.thumb_set CreateAuxiliary,0x080d3e9d\n.global PollAuxiliary\n.thumb_set PollAuxiliary,0x080d3f09\n.global SetRecordVisibility\n.thumb_set SetRecordVisibility,0x080dd7b1\n.global SetSelectedVisibility\n.thumb_set SetSelectedVisibility,0x080dd809\n.global SetRecordFlag\n.thumb_set SetRecordFlag,0x080dbeb5\n.global SetSelectedFlag\n.thumb_set SetSelectedFlag,0x080dbed5\n");

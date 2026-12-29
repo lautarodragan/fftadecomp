@@ -1,4 +1,6 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_03002C58 0x03002c58
+#define ADDRESS_03000028 0x03000028
 
 typedef struct {
     u16 attr0;
@@ -10,5 +12,5 @@ typedef struct {
 /* Access the active IWRAM OAM bank. */
 OamEntry * GetOamBank48Buffer(void)
 {
-    return (OamEntry *)0x03002c58 + (u32)*(volatile u8 *)0x03000028 * 48;
+    return (OamEntry *)ADDRESS_03002C58 + (u32)*(volatile u8 *)ADDRESS_03000028 * 48;
 }

@@ -8,7 +8,6 @@ union ControllerState {
 };
 extern struct TransactionRecord transaction;
 extern union ControllerState *controller;
-asm(".global transaction\n.set transaction,0x020020d0\n.global controller\n.set controller,0x0200f450");
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 
 void ScheduleSelectedObjectContinuation(void)

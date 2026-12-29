@@ -36,5 +36,3 @@ void CreateSceneCoordinateRequest(struct SceneCommandOwner *owner, u8 unit_selec
     CreateSceneCommandTask((TaskCallback)ProcessSceneCoordinateCommand, 16,
                            (const u32 *)&event, owner->parent);
 }
-asm(".global ProcessSceneCoordinateCommand\n.thumb_set ProcessSceneCoordinateCommand,0x08127125\n"
-    ".global CreateSceneCommandTask\n.thumb_set CreateSceneCommandTask,0x08121b8d\n");

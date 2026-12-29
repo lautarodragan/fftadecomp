@@ -1,3 +1,11 @@
+#define ADDRESS_03003940 0x03003940
+#define ADDRESS_083A73F8 0x083A73F8
+#define ADDRESS_085088B4 0x085088B4
+#define ADDRESS_088F66E0 0x088F66E0
+#define ADDRESS_088F68CC 0x088F68CC
+#define ADDRESS_0894D018 0x0894D018
+#define ADDRESS_0894DEDC 0x0894DEDC
+
 #include "ffta/types.h"
 typedef struct SceneTransformDefinition {
     s16 first_start, first_end, second_start, second_end, angle_start, angle_end;
@@ -84,9 +92,9 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
     if (paused) return 0;
     switch (event->state) {
     case 0:
-        work->prelude = StartPrelude((const void *)0x083A73F8,6,parent);
+        work->prelude = StartPrelude((const void *)ADDRESS_083A73F8,6,parent);
         zero_half = paused;
-        CpuSet(&zero_half,(void *)0x03003940,0x01000010);
+        CpuSet(&zero_half,(void *)ADDRESS_03003940,0x01000010);
         break;
     case 1:
         break;
@@ -99,7 +107,7 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         break;
     case 257:
     {
-        const void *resource = (const void *)0x088F66E0;
+        const void *resource = (const void *)ADDRESS_088F66E0;
         u32 layer_mask;
         register const s16 *scale asm("r1");
         StartStageResource(resource,0,2,120,80,paused);
@@ -116,7 +124,7 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
             flags_word |= layer_mask;
             AuthoredStageDisplay.flags = flags_word;
         }
-        work->background = StartStageBackground((const void *)0x0894DEDC,parent);
+        work->background = StartStageBackground((const void *)ADDRESS_0894DEDC,parent);
         event->state++;
         break;
     }
@@ -124,7 +132,7 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
     {
         u32 next_tick;
         if (READ_TICK() <= 19) {
-            ApplyStageResource((const void *)0x088F66E0,2,120,80,
+            ApplyStageResource((const void *)ADDRESS_088F66E0,2,120,80,
                 SecondStageScales[READ_TICK()],
                 SecondStageScales[READ_TICK()],paused);
         }
@@ -157,7 +165,7 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         layer_mask = GetStageLayerMask(2);
         AuthoredStageDisplay.flags &= ~layer_mask;
         SetStageLayer(0);
-        work->sprite = CreateStageSprite((const void *)0x085088B4,0,120,80,664,8,paused,paused);
+        work->sprite = CreateStageSprite((const void *)ADDRESS_085088B4,0,120,80,664,8,paused,paused);
         AuthoredStageDisplay.lane66 = 31;
         AuthoredStageDisplay.lane67 = 63;
         AuthoredStageDisplay.lane68 = 31;
@@ -195,9 +203,9 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         work->windows[1] = CreateStageWindow(0,0,0,parent);
         SetStageWindowMode(work->windows[0],1);
         SetStageWindowMode(work->windows[1],1);
-        ConfigureStageResourceA((const void *)0x088F68CC,1,3,0,paused,paused);
-        ConfigureStageResourceB((const void *)0x088F68CC,1,3,0,paused,paused,1);
-        work->sequence = StartStageSequence((const void *)0x0894D018,parent);
+        ConfigureStageResourceA((const void *)ADDRESS_088F68CC,1,3,0,paused,paused);
+        ConfigureStageResourceB((const void *)ADDRESS_088F68CC,1,3,0,paused,paused,1);
+        work->sequence = StartStageSequence((const void *)ADDRESS_0894D018,parent);
         event->state++;
         break;
     }
@@ -256,27 +264,3 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
 typedef char EventSize[(sizeof(SceneEvent)==28)?1:-1];
 typedef char WorkSize[(sizeof(SecondStageWork)==44)?1:-1];
 typedef char TimelineStride[(sizeof(SceneTransformRow)==20)?1:-1];
-__asm__(".global RetailCall_080035a8\n.thumb_set RetailCall_080035a8,0x080035a9\n"
-        ".global RetailCall_08003620\n.thumb_set RetailCall_08003620,0x08003621\n"
-        ".global RetailCall_08005b58\n.thumb_set RetailCall_08005b58,0x08005b59\n"
-        ".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n"
-        ".global RetailCall_08011484\n.thumb_set RetailCall_08011484,0x08011485\n"
-        ".global RetailCall_080d3e9c\n.thumb_set RetailCall_080d3e9c,0x080d3e9d\n"
-        ".global RetailCall_080d3f08\n.thumb_set RetailCall_080d3f08,0x080d3f09\n"
-        ".global RetailCall_080d4704\n.thumb_set RetailCall_080d4704,0x080d4705\n"
-        ".global RetailCall_080d4774\n.thumb_set RetailCall_080d4774,0x080d4775\n"
-        ".global RetailCall_080d5cc0\n.thumb_set RetailCall_080d5cc0,0x080d5cc1\n"
-        ".global RetailCall_080d6e30\n.thumb_set RetailCall_080d6e30,0x080d6e31\n"
-        ".global RetailCall_080d7220\n.thumb_set RetailCall_080d7220,0x080d7221\n"
-        ".global RetailCall_080d72c8\n.thumb_set RetailCall_080d72c8,0x080d72c9\n"
-        ".global RetailCall_080d73ac\n.thumb_set RetailCall_080d73ac,0x080d73ad\n"
-        ".global RetailCall_080d7a70\n.thumb_set RetailCall_080d7a70,0x080d7a71\n"
-        ".global RetailCall_080d7abc\n.thumb_set RetailCall_080d7abc,0x080d7abd\n"
-        ".global RetailCall_080d9b64\n.thumb_set RetailCall_080d9b64,0x080d9b65\n"
-        ".global RetailCall_080d9ba8\n.thumb_set RetailCall_080d9ba8,0x080d9ba9\n"
-        ".global RetailCall_080dab84\n.thumb_set RetailCall_080dab84,0x080dab85\n"
-        ".global RetailCall_0814186c\n.thumb_set RetailCall_0814186c,0x0814186d\n"
-        ".global StageChild_0811F28D\n.thumb_set StageChild_0811F28D,0x0811F28D\n"
-        ".global AuthoredStageDisplay\n.set AuthoredStageDisplay,0x03000940\n"
-        ".global SecondStageScales\n.set SecondStageScales,0x083A76A8\n"
-        ".global SecondStageTimeline\n.set SecondStageTimeline,0x083A76D0\n");

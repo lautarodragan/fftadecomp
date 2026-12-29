@@ -42,37 +42,5 @@ typedef char scene_unit_stride_is_264[(sizeof(SceneUnit)==264)?1:-1];
 typedef char scene_units_end_is_1940[((u32)&((SceneSave*)0)->before_pending==0x1940)?1:-1];
 typedef char pending_offset_is_3c24[((u32)&((SceneSave*)0)->pending_operations==0x3c24)?1:-1];
 typedef char reference_offset_is_3c9c[((u32)&((SceneSave*)0)->reference_3c9c==0x3c9c)?1:-1];
-asm(
-    ".global WriteSceneSaveByte\n.thumb_set WriteSceneSaveByte,0x080c95c1\n"
-    ".global SetSceneGameFlag\n.thumb_set SetSceneGameFlag,0x080c9575\n"
-    ".global ReadSceneGameFlag\n.thumb_set ReadSceneGameFlag,0x080c9541\n"
-    ".global RestorePreviousSceneMode\n.thumb_set RestorePreviousSceneMode,0x08123d51\n"
-    ".global ResetSceneUnits\n.thumb_set ResetSceneUnits,0x08096ba1\n"
-    ".global ClearSceneObject\n.thumb_set ClearSceneObject,0x08024759\n"
-    ".global InitializeSceneObject\n.thumb_set InitializeSceneObject,0x08024abd\n"
-    ".global EnsureSceneRuntimeObject\n.thumb_set EnsureSceneRuntimeObject,0x08121bf5\n"
-    ".global FinishSceneUnitReset\n.thumb_set FinishSceneUnitReset,0x0802dba1\n"
-    ".global AttachSceneContinuation\n.thumb_set AttachSceneContinuation,0x08006add\n"
-    ".global SceneCoreCallback\n.thumb_set SceneCoreCallback,0x080231e9\n"
-    ".global BattleFrameCallback\n.thumb_set BattleFrameCallback,0x08096e79\n"
-    ".global SceneAuxiliaryCallback\n.thumb_set SceneAuxiliaryCallback,0x080d36b1\n"
-    ".global SceneFinishCallback\n.thumb_set SceneFinishCallback,0x080231f5\n"
-    ".global UnitSelectionCallback\n.thumb_set UnitSelectionCallback,0x0802326d\n"
-    ".global MissionSceneCallback\n.thumb_set MissionSceneCallback,0x080615e1\n"
-    ".global MissionSceneFinalCallback\n.thumb_set MissionSceneFinalCallback,0x08064ef9\n"
-    ".global BattleSceneCallback\n.thumb_set BattleSceneCallback,0x0805cf5d\n"
-    ".global BattleSceneFinalCallback\n.thumb_set BattleSceneFinalCallback,0x0805d0e1\n"
-    ".global CollectionSceneCallback\n.thumb_set CollectionSceneCallback,0x0805873d\n"
-    ".global SaveSceneCallback\n.thumb_set SaveSceneCallback,0x08068ae1\n"
-    ".global GameControllerCallback\n.thumb_set GameControllerCallback,0x080543ed\n"
-    ".global ScenePolicyCallback\n.thumb_set ScenePolicyCallback,0x08050f1d\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n"
-    ".global gSceneSave\n.set gSceneSave,0x02000000\n"
-    ".global gSceneContent\n.set gSceneContent,0x020020d0\n"
-    ".global gSceneRuntime\n.set gSceneRuntime,0x0200f390\n"
-    ".global gSceneUnitsToClear\n.set gSceneUnitsToClear,0x02002fc4\n"
-    ".global gSceneObjectCell\n.set gSceneObjectCell,0x0200f3ac\n"
-    ".global gSceneTaskGroup\n.set gSceneTaskGroup,0x03002710\n"
-    ".global gSceneClearRoutine\n.set gSceneClearRoutine,0x0836d4b8\n"
-);
+
 #endif

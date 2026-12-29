@@ -1,4 +1,4 @@
-#include "jobs/unit_property_access.h"
+#include "jobs/definition_properties.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -17,26 +17,26 @@ const void *SelectUnitAbilityList(const u8 *unit, u8 slot,
 
     switch (slot) {
     case 1:
-        first = ReadUnitJobFirstAbilityIndex(unit);
-        second = ReadUnitJobLastAbilityIndex(unit);
+        first = GetUnitProperty(unit, 37);
+        second = GetUnitProperty(unit, 38);
         selected = unit[0x35];
         list_index = unit[6];
         break;
     case 2:
-        first = ReadJobFirstAbilityIndex(unit[8], unit[8]);
-        second = ReadJobLastAbilityIndex(unit[8], unit[8]);
+        first = ReadJobAbilityFirstIndex(unit[8], unit[8]);
+        second = ReadJobAbilityLastIndex(unit[8], unit[8]);
         selected = unit[0x36];
         list_index = unit[6];
         break;
     case 3:
-        first = ReadJobFirstAbilityIndex(1, 1);
-        second = ReadJobLastAbilityIndex(1, 1);
+        first = ReadJobAbilityFirstIndex(1, 1);
+        second = ReadJobAbilityLastIndex(1, 1);
         selected = unit[0x37];
         break;
     }
     if (slot != 3 && selected == 1) {
-        first = ReadJobFirstAbilityIndex(1, 1);
-        second = ReadJobLastAbilityIndex(1, 1);
+        first = ReadJobAbilityFirstIndex(1, 1);
+        second = ReadJobAbilityLastIndex(1, 1);
         list_index = 0;
     }
     if (first_out)

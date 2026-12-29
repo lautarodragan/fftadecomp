@@ -1,3 +1,6 @@
+#define ADDRESS_02001F1C 0x02001f1c
+#define ADDRESS_085680DC 0x085680dc
+#define ADDRESS_085516D0 0x085516d0
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct UnitReference {
@@ -15,13 +18,13 @@ void *ResolveUnitReferenceFromOriginal(struct UnitReference *reference)
         goto primary_table;
     if (kind == 1)
         goto secondary_table;
-    return (void *)0x02001f1c;
+    return (void *)ADDRESS_02001F1C;
 
 primary_table:
-    table = (void **)0x085680dc;
+    table = (void **)ADDRESS_085680DC;
     goto indexed_return;
 secondary_table:
-    table = (void **)0x085516d0;
+    table = (void **)ADDRESS_085516D0;
 indexed_return:
     index <<= 2;
     index += (u32)table;

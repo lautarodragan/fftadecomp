@@ -18,4 +18,4 @@ struct Task *CreateDirectionalActorEffect(struct Actor *source,struct Actor *tar
     event.delay=delay;
     return CreateTask(gDirectionalActorEffectEntry,108,&event,parent);
 }
-__asm__(".global RemainingBand43_000DF75C\n.thumb_set RemainingBand43_000DF75C, CreateDirectionalActorEffect\n.global CreateTask\n.thumb_set CreateTask, 0x08005b6d\n.global gDirectionalActorEffectEntry\n.set gDirectionalActorEffectEntry, 0x080de9e1");
+asm(".global RemainingBand43_000DF75C\n.thumb_set RemainingBand43_000DF75C, CreateDirectionalActorEffect\n\n");

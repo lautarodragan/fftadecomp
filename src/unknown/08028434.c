@@ -6,7 +6,7 @@ extern void Call_08017FB0(u8 *,u32);
 extern void Call_08025B54(u8 *,int);
 extern void Call_08017884(u8 *,u32,u32);
 extern void Call_08017AF4(u8 *,int,u32);
-__asm__(".global Call_08017FBC\n.thumb_set Call_08017FBC,0x08017FBD\n.global Call_08017FB0\n.thumb_set Call_08017FB0,0x08017FB1\n.global Call_08025B54\n.thumb_set Call_08025B54,0x08025B55\n.global Call_08017884\n.thumb_set Call_08017884,0x08017885\n.global Call_08017AF4\n.thumb_set Call_08017AF4,0x08017AF5");
+
 void TaskConstructor45_00028434(u8 *request,u32 input_direction,u32 input_row,u32 input_scroll)
 {
  u8 direction=input_direction;

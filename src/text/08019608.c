@@ -1,7 +1,8 @@
 #include "ffta/unsigned_types.h"
 
 /* The owner of this record is not yet established. */
-#define SELECTED_TEXT_RECORD (*(const u8 *volatile *)0x020020d0)
+#define ADDRESS_020020D0 0x020020d0
+#define SELECTED_TEXT_RECORD (*(const u8 *volatile *)ADDRESS_020020D0)
 
 extern u16 WriteNumericPrefix(u8 *output, u8 value);
 extern u16 WriteUnsignedNumberText(u8 *output, u8 value);

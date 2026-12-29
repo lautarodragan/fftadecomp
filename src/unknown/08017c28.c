@@ -23,4 +23,3 @@ void InitializeManagedSelectionWidget(struct ManagedSelectionWidget *widget,
         widget->height = ((u32)widget->data->height_units << 3) + 4;
     }
 }
-asm(".thumb_set GetManagedWidgetWidth, 0x08017bf5\n");

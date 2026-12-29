@@ -19,6 +19,3 @@ u32 CaptureBattleContextRecordAddresses(struct BattleCaptureOwner *owner, u32 *o
     TraverseBattleCaptureList_080C7CC0(owner->list, VisitBattleOwnerWord_0809ABE8, &callback);
     return capture.count;
 }
-asm(".thumb_set AppendBattleRecordAddress_0809AC20,0x0809ac21\n");
-asm(".thumb_set VisitBattleOwnerWord_0809ABE8,0x0809abe9\n");
-asm(".thumb_set TraverseBattleCaptureList_080C7CC0,0x080c7cc1\n");

@@ -5,81 +5,102 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
+
+enum SelectionFlowCapacity { SELECTION_FLOW_RETURN_STATE_COUNT = 8 };
+
+enum SelectionFlowState {
+    SELECTION_FLOW_CONSUME_MODE3 = 5,
+    SELECTION_FLOW_CONSUME_MODE8 = 7,
+    SELECTION_FLOW_INSTALL_SLOT3_CALLBACK = 9,
+    SELECTION_FLOW_CONSUME_MODE4 = 11,
+    SELECTION_FLOW_CONSUME_MODE5 = 16,
+    SELECTION_FLOW_CONSUME_MODE6 = 20,
+    SELECTION_FLOW_CREATE_SECOND_TASK = 23,
+    SELECTION_FLOW_WAIT_SELECTED_CHILDREN = 24,
+    SELECTION_FLOW_FINISH = 26,
+};
+
+enum SelectionFlowChildMask {
+    SELECTION_FLOW_SECOND_CHILD = 2,
+    SELECTION_FLOW_FIRST_AND_SECOND_CHILDREN = 3,
+    SELECTION_FLOW_ALL_CHILDREN = 7
+};
 
 typedef struct {
     u8 unknown_00;
-    u8 enabled;
-    u8 mode;
+    u8 child_mask;
+    u8 second_task_selection;
     u8 unknown_03[5];
-    u16 current;
-    u16 count;
-    u16 commands[8];
-} CommandState0804D6B0;
+    u16 state;
+    u16 return_depth;
+    u16 return_states[SELECTION_FLOW_RETURN_STATE_COUNT];
+} SelectionFlowContinuationPrefix;
 
-extern CommandState0804D6B0 *data_0201F544;
-extern void func_0804D5AC(u8 enabled);
+extern SelectionFlowContinuationPrefix *gSelectionFlow __asm__("data_0201F544");
+extern void RequestSelectionChildrenPhase64(u8 child_mask) __asm__("func_0804D5AC");
 
 /* Complete [0x0804D6B0, 0x0804D7E8): 312 bytes. */
-void func_0804D6B0(s16 mode)
+void ConfigureSelectionFlowForChoice(s16 choice_mode) __asm__("func_0804D6B0");
+void ConfigureSelectionFlowForChoice(s16 choice_mode)
 {
-    switch (mode) {
+    switch (choice_mode) {
     case -1:
-        func_0804D5AC(7);
-        data_0201F544->current = 26;
-        data_0201F544->commands[data_0201F544->count++] = 26;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_ALL_CHILDREN);
+        gSelectionFlow->state = SELECTION_FLOW_FINISH;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_FINISH;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 1:
-        func_0804D5AC(2);
-        data_0201F544->mode = 3;
-        data_0201F544->current = 5;
-        data_0201F544->commands[data_0201F544->count++] = 5;
-        data_0201F544->current = 23;
-        data_0201F544->commands[data_0201F544->count++] = 23;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_SECOND_CHILD);
+        gSelectionFlow->second_task_selection = 3;
+        gSelectionFlow->state = SELECTION_FLOW_CONSUME_MODE3;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CONSUME_MODE3;
+        gSelectionFlow->state = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 2:
-        func_0804D5AC(3);
-        data_0201F544->mode = 8;
-        data_0201F544->current = 7;
-        data_0201F544->commands[data_0201F544->count++] = 7;
-        data_0201F544->current = 23;
-        data_0201F544->commands[data_0201F544->count++] = 23;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_FIRST_AND_SECOND_CHILDREN);
+        gSelectionFlow->second_task_selection = 8;
+        gSelectionFlow->state = SELECTION_FLOW_CONSUME_MODE8;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CONSUME_MODE8;
+        gSelectionFlow->state = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 3:
-        func_0804D5AC(7);
-        data_0201F544->current = 9;
-        data_0201F544->commands[data_0201F544->count++] = 9;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_ALL_CHILDREN);
+        gSelectionFlow->state = SELECTION_FLOW_INSTALL_SLOT3_CALLBACK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_INSTALL_SLOT3_CALLBACK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 4:
-        func_0804D5AC(2);
-        data_0201F544->mode = 4;
-        data_0201F544->current = 11;
-        data_0201F544->commands[data_0201F544->count++] = 11;
-        data_0201F544->current = 23;
-        data_0201F544->commands[data_0201F544->count++] = 23;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_SECOND_CHILD);
+        gSelectionFlow->second_task_selection = 4;
+        gSelectionFlow->state = SELECTION_FLOW_CONSUME_MODE4;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CONSUME_MODE4;
+        gSelectionFlow->state = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 5:
-        func_0804D5AC(2);
-        data_0201F544->mode = 5;
-        data_0201F544->current = 16;
-        data_0201F544->commands[data_0201F544->count++] = 16;
-        data_0201F544->current = 23;
-        data_0201F544->commands[data_0201F544->count++] = 23;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_SECOND_CHILD);
+        gSelectionFlow->second_task_selection = 5;
+        gSelectionFlow->state = SELECTION_FLOW_CONSUME_MODE5;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CONSUME_MODE5;
+        gSelectionFlow->state = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     case 6:
-        func_0804D5AC(2);
-        data_0201F544->mode = 6;
-        data_0201F544->current = 20;
-        data_0201F544->commands[data_0201F544->count++] = 20;
-        data_0201F544->current = 23;
-        data_0201F544->commands[data_0201F544->count++] = 23;
-        data_0201F544->current = 24;
+        RequestSelectionChildrenPhase64(SELECTION_FLOW_SECOND_CHILD);
+        gSelectionFlow->second_task_selection = 6;
+        gSelectionFlow->state = SELECTION_FLOW_CONSUME_MODE6;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CONSUME_MODE6;
+        gSelectionFlow->state = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->return_states[gSelectionFlow->return_depth++] = SELECTION_FLOW_CREATE_SECOND_TASK;
+        gSelectionFlow->state = SELECTION_FLOW_WAIT_SELECTED_CHILDREN;
         break;
     }
 }

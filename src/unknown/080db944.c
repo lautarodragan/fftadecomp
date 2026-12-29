@@ -51,9 +51,3 @@ u32 RemainingBand43_000DB944(u8 selector, void *context)
     y = (u16)y - 80;
     return (u8)RequestFixedPositionTransition(x, y);
 }
-asm(".global AllocateCurrentGamePool\n.thumb_set AllocateCurrentGamePool,0x0800a655\n"
-    ".global FreeCurrentGamePool\n.thumb_set FreeCurrentGamePool,0x0800a669\n"
-    ".global CollectSceneGroupObjects\n.thumb_set CollectSceneGroupObjects,0x080dcd09\n"
-    ".global ProjectBattlePoint\n.thumb_set ProjectBattlePoint,0x0801c919\n"
-    ".global SignedDivide\n.thumb_set SignedDivide,0x08141871\n"
-    ".global RequestFixedPositionTransition\n.thumb_set RequestFixedPositionTransition,0x080d8b29");

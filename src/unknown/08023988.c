@@ -46,12 +46,3 @@ u32 AdvanceSelectedUnitSceneRequest(void)
     }
     return 18;
 }
-asm(".global gSceneRequest\n.set gSceneRequest,0x0200f390\n"
-    ".global gSelectedSceneUnit\n.set gSelectedSceneUnit,0x030027f4\n"
-    ".global gSelectedSceneObject\n.set gSelectedSceneObject,0x030027d4\n"
-    ".global GetUnitTaskHandle\n.thumb_set GetUnitTaskHandle,0x0802d72d\n"
-    ".global ReadUnitTaskState\n.thumb_set ReadUnitTaskState,0x0802b881\n"
-    ".global BeginSceneRequestTransition\n.thumb_set BeginSceneRequestTransition,0x08022cd5\n"
-    ".global GetSelectedBattleUnit\n.thumb_set GetSelectedBattleUnit,0x080294fd\n"
-    ".global GetBattleActionRegistry\n.thumb_set GetBattleActionRegistry,0x08096d7d\n"
-    ".global FindPrimaryActor\n.thumb_set FindPrimaryActor,0x08099561\n");

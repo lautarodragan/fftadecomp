@@ -1,3 +1,4 @@
+#define ADDRESS_03005F30 0x03005f30
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct FrameCounterState {
@@ -12,7 +13,7 @@ void ResetBattleFrameCounters(void) __asm__("CoreLibrary42_00148830");
 void ResetBattleFrameCounters(void)
 {
     register struct FrameCounterState *state __asm__("r3") =
-        (struct FrameCounterState *)0x03005f30;
+        (struct FrameCounterState *)ADDRESS_03005F30;
     register u32 *destination __asm__("r0");
     register u32 zero __asm__("r1");
     register u32 *sentinel_address __asm__("r2");

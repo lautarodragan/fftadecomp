@@ -1,0 +1,12 @@
+.syntax unified
+.thumb
+.global CreateDefinitionResourceVariantOne
+.thumb_set CreateDefinitionResourceVariantOne, 0x0800b2a5
+.global CreateDefinitionResourceVariantZero
+.thumb_set CreateDefinitionResourceVariantZero, 0x0800b395
+.global SetDefinitionResourceFlagBits
+.thumb_set SetDefinitionResourceFlagBits, 0x0800bf05
+.global SetDefinitionResourceOption
+.thumb_set SetDefinitionResourceOption, 0x0800bedd
+.global SetDefinitionResourceValue
+.thumb_set SetDefinitionResourceValue, 0x0800bed9

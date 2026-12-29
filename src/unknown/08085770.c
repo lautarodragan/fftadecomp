@@ -1,3 +1,4 @@
+#include "jobs/definition_properties.h"
 #include "ffta/unsigned_types.h"
 struct JobSelectionContext {
     u8 before_render[0x68c];
@@ -14,11 +15,11 @@ extern u32 GetJobProperty(u8,u8,u8);
 extern void BiosCpuSet(const void *,void *,u32);
 extern u16 RenderEncodedTextCenteredInWidth(void *,const void *,const u8 *,u32,u32);
 extern u8 HasMasteredJobAbilities(const u8 *,u8);
-asm(".global gJobSelectionContext\n.set gJobSelectionContext,0x03002818\n.global gJobNames\n.set gJobNames,0x08526680\n.global GetJobProperty\n.thumb_set GetJobProperty,0x080c8571\n.global BiosCpuSet\n.thumb_set BiosCpuSet,0x0814186d\n.global RenderEncodedTextCenteredInWidth\n.thumb_set RenderEncodedTextCenteredInWidth,0x0801539d\n.global HasMasteredJobAbilities\n.thumb_set HasMasteredJobAbilities,0x080cd2c5");
+
 void UpdateSelectedJobMasteryDisplay(u32 incoming_job,u32 row_flags)
 {
     u32 job = (u8)incoming_job;
-    u32 text_index = GetJobProperty(job,job,0);
+    u32 text_index = ReadJobNameId(job, job);
     {
         const u8 *const *names = gJobNames;
         const u8 *text = names[text_index];

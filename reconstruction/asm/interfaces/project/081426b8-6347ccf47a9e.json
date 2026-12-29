@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "DivideByZeroHook": {
-      "kind": "thumb",
-      "address": 135538509
-    }
-  }
-}

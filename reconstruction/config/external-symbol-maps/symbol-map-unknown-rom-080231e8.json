@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "RunCurrentUnitTasks": {
-      "address": 134395633,
-      "kind": "thumb"
-    }
-  }
-}

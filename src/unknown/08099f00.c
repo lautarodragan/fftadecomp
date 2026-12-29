@@ -4,7 +4,7 @@ struct BattleRecord {
     u8 *transient_object;
 };
 extern void ClearBattleObjectTransientState(u8 *object);
-__asm__(".global ClearBattleObjectTransientState\n.thumb_set ClearBattleObjectTransientState, 0x081492a9");
+
 
 /* Reuse the existing object's clear operation with the observed full pointer. */
 void ClearBattleRecordTransientState(struct BattleRecord *record)

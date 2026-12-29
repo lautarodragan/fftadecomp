@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "GetBattleTargetHandleLowWord": {
-      "address": 134356449,
-      "kind": "thumb"
-    }
-  }
-}

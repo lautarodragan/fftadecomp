@@ -18,5 +18,3 @@ void FormatNativeTwoCodeUnits(u32 output_address,u16 value)
     *output++=code;
     *output=0;
 }
-__asm__(".global RetailCall_08142AB0\n.thumb_set RetailCall_08142AB0,0x08142AB1\n"
-        ".global RetailCall_08142B28\n.thumb_set RetailCall_08142B28,0x08142B29");

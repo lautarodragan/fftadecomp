@@ -6,7 +6,7 @@ struct SharedPhaseState {
     u8 selector;
 };
 extern struct SharedPhaseState gSharedPhaseState;
-asm(".global gSharedPhaseState\n.set gSharedPhaseState,0x02007f40");
+
 u32 IsSharedStateSelectorThree(void)
 {
     register const u8 *state_bytes asm("r1") = (const u8 *)&gSharedPhaseState;

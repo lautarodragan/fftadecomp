@@ -1,3 +1,4 @@
+#define ADDRESS_020020D0 0x020020d0
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct MissionDispatchContextPrefix {
@@ -11,7 +12,7 @@ struct MissionDispatchContextPrefix {
 void CoreFrontier_00009C04(u16 first, u16 second)
 {
     struct MissionDispatchContextPrefix *context =
-        (struct MissionDispatchContextPrefix *)0x020020d0;
+        (struct MissionDispatchContextPrefix *)ADDRESS_020020D0;
     context->first = first;
     context->second = second;
 }

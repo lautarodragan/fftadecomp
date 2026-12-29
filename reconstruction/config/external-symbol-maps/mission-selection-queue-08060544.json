@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "gSelection": {
-      "address": 33616972,
-      "kind": "data"
-    }
-  }
-}

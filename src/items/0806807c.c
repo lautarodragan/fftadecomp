@@ -1,47 +1,37 @@
-/* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct InventoryEntry { u16 item; u8 total; u8 used; };
-typedef char InventoryStride[sizeof(struct InventoryEntry)==4?1:-1];
-extern const struct InventoryEntry gInventory[361];
-extern const struct InventoryEntry gSpecialInventory[14];
-__asm__(".global gInventory\n.set gInventory, 0x02001940");
-__asm__(".global gSpecialInventory\n.set gSpecialInventory, 0x02001ee4");
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/0806807C.c
+ * Original SHA-256: b701a1d185e15d60688f5911a5a4ca4995e7ca852b36b60dd40a129deb1af6bf
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
 
-u32 HasAvailableInventoryItem(void);
-u32 HasAvailableInventoryItem(void)
+typedef struct {
+    u16 id;
+    u8 quantity;
+    u8 reference_quantity;
+} Item;
+
+extern Item g_state_02001940[];
+extern Item data_02001EE4[];
+
+/* Complete target: [0x0806807C, 0x080680E0), 100 bytes, 46 instructions. */
+u32 func_0806807C(void)
 {
-    const struct InventoryEntry *entry = gInventory;
-    s32 index = 0;
-    s32 primary_limit;
-    do {
-        u16 item = entry->item;
-        if (item == 0) goto next_primary;
-        if (item == 51) goto next_primary;
-        if (item == 148) goto next_primary;
-        if (item == 286) goto next_primary;
-        if (item == 302) goto next_primary;
-        if (entry->total > entry->used)
+    Item *item = g_state_02001940;
+    s32 i;
+
+    for (i = 0; i <= 360; i++, item++) {
+        if (item->id != 0 && item->id != 0x33 && item->id != 0x94 &&
+            item->id != 0x11E && item->id != 0x12E &&
+            item->quantity > item->reference_quantity)
             return 1;
-next_primary:
-        ++index;
-        ++entry;
-        /* Keep the retail tail's two Thumb instructions. Fixed O2 otherwise
-         * hoists 360 and adds a live register across this entire scan.
-         * An unconstrained output lets normal allocation choose the scratch
-         * register; condition flags are the only clobbered machine state. */
-        __asm__ volatile ("mov %0, #180\n\tlsl %0, %0, #1"
-                          : "=r" (primary_limit) : : "cc");
-    } while (index <= primary_limit);
-    entry = gSpecialInventory;
-    index = 0;
-    do {
-        if (entry->item == 0) goto next_special;
-        if (entry->total == 0) goto next_special;
-        return 1;
-next_special:
-        ++index;
-        ++entry;
-    } while (index <= 13);
+    }
+    item = data_02001EE4;
+    for (i = 0; i <= 13; i++, item++) {
+        if (item->id != 0 && item->quantity != 0)
+            return 1;
+    }
     return 0;
 }

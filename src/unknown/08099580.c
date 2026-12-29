@@ -1,3 +1,5 @@
+#define ADDRESS_0809AB5D 0x0809ab5d
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Unit;
@@ -11,7 +13,7 @@ struct Actor *FindActorInContextList18(struct BattleContext *context,struct Unit
     struct ActorSearch search;
     search.unit=unit;
     search.found=0;
-    WalkActorList(context->actor_list_at18,(void *)0x0809ab5d,&search);
+    WalkActorList(context->actor_list_at18,(void *)ADDRESS_0809AB5D,&search);
     return search.found;
 }
-__asm__(".global ResolveContentSelectionAt18\n.thumb_set ResolveContentSelectionAt18, FindActorInContextList18\n.global WalkActorList\n.thumb_set WalkActorList, 0x080c7cc1");
+__asm__(".global ResolveContentSelectionAt18\n.thumb_set ResolveContentSelectionAt18, FindActorInContextList18\n");

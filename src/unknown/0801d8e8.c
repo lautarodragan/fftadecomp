@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 extern u8 gContinuationState[];
 extern void SetSharedUpdateFlagTwo(void);
-__asm__(".global gContinuationState\n.set gContinuationState,0x02008168\n.global SetSharedUpdateFlagTwo\n.thumb_set SetSharedUpdateFlagTwo,0x0801d919");
+
 void AlignContinuationCoordinates(void) __asm__("CoreFrontier_0001D8E8");
 void AlignContinuationCoordinates(void)
 {

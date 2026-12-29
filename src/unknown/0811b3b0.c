@@ -1,3 +1,8 @@
+#define ADDRESS_083A6A18 0x083A6A18
+#define ADDRESS_083A6A24 0x083A6A24
+#define ADDRESS_083A6A9C 0x083A6A9C
+#define ADDRESS_088EB4A4 0x088EB4A4
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 struct SceneContext {u16 state;};
@@ -17,7 +22,7 @@ struct SceneDisplayShadow {
 extern struct SceneDisplayShadow gSceneDisplay;
 extern u16 gScenePalette[];
 extern const u8 gSceneWindowTicks[5],gSceneWindowValues[5];
-__asm__(".global gSceneDisplay\n.set gSceneDisplay,0x03000940\n.global gScenePalette\n.set gScenePalette,0x03003860\n.global gSceneWindowTicks\n.set gSceneWindowTicks,0x08149F88\n.global gSceneWindowValues\n.set gSceneWindowValues,0x08149F8D");
+
 extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern u32 SetSequenceResource(const void*,u32,u32,u32,u32) asm("RetailCall_080D45D0");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
@@ -45,8 +50,8 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
 {
     switch(context->state) {
     case 0:
-        work->initial_transition=StartTransition((void*)0x083A6A18,1,owner);
-        SetSequenceResource((void*)0x088EB4A4,6,0,0,1);
+        work->initial_transition=StartTransition((void*)ADDRESS_083A6A18,1,owner);
+        SetSequenceResource((void*)ADDRESS_088EB4A4,6,0,0,1);
         break;
     case 1:
         ResumeScene();
@@ -100,7 +105,7 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         }
         gSceneDisplay.control|=0x2000;
         gSceneDisplay.control|=0x8000;
-        work->motion=StartSceneMotion(120,0,0,1,5,work->motion_state,(void*)0x083A6A24,owner);
+        work->motion=StartSceneMotion(120,0,0,1,5,work->motion_state,(void*)ADDRESS_083A6A24,owner);
         saved_palette=gScenePalette[0];
         ReadScenePaletteIndices(&palette_index,&other_palette_index);
         palette=(u8*)gScenePalette+palette_index*32;
@@ -109,8 +114,8 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         else
             FillScenePalette(0xFFFFFFFF,palette);
         gScenePalette[0]=saved_palette;
-        SetSequenceResource((void*)0x088EB4A4,6,0,0,1);
-        work->overlay=StartOverlay((void*)0x083A6A9C,1,4,0,owner);
+        SetSequenceResource((void*)ADDRESS_088EB4A4,6,0,0,1);
+        work->overlay=StartOverlay((void*)ADDRESS_083A6A9C,1,4,0,owner);
         context->state++;
         break;
     }
@@ -149,43 +154,3 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9");
-
-__asm__(".global RetailCall_080035D0\n.thumb_set RetailCall_080035D0, 0x080035d1");
-
-__asm__(".global RetailCall_0801A42C\n.thumb_set RetailCall_0801A42C, 0x0801a42d");
-
-__asm__(".global RetailCall_0801E1B8\n.thumb_set RetailCall_0801E1B8, 0x0801e1b9");
-
-__asm__(".global RetailCall_0801E6D4\n.thumb_set RetailCall_0801E6D4, 0x0801e6d5");
-
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9");
-
-__asm__(".global RetailCall_080D3904\n.thumb_set RetailCall_080D3904, 0x080d3905");
-
-__asm__(".global RetailCall_080D39F0\n.thumb_set RetailCall_080D39F0, 0x080d39f1");
-
-__asm__(".global RetailCall_080D45D0\n.thumb_set RetailCall_080D45D0, 0x080d45d1");
-
-__asm__(".global RetailCall_080D6098\n.thumb_set RetailCall_080D6098, 0x080d6099");
-
-__asm__(".global RetailCall_080D6134\n.thumb_set RetailCall_080D6134, 0x080d6135");
-
-__asm__(".global RetailCall_080D74E0\n.thumb_set RetailCall_080D74E0, 0x080d74e1");
-
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70, 0x080d7a71");
-
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC, 0x080d7abd");
-
-__asm__(".global RetailCall_080D8A58\n.thumb_set RetailCall_080D8A58, 0x080d8a59");
-
-__asm__(".global RetailCall_080D8A98\n.thumb_set RetailCall_080D8A98, 0x080d8a99");
-
-__asm__(".global RetailCall_080D8AEC\n.thumb_set RetailCall_080D8AEC, 0x080d8aed");
-
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d");
-
-__asm__(".global RetailCall_0814186C\n.thumb_set RetailCall_0814186C, 0x0814186d");
-
-__asm__(".global RetailCall_081443FC\n.thumb_set RetailCall_081443FC, 0x081443fd");

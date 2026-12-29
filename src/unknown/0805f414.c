@@ -17,8 +17,3 @@ void ClosePubPanelStorage(void)
         gPubPanel=0;
     }
 }
-__asm__(".global gPubPanel\n.set gPubPanel,0x0200F44C");
-__asm__(".global RetailCall_08005A24\n.thumb_set RetailCall_08005A24,0x08005A25");
-__asm__(".global RetailCall_08005B18\n.thumb_set RetailCall_08005B18,0x08005B19");
-__asm__(".global RetailCall_08005C34\n.thumb_set RetailCall_08005C34,0x08005C35");
-__asm__(".global RetailCall_08022854\n.thumb_set RetailCall_08022854,0x08022855");

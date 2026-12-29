@@ -67,13 +67,3 @@ u32 AdvanceDefinitionLayerExit(void *context, LayerExitRequest *request,
     }
     return 0;
 }
-
-__asm__(".global StartRange\n.thumb_set StartRange,0x08147AD1\n"
-        ".global ReleaseCompletedRange\n.thumb_set ReleaseCompletedRange,0x081484CD\n"
-        ".global CreateDefinitionAuxiliary\n.thumb_set CreateDefinitionAuxiliary,0x080D3E9D\n"
-        ".global ConfigureDefinitionAuxiliary\n.thumb_set ConfigureDefinitionAuxiliary,0x080D3F85\n"
-        ".global SetDefinitionRecordFlag\n.thumb_set SetDefinitionRecordFlag,0x080DBEB5\n"
-        ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x080D3F09\n"
-        ".global GetDisplayLayerMask\n.thumb_set GetDisplayLayerMask,0x080035A9\n"
-        ".global LayerExitDefinition\n.set LayerExitDefinition,0x0894DA44\n"
-        ".global DisplayControlShadow\n.set DisplayControlShadow,0x03000940\n");

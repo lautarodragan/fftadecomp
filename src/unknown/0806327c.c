@@ -6,7 +6,7 @@ union LinkResultFlow {
 };
 extern union LinkResultFlow *gLinkResultFlow;
 extern void ClearActiveObjectFlag38(void);
-__asm__(".global gLinkResultFlow\n.set gLinkResultFlow,0x0200f450\n.global ClearActiveObjectFlag38\n.thumb_set ClearActiveObjectFlag38,0x08013365");
+
 
 /* This is the same scene object whose continuation region overlaps its fields. */
 void QueueLinkResultContinuation(void)

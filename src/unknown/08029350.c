@@ -71,9 +71,3 @@ u32 PollBattleBinaryChoice(struct BattleChoicePayload *payload)
     }
     return 0;
 }
-
-asm(".global BattleChoiceInput\n.set BattleChoiceInput, 0x03000000\n"
-    ".global BattleChoiceResult\n.set BattleChoiceResult, 0x0200f438\n"
-    ".global ChoiceRequestDefinition\n.thumb_set ChoiceRequestDefinition, 0x08141541\n"
-    ".global ChoiceRouteDefinition\n.thumb_set ChoiceRouteDefinition, 0x08141571\n"
-    ".global ChoiceResetInputRepeat\n.thumb_set ChoiceResetInputRepeat, 0x080023d1\n");

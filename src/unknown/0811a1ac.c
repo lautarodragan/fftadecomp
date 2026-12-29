@@ -67,46 +67,9 @@ extern u32 TestTargetRecordFlag7(const void *);
 extern TaskNode *PollAndReleaseMotion(TaskNode *);
 extern TaskNode *CreateActorPaletteRequest(void *,u16,u8,u16,TaskNode *);
 extern TaskNode *PollPositionedTask(TaskNode *);
-__asm__(
- ".global gOpening\n.set gOpening,0x083a65a4\n"
- ".global gResource\n.set gResource,0x088f378c\n"
- ".global gAuxiliary\n.set gAuxiliary,0x0894debc\n"
- ".global gInitialStage\n.set gInitialStage,0x083a6618\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x083a65d4\n"
- ".global gTargetMotion\n.set gTargetMotion,0x083a6604\n"
- ".global gFlaggedStage\n.set gFlaggedStage,0x083a6620\n"
- ".global gDisplayControl\n.set gDisplayControl,0x03000940\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x080e05dd\n"
- ".global QueryDefinitionTargetAvailability\n.thumb_set QueryDefinitionTargetAvailability,0x080d8859\n"
- ".global GetDefinitionTarget\n.thumb_set GetDefinitionTarget,0x080dd4a5\n"
- ".global SetDefinitionTargetCoordinateMode\n.thumb_set SetDefinitionTargetCoordinateMode,0x080dc12d\n"
- ".global QueryEffectReadiness\n.thumb_set QueryEffectReadiness,0x080d8b4d\n"
- ".global ProjectTargetActor\n.thumb_set ProjectTargetActor,0x080dd749\n"
- ".global ConfigureResourceCoordinates\n.thumb_set ConfigureResourceCoordinates,0x080d49fd\n"
- ".global ConfigureObjectIndex\n.thumb_set ConfigureObjectIndex,0x0800bc91\n"
- ".global CreateResource\n.thumb_set CreateResource,0x080d4b65\n"
- ".global SetResourceEnabled\n.thumb_set SetResourceEnabled,0x0800bda5\n"
- ".global MergeDisplayControlByte\n.thumb_set MergeDisplayControlByte,0x08003621\n"
- ".global BiosBackgroundAffineSet\n.thumb_set BiosBackgroundAffineSet,0x08141865\n"
- ".global SetDisplayShadowBank\n.thumb_set SetDisplayShadowBank,0x080032f9\n"
- ".global ReadDisplayMask\n.thumb_set ReadDisplayMask,0x080035a9\n"
- ".global CreateAuxiliary\n.thumb_set CreateAuxiliary,0x080d3e9d\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
- ".global InitializeRamp\n.thumb_set InitializeRamp,0x080e0609\n"
- ".global IsRampComplete\n.thumb_set IsRampComplete,0x080e0691\n"
- ".global AdvanceRamp\n.thumb_set AdvanceRamp,0x080e064d\n"
- ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x080d3f09\n"
- ".global RemoveResource\n.thumb_set RemoveResource,0x080d4d15\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x080d6099\n"
- ".global CreateTargetMotion\n.thumb_set CreateTargetMotion,0x080dcfe5\n"
- ".global TestTargetRecordFlag7\n.thumb_set TestTargetRecordFlag7,0x080dd581\n"
- ".global PollAndReleaseMotion\n.thumb_set PollAndReleaseMotion,0x080dba5d\n"
- ".global CreateActorPaletteRequest\n.thumb_set CreateActorPaletteRequest,0x080dc499\n"
- ".global PollPositionedTask\n.thumb_set PollPositionedTask,0x080d6135");
+
 s32 AdvanceAuthoredTargetScaleSequence(TaskNode *,struct ScaleSequenceEvent *,struct ScaleSequenceWork *)
-    __asm__("OriginalActionCallback_0011A1AC");
+    ;
 s32 AdvanceAuthoredTargetScaleSequence(TaskNode *parent,struct ScaleSequenceEvent *event,
                                      struct ScaleSequenceWork *work)
 {
@@ -144,7 +107,7 @@ s32 AdvanceAuthoredTargetScaleSequence(TaskNode *parent,struct ScaleSequenceEven
         break;
     case 257: {
         u32 ready=(u8)QueryEffectReadiness();
-        register struct BackgroundAffineInput *destination __asm__("r0");
+        register struct BackgroundAffineInput *destination ;
         u32 scale;
         u32 mask,control;
         if(ready!=0) break;
@@ -163,7 +126,7 @@ s32 AdvanceAuthoredTargetScaleSequence(TaskNode *parent,struct ScaleSequenceEven
         /* Preserve the actual R0 destination before R1 loads the scale. Its
          * last use is the same full-pointer BIOS argument, with no earlier
          * live R0 input or intervening call in this interval. */
-        __asm__("" : : "r"(destination));
+
         /* The initial transform consumes the preexisting ramp value before
          * the original later InitializeRamp call; do not initialize it early. */
         scale=work->ramp.value;

@@ -1,5 +1,4 @@
 #include "abi/interfaces/08105930_repeated_actor.h"
-#include "jobs/unit_field_access.h"
 u32 AdvanceRepeatedActorSequence(TaskNode *,ActorEvent *,RepeatedActorWork *)
  __asm__("OriginalRegisteredActionQuestion_00105930");
 u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActorWork *work)
@@ -105,7 +104,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
    variant=3;
    work->property_flag=1;
   }
-  value=ReadUnitCurrentMp(ReadNestedUnitIndex(work->nested));
+  value=ReadUnitField(ReadNestedUnitIndex(work->nested),21);
   descriptor=&work->descriptor;
   code=&work->descriptor.code;
   while(value>10) value-=10;
@@ -193,48 +192,6 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
  }
  return 0;
 }
-__asm__(
- ".global CopyBytes\n.thumb_set CopyBytes,0x081443FD\n"
- ".global CreateInitialSequence\n.thumb_set CreateInitialSequence,0x080E03F9\n"
- ".global CopyCountedPaletteGroupsToShadow\n.thumb_set CopyCountedPaletteGroupsToShadow,0x080D45D1\n"
- ".global AdvanceCurrentSequenceState\n.thumb_set AdvanceCurrentSequenceState,0x080D38B5\n"
- ".global PollInitialSequence\n.thumb_set PollInitialSequence,0x080E05DD\n"
- ".global CountSourceTargets\n.thumb_set CountSourceTargets,0x080DD495\n"
- ".global GetRecordNestedPointer\n.thumb_set GetRecordNestedPointer,0x080DD47D\n"
- ".global ConfigureNestedTransition\n.thumb_set ConfigureNestedTransition,0x080DE10D\n"
- ".global CreateReadyTransition\n.thumb_set CreateReadyTransition,0x080DE4B1\n"
- ".global ReadNestedCoordinates\n.thumb_set ReadNestedCoordinates,0x080DBDC9\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x080D6099\n"
- ".global CreateSecondarySequence\n.thumb_set CreateSecondarySequence,0x080DFD8D\n"
- ".global PollPositionedDefinition\n.thumb_set PollPositionedDefinition,0x080D6135\n"
- ".global ReadSourceProperty\n.thumb_set ReadSourceProperty,0x080DD699\n"
- ".global ReadNestedUnitIndex\n.thumb_set ReadNestedUnitIndex,0x080DD479\n"
- ".global ReadUnitField\n.thumb_set ReadUnitField,0x080C7EA5\n"
- ".global CreateSpriteDefinition\n.thumb_set CreateSpriteDefinition,0x080D5CC1\n"
- ".global PollSpriteDefinition\n.thumb_set PollSpriteDefinition,0x08011485\n"
- ".global SetDefinitionMode\n.thumb_set SetDefinitionMode,0x080DB945\n"
- ".global QueryDefinitionReadiness\n.thumb_set QueryDefinitionReadiness,0x080D8B4D\n"
- ".global CreateOppositePhaseTask\n.thumb_set CreateOppositePhaseTask,0x08005B6D\n"
- ".global ReleaseReadyTransition\n.thumb_set ReleaseReadyTransition,0x080DBA51\n"
- ".global CheckSourceStage\n.thumb_set CheckSourceStage,0x080D8859\n"
- ".global PollAndReleaseSequenceArray\n.thumb_set PollAndReleaseSequenceArray,0x080E0571\n"
- ".global ReadSequenceTarget\n.thumb_set ReadSequenceTarget,0x080DD4A5\n"
- ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x080E051D\n"
- ".global InitialSequenceData\n.set InitialSequenceData,0x0839FBD8\n"
- ".global FollowupSequences\n.set FollowupSequences,0x0839FC08\n"
- ".global VariantPaletteRecords\n.set VariantPaletteRecords,0x0839FD64\n"
- ".global DefaultObjectPalette\n.set DefaultObjectPalette,0x088E9C70\n"
- ".global SpecialObjectPalette\n.set SpecialObjectPalette,0x088EA81C\n"
- ".global PaletteSelectors\n.set PaletteSelectors,0x0839FD84\n"
- ".global PositionedData\n.set PositionedData,0x0839FCC8\n"
- ".global SecondaryData\n.set SecondaryData,0x0839FDD0\n"
- ".global OptionalSecondaryData\n.set OptionalSecondaryData,0x0839FDF0\n"
- ".global SpriteResource\n.set SpriteResource,0x084FE428\n"
- ".global DescriptorSelectors\n.set DescriptorSelectors,0x08149E54\n"
- ".global InitializeDescriptor\n.set InitializeDescriptor,0x0836D4B8\n"
- ".global LeadingActorCallback\n.thumb_set LeadingActorCallback,0x08105685\n"
- ".global RepeatedActorCallback\n.thumb_set RepeatedActorCallback,0x0810578D\n"
-);
+
 
 /* Existing original typed interwork trampoline; no emitted instructions. */
-__asm__(".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224D\n");

@@ -32,5 +32,3 @@ TaskNode *CreateDefinitionSequenceTask(void *actor, u8 count, u8 *completion,
     event[1] = (u32)&startup;
     return CreateTaskInCurrentGroup(DefinitionSequenceCallback,44,event,parent);
 }
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x08005b6d\n"
-    ".global DefinitionSequenceCallback\n.thumb_set DefinitionSequenceCallback,0x080ddc19\n");

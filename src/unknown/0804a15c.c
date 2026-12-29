@@ -8,7 +8,7 @@
 /* 0x0804A15C, complete 392-byte Thumb owner.
  * Conditional incoming-call transport and local BIOS fill source units.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x90];

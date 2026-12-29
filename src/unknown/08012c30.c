@@ -76,11 +76,3 @@ void PopNativeDialogueTextLevel(void)
         row++;
     }
 }
-__asm__(".global NativeDialogueRoot\n.set NativeDialogueRoot,0x0200918c\n"
-        ".global RetailCall_08014b84\n.thumb_set RetailCall_08014b84,0x08014b85\n"
-        ".global RetailCall_0801843c\n.thumb_set RetailCall_0801843c,0x0801843d\n"
-        ".global RetailCall_08018484\n.thumb_set RetailCall_08018484,0x08018485\n"
-        ".global RetailCall_08013528\n.thumb_set RetailCall_08013528,0x08013529\n"
-        ".global RetailCall_08013570\n.thumb_set RetailCall_08013570,0x08013571\n"
-        ".global RetailCall_080137c0\n.thumb_set RetailCall_080137c0,0x080137c1\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n");

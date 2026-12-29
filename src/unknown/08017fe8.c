@@ -9,7 +9,7 @@ struct PositionedMarker {
 };
 extern void DrawPositionedObject(const void *, int, int, u32,
                                 u32, u32, u32, u32, u32, u32, u32);
-__asm__(".global DrawPositionedObject\n.thumb_set DrawPositionedObject,0x08001cf1");
+
 void DrawPositionedMarker(const struct PositionedMarker *marker)
 {
     const void *descriptor = marker->descriptor;

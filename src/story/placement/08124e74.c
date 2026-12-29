@@ -1,3 +1,5 @@
+#define ADDRESS_02000080 0x02000080
+
 #include "ffta/types.h"
 typedef struct SceneUnitRecord {
     u8 unknown0[40];
@@ -18,7 +20,7 @@ extern ScenePosition *FindSceneEntity(void *, SceneUnitRecord *);
 
 static inline SceneUnitRecord *FindFlaggedSceneUnit(void)
 {
-    SceneUnitRecord *scan = (SceneUnitRecord *)0x02000080;
+    SceneUnitRecord *scan = (SceneUnitRecord *)ADDRESS_02000080;
     s32 index;
     for (index = 0; index < 24; index++, scan++) {
         if (scan->flags & 0x400)
@@ -56,7 +58,3 @@ void ComputeSceneEntityDeltas_08124E74(u8 selector, u8 target_x, u8 target_y,
         *delta_y = center_y - current_y;
     }
 }
-asm(".global ResolveSceneUnitIdentifier\n.thumb_set ResolveSceneUnitIdentifier,0x08121cb5\n"
-    ".global FindUnitBySlot\n.thumb_set FindUnitBySlot,0x080c83cd\n"
-    ".global GetSceneActionContextBase\n.thumb_set GetSceneActionContextBase,0x08096d7d\n"
-    ".global FindSceneEntity\n.thumb_set FindSceneEntity,0x08099561");

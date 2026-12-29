@@ -16,19 +16,7 @@ extern TaskNode *CreatePositionedTask(s32,s32,s32,u8,u32,void *,const void *,Tas
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollPositionedTask(TaskNode *);
 extern void RestoreActorMotionPresentation(void *);
-__asm__(
- ".global gManagedDescriptor\n.set gManagedDescriptor,0x8395f80\n"
- ".global gPositionedSequence\n.set gPositionedSequence,0x8395fa4\n"
- ".global gAuthoredStage\n.set gAuthoredStage,0x8395fd4\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x80d38b5\n"
- ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x80d7a71\n"
- ".global PollManagedTaskChild\n.thumb_set PollManagedTaskChild,0x80d7abd\n"
- ".global ApplyRecordValue\n.thumb_set ApplyRecordValue,0x80de10d\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x80dbdc9\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x80d6099\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x80dfd8d\n"
- ".global PollPositionedTask\n.thumb_set PollPositionedTask,0x80d6135\n"
- ".global RestoreActorMotionPresentation\n.thumb_set RestoreActorMotionPresentation,0x80de391\n");
+
 s32 AdvanceAuthoredRecordPositionedSequence(TaskNode *,struct RecordSequenceEvent *,struct RecordSequenceWork *) __asm__("OriginalActionCallback_000E308C");
 s32 AdvanceAuthoredRecordPositionedSequence(TaskNode *parent,struct RecordSequenceEvent *event,struct RecordSequenceWork *work)
 {

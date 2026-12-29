@@ -6,7 +6,7 @@ extern struct Selection *gSelection;
 extern struct Game gGame;
 extern void PrepareContentChoice(u8);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global gGame\n.set gGame,0x02000000\n.global PrepareContentChoice\n.thumb_set PrepareContentChoice,0x802da01");
+
 void PrepareContentSelectionContinuation(void)
 {
     struct Selection *selection;

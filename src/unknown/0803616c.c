@@ -4,7 +4,7 @@ typedef signed short s16;
 struct MenuTarget {u8 x,y;u8 opaque[18];};
 extern u8 *gTargetContext;
 extern u8 gTargetFeatures;
-__asm__(".global gTargetContext\n.set gTargetContext,0x03002810\n.global gTargetFeatures\n.set gTargetFeatures,0x02002e58");
+
 unsigned SnapMenuTarget(s16 *,s16 *) asm("CoreRegion_0003616C");
 unsigned SnapMenuTarget(s16 *x,s16 *y)
 {

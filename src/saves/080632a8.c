@@ -4,7 +4,7 @@ struct Selection {u16 state,depth;u16 stack[32];u8 gap[9];u8 choice_mode;u8 gap7
 extern struct Selection *gSelection;
 extern void ConfigurePane(u8,u8,u8,u8);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global ConfigurePane\n.thumb_set ConfigurePane,0x802a2c1");
+
 void SetSceneSelectionModeFromChoice(void)
 {
     struct Selection *selection = gSelection;

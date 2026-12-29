@@ -1,3 +1,12 @@
+#define ADDRESS_083A6BC4 0x083A6BC4
+#define ADDRESS_083A6BC8 0x083A6BC8
+#define ADDRESS_083A6BD4 0x083A6BD4
+#define ADDRESS_088F1B34 0x088F1B34
+#define ADDRESS_088F65D4 0x088F65D4
+#define ADDRESS_088F6620 0x088F6620
+#define ADDRESS_0894C850 0x0894C850
+#define ADDRESS_0894DD98 0x0894DD98
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -19,10 +28,10 @@ struct SceneDisplayShadow {
 };
 extern struct SceneDisplayShadow gSceneDisplay;
 extern const u8 gSceneVariantTransitionA[],gSceneVariantTransitionB[];
-__asm__(".global gSceneVariantTransitionA\n.set gSceneVariantTransitionA,0x083A6B64\n.global gSceneVariantTransitionB\n.set gSceneVariantTransitionB,0x083A6B94");
+
 extern const struct SceneCoordinatePair gSceneVariantCoordinates;
 extern const u16 gSceneVariantXOffsets[2],gSceneVariantYOffsets[2];
-__asm__(".global gSceneDisplay\n.set gSceneDisplay,0x03000940\n.global gSceneVariantCoordinates\n.set gSceneVariantCoordinates,0x08149F94\n.global gSceneVariantXOffsets\n.set gSceneVariantXOffsets,0x08149F9C\n.global gSceneVariantYOffsets\n.set gSceneVariantYOffsets,0x08149FA0");
+
 extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
@@ -83,11 +92,11 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         if(transition) break;
         ConvertSceneCoordinates(coordinates.values[work->variant].x,coordinates.values[work->variant].y,&work->x,&work->y);
         if(!work->variant)
-            LoadSceneResource((void*)0x088F65D4,0,2,work->x,work->y,(u32)transition,1);
+            LoadSceneResource((void*)ADDRESS_088F65D4,0,2,work->x,work->y,(u32)transition,1);
         else
-            LoadSceneResource((void*)0x088F6620,0,2,work->x,work->y,(u32)transition,1);
+            LoadSceneResource((void*)ADDRESS_088F6620,0,2,work->x,work->y,(u32)transition,1);
         SetSceneObjectPosition(1,3,0,work->x,(s16)(work->y+12));
-        work->object=CreateSceneObject(1,(void*)0x088F1B34,1015,7);
+        work->object=CreateSceneObject(1,(void*)ADDRESS_088F1B34,1015,7);
         SetSceneObjectEnabled(work->object,1);
         if(!work->variant) SetSceneObjectVariant(work->object,1);
         {
@@ -96,8 +105,8 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
             control|=mask;
             gSceneDisplay.control=control;
         }
-        work->script=StartSceneScript((void*)0x0894DD98,owner);
-        work->asset=StartSceneAsset((void*)0x0894C850,owner);
+        work->script=StartSceneScript((void*)ADDRESS_0894DD98,owner);
+        work->asset=StartSceneAsset((void*)ADDRESS_0894C850,owner);
         work->effect=CreateSceneEffect(0,0,0,owner);
         gSceneDisplay.byte59=0;
         gSceneDisplay.byte58=0;
@@ -114,8 +123,8 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         work->delay=60;
         InitializeSceneInterpolation(&work->x_motion,work->x,(s16)(work->x+x_offsets[work->variant]),80);
         InitializeSceneInterpolation(&work->y_motion,(s16)(work->y+12),(s16)(work->y+y_offsets[work->variant]+12),80);
-        work->companion=CreateSceneCompanion(0,2,1,(void*)0x083A6BC4,owner);
-        work->overlay=StartSceneOverlay((void*)0x083A6BD4,1,4,0,owner);
+        work->companion=CreateSceneCompanion(0,2,1,(void*)ADDRESS_083A6BC4,owner);
+        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6BD4,1,4,0,owner);
         context->state++;
         break;
     }
@@ -163,7 +172,7 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         }
         ClearSceneStage();
         SetDefinitionRecordFlag(work->definition,1);
-        work->script=StartSceneScript((void*)0x083A6BC8,owner);
+        work->script=StartSceneScript((void*)ADDRESS_083A6BC8,owner);
         context->state++;
         break;
     }
@@ -185,63 +194,3 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
     }
     return 0;
 }
-
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8, 0x080035a9");
-
-__asm__(".global RetailCall_080035D0\n.thumb_set RetailCall_080035D0, 0x080035d1");
-
-__asm__(".global RetailCall_0800BC08\n.thumb_set RetailCall_0800BC08, 0x0800bc09");
-
-__asm__(".global RetailCall_0800BDA4\n.thumb_set RetailCall_0800BDA4, 0x0800bda5");
-
-__asm__(".global RetailCall_0800BE10\n.thumb_set RetailCall_0800BE10, 0x0800be11");
-
-__asm__(".global RetailCall_0801C960\n.thumb_set RetailCall_0801C960, 0x0801c961");
-
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8, 0x080d35d9");
-
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C, 0x080d3e9d");
-
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08, 0x080d3f09");
-
-__asm__(".global RetailCall_080D4020\n.thumb_set RetailCall_080D4020, 0x080d4021");
-
-__asm__(".global RetailCall_080D4704\n.thumb_set RetailCall_080D4704, 0x080d4705");
-
-__asm__(".global RetailCall_080D4774\n.thumb_set RetailCall_080D4774, 0x080d4775");
-
-__asm__(".global RetailCall_080D49FC\n.thumb_set RetailCall_080D49FC, 0x080d49fd");
-
-__asm__(".global RetailCall_080D4B64\n.thumb_set RetailCall_080D4B64, 0x080d4b65");
-
-__asm__(".global RetailCall_080D4D14\n.thumb_set RetailCall_080D4D14, 0x080d4d15");
-
-__asm__(".global RetailCall_080D72C8\n.thumb_set RetailCall_080D72C8, 0x080d72c9");
-
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70, 0x080d7a71");
-
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC, 0x080d7abd");
-
-__asm__(".global RetailCall_080D979C\n.thumb_set RetailCall_080D979C, 0x080d979d");
-
-__asm__(".global RetailCall_080D9B64\n.thumb_set RetailCall_080D9B64, 0x080d9b65");
-
-__asm__(".global RetailCall_080D9BA8\n.thumb_set RetailCall_080D9BA8, 0x080d9ba9");
-
-__asm__(".global RetailCall_080DAB84\n.thumb_set RetailCall_080DAB84, 0x080dab85");
-
-__asm__(".global RetailCall_080DAC40\n.thumb_set RetailCall_080DAC40, 0x080dac41");
-
-__asm__(".global RetailCall_080DADFC\n.thumb_set RetailCall_080DADFC, 0x080dadfd");
-
-__asm__(".global RetailCall_080DBEB4\n.thumb_set RetailCall_080DBEB4, 0x080dbeb5");
-
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C, 0x080dfd8d");
-
-__asm__(".global RetailCall_080E0608\n.thumb_set RetailCall_080E0608, 0x080e0609");
-
-__asm__(".global RetailCall_080E064C\n.thumb_set RetailCall_080E064C, 0x080e064d");
-
-__asm__(".global RetailCall_080E0690\n.thumb_set RetailCall_080E0690, 0x080e0691");
-
-__asm__(".global RetailCall_081443FC\n.thumb_set RetailCall_081443FC, 0x081443fd");

@@ -8,4 +8,3 @@ typedef struct EffectContext {
     u8 selected_index;
 } EffectContext;
 extern u32 GetUnitProperty(const u8 *unit, u8 property);
-__asm__(".thumb_set GetUnitProperty, 0x080c7ea5\n");

@@ -6,7 +6,7 @@ extern struct Selection *gSelection;
 extern s16 GetEventRuntimePayloadField06(void *);
 extern void ResetSelectionWindow(void *);
 
-asm(".global gSelection\n.set gSelection,0x0200f450\n.global GetEventRuntimePayloadField06\n.thumb_set GetEventRuntimePayloadField06,0x8065051\n.global ResetSelectionWindow\n.thumb_set ResetSelectionWindow,0x8066029");
+
 void AdvanceSelectionRuntimeEvent(void)
 {
     int result = GetEventRuntimePayloadField06(gSelection->window);

@@ -2,8 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 HasManagedTaskPayloadBitZero(void);
 extern u32 HasManagedTaskPayloadBitOne(void);
-__asm__(".global HasManagedTaskPayloadBitZero\n.thumb_set HasManagedTaskPayloadBitZero, 0x080d3971\n"
-        ".global HasManagedTaskPayloadBitOne\n.thumb_set HasManagedTaskPayloadBitOne, 0x080d39b1");
+
 
 /* Preserve two real queries and their short-circuit order, not one snapshot. */
 u32 QueryBothManagedTaskPayloadBits(void)

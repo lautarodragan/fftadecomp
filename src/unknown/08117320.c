@@ -56,33 +56,7 @@ extern TaskNode *PollAndReleaseMotion(TaskNode *);
 extern s32 RunInitialRecordChild(TaskNode *,u16 *,void *);
 extern s32 RunDirectionalTargetChild(TaskNode *,u16 *,void *);
 extern const u8 gTargetOpeningStage[],gTargetSequenceStage[],gTargetMotionStage[];
-__asm__(".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
- ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x080e05dd\n"
- ".global IsDefinitionRecordEmpty\n.thumb_set IsDefinitionRecordEmpty,0x080d3b55\n"
- ".global ReadDefinitionTargetCount\n.thumb_set ReadDefinitionTargetCount,0x080dd495\n"
- ".global GetActorNestedRecord\n.thumb_set GetActorNestedRecord,0x080dd47d\n"
- ".global SetNestedRecordCurrentValue\n.thumb_set SetNestedRecordCurrentValue,0x080de10d\n"
- ".global SelectActorFlag256\n.thumb_set SelectActorFlag256,0x080de3bd\n"
- ".global CreateOppositePhaseChild\n.thumb_set CreateOppositePhaseChild,0x08005b6d\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
- ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x080e051d\n"
- ".global CreateSelectorTask\n.thumb_set CreateSelectorTask,0x080f2e41\n"
- ".global PollSelectorTask\n.thumb_set PollSelectorTask,0x080f1211\n"
- ".global QueryDefinitionTargetCount\n.thumb_set QueryDefinitionTargetCount,0x080d8859\n"
- ".global RestoreActorMotionPresentation\n.thumb_set RestoreActorMotionPresentation,0x080de391\n"
- ".global GetDefinitionTarget\n.thumb_set GetDefinitionTarget,0x080dd4a5\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x080e0571\n"
- ".global SelectDefinitionViewport\n.thumb_set SelectDefinitionViewport,0x080dbffd\n"
- ".global QuerySequenceReadiness\n.thumb_set QuerySequenceReadiness,0x080d8b4d\n"
- ".global CreateTargetMotion\n.thumb_set CreateTargetMotion,0x080dcfe5\n"
- ".global PollNestedRecordHandles\n.thumb_set PollNestedRecordHandles,0x080de1f1\n"
- ".global PollAndReleaseMotion\n.thumb_set PollAndReleaseMotion,0x080dba5d\n"
- ".global RunInitialRecordChild\n.thumb_set RunInitialRecordChild,0x08116f99\n"
- ".global RunDirectionalTargetChild\n.thumb_set RunDirectionalTargetChild,0x081171cd\n"
- ".global gTargetOpeningStage\n.set gTargetOpeningStage,0x083a506c\n"
- ".global gTargetSequenceStage\n.set gTargetSequenceStage,0x083a50d4\n"
- ".global gTargetMotionStage\n.set gTargetMotionStage,0x083a50c0");
+
 s32 AdvanceAuthoredTargetSequence(TaskNode *,struct TargetSequenceEvent *,struct TargetSequenceWork *)
     __asm__("OriginalActionCallback_00117320");
 s32 AdvanceAuthoredTargetSequence(TaskNode *parent,struct TargetSequenceEvent *event,

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "PollBattleResultWorkspace": {
-      "address": 134903229,
-      "kind": "thumb"
-    }
-  }
-}

@@ -10,7 +10,7 @@ typedef char OrderAt18[(u32)&((struct Record *)0)->order == 18 ? 1 : -1];
 typedef char EligibleAt56[(u32)&((struct Record *)0)->eligible == 56 ? 1 : -1];
 extern struct Record *ReadNodeRecord(const struct LinkedNode *);
 extern struct TreeNode *InsertOrderedRecord(struct Container *, void *, s32);
-__asm__(".global ReadNodeRecord\n.thumb_set ReadNodeRecord,0x080c7b75\n.global InsertOrderedRecord\n.thumb_set InsertOrderedRecord,0x080c7ab5");
+
 u32 SelectRecordForIterator(struct LinkedNode *node, struct SelectionContext *context)
 {
     struct Record *record = ReadNodeRecord(node);

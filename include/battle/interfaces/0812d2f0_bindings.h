@@ -13,4 +13,3 @@ extern u32 QueryEffectFeasibility(const struct UnitCoordinateView *actor,
     const struct UnitCoordinateView *target, s32 actor_x, s32 actor_y,
     s32 target_x, s32 target_y, s32 target_direction, u32 selector);
 extern u32 CheckEffectTargetState(const struct UnitCoordinateView *target, u32 selector);
-__asm__(".thumb_set QueryEffectFeasibility, 0x0812D1DD\n.thumb_set CheckEffectTargetState, 0x08133A59");

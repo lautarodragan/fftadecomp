@@ -11,5 +11,3 @@ u32 ResolveRelativeMenuGlyph(u32 unused, u32 index)
 {
     return ResolveMenuGlyph(index, (u8)(MenuOrigin->row_origin - 2));
 }
-__asm__(".global MenuOrigin\n.set MenuOrigin,0x0200F44C\n"
-        ".global ResolveMenuGlyph\n.thumb_set ResolveMenuGlyph,0x08060155\n");

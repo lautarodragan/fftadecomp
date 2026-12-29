@@ -29,38 +29,7 @@ extern TaskNode *PollAuxiliary(TaskNode *);
 extern TaskNode *PollPalette(TaskNode *);
 extern TaskNode *PollPositioned(TaskNode *);
 extern TaskNode *PollRecordMotion(TaskNode *);
-__asm__(
- ".global gFirstGroups\n.set gFirstGroups,0x8149c84\n"
- ".global gSecondGroups\n.set gSecondGroups,0x8149c86\n"
- ".global gOpeningDescriptor\n.set gOpeningDescriptor,0x8395ff4\n"
- ".global gBgPalette\n.set gBgPalette,0x88eb650\n"
- ".global gObjPalette\n.set gObjPalette,0x88ea7f0\n"
- ".global gResource\n.set gResource,0x88f1870\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d690\n"
- ".global gPaletteSequences\n.set gPaletteSequences,0x8396080\n"
- ".global gPositionedSequences\n.set gPositionedSequences,0x8396078\n"
- ".global gFinalStage\n.set gFinalStage,0x8396088\n"
- ".global gDisplayControl\n.set gDisplayControl,0x3000940\n"
- ".global CopyBytes\n.thumb_set CopyBytes,0x81443fd\n"
- ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x80d38b5\n"
- ".global CreateManagedTaskChild\n.thumb_set CreateManagedTaskChild,0x80d7a71\n"
- ".global PollManagedTaskChild\n.thumb_set PollManagedTaskChild,0x80d7abd\n"
- ".global CopyPaletteGroups\n.thumb_set CopyPaletteGroups,0x80d45d1\n"
- ".global ApplyRecordValue\n.thumb_set ApplyRecordValue,0x80de10d\n"
- ".global CreateRecordMotion\n.thumb_set CreateRecordMotion,0x80de4b1\n"
- ".global ProjectRecordPosition\n.thumb_set ProjectRecordPosition,0x80dbdc9\n"
- ".global ConfigureResourceCoordinates\n.thumb_set ConfigureResourceCoordinates,0x80d49fd\n"
- ".global CreateDefinitionResource\n.thumb_set CreateDefinitionResource,0x80d4b65\n"
- ".global ReadDisplayMaskWord\n.thumb_set ReadDisplayMaskWord,0x80035a9\n"
- ".global CreateAuxiliaryTask\n.thumb_set CreateAuxiliaryTask,0x80d3e9d\n"
- ".global CreatePaletteTask\n.thumb_set CreatePaletteTask,0x80d4705\n"
- ".global CreatePositionedTask\n.thumb_set CreatePositionedTask,0x80d6099\n"
- ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x80dfd8d\n"
- ".global PollResource\n.thumb_set PollResource,0x80d4d2d\n"
- ".global PollAuxiliary\n.thumb_set PollAuxiliary,0x80d3f09\n"
- ".global PollPalette\n.thumb_set PollPalette,0x80d4775\n"
- ".global PollPositioned\n.thumb_set PollPositioned,0x80d6135\n"
- ".global PollRecordMotion\n.thumb_set PollRecordMotion,0x80dba5d\n");
+
 s32 AdvanceAuthoredVariantRecordSequence(TaskNode *,struct VariantEvent *,struct VariantWork *) __asm__("OriginalActionCallback_000E317C");
 s32 AdvanceAuthoredVariantRecordSequence(TaskNode *parent,struct VariantEvent *event,struct VariantWork *work)
 {

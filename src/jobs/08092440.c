@@ -20,16 +20,16 @@ extern u32 ResolveActorResource(UnitCoordinates *,u8 *);
 extern void SetActorPosition(Actor *,s32,s32);
 extern void SetActorState(Actor *,u16,s8,u32);
 extern void ConfigureActorVisual(void *,u32,u32);
-__asm__(".global FindExistingActor\n.thumb_set FindExistingActor,0x08099561\n");
-__asm__(".global UnitField27HasBit12\n.thumb_set UnitField27HasBit12,0x080c8299\n");
-__asm__(".global CreateSpecialActor\n.thumb_set CreateSpecialActor,0x0809716d\n");
-__asm__(".global CreateSideActor\n.thumb_set CreateSideActor,0x08099715\n");
-__asm__(".global CreateDefaultActor\n.thumb_set CreateDefaultActor,0x080996cd\n");
-__asm__(".global InitializeActorState\n.thumb_set InitializeActorState,0x0809a0f5\n");
-__asm__(".global ResolveActorResource\n.thumb_set ResolveActorResource,0x08022239\n");
-__asm__(".global SetActorPosition\n.thumb_set SetActorPosition,0x08099e69\n");
-__asm__(".global SetActorState\n.thumb_set SetActorState,0x0809836d\n");
-__asm__(".global ConfigureActorVisual\n.thumb_set ConfigureActorVisual,0x08021df9\n");
+
+
+
+
+
+
+
+
+
+
 
 /* Reuse an existing unit actor, otherwise create and initialize the selected actor class. */
 Actor *FindOrCreateBattleActor(void *owner, UnitCoordinates *unit)

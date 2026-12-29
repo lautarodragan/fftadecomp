@@ -12,8 +12,7 @@ struct MarkerPanel {
 };
 extern const u8 gPanelModeMarker[];
 extern void DrawPanelMarker(const u8 *,int,int,u32,u32,u32,u32,u32,u32,u32,u32);
-asm(".global gPanelModeMarker\n.set gPanelModeMarker,0x08393ade\n"
-    ".global DrawPanelMarker\n.thumb_set DrawPanelMarker,0x08001f35\n");
+
 void DrawMenuModeMarker(struct MarkerPanel *panel)
     asm("RemainingCore48_00066A8C");
 void DrawMenuModeMarker(struct MarkerPanel *panel)

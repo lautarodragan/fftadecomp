@@ -14,7 +14,8 @@ void InitializeRuntimeState(void)
 {
     Routine_08001194();
     Routine_08001244();
-    RunTaskGroup((void *)0x03000e10, 3);
+#define ADDRESS_03000E10 0x03000e10
+    RunTaskGroup((void *)ADDRESS_03000E10, 3);
     Routine_08002804();
     Routine_08001cd0();
     Routine_08001ce0();

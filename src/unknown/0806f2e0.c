@@ -1,9 +1,10 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
+extern const u16 data_083AF6CC[33];
 void InitializeNativeShopChoiceTemplate(u16 *) __asm__("SceneTaskDependency_0006F2E0");
 void InitializeNativeShopChoiceTemplate(u16 *tilemap)
 {
-    const u16 *source = (const u16 *)0x083AF6CC;
+    const u16 *source = (const u16 *)data_083AF6CC;
     u16 source_index = 0;
     u32 row = 0;
     u16 *destination = tilemap + 3;

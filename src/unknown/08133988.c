@@ -9,7 +9,7 @@ typedef char DescriptorClassificationOffset[((u32)&(((struct EffectDescriptor*)0
 typedef char ContextActionOffset[((u32)&(((struct EffectContext*)0)->action)==48)?1:-1];
 extern const struct EffectContext gEffectContext;
 extern const struct EffectDescriptor gEffectDescriptors[];
-asm(".global gEffectContext\n.set gEffectContext,0x0200f3f0\n.global gEffectDescriptors\n.set gEffectDescriptors,0x083a87b0");
+
 int ReadCurrentEffectClassification(void) asm("ActionDependency_00133988");
 int ReadCurrentEffectClassification(void)
 {

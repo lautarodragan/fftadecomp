@@ -7,7 +7,6 @@ extern void ApplyEntrySelector(u8 *first, u8 selector);
 extern void RefreshEntry(u8 *second);
 extern void SetGameFlag(u32 id, u8 value);
 
-asm(".global PrepareEntry\n.thumb_set PrepareEntry,0x08011861\n.global ApplyEntrySelector\n.thumb_set ApplyEntrySelector,0x08017d19\n.global RefreshEntry\n.thumb_set RefreshEntry,0x08017e29");
 static inline void EnableEntry(u8 *entry)
 {
     if (entry) {

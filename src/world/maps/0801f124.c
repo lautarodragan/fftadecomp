@@ -1,3 +1,5 @@
+#define RESOURCE_RELOCATION_OFFSET_MASK 0x0FFFFFFF
+
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801F124.c
@@ -5,7 +7,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x168];
@@ -28,7 +30,7 @@ void func_0801F124(const u32 *resource)
     if (header & 0x80000000) {
         g_state_02007F40.transfer = resource + 1;
         g_state_02007F40.relocation_base = (const u8 *)resource +
-                                 (header & 0x0FFFFFFF);
+                                 (header & RESOURCE_RELOCATION_OFFSET_MASK);
         g_state_02007F40.flags = 1;
     } else {
         g_state_02007F40.transfer = resource + 1;

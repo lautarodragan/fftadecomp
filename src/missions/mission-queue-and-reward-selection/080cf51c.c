@@ -31,10 +31,10 @@ typedef char MissionRecordSize[(sizeof(struct MissionRecord) == 16) ? 1 : -1];
 typedef char MissionQueueNodeSize[(sizeof(struct MissionQueueNode) == 12) ? 1 : -1];
 typedef char MissionDefinitionSize[(sizeof(struct MissionDefinition) == 70) ? 1 : -1];
 
-extern struct MissionRuntime MissionRuntime __asm__("0x02000000");
-extern struct MissionQueueNode MissionQueuePool[64] __asm__("0x020025c8");
-extern const struct MissionDefinition MissionDefinitions[] __asm__("0x0855ae4c");
-extern const u32 MissionRecordClearCallback __asm__("0x0836d4b8");
+extern struct MissionRuntime MissionRuntime __asm__("Import_080CF51C_RuntimeView");
+extern struct MissionQueueNode MissionQueuePool[64] __asm__("Import_080CF51C_NodePool");
+extern const struct MissionDefinition MissionDefinitions[] __asm__("Import_080CF51C_Definitions");
+extern const u32 MissionRecordClearCallback __asm__("gDmaRamInitRoutineAddress");
 
 void AdvanceMissionQueueTimers(void);
 

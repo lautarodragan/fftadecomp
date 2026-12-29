@@ -2,8 +2,8 @@ typedef unsigned int u32;
 struct LinkedNode { u32 word; u32 unknown_04; struct LinkedNode *next; };
 struct ListOwner { u32 word; struct LinkedNode *head; };
 typedef u32 (*ListNodeVisitor)(struct LinkedNode *node, void *context);
-__asm__(".global _call_via_r8\n.thumb_set _call_via_r8,0x08142265");
-__asm__(".global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
+
+
 void VisitLinkedNodesFrom(const struct ListOwner *owner, struct LinkedNode *start,
                          ListNodeVisitor visit, void *context)
     __asm__("CoreClosure31_000C7CE4");

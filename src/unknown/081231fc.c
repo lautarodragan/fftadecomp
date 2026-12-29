@@ -10,4 +10,3 @@ unsigned RefreshSelectedActorUnitSlot(void *ignored,const u8 *command) {
  actor->unit_slot=slot;
  return 272;
 }
-__asm__(".global ResolveCommandActor\n.thumb_set ResolveCommandActor,0x081255c9\n.global ReadUnitPropertyAndSlot\n.thumb_set ReadUnitPropertyAndSlot,0x08022239");

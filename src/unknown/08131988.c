@@ -8,7 +8,7 @@ struct EffectContext {
     u16 flags;
 };
 typedef char EffectFlagsOffset[((u32)&((struct EffectContext *)0)->flags == 38) ? 1 : -1];
-extern u32 CalculateAlternateAmount(void *, void *, u32, u32, u32, u32) __asm__("0x081307c8");
+extern u32 CalculateAlternateAmount(void *, void *, u32, u32, u32, u32) __asm__("CalculateAlternateAmount");
 u32 CalculateEffectAlternate(struct EffectContext *context)
 {
     void *actor, *target;

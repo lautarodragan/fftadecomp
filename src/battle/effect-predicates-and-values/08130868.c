@@ -7,7 +7,7 @@ extern u8 UnitField27HasBit14(const void *unit);
 extern u8 TargetMode_0012F3CC(const void *unit);
 extern u8 ActorPredicate_00133BC4(const void *unit);
 
-asm(".global ReadGameFlag\n.thumb_set ReadGameFlag,0x080c9541\n.global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9\n.global TargetMode_0012F3CC\n.thumb_set TargetMode_0012F3CC,0x0812f3cd\n.global ActorPredicate_00133BC4\n.thumb_set ActorPredicate_00133BC4,0x08133bc5");
+
 static inline u8 HasSaveAndUnitStatus(const void *unit)
 {
     if (!ReadSaveByte(13) || !UnitField27HasBit15(unit) || !UnitField27HasBit14(unit))

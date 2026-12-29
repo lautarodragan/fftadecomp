@@ -1,9 +1,9 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080DBD70.c
  * Original SHA-256: 3ddf9e07240bf2aefc9977df80daf55cbadafeda04ad11c55f94edc2aced3f48
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
 typedef unsigned char u8;
 typedef unsigned short u16;

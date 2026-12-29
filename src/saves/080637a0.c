@@ -5,7 +5,7 @@ struct Game {u8 gap[0x1f64];u32 currency;};
 extern struct Selection *gSelection;
 extern struct Game gGame;
 
-asm(".global gSelection\n.set gSelection,0x0200f450");
+
 void PrepareSelectionMessageFlags(void)
 {
     struct Selection *selection = gSelection;

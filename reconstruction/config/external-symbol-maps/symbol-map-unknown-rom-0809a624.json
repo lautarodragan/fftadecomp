@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ConfigureBattleRecordDisplay": {
-      "address": 134359973,
-      "kind": "thumb"
-    }
-  }
-}

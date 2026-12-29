@@ -4,7 +4,7 @@ typedef signed int s32;
 struct UnitValue { u8 unknown00[24]; u16 value; };
 struct EffectContext { void *actor; struct UnitValue *target; };
 extern u32 UnitValueSuppression(const void *);
-asm(".global UnitValueSuppression\n.thumb_set UnitValueSuppression,0x080cda4d");
+
 
 s32 GetUnsuppressedRoundedHalfValue(struct EffectContext *effect)
 {

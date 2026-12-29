@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 extern void Call_0801799C(u8 *, int, u32, u32);
-__asm__(".global Call_0801799C\n.thumb_set Call_0801799C, 0x0801799D");
+
 void SceneTaskDependency_00017AF4(u8 *object, u32 input_row, u32 input_value)
 {
     u8 row = input_row;

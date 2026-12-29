@@ -13,4 +13,3 @@ u32 RemainingBand43_000DF080(u32 ignored,Event *event,Work *work){u32 timer,resu
  }
  return 0;
 }
-asm(".global Cancel\n.thumb_set Cancel,0x80dd631\n.global Get\n.thumb_set Get,0x80dd4c5\n.global Update\n.thumb_set Update,0x80de10d\n.global Pending\n.thumb_set Pending,0x80dd651\n.global Start\n.thumb_set Start,0x80db839\n.global Moving\n.thumb_set Moving,0x80d8b4d\n");

@@ -1,0 +1,16 @@
+.syntax unified
+.thumb
+.global AdvanceAlternateDefinitionTransition
+.thumb_set AdvanceAlternateDefinitionTransition, 0x080d5a61
+.global AdvanceDefinitionPointTransition
+.thumb_set AdvanceDefinitionPointTransition, 0x080d5595
+.global AdvanceDefinitionTransition
+.thumb_set AdvanceDefinitionTransition, 0x080d5129
+.global GetDefinitionTaskCallback
+.thumb_set GetDefinitionTaskCallback, 0x08005c01
+.global GetDefinitionTaskPayload
+.thumb_set GetDefinitionTaskPayload, 0x08005bfd
+.global GetDefinitionTaskState
+.thumb_set GetDefinitionTaskState, 0x08005bad
+.global ReleaseDefinitionTask
+.thumb_set ReleaseDefinitionTask, 0x08005b59

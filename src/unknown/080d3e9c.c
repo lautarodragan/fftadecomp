@@ -13,6 +13,3 @@ TaskNode *CreateDefinitionAuxiliaryTask(const void *sequence, TaskNode *parent)
     event[1] = (u32)sequence;
     return CreateTaskInCurrentGroup(DefinitionAuxiliaryCallback,44,event,parent);
 }
-
-asm(".global CreateTaskInCurrentGroup\n.thumb_set CreateTaskInCurrentGroup,0x8005b6d\n"
-    ".global DefinitionAuxiliaryCallback\n.thumb_set DefinitionAuxiliaryCallback,0x80d3cb5\n");

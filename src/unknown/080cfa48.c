@@ -1,5 +1,5 @@
 #include "abi/interfaces/080cfa48_mission_progression.h"
-extern u8 MissionProgressionRam[] __asm__("0x02002cb4");
+extern u8 MissionProgressionRam[] __asm__("MissionProgressionRam");
 #undef PROGRESSION_RECORDS
 #define PROGRESSION_RECORDS MissionProgressionRam
 

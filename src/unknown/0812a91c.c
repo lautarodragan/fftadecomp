@@ -60,4 +60,3 @@ draw_cursor:
     DrawEditorCursor(CursorGraphic,cursor_x-((animation&127)>>5),cursor_y,0,0,0,0,0,0,0,0);
     HandleNameEditorButtons(context);
 }
-asm(".global InputState\n.set InputState,0x03000000\n.global RowWidths\n.set RowWidths,0x083a8320\n.global CursorGraphic\n.set CursorGraphic,0x0851ba52\n.global AcknowledgeInput\n.thumb_set AcknowledgeInput,0x080023d1\n.global PlayEditorAction\n.thumb_set PlayEditorAction,0x08141541\n.global DrawEditorCursor\n.thumb_set DrawEditorCursor,0x08001cf1\n.global HandleNameEditorButtons\n.thumb_set HandleNameEditorButtons,0x0812aac9\n");

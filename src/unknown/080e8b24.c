@@ -1,3 +1,5 @@
+#define ADDRESS_03000940 0x03000940
+
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct TaskNode TaskNode;
@@ -25,34 +27,7 @@ extern TaskNode *PollDefinitionResource(TaskNode *,u8);
 extern u32 PollDefinitionPaletteArray(TaskNode **,u16);
 extern TaskNode *PollDefinitionPalette(TaskNode *);
 extern const u8 gOpeningSequence[],gResource[],gAuxiliarySequence[],gPalette0[],gPalette1[],gPalette2[],gPalette3[],gInitialSequence[],gChildEntry[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global QueryDefinitionTargets\n.thumb_set QueryDefinitionTargets,0x80d8925\n"
- ".global ConfigureDefinitionResource\n.thumb_set ConfigureDefinitionResource,0x80d49fd\n"
- ".global CreateDefinitionResource\n.thumb_set CreateDefinitionResource,0x80d4b65\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global CreateDefinitionSequence\n.thumb_set CreateDefinitionSequence,0x80dfd8d\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global PollDefinitionResource\n.thumb_set PollDefinitionResource,0x80d4d2d\n"
- ".global PollDefinitionPaletteArray\n.thumb_set PollDefinitionPaletteArray,0x80d48dd\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x8398264\n"
- ".global gResource\n.set gResource,0x88edf80\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d7e4\n"
- ".global gPalette0\n.set gPalette0,0x8949784\n"
- ".global gPalette1\n.set gPalette1,0x8949798\n"
- ".global gPalette2\n.set gPalette2,0x89497ac\n"
- ".global gPalette3\n.set gPalette3,0x894ab00\n"
- ".global gInitialSequence\n.set gInitialSequence,0x83982b4\n"
- ".global gChildEntry\n.set gChildEntry,0x80e8a31\n"
-);
+
 s32 AdvanceAuthoredResourceTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E8B24");
 s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
@@ -84,7 +59,7 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
   work->resource=CreateDefinitionResource(0,gResource,0x3c7,6);
   {
    u32 mask=ReadDisplayHighMaskWord(2);
-   u16 *display=(u16 *)0x03000940;
+   u16 *display=(u16 *)ADDRESS_03000940;
    register u32 control __asm__("r1")=*display;
    /* The native fresh H0 word is the destructive OR accumulator. */
    __asm__("" : "+r"(control));

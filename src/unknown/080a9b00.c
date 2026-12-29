@@ -20,4 +20,3 @@ void BattleRuntimeDependency_000A9B00(struct Trail *trail)
         }
     }
 }
-asm(".global RetailCall_0801c984\n.thumb_set RetailCall_0801c984,0x0801c985\n");

@@ -7,4 +7,3 @@ typedef struct BattleScriptCursor {
 typedef char CursorOffsetMustBeTwo[((unsigned int)&((BattleScriptCursor *)0)->cursor == 2) ? 1 : -1];
 
 extern u32 ReadGameFlag(u16 flag_id);
-asm(".global ReadGameFlag\n.thumb_set ReadGameFlag, 0x080c9541");

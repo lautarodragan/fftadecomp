@@ -1,5 +1,5 @@
-#ifndef FFTA_REPEATED_ACTOR_105930_H
-#define FFTA_REPEATED_ACTOR_105930_H
+#ifndef WORKER6_REPEATED_ACTOR_105930_H
+#define WORKER6_REPEATED_ACTOR_105930_H
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;

@@ -1,3 +1,7 @@
+#define ADDRESS_0200F3B8 0x0200f3b8
+#define ADDRESS_0200FFC8 0x0200ffc8
+#define ADDRESS_0839454C 0x0839454c
+
 #include "ffta/types.h"
 struct BattlePositionRecord {
     u8 field_000;
@@ -16,20 +20,19 @@ extern void AdvanceBattlePositionRecord(struct BattlePositionRecord *, s32, s32)
 extern void AppendTransformedSpritesToOamBank48(const u8 *, u32, u32, u32,
                                                u32, u32, u32, u32,
                                                u32, u32, u32);
-__asm__(".global AdvanceBattlePositionRecord\n.thumb_set AdvanceBattlePositionRecord, 0x080a901d\n"
-        ".global AppendTransformedSpritesToOamBank48\n.thumb_set AppendTransformedSpritesToOamBank48, 0x08001cf1");
+
 
 void AdvanceAndDrawBattlePositionRecord(void) __asm__("Source52_000A94D4");
 void AdvanceAndDrawBattlePositionRecord(void)
 {
     register struct BattlePositionRecord *record __asm__("r5") =
-        (struct BattlePositionRecord *)0x0200ffc8;
+        (struct BattlePositionRecord *)ADDRESS_0200FFC8;
     register const s8 *coordinate_source __asm__("r0");
     s32 source_x;
     s32 source_y;
     /* Retain the native record literal and R5 lifetime across real services. */
     __asm__("" : "+r"(record));
-    coordinate_source = (const s8 *)0x0200f3b8;
+    coordinate_source = (const s8 *)ADDRESS_0200F3B8;
     /* Keep the two byte reads on the original base before R0 becomes record. */
     __asm__("" : "+r"(coordinate_source));
     source_x = coordinate_source[0];
@@ -38,7 +41,7 @@ void AdvanceAndDrawBattlePositionRecord(void)
     /* The real advance can change flags and coordinates; read them afterward. */
     if ((record->flags & 1) != 0) {
         register u32 priority_offset __asm__("r4") = record->unknown_003;
-        register const u8 *sprite_list __asm__("r0") = (const u8 *)0x0839454c;
+        register const u8 *sprite_list __asm__("r0") = (const u8 *)ADDRESS_0839454C;
         /* Preserve priority capture before the native sprite-list formation.
          * Every operand is defined; empty constraints emit no instructions. */
         __asm__("" : "+r"(sprite_list) : "r"(priority_offset));

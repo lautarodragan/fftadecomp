@@ -1,4 +1,7 @@
+#include "ffta/unsigned_types.h"
+extern u8 data_03005F28;
+
 void BattleStateDependency_0008F7F8(void)
 {
-    *(unsigned char *)0x03005f28 = 1;
+    *(unsigned char *)(&data_03005F28) = 1;
 }

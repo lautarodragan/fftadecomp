@@ -21,4 +21,3 @@ void WritePairedNativeMenuTileRows(u32 index,u16 *destination,u16 tile,u16 width
         } while (remaining!=0);
     }
 }
-__asm__(".global gNativeMenuTileDisplays\n.set gNativeMenuTileDisplays,0x030009e0");

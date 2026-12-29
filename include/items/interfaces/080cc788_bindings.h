@@ -8,6 +8,3 @@ extern const struct ItemChoiceDefinition gRandomChoiceDefinitions[];
 extern u16 gRandomMissionItemChoices[5];
 extern u32 NextRandom15(void);
 extern s32 MissionItemSignedRemainder(s32,s32);
-__asm__(".global gRandomChoiceDefinitions\n.set gRandomChoiceDefinitions,0x0851d180");
-__asm__(".global gRandomMissionItemChoices\n.set gRandomMissionItemChoices,0x02001f30");
-__asm__(".global MissionItemSignedRemainder\n.thumb_set MissionItemSignedRemainder,0x08142951");

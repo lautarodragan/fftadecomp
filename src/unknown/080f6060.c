@@ -1,3 +1,18 @@
+#define ADDRESS_0839B664 0x0839B664
+#define ADDRESS_0839B6C4 0x0839B6C4
+#define ADDRESS_0839B6DC 0x0839B6DC
+#define ADDRESS_0839B754 0x0839B754
+#define ADDRESS_0839B780 0x0839B780
+#define ADDRESS_0839B794 0x0839B794
+#define ADDRESS_0839B798 0x0839B798
+#define ADDRESS_0839B7A0 0x0839B7A0
+#define ADDRESS_0839B7A8 0x0839B7A8
+#define ADDRESS_088EF398 0x088EF398
+#define ADDRESS_088EF44C 0x088EF44C
+#define ADDRESS_089484DC 0x089484DC
+#define ADDRESS_0894D90C 0x0894D90C
+#define ADDRESS_0894D91C 0x0894D91C
+
 #include "ffta/types.h"
 typedef struct TaskNode TaskNode;
 struct TwoStageActionEvent {
@@ -68,7 +83,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         work->record=event->record;
         count=8;
         if(work->variant!=0) count=0;
-        work->initial=CreateTwoStageInitial(work->record,(const void *)0x0839B664,count,0,0,task);
+        work->initial=CreateTwoStageInitial(work->record,(const void *)ADDRESS_0839B664,count,0,0,task);
         break;
     }
     case 1:
@@ -87,7 +102,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         }
         SetTwoStageActorParameter(work->actor,36);
         PositionTwoStageDisplay(0,2,0,work->x,work->y);
-        work->display_effect=CreateTwoStageDisplayEffect(0,(const void *)0x088EF398,959,6);
+        work->display_effect=CreateTwoStageDisplayEffect(0,(const void *)ADDRESS_088EF398,959,6);
         {
             u32 mask;
             register u32 control __asm__("r1");
@@ -98,10 +113,10 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
             control|=mask;
             TwoStageDisplayFlags=control;
         }
-        work->sequence=CreateTwoStageSequence((const void *)0x0894D90C,task);
+        work->sequence=CreateTwoStageSequence((const void *)ADDRESS_0894D90C,task);
         work->projected=CreateTwoStageProjected(work->x,work->y,0,1,1,
-                                    work->resources,(const void *)0x0839B6C4,task);
-        work->stage=CreateTwoStageStage((const void *)0x0839B798,1,4,0,task);
+                                    work->resources,(const void *)ADDRESS_0839B6C4,task);
+        work->stage=CreateTwoStageStage((const void *)ADDRESS_0839B798,1,4,0,task);
         event->phase++;
         break;
     case 257: {
@@ -118,7 +133,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         }
         /* Both zero arguments are the actual full-width completed handle. */
         work->actor_sequence=CreateTwoStageActorSequence(work->record,&work->actor,148,1,
-                                      &work->complete,(const void *)0x0839B794,
+                                      &work->complete,(const void *)ADDRESS_0839B794,
                                       (u32)sequence,(u32)sequence,task);
         event->phase++;
         break;
@@ -126,7 +141,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
     case 258:
         if(work->complete==0) break;
         work->projected=CreateTwoStageProjected(work->x,work->y,0,1,3,
-                                    work->resources,(const void *)0x0839B6DC,task);
+                                    work->resources,(const void *)ADDRESS_0839B6DC,task);
         if((s8)GetTwoStageActorSelector(work->actor)>1)
             SetTwoStageProjectedOption(work->projected,1);
         work->timer_ordinal=4;
@@ -136,7 +151,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         work->timer_ordinal--;
         if(work->timer_ordinal!=0) break;
         PositionTwoStageDisplay(1,3,0,work->x,work->y);
-        work->display_effect=CreateTwoStageDisplayEffect(1,(const void *)0x088EF44C,861,7);
+        work->display_effect=CreateTwoStageDisplayEffect(1,(const void *)ADDRESS_088EF44C,861,7);
         {
             u32 mask;
             register u32 control __asm__("r1");
@@ -147,10 +162,10 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
             control|=mask;
             TwoStageDisplayFlags=control;
         }
-        work->sequence=CreateTwoStageSequence((const void *)0x0894D91C,task);
+        work->sequence=CreateTwoStageSequence((const void *)ADDRESS_0894D91C,task);
         SetTwoStageSequenceOption(work->sequence,8,255);
-        work->timed_sequence=CreateTwoStageTimedSequence((const void *)0x089484DC,task,30);
-        work->stage=CreateTwoStageStage((const void *)0x0839B7A0,1,4,0,task);
+        work->timed_sequence=CreateTwoStageTimedSequence((const void *)ADDRESS_089484DC,task,30);
+        work->stage=CreateTwoStageStage((const void *)ADDRESS_0839B7A0,1,4,0,task);
         event->phase++;
         break;
     case 260:
@@ -202,10 +217,10 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
     case 263: {
         void *target;
         work->projected=CreateTwoStageProjected(work->x,work->y,0,1,1,
-                                    work->resources,(const void *)0x0839B754,task);
-        work->stage=CreateTwoStageStage((const void *)0x0839B7A8,1,4,0,task);
+                                    work->resources,(const void *)ADDRESS_0839B754,task);
+        work->stage=CreateTwoStageStage((const void *)ADDRESS_0839B7A8,1,4,0,task);
         target=GetTwoStageTarget(work->record,(u8)work->last_target);
-        work->motion=CreateTwoStageMotion(target,(const void *)0x0839B780,12,40,16,task,40);
+        work->motion=CreateTwoStageMotion(target,(const void *)ADDRESS_0839B780,12,40,16,task,40);
         event->phase++;
         break;
     }
@@ -220,35 +235,35 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
     return 0;
 }
 
-__asm__(".global TwoStageDisplayFlags\n.set TwoStageDisplayFlags,0x03000940");
-__asm__(".global CreateTwoStageInitial\n.thumb_set CreateTwoStageInitial,0x080e03f9");
-__asm__(".global CleanupTwoStageInputs\n.thumb_set CleanupTwoStageInputs,0x080d38b5");
-__asm__(".global PollTwoStageInitial\n.thumb_set PollTwoStageInitial,0x080e05dd");
-__asm__(".global GetTwoStageActor\n.thumb_set GetTwoStageActor,0x080dd47d");
-__asm__(".global ProjectTwoStageActor\n.thumb_set ProjectTwoStageActor,0x080dbdc9");
-__asm__(".global CountTwoStageRecordEntries\n.thumb_set CountTwoStageRecordEntries,0x080dd495");
-__asm__(".global SetTwoStageActorParameter\n.thumb_set SetTwoStageActorParameter,0x080de10d");
-__asm__(".global PositionTwoStageDisplay\n.thumb_set PositionTwoStageDisplay,0x080d49fd");
-__asm__(".global CreateTwoStageDisplayEffect\n.thumb_set CreateTwoStageDisplayEffect,0x080d4b65");
-__asm__(".global TwoStageDisplayFlagMask\n.thumb_set TwoStageDisplayFlagMask,0x080035a9");
-__asm__(".global CreateTwoStageSequence\n.thumb_set CreateTwoStageSequence,0x080d3e9d");
-__asm__(".global CreateTwoStageProjected\n.thumb_set CreateTwoStageProjected,0x080d6099");
-__asm__(".global CreateTwoStageStage\n.thumb_set CreateTwoStageStage,0x080dfd8d");
-__asm__(".global PollTwoStageDisplayEffect\n.thumb_set PollTwoStageDisplayEffect,0x080d4d2d");
-__asm__(".global PollTwoStageSequence\n.thumb_set PollTwoStageSequence,0x080d3f09");
-__asm__(".global CreateTwoStageActorSequence\n.thumb_set CreateTwoStageActorSequence,0x080ddf69");
-__asm__(".global GetTwoStageActorSelector\n.thumb_set GetTwoStageActorSelector,0x080dbc89");
-__asm__(".global SetTwoStageProjectedOption\n.thumb_set SetTwoStageProjectedOption,0x080d6195");
-__asm__(".global SetTwoStageSequenceOption\n.thumb_set SetTwoStageSequenceOption,0x080d3f85");
-__asm__(".global CreateTwoStageTimedSequence\n.thumb_set CreateTwoStageTimedSequence,0x080d4725");
-__asm__(".global PollTwoStageProjected\n.thumb_set PollTwoStageProjected,0x080d6135");
-__asm__(".global PollTwoStageTimedSequence\n.thumb_set PollTwoStageTimedSequence,0x080d4775");
-__asm__(".global IsTwoStageActorFinished\n.thumb_set IsTwoStageActorFinished,0x080de1f1");
-__asm__(".global AuthorizeTwoStageTargets\n.thumb_set AuthorizeTwoStageTargets,0x080d8925");
-__asm__(".global PollTwoStageChildren\n.thumb_set PollTwoStageChildren,0x080e0571");
-__asm__(".global GetTwoStageTarget\n.thumb_set GetTwoStageTarget,0x080dd4a5");
-__asm__(".global TwoStageTargetChild\n.thumb_set TwoStageTargetChild,0x080f5f7d");
-__asm__(".global CreateTwoStageTask\n.thumb_set CreateTwoStageTask,0x08005b6d");
-__asm__(".global CreateTwoStageMotion\n.thumb_set CreateTwoStageMotion,0x080dcfe5");
-__asm__(".global PollTwoStageMotion\n.thumb_set PollTwoStageMotion,0x080dba5d");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

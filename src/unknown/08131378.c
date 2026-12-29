@@ -1,11 +1,13 @@
-#include "abi/interfaces/08131378_bindings.h"
 #include "items/property_access.h"
+#include "abi/interfaces/08131378_bindings.h"
+
+#define ADDRESS_0200F3F0 0x0200f3f0
 
 u32 EvaluateBattleEffectResolutionRate(void)
 {
     void *target;
     u32 category, reaction, rate;
-    volatile EffectRuleContext *context = (volatile EffectRuleContext *)0x0200f3f0;
+    volatile EffectRuleContext *context = (volatile EffectRuleContext *)ADDRESS_0200F3F0;
     EffectCallback callback;
     EffectCallback volatile *rate_callbacks;
     volatile EffectRuleContext *dispatch_context;
@@ -27,7 +29,7 @@ u32 EvaluateBattleEffectResolutionRate(void)
     dispatch_gate:
     if (EffectByte(context->descriptor, 1) == 7 && EffectHalf(context->target, 214) == 0) return 0;
     rate_callbacks = BattleEffectRateCallbacks;
-    dispatch_context = (volatile EffectRuleContext *)0x0200f3f0;
+    dispatch_context = (volatile EffectRuleContext *)ADDRESS_0200F3F0;
     callback = rate_callbacks[EffectByte(dispatch_context->descriptor, 2)];
     rate = (u8)EffectCallThroughR1(dispatch_context, callback);
     if (rate != 0 && (u8)ResolutionForce100Gate(context->target)) rate = 100;

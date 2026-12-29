@@ -20,6 +20,3 @@ struct BattleRouteRecord *CreateBattleRouteRecord(void)
     }
     return record;
 }
-asm(".global AllocateBattleRecord\n.thumb_set AllocateBattleRecord,0x08022841\n"
-    ".global gBattleRecordClear\n.set gBattleRecordClear,0x0836D4B8\n"
-    ".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224D\n");

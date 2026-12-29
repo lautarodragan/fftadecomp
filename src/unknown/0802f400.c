@@ -68,18 +68,3 @@ void CoreFrontier_0002F400(u32 allocation_bytes)
     RequestPairService_08141540(101);
     BattlePairContextCell->mode = 0;
 }
-asm(".set BattlePairContextCell, 0x0200f444\n");
-asm(".set BattlePairWorkRam, 0x02000000\n");
-asm(".set PairAssetA, 0x0839173c\n");
-asm(".set PairAssetB, 0x08391756\n");
-asm(".set PairAssetC, 0x0839176a\n");
-asm(".set ClearPairContextCell, 0x0836d4b8\n");
-asm(".thumb_set CompactPendingRecords_080CC2B4, 0x080cc2b5\n");
-asm(".thumb_set AllocatePairContext_08022840, 0x08022841\n");
-asm(".thumb_set CountPendingRecords_080CCA80, 0x080cca81\n");
-asm(".thumb_set CountPairUnitRecords_0802D764, 0x0802d765\n");
-asm(".thumb_set SetPairCursorDescriptor_08017FA8, 0x08017fa9\n");
-asm(".thumb_set RequestPairService_08141540, 0x08141541\n");
-asm(".thumb_set SetupPairDisplay_0802F27C, 0x0802f27d\n");
-asm(".thumb_set _call_via_r2, 0x0814224d\n");
-asm(".set SceneState,0x0200f390\n.set PairDisplayShadow,0x03000940\n.thumb_set ResetPairWidget_080255FC,0x080255fd\n");

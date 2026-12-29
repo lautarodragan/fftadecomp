@@ -8,7 +8,7 @@ struct BattleTransitionView {
     u8 flags;
 };
 extern struct BattleTransitionView gBattleTransition;
-asm(".global gBattleTransition\n.set gBattleTransition,0x0200ffc8");
+
 
 u32 IsBattleTransitionReady(void)
 {

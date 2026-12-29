@@ -17,17 +17,6 @@ extern void SetGameFlag(u16,u16);
 extern void ApplySceneState(u16,u8);
 typedef char SaveImageLayout[sizeof(struct SaveImage)==0x3c2c?1:-1];
 typedef char TransitionLayout[sizeof(struct TransitionState)==0x98?1:-1];
-asm(".global transition\n.set transition,0x0200f390");
-asm(".global live_save\n.set live_save,0x02000000");
-asm(".global result_records\n.set result_records,0x08563a70");
-asm(".global active_reward\n.set active_reward,0x030027f4");
-asm(".global BeginSceneEntityTransition_081253CC\n.thumb_set BeginSceneEntityTransition_081253CC,0x081253cd");
-asm(".global FinishSceneEntityTransition_081258AC\n.thumb_set FinishSceneEntityTransition_081258AC,0x081258ad");
-asm(".global ResetSceneEntityTransition_081256C8\n.thumb_set ResetSceneEntityTransition_081256C8,0x081256c9");
-asm(".global FindUnusedMissionRewardUnitSlot_0803600C\n.thumb_set FindUnusedMissionRewardUnitSlot_0803600C,0x0803600d");
-asm(".global SelectWeightedMissionReward\n.thumb_set SelectWeightedMissionReward,0x080d241d");
-asm(".global SetGameFlag\n.thumb_set SetGameFlag,0x080c9575");
-asm(".global ApplySceneState\n.thumb_set ApplySceneState,0x08022e91");
 
 u32 AdvanceSceneCommandTransition(struct SceneCommand *command)
 {

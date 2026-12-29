@@ -1,365 +1,194 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-#define ACTIVE_ROSTER_START() ({ register u8 *record_base __asm__("r0") = RosterStorage; __asm__("" : "+r"(record_base)); record_base+132; })
-struct RosterSortPair { s32 key; s32 slot; };
-typedef char PairIsEightBytes[(sizeof(struct RosterSortPair)==8)?1:-1];
-extern u8 RosterStorage[];
-extern u8 *RosterDisplay;
+/* Upstream reuse/adaptation; original upstream authorship retained.
+ * Repository: https://github.com/shubshub/fftadecomp
+ * Commit: f6df61ff17768901c47265fab4b261ca541e802c
+ * Path: Parked/08072130/08072130.c
+ * Git blob: 235d9121937085f1fee26871b4b2a49f357025a1
+ * Adaptation: repository primitive types and original symbol bindings.
+ */
+#include "ffta/types.h"
+
+/* Complete target [0x08072130, 0x080725B8): 1160 bytes, 580 instructions. */
+
+typedef struct {
+    u8 unknown_00[4];
+    u8 active;
+    u8 unknown_05;
+    u8 unknown_06;
+    u8 unknown_07[2];
+    u8 unknown_09;
+    u8 unknown_0a[0x10];
+    u16 unknown_1a;
+    u8 unknown_1c[2];
+    u16 unknown_1e;
+    u8 unknown_20[0xB6];
+    u16 unknown_d6;
+    u8 unknown_d8[0x30];
+} Unit08072130;
+
+typedef struct {
+    u8 unknown_00[0x80];
+    Unit08072130 units[24];
+} GlobalState08072130;
+
+typedef struct {
+    s32 key;
+    s32 value;
+} SortEntry08072130;
+
+typedef struct {
+    u8 flags;
+    u8 status;
+    u16 item;
+    u16 column;
+    u16 row;
+    u16 x;
+    u16 y;
+    u8 unknown_0c[8];
+} GridSlot;
+
+typedef struct __attribute__((packed, aligned(4))) {
+    u8 unknown_000[0x95C];
+    u8 count;
+    u8 unknown_95d[0x5D];
+    u8 availability[24];
+    u8 unknown_9d2[0x1C];
+    GridSlot slots[24];
+} GridState;
+
+extern GlobalState08072130 RosterStorage;
+extern GridState *RosterDisplay;
 extern void CompactRosterSlots(void);
-extern void SortRosterPairs(struct RosterSortPair *,s32,s32,u32);
-__asm__(".global RosterStorage\n.set RosterStorage,0x02000000\n"
-        ".global RosterDisplay\n.set RosterDisplay,0x03002818\n"
-        ".global CompactRosterSlots\n.thumb_set CompactRosterSlots,0x080891bd\n"
-        ".global SortRosterPairs\n.thumb_set SortRosterPairs,0x08087d99");
-/* Each arm has its actual key projection and fresh count reload after sorting. */
-#define KEYED_ORDER(KEY,CREG,IREG,PREG) \
-    do { \
-        register u32 count __asm__(CREG) = 0; \
-        register s32 slot __asm__("r3") = 0; \
-        register u8 **root_value __asm__("r6") = &RosterDisplay; \
-        register u8 **sort_root __asm__("r9"); \
-        register u8 *active __asm__("r4"); \
-        register u32 stride __asm__("r5"); \
-        register u8 **first_count_slot __asm__(IREG); \
-        register u8 **post_count_slot __asm__(PREG); \
-        register u8 **copy_root __asm__("r5"); \
-        register u8 *count_address __asm__("r0"); \
-        register u32 count_field __asm__("r4"); \
-        u32 read_count; \
-        __asm__("" : "+r"(count), "+r"(slot), "+r"(root_value)); \
-        sort_root = root_value; \
-        __asm__("" : "+r"(sort_root)); \
-        active = ACTIVE_ROSTER_START(); \
-        __asm__("" : "+r"(active)); \
-        stride = 264; \
-        __asm__("" : "+r"(stride)); \
-        do { \
-            if (*active != 0) { \
-                register u32 old_count __asm__(IREG) = count; \
-                register u32 key_index __asm__("r0"); \
-                register u8 *key_base __asm__("r6"); \
-                register u8 *key_address __asm__(CREG); \
-                register u32 key_value __asm__("r0"); \
-                register u32 incremented __asm__("r0"); \
-                register u32 payload_index __asm__(IREG); \
-                register u8 *payload_address __asm__("r0"); \
-                __asm__("" : "+r"(old_count)); \
-                key_index = old_count<<3; \
-                __asm__("" : "+r"(key_index)); \
-                key_base = (u8 *)pairs; \
-                __asm__("" : "+r"(key_base)); \
-                key_address = key_base+key_index; \
-                __asm__("" : "+r"(key_address)); \
-                key_value = (KEY); \
-                __asm__("" : "+r"(key_value)); \
-                *(s32 *)key_address = key_value; \
-                incremented = old_count+1; \
-                __asm__("" : "+r"(incremented)); \
-                incremented <<= 24; \
-                __asm__("" : "+r"(incremented)); \
-                count = incremented>>24; \
-                payload_index = old_count<<3; \
-                __asm__("" : "+r"(payload_index)); \
-                payload_address = (u8 *)pairs+4; \
-                __asm__("" : "+r"(payload_address)); \
-                payload_address += payload_index; \
-                __asm__("" : "+r"(payload_address)); \
-                *(s32 *)payload_address = slot; \
-            } \
-            active += stride; \
-            slot++; \
-        } while (slot <= 23); \
-        first_count_slot = sort_root; \
-        __asm__("" : "+r"(first_count_slot)); \
-        count_address = *first_count_slot; \
-        __asm__("" : "+r"(count_address)); \
-        count_field = 0x95C; \
-        __asm__("" : "+r"(count_field)); \
-        count_address += count_field; \
-        __asm__("" : "+r"(count_address)); \
-        *count_address = (u8)count; \
-        SortRosterPairs(pairs,0,(s32)count-1,direction); \
-        slot = 0; \
-        post_count_slot = sort_root; \
-        __asm__("" : "+r"(post_count_slot)); \
-        count_address = *post_count_slot; \
-        __asm__("" : "+r"(count_address)); \
-        count_address += count_field; \
-        __asm__("" : "+r"(count_address)); \
-        read_count = *count_address; \
-        __asm__("" : "+r"(read_count)); \
-        if (slot < (s32)read_count) { \
-            u32 payload_address; \
-            copy_root = sort_root; \
-            __asm__("" : "+r"(copy_root)); \
-            payload_address = (u32)pairs+4; \
-            do { \
-                output[slot] = (u8)*(s32 *)payload_address; \
-                payload_address += 8; \
-                slot++; \
-            } while (slot < (s32)(*copy_root)[count_field]); \
-        } \
-    } while (0)
-void BuildRosterSortOrder(u32 mode,u8 *output) __asm__("Region27_00072130");
-void BuildRosterSortOrder(u32 mode,u8 *output)
+extern void SortRosterPairs(SortEntry08072130 *entries, s32 left, s32 right, s32 descending);
+
+void Region27_00072130(u8 mode, u8 *order)
 {
-    struct RosterSortPair pairs[24];
-    register u32 mode_byte __asm__("r9");
-    register u32 direction __asm__("r8");
-    u32 projected_mode = mode<<24;
-    u32 clear_address;
-    u8 *active;
-    u32 row_offset;
-    s32 remaining;
-    u32 rank;
-    mode_byte = projected_mode>>24;
-    __asm__("" : "+r"(mode_byte));
-    direction = projected_mode>>31;
-    __asm__("" : "+r"(direction));
-    {
-        register u32 one __asm__("r0") = 1;
-        register u32 working_direction __asm__("r2");
-        __asm__("" : "+r"(one));
-        working_direction = direction;
-        __asm__("" : "+r"(working_direction));
-        working_direction ^= one;
-        __asm__("" : "+r"(working_direction));
-        direction = working_direction;
-        __asm__("" : "+r"(direction));
-    }
+    SortEntry08072130 entries[24];
+    s32 descending = !(mode & 0x80);
+    s32 i;
+    s32 rank;
+
     CompactRosterSlots();
-    {
-        register u32 clear_byte __asm__("r1") = 255;
-        register u32 clear_address __asm__("r0");
-        __asm__("" : "+r"(clear_byte));
-        clear_address = (u32)output;
-        __asm__("" : "+r"(clear_address));
-        clear_address += 23;
-        __asm__("" : "+r"(clear_address));
-        do {
-            *(u8 *)clear_address = (u8)clear_byte;
-            clear_address--;
-        } while ((s32)clear_address >= (s32)output);
+    for (i = 0; i < 24; i++)
+        order[i] = 0xFF;
+
+    rank = 1;
+    for (i = 0; i < 24; i++) {
+        if (RosterStorage.units[i].active)
+            RosterDisplay->slots[i].status = rank++;
     }
-    {
-        register u32 row_rank __asm__("r4") = 1;
-        register u8 *roster_base __asm__("r0");
-        register u32 row_offset __asm__("r2");
-        register u8 *active_record __asm__("r1");
-        register u8 **slot_value __asm__("r6");
-        register u8 **display_slot __asm__("r12");
-        register u32 record_stride __asm__("r5");
-        register s32 countdown __asm__("r3");
-        __asm__("" : "+r"(row_rank));
-        roster_base = RosterStorage;
-        __asm__("" : "+r"(roster_base));
-        row_offset = 0;
-        __asm__("" : "+r"(row_offset));
-        active_record = roster_base;
-        __asm__("" : "+r"(active_record));
-        active_record += 132;
-        __asm__("" : "+r"(active_record));
-        slot_value = &RosterDisplay;
-        __asm__("" : "+r"(slot_value));
-        display_slot = slot_value;
-        __asm__("" : "+r"(display_slot));
-        record_stride = 264;
-        __asm__("" : "+r"(record_stride));
-        countdown = 23;
-        __asm__("" : "+r"(countdown));
-        do {
-            if (*active_record != 0) {
-                register u8 **reload_slot __asm__("r6") = display_slot;
-                register u8 *row_address __asm__("r0");
-                register u32 field_offset __asm__("r6");
-                __asm__("" : "+r"(reload_slot));
-                row_address = *reload_slot;
-                __asm__("" : "+r"(row_address));
-                row_address += row_offset;
-                __asm__("" : "+r"(row_address));
-                field_offset = 0x9EF;
-                __asm__("" : "+r"(field_offset));
-                row_address += field_offset;
-                __asm__("" : "+r"(row_address));
-                *row_address = (u8)row_rank;
-                row_rank++;
+
+    switch (mode & 0x7F) {
+    case 1: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = (RosterStorage.units[i].unknown_09 << 8) + i;
+                entries[n++].value = i;
             }
-            row_offset += 20;
-            active_record += record_stride;
-            countdown--;
-        } while (countdown >= 0);
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
+        break;
     }
-    switch (({ register u32 selector_mask __asm__("r0") = 127;
-               register u32 selector_mode __asm__("r1");
-               __asm__("" : "+r"(selector_mask));
-               selector_mode = mode_byte;
-               __asm__("" : "+r"(selector_mode));
-               selector_mask&selector_mode; })-1) {
-    case 0:
-        KEYED_ORDER(((u32)active[5]<<8)+slot,"r2","r1","r2");
+    case 2: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = (RosterStorage.units[i].unknown_1a << 8) + i;
+                entries[n++].value = i;
+            }
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
         break;
-    case 1:
-        KEYED_ORDER(((u32)*(u16 *)(active+22)<<8)+slot,"r2","r1","r2");
+    }
+    case 3: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = (RosterStorage.units[i].unknown_1e << 8) + i;
+                entries[n++].value = i;
+            }
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
         break;
-    case 2:
-        KEYED_ORDER(((u32)*(u16 *)(active+26)<<8)+slot,"r2","r1","r2");
+    }
+    case 4: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = (RosterStorage.units[i].unknown_d6 << 8) + i;
+                entries[n++].value = i;
+            }
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
         break;
-    case 3:
-        {
-            register u32 count __asm__("r2") = 0;
-            register s32 slot __asm__("r3") = 0;
-            register u8 **root_value __asm__("r6") = &RosterDisplay;
-            register u8 **sort_root __asm__("r9");
-            register u8 *active __asm__("r5");
-            register u8 *base __asm__("r4");
-            register u8 *raw_base __asm__("r0");
-            register u32 raw_stride __asm__("r0");
-            register u32 stride __asm__("r12");
-            register u8 **first_count_slot __asm__("r1");
-            register u8 **post_count_slot __asm__("r2");
-            register u8 **copy_root __asm__("r5");
-            register u8 *count_address __asm__("r0");
-            register u32 count_field __asm__("r4");
-            u32 read_count;
-            __asm__("" : "+r"(count), "+r"(slot), "+r"(root_value));
-            sort_root = root_value;
-            __asm__("" : "+r"(sort_root));
-            raw_base = RosterStorage;
-            __asm__("" : "+r"(raw_base));
-            active = raw_base;
-            __asm__("" : "+r"(active));
-            active += 132;
-            __asm__("" : "+r"(active));
-            base = raw_base;
-            __asm__("" : "+r"(base));
-            raw_stride = 264;
-            __asm__("" : "+r"(raw_stride));
-            stride = raw_stride;
-            __asm__("" : "+r"(stride));
-            do {
-                if (*active != 0) {
-                    register u32 old_count __asm__("r1") = count;
-                    register u32 key_index __asm__("r0");
-                    register u8 *key_base __asm__("r6");
-                    register u8 *key_address __asm__("r2");
-                    register u32 key_value __asm__("r0");
-                    register u32 incremented __asm__("r0");
-                    register u32 payload_index __asm__("r1");
-                    register u8 *payload_address __asm__("r0");
-                    __asm__("" : "+r"(old_count));
-                    key_index = old_count<<3;
-                    __asm__("" : "+r"(key_index));
-                    key_base = (u8 *)pairs;
-                    __asm__("" : "+r"(key_base));
-                    key_address = key_base+key_index;
-                    __asm__("" : "+r"(key_address));
-                    key_value = ((u32)*(u16 *)(base+342)<<8)+slot;
-                    __asm__("" : "+r"(key_value));
-                    *(s32 *)key_address = key_value;
-                    incremented = old_count+1;
-                    __asm__("" : "+r"(incremented));
-                    incremented <<= 24;
-                    __asm__("" : "+r"(incremented));
-                    count = incremented>>24;
-                    payload_index = old_count<<3;
-                    __asm__("" : "+r"(payload_index));
-                    payload_address = (u8 *)pairs+4;
-                    __asm__("" : "+r"(payload_address));
-                    payload_address += payload_index;
-                    __asm__("" : "+r"(payload_address));
-                    *(s32 *)payload_address = slot;
-                }
-                active += stride;
-                base += stride;
-                slot++;
-            } while (slot <= 23);
-            first_count_slot = sort_root;
-            __asm__("" : "+r"(first_count_slot));
-            count_address = *first_count_slot;
-            __asm__("" : "+r"(count_address));
-            count_field = 0x95C;
-            __asm__("" : "+r"(count_field));
-            count_address += count_field;
-            __asm__("" : "+r"(count_address));
-            *count_address = (u8)count;
-            SortRosterPairs(pairs,0,(s32)count-1,direction);
-            slot = 0;
-            post_count_slot = sort_root;
-            __asm__("" : "+r"(post_count_slot));
-            count_address = *post_count_slot;
-            __asm__("" : "+r"(count_address));
-            count_address += count_field;
-            __asm__("" : "+r"(count_address));
-            read_count = *count_address;
-            __asm__("" : "+r"(read_count));
-            if (slot < (s32)read_count) {
-                u32 payload_address;
-                copy_root = sort_root;
-                __asm__("" : "+r"(copy_root));
-                payload_address = (u32)pairs+4;
-                do {
-                    output[slot] = (u8)*(s32 *)payload_address;
-                    payload_address += 8;
-                    slot++;
-                } while (slot < (s32)(*copy_root)[count_field]);
+    }
+    case 5: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = (RosterStorage.units[i].unknown_06 << 8) + i;
+                entries[n++].value = i;
+            }
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
+        break;
+    }
+    case 6: {
+        u8 n = 0;
+
+        for (i = 0; i < 24; i++) {
+            if (RosterStorage.units[i].active) {
+                entries[n].key = RosterStorage.units[i].active;
+                entries[n++].value = i;
+            }
+        }
+        RosterDisplay->count = n;
+        SortRosterPairs(entries, 0, n - 1, descending);
+        for (i = 0; i < RosterDisplay->count; i++)
+            order[i] = entries[i].value;
+        break;
+    }
+    default: {
+        u8 n = 0;
+        u8 count = 0;
+
+        if (descending) {
+            for (i = 0; i < 24; i++) {
+                if (RosterStorage.units[i].active)
+                    count++;
+            }
+            count--;
+            for (i = 0; i < 24; i++) {
+                if (RosterStorage.units[i].active)
+                    order[n++] = count - i;
+            }
+        } else {
+            for (i = 0; i < 24; i++) {
+                if (RosterStorage.units[i].active)
+                    order[n++] = i;
             }
         }
         break;
-    case 4:
-        KEYED_ORDER(((u32)active[2]<<8)+slot,"r2","r1","r2");
-        break;
-    case 5:
-        KEYED_ORDER((u32)*active,"r1","r2","r6");
-        break;
-    default:
-        {
-            u8 written = 0;
-            u8 count = 0;
-            s32 slot;
-            if (direction != 0) {
-                {
-                    register u8 *count_active __asm__("r1");
-                    register u32 count_stride __asm__("r2");
-                    register s32 count_remaining __asm__("r3");
-                    count_active = ACTIVE_ROSTER_START();
-                    __asm__("" : "+r"(count_active));
-                    count_stride = 264;
-                    __asm__("" : "+r"(count_stride));
-                    count_remaining = 23;
-                    __asm__("" : "+r"(count_remaining));
-                    do {
-                        if (*count_active != 0)
-                            count++;
-                        count_active += count_stride;
-                        count_remaining--;
-                    } while (count_remaining >= 0);
-                }
-                count = (u8)(count-1);
-                slot = 0;
-                active = ACTIVE_ROSTER_START();
-                do {
-                    if (*active != 0) {
-                        u32 old_written = written;
-                        written = (u8)(old_written+1);
-                        output[old_written] = (u8)(count-slot);
-                    }
-                    active += 264;
-                    slot++;
-                } while (slot <= 23);
-            } else {
-                slot = 0;
-                active = ACTIVE_ROSTER_START();
-                do {
-                    if (*active != 0) {
-                        u32 old_written = written;
-                        written = (u8)(old_written+1);
-                        output[old_written] = (u8)slot;
-                    }
-                    active += 264;
-                    slot++;
-                } while (slot <= 23);
-            }
-        }
-        break;
+    }
     }
 }

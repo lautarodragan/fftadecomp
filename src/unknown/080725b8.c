@@ -7,12 +7,7 @@ extern u8 gRosterPhysicalRecordPool[];
 extern u16 *ResolveRosterTilemap(u32,u32,u32,u32);
 extern void DrawRosterTileRun(u32,u16*,u32,u32);
 extern void DrawRosterDecimal(u16*,u32,u32,u32);
-__asm__(".global gRosterPanelOwner\n.set gRosterPanelOwner,0x03002818\n"
-".global gRosterPanelMode\n.set gRosterPanelMode,0x020020d0\n"
-".global gRosterPhysicalRecordPool\n.set gRosterPhysicalRecordPool,0x02000000\n"
-".global ResolveRosterTilemap\n.thumb_set ResolveRosterTilemap,0x0808b8e5\n"
-".global DrawRosterTileRun\n.thumb_set DrawRosterTileRun,0x08035679\n"
-".global DrawRosterDecimal\n.thumb_set DrawRosterDecimal,0x08035a69");
+
 #define HALF_AT(p,o) (*(u16*)((u8*)(p)+(o)))
 void RenderRosterPanelValues(u32 clear_only) __asm__("CoreScene34_000725B8");
 void RenderRosterPanelValues(u32 clear_only)

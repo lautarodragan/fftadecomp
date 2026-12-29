@@ -1,33 +1,7 @@
-/* Local fixed-address aliases for helpers in the proven ability chain. */
-#define RETAIL_THUMB_ALIAS(symbol, address) \
-    __asm__(".global " #symbol "\n.thumb_set " #symbol ", " address "\n")
+/* Typed ability-chain interfaces; addresses are supplied by module symbol maps. */
 
 #include "ffta/types.h"
 
-RETAIL_THUMB_ALIAS(AiUnitField27HasBit12, "0x080c8299");
-RETAIL_THUMB_ALIAS(AiSelectUnitAbilityList, "0x080cce61");
-RETAIL_THUMB_ALIAS(AiIsAbilityInRoster, "0x08133bc5");
-RETAIL_THUMB_ALIAS(AiMapSpecialItemIndex, "0x080cb389");
-RETAIL_THUMB_ALIAS(AiGetInventoryAvailableQuantity, "0x080cb2b5");
-RETAIL_THUMB_ALIAS(AiIsAbilityAvailable, "0x080cd561");
-RETAIL_THUMB_ALIAS(AiCanEnumerateAbilityForMode, "0x08133e19");
-RETAIL_THUMB_ALIAS(AiCollectAvailableAbilityIds, "0x08133f71");
-RETAIL_THUMB_ALIAS(AiAbilityIdAlreadySelected, "0x08133f49");
-RETAIL_THUMB_ALIAS(AiGetEquipmentItemsForUnit, "0x0812f0d9");
-RETAIL_THUMB_ALIAS(AiGetAbilityCostForUnit, "0x0812ed99");
-RETAIL_THUMB_ALIAS(AiGetAbilityProperty, "0x080ccd51");
-RETAIL_THUMB_ALIAS(AiReadUnitField, "0x080c7ea5");
-RETAIL_THUMB_ALIAS(AiUnitField19IsZero, "0x080c8281");
-RETAIL_THUMB_ALIAS(AiUnitStateEBHasBit7, "0x080cdb9d");
-RETAIL_THUMB_ALIAS(AiUnitStateECBit0, "0x080cdbb5");
-RETAIL_THUMB_ALIAS(AiUnitStateE8HasBit7, "0x080cd945");
-RETAIL_THUMB_ALIAS(AiUnitStateE9HasBit0, "0x080cd95d");
-RETAIL_THUMB_ALIAS(AiUnitStateEBHasBit3, "0x080cdb3d");
-RETAIL_THUMB_ALIAS(AiUnitStateEBHasBit4, "0x080cdb55");
-RETAIL_THUMB_ALIAS(AiGetItemProperty, "0x080ca7a5");
-RETAIL_THUMB_ALIAS(AiGetUnitCostModifier, "0x080cd50d");
-RETAIL_THUMB_ALIAS(AiEquipmentHasAbilityGate, "0x080cd95d");
-RETAIL_THUMB_ALIAS(AiFindAbilityEquipmentItems, "0x0812e4f5");
 
 extern u32 AiUnitField27HasBit12(const u8 *unit);
 extern const u8 *AiSelectUnitAbilityList(const u8 *unit, u8 slot,

@@ -6,7 +6,7 @@ extern int CountBattleUnitRecords(const void *context, struct UnitRecord **recor
 extern u8 UnitField27HasBit15(const void *unit);
 extern u8 UnitField27HasBit14(const void *unit);
 
-asm(".global GetSceneActionContextBase\n.thumb_set GetSceneActionContextBase,0x08096d7d\n.global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9");
+
 struct UnitRecord *FindSceneUnitByStatusPriority(void)
 {
     struct UnitRecord *records[13];

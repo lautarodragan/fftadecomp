@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct SceneProgressContext { u8 *records; };
 extern struct SceneProgressContext *gSceneProgress;
-__asm__(".global gSceneProgress\n.set gSceneProgress,0x03002810");
+
 /* Byte stores may alias the published root; retain each observed reload. */
 u32 InitializeSavedSelectorSlot(u32 slot, u32 selector, u32 enabled)
 {

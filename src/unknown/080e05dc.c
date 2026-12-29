@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target 0x080E05DC..0x080E0608 (44 bytes):
  * 10b5041c002c0dd025f7e4fa002801d0012000e00020002804d0201c25f7aefa002000e0201c10bc02bc0847

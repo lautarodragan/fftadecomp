@@ -10,4 +10,3 @@ void PublishMenuSelection(u32 slot,u32 selection)
  int resolved=ResolveMenuSelection((u8 *)(stride+(u32)*cell+0x9cc),(s8)selection);
  *(u8 *)((u32)*cell+stride+0x98a)=resolved;
 }
-asm(".global gSceneContext\n.set gSceneContext,0x03002810\n.global ResolveMenuSelection\n.thumb_set ResolveMenuSelection,0x08017b69");

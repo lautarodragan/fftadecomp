@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 IsAlternateStreamProfile_080184D0(u32 profile);
-__asm__(".global IsAlternateStreamProfile_080184D0\n.thumb_set IsAlternateStreamProfile_080184D0, 0x080184d1");
+
 static inline u32 IsExtendedStreamProfile(u8 profile)
 {
     u32 result = 0;

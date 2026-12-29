@@ -16,5 +16,3 @@ void BindManagedSelectionCallbacks(struct ManagedController *controller,
     flags = (controller->flags & 2) ? 49 : 0;
     InitializeSelectionSecondary(controller->secondary, data, secondary_callback, flags);
 }
-asm(".thumb_set InitializeSelectionPrimary, 0x08017c29\n");
-asm(".thumb_set InitializeSelectionSecondary, 0x08017db5\n");

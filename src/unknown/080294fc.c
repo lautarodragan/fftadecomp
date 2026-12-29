@@ -4,7 +4,7 @@ struct TurnSelectionWorkspace {
     void *selected_unit;
 };
 extern struct TurnSelectionWorkspace *gTurnSelectionWorkspace;
-asm(".global gTurnSelectionWorkspace\n.set gTurnSelectionWorkspace,0x0200f438");
+
 void *GetSelectedBattleUnit(void)
 {
     return gTurnSelectionWorkspace->selected_unit;

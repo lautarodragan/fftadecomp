@@ -94,8 +94,3 @@ copy_one_byte:
     written = (u16)(written + 1);
     return written;
 }
-__asm__(".global gNativeTextCopy\n.set gNativeTextCopy,0x0836D4BC");
-__asm__(".global gReplacementText\n.set gReplacementText,0x020078B0");
-__asm__(".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");
-__asm__(".global RetailCall_08013BEC\n.thumb_set RetailCall_08013BEC,0x08013BED");
-__asm__(".global RetailCall_08013C20\n.thumb_set RetailCall_08013C20,0x08013C21");

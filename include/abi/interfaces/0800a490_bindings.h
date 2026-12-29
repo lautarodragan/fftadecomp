@@ -6,5 +6,3 @@ typedef char PcOffset[((u32)&((ScriptContext *)0)->pc_bits==2)?1:-1];
 typedef char SaveSelectorOffset[((u32)&((SaveSceneView *)0)->scene_selector==0x1f69)?1:-1];
 extern SaveSceneView gSave;
 extern u32 ResolveCurrentSceneSelector(u32);
-__asm__(".set gSave, 0x02000000");
-__asm__(".thumb_set ResolveCurrentSceneSelector, 0x08036351");

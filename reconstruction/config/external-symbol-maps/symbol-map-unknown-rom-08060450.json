@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "IsCallbackSlotEmpty": {
-      "address": 134257061,
-      "kind": "thumb"
-    }
-  }
-}

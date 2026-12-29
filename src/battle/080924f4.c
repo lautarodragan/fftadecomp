@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct Unit080924F4 Unit080924F4;
 typedef struct Context080924F4 Context080924F4;
@@ -13,41 +13,42 @@ typedef struct {
     Unit080924F4 *unit;
 } Entry080924F4;
 
-extern u8 func_080C95A8(u16 flag);
-extern u8 func_0809A9F0(Context080924F4 *context, Unit080924F4 *unit);
-extern u8 func_080CDB54(Unit080924F4 *unit);
-extern u8 func_080CDB6C(Unit080924F4 *unit);
-extern u8 func_080CD944(Unit080924F4 *unit);
-extern u8 func_080C8260(Unit080924F4 *unit);
-extern Entry080924F4 *func_080970E8(Context080924F4 *context, Unit080924F4 *unit);
-extern u8 func_080C8240(Unit080924F4 *unit);
-extern u8 func_080C8298(Unit080924F4 *unit);
+extern u8 ReadSaveByte(u16 flag) __asm__("func_080C95A8");
+extern u8 UnitIsInContextSlots(Context080924F4 *context, Unit080924F4 *unit) __asm__("func_0809A9F0");
+extern u8 UnitStateEBHasBit4(Unit080924F4 *unit) __asm__("func_080CDB54");
+extern u8 UnitStateEBHasBit5(Unit080924F4 *unit) __asm__("func_080CDB6C");
+extern u8 UnitStateE8HasBit7(Unit080924F4 *unit) __asm__("func_080CD944");
+extern u8 UnitField27HasBit13(Unit080924F4 *unit) __asm__("func_080C8260");
+extern Entry080924F4 *FindLowestEligibleUnitRecord(Context080924F4 *context, Unit080924F4 *unit) __asm__("func_080970E8");
+extern u8 UnitField27HasBit15(Unit080924F4 *unit) __asm__("func_080C8240");
+extern u8 UnitField27HasBit12(Unit080924F4 *unit) __asm__("func_080C8298");
 
 /* Complete [0x080924F4, 0x080925A2): 174 bytes, 75 instructions. */
-u8 func_080924F4(Unit080924F4 *unit, Context080924F4 *context)
+u8 UnitMatchesContextStatusRule(Unit080924F4 *unit, Context080924F4 *context) __asm__("func_080924F4");
+u8 UnitMatchesContextStatusRule(Unit080924F4 *unit, Context080924F4 *context)
 {
     Entry080924F4 *entry;
     u16 flag;
 
-    if ((func_080C95A8(13) && func_0809A9F0(context, unit)) ||
-        func_080CDB54(unit) || func_080CDB6C(unit) ||
-        func_080CD944(unit) || func_080C8260(unit))
+    if ((ReadSaveByte(13) && UnitIsInContextSlots(context, unit)) ||
+        UnitStateEBHasBit4(unit) || UnitStateEBHasBit5(unit) ||
+        UnitStateE8HasBit7(unit) || UnitField27HasBit13(unit))
         return 1;
 
-    entry = func_080970E8(context, unit);
+    entry = FindLowestEligibleUnitRecord(context, unit);
     if (entry) {
-        if (!func_080C95A8(13))
+        if (!ReadSaveByte(13))
             return 0;
-        if (func_0809A9F0(context, entry->unit))
+        if (UnitIsInContextSlots(context, entry->unit))
             return 1;
         return 0;
     }
 
-    if (func_080C8240(unit) || func_080C8298(unit))
+    if (UnitField27HasBit15(unit) || UnitField27HasBit12(unit))
         flag = 6;
     else
         flag = 5;
-    if (!func_080C95A8(flag))
+    if (!ReadSaveByte(flag))
         return 0;
     return 1;
 }

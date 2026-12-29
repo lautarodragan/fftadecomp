@@ -7,4 +7,3 @@ void ConcatenateThreeEncodedText(u8 *out, const u8 *a, const u8 *b, const u8 *c)
     out += (u16)CopyEncodedText(out, b);
     CopyEncodedText(out, c);
 }
-asm(".thumb_set CopyEncodedText,0x08018c25\n");

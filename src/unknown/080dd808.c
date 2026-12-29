@@ -21,4 +21,3 @@ void RemainingBand43_000DD808(u8 selector,u8 mode,u8 include_secondary,struct Re
     }
     FreeWorkspace(records);
 }
-asm(".global AllocateWorkspace\n.thumb_set AllocateWorkspace,0x0800a655\n.global FreeWorkspace\n.thumb_set FreeWorkspace,0x0800a669\n.global CollectRecords\n.thumb_set CollectRecords,0x080dcd09\n.global gHandleRoutine\n.set gHandleRoutine,0x08394034\n.global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n");

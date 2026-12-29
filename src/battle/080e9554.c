@@ -1,208 +1,188 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-typedef struct TaskNode TaskNode;
-struct SequenceEvent {u16 phase,unknown02;void *record;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
-struct SequenceWork {
- u8 mode,direct_record;u16 unknown02;
- s16 x,y;void *record;u8 output[4];
- TaskNode *motion;void *resource;TaskNode *palette0,*palette1,*auxiliary;
- void *owner_record;TaskNode *opening;
- u16 saved_palette0[16],saved_palette1[16];void *backup;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080E9554.c
+ * Original SHA-256: d883e7cf22797a6320261468ca55982db2c491b60d76c291ce8e6af75ada219e
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+// Target: complete [0x080E9554, 0x080E97F4), 672 bytes.
+#include "abi/upstream/shubshub/control_flags.h"
+
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    void *owner_object;
+    u8 unknown_08[12];
+    s16 definition_id;
+} PreservedEffectEvent;
+
+typedef struct {
+    u8 projection_variant;
+    u8 uses_direct_actor;
+    u8 unknown_02[2];
+    s16 x;
+    s16 y;
+    void *actor;
+    u8 positioned_output_storage[4];
+    void *positioned_task;
+    void *definition_resource;
+    void *first_palette_task;
+    void *second_palette_task;
+    void *auxiliary_task;
+    void *definition_record;
+    void *stage_task;
+    u16 saved_palette_row[16];
+    u16 saved_secondary_palette_row[16];
+    void *saved_tiles;
+} PreservedEffectWork;
+
+extern u16 gPreservedEffectPaletteRow[] __asm__("data_03003980");
+extern u8 gPreservedEffectTileRegion[] __asm__("data_06005800");
+extern const u8 gPreservedEffectPaletteDefinition[] __asm__("data_088EA1F4");
+extern const u8 gPreservedEffectResourceDefinition[] __asm__("data_088ED5BC");
+extern const u8 gPreservedEffectPositionedDefinition[] __asm__("data_083985A8");
+extern const u8 gPreservedEffectStageDefinition[] __asm__("data_083985C0");
+extern const u8 gPreservedEffectFirstPaletteDefinition[] __asm__("data_08949374");
+extern const u8 gPreservedEffectSecondPaletteDefinition[] __asm__("data_08949F18");
+extern const u8 gPreservedEffectAuxiliaryDefinition[] __asm__("data_0894D69C");
+
+extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CopyDefinitionPaletteRows(const void *resource, u8 first, u8 second,
+                          u8 third, u8 fourth) __asm__("func_080D45D0");
+extern void *AllocateCurrentSceneResource(u32 size) __asm__("func_0800A654");
+extern void ReleaseCurrentSceneResource(void *pointer) __asm__("func_0800A668");
+extern void *NextManagedTaskTransferRequest(void) __asm__("func_080D3AF8");
+extern void QueueDmaCopy16(void *record, const void *source,
+                          void *destination, u16 count) __asm__("func_08000A98");
+extern void QueryRecordPositionBoundary(void *definition_record) __asm__("func_080D8CD4");
+extern void ClearManagedEffectDisplayLayers(void) __asm__("func_080D38B4");
+extern u8 ReadDefinitionRuntimeReadiness(void) __asm__("func_0801BDB0");
+extern void *GetDefinitionTargetRecord(void *definition_record, u8 index) __asm__("func_080DD4A4");
+extern void *ProjectActorAndApplyValue(void *source, s16 *x, s16 *y, s16 *z, s16 offset) __asm__("func_080DD760");
+extern void ProjectDefinitionRecordPosition(void *owner_object, s16 *x, s16 *y) __asm__("func_080DBDC8");
+extern void ConfigureDefinitionResourceCoordinates(u8 index, u8 type, u16 flags, s16 x, s16 y) __asm__("func_080D49FC");
+extern void SetDefinitionResourceRecordFlag0001(u32 index, u32 value) __asm__("func_0800BC4C");
+extern void *CreateDefinitionResource(u8 index, const void *resource, u16 size, u8 type) __asm__("func_080D4B64");
+extern void SetDefinitionResourceFlag0100(void *definition_resource, u8 enabled) __asm__("func_0800BDA4");
+extern u16 GetDisplayShadowHighBitMask(u8 index) __asm__("func_080035A8");
+extern void *CreatePositionedDefinitionTask(s16 x, s16 y, s16 z, u8 mode, u16 count,
+                           void *positioned_output_storage, const void *resource, void *parent) __asm__("func_080D6098");
+extern void *CreateDefinitionPaletteTask(const void *resource, void *parent) __asm__("func_080D4704");
+extern void SetDefinitionPaletteTaskRow(void *task, u16 value) __asm__("func_080D47DC");
+extern void *CreateDefinitionAuxiliaryTask(const void *resource, void *parent) __asm__("func_080D3E9C");
+extern void *CreateDefinitionStageTask(const void *resource, u8 count, u16 flags,
+                           u16 delay, void *parent) __asm__("func_080DFD8C");
+extern void *PollAndReleaseDefinitionTask(void *task) __asm__("func_080D3F08");
+extern void *PollAndReleaseDefinitionPaletteTask(void *task) __asm__("func_080D4774");
+extern void *PollAndReleaseProjectedEffect(void *task) __asm__("func_080D6134");
+extern void func_080D4D14(void *definition_resource, u32 flags);
+
+/* Saved rows retain their original halfword-bank stride; transfer counts are
+ * halfwords. The four-byte positioned OUT storage and unpolled stage handle
+ * remain as supplied by the original task protocol. */
+enum {
+    PRESERVED_EFFECT_SAVE_RESOURCES = 0,
+    PRESERVED_EFFECT_CLEAR_DISPLAY = 1,
+    PRESERVED_EFFECT_COMPLETE = 2,
+    PRESERVED_EFFECT_CREATE_CHILDREN = 0x100,
+    PRESERVED_EFFECT_POLL_AND_RESTORE_TILES = 0x101,
+    PRESERVED_EFFECT_RESTORE_PALETTES = 0x102
 };
-typedef char WorkSize[sizeof(struct SequenceWork)==112?1:-1];
-extern void BiosCpuSet(const void *,void *,u32);
-extern void CopyCountedPaletteGroupsToShadow(const void *,u32,u32,u32,u32);
-extern void *AllocateSceneResource(u32);
-extern void ReleaseSceneResource(void *);
-extern void *NextManagedTransferRequest(void);
-extern void QueueDmaCopy16(void *,u32,u32,u16);
-extern void FinishDefinitionSequence(void);
-extern u8 ReadDefinitionReadiness(void);
-extern void *GetDefinitionTargetRecord(void *,u8);
-/* The fifth word is physically signed full-width; the helper consumes LOW16. */
-extern void *ProjectActorAndApplyValue(void *,u16 *,u16 *,u16 *,s32);
-extern void ProjectDefinitionRecordPosition(const void *,s16 *,s16 *);
-/* X is physically a full sign-extended caller word; the callee consumes LOW16. */
-extern void ConfigureDefinitionCoordinates(u8,u8,u16,s32,s16);
-extern void SetRecordSlotEnabled(u8,u8);
-extern void *CreateDefinitionResource(u8,const void *,u16,u8);
-extern void SetDefinitionResourceEnabled(void *,u8);
-extern u32 ReadDisplayHighMaskWord(u8);
-/* The second caller word is signed full-width; the callee stores LOW16. */
-extern TaskNode *CreatePositionedDefinitionTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
-extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
-extern void ConfigureDefinitionPalette(TaskNode *,u8);
-extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
-extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
-extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
-extern TaskNode *PollDefinitionPalette(TaskNode *);
-extern TaskNode *PollProjectedEffect(TaskNode *);
-extern void ReleaseDefinitionResource(void *,u8);
-extern u32 QueryRecordBoundary(void *);
-extern const u8 gPaletteGroups[],gResourceRecord[],gPositionSequence[],gPaletteSequence0[],gPaletteSequence1[],gAuxiliarySequence[],gOpeningSequence[];
-__asm__(
- ".global BiosCpuSet\n.thumb_set BiosCpuSet,0x814186d\n"
- ".global CopyCountedPaletteGroupsToShadow\n.thumb_set CopyCountedPaletteGroupsToShadow,0x80d45d1\n"
- ".global AllocateSceneResource\n.thumb_set AllocateSceneResource,0x800a655\n"
- ".global ReleaseSceneResource\n.thumb_set ReleaseSceneResource,0x800a669\n"
- ".global NextManagedTransferRequest\n.thumb_set NextManagedTransferRequest,0x80d3af9\n"
- ".global QueueDmaCopy16\n.thumb_set QueueDmaCopy16,0x8000a99\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global ReadDefinitionReadiness\n.thumb_set ReadDefinitionReadiness,0x801bdb1\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global ProjectActorAndApplyValue\n.thumb_set ProjectActorAndApplyValue,0x80dd761\n"
- ".global ProjectDefinitionRecordPosition\n.thumb_set ProjectDefinitionRecordPosition,0x80dbdc9\n"
- ".global ConfigureDefinitionCoordinates\n.thumb_set ConfigureDefinitionCoordinates,0x80d49fd\n"
- ".global SetRecordSlotEnabled\n.thumb_set SetRecordSlotEnabled,0x800bc4d\n"
- ".global CreateDefinitionResource\n.thumb_set CreateDefinitionResource,0x80d4b65\n"
- ".global SetDefinitionResourceEnabled\n.thumb_set SetDefinitionResourceEnabled,0x800bda5\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global CreatePositionedDefinitionTask\n.thumb_set CreatePositionedDefinitionTask,0x80d6099\n"
- ".global CreateDefinitionPaletteTask\n.thumb_set CreateDefinitionPaletteTask,0x80d4705\n"
- ".global ConfigureDefinitionPalette\n.thumb_set ConfigureDefinitionPalette,0x80d47dd\n"
- ".global CreateDefinitionAuxiliaryTask\n.thumb_set CreateDefinitionAuxiliaryTask,0x80d3e9d\n"
- ".global CreateDefinitionStageTask\n.thumb_set CreateDefinitionStageTask,0x80dfd8d\n"
- ".global PollDefinitionAuxiliary\n.thumb_set PollDefinitionAuxiliary,0x80d3f09\n"
- ".global PollDefinitionPalette\n.thumb_set PollDefinitionPalette,0x80d4775\n"
- ".global PollProjectedEffect\n.thumb_set PollProjectedEffect,0x80d6135\n"
- ".global ReleaseDefinitionResource\n.thumb_set ReleaseDefinitionResource,0x80d4d15\n"
- ".global QueryRecordBoundary\n.thumb_set QueryRecordBoundary,0x80d8cd5\n"
- ".global gPaletteGroups\n.set gPaletteGroups,0x88ea1f4\n"
- ".global gResourceRecord\n.set gResourceRecord,0x88ed5bc\n"
- ".global gPositionSequence\n.set gPositionSequence,0x83985a8\n"
- ".global gPaletteSequence0\n.set gPaletteSequence0,0x8949374\n"
- ".global gPaletteSequence1\n.set gPaletteSequence1,0x8949f18\n"
- ".global gAuxiliarySequence\n.set gAuxiliarySequence,0x894d69c\n"
- ".global gOpeningSequence\n.set gOpeningSequence,0x83985c0\n"
-);
-s32 AdvanceAuthoredProjectedResourceSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E9554");
-s32 AdvanceAuthoredProjectedResourceSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+
+u32 StepPaletteAndTilePreservingEffect(void *, PreservedEffectEvent *,
+    PreservedEffectWork *) __asm__("func_080E9554");
+
+u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descriptor,
+                  PreservedEffectWork *payload)
 {
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
- u16 zero;
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- __asm__("" : "+r"(phase));
- switch(phase) {
- case 0: {
-  s32 definition;
-  u16 *palette;
-  register u16 *fill_source __asm__("r1");
-  register u16 *second_bank __asm__("r0");
-  register u32 bank_displacement __asm__("r1");
-  work->mode=phase;work->direct_record=phase;
-  definition=event->definition;
-  if(definition==97)work->mode=1;
-  else if(definition==396){work->mode=2;work->direct_record=1;}
-  if(work->direct_record==0)work->owner_record=event->record;
-  else work->record=event->record;
-  /* The original base begins only after record selection has stored. */
-  palette=(u16 *)0x03003980;
-  BiosCpuSet(palette,work->saved_palette0,16);
-  /* Bounded native address stage: byte displacement512, then base+offset.
-   * Both outputs are defined by actual instructions; no memory is touched. */
-  __asm__("mov %1,#128\n\tlsl %1,%1,#2\n\tadd %0,%2,%1"
-          : "=&r"(second_bank), "=&r"(bank_displacement)
-          : "r"(palette) : "cc");
-  BiosCpuSet(second_bank,work->saved_palette1,16);
-  fill_source=&zero;
-  /* The real source address is defined before its halfword is written,
-   * then moves from R1 to the first argument without another address. */
-  __asm__("" : "+r"(fill_source));
-  *fill_source=0;BiosCpuSet(fill_source,palette,0x01000010);
-  CopyCountedPaletteGroupsToShadow(gPaletteGroups,9,1,0,1);
-  work->backup=AllocateSceneResource(2048);
-  QueueDmaCopy16(NextManagedTransferRequest(),0x06005800,(u32)work->backup,1024);
-  if(work->direct_record==0)QueryRecordBoundary(work->owner_record);
-  break;
- }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  u32 mask;u16 *shadow;
-  if(ReadDefinitionReadiness()!=0)break;
-  if(work->direct_record==0) {
-   void *record=GetDefinitionTargetRecord(work->owner_record,0);
-   /* Both original arms form their own OUT addresses and full stack word
-    * before the common call; a shared value ternary loses those phases. */
-   if(work->mode==0)
-    work->record=ProjectActorAndApplyValue(record,(u16 *)&work->x,(u16 *)&work->y,0,-2);
-   else
-    work->record=ProjectActorAndApplyValue(record,(u16 *)&work->x,(u16 *)&work->y,0,-1);
-  } else ProjectDefinitionRecordPosition(work->record,&work->x,&work->y);
-  {
-   register s32 model_x __asm__("r3");
-   register u32 x_offset __asm__("r2");
-   u32 raw_y;s32 model_y;
-   /* One actual signed halfword read. The m operand declares exactly H4. */
-   __asm__("mov %1,#4\n\tldrsh %0,[%2,%1]"
-           : "=&r"(model_x), "=&r"(x_offset)
-           : "r"(work), "m"(work->x) : "cc");
-   /* Actual signed X definition precedes the independent unsigned Y read. */
-   __asm__("" : "+r"(model_x));
-   raw_y=(u16)work->y;model_y=(s16)(raw_y-8);
-   ConfigureDefinitionCoordinates(0,2,0,model_x,model_y);
-  }
-  SetRecordSlotEnabled(0,1);
-  work->resource=CreateDefinitionResource(0,gResourceRecord,576,9);
-  SetDefinitionResourceEnabled(work->resource,1);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;
-  {
-   register u32 previous __asm__("r1")=*shadow;
-   /* The original destructive OR retains its fresh word as destination. */
-   __asm__("orr %0,%1" : "+r"(previous) : "r"(mask) : "cc");
-   *shadow=previous;
-  }
-  {
-   register s32 positioned_x __asm__("r0");
-   register u32 x_offset __asm__("r1");
-   /* A new alias-visible signed H4 read precedes the independent H6 read. */
-   __asm__("mov %1,#4\n\tldrsh %0,[%2,%1]"
-           : "=&r"(positioned_x), "=&r"(x_offset)
-           : "r"(work), "m"(work->x) : "cc");
-   work->motion=CreatePositionedDefinitionTask(positioned_x,work->y,0,1,1,work->output,gPositionSequence,parent);
-  }
-  work->palette0=CreateDefinitionPaletteTask(gPaletteSequence0,parent);
-  work->palette1=CreateDefinitionPaletteTask(gPaletteSequence1,parent);
-  ConfigureDefinitionPalette(work->palette0,9);
-  work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
-  if(work->direct_record==0)work->opening=CreateDefinitionStageTask(gOpeningSequence,1,4,0,parent);
-  ++event->phase;
-  break;
- }
- case 257: {
-  u32 mask;u16 *shadow;
-  register TaskNode *motion __asm__("r4");
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
-  if(work->auxiliary!=0)break;
-  work->palette0=PollDefinitionPalette(work->palette0);
-  if(work->palette0!=0)break;
-  work->palette1=PollDefinitionPalette(work->palette1);
-  if(work->palette1!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)0x03000940;*shadow&=~mask;
-  motion=PollProjectedEffect(work->motion);work->motion=motion;
-  if(motion!=0)break;
-  /* Preserve the returned full NULL across release for its actual W20 store. */
-  __asm__("" : "+r"(motion));
-  ReleaseDefinitionResource(work->resource,0);work->resource=motion;
-  QueueDmaCopy16(NextManagedTransferRequest(),(u32)work->backup,0x06005800,1024);
-  ++event->phase;
-  break;
- }
- case 258: {
-  u16 *palette;
-  register u16 *saved_source __asm__("r0")=work->saved_palette0;
-  /* The actual first source address precedes the independent saved base. */
-  __asm__("" : : "r"(saved_source));
-  palette=(u16 *)0x03003980;
-  BiosCpuSet(saved_source,palette,16);
-  BiosCpuSet(work->saved_palette1,palette+256,16);
-  ReleaseSceneResource(work->backup);work->backup=0;event->phase=2;
-  break;
- }
- }
- return 0;
+    switch (descriptor->phase) {
+    case PRESERVED_EFFECT_SAVE_RESOURCES: {
+        u16 fill;
+        u16 *fill_source;
+
+        payload->projection_variant = 0;
+        payload->uses_direct_actor = 0;
+        if (descriptor->definition_id == 0x61) {
+            payload->projection_variant = 1;
+        } else if (descriptor->definition_id == 0x18C) {
+            payload->projection_variant = 2;
+            payload->uses_direct_actor = 1;
+        }
+        if (payload->uses_direct_actor == 0)
+            payload->definition_record = descriptor->owner_object;
+        else
+            payload->actor = descriptor->owner_object;
+        BiosCpuSet(gPreservedEffectPaletteRow, payload->saved_palette_row, 16);
+        BiosCpuSet(gPreservedEffectPaletteRow + 0x100, payload->saved_secondary_palette_row, 16);
+        /* Keep the original local u16 fill source and fixed-source CpuSet control. */
+        fill_source = &fill;
+        *fill_source = 0;
+        BiosCpuSet(fill_source, gPreservedEffectPaletteRow, 0x01000010);
+        CopyDefinitionPaletteRows(gPreservedEffectPaletteDefinition, 9, 1, 0, 1);
+        payload->saved_tiles = AllocateCurrentSceneResource(0x800);
+        QueueDmaCopy16(NextManagedTaskTransferRequest(), gPreservedEffectTileRegion, payload->saved_tiles, 0x400);
+        if (payload->uses_direct_actor == 0)
+            QueryRecordPositionBoundary(payload->definition_record);
+        break;
+    }
+    case PRESERVED_EFFECT_CLEAR_DISPLAY:
+        ClearManagedEffectDisplayLayers();
+        break;
+    case PRESERVED_EFFECT_CREATE_CHILDREN:
+        if (ReadDefinitionRuntimeReadiness() != 0)
+            break;
+        if (payload->uses_direct_actor == 0) {
+            void *source = GetDefinitionTargetRecord(payload->definition_record, 0);
+
+            if (payload->projection_variant == 0)
+                payload->actor = ProjectActorAndApplyValue(source, &payload->x,
+                    &payload->y, 0, -2);
+            else
+                payload->actor = ProjectActorAndApplyValue(source, &payload->x,
+                    &payload->y, 0, -1);
+        } else
+            ProjectDefinitionRecordPosition(payload->actor, &payload->x, &payload->y);
+        ConfigureDefinitionResourceCoordinates(0, 2, 0, payload->x, (s16)(payload->y - 8));
+        SetDefinitionResourceRecordFlag0001(0, 1);
+        payload->definition_resource = CreateDefinitionResource(0, gPreservedEffectResourceDefinition, 0x240, 9);
+        SetDefinitionResourceFlag0100(payload->definition_resource, 1);
+        g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(2);
+        payload->positioned_task = CreatePositionedDefinitionTask(payload->x, payload->y, 0, 1,
+            1, payload->positioned_output_storage, gPreservedEffectPositionedDefinition, task);
+        payload->first_palette_task = CreateDefinitionPaletteTask(gPreservedEffectFirstPaletteDefinition, task);
+        payload->second_palette_task = CreateDefinitionPaletteTask(gPreservedEffectSecondPaletteDefinition, task);
+        SetDefinitionPaletteTaskRow(payload->first_palette_task, 9);
+        payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gPreservedEffectAuxiliaryDefinition, task);
+        if (payload->uses_direct_actor == 0)
+            payload->stage_task = CreateDefinitionStageTask(gPreservedEffectStageDefinition, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    case PRESERVED_EFFECT_POLL_AND_RESTORE_TILES:
+        payload->auxiliary_task = PollAndReleaseDefinitionTask(payload->auxiliary_task);
+        if (payload->auxiliary_task != 0)
+            break;
+        payload->first_palette_task = PollAndReleaseDefinitionPaletteTask(payload->first_palette_task);
+        if (payload->first_palette_task != 0)
+            break;
+        payload->second_palette_task = PollAndReleaseDefinitionPaletteTask(payload->second_palette_task);
+        if (payload->second_palette_task != 0)
+            break;
+        g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(2);
+        payload->positioned_task = PollAndReleaseProjectedEffect(payload->positioned_task);
+        if (payload->positioned_task != 0)
+            break;
+        func_080D4D14(payload->definition_resource, 0);
+        payload->definition_resource = 0;
+        QueueDmaCopy16(NextManagedTaskTransferRequest(), payload->saved_tiles, gPreservedEffectTileRegion, 0x400);
+        descriptor->phase++;
+        break;
+    case PRESERVED_EFFECT_RESTORE_PALETTES:
+        BiosCpuSet(payload->saved_palette_row, gPreservedEffectPaletteRow, 16);
+        BiosCpuSet(payload->saved_secondary_palette_row, gPreservedEffectPaletteRow + 0x100, 16);
+        ReleaseCurrentSceneResource(payload->saved_tiles);
+        payload->saved_tiles = 0;
+        descriptor->phase = PRESERVED_EFFECT_COMPLETE;
+        break;
+    }
+    return 0;
 }

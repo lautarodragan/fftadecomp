@@ -10,4 +10,3 @@ void StartSceneModeNine(u8 *context)
     event[1] = (u32)context;
     CreateSceneGroup(SceneModeNineCallback, 984, event, 0);
 }
-asm(".thumb_set CreateSceneGroup,0x08121b8d\n.thumb_set SceneModeNineCallback,0x081295c9\n");

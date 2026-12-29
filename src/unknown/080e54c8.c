@@ -91,4 +91,3 @@ u32 AdvanceActionTargetSequence(struct Task *parent,struct Event *event,struct W
     }
     return 0;
 }
-__asm__(".global CreateTask\n.thumb_set CreateTask,0x08005b6d\n.global CreateOpening\n.thumb_set CreateOpening,0x080e03f9\n.global PollOpening\n.thumb_set PollOpening,0x080e05dd\n.global PollTask\n.thumb_set PollTask,0x080e051d\n.global CreatePalette\n.thumb_set CreatePalette,0x080d4705\n.global PollPalette\n.thumb_set PollPalette,0x080d4775\n.global CountTargets\n.thumb_set CountTargets,0x080d8859\n.global GetTarget\n.thumb_set GetTarget,0x080dd4a5\n.global PollTargets\n.thumb_set PollTargets,0x080e0571\n.global RunService\n.thumb_set RunService,0x080d38b5\n.global gOpeningDefinition\n.set gOpeningDefinition,0x08396ddc\n.global gPreludeEntry\n.set gPreludeEntry,0x080e4eb1\n.global gSecondEntry\n.set gSecondEntry,0x080e5311\n.global gTargetEntry\n.set gTargetEntry,0x080e5439\n.global gPaletteDefinition\n.set gPaletteDefinition,0x0894adac");

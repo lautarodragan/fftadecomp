@@ -108,17 +108,3 @@ struct BattleTransitionSavedState *CreateBattleTransitionSavedState(void)
     }
     return state;
 }
-asm(".set SavedTransitionShadow,0x03000940\n"
-    ".set SavedTransitionBuffers,0x030008b0\n"
-    ".set SavedTransitionClear,0x0836d4b8\n"
-    ".set SavedTransitionCopy,0x0836d4bc\n"
-    ".set TransitionPackedTiles,0x083c2fe0\n"
-    ".set TransitionMapRows,0x083c33dc\n"
-    ".set TransitionPaletteDestination,0x03003920\n"
-    ".thumb_set AllocateSavedTransition,0x08022841\n"
-    ".thumb_set DecodeSavedTransition,0x0800543d\n"
-    ".thumb_set QueueSavedTransitionCopy,0x08000a99\n"
-    ".thumb_set QueueSavedTransitionSequence,0x08000bad\n"
-    ".thumb_set GetSavedTransitionPalette,0x080cbabd\n"
-    ".thumb_set _call_via_r2,0x0814224d\n"
-    ".thumb_set _call_via_r3,0x08142251\n");

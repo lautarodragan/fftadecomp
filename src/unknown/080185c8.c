@@ -17,9 +17,7 @@ typedef char NativeDialogWindowSize[(sizeof(struct NativeDialogWindow)==984)?1:-
 extern struct NativeDialogWindow *gNativeDialogWindow;
 extern u32 gNativeClearRoutine;
 extern void DispatchNativeClear(void*,u32,u32);
-__asm__(".global gNativeDialogWindow\n.set gNativeDialogWindow,0x02009190\n"
-        ".global gNativeClearRoutine\n.set gNativeClearRoutine,0x0836d4b8\n"
-        ".global DispatchNativeClear\n.thumb_set DispatchNativeClear,0x0814224d");
+
 void InitializeNativeDialogContext(struct NativeDialogWindow*,const u8*,struct NativeDialogResource*,u32,u16) __asm__("CoreFrontier_000185C8");
 void InitializeNativeDialogContext(struct NativeDialogWindow *context,const u8 *text_bank,
                                   struct NativeDialogResource *resource,u32 auxiliary,u16 tile)

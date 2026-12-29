@@ -16,7 +16,9 @@ extern u32 GetGameFlag(u16 flag);
 extern void SetGameFlag(u16 flag, u16 value);
 extern u32 ResolveSceneSelectorByte(u8 index);
 
-#define CLEAR_CALLBACK_WORD (*(volatile const u32 *)0x0836d4b8U)
-#define COPY_CALLBACK_WORD (*(volatile const u32 *)0x0836d4bcU)
+extern volatile const u32 MissionClearCallbackWord __asm__("gDmaRamInitRoutineAddress");
+extern volatile const u32 MissionCopyCallbackWord __asm__("gCopyRecordMemory");
+#define CLEAR_CALLBACK_WORD (MissionClearCallbackWord)
+#define COPY_CALLBACK_WORD (MissionCopyCallbackWord)
 
 #endif

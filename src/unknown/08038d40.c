@@ -12,4 +12,3 @@ void AppendFourEncodedTextSegments(u8 *output,const u8 *first,const u8 *second,c
     output+=CopyEncodedText(output,third);
     CopyEncodedText(output,fourth);
 }
-__asm__(".global RetailCall_08018C24\n.thumb_set RetailCall_08018C24,0x08018c25");

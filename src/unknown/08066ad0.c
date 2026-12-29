@@ -8,12 +8,7 @@ extern void RequestDefinitionRoute(int, int);
 extern void RequestFixedDefinition(u32);
 extern void ResetDialogTextState(void);
 extern void RenderDialogRecord(u32, u32);
-__asm__(".global KeyState\n.set KeyState,0x03000000\n"
-        ".global ChoiceView\n.set ChoiceView,0x020020d0\n"
-        ".global RequestDefinitionRoute\n.thumb_set RequestDefinitionRoute,0x08141571\n"
-        ".global RequestFixedDefinition\n.thumb_set RequestFixedDefinition,0x08141541\n"
-        ".global ResetDialogTextState\n.thumb_set ResetDialogTextState,0x08013365\n"
-        ".global RenderDialogRecord\n.thumb_set RenderDialogRecord,0x08011b31");
+
 u32 ProcessChoiceInput(struct ChoiceState *) __asm__("RemainingCore48_00066AD0");
 u32 ProcessChoiceInput(struct ChoiceState *state)
 {

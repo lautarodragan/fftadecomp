@@ -10,6 +10,3 @@ void ApplyDefinitionRecordCurrentValue(void *record, u16 value)
     void *view = DefinitionRecordIdentity(record);
     ApplyDefinitionRecordSignedValue(record, value, ((const s8 *)view)[31]);
 }
-
-asm(".global DefinitionRecordIdentity\n.thumb_set DefinitionRecordIdentity,0x80dd351\n"
-    ".global ApplyDefinitionRecordSignedValue\n.thumb_set ApplyDefinitionRecordSignedValue,0x80de12d\n");

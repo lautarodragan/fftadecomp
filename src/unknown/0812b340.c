@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 extern void ConfigureNameEditorBackground(u32,u32,u32,u32,u32,void *,void *) asm("RetailCall_0801e458");
-asm(".global RetailCall_0801e458\n.thumb_set RetailCall_0801e458,0x0801e459\n");
+
 void InitializeNameEditorBackgrounds(void) asm("CoreRegion_0012B340");
 void InitializeNameEditorBackgrounds(void)
 {

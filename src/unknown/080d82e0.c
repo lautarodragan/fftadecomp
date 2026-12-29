@@ -21,9 +21,7 @@ struct CoordinateStage {
 extern void RequestCoordinateCommand(u32, s32, s32, s32, u32);
 extern void DispatchEnabledDefinition(u16);
 extern void RouteDefinitionRequest(s32, s32);
-asm(".global RequestCoordinateCommand\n.thumb_set RequestCoordinateCommand,0x080a92e5\n"
-    ".global DispatchEnabledDefinition\n.thumb_set DispatchEnabledDefinition,0x08141521\n"
-    ".global RouteDefinitionRequest\n.thumb_set RouteDefinitionRequest,0x08141571\n");
+
 
 int ProcessDelayedCoordinateCommand(void *unused, struct CommandRecord *record,
                                    struct CoordinateStage *stage)

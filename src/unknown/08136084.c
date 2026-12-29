@@ -1,3 +1,8 @@
+#define ADDRESS_0200F390 0x0200f390
+#define ADDRESS_0200F3A0 0x0200f3a0
+#define ADDRESS_0300280C 0x0300280c
+#define ADDRESS_0836D4B8 0x0836d4b8
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned u32;
@@ -5,45 +10,44 @@ struct Context {u8 pad0[0x8000];u16 palette0[256],palette1[256];u8 panel[0x21c];
 extern struct Context *ctx;
 struct Shadow {u8 pad[74];volatile unsigned b74:8,b75:8,b76:8,b77:8;};
 extern struct Shadow shadow;
-asm(".global shadow\n.set shadow,0x03000940");
-asm(".global ctx\n.set ctx,0x0200f3b0");
+
+
 #define B(o) (ctx[o])
 #define H(o) (*(u16 *)(ctx+(o)))
 #define W(o) (*(u32 *)(ctx+(o)))
-#define FN(name,addr) asm(".global " #name "\n.thumb_set " #name "," #addr)
-extern void *Allocate(unsigned);FN(Allocate,0x08137aed);
-extern void ZeroDispatch(void *,unsigned,void *);FN(ZeroDispatch,0x0814224d);
-extern unsigned Mode(void);FN(Mode,0x08137b15);
-extern void Setup1(void);FN(Setup1,0x08135b41);
-extern void Setup2(void);FN(Setup2,0x08135e89);
-extern void *Palette(unsigned,unsigned,unsigned,void *);FN(Palette,0x08147d2d);
-extern void Refresh(void *);FN(Refresh,0x081369ed);
-extern unsigned Ready(void *);FN(Ready,0x08136539);
-extern void Prepare(void);FN(Prepare,0x081457fd);
-extern void Setup3(void);FN(Setup3,0x08135985);
-extern void Setup4(void);FN(Setup4,0x08135d6d);
-extern unsigned Connected(void);FN(Connected,0x0814180d);
-extern void Sound(unsigned);FN(Sound,0x081416dd);
-extern unsigned Wait1(void);FN(Wait1,0x08136ded);
-extern unsigned Wait2(void);FN(Wait2,0x08137041);
-extern unsigned Flag(void);FN(Flag,0x0813bce5);
-extern void UpdateState(u8 *);FN(UpdateState,0x08136a11);
-extern void Cleanup(void *);FN(Cleanup,0x081379c9);
-extern void CleanupPalette(void);FN(CleanupPalette,0x08148541);
-extern void Fade(unsigned,unsigned,unsigned);FN(Fade,0x08147a7d);
-extern void RefreshFade(void);FN(RefreshFade,0x08148601);
-extern void EndSound(unsigned);FN(EndSound,0x08141749);
-extern void Animate(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);FN(Animate,0x081379f1);
-extern void Finish1(void);FN(Finish1,0x08137b01);
-extern void Finish2(void);FN(Finish2,0x08137ad1);
-extern void Remove(void *);FN(Remove,0x08006b9d);
-extern void Common(void *);FN(Common,0x081371dd);
+extern void *Allocate(unsigned);
+extern void ZeroDispatch(void *,unsigned,void *);
+extern unsigned Mode(void);
+extern void Setup1(void);
+extern void Setup2(void);
+extern void *Palette(unsigned,unsigned,unsigned,void *);
+extern void Refresh(void *);
+extern unsigned Ready(void *);
+extern void Prepare(void);
+extern void Setup3(void);
+extern void Setup4(void);
+extern unsigned Connected(void);
+extern void Sound(unsigned);
+extern unsigned Wait1(void);
+extern unsigned Wait2(void);
+extern unsigned Flag(void);
+extern void UpdateState(u8 *);
+extern void Cleanup(void *);
+extern void CleanupPalette(void);
+extern void Fade(unsigned,unsigned,unsigned);
+extern void RefreshFade(void);
+extern void EndSound(unsigned);
+extern void Animate(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+extern void Finish1(void);
+extern void Finish2(void);
+extern void Remove(void *);
+extern void Common(void *);
 void Registered39_00136084(unsigned unused,u8 *state)
 {
  switch(*state){
  case 0:
-  ctx=Allocate(0x899c);ZeroDispatch(ctx,0x899c,*(void **)0x0836d4b8);
-  if((u8)Mode()==2 || *(u8 *)0x0300280c==1)*state=3;else *state=1;
+  ctx=Allocate(0x899c);ZeroDispatch(ctx,0x899c,*(void **)ADDRESS_0836D4B8);
+  if((u8)Mode()==2 || *(u8 *)ADDRESS_0300280C==1)*state=3;else *state=1;
   ctx->phase8620=0;break;
  case 1:
   Setup1();Setup2();Refresh(Palette(0,256,10,ctx->palette0));
@@ -76,7 +80,7 @@ void Registered39_00136084(unsigned unused,u8 *state)
  case 9:
   if(ctx->timer8964==0)*state=ctx->next8966;else ctx->timer8964--;break;
  case 255:
-  {register u8 *out asm("r2")=(u8 *)0x0200f390;
+  {register u8 *out asm("r2")=(u8 *)ADDRESS_0200F390;
    register struct Context *root asm("r0")=ctx;
    register unsigned offset asm("r3")=0x8967;
    register u8 *address asm("r1");
@@ -86,7 +90,7 @@ void Registered39_00136084(unsigned unused,u8 *state)
    asm("" : "+r"(address) : "r"(out));
    value=*address;
    asm("" : "+r"(value) : "r"(out));
-   *out=value;}Finish1();Finish2();Remove((void *)0x0200f3a0);break;
+   *out=value;}Finish1();Finish2();Remove((void *)ADDRESS_0200F3A0);break;
  }
  {register struct Context *root asm("r0")=ctx;
  register unsigned offset asm("r4")=0x8620;

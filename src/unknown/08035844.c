@@ -17,4 +17,3 @@ void ConfigureScenePanel(u32 mode) {
  *clear=zero;
  ConfigurePanel(gControlRoot[1],0,zero,gSceneContext->child[6],240,zero,10,gPanelResourceA,gPanelResourceB,0xffa6);
 }
-asm(".global gSceneContext\n.set gSceneContext,0x03002810\n.global gControlRoot\n.set gControlRoot,0x03000e30\n.global gPanelResourceA\n.set gPanelResourceA,0x08950258\n.global gPanelResourceB\n.set gPanelResourceB,0x089511a4\n.global ConfigurePanel\n.thumb_set ConfigurePanel,0x0804c4d5");

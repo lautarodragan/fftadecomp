@@ -11,6 +11,3 @@ typedef char InventoryResumeOffset[((u32)&((struct InventoryOperationRoot *)0)->
 extern struct InventoryOperationRoot *gInventoryOperationRoot;
 extern u8 ReadInventoryOperationStatus(const struct InventoryOperation *);
 extern void PlayInventoryOperationCue(u32);
-__asm__(".global gInventoryOperationRoot\n.set gInventoryOperationRoot,0x0200f428\n"
-        ".global ReadInventoryOperationStatus\n.thumb_set ReadInventoryOperationStatus,0x0806fe15\n"
-        ".global PlayInventoryOperationCue\n.thumb_set PlayInventoryOperationCue,0x08141541\n");

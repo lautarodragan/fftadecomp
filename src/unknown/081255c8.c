@@ -49,8 +49,3 @@ positive_selector:
 selected_unit:
     return FindPrimaryActor(GetBattleActionRegistry(),(const void *)result);
 }
-asm(".global gUnitRecords\n.set gUnitRecords,0x02000080\n"
-    ".global FindUnitPoolRecordById\n.thumb_set FindUnitPoolRecordById,0x080c83cd\n"
-    ".global ResolveSceneUnitByEncodedId\n.thumb_set ResolveSceneUnitByEncodedId,0x08121cb5\n"
-    ".global GetBattleActionRegistry\n.thumb_set GetBattleActionRegistry,0x08096d7d\n"
-    ".global FindPrimaryActor\n.thumb_set FindPrimaryActor,0x08099561\n");

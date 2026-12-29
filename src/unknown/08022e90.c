@@ -42,11 +42,3 @@ void ConfigureNativeMenuTransition(u16 code, u8 mode)
         break;
     }
 }
-
-asm(".set gNativeMenuTransition, 0x0200F390\n"
-    ".set gNativePaletteShadow, 0x03003860\n"
-    ".set gNativeClearBytes, 0x0836D4B8\n"
-    ".thumb_set CaptureNativeMenuTransitionSnapshot, 0x08022E25\n"
-    ".thumb_set InitializeNativeTransitionStep, 0x08007621\n"
-    ".thumb_set _call_via_r2, 0x0814224D\n"
-    ".thumb_set _call_via_r3, 0x08142251\n");

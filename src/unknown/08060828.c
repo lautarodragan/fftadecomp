@@ -53,12 +53,3 @@ void ConfigureNativeMenuDetailWindow(void *object)
         window->flags |= 0x40;
     }
 }
-
-asm(".set gNativeMenuRoot, 0x0200F44C\n"
-    ".set gNativeSelectionRuntime, 0x030008B0\n"
-    ".set gNativeWindowRuntime, 0x03000990\n"
-    ".thumb_set SetCurrentNativeTextContext, 0x08013391\n"
-    ".thumb_set ConfigureNativeTextRecord, 0x08019A8D\n"
-    ".thumb_set EnableTextContextFlag512, 0x08013435\n"
-    ".thumb_set InstallNativeMenuCallbackPair, 0x080615B1\n"
-    ".thumb_set RestoreNativeSelectionRequestFlags, 0x08017D19\n");

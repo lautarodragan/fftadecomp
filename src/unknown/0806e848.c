@@ -63,11 +63,3 @@ void RenderMenuValueRow(struct MenuTileRows *rows, u8 icon_kind,
                         (u8)(inner_width - 2), 0, 1);
     }
 }
-__asm__(".global MenuTileLayer\n.set MenuTileLayer,0x030008B0\n"
-        ".global MenuWorkspace\n.set MenuWorkspace,0x0200F428\n"
-        ".global QuerySelectionIndex\n.thumb_set QuerySelectionIndex,0x08017B69\n"
-        ".global SignedModulo\n.thumb_set SignedModulo,0x08142951\n"
-        ".global ClearTileUnits\n.thumb_set ClearTileUnits,0x08013A89\n"
-        ".global ProcessText\n.thumb_set ProcessText,0x08015111\n"
-        ".global DrawValue\n.thumb_set DrawValue,0x0802979D\n"
-        ".global DrawTileRowPair\n.thumb_set DrawTileRowPair,0x0802AB65\n");

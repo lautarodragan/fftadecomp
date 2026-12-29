@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "SelectAbilityItemCode": {
-      "address": 134970517,
-      "kind": "thumb"
-    }
-  }
-}

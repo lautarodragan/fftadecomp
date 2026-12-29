@@ -1,22 +1,27 @@
-/* MIXED: one actual2B address ADD; five-slot game rule/loop/calls remain C. */
-#include "ffta/unsigned_types.h"
-struct EquippedPropertyUnit { u8 unknown_00[42]; u16 items[5]; };
-typedef char EquipmentOffset[((u32)&((struct EquippedPropertyUnit *)0)->items == 42) ? 1 : -1];
-extern u32 GetItemProperty(u16, u8) __asm__("0x080ca7a4");
-u32 SumEquippedItemProperty(const struct EquippedPropertyUnit *unit, u32 selector_raw)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/080CA4F0.c
+ * Original SHA-256: 0e794c1cfc889aaa4e0b86ce0a1cdecb9edf71432a75b293e5158cb7d12ee31f
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x2A];
+    u16 entries[5];
+} EntryObject;
+
+s32 func_080CA7A4(u16 entry, u8 selector);
+
+s32 func_080CA4F0(const void *object, u8 selector)
 {
-    u8 selector = (u8)selector_raw;
-    u32 total = 0;
-    int slot;
-    for (slot = 0; slot <= 4; ++slot) {
-        register u32 slot_byte_offset __asm__("r0") = slot * 2;
-        register const u16 *first_item __asm__("r1") = unit->items;
-        u16 item;
-        __asm__ volatile(".Lw6_CA4F0_actual_item_address:\nadd %0,%0,%1"
-            : "+r"(first_item) : "r"(slot_byte_offset) : "cc");
-        item = *first_item;
-        if (item != 0)
-            total += GetItemProperty(item, selector);
+    s32 sum = 0;
+    s32 index;
+
+    for (index = 0; index < 5; index++) {
+        if (((const EntryObject *)object)->entries[index] != 0)
+            sum += func_080CA7A4(((const EntryObject *)object)->entries[index], selector);
     }
-    return total;
+    return sum;
 }

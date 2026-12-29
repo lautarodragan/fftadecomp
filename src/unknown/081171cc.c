@@ -59,4 +59,3 @@ u32 AdvanceDirectionalTargetEffect(struct Task *task,struct Event *event,struct 
     }
     return 0;
 }
-__asm__(".global gDirectionFrames\n.set gDirectionFrames,0x8149f6c\n.global gDirectionAnimations\n.set gDirectionAnimations,0x8149f70\n.global gObjectResource\n.set gObjectResource,0x8502560\n.global ResolveRecordPosition\n.thumb_set ResolveRecordPosition,0x80dd749\n.global CopyMemory\n.thumb_set CopyMemory,0x81443fd\n.global ReadActionPosition\n.thumb_set ReadActionPosition,0x80d8b5d\n.global ProjectActor\n.thumb_set ProjectActor,0x80dbd79\n.global CreatePositionedObject\n.thumb_set CreatePositionedObject,0x80d5cc1\n.global SetObjectAnimation\n.thumb_set SetObjectAnimation,0x8011119\n.global CreateRecordEffect\n.thumb_set CreateRecordEffect,0x80df9e5\n.global PollObject\n.thumb_set PollObject,0x8011485\n.global PollRecordEffect\n.thumb_set PollRecordEffect,0x80dba5d\n");

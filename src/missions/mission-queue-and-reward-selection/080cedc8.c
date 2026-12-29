@@ -18,11 +18,11 @@ struct MissionRuntime {
 };
 typedef char MissionRecordSize[(sizeof(struct MissionRecord) == 16) ? 1 : -1];
 typedef char MissionNodeSize[(sizeof(struct MissionQueueNode) == 12) ? 1 : -1];
-extern struct MissionRuntime MissionRuntime __asm__("0x02000000");
-extern struct MissionRecord MissionRecords[64] __asm__("0x020021c8");
-extern struct MissionQueueNode MissionQueuePool[64] __asm__("0x020025c8");
-extern const u32 MissionRecordClearCallback __asm__("0x0836d4b8");
-extern const u32 MissionRecordCopyCallback __asm__("0x0836d4bc");
+extern struct MissionRuntime MissionRuntime __asm__("Import_080CEDC8_RuntimeView");
+extern struct MissionRecord MissionRecords[64] __asm__("Import_080CEDC8_Records");
+extern struct MissionQueueNode MissionQueuePool[64] __asm__("Import_080CEDC8_NodePool");
+extern const u32 MissionRecordClearCallback __asm__("gDmaRamInitRoutineAddress");
+extern const u32 MissionRecordCopyCallback __asm__("gCopyRecordMemory");
 
 u32 ReplaceNonHeadMissionRecord(const struct MissionRecord *source)
 {

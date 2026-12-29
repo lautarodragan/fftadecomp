@@ -18,7 +18,7 @@ struct BattleActorPosition {
 typedef char ActorField31OffsetCheck[((u32)&((struct BattleActorPosition *)0)->field_31 == 31) ? 1 : -1];
 /* This call sends signed words; the real entry consumes their low bytes. */
 extern void CommitActorPosition(struct BattleActorPosition *actor, int x, int y);
-__asm__(".global CommitActorPosition\n.thumb_set CommitActorPosition,0x08099e69\n");
+
 
 void SynchronizeBattleActorPosition(struct BattleActorPosition *actor)
 {

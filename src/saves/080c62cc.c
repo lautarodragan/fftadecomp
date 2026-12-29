@@ -11,7 +11,7 @@ extern void (*gCopyRoutine)(void *,const void *,u32);
 extern const void *ReadPalette(u8);
 extern u8 ReadSaveByte(u16);
 
-asm(".global gPolicyState\n.set gPolicyState,0x02015744\n.global gDisplay\n.set gDisplay,0x03000940\n.global gPaletteShadow\n.set gPaletteShadow,0x03003a60\n.global gClearRoutine\n.set gClearRoutine,0x0836d4b8\n.global gCopyRoutine\n.set gCopyRoutine,0x0836d4bc\n.global ReadPalette\n.thumb_set ReadPalette,0x80cba3d\n.global ReadSaveByte\n.thumb_set ReadSaveByte,0x80c95a9\n.global _call_via_r2\n.thumb_set _call_via_r2,0x814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x8142251\n");
+
 static inline void PushCurrentState(struct State *state)
 {
     state->stack[state->depth++] = state->state;

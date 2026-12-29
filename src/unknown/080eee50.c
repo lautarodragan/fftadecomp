@@ -6,7 +6,7 @@ extern u32 GetGridHeight(u32, u32) asm("RetailCall_0801cc18");
 extern void GridToWorld(int, u32, int, s16 *, s16 *, s16 *) asm("RetailCall_0801ca78");
 extern void WorldToScreen(int, int, int, s16 *, s16 *) asm("RetailCall_0801c984");
 extern void *CreateCallback(void *, u32, Event *, void *) asm("RetailCall_08005b6c");
-extern u8 SequenceCallback[] asm("0x080eed89");
+extern u8 SequenceCallback[] asm("SequenceCallback");
 void *RemainingBand43_000EEE50(void *record, u8 mode, void *parent)
 {
     Event event;
@@ -24,8 +24,3 @@ void *RemainingBand43_000EEE50(void *record, u8 mode, void *parent)
     event.record = record;
     return CreateCallback(SequenceCallback, 28, &event, parent);
 }
-asm(".global RetailCall_080d8b5c\n.thumb_set RetailCall_080d8b5c,0x080d8b5d\n"
-    ".global RetailCall_0801cc18\n.thumb_set RetailCall_0801cc18,0x0801cc19\n"
-    ".global RetailCall_0801ca78\n.thumb_set RetailCall_0801ca78,0x0801ca79\n"
-    ".global RetailCall_0801c984\n.thumb_set RetailCall_0801c984,0x0801c985\n"
-    ".global RetailCall_08005b6c\n.thumb_set RetailCall_08005b6c,0x08005b6d\n");

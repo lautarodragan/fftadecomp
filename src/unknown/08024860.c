@@ -90,11 +90,3 @@ void ProcessBattleMovementView(struct BattleMovementView *record)
     }
     DrawBattleMovementView(record);
 }
-asm(".global ReadDefinitionReadiness\n.thumb_set ReadDefinitionReadiness,0x0801bdb1\n"
-    ".global ReadMapCellPrimaryByte\n.thumb_set ReadMapCellPrimaryByte,0x0801cc19\n"
-    ".global ProjectBattlePoint\n.thumb_set ProjectBattlePoint,0x0801c919\n"
-    ".global ReadCurrentCoordinates\n.thumb_set ReadCurrentCoordinates,0x0801e6f1\n"
-    ".global SetCurrentCoordinates\n.thumb_set SetCurrentCoordinates,0x0801e5e1\n"
-    ".global SnapBattleMovementView\n.thumb_set SnapBattleMovementView,0x08024a25\n"
-    ".global DrawBattleMovementView\n.thumb_set DrawBattleMovementView,0x08025239\n"
-    ".global DivideSigned\n.thumb_set DivideSigned,0x081426b9\n");

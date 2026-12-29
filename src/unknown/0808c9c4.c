@@ -3,9 +3,7 @@ typedef unsigned int u32;
 extern u16 *NativeLayerCell(u32,u32,u32,u32);
 extern void WriteNativeTilePairs(u32,u16 *,u16,u16,u16);
 extern void WriteNativeTileSequence(u32,u16 *,u16,u16,u16);
-__asm__(".global NativeLayerCell\n.thumb_set NativeLayerCell,0x0808b8e5\n"
-        ".global WriteNativeTilePairs\n.thumb_set WriteNativeTilePairs,0x0808b7c1\n"
-        ".global WriteNativeTileSequence\n.thumb_set WriteNativeTileSequence,0x0808b80d");
+
 void InitializeNativeMenuPanelTileRows(void) __asm__("CoreGlobal36_0008C9C4");
 void InitializeNativeMenuPanelTileRows(void)
 {

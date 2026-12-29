@@ -32,4 +32,3 @@ void DrawSelectedMenuRow(u8 *menu,s8 row)
  asm("" : "+r" (buffer));
  DrawText(*(u8 **)menu+20,buffer,caption,disabled,1);
 }
-asm(".global gDisplayControl\n.set gDisplayControl,0x030008b0\n.global ResolveMenuRowTile\n.thumb_set ResolveMenuRowTile,0x08017b9d\n.global ClearMenuRow\n.thumb_set ClearMenuRow,0x08013a89\n.global ResolveMenuSelection\n.thumb_set ResolveMenuSelection,0x08017b69\n.global ResolveRowCaption\n.thumb_set ResolveRowCaption,0x0805064d\n.global PrepareRowBuffer\n.thumb_set PrepareRowBuffer,0x08050735\n.global DrawText\n.thumb_set DrawText,0x08015111");

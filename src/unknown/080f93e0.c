@@ -1,3 +1,8 @@
+#define ADDRESS_0839C464 0x0839C464
+#define ADDRESS_0839C47C 0x0839C47C
+#define ADDRESS_0839C494 0x0839C494
+#define ADDRESS_0839C4A8 0x0839C4A8
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -47,7 +52,7 @@ u32 AdvanceFirstTargetProjectedSequence(TaskNode *task,struct FirstTargetEvent *
         work->record=event->record;
         count=2;
         if(work->variant!=0) count=0;
-        work->initial=CreateFirstTargetInitial(work->record,(const void *)0x0839C464,count,0,0,task);
+        work->initial=CreateFirstTargetInitial(work->record,(const void *)ADDRESS_0839C464,count,0,0,task);
         break;
     }
     case 1:
@@ -65,8 +70,8 @@ u32 AdvanceFirstTargetProjectedSequence(TaskNode *task,struct FirstTargetEvent *
         SetFirstTargetActorOption(work->actor,1);
         ProjectFirstTargetActor(work->actor,&x,&y);
         work->projected=CreateFirstTargetProjected(x,y,0,1,1,&work->resource[0],
-                                                    (const void *)0x0839C47C,task);
-        work->stage=CreateFirstTargetStage((const void *)0x0839C4A8,2,4,0,task);
+                                                    (const void *)ADDRESS_0839C47C,task);
+        work->stage=CreateFirstTargetStage((const void *)ADDRESS_0839C4A8,2,4,0,task);
         event->phase++;
         break;
     case 257: {
@@ -79,7 +84,7 @@ u32 AdvanceFirstTargetProjectedSequence(TaskNode *task,struct FirstTargetEvent *
         work->projected=projected;
         if(projected!=0) break;
         target=GetFirstTarget(work->record,0);
-        work->secondary=CreateFirstTargetSecondary(target,(const void *)0x0839C494,12,0,
+        work->secondary=CreateFirstTargetSecondary(target,(const void *)ADDRESS_0839C494,12,0,
                                                     4,task,(u32)projected);
         event->phase++;
         break;
@@ -91,19 +96,19 @@ u32 AdvanceFirstTargetProjectedSequence(TaskNode *task,struct FirstTargetEvent *
     }
     return 0;
 }
-__asm__(".global CreateFirstTargetInitial\n.thumb_set CreateFirstTargetInitial,0x80e03f9");
-__asm__(".global CleanupFirstTargetInputs\n.thumb_set CleanupFirstTargetInputs,0x80d38b5");
-__asm__(".global PollFirstTargetInitial\n.thumb_set PollFirstTargetInitial,0x80e05dd");
-__asm__(".global ShouldSkipFirstTargetSequence\n.thumb_set ShouldSkipFirstTargetSequence,0x80d3b55");
-__asm__(".global GetFirstTargetActor\n.thumb_set GetFirstTargetActor,0x80dd47d");
-__asm__(".global SetFirstTargetActorMotion\n.thumb_set SetFirstTargetActorMotion,0x80de10d");
-__asm__(".global SetFirstTargetActorOption\n.thumb_set SetFirstTargetActorOption,0x80de3bd");
-__asm__(".global ProjectFirstTargetActor\n.thumb_set ProjectFirstTargetActor,0x80dbdc9");
-__asm__(".global CreateFirstTargetProjected\n.thumb_set CreateFirstTargetProjected,0x80d6099");
-__asm__(".global CreateFirstTargetStage\n.thumb_set CreateFirstTargetStage,0x80dfd8d");
-__asm__(".global CountFirstTargetEligible\n.thumb_set CountFirstTargetEligible,0x80d8859");
-__asm__(".global PollFirstTargetProjected\n.thumb_set PollFirstTargetProjected,0x80d6135");
-__asm__(".global GetFirstTarget\n.thumb_set GetFirstTarget,0x80dd4a5");
-__asm__(".global CreateFirstTargetSecondary\n.thumb_set CreateFirstTargetSecondary,0x80dcfe5");
-__asm__(".global PollFirstTargetSecondary\n.thumb_set PollFirstTargetSecondary,0x80dba5d");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 __asm__(".balign 4,0");

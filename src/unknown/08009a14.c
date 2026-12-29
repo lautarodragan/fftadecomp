@@ -1,8 +1,7 @@
 #include "ffta/unsigned_types.h"
 
 extern const u8 SceneScriptRecordTable[];
-__asm__(".global SceneScriptRecordTable\n"
-        ".set SceneScriptRecordTable, 0x08A19970");
+
 
 u8 *SceneActionDependency_00009A14(u32 index)
 {

@@ -1,3 +1,6 @@
+#define ADDRESS_02002948 0x02002948
+#define ADDRESS_08050CDD 0x08050CDD
+
 typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
@@ -23,7 +26,7 @@ u32 CoreRegion_00050CE8(void *context, void *output)
     s32 remaining;
 
     original_output = output;
-    record = (u8 *)0x02002948;
+    record = (u8 *)ADDRESS_02002948;
     count = 0;
     remaining = 15;
     cursor_address = (u32)output;
@@ -48,14 +51,10 @@ u32 CoreRegion_00050CE8(void *context, void *output)
         handle = (struct AllocationHandle *)(*(u32 *)((u8 *)root + 8));
         allocation = AllocateHandleMemory(handle, 100);
         (void)CoreDependency29_000028C8((u32)allocation, (u32)original_output,
-                                        count, 4, 0x08050CDD);
+                                        count, 4, ADDRESS_08050CDD);
         root = *(u32 *)context;
         handle = (struct AllocationHandle *)(*(u32 *)((u8 *)root + 8));
         ReleaseHandleAllocation(handle, allocation);
     }
     return count;
 }
-
-__asm__(".global AllocateHandleMemory\n.thumb_set AllocateHandleMemory, 0x08005B01");
-__asm__(".global ReleaseHandleAllocation\n.thumb_set ReleaseHandleAllocation, 0x08005B0D");
-__asm__(".global CoreDependency29_000028C8\n.thumb_set CoreDependency29_000028C8, 0x080028C9");

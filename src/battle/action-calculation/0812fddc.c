@@ -7,11 +7,11 @@ extern s32 MissionAdjustedField(const struct Unit *,u16);
 extern s32 AdjustValueByKind(const struct Unit *,s32,u8);
 extern s32 AdjustValueByStatus(const struct Unit *,s32,u8);
 extern s32 AddEquipmentValue(const struct Unit *,s32,u8);
-__asm__(".thumb_set AbilityProperty,0x080ccd51");
-__asm__(".thumb_set MissionAdjustedField,0x0812f705");
-__asm__(".thumb_set AdjustValueByKind,0x0812f771");
-__asm__(".thumb_set AdjustValueByStatus,0x0812f799");
-__asm__(".thumb_set AddEquipmentValue,0x0812f875");
+
+
+
+
+
 
 
 /* Keep the original ordered value-transform chain and its full-width values. */

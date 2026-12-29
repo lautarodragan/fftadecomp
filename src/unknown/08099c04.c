@@ -11,4 +11,3 @@ void *ReadActorResourceFlags(const struct ActorResourceView *actor,
 {
     return ReadExistingResourceFlags(actor->handle, horizontal_flag, vertical_flag);
 }
-asm(".global ReadExistingResourceFlags\n.thumb_set ReadExistingResourceFlags,0x08021da9\n");

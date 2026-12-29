@@ -100,30 +100,3 @@ u32 AdvanceActorWindowResources(void *owner,struct SceneContext *context,struct 
     }
     return 0;
 }
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70,0x080d7a71");
-__asm__(".global RetailCall_0814186C\n.thumb_set RetailCall_0814186C,0x0814186d");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC,0x080d7abd");
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_080DFD8C\n.thumb_set RetailCall_080DFD8C,0x080dfd8d");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global RetailCall_080D6098\n.thumb_set RetailCall_080D6098,0x080d6099");
-__asm__(".global RetailCall_080035D0\n.thumb_set RetailCall_080035D0,0x080035d1");
-__asm__(".global RetailCall_080D7220\n.thumb_set RetailCall_080D7220,0x080d7221");
-__asm__(".global RetailCall_080D4704\n.thumb_set RetailCall_080D4704,0x080d4705");
-__asm__(".global RetailCall_080D3E9C\n.thumb_set RetailCall_080D3E9C,0x080d3e9d");
-__asm__(".global RetailCall_080D3F08\n.thumb_set RetailCall_080D3F08,0x080d3f09");
-__asm__(".global RetailCall_080D4774\n.thumb_set RetailCall_080D4774,0x080d4775");
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8,0x080035a9");
-__asm__(".global RetailCall_080D4020\n.thumb_set RetailCall_080D4020,0x080d4021");
-__asm__(".global RetailCall_080D6134\n.thumb_set RetailCall_080D6134,0x080d6135");
-__asm__(".global ActorDefinitionCallbackSymbol\n.thumb_set ActorDefinitionCallbackSymbol,0x080e9555");
-__asm__(".global gSceneDisplay\n.set gSceneDisplay,0x03000940");
-__asm__(".global gScenePalette\n.set gScenePalette,0x03003920");
-__asm__(".global gActorPrelude\n.set gActorPrelude,0x083a72d0");
-__asm__(".global gSceneOverlay\n.set gSceneOverlay,0x083a730c");
-__asm__(".global gPositionedSequence\n.set gPositionedSequence,0x083a72f4");
-__asm__(".global gEffectProgram\n.set gEffectProgram,0x088f46cc");
-__asm__(".global gResourceA\n.set gResourceA,0x0894d69c");
-__asm__(".global gResourceB\n.set gResourceB,0x0894c6a8");

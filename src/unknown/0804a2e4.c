@@ -55,15 +55,4 @@ void RenderNativeHeadingLines(void)
             }),0,1);
     }
 }
-__asm__(".global NativeHeadingScratch\n.set NativeHeadingScratch,0x02003cb0\n"
-        ".global NativeHeadingPrefix\n.set NativeHeadingPrefix,0x08391800\n"
-        ".global NativeHeadingMiddle\n.set NativeHeadingMiddle,0x08391803\n"
-        ".global NativeHeadingSeparator\n.set NativeHeadingSeparator,0x083917fa\n"
-        ".global NativeHeadingNames\n.set NativeHeadingNames,0x0855a64c\n"
-        ".global NativeHeadingTextBank\n.set NativeHeadingTextBank,0x085668b0\n"
-        ".global NativeHeadingRoot\n.set NativeHeadingRoot,0x03002810\n"
-        ".global NativeHeadingSurface\n.set NativeHeadingSurface,0x06009960\n"
-        ".global RetailCall_08038d80\n.thumb_set RetailCall_08038d80,0x08038d81\n"
-        ".global RetailCall_080161bc\n.thumb_set RetailCall_080161bc,0x080161bd\n"
-        ".global RetailCall_0808b92c\n.thumb_set RetailCall_0808b92c,0x0808b92d\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n");
+asm("\n\n\n\n\n\n\n.global NativeHeadingSurface\n.set NativeHeadingSurface,0x06009960\n\n\n\n");

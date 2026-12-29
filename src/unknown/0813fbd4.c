@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Clear a rectangle in a tile map with a 32-entry row stride. */
 void func_0813FBD4(u16 *tile_map, u8 x, u8 y, u8 width, u8 height)

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "UnitStateE9HasBit2": {
-      "address": 135059853,
-      "kind": "thumb"
-    }
-  }
-}

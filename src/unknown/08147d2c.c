@@ -5,8 +5,7 @@ struct SavedRangeRow { u16 value; unsigned char remaining[10]; };
 extern struct SavedRangeRow gSavedRangeRows[512];
 extern struct RangeTransition *BeginRangeTransition(u32 first, u32 last,
                                                    u32 duration, u32 mode);
-__asm__(".set gSavedRangeRows,0x03003e68\n"
-        ".thumb_set BeginRangeTransition,0x08146e55");
+
 struct RangeTransition *BeginSavedRangeTransition(u32 first_word, u32 count_word,
                                                   u32 duration_word,
                                                   const u16 *saved_values)

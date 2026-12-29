@@ -1,5 +1,5 @@
 #include "jobs/interfaces/080bb5c4_bindings.h"
-asm(".global gGame\n.set gGame,0x02000000\n.global GetFrame\n.thumb_set GetFrame,0x80a88ed\n.global GetFrameHeader\n.thumb_set GetFrameHeader,0x80a880d\n.global GetFrameRelation\n.thumb_set GetFrameRelation,0x80a8811\n.global GetRelationCount\n.thumb_set GetRelationCount,0x80a8831\n.global GetRelationFlag\n.thumb_set GetRelationFlag,0x80a8859\n.global GetFrameCount\n.thumb_set GetFrameCount,0x80a88e1\n.global HasEligibleFrame\n.thumb_set HasEligibleFrame,0x81352cd\n.global UnitHasExclusionFlag\n.thumb_set UnitHasExclusionFlag,0x80c8281");
+
 
 static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struct Record *record)
 {

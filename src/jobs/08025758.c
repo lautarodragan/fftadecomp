@@ -1,6 +1,6 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 typedef short s16;
 struct ListContext { u8 prefix[10]; u8 ability_list; u8 gap[137]; u32 *rows; u8 unknown[8]; const u8 *direct[0]; };
 struct SelectionRoot { u8 prefix[4]; u8 kind; u8 gap[1147]; u8 categories[0]; };
@@ -12,12 +12,12 @@ extern const u8 *const gCatalogTexts[], *const gItemNames[];
 extern const struct PackedNameRecord gRecordNames[];
 extern u32 ReadUnitField(const void*,u8), GetItemProperty(u16,u8);
 extern const u8 *ResolveEquipmentCategoryName(u16);
-__asm__(".global gSelectionRoot\n.set gSelectionRoot,0x0200F438");
-__asm__(".global gAbilityLists\n.set gAbilityLists,0x0851BA84");
-__asm__(".global gCatalogTexts\n.set gCatalogTexts,0x085567F0");
-__asm__(".global gItemNames\n.set gItemNames,0x08526680");
-__asm__(".global gRecordNames\n.set gRecordNames,0x08527244");
-__asm__(".global ResolveEquipmentCategoryName\n.thumb_set ResolveEquipmentCategoryName,0x080CB4E1");
+
+
+
+
+
+
 
 /* Select the encoded label for the active game record list. */
 const u8 *ResolveSelectionRecordLabel(struct ListContext *context, s16 index)

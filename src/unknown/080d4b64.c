@@ -38,9 +38,3 @@ void *CreateDefinitionResource(u8 slot, const struct DefinitionResourceHeader *r
     SetDefinitionResourceFlagBits(handle,(u8)flag14_control,(u8)(attributes & 8));
     return handle;
 }
-
-asm(".global CreateDefinitionResourceVariantOne\n.thumb_set CreateDefinitionResourceVariantOne,0x800b2a5\n"
-    ".global CreateDefinitionResourceVariantZero\n.thumb_set CreateDefinitionResourceVariantZero,0x800b395\n"
-    ".global SetDefinitionResourceOption\n.thumb_set SetDefinitionResourceOption,0x800bedd\n"
-    ".global SetDefinitionResourceValue\n.thumb_set SetDefinitionResourceValue,0x800bed9\n"
-    ".global SetDefinitionResourceFlagBits\n.thumb_set SetDefinitionResourceFlagBits,0x800bf05\n");

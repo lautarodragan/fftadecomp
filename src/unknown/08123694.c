@@ -7,7 +7,7 @@ typedef char selection_value_offset_check[((u32)&(((struct SceneSelectionRow*)0)
 typedef char selection_flags_offset_check[((u32)&(((struct SceneSelectionRuntime*)0)->flags)==148)?1:-1];
 extern const struct SceneSelectionRow gSceneSelectionRows[];
 extern struct SceneSelectionRuntime gSceneSelectionRuntimeView;
-asm(".global gSceneSelectionRows\n.set gSceneSelectionRows,0x0854cd54\n.global gSceneSelectionRuntimeView\n.set gSceneSelectionRuntimeView,0x0200f390\n");
+
 extern void ClearSelectedSceneRuntimeBytes(u32,u32);
 extern u32 GetCurrentOrPendingSceneRecordIndex(void);
 extern u32 GetIndexedFlagState(u32);

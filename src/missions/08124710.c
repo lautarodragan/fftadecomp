@@ -5,7 +5,7 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[4];
@@ -13,18 +13,19 @@ typedef struct {
     u8 unknown_05[2];
     u8 kind;
     u8 unknown_08[0xF0];
-    u8 value;
+    u8 facing;
 } SceneRecord;
 
 typedef struct {
     SceneRecord *record;
 } SceneObject;
 
-void func_0809836C(SceneObject *object, u16 action, s8 value, u16 option);
-void func_0809A530(SceneObject *object, u32 value);
-void func_0809A570(void *object, u32 clear, u32 set);
+void ConfigureBattleActorAction(SceneObject *object, u16 action, s8 facing, u16 option) __asm__("func_0809836C");
+void SetActorPrimarySequenceCursor(SceneObject *object, u32 cursor) __asm__("func_0809A530");
+void UpdateBattlePendingHandleFlags(void *object, u32 clear, u32 set) __asm__("func_0809A570");
 
-void func_08124710(SceneObject *object, u8 update, u8 value)
+void UpdateSceneActorFacingAndHandleFlags(SceneObject *object, u8 update, u8 facing) __asm__("func_08124710");
+void UpdateSceneActorFacingAndHandleFlags(SceneObject *object, u8 update, u8 facing)
 {
     SceneRecord *record = object->record;
 
@@ -36,16 +37,16 @@ void func_08124710(SceneObject *object, u8 update, u8 value)
         record->category == 0x3D || record->category == 0x3E ||
         record->category == 0x3F) {
         if (update) {
-            func_0809836C(object, 0, (s8)value, 0);
-            object->record->value = value;
+            ConfigureBattleActorAction(object, 0, (s8)facing, 0);
+            object->record->facing = facing;
         }
-        func_0809A570(object, 0, 2);
+        UpdateBattlePendingHandleFlags(object, 0, 2);
     } else {
         if (update) {
-            func_0809836C(object, 0, (s8)value, 0);
-            object->record->value = value;
+            ConfigureBattleActorAction(object, 0, (s8)facing, 0);
+            object->record->facing = facing;
         }
-        func_0809A530(object, 1);
-        func_0809A570(object, 0, 0x100);
+        SetActorPrimarySequenceCursor(object, 1);
+        UpdateBattlePendingHandleFlags(object, 0, 0x100);
     }
 }

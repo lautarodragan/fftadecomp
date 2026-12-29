@@ -5,11 +5,13 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080ceb34_script_entry.h"
+#include "abi/interfaces/080ceb34_upstream_script_entry.h"
 
 typedef struct {
     u8 unknown_0000[0x3C24];
     u32 flags;
+    u8 unknown_3c28[2];
+    u8 selected_entry_index;
 } ScriptFlagState;
 
 extern ScriptFlagState g_state_02000000;
@@ -22,7 +24,8 @@ u32 func_08123898(void *context, const u8 *script)
     u32 identifier = script[1] | (script[2] << 8);
     int index = 255;
     const ScriptEntry *entries = g_table_08563A70;
-    u8 *selected = (u8 *)0x02003C2A;
+    /* Same byte consumed as the region/rule-table index by 08028FF4. */
+    u8 *selected = &g_state_02000000.selected_entry_index;
 
     do {
         if (entries[index].identifier == identifier) {

@@ -29,7 +29,7 @@ extern u32 PollBattleCoordinateTransition(void);
 extern void BeginManagedRecordRequest(u16, u16, u32);
 extern int ServiceManagedRecordResult(void);
 extern void SetManagedRecordHalfwords(void);
-__asm__(".global ResetBattleActorAndLinkedStateBits\n.thumb_set ResetBattleActorAndLinkedStateBits,0x08099bad\n.global DisposeBattleContentActor\n.thumb_set DisposeBattleContentActor,0x080995c1\n.global InitializeActorDisposalSequence\n.thumb_set InitializeActorDisposalSequence,0x080bc3b1\n.global AdvanceActorDisposalSequence\n.thumb_set AdvanceActorDisposalSequence,0x080bc40d\n.global BeginBattleCoordinateTransition\n.thumb_set BeginBattleCoordinateTransition,0x08096f3d\n.global PollBattleCoordinateTransition\n.thumb_set PollBattleCoordinateTransition,0x08096f7d\n.global BeginManagedRecordRequest\n.thumb_set BeginManagedRecordRequest,0x08025689\n.global ServiceManagedRecordResult\n.thumb_set ServiceManagedRecordResult,0x08025465\n.global SetManagedRecordHalfwords\n.thumb_set SetManagedRecordHalfwords,0x08029515");
+
 typedef char phase_offset_check[(u32)&((struct ActorListProgression *)0)->phase==64?1:-1];
 typedef char stack_offset_check[(u32)&((struct ActorListProgression *)0)->stack==68?1:-1];
 /* Keep physical case order, live cursor reloads and the shared pop tail. */

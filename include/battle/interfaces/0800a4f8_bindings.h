@@ -24,5 +24,5 @@ extern int UnitField27HasBit8(const struct UnitRecord *);
 extern int UnitField27HasBit5(const struct UnitRecord *);
 typedef char UnitStride264[sizeof(struct UnitRecord)==264?1:-1];
 typedef char UnitBankOffset[((u32)&((struct UnitSelectionView *)0)->units==0xef4)?1:-1];
-__asm__(".global gUnitSelection\n.set gUnitSelection,0x020020d0\n.global UnitField27HasBit14\n.thumb_set UnitField27HasBit14,0x080c82b9\n.global UnitField27HasBit8\n.thumb_set UnitField27HasBit8,0x080c8365\n.global UnitField27HasBit5\n.thumb_set UnitField27HasBit5,0x080c8349");
+
 #endif

@@ -1,0 +1,72 @@
+.syntax unified
+.thumb
+.global CleanupResourceTransitionInputs
+.thumb_set CleanupResourceTransitionInputs, 0x080d38b5
+.global ConfigureResourceTransitionCoordinates
+.thumb_set ConfigureResourceTransitionCoordinates, 0x080d49fd
+.global ConfigureResourceTransitionRecord
+.thumb_set ConfigureResourceTransitionRecord, 0x080dbffd
+.global CountResourceTransitionTargets
+.thumb_set CountResourceTransitionTargets, 0x080d8859
+.global CreateResourceTransitionActorSequence
+.thumb_set CreateResourceTransitionActorSequence, 0x080ddf69
+.global CreateResourceTransitionInitial
+.thumb_set CreateResourceTransitionInitial, 0x080e03f9
+.global CreateResourceTransitionPalette
+.thumb_set CreateResourceTransitionPalette, 0x080d4725
+.global CreateResourceTransitionPositioned
+.thumb_set CreateResourceTransitionPositioned, 0x080d6099
+.global CreateResourceTransitionResource
+.thumb_set CreateResourceTransitionResource, 0x080d4b65
+.global CreateResourceTransitionSecondary
+.thumb_set CreateResourceTransitionSecondary, 0x080dcfe5
+.global CreateResourceTransitionSequence
+.thumb_set CreateResourceTransitionSequence, 0x080d3e9d
+.global CreateResourceTransitionStage
+.thumb_set CreateResourceTransitionStage, 0x080dfd8d
+.global GetResourceTransitionActor
+.thumb_set GetResourceTransitionActor, 0x080dd47d
+.global GetResourceTransitionTarget
+.thumb_set GetResourceTransitionTarget, 0x080dd4a5
+.global IsResourceTransitionActorFinished
+.thumb_set IsResourceTransitionActorFinished, 0x080de1f1
+.global PollResourceTransitionInitial
+.thumb_set PollResourceTransitionInitial, 0x080e05dd
+.global PollResourceTransitionPalette
+.thumb_set PollResourceTransitionPalette, 0x080d4775
+.global PollResourceTransitionPositioned
+.thumb_set PollResourceTransitionPositioned, 0x080d6135
+.global PollResourceTransitionResource
+.thumb_set PollResourceTransitionResource, 0x080d4d2d
+.global PollResourceTransitionSecondary
+.thumb_set PollResourceTransitionSecondary, 0x080dba5d
+.global PollResourceTransitionSequence
+.thumb_set PollResourceTransitionSequence, 0x080d3f09
+.global ProjectResourceTransitionActor
+.thumb_set ProjectResourceTransitionActor, 0x080dbdc9
+.global ProjectResourceTransitionTarget
+.thumb_set ProjectResourceTransitionTarget, 0x080dd749
+.global ResourceTransitionActor
+.set ResourceTransitionActor, 0x0839cd74
+.global ResourceTransitionDisplayFlags
+.set ResourceTransitionDisplayFlags, 0x03000940
+.global ResourceTransitionInitial
+.set ResourceTransitionInitial, 0x0839ccd0
+.global ResourceTransitionMask
+.thumb_set ResourceTransitionMask, 0x080035a9
+.global ResourceTransitionPositionedFirst
+.set ResourceTransitionPositionedFirst, 0x0839cd00
+.global ResourceTransitionPositionedTarget
+.set ResourceTransitionPositionedTarget, 0x0839cd18
+.global ResourceTransitionQueueBusy
+.thumb_set ResourceTransitionQueueBusy, 0x080d8b4d
+.global ResourceTransitionSecondary
+.set ResourceTransitionSecondary, 0x0839cd60
+.global ResourceTransitionStageFirst
+.set ResourceTransitionStageFirst, 0x0839cd78
+.global ResourceTransitionStageTarget
+.set ResourceTransitionStageTarget, 0x0839cd80
+.global SetResourceTransitionActorMode
+.thumb_set SetResourceTransitionActorMode, 0x080de10d
+.global SkipResourceTransition
+.thumb_set SkipResourceTransition, 0x080d3b55

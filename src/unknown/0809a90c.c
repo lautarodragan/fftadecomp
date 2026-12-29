@@ -1,14 +1,11 @@
 #ifndef SINGLE_UNIT_BATTLE_RESET_INTERFACES_H
 #define SINGLE_UNIT_BATTLE_RESET_INTERFACES_H
 #include "ffta/unsigned_types.h"
-#include "jobs/unit_field_access.h"
 struct BattleUnitFieldView;
 typedef void (*UnitClearFunction)(void *,u32);
 extern UnitClearFunction const gUnitClearFunction;
 extern u32 ReadUnitField(const struct BattleUnitFieldView *,u8 selector);
-__asm__(
-".global gUnitClearFunction\n.set gUnitClearFunction,0x0836D4B8\n"
-".global ReadUnitField\n.thumb_set ReadUnitField,0x080C7EA5\n");
+
 #endif
 
 
@@ -24,12 +21,12 @@ void ResetSingleUnitBattleFields(struct BattleUnitFieldView *unit)
         register const struct BattleUnitFieldView *first_query_unit asm("r0") = unit;
         /* Both original pointer homes are defined before the first query. */
         asm("" : : "r"(unit_phase), "r"(first_query_unit));
-        value = ReadUnitMaxHp(first_query_unit);
+        value = ReadUnitField(first_query_unit,20);
     }
     zero_phase = 0;
     asm("" : "+r"(zero_phase));
     *(u16 *)(unit_phase + 24) = value;
-    value = ReadUnitMaxMp((const struct BattleUnitFieldView *)unit_phase);
+    value = ReadUnitField((const struct BattleUnitFieldView *)unit_phase,22);
     *(u16 *)(unit_phase + 28) = value;
     halfword_cursor = (u16 *)(unit_phase + 208);
     asm("" : "+r"(halfword_cursor));

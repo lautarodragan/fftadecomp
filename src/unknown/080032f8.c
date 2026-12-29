@@ -1,3 +1,4 @@
+#define ADDRESS_03000940 0x03000940
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -41,12 +42,12 @@ void SetDisplayShadowBank(const volatile DisplayShadowBank *source, u32 bank)
     /* The fixed pointer register preserves the retail Thumb layout. */
     switch (bank) {
     case 2: {
-        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)0x03000940;
+        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)ADDRESS_03000940;
         COPY_DISPLAY_BANK(13);
         break;
     }
     case 3: {
-        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)0x03000940;
+        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)ADDRESS_03000940;
         COPY_DISPLAY_BANK(21);
         break;
     }

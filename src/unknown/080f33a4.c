@@ -1,13 +1,16 @@
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F33A4.c
  * Original SHA-256: 9b07f8aa951796a5a9fe5c3123138d643aaa9c0a76d3477ebdc228b80367f3ed
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
 
+
+
+
+
+#include "symbol-map/unknown_rom.h"
 typedef struct {
     u16 phase;
     u16 unknown_02;
@@ -75,7 +78,7 @@ u32 func_080F33A4(void *task, Descriptor080F33A4 *descriptor,
         if (payload->mode)
             mode = 0;
         payload->initial_task = func_080E03F8(payload->input,
-            (const void *)0x0839AAFC, mode, 0, 0, task);
+            (const void *)data_0839AAFC, mode, 0, 0, task);
         break;
     case 1:
         func_080D38B4();
@@ -90,7 +93,7 @@ u32 func_080F33A4(void *task, Descriptor080F33A4 *descriptor,
         }
         payload->ready_task = func_080DDF68(payload->input,
             &payload->output, 0x8007, 2, &payload->ready,
-            (const void *)0x0839AB64, 0x23, 0, task);
+            (const void *)data_0839AB64, 0x23, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
@@ -110,11 +113,11 @@ u32 func_080F33A4(void *task, Descriptor080F33A4 *descriptor,
             &payload->x, &payload->y, 0);
         if (func_080DD580(object)) {
             payload->coordinate_task = func_080D6098(payload->x, payload->y,
-                0, 1, 2, payload->unknown_18, (const void *)0x0839AB20, task);
-            payload->resource_task = func_080DFD8C((const void *)0x0839AB6C,
+                0, 1, 2, payload->unknown_18, (const void *)data_0839AB20, task);
+            payload->resource_task = func_080DFD8C((const void *)data_0839AB6C,
                 2, 4, 0, task);
         }
-        payload->effect_task = func_080DCFE4(object, (const void *)0x0839AB50,
+        payload->effect_task = func_080DCFE4(object, (const void *)data_0839AB50,
             12, 15, 4, task, 10);
         descriptor->phase++;
         break;

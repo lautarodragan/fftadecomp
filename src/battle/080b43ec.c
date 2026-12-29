@@ -1,5 +1,5 @@
-#include "battle/interfaces/080b43ec_bindings.h"
 #include "items/property_access.h"
+#include "battle/interfaces/080b43ec_bindings.h"
 static inline u32 ReadAbilityProperty16(u16 ability_id,u8 selector)
 {
     u32 value=(u16)ReadAbilityProperty(ability_id,selector);

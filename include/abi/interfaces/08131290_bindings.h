@@ -6,4 +6,3 @@ struct EffectRateContext {
 #define OFFSET_OF(type, field) ((u32)&(((type *)0)->field))
 typedef char flags_offset[(OFFSET_OF(struct EffectRateContext, flags) == 38) ? 1 : -1];
 extern u32 ResolutionCommonRule(struct EffectRateContext *context);
-__asm__(".thumb_set ResolutionCommonRule, 0x08131221");

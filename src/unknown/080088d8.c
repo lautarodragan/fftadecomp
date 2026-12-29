@@ -4,9 +4,9 @@ struct SavedOptionDefinition { u16 choice_count, column, text_ids[8]; };
 extern u8 *gSavedOptionsContext;
 extern const struct SavedOptionDefinition gSavedOptionDefinitions[];
 extern u32 QueryOrUpdateSavedOption(u8, u8);
-__asm__(".global gSavedOptionsContext\n.set gSavedOptionsContext,0x02009188");
-__asm__(".global gSavedOptionDefinitions\n.set gSavedOptionDefinitions,0x0836d4d4");
-__asm__(".global QueryOrUpdateSavedOption\n.thumb_set QueryOrUpdateSavedOption,0x080094bd");
+
+
+
 
 /* Capture the ten display cells before querying the settings working copy. */
 void InitializeSavedOptionCells(void)

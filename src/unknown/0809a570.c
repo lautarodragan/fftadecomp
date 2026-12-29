@@ -18,4 +18,3 @@ void UpdateBattlePendingHandleFlags(struct BattlePendingHandleOwner *owner,
             ChangePendingHandleFlags(handle, clear_mask, set_mask);
     }
 }
-asm(".global ChangePendingHandleFlags\n.thumb_set ChangePendingHandleFlags,0x08021DE5\n");

@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ReadAdvancedAudioParameter": {
-      "kind": "thumb",
-      "address": 135547235
-    }
-  }
-}

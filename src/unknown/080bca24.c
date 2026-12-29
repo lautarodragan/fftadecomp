@@ -10,5 +10,3 @@ struct BattlePhaseContinuation *CreateBattlePhaseContinuation(u32 source_context
     InitializeBattlePhaseContinuation(record, source_context);
     return record;
 }
-asm(".global AllocateBattlePhaseBytes\n.thumb_set AllocateBattlePhaseBytes,0x08022841\n"
-    ".global InitializeBattlePhaseContinuation\n.thumb_set InitializeBattlePhaseContinuation,0x080BC4BD\n");

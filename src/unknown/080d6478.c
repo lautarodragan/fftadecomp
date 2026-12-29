@@ -21,4 +21,3 @@ u32 IsDefinitionTransitionComplete(struct TaskNode *task)
     }
     return 0;
 }
-__asm__(".global GetDefinitionTaskCallback\n.thumb_set GetDefinitionTaskCallback,0x08005c01\n.global GetDefinitionTaskPayload\n.thumb_set GetDefinitionTaskPayload,0x08005bfd\n.global GetDefinitionTaskState\n.thumb_set GetDefinitionTaskState,0x08005bad\n.global AdvanceDefinitionTransition\n.thumb_set AdvanceDefinitionTransition,0x080d5129\n.global AdvanceDefinitionPointTransition\n.thumb_set AdvanceDefinitionPointTransition,0x080d5595\n.global AdvanceAlternateDefinitionTransition\n.thumb_set AdvanceAlternateDefinitionTransition,0x080d5a61");

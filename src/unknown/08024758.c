@@ -55,7 +55,3 @@ void InitializeBattleGridExtents(struct BattleGridExtentState *record)
     record->screen_right = screen_bounds[2] - 136;
     record->screen_bottom = screen_bounds[3] - 96;
 }
-asm(".global gClearBytesRoutine\n.set gClearBytesRoutine,0x0836d4b8\n"
-    ".global CallMemoryRoutine\n.thumb_set CallMemoryRoutine,0x0814224d\n"
-    ".global ReadBattleGridBounds\n.thumb_set ReadBattleGridBounds,0x0801cd4d\n"
-    ".global ReadBattleScreenBounds\n.thumb_set ReadBattleScreenBounds,0x0801cae1\n");

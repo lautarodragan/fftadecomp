@@ -1,4 +1,0 @@
-.global ReadAudioCommandParameter
-.thumb_set ReadAudioCommandParameter, 0x8144961
-.global ContinueAudioCommandSharedFrame
-.thumb_set ContinueAudioCommandSharedFrame, 0x814496f

@@ -1,18 +1,18 @@
 /* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
 #include "jobs/unit_field_access.h"
+#include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
 extern u8 UnitStateECBit1(const u8 *unit);
 extern s32 ComputeBaseUnitEffect(const u8 *unit, const u8 *target, u16 ability_id, u16 item_id, u16 extra, u8 mode, u8 flags);
 extern u32 ReadUnitField(const u8 *unit, u8 selector);
 extern u32 NextRandom15(void);
-__asm__(".global UnitStateECBit1\n.thumb_set UnitStateECBit1, 0x080cda4d");
-__asm__(".global ComputeBaseUnitEffect\n.thumb_set ComputeBaseUnitEffect, 0x0812fe39");
-__asm__(".global ReadUnitField\n.thumb_set ReadUnitField, 0x080c7ea5");
-__asm__(".global NextRandom15\n.thumb_set NextRandom15, 0x08002805");
-__asm__(".global __udivsi3\n.thumb_set __udivsi3, 0x08142ab1");
-__asm__(".global __modsi3\n.thumb_set __modsi3, 0x08142951");
+
+
+
+
+
+
 
 
 /* ComputeBaseUnitEffect clamps its result to -999..999. */

@@ -18,7 +18,3 @@ void DrawNativeTwoDigitValue(void *context,u8 *output,u32 number_input)
     remainder = (u8)NativeUnsignedRemainder(number,10);
     DrawNativeDecimalTokens(context,output,remainder,1,0);
 }
-__asm__(".global RetailCall_08142ab0\n.thumb_set RetailCall_08142ab0,0x08142ab1\n"
-        ".global RetailCall_08142b28\n.thumb_set RetailCall_08142b28,0x08142b29\n"
-        ".global RetailCall_08013a88\n.thumb_set RetailCall_08013a88,0x08013a89\n"
-        ".global RetailCall_0802979c\n.thumb_set RetailCall_0802979c,0x0802979d\n");

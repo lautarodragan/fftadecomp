@@ -1,3 +1,5 @@
+#define ADDRESS_0200F438 0x0200f438
+
 typedef unsigned char u8;
 typedef signed short s16;
 struct TaskGroup;
@@ -8,12 +10,12 @@ struct ManagedResultRecord {
     struct TaskGroup *group;
 };
 extern void RunTaskTree(struct TaskGroup *group);
-__asm__(".global RunTaskTree\n.thumb_set RunTaskTree, 0x08005a25");
+
 
 int ServiceManagedRecordResult(void) __asm__("CoreFrontier_00025464");
 int ServiceManagedRecordResult(void)
 {
-    struct ManagedResultRecord **slot = (struct ManagedResultRecord **)0x0200f438;
+    struct ManagedResultRecord **slot = (struct ManagedResultRecord **)ADDRESS_0200F438;
     if (*slot == 0 || (*slot)->group == 0)
         return -1;
     RunTaskTree((*slot)->group);

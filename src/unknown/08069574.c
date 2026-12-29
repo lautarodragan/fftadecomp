@@ -1,8 +1,10 @@
+#define ADDRESS_0200F428 0x0200f428
+
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern void SelectAudioCue(u32 cue) __asm__("0x08141540");
-extern u32 CheckGameFlag(u32 flag) __asm__("0x080c9540");
-#define SCENE_HOLDER ((u8 **)0x0200f428)
+extern void SelectAudioCue(u32 cue) __asm__("SelectAudioCue");
+extern u32 CheckGameFlag(u32 flag) __asm__("CheckGameFlag");
+#define SCENE_HOLDER ((u8 **)ADDRESS_0200F428)
 struct SceneRow { u8 prefix[17]; u8 choice; u8 suffix[14]; };
 typedef char SceneRowSize[(sizeof(struct SceneRow) == 32) ? 1 : -1];
 

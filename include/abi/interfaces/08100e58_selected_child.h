@@ -1,5 +1,5 @@
-#ifndef FFTA_100E58_SELECTED_CHILD_H
-#define FFTA_100E58_SELECTED_CHILD_H
+#ifndef WORKER6_100E58_SELECTED_CHILD_H
+#define WORKER6_100E58_SELECTED_CHILD_H
 #include "ffta/unsigned_types.h"
 typedef struct TaskNode TaskNode;
 typedef struct NestedRecord NestedRecord;

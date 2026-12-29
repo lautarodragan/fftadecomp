@@ -1,16 +1,18 @@
+#define ADDRESS_084F7174 0x084f7174
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct Particle Particle;
 typedef struct {u16 phase;}Event;
 typedef struct {Particle **slot;u32 x_q8,y_q8;s32 velocity_x,velocity_y;}Motion;
 typedef struct {u16 time,spawned;u8 angle,unknown5;u16 angle_step;Particle *handles[30];Motion motions[30];}Work;
 typedef struct {u8 kind,velocity;u16 time;s16 x,y;}SpawnRow;
 typedef struct {s16 x,y;}Velocity;
-extern const SpawnRow SpawnRows[] asm("0x08398c78");
-extern const Velocity Velocities[] asm("0x08398d68");
-extern void RemoveParticles(Particle**,u32) asm("0x080d5f75");
-extern u32 FindParticleSlot(Particle**,u32) asm("0x080d5fa5");
-extern Particle *CreateParticle(const void*,u32,s32,s32,u32,u32,u32,u32) asm("0x080d5cc1");
-extern u32 SineValue(u8) asm("0x08007a4d");
-extern void SetParticlePosition(Particle*,s16,s16,u32) asm("0x080107d5");
+extern const SpawnRow SpawnRows[] asm("SpawnRows");
+extern const Velocity Velocities[] asm("Velocities");
+extern void RemoveParticles(Particle**,u32) asm("RemoveParticles");
+extern u32 FindParticleSlot(Particle**,u32) asm("FindParticleSlot");
+extern Particle *CreateParticle(const void*,u32,s32,s32,u32,u32,u32,u32) asm("CreateParticle");
+extern u32 SineValue(u8) asm("SineValue");
+extern void SetParticlePosition(Particle*,s16,s16,u32) asm("SetParticlePosition");
 
 s32 RemainingBand43_000EABE0(void *unused,Event *event,Work *work)
 {
@@ -32,7 +34,7 @@ s32 RemainingBand43_000EABE0(void *unused,Event *event,Work *work)
      s32 slot;
      Particle *particle;
      register Motion *motion asm("r3");
-     particle=CreateParticle((void*)0x084f7174,row->kind,row->x,row->y,1017,6,1,0);
+     particle=CreateParticle((void*)ADDRESS_084F7174,row->kind,row->x,row->y,1017,6,1,0);
      slot=(s16)raw_slot;
      work->handles[slot]=particle;
      motion=&work->motions[slot];

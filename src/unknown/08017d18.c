@@ -6,7 +6,7 @@ typedef struct SelectionRequest {
     u8 flags, unknown17, phase;
 } SelectionRequest;
 extern u32 GetRequestExtent_08017BF4(SelectionRequest *request);
-__asm__(".global GetRequestExtent_08017BF4\n.thumb_set GetRequestExtent_08017BF4, 0x08017bf5");
+
 void RestoreSelectionRequestFlags(SelectionRequest *request, u8 flags) __asm__("SceneTaskDependency_00017D18");
 void RestoreSelectionRequestFlags(SelectionRequest *request, u8 flags)
 {

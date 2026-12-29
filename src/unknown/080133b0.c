@@ -3,7 +3,7 @@ typedef unsigned short u16;
 struct ProgressState {u8 observed0[22];u16 limit;u16 value;u8 observed26[14];u8 complete;};
 extern struct ProgressState *gProgressState;
 extern u8 gSaveData[];
-__asm__(".global gProgressState\n.set gProgressState,0x0200918c\n.global gSaveData\n.set gSaveData,0x02000000");
+
 void ApplyConfiguredProgressLimit(u16 limit) {
  struct ProgressState *state=gProgressState;
  state->limit=limit?limit:1;

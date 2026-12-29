@@ -21,4 +21,4 @@ void PollMenuTransitionTimer(void)
   }
  }
 }
-__asm__(".global CoreGlobal36_0002304C\n.thumb_set CoreGlobal36_0002304C, PollMenuTransitionTimer\n.global ReadMenuMode\n.thumb_set ReadMenuMode,0x080c95a9\n.global UpdateMenuTransition\n.thumb_set UpdateMenuTransition,0x080c72b1\n.global TriggerMenuTransition\n.thumb_set TriggerMenuTransition,0x08004c41\n.global gTransitionGroup\n.set gTransitionGroup,0x03002710\n.global gTransitionTimer\n.set gTransitionTimer,0x030028a0\n");
+asm(".global CoreGlobal36_0002304C\n.thumb_set CoreGlobal36_0002304C, PollMenuTransitionTimer\n\n\n\n\n");

@@ -22,4 +22,3 @@ void RefreshThreeRowRecordIndicators(u8 *panel,const u8 *records,unsigned style)
   index++;
  }
 }
-asm(".global CopyTiles\n.thumb_set CopyTiles,0x0814186d\n.global DrawRecordIndicators\n.thumb_set DrawRecordIndicators,0x08057e99");

@@ -7,4 +7,3 @@ void CoreRegion_00121BB8(struct TaskNode *node)
 {
  RemoveTaskSubtree(gSceneRoot->group,node);
 }
-asm(".global gSceneRoot\n.set gSceneRoot,0x020159CC\n.global RemoveTaskSubtree\n.thumb_set RemoveTaskSubtree,0x080058A5");

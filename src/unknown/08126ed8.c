@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4BC 0x0836d4bc
+
 typedef unsigned char u8; typedef unsigned int u32;
 struct Block { u32 words[32]; u32 count; };
 typedef void (*CopyFunction)(void *,const void *,u32);
@@ -10,9 +12,9 @@ void CopySceneSequence(void *output,u8 first,u8 count,u8 reverse)
         block=GetBlock(first);
         for(i=0;i<count;) {
             if (i>=count-1)
-                (*(CopyFunction*)0x0836d4bc)(out,block,block->count*4);
+                (*(CopyFunction*)ADDRESS_0836D4BC)(out,block,block->count*4);
             else
-                (*(CopyFunction*)0x0836d4bc)(out,block,(block->count-1)*4);
+                (*(CopyFunction*)ADDRESS_0836D4BC)(out,block,(block->count-1)*4);
             out+=block->count*4-4;
             i++;
             block++;
@@ -26,12 +28,10 @@ void CopySceneSequence(void *output,u8 first,u8 count,u8 reverse)
             i++;
             while(j<n) {
                 j++;
-                (*(CopyFunction*)0x0836d4bc)(out,&block->words[block->count-j],4);
+                (*(CopyFunction*)ADDRESS_0836D4BC)(out,&block->words[block->count-j],4);
                 out+=4;
             }
         }
     }
 }
 /* Original function/callback identities; no instructions emitted. */
-__asm__(".global RetailCall_08121c58\n.thumb_set RetailCall_08121c58,0x08121c59");
-__asm__(".global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");

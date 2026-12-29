@@ -10,6 +10,3 @@ u32 TestDefinitionRecordFlags(void *record,u16 mask)
         return 1;
     return 0;
 }
-
-__asm__(".global GetContinuationRecord\n"
-        ".thumb_set GetContinuationRecord,0x080a880d\n");

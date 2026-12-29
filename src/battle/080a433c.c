@@ -22,7 +22,7 @@ enum {
 };
 
 /* Original u16 action-word RAM interface; no capacity assumption or definition. */
-extern u16 OriginalActionWords[] asm("0x0200f888");
+extern u16 OriginalActionWords[] asm("Import_080A433C_ActionWords");
 
 extern u32 RetailCall_08002804(void);
 extern u32 AllocateBattleRecordBlock(u32 byte_count);
@@ -202,10 +202,13 @@ static __inline__ u32 IsNonzeroByte(u32 value)
 
 typedef u32 (*BattleFillCallback)(u32 destination, u32 byte_count);
 typedef u32 (*BattleCopyCallback)(u32 destination, u32 source, u32 byte_count);
+extern BattleFillCallback volatile BattleFillTarget __asm__("gDmaRamInitRoutineAddress");
+extern u32 CopyCallbackWordsView[] __asm__("gCopyRecordMemory");
+extern volatile u8 LoopFlagByteView __asm__("Import_080A433C_Byte0200F890");
 #define FillRetailBytes(destination, byte_count) \
-    (*(BattleFillCallback volatile *)0x0836d4b8)((u32)(destination), (u32)(byte_count))
+    (BattleFillTarget)((u32)(destination), (u32)(byte_count))
 #define CopyRetailBytes(destination, source, byte_count) \
-    (*(BattleCopyCallback volatile *)0x0836d4bc)((u32)(destination), (u32)(source), (u32)(byte_count))
+    (*(BattleCopyCallback volatile *)CopyCallbackWordsView)((u32)(destination), (u32)(source), (u32)(byte_count))
 
 static __inline__ void AppendPendingRecord(
     u8 **write_cursor, u32 target_context, u32 related_context,
@@ -443,7 +446,7 @@ void BattleCallbackProducer_000A433C(
     current_action = root_action;
     current_kind = 0;
     target_index = 0;
-    *(volatile u8 *)0x0200f890 = 1;
+    LoopFlagByteView = 1;
     snapshot_source = (u8 *)0;
     lifetime_result = 0;
     first_auxiliary = 1;
@@ -975,7 +978,7 @@ prefix_transfer_body:
                         /* Consume the real slot address before argument setup
                          * overwrites R2 with the byte count. The loaded callback
                          * is the initialized R3 value passed to the thunk. */
-                        copy_callback_slot = (const u32 *)0x0836d4bc;
+                        copy_callback_slot = (const u32 *)CopyCallbackWordsView;
                         asm("" : "+r"(copy_callback_slot) : "r"(copy_destination));
                         copy_callback = *copy_callback_slot;
                         asm("" : "+r"(copy_callback));
@@ -1035,7 +1038,7 @@ prefix_transfer_done:
         CurrentRecord(consumed_record)->flags |= 8;
     }
 
-    *(volatile u8 *)0x0200f890 = 1;
+    LoopFlagByteView = 1;
 
     }
 
@@ -1079,7 +1082,7 @@ pending_general: {
         }
         current_action = ReadHalfword(pending_read_cursor, 8);
         RetailCall_08133b84(ContextUnit(current_context), pending_read_cursor[14]);
-        *(volatile u8 *)0x0200f890 = 0;
+        LoopFlagByteView = 0;
         goto finish_pending;
     }
 
@@ -1111,7 +1114,7 @@ pending_common: {
         action_count = 1;
         current_action = ReadHalfword(pending_read_cursor, 8);
         RetailCall_08133b84(ContextUnit(current_context), pending_read_cursor[14]);
-        *(volatile u8 *)0x0200f890 = (u8)pending_status;
+        LoopFlagByteView = (u8)pending_status;
         mode_state = 0;
     }
 
@@ -1371,7 +1374,7 @@ default_target_record: {
         current_context = (u8 *)ReadWord(target_rows + default_row_offset, 0);
         current_action = 0;
         RetailCall_08133b84(ContextUnit(current_context), 6);
-        *(volatile u8 *)0x0200f890 = 0;
+        LoopFlagByteView = 0;
         { next_target_index = target_index + 1u;
         /* Native outgoing LOW8 phase: shift before joining the shared LSR.
          * A single instruction replaces C LSL plus an empty RW event, whose
@@ -1411,7 +1414,7 @@ default_target_record: {
         WriteHalfword(snapshot, 4, completion_bit);
         RetailCall_08133b84(ContextUnit(current_context), 7);
         current_action = 0;
-        *(volatile u8 *)0x0200f890 = (u8)completed_status;
+        LoopFlagByteView = (u8)completed_status;
         { next_target_index = target_index + 1u;
         /* Native outgoing LOW8 phase: shift before joining the shared LSR.
          * A single instruction replaces C LSL plus an empty RW event, whose
@@ -1455,7 +1458,7 @@ default_target_record: {
                             BATTLE_ROW_BYTES);
             record_block[BATTLE_BLOCK_ACTION_INDEX] =
                 (u8)(record_block[BATTLE_BLOCK_ACTION_INDEX] + 1);
-            *(volatile u8 *)0x0200f890 = (u8)row_status;
+            LoopFlagByteView = (u8)row_status;
             mode_state = 0;
             current_context = actor_context;
             actor_unit = (u8 *)ContextUnit(actor_context);
@@ -1496,7 +1499,7 @@ store_target_index:
 
 check_global:
         ;
-    } while (*(volatile u8 *)0x0200f890 != 0);
+    } while (LoopFlagByteView != 0);
     }
 
 cleanup:

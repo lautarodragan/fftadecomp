@@ -2,12 +2,6 @@
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 
-#define RETAIL_THUMB_ALIAS(symbol, address) \
-    __asm__(".global " #symbol "\n.thumb_set " #symbol ", " address "\n")
-
-RETAIL_THUMB_ALIAS(AbilityUnitHasBit12, "0x080c8299");
-RETAIL_THUMB_ALIAS(SelectUnitAbilityEntries, "0x080cce61");
-RETAIL_THUMB_ALIAS(AbilityIndexIsAvailable, "0x080cd561");
 
 extern u32 AbilityUnitHasBit12(const u8 *unit);
 extern const u8 *SelectUnitAbilityEntries(const u8 *unit, u8 slot,

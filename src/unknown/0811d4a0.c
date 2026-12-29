@@ -86,21 +86,3 @@ u32 AdvanceTwoActorSequence(void *owner,struct SceneContext *context,struct TwoA
     }
     return 0;
 }
-__asm__(".global RetailCall_080DBDC8\n.thumb_set RetailCall_080DBDC8,0x080dbdc9");
-__asm__(".global RetailCall_080D7A70\n.thumb_set RetailCall_080D7A70,0x080d7a71");
-__asm__(".global RetailCall_0814186C\n.thumb_set RetailCall_0814186C,0x0814186d");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_080D7ABC\n.thumb_set RetailCall_080D7ABC,0x080d7abd");
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global RetailCall_080E5694\n.thumb_set RetailCall_080E5694,0x080e5695");
-__asm__(".global RetailCall_080DBEB4\n.thumb_set RetailCall_080DBEB4,0x080dbeb5");
-__asm__(".global RetailCall_080DD720\n.thumb_set RetailCall_080DD720,0x080dd721");
-__asm__(".global RetailCall_080DE10C\n.thumb_set RetailCall_080DE10C,0x080de10d");
-__asm__(".global RetailCall_080DD350\n.thumb_set RetailCall_080DD350,0x080dd351");
-__asm__(".global RetailCall_0809A570\n.thumb_set RetailCall_0809A570,0x0809a571");
-__asm__(".global RetailCall_0809A530\n.thumb_set RetailCall_0809A530,0x0809a531");
-__asm__(".global RetailCall_080DE150\n.thumb_set RetailCall_080DE150,0x080de151");
-__asm__(".global ChildActorSequenceSymbol\n.thumb_set ChildActorSequenceSymbol,0x0811d219");
-__asm__(".global gActorPrelude\n.set gActorPrelude,0x083a6dc4");
-__asm__(".global gScenePalette\n.set gScenePalette,0x03003940");

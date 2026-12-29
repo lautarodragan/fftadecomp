@@ -1,5 +1,5 @@
-#include "ffta/unsigned_types.h"
 #include "items/property_access.h"
+#include "ffta/unsigned_types.h"
 
 typedef struct MissionContentContext {
     u32 selected_record_address;
@@ -8,7 +8,6 @@ typedef struct MissionContentContext {
 extern volatile MissionContentContext gContentState;
 #define TEXT_CONTEXT ((volatile u8 *)&gContentState)
 extern volatile const u32 MissionContextTextPointers[];
-__asm__(".global MissionContextTextPointers\n.set MissionContextTextPointers, 0x08526680");
 #define CONTEXT_TEXT_POINTERS_08526680 MissionContextTextPointers
 
 extern u32 GetItemProperty(u16 item_id, u8 property_id);

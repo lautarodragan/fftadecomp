@@ -5,25 +5,30 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
+#include "items/stat_properties.h"
 
 typedef struct Unit Unit;
-extern u32 func_080CCD50(u16 identifier, u8 field);
-extern s32 func_0812F5E0(const Unit *unit, u16 level, u32 field);
+extern u32 GetAbilityProperty(u16 ability_id, u8 field) __asm__("func_080CCD50");
+extern s32 SumUnitEquippedItemProperty(const Unit *unit, u16 initial_item_id, u32 field) __asm__("func_0812F5E0");
 
-static inline u8 alternate_field(u16 identifier)
+/* The branch establishes which item stat to use, not a broader ability kind. */
+static inline u8 uses_magic_power(u16 ability_id)
 {
-    if (identifier == 0 || func_080CCD50(identifier, 29))
+    if (ability_id == 0 || GetAbilityProperty(ability_id, 29))
         return 0;
     return 1;
 }
 
 /* Complete [0x0812F690, 0x0812F6DE): 78 bytes, 37 instructions. */
-s16 func_0812F690(const Unit *unit, u16 identifier, u16 level, s16 value)
+s16 AddEquipmentAttackToAbilityValue(const Unit *unit, u16 ability_id,
+                                     u16 initial_item_id, s16 value) __asm__("func_0812F690");
+s16 AddEquipmentAttackToAbilityValue(const Unit *unit, u16 ability_id,
+                                     u16 initial_item_id, s16 value)
 {
-    if (alternate_field(identifier) != 0)
-        value += func_0812F5E0(unit, level, 12);
+    if (uses_magic_power(ability_id) != 0)
+        value += SumUnitEquippedItemProperty(unit, initial_item_id, ITEM_STAT_MAGIC_POWER);
     else
-        value += func_0812F5E0(unit, level, 10);
+        value += SumUnitEquippedItemProperty(unit, initial_item_id, ITEM_STAT_WEAPON_ATTACK);
     return value;
 }

@@ -32,12 +32,3 @@ void EndBattleActionWorkspace(void)
     DestroyWorkspaceRecordContainer(workspace->records);
     NotifyWorkspaceOwner();
 }
-asm(".global gBattleActionWorkspace\n.set gBattleActionWorkspace,0x0200F9E8\n"
-    ".global ReleaseWorkspaceAllocation\n.thumb_set ReleaseWorkspaceAllocation,0x08007171\n"
-    ".global RemoveWorkspaceListEntry\n.thumb_set RemoveWorkspaceListEntry,0x08021bd5\n"
-    ".global DestroyWorkspaceList\n.thumb_set DestroyWorkspaceList,0x08021b55\n"
-    ".global ClearWorkspaceRecordList\n.thumb_set ClearWorkspaceRecordList,0x080c79b5\n"
-    ".global FreeWorkspaceRecordTree\n.thumb_set FreeWorkspaceRecordTree,0x080c79e1\n"
-    ".global DestroyWorkspaceRecordContainer\n.thumb_set DestroyWorkspaceRecordContainer,0x080c7909\n"
-    ".global NotifyWorkspaceOwner\n.thumb_set NotifyWorkspaceOwner,0x0802d715\n"
-);

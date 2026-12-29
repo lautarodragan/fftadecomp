@@ -25,31 +25,9 @@ extern void *GetDefinitionTargetRecord(void *,u8);
 extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern u32 PollDefinitionRecord(void *);
 extern u32 ReadDisplayHighMaskWord(u8);
+extern u8 DisplayBytesView[] __asm__("Import_080E87C0_DisplayBytes");
 extern const u8 gOpeningCounts[],gModelResource[],gMotionSequence[],gSpawnDelays[],gChildEntry[];
 extern const void *const gOpeningSequences[];
-__asm__(
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global PlaceDefinitionResource\n.thumb_set PlaceDefinitionResource,0x80d7221\n"
- ".global ReadDisplayLowMaskWord\n.thumb_set ReadDisplayLowMaskWord,0x80035d1\n"
- ".global TestDefinitionActor\n.thumb_set TestDefinitionActor,0x80d3b55\n"
- ".global CreateRecordMotion\n.thumb_set CreateRecordMotion,0x80ddf69\n"
- ".global QueryRecordBoundary\n.thumb_set QueryRecordBoundary,0x80d8cd5\n"
- ".global QueryDefinitionReadiness\n.thumb_set QueryDefinitionReadiness,0x80d8b4d\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
- ".global PollDefinitionRecord\n.thumb_set PollDefinitionRecord,0x80de1f1\n"
- ".global ReadDisplayHighMaskWord\n.thumb_set ReadDisplayHighMaskWord,0x80035a9\n"
- ".global gOpeningCounts\n.set gOpeningCounts,0x8398108\n"
- ".global gOpeningSequences\n.set gOpeningSequences,0x83980fc\n"
- ".global gModelResource\n.set gModelResource,0x88f46cc\n"
- ".global gMotionSequence\n.set gMotionSequence,0x8398200\n"
- ".global gSpawnDelays\n.set gSpawnDelays,0x83981e4\n"
- ".global gChildEntry\n.set gChildEntry,0x80e8591\n"
-);
 s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E87C0");
 s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
@@ -107,7 +85,7 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
   zero_word=(u32)opening;
   PlaceDefinitionResource(gModelResource,1,3,0,(s32)zero_word,zero_word);
   mask=ReadDisplayLowMaskWord(3);
-  display=(u8 *)0x03000940;
+  display=(u8 *)DisplayBytesView;
   value=63;
   __asm__("" : "+r"(value));
   value&=~mask;
@@ -184,7 +162,7 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
   u32 mask;u16 *display,value;
   if(work->special!=0 && (u8)PollDefinitionRecord(work->record)==0)break;
   if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
-  mask=ReadDisplayHighMaskWord(3);display=(u16 *)0x03000940;
+  mask=ReadDisplayHighMaskWord(3);display=(u16 *)DisplayBytesView;
   value=*display;value&=~mask;value&=0x7fff;*display=value;
   event->phase=2;
   break;

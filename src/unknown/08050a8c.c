@@ -14,4 +14,3 @@ void CoreRegion_00050A8C(u8 *panel,u8 direction,u8 row,u8 wrap) {
  else { prepare_row(panel,(s8)row); move_list(list,direction,1); }
  refresh_row(panel,cursor[17],0);
 }
-__asm__(".thumb_set identity,0x08017fbd\n.thumb_set set_cursor,0x08017fb1\n.thumb_set prepare_row,0x080505bd\n.thumb_set move_list,0x08017885\n.thumb_set refresh_row,0x08050b9d");

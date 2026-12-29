@@ -14,7 +14,3 @@ TaskNode *CreateNativeMenuPayloadTask(u32 payload)
                                   NativeMenuPayloadTaskCallback,
                                   0x1098, event, (TaskNode *)0);
 }
-
-asm(".set gNativeMenuRoot, 0x0200F44C\n"
-    ".thumb_set NativeMenuPayloadTaskCallback, 0x08060E31\n"
-    ".thumb_set CreateTaskNode_08005954, 0x08005955\n");

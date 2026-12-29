@@ -5,19 +5,19 @@ typedef unsigned int u32;
 typedef int s32;
 struct UnitStateView;
 extern u8 UnitStateE8HasBit7(const struct UnitStateView *unit);
-__asm__(".global UnitStateE8HasBit7\n.thumb_set UnitStateE8HasBit7, 0x80cd945");
+
 extern u8 UnitStateE9HasBit0(const struct UnitStateView *unit);
-__asm__(".global UnitStateE9HasBit0\n.thumb_set UnitStateE9HasBit0, 0x80cd95d");
+
 extern u8 UnitStateE9HasBit6(const struct UnitStateView *unit);
-__asm__(".global UnitStateE9HasBit6\n.thumb_set UnitStateE9HasBit6, 0x80cd9ed");
+
 extern u8 UnitStateECBit3(const struct UnitStateView *unit);
-__asm__(".global UnitStateECBit3\n.thumb_set UnitStateECBit3, 0x80cdbe5");
+
 extern u8 UnitStateECBit4(const struct UnitStateView *unit);
-__asm__(".global UnitStateECBit4\n.thumb_set UnitStateECBit4, 0x80cdbfd");
+
 extern u8 UnitStateECBit5(const struct UnitStateView *unit);
-__asm__(".global UnitStateECBit5\n.thumb_set UnitStateECBit5, 0x80cdc15");
+
 extern u8 UnitStateECBit6(const struct UnitStateView *unit);
-__asm__(".global UnitStateECBit6\n.thumb_set UnitStateECBit6, 0x80cdc2d");
+
 
 
 /* Narrow only the incoming value; successive state factors retain full32. */

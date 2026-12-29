@@ -9,4 +9,3 @@ void ApplyCurrentActorVariantAction(struct ActorDirectionView *actor)
 {
     ApplyActorVariantAction(actor, actor->direction);
 }
-asm(".global ApplyActorVariantAction\n.thumb_set ApplyActorVariantAction,0x080df871\n");

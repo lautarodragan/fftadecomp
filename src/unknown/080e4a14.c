@@ -16,18 +16,7 @@ extern void *GetDefinitionTargetRecord(void *,u8);
 extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern const void *const gOpeningSequences[];
 extern const u8 gOpeningCounts[],gChildEntry[];
-__asm__(
- ".global gOpeningSequences\n.set gOpeningSequences,0x08396cb8\n"
- ".global gOpeningCounts\n.set gOpeningCounts,0x08396cc0\n"
- ".global gChildEntry\n.set gChildEntry,0x080e4845\n"
- ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x80e03f9\n"
- ".global FinishDefinitionSequence\n.thumb_set FinishDefinitionSequence,0x80d38b5\n"
- ".global PollDefinitionEffectTask\n.thumb_set PollDefinitionEffectTask,0x80e05dd\n"
- ".global CountDefinitionTargets\n.thumb_set CountDefinitionTargets,0x80d8859\n"
- ".global PollDefinitionTaskArray\n.thumb_set PollDefinitionTaskArray,0x80e0571\n"
- ".global GetDefinitionTargetRecord\n.thumb_set GetDefinitionTargetRecord,0x80dd4a5\n"
- ".global CreateDefinitionTask\n.thumb_set CreateDefinitionTask,0x8005b6d\n"
-);
+
 
 s32 AdvanceAuthoredPairedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E4A14");
 s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)

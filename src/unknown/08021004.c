@@ -1,9 +1,9 @@
-typedef unsigned int u32;
+#include "symbol-map/unknown_rom.h"
 const void **LookupOperationProgramTable(u32 bank, u32 selector) __asm__("Remaining38_00021004");
 const void **LookupOperationProgramTable(u32 bank, u32 selector)
 {
     register u32 encoded_selector __asm__("r2") = selector;
-    register unsigned char **banks __asm__("r1") = (unsigned char **)0x08390e44U;
+    register unsigned char **banks __asm__("r1") = (unsigned char **)data_08390E44;
     unsigned char *base;
     u32 offset;
     /* Defined operands preserve the original table-address load before bank

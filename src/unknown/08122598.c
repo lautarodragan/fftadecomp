@@ -12,9 +12,9 @@ typedef struct SceneEntity {
     s16 position_y;
 } SceneEntity;
 
-extern SceneEntity *ResolveSceneEntity(u32 selector) __asm__("0x081255c8");
+extern SceneEntity *ResolveSceneEntity(u32 selector) __asm__("ResolveSceneEntity");
 extern void UpdateSceneEntityPosition(SceneEntity *entity, s32 x, s32 y)
-    __asm__("0x08099e68");
+    __asm__("UpdateSceneEntityPosition");
 
 /* Command 47 uses 255 independently to retain each fixed-point axis. */
 u32 SetSceneEntityCoordinatesFromCommand(void *context, const u8 *command)

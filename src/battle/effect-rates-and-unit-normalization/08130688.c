@@ -6,7 +6,7 @@ extern u32 PropertyPredicate_000CCD50(u16 id, u32 selector);
 extern void SetUnitStateEABit4(void *unit, u8 value);
 extern void WriteUnitCounterD9(void *unit, u8 value);
 
-asm(".global gItemRecords\n.set gItemRecords,0x0851d180\n.global PropertyPredicate_000CCD50\n.thumb_set PropertyPredicate_000CCD50,0x080ccd51");
+
 void ClearUnitCounterForItemAbility62(u16 item_id, u16 condition_id, void *unit)
 {
     int ability_slot;

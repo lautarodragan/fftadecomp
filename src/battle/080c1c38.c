@@ -1,9 +1,10 @@
 #include "ffta/unsigned_types.h"
 typedef int s32;
 typedef void (*ClearBytes)(void *, u32);
-extern u32 AbilityProperty(u16 ability, u8 selector);
-__asm__(".thumb_set AbilityProperty, 0x080ccd51");
-struct EffectRow { u8 bytes[4]; };
+extern u32 GetAbilityProperty(u16 ability, u8 selector) __asm__("AbilityProperty");
+struct EffectRow { u8 unknown_00; u8 selector; u8 unknown_02[2]; };
+extern ClearBytes const gClearMemory;
+extern const struct EffectRow data_08553E70[];
 typedef char EffectRowSize[(sizeof(struct EffectRow)==4)?1:-1];
 
 
@@ -21,16 +22,20 @@ u8 RankAiAbilityCategories(const u16 *abilities, u16 count, u8 *order)
     s32 category;
     u8 temporary;
 
-    (*(ClearBytes const *)0x0836d4b8)(histogram, 8);
+    gClearMemory(histogram, 8);
     for (index = 0; index < count; index++) {
         ability = abilities[index];
         if (ability == 0)
             goto category_one;
-        if (AbilityProperty(ability, 16) == 0)
+        if (GetAbilityProperty(ability, 16) == 0)
             goto category_zero;
-        effects = (const u8 *)AbilityProperty(ability, 9);
+        effects = (const u8 *)GetAbilityProperty(ability, 9);
         for (effect_index = 0; effect_index <= 2; effect_index++) {
-            switch (((const struct EffectRow *)0x08553e70)[effects[effect_index]].bytes[1]) {
+            u32 effect_offset = effects[effect_index] * sizeof(struct EffectRow);
+            const struct EffectRow *effect = (const struct EffectRow *)(
+                effect_offset + (u32)data_08553E70);
+
+            switch (effect->selector) {
             case 1:
                 category = 6;
                 goto category_ready;
@@ -78,7 +83,7 @@ u8 RankAiAbilityCategories(const u16 *abilities, u16 count, u8 *order)
                 goto category_ready;
             }
         }
-        if (AbilityProperty(ability, 29) != 0) {
+        if (GetAbilityProperty(ability, 29) != 0) {
 category_one:
             category = 1;
         } else {

@@ -1,7 +1,7 @@
 #ifndef SCRIPT_RECORD_H
 #define SCRIPT_RECORD_H
 
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u8 unknown_00[0x1C];

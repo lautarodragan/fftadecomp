@@ -1,3 +1,6 @@
+#define ADDRESS_020020D0 0x020020D0
+#define ADDRESS_0200F440 0x0200F440
+
 #include "ffta/unsigned_types.h"
 extern void Decimal(u8 *, u32, u32);
 extern void Labeled(u8 *, u32, u32);
@@ -8,7 +11,7 @@ extern void TemplateCopy(u32, u32);
 extern void *NextRequest(void);
 extern void QueueCopy32(void *, const void *, void *, u16);
 extern void QueueFill32(void *, u32, void *, u16);
-__asm__(".global Decimal\n.thumb_set Decimal, 0x0802BC7D\n.global Labeled\n.thumb_set Labeled, 0x0802BD91\n.global Split\n.thumb_set Split, 0x0802BEB1\n.global QueryCounts\n.thumb_set QueryCounts, 0x0802BA41\n.global Indicators\n.thumb_set Indicators, 0x0802BE41\n.global TemplateCopy\n.thumb_set TemplateCopy, 0x0802C009\n.global NextRequest\n.thumb_set NextRequest, 0x0802BA09\n.global QueueCopy32\n.thumb_set QueueCopy32, 0x08000ADD\n.global QueueFill32\n.thumb_set QueueFill32, 0x08000B69");
+
 void TaskConstructor45_0002C270(u8 *view)
 {
     register u32 guard_word __asm__("r1") = *(u16 *)(view + 16);
@@ -31,12 +34,12 @@ void TaskConstructor45_0002C270(u8 *view)
     Labeled(view + 1128, current, 928);
     Decimal(view + 1192, total, 1216);
     {
-    register u8 *mode_base __asm__("r0") = (u8 *)0x020020D0;
+    register u8 *mode_base __asm__("r0") = (u8 *)ADDRESS_020020D0;
     /* Preserve the original base-plus-byte-offset phase and literal identity. */
     __asm__("" : "+r"(mode_base));
     if (mode_base[181] == 0) {
         void *request = NextRequest();
-        u8 *context = *(u8 **)0x0200F440;
+        u8 *context = *(u8 **)ADDRESS_0200F440;
         QueueCopy32(request, context + 0xBDC, (void *)0x060139C0, 16);
         {
             register u32 tile_offset __asm__("r2") = 1024;

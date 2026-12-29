@@ -1,12 +1,13 @@
+#include "symbol-map/unknown_rom.h"
+extern const u8 data_0894AD30[];
+
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F3B00.c
  * Original SHA-256: 716f438bd885f8ab404ef551f53e6a4f470b84aad38365a0e3303c0596c9c96a
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
 
 typedef struct {
     u16 phase;
@@ -75,7 +76,7 @@ u32 func_080F3B00(void *task, Descriptor080F3B00 *descriptor,
             if (payload->mode)
                 mode = 0;
             payload->initial_task = func_080E03F8(payload->input,
-                (const void *)0x0839AD48, mode, 0, 0, task);
+                (const void *)data_0839AD48, mode, 0, 0, task);
         }
         break;
     case 1:
@@ -90,7 +91,7 @@ u32 func_080F3B00(void *task, Descriptor080F3B00 *descriptor,
             break;
         }
         payload->output_task = func_080DDF68(payload->input, &payload->output,
-            0x28, 2, &payload->ready, (const void *)0x0839ADD4, 0, 0, task);
+            0x28, 2, &payload->ready, (const void *)data_0839ADD4, 0, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
@@ -110,11 +111,11 @@ u32 func_080F3B00(void *task, Descriptor080F3B00 *descriptor,
             payload->coordinate_result = func_080DD748(object,
                 &payload->x, &payload->y, 0);
             payload->coordinate_task = func_080D6098(payload->x, payload->y,
-                0, 1, 3, payload->unknown_18, (const void *)0x0839AD78, task);
-            payload->timeline_task = func_080D4704((const void *)0x0894AD30,
+                0, 1, 3, payload->unknown_18, (const void *)data_0839AD78, task);
+            payload->timeline_task = func_080D4704((const void *)data_0894AD30,
                                                  task);
             /* plausible: observed ROM address loaded from literal 0x080F3C74 for both DCFE4 calls. */
-            resource = (const void *)0x0839ADC0;
+            resource = (const void *)data_0839ADC0;
             payload->first_task = func_080DCFE4(object, resource,
                                                 12, 20, 4, task, 20);
             if (status == 2) {
@@ -122,7 +123,7 @@ u32 func_080F3B00(void *task, Descriptor080F3B00 *descriptor,
                 payload->second_task = func_080DCFE4(object, resource,
                                                      12, 70, 10, task, -1);
             }
-            payload->final_task = func_080DFD8C((const void *)0x0839ADDC,
+            payload->final_task = func_080DFD8C((const void *)data_0839ADDC,
                                                 2, 4, 0, task);
             descriptor->phase++;
         }

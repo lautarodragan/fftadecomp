@@ -30,5 +30,3 @@ u8 CollectSaveSectorAllocationCandidates(u8 slot,struct SaveSectorList *candidat
     candidates->count=count;
     return count;
 }
-asm(".global gSaveSectorMap\n.set gSaveSectorMap,0x030027b0\n"
-    ".global gSaveSectorScanStartValue\n.set gSaveSectorScanStartValue,0x03000eb4\n");

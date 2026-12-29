@@ -8,15 +8,7 @@ extern void ConfigureEquipmentInfoSurface(void*,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *ResolveEquipmentInfoTilemap(u32,u32,u32,u32);
 extern void DrawEquipmentInfoText(u32,u16*,u32,u32,u32);
 extern void DrawEquipmentInfoNumber(u32,u16*,u32,u32,u32);
-__asm__(".global gEquipmentMenuOwner\n.set gEquipmentMenuOwner,0x03002818\n"
-".global gEquipmentBufferRoot\n.set gEquipmentBufferRoot,0x03002740\n"
-".global gEquipmentInfoDisplay\n.set gEquipmentInfoDisplay,0x030009e0\n"
-".global ConfigureEquipmentInfoGroup\n.thumb_set ConfigureEquipmentInfoGroup,0x0808a269\n"
-".global SelectEquipmentInfoGroup\n.thumb_set SelectEquipmentInfoGroup,0x0808aa19\n"
-".global ConfigureEquipmentInfoSurface\n.thumb_set ConfigureEquipmentInfoSurface,0x08016801\n"
-".global ResolveEquipmentInfoTilemap\n.thumb_set ResolveEquipmentInfoTilemap,0x0808b8e5\n"
-".global DrawEquipmentInfoText\n.thumb_set DrawEquipmentInfoText,0x0808b7c1\n"
-".global DrawEquipmentInfoNumber\n.thumb_set DrawEquipmentInfoNumber,0x0808b80d");
+
 void PrepareEquipmentItemInformation(void) __asm__("CoreGlobal36_0008C354");
 void PrepareEquipmentItemInformation(void)
 {

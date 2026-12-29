@@ -14,7 +14,7 @@ extern struct Unit *ResolveSceneUnit(u32);
 extern struct Reference *GetSceneReference(u8);
 extern void ClearTrampoline(void *,u32,void (*)(void *,u32));
 
-asm(".global gUnits\n.set gUnits,0x02000080\n.global gSecondary\n.set gSecondary,0x02002fc4\n.global gClearRoutine\n.set gClearRoutine,0x0836d4b8\n.global GetContentContext\n.thumb_set GetContentContext,0x8096d7d\n.global FindRecord\n.thumb_set FindRecord,0x8099561\n.global RemoveRecord\n.thumb_set RemoveRecord,0x80995c1\n.global FindUnitById\n.thumb_set FindUnitById,0x80c83cd\n.global ResolveSceneUnit\n.thumb_set ResolveSceneUnit,0x8121cb5\n.global GetSceneReference\n.thumb_set GetSceneReference,0x8121c71\n.global ClearTrampoline\n.thumb_set ClearTrampoline,0x814224d\n");
+
 static inline struct Unit *FindMarkedUnit(void)
 {
     struct Unit *unit = gUnits;
@@ -24,7 +24,7 @@ static inline struct Unit *FindMarkedUnit(void)
     }
     return 0;
 }
-asm(".global _call_via_r2\n.thumb_set _call_via_r2,0x814224d");
+
 void RemoveSelectedSceneUnitReference(u8 selector)
 {
     struct Unit *unit;

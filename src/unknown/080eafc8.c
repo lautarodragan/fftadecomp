@@ -1,17 +1,23 @@
+#define ADDRESS_08149CA4 0x08149CA4
+#define ADDRESS_08149CB4 0x08149CB4
+#define ADDRESS_08149CC4 0x08149CC4
+#define ADDRESS_08149CC8 0x08149CC8
+#define ADDRESS_084F7288 0x084F7288
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
 typedef struct {s16 x,y;} Position;
 typedef struct {Position value[4];} Positions;
 typedef struct {u16 timer,padding;void *orbiters[4];void *trails[20];} OrbitWork;
-extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("0x080D5CC0");
-extern void CopyBytes(void *,const void *,u32) __asm__("0x081443FC");
-extern s32 Cosine(u32) __asm__("0x08007A60");
-extern s32 Sine(u32) __asm__("0x08007A4C");
-extern void SetPosition(void *,s32,s32,u32) __asm__("0x080107D4");
-extern u32 FindTrailSlot(void **,u32) __asm__("0x080D5FA4");
-extern void UpdateTrails(void **,u32) __asm__("0x080D5F24");
-extern void CloseObjects(void **,u32) __asm__("0x080D5F74");
+extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
+extern void CopyBytes(void *,const void *,u32) __asm__("CopyBytes");
+extern s32 Cosine(u32) __asm__("Cosine");
+extern s32 Sine(u32) __asm__("Sine");
+extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
+extern u32 FindTrailSlot(void **,u32) __asm__("FindTrailSlot");
+extern void UpdateTrails(void **,u32) __asm__("UpdateTrails");
+extern void CloseObjects(void **,u32) __asm__("CloseObjects");
 u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
 {
     Positions positions;
@@ -20,9 +26,9 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
     switch (*event) {
     case 0: {
         u16 i;
-        positions=*(const Positions *)0x08149CA4;
+        positions=*(const Positions *)ADDRESS_08149CA4;
         for (i=0;i<4;i++)
-            work->orbiters[i]=CreateObject((const void *)0x084F7288,2,positions.value[i].x,positions.value[i].y,954,6,1,0);
+            work->orbiters[i]=CreateObject((const void *)ADDRESS_084F7288,2,positions.value[i].x,positions.value[i].y,954,6,1,0);
         break;
     }
     case 1:
@@ -30,9 +36,9 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
     case 256: {
         u16 i;
         u32 matched;
-        positions=*(const Positions *)0x08149CB4;
-        CopyBytes(phases,(const void *)0x08149CC4,4);
-        CopyBytes(times,(const void *)0x08149CC8,24);
+        positions=*(const Positions *)ADDRESS_08149CB4;
+        CopyBytes(phases,(const void *)ADDRESS_08149CC4,4);
+        CopyBytes(times,(const void *)ADDRESS_08149CC8,24);
         i=0;
         if(work->timer!=times[0]) {
             register u32 limit __asm__("r3")=12;
@@ -57,7 +63,7 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
             spawn_limit=sizeof(times)/sizeof(times[0]);
             if((u16)(sx+4)<=247 && sy>=-4 && sy<=163 && matched<spawn_limit) {
                 u16 slot=(u16)FindTrailSlot(work->trails,20);
-                work->trails[(s16)slot]=CreateObject((const void *)0x084F7288,3,sx,sy,954,6,1,0);
+                work->trails[(s16)slot]=CreateObject((const void *)ADDRESS_084F7288,3,sx,sy,954,6,1,0);
             }
         }
         UpdateTrails(work->trails,20);

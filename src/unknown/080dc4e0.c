@@ -34,4 +34,3 @@ int RemainingBand43_000DC4E0(void *record,u8 *descriptor)
  }
  return 1;
 }
-__asm__(".global record_flag\n.thumb_set record_flag,0x080a8859");

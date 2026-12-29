@@ -1,6 +1,5 @@
 /* Method-local interface declarations from the frozen build. */
 #include "ffta/unsigned_types.h"
-#include "jobs/unit_field_access.h"
 typedef signed int s32;
 struct Unit { u8 unknown00[246]; u8 x,y; };
 struct Actor { struct Unit *unit; u8 unknown04[124]; void *battle; };
@@ -26,7 +25,7 @@ extern u32 HasSelectionAbility(const struct Unit *);
 extern u32 HasUnitStateEB6(const struct Unit *);
 extern u32 ReadMovementValue(const struct Unit *);
 extern u32 ReadUnitField(const struct Unit *,u8);
-__asm__(".global ClearSelectionBytes\n.set ClearSelectionBytes,0x0836d4b8\n.global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n.global CheckSelectionMode\n.thumb_set CheckSelectionMode,0x080c1b2d\n.global IsActorInInitialPair\n.thumb_set IsActorInInitialPair,0x0809aa11\n.global FindRelatedActor\n.thumb_set FindRelatedActor,0x080970e9\n.global SelectBattleMessage\n.thumb_set SelectBattleMessage,0x080c71b5\n.global HasSelectionAbility\n.thumb_set HasSelectionAbility,0x081341ed\n.global HasUnitStateEB6\n.thumb_set HasUnitStateEB6,0x080cdb85\n.global ReadMovementValue\n.thumb_set ReadMovementValue,0x080ca3ed\n.global ReadUnitField\n.thumb_set ReadUnitField,0x080c7ea5\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global __udivsi3\n.thumb_set __udivsi3,0x08142ab1");
+
 
 void InitializeBattleSelection(struct BattleSelection *selection,struct Actor *actor);
 void InitializeBattleSelection(struct BattleSelection *selection,struct Actor *actor)
@@ -47,7 +46,7 @@ void InitializeBattleSelection(struct BattleSelection *selection,struct Actor *a
     if ((u8)HasSelectionAbility(actor->unit)) selection->flags|=4;
     if ((u8)HasUnitStateEB6(actor->unit) || ReadMovementValue(actor->unit)/10u==0)
         selection->flags|=64;
-    selection->property21=ReadUnitCurrentMp(actor->unit);
+    selection->property21=ReadUnitField(actor->unit,21);
     {
         struct Unit *unit=actor->unit;
         u16 old_count;

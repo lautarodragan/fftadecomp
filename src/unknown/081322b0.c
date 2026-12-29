@@ -1,3 +1,5 @@
+#define ADDRESS_0836D4BC 0x0836d4bc
+#define ADDRESS_0836D4B8 0x0836d4b8
 #ifndef FFTA_BATTLE_EFFECT_APPLICATION_11_H
 #define FFTA_BATTLE_EFFECT_APPLICATION_11_H
 #include "ffta/types.h"
@@ -30,9 +32,9 @@ typedef struct {
 #define ApplicationAmount(context) (*(volatile s16 *)((u8 *)(context) + 32 + 2 * (context)->amount_index))
 /* Runtime IWRAM copy/clear pointers are loaded on every call. */
 #define ApplicationCopy(destination, source, count) \
-    (*(void (**)(void *, const void *, u32))0x0836d4bc)((destination), (source), (count))
+    (*(void (**)(void *, const void *, u32))ADDRESS_0836D4BC)((destination), (source), (count))
 #define ApplicationClear(destination, count) \
-    (*(void (**)(void *, u32))0x0836d4b8)((destination), (count))
+    (*(void (**)(void *, u32))ADDRESS_0836D4B8)((destination), (count))
 
 u32 IP03_RandomWord(void);
 void * RetailCall_08022840(u32 bytes);

@@ -7,4 +7,3 @@ u32 CompactMissionItemsAndTestNonempty(void)
 {
     return (u8)CompactSaveRecords64() != 0;
 }
-__asm__(".global RetailCall_080caa74\n.thumb_set RetailCall_080caa74,0x080caa75");

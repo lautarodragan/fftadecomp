@@ -21,12 +21,7 @@ extern void DestroyActorResource(void *resource);
 extern void ReleaseActorVisual(void *resource);
 extern void FreeActorStorage(void *pool, void *allocation);
 
-asm(".global BeginActorDisposal\n.thumb_set BeginActorDisposal,0x080971f9\n"
-    ".global ReleaseActorPendingData\n.thumb_set ReleaseActorPendingData,0x0809a09d\n"
-    ".global DetachActorResource\n.thumb_set DetachActorResource,0x08021bd5\n"
-    ".global DestroyActorResource\n.thumb_set DestroyActorResource,0x08021b55\n"
-    ".global ReleaseActorVisual\n.thumb_set ReleaseActorVisual,0x0808f7cd\n"
-    ".global FreeActorStorage\n.thumb_set FreeActorStorage,0x08007171");
+
 
 /* Keep post-helper field reloads: disposal can mutate the actor's resources. */
 void *DisposeBattleContentActor(struct ContentActor *actor)

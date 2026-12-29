@@ -59,5 +59,3 @@ void UpdateNativeIntroRow(NativeIntroRow *row)
         break;
     }
 }
-__asm__(".global RetailCall_081369b0\n.thumb_set RetailCall_081369b0,0x081369b1\n"
-        ".global RetailCall_08137194\n.thumb_set RetailCall_08137194,0x08137195\n");

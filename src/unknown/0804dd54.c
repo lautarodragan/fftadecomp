@@ -8,7 +8,7 @@ extern void *AllocateMenuStorage(unsigned int bytes);
 extern void DecodeCustomLzssGraphics(void *destination, const void *source);
 extern void CpuSet(const void *source, void *destination, unsigned int control);
 extern void FreeMenuStorage(void *allocation);
-asm(".global gBackgroundRoot\n.set gBackgroundRoot,0x03000e60\n.global gBackgroundImage\n.set gBackgroundImage,0x083afa70\n.global gBackgroundMap\n.set gBackgroundMap,0x083b3d64\n.global gBackgroundFlags\n.set gBackgroundFlags,0x03000940\n.global AllocateMenuStorage\n.thumb_set AllocateMenuStorage,0x0804ca59\n.global DecodeCustomLzssGraphics\n.thumb_set DecodeCustomLzssGraphics,0x0800543d\n.global CpuSet\n.thumb_set CpuSet,0x0814186d\n.global FreeMenuStorage\n.thumb_set FreeMenuStorage,0x0804ca6d");
+
 void CoreRegion_0004DD54(void)
 {
     void *storage;

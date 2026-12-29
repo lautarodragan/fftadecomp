@@ -10,7 +10,7 @@ extern void SetGameFlag(u32 index, u8 value);
 extern void UnitMutation_000CB4C0(struct UnitRecord *unit);
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 
-asm(".global UnitPredicate_000C8364\n.thumb_set UnitPredicate_000C8364,0x080c8365\n.global UnitMutation_000CB4C0\n.thumb_set UnitMutation_000CB4C0,0x080cb4c1");
+
 void ClearFlaggedSceneUnits(void)
 {
     struct UnitRecord *unit = gUnitPoolB;

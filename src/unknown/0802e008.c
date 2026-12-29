@@ -5,7 +5,7 @@ extern u8 MarkerData[];
 extern void *Call_0802DFCC(void);
 extern u32 Call_080161A0(u32,u32,u32);
 extern void Call_08000BAC(void *,u32,u32,u16,u16,u16,u16);
-__asm__(".global PairContext\n.set PairContext,0x0200F444\n.global TransferBankB\n.set TransferBankB,0x03000990\n.global MarkerData\n.set MarkerData,0x083C4AA8\n.global Call_0802DFCC\n.thumb_set Call_0802DFCC,0x0802DFCD\n.global Call_080161A0\n.thumb_set Call_080161A0,0x080161A1\n.global Call_08000BAC\n.thumb_set Call_08000BAC,0x08000BAD");
+
 void CoreFrontier_0002E008(void)
 {
  void *request;

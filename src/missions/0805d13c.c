@@ -5,23 +5,27 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x0805D13C..0x0805D174: 56 bytes. */
 typedef struct {
     u8 unknown_00[0x145C];
-    u16 values[16];
-} ValueState;
+    u16 entries[16];
+} MissionOperationResultSet;
 
-extern ValueState *data_0200F448;
+extern MissionOperationResultSet *gMissionOperationResults __asm__("data_0200F448");
 
-void func_0805D13C(u16 value)
+void RemoveMissionOperationResult(u16 mission_id) __asm__("func_0805D13C");
+
+/* The insertion peer uses the same 16 entries at mission context +0x145C.
+ * Remove only the first nonzero match; a zero ID leaves the set unchanged. */
+void RemoveMissionOperationResult(u16 mission_id)
 {
     s32 index;
 
     for (index = 0; index < 16; index++) {
-        if (data_0200F448->values[index] != 0 && data_0200F448->values[index] == value) {
-            data_0200F448->values[index] = 0;
+        if (gMissionOperationResults->entries[index] != 0 && gMissionOperationResults->entries[index] == mission_id) {
+            gMissionOperationResults->entries[index] = 0;
             break;
         }
     }

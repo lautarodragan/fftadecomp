@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "SaveChecksumTable": {
-      "address": 137966360,
-      "kind": "data"
-    }
-  }
-}

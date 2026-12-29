@@ -68,12 +68,3 @@ u32 AdvanceFixedStageThenChild(void *context, struct EffectRequest *request,
 }
 
 /* Absolute aliases issue no instructions and retain the existing implementations. */
-__asm__(
-    ".global DefinitionShadow\n.set DefinitionShadow,0x03003920\n"
-    ".global FixedStageDefinition\n.set FixedStageDefinition,0x083a6110\n"
-    ".global BiosCpuSet\n.thumb_set BiosCpuSet,0x0814186d\n"
-    ".global CreateDefinitionEffectTask\n.thumb_set CreateDefinitionEffectTask,0x080e03f9\n"
-    ".global PollDefinitionEffect\n.thumb_set PollDefinitionEffect,0x080e05dd\n"
-    ".global CreateIndexedChild\n.thumb_set CreateIndexedChild,0x080f2e41\n"
-    ".global PollIndexedChild\n.thumb_set PollIndexedChild,0x080f1211\n"
-);

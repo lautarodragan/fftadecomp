@@ -16,7 +16,7 @@ typedef char DefinitionStride[(sizeof(UnitDefinition) == 48) ? 1 : -1];
 typedef char UnitStride[(sizeof(LiveUnit) == 264) ? 1 : -1];
 
 extern void ConstructContentUnit(LiveUnit *unit, const UnitDefinition *definition,
-                                 u32 mode) __asm__("0x080c9644");
+                                 u32 mode) __asm__("ConstructContentUnit");
 
 s32 LoadContentUnitRecords(UnitDefinitionBank *bank, LiveUnit *destination,
                            s32 maximum)

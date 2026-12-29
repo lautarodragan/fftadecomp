@@ -18,7 +18,7 @@ struct RestoredBattleState {
 extern struct RestoredBattleState gRestoredBattleState;
 extern void FreeBattleAllocation(void *allocation);
 extern void ReleaseOwnedPayload(void *allocation);
-asm(".global gRestoredBattleState\n.set gRestoredBattleState,0x03000940\n.global FreeBattleAllocation\n.thumb_set FreeBattleAllocation,0x08022855\n.global ReleaseOwnedPayload\n.thumb_set ReleaseOwnedPayload,0x080920d1");
+
 void ReleaseBattlePhaseSnapshot(struct BattlePhaseSnapshot *snapshot)
 {
     register u32 old_flags asm("r1");

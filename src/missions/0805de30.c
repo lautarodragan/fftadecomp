@@ -5,8 +5,6 @@ struct Mission { u16 id:10; u16 reserved:6; u8 unknown[2]; u8 participants[0]; }
 struct MissionContext { u8 prefix[0x11A3]; u8 slot; u8 gap[6]; u8 candidate_count; u8 gap11AB[157]; struct Participant *records[130]; struct Mission *mission; };
 extern struct MissionContext *gMissionContext;
 extern void ClearMissionParticipantSlot(u16);
-__asm__(".global gMissionContext\n.set gMissionContext,0x0200F448");
-__asm__(".global ClearMissionParticipantSlot\n.thumb_set ClearMissionParticipantSlot,0x0805DDC9");
 
 /* Assign or toggle the selected mission participant, preserving slot ownership. */
 void AssignMissionParticipant(u16 candidate_index)

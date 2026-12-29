@@ -2,10 +2,22 @@
  * replace phantom-length observations; all phase CFG, calls and rules remain C.
  * Each .Lw6_85aa8_m148_* label marks a straight-line native primitive, never a
  * control-flow or literal-pool island. See the same-ID owned source-cause map. */
+#include "jobs/definition_properties.h"
 #include "jobs/interfaces/08085aa8_bindings.h"
-extern u16 NativeInputWords_03000000[] asm("0x03000000");
-extern u32 NativeMenuResourceRoot_03000E30[] asm("0x03000e30");
-#define CTX (*(u8 **)0x03002818)
+extern u16 NativeInputWords_03000000[];
+extern u32 NativeMenuResourceRoot_03000E30[];
+extern u8 * gRegistrationRoot_03002818;
+extern u8 gRegistrationResourceBytes_030009E0[];
+extern u8 gRegistrationNext_0200F28C;
+extern u8 gRegistrationSlot_0200F28D;
+extern u8 gRegistrationScratch_02003CB0[];
+extern u8 gRegistrationGraphics_03000990[];
+extern u8 gRegistrationPrompt_03000E80[];
+extern u8 gRegistrationCopyBytes_03003860[];
+extern const u16 gRegistrationHalfwords_0894FF54[];
+extern const u8 gRegistrationGraphics_0894EAF4[];
+extern const u8 gRegistrationLayout_0894EB80[];
+#define CTX (gRegistrationRoot_03002818)
 #define B(p,o) (*(u8 *)((u8 *)(p) + (o)))
 #define H(p,o) (*(u16 *)((u8 *)(p) + (o)))
 #define W(p,o) (*(u32 *)((u8 *)(p) + (o)))
@@ -57,7 +69,7 @@ phase_0: {
         register u32 zero asm("r2");
         register u32 later_offset asm("r6");
         SceneTaskDependency_00141540(101);
-        context_cell = (u8 **)0x03002818;
+        context_cell = &gRegistrationRoot_03002818;
         asm("" : "+r"(context_cell));
         initial_context = (*context_cell);
         initial_offset = 0xbf5;
@@ -90,8 +102,8 @@ phase_0: {
         later_offset = 0xbf5;
         asm("" : "+r"(initial_context), "+r"(later_offset));
         B(initial_context, later_offset) = 4;
-        CoreRegion_00035578(0x0894ff54,
-            ({ register u8 *resource_base asm("r1") = (u8 *)0x030009e0;
+        CoreRegion_00035578((u32)gRegistrationHalfwords_0894FF54,
+            ({ register u8 *resource_base asm("r1") = gRegistrationResourceBytes_030009E0;
                second_pair_offset = 328;
                asm("" : "+r"(resource_base), "+r"(second_pair_offset));
                *(u32 *)(resource_base + second_pair_offset); }), 26, 50);
@@ -110,7 +122,7 @@ phase_0: {
             ApplyUnitJobWithFlag(job_context + 0x1be4, selected_job);
         }
         CoreScene34_00080DB4((*context_cell) + 0x1be4);
-        *(u8 *)0x0200f28c = 3;
+        gRegistrationNext_0200F28C = 3;
         next_state = 7;
         goto state_tail_r4;
     }
@@ -148,6 +160,7 @@ selection_found: {
     goto selection_done;
 }
 phase_3: {
+        register u8 **phase_root_cell asm("r6") = &gRegistrationRoot_03002818;
         s32 index;
         s32 row_offset;
         u8 *unit;
@@ -157,7 +170,7 @@ phase_3: {
         u32 count;
         u8 derived[12];
         {
-            register u8 **cell asm("r6") = (u8 **)0x03002818;
+            register u8 **cell asm("r6") = phase_root_cell;
             register u8 *first_context asm("r1");
             register u32 unit_offset asm("r2");
             register u32 initial_job asm("r0");
@@ -191,7 +204,7 @@ phase_3: {
         }
         {
             register s32 first_index asm("r4") = 0;
-            register u8 **initial_cell asm("r6") = (u8 **)0x03002818;
+            register u8 **initial_cell asm("r6") = phase_root_cell;
             register u8 **loop_cell asm("r3");
             register u32 flag_offset asm("r6");
             register u32 job_offset asm("r5");
@@ -248,7 +261,7 @@ phase_3: {
         }
         B(CTX, 0x1275) = 0;
         selected_index = 0;
-        selection_cell = (u8 **)0x03002818;
+        selection_cell = &gRegistrationRoot_03002818;
         asm("" : "+r"(selected_index) : "r"(selection_cell));
         selected_scan = *selection_cell;
         available_count = W(selected_scan, 0x1270);
@@ -274,7 +287,7 @@ selection_scan:
         }
 selection_done:
         {
-            register u8 **row_cell asm("r6") = (u8 **)0x03002818;
+            register u8 **row_cell asm("r6") = &gRegistrationRoot_03002818;
             register u8 *row_context asm("r1");
             register u32 selected_byte_offset asm("r7");
             register u32 row_ordinal asm("r2");
@@ -326,7 +339,7 @@ selection_done:
             }
         }
         {
-            register u8 **setup_cell asm("r5") = (u8 **)0x03002818;
+            register u8 **setup_cell asm("r5") = &gRegistrationRoot_03002818;
             register u8 *setup_context asm("r3");
             register u32 clear_offset asm("r1");
             register u16 *clear_target asm("r0");
@@ -385,13 +398,13 @@ selection_done:
             height_offset -= 12;
             asm("" : "+r"(result_context), "+r"(height_offset));
             H(result_context, height_offset) = count;
-            resource_root = (u8 *)0x03000e30;
+            resource_root = (u8 *)NativeMenuResourceRoot_03000E30;
             asm("" : "+r"(setup_zero), "+r"(resource_root));
             CoreRegion_0004C4D4(W(resource_root, 4), 26, 0, 160, 148,
                                 setup_zero, 3,
-                                ({ register u32 first_resource asm("r1") = 0x0894eaf4;
+                                ({ register u32 first_resource asm("r1") = (u32)gRegistrationGraphics_0894EAF4;
                                    asm("" : "+r"(first_resource));
-                                   first_resource; }), 0x0894eb80, 432);
+                                   first_resource; }), (u32)gRegistrationLayout_0894EB80, 432);
             window_field_base = *(u8 **)(resource_root + 4);
             window_offset = 182u << 2;
             asm("" : "+r"(window_field_base), "+r"(window_offset));
@@ -442,7 +455,7 @@ selection_done:
     }
 }
 phase_5: {
-        register u8 **job_cell asm("r4") = (u8 **)0x03002818;
+        register u8 **job_cell asm("r4") = &gRegistrationRoot_03002818;
         register u8 *initial_context asm("r2");
         register u32 clear_offset asm("r3");
         register u16 *counter_address asm("r1");
@@ -507,7 +520,7 @@ phase_5: {
             CoreScene34_00075620(0, mode_unit, 1, 1);
         }
         {
-            register u8 **refresh_cell asm("r4") = (u8 **)0x03002818;
+            register u8 **refresh_cell asm("r4") = &gRegistrationRoot_03002818;
             register u8 *refresh_context asm("r0");
             register u32 job_field_offset asm("r3");
             register u8 *job_address asm("r1");
@@ -536,8 +549,8 @@ phase_5: {
         goto state_tail_r5;
     }
 phase_12: {
-        register void *dialog_root asm("r0") = (void *)0x02003cb0;
-        register u8 **dialog_cell asm("r4") = (u8 **)0x03002818;
+        register void *dialog_root asm("r0") = gRegistrationScratch_02003CB0;
+        register u8 **dialog_cell asm("r4") = &gRegistrationRoot_03002818;
         register u8 *dialog_context asm("r1");
         register u32 source_offset asm("r3");
         register u8 *source_address asm("r2");
@@ -557,8 +570,8 @@ phase_12: {
         dialog_context = *dialog_cell;
         asm("" : "+r"(dialog_context) : "r"(source_offset));
         B(dialog_context, source_offset) = 3;
-        SceneTaskDependency_0001174C(dialog_root, 1, 10, (void *)0x03000990,
-                                    (void *)0x03000e80, 2, 2, 24, 4, 928);
+        SceneTaskDependency_0001174C(dialog_root, 1, 10, gRegistrationGraphics_03000990,
+                                    gRegistrationPrompt_03000E80, 2, 2, 24, 4, 928);
         next_state = 13;
         goto state_tail_input;
     }
@@ -582,13 +595,13 @@ phase_13: {
                          : "r"(saved_value));
                 B(restore_context, restore_offset) = saved_value;
             }
-            *(u8 *)0x0200f28c = 14;
+            gRegistrationNext_0200F28C = 14;
             next_state = 16;
             goto state_tail_r4;
         } else {
             sub_08013364();
             {
-                register u8 **restore_cell asm("r2") = (u8 **)0x03002818;
+                register u8 **restore_cell asm("r2") = &gRegistrationRoot_03002818;
                 register u8 *restore_context asm("r0");
                 register u32 saved_offset asm("r5");
                 register u8 *saved_address asm("r1");
@@ -607,13 +620,13 @@ phase_13: {
                 B(restore_context, restore_offset) = saved_value;
                 B(*restore_cell, 37) = 15;
             }
-            *(u8 *)0x0200f28c = 4;
+            gRegistrationNext_0200F28C = 4;
             next_state = 16;
             goto state_tail_input;
         }
     }
 phase_14: {
-        register void *dialog_root asm("r4") = (void *)0x02003cb0;
+        register void *dialog_root asm("r4") = gRegistrationScratch_02003CB0;
         register u32 total asm("r3");
         register u8 **initial_cell asm("r0");
         register u8 **preserved_cell asm("r10");
@@ -635,7 +648,7 @@ phase_14: {
         asm("" : : "r"(dialog_root));
         total = 0;
         asm("" : "+r"(total));
-        initial_cell = (u8 **)0x03002818;
+        initial_cell = &gRegistrationRoot_03002818;
         preserved_cell = initial_cell;
         asm("" : "+r"(preserved_cell) : "r"(initial_cell));
         unit = *initial_cell;
@@ -673,8 +686,8 @@ phase_14: {
         asm("" : "+r"(active_target));
         *active_target = 3;
         B(*write_cell, 37) = phase_zero;
-        SceneTaskDependency_0001174C(dialog_root, 1, 18, (void *)0x03000990,
-                                    (void *)0x03000e80, 2, 2, 24, 4, 928);
+        SceneTaskDependency_0001174C(dialog_root, 1, 18, gRegistrationGraphics_03000990,
+                                    gRegistrationPrompt_03000E80, 2, 2, 24, 4, 928);
         next_state = 15;
         asm("" : "+r"(next_state));
         phase_state = state_byte;
@@ -686,7 +699,7 @@ phase14_zero:
         goto state_tail_input;
     }
 phase_15: {
-        register u8 **counter_cell asm("r4") = (u8 **)0x03002818;
+        register u8 **counter_cell asm("r4") = &gRegistrationRoot_03002818;
         register u8 *counter_address asm("r0") = *counter_cell + 37;
         register u32 old_value asm("r1") = *counter_address;
         register u32 new_value asm("r2") = old_value + 1;
@@ -712,7 +725,7 @@ phase_15: {
                     : "+r"(restore_context) : "r"(active_offset));
                 *restore_context = saved_value;
             }
-            *(u8 *)0x0200f28c = 5;
+            gRegistrationNext_0200F28C = 5;
             {
                 register u32 final_state asm("r0") = 16;
                 register u8 *final_pointer asm("r4");
@@ -726,7 +739,7 @@ phase_15: {
         return;
     }
 phase_4: {
-        register u8 **phase_cell asm("r0") = (u8 **)0x03002818;
+        register u8 **phase_cell asm("r0") = &gRegistrationRoot_03002818;
         register u8 *initial_context asm("r2") = *phase_cell;
         register u8 *delay_address asm("r4") = initial_context + 37;
         register u32 delay asm("r3") = *delay_address;
@@ -886,7 +899,7 @@ phase4_cancel_count_test:
                 } while (index < *count_address);
             }
             CoreRegion_0004C7A0(NativeMenuResourceRoot_03000E30[1], 26);
-            *(u8 *)0x0200f28c = 254;
+            gRegistrationNext_0200F28C = 254;
             next_state = 8;
             goto state_tail_r2;
         }
@@ -986,7 +999,7 @@ phase4_left_direction:
         goto phase4_advance;
     }
 phase_17: {
-        register u8 **phase_cell asm("r4") = (u8 **)0x03002818;
+        register u8 **phase_cell asm("r4") = &gRegistrationRoot_03002818;
         register u8 *row_context asm("r1") = *phase_cell;
         register u32 selected_offset asm("r6") = 0x1275;
         register u8 *selected_address asm("r0");
@@ -1017,7 +1030,7 @@ phase_17: {
         job_offset = 0x1287;
         asm(".Lw6_85aa8_m148_phase17_job_row_address: add %0, %0, %1" : "+r"(row_context) : "r"(job_offset), "r"(selected_offset), "r"(phase_cell));
         job = *row_context;
-        text_value = GetJobProperty(job, job, 0);
+        text_value = ReadJobNameId(job, job);
         
         text_bias = 0x247;
         asm(".Lw6_85aa8_m148_phase17_text_bias_add: add %0, %0, %1" : "+r"(text_value), "+r"(text_bias) : );
@@ -1057,13 +1070,13 @@ phase_17: {
         active_value = 3;
         
         *fresh_context = active_value;
-        SceneTaskDependency_00019A8C((void *)0x02003cb0, (u16)text_value, (void *)0x03000990, (void *)0x03000e80);
+        SceneTaskDependency_00019A8C(gRegistrationScratch_02003CB0, (u16)text_value, gRegistrationGraphics_03000990, gRegistrationPrompt_03000E80);
         next_state = 18;
         goto state_tail_r1;
     }
 phase_18: {
         if ((u16)CoreMutationDependency_00011860() != 0) {
-            register u8 **phase_cell asm("r2") = (u8 **)0x03002818;
+            register u8 **phase_cell asm("r2") = &gRegistrationRoot_03002818;
             register u8 *fresh_context asm("r0");
             register u32 setup_offset asm("r3");
             register u32 ten asm("r3");
@@ -1157,7 +1170,7 @@ phase_9: {
         register u32 selected_offset asm("r4");
         register u8 *selected_address asm("r1");
         CoreScene34_00085820();
-        phase_cell = (u8 **)0x03002818;
+        phase_cell = &gRegistrationRoot_03002818;
         
         initial_context = *phase_cell;
         direction_offset = 0x1276;
@@ -1179,7 +1192,7 @@ phase_9: {
         }
         *selected_address = selected - 1;
         {
-            register u8 **row_cell asm("r5") = (u8 **)0x03002818;
+            register u8 **row_cell asm("r5") = &gRegistrationRoot_03002818;
             register u8 *row_context asm("r1");
             register u32 row_selected_offset asm("r4");
             register u8 *row_selected_address asm("r0");
@@ -1234,7 +1247,7 @@ state_tail_r1:
         
         {
             register u8 *writeback asm("r1") = state_byte;
-            asm volatile(".Lw6_85aa8_m148_phase9_state: strb %1, [%0]" :  : "r"(writeback), "r"(next_state) : "memory");
+            *writeback = next_state;
         }
         return;
     }
@@ -1265,7 +1278,7 @@ phase_10: {
         register u32 copy_job asm("r1");
         register u32 copy_offset asm("r4");
         CoreScene34_00085820();
-        row_cell = (u8 **)0x03002818;
+        row_cell = &gRegistrationRoot_03002818;
         row_context = *row_cell;
         direction_offset = 0x1276;
         asm(".Lw6_85aa8_m153_phase10_direction_address: add %0, %1, %2" : "=r"(direction_address), "+r"(row_context), "+r"(direction_offset) : );
@@ -1338,7 +1351,7 @@ phase_10: {
         return;
     }
 phase_7: {
-        register u8 *resource_base asm("r0") = (u8 *)0x030009e0;
+        register u8 *resource_base asm("r0") = gRegistrationResourceBytes_030009E0;
         register u32 control_offset asm("r4") = 356;
         register u8 *control_address asm("r2");
         register u32 unsigned_snapshot asm("r3");
@@ -1361,7 +1374,7 @@ phase_7: {
         saved_base = resource_base;
         
         if (signed_snapshot == 16) {
-            register u32 saved_state asm("r0") = *(u8 *)0x0200f28c;
+            register u32 saved_state asm("r0") = gRegistrationNext_0200F28C;
             register u8 *restore_pointer asm("r5");
             
             restore_pointer = state_byte;
@@ -1380,7 +1393,7 @@ phase7_store_byte:
             *control_address = updated_byte;
         }
 phase7_prepare_scale:
-        scale_cell = (u8 **)0x03002818;
+        scale_cell = &gRegistrationRoot_03002818;
         
         scaled_halfword_target = (u16 *)*scale_cell;
         read_offset = 356;
@@ -1395,7 +1408,7 @@ phase7_prepare_scale:
     }
 phase_6: {
         u16 old_counter;
-        register u8 **initial_cell asm("r1") = (u8 **)0x03002818;
+        register u8 **initial_cell asm("r1") = &gRegistrationRoot_03002818;
         register u8 *initial_context asm("r3") = *initial_cell;
         register u32 initial_counter_offset asm("r4") = 0x126c;
         register u16 *initial_counter_address asm("r0") = (u16 *)(initial_context + initial_counter_offset);
@@ -1499,7 +1512,7 @@ phase6_after_motion:
         event_counter = (u16 *)(event_context + counter_offset);
         
         if (*event_counter == 39) {
-            register void *scratch asm("r6") = (void *)0x02003cb0;
+            register void *scratch asm("r6") = gRegistrationScratch_02003CB0;
             register u32 setup_offset asm("r4");
             register u8 *call_address asm("r0");
             register u32 setup_value asm("r1");
@@ -1568,7 +1581,7 @@ phase6_after_motion:
             *result_context = state_value;
             call_address = *event_cell + 0x28;
             
-            copy_bank = (u8 *)0x03003860;
+            copy_bank = gRegistrationCopyBytes_03003860;
             copy_control = 0x04000080;
             asm("" : "+r"(copy_bank), "+r"(copy_control));
             BiosCpuSet(call_address, copy_bank, copy_control);
@@ -1624,7 +1637,7 @@ phase6_after_motion:
         goto state_tail_r5;
     }
 phase_8: {
-        register u8 *resource_base asm("r0") = (u8 *)0x030009e0;
+        register u8 *resource_base asm("r0") = gRegistrationResourceBytes_030009E0;
         register u32 control_offset asm("r6") = 356;
         register u8 *control_address asm("r2");
         register u32 unsigned_snapshot asm("r1");
@@ -1642,7 +1655,7 @@ phase_8: {
             : "=&r"(signed_snapshot) : "r"(control_address), "m"(*(s8 *)control_address));
         
         if (signed_snapshot > 30) {
-            register u8 **unit_cell asm("r4") = (u8 **)0x03002818;
+            register u8 **unit_cell asm("r4") = &gRegistrationRoot_03002818;
             register u32 unit_offset asm("r7");
             register u8 *unit_address asm("r0");
             register u8 *unit_input asm("r0");
@@ -1659,13 +1672,13 @@ phase_8: {
                 
                 CoreScene34_00076420(*value_address);
             }
-            next_state = *(u8 *)0x0200f28c;
+            next_state = gRegistrationNext_0200F28C;
             goto state_tail_r2;
         }
         updated_byte = unsigned_snapshot + 2;
         
         *control_address = updated_byte;
-        scale_cell = (u8 **)0x03002818;
+        scale_cell = &gRegistrationRoot_03002818;
         
         scaled_halfword_target = (u16 *)*scale_cell;
         
@@ -1684,30 +1697,30 @@ shared_scaled_halfword_store:
 phase_16: {
         if ((u16)CoreMutationDependency_00011860() == 0)
             return;
-        next_state = *(u8 *)0x0200f28c;
+        next_state = gRegistrationNext_0200F28C;
 state_tail_r4:
         {
             register u8 *writeback asm("r4");
             
             writeback = state_byte;
-            asm volatile(".Lw6_85aa8_m148_phase16_state: strb %1, [%0]" :  : "r"(writeback), "r"(next_state) : "memory");
+            *writeback = next_state;
         }
         return;
     }
 phase_11: {
-        register u8 *resource_base asm("r2") = (u8 *)0x030009e0;
+        register u8 *resource_base asm("r2") = gRegistrationResourceBytes_030009E0;
         u8 slot;
         asm("" : "+r"(resource_base));
-        slot = *(u8 *)0x0200f28d;
+        slot = gRegistrationSlot_0200F28D;
         if (*(resource_base + 76 * slot) != 0)
             return;
-        next_state = *(u8 *)0x0200f28c;
+        next_state = gRegistrationNext_0200F28C;
 state_tail_r5:
         {
             register u8 *writeback asm("r5");
             
             writeback = state_byte;
-            asm volatile(".Lw6_85aa8_m148_phase11_state: strb %1, [%0]" :  : "r"(writeback), "r"(next_state) : "memory");
+            *writeback = next_state;
         }
         return;
     }
@@ -1723,7 +1736,7 @@ phase_254: {
         register u8 *unit_address asm("r0");
         register u8 *unit_argument asm("r1");
         CoreScene34_00087B30(255);
-        mode_cell = (u8 **)0x03002818;
+        mode_cell = &gRegistrationRoot_03002818;
         
         mode_address = *mode_cell;
         mode_offset = 0x1d04;
@@ -1751,7 +1764,7 @@ state_tail_r2:
             register u8 *writeback asm("r2");
             
             writeback = state_byte;
-            asm volatile(".Lw6_85aa8_m148_phase254_state: strb %1, [%0]" :  : "r"(writeback), "r"(next_state) : "memory");
+            *writeback = next_state;
         }
         return;
     }

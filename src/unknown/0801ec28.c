@@ -12,5 +12,3 @@ u8 CheckMapCornerState(s16 x, s16 y, s16 layer, u8 primary,
     MapCornerQueryGate = 0;
     return result;
 }
-asm(".set MapCornerQueryGate,0x0200f1d0\n");
-asm(".thumb_set EvaluateMapCornerState,0x0801e711\n");

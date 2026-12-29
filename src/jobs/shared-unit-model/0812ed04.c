@@ -4,7 +4,7 @@ typedef unsigned short u16;
 struct ItemDefinition { u8 prefix[26]; u8 abilities[3]; u8 tail[3]; };
 extern const struct ItemDefinition itemDefinitions[];
 extern unsigned ReadUnitField(void *unit, u8 field);
-asm(".global itemDefinitions\n.set itemDefinitions,0x0851d180\n");
+
 
 int UnitEquipmentHasAbility(void *unit, u16 ability)
 {

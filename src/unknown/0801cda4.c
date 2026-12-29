@@ -1,9 +1,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
+extern const u8 data_02007F10[];
+
 static inline void CaptureCurrentFrame(u8 *a, u8 *b, u8 *c, u8 *d)
 {
-    const u8 *state = (const u8 *)0x02007F10;
+    const u8 *state = (const u8 *)data_02007F10;
     *a = state[13];
     *b = state[15];
     *c = state[10];
@@ -11,7 +13,7 @@ static inline void CaptureCurrentFrame(u8 *a, u8 *b, u8 *c, u8 *d)
 }
 static inline void CaptureCurrentFrameDepth(u8 *e, u8 *f)
 {
-    const u8 *state = (const u8 *)0x02007F10;
+    const u8 *state = (const u8 *)data_02007F10;
     *e = state[14];
     *f = state[11];
 }

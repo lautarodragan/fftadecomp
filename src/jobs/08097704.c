@@ -8,7 +8,7 @@ extern int UpdateHandle(void *owner, int handle, int enabled, u8 code, u16 id, i
 extern void ApplyHandleStyle(int handle, u8 style);
 extern void ReleaseHandle(void *owner, int handle);
 
-asm(".global gDisplayCodes\n.set gDisplayCodes,0x08394352\n.global UpdateHandle\n.thumb_set UpdateHandle,0x08021619\n.global ApplyHandleStyle\n.thumb_set ApplyHandleStyle,0x08021e65\n.global ReleaseHandle\n.thumb_set ReleaseHandle,0x08021bd5");
+
 static inline u8 HasUnitProperty40Bit1(void *unit)
 {
     if (GetUnitProperty(unit, 40) & 2)

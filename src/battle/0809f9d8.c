@@ -6,9 +6,9 @@ typedef char AssertActorState40[((u32)&((struct BattleActor *)0)->state40 == 40)
 extern u8 ActorEA7(const void *unit);
 extern u8 ActorE83(const void *unit);
 extern u8 ActorE91(const void *unit);
-__asm__(".global ActorEA7\n.thumb_set ActorEA7, 0x080cdadd");
-__asm__(".global ActorE83\n.thumb_set ActorE83, 0x080cd8e5");
-__asm__(".global ActorE91\n.thumb_set ActorE91, 0x080cd975");
+
+
+
 
 /* EA bit7 rejects first; remaining state checks retain their short-circuit order. */
 u32 ActorHasPendingUnitState(struct BattleActor *actor)

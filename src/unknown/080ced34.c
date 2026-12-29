@@ -1,7 +1,8 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_0854CD54 0x0854cd54
 
 extern u16 ReadCurrentContentIndex(void);
-#define CONTENT_RECORDS ((const u8 *)0x0854cd54)
+#define CONTENT_RECORDS ((const u8 *)ADDRESS_0854CD54)
 
 u8 IsCurrentContentRecordByte21Nonzero(void)
 {

@@ -1,14 +1,16 @@
+#define ADDRESS_08504D8C 0x08504D8C
+
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef struct {u16 value,opaque[5];} Curve;
 typedef struct {u16 counter,padding;u32 unused;void *object;Curve curve;u32 tail;} ChildWork;
-extern void InitCurve(Curve *,s32,s32,u32) __asm__("0x080E0608");
-extern void TickCurve(Curve *) __asm__("0x080E064C");
-extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("0x080D5CC0");
-extern void SetPosition(void *,s32,s32,u32) __asm__("0x080107D4");
-extern void DestroyObject(void *) __asm__("0x08011428");
+extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
+extern void TickCurve(Curve *) __asm__("TickCurve");
+extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
+extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
+extern void DestroyObject(void *) __asm__("DestroyObject");
 u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
 {
     switch(*event) {
@@ -21,7 +23,7 @@ u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
         u16 remaining=--work->counter;
         if(!remaining) {
             InitCurve(&work->curve,136,172,7);
-            work->object=CreateObject((const void *)0x08504D8C,3,120,(s16)work->curve.value,779,8,remaining,remaining);
+            work->object=CreateObject((const void *)ADDRESS_08504D8C,3,120,(s16)work->curve.value,779,8,remaining,remaining);
             ++*event;
         }
         break;

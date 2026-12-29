@@ -1,20 +1,23 @@
+#define ADDRESS_088F4D48 0x088f4d48
+#define ADDRESS_0894D6E8 0x0894d6e8
+
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct Task Task;
 typedef struct {u16 phase;}Event;
 typedef struct {u16 time,unknown2;u32 x_q8,y_q8;u8 angle,unknown13;u16 angle_step;Task *auxiliary;}Work;
-extern void PlaceResource(const void*,u32,u32,u32,s32,u32) asm("0x080d7221");
-extern Task *CreateAuxiliary(const void*,Task*) asm("0x080d3e9d");
-extern Task *PollAuxiliary(Task*) asm("0x080d3f09");
-extern u32 SineValue(u8) asm("0x08007a4d");
-extern void ScrollX(s16,u8) asm("0x08003509");
-extern void ScrollY(s16,u8) asm("0x08003559");
+extern void PlaceResource(const void*,u32,u32,u32,s32,u32) asm("PlaceResource");
+extern Task *CreateAuxiliary(const void*,Task*) asm("CreateAuxiliary");
+extern Task *PollAuxiliary(Task*) asm("PollAuxiliary");
+extern u32 SineValue(u8) asm("SineValue");
+extern void ScrollX(s16,u8) asm("ScrollX");
+extern void ScrollY(s16,u8) asm("ScrollY");
 
 s32 RemainingBand43_000EAB34(Task *parent,Event *event,Work *work)
 {
  s32 phase=event->phase;
  switch(phase){
  case 0:
-  PlaceResource((void*)0x088f4d48,1,3,0,0,0);
-  work->auxiliary=CreateAuxiliary((void*)0x0894d6e8,parent);
+  PlaceResource((void*)ADDRESS_088F4D48,1,3,0,0,0);
+  work->auxiliary=CreateAuxiliary((void*)ADDRESS_0894D6E8,parent);
   work->angle_step=2;break;
  case 1:break;
  case 256:{

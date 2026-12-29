@@ -23,17 +23,17 @@ extern void InitializeSceneDisplay(void *,u8,u16,void *,void *,u16,u16,u8,u8,u16
 extern void SetSceneDisplayFlags(u16);
 extern void SetSceneDisplayBounds(u8,u8,u8,u8);
 typedef char LiveSaveStorage[(sizeof(struct LiveSave)==0x3c2c)?1:-1];
-asm(".global live_save\n.set live_save,0x02000000");
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global scene_status\n.set scene_status,0x03000ed0");
-asm(".global graphics_context\n.set graphics_context,0x030008b0");
-asm(".global palette_context\n.set palette_context,0x03000990");
-asm(".global ReleaseOwnedBuffer\n.thumb_set ReleaseOwnedBuffer,0x080c746d");
-asm(".global ResetSceneHardware\n.thumb_set ResetSceneHardware,0x08004c41");
-asm(".global Allocate\n.thumb_set Allocate,0x08022841");
-asm(".global InitializeSceneDisplay\n.thumb_set InitializeSceneDisplay,0x0801174d");
-asm(".global SetSceneDisplayFlags\n.thumb_set SetSceneDisplayFlags,0x0801339d");
-asm(".global SetSceneDisplayBounds\n.thumb_set SetSceneDisplayBounds,0x0802a2c1");
+
+
+
+
+
+
+
+
+
+
+
 
 void ResetSelectionAndCreateDisplay(void)
 {

@@ -10,4 +10,3 @@ void CoreClosure31_000535BC(void)
         index++;
     } while (index <= 19);
 }
-asm(".global gOfferSelectionScene\n.set gOfferSelectionScene,0x0200F428\n");

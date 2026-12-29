@@ -160,24 +160,3 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
     }
     return 0;
 }
-asm(".global GetDeltaAngle\n.thumb_set GetDeltaAngle,0x8141861\n");
-asm(".global CreateLegResource\n.thumb_set CreateLegResource,0x80d5dd5\n");
-asm(".global SetLegOption\n.thumb_set SetLegOption,0x8011119\n");
-asm(".global SetLegSecondaryOption\n.thumb_set SetLegSecondaryOption,0x8011121\n");
-asm(".global SetLegHidden\n.thumb_set SetLegHidden,0x801115d\n");
-asm(".global SetLegAnimation\n.thumb_set SetLegAnimation,0x8011015\n");
-asm(".global ClearLegResourceFlag\n.thumb_set ClearLegResourceFlag,0x8011199\n");
-asm(".global CreatePointTransition\n.thumb_set CreatePointTransition,0x80d6285\n");
-asm(".global IsTransitionReady\n.thumb_set IsTransitionReady,0x80d63c9\n");
-asm(".global IsTransitionComplete\n.thumb_set IsTransitionComplete,0x80d6479\n");
-asm(".global RequestTransitionAdvance\n.thumb_set RequestTransitionAdvance,0x80d5c21\n");
-asm(".global PollTransition\n.thumb_set PollTransition,0x80d6531\n");
-asm(".global CreateLegAuxiliary\n.thumb_set CreateLegAuxiliary,0x80dfd8d\n");
-asm(".global PollLegResource\n.thumb_set PollLegResource,0x8011485\n");
-asm(".global RemoveLegResource\n.thumb_set RemoveLegResource,0x8011429\n");
-asm(".global gLegPrimaryDefinition\n.set gLegPrimaryDefinition,0x8502a10\n");
-asm(".global gLegSecondaryDefinition\n.set gLegSecondaryDefinition,0x84ff654\n");
-asm(".global gLegAuxiliarySequence\n.set gLegAuxiliarySequence,0x839f26c\n");
-asm(".global gLegOptions\n.set gLegOptions,0x839f2a4\n");
-asm(".global gLegSecondaryOptions\n.set gLegSecondaryOptions,0x839f2b4\n");
-asm(".global gLegAnimations\n.set gLegAnimations,0x839f294\n");

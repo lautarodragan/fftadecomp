@@ -36,21 +36,7 @@ extern s32 RunAuthoredDualWaveChild(TaskNode *,u16 *,void *);
 extern s32 RunAuthoredFadeChild(TaskNode *,u16 *,void *);
 extern const u8 gAuthoredWaveOpeningStage[];
 extern const u8 gAuthoredWaveChildStage[];
-__asm__(".global GetActorNestedRecord\n.thumb_set GetActorNestedRecord,0x080dd47d\n"
-        ".global ProjectNestedRecord\n.thumb_set ProjectNestedRecord,0x080dbda1\n"
-        ".global RequestSequencePosition\n.thumb_set RequestSequencePosition,0x080d8b29\n"
-        ".global CleanupDefinitionInputs\n.thumb_set CleanupDefinitionInputs,0x080d38b5\n"
-        ".global QuerySequenceReadiness\n.thumb_set QuerySequenceReadiness,0x080d8b4d\n"
-        ".global SetNestedRecordCurrentValue\n.thumb_set SetNestedRecordCurrentValue,0x080de10d\n"
-        ".global CreateNestedRecordTask\n.thumb_set CreateNestedRecordTask,0x080de4b1\n"
-        ".global CreateSequenceStage\n.thumb_set CreateSequenceStage,0x080dfd8d\n"
-        ".global CreateOppositePhaseChild\n.thumb_set CreateOppositePhaseChild,0x08005b6d\n"
-        ".global PollAndReleaseChild\n.thumb_set PollAndReleaseChild,0x080e051d\n"
-        ".global PollNestedRecordHandles\n.thumb_set PollNestedRecordHandles,0x080de1f1\n"
-        ".global RunAuthoredDualWaveChild\n.thumb_set RunAuthoredDualWaveChild,0x081175d5\n"
-        ".global RunAuthoredFadeChild\n.thumb_set RunAuthoredFadeChild,0x08117785\n"
-        ".global gAuthoredWaveOpeningStage\n.set gAuthoredWaveOpeningStage,0x083a50dc\n"
-        ".global gAuthoredWaveChildStage\n.set gAuthoredWaveChildStage,0x083a50e4");
+
 s32 AdvanceAuthoredDualWaveSequence(TaskNode *,struct AuthoredWaveEvent *,struct AuthoredWaveWork *)
     __asm__("OriginalDualWaveSequence_00117884");
 s32 AdvanceAuthoredDualWaveSequence(TaskNode *parent,struct AuthoredWaveEvent *event,

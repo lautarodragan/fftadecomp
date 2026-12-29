@@ -56,25 +56,9 @@ extern void *FindLowestEligibleUnitRecord(u32,const void *);
 extern u8 AdjustAbilityListWidth(u8,u16);
 
 /* Symbol-only bindings to the original implementations; no instruction body. */
-asm(".global gAbilitySelection\n.set gAbilitySelection,0x0200f438\n"
-    ".global gClearSelectionBytes\n.set gClearSelectionBytes,0x0836d4b8\n"
-    ".global UnitStateEAHasBit2\n.thumb_set UnitStateEAHasBit2,0x080cda7d\n"
-    ".global ReadUnitCounterE6\n.thumb_set ReadUnitCounterE6,0x080ce411\n"
-    ".global ResolveClassJobCodes\n.thumb_set ResolveClassJobCodes,0x080c9209\n"
-    ".global ReadMappedClassValue\n.thumb_set ReadMappedClassValue,0x080c9461\n"
-    ".global GetJobProperty\n.thumb_set GetJobProperty,0x080c8571\n"
-    ".global GetJobAbilityList\n.thumb_set GetJobAbilityList,0x080cd429\n"
-    ".global SelectUnitAbilityList\n.thumb_set SelectUnitAbilityList,0x080cce61\n"
-    ".global BuildMappedAbilityRows\n.thumb_set BuildMappedAbilityRows,0x080270cd\n"
-    ".global BuildInventoryAbilityRows\n.thumb_set BuildInventoryAbilityRows,0x08026b91\n"
-    ".global BuildRelatedUnitAbilityRows\n.thumb_set BuildRelatedUnitAbilityRows,0x08026f9d\n"
-    ".global BuildUnitAbilityRows\n.thumb_set BuildUnitAbilityRows,0x08026d45\n"
-    ".global ReadUnitField\n.thumb_set ReadUnitField,0x080c7ea5\n"
-    ".global GetContentConsumerContext\n.thumb_set GetContentConsumerContext,0x08096d7d\n"
-    ".global FindLowestEligibleUnitRecord\n.thumb_set FindLowestEligibleUnitRecord,0x080970e9\n"
-    ".global AdjustAbilityListWidth\n.thumb_set AdjustAbilityListWidth,0x08013aad\n");
 
-asm(".global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n");
+
+
 
 
 void PrepareBattleAbilitySelection(struct AbilitySelectionContext *context)

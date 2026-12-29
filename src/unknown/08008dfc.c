@@ -1,3 +1,4 @@
+#define ADDRESS_02009188 0x02009188
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08008DFC.c
@@ -6,7 +7,7 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
 /* 0x08008DFC..0x08008E78: 124 target bytes, including four trailing literals. */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 typedef struct {
     u16 *tiles;
@@ -26,7 +27,7 @@ u16 func_080161A0(u8 column, u8 row, u8 stride);
 
 u16 func_08008DFC(u32 context)
 {
-    Control08008DFC *control = &(*(State08008DFC **)0x02009188)->control;
+    Control08008DFC *control = &(*(State08008DFC **)ADDRESS_02009188)->control;
     u8 complete = func_08017180(control);
 
     if (complete) {

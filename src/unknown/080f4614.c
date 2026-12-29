@@ -1,12 +1,23 @@
+#define ADDRESS_0839B0C4 0x0839B0C4
+#define ADDRESS_088EA7F0 0x088EA7F0
+#define ADDRESS_088E9C70 0x088E9C70
+#define ADDRESS_0839B178 0x0839B178
+#define ADDRESS_0839B0F4 0x0839B0F4
+#define ADDRESS_0839B180 0x0839B180
+#define ADDRESS_0839B13C 0x0839B13C
+#define ADDRESS_0839B124 0x0839B124
+#define ADDRESS_0839B188 0x0839B188
 /* Imported from https://github.com/shubshub/fftadecomp
- * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/080F4614.c
  * Original SHA-256: 1fa986f4edd4e17978670a2cd04093a2dd7c8d98dfd7b2c899544e5433ae2b92
- * Authorship: upstream contributors; existing notices retained.
- * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
 typedef signed short s16;
+typedef unsigned int u32;
 
 typedef struct {
     u16 phase;
@@ -87,7 +98,7 @@ u32 func_080F4614(void *task, Descriptor080F4614 *descriptor,
             if (payload->mode)
                 mode = 0;
             payload->initial_task = func_080E03F8(payload->input,
-                (const void *)0x0839B0C4, mode, 0, 0, task);
+                (const void *)ADDRESS_0839B0C4, mode, 0, 0, task);
         }
         break;
     case 1:
@@ -98,8 +109,8 @@ u32 func_080F4614(void *task, Descriptor080F4614 *descriptor,
         if (payload->initial_task)
             break;
         if (payload->variant == 1) {
-            func_080D45D0((const void *)0x088EA7F0, 6, 1, 0, 1);
-            func_080D45D0((const void *)0x088E9C70, 7, 1, 0, 1);
+            func_080D45D0((const void *)ADDRESS_088EA7F0, 6, 1, 0, 1);
+            func_080D45D0((const void *)ADDRESS_088E9C70, 7, 1, 0, 1);
         }
         if (func_080D3B54(payload->input)) {
             descriptor->phase = 2;
@@ -107,7 +118,7 @@ u32 func_080F4614(void *task, Descriptor080F4614 *descriptor,
         }
         payload->output_task = func_080DDF68(payload->input,
             &payload->output, 0x8007, 2, &payload->ready,
-            (const void *)0x0839B178, 0, 0, task);
+            (const void *)ADDRESS_0839B178, 0, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
@@ -132,18 +143,18 @@ u32 func_080F4614(void *task, Descriptor080F4614 *descriptor,
         payload->coordinate_result = func_080DD748(payload->object,
             &payload->x, &payload->y, 0);
         payload->coordinate_task = func_080D6098(payload->x, payload->y,
-            0, 1, 2, payload->unknown_20, (const void *)0x0839B0F4, task);
-        payload->resource_task = func_080DFD8C((const void *)0x0839B180,
+            0, 1, 2, payload->unknown_20, (const void *)ADDRESS_0839B0F4, task);
+        payload->resource_task = func_080DFD8C((const void *)ADDRESS_0839B180,
             1, 4, 0, task);
         payload->effect_task = func_080DCFE4(payload->object,
-            (const u8 *)0x0839B13C + 20 * payload->variant,
+            (const u8 *)ADDRESS_0839B13C + 20 * payload->variant,
             12, 0, 4, task, 0);
         if (func_080A8858(payload->object, 3)) {
             if (payload->variant == 2) {
                 payload->second_coordinate_task = func_080D6098(
                     payload->x, payload->y, 0, 1, 1, payload->unknown_2c,
-                    (const void *)0x0839B124, task);
-                payload->resource_task = func_080DFD8C((const void *)0x0839B188,
+                    (const void *)ADDRESS_0839B124, task);
+                payload->resource_task = func_080DFD8C((const void *)ADDRESS_0839B188,
                     1, 4, 0, task);
             }
             descriptor->phase++;

@@ -1,8 +1,12 @@
 #include "ffta/unsigned_types.h"
+#define ADDRESS_030034D1 0x030034d1
+#define ADDRESS_030034D2 0x030034d2
+#define ADDRESS_030034D4 0x030034d4
+#define ADDRESS_030034B8 0x030034b8
 
 /* The meanings of the state bytes are not yet established from callers. */
-#define STATE_FLAG (*(volatile u8 *)0x030034d1)
-#define STATE_VALUE (*(volatile u16 *)0x030034d2)
+#define STATE_FLAG (*(volatile u8 *)ADDRESS_030034D1)
+#define STATE_VALUE (*(volatile u16 *)ADDRESS_030034D2)
 
 #if defined(DISPLAY_STATE_HIGH_BIT)
 void SetDisplayStateValueWithHighBit(u16 value)
@@ -43,12 +47,12 @@ void SetDisplayStateFlagAndClearValue(u32 flag)
 #elif defined(DISPLAY_STATE_RESULT)
 u16 GetDisplayStateResult(void)
 {
-    return *(volatile u16 *)0x030034d4;
+    return *(volatile u16 *)ADDRESS_030034D4;
 }
 #elif defined(DISPLAY_STATE_ACTIVE)
 int IsDisplayStatePointerActive(void)
 {
-    volatile unsigned int *state = *(volatile unsigned int **)0x030034b8;
+    volatile unsigned int *state = *(volatile unsigned int **)ADDRESS_030034B8;
     if (state == 0)
         return 0;
     return *state != 0;

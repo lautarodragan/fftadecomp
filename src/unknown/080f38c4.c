@@ -1,3 +1,12 @@
+#define ADDRESS_03000940 0x03000940
+#define ADDRESS_0839AC1C 0x0839AC1C
+#define ADDRESS_0839AC58 0x0839AC58
+#define ADDRESS_0839ACD0 0x0839ACD0
+#define ADDRESS_0839AD00 0x0839AD00
+#define ADDRESS_088EA990 0x088EA990
+#define ADDRESS_088F46F0 0x088F46F0
+#define ADDRESS_0894D69C 0x0894D69C
+
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
@@ -44,8 +53,8 @@ extern void *GetVariantTargetCell(void *,u8);
 extern void *ProjectVariantCell(void *,s16 *,s16 *,u8);
 extern void StartVariantPositionCue(const void *,u8,u8,s32,s32,u32);
 /* Distinct original sequence objects, whose addresses are independent literals. */
-extern const u8 VariantSequenceNear[] __asm__("0x08949D48");
-extern const u8 VariantSequenceFar[] __asm__("0x08949FC0");
+extern const u8 VariantSequenceNear[] __asm__("VariantSequenceNear");
+extern const u8 VariantSequenceFar[] __asm__("VariantSequenceFar");
 extern TaskNode *CreateVariantSequence(const void *,TaskNode *);
 extern TaskNode *CreateVariantAuxiliary(const void *,TaskNode *);
 extern TaskNode *CreateVariantProjected(s32,s32,s32,u32,u32,void *,const void *,TaskNode *);
@@ -78,7 +87,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
         }
         count=5;
         if(work->variant!=0) count=0;
-        work->initial=CreateVariantInitial(work->record,(const void *)0x0839AC1C,
+        work->initial=CreateVariantInitial(work->record,(const void *)ADDRESS_0839AC1C,
                                            count,7,0,task);
         break;
     }
@@ -88,7 +97,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
     case 256:
         work->initial=PollVariantInitial(work->initial);
         if(work->initial!=0) break;
-        if(work->mode>1) StartVariantCue((const void *)0x088EA990,6,1,1,1);
+        if(work->mode>1) StartVariantCue((const void *)ADDRESS_088EA990,6,1,1,1);
         if((u8)IsVariantRecordBlocked(work->record)!=0) {
             event->phase=2;
             break;
@@ -109,7 +118,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
         if(busy!=0) break;
         cell=GetVariantTargetCell(work->record,0);
         work->target=ProjectVariantCell(cell,&work->x,&work->y,0);
-        StartVariantPositionCue((const void *)0x088F46F0,0,2,work->x,
+        StartVariantPositionCue((const void *)ADDRESS_088F46F0,0,2,work->x,
                                  (s16)((u16)work->y-4),busy);
         if(work->mode<=1) {
             sequence=VariantSequenceNear;
@@ -120,17 +129,17 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
             __asm__("" : "+r"(sequence));
         }
         work->sequence=CreateVariantSequence(sequence,task);
-        work->auxiliary=CreateVariantAuxiliary((const void *)0x0894D69C,task);
+        work->auxiliary=CreateVariantAuxiliary((const void *)ADDRESS_0894D69C,task);
         work->projected=CreateVariantProjected(work->x,work->y,0,1,4,
-                                               work->resources,(const void *)0x0839AC58,task);
+                                               work->resources,(const void *)ADDRESS_0839AC58,task);
         if(work->mode<=1) {
-            work->motion=CreateVariantMotion(cell,(const void *)0x0839ACD0,12,41,4,task,80);
+            work->motion=CreateVariantMotion(cell,(const void *)ADDRESS_0839ACD0,12,41,4,task,80);
         } else {
             /* The constructor receives only this field from the partial event. */
             child_event.record=work->record;
             work->child=CreateVariantTask(VariantRecordChild,32,&child_event,task);
         }
-        work->stage=CreateVariantStage((const void *)0x0839AD00,1,4,0,task);
+        work->stage=CreateVariantStage((const void *)ADDRESS_0839AD00,1,4,0,task);
         event->phase++;
         break;
     }
@@ -143,7 +152,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
         work->sequence=PollVariantSequence(work->sequence);
         if(work->sequence!=0) break;
         mask=GetVariantDisplayMask(2);
-        *(u16 *)0x03000940 &= ~mask;
+        *(u16 *)ADDRESS_03000940 &= ~mask;
         work->motion=PollVariantMotion(work->motion);
         if(work->motion!=0) break;
         work->child=PollVariantInitial(work->child);
@@ -153,28 +162,3 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
     }
     return 0;
 }
-
-__asm__(".global CreateVariantInitial\n.thumb_set CreateVariantInitial,0x080e03f9");
-__asm__(".global CleanupVariantInputs\n.thumb_set CleanupVariantInputs,0x080d38b5");
-__asm__(".global PollVariantInitial\n.thumb_set PollVariantInitial,0x080e05dd");
-__asm__(".global StartVariantCue\n.thumb_set StartVariantCue,0x080d45d1");
-__asm__(".global IsVariantRecordBlocked\n.thumb_set IsVariantRecordBlocked,0x080d3b55");
-__asm__(".global GetVariantFirstActor\n.thumb_set GetVariantFirstActor,0x080dd47d");
-__asm__(".global IsVariantTargetEligible\n.thumb_set IsVariantTargetEligible,0x080d8859");
-__asm__(".global TouchVariantTarget\n.thumb_set TouchVariantTarget,0x080dbffd");
-__asm__(".global IsVariantActionBusy\n.thumb_set IsVariantActionBusy,0x080d8b4d");
-__asm__(".global GetVariantTargetCell\n.thumb_set GetVariantTargetCell,0x080dd4a5");
-__asm__(".global ProjectVariantCell\n.thumb_set ProjectVariantCell,0x080dd749");
-__asm__(".global StartVariantPositionCue\n.thumb_set StartVariantPositionCue,0x080d7221");
-__asm__(".global CreateVariantSequence\n.thumb_set CreateVariantSequence,0x080d4705");
-__asm__(".global CreateVariantAuxiliary\n.thumb_set CreateVariantAuxiliary,0x080d3e9d");
-__asm__(".global CreateVariantProjected\n.thumb_set CreateVariantProjected,0x080d6099");
-__asm__(".global CreateVariantMotion\n.thumb_set CreateVariantMotion,0x080dcfe5");
-__asm__(".global VariantRecordChild\n.thumb_set VariantRecordChild,0x080f378d");
-__asm__(".global CreateVariantTask\n.thumb_set CreateVariantTask,0x08005b6d");
-__asm__(".global CreateVariantStage\n.thumb_set CreateVariantStage,0x080dfd8d");
-__asm__(".global PollVariantProjected\n.thumb_set PollVariantProjected,0x080d6135");
-__asm__(".global PollVariantAuxiliary\n.thumb_set PollVariantAuxiliary,0x080d3f09");
-__asm__(".global PollVariantSequence\n.thumb_set PollVariantSequence,0x080d4775");
-__asm__(".global GetVariantDisplayMask\n.thumb_set GetVariantDisplayMask,0x080035a9");
-__asm__(".global PollVariantMotion\n.thumb_set PollVariantMotion,0x080dba5d");

@@ -14,7 +14,6 @@ extern struct SceneFlags gSceneFlags;
 extern u32 GetMissionProperty(u16,u8);
 extern u32 ReadSaveByte(u16);
 extern u32 CanUseCurrentContent(u8);
-__asm__(".global gMenuText\n.set gMenuText,0x0836d678\n.global gMissionMenu\n.set gMissionMenu,0x020020d0\n.global gSceneFlags\n.set gSceneFlags,0x02000000\n.global GetMissionProperty\n.thumb_set GetMissionProperty,0x080ce4dd\n.global ReadSaveByte\n.thumb_set ReadSaveByte,0x080c95a9\n.global CanUseCurrentContent\n.thumb_set CanUseCurrentContent,0x080ced5d");
 
 const u8 *ConfigureMissionMenuChoice(struct MenuContext *menu,u8 kind,u16 *option);
 const u8 *ConfigureMissionMenuChoice(struct MenuContext *menu,u8 kind,u16 *option)

@@ -7,4 +7,3 @@ void ClearBattleRecordAllocation(struct BattleRecordAllocation *record)
     ReleaseRecordAllocation(*allocation_slot);
     *allocation_slot = 0;
 }
-asm(".global ReleaseRecordAllocation\n.thumb_set ReleaseRecordAllocation,0x08022855\n");

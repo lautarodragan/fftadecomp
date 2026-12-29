@@ -18,7 +18,7 @@ extern void SetSelectionRowPosition(u8*,u32);
  * consumes only context/key;84A98 consumes ordinal/LOW16delta. */
 extern void ApplySceneKeyWithCallerTag(void*,u32,u32);
 extern void HandleSelectionByOrdinal(u32,u32,void*);
-asm(".global gOwnerSelectionRoot\n.set gOwnerSelectionRoot,0x03002818\n.global PreserveMenuScrollObject\n.thumb_set PreserveMenuScrollObject,0x08017fbd\n.global QueryClampedSelectionIndex\n.thumb_set QueryClampedSelectionIndex,0x08017b69\n.global DispatchGuardedRowAttribute\n.thumb_set DispatchGuardedRowAttribute,0x08017af5\n.global SetSelectionRowPosition\n.thumb_set SetSelectionRowPosition,0x08017fb1\n.global ApplySceneKeyWithCallerTag\n.thumb_set ApplySceneKeyWithCallerTag,0x08017885\n.global HandleSelectionByOrdinal\n.thumb_set HandleSelectionByOrdinal,0x08084a99\n");
+
 
 void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode) __asm__("CoreScene34_000845B4");
 void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)

@@ -50,12 +50,4 @@ void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *
         RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,message,1,1);
     }
 }
-__asm__(".global NativeQuantityTextScratch\n.set NativeQuantityTextScratch,0x02003cb0\n"
-        ".global NativeQuantityTextSurface\n.set NativeQuantityTextSurface,0x0600afe0\n"
-        ".global NativeQuantityTextRoot\n.set NativeQuantityTextRoot,0x03002810\n"
-        ".global NativeQuantityLabels\n.set NativeQuantityLabels,0x085668b0\n"
-        ".global RetailCall_08037a30\n.thumb_set RetailCall_08037a30,0x08037a31\n"
-        ".global RetailCall_080142dc\n.thumb_set RetailCall_080142dc,0x080142dd\n"
-        ".global RetailCall_0808b92c\n.thumb_set RetailCall_0808b92c,0x0808b92d\n"
-        ".global RetailCall_08015110\n.thumb_set RetailCall_08015110,0x08015111\n"
-        ".global RetailCall_080161bc\n.thumb_set RetailCall_080161bc,0x080161bd\n");
+asm("\n.global NativeQuantityTextSurface\n.set NativeQuantityTextSurface,0x0600afe0\n\n\n\n\n\n\n");

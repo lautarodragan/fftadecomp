@@ -88,14 +88,3 @@ u32 AdvanceDefinition413ChildHandoffs(void *owner,struct SequenceContext *contex
     }
     return 0;
 }
-__asm__(".global gSceneControl\n.set gSceneControl,0x03000940\n.global gScenePhase\n.set gScenePhase,0x03003860");
-__asm__(".global RetailCall_080035A8\n.thumb_set RetailCall_080035A8,0x080035a9");
-__asm__(".global RetailCall_080D4020\n.thumb_set RetailCall_080D4020,0x080d4021");
-__asm__(".global RetailCall_080D3AC0\n.thumb_set RetailCall_080D3AC0,0x080d3ac1");
-__asm__(".global RetailCall_080D35D8\n.thumb_set RetailCall_080D35D8,0x080d35d9");
-__asm__(".global RetailCall_08005B6C\n.thumb_set RetailCall_08005B6C,0x08005b6d");
-__asm__(".global RetailCall_08005BFC\n.thumb_set RetailCall_08005BFC,0x08005bfd");
-__asm__(".global RetailCall_080E051C\n.thumb_set RetailCall_080E051C,0x080e051d");
-__asm__(".global Definition413FirstCallback\n.thumb_set Definition413FirstCallback,0x0811ef59");
-__asm__(".global Definition413SecondCallback\n.thumb_set Definition413SecondCallback,0x0811f5e1");
-__asm__(".global Definition413ThirdCallback\n.thumb_set Definition413ThirdCallback,0x081204a9");

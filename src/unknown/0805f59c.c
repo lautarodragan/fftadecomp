@@ -5,7 +5,7 @@ extern struct MenuPanelContext *gMenuContext;
 extern u8 *GetPanelData(void *);
 extern unsigned GetPanelTaskState(void *);
 extern void SetPanelTaskState(void *,unsigned);
-__asm__(".global gMenuContext\n.set gMenuContext,0x0200f44c\n.global GetPanelData\n.thumb_set GetPanelData,0x08005bfd\n.global GetPanelTaskState\n.thumb_set GetPanelTaskState,0x08005bad\n.global SetPanelTaskState\n.thumb_set SetPanelTaskState,0x08005ba9");
+
 void SetMenuPanelContinuation(u8 selector,u16 value) {
  u8 *child=0;
  void *handle=0;

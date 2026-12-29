@@ -3,7 +3,7 @@
 typedef signed int s32;
 struct InventoryCountView { u16 item_id; u8 count; u8 unknown03; };
 extern struct InventoryCountView *RetailCall_080cb210(u16,s32 *);
-asm(".global RetailCall_080cb210\n.thumb_set RetailCall_080cb210,0x080cb211");
+
 
 u32 HasNonzeroExtensionInventoryCount(void)
 {

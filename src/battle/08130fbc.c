@@ -1,8 +1,9 @@
 #include "battle/interfaces/08130fbc_bindings.h"
+extern EffectContext PrefixContextView __asm__("Import_08130FBC_PrefixContext");
 u32 ActionDependency_00130FBC(void)
 {
  {
-  EffectContext *prefix = (EffectContext*)0x0200f3f0;
+  EffectContext *prefix = &PrefixContextView;
   if (prefix->descriptor[0] != 28 &&
       (u8)InitialStateGate(prefix->target) != 0)
    return 0;

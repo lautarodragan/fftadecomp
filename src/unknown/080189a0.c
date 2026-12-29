@@ -1,12 +1,12 @@
+#define ADDRESS_02009190 0x02009190
+
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef int s32;
 extern u8 *gNativeDialogWindow;
 extern u32 RefreshNativeWindowTargetSize(void*);
 extern void TransferNativeWindowRectangle(void*,u32,u32,u32,u32,u32,u32,u32);
-__asm__(".global gNativeDialogWindow\n.set gNativeDialogWindow,0x02009190\n"
-        ".global RefreshNativeWindowTargetSize\n.thumb_set RefreshNativeWindowTargetSize,0x080172f1\n"
-        ".global TransferNativeWindowRectangle\n.thumb_set TransferNativeWindowRectangle,0x080157a9");
+
 u32 RefreshNativeDialogTargetBuffer(void) __asm__("Buffer55_000189A0");
 u32 RefreshNativeDialogTargetBuffer(void)
 {
@@ -31,7 +31,7 @@ u32 RefreshNativeDialogTargetBuffer(void)
             y_argument=(u8)signed_y;
         /* Native rematerializes the actual pointer-cell address after the
          * coordinate branch, rather than retaining the old address over it. */
-        root_address=0x02009190;
+        root_address=ADDRESS_02009190;
         asm("" : "+r"(root_address));
         context=*(u8 **)root_address;
         TransferNativeWindowRectangle(pixels,x,y_argument,context[9],context[16],32,

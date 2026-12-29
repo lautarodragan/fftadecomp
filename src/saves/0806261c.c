@@ -10,10 +10,10 @@ extern u8 context_flags;
 extern void PrepareSaveSnapshot(void);
 extern void ClearSelectionSlot(u8 slot);
 typedef char ControllerLayout[sizeof(union ControllerState)==236?1:-1];
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global context_flags\n.set context_flags,0x030028a0");
-asm(".global PrepareSaveSnapshot\n.thumb_set PrepareSaveSnapshot,0x08064e7d");
-asm(".global ClearSelectionSlot\n.thumb_set ClearSelectionSlot,0x08066121");
+
+
+
+
 
 void DispatchSelectionMessagePolicy(void)
 {

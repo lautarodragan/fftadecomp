@@ -1,3 +1,7 @@
+#define ADDRESS_0200F440 0x0200F440
+#define ADDRESS_0836D4B8 0x0836D4B8
+#define ADDRESS_0836D4BC 0x0836D4BC
+
 #include "ffta/unsigned_types.h"
 typedef void (*CopyCallback)(void *, const void *, int);
 extern void CallCopy(void *, const void *, int, CopyCallback);
@@ -7,7 +11,7 @@ extern u32 Divide(u32, u32);
 extern u32 Remainder(u32, u32);
 extern void *NextRequest(void);
 extern void QueueCopy32(void *, const void *, void *, u16);
-__asm__(".global CallCopy\n.thumb_set CallCopy, 0x08142251\n.global CallClear\n.thumb_set CallClear, 0x0814224D\n.global Divide\n.thumb_set Divide, 0x08142AB1\n.global Remainder\n.thumb_set Remainder, 0x08142B29\n.global NextRequest\n.thumb_set NextRequest, 0x0802BA09\n.global QueueCopy32\n.thumb_set QueueCopy32, 0x08000ADD");
+
 void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, u32 input_second, u32 input_compact)
 {
     u32 number = (u16)input_number;
@@ -22,7 +26,7 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
     register u32 third_displacement __asm__("r2");
     /* Retain actual width-limited arguments while constructing context bases. */
     __asm__("" : "+r"(number), "+r"(first_offset), "+r"(second_offset), "+r"(incoming) : "r"(compact));
-    context = *(u8 **)0x0200F440;
+    context = *(u8 **)ADDRESS_0200F440;
     glyphs = context + 0x65C;
     __asm__("" : : "r"(incoming), "r"(glyphs));
     output = incoming;
@@ -31,10 +35,10 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
     third_tile = output + third_displacement;
     __asm__("" : : "r"(third_tile));
     if (number == 0) {
-        ClearCallback *clear_cell = (ClearCallback *)0x0836D4B8;
+        ClearCallback *clear_cell = (ClearCallback *)ADDRESS_0836D4B8;
         CallClear(incoming, 64, *clear_cell);
         {
-            register CopyCallback *cell __asm__("r0") = (CopyCallback *)0x0836D4BC;
+            register CopyCallback *cell __asm__("r0") = (CopyCallback *)ADDRESS_0836D4BC;
             register u32 source_offset __asm__("r2");
             register const u8 *source __asm__("r1");
             register CopyCallback callback __asm__("r3");
@@ -51,7 +55,7 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
     } else {
         u32 digit_offset = (u16)Divide(number, 100) * 32;
         if (digit_offset != 0) {
-            register CopyCallback *cell __asm__("r0") = (CopyCallback *)0x0836D4BC;
+            register CopyCallback *cell __asm__("r0") = (CopyCallback *)ADDRESS_0836D4BC;
             register const u8 *source __asm__("r1");
             register CopyCallback callback __asm__("r3");
             __asm__("" : : "r"(cell));
@@ -62,10 +66,10 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
             CallCopy(output, source, 32, callback);
         }
         else
-            CallClear(output, 32, *(ClearCallback *)0x0836D4B8);
+            CallClear(output, 32, *(ClearCallback *)ADDRESS_0836D4B8);
         digit_offset = (u16)Remainder((u16)Divide(number, 10), 10) * 32;
         if (number > 99 || digit_offset != 0) {
-            register CopyCallback *cell __asm__("r2") = (CopyCallback *)0x0836D4BC;
+            register CopyCallback *cell __asm__("r2") = (CopyCallback *)ADDRESS_0836D4BC;
             register u8 *target __asm__("r0");
             register const u8 *source __asm__("r1");
             register CopyCallback callback __asm__("r3");
@@ -77,7 +81,7 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
             __asm__("" : "+r"(callback));
             CallCopy(target, source, 32, callback);
         } else {
-            register ClearCallback *cell __asm__("r1") = (ClearCallback *)0x0836D4B8;
+            register ClearCallback *cell __asm__("r1") = (ClearCallback *)ADDRESS_0836D4B8;
             register u8 *target __asm__("r0");
             register ClearCallback callback __asm__("r2");
             __asm__("" : : "r"(cell));
@@ -89,7 +93,7 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
         }
         digit_offset = (u16)Remainder(number, 10) * 32;
         {
-            register CopyCallback *cell __asm__("r0") = (CopyCallback *)0x0836D4BC;
+            register CopyCallback *cell __asm__("r0") = (CopyCallback *)ADDRESS_0836D4BC;
             register const u8 *source __asm__("r1");
             register CopyCallback callback __asm__("r3");
             __asm__("" : : "r"(cell));
@@ -100,7 +104,7 @@ void TaskConstructor45_0002BEB0(u8 *scratch, u32 input_number, u32 input_first, 
             CallCopy(third_tile, source, 32, callback);
         }
         {
-            register ClearCallback *cell __asm__("r1") = (ClearCallback *)0x0836D4B8;
+            register ClearCallback *cell __asm__("r1") = (ClearCallback *)ADDRESS_0836D4B8;
             register u8 *target __asm__("r0");
             register ClearCallback callback __asm__("r2");
             __asm__("" : : "r"(cell));

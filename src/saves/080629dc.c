@@ -15,15 +15,15 @@ extern s8 GetConfirmation(void);
 extern void ClearConfirmation(void);
 typedef char ControllerLayout[sizeof(union ControllerState)==0x88c?1:-1];
 typedef char SaveLayout[sizeof(struct SaveImage)==0x21a0?1:-1];
-asm(".global live_save\n.set live_save,0x02000000");
-asm(".global controller\n.set controller,0x0200f450");
-asm(".global PollDisplayCompletion\n.thumb_set PollDisplayCompletion,0x08011861");
-asm(".global GetConfirmation\n.thumb_set GetConfirmation,0x08013381");
-asm(".global ClearConfirmation\n.thumb_set ClearConfirmation,0x08013365");
+
+
+
+
+
 struct SelectedRecord {u16 id:10;u16 unknown10:6;} __attribute__((packed));
 typedef char SelectedRecordLayout[sizeof(struct SelectedRecord)==2?1:-1];
 extern const struct SelectedRecord *GetStoredSelectedRecord(void);
-asm(".global GetStoredSelectedRecord\n.thumb_set GetStoredSelectedRecord,0x08066115");
+
 
 void AdvanceSelectionOptionPolicy(void)
 {

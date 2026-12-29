@@ -4,4 +4,3 @@ u8 ReadPresentSaveSlots(void)
 {
     return gPresentSaveSlots;
 }
-asm(".global gPresentSaveSlots\n.set gPresentSaveSlots,0x030009c8\n");

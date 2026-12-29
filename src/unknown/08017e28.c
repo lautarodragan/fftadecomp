@@ -12,7 +12,7 @@ typedef struct SelectionBoundaryRequest {
 } SelectionBoundaryRequest;
 extern u32 GetSelectionDataLength_08017B50(SelectionData *data);
 extern s16 GetSelectionDataEnd_08017BE8(SelectionData *data);
-__asm__(".global GetSelectionDataLength_08017B50\n.thumb_set GetSelectionDataLength_08017B50, 0x08017b51\n.global GetSelectionDataEnd_08017BE8\n.thumb_set GetSelectionDataEnd_08017BE8, 0x08017be9");
+
 void UpdateSelectionBoundaryFlags(SelectionBoundaryRequest *request) __asm__("SceneTaskDependency_00017E28");
 void UpdateSelectionBoundaryFlags(SelectionBoundaryRequest *request)
 {

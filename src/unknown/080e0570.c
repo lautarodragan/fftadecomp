@@ -23,6 +23,3 @@ u32 PollDefinitionTaskArray(struct TaskNode **tasks, u16 count)
     }
     return complete;
 }
-
-asm(".global IsTaskNodeFinished\n.thumb_set IsTaskNodeFinished,0x08005BB1\n"
-    ".global ReleaseTaskNode\n.thumb_set ReleaseTaskNode,0x08005B59\n");

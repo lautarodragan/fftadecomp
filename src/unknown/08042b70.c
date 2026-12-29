@@ -22,4 +22,3 @@ void BindMenuRowContent(u32 identifier,u32 row,void *buffer,u8 *definition,void 
  else
   DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,caption,1,1);
 }
-asm(".global gSceneContext\n.set gSceneContext,0x03002810\n.global gTextScratch\n.set gTextScratch,0x02003cb0\n.global LoadMenuIconKind0\n.thumb_set LoadMenuIconKind0,0x080cb981\n.global LoadMenuIconKind1\n.thumb_set LoadMenuIconKind1,0x080cb9b1\n.global CopyTiles\n.thumb_set CopyTiles,0x0814186d\n.global DrawText\n.thumb_set DrawText,0x08015111");

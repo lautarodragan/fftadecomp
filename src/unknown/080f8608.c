@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/080008e0_bindings.h"
+#include "symbol-map/unknown_rom.h"
+#include "abi/interfaces/08001fec_bindings.h"
 
 /* Target 0x080F8608, complete [0x080F8608, 0x080F86EA), 226 bytes:
  * f0b584b0061c0d1c141c2988012963d0012902dc002908d05ee08020400081420ed00130814249d056e0a88a20706868a060a11c221d0023e5f782f8e0604be00221605e0422a15e02220092221c10320192174a0292039600220123ddf718fda06121780127381c08400222002800d00422a0680f4900920196142202920c221423e4f7abfce0612178381c08400822002800d01022084804210a43009601210023e7f76ffb20622888013013e00000c0c03908f0c0390818c13908a069ddf735fda061002807d1e069e3f7c3f9e061002801d102202880002004b0f0bc02bc0847
@@ -57,12 +58,12 @@ u32 func_080F8608(void *task, Descriptor080F8608 *descriptor,
         break;
     case 0x100:
         payload->coordinate_child = func_080D6098(payload->x, payload->y,
-            0, 1, 2, payload->unknown_10, (const void *)0x0839C0C0, task);
+            0, 1, 2, payload->unknown_10, (const void *)data_0839C0C0, task);
         object_flags = payload->selector & 1 ? 4 : 2;
         payload->object_child = func_080DCFE4(payload->object,
-            (const void *)0x0839C0F0, 12, 20, object_flags, task, 20);
+            (const void *)data_0839C0F0, 12, 20, object_flags, task, 20);
         record_flags = payload->selector & 1 ? 16 : 8;
-        payload->record_child = func_080DFD8C((const void *)0x0839C118,
+        payload->record_child = func_080DFD8C((const void *)data_0839C118,
             1, record_flags | 4, 0, task);
         descriptor->phase++;
         break;

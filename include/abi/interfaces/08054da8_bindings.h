@@ -10,5 +10,3 @@ struct UnitPoolFlowRoot {
 typedef char UnitPoolPendingOffset[((u32)&((struct UnitPoolFlowRoot *)0)->pending_state == 0x2d38) ? 1 : -1];
 extern struct UnitPoolFlowRoot *gUnitPoolFlowRoot;
 extern void PlayUnitPoolCue(u32);
-__asm__(".global gUnitPoolFlowRoot\n.set gUnitPoolFlowRoot,0x0200f428\n"
-        ".global PlayUnitPoolCue\n.thumb_set PlayUnitPoolCue,0x08141541\n");

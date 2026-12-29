@@ -16,4 +16,3 @@ void SetInitialCurrentLocation(void)
  extracted.raw=current;
  gLocationSave[0x1f69]=extracted.bits.location;
 }
-asm(".global gLocationSave\n.set gLocationSave,0x02000000");

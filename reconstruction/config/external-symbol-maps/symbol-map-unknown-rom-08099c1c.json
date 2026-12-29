@@ -1,9 +1,0 @@
-{
-  "schema": "ffta-external-symbol-map-v1",
-  "symbols": {
-    "ReadUnitCellPolicyFromSignedCoordinates": {
-      "address": 135470049,
-      "kind": "thumb"
-    }
-  }
-}

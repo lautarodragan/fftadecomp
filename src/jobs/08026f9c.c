@@ -67,4 +67,3 @@ void CollectAvailableFlag10AbilityRows(struct AbilityMenuContext *context, struc
 }
 
 /* Symbol-only existing helper binding; no helper body or extra instruction. */
-asm(".global UnitStateEBHasBit3\n.thumb_set UnitStateEBHasBit3,0x080cdb3d");

@@ -13,8 +13,9 @@ struct ProgressionRuntimeContext { u8 unknown_000[0x4dd]; u8 stage; };
 extern struct ProgressionSaveState gSaveData;
 extern u8 GetGameFlag(u16 flag);
 extern s32 SignedModulo(s32 dividend, s32 divisor);
-extern void RegenerateTierContent(void) __asm__("0x080cbf34");
-#define LIVE_PROGRESSION_CONTEXT (*(struct ProgressionRuntimeContext **)0x03002810)
+extern void RegenerateTierContent(void) __asm__("Import_08035E04_RegenerateTierContent");
+extern struct ProgressionRuntimeContext *gContextPointer_03002810 __asm__("Import_08035E04_ContextPointer");
+#define LIVE_PROGRESSION_CONTEXT (gContextPointer_03002810)
 
 /* The numeric flag-to-tier ordering is proven; content names remain unknown. */
 void UpdateFlagDrivenContentTier(void)

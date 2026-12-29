@@ -8,5 +8,3 @@ void ApplyDefinitionRecordTransition(void *record, u16 first, u16 second)
 {
     ApplyRecordTransition(record, first, ((const s8 *)record)[31], second);
 }
-
-asm(".global ApplyRecordTransition\n.thumb_set ApplyRecordTransition,0x809836d\n");

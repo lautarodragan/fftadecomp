@@ -22,4 +22,3 @@ typedef char TurnRosterOffset[((u32)&((struct TurnRosterView*)0)->roster==0xe18)
 extern void (*const gTurnContextClear)(u8*,s32);
 extern void (*volatile const gTurnUnitCopy)(u8*,const u8*,s32);
 extern s32 CollectTurnUnitRecords(const void*,struct TurnUnitRecord**);
-__asm__(".global gTurnContextClear\n.set gTurnContextClear,0x0836d4b8\n.global gTurnUnitCopy\n.set gTurnUnitCopy,0x0836d4bc\n.global CollectTurnUnitRecords\n.thumb_set CollectTurnUnitRecords,0x08099cdd\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251");

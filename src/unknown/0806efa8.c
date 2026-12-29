@@ -8,4 +8,3 @@ void NavigateSelector(u8 *selector,u16 key) {
  }
  RefreshSelector(selector);
 }
-asm(".global RefreshSelector\n.thumb_set RefreshSelector,0x0806ee99");

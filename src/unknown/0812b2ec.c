@@ -16,4 +16,3 @@ void UploadOriginalNamePage(const void *record)
     CopyRecordTable(NamePageWorkspace,(u8)LoadRecordSlot(record,1));
     NamePageCopyRoutine(NamePageShadow,NamePageWorkspace,96);
 }
-asm(".global NamePageWorkspace\n.set NamePageWorkspace,0x02003CB0\n.global NamePageShadow\n.set NamePageShadow,0x03003B20\n.global NamePageCopyRoutine\n.set NamePageCopyRoutine,0x0836D4BC\n.global DecodeRecordAsset\n.thumb_set DecodeRecordAsset,0x080CB869\n.global CopyHalfwords\n.thumb_set CopyHalfwords,0x0814186D\n.global LoadRecordSlot\n.thumb_set LoadRecordSlot,0x080CB7C1\n.global CopyRecordTable\n.thumb_set CopyRecordTable,0x080CB8D5\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n");

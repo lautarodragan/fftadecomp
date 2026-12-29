@@ -1,0 +1,8 @@
+.syntax unified
+.thumb
+.global AppendBattleRecordAddress_0809AC20
+.thumb_set AppendBattleRecordAddress_0809AC20, 0x0809ac21
+.global TraverseBattleCaptureList_080C7CC0
+.thumb_set TraverseBattleCaptureList_080C7CC0, 0x080c7cc1
+.global VisitBattleOwnerWord_0809ABE8
+.thumb_set VisitBattleOwnerWord_0809ABE8, 0x0809abe9

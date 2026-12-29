@@ -7,17 +7,17 @@ struct WorkRam {u8 unknown00[0x3c34];u8 pairs[0][2];};
 typedef char AssertUnitOffsets[(OFF(struct Unit,field214)==214 && OFF(struct Unit,value240)==240 && OFF(struct Unit,counter258)==258 && OFF(struct Unit,counter259)==259 && OFF(struct Unit,key260)==260)?1:-1];
 typedef char AssertPairs[(OFF(struct WorkRam,pairs)==0x3c34)?1:-1];
 extern struct WorkRam WorkRamBase;
-__asm__(".global WorkRamBase\n.set WorkRamBase, 0x02000000");
+
 extern s32 UnitField27HasBit6(const void *unit);
 extern s32 UnitField27HasBit14(const void *unit);
 extern u8 ReadSaveByte(u16 index);
 extern void UpdatePairRecord(u8 key, u8 value, u8 enabled);
-__asm__(".global UpdatePairRecord\n.thumb_set UpdatePairRecord, 0x0802dc61");
-extern u16 DeriveUnitCounterValue(const void *unit);
-__asm__(".global DeriveUnitCounterValue\n.thumb_set DeriveUnitCounterValue, 0x080d2f0d");
 
-__asm__(".global UnitField27HasBit6\n.thumb_set UnitField27HasBit6, 0x080c832d");
-__asm__(".global UnitField27HasBit14\n.thumb_set UnitField27HasBit14, 0x080c82b9");
+extern u16 DeriveUnitCounterValue(const void *unit);
+
+
+
+
 
 /* Preserve repeated status reads and the two distinct counter/flag continuations. */
 u32 UpdateUnitPairCounters(struct Unit *unit, u32 unused1, u32 unused2,

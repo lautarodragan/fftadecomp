@@ -13,7 +13,6 @@ extern u8 CheckD95C(void *);
 extern u8 CheckD9A4(void *);
 extern u8 CheckD9BC(void *);
 
-asm(".global GetContentContext\n.thumb_set GetContentContext,0x8096d7d\n.global CollectRecords\n.thumb_set CollectRecords,0x8099cdd\n.global Check8240\n.thumb_set Check8240,0x80c8241\n.global Check8260\n.thumb_set Check8260,0x80c8261\n.global Check8298\n.thumb_set Check8298,0x80c8299\n.global ReadUnitValue\n.thumb_set ReadUnitValue,0x80c7ea5\n.global CheckD92C\n.thumb_set CheckD92C,0x80cd92d\n.global CheckD95C\n.thumb_set CheckD95C,0x80cd95d\n.global CheckD9A4\n.thumb_set CheckD9A4,0x80cd9a5\n.global CheckD9BC\n.thumb_set CheckD9BC,0x80cd9bd\n");
 unsigned int BranchWhenNoUnexcludedUnitRemains(u16 *position,u8 *command)
 {
     struct Record *records[13];

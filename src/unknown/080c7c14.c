@@ -7,7 +7,7 @@ typedef char SearchSize8[sizeof(struct TreeSearch) == 8 ? 1 : -1];
 /* The traversal's opaque user pointer is this concrete search object here. */
 extern u32 MatchTreeNodeWord(struct TreeNode *node, struct TreeSearch *search);
 extern void TraverseSearchTree(struct TreeContainer *container, TreeSearchVisitor callback, struct TreeSearch *search);
-__asm__(".global MatchTreeNodeWord\n.thumb_set MatchTreeNodeWord,0x080c7e39\n.global TraverseSearchTree\n.thumb_set TraverseSearchTree,0x080c7d19");
+
 struct TreeNode *TreeSearchByWord1(struct TreeContainer *container, u32 word)
 {
     struct TreeSearch search;
