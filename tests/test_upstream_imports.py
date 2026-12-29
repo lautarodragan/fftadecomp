@@ -23,6 +23,15 @@ class ImportProvenanceTests(unittest.TestCase):
             adaptation = r.get('source_layout_adaptation')
             if adaptation is None:
                 self.assertEqual(actual,r['upstream_source_sha256'],r['source'])
+            elif adaptation['schema'] == 'reconstruction-snapshot-refactor-v1':
+                # The snapshot refactor changed the body. Keep the upstream digest as
+                # provenance and require the verified native range hash instead.
+                hashes = {m['name']: m['sha256'] for m in json.loads((ROOT/'data/completed-module-hashes.json').read_text())['modules']}
+                self.assertEqual(adaptation['prior_upstream_body_sha256'], r['upstream_source_sha256'])
+                self.assertEqual(adaptation['current_source_sha256'], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(adaptation['current_body_sha256'], actual)
+                self.assertEqual(adaptation['binary_sha256'], hashes[r['name']])
+                self.assertEqual(r['binary_sha256'], hashes[r['name']])
             else:
                 # Relocated includes and extracted equivalent type declarations
                 # change raw bytes. Retain the immutable upstream digest, and
