@@ -7648,6 +7648,16 @@
       "origin": "upstream_import_with_local_adaptation"
     },
     {
+      "name": "func_080154D8",
+      "entry": "0x080154D8",
+      "rom_offset": 87256,
+      "original_bytes": 720,
+      "kind": "c",
+      "source": "src/text/080154d8.c",
+      "source_sha256": "0b61389f3e7967a7890bc1285ab7750b7e3931b21eca8c160369479596e23a39",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_080157A8",
       "entry": "0x080157A8",
       "rom_offset": 87976,
@@ -10988,6 +10998,16 @@
       "kind": "c",
       "source": "src/graphics/display/0801f1a8.c",
       "source_sha256": "cd54be571991a5ce5dde918142e5498fbcda7c7d88968afe2f71c9d79a65ac60"
+    },
+    {
+      "name": "func_0801F2EC",
+      "entry": "0x0801F2EC",
+      "rom_offset": 127724,
+      "original_bytes": 332,
+      "kind": "c",
+      "source": "src/graphics/display/0801f2ec.c",
+      "source_sha256": "c250acc633f8f942f060bddb99d6baf086797218a7ad3b291225578f0c0c4070",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "Registered39_0001F438",
@@ -63179,6 +63199,10 @@
       "sha256": "9287123d00e4b692ed5e49bfd53c5621946acc7661a299814453b9b0d8bacbf9"
     },
     {
+      "path": "asm/interfaces/080154d8.s",
+      "sha256": "a99732c5d23a1db50e4a3bae35c13df37c15c93c87080b84740176273bcac358"
+    },
+    {
       "path": "asm/interfaces/08015d58.s",
       "sha256": "74797bb39c088118d41944180d9d008f6dd31061059d71872b29e90fae9e370e"
     },
@@ -77215,6 +77239,10 @@
       "sha256": "cd54be571991a5ce5dde918142e5498fbcda7c7d88968afe2f71c9d79a65ac60"
     },
     {
+      "path": "src/graphics/display/0801f2ec.c",
+      "sha256": "c250acc633f8f942f060bddb99d6baf086797218a7ad3b291225578f0c0c4070"
+    },
+    {
       "path": "src/graphics/display/08023fd0.c",
       "sha256": "41a6488a8fc55130cbec4532afb5277dc03cdc7c0b35c9de5ad76f8f07f683ed"
     },
@@ -79629,6 +79657,10 @@
     {
       "path": "src/text/0801539c.c",
       "sha256": "a02368cba4a0db1b1fc48b08668ca212ee4b2fc0f37e21d2fefffd36ee76e831"
+    },
+    {
+      "path": "src/text/080154d8.c",
+      "sha256": "0b61389f3e7967a7890bc1285ab7750b7e3931b21eca8c160369479596e23a39"
     },
     {
       "path": "src/text/08016268.c",

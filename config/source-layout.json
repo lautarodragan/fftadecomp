@@ -5798,6 +5798,15 @@
       "previous_source_sha256": null
     },
     {
+      "name": "func_080154D8",
+      "entry": "0x080154D8",
+      "source": "src/text/080154d8.c",
+      "domain": "text",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_080157A8",
       "entry": "0x080157A8",
       "source": "src/unknown/080157a8.c",
@@ -8352,6 +8361,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/graphics/display/0801f1a8.c",
       "previous_source_sha256": "cd54be571991a5ce5dde918142e5498fbcda7c7d88968afe2f71c9d79a65ac60"
+    },
+    {
+      "name": "func_0801F2EC",
+      "entry": "0x0801F2EC",
+      "source": "src/graphics/display/0801f2ec.c",
+      "domain": "graphics/display",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Registered39_0001F438",

@@ -30,16 +30,6 @@
       "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file."
     },
     {
-      "address": "0x0801F2EC",
-      "rom_offset": 127724,
-      "original_bytes": 332,
-      "module": "func_0801F2EC",
-      "source": "undone/0801F2EC.c",
-      "source_sha256": "2269a8a2ca38386c72f3c84ea47d1576326c2d8cc794c6d7e51f6a28c4c3b4ed",
-      "status": "unmatched_candidate",
-      "note": "Pure C, block loader; 198 of 332 bytes differ (74 with right-nested ORs); register assignment of the buffer/index, details in the file."
-    },
-    {
       "address": "0x08046A4C",
       "rom_offset": 289356,
       "original_bytes": 12756,
