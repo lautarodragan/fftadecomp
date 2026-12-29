@@ -155,3 +155,52 @@ byte (0x080FD6E8: 12 bytes missing, six `ldrb` before `strb` in pair-writing
 loops) is the volatile-bitfield shape of `control_flags.h`: declaring the
 pair bytes `volatile u8 x : 8` in the packed pair struct reproduced all six
 loads. Plain, packed or wider bitfields without `volatile` omit them.
+
+## Two-address destinations (regmove)
+
+Thumb ALU patterns are two-address (`=l` tied to `%0`). Before register
+allocation, regmove rewrites `t = a OP b` into `a = a OP b` when the first
+source operand is an SImode pseudo that dies in the insn, so the output lands
+in that operand's hard register; otherwise the destination stays tied to the
+other operand (often the register that holds a just-loaded constant). Read the
+`.regmove` dump (`-da`) to see which operand a mismatching ANDS/ORRS/ADDS was
+tied to.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x0804C044 (1,168 B): four tests of one flags byte all as `MOVS r0,#k / ANDS r0,r1`, including the last one, after which the flags register is dead | Are the tests reading the field directly (`root->flags & k`) rather than a `u8` local? The QImode load reaches each AND as `(subreg:SI (reg:QI))`, which regmove skips (it needs a REG), so the destination stays on the constant | A `u8 flags = root->flags;` local is an SImode zero-extended pseudo: at its last use regmove retargeted the AND onto it (`ANDS r1,r0`); casts, operand order, `!= 0`, ternaries and wider locals all kept that |
+
+## Reload registers (round-robin)
+
+Constants too large for an ADD immediate (struct offsets past 255, e.g.
+`adds r3,r5,rX` after `ldr rX,=0x20E`) are reloads, not pseudos: combine folds
+the constant into the PLUS and reload picks the register. `allocate_reload_reg`
+walks the spill registers round-robin from the last one it handed out,
+*across the whole function in insn order*, skipping registers live across the
+insn. So a reload's register depends on the reloads of every earlier insn,
+including insns that jump2 later deletes by cross-jumping. The greg dump's
+"Spilling for insn N" lines list the per-insn needs; the final registers are
+in the insn bodies. Post-reload `reload_cse_move2add` then rewrites a later
+constant load into the same register as `subs rX,#d` when it knows rX's value.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x080BF7C4 (1,516 B): `ldr r0,=0x20E` then a fresh `movs r4,#129; lsls r4,#2` (0x204), where the candidate had `ldr r4,=0x20E` and `subs r4,#10` | Does an earlier arm that the original cross-jumps into a shared tail contain the tail's code itself? Writing the phase restore inline in that arm (with its own block-local pointer) instead of `goto` to the shared restore added the deleted copy's reloads (r3, r4), so the next reload wrapped to r0 | Reusing the function-scope `phase` pointer in the inline copy gave the copy different registers, so cross-jumping merged only part of it (28 bytes longer). Statement order, local index/position pointers and local types in the affected block did not change the reload register |
+
+## CSE equivalence paths (diagnostic)
+
+CSE1 carries register/memory equivalences along a path: it follows a taken
+conditional jump into a label that has one use and is preceded by a barrier
+(`-fcse-follow-jumps`, on at -O2), and continues past a skipped `if` block
+(`-fcse-skip-blocks`, invalidating what the block sets). So an else-if chain
+and the code after an `if` without `else` usually share one equivalence
+table with the code before them. Recompiling the candidate's `.i` with
+`-fno-cse-follow-jumps` or `-fno-cse-skip-blocks` is a quick *diagnostic*
+(never a build flag) for whether a substituted register or a forwarded store
+comes from such a path.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x080223B4 (308 B): the original's last token test reads a copy of the cursor and increments the cursor itself; the candidate computes `cursor = input + 2` | With `-fno-cse-follow-jumps` the candidate gave the original `adds r3,#2`. Closed by shubshub `ee15e505` src/080223B4.c: the token reader is an inline taking the cursor *by value* plus `&decoder->input` as an out pointer, and the 0x01 token is written `*++cursor + 3; cursor++;` | Extra taken branches before the chain, a switch for the last three tokens, `input[1]` and a decoder-only signature all kept the substitution |
+| 0x080224E8 (608 B): a stack decoder that inlines 0x08022298's init and 0x080223B4's step in a loop | Reuse the matched siblings' inline helpers verbatim, with the init as its own `static inline` taking the decoder pointer | The same init written directly on the local struct (`decoder.input = input; ...`) differed by 3 instructions |
+| 0x0806F994 (296 B): the original rereads a byte right after storing its increment | The store and reread share the loop top's path (the frame-0 block is skipped), so CSE1 forwards the stored value | `do { } while (0)` / `for (;;) { break; }` around the increment or the test did not break the path |

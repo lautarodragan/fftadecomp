@@ -10,7 +10,13 @@
  * set in both branches of the 0x1B test gives the original 27-path, and
  * width8/icon/first_index as variables assigned in the loop body give the
  * original spill-slot order (see patterns.md, "Spill slots").
- * Previous mixed candidate: git show 0df4c8db:undone/0806F994.c. */
+ * Previous mixed candidate: git show 0df4c8db:undone/0806F994.c.
+ * Near-miss sweep (2026-12-29): CSE1 already forwards the store (the cell
+ * address is a loop-top variable and the frame-0 block is skipped with
+ * skip_blocks, so the increment shares the loop top's EBB). do/while(0) or
+ * for(;;){break;} around the increment or the test did not stop it (r6/r7
+ * swap only); an increment duplicated in both arms rereads but loses the
+ * cell pointer (else arm reuses the top value, no cross-jump, +16 bytes). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

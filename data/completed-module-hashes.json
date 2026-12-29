@@ -5913,6 +5913,18 @@
       "sha256": "09a000037a09a2541676ed06e9cf0fda4490461d1c962cfe9c5c2fa9c19e1971"
     },
     {
+      "name": "func_080223B4",
+      "rom_offset": 140212,
+      "original_bytes": 308,
+      "sha256": "cde325040e393c73fe09f8b2dd491d8d2462b6e593eb35c65a93fe8ced711adf"
+    },
+    {
+      "name": "func_080224E8",
+      "rom_offset": 140520,
+      "original_bytes": 608,
+      "sha256": "339cb27f29903169c4fcf0e689705e5c4b41d6aa85920dfa578d4179c9e5f3ad"
+    },
+    {
       "name": "func_08022748",
       "rom_offset": 141128,
       "original_bytes": 40,
@@ -9415,6 +9427,12 @@
       "rom_offset": 311160,
       "original_bytes": 204,
       "sha256": "5ed20bb60e8d49fe5e700f3826b20e93a6c5ad08baa906ea215cd4bcde819397"
+    },
+    {
+      "name": "CoreRegion_0004C044",
+      "rom_offset": 311364,
+      "original_bytes": 1168,
+      "sha256": "4d9d52a6f5c81182105d92356ba90055dc0454574b9e3ad171660a4eab44747a"
     },
     {
       "name": "func_0804C4D4",
@@ -17851,6 +17869,12 @@
       "rom_offset": 783780,
       "original_bytes": 542,
       "sha256": "43b207b10dcae3a87cc3296e0d5058c48428f8fba945b7754e83f4f51a488cb8"
+    },
+    {
+      "name": "CoreRegion30_000BF7C4",
+      "rom_offset": 784324,
+      "original_bytes": 1516,
+      "sha256": "58843d34bfc25d4b9fe7658036bc0ad7d8a0527d1df515bdb02266ec5a588d1c"
     },
     {
       "name": "CoreRegion30_000BFDB0",
@@ -32967,8 +32991,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "997e1e59041a24f9837008c93457803f9a38f689a1a182a0387f7cc091349f53",
-  "function_table_sha256": "942386c01b021b270193135cd52e8214668d4fba92f001eb2e63d1d64ce08951",
-  "function_range_count": 5773,
+  "module_set_sha256": "75af3e6f8a61d6db6f63c4a92d6c7e7268c6e1761046960a58127c98b2762a09",
+  "function_table_sha256": "e914985e99d574368514a9c86100abc9ce41fa0b180d33f7f32d958c6cdb5f44",
+  "function_range_count": 5777,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

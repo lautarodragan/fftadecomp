@@ -1,13 +1,12 @@
-/* Pure-C candidate, 2 of 1,168 bytes differ: at 0x0804C3B2 the original
- * forms "flags & 8" as MOVS r0,#8 / ANDS r0,r1 (destination tied to the
- * constant, so flags stays live); this source ties it to flags (ANDS r1,r0).
- * Everything else, including the loop/switch half shared with 0813B6A4, is
- * exact. Bindings: undone/0804C044.bindings.s.
- * What closed the earlier register differences: the bob branch assigns x/y
- * locals before its call; the modulo stores go through a block-local root
- * pointer; the post-call flag tests read gMarkerRoot directly.
- * Tried for the last AND: (u8)/(u32)/(s32) casts, 8 & flags, != 0, ternary,
- * marker->flags, u16/s16 flags, dropping the u8 hidden temporary. */
+/* 0x0804C044 (1,168 bytes): per-frame draw of the restore-display records
+ * (frame animation, single sprites, direct lists) followed by the marker
+ * cursor (swing or bob animation). The loop/switch half is shared with
+ * 0x0813B6A4.
+ * The four marker flag tests read gMarkerRoot's flags byte through the
+ * captured root each time (no local copy): a QImode load used through a
+ * subreg is not a regmove candidate, so each AND result stays tied to the
+ * constant register as in the original (MOVS r0,#8 / ANDS r0,r1). A u8 local
+ * let regmove retarget the last AND onto the dying flags register. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -83,7 +82,6 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
     u16 ordinal = 0;
     u16 single_sprite[4];
     MarkerState *marker;
-    u8 flags;
     u8 *phase;
     s32 swing;
     s32 x;
@@ -219,11 +217,10 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
             0,0,0,0,0,0,0);
     }
     marker = gMarkerRoot;
-    flags = marker->flags;
-    if (flags & 1) {
-        if (!(flags & 0x10)) {
-            if (!(flags & 0x80)) {
-                if (flags & 8) {
+    if (marker->flags & 1) {
+        if (!(marker->flags & 0x10)) {
+            if (!(marker->flags & 0x80)) {
+                if (marker->flags & 8) {
                     x = marker->slots[marker->selection].x + gMarkerSwingOffsets[marker->phase];
                 } else {
                     s32 left = marker->slots[marker->selection].x;

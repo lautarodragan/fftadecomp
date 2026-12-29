@@ -257,6 +257,48 @@
       ],
       "document": "contribution-imports.md",
       "heading": "Re-check the upstream head, including parked files"
+    },
+    {
+      "id": "regmove",
+      "keywords": [
+        "regmove",
+        "two-address",
+        "ands destination",
+        "operand order",
+        "tied operand",
+        "destination register",
+        "目标寄存器"
+      ],
+      "document": "patterns.md",
+      "heading": "Two-address destinations (regmove)"
+    },
+    {
+      "id": "reloadrr",
+      "keywords": [
+        "reload register",
+        "round-robin",
+        "spill register",
+        "move2add",
+        "constant register",
+        "cross-jump",
+        "重载寄存器"
+      ],
+      "document": "patterns.md",
+      "heading": "Reload registers (round-robin)"
+    },
+    {
+      "id": "csepath",
+      "keywords": [
+        "cse path",
+        "follow jumps",
+        "skip blocks",
+        "forwarded store",
+        "reread",
+        "copy propagation",
+        "公共子表达式"
+      ],
+      "document": "patterns.md",
+      "heading": "CSE equivalence paths (diagnostic)"
     }
   ]
 }

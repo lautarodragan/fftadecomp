@@ -1,13 +1,12 @@
-/* Lane E (2026-12-29) status: one register choice away from exact.
- * Pure C, no inline asm.  The weapon_19 / selection arms now store their
- * status directly and `return 1` (the original cross-jumps the first arm into
- * the shared `strh r0,[r2]` at 0x080BFD90); the per-arm phase locals are what
- * let loop optimization hoist &PHASE into r8.  Remaining difference, case 4
- * "previous < distance" block (0x080BFD18): the original loads 0x20E into r0
- * and builds 0x204 with MOVS/LSLS; this source loads 0x20E into r4 and
- * reload CSE derives 0x204 as `subs r4,#10`, which shifts the rest by 4 bytes.
- * Tried without effect: statement order in that block, a local positions
- * pointer, `positions + index` forms, local types/order in case 4. */
+/* 0x080BF7C4 (1,516 bytes): position-search evaluator for equipped weapon
+ * kinds 13, 14 and 19.
+ * The "previous == distance" arm restores the saved phase itself instead of
+ * jumping to the shared restore: jump2 later cross-jumps that copy into the
+ * shared tail, but its reloads (0x1B8 in r3, 0x1BC in r4) have already
+ * advanced reload's round-robin spill register, which is what puts the next
+ * block's 0x20E reload in r0 as in the original. With a goto the next reload
+ * landed in r4 and the following 0x204 became `subs r4,#10`. The copy uses
+ * its own phase pointer so that it gets the same registers as the tail. */
 /* Upstream reuse/adaptation: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c Parked/080BF7C4/080BF7C4.c; retained T04 adaptation. Complete 1516-byte range, currently nonexact. */
 #ifndef GUARD_BATTLE_POSITION_SEARCH_H
 #define GUARD_BATTLE_POSITION_SEARCH_H
@@ -323,8 +322,11 @@ activate_scoring:
         if (previous == distance && previous != 0) {
             s32 score = func_080BE3B8(search, search->start_x, search->start_y);
             if (score > func_080BE3B8(search, (*position_field)[*index_field].x, (*position_field)[*index_field].y)) {
+                SearchPhase *restored_phase;
                 ++WEAPON(search).index;
-                goto restore_scored_phase;
+                restored_phase = &PHASE(search);
+                restored_phase->status = WEAPON(search).phase_stack[--restored_phase->depth];
+                break;
             }
         }
         if (previous < distance) {
@@ -336,7 +338,6 @@ activate_scoring:
         }
 advance_scored_position:
         ++WEAPON(search).index;
-restore_scored_phase:
         phase = &PHASE(search);
         phase->status = WEAPON(search).phase_stack[--phase->depth];
         break;

@@ -8867,6 +8867,24 @@
       "previous_source_sha256": "27c9451109fd878bbf7d28d820516961a883c4a18c01572d34b69727a020b051"
     },
     {
+      "name": "func_080223B4",
+      "entry": "0x080223B4",
+      "source": "src/engine/080223b4.c",
+      "domain": "engine",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080224E8",
+      "entry": "0x080224E8",
+      "source": "src/engine/080224e8.c",
+      "domain": "engine",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_08022748",
       "entry": "0x08022748",
       "source": "src/unknown/08022748.c",
@@ -14121,6 +14139,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/vendor/shubshub/0804bf78.c",
       "previous_source_sha256": "b79cc33391c0b1ff19c65437591f83eb80f452d58970d1972bd7b77cad07ef8b"
+    },
+    {
+      "name": "CoreRegion_0004C044",
+      "entry": "0x0804C044",
+      "source": "src/unknown/0804c044.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0804C4D4",
@@ -26775,6 +26802,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/080bf5a4.c",
       "previous_source_sha256": "d89f686533797b129bedb922ed6b2ae8fe64ee54acc3a9a988bc7aa6c6a602ea"
+    },
+    {
+      "name": "CoreRegion30_000BF7C4",
+      "entry": "0x080BF7C4",
+      "source": "src/battle/position-search/080bf7c4.c",
+      "domain": "battle/position-search",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreRegion30_000BFDB0",

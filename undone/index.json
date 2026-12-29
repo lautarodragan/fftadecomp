@@ -64,16 +64,6 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080223B4",
-      "rom_offset": 140212,
-      "original_bytes": 308,
-      "module": "func_080223B4",
-      "source": "undone/080223B4.c",
-      "source_sha256": "43f117b4bfff4595008c26f774a51d496505ad9fbcd001bf38e11d81338b337c",
-      "status": "unmatched_candidate",
-      "note": "Uncatalogued, unreferenced. Pure C, 4 of 308 bytes differ (copy direction of the input pointer)."
-    },
-    {
       "address": "0x0803197C",
       "rom_offset": 203132,
       "original_bytes": 13080,
@@ -121,17 +111,6 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x0804C044",
-      "rom_offset": 311364,
-      "original_bytes": 1168,
-      "module": "CoreRegion_0004C044",
-      "source": "undone/0804C044.c",
-      "source_sha256": "292a2d61adf21fd27cef1c26d83eb56929b0da1300d4e63ba24b9ac0882f07f7",
-      "status": "unmatched_candidate",
-      "bindings": "undone/0804C044.bindings.s",
-      "note": "Pure C, 2 of 1168 bytes differ (destination register of one AND); see the source header."
-    },
-    {
       "address": "0x0804DF08",
       "rom_offset": 319240,
       "original_bytes": 254,
@@ -166,7 +145,7 @@
       "original_bytes": 296,
       "module": "CoreRegion_0006F994",
       "source": "undone/0806F994.c",
-      "source_sha256": "7f3a5923287d1526694e964bf2b692971ea8956cea6e4193af004a1d503c49f4",
+      "source_sha256": "a812ca691744e9108aab028811add217f660d3d8cd917bd591494424917605d3",
       "status": "unmatched_candidate",
       "note": "Pure C, same size, one residual: a post-store byte reread the source folds (see file header)."
     },
@@ -328,16 +307,6 @@
       "source": "undone/080B8414.c",
       "source_sha256": "4f2ec32d4cc6920e68d9ebe0b3d2224717d3b7a6dec988b0e2698c8ed1be9c11",
       "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x080BF7C4",
-      "rom_offset": 784324,
-      "original_bytes": 1516,
-      "module": "CoreRegion30_000BF7C4",
-      "source": "undone/080BF7C4.c",
-      "source_sha256": "aa2fef174e8e545919d9d72eba93e9500bfdae44ba39bbac9b848e579b756f4f",
-      "status": "unmatched_candidate",
-      "note": "Pure-C candidate, 4 bytes short; one constant register choice differs (see the source header)."
     },
     {
       "address": "0x080D241C",

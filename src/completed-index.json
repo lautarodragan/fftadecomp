@@ -11764,6 +11764,26 @@
       "upstream_source_sha256": "5f71a26c09c4625676971909d05ac9e6d6651b6437058275a937baa4497045f0"
     },
     {
+      "name": "func_080223B4",
+      "entry": "0x080223B4",
+      "rom_offset": 140212,
+      "original_bytes": 308,
+      "kind": "c",
+      "source": "src/engine/080223b4.c",
+      "source_sha256": "85a688c2366ec78f751482e8963934d1fef802393c75e1c80e1a9e6ca86736aa",
+      "origin": "upstream_import_with_local_adaptation"
+    },
+    {
+      "name": "func_080224E8",
+      "entry": "0x080224E8",
+      "rom_offset": 140520,
+      "original_bytes": 608,
+      "kind": "c",
+      "source": "src/engine/080224e8.c",
+      "source_sha256": "2d4699cf80e4f015b403f44c15651748aa54a71f8f596a40ea6a8c06d5216abb",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_08022748",
       "entry": "0x08022748",
       "rom_offset": 141128,
@@ -18376,6 +18396,16 @@
       "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
       "upstream_source": "src/0804BF78.c",
       "upstream_source_sha256": "09b37cdecb7dd889576d2e2d40b69b9e86bc67eebaba03baae0882e6d7fe2257"
+    },
+    {
+      "name": "CoreRegion_0004C044",
+      "entry": "0x0804C044",
+      "rom_offset": 311364,
+      "original_bytes": 1168,
+      "kind": "c",
+      "source": "src/unknown/0804c044.c",
+      "source_sha256": "cc02977c5b1b4340d6d1115e32dae9cd1d02b0fa18fa30660989337aa9d23a6c",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "func_0804C4D4",
@@ -34134,6 +34164,16 @@
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080BF5A4.c",
       "upstream_source_sha256": "ea8193c16f4716e9c0d73233bab490652846c9410bcff04e5ad3c31acabd99ea"
+    },
+    {
+      "name": "CoreRegion30_000BF7C4",
+      "entry": "0x080BF7C4",
+      "rom_offset": 784324,
+      "original_bytes": 1516,
+      "kind": "c",
+      "source": "src/battle/position-search/080bf7c4.c",
+      "source_sha256": "a17ed1ac82b6ae9d42b220d5f4ab39849551776b4e0f4f6793d2b77262a731b6",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreRegion30_000BFDB0",
@@ -63979,6 +64019,10 @@
       "sha256": "6281b22145bff9bc9abf1fb2b23cc2e62e86aa5568c8221c995521ad0005a86c"
     },
     {
+      "path": "asm/interfaces/0804c044.s",
+      "sha256": "e801b896b5fa5b1a67cc81a4fe980154f36771ee5533623b085b7cb0ccc5c2b5"
+    },
+    {
       "path": "asm/interfaces/0804c888.s",
       "sha256": "8beda56787f1f62ea92885d1ac9908cd39a9f2e65eeccc5d7f141e8b550d0cd0"
     },
@@ -67237,6 +67281,10 @@
     {
       "path": "asm/interfaces/080bf5a4.s",
       "sha256": "c7d284c4fcb354a7ec1acee89313bf790edbd166d96f792b06724faf4306370d"
+    },
+    {
+      "path": "asm/interfaces/080bf7c4.s",
+      "sha256": "f332069d44758d6faf6d36bab2b263143907e8b212a407311f1ec5baab618772"
     },
     {
       "path": "asm/interfaces/080bfdb0.s",
@@ -75271,6 +75319,10 @@
       "sha256": "6f8ee177514a57590cb1d8a195b4294857f0c6b591d965099bad15fb71bec8fc"
     },
     {
+      "path": "src/battle/position-search/080bf7c4.c",
+      "sha256": "a17ed1ac82b6ae9d42b220d5f4ab39849551776b4e0f4f6793d2b77262a731b6"
+    },
+    {
       "path": "src/battle/position-search/080c01d0.c",
       "sha256": "e1da66ee3c7dcefe0abf8e4e52b107ffb4081a5a302be751adf647bfaa8f69c8"
     },
@@ -75385,6 +75437,14 @@
     {
       "path": "src/engine/08022298.c",
       "sha256": "27c9451109fd878bbf7d28d820516961a883c4a18c01572d34b69727a020b051"
+    },
+    {
+      "path": "src/engine/080223b4.c",
+      "sha256": "85a688c2366ec78f751482e8963934d1fef802393c75e1c80e1a9e6ca86736aa"
+    },
+    {
+      "path": "src/engine/080224e8.c",
+      "sha256": "2d4699cf80e4f015b403f44c15651748aa54a71f8f596a40ea6a8c06d5216abb"
     },
     {
       "path": "src/engine/08024ad8.c",
@@ -83509,6 +83569,10 @@
     {
       "path": "src/unknown/0804bf74.c",
       "sha256": "69b87da35bf6251c53dbe082812045d4612d10a33d351d0cd3e0d314ca51e8c7"
+    },
+    {
+      "path": "src/unknown/0804c044.c",
+      "sha256": "cc02977c5b1b4340d6d1115e32dae9cd1d02b0fa18fa30660989337aa9d23a6c"
     },
     {
       "path": "src/unknown/0804c4d4.c",
