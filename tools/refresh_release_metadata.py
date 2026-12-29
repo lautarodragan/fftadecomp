@@ -7,14 +7,17 @@ Run after `tools/build_completed.py` succeeded for exactly the modules in
 * data/completed-function-hashes.csv and data/completed-module-hashes.json
 * data/completed-build-validation.json (build facts, input hashes, prior proof)
 * config/source-layout.json rows (added/removed modules; existing rows kept)
-* data/upstream-imports.json selection totals
+* data/upstream-imports.json selection totals and its entries for imports with a
+  local adaptation (data/upstream-imports.csv likewise)
 
 then run `python3 tools/update_source_progress.py`. It never compiles and never
 writes a ROM. Lanes that rebase onto each other re-run the integrated build and
 this script instead of merging these files by hand.
 """
 import argparse
+import csv
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -22,6 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = 0x08000000
+ADAPTED = 'upstream_import_with_local_adaptation'
 RETAIL = '43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19'
 
 
@@ -95,7 +99,42 @@ def main():
     imports = json.loads(imports_path.read_text())
     imports['published_completed_original_bytes'] = sum(r['original_bytes'] for r in index['modules'])
     imports['published_completed_modules'] = len(index['modules'])
+    # Modules imported with a local adaptation (pinned include paths, an
+    # initializer read from its ROM constant, ...) carry their provenance in
+    # the manifest; the attribution ledger is regenerated from it so every
+    # imported range stays credited to upstream.
+    sources = {r['name']: r for r in index['modules']}
+    adapted = []
+    for m in sorted(config['modules'], key=lambda m: m['offset']):
+        if m.get('origin') != ADAPTED:
+            continue
+        adapted.append({'name': m['name'], 'entry': f'0x{BASE + m["offset"]:08X}', 'rom_offset': m['offset'],
+                        'original_bytes': m['size'], 'kind': m['kind'], 'source': m['source'],
+                        'source_sha256': sources[m['name']]['source_sha256'], 'origin': ADAPTED,
+                        'upstream_repository': m['upstream_repository'], 'upstream_commit': m['upstream_commit'],
+                        'upstream_source': m['upstream_source'], 'upstream_source_sha256': m.get('upstream_source_sha256'),
+                        'validation': 'whole_range_and_final_image_verified', 'binary_sha256': m['binary_sha256'],
+                        'local_adaptation': 'source_header_documented'})
+    entries = [e for e in imports['entries'] if e.get('origin') != ADAPTED] + adapted
+    entries.sort(key=lambda e: e['rom_offset'])
+    imports['entries'] = entries
+    imports['total_attributed_import_functions'] = len(entries)
+    imports['total_attributed_import_original_bytes'] = sum(e['original_bytes'] for e in entries)
+    imports['adapted_import_functions'] = len(adapted)
+    imports['adapted_import_original_bytes'] = sum(e['original_bytes'] for e in adapted)
     imports_path.write_text(json.dumps(imports, indent=2) + '\n')
+    csv_path = REPO / 'data/upstream-imports.csv'
+    with csv_path.open(newline='') as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        rows = [r for r in reader if r['origin'] != ADAPTED]
+    rows += [{k: e.get(k) or '' for k in fields} for e in adapted]
+    rows.sort(key=lambda r: int(r['entry'], 16))
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=fields, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    csv_path.write_text(out.getvalue())
 
     validation_path = REPO / 'data/completed-build-validation.json'
     prior_bytes = git('show', 'HEAD:data/completed-build-validation.json')

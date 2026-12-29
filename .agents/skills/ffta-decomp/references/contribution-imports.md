@@ -47,6 +47,12 @@ source hash, local adaptation, license and validation result. Update
 `data/upstream-imports.json` / CSV according to the existing schema. Deduplicate
 original ranges, and report attributed imports separately from independent work.
 Do not inflate progress by counting variant files, repeated gates or overlap.
+Modules with origin `upstream_import_with_local_adaptation` (pinned include
+paths, an initializer read from its ROM constant) keep their provenance in the
+manifest's `upstream_*` fields and the source header;
+`tools/refresh_release_metadata.py` regenerates their ledger entries from the
+manifest, and `tests/test_upstream_imports.py` fails if one is missing. Until
+2026-12-29 these 120 modules (76,994 B) were not credited in the ledger totals.
 
 ### Re-check the upstream head, including parked files
 

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
+ORIGINS = ('upstream_import', 'upstream_import_with_local_adaptation')
 class ImportProvenanceTests(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT/'data/upstream-imports.json').read_text())
@@ -12,7 +13,7 @@ class ImportProvenanceTests(unittest.TestCase):
     def test_csv_and_json_identify_same_entries(self):
         with (ROOT/'data/upstream-imports.csv').open() as f: rows=list(csv.DictReader(f))
         self.assertEqual({r['entry'] for r in rows}, {r['entry'] for r in self.data['entries']})
-        self.assertTrue(all(r['origin']=='upstream_import' for r in rows))
+        self.assertTrue(all(r['origin'] in ORIGINS for r in rows))
     def test_sources_preserve_upstream_identity_or_verified_layout_equivalence(self):
         rows=[r for r in self.data['entries'] if r['upstream_commit']==self.data['latest_import_commit']]
         for r in rows:
@@ -57,6 +58,18 @@ class ImportProvenanceTests(unittest.TestCase):
         config={r['name']:r for r in json.loads((ROOT/'config/completed-build.json').read_text())['modules']}
         for r in self.data['entries']:
             for source in (idx,config):
-                self.assertEqual(source[r['name']]['origin'],'upstream_import')
-                self.assertEqual(source[r['name']]['upstream_commit'],r['upstream_commit'])
+                self.assertEqual(source[r['name']]['origin'],r['origin'])
+                self.assertIn(r['origin'],ORIGINS)
+                if source is config or r['origin']=='upstream_import':
+                    self.assertEqual(source[r['name']]['upstream_commit'],r['upstream_commit'])
+    def test_every_adapted_import_is_credited(self):
+        # tools/refresh_release_metadata.py regenerates these entries from the manifest.
+        config=json.loads((ROOT/'config/completed-build.json').read_text())['modules']
+        entries={r['name']:r for r in self.data['entries']}
+        for m in config:
+            if m.get('origin')!='upstream_import_with_local_adaptation': continue
+            e=entries.get(m['name'])
+            self.assertIsNotNone(e,m['name'])
+            self.assertEqual((e['rom_offset'],e['original_bytes'],e['upstream_commit'],e['upstream_source']),
+                             (m['offset'],m['size'],m['upstream_commit'],m['upstream_source']))
 if __name__=='__main__':unittest.main()

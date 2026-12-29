@@ -12,11 +12,11 @@
   "modules": 5558,
   "historical_catalogue_bytes": 1203130,
   "verified_source_extension_bytes": 174504,
-  "upstream_import_original_bytes": 699560,
+  "upstream_import_original_bytes": 776554,
   "denominator_id": "c60645787d847dfcf74110631103b971cdb397d04050d470280f735141c581ec",
   "inputs": {
     "src/completed-index.json": "8ba32190a46c95d9553a730fb5fbe7ffeadb107976884c3253838525f3ac85a5",
-    "data/completed-build-validation.json": "e1eabd9593cd6a30bd12582f8715cb99c4e3a7367f6a82697dbb456934864dc9",
+    "data/completed-build-validation.json": "d50119408661e80d1b1e057a7048fc49da36048983a0c0f9b86964bc225f9594",
     "data/original-code-catalogue.json": "bbe048ae88ca6ed92864807156f922ae7553aba82fd1fd490b197a74cc4db244"
   }
 }
