@@ -18,6 +18,20 @@ python3 tools/build_completed.py \
   --jobs 2
 ```
 
+On a fresh Debian/Ubuntu container the prerequisites are
+`apt-get install -y python3 clang make binutils-arm-none-eabi git`; the
+submodule step needs network access to github.com, and `bootstrap.py` compiles
+agbcc locally with the host `clang` (`--cc` overrides it; about 10 s). `--jobs` accepts 1 to 4. On a
+4-core container the full build of the 4,146 published modules takes about two
+minutes. The output/report parent directories are created if missing.
+
+The Python test suite also needs the asm-differ diagnostics: run
+`git submodule update --init vendor/asm-differ`, `python3 -m venv build/asmdiff-venv`,
+`build/asmdiff-venv/bin/python -m pip install -r tools/asmdiff-requirements.txt pytest`,
+then `build/asmdiff-venv/bin/python -m pytest -q tests`. With system Python
+and no venv, 26 diagnostic tests fail (`watchdog` missing or asm-differ not
+initialized).
+
 All three paths must be distinct and outside this checkout. Output and report paths must not already exist. ROMs are never downloaded, bundled, or committed. The build refuses a different revision, modified published source/header hash, nonexact module, incorrect entry point, size mismatch, or byte mismatch. No failure falls back to reference bytes for a selected module.
 
 The source index and build manifest are a frozen release pair. Intentional source changes require updating their hashes and then passing the same retail comparison; they do not qualify merely because the index was edited.
