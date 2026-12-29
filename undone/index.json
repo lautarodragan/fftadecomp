@@ -146,7 +146,8 @@
       "module": "SceneNestedState_00069658",
       "source": "undone/08069658.c",
       "source_sha256": "38bbc48f3196bc4370c68dc3b41d51c6d143c1049fd18e3c0530408fe1891bbc",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "Sibling: src/inventory/0806b6d0.c (the sell sub-task, exact, pure C, same 256-entry switch shape). Of the candidate 21 case bodies none matches; differences are temporary registers, statement order and short vs long branches to the common tail. -100 bytes."
     },
     {
       "address": "0x0806D664",
@@ -175,7 +176,7 @@
       "source": "undone/0807A094.c",
       "source_sha256": "54d2d4e1d6b2c227cb6bb98ccb48f944421cba250fb9a5ef275e3d13d3c96bb2",
       "status": "unmatched_candidate",
-      "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618)."
+      "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618). Later: the sibling source with `first` scoped to the unfiltered branch and extra_phase pinned to r9 reproduces all five mode arms except scratch registers, but its output loops then diverge (indexed bank rows, re-read item bytes); swapping in loops written from the disassembly brings the arms back to the q.c state. No combination converged."
     },
     {
       "address": "0x0807C28C",
@@ -184,7 +185,8 @@
       "module": "CoreScene34_0007C28C",
       "source": "undone/0807C28C.c",
       "source_sha256": "26c7da70c7d508677e231f64aab4e607aa0118556468f9056b3ebfcd3d91cf9d",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "Calls: 0x080CD0EC (EnumerateEquipmentAbilities), gAbilityScene = 0x03002818. A plain-C rewrite without asm is 84 bytes short: the original re-reads gAbilityScene after every store and spills most cursors (frame 0x52C); the asm-constrained candidate is 48 bytes short."
     },
     {
       "address": "0x0807D240",
@@ -192,8 +194,9 @@
       "original_bytes": 1706,
       "module": "CoreScene34_0007D240",
       "source": "undone/0807D240.c",
-      "source_sha256": "2a9be5f116fb7a3678056353c977dd3fd19c00d4305bf9f5b7555fc013c92562",
-      "status": "unmatched_candidate"
+      "source_sha256": "d5d7917d00e301ede97d8c11e3e6d5b270fe11c1cb0e79c9429a2ed80c818488",
+      "status": "unmatched_candidate",
+      "note": "Pure C, 30 bytes short; register choice and cross-jumped *state stores remain (see file header)."
     },
     {
       "address": "0x08082AEC",
