@@ -8219,6 +8219,24 @@
       "previous_source_sha256": "fc8e9c091d885b91e513e587ac9c9791f245123df06ae080180c0ae0d935590c"
     },
     {
+      "name": "func_08020FFC",
+      "entry": "0x08020FFC",
+      "source": "src/unknown/08020ffc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08021000",
+      "entry": "0x08021000",
+      "source": "src/unknown/08021000.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Remaining38_00021004",
       "entry": "0x08021004",
       "source": "src/unknown/08021004.c",
@@ -8361,6 +8379,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08021a3c.c",
       "previous_source_sha256": "ccf3720e48b3056917620627ea739ce652636703e7a43a371ea6ee97cd2d16b8"
+    },
+    {
+      "name": "func_08021AC4",
+      "entry": "0x08021AC4",
+      "source": "src/unknown/08021ac4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreDependency29_00021AD0",
@@ -8559,6 +8586,15 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/08021da8.c",
       "previous_source_sha256": "3ffdecc5fa194b1098b10fabe362f805bb7c805f5365525d0b5f5afaa4587aff"
+    },
+    {
+      "name": "func_08021DDC",
+      "entry": "0x08021DDC",
+      "source": "src/unknown/08021ddc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "BattleDependency_00021DE0",
@@ -10154,6 +10190,15 @@
       "previous_source_sha256": "7d16096f6de5e2ce14b8586ba8a296446caf773aa0575521ad00305f208ed85e"
     },
     {
+      "name": "func_08029508",
+      "entry": "0x08029508",
+      "source": "src/unknown/08029508.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_00029514",
       "entry": "0x08029514",
       "source": "src/unknown/08029514.c",
@@ -10271,6 +10316,15 @@
       "previous_source_sha256": "87118b56ff0add7fa01ac0c878ced31dcd51bfa677de170294dc6c330014232f"
     },
     {
+      "name": "func_08029D38",
+      "entry": "0x08029D38",
+      "source": "src/unknown/08029d38.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreGlobal36_00029D48",
       "entry": "0x08029D48",
       "source": "src/unknown/08029d48.c",
@@ -10332,6 +10386,24 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0802a290.c",
       "previous_source_sha256": "35fc2fab91bfddef6008318aeea8001f497b2be277d1b45ff7ebb4f3229134d7"
+    },
+    {
+      "name": "func_0802A2B8",
+      "entry": "0x0802A2B8",
+      "source": "src/unknown/0802a2b8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0802A2BC",
+      "entry": "0x0802A2BC",
+      "source": "src/unknown/0802a2bc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "SceneTaskDependency_0002A2C0",
@@ -10604,6 +10676,15 @@
       "previous_source_sha256": "1a5e6cfa424fbe440ef4d5ffeddc5b3c8135a1baca475393b49880acfcc71cda"
     },
     {
+      "name": "func_0802B560",
+      "entry": "0x0802B560",
+      "source": "src/unknown/0802b560.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "SceneTaskDependency_0002B56C",
       "entry": "0x0802B56C",
       "source": "src/unknown/0802b56c.c",
@@ -10611,6 +10692,15 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/0802b56c.c",
       "previous_source_sha256": "4272fe504fa43d6e967ae0e2d638c53e0f400aa2f1b35df6dcf74b8dd1ba6eff"
+    },
+    {
+      "name": "func_0802B578",
+      "entry": "0x0802B578",
+      "source": "src/unknown/0802b578.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "SceneTaskDependency_0002B584",
@@ -11070,6 +11160,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0802d72c.c",
       "previous_source_sha256": "2d38db08b606bb197225a2340560d89c7026a8abcc3d7c38d46042c688ca853e"
+    },
+    {
+      "name": "func_0802D750",
+      "entry": "0x0802D750",
+      "source": "src/unknown/0802d750.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreFrontier_0002D764",
@@ -11675,6 +11774,15 @@
       "previous_source_sha256": "1b11744a0d5b0ad73bdefe8ed9c6ed04151046fdae1c1dac7f1e24a9b1ec40e1"
     },
     {
+      "name": "func_08031720",
+      "entry": "0x08031720",
+      "source": "src/unknown/08031720.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegion_0003172C",
       "entry": "0x0803172C",
       "source": "src/unknown/0803172c.c",
@@ -11745,6 +11853,24 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/08034e88.c",
       "previous_source_sha256": "9fc29e99c6f72c017a04e313371dc7b03526b7ddf361eabad0e0319084f9fc94"
+    },
+    {
+      "name": "func_08034FF4",
+      "entry": "0x08034FF4",
+      "source": "src/unknown/08034ff4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08034FF8",
+      "entry": "0x08034FF8",
+      "source": "src/unknown/08034ff8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "ParityUpstream_08034FFC",
@@ -12431,6 +12557,15 @@
       "previous_source_sha256": "e5a29586a1459af12cc0e877cc4e81dbc67592608fc8536f59f2ac94df8d74f4"
     },
     {
+      "name": "func_08038540",
+      "entry": "0x08038540",
+      "source": "src/unknown/08038540.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_038564",
       "entry": "0x08038564",
       "source": "src/unknown/08038564.c",
@@ -13095,6 +13230,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0804082c.c",
       "previous_source_sha256": "f67bc93e3b53da08ca468c382c1ee2f0335a515c8a3153cfb81ba95d7fc25351"
+    },
+    {
+      "name": "CoreRegion_00040B70",
+      "entry": "0x08040B70",
+      "source": "src/menus/rows/08040b70.c",
+      "domain": "menus/rows",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreRegion_00040D3C",
@@ -13943,6 +14087,24 @@
       "previous_source_sha256": "51d2ee930893cf185a32d131be8cde29eb40fd81af839f1e63e3137b7d78b4c4"
     },
     {
+      "name": "func_0804BF70",
+      "entry": "0x0804BF70",
+      "source": "src/unknown/0804bf70.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0804BF74",
+      "entry": "0x0804BF74",
+      "source": "src/unknown/0804bf74.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "ParityUpstream_0804BF78",
       "entry": "0x0804BF78",
       "source": "src/vendor/shubshub/0804bf78.c",
@@ -14040,6 +14202,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0804c7a0.c",
       "previous_source_sha256": "e4c74369b171248e1a1633ba5d6e462992968736cd42d4326c762daf6e6e8770"
+    },
+    {
+      "name": "func_0804C7B4",
+      "entry": "0x0804C7B4",
+      "source": "src/unknown/0804c7b4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0804C7C8",
@@ -14355,6 +14526,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0804e014.c",
       "previous_source_sha256": "f387084073a7355db730a742ab7cabf19d4cbf621b6541b0fc9e5fa2cfd609c0"
+    },
+    {
+      "name": "func_0804E030",
+      "entry": "0x0804E030",
+      "source": "src/graphics/0804e030.c",
+      "domain": "graphics",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0804E05C",
@@ -15662,6 +15842,15 @@
       "previous_source_sha256": "c71e0fd6749e0daf3e8b9cb9fc6885ffda1681d5df060a96cfff57d0314030b7"
     },
     {
+      "name": "func_08057CC0",
+      "entry": "0x08057CC0",
+      "source": "src/unknown/08057cc0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreClosure31_00057CDC",
       "entry": "0x08057CDC",
       "source": "src/engine/08057cdc.c",
@@ -15759,6 +15948,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0805862c.c",
       "previous_source_sha256": "85f697f367097ce86a3fa94dadeabf44ccaac8c8720a9bf8465701599a17e9ff"
+    },
+    {
+      "name": "func_08058688",
+      "entry": "0x08058688",
+      "source": "src/unknown/08058688.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreClosure31_0005868C",

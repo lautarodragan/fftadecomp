@@ -10983,6 +10983,26 @@
       "upstream_source": "src/08020FF4.c"
     },
     {
+      "name": "func_08020FFC",
+      "entry": "0x08020FFC",
+      "rom_offset": 135164,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08020ffc.c",
+      "source_sha256": "6c318bd0bc1e845f4364d5462992a47764d27d594d3b6b17be3a600b9150d7ed",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "func_08021000",
+      "entry": "0x08021000",
+      "rom_offset": 135168,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08021000.c",
+      "source_sha256": "b4bafb94e870b876de81064ac114772b9aaa5a40eacb8bd5cbf4365901900fc6",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "Remaining38_00021004",
       "entry": "0x08021004",
       "rom_offset": 135172,
@@ -11180,6 +11200,16 @@
       "kind": "c",
       "source": "src/unknown/08021a3c.c",
       "source_sha256": "ccf3720e48b3056917620627ea739ce652636703e7a43a371ea6ee97cd2d16b8"
+    },
+    {
+      "name": "func_08021AC4",
+      "entry": "0x08021AC4",
+      "rom_offset": 137924,
+      "original_bytes": 10,
+      "kind": "c",
+      "source": "src/unknown/08021ac4.c",
+      "source_sha256": "480f2d19b893706fa8e0abd3cbf768128108953028ac524e8b9f781a8e39453e",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreDependency29_00021AD0",
@@ -11408,6 +11438,16 @@
       "kind": "c",
       "source": "src/unknown/08021da8.c",
       "source_sha256": "3ffdecc5fa194b1098b10fabe362f805bb7c805f5365525d0b5f5afaa4587aff"
+    },
+    {
+      "name": "func_08021DDC",
+      "entry": "0x08021DDC",
+      "rom_offset": 138716,
+      "original_bytes": 4,
+      "kind": "c",
+      "source": "src/unknown/08021ddc.c",
+      "source_sha256": "fb505910d7d87c93bf290cf26bc5bdcabd299bb5d7d47c88a67b05e3ba381f2e",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "BattleDependency_00021DE0",
@@ -13281,6 +13321,16 @@
       "source_sha256": "7d16096f6de5e2ce14b8586ba8a296446caf773aa0575521ad00305f208ed85e"
     },
     {
+      "name": "func_08029508",
+      "entry": "0x08029508",
+      "rom_offset": 169224,
+      "original_bytes": 12,
+      "kind": "c",
+      "source": "src/unknown/08029508.c",
+      "source_sha256": "1c315ce3b96331d6f4baddd1920a738114718b2b32edbe41140504cd97ec7141",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreFrontier_00029514",
       "entry": "0x08029514",
       "rom_offset": 169236,
@@ -13421,6 +13471,16 @@
       "source_sha256": "87118b56ff0add7fa01ac0c878ced31dcd51bfa677de170294dc6c330014232f"
     },
     {
+      "name": "func_08029D38",
+      "entry": "0x08029D38",
+      "rom_offset": 171320,
+      "original_bytes": 16,
+      "kind": "c",
+      "source": "src/unknown/08029d38.c",
+      "source_sha256": "a45bf7113803a76a149cd95601c22e62c58847699e277b477474f3891aedcc30",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreGlobal36_00029D48",
       "entry": "0x08029D48",
       "rom_offset": 171336,
@@ -13492,6 +13552,26 @@
       "kind": "c",
       "source": "src/unknown/0802a290.c",
       "source_sha256": "35fc2fab91bfddef6008318aeea8001f497b2be277d1b45ff7ebb4f3229134d7"
+    },
+    {
+      "name": "func_0802A2B8",
+      "entry": "0x0802A2B8",
+      "rom_offset": 172728,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/0802a2b8.c",
+      "source_sha256": "a9653b63a8ca1860e13d6f1df0bcb89909de62a3f391d3af8649f74ca24970eb",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "func_0802A2BC",
+      "entry": "0x0802A2BC",
+      "rom_offset": 172732,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/0802a2bc.c",
+      "source_sha256": "b93126579953408b97322a55231126e65986d15f44880390aa37ad98b0a84321",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "SceneTaskDependency_0002A2C0",
@@ -13826,6 +13906,16 @@
       "source_sha256": "1a5e6cfa424fbe440ef4d5ffeddc5b3c8135a1baca475393b49880acfcc71cda"
     },
     {
+      "name": "func_0802B560",
+      "entry": "0x0802B560",
+      "rom_offset": 177504,
+      "original_bytes": 12,
+      "kind": "c",
+      "source": "src/unknown/0802b560.c",
+      "source_sha256": "7b4025524a16084d9095421418506d950a5c8955ea6b327e4921920419fe673a",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "SceneTaskDependency_0002B56C",
       "entry": "0x0802B56C",
       "rom_offset": 177516,
@@ -13833,6 +13923,16 @@
       "kind": "c",
       "source": "src/unknown/0802b56c.c",
       "source_sha256": "4272fe504fa43d6e967ae0e2d638c53e0f400aa2f1b35df6dcf74b8dd1ba6eff"
+    },
+    {
+      "name": "func_0802B578",
+      "entry": "0x0802B578",
+      "rom_offset": 177528,
+      "original_bytes": 10,
+      "kind": "c",
+      "source": "src/unknown/0802b578.c",
+      "source_sha256": "bd736d174c13bcb9819d7bf1d2cdfd80cdda959f88b0bb39f17aa11d8a3b1f42",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "SceneTaskDependency_0002B584",
@@ -14351,6 +14451,16 @@
       "kind": "c",
       "source": "src/unknown/0802d72c.c",
       "source_sha256": "2d38db08b606bb197225a2340560d89c7026a8abcc3d7c38d46042c688ca853e"
+    },
+    {
+      "name": "func_0802D750",
+      "entry": "0x0802D750",
+      "rom_offset": 186192,
+      "original_bytes": 20,
+      "kind": "c",
+      "source": "src/unknown/0802d750.c",
+      "source_sha256": "cba6be65853e7a1a754ddd63b4abf5b3a93aa24a8f87efa6caf56c87c735f684",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreFrontier_0002D764",
@@ -15148,6 +15258,16 @@
       "upstream_source_sha256": "ceba84fd15f4b4cc05a5cbc13a9525643354ee9efaf6e8a6a083f30793f12408"
     },
     {
+      "name": "func_08031720",
+      "entry": "0x08031720",
+      "rom_offset": 202528,
+      "original_bytes": 12,
+      "kind": "c",
+      "source": "src/unknown/08031720.c",
+      "source_sha256": "e2f6944c656e0a90b4918e56378c7a8b7794b2e855600fa72ce3233f51aa2b6a",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreRegion_0003172C",
       "entry": "0x0803172C",
       "rom_offset": 202540,
@@ -15239,6 +15359,26 @@
       "kind": "c",
       "source": "src/unknown/08034e88.c",
       "source_sha256": "9fc29e99c6f72c017a04e313371dc7b03526b7ddf361eabad0e0319084f9fc94"
+    },
+    {
+      "name": "func_08034FF4",
+      "entry": "0x08034FF4",
+      "rom_offset": 217076,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08034ff4.c",
+      "source_sha256": "ca37e76e0dc5eebd0d6d838fc64a1f0042cc07cef58a2b80ca2e11daaf01dac5",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "func_08034FF8",
+      "entry": "0x08034FF8",
+      "rom_offset": 217080,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08034ff8.c",
+      "source_sha256": "36f78f560a0e4c2059c84e01fda35e795a2ee4ef9e2fc775c3f22f98e1e927e8",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "ParityUpstream_08034FFC",
@@ -16089,6 +16229,16 @@
       "kind": "c",
       "source": "src/unknown/08038524.c",
       "source_sha256": "e5a29586a1459af12cc0e877cc4e81dbc67592608fc8536f59f2ac94df8d74f4"
+    },
+    {
+      "name": "func_08038540",
+      "entry": "0x08038540",
+      "rom_offset": 230720,
+      "original_bytes": 36,
+      "kind": "c",
+      "source": "src/unknown/08038540.c",
+      "source_sha256": "cc9683e2d158c518ecb5e1b08f8b9b0117afd80cf8561ab5038993ef1365682b",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "UpstreamEntry_038564",
@@ -16966,6 +17116,16 @@
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
       "upstream_source": "src/0804082C.c",
       "upstream_source_sha256": "fdbd89a21dc89d2381d180424be7aea94e13a9fef96e06cfeeaa2b49a8642a20"
+    },
+    {
+      "name": "CoreRegion_00040B70",
+      "entry": "0x08040B70",
+      "rom_offset": 265072,
+      "original_bytes": 460,
+      "kind": "c",
+      "source": "src/menus/rows/08040b70.c",
+      "source_sha256": "4d114ba54283574b2e46f9a299a32d6ab9116dc83ce5438a8116bdaa599ee31c",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreRegion_00040D3C",
@@ -18174,6 +18334,26 @@
       "upstream_source_sha256": "ebea0e79ee1af4ee371f902cd0cf4ee105471756a08a5abfbc01d705527bd3fd"
     },
     {
+      "name": "func_0804BF70",
+      "entry": "0x0804BF70",
+      "rom_offset": 311152,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/0804bf70.c",
+      "source_sha256": "0bd53a44f859f90e4e3a49b7e02889ea4337464806e07d1bf942a5077af3e451",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "func_0804BF74",
+      "entry": "0x0804BF74",
+      "rom_offset": 311156,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/0804bf74.c",
+      "source_sha256": "69b87da35bf6251c53dbe082812045d4612d10a33d351d0cd3e0d314ca51e8c7",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "ParityUpstream_0804BF78",
       "entry": "0x0804BF78",
       "rom_offset": 311160,
@@ -18320,6 +18500,16 @@
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
       "upstream_source": "src/0804C7A0.c",
       "upstream_source_sha256": "2e44ea6e11b230adb8bcb0ff00f75703bd733235af4a1f2f805ab10bd539e366"
+    },
+    {
+      "name": "func_0804C7B4",
+      "entry": "0x0804C7B4",
+      "rom_offset": 313268,
+      "original_bytes": 20,
+      "kind": "c",
+      "source": "src/unknown/0804c7b4.c",
+      "source_sha256": "d0af0c47dfffeafeb38716695fde6af445aef4b2e0e7272bc5264ed3e61e0bc8",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "func_0804C7C8",
@@ -18730,6 +18920,16 @@
       "kind": "c",
       "source": "src/unknown/0804e014.c",
       "source_sha256": "f387084073a7355db730a742ab7cabf19d4cbf621b6541b0fc9e5fa2cfd609c0"
+    },
+    {
+      "name": "func_0804E030",
+      "entry": "0x0804E030",
+      "rom_offset": 319536,
+      "original_bytes": 44,
+      "kind": "c",
+      "source": "src/graphics/0804e030.c",
+      "source_sha256": "6e60902c09800fa7b22c684fa872b3c5d4d52141fc38c486d6917982aedf61a5",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "func_0804E05C",
@@ -20401,6 +20601,16 @@
       "upstream_source_sha256": "43e6779de3866ac30d0f03c36705b30649f89686051c52fe9323226af57a3689"
     },
     {
+      "name": "func_08057CC0",
+      "entry": "0x08057CC0",
+      "rom_offset": 359616,
+      "original_bytes": 28,
+      "kind": "c",
+      "source": "src/unknown/08057cc0.c",
+      "source_sha256": "951956d94206195c286d91b0ca732064aa7b611ac96f06b4f030b4ea2e04643d",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreClosure31_00057CDC",
       "entry": "0x08057CDC",
       "rom_offset": 359644,
@@ -20522,6 +20732,16 @@
       "kind": "c",
       "source": "src/unknown/0805862c.c",
       "source_sha256": "85f697f367097ce86a3fa94dadeabf44ccaac8c8720a9bf8465701599a17e9ff"
+    },
+    {
+      "name": "func_08058688",
+      "entry": "0x08058688",
+      "rom_offset": 362120,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08058688.c",
+      "source_sha256": "39991c218f3aba8c9e6e8fbf1a119c0cb450c1d914051e637f90d1706bfc5321",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreClosure31_0005868C",
@@ -63200,6 +63420,10 @@
       "sha256": "7f76d8d644ac339e7a9c599f72402541b6dfe306b93647781b994833ac1dc51b"
     },
     {
+      "path": "asm/interfaces/0802d750.s",
+      "sha256": "bd6182535aa2b3fb5521a34a407c92f3fa9cd71215b11fce4819cd4175fc82cb"
+    },
+    {
       "path": "asm/interfaces/0802d764.s",
       "sha256": "533d82a7fcc73a34508e5b053b6dffd5b49a790b394fa79fded983ddd1febee0"
     },
@@ -63674,6 +63898,10 @@
     {
       "path": "asm/interfaces/080406d4.s",
       "sha256": "ef4359731b730bdd95b7a00e8c9f917e72b2a3d6f4bd7322610f21f2c6d5a43a"
+    },
+    {
+      "path": "asm/interfaces/08040b70.s",
+      "sha256": "ca199dbb1b2927c212958153cc747ec8d182eb12bcf0285a3fdfe89e29af7688"
     },
     {
       "path": "asm/interfaces/08040e14.s",
@@ -75900,6 +76128,10 @@
       "sha256": "1502e37becf4bc5082f7756ff1879627f439e7ac771219fd1d7921b852cfd35b"
     },
     {
+      "path": "src/graphics/0804e030.c",
+      "sha256": "6e60902c09800fa7b22c684fa872b3c5d4d52141fc38c486d6917982aedf61a5"
+    },
+    {
       "path": "src/graphics/08068620.c",
       "sha256": "1a8b96c9b196b8f4c80ce690a2eda1a72281dc04115e61314609fc5615e37a33"
     },
@@ -77262,6 +77494,10 @@
     {
       "path": "src/menus/rows/0803ff9c.c",
       "sha256": "bc9ec642f1d4d15a0439b00c150e53de4ba08da660d5951bd2ecdc68912b09e9"
+    },
+    {
+      "path": "src/menus/rows/08040b70.c",
+      "sha256": "4d114ba54283574b2e46f9a299a32d6ab9116dc83ce5438a8116bdaa599ee31c"
     },
     {
       "path": "src/menus/save/0813b6a4.c",
@@ -81188,6 +81424,14 @@
       "sha256": "fc8e9c091d885b91e513e587ac9c9791f245123df06ae080180c0ae0d935590c"
     },
     {
+      "path": "src/unknown/08020ffc.c",
+      "sha256": "6c318bd0bc1e845f4364d5462992a47764d27d594d3b6b17be3a600b9150d7ed"
+    },
+    {
+      "path": "src/unknown/08021000.c",
+      "sha256": "b4bafb94e870b876de81064ac114772b9aaa5a40eacb8bd5cbf4365901900fc6"
+    },
+    {
       "path": "src/unknown/08021004.c",
       "sha256": "b1b58e067aad7a932963fc2673692bdd377b8ec87a1b4f2b918b846a4a1612d0"
     },
@@ -81238,6 +81482,10 @@
     {
       "path": "src/unknown/08021a3c.c",
       "sha256": "ccf3720e48b3056917620627ea739ce652636703e7a43a371ea6ee97cd2d16b8"
+    },
+    {
+      "path": "src/unknown/08021ac4.c",
+      "sha256": "480f2d19b893706fa8e0abd3cbf768128108953028ac524e8b9f781a8e39453e"
     },
     {
       "path": "src/unknown/08021ad0.c",
@@ -81322,6 +81570,10 @@
     {
       "path": "src/unknown/08021da8.c",
       "sha256": "3ffdecc5fa194b1098b10fabe362f805bb7c805f5365525d0b5f5afaa4587aff"
+    },
+    {
+      "path": "src/unknown/08021ddc.c",
+      "sha256": "fb505910d7d87c93bf290cf26bc5bdcabd299bb5d7d47c88a67b05e3ba381f2e"
     },
     {
       "path": "src/unknown/08021de0.c",
@@ -81848,6 +82100,10 @@
       "sha256": "7d16096f6de5e2ce14b8586ba8a296446caf773aa0575521ad00305f208ed85e"
     },
     {
+      "path": "src/unknown/08029508.c",
+      "sha256": "1c315ce3b96331d6f4baddd1920a738114718b2b32edbe41140504cd97ec7141"
+    },
+    {
       "path": "src/unknown/08029514.c",
       "sha256": "263d18edd059adc270bf9a0113bd54483fb14d88e200c4e0a8747567420fa330"
     },
@@ -81896,6 +82152,10 @@
       "sha256": "87118b56ff0add7fa01ac0c878ced31dcd51bfa677de170294dc6c330014232f"
     },
     {
+      "path": "src/unknown/08029d38.c",
+      "sha256": "a45bf7113803a76a149cd95601c22e62c58847699e277b477474f3891aedcc30"
+    },
+    {
       "path": "src/unknown/08029d48.c",
       "sha256": "929e4c9e1b12080498235756f68658469666aec7bb021d5cacfc35db1339a026"
     },
@@ -81914,6 +82174,14 @@
     {
       "path": "src/unknown/0802a290.c",
       "sha256": "35fc2fab91bfddef6008318aeea8001f497b2be277d1b45ff7ebb4f3229134d7"
+    },
+    {
+      "path": "src/unknown/0802a2b8.c",
+      "sha256": "a9653b63a8ca1860e13d6f1df0bcb89909de62a3f391d3af8649f74ca24970eb"
+    },
+    {
+      "path": "src/unknown/0802a2bc.c",
+      "sha256": "b93126579953408b97322a55231126e65986d15f44880390aa37ad98b0a84321"
     },
     {
       "path": "src/unknown/0802a2c0.c",
@@ -82024,8 +82292,16 @@
       "sha256": "1a5e6cfa424fbe440ef4d5ffeddc5b3c8135a1baca475393b49880acfcc71cda"
     },
     {
+      "path": "src/unknown/0802b560.c",
+      "sha256": "7b4025524a16084d9095421418506d950a5c8955ea6b327e4921920419fe673a"
+    },
+    {
       "path": "src/unknown/0802b56c.c",
       "sha256": "4272fe504fa43d6e967ae0e2d638c53e0f400aa2f1b35df6dcf74b8dd1ba6eff"
+    },
+    {
+      "path": "src/unknown/0802b578.c",
+      "sha256": "bd736d174c13bcb9819d7bf1d2cdfd80cdda959f88b0bb39f17aa11d8a3b1f42"
     },
     {
       "path": "src/unknown/0802b584.c",
@@ -82216,6 +82492,10 @@
       "sha256": "2d38db08b606bb197225a2340560d89c7026a8abcc3d7c38d46042c688ca853e"
     },
     {
+      "path": "src/unknown/0802d750.c",
+      "sha256": "cba6be65853e7a1a754ddd63b4abf5b3a93aa24a8f87efa6caf56c87c735f684"
+    },
+    {
       "path": "src/unknown/0802d764.c",
       "sha256": "2fc62d6e0fb86bb760f00a7c8ba0e5fa622cbdd5c6188c57f51cec8d60682bc1"
     },
@@ -82396,6 +82676,10 @@
       "sha256": "1b11744a0d5b0ad73bdefe8ed9c6ed04151046fdae1c1dac7f1e24a9b1ec40e1"
     },
     {
+      "path": "src/unknown/08031720.c",
+      "sha256": "e2f6944c656e0a90b4918e56378c7a8b7794b2e855600fa72ce3233f51aa2b6a"
+    },
+    {
       "path": "src/unknown/0803172c.c",
       "sha256": "1a1a83801de7cac159057fe4b054fba1ab9afe54add9982000642ad2ca322a95"
     },
@@ -82426,6 +82710,14 @@
     {
       "path": "src/unknown/08034e88.c",
       "sha256": "9fc29e99c6f72c017a04e313371dc7b03526b7ddf361eabad0e0319084f9fc94"
+    },
+    {
+      "path": "src/unknown/08034ff4.c",
+      "sha256": "ca37e76e0dc5eebd0d6d838fc64a1f0042cc07cef58a2b80ca2e11daaf01dac5"
+    },
+    {
+      "path": "src/unknown/08034ff8.c",
+      "sha256": "36f78f560a0e4c2059c84e01fda35e795a2ee4ef9e2fc775c3f22f98e1e927e8"
     },
     {
       "path": "src/unknown/08035174.c",
@@ -82698,6 +82990,10 @@
     {
       "path": "src/unknown/08038524.c",
       "sha256": "e5a29586a1459af12cc0e877cc4e81dbc67592608fc8536f59f2ac94df8d74f4"
+    },
+    {
+      "path": "src/unknown/08038540.c",
+      "sha256": "cc9683e2d158c518ecb5e1b08f8b9b0117afd80cf8561ab5038993ef1365682b"
     },
     {
       "path": "src/unknown/08038564.c",
@@ -83236,6 +83532,14 @@
       "sha256": "51d2ee930893cf185a32d131be8cde29eb40fd81af839f1e63e3137b7d78b4c4"
     },
     {
+      "path": "src/unknown/0804bf70.c",
+      "sha256": "0bd53a44f859f90e4e3a49b7e02889ea4337464806e07d1bf942a5077af3e451"
+    },
+    {
+      "path": "src/unknown/0804bf74.c",
+      "sha256": "69b87da35bf6251c53dbe082812045d4612d10a33d351d0cd3e0d314ca51e8c7"
+    },
+    {
       "path": "src/unknown/0804c4d4.c",
       "sha256": "82e0ca5694b1e4d1c76bef3d5eab568ef2c1c95065b91cdc4922a758d40eacc0"
     },
@@ -83274,6 +83578,10 @@
     {
       "path": "src/unknown/0804c7a0.c",
       "sha256": "e4c74369b171248e1a1633ba5d6e462992968736cd42d4326c762daf6e6e8770"
+    },
+    {
+      "path": "src/unknown/0804c7b4.c",
+      "sha256": "d0af0c47dfffeafeb38716695fde6af445aef4b2e0e7272bc5264ed3e61e0bc8"
     },
     {
       "path": "src/unknown/0804c7c8.c",
@@ -83864,6 +84172,10 @@
       "sha256": "c71e0fd6749e0daf3e8b9cb9fc6885ffda1681d5df060a96cfff57d0314030b7"
     },
     {
+      "path": "src/unknown/08057cc0.c",
+      "sha256": "951956d94206195c286d91b0ca732064aa7b611ac96f06b4f030b4ea2e04643d"
+    },
+    {
       "path": "src/unknown/08057e24.c",
       "sha256": "9aae5c4f856c6bc016f6a6ac42fd8da70b4f22c09ffcdb73ec9f1e758ad589c4"
     },
@@ -83898,6 +84210,10 @@
     {
       "path": "src/unknown/0805862c.c",
       "sha256": "85f697f367097ce86a3fa94dadeabf44ccaac8c8720a9bf8465701599a17e9ff"
+    },
+    {
+      "path": "src/unknown/08058688.c",
+      "sha256": "39991c218f3aba8c9e6e8fbf1a119c0cb450c1d914051e637f90d1706bfc5321"
     },
     {
       "path": "src/unknown/0805868c.c",

@@ -1,258 +1,258 @@
+/* Pure-C candidate, 11 of 1,168 bytes differ (all register choice): the
+ * cursor-marker tail allocates the first post-call root load to the
+ * long-lived marker pseudo (r5) instead of a fresh scratch (r1), and the first
+ * "flags & 8" AND ties its destination to flags. Loop/switch half is exact
+ * (shared with 0813B6A4). Bindings: undone/0804C044.bindings.s.
+ * Tried: early-return vs nested ifs, u8/u16/u32 flags, direct global vs a
+ * reassigned marker after each call, declaration order, BIC spellings. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
-
-extern volatile s8 data_030009E0[];
-
-typedef struct FrameRow {
-    u16 image_index;
-    u16 duration;
-} FrameRow;
-
-typedef struct AnimationRecord {
-    const FrameRow *frames;
-    const u8 *data;
-    u16 frame;
-    u16 mode;
-    u8 type;
-    u8 active;
-    u8 frame_count;
-    u8 tick;
-    u8 x;
-    u8 y;
-    u8 style;
+typedef struct RestoreFrame { u16 resource_index, duration; } RestoreFrame;
+typedef struct RestoreDisplayRecord {
+    RestoreFrame *frames;
+    const u8 *direct_list;
+    u16 frame_index, mode_counter;
+    u8 format, active, frame_count, tick;
+    u8 x, y, palette, priority, attributes, opaque21;
+    u16 tile_offset;
+    const u8 *resource_bank;
+} RestoreDisplayRecord;
+typedef struct RestoreDisplayRegistry {
+    u16 count;
+    u16 opaque02;
+    RestoreDisplayRecord *records;
+} RestoreDisplayRegistry;
+typedef struct RestoreCursorState {
+    u8 opaque00[0x2159];
+    u8 motion_flags;
+    u8 opaque215A[0x2260-0x215A];
+    s16 origin_x, origin_y;
+    u8 motion_index, record_index;
+    u8 opaque2266[2];
+    u8 x_offset, y_offset;
+} RestoreCursorState;
+typedef struct OneSpriteList { u16 count, attr0, attr1, attr2; } OneSpriteList;
+typedef char RestoreRecordSizeCheck[sizeof(RestoreDisplayRecord)==28 ? 1 : -1];
+typedef char RestoreFrameSizeCheck[sizeof(RestoreFrame)==4 ? 1 : -1];
+typedef char OneSpriteSizeCheck[sizeof(OneSpriteList)==8 ? 1 : -1];
+extern RestoreDisplayRegistry NativeRestoreDisplayRegistry;
+extern RestoreCursorState *NativeRestoreCursorRoot;
+extern const s8 NativeRestoreCursorMotion[];
+extern void AppendRestoreBank48(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08001cf0");
+extern void AppendRestoreActiveBank(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08001f34");
+extern s32 RestoreSignedModulo(s32,s32) asm("RetailCall_08142950");
+typedef struct MarkerView {
     u8 flags;
-    u8 extra;
-    u8 pad21;
-    u16 value22;
-    const u8 *asset;
-} AnimationRecord;
-
-
-void DrawSprite0(const void *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32) __asm__("RetailCall_08001cf0");
-void DrawSprite1(const void *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32) __asm__("RetailCall_08001f34");
-void UpdateCursor(void *, u32, u32, u32) __asm__("RetailCall_0804c788");
-u32 SignedRemainder(s32, s32) __asm__("RetailCall_08142950");
-u32 CursorRemainder(u32, u32) __asm__("RetailCall_08142b28");
-
-
-typedef struct AnimationPool {
-    volatile u16 count;
-    u16 reserved;
-    AnimationRecord *records;
-} AnimationPool;
-
-
-typedef char AnimationRecordMustBe28[(sizeof(AnimationRecord) == 28) ? 1 : -1];
-typedef char FrameRowMustBe4[(sizeof(FrameRow) == 4) ? 1 : -1];
-
-void CoreRegion_0004C044(u32 unused_r0, u8 *incoming_task_context)
+    u8 opaque01[23];
+    u8 target;
+    u8 slide;
+} MarkerView;
+typedef struct MarkerSlot { u8 x, y, opaque02[2]; } MarkerSlot;
+typedef struct MarkerState {
+    u8 opaque000[4];
+    MarkerView *view;
+    u8 opaque008[0xEDC-0x008];
+    MarkerSlot slots[16];
+    u8 opaque_f1c;
+    u8 phase;
+    u8 opaque_f1e;
+    u8 selection;
+    u8 opaque_f20;
+    u8 flags;
+} MarkerState;
+extern MarkerState *gMarkerRoot;
+extern s8 data_030009E0[];
+extern const s8 gMarkerSwingOffsets[];
+extern const s8 gMarkerBobOffsets[];
+extern const u8 gMarkerBank_083919B0[];
+extern const u8 gMarkerBank_083919BE[];
+extern const u8 gMarkerBank_083919C6[];
+extern const u8 gMarkerBank_083919CE[];
+extern u32 MarkerUnsignedModulo(u32,u32) asm("__umodsi3");
+extern void SetRestoreRecordCoordinates(RestoreDisplayRecord *,u32,u32,u32) asm("RetailCall_0804c788");
+void CoreRegion_0004C044(u32 unused, const u8 *task)
 {
-    u8 *task_context = incoming_task_context;
-    volatile AnimationPool *pool;
-    AnimationRecord *record;
-    register u32 index __asm__("r6");
-    register u32 flag_offset __asm__("r9");
-    u8 * volatile *root_slot;
-    register u8 * volatile *saved_root_slot __asm__("r8");
-    u8 type;
-    const FrameRow *frame_row;
-    const u8 *image;
-    u16 image_index;
-    u32 image_offset;
-    u16 tuple[4];
-    u8 *root;
-    u8 *view;
-    u8 *coordinate;
+    RestoreDisplayRecord *record = NativeRestoreDisplayRegistry.records;
+    u16 ordinal = 0;
+    u16 single_sprite[4];
+    MarkerState *marker;
     u8 flags;
-    u32 next_tick;
-    u8 tick_for_compare;
-    u16 tick_frame_index;
-    const FrameRow *tick_frame_base;
-    u32 tick_frame_offset;
-    u32 tick_frame_address;
-    register const FrameRow *duration_row __asm__("r1");
-    register const FrameRow *image_row_r0 __asm__("r0");
-    register const u8 *asset_base_r1 __asm__("r1");
+    u8 *phase;
+    s32 swing;
     s32 x;
-    s32 y;
-    s32 displacement;
-    s32 signed_value;
-    volatile s8 *scene_value_address;
-    register s32 scene_value __asm__("r2");
-
-    /* Keep the incoming context as an ordinary ABI-preserved C value. */
-    pool = (volatile AnimationPool *)0x03000E30;
-    record = pool->records;
-    index = 0;
-    __asm__ volatile ("" : "+r" (index));
-    while (index < *(volatile u16 *)0x03000E30) {
+    u32 y;
+    while (ordinal < NativeRestoreDisplayRegistry.count) {
         if (record->active != 0) {
-            type = record->type;
-            if (type <= 6) {
-                switch (type) {
-                case 0:
-                case 1:
-                    image_index = record->frame;
-                    frame_row = record->frames;
-                    image_row_r0 = frame_row + image_index;
-                    image_index = image_row_r0->image_index;
-                    image_offset = (u32)image_index * 4;
-                    asset_base_r1 = record->asset;
-                    image_offset = *(const u32 *)(asset_base_r1 + image_offset);
-                    image = asset_base_r1 + image_offset;
-                    if (*(volatile u8 *)&record->type == 1) {
-                        DrawSprite0(image, record->x, record->y, 0, 0, 0, 0, 0,
-                                    record->value22, record->flags, 0);
-                    } else {
-                        DrawSprite1(image, record->x, record->y, 0, 0, 0, 0, 0,
-                                    record->value22, record->flags, record->style);
-                    }
-                    next_tick = (u32)record->tick + 1;
-                    record->tick = (u8)next_tick;
-                    tick_for_compare = (u8)next_tick;
-                    tick_frame_index = record->frame;
-                    tick_frame_base = record->frames;
-                    tick_frame_offset = (u32)tick_frame_index * 4;
-                    tick_frame_address = tick_frame_offset + (u32)tick_frame_base;
-                    duration_row = (const FrameRow *)tick_frame_address;
-                    if (tick_for_compare >= duration_row->duration) {
-                        record->tick = 0;
-                        if (record->mode == 1) {
-                            record->frame = (u16)SignedRemainder((s32)record->frame + 1,
-                                                                 record->frame_count);
-                        } else {
-                            register s32 next_frame __asm__("r1") =
-                                (s32)record->frame + 1;
-                            __asm__ volatile ("" : "+r" (next_frame));
-                            if (next_frame < record->frame_count)
-                                record->frame = (u16)next_frame;
-                        }
-                    }
-                    break;
-                case 2:
-                    tuple[0] = 1;
-                    tuple[1] = 0;
-                    tuple[2] = 0;
-                    tuple[3] = record->frame;
-                    DrawSprite1(tuple, record->x, record->y, record->extra,
-                                0, 0, 0, 0, 0, record->flags, record->style);
-                    break;
-                case 3:
-                    DrawSprite1(record->data, record->x, record->y, 0,
-                                0, 0, 0, 0, 0, record->flags, record->style);
-                    break;
-                case 4:
-                    DrawSprite0(record->data, record->x, record->y, 0,
-                                0, 0, 0, 0, 0, record->flags, record->style);
-                    break;
-                case 6:
-                    image_index = record->frame;
-                    frame_row = record->frames;
-                    image_row_r0 = frame_row + image_index;
-                    image_index = image_row_r0->image_index;
-                    image_offset = (u32)image_index * 4;
-                    asset_base_r1 = record->asset;
-                    image_offset = *(const u32 *)(asset_base_r1 + image_offset);
-                    image = asset_base_r1 + image_offset;
-                    DrawSprite1(image, record->x, record->y, 0, 0, 0, 0, 0,
-                                record->value22, record->flags, 0);
-                    break;
-                case 5:
-                    DrawSprite1(record->data + ((u32)record->tick * 8),
-                                record->x, record->y, 0,
-                                0, 0, 0, 0, 0, record->flags, record->style);
-                    record->mode = (u16)(record->mode + 1);
-                    if (record->mode >= record->frame) {
-                        record->mode = 0;
-                        record->tick = (u8)(record->tick + 1);
-                        if (record->tick >= record->frame_count)
-                            record->tick = 0;
-                    }
-                    break;
+            switch (record->format) {
+            case 0:
+            case 1:
+            {
+                u32 resource = record->frames[record->frame_index].resource_index;
+                u32 resource_offset = resource * 4;
+                const u8 *bank;
+                const u8 *list;
+                u32 tick, frame_index;
+                RestoreFrame *duration_frame;
+                register RestoreFrame *duration_frames asm("r2");
+                register s32 loop_frame_index asm("r2");
+                /* Original scales the actual table-byte offset before bank. */
+                asm("" : : "r"(resource_offset));
+                bank = record->resource_bank;
+                list = bank + *(const u32 *)(bank + resource_offset);
+                if (record->format == 1)
+                    AppendRestoreBank48(list,record->x,record->y,0,
+                        0,0,0,0,record->tile_offset,record->priority,0);
+                else
+                    AppendRestoreActiveBank(list,record->x,record->y,0,
+                        0,0,0,0,record->tile_offset,record->priority,record->palette);
+                tick = record->tick + 1;
+                record->tick = tick;
+                /* Actual low-byte truncation starts before frame metadata. */
+                tick = tick << 24;
+                asm("" : "+r"(tick));
+                frame_index = record->frame_index;
+                /* Original retains a distinct full-word copy for modulo mode. */
+                /* Native loads this real frames base into R2 before scaling the
+                 * index; it dies when the duration-row address is formed,
+                 * before the separate R2 modulo snapshot is initialized. */
+                duration_frames = record->frames;
+                asm("" : "+r"(duration_frames));
+                duration_frame = (RestoreFrame *)(4 * frame_index + (u32)duration_frames);
+                asm("" : : "r"(duration_frame));
+                /* The native low-byte value is complete before R2 becomes
+                 * the independent modulo snapshot. */
+                tick >>= 24;
+                asm("" : "+r"(tick));
+                loop_frame_index = frame_index;
+                asm("" : "+r"(loop_frame_index));
+                if (tick >= duration_frame->duration) {
+                    record->tick = 0;
+                    if (record->mode_counter == 1)
+                        record->frame_index = RestoreSignedModulo(loop_frame_index+1,record->frame_count);
+                    else if ((s32)(frame_index+1) < record->frame_count)
+                        record->frame_index = frame_index+1;
                 }
+                break;
+            }
+            case 2:
+                single_sprite[0] = 1;
+                single_sprite[1] = 0;
+                single_sprite[2] = 0;
+                single_sprite[3] = record->frame_index;
+                AppendRestoreActiveBank(single_sprite,record->x,record->y,record->attributes,
+                    0,0,0,0,0,record->priority,record->palette);
+                break;
+            case 3:
+                AppendRestoreActiveBank(record->direct_list,record->x,record->y,0,
+                    0,0,0,0,0,record->priority,record->palette);
+                break;
+            case 4:
+                AppendRestoreBank48(record->direct_list,record->x,record->y,0,
+                    0,0,0,0,0,record->priority,record->palette);
+                break;
+            case 6:
+            {
+                u32 resource = record->frames[record->frame_index].resource_index;
+                u32 resource_offset = resource * 4;
+                register const u8 *bank asm("r1");
+                register u32 list_offset asm("r0");
+                register const u8 *list asm("r4");
+                asm("" : : "r"(resource_offset));
+                bank = record->resource_bank;
+                /* The loaded relative offset is an actual R0 value before
+                 * the independent R6 list-address producer. */
+                list_offset = *(const u32 *)(bank + resource_offset);
+                list = bank + list_offset;
+                /* Original0813B814 keeps the computed list in R6 until
+                 * its actual R0 argument copy after all seven stack stores. */
+                asm("" : "+r"(list) : "r"(bank), "r"(list_offset));
+                AppendRestoreActiveBank(list,record->x,record->y,0,
+                    0,0,0,0,record->tile_offset,record->priority,0);
+                break;
+            }
+            case 5:
+            {
+                u32 counter, tick;
+                AppendRestoreActiveBank(record->direct_list+8*record->tick,
+                    record->x,record->y,0,0,0,0,0,0,record->priority,record->palette);
+                counter = record->mode_counter+1;
+                record->mode_counter = counter;
+                if ((u16)counter >= record->frame_index) {
+                    record->mode_counter = 0;
+                    tick = record->tick+1;
+                    record->tick = tick;
+                    if ((u8)tick >= record->frame_count)
+                        record->tick = 0;
+                }
+                break;
+            }
             }
         }
-        index = index + 1;
+        ordinal++;
         record++;
     }
-
-    if (*task_context == 0) {
-        root = *(u8 **)0x03002810;
-        view = *(u8 **)(root + 4);
-        UpdateCursor(*(AnimationRecord * volatile *)0x03000E34, 2, 212, view[24]);
-        root = *(u8 **)0x03002810;
-        view = *(u8 **)(root + 4);
-        if ((view[0] & 64) != 0) {
-            signed_value = (s8)view[25];
-            if (signed_value <= 23)
-                view[25] = (u8)(view[25] + 2);
-        } else {
-            signed_value = (s8)view[25];
-            if (signed_value > 0)
-                view[25] = (u8)(view[25] - 2);
-        }
-        root = *(u8 **)0x03002810;
-        view = *(u8 **)(root + 4);
-        UpdateCursor(*(AnimationRecord * volatile *)0x03000E34, 1, 4, view[25]);
-        scene_value = 0x119;
-        __asm__ volatile ("" : "+r" (scene_value));
-        scene_value_address = data_030009E0 + scene_value;
-        scene_value = 0;
-        scene_value = scene_value_address[scene_value];
-        scene_value = scene_value * 8 + 1;
-        DrawSprite0((const void *)0x083919B0, 156, (u32)scene_value,
-                    0, 0, 0, 0, 0, 0, 0, 0);
-        scene_value = 0;
-        scene_value = scene_value_address[scene_value];
-        scene_value = scene_value * 8 + 1;
-        DrawSprite0((const void *)0x083919BE, 224, (u32)scene_value,
-                    0, 0, 0, 0, 0, 0, 0, 0);
-    }
-
-    root_slot = (u8 * volatile *)0x03002810;
-    root = *root_slot;
-    flag_offset = 0xF21;
-    __asm__ volatile ("" : : "r" (flag_offset));
-    flags = root[flag_offset];
-    saved_root_slot = root_slot;
-    if ((flags & 1) != 0 && (flags & 16) == 0) {
-        coordinate = root + 0xEDC + ((u32)root[0xF1F] * 4);
-        if ((flags & 128) != 0) {
-            displacement = (s8)((const s8 *)0x08393D02)[root[0xF1D]];
-            DrawSprite1((const void *)0x083919CE, coordinate[0], coordinate[1], 0,
-                        0, 0, 0, 0, (u32)displacement, 0, 0);
-            root = *saved_root_slot;
-            flags = root[flag_offset];
-            if ((flags & 2) != 0) {
-                root[0xF1D] = (u8)(root[0xF1D] + 1);
-                root[0xF1D] = (u8)CursorRemainder(root[0xF1D], 40);
+    if (*task == 0) {
+        SetRestoreRecordCoordinates(NativeRestoreDisplayRegistry.records,2,212,
+            gMarkerRoot->view->target);
+        {
+            MarkerView *view = gMarkerRoot->view;
+            if (view->flags & 0x40) {
+                if ((s8)view->slide <= 23)
+                    view->slide += 2;
             } else {
-                root[0xF1D] = 0;
+                if ((s8)view->slide > 0)
+                    view->slide -= 2;
             }
-        } else {
-            displacement = (s8)((const s8 *)0x08393CA2)[root[0xF1D]];
-            if ((flags & 8) != 0)
-                x = (s32)coordinate[0] + displacement;
-            else
-                x = (s32)coordinate[0] - (displacement - 8);
-            root = *saved_root_slot;
-            flags = root[flag_offset];
-            coordinate = root + 0xEDC + ((u32)root[0xF1F] * 4);
-            y = coordinate[1];
-            flags = (u8)(1 & ~((u8)flags >> 3));
-            DrawSprite0((const void *)0x083919C6, (u32)x, (u32)y, 0,
-                        0, 0, flags, 0, 0, 0, 0);
-            root = *saved_root_slot;
-            flags = root[flag_offset];
-            if ((flags & 2) != 0) {
-                root[0xF1D] = (u8)(root[0xF1D] + 1);
-                root[0xF1D] = (u8)CursorRemainder(root[0xF1D], 48);
+        }
+        SetRestoreRecordCoordinates(NativeRestoreDisplayRegistry.records,1,4,
+            gMarkerRoot->view->slide);
+        AppendRestoreBank48(gMarkerBank_083919B0,156,data_030009E0[0x119]*8+1,0,
+            0,0,0,0,0,0,0);
+        AppendRestoreBank48(gMarkerBank_083919BE,224,data_030009E0[0x119]*8+1,0,
+            0,0,0,0,0,0,0);
+    }
+    marker = gMarkerRoot;
+    flags = marker->flags;
+    if (flags & 1) {
+        if (!(flags & 0x10)) {
+            if (!(flags & 0x80)) {
+                if (flags & 8) {
+                    x = marker->slots[marker->selection].x + gMarkerSwingOffsets[marker->phase];
+                } else {
+                    s32 left = marker->slots[marker->selection].x;
+                    swing = gMarkerSwingOffsets[marker->phase] - 8;
+                    x = left - swing;
+                }
+                y = gMarkerRoot->slots[gMarkerRoot->selection].y;
+                AppendRestoreBank48(gMarkerBank_083919C6,x,y,0,0,0,!(gMarkerRoot->flags & 8),0,0,0,0);
+                marker = gMarkerRoot;
+                if (marker->flags & 2) {
+                    marker->phase++;
+                    phase = &gMarkerRoot->phase;
+                    *phase = MarkerUnsignedModulo(*phase,48);
+                } else if (marker->flags & 8) {
+                    marker->phase = 24;
+                } else {
+                    marker->phase = 24;
+                }
             } else {
-                root[0xF1D] = 24;
+                u8 animate;
+                x = marker->slots[marker->selection].x;
+                y = marker->slots[marker->selection].y;
+                AppendRestoreActiveBank(gMarkerBank_083919CE,x,y,0,0,0,0,0,
+                    gMarkerBobOffsets[marker->phase],0,0);
+                animate = gMarkerRoot->flags & 2;
+                if (animate) {
+                    gMarkerRoot->phase++;
+                    phase = &gMarkerRoot->phase;
+                    *phase = MarkerUnsignedModulo(*phase,40);
+                } else {
+                    gMarkerRoot->phase = animate;
+                }
             }
         }
     }

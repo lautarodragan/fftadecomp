@@ -65,3 +65,17 @@ layout, ordered calls/loads/stores, CFG joins, unresolved facts, and the predict
 source/code-generation relation. Reuse verified helper facts when their target
 and inputs agree. Similar names, adjacent addresses and a related game feature
 are insufficient to transfer a contract.
+
+## Uncatalogued gaps between selected modules
+
+Spans between selected modules that are not in the catalogue or the resource
+list and are not 0x00/0xFF often hold whole agbcc functions that nothing calls
+(empty `bx lr` stubs, field accessors, small setters; lanes B and C found 30+).
+Prove each one: it starts at a 4-aligned entry right after the previous
+module's end/alignment, decodes as a complete Thumb function ending in
+`bx`/`pop {pc}` with its literal pool, and a search for BL targets and
+`addr|1` words shows whether it is referenced. Matching C is the remaining
+proof. A trailing `0000` after the last instruction is alignment: agbcc pads
+with `46C0`, so set `trailing_alignment_bytes: 2` and leave the 2 bytes out of
+the module. Counterexample: a gap that starts mid-function (no prologue at the
+aligned entry) belongs to the neighbouring module's boundary, not a new one.

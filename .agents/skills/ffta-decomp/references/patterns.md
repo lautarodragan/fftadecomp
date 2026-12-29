@@ -25,6 +25,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | One post-helper u16 flags RMW in ordinary RAM; 0x1322B0, 138-byte local exact observation | A typed field RMW preserved the observed load/OR/store | Explicit volatile snapshots added reads; reversed OR operands were identical. Not transferable to MMIO/asynchronous state |
 | Sequential threshold calculations share scratch but context survives calls; 0x1326AC, 552-byte local exact observation | Preserve each computation's lifetime and callback-visible reload sites | Declaration permutations and qualifier changes alone repeated output |
 | Byte counter update after a helper; opposite category scan directions | Preserve the actual byte store, wrap direction and post-sound reload | A generic modulo helper or copied sibling bounds can change behavior |
+| Two branches pass x/y to one call in the same callee-saved registers; 0x0804C044 cursor tail | Assign the coordinates to the same locals in both branches before the call | Passing the field reads directly as arguments put them in r1/r2 and shifted every later allocation (73 -> 21 differing bytes when fixed) |
 
 ## Address definitions and linkage
 
@@ -34,6 +35,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | Narrowed ID scaled before record base is loaded | Keep scaled offset, record pointer and field access at their own definitions | Correct symbol linkage alone can fix the literal but leave wrong lifetimes |
 | Post-selection definition record feeds a second table | Materialize the actual record at its observed point | Two names for an identical expression do not create a phase boundary |
 | Two verified helper aliases fixed a 584-byte derived-flags candidate to 572-byte exact | Check target, mode, prototype and direct/indirect call form before tuning syntax | Declaration-only bindings are not helper implementations or instruction ASM |
+| Function with the same opcode skeleton as an accepted module (opcode-byte SequenceMatcher over modules of similar size) | Start from the sibling source and change only the observed differences; 0x08040B70 (460 B) matched first try from 0x0803FF9C | A 52% sibling (0x0813B6A4 for 0x0804C044) still needed its forced registers re-chosen |
 
 ## CFG, returns and loops
 
@@ -45,6 +47,15 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | Scan cursor dies on success but found record survives unlink/calls | Separate real cursor, found snapshot and subsequent ordinal | Renaming pointers with identical definitions coalesced to the same output |
 | Scaled ordinal became a second pointer in loop optimization | Inspect induction rewriting and later uses | One 154-byte effect grew to 160 when a continuation moved; this is unresolved evidence, not a fix |
 | Several distinct stat blocks have no original backward edge | Retain per-stat fields, widths and narrowing sites | A generic loop merges site differences and can change signed clamp behavior |
+
+
+## Expression shape
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| `1 & ~(f >> 3)` vs `!(f & 8)`; 0x0804C044 | The original BICS came from `!(f & 8)`; `~(f >> 3) & 1` gave MVNS+ANDS | Only observed on a byte flag passed as a stack argument |
+| `a - (b - 8)` emitted as SUB #8 then SUB; 0x0804C044 | Put `b - 8` in its own statement/variable: fold rewrites the single expression to `(a + 8) - b` | A separate `x = a; x -= ...` also kept the order but changed allocation |
+| Original keeps a second copy of a loaded pointer and reads `copy[1]` while advancing the cursor; 0x080223B4 | An inline helper whose parameter receives the loaded value produced the copy | It produced the copy in the opposite direction (4 bytes still differ); plain locals were coalesced |
 
 ## Register residuals and syntax
 
