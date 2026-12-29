@@ -22,8 +22,8 @@ On a fresh Debian/Ubuntu container the prerequisites are
 `apt-get install -y python3 clang make binutils-arm-none-eabi git`; the
 submodule step needs network access to github.com, and `bootstrap.py` compiles
 agbcc locally with the host `clang` (`--cc` overrides it; about 10 s). `--jobs` accepts 1 to 4. On a
-4-core container the full build of the 4,146 published modules takes about two
-minutes. The output/report parent directories are created if missing.
+4-core container the full build of the 5,441 published modules takes about
+three and a half minutes with `--jobs 2`. The output/report parent directories are created if missing.
 
 The Python test suite also needs the asm-differ diagnostics: run
 `git submodule update --init vendor/asm-differ`, `python3 -m venv build/asmdiff-venv`,

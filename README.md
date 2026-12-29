@@ -24,23 +24,32 @@ original-ROM recovery results and cannot earn matching credit.
 
 ## Refactored source snapshot
 
-Browse the [current reconstructed code and address indexes](reconstruction/README.md) or the [unmatched C candidates](undone/index.json). The December 3 integration snapshot contains 5,371 C and 104 mixed modules verified across their full retail ranges. The earlier public build and its dated coverage report remain available below.
+The December 3 refactored snapshot is now the published source tree: its sources,
+headers and symbol bindings were promoted into `src/`, `include/` and
+`asm/interfaces/` and its exact modules are part of the build selection below.
+[`reconstruction/`](reconstruction/README.md) keeps the snapshot's address,
+symbol and provenance indexes. Snapshot modules that are not exact in the
+integrated build are listed in [unmatched C candidates](undone/index.json)
+(status `snapshot_nonexact`).
 
 ## Published source progress
 
 The [verified publication snapshot](data/completed-build-validation.json) contains
-**4,146 completed modules / 624,304 original bytes**,
-covering **48.043% of 1,299,456 known original code bytes**.
-That snapshot records matching selected module hashes and a matching final image.
-This total includes the previously published increments; source relocation and
-selection consolidation add no newly recovered bytes.
+**5,441 completed modules / 1,190,522 original bytes**,
+covering **87.522% of 1,360,248 known original code bytes**.
+That snapshot records matching selected module hashes and a matching final image
+(one integrated build, zero cache hits, verified 2026-12-29).
+It folds the December 3 reconstruction snapshot into the earlier 4,146-module
+release (624,304 B); 34 snapshot modules (9,746 B) that are not exact yet stay
+in `undone/` and in the denominator.
 
-The current selection comprises **4,054 pure-C modules / 576,440 B** and
-**92 mixed modules / 47,864 B**, with **1,132 inline instruction B**.
-[Three existing mixed representations](docs/campaigns/mixed-to-pure-c-20261111.md)
-were converted to pure C without increasing the completed-byte total.
+The current selection comprises **5,344 pure-C modules / 1,133,136 B** and
+**97 mixed modules / 57,386 B**, with **2,266 inline instruction B**. 39 small
+mixed modules (1,398 B: BIOS SWI wrappers, libgcc call-via/division routines and
+sound-driver handlers with a private call ABI) carry a documented
+`assembly_ratio_exception`.
 
-Attributed upstream imports account for **200,644 original bytes**.
+Attributed upstream imports account for **705,310 original bytes**.
 Original source notices and per-range attribution are retained. Coverage includes
 owned literals/alignment and eligible mixed modules, excludes resources, and is
 not gameplay completion. See [machine-readable accounting](data/published-source-progress.json)
@@ -99,7 +108,7 @@ The ROM-free CI checks the published source ranges against recorded US reference
 
 **This is a partial decompilation build, not a fully source-reconstructed game.** Unrecovered code, graphics, audio and story/dialogue text remain in the private input ROM. No story text or translation pack is published or extracted by this build. Source publication and rebuilding do not create additional recovery credit.
 
-Verified on 2026-10-28: **3,694 modules / 468,682 original bytes** compiled with zero module-cache hits; the complete output matched the original US ROM. See the [build validation summary](data/completed-build-validation.json).
+Verified on 2026-12-29: **5,441 modules / 1,190,522 original bytes** compiled with zero module-cache hits in about 3.5 minutes (`--jobs 2`); the complete output matched the original US ROM. See the [build validation summary](data/completed-build-validation.json).
 
 ## Recovered source code
 

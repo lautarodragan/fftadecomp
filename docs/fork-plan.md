@@ -79,7 +79,7 @@ Denominators:
 maps, but no build manifest. Its sources were refactored (they use
 `func_XXXXXXXX`/`data_XXXXXXXX`/named externs and `reconstruction/include`), so
 the existing manifest entries do not link against them as they are.
-[`tools/probe_reconstruction_snapshot.py`](../tools/probe_reconstruction_snapshot.py)
+`tools/probe_reconstruction_snapshot.py` (removed after Phase 0; `git show 278238bc:tools/probe_reconstruction_snapshot.py`)
 derives a manifest entry for every module (it reuses the published entry where
 the offset and size match, and otherwise uses the pinned profile). It binds
 every unresolved symbol with non-emitting `.set`/`.thumb_set` supplements, then
@@ -96,9 +96,75 @@ Results (`--jobs 4`, about 7 minutes):
 | link error | 14 | 2,810 |
 | mismatch (1 to 8 differing bytes, mostly literal-pool symbol values) | 5 | 874 |
 
+## 1a. Phase 0 result (2026-12-29)
+
+Phase 0 is done. The snapshot was promoted (`reconstruction/src` -> `src/`,
+`reconstruction/include` -> `include/`, per-module bindings regenerated as
+`asm/interfaces/<address>.s`) by
+[`tools/integrate_reconstruction_snapshot.py`](../tools/integrate_reconstruction_snapshot.py),
+which replaces the probe (`git show 278238bc:tools/probe_reconstruction_snapshot.py`).
+
+| Integrated build (`build_completed.py --jobs 2`, 4-core box shared with 2 agents) | |
+| --- | ---: |
+| Modules / compiled bytes | 5,441 / 1,190,522 |
+| Coverage of 1,360,248 known code bytes | 87.52% |
+| Pure C / mixed | 5,344 (1,133,136 B) / 97 (57,386 B, 2,266 inline B) |
+| Build time, zero cache hits | 231 s |
+| Final image | `whole_image_identical: true`, SHA-256 `43fc8204...dc19`, `cmp` identical |
+
+What changed versus the probe's derivation:
+
+* Bindings come first from the module's own snapshot supplement/map named in
+  `source-index.json` (the probe only looked at `<address>.s`), then the
+  published supplement, the shared `asm/external_thumb_symbols.s`, other
+  snapshot maps (only names with one address everywhere) and
+  `reconstruction/symbols.json`. No binding was guessed from a `func_/data_`
+  name, and none points inside its own module. Of the probe's 128 failures,
+  96 are now exact (unresolved symbols 57/67, compile errors 24/42, link errors
+  12/14, mismatches 3/5: those were wrong literal-pool symbol values); 2
+  modules the probe passed fail the source-mix rule (inline asm > 10%).
+* Unchanged published spans keep their module name (393 snapshot renames
+  reverted to the published identity); `functions` lists come from the
+  published entry when they still link, otherwise from the ELF symbols.
+* The 96 `gg` contributions keep their published source (the snapshot had
+  replaced 95 of them with shubshub imports of the same spans); 2 other
+  published sources are kept because their snapshot version has a symbol no
+  map defines. 5 superseded snapshot files were removed.
+* Multi-function sources with `#error Select ...` get the `-D` of the branch
+  that defines the module's entry; 2 snapshot "mixed" modules whose only asm is
+  register variables or asm labels are pure C; `include/ffta.h` now redirects to
+  the in-tree attributed copy of shubshub's `ffta.h` (same body).
+* Mixed accounting is measured from the compiled listing. Documented
+  `assembly_ratio_exception`s were added for 39 tiny modules (1,398 B): 11 BIOS
+  SWI wrappers (`system_kernel`), 5 libgcc lib1funcs routines (`_call_via_r0`,
+  `__divsi3`, `__modsi3`, `__udivsi3`, `__umodsi3`; `low_level_engine`) and 23
+  sound-driver handlers with a private call ABI (`audio`). **Owner decision:**
+  if these should not count, drop them to `undone/` (1,398 B, 0.1%).
+
+Left in `undone/` (status `snapshot_nonexact`, 34 modules / 9,746 B, all in
+lanes E/F):
+
+| Reason | Modules | Bytes |
+| --- | ---: | ---: |
+| `agb_flash` SDK wrappers need `vendor/sa2-sdk` headers + per-function selection | 18 | 2,330 |
+| libgcc `fp-bit` wrappers need the old agbcc variant + `L_*` selection | 6 | 2,258 |
+| `.rodata` emitted outside the span (constants defined locally; shubshub imports) | 4 | 3,818 |
+| Inline asm > 10% (`080D3024` 27%, `08135D38` 37%, `0813B2A8` 12%, `081448C4` 45%) | 4 | 1,030 |
+| Nonexact (`080A84E8`: 2 extra bytes, 8 differ; `08131E90`: 3 differ) | 2 | 514 |
+
+Their ranges stay in the denominator via `verified_code_extensions` in
+`data/original-code-catalogue.json` (consumed by `update_source_progress.py`).
+
+Open items for the lanes: 229 binding names are module-local views bound to
+different addresses in different modules (`gOpeningSequence`, `root`,
+`gChildEntry`, ...); they link correctly per module but should be renamed to
+unique or `data_XXXXXXXX` names when a lane touches those files. The 61
+pre-existing `undone/` candidates were not rechecked against the new selection
+(9.9 KB of them overlapped accepted ranges before Phase 0).
+
 ## 2. Plan
 
-### Phase 0: integrate the snapshot (one agent, serial, first)
+### Phase 0: integrate the snapshot (one agent, serial, first) - done, see 1a
 
 Goal: `config/completed-build.json` + `src/completed-index.json` describe all
 5,475 snapshot modules. `build_completed.py` then produces the retail hash with
@@ -208,8 +274,20 @@ but not changed incompatibly, without the integrator.
 python3 tools/bootstrap.py
 python3 tools/build_completed.py --input "$ROM" --output "$OUT/rebuilt.gba" \
   --report "$OUT/build-report.json" --jobs 4
-python3 tools/probe_reconstruction_snapshot.py --input "$ROM" \
-  --work-dir "$OUT/probe" --report "$OUT/probe.json" --jobs 4
+```
+
+The Phase 0 integration itself ran from `278238bc` (it reads the snapshot tree
+removed afterwards):
+
+```sh
+python3 tools/integrate_reconstruction_snapshot.py promote
+python3 tools/integrate_reconstruction_snapshot.py integrate --input "$ROM" \
+  --work-dir "$OUT/int" --report "$OUT/integration.json" --jobs 2
+python3 tools/build_completed.py --input "$ROM" --output "$OUT/rebuilt.gba" \
+  --report "$OUT/build-report.json" --jobs 2
+python3 tools/integrate_reconstruction_snapshot.py metadata --input "$ROM" \
+  --build-report "$OUT/build-report.json" --verified-date 2026-12-29 --cmp-passed
+python3 tools/update_source_progress.py
 ```
 
 The range arithmetic (union of `data/original-code-catalogue.json`,
