@@ -31160,6 +31160,15 @@
       "previous_source_sha256": "3bc76447754be302d344ed10e93d03281f0ade7182a3b6375a5f421689f541bb"
     },
     {
+      "name": "SceneRegisteredRoot_000D3024",
+      "entry": "0x080D3024",
+      "source": "src/unknown/080d3024.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreClosure31_000D3208",
       "entry": "0x080D3208",
       "source": "src/unknown/080d3208.c",
@@ -33779,6 +33788,15 @@
       "previous_source_sha256": "cc8e283013757bdb341fde2d07919da6a889780ec29fef5fcda63f917aace189"
     },
     {
+      "name": "func_080DD09C",
+      "entry": "0x080DD09C",
+      "source": "src/unknown/080dd09c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "RemainingBand43_000DD1AC",
       "entry": "0x080DD1AC",
       "source": "src/unknown/080dd1ac.c",
@@ -33867,6 +33885,51 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/080dd350.c",
       "previous_source_sha256": "b314653db5053830c9a988ab45a581f2d6e5db29050740d44bd295a630ea8cba"
+    },
+    {
+      "name": "func_080DD354",
+      "entry": "0x080DD354",
+      "source": "src/unknown/080dd354.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080DD358",
+      "entry": "0x080DD358",
+      "source": "src/unknown/080dd358.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080DD35C",
+      "entry": "0x080DD35C",
+      "source": "src/unknown/080dd35c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080DD36C",
+      "entry": "0x080DD36C",
+      "source": "src/unknown/080dd36c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080DD380",
+      "entry": "0x080DD380",
+      "source": "src/unknown/080dd380.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "RemainingBand43_000DD3C4",
@@ -37280,6 +37343,15 @@
       "previous_source_sha256": "1cd7b6f15ab759deff030bd833e59ad9a2da094fe11e664662060c2a079d057f"
     },
     {
+      "name": "OriginalActionCallback_000FD6E8",
+      "entry": "0x080FD6E8",
+      "source": "src/unknown/080fd6e8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "OriginalRegisteredActionQuestion_000FDAB0",
       "entry": "0x080FDAB0",
       "source": "src/unknown/080fdab0.c",
@@ -37701,6 +37773,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08103510.c",
       "previous_source_sha256": "4c2e0794735747e07bd6610dcf732289bdf72bcefd1fed5e73e6c8ba63f03a00"
+    },
+    {
+      "name": "RemainingBand43_001037B0",
+      "entry": "0x081037B0",
+      "source": "src/unknown/081037b0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "OriginalActionCallback_00103E14",
@@ -39791,6 +39872,15 @@
       "previous_source_sha256": null
     },
     {
+      "name": "func_08120BF4",
+      "entry": "0x08120BF4",
+      "source": "src/unknown/08120bf4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_08120DF0",
       "entry": "0x08120DF0",
       "source": "src/unknown/08120df0.c",
@@ -40284,6 +40374,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08122770.c",
       "previous_source_sha256": "4dbc3cee3b4a63dd7bf684388666d807a7065a6f2bb76125a17fc20545c91a06"
+    },
+    {
+      "name": "SelectSceneTargetFromEntityPosition",
+      "entry": "0x081227F8",
+      "source": "src/unknown/081227f8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_081228D4",
@@ -40842,6 +40941,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/vendor/shubshub/08123400.c",
       "previous_source_sha256": "b6941e253b8c2a0cdb9bed45940514367ccdd83bd5456af86a77c9f8e3250975"
+    },
+    {
+      "name": "ApplySceneSelectionFromCommand",
+      "entry": "0x08123408",
+      "source": "src/unknown/08123408.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "ParityUpstream_08123474",
@@ -48020,6 +48128,15 @@
       "name": "LibgccFpBit",
       "entry": "0x081439C8",
       "source": "src/vendor/gnu/fp-bit.c",
+      "domain": "vendor/gnu",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "LibgccCmpdi2",
+      "entry": "0x0814435C",
+      "source": "src/vendor/gnu/cmpdi2.c",
       "domain": "vendor/gnu",
       "basis": "caller_and_sibling_evidence",
       "previous_source": null,

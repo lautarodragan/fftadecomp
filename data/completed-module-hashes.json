@@ -20775,6 +20775,12 @@
       "sha256": "39f7d2bd0812cc3f691a62c9d77d4410a57c4ba60af796255c0198b5444f3c73"
     },
     {
+      "name": "SceneRegisteredRoot_000D3024",
+      "rom_offset": 864292,
+      "original_bytes": 484,
+      "sha256": "7fe9456e2c61d571763f316b30fd1982e11cca8007a52cfc12bd480485f70c96"
+    },
+    {
       "name": "CoreClosure31_000D3208",
       "rom_offset": 864776,
       "original_bytes": 766,
@@ -22521,6 +22527,12 @@
       "sha256": "cf24b04613eba38ece78d32295519ad93004a5fd55a1d3671e7db7c12f82a28d"
     },
     {
+      "name": "func_080DD09C",
+      "rom_offset": 905372,
+      "original_bytes": 270,
+      "sha256": "6450a8651c6f653f99acfc4f337300fbdd425d92f5f6edde0dacaaef4cfd17f9"
+    },
+    {
       "name": "RemainingBand43_000DD1AC",
       "rom_offset": 905644,
       "original_bytes": 52,
@@ -22579,6 +22591,36 @@
       "rom_offset": 906064,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_080DD354",
+      "rom_offset": 906068,
+      "original_bytes": 4,
+      "sha256": "fccf64e8565a3412ce65b52bdc3db58cd292dc3712585ef6ee47440e0d1d9ab0"
+    },
+    {
+      "name": "func_080DD358",
+      "rom_offset": 906072,
+      "original_bytes": 4,
+      "sha256": "317d0a67fe94ccd9a6fe24dc4ba8ced36decd2940643b8dd8fd20a623341eb6a"
+    },
+    {
+      "name": "func_080DD35C",
+      "rom_offset": 906076,
+      "original_bytes": 16,
+      "sha256": "dac947187eb4cb1e8249589cd0284199107720b8abd1d28f4f7852907a89bd7e"
+    },
+    {
+      "name": "func_080DD36C",
+      "rom_offset": 906092,
+      "original_bytes": 20,
+      "sha256": "f6cd1100b26997a0ea7a370f0f7a4c9dc0d7e9b37ceb2b88971b9249b0d6fdde"
+    },
+    {
+      "name": "func_080DD380",
+      "rom_offset": 906112,
+      "original_bytes": 66,
+      "sha256": "8be41f121cd36be8d066f3d4d72040fd76716cdf14b56e78c6dd87e589ad45fb"
     },
     {
       "name": "RemainingBand43_000DD3C4",
@@ -24855,6 +24897,12 @@
       "sha256": "66eb313258c3f7713032068f60f45a71bbc5eded06de0c3b1a89cd2309c047e3"
     },
     {
+      "name": "OriginalActionCallback_000FD6E8",
+      "rom_offset": 1038056,
+      "original_bytes": 968,
+      "sha256": "733488960a10f58f1a956a4bdc78fc422a10bb6e7614176bbd9b28a1dee5f94c"
+    },
+    {
       "name": "OriginalRegisteredActionQuestion_000FDAB0",
       "rom_offset": 1039024,
       "original_bytes": 230,
@@ -25135,6 +25183,12 @@
       "rom_offset": 1062160,
       "original_bytes": 672,
       "sha256": "3268469ceecedf88c89d04928cdc6d0fbef3f15bee3ecea74f73df4661aab862"
+    },
+    {
+      "name": "RemainingBand43_001037B0",
+      "rom_offset": 1062832,
+      "original_bytes": 1634,
+      "sha256": "91412276eab4847194741d60506e675f1cbc3e986fb5255cb65daf83572dc57a"
     },
     {
       "name": "OriginalActionCallback_00103E14",
@@ -26529,6 +26583,12 @@
       "sha256": "76cef18cf0b2662699687e16452a9765b66b400ea0bd40ce5527b26d9d9ad50b"
     },
     {
+      "name": "func_08120BF4",
+      "rom_offset": 1182708,
+      "original_bytes": 506,
+      "sha256": "35cafa1367362033d67bf8d7188cb6e30c19cc55e869fc1ce8e29b4a9452ec5e"
+    },
+    {
       "name": "func_08120DF0",
       "rom_offset": 1183216,
       "original_bytes": 454,
@@ -26857,6 +26917,12 @@
       "rom_offset": 1189744,
       "original_bytes": 136,
       "sha256": "143563c231cc31aa37c60c383f265fada076e59d174e145feaf53989885e298d"
+    },
+    {
+      "name": "SelectSceneTargetFromEntityPosition",
+      "rom_offset": 1189880,
+      "original_bytes": 220,
+      "sha256": "4d446bc6e6dba92f9aa3f69d626fe6918ba4c079fbc0b7e501c77464d64ee2bb"
     },
     {
       "name": "func_081228D4",
@@ -27229,6 +27295,12 @@
       "rom_offset": 1192960,
       "original_bytes": 6,
       "sha256": "af2e028a2a24f0ce7ed080aff5dd33f86e95cddf58fb29edce930f4f016a1e07"
+    },
+    {
+      "name": "ApplySceneSelectionFromCommand",
+      "rom_offset": 1192968,
+      "original_bytes": 108,
+      "sha256": "28e9749f4b1437e444bed0fecb834cce58748b73c794e6494f23e5d2581ef153"
     },
     {
       "name": "ParityUpstream_08123474",
@@ -32019,6 +32091,12 @@
       "sha256": "9b49305d26b3661620068e29ae053fc7e49fc0254a03cac04beb734825c79006"
     },
     {
+      "name": "LibgccCmpdi2",
+      "rom_offset": 1327964,
+      "original_bytes": 28,
+      "sha256": "c50838aadd193e8e629b4854861c6b675502968522e1baa6aa722e884e7a02a0"
+    },
+    {
       "name": "func_08144378",
       "rom_offset": 1327992,
       "original_bytes": 54,
@@ -32889,8 +32967,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "478c2c43a7050c62ecf861a7a90ed7a6c23c35114b3d6679ceb90015084e31ef",
-  "function_table_sha256": "1fa3386f6b2ff91d4db0de1d97432f46c0822d9ea0ed4e37935cfb009340155f",
-  "function_range_count": 5760,
+  "module_set_sha256": "997e1e59041a24f9837008c93457803f9a38f689a1a182a0387f7cc091349f53",
+  "function_table_sha256": "6b0abddb348ae2b47de096d9c6dc456248c85994be993d35012beb54c17b7c38",
+  "function_range_count": 5773,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

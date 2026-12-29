@@ -92241,6 +92241,33 @@
       "binary_sha256": "39f7d2bd0812cc3f691a62c9d77d4410a57c4ba60af796255c0198b5444f3c73"
     },
     {
+      "name": "SceneRegisteredRoot_000D3024",
+      "kind": "c",
+      "offset": 864292,
+      "size": 484,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080d3024.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080d3024.s",
+      "functions": [
+        {
+          "name": "func_080D3024",
+          "offset": 864292,
+          "size": 484
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080D3024.c",
+      "upstream_source_sha256": "bb0dd065e51055270012ff3b984eac54f1075036a5f166aada8c7e3c38430ec3",
+      "binary_sha256": "7fe9456e2c61d571763f316b30fd1982e11cca8007a52cfc12bd480485f70c96"
+    },
+    {
       "name": "CoreClosure31_000D3208",
       "kind": "c",
       "offset": 864776,
@@ -100032,6 +100059,34 @@
       "binary_sha256": "cf24b04613eba38ece78d32295519ad93004a5fd55a1d3671e7db7c12f82a28d"
     },
     {
+      "name": "func_080DD09C",
+      "kind": "c",
+      "offset": 905372,
+      "size": 270,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd09c.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080dd09c.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_080DD09C",
+          "offset": 905372,
+          "size": 270
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD09C.c",
+      "upstream_source_sha256": "69b2524507543d6a5b0d14a8d9fee74af11f1437887498be5d31c7adf07da7ac",
+      "binary_sha256": "6450a8651c6f653f99acfc4f337300fbdd425d92f5f6edde0dacaaef4cfd17f9"
+    },
+    {
       "name": "RemainingBand43_000DD1AC",
       "kind": "c",
       "source": "src/unknown/080dd1ac.c",
@@ -100290,6 +100345,137 @@
       "source": "src/unknown/080dd350.c",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_080DD354",
+      "kind": "c",
+      "offset": 906068,
+      "size": 4,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd354.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_080DD354",
+          "offset": 906068,
+          "size": 4
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD354.c",
+      "upstream_source_sha256": "9156a07d3df2bc82e902d491e9730cd74a5fd86a10ce473339c81c03766e16f9",
+      "binary_sha256": "fccf64e8565a3412ce65b52bdc3db58cd292dc3712585ef6ee47440e0d1d9ab0"
+    },
+    {
+      "name": "func_080DD358",
+      "kind": "c",
+      "offset": 906072,
+      "size": 4,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd358.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_080DD358",
+          "offset": 906072,
+          "size": 4
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD358.c",
+      "upstream_source_sha256": "4e5c5b68bc0092ed6e7bb66f5dd47f56b25c4692d807a47ec314c0c7c6e3e17f",
+      "binary_sha256": "317d0a67fe94ccd9a6fe24dc4ba8ced36decd2940643b8dd8fd20a623341eb6a"
+    },
+    {
+      "name": "func_080DD35C",
+      "kind": "c",
+      "offset": 906076,
+      "size": 16,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd35c.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_080DD35C",
+          "offset": 906076,
+          "size": 16
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD35C.c",
+      "upstream_source_sha256": "e3b44b7ad993cd8d9776db932dccb5d45f0c2faea642021c53971c313ecbefc8",
+      "binary_sha256": "dac947187eb4cb1e8249589cd0284199107720b8abd1d28f4f7852907a89bd7e"
+    },
+    {
+      "name": "func_080DD36C",
+      "kind": "c",
+      "offset": 906092,
+      "size": 20,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd36c.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_080DD36C",
+          "offset": 906092,
+          "size": 20
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD36C.c",
+      "upstream_source_sha256": "805c0d7853ad83d05e4bdd8698cdd29a6110419b3885e9b9d8975f060fe521c3",
+      "binary_sha256": "f6cd1100b26997a0ea7a370f0f7a4c9dc0d7e9b37ceb2b88971b9249b0d6fdde"
+    },
+    {
+      "name": "func_080DD380",
+      "kind": "c",
+      "offset": 906112,
+      "size": 66,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080dd380.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_080DD380",
+          "offset": 906112,
+          "size": 66
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080DD380.c",
+      "upstream_source_sha256": "4bfcc6b99e03169b449e04edf8f3f92aec07a7c074450db55026942477df20db",
+      "binary_sha256": "8be41f121cd36be8d066f3d4d72040fd76716cdf14b56e78c6dd87e589ad45fb"
     },
     {
       "dispatch_table_bytes": 0,
@@ -110334,6 +110520,33 @@
       "binary_sha256": "66eb313258c3f7713032068f60f45a71bbc5eded06de0c3b1a89cd2309c047e3"
     },
     {
+      "name": "OriginalActionCallback_000FD6E8",
+      "kind": "c",
+      "offset": 1038056,
+      "size": 968,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080fd6e8.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080fd6e8.s",
+      "functions": [
+        {
+          "name": "func_080FD6E8",
+          "offset": 1038056,
+          "size": 968
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080FD6E8/080FD6E8.c",
+      "upstream_source_sha256": "6f6ab324dc571194947594d13e23cf6471b3237db6c6ae6fa5d099261ad713f2",
+      "binary_sha256": "733488960a10f58f1a956a4bdc78fc422a10bb6e7614176bbd9b28a1dee5f94c"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -111542,6 +111755,34 @@
       "source": "src/unknown/08103510.c",
       "external_symbol_supplement": "asm/interfaces/08103510.s",
       "binary_sha256": "3268469ceecedf88c89d04928cdc6d0fbef3f15bee3ecea74f73df4661aab862"
+    },
+    {
+      "name": "RemainingBand43_001037B0",
+      "kind": "c",
+      "offset": 1062832,
+      "size": 1634,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/081037b0.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/081037b0.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_081037B0",
+          "offset": 1062832,
+          "size": 1634
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/081037B0/081037B0.c",
+      "upstream_source_sha256": "02334782ac610323e0ae6f2f1835e4fb8486c266e0c13eed4cb168135a7dbbab",
+      "binary_sha256": "91412276eab4847194741d60506e675f1cbc3e986fb5255cb65daf83572dc57a"
     },
     {
       "compiler_flags": [
@@ -117788,6 +118029,34 @@
       "binary_sha256": "76cef18cf0b2662699687e16452a9765b66b400ea0bd40ce5527b26d9d9ad50b"
     },
     {
+      "name": "func_08120BF4",
+      "kind": "c",
+      "offset": 1182708,
+      "size": 506,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08120bf4.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08120bf4.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08120BF4",
+          "offset": 1182708,
+          "size": 506
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/08120BF4.c",
+      "upstream_source_sha256": "0f1a62ebe58a6a96afbf35d4f83e8ad171ce7bcb2c8a273ace18b8e182720fbd",
+      "binary_sha256": "35cafa1367362033d67bf8d7188cb6e30c19cc55e869fc1ce8e29b4a9452ec5e"
+    },
+    {
       "name": "func_08120DF0",
       "kind": "c",
       "offset": 1183216,
@@ -119210,6 +119479,32 @@
       "upstream_commit": "c9e042201cbff2afeb0108cda849e8eb036ee382",
       "upstream_source": "src/08122770.c",
       "binary_sha256": "143563c231cc31aa37c60c383f265fada076e59d174e145feaf53989885e298d"
+    },
+    {
+      "name": "SelectSceneTargetFromEntityPosition",
+      "kind": "c",
+      "offset": 1189880,
+      "size": 220,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/081227f8.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_081227F8",
+          "offset": 1189880,
+          "size": 220
+        }
+      ],
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/081227F8.c",
+      "upstream_source_sha256": "f8a39f353b13ebbb04c98c576465f4c82c6c837f36535ae956471db0aa9e5809",
+      "binary_sha256": "4d446bc6e6dba92f9aa3f69d626fe6918ba4c079fbc0b7e501c77464d64ee2bb"
     },
     {
       "name": "func_081228D4",
@@ -120814,6 +121109,29 @@
         }
       ],
       "binary_sha256": "af2e028a2a24f0ce7ed080aff5dd33f86e95cddf58fb29edce930f4f016a1e07"
+    },
+    {
+      "name": "ApplySceneSelectionFromCommand",
+      "kind": "c",
+      "offset": 1192968,
+      "size": 108,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08123408.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08123408.s",
+      "functions": [
+        {
+          "name": "func_08123408",
+          "offset": 1192968,
+          "size": 108
+        }
+      ],
+      "binary_sha256": "28e9749f4b1437e444bed0fecb834cce58748b73c794e6494f23e5d2581ef153"
     },
     {
       "name": "ParityUpstream_08123474",
@@ -141753,6 +142071,35 @@
         "__mulsf3"
       ],
       "binary_sha256": "9b49305d26b3661620068e29ae053fc7e49fc0254a03cac04beb734825c79006"
+    },
+    {
+      "name": "LibgccCmpdi2",
+      "kind": "c",
+      "offset": 1327964,
+      "size": 28,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/vendor/gnu/cmpdi2.c",
+      "origin": "vendor_source_reuse",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "__cmpdi2",
+          "offset": 1327964,
+          "size": 28
+        }
+      ],
+      "compiler": "old_agbcc",
+      "vendor_repository": "https://github.com/pret/agbcc",
+      "vendor_revision": "da598c1d918402c42c0c0d7128ba14567f3175e9",
+      "component": "libgcc",
+      "external_exclude_symbols": [
+        "__cmpdi2"
+      ],
+      "binary_sha256": "c50838aadd193e8e629b4854861c6b675502968522e1baa6aa722e884e7a02a0"
     },
     {
       "name": "func_08144378",

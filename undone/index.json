@@ -349,17 +349,6 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080D3024",
-      "rom_offset": 864292,
-      "original_bytes": 484,
-      "module": "SceneRegisteredRoot_000D3024",
-      "source": "undone/080D3024.c",
-      "source_sha256": "4bc6b6c971ea99b5c6ad070d6e42c990d631c4b1290dea220167a21666b16d79",
-      "status": "snapshot_nonexact",
-      "snapshot_source": "reconstruction/src/unknown/080d3024.c",
-      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
-    },
-    {
       "address": "0x080EBB58",
       "rom_offset": 965464,
       "original_bytes": 2944,
@@ -369,30 +358,12 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080FD6E8",
-      "rom_offset": 1038056,
-      "original_bytes": 968,
-      "module": "OriginalActionCallback_000FD6E8",
-      "source": "undone/080FD6E8.c",
-      "source_sha256": "b06d4237cd3fa4bfc27012b0c2feb8f852d43878cdaa53cdc1e5959f7df5800f",
-      "status": "unmatched_candidate"
-    },
-    {
       "address": "0x081023E8",
       "rom_offset": 1057768,
       "original_bytes": 1886,
       "module": "RemainingBand43_001023E8",
       "source": "undone/081023E8.c",
       "source_sha256": "7170c29ce236afeca15e9d40f5edf808ced516d542f2f77843d6438c5dc20167",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x081037B0",
-      "rom_offset": 1062832,
-      "original_bytes": 1634,
-      "module": "RemainingBand43_001037B0",
-      "source": "undone/081037B0.c",
-      "source_sha256": "3ff48a9c73ccdc34b90cfd5e1bbc74e83c8a795aedcb8070d75339c736cb6c43",
       "status": "unmatched_candidate"
     },
     {

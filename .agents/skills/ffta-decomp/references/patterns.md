@@ -140,3 +140,18 @@ assignment for aggregates the compiler moves with `ldmia/stmia`). Matched:
 0x0810BEA0. Counterexample: in 0x081086D0 a struct-typed copy of the 5-byte
 table moved the `memcpy` call and changed the block layout; the explicit
 `memcpy` on the array kept it.
+
+When a function has several such arrays in sibling `case` blocks, an
+explicit `memcpy` statement gives the array a different stack slot than the
+original initializer did (0x081037B0: frame 160 instead of 140). Initializing
+a packed struct from the external constant keeps both the slot and the copy:
+`typedef struct { s16 v[4]; } __attribute__((packed)) Halfwords4;
+Halfwords4 x = data_08149DFC;` and `x.v[i]`. Without `packed` agbcc assumes
+4-byte struct alignment and copies inline with `ldmia/stmia` (or a word
+load/store for a 3-byte struct) instead of calling `memcpy`.
+
+A plain RAM table whose every byte store is preceded by a load of the same
+byte (0x080FD6E8: 12 bytes missing, six `ldrb` before `strb` in pair-writing
+loops) is the volatile-bitfield shape of `control_flags.h`: declaring the
+pair bytes `volatile u8 x : 8` in the packed pair struct reproduced all six
+loads. Plain, packed or wider bitfields without `volatile` omit them.
