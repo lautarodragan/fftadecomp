@@ -202,6 +202,28 @@ pre-existing `undone/` candidates were not rechecked against the new selection
   pret/pokeruby `src/libs/m4a_1.s`. The other m4a_1.s handlers stay the mixed
   C modules already selected.
 
+## 1c. Start-up code and lane G (2026-12-29)
+
+* **crt0.s** (`0x080000C0`-`0x08000254`, 404 B) is selected as original
+  assembly (`Crt0`, `src/platform/startup/crt0.s`): the AGB SDK start-up
+  and its two-path `intr_main` variant (game-specific priority order),
+  referenced to pret/pokeruby `src/crt0.s`. `AgbMain` is the Thumb routine at
+  `0x08000254` (lane A, still an `undone/` candidate).
+* **Lane G is not a 31.8 KB code block.** The IWRAM code is the 3,648-byte
+  block that `func_0808F74C` copies with CpuSet from `0x08A38ADC` to
+  `0x03005F28` (run address = ROM address - 0x08A38ADC + 0x03005F28, recorded
+  as `runtime_address`). It is Thumb code compiled like the game code and
+  linked at its ROM address; the selected functions match byte for byte there
+  (calls inside the block are PC-relative, so they hold at either address; data
+  inside the block is addressed by its IWRAM address through supplements), so
+  no overlay section is needed for them. Everything after it,
+  `0x08A39920`-`0x08A41B10`, is 0xFF erased-flash fill: no pointer or call
+  refers to it, and its catalogue ranges (31,800 + 928 + 352 B) are removed
+  from the known-code denominator (`excluded_non_code_ranges` in
+  `data/original-code-catalogue.json`).
+* Lane G code left: `0x08A39458` (672 B, Thumb, a sprite-drawing routine with
+  stack arguments); `0x08A38FC8` is now selected.
+
 ## 2. Plan
 
 ### Phase 0: integrate the snapshot (one agent, serial, first) - done, see 1a

@@ -6,6 +6,16 @@
   "scope": "Published completed source modules, including retained attributed imports; exact build against private US retail required. Not whole-game recovery.",
   "modules": [
     {
+      "name": "Crt0",
+      "entry": "0x080000C0",
+      "rom_offset": 192,
+      "original_bytes": 404,
+      "kind": "assembly",
+      "source": "src/platform/startup/crt0.s",
+      "source_sha256": "391d837b5fd6374b6c2123df0327dd7b6d535c7dfce907731d0376ed9e6681fd",
+      "origin": "vendor_source_adaptation"
+    },
+    {
       "name": "RunInitialTaskGroups",
       "entry": "0x08000438",
       "rom_offset": 1080,
@@ -61949,6 +61959,16 @@
       "runtime_address": 50356972
     },
     {
+      "name": "Embedded42_00A38FC8",
+      "entry": "0x08A38FC8",
+      "rom_offset": 10719176,
+      "original_bytes": 300,
+      "kind": "c",
+      "source": "src/graphics/08a38fc8.c",
+      "source_sha256": "4dc37039eb7a308a4d0531f27935188891d9adddff4891f5bdc73f8d92d6f690",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "TaskOrderComparison",
       "entry": "0x08A390F4",
       "rom_offset": 10719476,
@@ -62153,6 +62173,10 @@
     {
       "path": "asm/external_thumb_symbols.s",
       "sha256": "eb679abd52a90212ea9744a5c00d3b161311c55d4f03b50dabb521da7da17f42"
+    },
+    {
+      "path": "asm/interfaces/080000c0.s",
+      "sha256": "c5c3670a29990703c11e976b7faa50943998fe299bd24a8939a2a6f2b217c65a"
     },
     {
       "path": "asm/interfaces/08000460.s",
@@ -72859,6 +72883,10 @@
       "sha256": "783ebef6dfe88ff0fde09c50451ad9dbd349d675aa3a10cc47a46717cc575a3e"
     },
     {
+      "path": "asm/interfaces/08a38fc8.s",
+      "sha256": "8396e7db34494c708f2dc5f933e8f97de3e029cf22268fd99c65c3e47f677bbb"
+    },
+    {
       "path": "asm/interfaces/08a3915c.s",
       "sha256": "783ebef6dfe88ff0fde09c50451ad9dbd349d675aa3a10cc47a46717cc575a3e"
     },
@@ -76859,6 +76887,10 @@
       "sha256": "8687f027ab61b75088a9e534496c5567d963a8ecd704600e3db86918b44897ec"
     },
     {
+      "path": "src/graphics/08a38fc8.c",
+      "sha256": "4dc37039eb7a308a4d0531f27935188891d9adddff4891f5bdc73f8d92d6f690"
+    },
+    {
       "path": "src/graphics/actors/080aa894.c",
       "sha256": "20173fc844a88b2e0fd90b1953c37c0561241db123cabf487c296484e08ad502"
     },
@@ -78873,6 +78905,10 @@
     {
       "path": "src/platform/runtime/call_via_r1_r13.c",
       "sha256": "37e44c328b9056fe008403b0f730b496221c7f297bbf3929bfd2b76f359eed79"
+    },
+    {
+      "path": "src/platform/startup/crt0.s",
+      "sha256": "391d837b5fd6374b6c2123df0327dd7b6d535c7dfce907731d0376ed9e6681fd"
     },
     {
       "path": "src/runtime/081426b8.c",

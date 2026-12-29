@@ -6456,7 +6456,16 @@
     [
       10721464,
       10721500
-    ],
+    ]
+  ],
+  "verified_code_extensions": [
+    [
+      1290920,
+      1291390
+    ]
+  ],
+  "verified_code_extensions_note": "Original code ranges of December 3 reconstruction snapshot modules that are not exact in the integrated build (undone/index.json, status snapshot_nonexact). They stay in the known-code denominator; no source credit.",
+  "excluded_non_code_ranges": [
     [
       10721568,
       10753368
@@ -6470,11 +6479,5 @@
       10754832
     ]
   ],
-  "verified_code_extensions": [
-    [
-      1290920,
-      1291390
-    ]
-  ],
-  "verified_code_extensions_note": "Original code ranges of December 3 reconstruction snapshot modules that are not exact in the integrated build (undone/index.json, status snapshot_nonexact). They stay in the known-code denominator; no source credit."
+  "excluded_non_code_ranges_note": "Historical catalogue ranges removed from the known-code denominator on 2026-12-29: every byte is 0xFF (erased-flash fill after the IWRAM code block that CpuSet copies from 0x08A38ADC to 0x03005F28 at 0x0808F75A). No code or pointer refers to them; the *Body rows of data/functions.csv in these ranges name no code."
 }

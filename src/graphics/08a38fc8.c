@@ -1,3 +1,5 @@
+/* SpriteSizeTable is the IWRAM copy of the OAM size table (0x03006D28, part
+ * of the block CpuSet copies from 0x08A38ADC to 0x03005F28). */
 #include "ffta/types.h"
 
 typedef struct {

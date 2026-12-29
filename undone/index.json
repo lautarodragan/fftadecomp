@@ -325,23 +325,7 @@
       "status": "snapshot_nonexact",
       "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
       "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
-    },
-    {
-      "address": "0x08A38FC8",
-      "rom_offset": 10719176,
-      "original_bytes": 300,
-      "module": "Embedded42_00A38FC8",
-      "source": "undone/08A38FC8.c",
-      "source_sha256": "d7673bc59ea327f4da8f8a645984142a2346f3002b186f275e0ce5f13575330c",
-      "status": "unmatched_candidate"
     }
   ],
-  "without_retained_source": [
-    {
-      "address": "080000FC",
-      "rom_offset": 252,
-      "original_bytes": 344,
-      "module": "RetailIrqDispatcher"
-    }
-  ]
+  "without_retained_source": []
 }

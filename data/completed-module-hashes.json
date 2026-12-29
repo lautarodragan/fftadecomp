@@ -3,6 +3,12 @@
   "retail_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "modules": [
     {
+      "name": "Crt0",
+      "rom_offset": 192,
+      "original_bytes": 404,
+      "sha256": "97c2140bfddb85d1c8c67f4d0992e53bdabfe8fb670bb118ff8712c1cedae905"
+    },
+    {
       "name": "RunInitialTaskGroups",
       "rom_offset": 1080,
       "original_bytes": 40,
@@ -33255,6 +33261,12 @@
       "sha256": "1e988998a21067596046e2b303da1ad9b6924c18146f396ce0bf5f6e038433c7"
     },
     {
+      "name": "Embedded42_00A38FC8",
+      "rom_offset": 10719176,
+      "original_bytes": 300,
+      "sha256": "dc63f6339d2ef8544bb75d43bd3c8fa20deaf956246455ce3711906f62bf76a4"
+    },
+    {
       "name": "TaskOrderComparison",
       "rom_offset": 10719476,
       "original_bytes": 104,
@@ -33351,8 +33363,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "bac5e467e605e88601382c2fc6d9e84911fd4c8b013f99898fa4268cf2f5ffce",
-  "function_table_sha256": "79347673ce551fa65f1dc2c3b9caf4d99d710b8441a1fb77e626fba16facfa4a",
-  "function_range_count": 5838,
+  "module_set_sha256": "840fd91e6b1428e18ebcca14e376fe321ac19fa0763c4e74875e3064007bae87",
+  "function_table_sha256": "cff9dd14f8e3c341eccaeb3e8566532d5c2fafd8b6c8c31b5af8b983553ce7f5",
+  "function_range_count": 5841,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

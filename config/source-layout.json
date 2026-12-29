@@ -2,6 +2,15 @@
   "schema": "source-layout-ownership-v1",
   "modules": [
     {
+      "name": "Crt0",
+      "entry": "0x080000C0",
+      "source": "src/platform/startup/crt0.s",
+      "domain": "platform/startup",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "RunInitialTaskGroups",
       "entry": "0x08000438",
       "source": "src/engine/tasks/08000438.c",
@@ -49878,6 +49887,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/graphics/08a38ea0.c",
       "previous_source_sha256": "8687f027ab61b75088a9e534496c5567d963a8ecd704600e3db86918b44897ec"
+    },
+    {
+      "name": "Embedded42_00A38FC8",
+      "entry": "0x08A38FC8",
+      "source": "src/graphics/08a38fc8.c",
+      "domain": "graphics",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "TaskOrderComparison",

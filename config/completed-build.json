@@ -5,6 +5,45 @@
   "rom_base": 134217728,
   "modules": [
     {
+      "name": "Crt0",
+      "kind": "assembly",
+      "offset": 192,
+      "size": 404,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/platform/startup/crt0.s",
+      "origin": "vendor_source_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080000c0.s",
+      "functions": [
+        {
+          "name": "start",
+          "offset": 192,
+          "size": 60
+        },
+        {
+          "name": "intr_main",
+          "offset": 252,
+          "size": 344
+        }
+      ],
+      "component": "system",
+      "original_assembly": {
+        "library": "AGB SDK crt0.s (start-up and intr_main)",
+        "reference_repository": "https://github.com/pret/pokeruby",
+        "reference_revision": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+        "reference_path": "src/crt0.s",
+        "routines": [
+          "start",
+          "intr_main"
+        ]
+      },
+      "binary_sha256": "97c2140bfddb85d1c8c67f4d0992e53bdabfe8fb670bb118ff8712c1cedae905"
+    },
+    {
       "instructions_bytes": 30,
       "kind": "c",
       "literal_bytes": 8,
@@ -147661,6 +147700,30 @@
         }
       ],
       "binary_sha256": "1e988998a21067596046e2b303da1ad9b6924c18146f396ce0bf5f6e038433c7"
+    },
+    {
+      "name": "Embedded42_00A38FC8",
+      "kind": "c",
+      "offset": 10719176,
+      "size": 300,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/graphics/08a38fc8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08a38fc8.s",
+      "functions": [
+        {
+          "name": "Embedded42_00A38FC8",
+          "offset": 10719176,
+          "size": 300
+        }
+      ],
+      "runtime_address": 50357268,
+      "binary_sha256": "dc63f6339d2ef8544bb75d43bd3c8fa20deaf956246455ce3711906f62bf76a4"
     },
     {
       "name": "TaskOrderComparison",
