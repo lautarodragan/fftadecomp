@@ -123,12 +123,15 @@ not with the game's `agbcc -O2`. pret/pokeemerald documents the same recipes:
 `old_agbcc` (the pinned agbcc tree built with `make old`). A library profile is
 established once per object, from a whole public source file, and recorded on
 the module (`compiler: old_agbcc`, or `-O1`); it is never a per-function
-matching knob for game code.
+matching knob for game code. Two game objects were themselves built at `-O0`
+(frame-pointer prologue throughout; table below): the same per-object rule
+applies, and the evidence is the prologue shape, never output similarity.
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
 | --- | --- | --- |
 | `0x0814189C`-`0x0814220C`, the four `agb_flash` objects ("FLASH512_V130"): all 24 functions match SA2's source at `-O1`, none at `-O2` | Does the whole public object match at one library profile, in source order? Then select the whole object as one module | `-O1` leaves dead `.LCn` pointer words in `.rodata`; they need the reviewed `agbcc-unreferenced-pointer-objects-v1` policy, not a source change |
 | `0x08142BE8` dp-bit.o (3,552 B) and `0x081439C8` fp-bit.o (2,452 B): `old_agbcc -O2 -mthumb-interwork` of pret's `fp-bit-base.c`, one unit each | Is the library unit compiled whole, as pret/agbcc's libgcc Makefile does (not `L_*` per function)? | Without `-mthumb-interwork` every function is 4 bytes short; the function-local `thenan` must stay external (IWRAM) or the module emits `.bss` |
+| `[0x08000254, 0x080007C8)` main object and `[0x08003A08, 0x08003A6C)` (game code, 13 functions): `push {r7, lr}; mov r7, sp` (or `sub sp, #n; mov r7, sp`) in every function, every global reloaded per statement | Does the whole object show the frame-pointer prologue? Then it was built at `-O0` with normal agbcc: declare `["-O0", "-mthumb-interwork"]` on its modules and the pointer-objects `.rodata` policy | Frame shape alone, not output similarity, decides; `0x08FE1FCC` also looks unoptimised but does not match at `-O0` (64 vs 44 B), so it is not in this profile. Main at `0x08000254` needed an explicit `return;` after its `while (1)` (the `b` to the epilogue at `0x08000430`); `for (;;)` drops the loop-exit branch at `0x080003A0` |
 | `0x08145098` m4a.o (5,454 B): SA2's m4a.c matches with `old_agbcc -O2`; FFTA's version is mono (DMA1/FIFO A only), 0x380-byte SoundMainRAM copy, sound mode `0x0095F800` | Do table-base register choices (`ldr r2` vs `r3`) differ only by allocation? Try the library's original compiler before register-pinning asm | Normal agbcc needed `register asm` pins for the same m4aSongNum* bodies; the hand-written m4a_1.s routines (`SoundMain`, `MPlayMain`, `ply_note`, `TrackStop`) stay assembly |
 
 Array initializers in game code (`u16 a[4] = {...}`) compile to a `.rodata`

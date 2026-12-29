@@ -9,6 +9,12 @@
       "sha256": "97c2140bfddb85d1c8c67f4d0992e53bdabfe8fb670bb118ff8712c1cedae905"
     },
     {
+      "name": "func_08000254",
+      "rom_offset": 596,
+      "original_bytes": 484,
+      "sha256": "e84f93244f2501c7cc9eb093e6d57747a601a98cbb1396a5c1432203a280aca9"
+    },
+    {
       "name": "RunInitialTaskGroups",
       "rom_offset": 1080,
       "original_bytes": 40,
@@ -21,10 +27,28 @@
       "sha256": "a45b5c91a123208bc6f72c3abb06ed2480139315ae57e635eaef02817351d859"
     },
     {
+      "name": "func_080004B0",
+      "rom_offset": 1200,
+      "original_bytes": 124,
+      "sha256": "895b06643d776f57dbbece8b3ebef57b7220ff39d75c5e6f952aa3937f0c0e0e"
+    },
+    {
       "name": "InitializeTaskDescriptors",
       "rom_offset": 1324,
       "original_bytes": 96,
       "sha256": "526aff1de874ca626e4c6573ec3e0c4a41c20ab21776d0123760a63733fdbd5f"
+    },
+    {
+      "name": "func_0800058C",
+      "rom_offset": 1420,
+      "original_bytes": 64,
+      "sha256": "e7dda1ce75b71aace6b92947f718adf007ddff63575616bb7eea953ba84cb95a"
+    },
+    {
+      "name": "func_080005CC",
+      "rom_offset": 1484,
+      "original_bytes": 162,
+      "sha256": "768a785c62e04884c918eec66c61a7bbb785eddf533a89798dc81451227e6b02"
     },
     {
       "name": "InitDisplayDefaults",
@@ -33363,8 +33387,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "840fd91e6b1428e18ebcca14e376fe321ac19fa0763c4e74875e3064007bae87",
-  "function_table_sha256": "cff9dd14f8e3c341eccaeb3e8566532d5c2fafd8b6c8c31b5af8b983553ce7f5",
-  "function_range_count": 5841,
+  "module_set_sha256": "14fd64cd3704bc536958e1fff351992357f193ed03e390dbe49352586bebbe1a",
+  "function_table_sha256": "51b6e0a7a47d13ce92f77f65caaf143046555f853a8af98ee2569fbdb8c5798f",
+  "function_range_count": 5845,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

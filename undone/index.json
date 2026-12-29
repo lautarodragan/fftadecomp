@@ -1,22 +1,14 @@
 {
   "candidates": [
     {
-      "address": "0x08000254",
-      "rom_offset": 596,
-      "original_bytes": 484,
-      "module": "Startup59_00000254",
-      "source": "undone/08000254.c",
-      "source_sha256": "d50a3bcd6fbe9b3832eaef1c69ca7737b0730d6efe8e9689686f85e5b745a274",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x080004B0",
-      "rom_offset": 1200,
-      "original_bytes": 124,
-      "module": "StartupIrq59_000004B0",
-      "source": "undone/080004B0.c",
-      "source_sha256": "5af957920b50170bc6411567ea73c45ca792a708c419785017cd7ebe9ac6cbe3",
-      "status": "unmatched_candidate"
+      "address": "0x08001244",
+      "rom_offset": 4676,
+      "original_bytes": 120,
+      "module": "func_08001244",
+      "source": "undone/08001244.c",
+      "source_sha256": "a3d8aa63d2f8f2d41afa8ff38e4ff21725fe21abaa49d7bb88b20dc993491da7",
+      "status": "unmatched_candidate",
+      "note": "shubshub ee15e505 src/08001244.c, pinned includes. Pure C, 6 of 120 bytes differ: the loop-invariant addresses of data_03002F58 and data_03003168 get r5/r6 swapped (global-alloc ties at 3 refs over 58 insns; the lower pseudo, data_03002F58, wins). Temporaries, statement order, chained-store order and declaration order did not change the tie."
     },
     {
       "address": "0x08005088",

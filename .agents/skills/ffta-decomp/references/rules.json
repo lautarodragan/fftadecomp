@@ -239,7 +239,11 @@
         "rodata initializer",
         "array initializer",
         "memcpy initializer",
-        ".rodata outside"
+        ".rodata outside",
+        "-O0",
+        "frame pointer",
+        "push {r7, lr}",
+        "mov r7, sp"
       ],
       "document": "patterns.md",
       "heading": "Library objects and their original toolchain"

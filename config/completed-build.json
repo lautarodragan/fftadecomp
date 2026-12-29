@@ -44,6 +44,99 @@
       "binary_sha256": "97c2140bfddb85d1c8c67f4d0992e53bdabfe8fb670bb118ff8712c1cedae905"
     },
     {
+      "name": "func_08000254",
+      "kind": "c",
+      "offset": 596,
+      "size": 484,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/startup/08000254.c",
+      "external_symbols": true,
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbol_supplement": "asm/interfaces/08000254.s",
+      "compiler_data_policy": {
+        "name": "agbcc-unreferenced-pointer-objects-v1",
+        "input_assembly_sha256": "9fe19d5658725ca9e854b2df2487b77718560d0c568c3b811e69395073e31652",
+        "objects": [
+          {
+            "label": ".LC0",
+            "target": "data_04000204"
+          },
+          {
+            "label": ".LC1",
+            "target": "data_03000EA0"
+          },
+          {
+            "label": ".LC2",
+            "target": "data_03000E50"
+          },
+          {
+            "label": ".LC3",
+            "target": "data_040000B8"
+          },
+          {
+            "label": ".LC4",
+            "target": "data_040000C4"
+          },
+          {
+            "label": ".LC5",
+            "target": "data_040000D0"
+          },
+          {
+            "label": ".LC6",
+            "target": "data_040000DC"
+          },
+          {
+            "label": ".LC7",
+            "target": "data_030008D0"
+          },
+          {
+            "label": ".LC8",
+            "target": "data_0814942C"
+          },
+          {
+            "label": ".LC9",
+            "target": "data_03007FFC"
+          },
+          {
+            "label": ".LC10",
+            "target": "data_03000EE0"
+          },
+          {
+            "label": ".LC11",
+            "target": "data_03000ED0"
+          },
+          {
+            "label": ".LC12",
+            "target": "data_0200F370"
+          },
+          {
+            "label": ".LC13",
+            "target": "data_030028A0"
+          },
+          {
+            "label": ".LC14",
+            "target": "data_03000E58"
+          },
+          {
+            "label": ".LC15",
+            "target": "data_03000E10"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "name": "func_08000254",
+          "offset": 596,
+          "size": 484
+        }
+      ],
+      "binary_sha256": "e84f93244f2501c7cc9eb093e6d57747a601a98cbb1396a5c1432203a280aca9"
+    },
+    {
       "instructions_bytes": 30,
       "kind": "c",
       "literal_bytes": 8,
@@ -51,6 +144,10 @@
       "offset": 1080,
       "padding_bytes": 2,
       "size": 40,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/engine/tasks/08000438.c",
       "external_symbols": true,
       "functions": [
@@ -71,6 +168,10 @@
       "offset": 1120,
       "padding_bytes": 2,
       "size": 80,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/engine/startup/08000460.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08000460.s",
@@ -84,6 +185,47 @@
       "binary_sha256": "a45b5c91a123208bc6f72c3abb06ed2480139315ae57e635eaef02817351d859"
     },
     {
+      "name": "func_080004B0",
+      "kind": "c",
+      "offset": 1200,
+      "size": 124,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080004b0.c",
+      "external_symbols": true,
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080004B0.c",
+      "upstream_source_sha256": "b4e526795004e597d3c354300ff7f961248b5cde11595c9529ad7ab9c7bc9b2a",
+      "external_symbol_supplement": "asm/interfaces/080004b0.s",
+      "compiler_data_policy": {
+        "name": "agbcc-unreferenced-pointer-objects-v1",
+        "input_assembly_sha256": "32dbc61e4ac63bf3bd7917193c8d044cdaac54fa34fa9654c98e2a50a670a810",
+        "objects": [
+          {
+            "label": ".LC0",
+            "target": "data_03000E10"
+          },
+          {
+            "label": ".LC1",
+            "target": "data_03000EB4"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "name": "func_080004B0",
+          "offset": 1200,
+          "size": 124
+        }
+      ],
+      "binary_sha256": "895b06643d776f57dbbece8b3ebef57b7220ff39d75c5e6f952aa3937f0c0e0e"
+    },
+    {
       "instructions_bytes": 56,
       "kind": "c",
       "literal_bytes": 40,
@@ -91,6 +233,10 @@
       "offset": 1324,
       "padding_bytes": 0,
       "size": 96,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/engine/tasks/0800052c.c",
       "external_symbols": true,
       "functions": [
@@ -103,6 +249,113 @@
       "binary_sha256": "526aff1de874ca626e4c6573ec3e0c4a41c20ab21776d0123760a63733fdbd5f"
     },
     {
+      "name": "func_0800058C",
+      "kind": "c",
+      "offset": 1420,
+      "size": 64,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0800058c.c",
+      "external_symbols": true,
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/0800058C.c",
+      "upstream_source_sha256": "33d10c528987a6260feba6e4efc17bf3454620a18b052c2cb3e7082b064f6a06",
+      "external_symbol_supplement": "asm/interfaces/0800058c.s",
+      "compiler_data_policy": {
+        "name": "agbcc-unreferenced-pointer-objects-v1",
+        "input_assembly_sha256": "0f3b1ceff2a9a9099e606d99e9311f544378c4016737fff8cc919434c784c59f",
+        "objects": [
+          {
+            "label": ".LC0",
+            "target": "data_03000EE0"
+          },
+          {
+            "label": ".LC1",
+            "target": "data_080000FC"
+          },
+          {
+            "label": ".LC2",
+            "target": "data_0800023C"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "name": "func_0800058C",
+          "offset": 1420,
+          "size": 64
+        }
+      ],
+      "binary_sha256": "e7dda1ce75b71aace6b92947f718adf007ddff63575616bb7eea953ba84cb95a"
+    },
+    {
+      "name": "func_080005CC",
+      "kind": "c",
+      "offset": 1484,
+      "size": 162,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080005cc.c",
+      "external_symbols": true,
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "src/080005CC.c",
+      "upstream_source_sha256": "239cc2a2763f86fd591e3d0050bae101749936fe3997109e656dd9c1a48f3609",
+      "external_symbol_supplement": "asm/interfaces/080005cc.s",
+      "trailing_alignment_bytes": 2,
+      "compiler_data_policy": {
+        "name": "agbcc-unreferenced-pointer-objects-v1",
+        "input_assembly_sha256": "ee2873947c3452b4ddad042505610fa37c9d9b37e8bf94f8834e37e1e53e4b7b",
+        "objects": [
+          {
+            "label": ".LC0",
+            "target": "data_03000EA0"
+          },
+          {
+            "label": ".LC1",
+            "target": "data_03000E50"
+          },
+          {
+            "label": ".LC2",
+            "target": "data_04000200"
+          },
+          {
+            "label": ".LC3",
+            "target": "data_04000208"
+          },
+          {
+            "label": ".LC4",
+            "target": "data_04000004"
+          },
+          {
+            "label": ".LC5",
+            "target": "data_0200F370"
+          },
+          {
+            "label": ".LC6",
+            "target": "data_030008E8"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "name": "func_080005CC",
+          "offset": 1484,
+          "size": 162
+        }
+      ],
+      "binary_sha256": "768a785c62e04884c918eec66c61a7bbb785eddf533a89798dc81451227e6b02"
+    },
+    {
       "compiler_data_policy": "agbcc-unreferenced-symbol-pointer-v1",
       "instructions_bytes": 90,
       "kind": "c",
@@ -111,6 +364,10 @@
       "offset": 1648,
       "padding_bytes": 2,
       "size": 96,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/graphics/display/08000670.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08000670.s",
@@ -149,6 +406,10 @@
       "offset": 1744,
       "padding_bytes": 0,
       "size": 72,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/graphics/display/080006d0.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080006d0.s",
@@ -170,6 +431,10 @@
       "offset": 1816,
       "padding_bytes": 0,
       "size": 112,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/graphics/display/08000718.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08000718.s",
@@ -208,6 +473,10 @@
       "offset": 1928,
       "padding_bytes": 0,
       "size": 64,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/graphics/display/08000788.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08000788.s",
@@ -3409,6 +3678,10 @@
       "offset": 14856,
       "padding_bytes": 2,
       "size": 100,
+      "compiler_flags": [
+        "-O0",
+        "-mthumb-interwork"
+      ],
       "source": "src/unknown/08003a08.c",
       "external_symbol_supplement": "asm/interfaces/08003a08.s",
       "binary_sha256": "f9a952619b128f3eb96cda82e49daf5653fb1486d755c0aefdaa51878aeee656"

@@ -173,6 +173,23 @@ pre-existing `undone/` candidates were not rechecked against the new selection
   source order, not by trying flags per function; game code stays on
   `agbcc -O2`. See the skill topic "Library objects and their original
   toolchain".
+* **Game objects compiled at `-O0`** (lanes A/D, 2026-12-29). Two game
+  objects were built without optimisation: `[0x08000254, 0x080007C8)` (the
+  main loop and its startup/VBlank helpers, 11 functions) and
+  `[0x08003A08, 0x08003A6C)` (2 functions). Evidence, per object and not per
+  function: every function in the range sets up the `-O0` frame pointer
+  (`push {r7, lr}`, then `r7 = sp`, locals and arguments spilled to
+  `[r7]`), and every statement reloads its globals from the literal pool
+  with no common-subexpression, register-allocation or branch optimisation;
+  no `-O2` function in the ROM uses r7 as a frame pointer. The neighbouring
+  objects (`0x080007C8` onward, `0x08003A6C` onward) are ordinary `-O2`.
+  These modules declare `"compiler_flags": ["-O0", "-mthumb-interwork"]`
+  with the pinned normal agbcc (8 of them were already built that way
+  through `build_rom.py`'s implicit default, now explicit). `-O0`, like
+  `-O1`, leaves dead `.LCn` pointer words in `.rodata`; they use the reviewed
+  `agbcc-unreferenced-pointer-objects-v1` policy. No other function is
+  compiled at `-O0`; a function is moved to this profile only together with
+  the rest of its object and only on this prologue evidence.
 * **Whole-object modules.** `AgbFlash*` (4 modules), `LibgccDpBit`,
   `LibgccFpBit` and `M4aSoundDriverC` each cover one original object file and
   replace the per-function imports that covered parts of them.

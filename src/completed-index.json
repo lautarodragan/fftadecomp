@@ -16,6 +16,16 @@
       "origin": "vendor_source_adaptation"
     },
     {
+      "name": "func_08000254",
+      "entry": "0x08000254",
+      "rom_offset": 596,
+      "original_bytes": 484,
+      "kind": "c",
+      "source": "src/engine/startup/08000254.c",
+      "source_sha256": "622583c99d9dfee4a271fdb721d19b92e267853325514aeef362edbc20216fc6",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "RunInitialTaskGroups",
       "entry": "0x08000438",
       "rom_offset": 1080,
@@ -34,6 +44,16 @@
       "source_sha256": "70a7f81e390023c79d1e2bf8bc3a1a9e15b05f1fd6a9ac9112e9ce0c67e5f60e"
     },
     {
+      "name": "func_080004B0",
+      "entry": "0x080004B0",
+      "rom_offset": 1200,
+      "original_bytes": 124,
+      "kind": "c",
+      "source": "src/unknown/080004b0.c",
+      "source_sha256": "155322d9ce853d8be894a08b496474c13e179ffeaaa3e4431ef8d82fc3873f66",
+      "origin": "upstream_import_with_local_adaptation"
+    },
+    {
       "name": "InitializeTaskDescriptors",
       "entry": "0x0800052C",
       "rom_offset": 1324,
@@ -41,6 +61,26 @@
       "kind": "c",
       "source": "src/engine/tasks/0800052c.c",
       "source_sha256": "bf05231b34ecf4f1b9e13d095cd899031778701d239728a8716697d1f17ac2c1"
+    },
+    {
+      "name": "func_0800058C",
+      "entry": "0x0800058C",
+      "rom_offset": 1420,
+      "original_bytes": 64,
+      "kind": "c",
+      "source": "src/unknown/0800058c.c",
+      "source_sha256": "7a32c3f6bd9b0a373b59c40b122ef164a266179d00b4f5ad110c133492e147b6",
+      "origin": "upstream_import_with_local_adaptation"
+    },
+    {
+      "name": "func_080005CC",
+      "entry": "0x080005CC",
+      "rom_offset": 1484,
+      "original_bytes": 162,
+      "kind": "c",
+      "source": "src/unknown/080005cc.c",
+      "source_sha256": "4c91b352fa1a31c35624e36ea506e1b2de20ae8801116757bddfb3758668fd82",
+      "origin": "upstream_import_with_local_adaptation"
     },
     {
       "name": "InitDisplayDefaults",
@@ -62179,8 +62219,24 @@
       "sha256": "c5c3670a29990703c11e976b7faa50943998fe299bd24a8939a2a6f2b217c65a"
     },
     {
+      "path": "asm/interfaces/08000254.s",
+      "sha256": "785aca11b3bf50af5187e4872dc0cf99dd60f0eb39f83fad5ba3edfcc0449143"
+    },
+    {
       "path": "asm/interfaces/08000460.s",
       "sha256": "24a49f4ce554c14a84a452c04f4a7f83cfa6c983acd384500d9aff144f632fd3"
+    },
+    {
+      "path": "asm/interfaces/080004b0.s",
+      "sha256": "1e90c729f120433466d7782602c4ab8e752fa961ce7bee3286cd4bc9fe856425"
+    },
+    {
+      "path": "asm/interfaces/0800058c.s",
+      "sha256": "7571c5fe040e51305e06a15142c9d6d41c0caaa911c92a8479faab6b20c85d84"
+    },
+    {
+      "path": "asm/interfaces/080005cc.s",
+      "sha256": "377755314329909cb69e33856a8a27aad1b01c8ad45d1b5f9f6643868c2245c8"
     },
     {
       "path": "asm/interfaces/08000670.s",
@@ -76759,6 +76815,10 @@
       "sha256": "f202333cbefcbd4c0ffd782c583d53ba9f33e1d6e6c93d8fedcfc12f54260e0f"
     },
     {
+      "path": "src/engine/startup/08000254.c",
+      "sha256": "622583c99d9dfee4a271fdb721d19b92e267853325514aeef362edbc20216fc6"
+    },
+    {
       "path": "src/engine/startup/08000460.c",
       "sha256": "70a7f81e390023c79d1e2bf8bc3a1a9e15b05f1fd6a9ac9112e9ce0c67e5f60e"
     },
@@ -79565,6 +79625,18 @@
     {
       "path": "src/ui/windows/0807ba3c.c",
       "sha256": "8771287d554427f30b1399d56f03e1af1a6cd0ebae48678c6298bc68062ab689"
+    },
+    {
+      "path": "src/unknown/080004b0.c",
+      "sha256": "155322d9ce853d8be894a08b496474c13e179ffeaaa3e4431ef8d82fc3873f66"
+    },
+    {
+      "path": "src/unknown/0800058c.c",
+      "sha256": "7a32c3f6bd9b0a373b59c40b122ef164a266179d00b4f5ad110c133492e147b6"
+    },
+    {
+      "path": "src/unknown/080005cc.c",
+      "sha256": "4c91b352fa1a31c35624e36ea506e1b2de20ae8801116757bddfb3758668fd82"
     },
     {
       "path": "src/unknown/080008e0.c",
