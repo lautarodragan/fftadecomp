@@ -1,16 +1,6 @@
 {
   "candidates": [
     {
-      "address": "0x08001244",
-      "rom_offset": 4676,
-      "original_bytes": 120,
-      "module": "func_08001244",
-      "source": "undone/08001244.c",
-      "source_sha256": "a3d8aa63d2f8f2d41afa8ff38e4ff21725fe21abaa49d7bb88b20dc993491da7",
-      "status": "unmatched_candidate",
-      "note": "shubshub ee15e505 src/08001244.c, pinned includes. Pure C, 6 of 120 bytes differ: the loop-invariant addresses of data_03002F58 and data_03003168 get r5/r6 swapped (global-alloc ties at 3 refs over 58 insns; the lower pseudo, data_03002F58, wins). Temporaries, statement order, chained-store order and declaration order did not change the tie. Near-miss lane 2026-12-29: the tie is decided by the translation unit's constant-label counter (GCSE hashes the .LCn names). Compiled in one translation unit after the five functions from 0x08000EC8 (TryStartDmaCopy32 .. InitializeRecordBank, 38 labels), the whole range [0x08000EC8, 0x080012BC) is exact; selecting it means replacing those five modules with one object module (patterns.md, \"Constant-pool label numbering\")."
-    },
-    {
       "address": "0x080018A0",
       "rom_offset": 6304,
       "original_bytes": 796,

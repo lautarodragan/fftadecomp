@@ -129,34 +129,10 @@
       "sha256": "933e8893fb6251fc54e1648188f8a6aa1cbc27b61eea72d3173e2381053eda67"
     },
     {
-      "name": "TryStartDmaCopy32",
+      "name": "Object_08000EC8",
       "rom_offset": 3784,
-      "original_bytes": 128,
-      "sha256": "c357945dde449221605b27b1f532d8af3a875c7fc32f1cd7374c7548e33a9a07"
-    },
-    {
-      "name": "TryStartDmaCopy16",
-      "rom_offset": 3912,
-      "original_bytes": 128,
-      "sha256": "9fd36bdc64a4bf9c4258992fb4caed078c8402af21ef23234ef4f88934e501a2"
-    },
-    {
-      "name": "FindOrInsertRecord8",
-      "rom_offset": 4040,
-      "original_bytes": 148,
-      "sha256": "d83cc653a221e0578bb0390613590aa3cdca381f13f100b4c691bd892fe0facc"
-    },
-    {
-      "name": "ParityUpstream_0800105C",
-      "rom_offset": 4188,
-      "original_bytes": 312,
-      "sha256": "70a974b30f60e2ce6bf1ed0fab51c73bc89526db26f69dbc298a9cf8951f75a9"
-    },
-    {
-      "name": "InitializeRecordBank",
-      "rom_offset": 4500,
-      "original_bytes": 176,
-      "sha256": "894696301f081f3216efecf0151b96b2f9bc2b20a42dc83db1cde607ee512735"
+      "original_bytes": 1012,
+      "sha256": "41f8fa124f637be485e0ccc3ddb831e81352949d0652cc4ccb355a845bde3f94"
     },
     {
       "name": "ParityUpstream_080012BC",
@@ -33429,8 +33405,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "6f1b0f51d5c3fde421f0cb7d2a618e9b9bd1161af2b237ac900ecbbbb939dbd0",
-  "function_table_sha256": "6ec584005c9dcd67f185afcd0defc70be8135052dfb7ea14170979297249d8ce",
-  "function_range_count": 5852,
+  "module_set_sha256": "9ec0d491cdc350cfde504bdb6c61ede96f9dbf9abe4bfd4ab4a77f8aa7ea872a",
+  "function_table_sha256": "95fc5d37ab41b6d92890e8380d3bb22ff083b9d81b13b61184851fce4f279d99",
+  "function_range_count": 5853,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

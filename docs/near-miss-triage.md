@@ -31,7 +31,7 @@ ranges are already covered by selected modules. They were removed.
 
 | Entry | Bytes | Score at triage | Differences (register / stack slot / branch target / opcode / inserted) | State after the near-miss lane |
 | --- | ---: | ---: | --- | --- |
-| 0x08001244 | 120 | 6 | 6 / 0 / 0 / 0 / 0 | unselected: exact only inside its original translation unit (`.LCn` numbering, patterns.md) |
+| 0x08001244 | 120 | 6 | 6 / 0 / 0 / 0 / 0 | **exact** inside the object module [0x08000EC8, 0x080012BC) (`.LCn` numbering, patterns.md) |
 | 0x0806F994 | 296 | 2 | 0 / 0 / 0 / 2 / 0 | **exact** (post-store re-read through a u8 local) |
 | 0x080198D4 | 280 | 4 | 2 / 0 / 0 / 2 / 0 | 5: mask copy fixed (`(s16)glyph`), ORRS destination remains |
 | 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | unchanged |
@@ -89,6 +89,20 @@ Remaining near-miss work, best value first: 0x080A12FC (slot order only),
 the five functions from 0x08000EC8), 0x080018A0, 0x0807D240.
 
 ## Tooling used
+
+Reusable diagnostics in `tools/` (none of them edits the selection):
+
+- `tools/quick_match.py --rom ROM SRC ADDR SIZE [--sup S.s] [--trailing 2]`:
+  compile one candidate with the pinned profile, link it at its address with
+  the external symbols, supplements and automatic `*_XXXXXXXX` bindings, and
+  print EXACT or the instruction diff with a SCORE; saves `ab.json`.
+- `tools/classify_asm_diff.py build/quick-match/ab.json`: counts register,
+  stack-slot, branch-target, opcode and inserted differences.
+- `tools/source_variants.py --rom ROM BASE.c ADDR SIZE VARIANTS.py`: scores a
+  list of textual variants (`VARIANTS = [(name, [(old, new), ...])]`).
+- `tools/find_opcode_siblings.py --rom ROM ADDR SIZE`: sibling finder.
+
+Details of what was used in this lane:
 
 - `tools/find_opcode_siblings.py --rom ROM ADDR SIZE` ranks selected modules
   by opcode-skeleton similarity. Three of the six matches started from its

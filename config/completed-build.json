@@ -778,128 +778,82 @@
       "binary_sha256": "933e8893fb6251fc54e1648188f8a6aa1cbc27b61eea72d3173e2381053eda67"
     },
     {
+      "name": "Object_08000EC8",
+      "kind": "c",
+      "offset": 3784,
+      "size": 1012,
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
       ],
-      "instructions_bytes": 108,
-      "kind": "c",
-      "literal_bytes": 16,
-      "name": "TryStartDmaCopy32",
-      "offset": 3784,
-      "padding_bytes": 4,
-      "size": 128,
-      "source": "src/graphics/dma/08000ec8.c",
+      "source": "src/graphics/objects/08000ec8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
       "external_symbols": true,
+      "external_exclude_symbols": [],
       "external_symbol_supplement": "asm/interfaces/08000ec8.s",
       "functions": [
         {
           "name": "TryStartDmaCopy32",
           "offset": 3784,
           "size": 128
-        }
-      ],
-      "binary_sha256": "c357945dde449221605b27b1f532d8af3a875c7fc32f1cd7374c7548e33a9a07"
-    },
-    {
-      "compiler_flags": [
-        "-O2",
-        "-mthumb-interwork"
-      ],
-      "instructions_bytes": 108,
-      "kind": "c",
-      "literal_bytes": 16,
-      "name": "TryStartDmaCopy16",
-      "offset": 3912,
-      "padding_bytes": 4,
-      "size": 128,
-      "source": "src/graphics/dma/08000f48.c",
-      "external_symbols": true,
-      "external_symbol_supplement": "asm/interfaces/08000f48.s",
-      "functions": [
+        },
         {
           "name": "TryStartDmaCopy16",
           "offset": 3912,
           "size": 128
-        }
-      ],
-      "binary_sha256": "9fd36bdc64a4bf9c4258992fb4caed078c8402af21ef23234ef4f88934e501a2"
-    },
-    {
-      "compiler_flags": [
-        "-O2",
-        "-mthumb-interwork"
-      ],
-      "external_symbols": false,
-      "instructions_bytes": 136,
-      "kind": "c",
-      "literal_bytes": 12,
-      "name": "FindOrInsertRecord8",
-      "offset": 4040,
-      "padding_bytes": 0,
-      "size": 148,
-      "source": "src/engine/cache/08000fc8.c",
-      "external_symbol_supplement": "asm/interfaces/08000fc8.s",
-      "functions": [
+        },
         {
-          "name": "FindOrInsertRecord8",
+          "name": "func_08000FC8",
           "offset": 4040,
           "size": 148
-        }
-      ],
-      "binary_sha256": "d83cc653a221e0578bb0390613590aa3cdca381f13f100b4c691bd892fe0facc"
-    },
-    {
-      "name": "ParityUpstream_0800105C",
-      "kind": "c",
-      "offset": 4188,
-      "size": 312,
-      "compiler_flags": [
-        "-O2",
-        "-mthumb-interwork"
-      ],
-      "source": "src/vendor/shubshub/0800105c.c",
-      "origin": "upstream_import",
-      "upstream_repository": "https://github.com/shubshub/fftadecomp",
-      "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
-      "upstream_source": "src/0800105C.c",
-      "upstream_source_sha256": "5b7ddd18c595c1597ede4aab0fea508c442f14dc184fcdf4f647e8666162fc82",
-      "external_symbols": true,
-      "external_symbol_supplement": "asm/interfaces/0800105c.s",
-      "functions": [
+        },
         {
           "name": "func_0800105C",
           "offset": 4188,
           "size": 312
-        }
-      ],
-      "binary_sha256": "70a974b30f60e2ce6bf1ed0fab51c73bc89526db26f69dbc298a9cf8951f75a9"
-    },
-    {
-      "name": "InitializeRecordBank",
-      "kind": "c",
-      "offset": 4500,
-      "size": 176,
-      "compiler_flags": [
-        "-O2",
-        "-mthumb-interwork"
-      ],
-      "source": "src/unknown/08001194.c",
-      "origin": "upstream_import",
-      "upstream_repository": "https://github.com/shubshub/fftadecomp",
-      "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
-      "upstream_source": "src/08001194.c",
-      "upstream_source_sha256": "bac3d3446061300801239f173494bfff2e0d9a92bae3a3dec1675eb72b554d9e",
-      "external_symbols": true,
-      "external_symbol_supplement": "asm/interfaces/08001194.s",
-      "functions": [
+        },
         {
           "name": "func_08001194",
           "offset": 4500,
           "size": 176
+        },
+        {
+          "name": "func_08001244",
+          "offset": 4676,
+          "size": 120
         }
       ],
-      "binary_sha256": "894696301f081f3216efecf0151b96b2f9bc2b20a42dc83db1cde607ee512735"
+      "upstream_functions": [
+        {
+          "name": "func_0800105C",
+          "offset": 4188,
+          "size": 312,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
+          "upstream_source": "src/0800105C.c",
+          "upstream_source_sha256": "5b7ddd18c595c1597ede4aab0fea508c442f14dc184fcdf4f647e8666162fc82"
+        },
+        {
+          "name": "func_08001194",
+          "offset": 4500,
+          "size": 176,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
+          "upstream_source": "src/08001194.c",
+          "upstream_source_sha256": "bac3d3446061300801239f173494bfff2e0d9a92bae3a3dec1675eb72b554d9e"
+        },
+        {
+          "name": "func_08001244",
+          "offset": 4676,
+          "size": 120,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+          "upstream_source": "src/08001244.c",
+          "upstream_source_sha256": "626bb674ac4812479c14f456834eda99f3fbc3cad2f654c6984efb5ead1e5703"
+        }
+      ],
+      "binary_sha256": "41f8fa124f637be485e0ccc3ddb831e81352949d0652cc4ccb355a845bde3f94"
     },
     {
       "name": "ParityUpstream_080012BC",

@@ -53,6 +53,12 @@ manifest's `upstream_*` fields and the source header;
 `tools/refresh_release_metadata.py` regenerates their ledger entries from the
 manifest, and `tests/test_upstream_imports.py` fails if one is missing. Until
 2026-12-29 these 120 modules (76,994 B) were not credited in the ledger totals.
+An object module that compiles several original functions as one translation
+unit (needed when the original object's shared state, e.g. its constant-label
+counter, affects code generation; `Object_08000EC8`) lists each imported
+function in `upstream_functions` (name, offset, size, upstream_*); the ledger
+gets one entry per function with a `module` field, so merging never drops
+credit.
 
 ### Re-check the upstream head, including parked files
 

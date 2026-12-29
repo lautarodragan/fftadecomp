@@ -191,49 +191,13 @@
       "previous_source_sha256": "e68cd43e1c53b3aee0b15629a8c47b8e1f0720592472907d46257c1aed99b073"
     },
     {
-      "name": "TryStartDmaCopy32",
+      "name": "Object_08000EC8",
       "entry": "0x08000EC8",
-      "source": "src/graphics/dma/08000ec8.c",
-      "domain": "graphics/dma",
-      "basis": "ownership_not_established",
-      "previous_source": "reconstruction/src/graphics/dma/08000ec8.c",
-      "previous_source_sha256": "ca41165a76a71b812cf3f1dfa09f9e1eaef8ae9466fa3e0d2cfaeeed8eb12d8a"
-    },
-    {
-      "name": "TryStartDmaCopy16",
-      "entry": "0x08000F48",
-      "source": "src/graphics/dma/08000f48.c",
-      "domain": "graphics/dma",
-      "basis": "ownership_not_established",
-      "previous_source": "reconstruction/src/graphics/dma/08000f48.c",
-      "previous_source_sha256": "8d0f9608f79b99705d22f398a3387ad0f420a5c7daa210b2974d055078359e5c"
-    },
-    {
-      "name": "FindOrInsertRecord8",
-      "entry": "0x08000FC8",
-      "source": "src/engine/cache/08000fc8.c",
-      "domain": "engine/cache",
-      "basis": "reviewed_existing_implementation_contract",
-      "previous_source": "src/engine/cache/08000fc8.c",
-      "previous_source_sha256": "9cd6bac93fd7372bea2b688278234c7b28874948ba1676540e2889cc8db74569"
-    },
-    {
-      "name": "ParityUpstream_0800105C",
-      "entry": "0x0800105C",
-      "source": "src/vendor/shubshub/0800105c.c",
-      "domain": "vendor/shubshub",
-      "basis": "reconstruction_snapshot_layout",
-      "previous_source": "reconstruction/src/vendor/shubshub/0800105c.c",
-      "previous_source_sha256": "c1bb326182d40261f80b5dce6bef368ec0e35944e4b4ad8fa934d76d06b36a0c"
-    },
-    {
-      "name": "InitializeRecordBank",
-      "entry": "0x08001194",
-      "source": "src/unknown/08001194.c",
-      "domain": "unknown",
-      "basis": "ownership_not_established",
-      "previous_source": "reconstruction/src/unknown/08001194.c",
-      "previous_source_sha256": "ed27323cd06c9f31015f74de0754dfbcaa6d4a4d69965ebd1a3841ecf0da8a2c"
+      "source": "src/graphics/objects/08000ec8.c",
+      "domain": "graphics/objects",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "ParityUpstream_080012BC",

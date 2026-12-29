@@ -57,6 +57,13 @@ class ImportProvenanceTests(unittest.TestCase):
         idx={r['name']:r for r in self.index['modules']}
         config={r['name']:r for r in json.loads((ROOT/'config/completed-build.json').read_text())['modules']}
         for r in self.data['entries']:
+            if 'module' in r:
+                # A function credited inside a multi-source object module.
+                for source in (idx,config):
+                    functions={f['name']:f for f in source[r['module']].get('upstream_functions',[])}
+                    self.assertIn(r['name'],functions)
+                    self.assertEqual(functions[r['name']]['upstream_commit'],r['upstream_commit'])
+                continue
             for source in (idx,config):
                 self.assertEqual(source[r['name']]['origin'],r['origin'])
                 self.assertIn(r['origin'],ORIGINS)
@@ -67,6 +74,11 @@ class ImportProvenanceTests(unittest.TestCase):
         config=json.loads((ROOT/'config/completed-build.json').read_text())['modules']
         entries={r['name']:r for r in self.data['entries']}
         for m in config:
+            for f in m.get('upstream_functions',[]):
+                e=entries.get(f['name'])
+                self.assertIsNotNone(e,f['name'])
+                self.assertEqual((e['module'],e['rom_offset'],e['original_bytes'],e['upstream_commit']),
+                                 (m['name'],f['offset'],f['size'],f['upstream_commit']))
             if m.get('origin')!='upstream_import_with_local_adaptation': continue
             e=entries.get(m['name'])
             self.assertIsNotNone(e,m['name'])

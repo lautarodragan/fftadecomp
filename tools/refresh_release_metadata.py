@@ -115,7 +115,21 @@ def main():
                         'upstream_source': m['upstream_source'], 'upstream_source_sha256': m.get('upstream_source_sha256'),
                         'validation': 'whole_range_and_final_image_verified', 'binary_sha256': m['binary_sha256'],
                         'local_adaptation': 'source_header_documented'})
-    entries = [e for e in imports['entries'] if e.get('origin') != ADAPTED] + adapted
+    # A module compiled from several sources (an original object built as one
+    # translation unit) credits each imported function separately through
+    # its upstream_functions list; the entry names that function and module.
+    for m in sorted(config['modules'], key=lambda m: m['offset']):
+        for f in m.get('upstream_functions', []):
+            adapted.append({'name': f['name'], 'module': m['name'], 'entry': f'0x{BASE + f["offset"]:08X}',
+                            'rom_offset': f['offset'], 'original_bytes': f['size'], 'kind': m['kind'],
+                            'source': m['source'], 'source_sha256': sources[m['name']]['source_sha256'],
+                            'origin': ADAPTED, 'upstream_repository': f['upstream_repository'],
+                            'upstream_commit': f['upstream_commit'], 'upstream_source': f['upstream_source'],
+                            'upstream_source_sha256': f.get('upstream_source_sha256'),
+                            'validation': 'whole_range_and_final_image_verified',
+                            'binary_sha256': m['binary_sha256'], 'local_adaptation': 'source_header_documented'})
+    # Entries of modules that no longer exist (merged into an object module) are dropped.
+    entries = [e for e in imports['entries'] if e.get('origin') != ADAPTED and e['name'] in sources] + adapted
     entries.sort(key=lambda e: e['rom_offset'])
     imports['entries'] = entries
     imports['total_attributed_import_functions'] = len(entries)
@@ -127,7 +141,8 @@ def main():
     with csv_path.open(newline='') as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames
-        rows = [r for r in reader if r['origin'] != ADAPTED]
+        live = {e['entry'] for e in entries if e.get('origin') != ADAPTED}
+        rows = [r for r in reader if r['origin'] != ADAPTED and r['entry'] in live]
     rows += [{k: e.get(k) or '' for k in fields} for e in adapted]
     rows.sort(key=lambda r: int(r['entry'], 16))
     out = io.StringIO()

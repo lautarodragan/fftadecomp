@@ -205,59 +205,43 @@
       "source_sha256": "e68cd43e1c53b3aee0b15629a8c47b8e1f0720592472907d46257c1aed99b073"
     },
     {
-      "name": "TryStartDmaCopy32",
+      "name": "Object_08000EC8",
       "entry": "0x08000EC8",
       "rom_offset": 3784,
-      "original_bytes": 128,
+      "original_bytes": 1012,
       "kind": "c",
-      "source": "src/graphics/dma/08000ec8.c",
-      "source_sha256": "ca41165a76a71b812cf3f1dfa09f9e1eaef8ae9466fa3e0d2cfaeeed8eb12d8a"
-    },
-    {
-      "name": "TryStartDmaCopy16",
-      "entry": "0x08000F48",
-      "rom_offset": 3912,
-      "original_bytes": 128,
-      "kind": "c",
-      "source": "src/graphics/dma/08000f48.c",
-      "source_sha256": "8d0f9608f79b99705d22f398a3387ad0f420a5c7daa210b2974d055078359e5c"
-    },
-    {
-      "name": "FindOrInsertRecord8",
-      "entry": "0x08000FC8",
-      "rom_offset": 4040,
-      "original_bytes": 148,
-      "kind": "c",
-      "source": "src/engine/cache/08000fc8.c",
-      "source_sha256": "9cd6bac93fd7372bea2b688278234c7b28874948ba1676540e2889cc8db74569"
-    },
-    {
-      "name": "ParityUpstream_0800105C",
-      "entry": "0x0800105C",
-      "rom_offset": 4188,
-      "original_bytes": 312,
-      "kind": "c",
-      "source": "src/vendor/shubshub/0800105c.c",
-      "source_sha256": "c1bb326182d40261f80b5dce6bef368ec0e35944e4b4ad8fa934d76d06b36a0c",
-      "origin": "upstream_import",
-      "upstream_repository": "https://github.com/shubshub/fftadecomp",
-      "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
-      "upstream_source": "src/0800105C.c",
-      "upstream_source_sha256": "5b7ddd18c595c1597ede4aab0fea508c442f14dc184fcdf4f647e8666162fc82"
-    },
-    {
-      "name": "InitializeRecordBank",
-      "entry": "0x08001194",
-      "rom_offset": 4500,
-      "original_bytes": 176,
-      "kind": "c",
-      "source": "src/unknown/08001194.c",
-      "source_sha256": "ed27323cd06c9f31015f74de0754dfbcaa6d4a4d69965ebd1a3841ecf0da8a2c",
-      "origin": "upstream_import",
-      "upstream_repository": "https://github.com/shubshub/fftadecomp",
-      "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
-      "upstream_source": "src/08001194.c",
-      "upstream_source_sha256": "bac3d3446061300801239f173494bfff2e0d9a92bae3a3dec1675eb72b554d9e"
+      "source": "src/graphics/objects/08000ec8.c",
+      "source_sha256": "dff9f362108253c37fd373f9754e7069c05bdc1580a132859aa7883f299253aa",
+      "origin": "collaborative_native_reconstruction",
+      "upstream_functions": [
+        {
+          "name": "func_0800105C",
+          "offset": 4188,
+          "size": 312,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
+          "upstream_source": "src/0800105C.c",
+          "upstream_source_sha256": "5b7ddd18c595c1597ede4aab0fea508c442f14dc184fcdf4f647e8666162fc82"
+        },
+        {
+          "name": "func_08001194",
+          "offset": 4500,
+          "size": 176,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
+          "upstream_source": "src/08001194.c",
+          "upstream_source_sha256": "bac3d3446061300801239f173494bfff2e0d9a92bae3a3dec1675eb72b554d9e"
+        },
+        {
+          "name": "func_08001244",
+          "offset": 4676,
+          "size": 120,
+          "upstream_repository": "https://github.com/shubshub/fftadecomp",
+          "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+          "upstream_source": "src/08001244.c",
+          "upstream_source_sha256": "626bb674ac4812479c14f456834eda99f3fbc3cad2f654c6984efb5ead1e5703"
+        }
+      ]
     },
     {
       "name": "ParityUpstream_080012BC",
@@ -62520,23 +62504,7 @@
     },
     {
       "path": "asm/interfaces/08000ec8.s",
-      "sha256": "e8201728c926d39c56d6d3eb2eef0249eef57e39e2fb2761b6222b452014b21a"
-    },
-    {
-      "path": "asm/interfaces/08000f48.s",
-      "sha256": "e8201728c926d39c56d6d3eb2eef0249eef57e39e2fb2761b6222b452014b21a"
-    },
-    {
-      "path": "asm/interfaces/08000fc8.s",
-      "sha256": "a17d0d76f4b91c4121a00e5fef48137d525273ddfea28e2b77d1c44571966ce1"
-    },
-    {
-      "path": "asm/interfaces/0800105c.s",
-      "sha256": "6ca32ed4e1d6f018713a2934f99ad3c771eb5e193fe613cfbad37f66a3bd2097"
-    },
-    {
-      "path": "asm/interfaces/08001194.s",
-      "sha256": "6ca32ed4e1d6f018713a2934f99ad3c771eb5e193fe613cfbad37f66a3bd2097"
+      "sha256": "7592c8b9d3d70bf339da30fea321944a7d23cf6d069e4eb0502051071c578aa5"
     },
     {
       "path": "asm/interfaces/080014c8.s",
@@ -76987,10 +76955,6 @@
       "sha256": "cb7ee239a663e910cee6030594ae09b3446bc5cac47de8c9d90cbc9895e81722"
     },
     {
-      "path": "src/engine/cache/08000fc8.c",
-      "sha256": "9cd6bac93fd7372bea2b688278234c7b28874948ba1676540e2889cc8db74569"
-    },
-    {
       "path": "src/engine/interpolation/initialize_mirrored_spline_boundaries.c",
       "sha256": "a04d0c35e962542f5f2ce8e21293f4b764d9595e24bd05cecbaffa46293cd0bd"
     },
@@ -77363,14 +77327,6 @@
       "sha256": "e68cd43e1c53b3aee0b15629a8c47b8e1f0720592472907d46257c1aed99b073"
     },
     {
-      "path": "src/graphics/dma/08000ec8.c",
-      "sha256": "ca41165a76a71b812cf3f1dfa09f9e1eaef8ae9466fa3e0d2cfaeeed8eb12d8a"
-    },
-    {
-      "path": "src/graphics/dma/08000f48.c",
-      "sha256": "8d0f9608f79b99705d22f398a3387ad0f420a5c7daa210b2974d055078359e5c"
-    },
-    {
       "path": "src/graphics/dma/queue_dma_requests.c",
       "sha256": "69cefed8491813e94846b0c3e93de89ca7e402232edebedd1620307f65ecba8b"
     },
@@ -77437,6 +77393,10 @@
     {
       "path": "src/graphics/object-tree/draw_sprite_tree_node.c",
       "sha256": "611bb073de26440451f9b4942422b3b048af8bc2efca64326f933ae792cd4e5a"
+    },
+    {
+      "path": "src/graphics/objects/08000ec8.c",
+      "sha256": "dff9f362108253c37fd373f9754e7069c05bdc1580a132859aa7883f299253aa"
     },
     {
       "path": "src/graphics/palette/081465e8.c",
@@ -79933,10 +79893,6 @@
     {
       "path": "src/unknown/080008e0.c",
       "sha256": "5b46b755415e30573453414aad82e3c4378fadc31e9845a90cdc80bf83a6e820"
-    },
-    {
-      "path": "src/unknown/08001194.c",
-      "sha256": "ed27323cd06c9f31015f74de0754dfbcaa6d4a4d69965ebd1a3841ecf0da8a2c"
     },
     {
       "path": "src/unknown/08001bbc.c",
@@ -95969,10 +95925,6 @@
     {
       "path": "src/vendor/gnu/fp-bit.c",
       "sha256": "e281201e5c57896cce1efec29b6e0b9fd81a4a88d24e86088ff870214b4cc593"
-    },
-    {
-      "path": "src/vendor/shubshub/0800105c.c",
-      "sha256": "c1bb326182d40261f80b5dce6bef368ec0e35944e4b4ad8fa934d76d06b36a0c"
     },
     {
       "path": "src/vendor/shubshub/080012bc.c",
