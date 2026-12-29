@@ -345,8 +345,9 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "777db52592cd7897557310aeba92e2e88a9291e349a53082f6da092ee3612949",
-      "status": "unmatched_candidate"
+      "source_sha256": "730ef0d79954bb8811ca9ce689604037ea6ed65b89819972d7a6ec1686acd8f1",
+      "status": "unmatched_candidate",
+      "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,452 B, 1,032 differ. Bindings: ClearMemory 0x0836D4B8 (pointer), gGameState 0x02000000, gMissionRewardRows 0x08529764, gRewardTemplatePointers 0x085516D0; register allocation of the weight loop and the shared return block remain. See the header comment."
     },
     {
       "address": "0x080EBB58",
@@ -384,7 +385,7 @@
       "source_sha256": "e6a8e1dcc9a9fb86476445a2b3283d6c71fd71c2783b96c70e74e20958ad17bd",
       "status": "snapshot_nonexact",
       "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
-      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies."
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): the callees are the flash library (SetFlashTimerIntr 0x08141984, gFlash 0x0200F370, ProgramFlashSector/EraseFlashSector pointers, VerifyFlashSector 0x08141BE0); a plain-C rewrite with those names reaches the full 470 B with the spilled-zero `result` reads reproduced, but allocates the header copy to a stack slot instead of r10 and keeps one sector copy (337 bytes differ)."
     },
     {
       "address": "0x08144D94",
@@ -393,7 +394,8 @@
       "module": "CoreLibrary42_00144D94",
       "source": "undone/08144D94.c",
       "source_sha256": "c407fc3cd808607e90917121ececbcbb06b509d3d1590816ef9b40f242ff4fd2",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "m4a_1.s TrackStop: hand-written assembly in the original MusicPlayer2000 library; needs an assembly module kind."
     },
     {
       "address": "0x08144E08",
@@ -402,7 +404,8 @@
       "module": "CoreLibrary42_00144E08",
       "source": "undone/08144E08.c",
       "source_sha256": "568ef70e5ac39931eae715b606e7bdcbdd3eff3c0ad51067e1489e5ddf727eb9",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "m4a_1.s ply_note (MP2K_event_nxx): hand-written assembly in the original MusicPlayer2000 library (see SA2/pokeemerald m4a_1.s); a C body is not the original operation. Needs an assembly module kind."
     },
     {
       "address": "0x08A38FC8",
@@ -431,7 +434,8 @@
       "address": "08144B2C",
       "rom_offset": 1329964,
       "original_bytes": 616,
-      "module": "CoreLibrary42_00144B2C"
+      "module": "CoreLibrary42_00144B2C",
+      "note": "m4a_1.s MPlayMain (MP2KPlayerMain): hand-written assembly in the original MusicPlayer2000 library; needs an assembly module kind."
     }
   ]
 }
