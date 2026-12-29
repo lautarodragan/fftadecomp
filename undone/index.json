@@ -80,7 +80,9 @@
       "module": "CoreRegion_0003197C",
       "source": "undone/0803197C.c",
       "source_sha256": "154fd4374d11acb453fdfeec7f2083bddb1b5ee3dcd36744264bd406ea557379",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "bindings": "undone/0803197C.bindings.s",
+      "note": "Builds with include/abi/interfaces/0803197c_bindings.h (recreated: numeric-offset field views of the 0x03002810 scene context and its node, the 0x0201F460..64 state bytes, 71 unprototyped helper bindings) and undone/0803197C.bindings.s. Far from exact: 10,296 of 13,080 bytes generated, no case block identical; state 47 alone is 828 of 2,220 bytes. Needs a rewrite per state, not tuning."
     },
     {
       "address": "0x08039424",
@@ -124,10 +126,10 @@
       "original_bytes": 1168,
       "module": "CoreRegion_0004C044",
       "source": "undone/0804C044.c",
-      "source_sha256": "4c74514baed687c0f162819a2c338997ac406ca6eb17c21fb86ec999ce41a3fb",
+      "source_sha256": "292a2d61adf21fd27cef1c26d83eb56929b0da1300d4e63ba24b9ac0882f07f7",
       "status": "unmatched_candidate",
       "bindings": "undone/0804C044.bindings.s",
-      "note": "Pure C, 11 of 1168 bytes differ (register choice in the cursor-marker tail); see the source header."
+      "note": "Pure C, 2 of 1168 bytes differ (destination register of one AND); see the source header."
     },
     {
       "address": "0x0804DF08",
@@ -137,7 +139,7 @@
       "source": "undone/0804DF08.c",
       "source_sha256": "e0a34e6a37ed163139c1275fd6d384b12c25ed82916d8fc80a90fe7768812d2a",
       "status": "unmatched_candidate",
-      "note": "Pure C, 45 of 254 bytes differ (loop induction: current pointer must stay unreduced); see the source header."
+      "note": "Pure C, 45 of 254 bytes differ (loop induction: current pointer must stay unreduced); see the source header. A separate byte offset for next (index = following; next_offset += 4) gives the original induction registers but moves the increment block ahead of the test (95 bytes differ)."
     },
     {
       "address": "0x08069658",

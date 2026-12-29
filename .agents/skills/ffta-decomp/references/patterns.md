@@ -26,6 +26,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | Sequential threshold calculations share scratch but context survives calls; 0x1326AC, 552-byte local exact observation | Preserve each computation's lifetime and callback-visible reload sites | Declaration permutations and qualifier changes alone repeated output |
 | Byte counter update after a helper; opposite category scan directions | Preserve the actual byte store, wrap direction and post-sound reload | A generic modulo helper or copied sibling bounds can change behavior |
 | Two branches pass x/y to one call in the same callee-saved registers; 0x0804C044 cursor tail | Assign the coordinates to the same locals in both branches before the call | Passing the field reads directly as arguments put them in r1/r2 and shifted every later allocation (73 -> 21 differing bytes when fixed) |
+| Post-call `p->f = helper(p->f)` where the original reloads the root into the register that then holds the field address (LDR r4,[r4] / ADDS r4,r4,rN); 0x0804C044 | Read the root into a block-local pointer for that one statement | Writing it through a function-scope `u8 *` or re-using the long-lived root local kept a separate temporary (7 -> 2 differing bytes) |
 
 ## Address definitions and linkage
 

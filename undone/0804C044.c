@@ -1,10 +1,13 @@
-/* Pure-C candidate, 11 of 1,168 bytes differ (all register choice): the
- * cursor-marker tail allocates the first post-call root load to the
- * long-lived marker pseudo (r5) instead of a fresh scratch (r1), and the first
- * "flags & 8" AND ties its destination to flags. Loop/switch half is exact
- * (shared with 0813B6A4). Bindings: undone/0804C044.bindings.s.
- * Tried: early-return vs nested ifs, u8/u16/u32 flags, direct global vs a
- * reassigned marker after each call, declaration order, BIC spellings. */
+/* Pure-C candidate, 2 of 1,168 bytes differ: at 0x0804C3B2 the original
+ * forms "flags & 8" as MOVS r0,#8 / ANDS r0,r1 (destination tied to the
+ * constant, so flags stays live); this source ties it to flags (ANDS r1,r0).
+ * Everything else, including the loop/switch half shared with 0813B6A4, is
+ * exact. Bindings: undone/0804C044.bindings.s.
+ * What closed the earlier register differences: the bob branch assigns x/y
+ * locals before its call; the modulo stores go through a block-local root
+ * pointer; the post-call flag tests read gMarkerRoot directly.
+ * Tried for the last AND: (u8)/(u32)/(s32) casts, 8 & flags, != 0, ternary,
+ * marker->flags, u16/s16 flags, dropping the u8 hidden temporary. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -229,15 +232,13 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 }
                 y = gMarkerRoot->slots[gMarkerRoot->selection].y;
                 AppendRestoreBank48(gMarkerBank_083919C6,x,y,0,0,0,!(gMarkerRoot->flags & 8),0,0,0,0);
-                marker = gMarkerRoot;
-                if (marker->flags & 2) {
-                    marker->phase++;
-                    phase = &gMarkerRoot->phase;
-                    *phase = MarkerUnsignedModulo(*phase,48);
-                } else if (marker->flags & 8) {
-                    marker->phase = 24;
+                if (gMarkerRoot->flags & 2) {
+                    gMarkerRoot->phase++;
+                    { MarkerState *m = gMarkerRoot; m->phase = MarkerUnsignedModulo(m->phase,48); }
+                } else if (gMarkerRoot->flags & 8) {
+                    gMarkerRoot->phase = 24;
                 } else {
-                    marker->phase = 24;
+                    gMarkerRoot->phase = 24;
                 }
             } else {
                 u8 animate;
@@ -248,8 +249,7 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 animate = gMarkerRoot->flags & 2;
                 if (animate) {
                     gMarkerRoot->phase++;
-                    phase = &gMarkerRoot->phase;
-                    *phase = MarkerUnsignedModulo(*phase,40);
+                    { MarkerState *m = gMarkerRoot; m->phase = MarkerUnsignedModulo(m->phase,40); }
                 } else {
                     gMarkerRoot->phase = animate;
                 }
