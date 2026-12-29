@@ -55956,6 +55956,38 @@
       "binary_sha256": "5703f03ca50f49716b6455aede921ebcdfbafe1ed6034e7766de268fe80f35ef"
     },
     {
+      "name": "func_0806F01C",
+      "kind": "c",
+      "offset": 454684,
+      "size": 10,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0806f01c.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_0806F01C",
+          "offset": 454684,
+          "size": 4
+        },
+        {
+          "name": "func_0806F020",
+          "offset": 454688,
+          "size": 4
+        },
+        {
+          "name": "func_0806F024",
+          "offset": 454692,
+          "size": 2
+        }
+      ],
+      "binary_sha256": "7b6c147e4908805199d48d11e9ac32fd6eefd9c90401a088845e387fb0393226"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -56862,6 +56894,28 @@
       "binary_sha256": "9995772ba9da9c9c4b9cdb579fa588aaafc1e97772ae713c175d1442353e6e3e"
     },
     {
+      "name": "func_08070A38",
+      "kind": "c",
+      "offset": 461368,
+      "size": 604,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08070a38.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08070a38.s",
+      "functions": [
+        {
+          "name": "func_08070A38",
+          "offset": 461368,
+          "size": 604
+        }
+      ],
+      "binary_sha256": "176228a50fae0097334d1e38a7d7d3d0fbc9d7482a06dd7aaea2fe80adf5ae78"
+    },
+    {
       "name": "CoreGlobal36_00070C94",
       "kind": "c",
       "offset": 461972,
@@ -57532,6 +57586,28 @@
       "external_symbol_supplement": "asm/interfaces/080748ac.s",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "6d7bbbbe70cb29d6a2b246a1c0d4299a81a0a45a18d66791c6490dcf994d8e3f"
+    },
+    {
+      "name": "func_080748BC",
+      "kind": "c",
+      "offset": 477372,
+      "size": 76,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080748bc.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080748bc.s",
+      "functions": [
+        {
+          "name": "func_080748BC",
+          "offset": 477372,
+          "size": 76
+        }
+      ],
+      "binary_sha256": "4bb81a61a93d4fd7a2a7fdb43559f8ee696b7e607aea5eb5bb96fe4b2d9bb9bf"
     },
     {
       "compiler_flags": [
@@ -58702,6 +58778,27 @@
       "binary_sha256": "fd883fb75ceb5bf3f79b2ca15ed8b92de3f56e008a9f95d21cf92a9e401d18a0"
     },
     {
+      "name": "func_08080D74",
+      "kind": "c",
+      "offset": 527732,
+      "size": 64,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08080d74.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_08080D74",
+          "offset": 527732,
+          "size": 64
+        }
+      ],
+      "binary_sha256": "ace3378703ffc9c9119683197157872f9081de7a563ee75258b04f20ec79a5fe"
+    },
+    {
       "dispatch_table_bytes": 0,
       "external_symbols": true,
       "functions": [
@@ -59648,6 +59745,28 @@
       "binary_sha256": "0c6c997b7fde7751dbf4a28d0da32d66f8313ccb85b18941d959ace2c9489bcd"
     },
     {
+      "name": "func_08085370",
+      "kind": "c",
+      "offset": 545648,
+      "size": 2,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08085370.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08085370",
+          "offset": 545648,
+          "size": 2
+        }
+      ],
+      "binary_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
       "name": "func_08085374",
       "kind": "c",
       "offset": 545652,
@@ -59803,6 +59922,29 @@
       "upstream_source": "src/08085484.c",
       "upstream_source_sha256": "35a419b0a5a5b6903b604496fead8c5319a2d02397cf33dc28103fae774306c5",
       "binary_sha256": "6ee1c308c69c82e28dbfb338db12d028fd91ea3fa364684058d3341e108de5b1"
+    },
+    {
+      "name": "func_08085508",
+      "kind": "c",
+      "offset": 546056,
+      "size": 14,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08085508.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08085508.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08085508",
+          "offset": 546056,
+          "size": 14
+        }
+      ],
+      "binary_sha256": "9e623c64cf32d0cffb6ac9f991c6e3134841c45f4208d2e084fdb5533c956a5d"
     },
     {
       "name": "UpstreamEntry_085518",
@@ -61279,6 +61421,27 @@
       "binary_sha256": "28e260da8675d5095e3d51f64837db2fe9cfb8299b73a9f239b1893582f00079"
     },
     {
+      "name": "func_08089D78",
+      "kind": "c",
+      "offset": 564600,
+      "size": 12,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08089d78.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_08089D78",
+          "offset": 564600,
+          "size": 12
+        }
+      ],
+      "binary_sha256": "6405d7a36c4cea7231e82496d27b6dc3f0a45536736acbabd897adecc966d484"
+    },
+    {
       "name": "UpstreamEntry_089D84",
       "kind": "c",
       "offset": 564612,
@@ -61466,6 +61629,27 @@
       "padding_bytes": 0,
       "dispatch_table_bytes": 0,
       "binary_sha256": "66d8c3869d7255642cbccdee81f5e63110ef12fa4f65ba740953e715ede4b9b1"
+    },
+    {
+      "name": "func_0808A098",
+      "kind": "c",
+      "offset": 565400,
+      "size": 28,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0808a098.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_0808A098",
+          "offset": 565400,
+          "size": 28
+        }
+      ],
+      "binary_sha256": "f04eea1358b00d2aeb57ef1bd7898b2ff8a65022a6a09efd3003c9611c2d06fc"
     },
     {
       "name": "CoreRecursive37_0008A0B4",
@@ -61958,6 +62142,27 @@
       "binary_sha256": "767349328026164966824e66e152386e7103c7c20c358598dc8feb773d118c25"
     },
     {
+      "name": "func_0808B758",
+      "kind": "c",
+      "offset": 571224,
+      "size": 16,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0808b758.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_0808B758",
+          "offset": 571224,
+          "size": 16
+        }
+      ],
+      "binary_sha256": "5c6e26d33648acdf8af0b921e1c00d87f7ed20cfa2d58f19c22138d9ace523c1"
+    },
+    {
       "name": "func_0808B768",
       "kind": "c",
       "offset": 571240,
@@ -62378,6 +62583,28 @@
         }
       ],
       "binary_sha256": "055d005a89bacca68f442fb76288b065d6678951d51d5ae8f3bed709a2a08fde"
+    },
+    {
+      "name": "CoreGlobal36_0008C630",
+      "kind": "c",
+      "offset": 575024,
+      "size": 916,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0808c630.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0808c630.s",
+      "functions": [
+        {
+          "name": "func_0808C630",
+          "offset": 575024,
+          "size": 916
+        }
+      ],
+      "binary_sha256": "67f1b1e891cd8e956bb53ea831d35595b4ef4dd795d05c2a0cadc12abe6b9337"
     },
     {
       "compiler_flags": [
@@ -64193,6 +64420,28 @@
       "binary_sha256": "baeb5030b8daa01f81caf655437c18688768efa5a3d91f3ac5ef23d700a0084e"
     },
     {
+      "name": "func_08096B8C",
+      "kind": "c",
+      "offset": 617356,
+      "size": 18,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08096b8c.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08096B8C",
+          "offset": 617356,
+          "size": 18
+        }
+      ],
+      "binary_sha256": "a0fdde2e5c1b04f148999509eed3de9322087ff0abd1e1f181db55572e5742f3"
+    },
+    {
       "name": "func_08096BA0",
       "kind": "c",
       "offset": 617376,
@@ -64566,6 +64815,42 @@
       "external_symbol_supplement": "asm/interfaces/08096f8c.s",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "9a45d3467f9d37c334af8d9a13a55cf8b2f9bf57b615a4eabcafb0c09b0a069c"
+    },
+    {
+      "name": "func_08096FB0",
+      "kind": "c",
+      "offset": 618416,
+      "size": 40,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08096fb0.c",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_08096FB0",
+          "offset": 618416,
+          "size": 4
+        },
+        {
+          "name": "func_08096FB4",
+          "offset": 618420,
+          "size": 12
+        },
+        {
+          "name": "func_08096FC0",
+          "offset": 618432,
+          "size": 12
+        },
+        {
+          "name": "func_08096FCC",
+          "offset": 618444,
+          "size": 12
+        }
+      ],
+      "binary_sha256": "30d6d215f5d97df21987690abb08d14fefb60ebc0f28fb81ff1693489ea2bf56"
     },
     {
       "name": "func_08096FD8",

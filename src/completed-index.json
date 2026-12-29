@@ -24155,6 +24155,15 @@
       "source_sha256": "7cc2f7b54632618585a156d434b5e2152e35b43c3c62fd73155b4bd6deeed213"
     },
     {
+      "name": "func_0806F01C",
+      "entry": "0x0806F01C",
+      "rom_offset": 454684,
+      "original_bytes": 10,
+      "kind": "c",
+      "source": "src/unknown/0806f01c.c",
+      "source_sha256": "995a6668d03dc21618b490085d98b0593dc710467b197f5c741ee6deef230e21"
+    },
+    {
       "name": "SceneTaskDependency_0006F028",
       "entry": "0x0806F028",
       "rom_offset": 454696,
@@ -24550,6 +24559,15 @@
       "source_sha256": "36cafc5e07135ea6b59991de4ab757479882430568e268ad0dd7b2ab4fb3cc28"
     },
     {
+      "name": "func_08070A38",
+      "entry": "0x08070A38",
+      "rom_offset": 461368,
+      "original_bytes": 604,
+      "kind": "c",
+      "source": "src/engine/08070a38.c",
+      "source_sha256": "9560ea13c873a78bd63c03bc77f5108bb8e566f2f1bfe66be4b71f3546a124e9"
+    },
+    {
       "name": "CoreGlobal36_00070C94",
       "entry": "0x08070C94",
       "rom_offset": 461972,
@@ -24851,6 +24869,15 @@
       "kind": "c",
       "source": "src/unknown/080748ac.c",
       "source_sha256": "e37e67913d18a88b23bdbb537007e171b2b53d9c4e13a18853792733f761760a"
+    },
+    {
+      "name": "func_080748BC",
+      "entry": "0x080748BC",
+      "rom_offset": 477372,
+      "original_bytes": 76,
+      "kind": "c",
+      "source": "src/unknown/080748bc.c",
+      "source_sha256": "c1e13f6dfc3e63b05406df5f3c30557c0dcc556005cbf6a7a557392b7830b94b"
     },
     {
       "name": "CoreScene34_00074908",
@@ -25372,6 +25399,15 @@
       "upstream_pr": "https://github.com/shubshub/fftadecomp/pull/20"
     },
     {
+      "name": "func_08080D74",
+      "entry": "0x08080D74",
+      "rom_offset": 527732,
+      "original_bytes": 64,
+      "kind": "c",
+      "source": "src/unknown/08080d74.c",
+      "source_sha256": "8bafb8289554dd1bbc627febfebfe49a5977cbfa6d05fb25bdcde160621fdded"
+    },
+    {
       "name": "CoreScene34_00080DB4",
       "entry": "0x08080DB4",
       "rom_offset": 527796,
@@ -25848,6 +25884,15 @@
       "upstream_source_sha256": "b0c3ffe59f3946f60ac07156dd4b5f8584294e08dadc258de9982763b013ad9b"
     },
     {
+      "name": "func_08085370",
+      "entry": "0x08085370",
+      "rom_offset": 545648,
+      "original_bytes": 2,
+      "kind": "c",
+      "source": "src/unknown/08085370.c",
+      "source_sha256": "270e51cbbd6dd44f2be09d4f6f5555736171cf0d43326ca1d8d6da2fce5d4a8b"
+    },
+    {
       "name": "func_08085374",
       "entry": "0x08085374",
       "rom_offset": 545652,
@@ -25923,6 +25968,15 @@
       "upstream_source": "src/08085484.c",
       "upstream_source_sha256": "35a419b0a5a5b6903b604496fead8c5319a2d02397cf33dc28103fae774306c5",
       "upstream_pr": "https://github.com/shubshub/fftadecomp/pull/20"
+    },
+    {
+      "name": "func_08085508",
+      "entry": "0x08085508",
+      "rom_offset": 546056,
+      "original_bytes": 14,
+      "kind": "c",
+      "source": "src/unknown/08085508.c",
+      "source_sha256": "7b3f53762bd574d37f205e0a5b2d467d04e0bd32435497499cc88e06c8c4aa1c"
     },
     {
       "name": "UpstreamEntry_085518",
@@ -26636,6 +26690,15 @@
       "upstream_source_sha256": "12440e69579c496d3bfa8955d050947813c9b95039a173baa6ad981dd3f8aeb5"
     },
     {
+      "name": "func_08089D78",
+      "entry": "0x08089D78",
+      "rom_offset": 564600,
+      "original_bytes": 12,
+      "kind": "c",
+      "source": "src/unknown/08089d78.c",
+      "source_sha256": "524549fca676df2b5983d87346006f4c718571119056be6d71167f84e2e62c06"
+    },
+    {
       "name": "UpstreamEntry_089D84",
       "entry": "0x08089D84",
       "rom_offset": 564612,
@@ -26728,6 +26791,15 @@
       "kind": "c",
       "source": "src/unknown/0808a084.c",
       "source_sha256": "e4be820f65cf1de3f78c1e383a0cb3099e00103984039b885be97022b68e6d55"
+    },
+    {
+      "name": "func_0808A098",
+      "entry": "0x0808A098",
+      "rom_offset": 565400,
+      "original_bytes": 28,
+      "kind": "c",
+      "source": "src/unknown/0808a098.c",
+      "source_sha256": "07503105b81a40256ce3bfea8f8829b3d828bec3a71b658502d4f4825c710851"
     },
     {
       "name": "CoreRecursive37_0008A0B4",
@@ -26985,6 +27057,15 @@
       "upstream_source_sha256": "c3e1d2210e630ad6b20e3a75bb21f2a6e6ee4fe686525df092b1a73d8f3d6683"
     },
     {
+      "name": "func_0808B758",
+      "entry": "0x0808B758",
+      "rom_offset": 571224,
+      "original_bytes": 16,
+      "kind": "c",
+      "source": "src/unknown/0808b758.c",
+      "source_sha256": "21a0e781540e917a271023e605b5f68f30f32d98c0ead7ec09a558060d25a691"
+    },
+    {
       "name": "func_0808B768",
       "entry": "0x0808B768",
       "rom_offset": 571240,
@@ -27179,6 +27260,15 @@
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/0808C53C.c",
       "upstream_source_sha256": "7354545d8bb14475d696f905b6b52c39b550845654beea8f2eac4050f523263a"
+    },
+    {
+      "name": "CoreGlobal36_0008C630",
+      "entry": "0x0808C630",
+      "rom_offset": 575024,
+      "original_bytes": 916,
+      "kind": "c",
+      "source": "src/unknown/0808c630.c",
+      "source_sha256": "015a4fd9e4e757bb311451d8f2e61ec57eade1e2bd5a40d351a63e19a5a4fd38"
     },
     {
       "name": "CoreGlobal36_0008C9C4",
@@ -27949,6 +28039,15 @@
       "source_sha256": "ee46605d81c1cfc3f4e528041283e2a4a793f5c08a9f1ca1a0d256de96a5b22f"
     },
     {
+      "name": "func_08096B8C",
+      "entry": "0x08096B8C",
+      "rom_offset": 617356,
+      "original_bytes": 18,
+      "kind": "c",
+      "source": "src/unknown/08096b8c.c",
+      "source_sha256": "a818ce46f416093cd31377fde63cb80a6e87b7ead4074afe18ee8b911e8e17d7"
+    },
+    {
       "name": "func_08096BA0",
       "entry": "0x08096BA0",
       "rom_offset": 617376,
@@ -28078,6 +28177,15 @@
       "kind": "c",
       "source": "src/unknown/08096f8c.c",
       "source_sha256": "385ab043744c7dfb70d93760e9f064a573c184393d5427b590cb4c9f26e9e7e3"
+    },
+    {
+      "name": "func_08096FB0",
+      "entry": "0x08096FB0",
+      "rom_offset": 618416,
+      "original_bytes": 40,
+      "kind": "c",
+      "source": "src/unknown/08096fb0.c",
+      "source_sha256": "b207c7d66962d73265ef2f68b8adf59350f940494f441cf6211656da692e1ad5"
     },
     {
       "name": "func_08096FD8",
@@ -65156,6 +65264,10 @@
       "sha256": "4a2b54adebf5fba0aa11e419804d6e3d41e99e0283ad9450a8aa8ea4d1c5bc23"
     },
     {
+      "path": "asm/interfaces/08070a38.s",
+      "sha256": "f761c361b07204b946b9bad495d8ae7d349e29d8ba2f9948b78315ce2a167a4b"
+    },
+    {
       "path": "asm/interfaces/08070c94.s",
       "sha256": "220a7963fee4e38340edb167dc66f0c224c0157970d23e16447142b9aae664e9"
     },
@@ -65222,6 +65334,10 @@
     {
       "path": "asm/interfaces/080748ac.s",
       "sha256": "4da135e7456227336fd3fc4253889e499be5b640389e5c9ee3823e7444fd5f43"
+    },
+    {
+      "path": "asm/interfaces/080748bc.s",
+      "sha256": "e34e4192ddb356359f7d2883858e0982c5f2a403f97a893534ac1922b3353b2e"
     },
     {
       "path": "asm/interfaces/08074908.s",
@@ -65456,6 +65572,10 @@
       "sha256": "07f40db7cadebd15022662de10170d1769b1625f6301eb1bd9c7dc381a9038f6"
     },
     {
+      "path": "asm/interfaces/08085508.s",
+      "sha256": "5b9c2d01011161a93e51dcd1179c35aba415a85b7d54327950b0a86e70090bc9"
+    },
+    {
       "path": "asm/interfaces/08085678.s",
       "sha256": "8a8bcd7a3dd7dbf1ef6ec57d0f0e160a8183c7dd0489ff6acb172c08d2d774a4"
     },
@@ -65602,6 +65722,10 @@
     {
       "path": "asm/interfaces/0808c53c.s",
       "sha256": "eb4c5c6f888ca8d4938b63e29e9b2df1d1234ded306d59888baec5dad863b28c"
+    },
+    {
+      "path": "asm/interfaces/0808c630.s",
+      "sha256": "57cac1d3f589d41c960a38e0c941560031bc24513f3c2ba769aaea1580a6be78"
     },
     {
       "path": "asm/interfaces/0808c9c4.s",
@@ -75220,6 +75344,10 @@
       "sha256": "9720760160e355a2274819afd51f446341c05d067460ecf91ebc5d97bf33984e"
     },
     {
+      "path": "src/engine/08070a38.c",
+      "sha256": "9560ea13c873a78bd63c03bc77f5108bb8e566f2f1bfe66be4b71f3546a124e9"
+    },
+    {
       "path": "src/engine/08070c94.c",
       "sha256": "c08139d0c27b04cf874b803f63cd4f3a5a8ed99fb60484b1b1359420c0ddd4e5"
     },
@@ -84616,6 +84744,10 @@
       "sha256": "7cc2f7b54632618585a156d434b5e2152e35b43c3c62fd73155b4bd6deeed213"
     },
     {
+      "path": "src/unknown/0806f01c.c",
+      "sha256": "995a6668d03dc21618b490085d98b0593dc710467b197f5c741ee6deef230e21"
+    },
+    {
       "path": "src/unknown/0806f028.c",
       "sha256": "770aebd6152e0896f6559ee3c8794cd617617bb69be96b1cf745de9abaa2eb9e"
     },
@@ -84804,6 +84936,10 @@
       "sha256": "e37e67913d18a88b23bdbb537007e171b2b53d9c4e13a18853792733f761760a"
     },
     {
+      "path": "src/unknown/080748bc.c",
+      "sha256": "c1e13f6dfc3e63b05406df5f3c30557c0dcc556005cbf6a7a557392b7830b94b"
+    },
+    {
       "path": "src/unknown/08074908.c",
       "sha256": "7cd5e4939211e3b2416eb1e36000c4a45ec5c9662210cb17e7f50ba730d7608b"
     },
@@ -84902,6 +85038,10 @@
     {
       "path": "src/unknown/08080d38.c",
       "sha256": "4228fbaeef6146a74f847ce45f00a88da0477c9daf8d1b3851e19432d5795c0e"
+    },
+    {
+      "path": "src/unknown/08080d74.c",
+      "sha256": "8bafb8289554dd1bbc627febfebfe49a5977cbfa6d05fb25bdcde160621fdded"
     },
     {
       "path": "src/unknown/08080db4.c",
@@ -85020,6 +85160,10 @@
       "sha256": "1c471136378b9fc3b061dde6d7ff37a9fe93ec76d92d38488738d7a0f98e611c"
     },
     {
+      "path": "src/unknown/08085370.c",
+      "sha256": "270e51cbbd6dd44f2be09d4f6f5555736171cf0d43326ca1d8d6da2fce5d4a8b"
+    },
+    {
       "path": "src/unknown/08085374.c",
       "sha256": "958f92f4b84f788d650b170fdf66d3fb982e65b77c5c486e323d7f0f4d60fb51"
     },
@@ -85042,6 +85186,10 @@
     {
       "path": "src/unknown/08085484.c",
       "sha256": "28104039fd77ecbe6dd18c06facb8b1e412aa4eed3222cad698ba983bfaf1872"
+    },
+    {
+      "path": "src/unknown/08085508.c",
+      "sha256": "7b3f53762bd574d37f205e0a5b2d467d04e0bd32435497499cc88e06c8c4aa1c"
     },
     {
       "path": "src/unknown/08085518.c",
@@ -85248,6 +85396,10 @@
       "sha256": "29e9f55aa346d80fc32076a9336ae6928131c9105a1035dd18b7e3844fc72ec2"
     },
     {
+      "path": "src/unknown/08089d78.c",
+      "sha256": "524549fca676df2b5983d87346006f4c718571119056be6d71167f84e2e62c06"
+    },
+    {
       "path": "src/unknown/08089d84.c",
       "sha256": "b29350bca49a51d940a4c2311660ada9d2004985f0cdc2cdd35e6541d39b81bc"
     },
@@ -85274,6 +85426,10 @@
     {
       "path": "src/unknown/0808a084.c",
       "sha256": "e4be820f65cf1de3f78c1e383a0cb3099e00103984039b885be97022b68e6d55"
+    },
+    {
+      "path": "src/unknown/0808a098.c",
+      "sha256": "07503105b81a40256ce3bfea8f8829b3d828bec3a71b658502d4f4825c710851"
     },
     {
       "path": "src/unknown/0808a0b4.c",
@@ -85340,6 +85496,10 @@
       "sha256": "1082d08b4eb0f88b94a8b9c24ad16482ad0212a5432615bbd6c350285cee0d65"
     },
     {
+      "path": "src/unknown/0808b758.c",
+      "sha256": "21a0e781540e917a271023e605b5f68f30f32d98c0ead7ec09a558060d25a691"
+    },
+    {
       "path": "src/unknown/0808b768.c",
       "sha256": "dfb65af4b8b8a5c1613c126c96931d8edd0ea8b118066fec94530f377dbd4a0d"
     },
@@ -85402,6 +85562,10 @@
     {
       "path": "src/unknown/0808c53c.c",
       "sha256": "1657bab80e5b49e8911ae295cf3dc9110a48755f9cc19e64d4b8c81df75269ce"
+    },
+    {
+      "path": "src/unknown/0808c630.c",
+      "sha256": "015a4fd9e4e757bb311451d8f2e61ec57eade1e2bd5a40d351a63e19a5a4fd38"
     },
     {
       "path": "src/unknown/0808c9c4.c",
@@ -85596,6 +85760,10 @@
       "sha256": "ee46605d81c1cfc3f4e528041283e2a4a793f5c08a9f1ca1a0d256de96a5b22f"
     },
     {
+      "path": "src/unknown/08096b8c.c",
+      "sha256": "a818ce46f416093cd31377fde63cb80a6e87b7ead4074afe18ee8b911e8e17d7"
+    },
+    {
       "path": "src/unknown/08096cb8.c",
       "sha256": "e3cdd4d09c21a2a2906be1b7a8a45945e04cc695a746a56596f0c6e2bb2d2c1e"
     },
@@ -85646,6 +85814,10 @@
     {
       "path": "src/unknown/08096f8c.c",
       "sha256": "385ab043744c7dfb70d93760e9f064a573c184393d5427b590cb4c9f26e9e7e3"
+    },
+    {
+      "path": "src/unknown/08096fb0.c",
+      "sha256": "b207c7d66962d73265ef2f68b8adf59350f940494f441cf6211656da692e1ad5"
     },
     {
       "path": "src/unknown/08096fd8.c",

@@ -82,7 +82,7 @@ void func_0808C630(u32 item)
     u8 palette;
     const ItemAbilities *abilities;
     const u8 *ability;
-    u32 cost;
+    u16 cost;
 
     data_03002818->enabled = 1;
     data_03002818->ticks = 60;

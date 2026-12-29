@@ -190,30 +190,12 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x0808C630",
-      "rom_offset": 575024,
-      "original_bytes": 916,
-      "module": "CoreGlobal36_0008C630",
-      "source": "undone/0808C630.c",
-      "source_sha256": "51d3351791e1bf8cc441592502b7e52c37723131ab97c66954f9e956a672d5e3",
-      "status": "unmatched_candidate"
-    },
-    {
       "address": "0x0808D624",
       "rom_offset": 579108,
       "original_bytes": 6224,
       "module": "Registered39_0008D624",
       "source": "undone/0808D624.c",
       "source_sha256": "24a4c40bb1e193b047ccb7906bf316a64378e0236386f5fb60bcec1bbc37f07d",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x08097504",
-      "rom_offset": 619780,
-      "original_bytes": 216,
-      "module": "CheckBattleCoordinateGate",
-      "source": "undone/08097504.c",
-      "source_sha256": "0525935c37c67a16fadde2b09b565b17cad5d77bef76942288c1d5ffbe9d2625",
       "status": "unmatched_candidate"
     },
     {
