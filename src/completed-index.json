@@ -274,6 +274,20 @@
       "upstream_source_sha256": "a6773cef0bd6f67c8e1f02eb3612914bc88652d43e00f5c1fa2a862c48564d83"
     },
     {
+      "name": "func_080016D4",
+      "entry": "0x080016D4",
+      "rom_offset": 5844,
+      "original_bytes": 460,
+      "kind": "c",
+      "source": "src/graphics/sprites/080016d4.c",
+      "source_sha256": "5b1a396e587208bf8a69eb1395ebc3ffc122096e4d31b46476543469c10bbddc",
+      "origin": "upstream_import_with_local_adaptation",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080016D4/080016D4.c",
+      "upstream_source_sha256": "d2f7b4ff8695e38e3f94e225ed950e3e53928ee68d1ff3fba2b6c25ee132def9"
+    },
+    {
       "name": "GetOamBank48Index",
       "entry": "0x08001BBC",
       "rom_offset": 7100,
@@ -25211,6 +25225,16 @@
       "kind": "c",
       "source": "src/unknown/0806f8dc.c",
       "source_sha256": "63f70967610c8334b65a07124f172a7f010f422b30c6ea65b1004f34690ee2af"
+    },
+    {
+      "name": "CoreRegion_0006F994",
+      "entry": "0x0806F994",
+      "rom_offset": 457108,
+      "original_bytes": 296,
+      "kind": "c",
+      "source": "src/ui/abilities/0806f994.c",
+      "source_sha256": "2a6ec51b737205bf605004bf916aed3ac53de77587e23be5b92901f663117f9f",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreRegion_0006FABC",
@@ -62475,6 +62499,10 @@
       "sha256": "6ca32ed4e1d6f018713a2934f99ad3c771eb5e193fe613cfbad37f66a3bd2097"
     },
     {
+      "path": "asm/interfaces/080016d4.s",
+      "sha256": "0614350d876867402d9d18f922255dc73be0a0c30c2d70f12ed1038fb71517bd"
+    },
+    {
       "path": "asm/interfaces/0800216c.s",
       "sha256": "9aae0719e2be133d139dc3362c23f52bc491093c7e5b97f8a4526f2aaefbc606"
     },
@@ -66297,6 +66325,10 @@
     {
       "path": "asm/interfaces/0806f8dc.s",
       "sha256": "ae30de1bd4f711ba22d1348ff3f859e23eabad6b4872f5185b804a140f4b2188"
+    },
+    {
+      "path": "asm/interfaces/0806f994.s",
+      "sha256": "ce1528652145638092e33d065e60942e5e53aee21ff7a2c7be7a4c22f3167aba"
     },
     {
       "path": "asm/interfaces/0806fabc.s",
@@ -77407,6 +77439,10 @@
       "sha256": "a4e1eae7599f0a68aa56b8f38284f8db1cb1a39781a31d7b8ad04af473de4f69"
     },
     {
+      "path": "src/graphics/sprites/080016d4.c",
+      "sha256": "5b1a396e587208bf8a69eb1395ebc3ffc122096e4d31b46476543469c10bbddc"
+    },
+    {
       "path": "src/graphics/sprites/query_projected_sprite_cell_state.c",
       "sha256": "a8f200c398f5cded58857dd9f4390220ac496985e8ccccdb98ab4bcc96a6cab3"
     },
@@ -79773,6 +79809,10 @@
     {
       "path": "src/text/write_unsigned_number_text.c",
       "sha256": "f31eef76ee1595bf51ad567b28af516fcb512f2f4a65f810c5bdc4c8667f18b7"
+    },
+    {
+      "path": "src/ui/abilities/0806f994.c",
+      "sha256": "2a6ec51b737205bf605004bf916aed3ac53de77587e23be5b92901f663117f9f"
     },
     {
       "path": "src/ui/abilities/0806fabc.c",

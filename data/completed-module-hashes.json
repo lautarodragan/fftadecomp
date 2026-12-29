@@ -165,6 +165,12 @@
       "sha256": "9b66e36f26b094d61539c4790834bd83d102e90433cf5b7e443c268cabbf8c64"
     },
     {
+      "name": "func_080016D4",
+      "rom_offset": 5844,
+      "original_bytes": 460,
+      "sha256": "d883a53ce5bc4c3b4dd08bf37fddef575da1c3cae2c6d30886fbbbc9976eaac6"
+    },
+    {
       "name": "GetOamBank48Index",
       "rom_offset": 7100,
       "original_bytes": 24,
@@ -13153,6 +13159,12 @@
       "rom_offset": 456924,
       "original_bytes": 182,
       "sha256": "a3157674cb9a89114b29ff72d0afe825b16181aa0bf9caeccc6ecc0341fa7db8"
+    },
+    {
+      "name": "CoreRegion_0006F994",
+      "rom_offset": 457108,
+      "original_bytes": 296,
+      "sha256": "d0e76af33d2d053b4fc37e82be24f6c32bcf7acd525b62f1a5c491c23d0685db"
     },
     {
       "name": "CoreRegion_0006FABC",
@@ -33393,8 +33405,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "77d2e414fefc8e4024c4cddae65eb24bea26abbda33f0ef772043c84b11e52f9",
-  "function_table_sha256": "10b460ed8647399a6b0a3eccefe69c1ebd90b9227196c76446cb69ec565a95d2",
-  "function_range_count": 5846,
+  "module_set_sha256": "8f1613b8ef0fa4d9700d3ad2f7468c5c138b33f141d526d9ec4c74f8c1eccfef",
+  "function_table_sha256": "1ffc9fe779b13005c4ee169d2a8acd44efb9d76145e95cd9c253e914634dc7e9",
+  "function_range_count": 5848,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

@@ -20,24 +20,6 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x080191B0",
-      "rom_offset": 102832,
-      "original_bytes": 92,
-      "module": "WriteMissionContextSelectedText",
-      "source": "undone/080191B0.c",
-      "source_sha256": "fbccff132e3d74751aca6ee24379c4fb7d35ce0c099faf4413f72e6722ae410c",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x080194A8",
-      "rom_offset": 103592,
-      "original_bytes": 60,
-      "module": "WriteSelectedMissionProperty30AsNumber",
-      "source": "undone/080194A8.c",
-      "source_sha256": "43598657ba2888194b63de9aa41463c5a6e4d919ef09f57c22f1d6fff675059c",
-      "status": "unmatched_candidate"
-    },
-    {
       "address": "0x080198D4",
       "rom_offset": 104660,
       "original_bytes": 280,
@@ -56,42 +38,6 @@
       "source_sha256": "2269a8a2ca38386c72f3c84ea47d1576326c2d8cc794c6d7e51f6a28c4c3b4ed",
       "status": "unmatched_candidate",
       "note": "Pure C, block loader; 198 of 332 bytes differ (74 with right-nested ORs); register assignment of the buffer/index, details in the file."
-    },
-    {
-      "address": "0x080221E4",
-      "rom_offset": 139748,
-      "original_bytes": 84,
-      "module": "InsertBattleListNode",
-      "source": "undone/080221E4.c",
-      "source_sha256": "f7dc61e55930c07413e114b3ba4ea437d578089cb48b68b6a6d5285be0867a26",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x08039424",
-      "rom_offset": 234532,
-      "original_bytes": 2296,
-      "module": "CoreRegion_00039424",
-      "source": "undone/08039424.c",
-      "source_sha256": "75e9e1de44bc8100ff6e01b55587733399c9fa73905431310791192201c70860",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x0803AE80",
-      "rom_offset": 241280,
-      "original_bytes": 3176,
-      "module": "CoreRegion_0003AE80",
-      "source": "undone/0803AE80.c",
-      "source_sha256": "4e4e5f2f7f8950e81d2d2414e7be41272aa43e3640db89c5ccdccbd7fc88d85e",
-      "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x08040B70",
-      "rom_offset": 265072,
-      "original_bytes": 460,
-      "module": "CoreRegion_00040B70",
-      "source": "undone/08040B70.c",
-      "source_sha256": "6614afdea7de6d387fe809381eb0849ac1bf443a4d31725ee6a28a781de6e42d",
-      "status": "unmatched_candidate"
     },
     {
       "address": "0x08046A4C",
@@ -120,16 +66,6 @@
       "source": "undone/0806D664.c",
       "source_sha256": "8d3cfbeef84caf612f24007026f4eec0f8d7a5d40ac4b240a3dd8bc584e04732",
       "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x0806F994",
-      "rom_offset": 457108,
-      "original_bytes": 296,
-      "module": "CoreRegion_0006F994",
-      "source": "undone/0806F994.c",
-      "source_sha256": "a812ca691744e9108aab028811add217f660d3d8cd917bd591494424917605d3",
-      "status": "unmatched_candidate",
-      "note": "Pure C, same size, one residual: a post-store byte reread the source folds (see file header)."
     },
     {
       "address": "0x0807A094",
@@ -224,16 +160,6 @@
       "source": "undone/080A5B98.c",
       "source_sha256": "4f5e5efc28577f4dd12b60d661fad2dd3c2e672630f5fe52f94f1521ec20f3aa",
       "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x080A92E4",
-      "rom_offset": 692964,
-      "original_bytes": 280,
-      "module": "CoreConsumer_000A92E4",
-      "source": "undone/080A92E4.c",
-      "source_sha256": "7aab89b2eaaa8e2ac4b296346f3699371162274c54850b3d2e6876f18d0c8112",
-      "status": "unmatched_candidate",
-      "note": "Lane E 2026-12-29: register roles differ (orig: base in ip, height r7, x sl, z r9; gen swaps). Tried: global vs manager-param lookup in the inline scan, u16/s16/int parameter and callee prototype widths, do/while vs while; no change below 55 differing instructions."
     },
     {
       "address": "0x080AD66C",

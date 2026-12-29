@@ -27,6 +27,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | Byte counter update after a helper; opposite category scan directions | Preserve the actual byte store, wrap direction and post-sound reload | A generic modulo helper or copied sibling bounds can change behavior |
 | Two branches pass x/y to one call in the same callee-saved registers; 0x0804C044 cursor tail | Assign the coordinates to the same locals in both branches before the call | Passing the field reads directly as arguments put them in r1/r2 and shifted every later allocation (73 -> 21 differing bytes when fixed) |
 | Post-call `p->f = helper(p->f)` where the original reloads the root into the register that then holds the field address (LDR r4,[r4] / ADDS r4,r4,rN); 0x0804C044 | Read the root into a block-local pointer for that one statement | Writing it through a function-scope `u8 *` or re-using the long-lived root local kept a separate temporary (7 -> 2 differing bytes) |
+| A byte stored and immediately re-read (`strb r0,[r6]; ldrb r0,[r6]; lsrs r0,#6`) where the candidate tests the stored value instead (`lsls #24; lsrs #30`); 0x0806F994 | Is the re-read assigned to a u8 local before the test (`updated = cells[i]; if ((updated >> 6) == k)`)? The promoted local expands as one `zero_extend:SI (mem:QI)`, which CSE1 leaves as a load; `(cells[i] >> 6)` in the condition expands a QImode copy that CSE1 replaces with the stored register. Found by a bounded permuter run (89 iterations) | Volatile on the re-read or the cell, a packed 6/2-bit bitfield union, `do { } while (0)` around the increment and every pointer spelling of the same expression kept the forwarded value |
 
 ## Address definitions and linkage
 
@@ -210,3 +211,22 @@ comes from such a path.
 | 0x080223B4 (308 B): the original's last token test reads a copy of the cursor and increments the cursor itself; the candidate computes `cursor = input + 2` | With `-fno-cse-follow-jumps` the candidate gave the original `adds r3,#2`. Closed by shubshub `ee15e505` src/080223B4.c: the token reader is an inline taking the cursor *by value* plus `&decoder->input` as an out pointer, and the 0x01 token is written `*++cursor + 3; cursor++;` | Extra taken branches before the chain, a switch for the last three tokens, `input[1]` and a decoder-only signature all kept the substitution |
 | 0x080224E8 (608 B): a stack decoder that inlines 0x08022298's init and 0x080223B4's step in a loop | Reuse the matched siblings' inline helpers verbatim, with the init as its own `static inline` taking the decoder pointer | The same init written directly on the local struct (`decoder.input = input; ...`) differed by 3 instructions |
 | 0x0806F994 (296 B): the original rereads a byte right after storing its increment | The store and reread share the loop top's path (the frame-0 block is skipped), so CSE1 forwards the stored value | `do { } while (0)` / `for (;;) { break; }` around the increment or the test did not break the path |
+
+## Constant-pool label numbering (translation unit)
+
+agbcc numbers every constant-pool entry it forces to memory (`*.LCn`, one
+counter for the whole translation unit, a fresh label per function). GCSE
+hashes a `SYMBOL_REF` by its name string, so the `.LCn` spelling decides the
+hash-bucket order of the hoisted constant loads, hence their pseudo numbers,
+hence which pseudo wins a global-allocation priority tie (equal refs and live
+length: the lower allocno is allocated first). The same function compiled
+alone or after other functions can therefore swap two callee-saved registers.
+To test it, prefix the candidate with a dummy function in a separate section
+that forces N labels (N distinct `extern` symbols stored once) and sweep N;
+only the label count before the function matters. This is a diagnostic: the
+selected source must reproduce the label count with the original object's
+real preceding functions, not with a dummy.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x08001244 (120 B): two hoisted address constants (`data_03002F58`, `data_03003168`) tie at 3 refs over 58 insns and come out r5/r6 swapped (6 instructions) | Which functions precede it in the original object? With N preceding labels it is exact for N mod 10 in 6..9 (N >= 16) and for 9..12; the -O2 functions from 0x080007C8 (right after the -O0 main object) through 0x08001194 force exactly 72 with the current sources, which matches, so the object most likely starts at 0x080007C8 | Temporaries, statement order, chained-store order and declarations do not move the tie. A permuter run reached 5 of 6. Not yet selected: it needs that object built as one translation unit |

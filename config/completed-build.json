@@ -927,6 +927,36 @@
       "binary_sha256": "9b66e36f26b094d61539c4790834bd83d102e90433cf5b7e443c268cabbf8c64"
     },
     {
+      "name": "func_080016D4",
+      "kind": "c",
+      "offset": 5844,
+      "size": 460,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/graphics/sprites/080016d4.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "func_080016D4"
+      ],
+      "external_symbol_supplement": "asm/interfaces/080016d4.s",
+      "functions": [
+        {
+          "name": "func_080016D4",
+          "offset": 5844,
+          "size": 460
+        }
+      ],
+      "binary_sha256": "d883a53ce5bc4c3b4dd08bf37fddef575da1c3cae2c6d30886fbbbc9976eaac6",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080016D4/080016D4.c",
+      "upstream_source_sha256": "d2f7b4ff8695e38e3f94e225ed950e3e53928ee68d1ff3fba2b6c25ee132def9"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -58757,6 +58787,29 @@
       "external_symbol_supplement": "asm/interfaces/0806f8dc.s",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "a3157674cb9a89114b29ff72d0afe825b16181aa0bf9caeccc6ecc0341fa7db8"
+    },
+    {
+      "name": "CoreRegion_0006F994",
+      "kind": "c",
+      "offset": 457108,
+      "size": 296,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/ui/abilities/0806f994.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0806f994.s",
+      "functions": [
+        {
+          "name": "CoreRegion_0006F994",
+          "offset": 457108,
+          "size": 296
+        }
+      ],
+      "binary_sha256": "d0e76af33d2d053b4fc37e82be24f6c32bcf7acd525b62f1a5c491c23d0685db"
     },
     {
       "name": "CoreRegion_0006FABC",

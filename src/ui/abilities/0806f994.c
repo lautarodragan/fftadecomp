@@ -1,22 +1,17 @@
-/* Unmatched pure-C candidate for [0x0806F994, 0x0806FABC), 296 bytes.
- * Same size, one residual: after `menu->cells[i]++` the original re-reads
- * the byte (ldrb r0,[r6]; lsrs #6) where this source reuses the stored value
- * (lsls #24; lsrs #30).  CSE1 records the store; tried and rejected: every
- * combination of cell pointer / menu->cells[i] / cells[i] for the increment,
- * the reread and the clear, pre-increment in the condition, volatile on the
- * reread or the whole cell (changes allocation), s8 store view, a duplicated
- * increment for cross-jumping, a packed 6/2-bit bitfield view (rereads, but
- * through an unmerged address).  Everything else matches: the list pointer
- * set in both branches of the 0x1B test gives the original 27-path, and
- * width8/icon/first_index as variables assigned in the loop body give the
- * original spill-slot order (see patterns.md, "Spill slots").
- * Previous mixed candidate: git show 0df4c8db:undone/0806F994.c.
- * Near-miss sweep (2026-12-29): CSE1 already forwards the store (the cell
- * address is a loop-top variable and the frame-0 block is skipped with
- * skip_blocks, so the increment shares the loop top's EBB). do/while(0) or
- * for(;;){break;} around the increment or the test did not stop it (r6/r7
- * swap only); an increment duplicated in both arms rereads but loses the
- * cell pointer (else arm reuses the top value, no cross-jump, +16 bytes). */
+/* CoreRegion_0006F994: [0x0806F994, 0x0806FABC), 296 bytes, pure C.
+ * Draws the granted-ability icons of an item menu: for each ability cell
+ * whose 6-bit frame counter is zero, the icon graphic is copied into the
+ * menu's tile range and its palette applied, then the cell is advanced and
+ * cleared when its 2-bit group reaches the ability's kind.
+ *
+ * The post-increment test re-reads the cell byte (ldrb; lsrs #6).  Read
+ * into the u8 local `updated`, the load expands as zero_extend:SI (mem:QI),
+ * which CSE1 keeps; testing `(menu->cells[i] >> 6)` directly lets CSE1
+ * forward the just-stored value (lsls #24; lsrs #30) instead.  The list
+ * pointer set on both arms of the 0x1B test and width8/icon/first_index
+ * assigned in the loop body reproduce the original 27-path and spill-slot
+ * order (patterns.md, "Spill slots").  Found with a bounded
+ * decomp-permuter-agbcc run (hint only), rewritten as a named local. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -73,6 +68,7 @@ void CoreRegion_0006F994(Menu0806F994 *menu)
     u8 i;
     u32 width8;
     u16 *icon;
+    u8 updated;
     u32 first_index;
     void *list;
 
@@ -103,7 +99,8 @@ void CoreRegion_0006F994(Menu0806F994 *menu)
                           tile, width, 4, palette, frame);
         }
         menu->cells[i]++;
-        if ((menu->cells[i] >> 6) == abilities.records.entries[i].kind)
+        updated = menu->cells[i];
+        if ((updated >> 6) == abilities.records.entries[i].kind)
             menu->cells[i] = 0;
     }
     }

@@ -245,6 +245,15 @@
       "previous_source_sha256": "269dc7446d4e6dbff9c4b4105c90b6ee7994306de0d89d16cc5026f686fcdb02"
     },
     {
+      "name": "func_080016D4",
+      "entry": "0x080016D4",
+      "source": "src/graphics/sprites/080016d4.c",
+      "domain": "graphics/sprites",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "GetOamBank48Index",
       "entry": "0x08001BBC",
       "source": "src/unknown/08001bbc.c",
@@ -19728,6 +19737,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0806f8dc.c",
       "previous_source_sha256": "63f70967610c8334b65a07124f172a7f010f422b30c6ea65b1004f34690ee2af"
+    },
+    {
+      "name": "CoreRegion_0006F994",
+      "entry": "0x0806F994",
+      "source": "src/ui/abilities/0806f994.c",
+      "domain": "ui/abilities",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreRegion_0006FABC",

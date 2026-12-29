@@ -319,6 +319,21 @@
       ],
       "document": "verification-and-integration.md",
       "heading": "Original library assembly"
+    },
+    {
+      "id": "lcnumber",
+      "keywords": [
+        "LC label",
+        "constant pool label",
+        "translation unit",
+        "register tie",
+        "priority tie",
+        "swapped callee-saved registers",
+        "GCSE hash order",
+        "object grouping"
+      ],
+      "document": "patterns.md",
+      "heading": "Constant-pool label numbering (translation unit)"
     }
   ]
 }
