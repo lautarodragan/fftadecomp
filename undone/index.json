@@ -345,9 +345,9 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "730ef0d79954bb8811ca9ce689604037ea6ed65b89819972d7a6ec1686acd8f1",
+      "source_sha256": "207d083df95ae291c4d444d19d1cd2aef617dacc0982eeee4a6110c45abac6e9",
       "status": "unmatched_candidate",
-      "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,452 B, 1,032 differ. Bindings: ClearMemory 0x0836D4B8 (pointer), gGameState 0x02000000, gMissionRewardRows 0x08529764, gRewardTemplatePointers 0x085516D0; register allocation of the weight loop and the shared return block remain. See the header comment."
+      "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment."
     },
     {
       "address": "0x080EBB58",
@@ -385,7 +385,7 @@
       "source_sha256": "e6a8e1dcc9a9fb86476445a2b3283d6c71fd71c2783b96c70e74e20958ad17bd",
       "status": "snapshot_nonexact",
       "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
-      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): the callees are the flash library (SetFlashTimerIntr 0x08141984, gFlash 0x0200F370, ProgramFlashSector/EraseFlashSector pointers, VerifyFlashSector 0x08141BE0); a plain-C rewrite with those names reaches the full 470 B with the spilled-zero `result` reads reproduced, but allocates the header copy to a stack slot instead of r10 and keeps one sector copy (337 bytes differ)."
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
     },
     {
       "address": "0x08144D94",

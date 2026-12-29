@@ -1,15 +1,24 @@
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop
- * in the middle of it).  Lane F rewrite, 2026-12-29: 1,452 bytes generated,
- * 1,032 differ (mostly shifted branch offsets).  Established from the ROM:
- * ClearMemory (0x0836D4B8 pointer) clears the 0x108-byte output and the
- * 48-byte descriptor; the special groups 150..158 compare party jobs with the
- * descriptor's first byte (held in a register); missions 360-364 double the
- * weight; the row draw loop is placed after the dispatch code (reproduced
- * with goto); bonus is signed.  Remaining differences: the ROM spills
- * `previous` (frame 56 vs 52) instead of tying it to `weight`, swaps r8/r9
- * (delta/row) and r1/r2 in the party loops, and keeps the first `return 0`
- * block as the shared one. */
+ * in the middle of it).  Lane F rewrite, 2026-12-29: 1,460 bytes generated;
+ * with registers and branch offsets normalized only three differences
+ * remain:
+ *   1. the ROM keeps the first `return 0` (after the group lookup) as the
+ *      shared failure block ("movs r0,#0; b epilogue", reached by short
+ *      branches); agbcc here merges every `return 0` into the last one;
+ *   2. the ROM spills `previous` to sp+52 across the random call (frame 56);
+ *      here it is tied to `weight` (frame 52);
+ *   3. hence the register choices of the draw loop.
+ * Established from the ROM: ClearMemory (pointer at 0x0836D4B8) clears the
+ * 0x108-byte output and the 48-byte descriptor; the special groups 150..158
+ * compare party jobs with the descriptor's first byte; missions 123-127 and
+ * 360-364 double the weight (each arm loads the weight); the row-draw loop is
+ * laid out after the dispatch code (reproduced with goto); the party count
+ * loop runs upwards (agbcc reverses its counter); abilities go through a
+ * signed (id - 1) / 32 helper.
+ * Bindings: ClearMemory 0x0836D4B8, gGameState 0x02000000, gMissionRewardRows
+ * 0x08529764, gRewardTemplatePointers 0x085516D0, callees by name in
+ * asm/external_thumb_symbols.s or the snapshot maps. */
 #include "ffta/types.h"
 
 /* One 12-byte reward row of the table at 0x08529764. */
@@ -70,8 +79,10 @@ extern void SetGameFlag(u16 flag_id, u16 value);
 extern u8 GetMissionRewardLevelAverage(void);
 extern void CreateMissionRewardUnit(u8 *output, RewardUnitDescriptor *descriptor, u8 level);
 
-#define ADD_ABILITY(descriptor, id) \
-    ((descriptor).abilities[((id) - 1) / 32] |= 1 << (((id) - 1) % 32))
+static inline void AddRewardAbility(RewardUnitDescriptor *descriptor, s32 id)
+{
+    descriptor->abilities[(id - 1) / 32] |= 1 << ((id - 1) % 32);
+}
 
 u32 SelectWeightedMissionReward(u32 mission_id, u8 *output)
 {
@@ -87,7 +98,6 @@ u32 SelectWeightedMissionReward(u32 mission_id, u8 *output)
     s32 i;
     s32 count;
     s32 level;
-    s32 id;
 
     ClearMemory(output, REWARD_OUTPUT_BYTES);
     group = GetMissionProperty(mission_id, 29);
@@ -251,12 +261,10 @@ found:
         d->job = row->job;
         if (group == 1)
             d->job = SignedModulo((s16)NextRandom15(), 42) + 2;
-        id = row->abilities[0];
-        if (id != 0)
-            ADD_ABILITY(*d, id);
-        id = row->abilities[1];
-        if (id != 0)
-            ADD_ABILITY(*d, id);
+        if (row->abilities[0] != 0)
+            AddRewardAbility(d, row->abilities[0]);
+        if (row->abilities[1] != 0)
+            AddRewardAbility(d, row->abilities[1]);
         switch (row->kind) {
         case 138:
             d->template = 93;
@@ -295,7 +303,7 @@ found:
     CreateMissionRewardUnit(output, d, level);
 
     count = 0;
-    for (i = PARTY_UNITS - 1; i >= 0; i--)
+    for (i = 0; i < PARTY_UNITS; i++)
         if (gGameState.units[i].job != 0)
             count++;
     if (count > 5)
@@ -307,9 +315,9 @@ found:
 draw:
     /* Rows are drawn in order; each row's weight (doubled for missions
      * 123-127 and 360-364) is tested against what is left of 100. */
-    while (weight = (delta <= 4 || mission_id == 360 || mission_id == 361
-                     || mission_id == 362 || mission_id == 363 || mission_id == 364)
-                        ? row->weight << 1 : row->weight,
+    while ((delta <= 4 || mission_id == 360 || mission_id == 361
+            || mission_id == 362 || mission_id == 363 || mission_id == 364)
+               ? (weight = row->weight << 1) : (weight = row->weight),
            remaining -= previous, previous = weight,
            SignedModulo((s16)NextRandom15(), remaining) >= weight + bonus)
         row++;
