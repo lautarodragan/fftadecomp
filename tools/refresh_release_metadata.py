@@ -116,7 +116,9 @@ def main():
         'independent_cmp_passed': bool(args.cmp_passed),
         'published_input_hashes': {name: sha((REPO / name).read_bytes()) for name in tracked},
         'toolchain': {'agbcc_revision': agbcc_revision,
-                      'compiler_sha256': sha((REPO / 'build/toolchain/agbcc').read_bytes())},
+                      'compiler_sha256': sha((REPO / 'build/toolchain/agbcc').read_bytes()),
+                      **({'old_compiler_sha256': sha((REPO / 'build/toolchain/old_agbcc').read_bytes())}
+                         if any(m.get('compiler') == 'old_agbcc' for m in config['modules']) else {})},
         'build_jobs': args.jobs,
         'prior_complete_validation': {'commit': git('rev-parse', 'HEAD').decode().strip(),
                                       'path': 'data/completed-build-validation.json',

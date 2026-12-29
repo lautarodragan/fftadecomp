@@ -481,6 +481,8 @@ def build_cache_context():
     tool_paths = {
         "clang": shutil.which("clang"),
         "agbcc": str(BUILD_ROOT / "toolchain/agbcc"),
+        "old_agbcc": (str(BUILD_ROOT / "toolchain/old_agbcc")
+                      if (BUILD_ROOT / "toolchain/old_agbcc").is_file() else None),
         "assembler": shutil.which("arm-none-eabi-as"),
         "linker": shutil.which("arm-none-eabi-ld"),
         "objcopy": shutil.which("arm-none-eabi-objcopy"),
@@ -1478,6 +1480,21 @@ def normalize_compiler_switch_literal(assembly, policy):
         "input_assembly_sha256": sha(assembly.encode()),
         "output_assembly_sha256": sha(normalized.encode()),
     }
+
+
+# Compiler profiles. "agbcc" is the pinned normal compiler for game code.
+# "old_agbcc" is the same pinned agbcc tree built with `make old`
+# (-DOLD_COMPILER); pret/agbcc's libgcc/Makefile builds the libgcc C objects
+# (fp-bit.o, dp-bit.o) with it.  It is only for those original library
+# objects, never a matching alternative for game code.
+MODULE_COMPILERS = {"agbcc": "toolchain/agbcc", "old_agbcc": "toolchain/old_agbcc"}
+
+
+def module_compiler(module):
+    profile = module.get("compiler", "agbcc")
+    if profile not in MODULE_COMPILERS:
+        raise SystemExit(f"{module.get('name')}: unknown compiler profile {profile!r}")
+    return BUILD_ROOT / MODULE_COMPILERS[profile]
 
 
 def c_preprocessor_command(module, source):
@@ -2522,7 +2539,7 @@ def compile_module(module, work, base, assets_dir, reference=None,
         raise SystemExit("Install arm-none-eabi-binutils before building")
     asm = work / (name + ".s")
     if module["kind"] in ("c", "mixed"):
-        compiler = BUILD_ROOT / "toolchain/agbcc"
+        compiler = module_compiler(module)
         if not compiler.exists():
             raise SystemExit("Run python3 tools/bootstrap.py first")
         preprocessed = work / (name + ".i")

@@ -162,6 +162,30 @@ unique or `data_XXXXXXXX` names when a lane touches those files. The 61
 pre-existing `undone/` candidates were not rechecked against the new selection
 (9.9 KB of them overlapped accepted ranges before Phase 0).
 
+## 1b. Lane F toolchain decisions (2026-12-29)
+
+* **Library compiler profiles.** Library objects are built the way their
+  vendors built them, as pret/pokeemerald does: the four `agb_flash` objects
+  at `-O1` (normal agbcc), libgcc's `dp-bit.o`/`fp-bit.o` and the m4a
+  `m4a.o` with `old_agbcc -O2` (same pinned agbcc tree, `make old`; built by
+  `tools/bootstrap.py`, selected per module with `"compiler": "old_agbcc"`).
+  Each profile was established from a whole public source file matching in
+  source order, not by trying flags per function; game code stays on
+  `agbcc -O2`. See the skill topic "Library objects and their original
+  toolchain".
+* **Whole-object modules.** `AgbFlash*` (4 modules), `LibgccDpBit`,
+  `LibgccFpBit` and `M4aSoundDriverC` each cover one original object file and
+  replace the per-function imports that covered parts of them.
+* **SA2 SDK sources.** SAT-R/sa2 (393357f) has no license file, so it is not
+  pinned as a submodule (a multi-hundred-MB game repository) or vendored. The
+  needed SDK bodies and the GBA register subset are adapted into
+  `src/libraries/{flash,m4a}` and `include/libraries/{flash,m4a}` with
+  attribution and "no license grant inferred", like the shubshub imports.
+* m4a_1.s routines (`SoundMain`/`SoundMainRAM` `0x08144510`, `MPlayMain`
+  `0x08144B2C`, `TrackStop` `0x08144D94`, `ply_note` `0x08144E08`) are
+  hand-written assembly in the original library; they stay retained code
+  until the build gains an assembly module kind.
+
 ## 2. Plan
 
 ### Phase 0: integrate the snapshot (one agent, serial, first) - done, see 1a

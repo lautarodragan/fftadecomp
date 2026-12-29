@@ -21,7 +21,10 @@ python3 tools/build_completed.py \
 On a fresh Debian/Ubuntu container the prerequisites are
 `apt-get install -y python3 clang make binutils-arm-none-eabi git`; the
 submodule step needs network access to github.com, and `bootstrap.py` compiles
-agbcc locally with the host `clang` (`--cc` overrides it; about 10 s). `--jobs` accepts 1 to 4. On a
+agbcc locally with the host `clang` (`--cc` overrides it; about 10 s). It also
+builds `old_agbcc` from the same pinned tree (`make old`, as pret/agbcc's
+`build.sh` does): the original libgcc and m4a library objects were compiled
+with it, and only modules with `"compiler": "old_agbcc"` use it. `--jobs` accepts 1 to 4. On a
 4-core container the full build of the 5,441 published modules takes about
 three and a half minutes with `--jobs 2`. The output/report parent directories are created if missing.
 

@@ -17949,6 +17949,12 @@
       "sha256": "4a87ef2ee33cef6bb345b4a0d7ed51049c8c484cac9f66012baa3db6a26c832b"
     },
     {
+      "name": "func_080C1550",
+      "rom_offset": 791888,
+      "original_bytes": 28,
+      "sha256": "b964bd9f0bfc05adf1f7cef4983f92a18996fe25328e99b4ca6d703486e1d71e"
+    },
+    {
       "name": "CoreFrontier_000C156C",
       "rom_offset": 791916,
       "original_bytes": 84,
@@ -18385,6 +18391,12 @@
       "rom_offset": 816012,
       "original_bytes": 36,
       "sha256": "e3ec21f054c47cbaeb1c9856ef774e20bb1ba681852e18794c07fa7e9c6a296d"
+    },
+    {
+      "name": "func_080C73B0",
+      "rom_offset": 816048,
+      "original_bytes": 20,
+      "sha256": "71fc7f894399f42a1731f6cf35843ec172a2047f70632d7a9b88815d682499e0"
     },
     {
       "name": "CoreRegion30_000C73C4",
@@ -20847,6 +20859,12 @@
       "sha256": "87c9914b66245b55e64e12d9e105dd3afd9f56a18f8e297a2b4f8962f5e240fc"
     },
     {
+      "name": "func_080D3918",
+      "rom_offset": 866584,
+      "original_bytes": 40,
+      "sha256": "fc3954d824eb69721fa14a46901dbb0866dfc1d3f1b409413f69f67f6e64446b"
+    },
+    {
       "name": "func_080D3940",
       "rom_offset": 866624,
       "original_bytes": 24,
@@ -20967,6 +20985,12 @@
       "sha256": "dbcac5724cbaa53b562b9c75cc2844b123b9b7957d4b0bb614fcdcf905206e0a"
     },
     {
+      "name": "func_080D3EE8",
+      "rom_offset": 868072,
+      "original_bytes": 20,
+      "sha256": "eda2150ef55d80b918606fa64100b4ff45e127f4b04eee37ed7a660512e1173d"
+    },
+    {
       "name": "CoreDependency29_000D3EFC",
       "rom_offset": 868092,
       "original_bytes": 10,
@@ -20979,10 +21003,22 @@
       "sha256": "cb1673711b910535c02523fe04c4ff353871c77b64d736fcec1be97309b2b66a"
     },
     {
+      "name": "func_080D3F34",
+      "rom_offset": 868148,
+      "original_bytes": 78,
+      "sha256": "a488db154820fb4bdb8681b7efa8a3321c68dbe8fffded2700d5fcad9ea4cc02"
+    },
+    {
       "name": "RemainingBand43_000D3F84",
       "rom_offset": 868228,
       "original_bytes": 68,
       "sha256": "82150485a97857d897aa7f1419930b967b6284628c835a8a3c0c03faeb4f1a7b"
+    },
+    {
+      "name": "func_080D3FC8",
+      "rom_offset": 868296,
+      "original_bytes": 48,
+      "sha256": "fbf4788dc014f2e6ee3a804314c2adcdcddb7137749a1b68b335a0a72cf16958"
     },
     {
       "name": "func_080D3FF8",
@@ -21051,6 +21087,12 @@
       "sha256": "ff955ca5926cb20f00a8fc5a4c307e29cdce6d13efec1ac4de7f4b2ba3ebfa3f"
     },
     {
+      "name": "func_080D4754",
+      "rom_offset": 870228,
+      "original_bytes": 20,
+      "sha256": "e9150ea1397c70f7dda412e17c043ce953fa49f88d78488ae91964d11db28216"
+    },
+    {
       "name": "func_080D4768",
       "rom_offset": 870248,
       "original_bytes": 10,
@@ -21081,10 +21123,22 @@
       "sha256": "2e5267bb6bc62cec358f064c79b2c2c7c58cae8d3ee6f0776bcf38b682e52a48"
     },
     {
+      "name": "func_080D480C",
+      "rom_offset": 870412,
+      "original_bytes": 18,
+      "sha256": "eb9a2769977c874f0d98572f8e5c9e614efdd96b2c9a5ab60d876fc8ac3223b5"
+    },
+    {
       "name": "RemainingBand43_000D4820",
       "rom_offset": 870432,
       "original_bytes": 18,
       "sha256": "8f7e1a00d854540942794c9c733e296269bd3c992526223104a4b3bbc8caa8e2"
+    },
+    {
+      "name": "func_080D4834",
+      "rom_offset": 870452,
+      "original_bytes": 60,
+      "sha256": "41aa5dc8cfffd28263fde0a1825e8232813d3a7076de4703766448fc71dea797"
     },
     {
       "name": "RemainingBand43_000D4870",
@@ -21255,6 +21309,12 @@
       "sha256": "c5219819aaabe17ede8e68f5232b8b30d942a9725cdddc8fc3695e011156c03a"
     },
     {
+      "name": "func_080D6114",
+      "rom_offset": 876820,
+      "original_bytes": 20,
+      "sha256": "44b11cee60503b68888720815b3b774bcd667238af65ec4dbb5cdceb4ef11ef6"
+    },
+    {
       "name": "func_080D6128",
       "rom_offset": 876840,
       "original_bytes": 10,
@@ -21285,6 +21345,12 @@
       "sha256": "489ba48cf270976a123ccc6ce4b83dd56e1d86cb7d7b37f13c2afe3998fd10d3"
     },
     {
+      "name": "func_080D61BC",
+      "rom_offset": 876988,
+      "original_bytes": 38,
+      "sha256": "2b3296e57528bf0e5c6c3c33f8d12523af0a44ec98158c631606380eec90983e"
+    },
+    {
       "name": "func_080D61E4",
       "rom_offset": 877028,
       "original_bytes": 38,
@@ -21295,6 +21361,12 @@
       "rom_offset": 877068,
       "original_bytes": 18,
       "sha256": "2c3d6e07d70150954e7a442df1f73635e850e352c1042ef9caec391b9aac6910"
+    },
+    {
+      "name": "func_080D6220",
+      "rom_offset": 877088,
+      "original_bytes": 22,
+      "sha256": "4e94f9a1976b0a31fda16b2e8458ae152a06f1a8cbc8a1c1e35e31cdc73dab72"
     },
     {
       "name": "RemainingBand43_000D6238",
@@ -21327,10 +21399,22 @@
       "sha256": "40c65ef3c7598a2e0ae4526f82ebd523fd4c2fb5e3d3de8a119fea29dea85742"
     },
     {
+      "name": "func_080D6420",
+      "rom_offset": 877600,
+      "original_bytes": 88,
+      "sha256": "46436b4b56b1dc550379e6634cc3d7d241144bc2f203ac22073edd04da79b310"
+    },
+    {
       "name": "RemainingBand43_000D6478",
       "rom_offset": 877688,
       "original_bytes": 84,
       "sha256": "29586faff2869d89eeccf81fbe6da69852e85b9388e33466e86aac05e9fe7e13"
+    },
+    {
+      "name": "func_080D64CC",
+      "rom_offset": 877772,
+      "original_bytes": 88,
+      "sha256": "b83b4aeb9e5656fb302c1c77b99ad554a72081d7e7612f54e84d0956764f5ed3"
     },
     {
       "name": "func_080D6524",
@@ -21537,6 +21621,12 @@
       "sha256": "40d6ce6b6804131aced09d05b6f293730bbbce04567bbe0de9e3f7f54bba86f4"
     },
     {
+      "name": "func_080D7AE8",
+      "rom_offset": 883432,
+      "original_bytes": 32,
+      "sha256": "2d8a9891baffdd658b510c852e00dca82691974e66f753de7d858517a57d4160"
+    },
+    {
       "name": "RemainingBand43_000D7B08",
       "rom_offset": 883464,
       "original_bytes": 2008,
@@ -21607,6 +21697,12 @@
       "rom_offset": 887448,
       "original_bytes": 50,
       "sha256": "543d3f64ca1569eeed184e57235f96f4faedeb259d5668451b7729856bf842d0"
+    },
+    {
+      "name": "func_080D8ACC",
+      "rom_offset": 887500,
+      "original_bytes": 20,
+      "sha256": "5689b08eef5e6f01b3cba36c69676ac7217b8c2bbf96e5d9a0ee909ceed13385"
     },
     {
       "name": "UpstreamEntry_0D8AE0",
@@ -21819,6 +21915,12 @@
       "sha256": "0b3c750a48fb688cdd546ca68eee4dcff8bbec7cb2e3cea8c719983de93ddb56"
     },
     {
+      "name": "func_080D9A5C",
+      "rom_offset": 891484,
+      "original_bytes": 42,
+      "sha256": "a67294e0eabd303e140cee57eaaa7fd1c33243b0347540fd0dfac4514af07cd2"
+    },
+    {
       "name": "func_080D9A88",
       "rom_offset": 891528,
       "original_bytes": 82,
@@ -21847,6 +21949,12 @@
       "rom_offset": 891704,
       "original_bytes": 14,
       "sha256": "8f17e67c33b8df6bc1317024d1da93ace4d83ade7d263c871812d63552b2f915"
+    },
+    {
+      "name": "func_080D9B48",
+      "rom_offset": 891720,
+      "original_bytes": 16,
+      "sha256": "db2873003a1b295978790fb0363efc19d0e0ed87105821a45ff139268cfeede8"
     },
     {
       "name": "func_080D9B58",
@@ -21895,6 +22003,12 @@
       "rom_offset": 891992,
       "original_bytes": 156,
       "sha256": "0d5b68179a3ba9e8ab2970fc5fe616d4d6c6b119a56db0b23ed092b67ab5da90"
+    },
+    {
+      "name": "RemainingBand43_000D9CF4",
+      "rom_offset": 892148,
+      "original_bytes": 618,
+      "sha256": "604d13388be68e382769e21ab7a29ef43211f522398d594ff4174e361fb55007"
     },
     {
       "name": "RemainingBand43_000D9F60",
@@ -22011,6 +22125,12 @@
       "sha256": "1b0d0afce7b3ceea22ae17b50771596538a864f67b28881ef0aed64c8b964bae"
     },
     {
+      "name": "func_080DADBC",
+      "rom_offset": 896444,
+      "original_bytes": 44,
+      "sha256": "51e783236b6021285f6dca450dc76d078d08c6a5c06aa175ca51c377872fb74d"
+    },
+    {
       "name": "func_080DADE8",
       "rom_offset": 896488,
       "original_bytes": 18,
@@ -22021,6 +22141,12 @@
       "rom_offset": 896508,
       "original_bytes": 40,
       "sha256": "91b717bd1fa69f9e0b78df982743a1134490f99e70530544b83f05dfd8fd4aaa"
+    },
+    {
+      "name": "func_080DAE24",
+      "rom_offset": 896548,
+      "original_bytes": 20,
+      "sha256": "1ec5dde60cd29b65f4bde4db5348bc046ab8f926e5735db39e3cd1c2f5c79669"
     },
     {
       "name": "UpstreamEntry_0DAE38",
@@ -22045,6 +22171,12 @@
       "rom_offset": 896636,
       "original_bytes": 398,
       "sha256": "3e0b36bddf0e9b82413584ec672e2becbca215f55748d9f0d76e0fc38ed5bdc2"
+    },
+    {
+      "name": "RemainingBand43_000DB00C",
+      "rom_offset": 897036,
+      "original_bytes": 1332,
+      "sha256": "5836e79f67831c81d7baaeb39b61b5e9620bdec493315abd2c099937be57ec9f"
     },
     {
       "name": "RemainingBand43_000DB540",
@@ -22263,6 +22395,12 @@
       "sha256": "0c00c5b6f46ea752eb2d4be8f1a10023200291eed79a450dafadf326d5d7f39b"
     },
     {
+      "name": "func_080DC0A4",
+      "rom_offset": 901284,
+      "original_bytes": 22,
+      "sha256": "4ec6f71d3fc71e8cd9517424ecfbeef5e1747b4325d16687d4b9a31f4789a947"
+    },
+    {
       "name": "RemainingBand43_000DC0BC",
       "rom_offset": 901308,
       "original_bytes": 112,
@@ -22273,6 +22411,12 @@
       "rom_offset": 901420,
       "original_bytes": 120,
       "sha256": "5000d02910d0be1128406816f25886f412c94c4932d041d1105fca554a594b71"
+    },
+    {
+      "name": "func_080DC1A4",
+      "rom_offset": 901540,
+      "original_bytes": 42,
+      "sha256": "ed798bed3c85bb58db50665c209545c08f4cd9c21c35cfbdd244419167497fc5"
     },
     {
       "name": "RemainingBand43_000DC1D0",
@@ -22419,6 +22563,12 @@
       "sha256": "be06962772b0139d648d096ce0dbfcd62020f2b41629d69f054aab3e0f5c61e1"
     },
     {
+      "name": "func_080DD33C",
+      "rom_offset": 906044,
+      "original_bytes": 14,
+      "sha256": "368b94dacf1cfc0fd59ef7cca9df8ae0ae13d585b07a45ef54d8ad6af2e2faac"
+    },
+    {
       "name": "func_080DD34C",
       "rom_offset": 906060,
       "original_bytes": 2,
@@ -22521,6 +22671,12 @@
       "sha256": "498bb33ed225b66c7e14b090ebf9043daf2f248a6ba7ecbae97cf1031f9a2d30"
     },
     {
+      "name": "func_080DD574",
+      "rom_offset": 906612,
+      "original_bytes": 10,
+      "sha256": "4aa86f9ec895cefe82452ee22a8ec79c1d186e974f3935614a063c1f48e54393"
+    },
+    {
       "name": "RemainingBand43_000DD580",
       "rom_offset": 906624,
       "original_bytes": 24,
@@ -22609,6 +22765,12 @@
       "rom_offset": 907040,
       "original_bytes": 8,
       "sha256": "c6123edb533d7a0fea7b06c75c0f29115bf4859ed37bddf279892949920eeb5e"
+    },
+    {
+      "name": "func_080DD728",
+      "rom_offset": 907048,
+      "original_bytes": 8,
+      "sha256": "2cc95eb62a88c38c55e901c72fe3c005747cb264a38626a24b1623267d27064c"
     },
     {
       "name": "func_080DD730",
@@ -22761,6 +22923,12 @@
       "sha256": "4aa3de2f60db9408b0f6e49afc5eb9a7ab180b16ff98b91822043701ab7778ba"
     },
     {
+      "name": "func_080DE234",
+      "rom_offset": 909876,
+      "original_bytes": 14,
+      "sha256": "783038ddc200b183cc1417852cc415fc96bbde550e40f8f79120a3457c194cf8"
+    },
+    {
       "name": "RemainingBand43_000DE244",
       "rom_offset": 909892,
       "original_bytes": 34,
@@ -22909,6 +23077,12 @@
       "rom_offset": 913740,
       "original_bytes": 462,
       "sha256": "fc68d6423507ac3eb6f9d6e16634cc01d7ee2a6dbef7c21fd47bd2279c06d433"
+    },
+    {
+      "name": "RemainingBand43_000DF31C",
+      "rom_offset": 914204,
+      "original_bytes": 804,
+      "sha256": "e2bc55a3666d809bf61b9a7209825b889350f82f4eb7c175783f3a0d0777814d"
     },
     {
       "name": "RemainingBand43_000DF640",
@@ -23149,6 +23323,12 @@
       "rom_offset": 918896,
       "original_bytes": 76,
       "sha256": "6d13734b994b1734e168f5938f645cffa33070dcbd6eedd516c06154b6a7a933"
+    },
+    {
+      "name": "func_080E05BC",
+      "rom_offset": 918972,
+      "original_bytes": 20,
+      "sha256": "4d82c9859688adf52fa71c0bbfcf5343d17da3cd6888c01e7237b3417000279a"
     },
     {
       "name": "UpstreamEntry_0E05D0",
@@ -23799,6 +23979,12 @@
       "sha256": "fffaed8483154234b5abbb021da659127c09523bad47fb392fe6133fb991fa92"
     },
     {
+      "name": "RemainingBand43_000EC7DC",
+      "rom_offset": 968668,
+      "original_bytes": 1280,
+      "sha256": "bad409eb3e1a86b151ff3d26610883f18097b698a0f03901986a390cc4bfe170"
+    },
+    {
       "name": "func_080ECCDC",
       "rom_offset": 969948,
       "original_bytes": 176,
@@ -23857,6 +24043,12 @@
       "rom_offset": 973720,
       "original_bytes": 36,
       "sha256": "2d6e07b7d762dbe24ee3f50178b80e9871f2e16405124a52277852beeedafb53"
+    },
+    {
+      "name": "func_080EDBBC",
+      "rom_offset": 973756,
+      "original_bytes": 20,
+      "sha256": "19ffa54a33dfd75892f84bdf13183280110233c19777364316ac0a2a2f125434"
     },
     {
       "name": "UpstreamEntry_0EDBD0",
@@ -23947,6 +24139,12 @@
       "rom_offset": 978736,
       "original_bytes": 26,
       "sha256": "205721dab01ba914179fea48c8a72670000861e981a153c154571cbe2e84f54c"
+    },
+    {
+      "name": "func_080EEF4C",
+      "rom_offset": 978764,
+      "original_bytes": 20,
+      "sha256": "01cafb10cb3859c915db8e4b274fadd82b0f281a60d8120e5a9ce88d211fa897"
     },
     {
       "name": "UpstreamEntry_0EEF60",
@@ -24093,6 +24291,12 @@
       "sha256": "42588a03357ec6b4c2bc5a1e76c1cfcf5fb85e12015ae2d40d8ca77ec3d0fc83"
     },
     {
+      "name": "func_080F11F0",
+      "rom_offset": 987632,
+      "original_bytes": 20,
+      "sha256": "577e1f17ad74e32010f7639881f493a04bf928d487083abb54088067548ae596"
+    },
+    {
       "name": "UpstreamEntry_0F1204",
       "rom_offset": 987652,
       "original_bytes": 10,
@@ -24199,6 +24403,12 @@
       "rom_offset": 993396,
       "original_bytes": 318,
       "sha256": "fdcead7d234b1a7ce43e03e9eaebf20a2b9e1e77b675a37c73ab5abd53046d78"
+    },
+    {
+      "name": "RemainingBand43_000F29B4",
+      "rom_offset": 993716,
+      "original_bytes": 808,
+      "sha256": "6dc13a08865a93ba34750608b0700cda7027b9c6606a148bb3f9f690d7a11220"
     },
     {
       "name": "RemainingBand43_000F2CDC",
@@ -24411,6 +24621,12 @@
       "sha256": "ff7b82789884ef7557b4791f0aa3316036a2032b3fef240e293501f46d91f1e5"
     },
     {
+      "name": "OriginalActionCallback_000F7720",
+      "rom_offset": 1013536,
+      "original_bytes": 788,
+      "sha256": "1ca6ad504576352f5f94cfe55bd7c6a4cbffe471b880a9f4b9b58960cf444a64"
+    },
+    {
       "name": "RemainingBand43_000F7A34",
       "rom_offset": 1014324,
       "original_bytes": 226,
@@ -24427,6 +24643,12 @@
       "rom_offset": 1015488,
       "original_bytes": 174,
       "sha256": "6a6f1d7ebd7b921da706f59331054a3af9f2b50fb45e1fa64f7402c969df8193"
+    },
+    {
+      "name": "OriginalActionCallback_000F7F70",
+      "rom_offset": 1015664,
+      "original_bytes": 924,
+      "sha256": "eab34501817a6b139ec23df63650c29e82889ae8f3c8c96602aee8f4b7d8b786"
     },
     {
       "name": "func_080F830C",
@@ -24529,6 +24751,12 @@
       "rom_offset": 1027320,
       "original_bytes": 174,
       "sha256": "17bc5c733679340d770a16ee6f52ac4d2e3cbe785140bf60ff2dcb36646c2bf2"
+    },
+    {
+      "name": "func_080FADA8",
+      "rom_offset": 1027496,
+      "original_bytes": 780,
+      "sha256": "63e1bc8cb5147315850b0c14f93886b362c6b0c9a363aa72d3fda382904ec0b1"
     },
     {
       "name": "OriginalActionCallback_000FB0B4",
@@ -24643,6 +24871,12 @@
       "rom_offset": 1039960,
       "original_bytes": 66,
       "sha256": "9e779fd3ec0855c2488958b37f0e8c61de9c3bb746e555f0c9c7e3cc6dadce39"
+    },
+    {
+      "name": "func_080FDE9C",
+      "rom_offset": 1040028,
+      "original_bytes": 20,
+      "sha256": "ce21dae6ae99a5fee50a4181129836290d0c243c7ff5270f3d4f7499bf1388a0"
     },
     {
       "name": "UpstreamEntry_0FDEB0",
@@ -24855,6 +25089,12 @@
       "sha256": "fbf4f92f1db963970baa0df856efa48869d144214984d38819e6301e1fc58de2"
     },
     {
+      "name": "func_08102B88",
+      "rom_offset": 1059720,
+      "original_bytes": 20,
+      "sha256": "6b969859e68ff7507005ab12a4661c1df74bd73180a4ef2d8577ebf3da11a51a"
+    },
+    {
       "name": "UpstreamEntry_102B9C",
       "rom_offset": 1059740,
       "original_bytes": 10,
@@ -24937,6 +25177,12 @@
       "rom_offset": 1067324,
       "original_bytes": 432,
       "sha256": "ee99fd7ca823e9228372d7070fc5497ed9c220ac690e9a8e31e9be984dec75b6"
+    },
+    {
+      "name": "OriginalActionCallback_00104AEC",
+      "rom_offset": 1067756,
+      "original_bytes": 1366,
+      "sha256": "26e3b8c555dc9f5f7367f3884fc670b2f5322854a8bad626bf6cafbb98792fde"
     },
     {
       "name": "func_08105044",
@@ -25113,6 +25359,12 @@
       "sha256": "a883816985ee710c6863efc42ec36ff3c5a0f2d1f4bf024f56cc6b8f98a6deb6"
     },
     {
+      "name": "UpstreamEntry_1086D0",
+      "rom_offset": 1083088,
+      "original_bytes": 932,
+      "sha256": "306a274ab996bec0de721a5550be2a71560b258b9df37bf24ba29adc22fd312d"
+    },
+    {
       "name": "OriginalActionCallback_00108A74",
       "rom_offset": 1084020,
       "original_bytes": 808,
@@ -25137,6 +25389,12 @@
       "sha256": "7bea07023e3400ee7245904084b6564f89d41814d8b19d4725a346cc30faf416"
     },
     {
+      "name": "func_08109300",
+      "rom_offset": 1086208,
+      "original_bytes": 868,
+      "sha256": "99c9e3860c04043fa74c14db5dffde659b19bac728366abf3da2558a983f9fd5"
+    },
+    {
       "name": "RemainingBand43_00109664",
       "rom_offset": 1087076,
       "original_bytes": 216,
@@ -25153,6 +25411,12 @@
       "rom_offset": 1087888,
       "original_bytes": 466,
       "sha256": "6d21fe860f488019d8d1ad93d9f3c596a920404ec60e22a628fdf7b76b811349"
+    },
+    {
+      "name": "UpstreamEntry_109B64",
+      "rom_offset": 1088356,
+      "original_bytes": 860,
+      "sha256": "2b3efe49748127394603326bf15c3e5cdac2f5f5ed9e7832e534a8d67202ca3c"
     },
     {
       "name": "UpstreamEntry_109EC0",
@@ -25251,6 +25515,12 @@
       "sha256": "82da0e430cecc084af1caac666bad58ae62a8b259bf1534aa2348cbbb505989a"
     },
     {
+      "name": "func_0810BEA0",
+      "rom_offset": 1097376,
+      "original_bytes": 932,
+      "sha256": "0fd35614b7ff66cea882cdfc740e8fad9e56c2c3fac7c41600d91279902154be"
+    },
+    {
       "name": "func_0810C244",
       "rom_offset": 1098308,
       "original_bytes": 656,
@@ -25315,6 +25585,12 @@
       "rom_offset": 1103656,
       "original_bytes": 816,
       "sha256": "dd248fd08ac6fb6efff19eba5f29a308937ae21d308c9a7e9626f33343563e82"
+    },
+    {
+      "name": "func_0810DA58",
+      "rom_offset": 1104472,
+      "original_bytes": 972,
+      "sha256": "59ede03015a1ef218d2a5d0c10fbf5868dee9e39d2ae6e2a2fb6655428aeaaee"
     },
     {
       "name": "UpstreamEntry_10DE24",
@@ -25575,6 +25851,12 @@
       "sha256": "60543fe9629659ccff3cee199b6e0b220efdb6050e628deb3c8e0580ed27c215"
     },
     {
+      "name": "RemainingBand43_00114438",
+      "rom_offset": 1131576,
+      "original_bytes": 1238,
+      "sha256": "da8dd98847d1c31af894d53e3489d189f55a523318b0748038fdc2ba1054642d"
+    },
+    {
       "name": "RemainingBand43_00114910",
       "rom_offset": 1132816,
       "original_bytes": 1196,
@@ -25635,6 +25917,12 @@
       "sha256": "d7dec839fdc9a082e6c3a361ee5325e0f4c4b4401a98382eeda73b29e46b02de"
     },
     {
+      "name": "func_08115B20",
+      "rom_offset": 1137440,
+      "original_bytes": 20,
+      "sha256": "7bbcff6d4b8a9de1691ad1fab207da9e4cbef4f24877574ba809d52b706cfaa9"
+    },
+    {
       "name": "UpstreamEntry_115B34",
       "rom_offset": 1137460,
       "original_bytes": 10,
@@ -25675,6 +25963,12 @@
       "rom_offset": 1139840,
       "original_bytes": 72,
       "sha256": "ef113b2a8ef3759089f9edc638b0429e89b5dd7d2b35b4442f4328548cab2eb5"
+    },
+    {
+      "name": "func_081164C8",
+      "rom_offset": 1139912,
+      "original_bytes": 20,
+      "sha256": "31abc265275c01940199221899c5cfce3092e8c41145eb4dcb01025ea61dba5e"
     },
     {
       "name": "UpstreamEntry_1164DC",
@@ -26145,6 +26439,12 @@
       "sha256": "cd366f285d93cd0526b8944ebfcb842f2a8e52e0fa59920f972d9f481dda60a6"
     },
     {
+      "name": "func_0811ECF4",
+      "rom_offset": 1174772,
+      "original_bytes": 20,
+      "sha256": "7943e337faab69c2d8514c2d9d0c09eac41d1baa0ae483213082e57274715c75"
+    },
+    {
       "name": "UpstreamEntry_11ED08",
       "rom_offset": 1174792,
       "original_bytes": 10,
@@ -26223,6 +26523,12 @@
       "sha256": "23f80b858bbbd1ba2fb0c85f32110c760c15f16bdeb59d64a7d2d9c7cd9fc931"
     },
     {
+      "name": "func_081208C8",
+      "rom_offset": 1181896,
+      "original_bytes": 812,
+      "sha256": "76cef18cf0b2662699687e16452a9765b66b400ea0bd40ce5527b26d9d9ad50b"
+    },
+    {
       "name": "func_08120DF0",
       "rom_offset": 1183216,
       "original_bytes": 454,
@@ -26299,6 +26605,12 @@
       "rom_offset": 1186744,
       "original_bytes": 24,
       "sha256": "d2101f6534d49f3285d05730ce9bce9c751e165ae7906d211f29ac45a605d0c3"
+    },
+    {
+      "name": "func_08121BD0",
+      "rom_offset": 1186768,
+      "original_bytes": 12,
+      "sha256": "062975a56085cb14d7b8c22190d7057c841399ce1207baab53527f3539389417"
     },
     {
       "name": "SetSceneRuntimeControlByte",
@@ -28533,6 +28845,12 @@
       "sha256": "27bfcb5c6b471ac90b30e57eebc04c8eca70dbee2a308f957b5a5370faac4ff5"
     },
     {
+      "name": "func_0812F3B0",
+      "rom_offset": 1242032,
+      "original_bytes": 28,
+      "sha256": "0858980c874ddeab5d23938360321dc2ede8af9a236de2e2f63786f04be9f11b"
+    },
+    {
       "name": "CoreRegion_0012F3CC",
       "rom_offset": 1242060,
       "original_bytes": 68,
@@ -28975,6 +29293,12 @@
       "rom_offset": 1249328,
       "original_bytes": 14,
       "sha256": "98b8614355d5c17916528ab5e32edc873a86d2dfb8216cb6cc6d4affe589bc22"
+    },
+    {
+      "name": "func_08131040",
+      "rom_offset": 1249344,
+      "original_bytes": 6,
+      "sha256": "7353001148f2ee47f268b2c40cba5ecb39794a699879ff0f01ff57e8151b0358"
     },
     {
       "name": "func_08131048",
@@ -29545,6 +29869,12 @@
       "rom_offset": 1253004,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "EffectCallback_00131E90",
+      "rom_offset": 1253008,
+      "original_bytes": 48,
+      "sha256": "e62bfb2ce642de4076bbc7170ae687df936216d492a54617793cb79f2aa13cb9"
     },
     {
       "name": "EffectCallback_00131EC0",
@@ -30381,6 +30711,12 @@
       "sha256": "f3cc9d1ac91f55fdc39598fb6b9400a68c61f56bc608c28a60409c296a44e479"
     },
     {
+      "name": "Registered39_00135D38",
+      "rom_offset": 1269048,
+      "original_bytes": 52,
+      "sha256": "8890fd87d5e4751fe442cf9e6a95fb62467fcca29877e0dcfc94e2c63b94ce62"
+    },
+    {
       "name": "Registered39_00135D6C",
       "rom_offset": 1269100,
       "original_bytes": 284,
@@ -30981,6 +31317,12 @@
       "sha256": "6a61302edf15018a7d8f02bab1092805a96e533b98dbbf1dcff4101047217694"
     },
     {
+      "name": "func_0813EBB4",
+      "rom_offset": 1305524,
+      "original_bytes": 10,
+      "sha256": "182627a52dbc445a4190f1f4374532e268e61ebedb66f490e4fccc54fdb76028"
+    },
+    {
       "name": "func_0813EBC0",
       "rom_offset": 1305536,
       "original_bytes": 68,
@@ -31003,6 +31345,12 @@
       "rom_offset": 1305692,
       "original_bytes": 4,
       "sha256": "f16d30c1f52f08e29bf33a73401e962e5244983e9a527123af31043d0a2a539e"
+    },
+    {
+      "name": "func_0813EC60",
+      "rom_offset": 1305696,
+      "original_bytes": 4,
+      "sha256": "50941f1f9b2ba5a78100ac5d334c0bef76dae542fb3d41350de7764900b02d0a"
     },
     {
       "name": "func_0813EC64",
@@ -31063,6 +31411,12 @@
       "rom_offset": 1306412,
       "original_bytes": 4,
       "sha256": "ee4a0e736a651182c61024a309ffb2f0787f1fd6220fbfd118599a3bcf1e6db4"
+    },
+    {
+      "name": "func_0813EF30",
+      "rom_offset": 1306416,
+      "original_bytes": 4,
+      "sha256": "f62bba7fd54e2156e0f029d158b0ab03fb1a734f302a070aedf6405fb0db87b6"
     },
     {
       "name": "func_0813EF34",
@@ -31299,6 +31653,12 @@
       "sha256": "8ce0c0d45db3a42cb42e5fb06e0428f65a7b68d925d6c8e0440061ea464093a7"
     },
     {
+      "name": "func_08140EB8",
+      "rom_offset": 1314488,
+      "original_bytes": 1118,
+      "sha256": "98aa61c0b4b61c73b0161462ef13da1ea243ee43b7938184202bec80d749a8c9"
+    },
+    {
       "name": "CoreLibrary42_00141318",
       "rom_offset": 1315608,
       "original_bytes": 224,
@@ -31323,16 +31683,34 @@
       "sha256": "8b749b1d192013020b67b23028d8d7a3dc27bd4785e6f45e20fe1d47fc01a5e7"
     },
     {
+      "name": "func_08141480",
+      "rom_offset": 1315968,
+      "original_bytes": 60,
+      "sha256": "ae6b9ed42acedc6ef4329909bf4b8cda25f662503db6aba1ff657332b7956e21"
+    },
+    {
       "name": "CoreLibrary42_001414BC",
       "rom_offset": 1316028,
       "original_bytes": 52,
       "sha256": "e47073f82e19b6e661aa549ca92b6ce4ebad0b40a48d323a0c9581bc15935014"
     },
     {
+      "name": "func_081414F0",
+      "rom_offset": 1316080,
+      "original_bytes": 16,
+      "sha256": "b71e2d88b3a9f36bfaf66ccc7890883b3a4a8c9ccaf89b25db50be8f09aff73e"
+    },
+    {
       "name": "CoreLibrary42_00141500",
       "rom_offset": 1316096,
       "original_bytes": 20,
       "sha256": "01e37fa933a57a60568b56c471bcfa4324e93867ed37e57e3fe1e18fc612e235"
+    },
+    {
+      "name": "func_08141514",
+      "rom_offset": 1316116,
+      "original_bytes": 12,
+      "sha256": "bcb0a7bcc4714c729133fff9f3c703f3ef1a30d63f24532ef280f3f43136df22"
     },
     {
       "name": "BattleRuntimeDependency_00141520",
@@ -31375,6 +31753,12 @@
       "rom_offset": 1316492,
       "original_bytes": 70,
       "sha256": "2199d6ebd0051fae57afac59b26c2d620f7463ad7abf628144e934ac2d878146"
+    },
+    {
+      "name": "func_081416D4",
+      "rom_offset": 1316564,
+      "original_bytes": 8,
+      "sha256": "d56a508bb4dfacd870341b4391258d5067d3bfd93921eabef43413f20bc6e4ca"
     },
     {
       "name": "CoreFrontier_001416DC",
@@ -31423,6 +31807,12 @@
       "rom_offset": 1316920,
       "original_bytes": 38,
       "sha256": "37e8ad00f14bb95c4ca0a7c126f5d1a3980627f9968cb6a6f3bbe384268a6000"
+    },
+    {
+      "name": "BiosSwi0A_08141860",
+      "rom_offset": 1316960,
+      "original_bytes": 4,
+      "sha256": "d0c2ec82c5f5d65a013e773fd2f3eb012f5930f37efbf594d8e08b2afd3c3154"
     },
     {
       "name": "BiosSwi0E_08141864",
@@ -31491,40 +31881,28 @@
       "sha256": "de4a71d0d630472b454682d19fb9bad740be092c8543ac383d1aab54f492cff4"
     },
     {
-      "name": "func_08141AF0",
-      "rom_offset": 1317616,
-      "original_bytes": 34,
-      "sha256": "1d26ce088a4bcb6c1a00716eaa220edfea656e847c37c01401aa681de01e3a4b"
+      "name": "AgbFlash",
+      "rom_offset": 1317020,
+      "original_bytes": 1280,
+      "sha256": "d2158eb6e65b71b835133b733710d2d7d324438132da2cec773000fe15b31fcb"
     },
     {
-      "name": "func_08141BB0",
-      "rom_offset": 1317808,
-      "original_bytes": 46,
-      "sha256": "548326bfc816720989b8bee58969bce1d484f8881d1051147fae57884c0a86e9"
+      "name": "AgbFlash512K",
+      "rom_offset": 1318300,
+      "original_bytes": 284,
+      "sha256": "7f57e5b819ad68428b238d16ae2b061d783df64bc770fcb3f2074807ab168c2e"
     },
     {
-      "name": "UpstreamEntry_141D10",
-      "rom_offset": 1318160,
-      "original_bytes": 68,
-      "sha256": "a4f131e6f96d92ab729b82f58a0156f2c65514cb9a2dae00817f674d9fb0a2c8"
+      "name": "AgbFlashLE512K",
+      "rom_offset": 1318584,
+      "original_bytes": 680,
+      "sha256": "fce870a9412368408232bf5e2debc00cefe95a0dc4af0b80ae8f01d7452ed629"
     },
     {
-      "name": "UpstreamEntry_141D54",
-      "rom_offset": 1318228,
-      "original_bytes": 72,
-      "sha256": "3912ffb41984235603c889ba938c78dbbf708fbb4496ffd0e28ded8149289054"
-    },
-    {
-      "name": "UpstreamEntry_142124",
-      "rom_offset": 1319204,
-      "original_bytes": 36,
-      "sha256": "b5089dea01232e5926bb9e332e6f61a64d947791677ef5808c038f3a9752065e"
-    },
-    {
-      "name": "CoreLibrary42_00142148",
-      "rom_offset": 1319240,
-      "original_bytes": 24,
-      "sha256": "0d0c2fea25072a78da01e25b53ea242124850a4708aa8a15f2567c418142b8b8"
+      "name": "AgbFlashMX512K",
+      "rom_offset": 1319264,
+      "original_bytes": 172,
+      "sha256": "ff87b44a9a488bbef794279cec9d28851f43df370c51e0dfac310b0aa8438142"
     },
     {
       "name": "func_0814220C",
@@ -31537,6 +31915,12 @@
       "rom_offset": 1319492,
       "original_bytes": 4,
       "sha256": "8476eedbf3f929b0326c77be43623ab9c0490ac1a86b8764b2a1c44e78bc2b54"
+    },
+    {
+      "name": "CompilerCallViaR1ToR13",
+      "rom_offset": 1319496,
+      "original_bytes": 52,
+      "sha256": "3b1b7732f60e189f81557c5fa0f3562675a6123557e3719ed335c02481118ad3"
     },
     {
       "name": "CompilerCallViaR14",
@@ -31623,208 +32007,16 @@
       "sha256": "dec75508b46380e474801d918a5bda44a20bc8ec8a9159dda7f5a5f8a4b02b61"
     },
     {
-      "name": "CoreFrontier_00143080",
-      "rom_offset": 1323136,
-      "original_bytes": 52,
-      "sha256": "1b07d08a039cd8e27f726529b9e9456e67856a101882c398cd09d53a8f90a45f"
+      "name": "LibgccDpBit",
+      "rom_offset": 1321960,
+      "original_bytes": 3552,
+      "sha256": "fd4260dbe23fa4058473ccd446851e3aa2a4e6a73ec65eebf4838bf401bcd7f0"
     },
     {
-      "name": "CoreGlobal36_001430B4",
-      "rom_offset": 1323188,
-      "original_bytes": 60,
-      "sha256": "1d51a3ac118474f7f67a1a4e3654c10efd2c28694da8f9d8e5b50a40e6436bfb"
-    },
-    {
-      "name": "CoreDependency29_0014339C",
-      "rom_offset": 1323932,
-      "original_bytes": 396,
-      "sha256": "724ac20cf05719a0fbe4d032862cdc3ba94f1085aa6fbf1d6bc01e598e23adbf"
-    },
-    {
-      "name": "func_08143528",
-      "rom_offset": 1324328,
-      "original_bytes": 258,
-      "sha256": "29c2eb0eb1f6a9b824ecfb2bd55d4b006da808992cb6e61f9998057d23c280eb"
-    },
-    {
-      "name": "UpstreamEntry_14362C",
-      "rom_offset": 1324588,
-      "original_bytes": 46,
-      "sha256": "938d12b5b7b5e4c09bb805da097ee7af76743245f5b33fc8fe70f6cb4bd43762"
-    },
-    {
-      "name": "UpstreamEntry_14365C",
-      "rom_offset": 1324636,
-      "original_bytes": 78,
-      "sha256": "37fea93db0190af7a503b2609040f0c937c1d836714c3a4095eca8d4e53d892e"
-    },
-    {
-      "name": "UpstreamEntry_1436AC",
-      "rom_offset": 1324716,
-      "original_bytes": 78,
-      "sha256": "49768902cfe0900575c41f71b3e1d6b612cf5410990b982182d895362363663d"
-    },
-    {
-      "name": "UpstreamEntry_1436FC",
-      "rom_offset": 1324796,
-      "original_bytes": 80,
-      "sha256": "f444456a10a98d6d8da9f4829cea4373c010a4a408d7a01c1cbd711bcbb921d5"
-    },
-    {
-      "name": "UpstreamEntry_14374C",
-      "rom_offset": 1324876,
-      "original_bytes": 80,
-      "sha256": "decfdbbb0ae65d7944a10157515ae318e66590b609048ecb28c8b3cf604db9fe"
-    },
-    {
-      "name": "CoreLibrary42_0014379C",
-      "rom_offset": 1324956,
-      "original_bytes": 78,
-      "sha256": "93610c0c0b2e7dd92aba95bfb314fe742a48924abf71d8658d9c01d118af2360"
-    },
-    {
-      "name": "UpstreamEntry_1437EC",
-      "rom_offset": 1325036,
-      "original_bytes": 78,
-      "sha256": "846e4f595a47402dcf75fe3e89c8ada7c4dd8f4a2746403e759545136c85507d"
-    },
-    {
-      "name": "CoreFrontier_0014383C",
-      "rom_offset": 1325116,
-      "original_bytes": 128,
-      "sha256": "99b0db82e85f6860b32c8ae93795730b88afaec7134f3ab439db123a7a9f9c0a"
-    },
-    {
-      "name": "CoreFrontier_001438BC",
-      "rom_offset": 1325244,
-      "original_bytes": 116,
-      "sha256": "327a2c60d3bd9a1ae330269c1ac62adb3632dd975251432fdb36bdacc9e6b2c8"
-    },
-    {
-      "name": "CoreLibrary42_00143930",
-      "rom_offset": 1325360,
-      "original_bytes": 40,
-      "sha256": "98ee9793090fcc62c9eae8bf1730f4299be91132d7ebf5e04ad3febed88a6634"
-    },
-    {
-      "name": "CoreDependency29_00143980",
-      "rom_offset": 1325440,
-      "original_bytes": 72,
-      "sha256": "acb4499634230b81e5a935184b68ddda30d9c6eb08041a49ceccab21d05f4223"
-    },
-    {
-      "name": "func_081439C8",
+      "name": "LibgccFpBit",
       "rom_offset": 1325512,
-      "original_bytes": 188,
-      "sha256": "765c352080a3d1f6c0da8210a214648596a5486760b3cedf7d6648fef32cae32"
-    },
-    {
-      "name": "func_08143A84",
-      "rom_offset": 1325700,
-      "original_bytes": 126,
-      "sha256": "d5efb6bd7cf27a8941c36f0b5483da598b2a48309bb282e2b431bcc8321dad39"
-    },
-    {
-      "name": "func_08143B04",
-      "rom_offset": 1325828,
-      "original_bytes": 382,
-      "sha256": "199d30f85b753970b05497963d593f1a8eefee6d51fb2ec4df257d7fba44d750"
-    },
-    {
-      "name": "CoreLibrary42_00143C84",
-      "rom_offset": 1326212,
-      "original_bytes": 48,
-      "sha256": "6426642ff2bd96abcc416bf0b95c40d1098f5e0ea53be0e6f8e88e3d7fb50b78"
-    },
-    {
-      "name": "UpstreamEntry_143CB4",
-      "rom_offset": 1326260,
-      "original_bytes": 56,
-      "sha256": "85d10b29fc0f1e1f489f7197594b540508cb87cac9c81cd010b8b36cbf1c829a"
-    },
-    {
-      "name": "UpstreamEntry_143E54",
-      "rom_offset": 1326676,
-      "original_bytes": 238,
-      "sha256": "b9e5d159526ceb6c519fbb86c2b540dd24e347b64917fec37ca9fc5eef4ae58a"
-    },
-    {
-      "name": "func_08143F44",
-      "rom_offset": 1326916,
-      "original_bytes": 232,
-      "sha256": "081dc5f333941e61e9ee2ac24ee67ee5076ed1febd02317dd90aa7e2cd75552a"
-    },
-    {
-      "name": "UpstreamEntry_14402C",
-      "rom_offset": 1327148,
-      "original_bytes": 42,
-      "sha256": "714c1f59e32c3c89f7dcc684e5866ade99b4ca3231f29a1a5701e89f487ef901"
-    },
-    {
-      "name": "UpstreamEntry_144058",
-      "rom_offset": 1327192,
-      "original_bytes": 74,
-      "sha256": "1758656ed45792a1677efbf1709fc6b7b86fa8569fc1574b6cfcddf1cacf2a7c"
-    },
-    {
-      "name": "UpstreamEntry_1440A4",
-      "rom_offset": 1327268,
-      "original_bytes": 74,
-      "sha256": "108a0f94ac2ec8b87e2028f91a0f0426c6df9cedc134c2d71cbad692643df1a6"
-    },
-    {
-      "name": "UpstreamEntry_1440F0",
-      "rom_offset": 1327344,
-      "original_bytes": 76,
-      "sha256": "bfb157ab46209283c13b084585ff6a3f5f8953fef389ca77b1f5f8773f523336"
-    },
-    {
-      "name": "CoreLibrary42_0014413C",
-      "rom_offset": 1327420,
-      "original_bytes": 76,
-      "sha256": "4a6dcd1364fa48fe4c6028182009503388ca8e55553366fba6ce0265fb818962"
-    },
-    {
-      "name": "UpstreamEntry_144188",
-      "rom_offset": 1327496,
-      "original_bytes": 74,
-      "sha256": "b8c1df257024f48a5a5caa9121808dbf6d9bf2cdb1067e5ae6dd2a74a35eef04"
-    },
-    {
-      "name": "UpstreamEntry_1441D4",
-      "rom_offset": 1327572,
-      "original_bytes": 74,
-      "sha256": "c3ccaab09408ea4851bea083a956a822bb5f190806697be482a4cdbd5b1d71b7"
-    },
-    {
-      "name": "UpstreamEntry_144220",
-      "rom_offset": 1327648,
-      "original_bytes": 96,
-      "sha256": "73815a66cc0c4de222bbcfbfa45415472492709325880d5ab1c7d38c4726931a"
-    },
-    {
-      "name": "CoreLibrary42_00144280",
-      "rom_offset": 1327744,
-      "original_bytes": 106,
-      "sha256": "2014feb21890bddf5d00b8ca3ec17a16ed6c61b5de391b3c23abdd9002b1c9a4"
-    },
-    {
-      "name": "UpstreamEntry_1442EC",
-      "rom_offset": 1327852,
-      "original_bytes": 38,
-      "sha256": "21dc872ed7ee11fc2d8a8a416ea2d7f2720e2bef33bc8d9ddfdabeec58584af8"
-    },
-    {
-      "name": "CoreLibrary42_00144314",
-      "rom_offset": 1327892,
-      "original_bytes": 24,
-      "sha256": "1c637e4a2eff2aeb108768d7234baa47f3b4a9cfed810ce28603b3bc29cc5d7f"
-    },
-    {
-      "name": "CoreLibrary42_0014432C",
-      "rom_offset": 1327916,
-      "original_bytes": 48,
-      "sha256": "44270ed4d1de25e093330f5bca55b7b74e149968085e7f89bba389b77ed8dd91"
+      "original_bytes": 2452,
+      "sha256": "9b49305d26b3661620068e29ae053fc7e49fc0254a03cac04beb734825c79006"
     },
     {
       "name": "func_08144378",
@@ -31855,6 +32047,18 @@
       "rom_offset": 1328312,
       "original_bytes": 70,
       "sha256": "e7cc29f69fbd6905cc26b5beb1ff80773d34d719b6c344f68afc534da4d53445"
+    },
+    {
+      "name": "MultiplyUnsignedHighWord",
+      "rom_offset": 1328384,
+      "original_bytes": 16,
+      "sha256": "1addb8be644cbaa9421a91f6cd6d91407907e9c92320f56ae49804b98fc29a81"
+    },
+    {
+      "name": "Library42Clear64Bytes",
+      "rom_offset": 1329348,
+      "original_bytes": 24,
+      "sha256": "5419bd3c98ab164d43e875108e63059c0cbf03bd8f21994049aecff5588fd52b"
     },
     {
       "name": "CoreLibrary42_001448DC",
@@ -32013,292 +32217,22 @@
       "sha256": "8eedd3703e7dcd47ea7d7a040bd1ee2a65de573b0da29399688bd1dc711282db"
     },
     {
-      "name": "func_08145098",
+      "name": "M4aSoundDriverC",
       "rom_offset": 1331352,
-      "original_bytes": 100,
-      "sha256": "18653822377b477235ce8bc00c7b37d2733330e274e7130d5926bf2bbe47f53c"
-    },
-    {
-      "name": "ParityUpstream_081450FC",
-      "rom_offset": 1331452,
-      "original_bytes": 2,
-      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
-    },
-    {
-      "name": "CoreLibrary42_00145100",
-      "rom_offset": 1331456,
-      "original_bytes": 28,
-      "sha256": "2ddbaf6b35294cfdba9a38b719d409409bfaf8d18418bbf3e7e96d0a44357579"
-    },
-    {
-      "name": "CoreLibrary42_0014511C",
-      "rom_offset": 1331484,
-      "original_bytes": 32,
-      "sha256": "553b88b198b86c49e5953210b44ee855c22b42df8aa72838d4f28089033a5d25"
-    },
-    {
-      "name": "CoreLibrary42_0014513C",
-      "rom_offset": 1331516,
-      "original_bytes": 120,
-      "sha256": "006ed3db573bc9aee356fe171e253024335078859f86b926b586d139fd603f9f"
-    },
-    {
-      "name": "CoreLibrary42_001451B4",
-      "rom_offset": 1331636,
-      "original_bytes": 10,
-      "sha256": "28261eb5c10eed34fb31f0de5d8f1cfd9298c349ab8d531a6aa9702d1ecd3449"
-    },
-    {
-      "name": "CoreLibrary42_001451C0",
-      "rom_offset": 1331648,
-      "original_bytes": 44,
-      "sha256": "2cc3c0c32b4559e083d3330d14b0598638c6708fc75b226d4d064d8c74396fe1"
-    },
-    {
-      "name": "CoreLibrary42_001452C0",
-      "rom_offset": 1331904,
-      "original_bytes": 52,
-      "sha256": "3831982f87f7d59f20ed09a7f13bf5bd4b061a5590cc027f2a4fe4a55ad4a026"
-    },
-    {
-      "name": "CoreFrontier_001452F4",
-      "rom_offset": 1331956,
-      "original_bytes": 44,
-      "sha256": "7b49e4c3b1f32b99fa638d63ca607edd9ec1dab907bfe20fef088410bd343686"
-    },
-    {
-      "name": "ParityUpstream_08145320",
-      "rom_offset": 1332000,
-      "original_bytes": 10,
-      "sha256": "fcb05543103fe7c0c7d6110a7682d4e3af71509ea1bff6d561d26e216cb5cb24"
-    },
-    {
-      "name": "ParityUpstream_0814532C",
-      "rom_offset": 1332012,
-      "original_bytes": 44,
-      "sha256": "37bccba0530bcd159e590b7c1983ef109bae7b2e350745831d7f03fc1c558f8a"
-    },
-    {
-      "name": "func_08145358",
-      "rom_offset": 1332056,
-      "original_bytes": 14,
-      "sha256": "826331b578e6d96ea76fe40a32cfad91e2ef2f807b7f90862bafbdd8c7dfcc4c"
-    },
-    {
-      "name": "CoreLibrary42_00145388",
-      "rom_offset": 1332104,
-      "original_bytes": 40,
-      "sha256": "1e6aba0312d7649633577b549b994c93b4f898a276c86f3702358e7d3343a287"
-    },
-    {
-      "name": "ParityUpstream_081453B0",
-      "rom_offset": 1332144,
-      "original_bytes": 72,
-      "sha256": "88b9ec7574ae8de3abfd2a1093ee79d5a2387bd6e264d8ef9d581313cdcba8dc"
-    },
-    {
-      "name": "CoreLibrary42_001453F8",
-      "rom_offset": 1332216,
-      "original_bytes": 280,
-      "sha256": "0ff9bedc7731c400d639fcdca45671c148fcbede4802fc2afd25a26b2bc849e3"
-    },
-    {
-      "name": "CoreLibrary42_00145514",
-      "rom_offset": 1332500,
-      "original_bytes": 20,
-      "sha256": "3ee6262dcb7ad7b6c7204a243be59c995a31737e098eaee073672e0b796bd809"
-    },
-    {
-      "name": "CoreLibrary42_00145528",
-      "rom_offset": 1332520,
-      "original_bytes": 20,
-      "sha256": "640e5b777eab91fb50094bed70744fafa55046d2bf94026529fac10883d044da"
-    },
-    {
-      "name": "CoreLibrary42_0014553C",
-      "rom_offset": 1332540,
-      "original_bytes": 204,
-      "sha256": "e94a015e3d7b691e0c020e05509c3b94b334005bfc67a3c0c5dbed792bab04d7"
-    },
-    {
-      "name": "CoreLibrary42_00145608",
-      "rom_offset": 1332744,
-      "original_bytes": 164,
-      "sha256": "f71297e5bbf799c39b51e9a2531bcc45e15973b8d75369c0af48f6ce93758c66"
-    },
-    {
-      "name": "CoreLibrary42_001456AC",
-      "rom_offset": 1332908,
-      "original_bytes": 152,
-      "sha256": "5bc6c1b30b9ef6694b19f65e9cb4717464094575425fe9bb2696f51abb1615fa"
-    },
-    {
-      "name": "UpstreamEntry_145744",
-      "rom_offset": 1333060,
-      "original_bytes": 84,
-      "sha256": "9af7e645c2e6996054fa597b81067f34776c8f43136370432348be377cc13f24"
-    },
-    {
-      "name": "CoreFrontier_00145798",
-      "rom_offset": 1333144,
-      "original_bytes": 100,
-      "sha256": "542dfa1c6532cd5b907c12dd7d33a5309940032bbf9dec7abed4ec360ee1c73a"
-    },
-    {
-      "name": "CoreFrontier_001457FC",
-      "rom_offset": 1333244,
-      "original_bytes": 56,
-      "sha256": "59d17e54b556d1591eabd345ff1945350724dc7ff883c4c4f949ac37abe0679d"
-    },
-    {
-      "name": "CoreLibrary42_00145834",
-      "rom_offset": 1333300,
-      "original_bytes": 120,
-      "sha256": "f4989def85c55f0450a8d7cc5b1b7aa66c2940d8725d47a1f84b90b75bb62228"
-    },
-    {
-      "name": "CoreLibrary42_001458AC",
-      "rom_offset": 1333420,
-      "original_bytes": 228,
-      "sha256": "26db72827f9e87bd2f408417d96e56075acbfa8d783bf6b0e26ae9c3ac07a1f0"
-    },
-    {
-      "name": "func_08145990",
-      "rom_offset": 1333648,
-      "original_bytes": 64,
-      "sha256": "96e2c9e0876dd03d3372403a9697b1007a90c6d39ac834b900fecb96584cdf9c"
-    },
-    {
-      "name": "CoreLibrary42_001459D0",
-      "rom_offset": 1333712,
-      "original_bytes": 200,
-      "sha256": "5b329c032df1f1c9657bc6c9c16b4de3146c111d994290e37168d0235c7ae717"
-    },
-    {
-      "name": "CoreLibrary42_00145A98",
-      "rom_offset": 1333912,
-      "original_bytes": 180,
-      "sha256": "00879cc3e04cd6caf909a6f1763a16ae1ceff8b9f40b83afea83b283b3dc35f5"
-    },
-    {
-      "name": "func_08145B4C",
-      "rom_offset": 1334092,
-      "original_bytes": 168,
-      "sha256": "6dc27e985654373c9648f3315b48e3cdaacb34c24c04840846e1628f3baa1a78"
-    },
-    {
-      "name": "CoreLibrary42_00145BF4",
-      "rom_offset": 1334260,
-      "original_bytes": 80,
-      "sha256": "67a2670376360f300df5a7d18b458792da50002de9bcde7580342dcf8c366fcf"
-    },
-    {
-      "name": "CoreLibrary42_00145C44",
-      "rom_offset": 1334340,
-      "original_bytes": 104,
-      "sha256": "584762a3caa5fe9d71f2afd7fe58f2e5a8d2ef8efb2c4d68df84a621b84c9b88"
-    },
-    {
-      "name": "CoreLibrary42_00146120",
-      "rom_offset": 1335584,
-      "original_bytes": 104,
-      "sha256": "d87a26db12feb1b2f91d2ede099eeb9b94af33d8eadffaa421a7c279b1631a30"
-    },
-    {
-      "name": "Imported_08146188_20261030",
-      "rom_offset": 1335688,
-      "original_bytes": 116,
-      "sha256": "2af3000563a4006a21b5644b6aa2d41b5ec8fdf438747c087056180be21d0665"
-    },
-    {
-      "name": "Imported_081461FC_20261030",
-      "rom_offset": 1335804,
-      "original_bytes": 104,
-      "sha256": "8eee5bad24be8f122263e0d3e0334513fc8319f695b5b3641cc7a0abfbb16579"
-    },
-    {
-      "name": "CoreLibrary42_0014636C",
-      "rom_offset": 1336172,
-      "original_bytes": 344,
-      "sha256": "6da6f6ccf80d70821afaecba17c6ee11510857218c0a7d1eba25878f7fac2eab"
-    },
-    {
-      "name": "func_081464C4",
-      "rom_offset": 1336516,
-      "original_bytes": 32,
-      "sha256": "814fed188a4b64823e5eb49dfc201e0b951a080fb6e798f742b1ae9cb58ba1ba"
-    },
-    {
-      "name": "ParityUpstream_081464E4",
-      "rom_offset": 1336548,
-      "original_bytes": 20,
-      "sha256": "59b927d030064eb12388d3cc3ac25bcc4bf7e03cc4f680a080519198841a6554"
-    },
-    {
-      "name": "ParityUpstream_08146540",
-      "rom_offset": 1336640,
-      "original_bytes": 18,
-      "sha256": "5786992a24a241e5f32777e22ef5bb52906d5c3a7fa4fd60640e248b92657e19"
-    },
-    {
-      "name": "ParityUpstream_08146554",
-      "rom_offset": 1336660,
-      "original_bytes": 18,
-      "sha256": "be759f6edb67a770b9faef3089e9f2352119cd7a55fcc0a24b5a4ecd1f3c2965"
-    },
-    {
-      "name": "ParityUpstream_08146568",
-      "rom_offset": 1336680,
-      "original_bytes": 18,
-      "sha256": "c3e4aadbd0425f75c1295fb3696ecc9a0b8c5dee0b7db0f42afb501b816a7097"
-    },
-    {
-      "name": "ParityUpstream_0814657C",
-      "rom_offset": 1336700,
-      "original_bytes": 18,
-      "sha256": "007ba45d24aa5572a30fcdcb625c5bc15ae027f505bec6740993c50ef37961c0"
-    },
-    {
-      "name": "ParityUpstream_08146590",
-      "rom_offset": 1336720,
-      "original_bytes": 18,
-      "sha256": "12e80c0f9efef839c8a8e2888fe34c8f6b45a948649155cc942b5cf1f19acf9b"
-    },
-    {
-      "name": "ParityUpstream_081465A4",
-      "rom_offset": 1336740,
-      "original_bytes": 12,
-      "sha256": "71212eb0678aaa313bfd6dadc838e8af1fa0791cc56ebcd184c11f6545eea581"
-    },
-    {
-      "name": "ParityUpstream_081465B0",
-      "rom_offset": 1336752,
-      "original_bytes": 12,
-      "sha256": "6babc6625c6e6038c0872cc85ddc1149c26cb6cbd438c5758b1026bec04b8664"
-    },
-    {
-      "name": "ParityUpstream_081465BC",
-      "rom_offset": 1336764,
-      "original_bytes": 18,
-      "sha256": "f38a2f3e1d7624fb62072e11b58618253a1394dfa491c7c09267e5f8d2966afa"
-    },
-    {
-      "name": "ParityUpstream_081465D0",
-      "rom_offset": 1336784,
-      "original_bytes": 18,
-      "sha256": "6a5e9cff11493cd37f87205dcadde45a60d5d810d51c3c89dfd88ff005257390"
-    },
-    {
-      "name": "CoreLibrary42_001465E4",
-      "rom_offset": 1336804,
-      "original_bytes": 2,
-      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+      "original_bytes": 5454,
+      "sha256": "eb1dabb1596575e3beec4fded0c77337efbd1ffd8e67a885d26f601a316bb85e"
     },
     {
       "name": "CoreLibrary42_001465E8",
       "rom_offset": 1336808,
       "original_bytes": 636,
       "sha256": "d9a4a4fce21053fde896f1b7955d94526cbdb61bd939f349c26ca606de58195b"
+    },
+    {
+      "name": "CoreLibrary42_00146864",
+      "rom_offset": 1337444,
+      "original_bytes": 842,
+      "sha256": "f315953777ebe92523de6f93e71c29276bf329cc34e390dfd3bf3290480cf02d"
     },
     {
       "name": "func_08146BB0",
@@ -32419,6 +32353,12 @@
       "rom_offset": 1341916,
       "original_bytes": 80,
       "sha256": "598af876b471bca9f449f072f50250714d7051b25e487fc0f9cf9b68663ef5b5"
+    },
+    {
+      "name": "func_08147A2C",
+      "rom_offset": 1341996,
+      "original_bytes": 24,
+      "sha256": "63ba2d11ba7b94b78a37aacadaea4f35f6ac50db5af0afe0eef2896be7ed1dc9"
     },
     {
       "name": "CoreLibrary42_00147A44",
@@ -32625,6 +32565,12 @@
       "sha256": "3c1c74699ea34f5f2fcc73abf8bd6c9260ea57b7466841785216260a292fd1d4"
     },
     {
+      "name": "func_081485D0",
+      "rom_offset": 1344976,
+      "original_bytes": 4,
+      "sha256": "1c12c5c8ed673f4bf4306b046be164b2b946e87c391044609d4379f3c960a009"
+    },
+    {
       "name": "sub_081485D4",
       "rom_offset": 1344980,
       "original_bytes": 18,
@@ -32643,6 +32589,12 @@
       "sha256": "02a9bf9cf29d526c703ae07fe5f90b6251b0d1b39a3b0323d1ae7db47970053e"
     },
     {
+      "name": "func_0814860C",
+      "rom_offset": 1345036,
+      "original_bytes": 32,
+      "sha256": "3b56c56581f0654fff8ec132f19f1f2ab31ac091b3caca7676572bcbd135ae46"
+    },
+    {
       "name": "UpstreamEntry_14862C",
       "rom_offset": 1345068,
       "original_bytes": 16,
@@ -32659,6 +32611,12 @@
       "rom_offset": 1345156,
       "original_bytes": 36,
       "sha256": "34254f88734701c96f06dc209742fc524305d5c09fb1716c022ecdbff3f45f01"
+    },
+    {
+      "name": "func_081486A8",
+      "rom_offset": 1345192,
+      "original_bytes": 30,
+      "sha256": "2d3a4715fca7057842c5e8c68ced307d0bf4c62bce6e2ab6ea1e2c9176a395e5"
     },
     {
       "name": "Registered39_001486C8",
@@ -32713,6 +32671,12 @@
       "rom_offset": 1345812,
       "original_bytes": 242,
       "sha256": "d373974fcb4a036be57f1cd67c844163c5f1e26d3a3c2c69e4023e166e824b86"
+    },
+    {
+      "name": "func_08148A08",
+      "rom_offset": 1346056,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
       "name": "TraceBattlePathSegment",
@@ -32925,8 +32889,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "1b8204cb90e0f37b08884cf68b9b203b0d704240940997144e78af2938fdecc4",
-  "function_table_sha256": "071e3c65d8a2b33c725f5fdaba40e4f877f0d96176d9c5702c62e7621357be7a",
-  "function_range_count": 5635,
+  "module_set_sha256": "478c2c43a7050c62ecf861a7a90ed7a6c23c35114b3d6679ceb90015084e31ef",
+  "function_table_sha256": "1fa3386f6b2ff91d4db0de1d97432f46c0822d9ea0ed4e37935cfb009340155f",
+  "function_range_count": 5760,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

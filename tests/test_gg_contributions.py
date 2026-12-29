@@ -15,7 +15,10 @@ class GgContributionTests(unittest.TestCase):
         modules = {row['name']: row for row in config['modules']}
         files = {row['path']: row['sha256'] for row in index['files']}
         rows = [row for row in index['modules'] if row.get('contributor') == 'gg']
-        self.assertEqual((len(rows), sum(row['original_bytes'] for row in rows)), (96, 5594))
+        # Four of the 96 historical functions (__make_fp, ClearChain, Clear64byte and
+        # MP2K_event_null, 66 bytes) are now compiled inside the whole-object library
+        # modules LibgccFpBit and M4aSoundDriverC.
+        self.assertEqual((len(rows), sum(row['original_bytes'] for row in rows)), (92, 5528))
         contribution = proof['historical_contribution']
         self.assertEqual(contribution['contributor'], 'gg')
         self.assertEqual((contribution['functions'], contribution['original_bytes']), (96, 5594))

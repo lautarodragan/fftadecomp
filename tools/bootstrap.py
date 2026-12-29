@@ -24,20 +24,25 @@ def main():
             raise SystemExit("Missing prerequisite: " + tool)
     dest = ROOT / "build/toolchain"
     dest.mkdir(parents=True, exist_ok=True)
-    binary = dest / "agbcc"
-    if binary.exists():
-        print("Using existing compiler; remove build/toolchain/agbcc to rebuild")
-        return
-    work = dest / "bootstrap-work"
-    if work.exists():
-        raise SystemExit("Existing bootstrap-work retained; inspect before removing it")
-    shutil.copytree(source / "gcc", work)
-    with (dest / "bootstrap.log").open("w") as log:
-        # Upstream generated-header dependencies require a serial build.
-        subprocess.run(["make", "-C", str(work), "-j1", "CC=" + args.cc], stdout=log, stderr=subprocess.STDOUT, check=True)
-    shutil.copy2(work / "agbcc", binary)
-    shutil.rmtree(work)
-    print("Built " + str(binary))
+    # agbcc is the game compiler. old_agbcc is the same tree built with
+    # `make old` (-DOLD_COMPILER), as pret/agbcc's build.sh does; the original
+    # libgcc C objects (fp-bit.o, dp-bit.o) were built with it.
+    for name, target in (("agbcc", None), ("old_agbcc", "old")):
+        binary = dest / name
+        if binary.exists():
+            print(f"Using existing {name}; remove build/toolchain/{name} to rebuild")
+            continue
+        work = dest / "bootstrap-work"
+        if work.exists():
+            raise SystemExit("Existing bootstrap-work retained; inspect before removing it")
+        shutil.copytree(source / "gcc", work)
+        with (dest / f"bootstrap-{name}.log").open("w") as log:
+            # Upstream generated-header dependencies require a serial build.
+            subprocess.run(["make", "-C", str(work), "-j1", "CC=" + args.cc, *([target] if target else [])],
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        shutil.copy2(work / name, binary)
+        shutil.rmtree(work)
+        print("Built " + str(binary))
 
 
 if __name__ == "__main__":

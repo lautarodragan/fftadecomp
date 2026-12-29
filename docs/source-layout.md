@@ -98,7 +98,7 @@ batch identifiers remain historical metadata.
 | Game logic | [Battle](../src/battle/), [missions](../src/missions/), [jobs](../src/jobs/), [story](../src/story/), and the other gameplay directories own game state and policy. [Mission definitions](../include/missions/definition.h) expose the selector contract to text consumers. |
 | Link communication | [Serial link](../src/link/serial/) owns the published GBA multiplayer serial initialization and control routines. |
 | Graphics | [Display](../src/graphics/display/), [DMA](../src/graphics/dma/), and [palette transfers](../src/graphics/palette/) have separate responsibilities. [DMA channel state](../include/graphics/dma_channel_state.h) is distinct from the [request interface](../include/graphics/dma.h). |
-| Audio | The [audio library](../src/libraries/audio/) owns the published driver code. [Engine audio](../src/engine/audio/) initializes the game-side state and calls the driver. |
+| Audio | The [m4a sound driver library](../src/libraries/m4a/) owns the published driver C (m4a.o); the [audio](../src/audio/) directory keeps the m4a_1.s-era handlers. [Engine audio](../src/engine/audio/) initializes the game-side state and calls the driver. |
 
 Use the current [ownership table](../config/source-layout.json) to locate a
 moved source referenced by an older report. Historical build configurations

@@ -113,3 +113,30 @@ for which arguments are actually re-narrowed before deciding the prototype.
 | 0x080BEAC8 (1,120 B): a byte cursor incremented, stored, and compared as LSL/LSR #24 then `CMP #15; BLS` | Does the source keep `cursor + 1` in a full-width temporary, store it, and compare `(u8)next > 15`? | `if (++cursor > 15)` on a u8 field produced `MOVS r1,#255; ANDS` instead and moved the following stores |
 | Same function: `MOVS r4,#0` scheduled between the two LDRH of a halfword-pair compare | Is the first halfword read into a local before the Boolean is cleared (`u16 p = *(u16 *)&unit->x; allow = 0; if (p == pair) allow = 1;`)? | Reading both halfwords inside the `if` placed `MOVS r4,#0` before the first load; `allow = (a == b)` changed the branch shape |
 | Same function: a grid-end path that returns straight to the shared `return 1` from inside a `do { } while (flag)` | Does the source `return 1` there rather than `break` out of the loop and the switch? `break` made agbcc rotate the loop test to the top | Writing the loop as `for (;;) { ... if (!flag) break; }` made no difference |
+
+## Library objects and their original toolchain
+
+The SDK and runtime libraries linked into FFTA were prebuilt by their vendors,
+not with the game's `agbcc -O2`. pret/pokeemerald documents the same recipes:
+`agb_flash*.c` at `-O1`, `m4a.c` and libgcc's `fp-bit.c`/`dp-bit.c` with
+`old_agbcc` (the pinned agbcc tree built with `make old`). A library profile is
+established once per object, from a whole public source file, and recorded on
+the module (`compiler: old_agbcc`, or `-O1`); it is never a per-function
+matching knob for game code.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| `0x0814189C`-`0x0814220C`, the four `agb_flash` objects ("FLASH512_V130"): all 24 functions match SA2's source at `-O1`, none at `-O2` | Does the whole public object match at one library profile, in source order? Then select the whole object as one module | `-O1` leaves dead `.LCn` pointer words in `.rodata`; they need the reviewed `agbcc-unreferenced-pointer-objects-v1` policy, not a source change |
+| `0x08142BE8` dp-bit.o (3,552 B) and `0x081439C8` fp-bit.o (2,452 B): `old_agbcc -O2 -mthumb-interwork` of pret's `fp-bit-base.c`, one unit each | Is the library unit compiled whole, as pret/agbcc's libgcc Makefile does (not `L_*` per function)? | Without `-mthumb-interwork` every function is 4 bytes short; the function-local `thenan` must stay external (IWRAM) or the module emits `.bss` |
+| `0x08145098` m4a.o (5,454 B): SA2's m4a.c matches with `old_agbcc -O2`; FFTA's version is mono (DMA1/FIFO A only), 0x380-byte SoundMainRAM copy, sound mode `0x0095F800` | Do table-base register choices (`ldr r2` vs `r3`) differ only by allocation? Try the library's original compiler before register-pinning asm | Normal agbcc needed `register asm` pins for the same m4aSongNum* bodies; the hand-written m4a_1.s routines (`SoundMain`, `MPlayMain`, `ply_note`, `TrackStop`) stay assembly |
+
+Array initializers in game code (`u16 a[4] = {...}`) compile to a `.rodata`
+constant plus a copy (`ldmia/stmia` for word-sized aggregates, a `memcpy`
+call otherwise). The module may not emit `.rodata`: declare the constant at its
+ROM address (read it from the literal pool) and copy it explicitly
+(`memcpy(a, data_XXXXXXXX, sizeof(a))` at the original position, or a struct
+assignment for aggregates the compiler moves with `ldmia/stmia`). Matched:
+0x080F7720, 0x081086D0, 0x08109B64, 0x08114438, 0x080DF31C, 0x080EC7DC,
+0x0810BEA0. Counterexample: in 0x081086D0 a struct-typed copy of the 5-byte
+table moved the `memcpy` call and changed the block layout; the explicit
+`memcpy` on the array kept it.

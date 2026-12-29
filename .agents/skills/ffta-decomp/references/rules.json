@@ -223,6 +223,26 @@
       ],
       "document": "patterns.md",
       "heading": "Narrowing at call sites and counters"
+    },
+    {
+      "id": "libtoolchain",
+      "keywords": [
+        "old_agbcc",
+        "library",
+        "-O1",
+        "agb_flash",
+        "m4a",
+        "fp-bit",
+        "dp-bit",
+        "libgcc",
+        "SDK",
+        "rodata initializer",
+        "array initializer",
+        "memcpy initializer",
+        ".rodata outside"
+      ],
+      "document": "patterns.md",
+      "heading": "Library objects and their original toolchain"
     }
   ]
 }

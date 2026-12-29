@@ -4,31 +4,31 @@
   "output_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "whole_image_identical": true,
   "rom_bytes": 16777216,
-  "compiled_original_bytes": 1195268,
-  "retained_original_bytes": 15581948,
-  "compiler_starts": 5487,
+  "compiled_original_bytes": 1220216,
+  "retained_original_bytes": 15557000,
+  "compiler_starts": 5481,
   "module_cache_hits": 0,
-  "elapsed_seconds": 441.562627624,
+  "elapsed_seconds": 247.97159889400064,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
     "bytes": 16777216,
     "sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19"
   },
-  "compilation_driver_sha256": "557b3823cf44b438c4e5b53f8aa4ead9cc63378c8857724a05f77113220be0f2",
-  "validation_note": "Lane E: seven uncatalogued functions",
+  "compilation_driver_sha256": "b9a1f3363cb66c7543ddb2b73ee651e37df211c87787fe88010ff26e92f67465",
+  "validation_note": "Complete final-path build of the master selection: every selected module compiled with zero cache hits, each complete original range was compared, one image was written and its on-disk hash verified.",
   "verified_date": "2026-12-29",
-  "source_module_count": 5487,
+  "source_module_count": 5481,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "0a3cedc0ae35b7d334e70e06ebecfdd933710f1ae538771ad427387c73619dd5",
-    "config/completed-build.json": "f4685d066e407cc39a1581405ae731eb5374d6258e59ab23d416f563a267dbed",
-    "tools/build_rom.py": "b9e6d4bd7f97e54231587f13e6cb1aafcde028af9face632b6d2d78670a5557a",
-    "tools/build_completed.py": "557b3823cf44b438c4e5b53f8aa4ead9cc63378c8857724a05f77113220be0f2",
+    "src/completed-index.json": "01d9dd48b9a21ab896e0e6d81223249b42c0a742b245406b5c72ed854eb5ab33",
+    "config/completed-build.json": "89f729909962cc83b41ab93d5a154b95ad7a444bbeb0e56a75f5502f5d1a4ac1",
+    "tools/build_rom.py": "4f0752ff9f15b2e52089ed887274a3bccd09421bfb1e3ebf8d6482efd1129f80",
+    "tools/build_completed.py": "b9a1f3363cb66c7543ddb2b73ee651e37df211c87787fe88010ff26e92f67465",
     "tools/verify_completed_rom.py": "24ce6181dd7d0f47e8cf5f73f6aa3989aad84ba0e27b21d2afa692d95730565e",
-    "data/completed-module-hashes.json": "2ec09b3d4227c28ea708856d84a2f4ff45bc5df74c55c257e9dd3b3591079c63",
-    "data/completed-function-hashes.csv": "071e3c65d8a2b33c725f5fdaba40e4f877f0d96176d9c5702c62e7621357be7a",
-    "config/source-layout.json": "42fc48eac20f4d4caebf47ab2bbf7eba617c668b9a426c085cfa2981f600aaff"
+    "data/completed-module-hashes.json": "537fe22aeb03e50ab607547b3bd9684908cf6b9e4c23f9dc3b31977d42162e99",
+    "data/completed-function-hashes.csv": "1fa3386f6b2ff91d4db0de1d97432f46c0822d9ea0ed4e37935cfb009340155f",
+    "config/source-layout.json": "86eb17a72294ae7ba3c9914ed1657bb13e7bc78e8da643f70a04f41db9fb8028"
   },
   "historical_contribution": {
     "contributor": "gg",
@@ -41,14 +41,15 @@
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
     "agbcc_revision": "da598c1d918402c42c0c0d7128ba14567f3175e9",
-    "compiler_sha256": "ac166f484a0f982b83c92681289864d7a77e5cbc50c0369961c1b58ca1e8d764"
+    "compiler_sha256": "029ad12b10587d3c4b21440ad9bd124b440705024159a2e1ef37d0450d09f71b",
+    "old_compiler_sha256": "293683b522d2ed6c9a35e8da86a62012342578fb069ed4eaaea813dc15e8b396"
   },
-  "build_jobs": 1,
+  "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "a3c8dade55e15faf6678d7b0f08f09169da6a94f",
+    "commit": "ae915d3ea0f83a67764c3dc382566f4db0dc3805",
     "path": "data/completed-build-validation.json",
-    "sha256": "e2a5360f8d5a4a589e9d48715bae673e0050affe6d2b39990e5091b6c957dc9d",
-    "source_module_count": 5480,
-    "compiled_original_bytes": 1195160
+    "sha256": "7b77416be13c584e989bf4c2336d2e506a13bbf5d0659043e0f6e20c95d7fc15",
+    "source_module_count": 5487,
+    "compiled_original_bytes": 1195268
   }
 }
