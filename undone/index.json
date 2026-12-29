@@ -96,9 +96,9 @@
       "original_bytes": 254,
       "module": "CoreRegion_0004DF08",
       "source": "undone/0804DF08.c",
-      "source_sha256": "e0a34e6a37ed163139c1275fd6d384b12c25ed82916d8fc80a90fe7768812d2a",
+      "source_sha256": "399043c4edaabb380c7c98bee7ea7873d6864275f79b18f082663252c82c675b",
       "status": "unmatched_candidate",
-      "note": "Pure C, 45 of 254 bytes differ (loop induction: current pointer must stay unreduced); see the source header. A separate byte offset for next (index = following; next_offset += 4) gives the original induction registers but moves the increment block ahead of the test (95 bytes differ)."
+      "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header)."
     },
     {
       "address": "0x0806D664",
@@ -249,7 +249,7 @@
       "source": "undone/080B3150.c",
       "source_sha256": "2264789d26aa1885f6a3b2c4dd353729cf43306c79f2e06b9153295d77dec788",
       "status": "unmatched_candidate",
-      "note": "Lane E 2026-12-29: a pure-C rewrite (CollectActors inline, separate projection stores) still CSEs the 0x15C4 size constant into r8 across the allocator call where the original reloads it and keeps the context in r8; an inline allocate-and-clear helper fixes that but spills the allocation result."
+      "note": "Lane E 2026-12-29: a pure-C rewrite (CollectActors inline, separate projection stores) still CSEs the 0x15C4 size constant into r8 across the allocator call where the original reloads it and keeps the context in r8; an inline allocate-and-clear helper fixes that but spills the allocation result. Sweep 2026-12-29: no shubshub ee15e505 file; literal sizeof in both calls, a separate clear pointer and re-reading work->context kept the constant in r8."
     },
     {
       "address": "0x080B351C",

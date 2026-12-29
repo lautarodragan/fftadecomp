@@ -48,6 +48,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | Scan cursor dies on success but found record survives unlink/calls | Separate real cursor, found snapshot and subsequent ordinal | Renaming pointers with identical definitions coalesced to the same output |
 | Scaled ordinal became a second pointer in loop optimization | Inspect induction rewriting and later uses | One 154-byte effect grew to 160 when a continuation moved; this is unresolved evidence, not a fix |
 | Several distinct stat blocks have no original backward edge | Retain per-stat fields, widths and narrowing sites | A generic loop merges site differences and can change signed clamp behavior |
+| 0x0804DF08 (254 B): in a loop, one pointer is recomputed each pass (`lsls; adds`) while a neighbouring offset is strength-reduced | Is the pointer assigned twice in the loop body (`p = base; p += i;`)? A register set twice is not a giv, so loop.c leaves it alone; the `.loop` dump lists each giv and whether it was reduced | `&base[i]`, pointer casts, `int`/`u32`/`u8` indices and while/for spellings all reduced it (or nothing); not yet whole exact |
 
 
 ## Expression shape

@@ -1,9 +1,20 @@
-/* Pure-C candidate, 45 of 254 bytes differ. The rest of the body matches;
+/* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a
  * strength-reduced offset (r4 = 4, 8, ...). Every loop spelling tried here
  * (while/for, separate following index, GetKey inline helper, cur+1, u8/u16
  * index) either reduces both pointers or neither. Sibling with the same
- * keyframe interpolation: src/vendor/shubshub/08006720.c. */
+ * keyframe interpolation: src/vendor/shubshub/08006720.c.
+ * Near-miss sweep (2026-12-29): this version writes `current = blend->keys;
+ * current += index;` (two sets, so loop.c no longer treats current as a giv)
+ * and a `following = index + 1` tested as `following < 2`: the loop now has
+ * the original induction (current recomputed by LSLS/ADDS, next from a
+ * reduced 4,8,... offset) and size. What remains is a one-register shift:
+ * index/following/offset sit in r0/r2/r3 instead of r2/r3/r4 (the original
+ * computes current before following, so index stays live across the LSLS;
+ * that order gives r1/r2/r3 here) and the later reload copies follow.
+ * Declaration order and types, a local keys pointer and `index = following`
+ * did not fix it. shubshub ee15e505 Parked/0804DF08 is the
+ * reduced-pointer variant (not exact). */
 #include "abi/upstream/shubshub/ffta.h"
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -29,8 +40,10 @@ u8 CoreRegion_0004DF08(void)
     s32 following;
 
     for (index = 0; ; index++) {
-        current = &blend->keys[index];
-        next = index + 1 < 2 ? &blend->keys[index + 1] : 0;
+        following = index + 1;
+        current = blend->keys;
+        current += index;
+        next = following < 2 ? &blend->keys[following] : 0;
         if (next == 0)
             break;
         if (current->time <= blend->cursor && blend->cursor < next->time)
