@@ -1,10 +1,21 @@
-/* Worker9 ordinary nonexact candidate, derived from retained worker5/worker11 reconstruction.
- * Only new hypothesis: native signed16 normalization at remainder assignment,
- * then full32 selection storage/index. Historical constraints retained; not pure-C credit. */
-/* Retains worker5 T19 original-operation reconstruction. Worker11 separates
- * the native division-denominator definition phase from earlier major/minor
- * geometry magnitudes. Full original770B remains the acceptance range. */
-/* Original Thumb 080a12fc..080a15fe; object roles beyond offsets tentative. */
+/* Unmatched pure-C candidate for [0x080A12FC, 0x080A15FE), 770 bytes
+ * (near-miss lane, 2026-12-29; replaces the register-pinned worker
+ * candidate, git show 45fa58de:undone/080A12FC.c).  Starts a range-limited
+ * motion like its matched sibling 0x080A84E8 (src/unknown/080a84e8.c, 70%
+ * of the opcode skeleton, whose FindRangeEndpoint walk is reused here),
+ * then asks func_080A0DEC for up to two candidates and picks one.
+ *
+ * Same size; the only differences are the order of five spill slots
+ * (sp+108..124): the original numbers (s16)speed's and (s8)range's shifted
+ * values first and (s8)start_y's last, this source puts &candidate_count
+ * and the results base first.  All five are inserted before the walk loop
+ * by GCSE's PRE, which creates their pseudos in expression-hash order; the
+ * hash mixes operand register numbers and is taken modulo n_insns / 2, so
+ * the order follows the function's insn count at GCSE time rather than any
+ * one statement.  Declaration order, cursor/while forms of the candidate
+ * loop and an inline motion helper did not change it.  `target == found[i]`
+ * (operand order) and the else-if order of the selection came from a
+ * bounded permuter run and the block layout. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -12,89 +23,43 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-extern s32 Call_081426b8(s32, s32);
-extern u32 Call_08099c1c(const u8 *, s32, s32);
-extern void Call_080a0bb8(u8 *, s32, s32, s32, s32, s32, s32,
-                          s32, s32, u32, u32);
-extern u32 Call_080a0dec(u8 *, const u8 *, s32, u32, u32 *, u32, u32);
-extern u32 Call_080c8240(const u8 *);
-extern u32 Call_08002804(void);
+typedef struct {
+    u8 unknown000[246];
+    u8 x;
+    u8 y;
+} Unit080A12FC;
 
-#define WORD(base, offset) (*(u32 *)((base) + (offset)))
-#define SHALF(base, offset) (*(s16 *)((base) + (offset)))
+typedef struct {
+    Unit080A12FC *unit;
+} Actor080A12FC;
 
-u32 CoreClosure31_000A12FC(u8 *context, u8 *object_a, u8 *object_b,
-                             s32 start_x_arg, s32 start_y_arg,
-                             s32 limit_arg, s32 geometry_arg,
-                             u32 *output_a, u32 *output_b,
-                             u32 candidate_arg, u32 path_arg,
-                             u32 shared_arg)
+typedef struct {
+    u8 unknown00[72];
+    s16 candidate_count;
+    u8 unknown4A[2];
+    u16 candidate_phase;
+} Motion080A12FC;
+
+extern int func_08099C1C(Actor080A12FC *actor, s8 x, s8 y);
+extern void func_080A0BB8(Motion080A12FC *motion, int start_x, int start_z,
+    int start_y, int end_x, int end_z, int end_y, int limit, int speed,
+    void *callback, int reversed);
+extern u32 func_080A0DEC(Motion080A12FC *motion, Actor080A12FC *source, s32 index,
+    u32 scale, Actor080A12FC **found, u32 filter, int reversed);
+extern u8 func_080C8240(Unit080A12FC *unit);
+extern u16 func_08002804(void);
+
+static inline void FindRangeEndpoint(int origin_x, int origin_y, int target_x,
+    int target_y, int range, int *last_x, int *last_y)
 {
-    u32 x_shifted;
-    u32 y_shifted;
-    u32 limit_input_shifted;
-    u8 start_x_byte;
-    u8 start_y_byte;
-    u32 selection;
-    register u32 limit_byte __asm__("r10");
-    s32 shifted_limit;
-    s32 projected_x_shifted;
-    s32 projected_y_shifted;
-    s32 geometry_shifted;
-    s32 start_x;
-    s32 start_y;
-    s32 target_x;
-    s32 target_y;
-    s32 signed_limit;
-    s32 delta_x;
-    s32 delta_y;
-    s32 abs_x;
-    s32 abs_y;
-    s32 major;
-    s32 minor;
-    s32 error;
-    s32 x_step;
-    s32 y_step;
-    s32 current_x;
-    s32 current_y;
-    s32 selected_xy[2];
-    s32 *selected_x_ptr;
-    s32 *selected_y_ptr;
-    s32 displacement;
-    s32 projected_start;
-    s32 projected_selected;
-    s32 candidate_count;
-    s32 i;
-    u32 candidate_pair[2];
-    register u32 *candidate_base __asm__("r10");
-    u32 *candidate_cursor;
-    u32 candidate_results[2];
-    u32 first_class;
-    u32 second_class;
-    u8 *target_record;
+    int dx = target_x - origin_x;
+    int dy = target_y - origin_y;
+    int abs_x = dx < 0 ? -dx : dx;
+    int abs_y = dy < 0 ? -dy : dy;
+    int major, minor, error;
+    int step_x, step_y;
+    int x, y;
 
-    x_shifted = (u32)start_x_arg << 24;
-    y_shifted = (u32)start_y_arg << 24;
-    limit_input_shifted = (u32)limit_arg << 24;
-    __asm__("" : "+r"(x_shifted), "+r"(y_shifted), "+r"(limit_input_shifted));
-    selection = 0;
-    *output_a = selection;
-    start_x_byte = x_shifted >> 24;
-    start_y_byte = y_shifted >> 24;
-    limit_byte = limit_input_shifted >> 24;
-    __asm__("" : "+r"(limit_byte));
-    start_x = (s32)x_shifted >> 24;
-    start_y = (s32)y_shifted >> 24;
-    target_record = (u8 *)WORD(object_b, 0);
-    target_x = target_record[246];
-    target_y = target_record[247];
-    signed_limit = (s32)limit_input_shifted >> 24;
-    selected_x_ptr = &selected_xy[0];
-    selected_y_ptr = &selected_xy[1];
-    delta_x = target_x - start_x;
-    delta_y = target_y - start_y;
-    abs_x = delta_x < 0 ? -delta_x : delta_x;
-    abs_y = delta_y < 0 ? -delta_y : delta_y;
     if (abs_x >= abs_y) {
         major = abs_x;
         minor = abs_y;
@@ -103,124 +68,101 @@ u32 CoreClosure31_000A12FC(u8 *context, u8 *object_a, u8 *object_b,
         minor = abs_x;
     }
     error = major >> 1;
-    x_step = 0;
-    if (delta_x != 0) {
-        s32 divisor = delta_x;
-        if (divisor < 0)
-            divisor = -divisor;
-        x_step = Call_081426b8(delta_x, divisor);
-    }
-    y_step = 0;
-    if (delta_y != 0) {
-        s32 divisor = delta_y;
-        if (divisor < 0)
-            divisor = -divisor;
-        y_step = Call_081426b8(delta_y, divisor);
-    }
-    current_x = start_x;
-    current_y = start_y;
-    *selected_x_ptr = start_x;
-    *selected_y_ptr = start_y;
-    /* Original 080a13c4..13da captures these real projection inputs
-       before traversal; their signed consumers occur after traversal. */
-    projected_x_shifted = (u32)start_x_byte << 24;
-    projected_y_shifted = (u32)start_y_byte << 24;
-    geometry_shifted = (u32)geometry_arg << 16;
-    __asm__("" : "+r"(projected_x_shifted), "+r"(projected_y_shifted),
-                   "+r"(geometry_shifted));
-    shifted_limit = (s32)(limit_byte << 24);
-    __asm__("" : "+r"(shifted_limit));
-    candidate_base = candidate_pair;
-    __asm__("" : "+r"(candidate_base));
+    step_y = 0;
+    step_x = 0;
+    if (dx)
+        step_x = dx / (dx < 0 ? -dx : dx);
+    if (dy)
+        step_y = dy / (dy < 0 ? -dy : dy);
+    x = origin_x;
+    y = origin_y;
+    *last_x = x;
+    *last_y = y;
     for (;;) {
-        displacement = current_x - start_x;
-        if (displacement < 0)
-            displacement = -displacement;
-        i = current_y - start_y;
-        if (i < 0)
-            i = -i;
-        if (displacement + i > signed_limit)
+        int distance_x = x - origin_x;
+        int distance_y;
+
+        if (distance_x < 0)
+            distance_x = -distance_x;
+        distance_y = y - origin_y;
+        if (distance_y < 0)
+            distance_y = -distance_y;
+        if (distance_x + distance_y > range)
             break;
-        *selected_x_ptr = current_x;
-        *selected_y_ptr = current_y;
-        if (current_x == target_x && current_y == target_y)
+        *last_x = x;
+        *last_y = y;
+        if (target_x == x && target_y == y)
             break;
         if (abs_x >= abs_y) {
-            current_x += x_step;
+            x += step_x;
             error -= minor;
             if (error < 0) {
                 error += major;
-                current_y += y_step;
+                y += step_y;
             }
         } else {
-            current_y += y_step;
+            y += step_y;
             error -= minor;
             if (error < 0) {
                 error += major;
-                current_x += x_step;
+                x += step_x;
             }
         }
     }
+}
 
-    projected_start = (s32)(Call_08099c1c(object_a, projected_x_shifted >> 24, projected_y_shifted >> 24) << 20) >> 16;
-    projected_selected = (s32)(Call_08099c1c(object_b, (s8)(*selected_x_ptr), (s8)(*selected_y_ptr)) << 20) >> 16;
-    Call_080a0bb8(context, (projected_x_shifted >> 24) * 32 + 16, projected_start,
-                  (projected_y_shifted >> 24) * 32 + 16, (s16)((*selected_x_ptr) * 32 + 16),
-                  projected_selected, (s16)((*selected_y_ptr) * 32 + 16),
-                  ((shifted_limit >> 24)) * 32, geometry_shifted >> 16,
-                  path_arg, shared_arg);
+u32 CoreClosure31_000A12FC(Motion080A12FC *motion, Actor080A12FC *source,
+    Actor080A12FC *target, u8 start_x, u8 start_y, u8 range, s32 speed,
+    Actor080A12FC **found_out, u32 *result_out, u32 filter, void *callback,
+    int reversed)
+{
+    int last_x, last_y;
+    int start_z, end_z;
+    Actor080A12FC *found[2];
+    u32 results[2];
+    s32 i;
+    u32 selection = 0;
 
-    candidate_base[0] = 0;
-    candidate_base[1] = 0;
-    candidate_count = SHALF(context, 72);
-    candidate_cursor = candidate_base;
-    for (i = 0; i < candidate_count; i++) {
-        *(u16 *)(context + 76) = 0;
-        candidate_results[i] =
-            Call_080a0dec(context, object_a, i, 0x10000,
-                          candidate_cursor, candidate_arg, shared_arg);
-        ++candidate_cursor;
-        candidate_count = SHALF(context, 72);
+    *found_out = 0;
+    FindRangeEndpoint((s8)start_x, (s8)start_y, target->unit->x,
+        target->unit->y, (s8)range, &last_x, &last_y);
+    start_z = (s16)(func_08099C1C(source, (s8)start_x, (s8)start_y) << 4);
+    end_z = (s16)(func_08099C1C(target, (s8)last_x, (s8)last_y) << 4);
+    func_080A0BB8(motion, (s8)start_x * 32 + 16, start_z,
+        (s8)start_y * 32 + 16, (s16)(last_x * 32 + 16), end_z,
+        (s16)(last_y * 32 + 16), (s8)range * 32, (s16)speed, callback, reversed);
+
+    found[0] = 0;
+    found[1] = 0;
+    for (i = 0; i < motion->candidate_count; i++) {
+        motion->candidate_phase = 0;
+        results[i] = func_080A0DEC(motion, source, i, 0x10000, &found[i],
+            filter, reversed);
     }
-
-    candidate_count = SHALF(context, 72);
-    if (candidate_count > 0) {
-        if (candidate_base[0] != 0) {
-            if (candidate_base[1] == 0) {
-                first_class = Call_080c8240((u8 *)WORD(object_b, 0));
-                second_class = Call_080c8240((u8 *)WORD((u8 *)candidate_base[0], 0));
-                if ((u8)first_class != (u8)second_class &&
-                    SHALF(context, 72) > 1)
-                    selection = 1;
-            } else if (candidate_base[0] != candidate_base[1]) {
-                if (candidate_base[0] == (u32)object_b) {
-                    selection = 0;
-                } else if (candidate_base[1] == (u32)object_b) {
-                    selection = 1;
-                } else {
-                    first_class = Call_080c8240((u8 *)WORD(object_b, 0));
-                    second_class = Call_080c8240((u8 *)WORD((u8 *)candidate_base[0], 0));
-                    if ((u8)first_class == (u8)second_class) {
-                        selection = 0;
-                    } else {
-                        first_class = Call_080c8240((u8 *)WORD(object_b, 0));
-                        second_class = Call_080c8240((u8 *)WORD((u8 *)candidate_base[1], 0));
-                        if ((u8)first_class == (u8)second_class)
-                            selection = 1;
-                        else
-                            selection = (s32)(s16)((s16)Call_08002804() % 2);
-                    }
-                }
-            }
-        } else if (candidate_base[1] != 0) {
-            first_class = Call_080c8240((u8 *)WORD(object_b, 0));
-            second_class = Call_080c8240((u8 *)WORD((u8 *)candidate_base[1], 0));
-            if ((u8)first_class == (u8)second_class)
+    if (motion->candidate_count > 0) {
+        if (found[0] != 0 && found[1] == 0) {
+            if (func_080C8240(target->unit) != func_080C8240(found[0]->unit)
+                && motion->candidate_count > 1)
                 selection = 1;
+        } else if (found[0] == 0) {
+            if (found[1] != 0) {
+            if (func_080C8240(target->unit) == func_080C8240(found[1]->unit))
+                selection = 1;
+            }
+        } else if (found[0] != found[1]) {
+            if (target == found[0])
+                selection = 0;
+            else if (target == found[1])
+                selection = 1;
+            else if (func_080C8240(target->unit) == func_080C8240(found[0]->unit))
+                selection = 0;
+            else if (func_080C8240(target->unit) == func_080C8240(found[1]->unit))
+                selection = 1;
+            else
+                selection = (s16)func_08002804() % 2;
         }
     }
-
-    *output_b = candidate_results[selection];
-    *output_a = candidate_base[selection];
+    *result_out = results[selection];
+    *found_out = found[selection];
     return selection;
 }

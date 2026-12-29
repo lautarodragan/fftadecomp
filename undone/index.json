@@ -93,9 +93,9 @@
       "original_bytes": 1706,
       "module": "CoreScene34_0007D240",
       "source": "undone/0807D240.c",
-      "source_sha256": "d5d7917d00e301ede97d8c11e3e6d5b270fe11c1cb0e79c9429a2ed80c818488",
+      "source_sha256": "17c090521779e713255e8bb262d7787a197fb4c88a2cbb8692da1423ff9bc91f",
       "status": "unmatched_candidate",
-      "note": "Pure C, 30 bytes short; register choice and cross-jumped *state stores remain (see file header)."
+      "note": "Pure C, 26 bytes short (empty case 18 added for the 19-entry jump table); register choice and cross-jumped *state stores remain (see file header)."
     },
     {
       "address": "0x08082AEC",
@@ -131,8 +131,9 @@
       "original_bytes": 770,
       "module": "CoreClosure31_000A12FC",
       "source": "undone/080A12FC.c",
-      "source_sha256": "f9cb9a29a2f0bf5f36bc7d1d972dcc1a2b2845de184090b09ccb505c862e5232",
-      "status": "unmatched_candidate"
+      "source_sha256": "cc1ea690cfedebf1d192ac107221195791be2fdeaf2588d9e9854b8a1daa2208",
+      "status": "unmatched_candidate",
+      "note": "Pure C (near-miss lane 2026-12-29), same size; only five spill slots are ordered differently (GCSE PRE insertion order, see the file header)."
     },
     {
       "address": "0x080A23B8",

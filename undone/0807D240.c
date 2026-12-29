@@ -9,7 +9,9 @@
  * low copy of r9 on each path (r1, r2, r7), so the tails stay separate; here
  * they are identical and get merged (cases 7, 9, 10).  The case bodies are
  * in the original's ROM order (3, 0/1, 2, 4, 7, 9, 10, 11, 17).
- * Previous candidate (195 asm statements): git show 7926c665:undone/0807D240.c */
+ * Previous candidate (195 asm statements): git show 7926c665:undone/0807D240.c
+ * Near-miss lane (2026-12-29): the jump table has 19 entries (0..18, entry
+ * 18 = the exit), so the switch has an empty `case 18:`; 26 bytes short now. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -243,6 +245,8 @@ void func_0807D240(void *unused, u8 *state)
     case 17:
         func_0808A604(7, 5);
         *state = 18;
+        break;
+    case 18:
         break;
     }
 }

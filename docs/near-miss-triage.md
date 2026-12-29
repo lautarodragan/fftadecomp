@@ -29,27 +29,32 @@ ranges are already covered by selected modules. They were removed.
 
 ## Distance of the compiling candidates
 
-| Entry | Bytes | Score | Differences (register / stack slot / branch target / opcode / inserted) | Notes |
+| Entry | Bytes | Score at triage | Differences (register / stack slot / branch target / opcode / inserted) | State after the near-miss lane |
 | --- | ---: | ---: | --- | --- |
-| 0x08001244 | 120 | 6 | 6 / 0 / 0 / 0 / 0 | GCSE hash order; matches with the original object's `.LC` numbering (patterns.md) |
-| 0x0806F994 | 296 | 2 | 0 / 0 / 0 / 2 / 0 | **matched** (post-store reread through a u8 local) |
-| 0x080198D4 | 280 | 4 | 2 / 0 / 0 / 2 / 0 | OR/AND destination at the shared tail |
-| 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | one-register shift in the loop |
-| 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | candidate pins registers |
-| 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | 4 bytes short |
-| 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | 38 bytes long |
-| 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | 4 bytes short |
-| 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | 30 bytes short |
-| 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | |
-| 0x08082AEC | 2,744 | 595 | 260 / 0 / 16 / 29 / 290 | |
-| 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | same size; spill-slot order |
-| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | 4 bytes short |
-| 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | 20 bytes long |
-| 0x080EBB58 | 2,944 | 0 | — | exact with recovered bindings, but mixed (instruction-bearing inline asm) |
-| 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | 224 asm statements |
-| 0x081023E8 | 1,886 | 26 | 2 / 0 / 0 / 0 / 24 | 29 register-pinned locals |
-| 0x0806D664 | 2,700 | 136 | 41 / 0 / 22 / 25 / 48 | 44 asm statements |
-| 0x0807C28C | 1,372 | 318 | 55 / 0 / 13 / 38 / 212 | 48 bytes short |
+| 0x08001244 | 120 | 6 | 6 / 0 / 0 / 0 / 0 | unselected: exact only inside its original translation unit (`.LCn` numbering, patterns.md) |
+| 0x0806F994 | 296 | 2 | 0 / 0 / 0 / 2 / 0 | **exact** (post-store re-read through a u8 local) |
+| 0x080198D4 | 280 | 4 | 2 / 0 / 0 / 2 / 0 | 5: mask copy fixed (`(s16)glyph`), ORRS destination remains |
+| 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | unchanged |
+| 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | candidate pins registers; unchanged |
+| 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | **exact** (sibling's statement-per-partial byte assembly, macro helper) |
+| 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8, same size, only 5 spill slots ordered differently (GCSE PRE order) |
+| 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | unchanged |
+| 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | 26 bytes short (19-entry jump table: empty `case 18`) |
+| 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | mixed; unchanged |
+| 0x08082AEC | 2,744 | 595 | 260 / 0 / 16 / 29 / 290 | mixed; unchanged |
+| 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | mixed (13 instruction-bearing asm statements); unchanged |
+| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | mixed (100); unchanged |
+| 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | pinned; unchanged |
+| 0x080EBB58 | 2,944 | 0 | — | exact with recovered bindings, but mixed (150 instruction-bearing asm statements) |
+| 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | mixed (129); unchanged |
+| 0x081023E8 | 1,886 | 26 | 2 / 0 / 0 / 0 / 24 | 29 pinned locals; 426 instructions off without the pins |
+| 0x0806D664 | 2,700 | 136 | 41 / 0 / 22 / 25 / 48 | mixed (21); unchanged |
+| 0x0807C28C | 1,372 | 318 | 55 / 0 / 13 / 38 / 212 | pinned; unchanged |
+| 0x08098E7C | 494 | — | did not compile | **exact** (views recovered, inline search helpers) |
+| 0x080154D8 | 720 | — | no candidate | **exact** (from sibling 0x08015110) |
+| 0x080014C8 | 524 | — | no candidate | **exact** (types of sibling 0x08A39458) |
+| 0x080016D4 | 460 | — | upstream parked, 424 B | **exact** (volatile OAM views) |
+| 0x080018A0 | 796 | — | upstream parked, 740 B | 796 B, 95 instructions (register/slot only); undone candidate |
 
 Candidates whose callees had only local names (`ResolvePanelTile`,
 `CreateBackground`, ...) were linked with bindings recovered from the
@@ -66,3 +71,20 @@ misses are only 3.7 KB, plus 1.7 KB of upstream parked sources and siblings.
 So the per-byte rate of "fix the last few instructions" work is bounded by
 that small pool; the next lane's volume is in plain-C rewrites of the mixed
 candidates and in fresh reconstructions.
+
+## Results of the near-miss lane
+
+Six functions became exact pure C (2,826 bytes): 0x0806F994, 0x080016D4,
+0x080154D8, 0x0801F2EC, 0x080014C8 and 0x08098E7C. Coverage 93.49% ->
+93.69% (93.68% -> 93.88% with original assembly). Four of the six had no
+compiling candidate at triage; three were written from a matched sibling
+found by opcode-skeleton similarity, one from an upstream parked source.
+New compiler observations are in patterns.md (post-store re-read through a
+u8 local, HImode AND mask copy, macro vs inline helper, inline locals
+sharing a stack slot, a shared QImode constant blocking loop-invariant
+motion, `.LCn` numbering and GCSE PRE order as hash effects).
+
+Remaining near-miss work, best value first: 0x080A12FC (slot order only),
+0x080198D4 (one ORRS), 0x08001244 (needs the 0x080007C8 object as one
+translation unit), 0x080018A0, 0x0807D240.
+
