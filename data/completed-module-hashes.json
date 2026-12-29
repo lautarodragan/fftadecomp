@@ -16545,10 +16545,22 @@
       "sha256": "2c92282d095d7047d2b02cd0cd3cb383116fc495b0a1ee0d54221059f29dd8bb"
     },
     {
+      "name": "func_080A88F8",
+      "rom_offset": 690424,
+      "original_bytes": 4,
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
       "name": "func_080A88FC",
       "rom_offset": 690428,
       "original_bytes": 50,
       "sha256": "062e817c4817ce0df6bdc3c4511d3e02958e3072c011f687502a4aeeaa1b43d9"
+    },
+    {
+      "name": "func_080A8930",
+      "rom_offset": 690480,
+      "original_bytes": 4,
+      "sha256": "64d23481cb6a254816fb9c4c9b22031f78ed0a6ece5a6b0f6849a3ee7f77a2bb"
     },
     {
       "name": "CoreFrontier_000A8934",
@@ -17223,6 +17235,18 @@
       "sha256": "842307b56bb18120927a28b56a814f0bc5d3e5594e645516321f303d8cf4e969"
     },
     {
+      "name": "func_080BA878",
+      "rom_offset": 764024,
+      "original_bytes": 14,
+      "sha256": "c331540718b2207e6bfd8c5b6aeccda041e3107248442ea6b6faddf0885ba9eb"
+    },
+    {
+      "name": "func_080BA888",
+      "rom_offset": 764040,
+      "original_bytes": 26,
+      "sha256": "2cba8eb21bb44234daa31d2ea8fbbfaed3ea43c276b71bee7aaeb386d9ebdc0e"
+    },
+    {
       "name": "func_080BA8A4",
       "rom_offset": 764068,
       "original_bytes": 62,
@@ -17445,6 +17469,12 @@
       "sha256": "f68de40b1deaf67b9d32a2fc85b5991bb83dd706ae54a0bd0e9a135aaaca556a"
     },
     {
+      "name": "func_080BC9F0",
+      "rom_offset": 772592,
+      "original_bytes": 12,
+      "sha256": "de8d7639992cb4030923e91f71bc4222671fdecd0ddbd3bbd1983b58292bf0f4"
+    },
+    {
       "name": "UpstreamEntry_0BC9FC",
       "rom_offset": 772604,
       "original_bytes": 10,
@@ -17455,6 +17485,12 @@
       "rom_offset": 772616,
       "original_bytes": 10,
       "sha256": "eb185511b3076789e9c0d2bf6f54581faa9ad0bf4d2a32e76b6d83a638e71834"
+    },
+    {
+      "name": "func_080BCA14",
+      "rom_offset": 772628,
+      "original_bytes": 14,
+      "sha256": "5cb305f1a0db9e8946c52d3edffeb50758176c91db32eaf280f77eb7e512d8ae"
     },
     {
       "name": "CoreFrontier_000BCA24",
@@ -17689,6 +17725,12 @@
       "rom_offset": 777368,
       "original_bytes": 20,
       "sha256": "1c57bdc8fd665b9b02cdc8b6f70006e2f6825e862dacb651340414ee63e9ce99"
+    },
+    {
+      "name": "func_080BDCAC",
+      "rom_offset": 777388,
+      "original_bytes": 34,
+      "sha256": "6e82ea0c16d4cd10ae32f07bde7f802b8b8e6dba3d633ad484609878dc99f078"
     },
     {
       "name": "CoreRegion30_000BDCD0",
@@ -32883,8 +32925,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "14c689b94d41fe11a9f3613820e06cc14b1844a8ad8fd64256c2bb5883bfc47d",
-  "function_table_sha256": "48a1d4b28bdeb5f817603719f204ea57586303bd1359ad7ccd9ccdd83cd88b70",
-  "function_range_count": 5628,
+  "module_set_sha256": "1b8204cb90e0f37b08884cf68b9b203b0d704240940997144e78af2938fdecc4",
+  "function_table_sha256": "071e3c65d8a2b33c725f5fdaba40e4f877f0d96176d9c5702c62e7621357be7a",
+  "function_range_count": 5635,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
