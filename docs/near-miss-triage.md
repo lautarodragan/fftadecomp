@@ -85,6 +85,5 @@ sharing a stack slot, a shared QImode constant blocking loop-invariant
 motion, `.LCn` numbering and GCSE PRE order as hash effects).
 
 Remaining near-miss work, best value first: 0x080A12FC (slot order only),
-0x080198D4 (one ORRS), 0x08001244 (needs the 0x080007C8 object as one
-translation unit), 0x080018A0, 0x0807D240.
-
+0x080198D4 (one ORRS), 0x08001244 (exact inside one translation unit with
+the five functions from 0x08000EC8), 0x080018A0, 0x0807D240.
