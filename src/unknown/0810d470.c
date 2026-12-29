@@ -1,78 +1,73 @@
-#define ADDRESS_0810D34D 0x0810d34d
-#define ADDRESS_083A2700 0x083a2700
-
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-typedef struct { u16 phase,pad; void *actor;u32 unknown8,flags,unknown16;u16 definition,variant;u32 unknown24;} Event;
-typedef struct {u8 count,ordinal,delay,flag,variant,unknown5[3];void *actor,*children[2],*opening;} Work;
-extern void *OpenSequence(void*,const void*,u32,u32,const void*,void*) asm("OpenSequence");
-extern void Cleanup(void) asm("Cleanup");
-extern void *Poll(void*) asm("Poll");
-extern u32 CountTargets(void*,u32) asm("CountTargets");
-extern u32 PollChildren(void**,u32) asm("PollChildren");
-extern void *GetTarget(void*,u32) asm("GetTarget");
-extern void *CreateCallback(void*,u32,const void*,void*) asm("CreateCallback");
-#define ADVANCE() do {register s32 advanced_phase asm("r0")=event->phase+1;asm volatile("" : "+r"(advanced_phase));next_phase=advanced_phase;goto store_phase;}while(0)
-s32 OriginalAuthoredAction_0010D470(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0810D470.c
+ * Original SHA-256: b34a9a98718430155d34429f530e5c3eb56aa55affcbb6e79fcc4f39aef14c65
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: none (compiled unchanged).
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+struct Input { u16 phase; u16 unknown_2; u32 object; u32 unknown_8; u32 flags; u8 unknown_16[6]; u16 mode; };
+struct State { u8 count, index, delay, flag, mode; u8 unknown_5[3]; u32 object; void *tasks[2]; u32 task; };
+struct Payload { u32 unknown_0; u32 object; u8 unknown_8[12]; u16 index; u8 unknown_22[6]; };
+extern const u8 data_083A2700[];
+extern u32 func_0810D34C(void);
+extern u32 func_080E03F8(u32, const void *, int, int, int, u32);
+extern void func_080D38B4(void);
+extern u32 func_080E05DC(u32);
+extern u32 func_080D8858(u32, int);
+extern u8 func_080E0570(void **, u16);
+extern u32 func_080DD4A4(u32, int);
+extern void *func_08005B6C(void *, int, void *, u32);
+/* Target: 0x0810D470, complete 0x11e-byte Thumb body including literal pools. */
+u32 func_0810D470(u32 owner, struct Input *input, struct State *state)
 {
- Event child_event;
- s32 phase=event->phase,next_phase;
- switch(phase){
- case 0:{
-  u32 count;
-  work->variant=event->variant;
-  work->actor=event->actor;
-  if(event->flags&2)work->flag=1;
-  count=2;
-  if(work->variant!=0)count=0;
-  work->opening=OpenSequence(work->actor,(void*)ADDRESS_083A2700,count,1,(void*)phase,parent);
-  break;
- }
- case 1:Cleanup();break;
- case 256:{
-  void *opening=Poll(work->opening);
-  u32 count;
-  work->opening=opening;
-  if(opening!=0)break;
-  count=CountTargets(work->actor,0);
-  work->count=count;
-  if((u8)count==0){next_phase=2;goto store_phase;}
-  work->delay=1;
-  ADVANCE();
- }
- case 257:{
-  void **children=work->children;
-  u32 delay,bits,slot,advanced;
-  void *created;
-  PollChildren(children,2);
-  delay=work->delay-1;
-  work->delay=delay;
-  if((u8)delay!=0)break;
-  bits=(u32)work->children[0];
-  slot=((0U-bits)|bits)>>31;
-  {
-   Event *child_event_out=&child_event;
-   child_event_out->definition=work->ordinal;
-   child_event_out->actor=GetTarget(work->actor,work->ordinal);
-   created=CreateCallback((void*)ADDRESS_0810D34D,32,child_event_out,parent);
-  }
-  {
-   void **destination=children+slot;
-   *destination=created;
-  }
-  work->delay=74;
-  advanced=work->ordinal+1;
-  work->ordinal=advanced;
-  if((u8)advanced==work->count)ADVANCE();
-  break;
- }
- case 258:
-  if((u8)PollChildren(work->children,2)){
-   next_phase=2;
-store_phase:
-   event->phase=next_phase;
-  }
-  break;
- }
- return 0;
+    struct Payload payload;
+    switch (input->phase) {
+    case 0: {
+        int mode;
+        state->mode = input->mode;
+        state->object = input->object;
+        if (input->flags & 2) state->flag = 1;
+        mode = 2;
+        if (state->mode) mode = 0;
+        state->task = func_080E03F8(state->object, data_083A2700, mode, 1, 0, owner);
+        break;
+    }
+    case 1:
+        func_080D38B4();
+        break;
+    case 256:
+        state->task = func_080E05DC(state->task);
+        if (!state->task) {
+            state->count = func_080D8858(state->object, 0);
+            if (state->count) {
+                state->delay = 1;
+                input->phase++;
+            } else input->phase = 2;
+        }
+        break;
+    case 257: {
+        void **tasks = state->tasks;
+        func_080E0570(tasks, 2);
+        if (!--state->delay) {
+            u8 slot = tasks[0] != 0;
+            payload.index = state->index;
+            payload.object = func_080DD4A4(state->object, state->index);
+            state->tasks[slot] = func_08005B6C(func_0810D34C, 32, &payload, owner);
+            state->delay = 74;
+            state->index++;
+            if (state->index == state->count) input->phase++;
+        }
+        break;
+    }
+    case 258:
+        if (func_080E0570(state->tasks, 2)) input->phase = 2;
+        break;
+    }
+    return 0;
 }

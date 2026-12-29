@@ -52,3 +52,13 @@
 .set gEffectResource, 0x0894d690
 .global gPositionedSequence
 .set gPositionedSequence, 0x083a6e24
+.global data_083A6E24
+.set data_083A6E24, 0x083a6e24
+.global data_083A6E3C
+.set data_083A6E3C, 0x083a6e3c
+.global func_080035D0
+.thumb_set func_080035D0, 0x080035d1
+.global func_080DAB84
+.thumb_set func_080DAB84, 0x080dab85
+.global func_080DADFC
+.thumb_set func_080DADFC, 0x080dadfd

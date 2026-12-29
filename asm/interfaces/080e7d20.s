@@ -52,3 +52,27 @@
 .set WindowModes, 0x08397ca0
 .global WindowResources
 .set WindowResources, 0x08397c94
+.global data_08397C94
+.set data_08397C94, 0x08397c94
+.global data_08397CA0
+.set data_08397CA0, 0x08397ca0
+.global data_08397CA4
+.set data_08397CA4, 0x08397ca4
+.global data_08397CB0
+.set data_08397CB0, 0x08397cb0
+.global data_08397CBC
+.set data_08397CBC, 0x08397cbc
+.global data_08397CC0
+.set data_08397CC0, 0x08397cc0
+.global data_08397CCC
+.set data_08397CCC, 0x08397ccc
+.global data_08397CD4
+.set data_08397CD4, 0x08397cd4
+.global data_08397CE4
+.set data_08397CE4, 0x08397ce4
+.global data_08397CF8
+.set data_08397CF8, 0x08397cf8
+.global data_08397D1C
+.set data_08397D1C, 0x08397d1c
+.global data_088E9C0C
+.set data_088E9C0C, 0x088e9c0c

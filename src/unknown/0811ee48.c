@@ -1,87 +1,101 @@
-#define ADDRESS_085087D8 0x085087D8
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811EE48.c
+ * Original SHA-256: e4be8d4cd250db217b45ea44e2498327ea59b75e29e77a51a0569e9b76064579
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-typedef struct SceneEvent {
-    u16 state;
-    u8 opaque02[18];
-    u16 x, y, ordinal;
-} SceneEvent;
-typedef struct AxisInterpolation { s16 value; u8 opaque02[10]; } AxisInterpolation;
-typedef struct TrajectoryWork {
+/* Target: complete [0x0811EE48, 0x0811EF56), 270 bytes including literals. */
+typedef struct {
+    u16 phase;
+    u8 unknown_02[0x12];
+    s16 x;
+    s16 y;
+    u16 index;
+} Descriptor0811EE48;
+
+typedef struct {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} Interpolation0811EE48;
+
+typedef struct {
     u16 flags;
-    u8 opaque02[6];
+    u8 unknown_02[6];
     void *object;
-    u8 ordinal, trajectory;
-    u8 opaque14[2];
-    AxisInterpolation x, y;
-} TrajectoryWork;
-typedef struct AuthoredTrajectory {
-    u8 duration, opaque01;
-    u16 x_delta, y_delta;
-    u16 opaque06;
-} AuthoredTrajectory;
-extern const u8 SceneTrajectoryMap[];
-extern const u8 SceneTrajectoryOffsetX[];
-extern const u8 SceneTrajectoryOffsetY[];
-extern const AuthoredTrajectory SceneTrajectories[];
-extern void *CreateSceneObject(const void *,u32,s32,s32,u32,u32,u32,u32) asm("RetailCall_080D5CC0");
-extern void SetSceneObjectPhase(void *,s32) asm("RetailCall_08011058");
-extern void SetSceneObjectMode(void *,u32) asm("RetailCall_08011138");
-extern void InitSceneAxis(AxisInterpolation *,s32,s32,u32) asm("RetailCall_080E0608");
-extern void AdvanceSceneAxis(AxisInterpolation *) asm("RetailCall_080E064C");
-extern void PositionSceneObject(void *,s32,s32,u32) asm("RetailCall_080107D4");
-extern void *PollSceneObject(void *) asm("RetailCall_08011484");
-s32 UpdateAuthoredTrajectory(void *,SceneEvent *,TrajectoryWork *) asm("RemainingBand43_0011EE48");
-s32 UpdateAuthoredTrajectory(void *parent,SceneEvent *event,TrajectoryWork *work)
+    u8 index;
+    u8 motion;
+    u16 unknown_0e;
+    Interpolation0811EE48 x_motion;
+    Interpolation0811EE48 y_motion;
+} Payload0811EE48;
+
+typedef struct {
+    u8 duration;
+    u8 unknown_01;
+    s16 x;
+    s16 y;
+    u16 unknown_06;
+} Motion0811EE48;
+
+extern const u8 data_083A75A8[];
+extern const u8 data_083A75E8[];
+extern const u8 data_083A7628[];
+extern const u8 data_085087D8[];
+extern const Motion0811EE48 data_083A7668[];
+
+extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
+extern void func_08011058(void *, s16);
+extern void func_08011138(void *, u8);
+extern void func_080E0608(Interpolation0811EE48 *, s16, s16, s16);
+extern void func_080E064C(Interpolation0811EE48 *);
+extern void func_080107D4(void *, s16, s16, u8);
+extern void *func_08011484(void *);
+
+u32 func_0811EE48(void *task, Descriptor0811EE48 *descriptor,
+                  Payload0811EE48 *payload)
 {
-    register s32 x asm("r4");
-    register s32 y asm("r5");
-    u32 offset;
-    register const AuthoredTrajectory *trajectory asm("r1");
-    register const void *asset asm("r0");
-    const AuthoredTrajectory *trajectories;
-    register AxisInterpolation *axis asm("r0");
-    if (work->flags & 0x8000) return 0;
-    switch (event->state) {
+    s16 x;
+    s16 y;
+
+    if (payload->flags & 0x8000)
+        return 0;
+
+    switch (descriptor->phase) {
     case 0:
-        work->ordinal = event->ordinal;
-        work->trajectory = SceneTrajectoryMap[work->ordinal];
-        offset = SceneTrajectoryOffsetX[work->ordinal];
-        x = event->x;
-        x += offset;
-        offset = SceneTrajectoryOffsetY[work->ordinal];
-        y = event->y;
-        y += offset;
-        asset = (const void *)ADDRESS_085087D8;
-        asm("" : "+r"(asset), "+r"(x), "+r"(y));
-        x = (s16)x;
-        y = (s16)y;
-        work->object = CreateSceneObject(asset,2,x,y,972,6,0,0);
-        SetSceneObjectPhase(work->object,-1);
-        SetSceneObjectMode(work->object,1);
-        axis = &work->x;
-        asm("" : "+r"(axis));
-        trajectories = SceneTrajectories;
-        asm("" : "+r"(trajectories));
-        trajectory = (const AuthoredTrajectory *)((u32)work->trajectory * 8 + (u32)trajectories);
-        asm("" : "+r"(trajectory));
-        InitSceneAxis(axis,x,(s16)(x+trajectory->x_delta),trajectory->duration);
-        axis = &work->y;
-        asm("" : "+r"(axis));
-        trajectory = (const AuthoredTrajectory *)((u32)work->trajectory * 8 + (u32)trajectories);
-        asm("" : "+r"(trajectory));
-        InitSceneAxis(axis,y,(s16)(y+trajectory->y_delta),trajectory->duration);
-        break;
-    case 256:
-        AdvanceSceneAxis(&work->x);
-        AdvanceSceneAxis(&work->y);
-        PositionSceneObject(work->object,work->x.value,work->y.value,0);
-        work->object = PollSceneObject(work->object);
-        if (!work->object) event->state = 2;
+        payload->index = descriptor->index;
+        payload->motion = data_083A75A8[payload->index];
+        x = descriptor->x + data_083A75E8[payload->index];
+        y = descriptor->y + data_083A7628[payload->index];
+        payload->object = func_080D5CC0(data_085087D8, 2, x, y, 972, 6, 0, 0);
+        func_08011058(payload->object, -1);
+        func_08011138(payload->object, 1);
+        func_080E0608(&payload->x_motion, x,
+                      x + data_083A7668[payload->motion].x,
+                      data_083A7668[payload->motion].duration);
+        func_080E0608(&payload->y_motion, y,
+                      y + data_083A7668[payload->motion].y,
+                      data_083A7668[payload->motion].duration);
         break;
     case 1:
+        break;
+    case 0x100:
+        func_080E064C(&payload->x_motion);
+        func_080E064C(&payload->y_motion);
+        func_080107D4(payload->object, payload->x_motion.current,
+                      payload->y_motion.current, 0);
+        payload->object = func_08011484(payload->object);
+        if (payload->object == 0)
+            descriptor->phase = 2;
         break;
     }
     return 0;

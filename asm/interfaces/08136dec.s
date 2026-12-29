@@ -10,3 +10,5 @@
 .set ctx, 0x0200f3b0
 .global keys
 .set keys, 0x03000000
+.global data_083A8C84
+.set data_083A8C84, 0x083a8c84

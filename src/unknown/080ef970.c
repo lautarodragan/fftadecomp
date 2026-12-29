@@ -1,35 +1,149 @@
-#define ADDRESS_08149D0C 0x08149d0c
-#define ADDRESS_08399ABC 0x08399abc
-#define ADDRESS_08399B04 0x08399b04
-#define ADDRESS_08399B34 0x08399b34
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080EF970.c
+ * Original SHA-256: 89ece02c00237d33e51eb4782c10e7a347fad26efbc9333fa095b45ba0a11e34
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505;
+ * the pair's array initializer is replaced by its ROM
+ * constant (data_08149D0C) copied through a packed struct, since the build
+ * accepts no .rodata.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/effect_task.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
-typedef struct {u16 state,pad;void *record;} Event;
-typedef struct {u16 timer,pad;void *record,*actor,*nodes[3],*coord,*actor_effect,*sequence,*extra;} Work;
-extern void *Copy(void*,const void*,u32);extern void *Actor(void*);extern u32 Marked(void*);extern u32 Predicate(void*,u32);extern void Position(void*,u16*,u16*);
-extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Extra(const void*,u32,u32,u32,void*);extern void *Sequence(void*,const void*,u32,u32,u32,void*,u32);extern void *ActorEffect(void*,u32,u32,void*);extern void *PollCoord(void*);extern void *Poll(void*);
-u32 RemainingBand43_000EF970(void *task,Event *event,Work *work){u16 values[2],x,y;u32 mode,result,index;
- switch(event->state){
- case 0:
- Copy(values,(const void*)ADDRESS_08149D0C,4);
- work->record=event->record;work->actor=Actor(work->record);work->actor=Actor(work->record);
- mode=2;
- if((u8)Marked(work->record)){result=(u8)Predicate(work->record,0);mode=1;if(result)mode=0;}
- if(mode==1){
- Position(work->actor,&x,&y);
- work->coord=Coordinates((s16)x,(s16)y,0,1,3,work->nodes,(const void*)ADDRESS_08399ABC,task);
- work->extra=Extra((const void*)ADDRESS_08399B34,1,4,180,task);
- }
- {register u32 selected asm("r3")=mode;asm("" : "+r"(selected));index=selected;}if(mode==2)index=0;
- work->sequence=Sequence(work->record,(const char*)ADDRESS_08399B04+20*index,12,values[index],4,task,216);
- if(mode==0)work->actor_effect=ActorEffect(work->actor,2,224,task);
- work->timer=224;break;
- case 1:break;
- case 256:
- work->coord=PollCoord(work->coord);if(work->coord)break;
- work->actor_effect=Poll(work->actor_effect);if(work->actor_effect)break;
- work->sequence=Poll(work->sequence);if(work->sequence)break;
- event->state=2;break;
- }
- return 0;
+// Complete target: [0x080EF970, 0x080EFAAE), 318 bytes.
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    void *object;
+} Event080EF970;
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    void *object;
+    void *entity;
+    void *outputs[3];
+    void *task18;
+    void *task1C;
+    void *task20;
+    void *task24;
+} State080EF970;
+
+typedef struct {
+    u8 unknown_00[20];
+} Record080EF970;
+
+typedef struct {
+    u32 value;
+} Record080DD4C4;
+
+typedef struct {
+    u8 unknown_00[0x0C];
+    u16 flags;
+} State080DD580;
+
+typedef struct {
+    u8 unknown_00[0x14];
+    u8 bits[32];
+} PackedBits080DD670;
+
+typedef struct {
+    u8 unknown_00[8];
+    s16 x;
+    s16 y;
+    s16 z;
+} PositionState;
+
+typedef struct {
+    u16 tick;
+    u8 channels[2];
+    u16 commands[2];
+} SequenceEvent;
+
+extern const u8 data_08399ABC[72];
+extern const SequenceEvent data_08399B34[1];
+extern const Record080EF970 data_08399B04[2];
+extern u32 func_080DD4C4(const Record080DD4C4 *);
+extern u8 func_080DD580(const State080DD580 *);
+extern u8 func_080DD670(const PackedBits080DD670 *, u8);
+extern void func_080DBDC8(const PositionState *, s16 *, s16 *);
+extern void *func_080D6098(s16, s16, u16, u8, u16, void **, const void *, void *);
+extern void *func_080DFD8C(const SequenceEvent *, u8, u16, u16, void *);
+extern void *func_080DF8E8(void *, u8, u32, void *);
+extern void *func_080D6134(void *);
+extern void *func_080DBA5C(void *);
+
+/* The pair's initializer is the ROM constant at 0x08149D0C (236, 180). */
+typedef struct {
+    u16 v[2];
+} __attribute__((packed)) Values080EF970;
+
+extern const Values080EF970 data_08149D0C;
+
+u32 func_080EF970(void *context, Event080EF970 *event, State080EF970 *state)
+{
+    switch (event->state) {
+    case 0: {
+        Values080EF970 values = data_08149D0C;
+        int mode;
+        u32 index;
+
+        state->object = event->object;
+        /* The ROM looks the entity up twice (0x080EF9A8, 0x080EF9B0). */
+        state->entity = (void *)func_080DD4C4(state->object);
+        state->entity = (void *)func_080DD4C4(state->object);
+        mode = 2;
+        if (func_080DD580(state->object)) {
+            if (func_080DD670(state->object, 0))
+                mode = 0;
+            else
+                mode = 1;
+        }
+        if (mode == 1) {
+            s16 x, y;
+
+            func_080DBDC8(state->entity, &x, &y);
+            state->task18 = func_080D6098(x, y, 0, 1, 3, state->outputs,
+                                          data_08399ABC, context);
+            state->task24 = func_080DFD8C(data_08399B34, 1, 4, 180, context);
+        }
+        index = mode;
+        if (mode == 2)
+            index = 0;
+        state->task20 = func_080DCFE4(state->object, &data_08399B04[index],
+                                      12, values.v[index], 4, context, 216);
+        if (mode == 0)
+            state->task1C = func_080DF8E8(state->entity, 2, 224, context);
+        state->state = 224;
+        break;
+    }
+    case 1:
+        break;
+    case 0x100: {
+        /* task18 exists only in mode 1 (0x080EFA0C) but is polled in every
+         * mode, as this module polls its optional children: 28 functions
+         * create a child conditionally and poll it unconditionally through
+         * func_080D6134, and a finished child is polled as 0 on every later
+         * frame (here in mode 1 too).  func_080D6134 has no null test, so a 0
+         * handle reads the halfword at 0x00000014 (ldrh at 0x08005BB4); from
+         * ROM code that BIOS-protected read returns the low half of the last
+         * BIOS opcode fetched, never 2, so the handle stays 0. */
+        state->task18 = func_080D6134(state->task18);
+        if (state->task18 != 0)
+            break;
+        state->task1C = func_080DBA5C(state->task1C);
+        if (state->task1C != 0)
+            break;
+        state->task20 = func_080DBA5C(state->task20);
+        if (state->task20 == 0)
+            event->state = 2;
+        break;
+    }
+    }
+    return 0;
 }

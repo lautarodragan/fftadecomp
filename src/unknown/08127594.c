@@ -1,79 +1,114 @@
-#include "ffta/types.h"
-struct SceneOwner { u8 unaccessed_00[6]; u8 complete; };
-struct SceneActor { u8 unaccessed_00[8]; u16 x; u16 height; u16 z; };
-struct SceneStep { u16 current; u16 unaccessed_02; u16 endpoint; u8 opaque_06[18]; };
-struct SceneProgressState {
-    struct SceneOwner *owner; struct SceneActor *actor;
-    s16 delta_x; s16 delta_z; u16 duration; u8 mode; u8 sequence_index;
-    s8 sign_x; s8 sign_z; u16 target_x; u16 target_height; u16 target_z;
-    struct SceneStep x_step; struct SceneStep z_step;
-};
-typedef char XStepOffset[(u32)&(((struct SceneProgressState *)0)->x_step)==24?1:-1];
-typedef char ZStepOffset[(u32)&(((struct SceneProgressState *)0)->z_step)==48?1:-1];
-extern void AdvanceSceneStep(struct SceneStep *);
-extern u32 IsSceneStepComplete(struct SceneStep *);
-extern u32 AdvanceSceneHeightSample(struct SceneProgressState *);
-extern u8 ReadMapCellPrimaryByte(u8 column,u8 row);
-extern void UpdateBattlePendingHandleFlags(struct SceneActor *,u16 clear_mask,u16 set_mask);
-extern s32 QueryActorSequenceIndex(struct SceneActor *);
-extern u32 SelectSceneUnitModeByDistance(struct SceneProgressState *);
-extern void SetActorSequenceCursor(struct SceneActor *,u32 index);
-/* The original materializes the update decision before consuming it. */
-static __inline__ u32 UpdateSceneSequenceForDistance(struct SceneProgressState *state)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08127594.c
+ * Original SHA-256: 4a01935e265da4b3332da59fa4d99b9a6c36b872b96e66d2a22acbf96c03c6b1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* 0x08127594..0x081276D6: 322 bytes, including the literal pool. */
+typedef struct {
+    s16 current;
+    s16 unknown_02;
+    s16 target;
+    u8 unknown_06[0x12];
+} MovementAxis;
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 finished;
+} MovementOwner;
+
+typedef struct {
+    u8 unknown_00[8];
+    s16 x;
+    s16 height;
+    s16 y;
+} MovingEntity;
+
+typedef struct {
+    MovementOwner *owner;
+    MovingEntity *entity;
+    u8 unknown_08[7];
+    u8 facing;
+    s8 direction_x;
+    s8 direction_y;
+    s16 tile_x;
+    s16 tile_height;
+    s16 tile_y;
+    MovementAxis x;
+    MovementAxis y;
+} MovementState;
+
+extern void func_080076F4(MovementAxis *);
+extern u32 func_08007894(const void *);
+extern u8 func_0801CC18(u8, u8);
+extern int func_08127380(MovementState *);
+extern void func_081277C8(MovementState *, s32 height);
+extern void func_0809A530(void *, u32);
+extern void func_0809A570(void *, u32, u32);
+
+static inline u8 update_facing(MovementState *state)
 {
-    u32 next_sequence = SelectSceneUnitModeByDistance(state);
-    if (next_sequence != state->sequence_index) {
-        state->sequence_index = next_sequence;
+    int facing = func_08127380(state);
+    if (facing != state->facing) {
+        state->facing = facing;
         return 1;
     }
     return 0;
 }
-extern void InitializeSceneHeightProfile(struct SceneProgressState *, s32 target_height);
-u32 AdvanceSceneActorGridAndHeightTransition(struct SceneProgressState *state)
+
+u32 func_08127594(MovementState *state)
 {
-    u32 phase = 0x101;
-    s32 old_x, old_z, advance_x, advance_z, next_x;
-    s32 target_height;
-    u32 zero;
-    u16 x_position;
-    register u32 changed __asm__("r0");
-    u32 first_complete, second_complete;
-    AdvanceSceneStep(&state->x_step);
-    old_x = (s16)state->actor->x;
-    AdvanceSceneStep(&state->z_step);
-    old_z = (s16)state->actor->z;
-    x_position = state->x_step.current;
-    zero = 0;
-    state->actor->x = x_position;
-    state->actor->z = state->z_step.current;
-    advance_x = (s16)state->actor->x - old_x + state->sign_x * 15;
-    advance_z = (s16)state->actor->z - old_z + state->sign_z * 15;
-    if ((old_x >> 5) == ((s16)state->x_step.endpoint >> 5)) advance_x = 0;
-    if ((old_z >> 5) == ((s16)state->z_step.endpoint >> 5)) advance_z = 0;
-    next_x = (old_x + advance_x) >> 5;
-    state->target_x = next_x;
-    state->target_z = (old_z + advance_z) >> 5;
-    if (next_x < 0) state->target_x = zero;
-    if ((s16)state->target_z < 0) state->target_z = zero;
-    state->target_height = (u8)ReadMapCellPrimaryByte((u8)state->target_x,(u8)state->target_z);
-    target_height = (s16)state->target_height * 16;
-    if ((s16)state->actor->height == target_height) {
-        changed = UpdateSceneSequenceForDistance(state);
-        asm("" : "+r"(changed));
-        if (changed != 0) SetActorSequenceCursor(state->actor,state->sequence_index);
+    u32 result = 0x101;
+    int old_x;
+    int old_y;
+    int delta_x;
+    int delta_y;
+    int done_x;
+    int done_y;
+    s32 height;
+
+    func_080076F4(&state->x);
+    old_x = state->entity->x;
+    func_080076F4(&state->y);
+    old_y = state->entity->y;
+    state->entity->x = state->x.current;
+    state->entity->y = state->y.current;
+    delta_x = state->entity->x - old_x + state->direction_x * 15;
+    delta_y = state->entity->y - old_y + state->direction_y * 15;
+    if ((old_x >> 5) == (state->x.target >> 5))
+        delta_x = 0;
+    if ((old_y >> 5) == (state->y.target >> 5))
+        delta_y = 0;
+    state->tile_x = (old_x + delta_x) >> 5;
+    state->tile_y = (old_y + delta_y) >> 5;
+    if (state->tile_x < 0)
+        state->tile_x = 0;
+    if (state->tile_y < 0)
+        state->tile_y = 0;
+    state->tile_height = func_0801CC18(state->tile_x, state->tile_y);
+    height = state->tile_height * 16;
+    if (state->entity->height == height) {
+        if (update_facing(state))
+            func_0809A530(state->entity, state->facing);
     } else {
-        InitializeSceneHeightProfile(state,target_height);
-        phase = 0x102;
+        func_081277C8(state, height);
+        result = 0x102;
     }
-    first_complete = IsSceneStepComplete(&state->x_step);
-    second_complete = IsSceneStepComplete(&state->z_step);
-    if (first_complete != 0 && second_complete != 0) {
-        state->actor->height = (u8)ReadMapCellPrimaryByte(
-            (u8)((s16)state->actor->x >> 5),
-            (u8)((s16)state->actor->z >> 5)) << 4;
-        UpdateBattlePendingHandleFlags(state->actor,0,0x100);
-        state->owner->complete = 1;
-        phase = 3;
+
+    done_x = func_08007894(&state->x);
+    done_y = func_08007894(&state->y);
+    if (done_x && done_y) {
+        state->entity->height = func_0801CC18(state->entity->x >> 5,
+                                           state->entity->y >> 5) * 16;
+        func_0809A570(state->entity, 0, 0x100);
+        state->owner->finished = 1;
+        result = 3;
     }
-    return phase;
+    return result;
 }

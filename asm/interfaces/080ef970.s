@@ -22,3 +22,13 @@
 .thumb_set Predicate, 0x080dd671
 .global Sequence
 .thumb_set Sequence, 0x080dcfe5
+.global data_08149D0C
+.set data_08149D0C, 0x08149d0c
+.global data_08399ABC
+.set data_08399ABC, 0x08399abc
+.global data_08399B04
+.set data_08399B04, 0x08399b04
+.global data_08399B34
+.set data_08399B34, 0x08399b34
+.global memcpy
+.thumb_set memcpy, 0x081443fd

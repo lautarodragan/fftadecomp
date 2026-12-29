@@ -56,3 +56,21 @@
 .thumb_set RetailCall_080e0570, 0x080e0571
 .global RetailCall_080e05dc
 .thumb_set RetailCall_080e05dc, 0x080e05dd
+.global data_0839D1C8
+.set data_0839D1C8, 0x0839d1c8
+.global data_0839D210
+.set data_0839D210, 0x0839d210
+.global data_0839D258
+.set data_0839D258, 0x0839d258
+.global data_0839D2CC
+.set data_0839D2CC, 0x0839d2cc
+.global data_0839D2D0
+.set data_0839D2D0, 0x0839d2d0
+.global data_088EDB7C
+.set data_088EDB7C, 0x088edb7c
+.global data_08949554
+.set data_08949554, 0x08949554
+.global data_08949564
+.set data_08949564, 0x08949564
+.global data_0894D7BC
+.set data_0894D7BC, 0x0894d7bc

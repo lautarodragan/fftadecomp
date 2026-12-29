@@ -1,162 +1,157 @@
-#include "engine/tasks/task_tree.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080E21BC.c
+ * Original SHA-256: c24e69a15b8b4b050d8702c09fa0a7edd6cb8b25eb8b8e6addbba03020cfe1bf
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-typedef signed char s8;
-typedef signed short s16;
-struct DefinitionResourceHeader;
-struct DefinitionResourceEvent {
-    u16 state;
-    u16 unknown_02;
-    void *record;
-    void *source_record;
-    u32 unknown_0c[2];
-    u16 type;
-    u16 subtype;
-    u16 unknown_18;
-    u16 unknown_1a;
-};
-struct DefinitionResourceState {
+// Target 0x080E21BC, 476 bytes (complete span including literal pool):
+// f0b586b0061c0f1c151c398880204000814218d0814202dc00290bd0cce00448814225d00130814200d185e0c4e0000001010000b88aa870f88a28717868e860b8682863b8e03224e8683c21fbf780ffe868e91c01235b42002200920194029203960122fcf746f9a86238880130a2e0a86a002803d0e878002800d19ce0e868a91d2a1c0832f9f7c1fd06202b5e28892038000400140090002002210022f2f7cffb1d491d4a00200623f2f77dfce861022021f79bf91a4a1188014311801948311cf1f70dfe28621748311cf2f73cfa68620621685e0822a95e144baa78d218127800922a1c10320192114baa789200d21812680292039600220123f3f7eefea8610c480096022104220023fdf760fde862388801304ee070188f08cf0300004009000390d69408f0c59408a85a39084c5a3908ac5b3908e8690021f2f718fde861002838d1286af1f700fe2862002832d1022021f74af91a4a118881431180686af2f729fa6862002825d1a869f3f703ffa86100281fd1a86af9f791fb061cae62002e18d104a806800f4c211c0f4a5ff08efa684612300680802189006418211c0b4a5ff084fa059605a809490a4a5ff07cfa02203880002006b0f0bc02bc0847000040090003203900034000000170000001c0ff000610000001
+
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    void *object;
+    void *unknown_08;
+    u8 unknown_0C[8];
+    u16 field_14;
+    u16 field_16;
+} Descriptor080E21BC;
+
+typedef struct {
     u16 unknown_00;
-    u8 type;
-    u8 completion_ready;
-    u8 subtype;
+    u8 style;
+    u8 finished;
+    u8 unknown_04;
     u8 unknown_05;
-    s16 screen_x;
-    s16 screen_y;
-    u16 unknown_0a;
-    void *record;
-    u32 unknown_10[2];
-    TaskNode *position_task;
-    void *resource;
-    TaskNode *auxiliary_task;
-    TaskNode *palette_task;
-    TaskNode *record_task;
-    TaskNode *setup_task;
-    void *source_record;
-};
-typedef char DefinitionResourceEventMustBe28Bytes[
-    sizeof(struct DefinitionResourceEvent) == 28 ? 1 : -1];
-typedef char DefinitionResourceStateMustBe52Bytes[
-    sizeof(struct DefinitionResourceState) == 52 ? 1 : -1];
-extern void ApplyDefinitionRecordCurrentValue(void *,u16);
-extern TaskNode *CreateDefinitionRecordTask(void *,u8 *,u8,s8,u8,u8,u16,TaskNode *);
-extern void ProjectDefinitionRecordPosition(const void *,s16 *,s16 *);
-extern void ConfigureDefinitionResourceCoordinates(u8,u8,u16,s16,s16);
-extern void *CreateDefinitionResource(u8,const struct DefinitionResourceHeader *,u16,u8);
-extern u32 ReadDefinitionDisplayMask(u8);
-extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
-extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
-/* This caller supplies signed coordinates; the entry stores their low halves. */
-extern TaskNode *CreatePositionedDefinitionTaskAtPoint(s16,s16,int,u8,u32,
-                                                      void *,const void *,TaskNode *);
-extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
-extern void *PollAndReleaseDefinitionResource(void *,u8);
-extern TaskNode *PollAndReleaseDefinitionAuxiliary(TaskNode *);
-extern TaskNode *PollAndReleaseDefinitionPalette(TaskNode *);
-extern TaskNode *PollAndReleasePositionedDefinitionTask(TaskNode *);
-extern TaskNode *PollAndReleaseDefinitionMotion(TaskNode *);
-extern void CopyOrFillHalfwords(const void *,void *,u32);
-extern void CopyOrFillFastWords(const void *,void *,u32);
-extern const struct DefinitionResourceHeader gDefinitionResourceRecord;
-extern const u8 gDefinitionAuxiliarySequence[];
-extern const u8 gDefinitionPaletteSequence[];
-extern const u8 gDefinitionPositionCounts[];
-extern const void *const gDefinitionPositionSequences[];
-extern const u8 gDefinitionSetupSequence[];
-extern u16 gDefinitionDisplayShadow;
-extern u8 gDefinitionShadows[];
-extern u8 gDefinitionTileTail[];
+    s16 x;
+    s16 y;
+    void *object;
+    void *outputs[2];
+    void *coordinate_child;
+    void *sprite;
+    void *effect_child;
+    void *particle_child;
+    void *event_child;
+    void *record_child;
+    void *unknown_30;
+} Work080E21BC;
 
-u32 AdvanceDefinitionResourceStage(TaskNode *task,
-                                  struct DefinitionResourceEvent *event,
-                                  struct DefinitionResourceState *payload)
+extern const u8 data_088F1870[];
+extern const u8 data_0894D690[];
+extern const u8 data_0894C5F0[];
+extern const u8 data_08395AA8[];
+extern const void *const data_08395A4C[];
+extern const u8 data_08395BAC[];
+extern u16 data_03003920[];
+extern u32 data_0600FFC0[];
+
+extern void func_080DE10C(void *object, u16 command);
+extern void *func_080DE4B0(void *object, u8 *result, u8 mode, s8 event,
+                           s8 repeat_count, u8 delay, u16 initial_delay,
+                           void *parent);
+extern void *func_080DBA5C(void *object);
+extern void func_080DBDC8(void *object, s16 *x, s16 *y);
+extern void func_080D49FC(u32 index, u32 type, u32 flags, s16 x, s16 y);
+extern void *func_080D4B64(u8, const void *, u16, u8);
+extern u32 func_080035A8(u32 index);
+extern void *func_080D3E9C(const void *resource, void *context);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, u16 count,
+                           void **outputs, const void *entries, void *parent);
+extern void *func_080DFD8C(const void *records, u8 count, u16 flags,
+                           u16 delay, void *parent);
+extern void *func_080D4D2C(void *resource, u8 mode);
+extern void *func_080D3F08(void *handle);
+extern void *func_080D4774(void *task);
+extern void *func_080D6134(void *handle);
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void func_08141868(const void *source, void *destination, u32 control);
+
+static inline void fill_halfwords(const u16 *source, u16 *destination,
+                                  u32 control)
 {
-    switch (event->state) {
+    func_0814186C(source, destination, control);
+}
+
+u32 func_080E21BC(void *task, Descriptor080E21BC *descriptor,
+                  Work080E21BC *work)
+{
+    u16 zero_a;
+    u16 zero_b;
+    u32 zero_c;
+    u16 *buffer;
+
+    switch (descriptor->phase) {
     case 0:
-        payload->type = event->type;
-        payload->subtype = event->subtype;
-        payload->record = event->record;
-        payload->source_record = event->source_record;
+        work->style = descriptor->field_14;
+        work->unknown_04 = descriptor->field_16;
+        work->object = descriptor->object;
+        work->unknown_30 = descriptor->unknown_08;
         break;
-    case 256: {
-        u8 countdown = 50;
-        ApplyDefinitionRecordCurrentValue(payload->record,60);
-        payload->record_task = CreateDefinitionRecordTask(
-            payload->record,&payload->completion_ready,1,-1,0,countdown,0,task);
-        event->state++;
-        break;
-    }
-    case 257: {
-        u32 display_mask;
-        u16 display_value;
-        if (payload->record_task != 0 && payload->completion_ready == 0)
-            break;
-        ProjectDefinitionRecordPosition(payload->record,
-                                         &payload->screen_x,&payload->screen_y);
-        ConfigureDefinitionResourceCoordinates(0,2,0,payload->screen_x,
-                                                (s16)((u16)payload->screen_y-32));
-        payload->resource = CreateDefinitionResource(0,&gDefinitionResourceRecord,0x3cf,6);
-        display_mask = ReadDefinitionDisplayMask(2);
-        display_value = gDefinitionDisplayShadow;
-        display_value |= display_mask;
-        gDefinitionDisplayShadow = display_value;
-        payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gDefinitionAuxiliarySequence,task);
-        payload->palette_task = CreateDefinitionPaletteTask(gDefinitionPaletteSequence,task);
-        payload->position_task = CreatePositionedDefinitionTaskAtPoint(
-            payload->screen_x,payload->screen_y,0,1,
-            gDefinitionPositionCounts[payload->type],payload->unknown_10,
-            gDefinitionPositionSequences[payload->type],task);
-        payload->setup_task = CreateDefinitionStageTask(gDefinitionSetupSequence,2,4,0,task);
-        event->state++;
+    case 0x100: {
+        u8 delay = 0x32;
+
+        func_080DE10C(work->object, 0x3C);
+        work->event_child = func_080DE4B0(work->object, &work->finished, 1,
+                                          -1, 0, delay, 0, task);
+        descriptor->phase++;
         break;
     }
-    case 258: {
-        u32 display_mask;
-        TaskNode *remaining_record;
-        u16 palette_zero;
-        u16 object_zero;
-        u32 tile_zero;
-        register u8 *destination asm("r1");
-        register u8 *shadow asm("r4");
-        payload->resource = PollAndReleaseDefinitionResource(payload->resource,0);
-        if (payload->resource != 0)
+    case 0x101:
+        if (work->event_child != 0 && work->finished == 0)
             break;
-        payload->auxiliary_task = PollAndReleaseDefinitionAuxiliary(payload->auxiliary_task);
-        if (payload->auxiliary_task != 0)
-            break;
-        display_mask = ReadDefinitionDisplayMask(2);
-        gDefinitionDisplayShadow &= ~display_mask;
-        payload->palette_task = PollAndReleaseDefinitionPalette(payload->palette_task);
-        if (payload->palette_task != 0)
-            break;
-        /* Preserve the original unconditional call and its native interface. */
-        payload->position_task = PollAndReleasePositionedDefinitionTask(payload->position_task);
-        if (payload->position_task != 0)
-            break;
-        remaining_record = PollAndReleaseDefinitionMotion(payload->record_task);
-        payload->record_task = remaining_record;
-        if (remaining_record != 0)
-            break;
-        palette_zero = (u32)remaining_record;
-        shadow = gDefinitionShadows;
-        destination = shadow;
-        /* Retain the initialized native destination before its control literal. */
-        asm("" : : "r" (destination));
-        CopyOrFillHalfwords(&palette_zero,destination,0x01000040);
-        object_zero = (u32)remaining_record;
-        asm("" : : "r" (shadow));
-        shadow += 512;
-        /* The updated base remains distinct from its next argument copy. */
-        asm("" : : "r" (shadow));
-        destination = shadow;
-        asm("" : : "r" (destination));
-        CopyOrFillHalfwords(&object_zero,destination,0x01000070);
-        tile_zero = (u32)remaining_record;
-        CopyOrFillFastWords(&tile_zero,gDefinitionTileTail,0x01000010);
-        event->state = 2;
+        func_080DBDC8(work->object, &work->x, &work->y);
+        func_080D49FC(0, 2, 0, work->x, work->y - 0x20);
+        work->sprite = func_080D4B64(0, data_088F1870, 0x3CF, 6);
+        {
+            u32 mask = func_080035A8(2);
+            u16 flags = g_control_flags_03000940.display;
+
+            flags |= mask;
+            g_control_flags_03000940.display = flags;
+        }
+        work->effect_child = func_080D3E9C(data_0894D690, task);
+        work->particle_child = func_080D4704(data_0894C5F0, task);
+        work->coordinate_child = func_080D6098(work->x, work->y, 0, 1,
+            data_08395AA8[work->style], work->outputs,
+            data_08395A4C[work->style], task);
+        work->record_child = func_080DFD8C(data_08395BAC, 2, 4, 0, task);
+        descriptor->phase++;
         break;
-    }
+    case 0x102:
+        work->sprite = func_080D4D2C(work->sprite, 0);
+        if (work->sprite)
+            break;
+        work->effect_child = func_080D3F08(work->effect_child);
+        if (work->effect_child)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        work->particle_child = func_080D4774(work->particle_child);
+        if (work->particle_child)
+            break;
+        work->coordinate_child = func_080D6134(work->coordinate_child);
+        if (work->coordinate_child)
+            break;
+        work->event_child = func_080DBA5C(work->event_child);
+        if (work->event_child)
+            break;
+        zero_a = 0;
+        buffer = data_03003920;
+        fill_halfwords(&zero_a, buffer, 0x01000040);
+        zero_b = 0;
+        buffer += 0x100;
+        fill_halfwords(&zero_b, buffer, 0x01000070);
+        zero_c = 0;
+        func_08141868(&zero_c, data_0600FFC0, 0x01000010);
+        descriptor->phase = 2;
+        break;
     }
     return 0;
 }
-
-asm("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.global gDefinitionTileTail\n.set gDefinitionTileTail,0x0600FFC0\n");

@@ -1,35 +1,107 @@
-#define ADDRESS_083A8C84 0x083a8c84
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08136DEC.c
+ * Original SHA-256: 19587f1124e9df5c18d332e821e21c93a76d2abeedd203a38931d372d63b3cc4
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned u32;
-struct Context {u8 pad0[0x8000];u16 palette0[256],palette1[256];u8 panel[0x21c];u32 field861c;u8 phase8620,active8621;u8 pad8622[0x895a-0x8622];u16 elapsed895a,duration895c;u8 lower895e,upper895f,zero8960,zero8961,flag8962,pad8963;u16 timer8964;u8 next8966,exit8967;u16 fade8968;u8 pad896a[0x8988-0x896a];u8 flag8988,pad8989[2],flag898b,repeat898c,flag898d,skip898e,frame898f,counter8990,counter8991,counter8992,pad8993[0x899c-0x8993];};
-extern struct Context *ctx;
-struct Keys {u16 held,pressed;};extern struct Keys keys;
+// Target: complete [0x08136DEC, 0x08137040), 596 bytes.
+typedef struct {
+    u8 unknown_0000[0x898b];
+    u8 timer;
+    u8 count;
+    u8 phase;
+    u8 skipped;
+} TitleState;
 
+extern TitleState *data_0200F3B0;
+extern u16 data_03000000[];
+extern const u8 data_083A8C84[];
+extern void *func_08147AD0(u16 first, u16 count, u16 duration);
+extern void func_08141540(u16 song_id);
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
+                          u32 value, u8 mode, u32 palette);
 
-extern void Draw(const void *,int,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
-extern void Fade(unsigned,unsigned,unsigned);
-extern void Service(unsigned);
+u32 func_08136DEC(void)
+{
+    s16 x = 65;
+    s16 y = 105;
+    u8 visible = 1;
 
-unsigned Registered39_00136DEC(void){
- u16 x=65;unsigned show=1;
- switch(ctx->flag898d){
- case 0:ctx->flag898b++;x=300-4*ctx->flag898b;if((short)x<=64){x=65;{struct Context *phase=ctx;phase->repeat898c=0;phase->flag898b=0;}ctx->flag898d++;}break;
- case 1:ctx->flag898b++;if(ctx->flag898b>34)show=0;if(ctx->flag898b>49){ctx->repeat898c++;ctx->flag898b=0;}if(ctx->repeat898c>7){{struct Context *phase=ctx;phase->repeat898c=0;phase->flag898b=0;}ctx->flag898d++;}break;
- case 2:ctx->flag898b++;x=65-4*ctx->flag898b;if((short)x < -100){{struct Context *phase=ctx;phase->repeat898c=0;phase->flag898b=0;}show=0;ctx->flag898d++;}break;
- case 3:show=0;ctx->flag898b++;if(ctx->flag898b>64){{struct Context *phase=ctx;phase->repeat898c=0;phase->flag898b=0;phase->flag898d=0;}}break;
- case 4:show=1;ctx->flag898b++;if(ctx->flag898b>5){Fade(336,16,15);ctx->flag898b=0;ctx->flag898d=5;}break;
- case 5:ctx->flag898b++;x=65-8*ctx->flag898b;if((short)x < -100){{struct Context *phase=ctx;phase->repeat898c=0;phase->flag898b=0;}return 1;}break;
- }
- if(show){
- register const void *asset asm("r0")=(void *)ADDRESS_083A8C84;
- register int draw_x asm("r1")=(short)x;
- register unsigned draw_y asm("r2")=105;
- register unsigned zero asm("r3")=0;
- asm("" : "+r"(asset),"+r"(draw_x),"+r"(draw_y),"+r"(zero));
- Draw(asset,draw_x,draw_y,zero,zero,zero,zero,zero,zero,zero,zero);
-}
- if((keys.pressed &8) && !ctx->skip898e){Service(153);ctx->skip898e=1;ctx->flag898d=4;ctx->flag898b=0;}
- return 0;
+    switch (data_0200F3B0->phase) {
+    case 0:
+        data_0200F3B0->timer++;
+        x = 300 - data_0200F3B0->timer * 4;
+        if (x <= 64) {
+            x = 65;
+            data_0200F3B0->timer = data_0200F3B0->count = 0;
+            data_0200F3B0->phase++;
+        }
+        break;
+    case 1:
+        data_0200F3B0->timer++;
+        if (data_0200F3B0->timer > 34)
+            visible = 0;
+        if (data_0200F3B0->timer > 49) {
+            data_0200F3B0->count++;
+            data_0200F3B0->timer = 0;
+        }
+        if (data_0200F3B0->count > 7) {
+            data_0200F3B0->timer = data_0200F3B0->count = 0;
+            data_0200F3B0->phase++;
+        }
+        break;
+    case 2:
+        data_0200F3B0->timer++;
+        x = 65 - data_0200F3B0->timer * 4;
+        if (x < -100) {
+            data_0200F3B0->timer = data_0200F3B0->count = 0;
+            visible = 0;
+            data_0200F3B0->phase++;
+        }
+        break;
+    case 3:
+        visible = 0;
+        data_0200F3B0->timer++;
+        if (data_0200F3B0->timer > 64) {
+            data_0200F3B0->phase = data_0200F3B0->timer = data_0200F3B0->count = 0;
+        }
+        break;
+    case 4:
+        visible = 1;
+        data_0200F3B0->timer++;
+        if (data_0200F3B0->timer > 5) {
+            func_08147AD0(336, 16, 15);
+            data_0200F3B0->timer = 0;
+            data_0200F3B0->phase = 5;
+        }
+        break;
+    case 5:
+        data_0200F3B0->timer++;
+        x = 65 - data_0200F3B0->timer * 8;
+        if (x < -100) {
+            data_0200F3B0->timer = data_0200F3B0->count = 0;
+            return 1;
+        }
+        break;
+    }
+
+    if (visible)
+        func_08001F34(data_083A8C84, x, y, 0, 0, 0, 0, 0, 0, 0, 0);
+
+    if (data_03000000[1] & 8) {
+        if (!data_0200F3B0->skipped) {
+            func_08141540(153);
+            data_0200F3B0->skipped = 1;
+            data_0200F3B0->phase = 4;
+            data_0200F3B0->timer = 0;
+        }
+    }
+    return 0;
 }

@@ -1,22 +1,21 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct SceneCommandOwner;
-extern void CreateSceneCoordinateRequest(struct SceneCommandOwner *, u8 unit_selector,
-                                         u8 path_selector, u8 delay, u8 tail);
-u32 ApplySceneCoordinatePathOperands(struct SceneCommandOwner *owner, const u8 *command)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08123580.c
+ * Original SHA-256: 19f38acf90ca12b3c1087b5a453b69b67804a1e9b023cb10ac863e2200da9bf9
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+void func_08127B40(void *context, u32 selector, u32 value,
+                  u32 low_nibble, u32 high_nibble);
+
+u32 func_08123580(void *context, const u8 *script)
 {
-    u8 unit_selector = command[1];
-    u8 path_selector = command[2];
-    u32 packed = command[4];
-    register u32 delay __asm__("r3") = 15;
-    u8 tail;
-    /* Preserve the original in-place argument mask without an extra packed copy.
-       Initialized read/write allocation constraint; no emitted instruction. */
-    asm("" : "+r"(delay));
-    delay &= packed;
-    /* Bind the initialized result at consumption without changing its byte domain. */
-    asm("" : : "r"(delay));
-    tail = packed >> 4;
-    CreateSceneCoordinateRequest(owner, unit_selector, path_selector, (u8)delay, tail);
+    func_08127B40(context, script[1], script[2], script[4] & 15,
+                  script[4] >> 4);
     return 0x115;
 }

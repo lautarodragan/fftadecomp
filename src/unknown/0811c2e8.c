@@ -1,128 +1,137 @@
-#define ADDRESS_083A6C10 0x083A6C10
-#define ADDRESS_0894DD84 0x0894DD84
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811C2E8.c
+ * Original SHA-256: f4ba64f5ce9b436caed680dfe7fda13a2617ac37c0c65efb6e576f9219848b72
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+// Target: complete [0x0811C2E8, 0x0811C50C), 548 bytes including literals.
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-struct SceneContext {u16 state;u8 unknown02[2];void *definition;u8 unknown08[12];u8 definition_id;};
-struct SceneInterpolation {u16 value;u8 unknown02[10];};
-struct SceneCoordinates {s16 x,y;};
-struct RecordLayerSceneSequence {
-    u8 variant,unknown01;u16 delay;s16 record_x,record_y;
-    void *record,*script;
-    struct SceneInterpolation horizontal,vertical;
-    void *resource,*overlay;
-};
-struct SceneDisplayShadow {u16 control;};
-extern struct SceneDisplayShadow gSceneDisplay;
-extern const struct SceneCoordinates gLayerSceneStartingCoordinates[2];
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *object;
+    u8 unknown_08[12];
+    u8 kind;
+} Command0811C2E8;
 
-extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
-extern void *StartRecordLayerResource(void*,u32,u32,u32,void*,void*,void*) asm("RetailCall_080DC1E8");
-extern void *PollRecordLayerResource(void*) asm("RetailCall_080DBA5C");
-extern u32 SceneLayerBaseFlags(void*) asm("RetailCall_08003A74");
-extern u32 SceneLayerFormatFlags(void*) asm("RetailCall_08003A80");
-extern u32 ApplySceneLayerSetup(u16,u32) asm("RetailCall_080034B8");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
-extern u32 ConvertSceneCoordinates(s16,s16,s16*,s16*) asm("RetailCall_0801C960");
-extern u32 ProjectRecordCoordinates(void*,s16,s16,s16*,s16*) asm("RetailCall_080DC224");
-extern u32 SetSceneLayerX(s16,u32) asm("RetailCall_08003508");
-extern u32 SetSceneLayerY(s16,u32) asm("RetailCall_08003558");
-extern u32 ReadRecordCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
-extern u32 InitializeSceneInterpolation(struct SceneInterpolation*,s32,s32,s32) asm("RetailCall_080E0608");
-extern void *StartSceneScript(const void*,void*) asm("RetailCall_080D3E9C");
-extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
-extern u32 AdvanceSceneInterpolation(struct SceneInterpolation*) asm("RetailCall_080E064C");
-extern u32 SceneInterpolationDone(struct SceneInterpolation*) asm("RetailCall_080E0690");
-extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
-extern u32 ClearSceneStage(void) asm("RetailCall_080D4020");
-extern u32 UpdateDefinitionRecordFlag(void*,u32) asm("RetailCall_080DBEB4");
-typedef char WorkSize[(sizeof(struct RecordLayerSceneSequence)==48)?1:-1];
-typedef char InterpolationSize[(sizeof(struct SceneInterpolation)==12)?1:-1];
-u32 AdvanceRecordLayerSceneSequence(void*,struct SceneContext*,struct RecordLayerSceneSequence*) asm("OriginalSceneDefinitionQuestion_0011C2E8");
-u32 AdvanceRecordLayerSceneSequence(void *owner,struct SceneContext *context,struct RecordLayerSceneSequence *work)
+typedef struct {
+    s16 current;
+    s16 unknown_02[5];
+} Motion0811C2E8;
+
+typedef struct {
+    u8 index;
+    u8 unknown_01;
+    u16 timer;
+    s16 x;
+    s16 y;
+    void *object;
+    void *effect;
+    Motion0811C2E8 first;
+    Motion0811C2E8 second;
+    void *task;
+    void *sprite;
+} State0811C2E8;
+
+typedef struct {
+    s16 x;
+    s16 y;
+} Point0811C2E8;
+
+extern const Point0811C2E8 data_083A6C18[];
+extern const u8 data_0894DD84[];
+extern const u8 data_083A6C10[];
+
+extern void func_080D35D8(void);
+extern void *func_080DC1E8(void *, u8, u8, u8, void *, void *, void *);
+extern void *func_080DBA5C(void *);
+extern u32 func_08003A74(u32 packed);
+extern u32 func_08003A80(u32 packed);
+extern void func_080034B8(u16 control, u8 layer);
+extern u16 func_080035A8(u8 layer);
+extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
+extern void func_080DC224(void *, s16, s16, s16 *, s16 *);
+extern void func_08003508(s16, u8);
+extern void func_08003558(s16, u8);
+extern void func_080DBDC8(void *, s16 *, s16 *);
+extern void func_080E0608(Motion0811C2E8 *, s16, s16, s16);
+extern void func_080E064C(Motion0811C2E8 *);
+extern u8 func_080E0690(Motion0811C2E8 *);
+extern void *func_080D3E9C(const void *, void *);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern void *func_080D3F08(void *);
+extern void func_080D4020(void);
+extern void func_080DBEB4(void *, u8);
+
+int func_0811C2E8(void *owner, Command0811C2E8 *command, State0811C2E8 *state)
 {
-    switch(context->state) {
+    s16 x;
+    s16 y;
+    s16 target_x;
+    s16 target_y;
+
+    switch (command->phase) {
     case 0:
-        work->variant=context->definition_id-120;
-        work->record=context->definition;
+        state->index = command->kind - 0x78;
+        state->object = command->object;
         break;
     case 1:
-        ResumeScene();
+        func_080D35D8();
         break;
-    case 256:
-        work->resource=StartRecordLayerResource(work->record,0,0,6,(void*)0x0600F9E0,(void*)0x06005000,owner);
-        context->state++;
+    case 0x100:
+        state->task = func_080DC1E8(state->object, 0, 0, 6,
+            (void *)0x0600F9E0, (void *)0x06005000, owner);
+        command->phase++;
         break;
-    case 257: {
-        s16 x,y,destination_x,destination_y;
-        const struct SceneCoordinates *coordinates;
-        u32 flags;
-        work->resource=PollRecordLayerResource(work->resource);
-        if(work->resource) break;
-        flags=SceneLayerBaseFlags((void*)0x06005000);
-        flags|=SceneLayerFormatFlags((void*)0x06008000);
-        ApplySceneLayerSetup((u16)flags,3);
-        {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
-            control|=mask;
-            gSceneDisplay.control=control;
-        }
-        {
-            /* Reuse the proven native root-before-index definition, with
-             * the actual initialized ROM object and no emitted instruction. */
-            register const struct SceneCoordinates *root asm("r0")=gLayerSceneStartingCoordinates;
-            asm("" : "+r"(root));
-            coordinates=(const struct SceneCoordinates *)((u32)(work->variant*sizeof(*root))+(u32)root);
-        }
-        ConvertSceneCoordinates(coordinates->x,coordinates->y,&x,&y);
-        ProjectRecordCoordinates(work->record,x,y,&x,&y);
-        y+=8;
-        SetSceneLayerX(x,3);
-        SetSceneLayerY(y,3);
-        ReadRecordCoordinates(work->record,&work->record_x,&work->record_y);
-        ProjectRecordCoordinates(work->record,work->record_x,work->record_y,&destination_x,&destination_y);
-        InitializeSceneInterpolation(&work->horizontal,x,destination_x,90);
-        InitializeSceneInterpolation(&work->vertical,y,destination_y,90);
-        work->script=StartSceneScript((void*)ADDRESS_0894DD84,owner);
-        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6C10,1,4,0,owner);
-        work->delay=40;
-        context->state++;
+    case 0x101:
+        state->task = func_080DBA5C(state->task);
+        if (state->task)
+            break;
+        func_080034B8(func_08003A74(0x06005000) | func_08003A80(0x06008000), 3);
+        g_control_flags_03000940.display |= func_080035A8(3);
+        func_0801C960(data_083A6C18[state->index].x,
+            data_083A6C18[state->index].y, &x, &y);
+        func_080DC224(state->object, x, y, &x, &y);
+        y += 8;
+        func_08003508(x, 3);
+        func_08003558(y, 3);
+        func_080DBDC8(state->object, &state->x, &state->y);
+        func_080DC224(state->object, state->x, state->y, &target_x, &target_y);
+        func_080E0608(&state->first, x, target_x, 90);
+        func_080E0608(&state->second, y, target_y, 90);
+        state->effect = func_080D3E9C(data_0894DD84, owner);
+        state->sprite = func_080DFD8C(data_083A6C10, 1, 4, 0, owner);
+        state->timer = 40;
+        command->phase++;
         break;
-    }
-    case 258: {
-        struct SceneInterpolation *horizontal;
-        if(work->delay) {
-            work->delay--;
-            if(work->delay) break;
+    case 0x102:
+        if (state->timer && --state->timer)
+            break;
+        func_080E064C(&state->first);
+        func_080E064C(&state->second);
+        func_08003508(state->first.current, 3);
+        func_08003558(state->second.current, 3);
+        if (func_080E0690(&state->first)) {
+            state->timer = 40;
+            command->phase++;
         }
-        horizontal=&work->horizontal;
-        AdvanceSceneInterpolation(horizontal);
-        AdvanceSceneInterpolation(&work->vertical);
-        SetSceneLayerX((s16)work->horizontal.value,3);
-        SetSceneLayerY((s16)work->vertical.value,3);
-        if(!(u8)SceneInterpolationDone(horizontal)) break;
-        work->delay=40;
-        context->state++;
         break;
-    }
-    case 259:
-        if(work->delay) {
-            work->delay--;
-            if(work->delay) break;
-        }
-        work->script=PollSceneScript(work->script);
-        if(work->script) break;
-        {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
-            control&=~mask;
-            gSceneDisplay.control=control;
-        }
-        ClearSceneStage();
-        UpdateDefinitionRecordFlag(work->record,1);
-        context->state=2;
+    case 0x103:
+        if (state->timer && --state->timer)
+            break;
+        state->effect = func_080D3F08(state->effect);
+        if (state->effect)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(3);
+        func_080D4020();
+        func_080DBEB4(state->object, 1);
+        command->phase = 2;
         break;
     }
     return 0;

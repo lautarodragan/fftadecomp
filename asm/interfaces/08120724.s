@@ -24,3 +24,9 @@
 .set gSceneControl, 0x03000940
 .global gScenePhase
 .set gScenePhase, 0x03003860
+.global func_0811EF58
+.thumb_set func_0811EF58, 0x0811ef59
+.global func_0811F5E0
+.thumb_set func_0811F5E0, 0x0811f5e1
+.global func_081204A8
+.thumb_set func_081204A8, 0x081204a9

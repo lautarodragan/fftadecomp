@@ -1,65 +1,104 @@
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_0839A81C 0x0839a81c
-#define ADDRESS_0839A834 0x0839a834
-#define ADDRESS_0839A8D0 0x0839a8d0
-#define ADDRESS_088F5BB0 0x088f5bb0
-#define ADDRESS_0894B658 0x0894b658
-#define ADDRESS_0894DB38 0x0894db38
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080F2874.c
+ * Original SHA-256: e0f4c4f96e1fbfcbd528f22ad9efbdc299c4404e25d7d6bfe2337d1cb6bbd087
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,pad;void *record;} Event;
-typedef struct Work {s16 x,y;u8 counter,pad[3];u32 data8;void *window,*blend,*script,*raster,*record,*aux;} Work;
-u32 RemainingBand43_000F2874(void *,Event *,Work *);
-void *RetailCall_080d6098(s32,s32,u32,u32,u32,void *,const void *,void *);void RetailCall_080d7220(const void *,u32,u32,s32,s32,u32);
-void *RetailCall_080d3e9c(const void *,void *);void RetailCall_080d3f84(void *,u32,u32);void *RetailCall_080d4704(const void *,void *);
-void *RetailCall_080d98d4(u32,u32,u32,u32,const void *,void *);void *RetailCall_080dfd8c(const void *,u32,u32,u32,void *);
-void *RetailCall_080d3f08(void *);u32 RetailCall_080035a8(u32);void *RetailCall_080d6134(void *);void *RetailCall_080d4774(void *);void *RetailCall_080d9b64(void *);
-u32 RemainingBand43_000F2874(void *parent,Event *event,Work *work)
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    u32 input;
+} Descriptor080F2874;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u8 counter;
+    u8 unknown_05[3];
+    u8 unknown_08[4];
+    void *effect;
+    void *timeline;
+    void *child_14;
+    void *child_18;
+    u32 input;
+    void *result;
+} Payload080F2874;
+
+extern u16 g_control_flags_03000940;
+extern u32 func_080035A8(u8 index);
+extern void *func_080D6098(s16 x, s16 y, u16 value, u8 flags,
+                         u16 mode, void *field, const void *resource,
+                         void *parent);
+extern void func_080D7220(const void *resource, u8 bank, u8 channel,
+                        s16 x, s16 y, u16 extra);
+extern void *func_080D3E9C(const void *resource, void *parent);
+extern void func_080D3F84(void *task, u8 first, u8 second);
+extern void *func_080D4704(const void *resource, void *parent);
+extern void *func_080D98D4(u8 channel, u16 value, u16 first, u16 second,
+                         const void *resource, void *parent);
+extern void *func_080DFD8C(const void *resource, u8 mode, u16 flags,
+                         u16 value, void *parent);
+extern void *func_080D3F08(void *task);
+extern void *func_080D6134(void *task);
+extern void *func_080D4774(void *task);
+extern void *func_080D9B64(void *task);
+
+/* Target: complete [0x080F2874, 0x080F29B2), 318 bytes, including
+ * 280 code bytes, 32 literal bytes and six internal alignment bytes.
+ * The address at +08 is passed without an inferred pointee type or extent. */
+u32 func_080F2874(void *task, Descriptor080F2874 *descriptor,
+                  Payload080F2874 *payload)
 {
-    s32 phase=event->phase;
-    s32 next_phase;
-    switch(phase) {
+    switch (descriptor->phase) {
     case 0:
-        work->record=event->record;work->x=120;work->y=96;
+        payload->input = descriptor->input;
+        payload->x = 120;
+        payload->y = 96;
         break;
-    case 256: {
-        register u32 counter_zero asm("r4");
-        register s32 advanced_phase asm("r0");
-        void *blend;
-        work->window=RetailCall_080d6098(work->x,work->y,0,1,1,&work->data8,(void*)ADDRESS_0839A81C,parent);
-        RetailCall_080d7220((void*)ADDRESS_088F5BB0,1,3,(s16)((u16)work->x-48),160,({counter_zero=0;asm("" : "+r"(counter_zero));counter_zero;}));
-        blend=RetailCall_080d3e9c((void*)ADDRESS_0894DB38,parent);work->blend=blend;RetailCall_080d3f84(blend,8,255);
-        work->script=RetailCall_080d4704((void*)ADDRESS_0894B658,parent);
-        work->raster=RetailCall_080d98d4(3,0,1,1,(void*)ADDRESS_0839A834,parent);
-        work->aux=RetailCall_080dfd8c((void*)ADDRESS_0839A8D0,1,4,0,parent);
-        work->counter=counter_zero;
-        advanced_phase=event->phase+1;
-        asm("" : "+r"(advanced_phase));
-        next_phase=advanced_phase;
-        goto store_phase;
-    }
-    case 257: {
-        void *blend;
-        ++work->counter;
-        blend=RetailCall_080d3f08(work->blend);work->blend=blend;
-        if(!blend) {
-            void *window;
-            *(u16*)ADDRESS_03000940&=~RetailCall_080035a8(3);
-            window=RetailCall_080d6134(work->window);work->window=window;
-            if(!window) {
-                void *script=RetailCall_080d4774(work->script);work->script=script;
-                if(!script) {
-                    void *raster=RetailCall_080d9b64(work->raster);work->raster=raster;
-                    if(!raster) {next_phase=event->phase+1;goto store_phase;}
-                }
-            }
+    case 0x100:
+        payload->effect = func_080D6098((s16)payload->x, (s16)payload->y,
+                                      0, 1, 1, payload->unknown_08,
+                                      (const void *)0x0839A81C, task);
+        func_080D7220((const void *)0x088F5BB0, 1, 3,
+                     (s16)(payload->x - 48), 160, 0);
+        payload->timeline = func_080D3E9C((const void *)0x0894DB38, task);
+        func_080D3F84(payload->timeline, 8, 0xFF);
+        payload->child_14 = func_080D4704((const void *)0x0894B658, task);
+        payload->child_18 = func_080D98D4(3, 0, 1, 1,
+                                        (const void *)0x0839A834, task);
+        payload->result = func_080DFD8C((const void *)0x0839A8D0,
+                                       1, 4, 0, task);
+        payload->counter = 0;
+        descriptor->phase++;
+        break;
+    case 0x101:
+        payload->counter++;
+        payload->timeline = func_080D3F08(payload->timeline);
+        if (payload->timeline)
+            break;
+        {
+            u32 mask = func_080035A8(3);
+            g_control_flags_03000940 &= ~mask;
         }
+        payload->effect = func_080D6134(payload->effect);
+        if (payload->effect)
+            break;
+        payload->child_14 = func_080D4774(payload->child_14);
+        if (payload->child_14)
+            break;
+        payload->child_18 = func_080D9B64(payload->child_18);
+        if (payload->child_18)
+            break;
+        descriptor->phase++;
         break;
-    }
-    case 258:
-        next_phase=2;
-store_phase:
-        event->phase=next_phase;
+    case 0x102:
+        descriptor->phase = 2;
         break;
     }
     return 0;

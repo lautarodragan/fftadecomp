@@ -22,3 +22,9 @@
 .set gClearingStageDefinitions, 0x08395b94
 .global gDefinitionShadows
 .set gDefinitionShadows, 0x03003920
+.global data_0600FFC0
+.set data_0600FFC0, 0x0600ffc0
+.global data_08395B94
+.set data_08395B94, 0x08395b94
+.global data_08395B98
+.set data_08395B98, 0x08395b98

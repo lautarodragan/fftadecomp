@@ -16,3 +16,9 @@
 .set scene_mode, 0x0200f390
 .global scene_screen_token
 .set scene_screen_token, 0x0200f3c0
+.global func_0813FD78
+.thumb_set func_0813FD78, 0x0813fd79
+.global func_081413F8
+.thumb_set func_081413F8, 0x081413f9
+.global func_0814143C
+.thumb_set func_0814143C, 0x0814143d

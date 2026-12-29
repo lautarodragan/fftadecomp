@@ -1,24 +1,19 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-extern void MergeScenePaths_081257D0(u32 first_slot, u32 second_slot, u32 destination_slot);
-u32 ApplyScenePathMergeOperands(void *unused_context, const u8 *command)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08123564.c
+ * Original SHA-256: 3385da78be7de0f62b5ca8d79fdb8ab0cb5c7b2412320249faa27b72b2de6860
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+void func_081257D0(u8 column, u8 row, u8 value);
+
+u32 func_08123564(void *context, const u8 *script)
 {
-    register const u8 *operands __asm__("r2") = command;
-    register u32 packed __asm__("r1");
-    register u32 first_slot __asm__("r0");
-    u32 destination_slot;
-    /* Keep the initialized command snapshot while R1 becomes the packed
-       operand and then the upper nibble. These empty constraints emit no code. */
-    asm("" : "+r"(operands));
-    packed = operands[1];
-    asm("" : : "r"(packed));
-    first_slot = 15;
-    asm("" : "+r"(first_slot));
-    first_slot &= packed;
-    asm("" : : "r"(first_slot));
-    packed >>= 4;
-    asm("" : : "r"(packed));
-    destination_slot = operands[2];
-    MergeScenePaths_081257D0(first_slot, packed, destination_slot);
+    func_081257D0(script[1] & 0xF, script[1] >> 4, script[2]);
     return 0x110;
 }

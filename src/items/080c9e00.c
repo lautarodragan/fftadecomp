@@ -1,90 +1,72 @@
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned int u32;
-struct Unit {
-    u32 identity;
-    u8 reserved_04[2];
-    u8 category;
-    u8 reserved_07[255];
-    u8 reset;
-    u8 reserved_107;
-};
-extern struct Unit gPrimaryUnits[];
-extern u32 NextRandom(void);
-extern int SignedModulo(int dividend, int divisor);
-extern const u32 gCandidateWords_085680DC[];
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080C9E00.c
+ * Original SHA-256: 7829bf9826322f28ce204da80f81b21d5c82c236ae77ead374539b98167d189a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-void CoreConsumer_000C9E00(struct Unit *unit)
+typedef struct {
+    u32 value;
+    u8 unknown_04[2];
+    u8 selector;
+    u8 unknown_07[0xFF];
+    u8 cleared;
+    u8 unknown_107;
+} SceneRecord;
+
+typedef struct {
+    u8 unknown_00[0x80];
+    SceneRecord first[24];
+    u8 unknown_1940[0x1684];
+    SceneRecord second[12];
+} SceneState;
+
+extern u8 g_state_02000000[];
+extern const u32 g_table_085680DC[];
+u32 func_08002804(void);
+s32 func_08142950(s32 numerator, s32 denominator);
+
+/* Complete [0x080C9E00, 0x080C9ED8): 216 bytes. */
+void func_080C9E00(void *object)
 {
-    int retries=3;
-    register struct Unit *primary asm("r9");
-    register struct Unit *secondary asm("r10");
-    register u8 *root asm("r8");
-    int base, range, index;
-    u32 candidate;
-    struct Unit *cursor;
-    primary=gPrimaryUnits;
-    asm("" : "+r"(primary));
-    {
-        register struct Unit *secondary_base asm("r1") = (struct Unit *)((u8 *)primary+0x2f44);
-        asm("" : "+r"(secondary_base));
-        secondary=secondary_base;
-    }
-    asm("" : "+r"(secondary));
-    root=(u8 *)primary-128;
-    asm("" : "+r"(root));
-    goto choose;
-retry:
-    if (--retries == -1)
-        goto assigned;
-choose:
-    if (unit->category>5) {
-        base=500;
-        range=225;
-    } else if (unit->category==4) {
-        base=310;
-        range=190;
-    } else {
-        base=0;
-        range=310;
-    }
-    {
-        u32 byte_offset = (u32)(base + SignedModulo((s16)NextRandom(), range)) * sizeof(u32);
-        candidate = *(const u32 *)((const u8 *)gCandidateWords_085680DC + byte_offset);
-    }
-    index=0;
-    {
-        register struct Unit *first_read asm("r1")=primary;
-        asm("" : "+r"(first_read));
-        if (first_read->identity!=candidate) {
-        cursor=(struct Unit *)(root+128);
-        do {
-            ++cursor;
-            ++index;
-            if (index>23)
+    SceneRecord *record = object;
+    u32 value;
+    s32 attempts;
+    s32 base;
+    s32 count;
+    s32 index;
+
+    attempts = 3;
+    do {
+        if (record->selector > 5) {
+            base = 500;
+            count = 225;
+        } else if (record->selector == 4) {
+            base = 310;
+            count = 190;
+        } else {
+            base = 0;
+            count = 310;
+        }
+        value = g_table_085680DC[base + func_08142950((s16)func_08002804(), count)];
+        for (index = 0; index < 24; index++) {
+            if (((SceneState *)g_state_02000000)->first[index].value == value)
                 break;
-        } while (cursor->identity!=candidate);
-    }
-    }
-    if (index!=24)
-        goto retry;
-    index=0;
-    {
-        register struct Unit *first_read asm("r1")=secondary;
-        asm("" : "+r"(first_read));
-        if (first_read->identity!=candidate) {
-        cursor=(struct Unit *)(root+0x2fc4);
-        do {
-            ++cursor;
-            ++index;
-            if (index>11)
+        }
+        if (index != 24)
+            continue;
+        for (index = 0; index < 12; index++) {
+            if (((SceneState *)g_state_02000000)->second[index].value == value)
                 break;
-        } while (cursor->identity!=candidate);
-    }
-    }
-    if (index!=12)
-        goto retry;
-assigned:
-    unit->identity=candidate;
-    unit->reset=0;
+        }
+        if (index == 12)
+            break;
+    } while (--attempts != -1);
+    record->value = value;
+    record->cleared = 0;
 }

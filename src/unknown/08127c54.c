@@ -1,50 +1,56 @@
-#include "engine/tasks/task_tree.h"
-typedef signed int s32;
-struct SceneCommandOwner {
-    u8 unaccessed_00[6];
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08127C54.c
+ * Original SHA-256: 33fb8f4236777ebf59eea02db9b3814a5614c9a04150c58e2fa11640ca4e8348
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Complete [0x08127C54, 0x08127C94): 64 bytes including callback literal.
+ * The eight-byte argument arrives by value in r1/r2. */
+typedef struct {
+    u8 unknown_00[6];
     u8 complete;
-    u8 unaccessed_07;
-    TaskNode *parent;
-};
-struct SceneHeightEventTemplate {
-    u32 unassigned_phase;
-    struct SceneCommandOwner *owner;
-    s32 height_delta;
-    u32 unassigned_12;
-    u32 unassigned_16;
-    u16 unit_selector;
-    u16 mode;
-    u16 duration;
-    u16 unassigned_26;
-};
-typedef char EventExtent[sizeof(struct SceneHeightEventTemplate)==28?1:-1];
-typedef char SelectorOffset[(u32)&(((struct SceneHeightEventTemplate *)0)->unit_selector)==20?1:-1];
-typedef char DurationOffset[(u32)&(((struct SceneHeightEventTemplate *)0)->duration)==24?1:-1];
-extern u32 ProcessSceneActorHeightTransition(TaskNode *,u16 *,void *);
-extern TaskNode *CreateSceneCommandTask(TaskCallback,u16,const u32 *,TaskNode *);
-void CreateSceneActorHeightTransition(struct SceneCommandOwner *owner,
-                                     s32 packed_height,u32 packed_duration)
+    u8 unknown_07;
+    void *parent;
+} Owner08127C54;
+
+typedef struct {
+    u8 first;
+    u8 second;
+    s16 value;
+    u16 unknown_04;
+    u16 third;
+} Args08127C54;
+
+typedef struct {
+    u32 unknown_00;
+    Owner08127C54 *owner;
+    s32 value;
+    u8 unknown_0C[8];
+    u16 first;
+    u16 second;
+    u16 third;
+    u16 unknown_1A;
+} Request08127C54;
+
+typedef u32 (*TaskCallback08127C54)(void *, void *, void *);
+extern u32 func_08127A1C(void *, void *, void *);
+extern void *func_08121B8C(TaskCallback08127C54, u16, void *, void *);
+
+void func_08127C54(Owner08127C54 *owner, Args08127C54 args)
 {
-    struct SceneHeightEventTemplate event;
-    struct SceneHeightEventTemplate *fields;
-    register u32 projection __asm__("r0");
-    owner->complete=0;
-    event.owner=owner;
-    event.height_delta=packed_height>>16;
-    fields=&event;
-    /* Initialized destructive projections retain the native working register
-       and the one real event base; these constraints emit no instructions. */
-    projection=(u32)packed_height<<24;
-    asm("" : "+r"(projection) : "r"(fields));
-    projection>>=24;
-    fields->unit_selector=projection;
-    projection=(u32)packed_height>>8;
-    asm("" : "+r"(projection));
-    fields->mode=(u8)projection;
-    projection=packed_duration>>16;
-    asm("" : "+r"(projection));
-    fields->duration=projection;
-    /* Only the initialized transport fields belong to this producer. */
-    CreateSceneCommandTask((TaskCallback)ProcessSceneActorHeightTransition,320,
-                          (const u32 *)&event,owner->parent);
+    Request08127C54 request;
+
+    owner->complete = 0;
+    request.owner = owner;
+    request.value = args.value;
+    request.first = args.first;
+    request.second = args.second;
+    request.third = args.third;
+    func_08121B8C(func_08127A1C, 0x140, &request, owner->parent);
 }

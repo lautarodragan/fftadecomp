@@ -1,31 +1,39 @@
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed int s32;
-struct UnitPositionView { u8 unknown00[246]; s8 x; s8 y; s8 component_f8; };
-extern u32 CollectBattleUnitEquipmentItems(const struct UnitPositionView *,u16 *) __asm__("RetailCall_0812f0d8");
-extern u32 ComputePositionedAvoidanceComplement(const struct UnitPositionView *,const struct UnitPositionView *,u32,s32,s32,s32,s32,s32,u32,u32) __asm__("RetailCall_0812c7f4");
-extern u32 UnitStateEAHasBit1(const struct UnitPositionView *) __asm__("RetailCall_080cda64");
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812C8DC.c
+ * Original SHA-256: 05e901f64287127ab6bb20bbe0b3937c4e132952ae0e9e96abc1a2ba0bdeccf8
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/positioned_equipment.h"
 
+extern s32 func_0812F0D8(const void *unit, u16 *entries);
 
-u32 EvaluatePrimaryEquipmentBattleValue(const struct UnitPositionView *source,const struct UnitPositionView *target,u8 choice) __asm__("CoreContinuation_0012C8DC");
-u32 EvaluatePrimaryEquipmentBattleValue(const struct UnitPositionView *source,const struct UnitPositionView *target,u8 choice)
+/* Inlined copy of func_0812EF94 (src/0812EF94.c). */
+static inline s32 positioned_chance(struct Unit *source, struct Unit *target, u16 entry,
+                                    u8 mode, u8 option)
 {
-    u16 item_ids[2];
-    u32 value;
-    u32 selected_item;
-    register u32 choice_flag __asm__("r2");
-    u32 enabled;
-    CollectBattleUnitEquipmentItems(source,item_ids);
-    selected_item=item_ids[0];
-    /* Consume the initialized equipment snapshot before forming the choice flag. */
-    asm("" : "+r"(selected_item));
-    choice_flag=0;
-    if (choice==1) choice_flag=1;
-    /* The initialized choice flag is consumed as outgoing stack argument eight. */
-    asm("" : "+r"(choice_flag));
-    enabled=1;
-    value=ComputePositionedAvoidanceComplement(source,target,selected_item,source->x,source->y,target->x,target->y,target->component_f8,choice_flag,enabled);
-    if (value != 0 && (u8)UnitStateEAHasBit1(target))
-        value=100;
-    return value;
+    s32 result = func_0812C7F4(source, target, entry, (s8)source->x, (s8)source->y,
+                               (s8)target->x, (s8)target->y, (s8)target->direction,
+                               mode, option);
+
+    if (result != 0 && func_080CDA64(target))
+        result = 100;
+    return result;
+}
+
+/* 0812C8DC..0812C95E, 130 bytes. */
+s32 func_0812C8DC(const void *source, const void *target, u32 mode, u32 unused)
+{
+    u8 position_mode = mode;
+    u16 entries[2];
+    u16 entry;
+
+    func_0812F0D8(source, entries);
+    entry = entries[0];
+    return positioned_chance((struct Unit *)source, (struct Unit *)target, entry,
+                             position_mode == 1, 1);
 }

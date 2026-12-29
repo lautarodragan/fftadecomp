@@ -38,3 +38,15 @@
 .set gDefinitionStageSequences, 0x08395adc
 .global gFollowingStageSequence
 .set gFollowingStageSequence, 0x08395b7c
+.global data_08395A4C
+.set data_08395A4C, 0x08395a4c
+.global data_08395AA8
+.set data_08395AA8, 0x08395aa8
+.global data_08395ADC
+.set data_08395ADC, 0x08395adc
+.global data_08395B7C
+.set data_08395B7C, 0x08395b7c
+.global func_080DF9AC
+.thumb_set func_080DF9AC, 0x080df9ad
+.global func_080E0CC4
+.thumb_set func_080E0CC4, 0x080e0cc5

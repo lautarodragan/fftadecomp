@@ -1,93 +1,149 @@
-#define ADDRESS_0836D4BC 0x0836d4bc
-#define ADDRESS_083A3D20 0x083a3d20
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811584C.c
+ * Original SHA-256: dc555434c235a00ba7df8a27b9d938f331b5f7ab45b72149bf0385a4bd4b5189
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/effect_task.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,unknown2;void *record;u32 word8,word12,word16;u16 mode,unknown22;u32 word24;} Event;
-typedef struct Config {u16 unknown0,value;u8 unknown4[5];u8 flag;u8 unknown10[10];} Config;
-typedef struct Work {u8 mode,delay,count,index;void *record,*actor,*handles[4];Config configuration;} Work;
-typedef void *(*CopyFunction)(void*,const void*,u32);
-u32 RetailCall_080d8858(void*,u16);
-void *RetailCall_08142250(void*,const void*,u32,CopyFunction);
-void *RetailCall_080dd4b4(void*,u8);
-u32 RetailCall_080db838(const void*);
-u32 RetailCall_080d8b4c(void);
-void *RetailCall_080dba5c(void*);
-void *RetailCall_080dd4a4(void*,u8);
-void *RetailCall_080dcfe4(void*,const void*,u8,u16,u16,void*,u16);
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *actor;
+    u8 unknown_08[0xC];
+    u16 variant;
+} Descriptor0811584C;
 
-s32 RemainingBand43_0011584C(void *parent,Event *event,Work *work)
+typedef struct {
+    u16 flags;
+    u16 variant;
+    u8 unknown_04[5];
+    u8 mode;
+    u8 unknown_0a[10];
+} EffectSettings0811584C;
+
+typedef struct {
+    u8 variant;
+    u8 delay;
+    u8 count;
+    u8 index;
+    void *actor;
+    void *object;
+    void *children[4];
+    EffectSettings0811584C settings;
+} Payload0811584C;
+
+typedef void (*CopyBuffer0811584C)(void *destination, const void *source,
+                                 u32 size);
+
+extern CopyBuffer0811584C const data_0836D4BC[];
+extern const EffectSettings0811584C data_083A3D20;
+extern u8 func_080D8858(void *actor, u16 index);
+extern void *func_080DD4B4(void *actor, u8 index);
+extern void func_080DB838(void *object);
+extern u8 func_080D8B4C(void);
+extern void *func_080DBA5C(void *child);
+extern void *func_080DD4A4(void *actor, u8 index);
+
+
+/* Target [0x0811584C, 0x08115A1C), 464 bytes. */
+u32 func_0811584C(void *task, Descriptor0811584C *descriptor,
+                  Payload0811584C *payload)
 {
-    switch((s32)event->phase) {
+    u8 index;
+
+    switch (descriptor->phase) {
     case 0:
-        work->mode=event->mode;
-        work->record=event->record;
-        work->count=RetailCall_080d8858(work->record,0);
-        if(work->count==0) break;
-        (*(CopyFunction*)ADDRESS_0836D4BC)(&work->configuration,(const void*)ADDRESS_083A3D20,20);
-        switch(work->mode) {
-        case 0: break;
-        case 1: work->configuration.value=7;break;
-        case 2: work->configuration.value=6;goto set_flag;
-        case 3:
-            work->configuration.value=2;
-        set_flag:
-            work->configuration.flag=1;
+        payload->variant = descriptor->variant;
+        payload->actor = descriptor->actor;
+        payload->count = func_080D8858(payload->actor, 0);
+        if (!payload->count)
             break;
-        case 4: work->configuration.value=4;break;
+        data_0836D4BC[0](&payload->settings, &data_083A3D20,
+                         sizeof(payload->settings));
+        switch (payload->variant) {
+        case 0:
+            break;
+        case 1:
+            payload->settings.variant = 7;
+            break;
+        case 2:
+            payload->settings.variant = 6;
+            payload->settings.mode = 1;
+            break;
+        case 3:
+            payload->settings.variant = 2;
+            payload->settings.mode = 1;
+            break;
+        case 4:
+            payload->settings.variant = 4;
+            break;
         }
-        work->actor=RetailCall_080dd4b4(work->record,work->index);
-        RetailCall_080db838(work->actor);
+        payload->object = func_080DD4B4(payload->actor, payload->index);
+        func_080DB838(payload->object);
         break;
-    case 1: break;
-    case 256: {
-        u8 index;
-        u32 variant,next,parity;
-        register u32 target_index asm("r2");
-        void *cell,*child;
-        if(work->count==0) {event->phase=259;break;}
-        if((u8)RetailCall_080d8b4c()!=0) break;
-        index=0;
-        do {
-            work->handles[index]=RetailCall_080dba5c(work->handles[index]);
-            index++;
-        } while(index<=3);
-        cell=RetailCall_080dd4a4(work->record,work->index);
-        target_index=work->index;
-        /* Actual post-call index; short R2 lifetime ends at mask consumption. */
-        asm("" : "+r"(target_index));
-        parity=target_index&1;
-        variant=2;
-        if(parity!=0) variant=4;
-        child=RetailCall_080dcfe4(cell,&work->configuration,12-(target_index&6),0,variant|8,parent,0);
-        work->handles[work->index&3]=child;
-        next=work->index+1;
-        work->index=next;
-        if((u8)next==work->count) event->phase=259;
-        else {work->delay=30;event->phase++;}
+    case 1:
         break;
-    }
-    case 257: {
-        u32 remaining=work->delay-1;
-        work->delay=remaining;
-        if((u8)remaining!=0) break;
-        work->actor=RetailCall_080dd4b4(work->record,work->index);
-        RetailCall_080db838(work->actor);
-        event->phase=256;
+    case 0x100:
+        if (!payload->count) {
+            descriptor->phase = 0x103;
+            break;
+        }
+        if (func_080D8B4C())
+            break;
+        {
+            void *object;
+            void *child;
+            s32 parity;
+            u16 flags;
+
+            for (index = 0; index < 4; index++)
+                payload->children[index] = func_080DBA5C(payload->children[index]);
+            object = func_080DD4A4(payload->actor, payload->index);
+            parity = payload->index & 1;
+            flags = 2;
+            if (parity != 0)
+                flags = 4;
+            child = func_080DCFE4(object, &payload->settings,
+                12 - (payload->index & 6), 0, flags | 8, task, 0);
+            payload->children[payload->index & 3] = child;
+        }
+        payload->index++;
+        if (payload->index == payload->count) {
+            descriptor->phase = 0x103;
+        } else {
+            payload->delay = 30;
+            descriptor->phase++;
+        }
         break;
-    }
-    case 258: event->phase++;break;
-    case 259: {
-        u32 all_done=1;
-        u8 index=0;
-        do {
-            void *child=RetailCall_080dba5c(work->handles[index]);
-            work->handles[index]=child;
-            if(child!=0) all_done=0;
-            index++;
-        } while(index<=3);
-        if(all_done!=0) event->phase=2;
+    case 0x101:
+        if (--payload->delay == 0) {
+            payload->object = func_080DD4B4(payload->actor, payload->index);
+            func_080DB838(payload->object);
+            descriptor->phase = 0x100;
+        }
         break;
-    }
+    case 0x102:
+        descriptor->phase++;
+        break;
+    case 0x103:
+        {
+            u8 done = 1;
+
+            for (index = 0; index < 4; index++) {
+                payload->children[index] = func_080DBA5C(payload->children[index]);
+                if (payload->children[index] != 0)
+                    done = 0;
+            }
+            if (done)
+                descriptor->phase = 2;
+        }
+        break;
     }
     return 0;
 }

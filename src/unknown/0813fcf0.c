@@ -1,38 +1,52 @@
-#define ADDRESS_03003920 0x03003920
-#define ADDRESS_0896BDEC 0x0896bdec
-#define ADDRESS_08998140 0x08998140
-#define ADDRESS_08999134 0x08999134
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0813FCF0.c
+ * Original SHA-256: 4ceb1242e2888c37993501fb07595e3af134f0de76aaf62809d6b8e2542ba751
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-struct DisplayShadow { u8 unknown00[14]; volatile u16 half14,half16; };
-struct SceneState { u32 unknown00[5]; u32 word20; };
-extern struct DisplayShadow SceneDisplayShadow;
-extern struct SceneState CurrentSceneState;
-extern void *CurrentSceneResourceContext;
-extern u32 SceneResourceFormat;
-extern void InitializeResourceBlock(void *,const void *,u32,u32);
-extern u32 QuerySceneResource(void *,const void *);
-extern void TransferSceneResource(void *,void *,u32);
-extern void InitializeSceneResourceObject(const void *,u32,u32,u32,u32);
-void InitializeAuthoredSceneResources(void)
+// Complete target [0x0813FCF0, 0x0813FD78): 136 bytes, 41 instructions.
+// Target bytes: 70b581b01549c88900261548c881088a14480882144805681448154c15490368201c602202f09cfac03c26801249281cc5f68cfb021c11495202d20a281c01f09bfd0f480f4949690096d2220f23fff7e5fe01b070bc01bc004700004009000378ff0000f0ff0000b0f30002bcd436082039000340819908ecbd96080024000634919908800e0003
+
+typedef struct {
+    u16 *control;
+    u16 *horizontal_offset;
+    u16 *vertical_offset;
+    u8 unknown_0C;
+    u8 unknown_0D;
+    u8 *tiles;
+    u16 *destination;
+} DisplayRecord;
+
+typedef void (*BufferCopier)(void *, const void *, u32);
+extern u8 *data_0200F3B0;
+extern u16 data_03003860[];
+extern DisplayRecord data_03000E80;
+extern BufferCopier const data_0836D4BC[];
+extern const u16 data_08998140[];
+extern const u8 data_0896BDEC[];
+extern u8 data_06002400[];
+extern const u16 data_08999134[];
+extern u32 func_0800543C(void *destination, const void *source);
+extern void func_08141868(const void *, void *, u32);
+extern void func_0813FB0C(const u16 *, u16 *, u16, u8, u16);
+
+void func_0813FCF0(void)
 {
-    struct DisplayShadow *shadow=&SceneDisplayShadow;
-    u32 zero;
-    void *context;
-    u32 cache_address;
-    u32 resource_word;
-    const u32 *format_address;
-    shadow->half14=0xff78;
-    zero=0;
-    shadow->half16=0xfff0;
-    context=CurrentSceneResourceContext;
-    format_address=&SceneResourceFormat;
-    asm("" : "+r"(format_address));
-    cache_address=ADDRESS_03003920;
-    asm("" : "+r"(cache_address));
-    InitializeResourceBlock((void *)cache_address,(const void *)ADDRESS_08998140,96,*format_address);
-    *(u16 *)(cache_address-192)=zero;
-    resource_word=QuerySceneResource(context,(const void *)ADDRESS_0896BDEC);
-    TransferSceneResource(context,(void *)0x06002400,(resource_word<<9)>>11);
-    InitializeSceneResourceObject((const void *)ADDRESS_08999134,CurrentSceneState.word20,210,15,zero);
+    u8 *buffer;
+    u32 size;
+
+    g_control_flags_03000940.bg1hofs = -136;
+    g_control_flags_03000940.bg1vofs = -16;
+    buffer = data_0200F3B0;
+    data_0836D4BC[0](data_03003860 + 0x60, data_08998140, 0x60);
+    data_03003860[0] = 0;
+    size = func_0800543C(buffer, data_0896BDEC);
+    func_08141868(buffer, data_06002400, (size & 0x7FFFFF) >> 2);
+    func_0813FB0C(data_08999134, data_03000E80.destination, 210, 15, 0);
 }

@@ -1,39 +1,52 @@
-#include "battle/interfaces/0812f48c_bindings.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812F48C.c
+ * Original SHA-256: 6b935e0c231393ed489b467b9b3bb7127c3f31c564f92cd95bc6a3c53df47cbd
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-static inline int ClassifyAbility(u16 ability_id)
+typedef struct Unit Unit;
+extern u32 func_080CCD50(u16 identifier, u8 field);
+extern u8 func_080CD50C(const Unit *unit);
+extern s32 func_080CA7A4(u16 identifier, u8 selector);
+
+static inline u8 alternate_field(u16 identifier)
 {
-    register int result asm("r0");
-    if (ability_id == 0 || GetAbilityProperty(ability_id, 29) != 0)
-        result=0;
-    else
-        result=1;
-    asm("" : "+r"(result));
-    return result;
+    if (identifier == 0 || func_080CCD50(identifier, 29))
+        return 0;
+    return 1;
 }
 
-/* Slot B selects an optional factor; property results stay full-width. */
-s16 CoreContinuation_0012F48C(const u8 *unit, s16 input_value, u16 ability_id, u16 item_id)
+/* Target: complete [0x0812F48C, 0x0812F528), 156 bytes, 72 instructions. */
+s16 func_0812F48C(const Unit *unit, s16 value, u16 identifier, u16 fallback,
+                  u16 unused)
 {
-    s32 value = input_value;
-    int ability_class;
-    ability_class = ClassifyAbility(ability_id);
-    switch (ReadAbilitySlotBValue(unit)) {
+    s32 result = value;
+    u32 category = alternate_field(identifier);
+
+    switch (func_080CD50C(unit)) {
     case 1:
-        if (ability_class == 0)
-            value = (s32)((u32)value * 307U) >> 8;
+        if (category == 0)
+            result = (result * 307) >> 8;
         break;
     case 3:
-        if (ability_class == 1)
-            value = (s32)((u32)value * 307U) >> 8;
+        if (category == 1)
+            result = (result * 307) >> 8;
         break;
     case 4:
-        if (ability_id != 0 && GetAbilityProperty(ability_id, 2) != 0)
-            value = (s32)((u32)value * 332U) >> 8;
+        if (identifier != 0 && func_080CCD50(identifier, 2))
+            result = (result * 332) >> 8;
         break;
     case 7:
-        if (ability_id == 0 && item_id != 0 && GetItemProperty(item_id, 6) == 1)
-            value = (s32)((u32)value * 307U) >> 8;
+        if (identifier == 0 && fallback != 0 &&
+            func_080CA7A4(fallback, 6) == 1)
+            result = (result * 307) >> 8;
         break;
     }
-    return value;
+    return result;
 }

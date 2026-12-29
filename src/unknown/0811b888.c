@@ -1,146 +1,139 @@
-#define ADDRESS_083A6B04 0x083A6B04
-#define ADDRESS_083A6B1C 0x083A6B1C
-#define ADDRESS_088F46CC 0x088F46CC
-#define ADDRESS_0894DDAC 0x0894DDAC
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811B888.c
+ * Original SHA-256: 72521274605097da02c2284cfb839aefe92b6134ef2431b3c1492af6af33859a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+// Target: complete [0x0811B888, 0x0811BB06), 638 bytes, 269 instructions,
+// including three literal pools.
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-struct SceneContext {u16 state;};
-struct SceneInterpolation {u16 value;u8 unknown02[10];};
-struct PairedSceneSequence {
-    u16 delay;s16 x,y;u16 unknown06;
-    void *script,*effects[2],*transition;
-    struct SceneInterpolation vertical,first_radius,second_radius;
-    void *overlay;
-};
-struct ScenePalette {u8 unknown00[194];u16 sequence_color;};
-struct SceneDisplayShadow {
-    u16 control;u8 unknown02[56];
-    volatile u8 byte58,byte59,byte60,byte61,byte62,byte63,byte64,byte65;
-    volatile u8 byte66,byte67,byte68;u8 unknown69[5];volatile u8 byte74;
-};
-extern struct ScenePalette gScenePalette;
-extern struct SceneDisplayShadow gSceneDisplay;
+typedef struct {
+    u16 phase;
+} Event;
 
-extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
-extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
-extern void *PollTransition(void*) asm("RetailCall_080D7ABC");
-extern u32 LoadSceneContent(const void*,u32,u32,u32,u32,u32) asm("RetailCall_080D7220");
-extern void *StartSceneScript(const void*,void*) asm("RetailCall_080D3E9C");
-extern void *CreateSceneEffect(u32,u32,u32,void*) asm("RetailCall_080DAB84");
-extern u32 SceneWindowMask(u32) asm("RetailCall_080035D0");
-extern u32 SetSceneEffectMode(void*,u32) asm("RetailCall_080D9BA8");
-extern u32 InitializeSceneInterpolation(struct SceneInterpolation*,s32,s32,s32) asm("RetailCall_080E0608");
-extern u32 ConvertSceneCoordinates(s16,s16,s16*,s16*) asm("RetailCall_0801C960");
-extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
-extern u32 AdvanceSceneInterpolation(struct SceneInterpolation*) asm("RetailCall_080E064C");
-extern u32 SetSceneEffectDimensions(void*,s16,s16,u32,u32) asm("RetailCall_080DAC80");
-extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
-extern u32 RestoreSceneStage(u32,u32,u32,u32) asm("RetailCall_080DBED4");
-extern void *DeleteSceneEffect(void*) asm("RetailCall_080D9B64");
-typedef char WorkSize[(sizeof(struct PairedSceneSequence)==64)?1:-1];
-typedef char InterpolationSize[(sizeof(struct SceneInterpolation)==12)?1:-1];
-u32 AdvanceStaggeredPairedSceneSequence(void*,struct SceneContext*,struct PairedSceneSequence*) asm("OriginalSceneDefinitionQuestion_0011B888");
-u32 AdvanceStaggeredPairedSceneSequence(void *owner,struct SceneContext *context,struct PairedSceneSequence *incoming_work)
+typedef struct {
+    s16 value;
+    u16 unknown_02;
+    int unknown_04;
+    int unknown_08;
+} Motion;
+
+typedef struct {
+    u16 timer;
+    s16 x;
+    s16 y;
+    u16 unknown_06;
+    void *timeline;
+    void *bar[2];
+    void *startup;
+    Motion third;
+    Motion first;
+    Motion second;
+    void *record_task;
+} State;
+
+extern u16 data_03003860[][16];
+extern const u8 data_083A6B04[];
+extern const u8 data_083A6B1C[];
+extern const u8 data_088F46CC[];
+extern const u8 data_0894DDAC[];
+
+extern void *func_080D7A70(const void *, u8, void *);
+extern void func_080D35D8(void);
+extern void *func_080D7ABC(void *);
+extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
+extern void *func_080D3E9C(const void *, void *);
+extern void *func_080D3F08(void *);
+extern void *func_080DAB84(int, int, int, void *);
+extern void func_080D9BA8(void *, u8);
+extern void *func_080D9B64(void *);
+extern void func_080E0608(Motion *, s16, s16, s16);
+extern void func_080E064C(Motion *);
+extern void func_080DAC80(void *, s16, s16, u16, u16);
+extern void func_0801C960(s16, s16, s16 *, s16 *);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern u16 func_080035D0(u8);
+extern u32 func_080035A8(u8);
+extern void func_080DBED4(u32, u32, u32, void *);
+
+u32 func_0811B888(void *owner, Event *event, State *s)
 {
-    /* Native copies the initialized incoming R2 work pointer into R6 here. */
-    register struct PairedSceneSequence *work asm("r6")=incoming_work;
-    asm("" : "+r"(work));
-    switch(context->state) {
+    void **bar;
+
+    switch (event->phase) {
     case 0:
-        work->transition=StartTransition((void*)ADDRESS_083A6B04,2,owner);
-        gScenePalette.sequence_color=0x396D;
+        s->startup = func_080D7A70(data_083A6B04, 2, owner);
+        data_03003860[6][1] = 0x396D;
         break;
     case 1:
-        ResumeScene();
+        func_080D35D8();
         break;
-    case 256: {
-        void *pending;
-        void **effects;
-        pending=PollTransition(work->transition);
-        work->transition=pending;
-        if(pending) break;
-        LoadSceneContent((void*)ADDRESS_088F46CC,0,2,0,(u32)pending,(u32)pending);
-        work->script=StartSceneScript((void*)ADDRESS_0894DDAC,owner);
-        effects=work->effects;
-        work->effects[0]=CreateSceneEffect(1,0,0,owner);
-        effects[1]=CreateSceneEffect(0,0,0,owner);
-        gSceneDisplay.byte59=(u8)(u32)pending;
-        gSceneDisplay.byte58=(u8)(u32)pending;
-        gSceneDisplay.byte63=(u8)(u32)pending;
-        gSceneDisplay.byte62=160;
-        gSceneDisplay.byte61=(u8)(u32)pending;
-        gSceneDisplay.byte60=(u8)(u32)pending;
-        gSceneDisplay.byte65=(u8)(u32)pending;
-        gSceneDisplay.byte64=160;
-        gSceneDisplay.byte66=63&~SceneWindowMask(2);
-        gSceneDisplay.byte67=63;
-        gSceneDisplay.byte68=63&~SceneWindowMask(2);
-        gSceneDisplay.control|=0x6000;
-        SetSceneEffectMode(work->effects[0],1);
-        SetSceneEffectMode(effects[1],1);
-        InitializeSceneInterpolation(&work->first_radius,0,120,40);
-        InitializeSceneInterpolation(&work->second_radius,0,120,32);
-        work->delay=8;
-        InitializeSceneInterpolation(&work->vertical,0,5,32);
-        ConvertSceneCoordinates(208,264,&work->x,&work->y);
-        work->overlay=StartSceneOverlay((void*)ADDRESS_083A6B1C,1,4,0,owner);
-        context->state++;
+    case 0x100:
+        s->startup = func_080D7ABC(s->startup);
+        if (s->startup != 0)
+            break;
+        func_080D7220(data_088F46CC, 0, 2, 0, 0, 0);
+        s->timeline = func_080D3E9C(data_0894DDAC, owner);
+        bar = s->bar;
+        bar[0] = func_080DAB84(1, 0, 0, owner);
+        bar[1] = func_080DAB84(0, 0, 0, owner);
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xa0;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = 0xa0;
+        g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(2);
+        g_control_flags_03000940.winin_hi = 0x3f;
+        g_control_flags_03000940.winout_lo = 0x3f & ~func_080035D0(2);
+        g_control_flags_03000940.display |= 0x6000;
+        func_080D9BA8(bar[0], 1);
+        func_080D9BA8(bar[1], 1);
+        func_080E0608(&s->first, 0, 0x78, 0x28);
+        func_080E0608(&s->second, 0, 0x78, 0x20);
+        s->timer = 8;
+        func_080E0608(&s->third, 0, 5, 0x20);
+        func_0801C960(0xd0, 0x108, &s->x, &s->y);
+        s->record_task = func_080DFD8C(data_083A6B1C, 1, 4, 0, owner);
+        event->phase++;
         break;
-    }
-    case 257: {
-        AdvanceSceneInterpolation(&work->first_radius);
-        {
-            register void *effect asm("r0")=work->effects[0];
-            register s32 effect_x asm("r1")=work->x;
-            register s32 effect_y asm("r2")=work->y;
-            u16 radius;
-            asm("" : : "r"(effect), "r"(effect_x), "r"(effect_y));
-            radius=work->first_radius.value;
-            SetSceneEffectDimensions(effect,effect_x,effect_y,radius,(u16)((s16)radius>>1));
+    case 0x101:
+        func_080E064C(&s->first);
+        func_080DAC80(s->bar[0], s->x, s->y, s->first.value,
+                      (u16)(s->first.value >> 1));
+        if (s->timer) {
+            s->timer--;
+        } else {
+            func_080E064C(&s->second);
+            func_080E064C(&s->third);
+            func_080DAC80(s->bar[1], s->x, (s16)(s->y - s->third.value),
+                          s->second.value, (u16)(s->second.value >> 1));
         }
-        {
-        u16 delay=work->delay;
-        if(delay) work->delay=delay-1;
-        else {
-            AdvanceSceneInterpolation(&work->second_radius);
-            AdvanceSceneInterpolation(&work->vertical);
-            {
-                register void *effect asm("r0")=work->effects[1];
-                register s32 effect_x asm("r1")=work->x;
-                register s32 effect_y asm("r2")=(s16)(work->y-work->vertical.value);
-                u16 radius;
-                asm("" : : "r"(effect), "r"(effect_x), "r"(effect_y));
-                radius=work->second_radius.value;
-                SetSceneEffectDimensions(effect,effect_x,effect_y,radius,(u16)((s16)radius>>1));
-            }
-        }
-        }
-        work->script=PollSceneScript(work->script);
-        if(work->script) break;
-        {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
-            register u32 zero asm("r3");
-            control&=~mask;
-            zero=0;
-            asm("" : "+r"(zero));
-            control&=0x9FFF;
-            gSceneDisplay.control=control;
-            gSceneDisplay.byte74=zero;
-        }
-        RestoreSceneStage(0,0,0,0);
-        context->state++;
+        s->timeline = func_080D3F08(s->timeline);
+        if (s->timeline != 0)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        g_control_flags_03000940.display &= 0x9fff;
+        g_control_flags_03000940.bldcnt_lo = 0;
+        func_080DBED4(0, 0, 0, 0);
+        event->phase++;
         break;
-    }
-    case 258:
-        work->effects[0]=DeleteSceneEffect(work->effects[0]);
-        if(work->effects[0]) break;
-        work->effects[1]=DeleteSceneEffect(work->effects[1]);
-        if(work->effects[1]) break;
-        context->state=2;
+    case 0x102:
+        s->bar[0] = func_080D9B64(s->bar[0]);
+        if (s->bar[0] != 0)
+            break;
+        s->bar[1] = func_080D9B64(s->bar[1]);
+        if (s->bar[1] != 0)
+            break;
+        event->phase = 2;
         break;
     }
     return 0;

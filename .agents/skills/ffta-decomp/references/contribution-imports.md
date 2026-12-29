@@ -85,6 +85,17 @@ Counterexample: files that compile to a frame-pointer prologue
 (`push {r7, lr}; mov r7, sp`, e.g. `0x080004B0`, `0x0800058C`) belong to a
 different build profile and do not match at `-O2`; they are not near misses.
 
+Re-check pinned modules too, not only uncovered and mixed ones. On
+2026-12-29, 118 of lane F's 128 kind-c modules with `register asm` pins or
+empty asm barriers had an upstream `ee15e505` file at the same address, and
+every one was exact without any `asm`; besides the usual adjustments they
+needed two more upstream headers in `pin-ee15e505`, `.set` bindings for
+upstream's `g_object_<address>`/`g_table_<address>` names, and two array
+initializers replaced by their ROM constants. An imported file compiled
+unchanged keeps origin `upstream_import`, which the ledger refresh does not
+regenerate: add its `data/upstream-imports.*` entry and the index row's
+`upstream_*` fields by hand (`tests/test_upstream_imports.py` checks both).
+
 ## Deliver a reviewable change
 
 Submit source, required headers/bindings, selection/index updates and compact

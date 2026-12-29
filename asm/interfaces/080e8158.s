@@ -54,3 +54,25 @@
 .thumb_set ResolveRecord, 0x080dd749
 .global ScriptSequences
 .set ScriptSequences, 0x08397f60
+.global data_08397F2C
+.set data_08397F2C, 0x08397f2c
+.global data_08397F38
+.set data_08397F38, 0x08397f38
+.global data_08397F3C
+.set data_08397F3C, 0x08397f3c
+.global data_08397F48
+.set data_08397F48, 0x08397f48
+.global data_08397F50
+.set data_08397F50, 0x08397f50
+.global data_08397F5C
+.set data_08397F5C, 0x08397f5c
+.global data_08397F60
+.set data_08397F60, 0x08397f60
+.global data_08397F6C
+.set data_08397F6C, 0x08397f6c
+.global data_08397F78
+.set data_08397F78, 0x08397f78
+.global data_08397F8C
+.set data_08397F8C, 0x08397f8c
+.global data_08397FB0
+.set data_08397FB0, 0x08397fb0

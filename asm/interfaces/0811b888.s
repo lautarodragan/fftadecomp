@@ -38,3 +38,15 @@
 .set gSceneDisplay, 0x03000940
 .global gScenePalette
 .set gScenePalette, 0x03003860
+.global data_083A6B04
+.set data_083A6B04, 0x083a6b04
+.global data_083A6B1C
+.set data_083A6B1C, 0x083a6b1c
+.global data_0894DDAC
+.set data_0894DDAC, 0x0894ddac
+.global func_080035D0
+.thumb_set func_080035D0, 0x080035d1
+.global func_080DAB84
+.thumb_set func_080DAB84, 0x080dab85
+.global func_080DAC80
+.thumb_set func_080DAC80, 0x080dac81

@@ -36,3 +36,17 @@
 .set StageLayerKinds, 0x083a7950
 .global StageRasterChild_0811FD75
 .thumb_set StageRasterChild_0811FD75, 0x0811fd75
+.global data_083A7928
+.set data_083A7928, 0x083a7928
+.global data_083A793C
+.set data_083A793C, 0x083a793c
+.global data_083A7950
+.set data_083A7950, 0x083a7950
+.global data_083A7955
+.set data_083A7955, 0x083a7955
+.global data_083A795A
+.set data_083A795A, 0x083a795a
+.global data_083A7960
+.set data_083A7960, 0x083a7960
+.global func_0811FD74
+.thumb_set func_0811FD74, 0x0811fd75

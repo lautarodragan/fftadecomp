@@ -1,11 +1,47 @@
-/* SpriteSizeTable is the IWRAM copy of the OAM size table (0x03006D28, part
- * of the block CpuSet copies from 0x08A38ADC to 0x03005F28). */
+/* DecodeSpriteBounds (0x08A38FC8, 300 bytes), part of the IWRAM block that
+ * 0808F74C copies from 0x08A38ADC to 0x03005F28: for each piece of a sprite
+ * packet placed at (x, y), optionally mirrored, it stores the piece's
+ * rectangle (top, bottom, left, right) to `bounds`, and returns the piece
+ * count (0 for an empty packet).
+ *
+ * The packet and piece types are those of EmitSpriteEntries
+ * (src/graphics/08a39458.c), taken from shubshub's matched sibling at
+ * 0x08A3915C (src/vendor/shubshub/08a3915c.c, imported from
+ * https://github.com/shubshub/fftadecomp commit f6df61ff, src/08A3915C.c).
+ * The header is read three times (0x08A38FEC, 0x08A39000 and 0x08A390D0,
+ * each as two ldrb), hence the volatile qualifier on its pointer: without
+ * it agbcc keeps the count in a stack slot. */
 #include "ffta/types.h"
 
 typedef struct {
-    u16 width;
-    u16 height;
+    u16 count;
+} __attribute__((packed)) SpritePacketHeader;
+
+typedef union {
+    struct {
+        u32 y : 8;
+        u32 unknown_01 : 6;
+        u32 shape : 2;
+        u32 x : 9;
+        u32 unknown_03 : 5;
+        u32 size : 2;
+        u16 unknown_04;
+    } __attribute__((packed)) field;
+    struct {
+        u16 attr0;
+        u16 attr1;
+        u16 attr2;
+    } __attribute__((packed)) word;
+} __attribute__((packed)) SpritePiece;
+
+typedef struct {
+    s16 width;
+    s16 height;
 } SpriteDimensions;
+
+/* The IWRAM copy of the OAM size table (0x03006D28), indexed by
+ * shape * 4 + size. */
+extern const SpriteDimensions SpriteSizeTable[16];
 
 typedef struct {
     s32 top;
@@ -14,113 +50,46 @@ typedef struct {
     s32 right;
 } SpriteBounds;
 
-extern const SpriteDimensions SpriteSizeTable[];
-
-s32 DecodeSpriteBounds(const volatile u8 *stream, u32 origin_x, u32 origin_y,
-                       u8 flip_x, u8 flip_y, SpriteBounds *bounds)
+s32 DecodeSpriteBounds(const u8 *packet, s32 x, s32 y, u8 flip_x, u8 flip_y,
+                       SpriteBounds *bounds)
     asm("Embedded42_00A38FC8");
 
-s32 DecodeSpriteBounds(const volatile u8 *stream, u32 origin_x, u32 origin_y,
-                       u8 flip_x, u8 flip_y, SpriteBounds *bounds)
+s32 DecodeSpriteBounds(const u8 *packet, s32 x, s32 y, u8 flip_x, u8 flip_y,
+                       SpriteBounds *bounds)
 {
-    const volatile u8 *entry = stream + 2;
-    u16 remaining;
+    const SpritePiece *piece;
+    s16 n;
+    const SpriteDimensions *size;
+    s16 px, py;
 
-    if ((stream[0] | (stream[1] << 8)) == 0)
+    piece = (const SpritePiece *)(packet + 2);
+    if (((const volatile SpritePacketHeader *)packet)->count == 0)
         return 0;
+    for (n = ((const volatile SpritePacketHeader *)packet)->count; n > 0;
+         n--, piece++) {
+        size = &SpriteSizeTable[piece->field.shape * 4 + piece->field.size];
 
-    remaining = stream[0] | (stream[1] << 8);
-    if ((s16)remaining > 0) {
-        u32 shifted_count;
+        px = piece->field.x;
+        if (px & 0x100)
+            px |= 0xFF00;
+        if (flip_x)
+            px = x - px - size->width;
+        else
+            px = px + x;
 
-        do {
-            register const SpriteDimensions *size asm ("r4");
-            register u32 table_offset asm ("r1");
-            u16 x;
-            u16 y;
-            register u32 packed_y asm ("r2");
-            register u32 y_work asm ("r1");
-            register u32 x_work asm ("r1");
-            register u32 x_test asm ("r0");
-            register u32 packed_x asm ("r3");
-            u32 x_low;
-            register u32 x_high asm ("r0");
+        py = piece->field.y;
+        if (py & 0x80)
+            py |= 0xFF80;
+        if (flip_y)
+            py = y - py - size->height;
+        else
+            py = py + y;
 
-            table_offset = ((entry[1] >> 6) * 4 + (entry[3] >> 6)) * sizeof(*size);
-            asm ("" : "+r" (table_offset));
-            size = (const SpriteDimensions *)((const u8 *)SpriteSizeTable + table_offset);
-            asm volatile ("" : : "r" (size));
-            x_low = entry[2];
-            x_high = entry[3];
-            asm volatile ("" : : "r" (x_high));
-            x_high &= 1;
-            packed_x = (x_high << 8) | x_low;
-            asm volatile ("" : : "r" (packed_x));
-            x_work = packed_x;
-            asm ("" : "+r" (x_work));
-            x_test = x_work;
-            asm ("" : "+r" (x_test));
-            x_test &= 0x100;
-            asm ("" : "+r" (x_test));
-            if (x_test) {
-                register u32 sign_fill asm ("r3") = 0xffffff00u;
-                register u32 fill_operand asm ("r0");
-                asm ("" : "+r" (sign_fill));
-                fill_operand = sign_fill;
-                asm ("" : "+r" (fill_operand));
-                x_work |= fill_operand;
-                asm ("" : "+r" (x_work));
-                fill_operand = x_work << 16;
-                asm ("" : "+r" (fill_operand));
-                packed_x = fill_operand >> 16;
-            }
-            if (flip_x) {
-                register s32 displacement asm ("r0") = (s16)packed_x;
-                asm ("" : "+r" (displacement));
-                x = origin_x - displacement - size->width;
-            } else {
-                register s32 displacement asm ("r0") = (s16)packed_x;
-                asm ("" : "+r" (displacement));
-                x = displacement + origin_x;
-            }
-
-            packed_y = entry[0];
-            asm ("" : "+r" (packed_y));
-            y_work = packed_y;
-            asm ("" : "+r" (y_work));
-            if (0x80 & y_work) {
-                register s32 sign_fill asm ("r2") = -128;
-                register u32 fill_operand asm ("r0");
-                asm ("" : "+r" (sign_fill));
-                fill_operand = sign_fill;
-                asm ("" : "+r" (fill_operand));
-                y_work |= fill_operand;
-                asm ("" : "+r" (y_work));
-                fill_operand = y_work << 16;
-                asm ("" : "+r" (fill_operand));
-                packed_y = fill_operand >> 16;
-            }
-            if (flip_y) {
-                register s32 displacement asm ("r0") = (s16)packed_y;
-                asm ("" : "+r" (displacement));
-                y = origin_y - displacement - size->height;
-            } else {
-                register s32 displacement asm ("r0") = (s16)packed_y;
-                asm ("" : "+r" (displacement));
-                y = displacement + origin_y;
-            }
-
-            bounds->left = (s16)x;
-            bounds->right = (s16)x + (s16)size->width;
-            bounds->top = (s16)y;
-            bounds->bottom = (s16)y + (s16)size->height;
-            bounds++;
-            shifted_count = (u32)remaining << 16;
-            shifted_count += 0xffff0000;
-            entry += 6;
-            remaining = shifted_count >> 16;
-        } while ((s32)shifted_count > 0);
+        bounds->left = px;
+        bounds->right = px + size->width;
+        bounds->top = py;
+        bounds->bottom = py + size->height;
+        bounds++;
     }
-
-    return (s16)(stream[0] | (stream[1] << 8));
+    return (s16)((const volatile SpritePacketHeader *)packet)->count;
 }

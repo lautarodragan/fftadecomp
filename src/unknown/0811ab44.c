@@ -1,71 +1,108 @@
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_0894D97C 0x0894d97c
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811AB44.c
+ * Original SHA-256: 477d80ca7fa5150a2b0c823bd81962337b3854419d7424978c11fbca57471183
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;};
-struct Work {u16 delay;u8 unknown2[6];void *aux;struct Ramp first,second;void *child1,*child2;u32 unknown44;};
-typedef char WorkSize[sizeof(struct Work)==48?1:-1];
-struct Shadow {u16 control;u8 unknown2[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63;volatile s8 b64;volatile u8 b65,b66,b67,b68;u8 unknown69[5];volatile u8 b74;};
-#define SHADOW ((struct Shadow *)ADDRESS_03000940)
-extern void InitializeRamp(struct Ramp *,u16,u16,u16);
-extern void AdvanceRamp(struct Ramp *);
-extern u32 RampComplete(struct Ramp *);
-extern void *CreateObject(u8,u8,u8,void *);
-extern void SetChildFlag(void *,u32);
-extern void *CreateAux(const void *,void *);
-extern void ApplyCoordinates(void *,u16,u16,u16);
-extern void *PollChild(void *);
-extern void *PollAux(void *);
-u32 AdvanceAuthoredPairedWindow(void *,u16 *,struct Work *) asm("RemainingBand43_0011AB44");
-u32 AdvanceAuthoredPairedWindow(void *parent,u16 *phase,struct Work *work)
+/* Target: complete [0x0811AB44, 0x0811ACF2), 430 bytes including literals. */
+struct Descriptor0811AB44 {
+    u16 phase;
+};
+
+struct Interpolation0811AB44 {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+};
+
+struct Payload0811AB44 {
+    u16 delay;
+    u8 unknown_02[6];
+    void *child;
+    struct Interpolation0811AB44 first_motion;
+    struct Interpolation0811AB44 second_motion;
+    void *first_window;
+    void *second_window;
+};
+
+extern const u8 data_0894D97C[];
+extern void func_080E0608(struct Interpolation0811AB44 *, s16, s16, s16);
+extern void func_080E064C(struct Interpolation0811AB44 *);
+extern u8 func_080E0690(struct Interpolation0811AB44 *);
+extern void *func_080DAB84(u8, s16, s16, void *);
+extern void func_080D9BA8(void *, u8);
+extern void *func_080D3E9C(const void *, void *);
+extern void func_080DAC40(void *, s16, s16, u16);
+extern void *func_080D9B64(void *);
+extern void *func_080D3F08(void *);
+
+u32 func_0811AB44(void *task, struct Descriptor0811AB44 *descriptor,
+                  struct Payload0811AB44 *payload)
 {
-    switch(*phase) {
-    case 0:break;
-    case 256:
-        SHADOW->b66=31;SHADOW->b67=63;SHADOW->b68=31;
-        SHADOW->b59=0;SHADOW->b58=0;SHADOW->b63=0;SHADOW->b62=255;
-        SHADOW->b61=0;SHADOW->b60=0;SHADOW->b65=0;SHADOW->b64=-1;
-        SHADOW->control|=0x6000;
-        InitializeRamp(&work->first,0,160,36);
-        InitializeRamp(&work->second,0,160,30);
-        work->delay=6;
-        work->child1=CreateObject(1,0,0,parent);
-        work->child2=CreateObject(0,0,0,parent);
-        SetChildFlag(work->child1,1);
-        SetChildFlag(work->child2,1);
-        work->aux=CreateAux((const void *)ADDRESS_0894D97C,parent);
-        ++*phase;
+    switch (descriptor->phase) {
+    case 0:
+    case 1:
         break;
-    case 257: {
-        struct Ramp *first=&work->first;
-        struct Ramp *second;
-        u32 delay;
-        register u32 loaded_delay asm("r0");
-        AdvanceRamp(first);
-        ApplyCoordinates(work->child1,120,64,work->first.value);
-        loaded_delay=work->delay;
-        asm("" : "+r"(loaded_delay));
-        delay=loaded_delay;
-        if(delay!=0) {work->delay=loaded_delay-1;break;}
-        second=&work->second;
-        AdvanceRamp(second);
-        ApplyCoordinates(work->child2,120,64,work->second.value);
-        if((u8)RampComplete(first) && (u8)RampComplete(second)) {
-            SHADOW->b74=delay;
-            SHADOW->control&=0x9fff;
-            ++*phase;
+    case 0x100:
+        g_control_flags_03000940.winin_lo = 31;
+        g_control_flags_03000940.winin_hi = 63;
+        g_control_flags_03000940.winout_lo = 31;
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xFF;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = 0xFF;
+        g_control_flags_03000940.display |= 0x6000;
+        func_080E0608(&payload->first_motion, 0, 160, 36);
+        func_080E0608(&payload->second_motion, 0, 160, 30);
+        payload->delay = 6;
+        payload->first_window = func_080DAB84(1, 0, 0, task);
+        payload->second_window = func_080DAB84(0, 0, 0, task);
+        func_080D9BA8(payload->first_window, 1);
+        func_080D9BA8(payload->second_window, 1);
+        payload->child = func_080D3E9C(data_0894D97C, task);
+        descriptor->phase++;
+        break;
+    case 0x101:
+        func_080E064C(&payload->first_motion);
+        func_080DAC40(payload->first_window, 120, 64,
+                     payload->first_motion.current);
+        if (payload->delay != 0) {
+            payload->delay--;
+            break;
+        }
+        func_080E064C(&payload->second_motion);
+        func_080DAC40(payload->second_window, 120, 64,
+                     payload->second_motion.current);
+        if (func_080E0690(&payload->first_motion) &&
+            func_080E0690(&payload->second_motion)) {
+            g_control_flags_03000940.bldcnt_lo = 0;
+            g_control_flags_03000940.display &= 0x9fff;
+            descriptor->phase++;
         }
         break;
-    }
-    case 258:
-        work->child1=PollChild(work->child1);
-        if(work->child1)break;
-        work->child2=PollChild(work->child2);
-        if(work->child2)break;
-        work->aux=PollAux(work->aux);
-        if(!work->aux)*phase=2;
+    case 0x102:
+        payload->first_window = func_080D9B64(payload->first_window);
+        if (payload->first_window == 0) {
+            payload->second_window = func_080D9B64(payload->second_window);
+            if (payload->second_window == 0) {
+                payload->child = func_080D3F08(payload->child);
+                if (payload->child == 0)
+                    descriptor->phase = 2;
+            }
+        }
         break;
     }
     return 0;

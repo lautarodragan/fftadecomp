@@ -1,107 +1,97 @@
-#include "saves/interfaces/08121a48_bindings.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08121A48.c
+ * Original SHA-256: eea75a1bd4236d845ff2123c068cbe8e18f57f35c0aa0e0fca63bd595969812f
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-extern u8 SceneSaveImage[] asm("gEwramBase");
-extern u8 *SceneModeOwnerCell asm("gSceneLifecycle");
-extern u8 SceneModeRuntimeBytes[] asm("gSceneRuntimeBase");
+/* 0x08121A48..0x08121B64: 284 bytes.
+ * 10b506480068007b01380c2800d97ae0800003494018006887460000cc5901026c1a1208f21a
+ * 1208aa1a12084e1b1208bc1a1208001b12084e1b1208001b1208e41a12084e1b12084e1b1208
+ * 4e1b1208281b1208a01a120844200121a7f766fd31e003f059fd0249092008704be0000090f3
+ * 0002002009f773fd064c231c94331988054808400022042108431880227039e0000090f30002
+ * feff000075f74af9012178f7b9fb03f0e5fd02490020087029e0000090f300020548064a8118
+ * 0978054bc01801700549122008701be0000000000002902100009121000090f3000208200121
+ * a7f748fd00f7b4ffa220e7f6e1ffe8f649fa07489430028880235b00191c1143018004480168
+ * 0020087310bc01bc004790f30002cc590102
+ */
 
+typedef struct {
+    u8 unknown_00[0x2190];
+    u8 value_2190;
+    u8 value_2191;
+} State08121A48;
 
-void CoreRegion_00121A48(void)
-{
-    u8 *state_owner;
+typedef struct {
+    void *manager;
+    void *allocation;
+    void *task;
+    u8 action;
+} ScriptContext08121A48;
+
+typedef struct {
     u8 mode;
+    u8 unknown_01[0x93];
     u16 flags;
-    u8 copied_byte;
-    u32 context;
+} ModeState08121A48;
 
-    {
-    register u8 *mode_owner asm("r0") = SceneModeOwnerCell;
-    asm("" : "+r"(mode_owner));
-    mode = mode_owner[12];
-    }
-    switch (mode) {
+extern State08121A48 g_state_02000000;
+extern ScriptContext08121A48 *data_020159CC;
+extern ModeState08121A48 g_state_0200F390;
+extern void func_080C9574(u16 bitIndex, u16 enabled);
+extern void func_080C95C0(u16 index, u32 value);
+extern void func_08125560(void);
+extern void func_0802B5A8(u32 value);
+extern void *func_08096D7C(void);
+extern void func_0809A260(void *object, u32 value);
+extern void func_081256BC(void);
+extern void func_08022A9C(void);
+extern void func_08009AFC(u16 event);
+extern void func_08009FD0(void);
+
+/* Complete [0x08121A48, 0x08121B64): 284 bytes. */
+void func_08121A48(void)
+{
+    switch (data_020159CC->action) {
     case 13:
-        SetGameFlag(68, 1);
-        goto publish_eighteen;
+        func_080C9574(0x44, 1);
+        g_state_0200F390.mode = 0x12;
+        break;
     case 2:
-        EnterSceneMode();
-        SceneModeRuntimeBytes[0] = 9;
+        func_08125560();
+        g_state_0200F390.mode = 9;
         break;
     case 4:
-        {
-        register u8 *status_base asm("r4");
-        register u16 *flags_address asm("r3");
-        register u32 old_flags asm("r1");
-        register u32 masked_flags asm("r0");
-        register u32 clear_value asm("r2");
-        BeginSceneAction(0);
-        status_base = SceneModeRuntimeBytes;
-        asm("" : "+r"(status_base));
-        flags_address = (u16 *)(status_base + 148);
-        asm("" : "+r"(flags_address));
-        old_flags = *flags_address;
-        asm("" : "+r"(old_flags));
-        masked_flags = old_flags & 0xfffe;
-        clear_value = 0;
-        asm("" : "+r"(masked_flags), "+r"(clear_value));
-        masked_flags |= 4;
-        *flags_address = masked_flags;
-        status_base[0] = clear_value;
+        func_0802B5A8(0);
+        g_state_0200F390.flags &= ~1;
+        g_state_0200F390.flags |= 4;
+        g_state_0200F390.mode = 0;
         break;
-        }
     case 8:
-        context = ReadBattleContext();
-        context = ConfigureSceneAction(context, 1);
-        ContinueSceneMode(context);
-        /* Original call sequence falls through to the mode1 status write. */
+        func_0809A260(func_08096D7C(), 1);
+        func_081256BC();
+        g_state_0200F390.mode = 0;
+        break;
     case 1:
-        SceneModeRuntimeBytes[0] = 0;
+        g_state_0200F390.mode = 0;
         break;
     case 5:
     case 7:
-        {
-        register u8 *save_base asm("r0") = SceneSaveImage;
-        register u32 source_offset asm("r2") = 0x2190;
-        asm("" : "+r"(save_base), "+r"(source_offset));
-        {
-        register u8 *source_address asm("r1") = save_base + source_offset;
-        asm("" : "+r"(source_address));
-        copied_byte = *source_address;
-        }
-        {
-        register u32 destination_offset asm("r3") = 0x2191;
-        asm("" : "+r"(destination_offset));
-        save_base[destination_offset] = copied_byte;
-        }
-        }
-publish_eighteen:
-        SceneModeRuntimeBytes[0] = 18;
+        g_state_02000000.value_2191 = g_state_02000000.value_2190;
+        g_state_0200F390.mode = 0x12;
         break;
     case 12:
-        WriteSceneControl(8, 1);
-        PrepareEffect();
-        NotifySceneCode(162);
-        CompleteSceneTransition();
-        {
-        register u8 *transition_base asm("r0") = SceneModeRuntimeBytes;
-        u16 *transition_flags;
-        register u32 prior_flags asm("r2");
-        register u32 effect_mask asm("r3");
-        register u32 working_flags asm("r1");
-        asm("" : "+r"(transition_base));
-        transition_flags = (u16 *)(transition_base + 148);
-        prior_flags = *transition_flags;
-        asm("" : "+r"(prior_flags));
-        effect_mask = 0x100;
-        asm("" : "+r"(effect_mask));
-        working_flags = effect_mask;
-        asm("" : "+r"(working_flags));
-        working_flags |= prior_flags;
-        *transition_flags = working_flags;
-        }
-        break;
-    default:
+        func_080C95C0(8, 1);
+        func_08022A9C();
+        func_08009AFC(0xA2);
+        func_08009FD0();
+        g_state_0200F390.flags |= 0x100;
         break;
     }
-    state_owner = SceneModeOwnerCell;
-    state_owner[12] = 0;
+    data_020159CC->action = 0;
 }

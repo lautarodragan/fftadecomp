@@ -1,53 +1,110 @@
-#include "ffta/unsigned_types.h"
-struct MappedRuleView { u32 descriptor; u8 unknown04[12]; } __attribute__((packed));
-typedef char MappedRuleSizeCheck[sizeof(struct MappedRuleView)==16?1:-1];
-extern const struct MappedRuleView gMappedRuleViews_02002E78[];
-extern u32 RetailCall_080ccad8(u32);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080C9208.c
+ * Original SHA-256: 23a13329013f9f8ba07b8418f334dfe917ceb92d7f7496e81a9a711c1574567c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
+/* Complete [0x080C9208, 0x080C92F0): 232 bytes, 93 instructions, including
+ * the jump-table address literal at 0x080C9228, the nine-entry jump table at
+ * 0x080C922C and the table literal at 0x080C92EC.
+ * Target: 70b50004000c0d1cff21a97069702970ca38082845d8800001494018006887462c920c08
+ * 50920c0858920c0866920c086e920c087c920c0884920c088c920c0894920c08a2920c08
+ * 00202870012027e002202870032068700420a87021e00520287006201ce0072028700820
+ * 68700920a87016e00a2028700b2011e00c2028700d200de00e2028700f2009e010202870
+ * 112005e00020087021e0122028701320687000262c1ca9192078ff28f2d0031c1a010c48
+ * 12181178507800020843917809040143d07800060843002802d0181c03f0fefb20700134
+ * 0136022ee3dd70bc01bc0047782e0002
+ *
+ * Fills the three output bytes with the template indices for selector
+ * 0xCA..0xD2 (0xFF marks an unused slot), then replaces each index with
+ * func_080CCAD8(index) when data_02002E78[index].name is non-zero and with 0
+ * otherwise; the first unused slot is zeroed and ends the scan.
+ */
+typedef struct __attribute__((packed)) {
+    u32 name;
+    u8 unknown_04;
+    u8 appearance;
+    u8 unknown_06[2];
+    u32 health : 10;
+    u32 magic : 10;
+    u32 attack : 11;
+    u32 defense : 11;
+    u32 power : 11;
+    u32 resistance : 11;
+} UnitTemplate;
 
-void CoreFrontier_000C9208(u32 incoming_job_id,u8 *destination)
+extern UnitTemplate data_02002E78[];
+extern u8 func_080CCAD8(u8 index);
+
+void func_080C9208(u16 selector, void *data)
 {
-    u16 job_id=incoming_job_id;
-    register u8 *output __asm__("r5")=destination;
-    int index;
-    u8 *cursor;
-    /* The initialized root stays distinct from the advancing cursor. */
-    asm("" : "+r"(output));
-    output[0]=output[1]=output[2]=255;
-    switch(job_id) {
-    case 202: output[0]=0; output[1]=1; break;
-    case 203: output[0]=2; output[1]=3; output[2]=4; break;
-    case 204: output[0]=5; output[1]=6; break;
-    case 205: output[0]=7; output[1]=8; output[2]=9; break;
-    case 206: output[0]=10; output[1]=11; break;
-    case 207: output[0]=12; output[1]=13; break;
-    case 208: output[0]=14; output[1]=15; break;
-    case 209: output[0]=16; output[1]=17; break;
-    case 210: output[0]=18; output[1]=19; break;
+    /* The typed view is a statement, as in this module's src/080C92F0.c and
+     * src/080C9078.c: the ROM narrows the selector (0x080C920A) before it
+     * copies data to r5 (0x080C920E); a u8 * parameter is copied first. */
+    u8 *output = data;
+    UnitTemplate *entry;
+    s32 i;
+
+    output[0] = output[1] = output[2] = 0xFF;
+    switch (selector) {
+    case 0xCA:
+        output[0] = 0;
+        output[1] = 1;
+        break;
+    case 0xCB:
+        output[0] = 2;
+        output[1] = 3;
+        output[2] = 4;
+        break;
+    case 0xCC:
+        output[0] = 5;
+        output[1] = 6;
+        break;
+    case 0xCD:
+        output[0] = 7;
+        output[1] = 8;
+        output[2] = 9;
+        break;
+    case 0xCE:
+        output[0] = 10;
+        output[1] = 11;
+        break;
+    case 0xCF:
+        output[0] = 12;
+        output[1] = 13;
+        break;
+    case 0xD0:
+        output[0] = 14;
+        output[1] = 15;
+        break;
+    case 0xD1:
+        output[0] = 16;
+        output[1] = 17;
+        break;
+    case 0xD2:
+        output[0] = 18;
+        output[1] = 19;
+        break;
     }
-    index=0;
-    cursor=output;
-    do {
-        u8 *zero_slot=output+index;
-        u32 mapped_id;
-        u32 selected;
-        if(*cursor==255) {
-            *zero_slot=0;
+
+    for (i = 0; i < 3; i++) {
+        if (output[i] == 0xFF) {
+            output[i] = 0;
             return;
         }
-        mapped_id=*cursor;
-        {
-            u32 byte_offset = mapped_id * sizeof(struct MappedRuleView);
-            /* Retail scales the ordinal before materializing the table base.
-             * Keep this real initialized offset at that definition boundary. */
-            asm("" : "+r"(byte_offset));
-            selected=((const struct MappedRuleView *)
-                ((const u8 *)gMappedRuleViews_02002E78 + byte_offset))->descriptor;
-        }
-        if(selected != 0)
-            selected=RetailCall_080ccad8(mapped_id);
-        *cursor=selected;
-        cursor++;
-        index++;
-    } while(index<3);
+        /* Element pointer as src/08058C48.c takes into the same table: the
+         * ROM shifts the index (0x080C92B8) before loading the table address
+         * inside the loop (0x080C92BA); direct indexing hoists it to r7. */
+        entry = &data_02002E78[output[i]];
+        if (entry->name != 0)
+            output[i] = func_080CCAD8(output[i]);
+        else
+            output[i] = 0;
+    }
 }

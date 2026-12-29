@@ -1,29 +1,27 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-struct SceneCommandOwner;
-extern void CreateScenePathRequest(struct SceneCommandOwner *, u8 unit_selector,
-                                  u8 path_selector, u8 repetitions, u8 delay, u8 tail);
-u32 ApplyScenePackedPathRange(struct SceneCommandOwner *owner, const u8 *command)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812352C.c
+ * Original SHA-256: e336315ba43fec9ee577c5380030cd64dd2483609de4f788deb5052827c65a37
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Complete [0x0812352C, 0x08123564): 56 bytes, 25 instructions plus the
+ * 0x115 return literal.  Decodes the inclusive nibble range in script[2]
+ * and passes its start and length to func_08127AF8. */
+
+void func_08127AF8(void *owner, u8 first, u8 second, u8 count, u8 third,
+                   u8 mode);
+
+u32 func_0812352C(void *context, const u8 *script)
 {
-    u32 packed = command[2];
-    register u32 lower_projection __asm__("r4") = 15;
-    u8 unit_selector;
-    u8 path_selector;
-    u32 upper;
-    s32 signed_lower;
-    u8 repetitions;
-    /* Retain the two original destructive definitions and shared shifted value.
-       Both initialized read/write constraints emit no instructions. */
-    asm("" : "+r"(lower_projection));
-    lower_projection &= packed;
-    asm("" : "+r"(lower_projection));
-    unit_selector = command[1];
-    lower_projection <<= 24;
-    path_selector = lower_projection >> 24;
-    upper = packed >> 4;
-    signed_lower = (s32)lower_projection >> 24;
-    repetitions = upper - signed_lower + 1;
-    CreateScenePathRequest(owner, unit_selector, path_selector, repetitions, command[3], 0);
+    s8 start = script[2] & 0xF;
+    s8 end = script[2] >> 4;
+
+    func_08127AF8(context, script[1], start, end - start + 1, script[3], 0);
     return 0x115;
 }

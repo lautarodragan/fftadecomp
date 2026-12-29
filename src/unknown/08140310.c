@@ -1,249 +1,202 @@
-#define ADDRESS_03003A60 0x03003a60
-#define ADDRESS_08998C60 0x08998c60
-#define ADDRESS_08998900 0x08998900
-#define ADDRESS_0897D078 0x0897d078
-#define ADDRESS_089A5658 0x089a5658
-#define ADDRESS_089A55B8 0x089a55b8
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_089951A0 0x089951a0
-#define ADDRESS_0899F31C 0x0899f31c
-#define ADDRESS_0899FB1C 0x0899fb1c
-#define ADDRESS_03003860 0x03003860
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08140310.c
+ * Original SHA-256: da6b75e046cd8b8d4a3c82da83707ed99d9aa8fc33a0443ae2b47655eb6d12a6
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+// Target 0x08140310, complete [0x08140310, 0x08140636), 806 bytes,
+// 331 instructions: a five-phase screen fade/transition step.
 
-typedef struct SceneStreamState {
-    u16 number;
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+typedef struct TransferRecord {
+    u8 status;
+    u8 kind;
+    u8 unknown_02[2];
+    const void *source;
+    void *destination;
+    u32 control;
+    u8 unknown_10[8];
+    struct TransferRecord *next;
+} TransferRecord;
+
+typedef struct {
+    u16 *control;
+    u16 *horizontal_offset;
+    u16 *vertical_offset;
+    u8 unknown_0c;
+    u8 unknown_0d;
+    u8 *tiles;
+    void *destination;
+} Display08140310;
+
+typedef struct PaletteTransition PaletteTransition;
+
+typedef struct {
+    u16 phase;
     u16 depth;
-} SceneStreamState;
+} PhaseStack08140310;
 
-typedef struct SceneGraphicsStream {
-    const void *streamTiles;
-    const void *streamIndex;
-    u8 unknown08[12];
-    void *overlay;
-    const void *streamCursor;
-    u8 unknown28;
-    u8 streamedTiles;
-    u8 unknown30[14];
-    u8 tileTransfer[28];
-    u8 mapTransferA[28];
-    u8 mapTransferB[28];
-    u8 mapTransferC[28];
-    u8 savedPalette[512];
-    s8 restoredStrips;
-    u8 unknown669[3];
-    void *fade;
-    s16 waitFrames;
-    u8 unknown678[2];
-    SceneStreamState returnState;
-    u16 returnStates[0];
-} SceneGraphicsStream;
+typedef struct {
+    const void *unknown_00;
+    const s32 *unknown_04;
+    u8 unknown_08[0x0C];
+    const void *graphic;
+    const u8 *unknown_18;
+    u8 unknown_1c;
+    u8 visible;
+    u8 unknown_1e[0x0E];
+    TransferRecord transfers[4];
+    u16 palette[16][16];
+    s8 fade;
+    u8 unknown_29d[3];
+    PaletteTransition *transition;
+    s16 timer;
+    u8 unknown_2a6[2];
+    PhaseStack08140310 machine;
+    u16 stack[1];
+} Screen08140310;
 
-enum {
-    LOAD_GRAPHICS,
-    LOAD_MAPS,
-    WAIT_TO_FADE,
-    RESTORE_PALETTE,
-    FINISHED
-};
-
-#define WORD_AT(address) (*(const u32 *)(address))
-
-extern const u32 ScenePaletteFillSlot;
-extern const u32 ScenePaletteCopySlot;
-extern const u32 ScenePrimaryMapTargets[6];
-extern const u32 SceneSecondaryMapTargets[6];
-
-extern void RetailCall_08142250(void *dest, u32 amountOrSource,
-                                u32 valueOrSize, u32 callback);
-extern void *RetailCall_08147d2c(u16 first, u16 count, u16 time,
-                                const void *source);
-extern void *RetailCall_08147ad0(u16 first, u16 count, u16 time);
-extern int RetailCall_081485d4(void *fade);
-extern void RetailCall_081484cc(void *fade);
-extern void RetailCall_08000a98(void *transfer, const void *source,
-                                u32 dest, u16 size);
-extern void RetailCall_080a946c(SceneGraphicsStream *stream);
-extern void RetailCall_08001f34(void *overlay, int x, int y, int mode,
-                                int a, int b, int c, int d, int e, int f, int g);
-
-int CoreLibrary42_00140310(SceneGraphicsStream *stream, u8 skip)
+static inline void PushPhase08140310(PhaseStack08140310 *machine,
+                                     Screen08140310 *screen)
 {
-    void *overlay;
+    screen->stack[machine->depth++] = machine->phase;
+}
 
-    switch (stream->returnState.number) {
-    case LOAD_GRAPHICS: {
-        register const u32 *callbackSlot asm("r6") = &ScenePaletteFillSlot;
-        u8 *palette = (u8 *)ADDRESS_03003A60;
-        register u32 paletteSize asm("r5") = sizeof(stream->savedPalette);
-        const u8 *initialPalette;
-        const u8 *index;
-        volatile u8 *display;
-        int remaining;
-        int paletteDelta;
-        u32 callback;
-        void *savedPalette;
-        u16 *savedStates;
-        SceneStreamState *state;
-        u16 depth;
-        u32 savedStateOffset;
-        u16 *savedState;
+static inline void PopPhase08140310(Screen08140310 *screen)
+{
+    PhaseStack08140310 *machine = &screen->machine;
 
-        asm("" : "+r"(callbackSlot));
-        asm("" : "+r"(paletteSize));
-        callback = *callbackSlot;
-        RetailCall_08142250(palette, paletteSize, 255, callback);
-        paletteDelta = -(int)sizeof(stream->savedPalette);
-        palette += paletteDelta;
-        callback = *callbackSlot;
-        RetailCall_08142250(palette, paletteSize, 255, callback);
-        callbackSlot = &ScenePaletteCopySlot;
-        asm("" : "+r"(callbackSlot));
-        initialPalette = (const u8 *)ADDRESS_08998C60;
-        callback = *callbackSlot;
-        RetailCall_08142250(palette, (u32)initialPalette, paletteSize, callback);
-        savedPalette = stream->savedPalette;
-        callback = *callbackSlot;
-        RetailCall_08142250(savedPalette, (u32)initialPalette, paletteSize, callback);
-        stream->fade = RetailCall_08147d2c(256, 256, 16, (const void *)ADDRESS_08998900);
-        RetailCall_08000a98(stream->tileTransfer, (const void *)ADDRESS_0897D078,
-                            0x06010000, 16384);
-        stream->streamedTiles = 1;
-        stream->streamTiles = (const void *)ADDRESS_089A5658;
-        index = (const u8 *)ADDRESS_089A55B8;
-        stream->streamIndex = index;
-        stream->streamCursor = index + *(const u32 *)index;
+    machine->phase = screen->stack[--machine->depth];
+}
 
-        savedStates = stream->returnStates;
-        for (remaining = 31; remaining >= 0; --remaining)
-            RetailCall_080a946c(stream);
+typedef void (*BufferFiller08140310)(void *destination, u32 size, u32 value);
+typedef void (*BufferCopier08140310)(void *destination, const void *source,
+                                     u32 size);
 
-        display = (volatile u8 *)ADDRESS_03000940;
-        (void)display[74];
-        display[74] = 72;
-        (void)display[75];
-        display[75] = 52;
-        (void)display[76];
-        display[76] = 8;
-        (void)display[77];
-        display[77] = 8;
+extern BufferFiller08140310 const data_0836D4C0[];
+extern BufferCopier08140310 const data_0836D4BC[];
+extern u16 data_03003860[];
+extern Display08140310 data_030008B0;
+extern Display08140310 data_03000990;
+extern const u16 data_08998C60[];
+extern const u16 data_08998900[];
+extern const u8 data_0897D078[];
+extern const u8 data_089A5658[];
+extern const s32 data_089A55B8[];
+extern const u8 data_089951A0[];
+extern const u8 data_0899F31C[];
+extern const u8 data_0899FB1C[];
 
-        state = &stream->returnState;
-        state->number = WAIT_TO_FADE;
-        depth = state->depth++;
-        savedStateOffset = (u32)depth * sizeof(*savedStates);
-        savedState = (u16 *)((u32)savedStates + savedStateOffset);
-        *savedState = WAIT_TO_FADE;
-        state->number = LOAD_MAPS;
+extern void func_08000A98(TransferRecord *entry, const void *source,
+                          void *destination, u16 count);
+extern PaletteTransition *func_08147D2C(u16 start, u16 count, u16 duration,
+                                        const u16 *source);
+extern PaletteTransition *func_08147AD0(u16 start, u16 count, u16 duration);
+extern u32 func_081485D4(PaletteTransition *transition);
+extern void *func_081484CC(PaletteTransition *transition);
+extern void func_080A946C(Screen08140310 *screen);
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
+                          u32 value, u8 mode, u32 palette);
+
+static inline void LoadFadePalette08140310(Screen08140310 *screen)
+{
+    data_0836D4BC[0](data_03003860, screen->palette[15 - (screen->fade >> 1)], 0x20);
+}
+
+u32 func_08140310(Screen08140310 *screen, u8 skip)
+{
+    const void *graphic;
+    s32 i;
+
+    switch (screen->machine.phase) {
+    case 0:
+        {
+            /* Each callback table's base is held in a register across its calls: the filler table
+               is loaded into r6 at 0x08140350 and read at 0x08140358 and 0x08140368, and the copier
+               table is loaded at 0x08140374, after both fills, and read at 0x0814037A and 0x0814038A.
+               Indexing the tables directly at each call does not reproduce these bytes. */
+            const BufferFiller08140310 *fill = data_0836D4C0;
+            const BufferCopier08140310 *copy;
+
+            fill[0](data_03003860 + 0x100, 0x200, 0xFF);
+            fill[0](data_03003860, 0x200, 0xFF);
+            copy = data_0836D4BC;
+            copy[0](data_03003860, data_08998C60, 0x200);
+            copy[0](screen->palette, data_08998C60, 0x200);
+        }
+        screen->transition = func_08147D2C(0x100, 0x100, 0x10, data_08998900);
+        func_08000A98(&screen->transfers[0], data_0897D078, (void *)0x06010000,
+                      0x4000);
+        screen->visible = 1;
+        screen->unknown_00 = data_089A5658;
+        screen->unknown_04 = data_089A55B8;
+        screen->unknown_18 = (const u8 *)data_089A55B8 + data_089A55B8[0];
+        for (i = 0; i < 32; i++)
+            func_080A946C(screen);
+        g_control_flags_03000940.bldcnt_lo = 0x48;
+        g_control_flags_03000940.bldcnt_hi = 0x34;
+        g_control_flags_03000940.bldalpha_lo = 8;
+        g_control_flags_03000940.bldalpha_hi = 8;
+        screen->machine.phase = 2;
+        PushPhase08140310(&screen->machine, screen);
+        screen->machine.phase = 1;
         break;
-    }
-    case LOAD_MAPS: {
-        void *transfer;
-        const void *map;
-        const u32 *targets;
-        SceneStreamState *state;
-        int depth;
-
-        transfer = stream->mapTransferA;
-        map = (const void *)ADDRESS_089951A0;
-        targets = ScenePrimaryMapTargets;
-        RetailCall_08000a98(transfer, map, targets[4], 0x16f0);
-        RetailCall_08000a98(stream->mapTransferB, (const void *)ADDRESS_0899F31C,
-                            targets[5], 1024);
-        RetailCall_08000a98(stream->mapTransferC, (const void *)ADDRESS_0899FB1C,
-                            SceneSecondaryMapTargets[5], 1024);
-        state = &stream->returnState;
-        depth = state->depth - 1;
-        state->depth = depth;
-        state->number = stream->returnStates[(u16)depth];
+    case 1:
+        func_08000A98(&screen->transfers[1], data_089951A0,
+                      data_030008B0.tiles, 0x16F0);
+        func_08000A98(&screen->transfers[2], data_0899F31C,
+                      data_030008B0.destination, 0x400);
+        func_08000A98(&screen->transfers[3], data_0899FB1C,
+                      data_03000990.destination, 0x400);
+        PopPhase08140310(screen);
         break;
-    }
-    case WAIT_TO_FADE: {
-        void *beforePump = stream->overlay;
-        u16 frames;
-
-        RetailCall_080a946c(stream);
-        if (stream->fade && RetailCall_081485d4(stream->fade)) {
-            RetailCall_081484cc(stream->fade);
-            stream->fade = (void *)0;
+    case 2:
+        graphic = screen->graphic;
+        func_080A946C(screen);
+        if (screen->transition && func_081485D4(screen->transition)) {
+            func_081484CC(screen->transition);
+            screen->transition = 0;
         }
-        if (skip && !stream->fade)
-            stream->waitFrames = 96;
-
-        frames = stream->waitFrames;
-        if (stream->waitFrames <= 95) {
-            stream->waitFrames = frames + 1;
-        } else if (!stream->fade) {
-            u16 paletteBank = 256;
-            u16 duration = 48;
-            if (skip)
-                duration = 32;
-            stream->fade = RetailCall_08147ad0(paletteBank, paletteBank, duration);
-            stream->returnState.number = RESTORE_PALETTE;
+        if (skip && screen->transition == 0)
+            screen->timer = 0x60;
+        if (screen->timer < 0x60)
+            screen->timer++;
+        else if (screen->transition == 0) {
+            screen->transition = func_08147AD0(0x100, 0x100, (skip ? 0x20 : 0x30));
+            screen->machine.phase = 3;
         }
-
-        if (!stream->streamedTiles || (skip && stream->waitFrames > 95)) {
-            if (beforePump && !stream->overlay)
-                stream->overlay = beforePump;
-            stream->returnState.number = RESTORE_PALETTE;
+        if (!screen->visible || (skip && screen->timer >= 0x60)) {
+            if (graphic && screen->graphic == 0)
+                screen->graphic = graphic;
+            screen->machine.phase = 3;
         }
-        goto draw_current_overlay;
-    }
-    case RESTORE_PALETTE: {
-        void *beforePump = stream->overlay;
-        register u32 counterOffset asm("r3");
-        s8 *stripCounter;
-        int strip;
-
-        RetailCall_080a946c(stream);
-        counterOffset = (u32)&((SceneGraphicsStream *)0)->restoredStrips;
-        asm("" : "+r"(counterOffset));
-        stripCounter = (s8 *)((u8 *)stream + counterOffset);
-        strip = *stripCounter;
-        if (strip <= 31 && (!skip || strip != 0)) {
-            const u32 *slot = &ScenePaletteCopySlot;
-            void *palette = (void *)ADDRESS_03003860;
-            register u32 stripFieldOffset asm("r2") =
-                (u32)&((SceneGraphicsStream *)0)->restoredStrips;
-            register const s8 *stripField asm("r1");
-            int offset;
-            const u8 *source;
-            u32 copy;
-
-            asm("" : "+r"(stripFieldOffset));
-            stripField = (const s8 *)((const u8 *)stream + stripFieldOffset);
-            asm("" : "+r"(stripField));
-            offset = (15 - (*stripField >> 1)) * 32;
-            source = stream->savedPalette + offset;
-            copy = *slot;
-            RetailCall_08142250(palette, (u32)source, 32, copy);
-            ++*stripCounter;
+        if (screen->graphic)
+            func_08001F34(screen->graphic, 0x78, 0x70, 0, 0, 1, 0, 0, 0, 0, 0);
+        break;
+    case 3:
+        graphic = screen->graphic;
+        func_080A946C(screen);
+        if (screen->fade < 32 && (!skip || screen->fade != 0)) {
+            LoadFadePalette08140310(screen);
+            screen->fade++;
         }
-
-        if (RetailCall_081485d4(stream->fade) && (skip || stream->restoredStrips > 31)) {
-            RetailCall_081484cc(stream->fade);
-            stream->returnState.number = FINISHED;
+        if (func_081485D4(screen->transition) && (skip || screen->fade >= 32)) {
+            func_081484CC(screen->transition);
+            screen->machine.phase = 4;
             break;
         }
-        if (!stream->streamedTiles && beforePump) {
-            overlay = stream->overlay;
-            if (overlay)
-                goto draw_overlay;
-            stream->overlay = beforePump;
-        }
-draw_current_overlay:
-        overlay = stream->overlay;
-        if (!overlay)
-            break;
-draw_overlay:
-        RetailCall_08001f34(overlay, 120, 112, 0, 0, 1, 0, 0, 0, 0, 0);
+        if (!screen->visible && graphic && screen->graphic == 0)
+            screen->graphic = graphic;
+        if (screen->graphic)
+            func_08001F34(screen->graphic, 0x78, 0x70, 0, 0, 1, 0, 0, 0, 0, 0);
         break;
-    }
-    case FINISHED:
+    case 4:
         return 0;
     }
     return 1;

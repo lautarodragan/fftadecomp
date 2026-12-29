@@ -1,32 +1,26 @@
-#include "ffta/types.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0813ED14.c
+ * Original SHA-256: 8ce0c76ada9a0654551a020aa2598bb549973d715a2ed2e03d5c99f373c99045
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-typedef struct {
-    u8 reserved[76];
-    u8 first : 8;
-    u8 second : 8;
-} PreferenceBytes;
-
-extern volatile PreferenceBytes PlayerPreferences;
-extern s32 DivideSigned(s32 numerator, s32 denominator);
-
-void InterpolateAudioPreferences(u16 duration, u16 elapsed,
-                                 u8 start_first, u8 start_second,
-                                 u8 end_first, u8 end_second)
-    asm("CoreRegistered40_0013ED14");
-
-void InterpolateAudioPreferences(u16 duration, u16 elapsed,
-                                 u8 start_first, u8 start_second,
-                                 u8 end_first, u8 end_second)
+/* Complete target: [0x0813ED14, 0x0813EDA0), 140 bytes. */
+void func_0813ED14(u16 duration, u16 elapsed, u8 first_low, u8 first_high,
+                   u8 last_low, u8 last_high)
 {
     if (duration <= elapsed) {
-        register volatile PreferenceBytes *preferences asm ("r0") = &PlayerPreferences;
-        asm ("" : "+r" (preferences));
-        preferences->first = end_first;
-        preferences->second = end_second;
+        g_control_flags_03000940.bldalpha_lo = last_low;
+        g_control_flags_03000940.bldalpha_hi = last_high;
     } else {
-        register volatile PreferenceBytes *preferences asm ("r4") = &PlayerPreferences;
-        asm ("" : "+r" (preferences));
-        preferences->first = start_first + DivideSigned((end_first - start_first) * elapsed, duration);
-        preferences->second = start_second + DivideSigned((end_second - start_second) * elapsed, duration);
+        g_control_flags_03000940.bldalpha_lo =
+            first_low + (last_low - first_low) * elapsed / duration;
+        g_control_flags_03000940.bldalpha_hi =
+            first_high + (last_high - first_high) * elapsed / duration;
     }
 }

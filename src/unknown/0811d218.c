@@ -1,128 +1,100 @@
-#include "ffta/types.h"
-struct SceneContext {u16 state;u8 unknown02[2];void *actor;};
-struct EffectChannel {u16 value;u8 unknown02[10];};
-struct ActorEffectWork {
-    u16 timer;s16 x,y;u8 ready,unknown07;
-    void *actor,*resource,*positioned,*positioned_output;
-    struct EffectChannel channel_a,channel_b;
-    void *effect_a,*effect_b,*transition,*overlay;
-};
-struct DisplayShadow {
-    u16 flags;u8 unknown02[56];
-    volatile u8 boundary58,boundary59,boundary60,boundary61;
-    u8 boundary62;
-    volatile u8 boundary63;
-    volatile s8 boundary64;
-    volatile u8 boundary65,mask66,mask67,mask68;
-};
-extern struct DisplayShadow gDisplayShadow;
-extern const u8 gEffectProgram[],gEffectResource[],gPositionedSequence[],gEffectOverlay[];
-extern void ReadActorCoordinates(void*,s16*,s16*) asm("RetailCall_080dbdc8");
-extern void SetActorPose(void*,u32) asm("RetailCall_080de10c");
-extern void *StartDirectActorTransition(void*,u8*,u32,u32,u32,u32,u32,void*) asm("RetailCall_080de4b0");
-extern void StartEffectProgram(const void*,u32,u32,u32,u32,u32) asm("RetailCall_080d7220");
-extern void *StartEffectResource(const void*,void*) asm("RetailCall_080d3e9c");
-extern void SetEffectResourceRange(void*,u32,u32) asm("RetailCall_080d3f84");
-extern void *StartPositionedSequence(s32,s32,s32,u8,u32,void*,const void*,void*) asm("RetailCall_080d6098");
-extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080dfd8c");
-extern u32 ReadLayerMask(u32) asm("RetailCall_080035d0");
-extern void InitEffectChannel(struct EffectChannel*,u32,u32,u32) asm("RetailCall_080e0608");
-extern void *CreateActorEffect(u32,u32,u32,void*) asm("RetailCall_080dab84");
-extern void SetActorEffectState(void*,u32) asm("RetailCall_080d9ba8");
-extern void AdvanceEffectChannel(struct EffectChannel*) asm("RetailCall_080e064c");
-extern void AdvanceActorEffect(void*) asm("RetailCall_080dadfc");
-extern void PositionActorEffect(void*,s32,s32,u32) asm("RetailCall_080dac40");
-extern u8 IsEffectChannelFinished(struct EffectChannel*) asm("RetailCall_080e0690");
-extern u32 ReadLayerDisableMask(u32) asm("RetailCall_080035a8");
-extern void *PollEffectResource(void*) asm("RetailCall_080d3f08");
-extern void *PollPositionedSequence(void*) asm("RetailCall_080d6134");
-extern void *PollActorEffect(void*) asm("RetailCall_080d9b64");
-extern void CloseEffectResource(void) asm("RetailCall_080d4020");
-typedef char WorkSize[(sizeof(struct ActorEffectWork)==64)?1:-1];
-typedef char ChannelSize[(sizeof(struct EffectChannel)==12)?1:-1];
-typedef char RawDisplayOffset[((u32)&((struct DisplayShadow*)0)->boundary63==63)?1:-1];
-u32 AdvanceActorEffectDefinition392(void*,struct SceneContext*,struct ActorEffectWork*) asm("RemainingBand43_0011D218");
-u32 AdvanceActorEffectDefinition392(void *owner,struct SceneContext *context,struct ActorEffectWork *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811D218.c
+ * Original SHA-256: 4c975f1dbce043a0f7036f2e33cb75f5ce4f00de66ecc796211e7ac5c9f9d091
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+/* Target bytes: f0b54f464646c0b484b081468846161c0c888020400084422dd0844202dc002c0cd028e10448844200d1c9e00130844200d103e11fe100000101000041464868b060b11c321dbef7b3fdb0882038b080b0683c21c0f74effb068b11d0094019402944a46039203220223c1f715f9b06314203080ffe0b079002800d1fbe03088002805d0013830800004002800d0f2e04648002500950195012103220023b9f7b3ff43484946b6f7edfdf0600821ff22b6f75cfe0223f05e0422b15e01220092321c143201923b4a02924b46039300220023b8f7d5fe3061374849460091012104220023c2f746fdf0630320e6f664f9324f3f24221c8243101c3a1c423211781070391c433108783f2008700320e6f653f98443381c443001780470391c3b3108780d70013908780d70053108780d700139ff200870013908780d70381c3c3001780570391c413108780d70013908780120404208703988c023db01181c08433880301c1830182100221c23c3f740f9301c2430102100221c23c3f739f90120002100224b46bdf7f1fb30630020002100224b46bdf7eafb7063306b0121bcf7f7fb706b0121bcf7f3fb3ee0cc468f0890d69408246e3a083c6e3a0840090003341c1834201cc3f735f9351c2435281cc3f730f9306bbdf705fd706bbdf702fd306b0222b15e0423f25e338bbdf71cfc706b0222b15e0423f25eb38cbdf714fc201cc3f739f90006002834d0281cc3f733f9000600282ed00320e6f6b9f8054a11888143044801401180414608880130088020e040090003ff9f0000f068b6f757fdf060002816d13069b8f767fe3061002810d1306bbcf779fb306300280ad1706bbcf773fb7063002804d1b6f7ccfd022042461080002004b018bc9846a146f0bc02bc0847 */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+typedef struct { u16 state, unknown_2; void *object; } Event;
+typedef struct { u16 value; u16 unknown_2[5]; } Transition;
+typedef struct { u16 timer; s16 x,y; u8 ready,unknown_7; void *object,*resource,*effect; u32 auxiliary; Transition first,second; void *sprite1,*sprite2,*task,*other; } State;
+extern u8 data_088F46CC[],data_0894D690[],data_083A6E24[],data_083A6E3C[];
+extern void func_080DBDC8(void *,s16 *,s16 *);
+extern void func_080DE10C(void *,int);
+extern void *func_080DE4B0(void *,u8 *,int,int,int,int,int,void *);
+extern void func_080D7220(void *,int,int,int,int,int);
+extern void *func_080D3E9C(void *,void *);
+extern void func_080D3F84(void *,int,int);
+extern void *func_080D6098(int,int,int,int,int,u32 *,void *,void *);
+extern void *func_080DFD8C(void *,int,int,int,void *);
+extern unsigned func_080035D0(int);
+extern unsigned func_080035A8(int);
+extern void func_080E0608(Transition *,int,int,int);
+extern void *func_080DAB84(int,int,int,void *);
+extern void func_080D9BA8(void *, u8);
+extern void func_080E064C(Transition *);
+extern void func_080DADFC(void *);
+extern void func_080DAC40(void *,int,int,int);
+extern u8 func_080E0690(Transition *);
+extern void *func_080D3F08(void *);
+extern void *func_080D6134(void *);
+extern void *func_080D9B64(void *);
+extern void func_080D4020(void);
+int func_0811D218(void *owner,Event *event,State *s)
 {
-    s32 state=context->state;
-    switch(state) {
-    case 0:
-        work->actor=context->actor;
-        ReadActorCoordinates(work->actor,&work->x,&work->y);
-        work->y-=32;
-        SetActorPose(work->actor,60);
-        work->transition=StartDirectActorTransition(work->actor,&work->ready,3,2,state,state,state,owner);
-        work->timer=20;
-        break;
-    case 256: {
-        u32 zero;
-        void *resource;
-        if(!work->ready) break;
-        if(work->timer && --work->timer) break;
-        {
-            register const u8 *program asm("r0")=gEffectProgram;
-            asm("" : "+r"(program));
-            zero=0;
-            StartEffectProgram(program,1,3,0,zero,zero);
-        }
-        resource=StartEffectResource(gEffectResource,owner);
-        work->resource=resource;
-        SetEffectResourceRange(resource,8,255);
-        work->positioned=StartPositionedSequence(work->x,work->y,0,0,1,&work->positioned_output,gPositionedSequence,owner);
-        work->overlay=StartSceneOverlay(gEffectOverlay,1,4,0,owner);
-        gDisplayShadow.mask66=63 & ~ReadLayerMask(3);
-        gDisplayShadow.mask67=63;
-        gDisplayShadow.mask68=63 & ~ReadLayerMask(3);
-        gDisplayShadow.boundary59=zero;
-        gDisplayShadow.boundary58=zero;
-        gDisplayShadow.boundary63=zero;
-        gDisplayShadow.boundary62=255;
-        gDisplayShadow.boundary61=zero;
-        gDisplayShadow.boundary60=zero;
-        gDisplayShadow.boundary65=zero;
-        gDisplayShadow.boundary64=-1;
-        gDisplayShadow.flags|=0x6000;
-        InitEffectChannel(&work->channel_a,24,0,28);
-        InitEffectChannel(&work->channel_b,16,0,28);
-        work->effect_a=CreateActorEffect(1,0,0,owner);
-        work->effect_b=CreateActorEffect(0,0,0,owner);
-        SetActorEffectState(work->effect_a,1);
-        SetActorEffectState(work->effect_b,1);
-        context->state++;
-        break;
-    }
-    case 257: {
-        u32 mask;
-        AdvanceEffectChannel(&work->channel_a);
-        AdvanceEffectChannel(&work->channel_b);
-        AdvanceActorEffect(work->effect_a);
-        AdvanceActorEffect(work->effect_b);
-        PositionActorEffect(work->effect_a,work->x,work->y,work->channel_a.value);
-        PositionActorEffect(work->effect_b,work->x,work->y,work->channel_b.value);
-        if(!IsEffectChannelFinished(&work->channel_a)) break;
-        if(!IsEffectChannelFinished(&work->channel_b)) break;
-        mask=ReadLayerDisableMask(3);
-        {
-            register u32 control asm("r1")=gDisplayShadow.flags & ~mask;
-            asm("" : "+r"(control));
-            control &=0x9fff;
-            gDisplayShadow.flags=control;
-        }
-        context->state++;
-        break;
-    }
-    case 258:
-        work->resource=PollEffectResource(work->resource);
-        if(work->resource) break;
-        work->positioned=PollPositionedSequence(work->positioned);
-        if(work->positioned) break;
-        work->effect_a=PollActorEffect(work->effect_a);
-        if(work->effect_a) break;
-        work->effect_b=PollActorEffect(work->effect_b);
-        if(work->effect_b) break;
-        CloseEffectResource();
-        context->state=2;
-        break;
-    }
-    return 0;
+ switch(event->state) {
+ case 0:
+ s->object=event->object;
+ func_080DBDC8(s->object,&s->x,&s->y);
+ s->y-=32;
+ func_080DE10C(s->object,60);
+ s->task=func_080DE4B0(s->object,&s->ready,3,2,0,0,0,owner);
+ s->timer=20;
+ break;
+ case 256:
+ if(!s->ready) break;
+ if(s->timer && --s->timer) break;
+ func_080D7220(data_088F46CC,1,3,0,0,0);
+ s->resource=func_080D3E9C(data_0894D690,owner);
+ func_080D3F84(s->resource,8,255);
+ s->effect=func_080D6098(s->x,s->y,0,0,1,&s->auxiliary,data_083A6E24,owner);
+ s->other=func_080DFD8C(data_083A6E3C,1,4,0,owner);
+ g_control_flags_03000940.winin_lo=63 & ~func_080035D0(3);
+ g_control_flags_03000940.winin_hi=63;
+ g_control_flags_03000940.winout_lo=63 & ~func_080035D0(3);
+ g_control_flags_03000940.win0h_hi=0;
+ g_control_flags_03000940.win0h_lo=0;
+ g_control_flags_03000940.win0v_hi=0;
+ g_control_flags_03000940.win0v_lo=255;
+ g_control_flags_03000940.win1h_hi=0;
+ g_control_flags_03000940.win1h_lo=0;
+ g_control_flags_03000940.win1v_hi=0;
+ g_control_flags_03000940.win1v_lo=-1;
+ g_control_flags_03000940.display|=0x6000;
+ func_080E0608(&s->first,24,0,28);
+ func_080E0608(&s->second,16,0,28);
+ s->sprite1=func_080DAB84(1,0,0,owner);
+ s->sprite2=func_080DAB84(0,0,0,owner);
+ func_080D9BA8(s->sprite1,1);
+ func_080D9BA8(s->sprite2,1);
+ event->state++;
+ break;
+ case 257:
+ func_080E064C(&s->first);
+ func_080E064C(&s->second);
+ func_080DADFC(s->sprite1);
+ func_080DADFC(s->sprite2);
+ func_080DAC40(s->sprite1,s->x,s->y,s->first.value);
+ func_080DAC40(s->sprite2,s->x,s->y,s->second.value);
+ if(func_080E0690(&s->first) && func_080E0690(&s->second)) {
+ g_control_flags_03000940.display &= ~func_080035A8(3);
+ g_control_flags_03000940.display &= 0x9fff;
+ event->state++;
+ }
+ break;
+ case 258:
+ if((s->resource=func_080D3F08(s->resource))) break;
+ if((s->effect=func_080D6134(s->effect))) break;
+ if((s->sprite1=func_080D9B64(s->sprite1))) break;
+ if((s->sprite2=func_080D9B64(s->sprite2))) break;
+ func_080D4020();
+ event->state=2;
+ break;
+ }
+ return 0;
 }

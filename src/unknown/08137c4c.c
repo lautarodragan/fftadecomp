@@ -1,50 +1,38 @@
-#include "ffta/unsigned_types.h"
-extern const void *const gSaveSelectedResourceTable[];
-extern u8 gSavePairLiveImage[];
-extern u8 *gSavePairContext;
-extern void CopyNativeHalfwords(const void*,void*,u32) asm("RetailCall_0814186C");
-void CopySaveRestoreSelectedResourcePair(void) asm("Remaining38_00137C4C");
-void CopySaveRestoreSelectedResourcePair(void)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08137C4C.c
+ * Original SHA-256: 4ecb6b3662b085d28b9721363b89b67f27c619d4f2f3fe2376dd3e4bce32603b
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+struct SelectionState {
+    u8 unknown_0000[0x2FC2];
+    u8 mode : 2;
+    u8 unknown_02 : 6;
+};
+
+struct BufferState {
+    u8 unknown_000[0xA1C];
+    u16 first[256];
+    u16 second[256];
+};
+
+extern struct SelectionState g_state_02000000;
+extern struct BufferState *data_030027D8;
+extern const u16 *data_083A8E44[];
+extern void func_0814186C(const void *source, void *destination, u32 count);
+
+/* Complete target: [0x08137C4C, 0x08137CC4), 120 bytes. */
+void func_08137C4C(void)
 {
-    register const void *const *table asm("r9");
-    u8 *live;
-    const volatile u8 *selector;
-    u8 **context_cell;
-    u32 byte_offset;
-    const void *source;
-    u32 first_offset;
-    u32 count;
-    table=gSaveSelectedResourceTable;
-    /* Actual non-null ROM table root is kept in R9 across both copies. */
-    asm("" : "+r"(table));
-    live=gSavePairLiveImage;
-    /* Preserve the complete live-image base before the physical byte offset. */
-    asm("" : "+r"(live));
-    live+=0x2FC2;
-    selector=live;
-    byte_offset=(u32)*selector;
-    byte_offset<<=30;
-    byte_offset>>=27;
-    source=*(const void *const *)((u32)table+byte_offset);
-    context_cell=&gSavePairContext;
-    {
-        u8 *destination=*context_cell;
-        first_offset=0xA1C;
-        destination+=first_offset;
-        count=256;
-        CopyNativeHalfwords(source,destination,count);
-    }
-    /* The selector and context may both change across the original call. */
-    byte_offset=(u32)*selector;
-    byte_offset<<=30;
-    byte_offset>>=29;
-    ++byte_offset;
-    byte_offset<<=2;
-    source=*(const void *const *)((u32)table+byte_offset);
-    {
-        u8 *destination=*context_cell;
-        destination+=0xC1C;
-        CopyNativeHalfwords(source,destination,count);
-    }
-    *(u16 *)(*context_cell+first_offset)=0;
+    func_0814186C(data_083A8E44[g_state_02000000.mode * 2],
+                  data_030027D8->first, 256);
+    func_0814186C(data_083A8E44[g_state_02000000.mode * 2 + 1],
+                  data_030027D8->second, 256);
+    data_030027D8->first[0] = 0;
 }

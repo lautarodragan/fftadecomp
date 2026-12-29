@@ -1,89 +1,110 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct SequenceContext {u16 state;};
-struct Definition413Work {u32 unknown00[2];void *first,*second,*third;u32 unknown14;};
-struct DefinitionEvent {u32 words[7];};
-extern u16 gSceneControl;
-extern u16 gScenePhase;
-extern u32 ReadLayerReleaseMask(u32) asm("RetailCall_080035A8");
-extern void ClearSceneStage(void) asm("RetailCall_080D4020");
-extern void SetSceneMode(u16) asm("RetailCall_080D3AC0");
-extern void RestoreSceneStage(void) asm("RetailCall_080D35D8");
-extern void *CreateSceneTask(void (*)(void),u16,const struct DefinitionEvent*,void*) asm("RetailCall_08005B6C");
-extern u16 *GetChildPayloadFlags(void*) asm("RetailCall_08005BFC");
-extern void *PollAndReleaseDefinitionChild(void*) asm("RetailCall_080E051C");
-extern void FirstDefinition413Stage(void) asm("Definition413FirstCallback");
-extern void SecondDefinition413Stage(void) asm("Definition413SecondCallback");
-extern void ThirdDefinition413Stage(void) asm("Definition413ThirdCallback");
-typedef char WorkSize[(sizeof(struct Definition413Work)==24)?1:-1];
-typedef char EventSize[(sizeof(struct DefinitionEvent)==28)?1:-1];
-/* Match the observed getter -> halfword load -> mask-working -> numeric-result
- * phases. Each constraint consumes an actually defined value and emits no
- * instruction; no task/flag initialization or clobber is invented. */
-#define RetainChildFlag(child, mask) ({ \
-    u16 *flags=GetChildPayloadFlags(child); \
-    u32 loaded=*flags; \
-    register u32 retained asm("r1")=(mask); \
-    register u32 ready asm("r0"); \
-    asm("" : "+r"(retained) : "r"(loaded)); \
-    retained&=loaded; \
-    *flags=retained; \
-    if(retained) {ready=1;asm("" : "+r"(ready));} \
-    else {ready=0;asm("" : "+r"(ready));} \
-    ready; \
-})
-u32 AdvanceDefinition413ChildHandoffs(void*,struct SequenceContext*,struct Definition413Work*) asm("OriginalSceneDefinitionQuestion_00120724");
-u32 AdvanceDefinition413ChildHandoffs(void *owner,struct SequenceContext *context,struct Definition413Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08120724.c
+ * Original SHA-256: 07e8bdac9c50bc5411ef2799384f4f8dd3660631620472fe13fee20a6aa8396c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+// 08120724: complete 420-byte target [0x08120724, 0x081208C8), including its literal pools.
+
+typedef struct Task Task;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *argument;
+    u32 value;
+    u32 flags;
+    u32 unknown_10;
+    s16 selector;
+    u16 option;
+    u16 resource;
+    u16 unknown_1a;
+} TaskRequest;
+
+typedef struct {
+    u8 unknown_00[8];
+    Task *fade;
+    Task *first;
+    Task *second;
+} State;
+
+typedef int (*TaskCallback)(Task *, TaskRequest *, void *);
+extern Task *func_08005B6C(TaskCallback callback, u16 size,
+                          TaskRequest *request, Task *parent);
+extern u16 *func_08005BFC(Task *task);
+extern int func_080035A8(int);
+extern void func_080D4020(void);
+extern void func_080D3AC0(u8 enabled);
+extern void func_080D35D8(void);
+extern Task *func_080E051C(Task *task);
+extern int func_0811EF58(Task *, TaskRequest *, void *);
+extern int func_0811F5E0(Task *, TaskRequest *, void *);
+extern int func_081204A8(Task *, TaskRequest *, void *);
+extern u16 data_03003860[];
+
+static inline u8 IsSet(u16 value)
 {
-    struct DefinitionEvent first_event;
-    struct DefinitionEvent later_event;
-    s32 state=context->state;
-    switch(state) {
+    if (value)
+        return 1;
+    return 0;
+}
+
+int func_08120724(Task *parent, TaskRequest *request, State *state)
+{
+    TaskRequest fade;
+    TaskRequest child;
+
+    switch (request->phase) {
     case 0:
-        {u32 mask=ReadLayerReleaseMask(0);gSceneControl&=~mask;}
-        {u32 mask=ReadLayerReleaseMask(1);gSceneControl&=~mask;}
-        {u32 mask=ReadLayerReleaseMask(2);gSceneControl&=~mask;}
-        {u32 mask=ReadLayerReleaseMask(3);gSceneControl&=~mask;}
-        ClearSceneStage();
-        gScenePhase=state;
-        SetSceneMode(0);
+        g_control_flags_03000940.display &= ~func_080035A8(0);
+        g_control_flags_03000940.display &= ~func_080035A8(1);
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        g_control_flags_03000940.display &= ~func_080035A8(3);
+        func_080D4020();
+        data_03003860[0] = 0;
+        func_080D3AC0(0);
         break;
     case 1:
-        RestoreSceneStage();
+        func_080D35D8();
         break;
-    case 256:
-        /* The original passes these 28 bytes without writing fields here. */
-        work->first=CreateSceneTask(FirstDefinition413Stage,124,&first_event,owner);
-        context->state++;
+    case 0x100:
+        state->fade = func_08005B6C(func_0811EF58, 0x7C, &fade, parent);
+        request->phase++;
         break;
-    case 257:
-        if(RetainChildFlag(work->first,1)) {
-            u16 *flags=GetChildPayloadFlags(work->first);
-            *flags&=0x7fff;
-            context->state++;
+    case 0x101:
+        if (IsSet(*func_08005BFC(state->fade) &= 1)) {
+            *func_08005BFC(state->fade) &= 0x7FFF;
+            request->phase++;
         }
         break;
-    case 258:
-        if(!work->second && RetainChildFlag(work->first,2))
-            work->second=CreateSceneTask(SecondDefinition413Stage,44,&later_event,owner);
-        work->first=PollAndReleaseDefinitionChild(work->first);
-        if(work->first) break;
-        context->state++;
+    case 0x102:
+        if (state->first == 0 && IsSet(*func_08005BFC(state->fade) &= 2))
+            state->first = func_08005B6C(func_0811F5E0, 0x2C, &child, parent);
+        state->fade = func_080E051C(state->fade);
+        if (state->fade == 0)
+            request->phase++;
         break;
-    case 259:
-        if(!work->third && RetainChildFlag(work->second,2))
-            work->third=CreateSceneTask(ThirdDefinition413Stage,68,&later_event,owner);
-        work->second=PollAndReleaseDefinitionChild(work->second);
-        if(work->second) break;
-        context->state++;
+    case 0x103:
+        if (state->second == 0 && IsSet(*func_08005BFC(state->first) &= 2))
+            state->second = func_08005B6C(func_081204A8, 0x44, &child, parent);
+        state->first = func_080E051C(state->first);
+        if (state->first == 0)
+            request->phase++;
         break;
-    case 260:
-        work->third=PollAndReleaseDefinitionChild(work->third);
-        if(work->third) break;
-        context->state++;
+    case 0x104:
+        state->second = func_080E051C(state->second);
+        if (state->second == 0)
+            request->phase++;
         break;
-    case 261:
-        context->state=2;
+    case 0x105:
+        request->phase = 2;
         break;
     }
     return 0;

@@ -1,20 +1,22 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-extern u32 CapturePrimaryBattleRecords(u32 *);
-extern u32 CaptureSecondaryBattleRecords(u32 *);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080DD3C4.c
+ * Original SHA-256: 120238f091a55e70977f37c7964a299e8694b0565ab8ba21f2270ec333aa6719
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-u32 CollectBattleRegistryRecordAddresses(u32 *output)
-    __asm__("RemainingBand43_000DD3C4");
-u32 CollectBattleRegistryRecordAddresses(u32 *output)
+/* 0x080DD3C4..0x080DD3EE: 42 bytes. */
+extern u8 func_080DD3F0(void **destination);
+extern u8 func_080DD434(void **destination);
+
+u8 func_080DD3C4(void **destination)
 {
-    u8 count;
-    register u32 second __asm__("r0");
-    count=CapturePrimaryBattleRecords(output);
-    output+=count;
-    second=(u8)CaptureSecondaryBattleRecords(output);
-    /* DD3DC/DE defines a normalized second value in R0 before addition.
-     * Retain that initialized value boundary; no emitted instructions. */
-    asm("" : "+r" (second));
-    count+=second;
+    u32 count = func_080DD3F0(destination);
+    count += func_080DD434(destination + count);
     return count;
 }

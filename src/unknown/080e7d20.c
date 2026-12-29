@@ -1,92 +1,147 @@
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_08397CE4 0x08397CE4
-#define ADDRESS_088E9C0C 0x088E9C0C
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080E7D20.c
+ * Original SHA-256: b7c4e16a0e6b35aef8ab7638cbb8c138cc65f5b6ea858fe3d86d571c1a2b26e6
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Event {u16 phase,pad;void *record;u8 pad8[12];u16 variant,mode;} Event;
-typedef struct Work {u8 variant,mode;s16 x,y;u16 unknown6;void *record,*coordinate_child,*model;u8 opaque20[8];void *window,*blend,*scripts[2],*secondary,*aux;} Work;
-u32 RemainingBand43_000E7D20(void *,Event *,Work *);
-void *RetailCall_080dd748(void *,s16 *,s16 *,s16 *);void RetailCall_080d45d0(const void *,u32,u32,u32,u32);
-void RetailCall_080d49fc(u32,u32,u32,s32,s32);void *RetailCall_080d4b64(u32,const void *,u32,u32);u32 RetailCall_080035a8(u32);
-void *RetailCall_080d6098(s32,s32,u32,u32,u32,void *,const void *,void *);void *RetailCall_080d3e9c(const void *,void *);void *RetailCall_080d4704(const void *,void *);void *RetailCall_080d4724(const void *,void *,u32);
-void *RetailCall_080dcfe4(void *,const void *,u32,u32,u32,void *,u32);void *RetailCall_080dfd8c(const void *,u32,u32,u32,void *);
-void *RetailCall_080d4d2c(void *,u32);void *RetailCall_080d6134(void *);void *RetailCall_080d3f08(void *);u32 RetailCall_080d48dc(void **,u32);void *RetailCall_080dba5c(void *);
-#define PTRS(addr) ((const void **)(addr))
-#define BYTES(addr) ((const u8 *)(addr))
-#define HALVES(addr) ((const u16 *)(addr))
+/* Complete [0x080E7D20, 0x080E7F4C): 556 bytes. */
 
-extern const void *const VariantModels[] __asm__("VariantModels");
-extern const u16 VariantTiles[] __asm__("VariantTiles");
-extern const u8 WindowModes[] __asm__("WindowModes");
-extern const void *const WindowResources[] __asm__("WindowResources");
-extern const void *const BlendResources[] __asm__("BlendResources");
-extern const void *const FirstScripts[] __asm__("FirstScripts");
-extern const void *const SecondScripts[] __asm__("SecondScripts");
-extern const u8 SecondScriptParameters[] __asm__("SecondScriptParameters");
-extern const u8 SecondaryDurations[] __asm__("SecondaryDurations");
-extern const void *const AuxiliaryDefinitions[] __asm__("AuxiliaryDefinitions");
-u32 RemainingBand43_000E7D20(void *parent,Event *event,Work *work) {
-    s32 phase=event->phase,next_phase;
-    switch(phase) {
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    void *object;
+    u8 unknown_08[12];
+    u16 selector;
+    u16 flags;
+} EffectDescriptor;
+
+typedef struct {
+    u8 selector;
+    u8 flags;
+    s16 x;
+    s16 y;
+    u8 unknown_06[2];
+    void *wrapper;
+    void *underlying;
+    void *resource;
+    u8 unknown_14[8];
+    void *coordinate_child;
+    void *sequence_child;
+    void *children[2];
+    void *effect_child;
+    void *record_child;
+} EffectState;
+
+extern const void *const data_08397CC0[];
+extern const u16 data_08397CCC[];
+extern const u8 data_08397CA0[];
+extern const void *const data_08397C94[];
+extern const void *const data_08397CD4[];
+extern const void *const data_08397CA4[];
+extern const void *const data_08397CB0[];
+extern const u8 data_08397CF8[];
+extern const u8 data_08397CBC[];
+extern const void *const data_08397D1C[];
+extern const u8 data_088E9C0C[];
+extern const u8 data_08397CE4[];
+
+extern void *func_080DD748(void *object, s16 *x, s16 *y, s16 *z);
+extern void func_080D45D0(const void *record, u8 slot, u8 bank, u8 first, u8 count);
+extern void func_080D49FC(u8 slot, u8 mode, u16 value, s16 x, s16 y);
+extern void *func_080D4B64(u8 slot, const void *record, u16 value, u8 mode);
+extern u16 func_080035A8(u8 index);
+extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, u16 count,
+                          void *storage, const void *record, void *parent);
+extern void *func_080D3E9C(const void *record, void *parent);
+extern void *func_080D4704(const void *record, void *parent);
+extern void *func_080D4724(const void *record, void *parent, u16 value);
+extern void *func_080DCFE4(void *object, const void *record, u8 count,
+                          u16 delay, u16 flags, void *parent, s16 value);
+extern void *func_080DFD8C(const void *record, u8 count, u32 flags,
+                          u16 delay, void *parent);
+extern void *func_080D4D2C(void *resource, u8 slot);
+extern void *func_080D6134(void *child);
+extern void *func_080D3F08(void *child);
+extern u32 func_080D48DC(void **children, u16 count);
+extern void *func_080DBA5C(void *child);
+
+u32 func_080E7D20(void *task, EffectDescriptor *entry, EffectState *state)
+{
+    u32 flags;
+    u32 record_flags;
+
+    switch (entry->phase) {
     case 0:
-        work->variant=event->variant;work->mode=event->mode;
-        work->record=event->record;
-        work->coordinate_child=RetailCall_080dd748(work->record,&work->x,&work->y,0);
-        RetailCall_080d45d0((void*)ADDRESS_088E9C0C,6,0,0,1);
+        state->selector = entry->selector;
+        state->flags = entry->flags;
+        state->wrapper = entry->object;
+        state->underlying = func_080DD748(state->wrapper, &state->x, &state->y, 0);
+        func_080D45D0(data_088E9C0C, 6, 0, 0, 1);
         break;
-    case 256: {
-        u32 flags,aux_flags;
-        register s32 advanced_phase asm("r0");
-        RetailCall_080d49fc(0,2,0,work->x,work->y);
-        work->model=RetailCall_080d4b64(0,VariantModels[work->variant],VariantTiles[work->variant],6);
-        {
-            u32 mask=RetailCall_080035a8(2);
-            register u32 control asm("r1")=*(u16*)ADDRESS_03000940;
-            asm("" : "+r"(control));
-            control|=mask;
-            *(u16*)ADDRESS_03000940=control;
-        }
-        work->window=RetailCall_080d6098(work->x,work->y,0,1,WindowModes[work->variant],work->opaque20,WindowResources[work->variant],parent);
-        work->blend=RetailCall_080d3e9c(BlendResources[work->variant],parent);
-        work->scripts[0]=RetailCall_080d4704(FirstScripts[work->variant],parent);
-        work->scripts[1]=RetailCall_080d4724(SecondScripts[work->variant],parent,SecondScriptParameters[work->variant]);
-        flags=(work->mode&1)?4:2;
-        work->secondary=RetailCall_080dcfe4(work->record,(void*)ADDRESS_08397CE4,12,SecondaryDurations[work->variant],flags,parent,SecondaryDurations[work->variant]);
-        aux_flags=(work->mode&1)?16:8;
-        work->aux=RetailCall_080dfd8c(AuxiliaryDefinitions[work->variant],1,aux_flags|4,0,parent);
-        advanced_phase=event->phase+1;
-        asm("" : "+r"(advanced_phase));
-        next_phase=advanced_phase;
-        goto store_phase;
-    }
-    case 257: {
-        void *previous_model=work->model;
-        u32 previous_bits=(u32)previous_model;
-        u32 previously_active=((0U-previous_bits)|previous_bits)>>31;
-        void *model=RetailCall_080d4d2c(previous_model,0);
-        work->model=model;
-        if(previously_active) {
-            if(model)break;
-            *(u16*)ADDRESS_03000940 &= ~RetailCall_080035a8(2);
-        }
-        if(work->model)break;
-        {
-            void *window=RetailCall_080d6134(work->window);work->window=window;if(window)break;
-            {
-                void *blend=RetailCall_080d3f08(work->blend);work->blend=blend;if(blend)break;
-                if(!(u8)RetailCall_080d48dc(work->scripts,2))break;
-                next_phase=event->phase+1;goto store_phase;
-            }
-        }
+    case 0x100:
+        func_080D49FC(0, 2, 0, state->x, state->y);
+        state->resource = func_080D4B64(0,
+            data_08397CC0[state->selector],
+            data_08397CCC[state->selector], 6);
+        *(u16 *)0x03000940 |= func_080035A8(2);
+        state->coordinate_child = func_080D6098(state->x, state->y, 0, 1,
+            data_08397CA0[state->selector], state->unknown_14,
+            data_08397C94[state->selector], task);
+        state->sequence_child = func_080D3E9C(
+            data_08397CD4[state->selector], task);
+        state->children[0] = func_080D4704(
+            data_08397CA4[state->selector], task);
+        state->children[1] = func_080D4724(
+            data_08397CB0[state->selector], task,
+            data_08397CBC[state->selector]);
+        if (state->flags & 1)
+            flags = 4;
+        else
+            flags = 2;
+        state->effect_child = func_080DCFE4(state->wrapper,
+            data_08397CE4, 12,
+            data_08397CF8[state->selector],
+            flags, task,
+            data_08397CF8[state->selector]);
+        if (state->flags & 1)
+            record_flags = 16;
+        else
+            record_flags = 8;
+        state->record_child = func_080DFD8C(
+            data_08397D1C[state->selector], 1,
+            record_flags | 4, 0, task);
+        entry->phase++;
+        break;
+    case 0x101:
+    {
+        u8 had_resource = state->resource != 0;
+
+        state->resource = func_080D4D2C(state->resource, 0);
+        if (had_resource && state->resource == 0)
+            *(u16 *)0x03000940 &= ~func_080035A8(2);
+        if (state->resource != 0)
+            break;
+        state->coordinate_child = func_080D6134(state->coordinate_child);
+        if (state->coordinate_child != 0)
+            break;
+        state->sequence_child = func_080D3F08(state->sequence_child);
+        if (state->sequence_child != 0)
+            break;
+        if ((u8)func_080D48DC(state->children, 2) != 0)
+            entry->phase++;
         break;
     }
-    case 258: {
-        void *child=RetailCall_080dba5c(work->secondary);work->secondary=child;if(child)break;
-        next_phase=2;
-store_phase:
-        event->phase=next_phase;
+    case 0x102:
+        state->effect_child = func_080DBA5C(state->effect_child);
+        if (state->effect_child == 0)
+            entry->phase = 2;
         break;
-    }
     }
     return 0;
 }

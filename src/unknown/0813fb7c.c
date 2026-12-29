@@ -1,12 +1,22 @@
-extern void RetailCall_0814186c(const void *source, void *destination, unsigned int control);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0813FB7C.c
+ * Original SHA-256: febd469a631f9f2d0216b56eb87aea3e440a6b55f0430b891e019cef67ca302c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-void CoreRegistered40_0013FB7C(void *destination, unsigned char pattern)
+extern void func_0814186C(const void *source, void *destination, u32 control);
+
+/* Complete target [0x0813FB7C, 0x0813FBB0), 52 bytes. */
+void func_0813FB7C(void *destination, u8 color)
 {
-    unsigned short fill;
-    unsigned int narrowed = (unsigned short)((pattern << 12) | (pattern << 8) |
-                                             (pattern << 4) | pattern);
-    /* Original explicitly normalizes the computed word before storing it. */
-    asm("" : : "r" (narrowed));
-    fill = narrowed;
-    RetailCall_0814186c(&fill, destination, 0x01000010);
+    u16 pattern = (color << 12) | (color << 8) | (color << 4) | color;
+    /* CpuFill16 supplies one initialized halfword for all 16 transfers. */
+    volatile u16 fill = pattern;
+    func_0814186C((const void *)&fill, destination, 0x01000010);
 }

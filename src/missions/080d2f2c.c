@@ -1,46 +1,40 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct ResidentUnitRecord {
-    u8 prefix[4];
-    u8 definition_tag;
-    u8 remainder[259];
-};
-struct UnitSavePrefix {
-    u8 header[128];
-    struct ResidentUnitRecord units[24];
-};
-extern struct UnitSavePrefix gSaveData;
-extern void SetGameFlag(u16 flag, u16 value);
-typedef char unit_record_stride_check[sizeof(struct ResidentUnitRecord) == 264 ? 1 : -1];
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080D2F2C.c
+ * Original SHA-256: ebee8dfc74dd1bf7623cbc64548ac648c17595c2102f4964c46c83f49ba01c60
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
+/* Complete target: [0x080D2F2C, 0x080D2F78), 76 bytes.
+ * 10b500230a48021c84328424640017211078002800d00133121901390029f7da052b
+ * 09dd03480021f6f70efb08e0000000000002a705000003480121f6f704fb10bc01bc
+ * 00470000a7050000
+ */
+typedef struct {
+    u8 unknown_00[0x84];
+    u8 value;
+    u8 unknown_85[0x83];
+} RecordFlagView080D2F2C;
 
-/* Count the24 resident record tags before updating progression flag0x5a7. */
-void UpdateRosterCountProgressFlag(void) __asm__("CoreGlobal36_000D2F2C");
-void UpdateRosterCountProgressFlag(void)
+extern RecordFlagView080D2F2C g_state_02000000[24];
+extern void func_080C9574(u16 bitIndex, u16 enabled);
+
+void func_080D2F2C(void)
 {
     s32 count = 0;
-    register u8 *save_base __asm__("r0") = (u8 *)&gSaveData;
-    register u8 *tag __asm__("r2");
-    register u32 record_stride __asm__("r4");
-    register s32 remaining __asm__("r1");
+    s32 index;
 
-    /* Consume the actual initialized native base, then add the observed tag offset. */
-    asm("" : "+r"(save_base));
-    tag = save_base + 132;
-    asm("" : "+r"(tag));
-    record_stride = sizeof(struct ResidentUnitRecord);
-    asm("" : "+r"(record_stride));
-    remaining = 23;
-    asm("" : "+r"(remaining));
-
-    do {
-        if (*tag != 0)
-            ++count;
-        tag += record_stride;
-        --remaining;
-    } while (remaining >= 0);
+    for (index = 0; index < 24; index++) {
+        if (g_state_02000000[index].value != 0)
+            count++;
+    }
     if (count > 5)
-        SetGameFlag(0x5a7, 0);
+        func_080C9574(0x5A7, 0);
     else
-        SetGameFlag(0x5a7, 1);
+        func_080C9574(0x5A7, 1);
 }

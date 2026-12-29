@@ -1,85 +1,80 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct MissionRecord {
-    u32 mission_id : 10;
-    u32 definition_value16 : 8;
-    u32 record_type : 3;
-    u32 unknown02 : 3;
-    u8 remaining[13];
-} __attribute__((packed));
-typedef char RecordStride[(sizeof(struct MissionRecord)==16)?1:-1];
-extern u8 ReadMissionProgressFlag(u16 flag);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080D2AD0.c
+ * Original SHA-256: 0397ab3002ea3b07e0a6c213266e2996113ea859671a4d90d84a56bf553f3e8d
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
+// Complete [0x080D2AD0, 0x080D2BF4): 292 bytes.
+// f0b557464e464546e0b482b081468a4600921f1c4c460020804600210191d045
+// 70da0026207862780321114009020143031c002960d0044d481908284bd88000
+// 024940180068874693feffff202b0d08aa2b0d08522b0d08522b0d08aa2b0d08
+// 522b0d08522b0d08442b0d08522b0d08522b0d083620f6f7fbfc000600282ad0
+// 2be003252a4010021843234940180004000c012805d83620f6f7eafc00060028
+// 19d0217860782840000208431b494018f6f7defc0006002800d0012621786078
+// 284000020843164d4019f6f7d1fc0006002800d00126002e0ed0009810c00090
+// 012188444d46a8781e39014004200143a970013f002f05d00198013001901034
+// 50458edb404602b038bc9846a146aa46f0bc02bc084700008cfefffffe020000
+// ff020000
 
-u32 SelectEligibleMissionRecords(struct MissionRecord *base, s32 input_count,
-                                struct MissionRecord **output, u32 remaining)
-    __asm__("OriginalGameplayDependency_000D2AD0");
-u32 SelectEligibleMissionRecords(struct MissionRecord *base, s32 input_count,
-                                struct MissionRecord **output, u32 remaining)
+typedef struct {
+    u16 id : 10;
+    u16 unknown_01 : 8;
+    u8 status : 3;
+    u8 unknown_02 : 3;
+    u8 unknown_03[13];
+} __attribute__((packed)) Record080D2AD0;
+
+extern u8 func_080C9540(u16 bit_index);
+
+u32 func_080D2AD0(Record080D2AD0 *records, s32 count, Record080D2AD0 **output,
+                  s32 limit)
 {
-    struct MissionRecord *current = base;
-    register u32 accepted asm("r8") = 0;
-    register s32 initial_ordinal asm("r1");
-    s32 ordinal;
-    s32 tested_count;
-    /* Original defines accepted R8=0 separately from stack ordinal. */
-    asm("" : "+r"(accepted));
-    initial_ordinal = 0;
-    asm("" : "+r"(initial_ordinal));
-    for (ordinal = initial_ordinal, tested_count = (s32)accepted;
-         tested_count < input_count; tested_count = ++ordinal, ++current) {
-        u32 eligible = 0;
-        if (current->mission_id == 0)
-            goto ordinal_latch;
-        switch (current->mission_id) {
-        case 365:
-        case 368:
-            goto append_record;
-        case 371:
-            if (!ReadMissionProgressFlag(54))
+    Record080D2AD0 *record = records;
+    s32 i;
+    u32 found_count = 0;
+
+    for (i = 0; i < count; i++, record++) {
+        u8 found = 0;
+
+        if (record->id == 0)
+            continue;
+        switch (record->id) {
+        case 0x16D:
+        case 0x170:
+            found = 1;
+            break;
+        case 0x173:
+            if (func_080C9540(0x36))
+                found = 1;
+            break;
+        case 0x16E:
+        case 0x16F:
+        case 0x171:
+        case 0x172:
+        case 0x174:
+        case 0x175:
+            if ((record->id == 0x174 || record->id == 0x175) &&
+                !func_080C9540(0x36))
                 break;
-            goto append_record;
-        case 366:
-        case 367:
-        case 369:
-        case 370:
-        case 372:
-        case 373:
-            if ((u16)(current->mission_id - 372) <= 1 &&
-                !ReadMissionProgressFlag(54))
-                break;
-            if (ReadMissionProgressFlag(current->mission_id + 766))
-                eligible = 1;
-            if (ReadMissionProgressFlag(current->mission_id + 767))
-                eligible = 1;
+            if (func_080C9540(record->id + 0x2FE))
+                found = 1;
+            if (func_080C9540(record->id + 0x2FF))
+                found = 1;
             break;
         }
-        if (!eligible)
-            goto ordinal_latch;
-append_record:
-        *output++ = current;
-        {
-            /* The original uses this initialized word first as increment 1,
-             * then destructively subtracts 30 to obtain the byte mask 0xE3. */
-            register u32 mark_bits asm("r1") = 1;
-            u32 previous_flags;
-            register struct MissionRecord *mark_root asm("r5");
-            asm("" : "+r"(mark_bits));
-            accepted += mark_bits;
-            mark_root = base;
-            asm("" : "+r"(mark_root) : "r"(base));
-            previous_flags = *((u8 *)mark_root + 2);
-            mark_bits -= 30;
-            mark_bits &= previous_flags;
-            mark_bits |= 4;
-            *((u8 *)mark_root + 2) = (u8)mark_bits;
+        if (found) {
+            *output++ = record;
+            found_count++;
+            records->status = 1;
+            if (--limit == 0)
+                return found_count;
         }
-        if (--remaining == 0)
-            break;
-ordinal_latch:
-        /* Original reloads the initialized ordinal stack word at this latch.
-         * A read/write memory identity preserves that actual scalar lifetime. */
-        asm("" : "+m"(output), "+m"(ordinal));
     }
-    return accepted;
+    return found_count;
 }

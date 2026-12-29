@@ -44,3 +44,13 @@
 .set gLayerSceneStartingCoordinates, 0x083a6c18
 .global gSceneDisplay
 .set gSceneDisplay, 0x03000940
+.global data_083A6C10
+.set data_083A6C10, 0x083a6c10
+.global data_083A6C18
+.set data_083A6C18, 0x083a6c18
+.global data_0894DD84
+.set data_0894DD84, 0x0894dd84
+.global func_080034B8
+.thumb_set func_080034B8, 0x080034b9
+.global func_080DC1E8
+.thumb_set func_080DC1E8, 0x080dc1e9

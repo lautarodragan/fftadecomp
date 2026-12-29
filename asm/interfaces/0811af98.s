@@ -48,3 +48,25 @@
 .set gVariantObjectCodes, 0x083a69b4
 .global gVariantSceneRecords
 .set gVariantSceneRecords, 0x083a69b8
+.global data_083A688C
+.set data_083A688C, 0x083a688c
+.global data_083A68C8
+.set data_083A68C8, 0x083a68c8
+.global data_083A6988
+.set data_083A6988, 0x083a6988
+.global data_083A6992
+.set data_083A6992, 0x083a6992
+.global data_083A699C
+.set data_083A699C, 0x083a699c
+.global data_083A69A4
+.set data_083A69A4, 0x083a69a4
+.global data_083A69B4
+.set data_083A69B4, 0x083a69b4
+.global data_083A69B8
+.set data_083A69B8, 0x083a69b8
+.global data_08507828
+.set data_08507828, 0x08507828
+.global data_0894C744
+.set data_0894C744, 0x0894c744
+.global func_080035D0
+.thumb_set func_080035D0, 0x080035d1

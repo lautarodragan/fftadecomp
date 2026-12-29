@@ -1,226 +1,305 @@
-#define ADDRESS_080EFAB1 0x080efab1
-#define ADDRESS_083A26AC 0x083a26ac
-#define ADDRESS_083A26D0 0x083a26d0
-#define ADDRESS_083A26D8 0x083a26d8
-#define ADDRESS_083A26E0 0x083a26e0
-#define ADDRESS_085086D4 0x085086d4
-#define ADDRESS_088EB938 0x088eb938
-#define ADDRESS_088F2D18 0x088f2d18
-#define ADDRESS_0894848C 0x0894848c
-#define ADDRESS_0894CCAC 0x0894ccac
-#define ADDRESS_0894D7E4 0x0894d7e4
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0810CDDC.c
+ * Original SHA-256: 56140fa9dc59ab908c96d23b562403c409e378353deecebc46eb5beca955249c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef short s16;typedef unsigned int u32;typedef int s32;
-typedef struct {u16 phase,pad;void *actor;u32 ordinal,flags,unknown16;u16 definition,variant;u32 unknown24;}Event;
-typedef struct {u16 timer;u8 count,index,repetitions,variant,pad6[6];void *actor_record,*primary,*targets[24],*child,*mask,*object,*blend,*palette,*opening,*actor;u32 unknown144;void *stage;}Work;
-typedef struct {u16 control;}Shadow;
-extern Shadow DisplayShadow asm("DisplayShadow");
-extern void *GetActorRecord(void*) asm("GetActorRecord"),*GetIndexedRecord(void*,u32) asm("GetIndexedRecord");
-extern void *Open(void*,const void*,u32,u32,const void*,void*) asm("Open");
-extern void Cleanup(void) asm("Cleanup");
-extern void *PollOpening(void*) asm("PollOpening");
-extern u32 CountTargets(void*) asm("CountTargets");
-extern void ResetActorRecord(void*) asm("ResetActorRecord");
-extern void PrepareMask(u32,u32,u32,s32,s32) asm("PrepareMask");
-extern void *CreateMask(u32,const void*,u32,u32) asm("CreateMask");
-extern u32 GetControlMask(u32) asm("GetControlMask");
-extern void *CreateBlend(const void*,void*) asm("CreateBlend"),*CreatePalette(const void*,void*) asm("CreatePalette");
-extern void *CreateObject(const void*,u32,s32,s32,u32,u32,u32,u32) asm("CreateObject");
-extern void *CreateStage(const void*,u32,u32,u32,void*) asm("CreateStage");
-extern void *PollBlend(void*) asm("PollBlend"),*PollPalette(void*) asm("PollPalette"),*PollMask(void*,u32) asm("PollMask"),*PollObject(void*) asm("PollObject");
-extern void SetObjectDepth(void*,s32) asm("SetObjectDepth");
-extern u32 CollectRecords(void**) asm("CollectRecords");
-extern void *GetObjectRecord(void*) asm("GetObjectRecord");
-extern s32 UnitField19IsZero(const void*) asm("UnitField19IsZero");
-extern void SelectRecord(void*) asm("SelectRecord");
-extern u32 RecordTransitionBusy(void) asm("RecordTransitionBusy");
-extern void GetPosition(void*,volatile u16*,volatile u16*,volatile u16*) asm("GetPosition");
-extern u32 MoveCamera(s32,s32,u32) asm("MoveCamera");
-extern u32 CameraBusy(void) asm("CameraBusy");
-extern void StopObject(void*) asm("StopObject");
-extern void LoadAsset(const void*,u32,u32,u32,u32) asm("LoadAsset");
-extern void *CreateCallback(void*,u32,const void*,void*) asm("CreateCallback"),*PollChild(void*) asm("PollChild");
-#define ADVANCE() do {register Event *phase_out asm("r1")=event;register s32 advanced_phase asm("r0")=phase_out->phase+1;asm volatile("" : "+r"(advanced_phase) : "r"(phase_out));phase_out->phase=advanced_phase;return 0;}while(0)
-#define ENABLE_CONTROL() do {u32 control_mask=GetControlMask(2);register u32 control asm("r1")=DisplayShadow.control;control|=control_mask;asm volatile("" : "+r"(control));DisplayShadow.control=control;}while(0)
-s32 AdvanceTargetListActionSequence(void *parent,Event *event,Work *work)
- asm("OriginalAuthoredAction_0010CDDC");
-s32 AdvanceTargetListActionSequence(void *parent,Event *event,Work *work)
+/* Target 0x0810CDDC, complete [0x0810CDDC, 0x0810D34C), 1392 bytes. */
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    void *object;
+    u8 unknown_08[14];
+    u16 flag;
+} Command0810CDDC;
+
+typedef struct {
+    u16 timer;
+    u8 count;
+    u8 index;
+    u8 rounds;
+    u8 mode;
+    u8 unknown_06[6];
+    void *related;
+    void *target;
+    void *members[24];
+    void *task;
+    void *layer;
+    void *panel;
+    void *scene;
+    void *text;
+    void *opening;
+    void *object;
+    u8 unknown_90[4];
+    void *script;
+} State0810CDDC;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *object;
+    u32 index;
+    u8 unknown_0C[8];
+    u16 kind;
+    u16 argument;
+    u8 unknown_18[4];
+} Descriptor0810CDDC;
+
+extern const u8 data_083A26AC[];
+extern const u8 data_088F2D18[];
+extern const u8 data_0894D7E4[];
+extern const u8 data_0894CCAC[];
+extern const u8 data_085086D4[];
+extern const u8 data_083A26D0[];
+extern const u8 data_083A26D8[];
+extern const u8 data_088EB938[];
+extern const u8 data_083A26E0[];
+extern const u8 data_0894848C[];
+
+typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
+extern u32 func_080EFAB0(void *task, void *descriptor, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                           void *descriptor, void *parent);
+extern void *func_080E03F8(void *object, const void *data, u8 mode, u8 kind,
+                           u32 argument, void *context);
+extern void func_080D38B4(void);
+extern void *func_080E05DC(void *operation);
+extern void *func_080E051C(void *task);
+extern void *func_080DD47C(void *object);
+extern void *func_080DD4B4(void *object, u8 index);
+extern u8 func_080DD494(void *object);
+extern void func_080DD304(void *related);
+extern void func_080D49FC(u8 first, u8 second, u16 third, s16 fourth,
+                          s16 fifth);
+extern void *func_080D4B64(u8 group, const void *descriptor, u16 value,
+                           u8 mode);
+extern void *func_080D4D2C(void *object, u8 mode);
+extern u16 func_080035A8(u8 layer);
+extern void *func_080D3E9C(const void *data, void *context);
+extern void *func_080D3F08(void *scene);
+extern void *func_080D4704(const void *data, void *context);
+extern void *func_080D4774(void *text);
+extern void *func_080D5CC0(const void *header, u16 index, s16 x, s16 y,
+                           s16 height, u8 mode, u8 palette, u8 relative);
+extern void *func_08011484(void *panel);
+extern void func_08011428(void *panel);
+extern void func_0801121C(void *panel, s16 value);
+extern void *func_080DFD8C(const void *events, u8 count, u16 flags,
+                           u16 delay, void *parent);
+extern u8 func_080DD3C4(void **members);
+extern void *func_080DD478(const void *object);
+extern u8 func_080C8280(const void *object);
+extern u8 func_080DC014(const void *state);
+extern u8 func_080D8B4C(void);
+extern void func_080DBDA0(const void *position, s16 *first_output,
+                          s16 *second_output, s16 *third_output);
+extern u16 func_0801BA20(s16 x, s16 y, u16 speed);
+extern u8 func_0801BDB0(void);
+extern void func_080D45D0(const void *rows, u8 index, u8 bank,
+                          u8 first_row, u8 count);
+
+u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
 {
- volatile u16 actor_x,actor_y,actor_z,target_x,target_y,target_z;
- Event child_event;
- s32 phase=event->phase,next_phase;
- switch(phase){
- case 0:{
-  void **actor_slot;
-  u32 count;
-  work->variant=event->variant;
-  actor_slot=&work->actor;
-  *actor_slot=event->actor;
-  count=3;if(work->variant!=0)count=0;
-  work->actor_record=GetActorRecord(*actor_slot);
-  work->primary=GetIndexedRecord(*actor_slot,0);
-  work->opening=Open(*actor_slot,(void*)ADDRESS_083A26AC,count,7,(void*)phase,parent);
-  break;
- }
- case 1:Cleanup();break;
- case 256:{
-  void **opening_slot=&work->opening;
-  void *opening=PollOpening(*opening_slot);
-  *opening_slot=opening;if(opening!=0)break;
-  if((u8)CountTargets(work->actor)==0){ResetActorRecord(work->actor_record);next_phase=2;goto store_phase;}
-  PrepareMask(0,2,0,120,64);
-  work->mask=CreateMask(0,(void*)ADDRESS_088F2D18,991,7);
-  ENABLE_CONTROL();
-  work->blend=CreateBlend((void*)ADDRESS_0894D7E4,parent);
-  work->palette=CreatePalette((void*)ADDRESS_0894CCAC,parent);
-  work->object=CreateObject((void*)ADDRESS_085086D4,0,120,96,959,6,1,(u32)opening);
-  work->stage=CreateStage((void*)ADDRESS_083A26D0,1,4,0,parent);
-  ADVANCE();
- }
- case 257:{
-  u8 *slot_cursor=(u8*)work+128;
-  void **blend_slot=(void**)slot_cursor;
-  void *blend=PollBlend(*blend_slot),*palette,*mask,*object;
-  void **records;
-  u32 count,changed;
-  u8 i;
-  register u32 normalized_count asm("r0");
-  register u32 iteration_count asm("r0");
-  *blend_slot=blend;if(blend!=0)break;
-  slot_cursor+=4;
-  palette=PollPalette(*(void**)slot_cursor);*(void**)slot_cursor=palette;if(palette!=0)break;
-  mask=PollMask(work->mask,0);work->mask=mask;if(mask!=0)break;
-  DisplayShadow.control&=~GetControlMask(2);
-  object=PollObject(work->object);work->object=object;if(object!=0)break;
-  work->object=CreateObject((void*)ADDRESS_085086D4,1,120,96,959,6,1,(u32)object);
-  SetObjectDepth(work->object,-1);
-  slot_cursor-=112;
-  count=CollectRecords((void**)slot_cursor);work->count=count;
-  /* The original LOW8 nonzero guard is defined before the loop carriers. */
-  normalized_count=count<<24;
-  asm("" : "+r"(normalized_count));
-  i=0;
-  records=(void**)slot_cursor;
-  if(normalized_count!=0){do{
-   void **slot=records+i;
-   if((u8)UnitField19IsZero(GetObjectRecord(*slot))!=0 && *slot!=work->primary)*slot=0;
-   i++;
-   iteration_count=work->count;
-   asm("" : "+r"(iteration_count));
-  }while(i<iteration_count);}
-  do{
-   changed=0;i=0;
-   while(i<work->count){
-    void **scan_address=records+i;
-    if(*scan_address==0){
-     register s32 j asm("r1")=i;
-     /* One real counter survives the source/destination copy and LOW8 wrap. */
-     asm("" : "+r"(j));
-     if(j<(s32)work->count-1){
-      void **shift_base=records;
-      do{
-       void **destination=shift_base+j;
-       void **source_address;
-       j++;
-       source_address=shift_base+j;
-       *destination=*source_address;
-       j=(u8)j;
-      }while(j<(s32)work->count-1);
-     }
-     work->count--;changed=1;break;
+    switch (command->state) {
+    case 0: {
+        u8 mode;
+
+        state->mode = command->flag;
+        state->object = command->object;
+        mode = 3;
+        if (state->mode)
+            mode = 0;
+        state->related = func_080DD47C(state->object);
+        state->target = func_080DD4B4(state->object, 0);
+        state->opening = func_080E03F8(state->object, data_083A26AC, mode,
+                                       7, 0, context);
+        break;
     }
-    i++;
-   }
-  }while(changed);
-  work->timer=10;work->repetitions=1;
-  ADVANCE();
- }
- case 258:{
-  u32 timer=work->timer-1;work->timer=timer;
-  if((u16)timer!=0)break;
-  SelectRecord(work->targets[work->index]);
-  ADVANCE();
- }
- case 259:{
-  u32 index,repetitions;
-  if((u8)RecordTransitionBusy()!=0)break;
-  work->stage=CreateStage((void*)ADDRESS_083A26D8,1,4,0,parent);
-  work->timer=20;
-  index=work->index+1;work->index=index;
-  if((u8)index==work->count){
-   repetitions=work->repetitions-1;work->repetitions=repetitions;
-   if((u8)repetitions==0)ADVANCE();
-   work->index=0;
-  }
-  next_phase=258;goto store_phase;
- }
- case 260:{
-  u32 timer=work->timer-1;work->timer=timer;
-  if((u16)timer!=0)break;
-  GetPosition(work->actor_record,&actor_x,&actor_y,&actor_z);
-  MoveCamera((s16)(actor_x-120),(s16)(actor_y-96),2);
-  work->timer=30;
-  ADVANCE();
- }
- case 261:{
-  u32 timer;
-  if((u8)CameraBusy()!=0)break;
-  timer=work->timer;
-  if(timer!=0){timer--;work->timer=timer;if((u16)timer!=0)break;}
-  ADVANCE();
- }
- case 262:
-  GetPosition(work->primary,&target_x,&target_y,&target_z);
-  MoveCamera((s16)(target_x-120),(s16)(target_y-96),16);
-  work->timer=20;
-  ADVANCE();
- case 263:{
-  u32 busy=(u8)CameraBusy();
-  u32 timer;
-  if(busy!=0)break;
-  timer=work->timer;
-  if(timer!=0){timer--;work->timer=timer;if((u16)timer!=0)break;}
-  StopObject(work->object);
-  LoadAsset((void*)ADDRESS_088EB938,7,0,0,1);
-  PrepareMask(0,2,0,120,64);
-  work->mask=CreateMask(0,(void*)ADDRESS_088F2D18,991,7);
-  ENABLE_CONTROL();
-  work->blend=CreateBlend((void*)ADDRESS_0894D7E4,parent);
-  work->palette=CreatePalette((void*)ADDRESS_0894CCAC,parent);
-  work->object=CreateObject((void*)ADDRESS_085086D4,2,120,96,959,6,1,busy);
-  work->stage=CreateStage((void*)ADDRESS_083A26E0,1,4,0,parent);
-  ADVANCE();
- }
- case 264:{
-  void **blend_slot=&work->blend;
-  void **palette_slot;
-  void *blend=PollBlend(*blend_slot),*palette,*mask,*object;
-  *blend_slot=blend;if(blend!=0)break;
-  palette_slot=&work->palette;
-  palette=PollPalette(*palette_slot);*palette_slot=palette;if(palette!=0)break;
-  mask=PollMask(work->mask,0);work->mask=mask;if(mask!=0)break;
-  DisplayShadow.control&=~GetControlMask(2);
-  object=PollObject(work->object);work->object=object;if(object!=0)break;
-  *palette_slot=CreatePalette((void*)ADDRESS_0894848C,parent);
-  {
-   Event *child_out=&child_event;
-   child_out->definition=296;
-   child_out->variant=(u32)object;
-   child_out->actor=work->actor;
-   child_out->ordinal=(u32)object;
-   work->child=CreateCallback((void*)ADDRESS_080EFAB1,44,child_out,parent);
-  }
-  ADVANCE();
- }
- case 265:{
-  void **palette_slot=&work->palette;
-  void *palette=PollPalette(*palette_slot),*child;
-  *palette_slot=palette;if(palette!=0)break;
-  child=PollChild(work->child);work->child=child;if(child!=0)break;
-  next_phase=2;
-store_phase:event->phase=next_phase;
-  break;
- }
- }
- return 0;
+    case 1:
+        func_080D38B4();
+        break;
+    case 0x100:
+        state->opening = func_080E05DC(state->opening);
+        if (state->opening != 0)
+            break;
+        if (!func_080DD494(state->object)) {
+            func_080DD304(state->related);
+            command->state = 2;
+            break;
+        }
+        func_080D49FC(0, 2, 0, 0x78, 0x40);
+        state->layer = func_080D4B64(0, data_088F2D18, 0x3DF, 7);
+        g_control_flags_03000940.display |= func_080035A8(2);
+        state->scene = func_080D3E9C(data_0894D7E4, context);
+        state->text = func_080D4704(data_0894CCAC, context);
+        state->panel = func_080D5CC0(data_085086D4, 0, 0x78, 0x60, 0x3BF, 6,
+                                     1, 0);
+        state->script = func_080DFD8C(data_083A26D0, 1, 4, 0, context);
+        command->state++;
+        break;
+    case 0x101: {
+        u8 i;
+        u8 j;
+        u32 changed;
+
+        state->scene = func_080D3F08(state->scene);
+        if (state->scene != 0)
+            break;
+        state->text = func_080D4774(state->text);
+        if (state->text != 0)
+            break;
+        state->layer = func_080D4D2C(state->layer, 0);
+        if (state->layer != 0)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        state->panel = func_08011484(state->panel);
+        if (state->panel != 0)
+            break;
+        state->panel = func_080D5CC0(data_085086D4, 1, 0x78, 0x60, 0x3BF, 6,
+                                     1, 0);
+        func_0801121C(state->panel, -1);
+        state->count = func_080DD3C4(state->members);
+        for (i = 0; i < state->count; i++) {
+            if (func_080C8280(func_080DD478(state->members[i]))
+                && state->members[i] != state->target)
+                state->members[i] = 0;
+        }
+        do {
+            changed = 0;
+            for (i = 0; i < state->count; i++) {
+                if (state->members[i] == 0) {
+                    for (j = i; j < state->count - 1; j++)
+                        state->members[j] = state->members[j + 1];
+                    state->count--;
+                    changed = 1;
+                    break;
+                }
+            }
+        } while (changed);
+        state->timer = 10;
+        state->rounds = 1;
+        command->state++;
+        break;
+    }
+    case 0x102:
+        state->timer--;
+        if (state->timer != 0)
+            break;
+        func_080DC014(state->members[state->index]);
+        command->state++;
+        break;
+    case 0x103:
+        if (func_080D8B4C())
+            break;
+        state->script = func_080DFD8C(data_083A26D8, 1, 4, 0, context);
+        state->timer = 20;
+        state->index++;
+        if (state->index == state->count) {
+            state->rounds--;
+            if (state->rounds == 0) {
+                command->state++;
+                break;
+            }
+            state->index = 0;
+        }
+        command->state = 0x102;
+        break;
+    case 0x104: {
+        s16 x;
+        s16 y;
+        s16 z;
+
+        state->timer--;
+        if (state->timer != 0)
+            break;
+        func_080DBDA0(state->related, &x, &y, &z);
+        func_0801BA20(x - 0x78, y - 0x60, 2);
+        state->timer = 30;
+        command->state++;
+        break;
+    }
+    case 0x105:
+        if (func_0801BDB0())
+            break;
+        if (state->timer != 0) {
+            state->timer--;
+            if (state->timer != 0)
+                break;
+        }
+        command->state++;
+        break;
+    case 0x106: {
+        s16 x;
+        s16 y;
+        s16 z;
+
+        func_080DBDA0(state->target, &x, &y, &z);
+        func_0801BA20(x - 0x78, y - 0x60, 0x10);
+        state->timer = 20;
+        command->state++;
+        break;
+    }
+    case 0x107:
+        if (func_0801BDB0())
+            break;
+        if (state->timer != 0) {
+            state->timer--;
+            if (state->timer != 0)
+                break;
+        }
+        func_08011428(state->panel);
+        func_080D45D0(data_088EB938, 7, 0, 0, 1);
+        func_080D49FC(0, 2, 0, 0x78, 0x40);
+        state->layer = func_080D4B64(0, data_088F2D18, 0x3DF, 7);
+        g_control_flags_03000940.display |= func_080035A8(2);
+        state->scene = func_080D3E9C(data_0894D7E4, context);
+        state->text = func_080D4704(data_0894CCAC, context);
+        state->panel = func_080D5CC0(data_085086D4, 2, 0x78, 0x60, 0x3BF, 6,
+                                     1, 0);
+        state->script = func_080DFD8C(data_083A26E0, 1, 4, 0, context);
+        command->state++;
+        break;
+    case 0x108: {
+        Descriptor0810CDDC descriptor;
+
+        state->scene = func_080D3F08(state->scene);
+        if (state->scene != 0)
+            break;
+        state->text = func_080D4774(state->text);
+        if (state->text != 0)
+            break;
+        state->layer = func_080D4D2C(state->layer, 0);
+        if (state->layer != 0)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(2);
+        state->panel = func_08011484(state->panel);
+        if (state->panel != 0)
+            break;
+        state->text = func_080D4704(data_0894848C, context);
+        descriptor.kind = 0x128;
+        descriptor.argument = 0;
+        descriptor.object = state->object;
+        descriptor.index = 0;
+        state->task = func_08005B6C(func_080EFAB0, 0x2C, &descriptor, context);
+        command->state++;
+        break;
+    }
+    case 0x109:
+        state->text = func_080D4774(state->text);
+        if (state->text != 0)
+            break;
+        state->task = func_080E051C(state->task);
+        if (state->task == 0)
+            command->state = 2;
+        break;
+    }
+    return 0;
 }

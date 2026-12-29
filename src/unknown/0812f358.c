@@ -1,38 +1,37 @@
-#ifndef BATTLE_ACTION_KIND_POLICY_H
-#define BATTLE_ACTION_KIND_POLICY_H
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812F358.c
+ * Original SHA-256: 22126365fd5c120cb45d655555d23ef4725dc06947502bde397e3215a023f262
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-struct BattleActionRecord {
+struct Record0812F358 {
     u8 unknown_00;
-    u8 type;
+    u8 kind;
     u8 unknown_02;
-    u8 subtype;
+    u8 variant;
 };
-struct BattleActionContext {
-    u8 unknown_00[48];
-    /* Ordinary game-state pointer; entry and fallback loads remain explicit. */
-    const struct BattleActionRecord *current_record;
+
+struct State0812F358 {
+    u8 unknown_00[0x30];
+    struct Record0812F358 *record;
 };
-extern struct BattleActionContext gBattleActionContext;
-extern u32 ReadDefaultActionKind(u32 type);
 
+extern struct State0812F358 data_0200F3F0;
+extern u8 func_08133970(u8 kind);
 
-
-#endif
-
-
-u32 ClassifyCurrentBattleAction(void) __asm__("ActionDependency_0012F358");
-u32 ClassifyCurrentBattleAction(void)
+/* Target: [0x0812F358, 0x0812F39A), 66 bytes, 30 instructions. */
+u8 func_0812F358(void)
 {
-    register struct BattleActionContext *context asm("r2") = &gBattleActionContext;
-    const struct BattleActionRecord *record;
-    /* Original initialized context root R2, before the entry record load. */
-    asm("" : "+r"(context));
-    record = context->current_record;
-    if (record->type == 0x3b) {
-        switch (record->subtype) {
+    struct State0812F358 *state = &data_0200F3F0;
+
+    if (state->record->kind == 0x3b) {
+        switch (state->record->variant) {
         case 9:
             return 6;
         case 17:
@@ -41,5 +40,5 @@ u32 ClassifyCurrentBattleAction(void)
             return 4;
         }
     }
-    return (u8)ReadDefaultActionKind(context->current_record->type);
+    return func_08133970(state->record->kind);
 }

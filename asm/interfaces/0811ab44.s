@@ -18,3 +18,5 @@
 .thumb_set RampComplete, 0x080e0691
 .global SetChildFlag
 .thumb_set SetChildFlag, 0x080d9ba9
+.global func_080DAB84
+.thumb_set func_080DAB84, 0x080dab85

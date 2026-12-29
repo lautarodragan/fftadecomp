@@ -14,3 +14,5 @@
 .thumb_set RetailCall_080dd4a4, 0x080dd4a5
 .global RetailCall_080dd4b4
 .thumb_set RetailCall_080dd4b4, 0x080dd4b5
+.global data_083A3D20
+.set data_083A3D20, 0x083a3d20

@@ -22,3 +22,5 @@
 .thumb_set RetailCall_08128fc4, 0x08128fc5
 .global RetailCall_0814186c
 .thumb_set RetailCall_0814186c, 0x0814186d
+.global func_08128FC4
+.thumb_set func_08128FC4, 0x08128fc5

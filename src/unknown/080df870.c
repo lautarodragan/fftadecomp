@@ -1,34 +1,34 @@
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed int s32;
-struct ActorActionView { u8 unknown_00[52]; u16 action; };
-typedef char action_offset[(u32)&(((struct ActorActionView *)0)->action)==52?1:-1];
-extern struct ActorActionView *ResolveActor(struct ActorActionView *);
-extern void ApplyMappedActorDefaultAction(struct ActorActionView *, s32, u32);
-extern u32 ReadActorFlag15(const struct ActorActionView *);
-extern void RefreshActorDirectionForFlags(struct ActorActionView *, s32);
-void ApplyActorVariantAction(struct ActorActionView *actor_argument, u32 direction_argument)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080DF870.c
+ * Original SHA-256: 178048b98ee81857012a9ccfbda12d309e19d8aecba0a0253ea71b7b56589987
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* 0x080DF870..0x080DF8AE: 62 bytes. */
+typedef struct {
+    u8 unknown_00[0x34];
+    u16 value;
+} ObjectState;
+
+extern ObjectState *func_080DD350(int index);
+extern void func_080DE33C(int index, s8 value, int enabled);
+extern u8 func_080DD73C(int index);
+extern void func_080DE278(int index, s8 value);
+
+void func_080DF870(int index, u8 value)
 {
-    register struct ActorActionView *actor asm("r4") = actor_argument;
-    register u32 direction asm("r6");
-    register struct ActorActionView *incoming_actor asm("r0") = actor_argument;
-    register struct ActorActionView *resolved asm("r5");
-    register u32 action asm("r0");
-    /* These initialized native snapshots occupy distinct saved registers. */
-    /* Native actor capture precedes the independent input-byte projection. */
-    asm("" : : "r"(actor), "r"(incoming_actor));
-    direction = (u8)direction_argument;
-    resolved = ResolveActor(incoming_actor);
-    asm("" : : "r"(actor), "r"(direction), "r"(resolved));
-    ApplyMappedActorDefaultAction(actor, (s8)direction, 1);
-    if ((u8)ReadActorFlag15(actor) != 0)
-        action = 230;
+    ObjectState *state = func_080DD350(index);
+
+    func_080DE33C(index, (s8)value, 1);
+    if (func_080DD73C(index))
+        state->value = 0xE6;
     else
-        action = 42;
-    /* Both native arms define the full action value before the halfword store. */
-    asm("" : "+r"(action));
-    resolved->action = action;
-    /* Preserve the live unsigned snapshot until the second projection phase. */
-    asm("" : "+r"(direction));
-    RefreshActorDirectionForFlags(actor, (s8)direction);
+        state->value = 0x2A;
+    func_080DE278(index, (s8)value);
 }

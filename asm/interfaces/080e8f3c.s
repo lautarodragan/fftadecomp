@@ -32,3 +32,15 @@
 .set Samples, 0x08398444
 .global SecondaryRecords
 .set SecondaryRecords, 0x08398484
+.global data_08398414
+.set data_08398414, 0x08398414
+.global data_08398444
+.set data_08398444, 0x08398444
+.global data_08398484
+.set data_08398484, 0x08398484
+.global data_083984BC
+.set data_083984BC, 0x083984bc
+.global data_088F4ED0
+.set data_088F4ED0, 0x088f4ed0
+.global data_0894D730
+.set data_0894D730, 0x0894d730

@@ -1,75 +1,114 @@
-#include "abi/interfaces/08126bfc_bindings.h"
-/* The phase100 flag branch retains this initialized actor snapshot in R4. */
-static __inline__ struct SceneActor *CaptureActorForFlagBranch(struct SceneActor *actor)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08126BFC.c
+ * Original SHA-256: 27c249c583cb3651ab122aa30e30d4f829f6ff1558a6755aa572561d59500e0a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* 0x08126BFC..0x08126D32: 310 bytes, 143 reachable instructions. */
+typedef struct {
+    u8 unknown_00[0xF8];
+    u8 direction;
+} ObjectData;
+
+typedef struct {
+    ObjectData *data;
+    u8 unknown_04[0x2C];
+    u32 flags;
+} SceneObject;
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 complete;
+} EffectOwner;
+
+typedef struct {
+    u16 phase;
+    u8 unknown_02[2];
+    EffectOwner *owner;
+    u8 unknown_08[0xC];
+    u8 index;
+    u8 unknown_15;
+    u16 destination;
+    u16 alternate;
+} EffectCommand;
+
+typedef struct {
+    EffectOwner *owner;
+    SceneObject *object;
+    u8 current;
+    u8 destination;
+    u8 timer;
+    u8 alternate;
+} EffectState;
+
+extern ObjectData *func_08125578(u8);
+extern void *func_08096D7C(EffectOwner *);
+extern SceneObject *func_08099560(void *, ObjectData *);
+extern void func_0809836C(SceneObject *, u32, s8, u32);
+extern void func_08124710(SceneObject *, u32, u8);
+
+u32 func_08126BFC(void *task, EffectCommand *command, EffectState *state)
 {
-    register struct SceneActor *snapshot __asm__("r4")=actor;
-    asm("" : "+r"(snapshot));
-    return snapshot;
-}
-u32 ProcessSceneActorDirectionTransition(TaskNode *unused_task,
-    struct DirectionEvent *event,struct DirectionState *state)
-{
-    struct SceneUnit *unit;
-    struct SceneActor *actor;
-    struct SceneActor *flag_actor;
-    u32 mode;
-    u32 original_direction,target_direction;
-    s32 difference;
-    switch(event->phase) {
+    switch (command->phase) {
     case 0:
-        unit=ResolveSceneUnit((u8)event->unit_selector);
-        state->owner=event->owner;
-        state->actor=FindPrimaryActor(GetBattleActionRegistry(),unit);
-        original_direction=unit->direction;
-        state->current=original_direction;
-        target_direction=event->target;
-        state->target=target_direction;
-        state->counter=6;
-        state->mode=event->mode;
-        if ((original_direction<<24)>(target_direction<<24)) {
-            difference=state->current-state->target;
+    {
+        ObjectData *data = func_08125578(command->index);
+        s32 difference;
+
+        state->owner = command->owner;
+        state->object = func_08099560(func_08096D7C(state->owner), data);
+        state->current = data->direction;
+        state->destination = command->destination;
+        state->timer = 6;
+        state->alternate = command->alternate;
+        if (state->current > state->destination) {
+            difference = state->current - state->destination;
             state->current--;
         } else {
-            difference=state->target-state->current;
+            difference = state->destination - state->current;
             state->current++;
         }
-        if(difference!=2)state->current=state->target;
-        mode=state->mode;
-        actor=state->actor;
-        if(mode==0 || (actor->flags&4)!=0) {
-            ApplyBattleActorState(actor,1,(s8)state->current,0);
-            state->actor->unit->direction=state->current;
-            ReapplySceneActorDirection(state->actor,0,state->current);
+        if (difference != 2)
+            state->current = state->destination;
+        if (!state->alternate || (state->object->flags & 4)) {
+            func_0809836C(state->object, 1, (s8)state->current, 0);
+            state->object->data->direction = state->current;
+            func_08124710(state->object, 0, state->current);
         } else {
-            ReapplySceneActorDirection(actor,1,state->current);
+            func_08124710(state->object, 1, state->current);
         }
         break;
+    }
     case 1:
         break;
     case 0x100:
-        if(state->counter!=0) {
-            state->counter--;
+        if (state->timer) {
+            state->timer--;
             break;
         }
-        if(state->current!=state->target) {
-            mode=state->mode;
-            actor=state->actor;
-            if(mode==0 || ((flag_actor=CaptureActorForFlagBranch(actor))->flags&4)!=0) {
-                ApplyBattleActorState(actor,1,(s8)state->target,0);
-                state->actor->unit->direction=state->target;
-                ReapplySceneActorDirection(state->actor,0,state->target);
+        if (state->current != state->destination) {
+            if (!state->alternate || (state->object->flags & 4)) {
+                func_0809836C(state->object, 1, (s8)state->destination, 0);
+                state->object->data->direction = state->destination;
+                func_08124710(state->object, 0, state->destination);
             } else {
-                ReapplySceneActorDirection(flag_actor,1,state->target);
+                func_08124710(state->object, 1, state->destination);
             }
-            state->current=state->target;
-            state->counter=6;
+            state->current = state->destination;
+            state->timer = 6;
         } else {
-            event->phase=0x101;
+            command->phase = 0x101;
         }
         break;
     case 0x101:
-        state->owner->complete=1;
-        event->phase=3;
+        state->owner->complete = 1;
+        command->phase = 3;
         break;
     }
     return 0;

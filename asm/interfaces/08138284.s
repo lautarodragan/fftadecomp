@@ -16,3 +16,5 @@
 .set gSaveWindowDisplay, 0x030009e0
 .global gSaveWindowGraphics
 .set gSaveWindowGraphics, 0x03002740
+.global data_0600BAE0
+.set data_0600BAE0, 0x0600bae0

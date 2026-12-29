@@ -26,3 +26,7 @@
 .set gSceneLifecycle, 0x020159cc
 .global gSceneRuntimeBase
 .set gSceneRuntimeBase, 0x0200f390
+.global func_0802B5A8
+.thumb_set func_0802B5A8, 0x0802b5a9
+.global func_08125560
+.thumb_set func_08125560, 0x08125561

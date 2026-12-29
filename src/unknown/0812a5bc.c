@@ -1,130 +1,131 @@
-#include "engine/tasks/task_tree.h"
-/* A prefix view only; the editor's total allocation and other fields are unknown. */
-struct SaveNameContext {
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812A5BC.c
+ * Original SHA-256: 38494ec705977add2c7f7b6debb66b381354f02cf3c664b67ec470a19fdf1f48
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Target: complete [0x0812A5BC, 0x0812A816), 602 bytes, 230 instructions.
+ * These local views describe observed offsets, not complete object extents. */
+typedef struct {
+    u16 phase;
+} Task0812A5BC;
+
+typedef struct {
     u8 unknown_00[6];
-    u16 name_kind;
-    u8 unknown_08[0x312 - 8];
-    u8 edited_name[18];
-    u8 primary_cursor;
-    u8 secondary_cursor;
-    u8 name_length;
+    u16 variant;
+    u8 unknown_08[0x30a];
+    u8 text[18];
+    u8 position;
+    u8 index;
+    u8 length;
     u8 unknown_327;
-    u8 reset_required;
+    u8 alternate;
     u8 unknown_329[3];
     void *window;
-    u8 phase;
-};
-#define MEMBER_OFFSET(T, M) ((u32)&((T *)0)->M)
-typedef char EditedNameOffset[MEMBER_OFFSET(struct SaveNameContext, edited_name) == 0x312 ? 1 : -1];
-typedef char ResetOffset[MEMBER_OFFSET(struct SaveNameContext, reset_required) == 0x328 ? 1 : -1];
-typedef char WindowOffset[MEMBER_OFFSET(struct SaveNameContext, window) == 0x32c ? 1 : -1];
-typedef char PhaseOffset[MEMBER_OFFSET(struct SaveNameContext, phase) == 0x330 ? 1 : -1];
-extern u8 PrimaryLiveName[];
-extern u8 SecondaryLiveName[];
-extern const u8 * const PrimaryDefaultNames[];
-extern const u8 * const SecondaryDefaultNames[];
-extern const u8 ResetNameReference[];
-extern const u8 NameDialogText[];
-extern const u8 NameDialogStyle[];
-extern u32 IsNameBufferBlank(const u8 *);
-extern u32 IsSamePaddedName(const u8 *, const u8 *);
-extern void CopyNormalizedEditedName(struct SaveNameContext *, u8 *);
-extern u16 CopyEncodedTextToBuffer(u8 *, const u8 *);
-extern void BiosCpuSet(const void *, void *, u32);
-extern u32 NameByteLength(const u8 *);
-extern void PadEditedName(const u8 *);
-extern void UpdateSaveNameEditor(struct SaveNameContext *);
-extern void ShowNameDialog(void *, u32, u32, const u8 *, const u8 *, u32, u32, u32, u32, u32);
-extern void ConfigureNameDialog(u32);
-extern u32 PollNameDialog(void);
-extern u32 QueryNameDialogChoice(void);
-extern void PrepareSaveReset(u32, u32);
-extern void EraseAllSaveSectorsWithRetries(void);
-extern void FinishNameDialog(u32);
-void AdvanceSaveNameCommit(u16 *outer_state, struct SaveNameContext *context)
+    u8 stage;
+} State0812A5BC;
+
+extern u8 data_02001F1C[];
+extern u8 g_state_020021A0[];
+extern const void *const g_table_085516D0[];
+extern const void *const g_table_08565F14[];
+extern const u8 data_083A8284[];
+extern u8 data_030008B0[];
+extern u8 data_03000990[];
+
+extern u8 func_0812B570(const u8 *);
+extern void func_08018C24(void *, const void *);
+extern void func_0814186C(const void *, void *, u32);
+extern u32 func_081444B8(const void *);
+extern void func_0812B59C(u8 *);
+extern u8 func_0812A818(const u8 *, const u8 *);
+extern void func_0812A878(State0812A5BC *, void *);
+extern void func_0812AE8C(State0812A5BC *);
+extern void func_0801174C(void *, u32, u32, void *, void *, u32, u32,
+                          u32, u32, u32);
+extern void func_0801339C(u16);
+extern u16 func_08011860(void);
+extern s8 func_08013380(void);
+extern void func_08141570(u32, u32);
+extern void func_0813BC30(void);
+extern void func_08141540(u32);
+
+void func_0812A5BC(Task0812A5BC *task, State0812A5BC *state)
 {
-    u16 *state_destination = outer_state;
-    u8 phase;
-    u16 next_outer_state;
-    asm("" : "+r"(state_destination));
-    phase = context->phase;
-    switch (phase) {
-    case 0: {
-        u16 name_kind;
-        context->reset_required = phase;
-        name_kind = context->name_kind;
-        if (name_kind != 0) {
-            u8 *primary_edited = context->edited_name;
-            if ((u8)IsNameBufferBlank(primary_edited) != 0) {
-                CopyEncodedTextToBuffer(PrimaryLiveName, PrimaryDefaultNames[2]);
-                BiosCpuSet(PrimaryLiveName, primary_edited, 10);
-                context->name_length = NameByteLength(primary_edited) >> 1;
-                PadEditedName(primary_edited);
-                context->primary_cursor = phase;
-                context->secondary_cursor = phase;
-                goto update_editor;
-            }
-            if ((u8)IsSamePaddedName(primary_edited, ResetNameReference) != 0)
-                context->reset_required = 1;
-            else
-                CopyNormalizedEditedName(context, PrimaryLiveName);
-        } else {
-            u8 *secondary_edited = context->edited_name;
-            if ((u8)IsNameBufferBlank(secondary_edited) != 0) {
-                CopyEncodedTextToBuffer(SecondaryLiveName, SecondaryDefaultNames[0]);
-                BiosCpuSet(SecondaryLiveName, secondary_edited, 10);
-                context->name_length = NameByteLength(secondary_edited) >> 1;
-                PadEditedName(secondary_edited);
-                context->primary_cursor = name_kind;
-                context->secondary_cursor = name_kind;
-update_editor:
-                UpdateSaveNameEditor(context);
+    switch (state->stage) {
+    case 0:
+        state->alternate = 0;
+        if (state->variant != 0) {
+            if (func_0812B570(state->text)) {
+                func_08018C24(data_02001F1C, g_table_085516D0[2]);
+                func_0814186C(data_02001F1C, state->text, 10);
+                state->length = func_081444B8(state->text) >> 1;
+                func_0812B59C(state->text);
+                state->position = 0;
+                state->index = 0;
+                func_0812AE8C(state);
             } else {
-                CopyNormalizedEditedName(context, SecondaryLiveName);
+                if (func_0812A818(state->text, data_083A8284))
+                    state->alternate = 1;
+                else
+                    func_0812A878(state, data_02001F1C);
+            }
+        } else {
+            if (func_0812B570(state->text)) {
+                func_08018C24(g_state_020021A0, g_table_08565F14[0]);
+                func_0814186C(g_state_020021A0, state->text, 10);
+                state->length = func_081444B8(state->text) >> 1;
+                func_0812B59C(state->text);
+                state->position = 0;
+                state->index = 0;
+                func_0812AE8C(state);
+            } else {
+                func_0812A878(state, g_state_020021A0);
             }
         }
-        if (context->reset_required != 0) {
-            ShowNameDialog(context->window, 1, 44, NameDialogText, NameDialogStyle,
-                           5, 5, 19, 4, 928);
-            ConfigureNameDialog(2);
+        if (state->alternate) {
+            func_0801174C(state->window, 1, 0x2c, data_030008B0,
+                          data_03000990, 5, 5, 0x13, 4, 0x3a0);
+            func_0801339C(2);
         } else {
-            ShowNameDialog(context->window, 1, 8, NameDialogText, NameDialogStyle,
-                           5, 5, 19, 4, 928);
-            ConfigureNameDialog(2);
+            func_0801174C(state->window, 1, 8, data_030008B0,
+                          data_03000990, 5, 5, 0x13, 4, 0x3a0);
+            func_0801339C(2);
         }
-        context->phase = 1;
+        state->stage = 1;
         break;
-    }
     case 1:
-        if ((u16)PollNameDialog() != 0) {
-            if ((u8)QueryNameDialogChoice() != 0) {
-                goto finish_outer;
-            } else if (context->reset_required != 0) {
-                PrepareSaveReset(1, 136);
-                EraseAllSaveSectorsWithRetries();
-                context->phase = 2;
+        if (func_08011860()) {
+            if (func_08013380()) {
+                task->phase = 0x104;
             } else {
-                next_outer_state = 263;
-                goto store_outer;
+                if (state->alternate) {
+                    func_08141570(1, 0x88);
+                    func_0813BC30();
+                    state->stage = 2;
+                } else {
+                    task->phase = 0x107;
+                }
             }
         }
         break;
     case 2:
-        ShowNameDialog(context->window, 1, 46, NameDialogText, NameDialogStyle,
-                       4, 5, 21, 4, 928);
-        ConfigureNameDialog(2);
-        context->phase = 3;
+        func_0801174C(state->window, 1, 0x2e, data_030008B0,
+                      data_03000990, 4, 5, 0x15, 4, 0x3a0);
+        func_0801339C(2);
+        state->stage = 3;
         break;
     case 3:
-        if ((u16)PollNameDialog() != 0) {
-            FinishNameDialog(100);
-            goto finish_outer;
+        if (func_08011860()) {
+            func_08141540(100);
+            task->phase = 0x104;
         }
         break;
     }
-    return;
-finish_outer:
-    next_outer_state = 260;
-store_outer:
-    *state_destination = next_outer_state;
 }

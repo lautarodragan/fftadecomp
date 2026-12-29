@@ -1,42 +1,44 @@
-#include "engine/tasks/task_tree.h"
-typedef signed short s16;
-struct __attribute__((packed)) DefinitionResourceHeader {
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080D5DD4.c
+ * Original SHA-256: 5e3cd8f9d2896465bbb57a4e113e1272d2e58b0c54ff35684b0dc00057298cb5
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+// Complete [0x080D5DD4, 0x080D5E80): 172 bytes, 84 instructions.
+
+struct Resource080D5DD4 {
     u16 flags;
-    u16 relative_offset;
-};
-typedef char HeaderSize[sizeof(struct DefinitionResourceHeader)==4?1:-1];
-extern void *CreateKindTwoDefinition(const void *,const void *,u16,u8,int,int,int,int,u32,u32);
-extern void SetDefinitionOption(void *,u32);
-void *CreatePositionedDefinitionResource(const struct DefinitionResourceHeader *record,
-    u16 id,u16 x,u16 y,u16 group,u8 palette,u8 option)
+    u16 offset;
+    u8 data[0];
+} __attribute__((packed));
+
+extern u32 func_08011348(const void *entries, const void *data, u16 index,
+                        u8 layer, s16 x, s16 y, s16 width, s16 height,
+                        u8 mode, u16 attributes);
+extern void func_08011138(void *, u8);
+
+u32 func_080D5DD4(const struct Resource080D5DD4 *header,
+                 u16 index, u16 x, u16 y,
+                 u16 height, u8 mode, u8 palette)
 {
-    const u8 *data = (const u8 *)record + 4;
-    const u8 *relative_data = (const u8 *)record + record->relative_offset;
-    register u32 flags asm("r3") = 0;
-    u32 attributes;
-    u32 first_flag;
-    register u32 flag_constant asm("r1");
-    void *object;
-    /* Preserve the initialized numeric flag value before the two mask arms;
-     * this constraint emits no instruction or memory effect. */
-    asm("" : "+r" (flags));
-    attributes = record->flags;
-    flag_constant = 4;
-    asm("" : "+r" (flag_constant));
-    first_flag = attributes;
-    first_flag &= flag_constant;
-    if (first_flag != 0)
-        flags = 0x2000;
-    if (attributes & 8) {
-        register u32 merge asm("r0");
-        flag_constant = 0x4000;
-        asm("" : "+r" (flag_constant));
-        merge = flag_constant;
-        asm("" : : "r" (merge));
-        flags |= merge;
-    }
-    object = CreateKindTwoDefinition(data,relative_data,id,1,
-        (s16)x,(s16)y,0,(s16)group,palette,flags);
-    SetDefinitionOption(object,option);
+    const void *entries = header->data;
+    const void *data = (const u8 *)header + header->offset;
+    u16 attributes = 0;
+    u32 object;
+
+    if (header->flags & 4)
+        attributes |= 0x2000;
+    if (header->flags & 8)
+        attributes |= 0x4000;
+    object = func_08011348(entries, data, index, 1,
+                           (s16)x, (s16)y, 0, (s16)height,
+                           mode, attributes);
+    func_08011138((void *)object, palette);
     return object;
 }

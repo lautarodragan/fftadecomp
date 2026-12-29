@@ -1,85 +1,90 @@
-#include "ffta/unsigned_types.h"
-struct SceneLifecycleState {
-    void *task_group;
-    u32 unknown04;
-    void *script_task;
-    u8 phase;
-};
-struct ContentSaveView {
-    u8 unknown0000[0x2192];
-    u16 script_id;
-    u8 unknown2194[8];
-    u8 pending;
-};
-struct SceneSystemView { u8 unknown00; u8 script_active; };
-extern struct ContentSaveView gSceneContentSave;
-extern struct SceneLifecycleState *gSceneLifecycle;
-extern struct SceneSystemView gSceneSystem;
-extern u8 GetContentFlag21F(void);
-extern void CopySaveHalfword2194To2192AndSetFlag21F(void);
-extern void ClearContentFlag21F(void);
-extern void CreateScenePool(void);
-extern void InitializeSceneState(void);
-extern void *CreateSceneScriptTask(u32);
-extern void RunSceneTaskGroup(void *);
-extern u32 PollSceneRecordHandle(void);
-extern void ReleaseSceneRecordHandle(void);
-extern void ClearSceneHandles(void);
-extern void ShiftSceneContentQueue(void);
-extern void ApplyQueuedSceneState(void);
-extern void DestroySceneState(void);
-extern void DestroyScenePool(void);
-/* Symbol-only bindings to the original helpers and state objects. */
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08121908.c
+ * Original SHA-256: 320548e02d09c4d7e5a0aa3d0de5ce1523aaa729fb280671c1a1a55aceb2b47c
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
+typedef struct {
+    u8 unknown_00[0x2192];
+    u16 current;
+    u16 queued[4];
+    u8 count;
+} QueueState08121908;
 
+typedef struct {
+    void *manager;
+    void *allocation;
+    void *task;
+    u8 action;
+} ScriptContext08121908;
 
-/* One lifecycle step per invocation; phase updates never redispatch here.
- * The callback's first argument is unused. Helpers can replace the global state. */
-void AdvanceSceneScriptLifecycle(void *unused, u8 *step)
+typedef struct {
+    u8 unknown_00;
+    u8 active;
+} ModeState08121908;
+
+extern QueueState08121908 g_state_02000000;
+extern ScriptContext08121908 *data_020159CC;
+extern ModeState08121908 g_state_0200F390;
+extern void func_08009FD0(void);
+extern u8 func_08009FBC(void);
+extern void func_08121E48(void);
+extern void func_08121E9C(void);
+extern void *func_0812237C(u16 event);
+extern void func_08005A24(void *manager);
+extern u32 func_08121C38(void);
+extern void func_08121C18(void);
+extern void func_08121F80(void);
+extern void func_08009FF8(void);
+extern u8 func_08121F38(void);
+extern void func_08121A48(void);
+extern void func_08121EF0(void);
+extern void func_08121E74(void);
+
+/* Complete [0x08121908, 0x081219F4): 236 bytes, 70 instructions. */
+void func_08121908(void *task, u8 *state)
 {
-    void *script_task;
-    switch (*step) {
+    switch (*state) {
     case 0:
-        if (gSceneContentSave.pending != 0)
-            CopySaveHalfword2194To2192AndSetFlag21F();
-        goto ready;
+        if (g_state_02000000.count != 0)
+            func_08009FD0();
+        *state = 1;
+        break;
     case 1:
-        if ((u8)GetContentFlag21F() == 0)
-            break;
-        CreateScenePool();
-        InitializeSceneState();
-        script_task = CreateSceneScriptTask(gSceneContentSave.script_id);
-        gSceneLifecycle->script_task = script_task;
-        gSceneSystem.script_active = 1;
-        *step = 2;
+        if (func_08009FBC()) {
+            func_08121E48();
+            func_08121E9C();
+            data_020159CC->task = func_0812237C(g_state_02000000.current);
+            g_state_0200F390.active = 1;
+            *state = 2;
+        }
         break;
     case 2:
-        if (gSceneLifecycle->phase != 0)
-            *step = 3;
-        RunSceneTaskGroup(gSceneLifecycle->task_group);
-        PollSceneRecordHandle();
+        if (data_020159CC->action != 0)
+            *state = 3;
+        func_08005A24(data_020159CC->manager);
+        func_08121C38();
         break;
     case 3:
-        RunSceneTaskGroup(gSceneLifecycle->task_group);
-        ReleaseSceneRecordHandle();
-        ClearSceneHandles();
-        *step = 4;
+        func_08005A24(data_020159CC->manager);
+        func_08121C18();
+        func_08121F80();
+        *state = 4;
         break;
-    case 4: {
-        register struct SceneSystemView *system asm("r0") = &gSceneSystem;
-        u32 inactive;
-        /* Keep the original initialized system base through its actual store. */
-        asm("" : "+r"(system));
-        inactive = 0;
-        system->script_active = inactive;
-        ClearContentFlag21F();
-        ShiftSceneContentQueue();
-        ApplyQueuedSceneState();
-        DestroySceneState();
-        DestroyScenePool();
-    }
-    ready:
-        *step = 1;
+    case 4:
+        g_state_0200F390.active = 0;
+        func_08009FF8();
+        func_08121F38();
+        func_08121A48();
+        func_08121EF0();
+        func_08121E74();
+        *state = 1;
         break;
     }
 }

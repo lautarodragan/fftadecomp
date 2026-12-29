@@ -24,3 +24,5 @@
 .set gContentRecords, 0x0854cd54
 .global gUnitPoolB
 .set gUnitPoolB, 0x02000080
+.global func_08124238
+.thumb_set func_08124238, 0x08124239

@@ -1,50 +1,59 @@
-#include "engine/tasks/task_tree.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080D6098.c
+ * Original SHA-256: d206a1ef8df403df0de6758c061a76c89f6b432d07cecb689d42c54bb221253b
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef signed char s8;
-typedef signed short s16;
+typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
-struct PositionedDefinitionStartup {
+typedef struct TaskParameters {
     u16 x;
     u16 y;
-    u16 parameter;
-    u16 definition_id;
+    u16 depth;
+    u16 count;
     u8 mode;
-    u8 reserved[3];
-    void *output;
-    const void *sequence;
-};
-typedef char PositionedDefinitionStartupMustBe20Bytes[
-    sizeof(struct PositionedDefinitionStartup) == 20 ? 1 : -1];
-extern void ReadCurrentDefinitionCoordinates(u16 *,u16 *);
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
-extern void PositionedDefinitionCallback(TaskNode *,u16 *,void *);
-TaskNode *CreatePositionedDefinitionTask(int x, u16 y, int parameter, u8 flags,
-                                        u32 definition_id, void *output,
-                                        const void *sequence, TaskNode *parent)
+    void **outputs;
+    const void *entries;
+} TaskParameters;
+
+typedef struct TaskRequest {
+    u16 state;
+    u16 unknown_02;
+    TaskParameters *parameters;
+    u32 unknown_08[5];
+} TaskRequest;
+
+void func_0801E6F0(u16 *x, u16 *y);
+u32 func_080D4DEC(void *task, void *descriptor, void *payload);
+void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                  void *descriptor, void *parent);
+
+void *func_080D6098(s16 x, s16 y, u16 depth, u8 mode, u16 count,
+                    void **outputs, const void *entries, void *parent)
 {
-    struct PositionedDefinitionStartup startup;
-    u32 event[7];
-    u16 offset_x, offset_y;
-    startup.x = x;
-    startup.y = y;
-    startup.parameter = parameter;
-    startup.mode = flags & 127;
-    startup.definition_id = definition_id;
-    startup.output = output;
-    startup.sequence = sequence;
-    if (startup.mode == 1 && (flags & 128) == 0) {
-        u32 adjusted_x;
-        struct PositionedDefinitionStartup *destination;
-        register const struct PositionedDefinitionStartup *before asm("r1");
-        ReadCurrentDefinitionCoordinates(&offset_x,&offset_y);
-        destination = &startup;
-        before = &startup;
-        /* Retain the actual source address before loading the OUT value. */
-        asm("" : : "r" (before));
-        adjusted_x = offset_x + before->x;
-        destination->x = adjusted_x;
-        destination->y = startup.y + offset_y;
+    TaskParameters parameters;
+    TaskRequest request;
+    u16 offset_x;
+    u16 offset_y;
+
+    parameters.x = x;
+    parameters.y = y;
+    parameters.depth = depth;
+    parameters.mode = mode & 0x7F;
+    parameters.count = count;
+    parameters.outputs = outputs;
+    parameters.entries = entries;
+    if (parameters.mode == 1 && !(mode & 0x80)) {
+        func_0801E6F0(&offset_x, &offset_y);
+        parameters.x += offset_x;
+        parameters.y += offset_y;
     }
-    event[1] = (u32)&startup;
-    return CreateTaskInCurrentGroup(PositionedDefinitionCallback,28,event,parent);
+    request.parameters = &parameters;
+    return func_08005B6C(func_080D4DEC, 0x1C, &request, parent);
 }

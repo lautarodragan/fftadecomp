@@ -26,3 +26,15 @@
 .thumb_set RetailCall_080d7ab0, 0x080d7ab1
 .global RetailCall_08141868
 .thumb_set RetailCall_08141868, 0x08141869
+.global data_0600C800
+.set data_0600C800, 0x0600c800
+.global data_0600FFC0
+.set data_0600FFC0, 0x0600ffc0
+.global data_083947B4
+.set data_083947B4, 0x083947b4
+.global func_080D3994
+.thumb_set func_080D3994, 0x080d3995
+.global func_080D39D4
+.thumb_set func_080D39D4, 0x080d39d5
+.global func_08142250
+.thumb_set func_08142250, 0x08142251

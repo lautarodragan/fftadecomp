@@ -58,3 +58,23 @@
 .set ctx, 0x0200f3b0
 .global shadow
 .set shadow, 0x03000940
+.global func_08135984
+.thumb_set func_08135984, 0x08135985
+.global func_08135B40
+.thumb_set func_08135B40, 0x08135b41
+.global func_08135D6C
+.thumb_set func_08135D6C, 0x08135d6d
+.global func_08135E88
+.thumb_set func_08135E88, 0x08135e89
+.global func_08136A10
+.thumb_set func_08136A10, 0x08136a11
+.global func_08136DEC
+.thumb_set func_08136DEC, 0x08136ded
+.global func_081379F0
+.thumb_set func_081379F0, 0x081379f1
+.global func_08137B14
+.thumb_set func_08137B14, 0x08137b15
+.global func_0813BCE4
+.thumb_set func_0813BCE4, 0x0813bce5
+.global func_08141748
+.thumb_set func_08141748, 0x08141749

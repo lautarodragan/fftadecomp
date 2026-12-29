@@ -46,3 +46,19 @@
 .set gFollowingStageSequence, 0x08395b8c
 .global gRawDefinitionDescriptor
 .set gRawDefinitionDescriptor, 0x08506b30
+.global data_0600FFC0
+.set data_0600FFC0, 0x0600ffc0
+.global data_06017E00
+.set data_06017E00, 0x06017e00
+.global data_08395A4C
+.set data_08395A4C, 0x08395a4c
+.global data_08395AA8
+.set data_08395AA8, 0x08395aa8
+.global data_08395ADC
+.set data_08395ADC, 0x08395adc
+.global data_08395B8C
+.set data_08395B8C, 0x08395b8c
+.global data_08506B30
+.set data_08506B30, 0x08506b30
+.global func_080D5FD8
+.thumb_set func_080D5FD8, 0x080d5fd9

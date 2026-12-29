@@ -1,118 +1,132 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080DCAD4.c
+ * Original SHA-256: ac1a890aacbdbf5bfda6238963c73ac89688f5941422a82480c9aace27966544
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-struct CommandSeed {
-    const u16 *unit_record;
-    u8 command;
-    u8 post_wait;
-    s16 mode;
-    u16 remaining;
-};
-struct CommandControl {
+/* Complete [0x080DCAD4, 0x080DCBBC): 232 bytes, 110 instructions, no literal
+ * pool.
+ * 70b50d1c141c2988012969d0012902dc002908d064e080204000814211d00130814255d0
+ * 5ce069680868206008792071c888e0800889208148796071a88a60814ee02089002802d0
+ * 0138208148e0217901290dd0012902dc002903d02de015290cd02ae020680622a15e00f0
+ * 83fb27e020680622a15e00f09dfb21e00026206800f0d6fb618901200840002818d10220
+ * 0840002801d0012606e004200840002800d00226002e04d0301c8d2164f0f6fc06e08d20
+ * 64f0cafc02e0206800f09afb607900280ad0607920812888013006e02089013820810004
+ * 002801d102202880002070bc02bc0847
+ */
+
+/* The block the spawners (src/080DD1AC.c, src/080DD1E0.c, src/080DD214.c)
+ * fill and hand over through the descriptor, under their type names.  The
+ * member names are from this function's use of each value. */
+typedef struct SchedulerPayload080DCAD4 {
+    void *object;
+    u8 effect;
+    u8 delay;
+    u16 value;
+    u16 timer;
+} SchedulerPayload080DCAD4;
+
+typedef struct SchedulerDescriptor080DCAD4 {
     u16 state;
-    u16 reserved2;
-    const struct CommandSeed *seed;
-    u8 reserved8[12];
-    u16 options;
-};
-struct CommandStage {
-    const u16 *unit_record;
-    u8 command;
-    u8 post_wait;
-    s16 mode;
-    u16 remaining;
-    u16 options;
-};
-extern void RequestRecordMode0(const u16 *,s32);
-extern void RequestRecordMode1(const u16 *,s32);
-extern void RequestRecordCommand21(const u16 *);
-extern void RequestRecordCommand(const u16 *,u32);
-extern void DispatchEnabledDefinition(u16);
-extern void RouteDefinitionRequest(s32,s32);
+    u8 unknown_02[2];
+    SchedulerPayload080DCAD4 *payload;
+    u8 unknown_08[12];
+    u16 flags;
+    u8 unknown_16[6];
+} SchedulerDescriptor080DCAD4;
 
-int ProcessStagedCoordinateCommands(void *unused,struct CommandControl *control,
-                                    struct CommandStage *stage)
-    __asm__("RemainingBand43_000DCAD4");
-int ProcessStagedCoordinateCommands(void *unused,struct CommandControl *control,
-                                    struct CommandStage *stage)
+/* The task's own 12 bytes: the spawners' block field for field, then the
+ * descriptor's flags. */
+typedef struct {
+    void *object;
+    u8 effect;
+    u8 delay;
+    s16 value;
+    u16 timer;
+    u16 flags;
+} Payload080DCAD4;
+
+extern void func_080DD248(void *object, s16 value);
+extern void func_080DD288(void *object, s16 value);
+extern void func_080DD2C8(void *object, u8 effect);
+extern void func_080DD304(void *object);
+extern void func_08141520(u16 value);
+extern void func_08141570(s32 player_id, u16 song_id);
+
+static inline u32 update_delay_task(void *task, SchedulerDescriptor080DCAD4 *descriptor,
+                  Payload080DCAD4 *payload)
 {
-    const struct CommandSeed *seed;
-    s32 command;
-    register u32 selector __asm__("r6");
-    u32 options;
-    register u32 mask __asm__("r0");
-    switch(control->state) {
-    case 0:
-        seed=control->seed;
-        stage->unit_record=seed->unit_record;
-        stage->command=seed->command;
-        stage->mode=seed->mode;
-        stage->remaining=seed->remaining;
-        stage->post_wait=seed->post_wait;
-        stage->options=control->options;
+    switch (descriptor->state) {
+    case 0: {
+        const SchedulerPayload080DCAD4 *parameters = descriptor->payload;
+
+        payload->object = parameters->object;
+        payload->effect = parameters->effect;
+        payload->value = parameters->value;
+        payload->timer = parameters->timer;
+        payload->delay = parameters->delay;
+        payload->flags = descriptor->flags;
         break;
+    }
     case 1:
         break;
-    case 256:
-        if(stage->remaining) {
-            stage->remaining--;
+    case 0x100:
+        if (payload->timer != 0) {
+            payload->timer--;
             break;
         }
-        command=stage->command;
-        switch(command) {
+        switch (payload->effect) {
         case 0:
-            RequestRecordMode0(stage->unit_record,stage->mode);
+            func_080DD248(payload->object, payload->value);
             break;
         case 1:
-            RequestRecordMode1(stage->unit_record,stage->mode);
+            func_080DD288(payload->object, payload->value);
             break;
-        case 21:
-            selector=0;
-            /* Actual DCB50 initializes the preserved selector in R6 before
-             * command submission; retain that initialized live value. */
-            asm("" : "+r" (selector));
-            RequestRecordCommand21(stage->unit_record);
-            options=stage->options;
-            if(!(options&1)) {
-                if(options&2)
-                    selector=1;
-                else {
-                    /* DCB6E/70 defines mask4 then destructively ANDs R0. */
-                    mask=4;
-                    asm("" : "+r" (mask));
-                    mask &= options;
-                    asm("" : "+r" (mask));
-                    if(mask)
-                        selector=2;
-                    if(selector==0)
-                        goto default_definition;
-                }
-                RouteDefinitionRequest(selector,141);
+        case 21: {
+            /* The sound selection of func_080D8DC0 (src/080D8DC0.c); the ROM
+             * zeroes the player before the call below. */
+            s32 player_id = 0;
+
+            func_080DD304(payload->object);
+            if (payload->flags & 1)
                 break;
-            default_definition:
-                DispatchEnabledDefinition(141);
-            }
+            if (payload->flags & 2)
+                player_id = 1;
+            else if (payload->flags & 4)
+                player_id = 2;
+            if (player_id != 0)
+                func_08141570(player_id, 0x8D);
+            else
+                func_08141520(0x8D);
             break;
+        }
         default:
-            RequestRecordCommand(stage->unit_record,command);
+            func_080DD2C8(payload->object, payload->effect);
             break;
         }
-        if(stage->post_wait) {
-            /* DCB9A is a second physical byte read, distinct from DCB94.
-             * Retain that observed read here; RAM, not an MMIO assertion. */
-            stage->remaining=*(volatile u8 *)&stage->post_wait;
-            control->state++;
-            break;
+        if (payload->delay == 0) {
+            descriptor->state = 2;
+        } else {
+            payload->timer = payload->delay;
+            descriptor->state++;
         }
-        goto completed;
-    case 257:
-        stage->remaining--;
-        if(stage->remaining)
-            break;
-    completed:
-        control->state=2;
+        break;
+    case 0x101:
+        payload->timer--;
+        if (payload->timer == 0)
+            descriptor->state = 2;
         break;
     }
     return 0;
+}
+
+u32 func_080DCAD4(void *task, void *descriptor_data, void *task_data)
+{
+    return update_delay_task(task, descriptor_data, task_data);
 }

@@ -14,3 +14,5 @@
 .thumb_set Poll, 0x080e05dd
 .global PollChildren
 .thumb_set PollChildren, 0x080e0571
+.global data_08399A3C
+.set data_08399A3C, 0x08399a3c

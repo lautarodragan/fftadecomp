@@ -20,3 +20,11 @@
 .thumb_set LoadResource, 0x0800543d
 .global ProjectPoint
 .thumb_set ProjectPoint, 0x0801c961
+.global data_06013C00
+.set data_06013C00, 0x06013c00
+.global data_083C5C6C
+.set data_083C5C6C, 0x083c5c6c
+.global data_0841CEEC
+.set data_0841CEEC, 0x0841ceec
+.global data_08422ADC
+.set data_08422ADC, 0x08422adc

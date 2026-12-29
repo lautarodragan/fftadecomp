@@ -1,147 +1,202 @@
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef struct Node Node;
-typedef struct Actor Actor;
-typedef struct Record Record;
-typedef struct Event {u16 state,unknown2;Record *record;u8 *result;unsigned unknown12[2];u16 value,camera;} Event;
-typedef struct Work {s16 x,y;u16 timer;u8 value,camera,completion,unknown9[3];u8 *result;u16 palette[16];Actor *actor,*target;Node *script,*scripts[2],*initial;Record *record;Node *actor_task,*unpolled;} Work;
-typedef struct Pair {s16 x,y;} Pair;
-typedef struct Offsets {Pair pair[4];} Offsets;
-extern u16 PaletteHalfwordsView[] __asm__("Import_080FDB98_PaletteHalfwords");
-extern const Offsets ActorOffsets;
-extern void CpuSet(const void *,void *,unsigned);
-extern Node *CreateInitial(Record *,const void *,u8,u8,const s16 *,void *);
-extern Node *PollInitial(Node *);
-/* Raw R2/SP12 words: unchanged native callee captures LOW16 before use. */
-extern Node *CreateActorEffect(Record *,Actor **,unsigned,u8,u8 *,const void *,u16,unsigned,void *);
-extern void ProjectActor(Actor *,s16 *,s16 *);
-extern int ActorDirection(Actor *);
-extern void PlaceResource(const void *,unsigned,unsigned,int,int,unsigned);
-extern Node *CreateScript(const void *,void *);
-extern void ConfigureScript(Node *,u8,u8);
-extern Node *CreateChildScript(const void *,void *);
-extern Node *CreateContinuation(const void *,unsigned,unsigned,unsigned,void *);
-extern unsigned PollScripts(Node **,unsigned);
-extern Node *PollScript(Node *);
-extern unsigned LayerMask(u8);
-extern u16 DisplayShadow;
-extern void SetActorFlag(Actor *,u8);
-extern void CancelActorTask(Node *);
-extern Node *CreateActorContinuation(Actor *,u8,u8 *,const void *,u16,u16,void *);
-extern Record *SelectTarget(Record *,u8);
-extern Actor *ResolveRecord(Record *,s16 *,s16 *,s16 *);
-extern unsigned RequestCamera(Actor *,u8);
-extern unsigned CameraBusy(void);
-extern unsigned ApplyEffectGate(Record *,u16);
-extern unsigned ActorReady(Actor *);
-extern const u8 InitialSequence[],FirstActorSequence[],SecondActorSequence[],ScreenResource[],ScreenScript[],ScriptA[],ScriptB[],ScriptC[],ScriptD[],FirstContinuation[],SecondContinuation[];
-unsigned RemainingBand43_000FDB98(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080FDB98.c
+ * Original SHA-256: 37a9b889d8e97c1a9053ee55de76d01d51dc8ab060ae0dd8992d8c54c0004f68
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505;
+ * the offsets' array initializer is replaced by its ROM
+ * constant (data_08149D94) copied through a struct, since the build accepts
+ * no .rodata.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+// Target: complete [0x080FDB98, 0x080FDE56), 702 bytes, including literal words.
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    void *actor;
+    u8 *result;
+    u8 unknown_0c[8];
+    u16 variant;
+    u16 option;
+} Descriptor080FDB98;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 timer;
+    u8 variant;
+    u8 option;
+    u8 ready;
+    u8 unknown_09[3];
+    u8 *result;
+    u16 saved[0x10];
+    void *object;
+    void *position_task;
+    void *flash_task;
+    void *effects[2];
+    void *intro_task;
+    void *actor;
+    void *motion_task;
+    void *sound_task;
+} Payload080FDB98;
+
+typedef struct {
+    s16 x;
+    s16 y;
+} Offset080FDB98;
+
+/* The offsets' initializer is the ROM constant at 0x08149D94. */
+typedef struct {
+    Offset080FDB98 v[4];
+} Offsets080FDB98;
+
+extern const Offsets080FDB98 data_08149D94;
+
+
+extern u8 data_03003920[];
+extern const u8 data_0839D7E4[];
+extern const u8 data_0839D7FC[];
+extern const u8 data_0839D800[];
+extern const u8 data_0839D804[];
+extern const u8 data_0839D80C[];
+extern const u8 data_088F58E0[];
+extern const u8 data_0894A028[];
+extern const u8 data_0894A050[];
+extern const u8 data_0894BE84[];
+extern const u8 data_0894BEAC[];
+extern const u8 data_0894D69C[];
+
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
+extern void *func_080E05DC(void *);
+extern void *func_080DDF68(void *, void **, u16, u8, u8 *, const void *,
+                          u16, u16, void *);
+extern void func_080DBDC8(void *, s16 *, s16 *);
+extern s8 func_080DBC88(void *);
+extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
+extern void *func_080D3E9C(const void *, void *);
+extern void func_080D3F84(void *, u8, u8);
+extern void *func_080D4704(const void *, void *);
+extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
+extern u8 func_080D48DC(void **, u16);
+extern void *func_080D3F08(void *);
+extern u16 func_080035A8(u8);
+extern void func_080DE3BC(void *, u8);
+extern void func_080DBA50(void *);
+extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
+extern void *func_080DD4A4(void *, u8);
+extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
+extern void func_080DC0BC(void *, u8);
+extern u8 func_080D8B4C(void);
+extern u8 func_080D8858(void *, u16);
+extern u8 func_080DE1F0(void *);
+
+s32 func_080FDB98(void *task, Descriptor080FDB98 *descriptor,
+                  Payload080FDB98 *payload)
 {
-    switch(event->state) {
+    switch (descriptor->phase) {
     case 0:
-        work->record=event->record;
-        work->result=event->result;
-        work->value=event->value;
-        work->camera=event->camera;
-        CpuSet((void *)PaletteHalfwordsView,work->palette,16);
-        work->initial=CreateInitial(work->record,InitialSequence,2,7,0,parent);
-        *work->result=0;
-        break;
-    case 256:
-        {
-            register Node *completed asm("r3")=PollInitial(work->initial);
-            asm("" : "+r" (completed));
-            work->initial=completed;
-            if(completed==0) {
-                register unsigned value asm("r4")=52;
-                if(work->value==6) value=84;
-                asm("" : "+r" (value));
-                work->actor_task=CreateActorEffect(work->record,&work->actor,value,1,&work->completion,FirstActorSequence,5,(unsigned)completed,parent);
-                event->state++;
-            }
-        }
-        break;
-    case 257:
-        {
-            Offsets offsets=ActorOffsets;
-            s16 x,y;
-            Pair *offset;
-            int direction;
-            int pair_byte_displacement;
-            register unsigned offset_x asm("r3");
-            register unsigned out_x_word asm("r4");
-            register unsigned out_y_word asm("r5");
-            unsigned table_y_word;
-            register const void *resource asm("r1");
-            if(work->completion==0) break;
-            ProjectActor(work->actor,&x,&y);
-            direction=ActorDirection(work->actor);
-            resource=ScreenResource;
-            asm("" : "+r" (resource));
-            pair_byte_displacement=(s8)direction * (int)sizeof(Pair);
-            offset=(Pair *)((unsigned)pair_byte_displacement+(unsigned)&offsets);
-            offset_x=(u16)offset->x;
-            asm("" : "+r" (offset_x));
-            out_x_word=(u16)x;
-            asm("" : "+r" (out_x_word));
-            offset_x=(unsigned)(int)(s16)(offset_x+out_x_word);
-            table_y_word=(u16)offset->y;
-            out_y_word=(u16)y;
-            asm("" : "+r" (out_y_word) : "r" (table_y_word), "r" (offset_x));
-            table_y_word+=out_y_word;
-            asm("" : "+r" (table_y_word));
-            PlaceResource(resource,1,3,(int)offset_x,(s16)table_y_word,0);
-            work->script=CreateScript(ScreenScript,parent);
-            ConfigureScript(work->script,8,255);
-            if(work->value!=6) {
-                work->scripts[0]=CreateChildScript(ScriptA,parent);
-                work->scripts[1]=CreateChildScript(ScriptB,parent);
-            } else {
-                work->scripts[0]=CreateChildScript(ScriptC,parent);
-                work->scripts[1]=CreateChildScript(ScriptD,parent);
-            }
-            work->unpolled=CreateContinuation(FirstContinuation,1,4,0,parent);
-            event->state++;
-        }
-        break;
-    case 258:
-        if((u8)PollScripts(work->scripts,2)!=0) {
-            work->script=PollScript(work->script);
-            if(work->script==0) {
-                unsigned mask=LayerMask(3);
-                DisplayShadow&=~mask;
-                CpuSet(work->palette,(void *)PaletteHalfwordsView,16);
-                SetActorFlag(work->actor,0);
-                CancelActorTask(work->actor_task);
-                work->actor_task=CreateActorContinuation(work->actor,1,&work->completion,SecondActorSequence,0,0,parent);
-                event->state++;
-            }
-        }
-        break;
-    case 259:
-        if(work->completion==0) break;
-        work->unpolled=CreateContinuation(SecondContinuation,1,4,0,parent);
-        work->target=ResolveRecord(SelectTarget(work->record,0),&work->x,&work->y,0);
-        RequestCamera(work->target,work->camera);
-        work->timer=30;
-        event->state++;
-    case 260:
-        if(work->timer!=0) {
-            work->timer--;
-            if(work->timer!=0) break;
-        }
-        if((u8)CameraBusy()!=0) break;
-        if((u8)ApplyEffectGate(work->record,0)==0) *work->result=2;
-        else *work->result=1;
-        event->state++;
-        break;
-    case 261:
-        if((u8)ActorReady(work->actor)!=0) event->state=2;
+        payload->actor = descriptor->actor;
+        payload->result = descriptor->result;
+        payload->variant = descriptor->variant;
+        payload->option = descriptor->option;
+        func_0814186C(data_03003920, payload->saved, 0x10);
+        payload->intro_task = func_080E03F8(payload->actor, data_0839D7E4,
+                                            2, 7, 0, task);
+        *payload->result = 0;
         break;
     case 1:
-    default:break;
+        break;
+    case 0x100: {
+        u16 flags;
+
+        payload->intro_task = func_080E05DC(payload->intro_task);
+        if (payload->intro_task)
+            break;
+        flags = 0x34;
+        if (payload->variant == 6)
+            flags = 0x54;
+        payload->motion_task = func_080DDF68(payload->actor, &payload->object,
+                                             flags, 1, &payload->ready,
+                                             data_0839D7FC, 5, 0, task);
+        descriptor->phase++;
+        break;
+    }
+    case 0x101: {
+        Offsets080FDB98 offsets = data_08149D94;
+        s16 x;
+        s16 y;
+        s8 index;
+        const u8 *second;
+
+        if (!payload->ready)
+            break;
+        func_080DBDC8(payload->object, &x, &y);
+        index = func_080DBC88(payload->object);
+        func_080D7220(data_088F58E0, 1, 3,
+                      x + offsets.v[index].x,
+                      y + offsets.v[index].y, 0);
+        payload->flash_task = func_080D3E9C(data_0894D69C, task);
+        func_080D3F84(payload->flash_task, 8, 0xff);
+        if (payload->variant != 6) {
+            payload->effects[0] = func_080D4704(data_0894A028, task);
+            second = data_0894A050;
+        } else {
+            payload->effects[0] = func_080D4704(data_0894BE84, task);
+            second = data_0894BEAC;
+        }
+        payload->effects[1] = func_080D4704(second, task);
+        payload->sound_task = func_080DFD8C(data_0839D804, 1, 4, 0, task);
+        descriptor->phase++;
+        break;
+    }
+    case 0x102:
+        if (!func_080D48DC(payload->effects, 2))
+            break;
+        payload->flash_task = func_080D3F08(payload->flash_task);
+        if (payload->flash_task)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(3);
+        func_0814186C(payload->saved, data_03003920, 0x10);
+        func_080DE3BC(payload->object, 0);
+        func_080DBA50(payload->motion_task);
+        payload->motion_task = func_080DE4F4(payload->object, 1,
+                                             &payload->ready, data_0839D800,
+                                             0, 0, task);
+        descriptor->phase++;
+        break;
+    case 0x103:
+        if (!payload->ready)
+            break;
+        payload->sound_task = func_080DFD8C(data_0839D80C, 1, 4, 0, task);
+        payload->position_task = func_080DD748(func_080DD4A4(payload->actor, 0),
+                                               &payload->x, &payload->y, 0);
+        func_080DC0BC(payload->position_task, payload->option);
+        payload->timer = 30;
+        descriptor->phase++;
+    case 0x104:
+        if (payload->timer) {
+            if (--payload->timer)
+                break;
+        }
+        if (func_080D8B4C())
+            break;
+        if (!func_080D8858(payload->actor, 0))
+            *payload->result = 2;
+        else
+            *payload->result = 1;
+        descriptor->phase++;
+        break;
+    case 0x105:
+        if (func_080DE1F0(payload->object))
+            descriptor->phase = 2;
+        break;
     }
     return 0;
 }

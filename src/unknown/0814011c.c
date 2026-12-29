@@ -1,44 +1,78 @@
-#include "ffta/unsigned_types.h"
-struct Keys {u16 h0,h2;};
-struct DmaChannel {volatile const void * volatile source;volatile void * volatile destination;volatile u32 control;};
-extern void *scene_screen_token;
-extern u8 scene_mode;
-extern struct Keys scene_keys;
-extern u16 display_control;
-extern struct DmaChannel dma_channel3;
-extern void PrepareSceneScreen(void);
-extern void *CreateSceneScreen(void);
-extern u32 PollSceneScreen(void *,u32,u32);
-extern void FinalizeSceneScreen(void *);
-void AdvancePairedSceneScreen(void *,u8 *) asm("Registered39_0014011C");
-void AdvancePairedSceneScreen(void *unused,u8 *state)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0814011C.c
+ * Original SHA-256: 7865473214fd6c4629da24e19cb43a0408af5e9008921d65439b99e18ccef0d4
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+// func_0814011C - 0x0814011C .. 0x081401C0, 164 bytes (60 instructions,
+// literal pool 0x081401AC .. 0x081401C0).
+//
+// A three-step phase driver.  Phase 0 runs func_0813FD78 and stores the
+// object made by func_081413F8 in data_0200F3C0.  Phase 1 feeds the input
+// halfwords at 0x03000000 to func_0814143C until it reports done.  Phase 2
+// releases the object, sets g_state_0200F390 to 0xFF, clears 0xC000
+// halfwords of VRAM from a zero halfword on the stack with DMA3, and sets
+// the DISPCNT copy to 0x40.
+
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+typedef struct {
+    u16 held;
+    u16 pressed;
+} Input0814011C;
+
+typedef struct {
+    const void *source;
+    void *destination;
+    u32 control;
+} DmaRegisters0814011C;
+
+extern void *data_0200F3C0;
+extern Input0814011C data_03000000;
+extern u8 g_state_0200F390;
+extern DmaRegisters0814011C data_040000D4;
+
+extern void func_0813FD78(void);
+extern void *func_081413F8(void);
+struct State0814143C;
+extern u8 func_0814143C(struct State0814143C *object, u16 pressed, u16 held);
+extern void func_08141474(void *object);
+
+static inline void fill_vram16(u16 value)
 {
-    u16 zero;
-    register u16 *zero_target asm("r1");
-    switch (*state) {
+    // plausible: DMA3 MMIO requires volatile writes and control readback.
+    volatile DmaRegisters0814011C *dma = &data_040000D4;
+
+    dma->source = &value;
+    dma->destination = (void *)0x06000000;
+    dma->control = 0x8100C000;
+    (void)dma->control;
+}
+
+void func_0814011C(void *unused, u8 *phase)
+{
+    switch (*phase) {
     case 0:
-        PrepareSceneScreen();
-        scene_screen_token=CreateSceneScreen();
-        *state=1;
+        func_0813FD78();
+        data_0200F3C0 = func_081413F8();
+        *phase = 1;
         break;
     case 1:
-        if (!(u8)PollSceneScreen(scene_screen_token,scene_keys.h2,scene_keys.h0))
-            *state=2;
+        if (func_0814143C(data_0200F3C0, data_03000000.pressed,
+                          data_03000000.held) == 0)
+            *phase = 2;
         break;
     case 2:
-        FinalizeSceneScreen(scene_screen_token);
-        scene_mode=255;
-        *state=3;
-        zero_target=&zero;
-        /* Actual write target precedes zero; DMA source is separately formed. */
-        asm("" : "+r"(zero_target));
-        *zero_target=0;
-        dma_channel3.source=&zero;
-        dma_channel3.destination=(void *)0x06000000;
-        dma_channel3.control=0x8100C000;
-        (void)dma_channel3.control;
-        display_control=64;
+        func_08141474(data_0200F3C0);
+        g_state_0200F390 = 0xFF;
+        *phase = 3;
+        fill_vram16(0);
+        g_control_flags_03000940.display = 0x40;
         break;
     }
 }
-asm("\n\n\n\n.global dma_channel3\n.set dma_channel3,0x040000d4\n\n\n\n");

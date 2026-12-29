@@ -1,96 +1,110 @@
-#define ADDRESS_0839B278 0x0839b278
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080F4A70.c
+ * Original SHA-256: b937808815f6143df6d0de46823eae0ec5340eecf55c75098e6b247b2a5bfcfb
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+// Target: complete [0x080F4A70, 0x080F4C6C), 508 bytes, 225 instructions,
+// including two literal pools.
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct Timed {u16 value;u8 unknown2[10];} Timed;
-typedef struct Event {u16 phase,pad2;void *record;u8 unknown8[20];} Event;
-typedef struct Work {u16 countdown;s16 x,y;u16 pad6;void *record,*script;Timed first,second;void *first_window,*second_window;} Work;
-s32 RemainingBand43_000F4A70(void*,Event*,Work*);
-void RetailCall_080dbdc8(void*,s16*,s16*);void RetailCall_080e0608(Timed*,s32,s32,u32);void RetailCall_080e064c(Timed*);u32 RetailCall_080e0690(Timed*);
-void *RetailCall_080dab84(u32,u32,u32,void*);void RetailCall_080d9ba8(void*,u32);void *RetailCall_080d3ec0(const void*,u32,void*);
-void RetailCall_080dac80(void*,s32,s32,u32,u16);void *RetailCall_080d9b64(void*);void *RetailCall_080d3f08(void*);
-extern volatile u8 display_shadow[];
+typedef struct {
+    s16 value;
+    u16 unknown_02;
+    int unknown_04;
+    int unknown_08;
+} Motion;
 
-typedef char WorkSize48[sizeof(Work)==48?1:-1];
-s32 RemainingBand43_000F4A70(void *parent,Event *event,Work *work)
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    void *resource;
+} Event;
+
+typedef struct {
+    u16 timer;
+    s16 x;
+    s16 y;
+    u16 unknown_06;
+    void *resource;
+    void *script;
+    Motion first;
+    Motion second;
+    void *top;
+    void *bottom;
+} State;
+
+extern const u8 data_0839B278[];
+extern void func_080DBDC8(void *, s16 *, s16 *);
+extern void func_080E0608(Motion *, s16, s16, s16);
+extern void func_080E064C(Motion *);
+extern u8 func_080E0690(Motion *);
+extern void *func_080DAB84(int, int, int, void *);
+extern void func_080D9BA8(void *, u8);
+extern void *func_080D3EC0(const void *, u16, void *);
+extern void func_080DAC80(void *, s16, s16, u16, u16);
+extern void *func_080D9B64(void *);
+extern void *func_080D3F08(void *);
+
+int func_080F4A70(void *owner, Event *event, State *s)
 {
-    register u32 next_phase asm("r0");
-    switch(event->phase) {
+    switch (event->state) {
     case 0:
-        work->record=event->record;
-        RetailCall_080dbdc8(work->record,&work->x,&work->y);
-        work->y-=8;
+        s->resource = event->resource;
+        func_080DBDC8(s->resource, &s->x, &s->y);
+        s->y -= 8;
         break;
-    case 256:
-        display_shadow[74]=191;
-        display_shadow[78]=12;
-        display_shadow[66]=31;
-        display_shadow[67]=63;
-        display_shadow[68]=31;
-        {volatile u8 *cursor=&display_shadow[59]; u8 observed;
-         observed=*cursor; asm("" : : "l"(observed)); *cursor=0;
-         --cursor; observed=*cursor; asm("" : : "l"(observed)); *cursor=0;
-         cursor+=5; observed=*cursor; asm("" : : "l"(observed)); *cursor=0;
-         --cursor; {register u32 ff __asm__("r0")=255; asm("" : "+r"(ff)); *(u8*)cursor=ff;}
-         --cursor; observed=*cursor; asm("" : : "l"(observed)); *cursor=0;}
-        display_shadow[60]=0;
-        display_shadow[65]=0;
-        {volatile u8 *end=&display_shadow[64]; u8 old_byte; register s32 minus_one __asm__("r0");
-         old_byte=*end; asm("" : : "l"(old_byte));
-         minus_one=-1; asm("" : "+r"(minus_one)); *end=minus_one;}
-        {register u32 control __asm__("r1")=*(volatile u16*)display_shadow;
-         register u32 mask __asm__("r2")=0x6000;
-         register u32 combined __asm__("r0");
-         asm("" : "+r"(control), "+r"(mask));
-         combined=mask; asm("" : "+r"(combined));
-         combined|=control; *(volatile u16*)display_shadow=combined;}
-        RetailCall_080e0608(&work->first,4,64,26);
-        RetailCall_080e0608(&work->second,4,64,20);
-        work->countdown=8;
-        work->first_window=RetailCall_080dab84(1,0,0,parent);
-        work->second_window=RetailCall_080dab84(0,0,0,parent);
-        RetailCall_080d9ba8(work->first_window,1);
-        RetailCall_080d9ba8(work->second_window,1);
-        work->script=RetailCall_080d3ec0((const void*)ADDRESS_0839B278,16,parent);
-        next_phase=event->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    case 257: {
-        register u32 first_address __asm__("r3")=16;
-        register Timed *first __asm__("r9");
-        Timed *second;
-        register u32 raw_wait __asm__("r0");
-        register u32 wait __asm__("r8");
-        asm("" : "+r"(first_address));
-        first_address+=(u32)work;
-        asm("" : "+r"(first_address));
-        first=(Timed*)first_address; asm("" : "+r"(first));
-        RetailCall_080e064c(first);
-        RetailCall_080dac80(work->first_window,work->x,(s16)(work->y+2),work->first.value,(u16)((s16)work->first.value>>1));
-        raw_wait=work->countdown;
-        wait=raw_wait;
-        asm("" : "+r"(raw_wait), "+r"(wait));
-        if(raw_wait) {work->countdown=raw_wait-1;break;}
-        second=&work->second;
-        RetailCall_080e064c(second);
-        RetailCall_080dac80(work->second_window,work->x,work->y,work->second.value,(u16)((s16)work->second.value>>1));
-        if(!(u8)RetailCall_080e0690(first))break;
-        if(!(u8)RetailCall_080e0690(second))break;
-        display_shadow[74]=wait;
-        *(volatile u16*)display_shadow&=0x9fff;
-        next_phase=event->phase+1;
-        asm("" : "+r"(next_phase));
-        goto store_phase;
-    }
-    case 258:
-        work->first_window=RetailCall_080d9b64(work->first_window);
-        if(work->first_window)break;
-        work->second_window=RetailCall_080d9b64(work->second_window);
-        if(work->second_window)break;
-        work->script=RetailCall_080d3f08(work->script);
-        if(work->script)break;
-        next_phase=2;
-    store_phase:
-        event->phase=next_phase;
+    case 0x100:
+        g_control_flags_03000940.bldcnt_lo = 0xbf;
+        g_control_flags_03000940.bldy_lo = 12;
+        g_control_flags_03000940.winin_lo = 0x1f;
+        g_control_flags_03000940.winin_hi = 0x3f;
+        g_control_flags_03000940.winout_lo = 0x1f;
+        g_control_flags_03000940.win0h_hi = 0;
+        g_control_flags_03000940.win0h_lo = 0;
+        g_control_flags_03000940.win0v_hi = 0;
+        g_control_flags_03000940.win0v_lo = 0xff;
+        g_control_flags_03000940.win1h_hi = 0;
+        g_control_flags_03000940.win1h_lo = 0;
+        g_control_flags_03000940.win1v_hi = 0;
+        g_control_flags_03000940.win1v_lo = -1;
+        g_control_flags_03000940.display |= 0x6000;
+        func_080E0608(&s->first, 4, 64, 26);
+        func_080E0608(&s->second, 4, 64, 20);
+        s->timer = 8;
+        s->top = func_080DAB84(1, 0, 0, owner);
+        s->bottom = func_080DAB84(0, 0, 0, owner);
+        func_080D9BA8(s->top, 1);
+        func_080D9BA8(s->bottom, 1);
+        s->script = func_080D3EC0(data_0839B278, 16, owner);
+        event->state++;
+        break;
+    case 0x101:
+        func_080E064C(&s->first);
+        func_080DAC80(s->top, s->x, (s16)(s->y + 2), s->first.value,
+                      (u16)(s->first.value >> 1));
+        if (s->timer) {
+            s->timer--;
+            break;
+        }
+        func_080E064C(&s->second);
+        func_080DAC80(s->bottom, s->x, s->y, s->second.value,
+                      (u16)(s->second.value >> 1));
+        if (func_080E0690(&s->first) && func_080E0690(&s->second)) {
+            g_control_flags_03000940.bldcnt_lo = 0;
+            g_control_flags_03000940.display &= 0x9fff;
+            event->state++;
+        }
+        break;
+    case 0x102:
+        if (!(s->top = func_080D9B64(s->top)) &&
+            !(s->bottom = func_080D9B64(s->bottom)) &&
+            !(s->script = func_080D3F08(s->script)))
+            event->state = 2;
         break;
     }
     return 0;

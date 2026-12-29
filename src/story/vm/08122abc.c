@@ -1,33 +1,45 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-struct SceneCommandContext {
- s16 offset;
- u8 unknown02[10];
- const u8 *base;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08122ABC.c
+ * Original SHA-256: 26dfe98b2d64e4435b88a92096c22cf7536a9d1e78f4823d5b19ff624eb44ff1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+typedef struct CommandState CommandState;
+typedef u32 (*CommandHandler)(CommandState *state, const u8 *command);
+
+typedef struct {
+    u16 length;
+    CommandHandler handler;
+} __attribute__((packed)) CommandEntry;
+
+struct CommandState {
+    s16 position;
+    u8 unknown_02[0xA];
+    const u8 *commands;
 };
-typedef u32 (*SceneCommandHandler)(struct SceneCommandContext *,const u8 *);
-struct SceneCommandDescriptor {
- u16 length;
- SceneCommandHandler handler;
-} __attribute__((packed));
-typedef char DescriptorStride[(sizeof(struct SceneCommandDescriptor)==6)?1:-1];
-extern const struct SceneCommandDescriptor gSceneCommandDescriptors[];
-u32 RunSceneCommandLoop_08122ABC(struct SceneCommandContext *context)
+
+extern const CommandEntry data_083A7EE4[];
+
+/* 08122ABC..08122B14: 88 bytes. */
+u32 func_08122ABC(CommandState *state)
 {
- const struct SceneCommandDescriptor *descriptor;
- const struct SceneCommandDescriptor *bank;
- const u8 *command;
- u32 status;
- u32 descriptor_offset;
- bank=gSceneCommandDescriptors;
- /* The original initializes this real bank once, retained across every handler. */
- asm("" : "+r"(bank));
- do {
-  command=context->base+context->offset;
-  descriptor_offset=6U*command[0];
-  descriptor=(const struct SceneCommandDescriptor *)(descriptor_offset+(u32)bank);
-  status=descriptor->handler(context,command);
-  context->offset=(u16)context->offset+descriptor->length;
- } while(status==0x110);
- return status;
+    const CommandEntry *table = data_083A7EE4;
+    u32 result;
+
+    do {
+        const u8 *command = state->commands + state->position;
+        const CommandEntry *entry = (const CommandEntry *)(
+            *command * sizeof(*table) + (u32)table);
+
+        result = entry->handler(state, command);
+        state->position += entry->length;
+    } while (result == 0x110);
+
+    return result;
 }

@@ -50,3 +50,13 @@
 .set gDefinitionSetupSequence, 0x08395bac
 .global gDefinitionShadows
 .set gDefinitionShadows, 0x03003920
+.global data_0600FFC0
+.set data_0600FFC0, 0x0600ffc0
+.global data_08395A4C
+.set data_08395A4C, 0x08395a4c
+.global data_08395AA8
+.set data_08395AA8, 0x08395aa8
+.global data_08395BAC
+.set data_08395BAC, 0x08395bac
+.global data_0894C5F0
+.set data_0894C5F0, 0x0894c5f0

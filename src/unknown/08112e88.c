@@ -1,70 +1,96 @@
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_08112CCD 0x08112ccd
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08112E88.c
+ * Original SHA-256: 0e79f6bb0fa00ad88c682497abd0690ef8d46c4daf58d4f31e636d2c2291a5f7
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef signed int s32;
-typedef struct Event {u16 phase,unknown2;u32 opaque4[4];u16 x,y;u32 opaque24;} Event;
-typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
-typedef struct Work {u16 timer,x,y,unknown6;void *child;Ramp ramp;u32 unknown24;} Work;
-typedef s32(*Callback)(void*,Event*,void*);
-void *RetailCall_08005b6c(Callback,u16,const Event*,void*);
-void RetailCall_080d74e0(u8,u8,u8,s32,s32,void*,void*);
-/* Actual selected mask getter returns a full zero-extended halfword in R0. */
-u32 RetailCall_080035a8(u8);
-void RetailCall_080e0608(Ramp*,u16,u16,u16);
-u32 RetailCall_080e0690(const Ramp*);
-void RetailCall_080e064c(Ramp*);
-void RetailCall_08003558(s32,u8);
-void *RetailCall_080e051c(void*);
-s32 RemainingBand43_00112E88(void*,Event*,Work*);
+typedef struct {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} Motion;
 
-#define CONTROL (*(volatile u16*)ADDRESS_03000940)
-/* Authored captured-coordinate layer sequence; opaque child event is untouched. */
-s32 RemainingBand43_00112E88(void *parent,Event *event,Work *work)
+typedef struct {
+    u16 phase;
+    u8 unknown_02[0x12];
+    s16 x;
+    s16 y;
+    u8 unknown_18[4];
+} Descriptor;
+
+typedef struct {
+    u16 counter;
+    s16 x;
+    s16 y;
+    u16 unknown_06;
+    void *child;
+    Motion motion;
+} Payload;
+
+typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
+
+extern u8 data_06008000[];
+extern u8 data_06007000[];
+extern u16 g_control_flags_03000940;
+extern u32 func_08112CCC(void *task, void *descriptor, void *payload);
+extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+                         void *descriptor, void *parent);
+extern void func_080D74E0(u8 first, u8 second, u8 third, s16 x, s16 y,
+                        void *first_buffer, void *second_buffer);
+extern u32 func_080035A8(u8 layer);
+extern void func_08003558(s16 position, u8 layer);
+extern void func_080E0608(Motion *motion, s16 start, s16 end, s16 duration);
+extern void func_080E064C(Motion *motion);
+extern u8 func_080E0690(Motion *motion);
+extern void *func_080E051C(void *object);
+
+u32 func_08112E88(void *task, Descriptor *descriptor, Payload *payload)
 {
-    Event child_event;
-    switch((s32)event->phase) {
+    Descriptor request;
+
+    switch (descriptor->phase) {
     case 0:
-        work->x=event->x;
-        work->y=event->y;
+        payload->x = descriptor->x;
+        payload->y = descriptor->y;
         break;
-    case 1: break;
-    case 256:
-        work->child=RetailCall_08005b6c((Callback)ADDRESS_08112CCD,32,&child_event,parent);
-        work->timer=30;
-        event->phase++;
+    case 0x100:
+        payload->child = func_08005B6C(func_08112CCC, 32, &request, task);
+        payload->counter = 30;
+        descriptor->phase++;
         break;
-    case 257: {
-        u32 remaining=work->timer-1;
-        work->timer=remaining;
-        if((u16)remaining!=0) break;
-        RetailCall_080d74e0(1,2,1,(s16)(work->x-120),(s16)(work->y-248),(void*)0x06008000,(void*)0x06007000);
-        {
-            u32 mask=RetailCall_080035a8(1);
-            {
-                register u32 previous_control asm("r1")=CONTROL;
-                /* Actual old-control snapshot is the destructive OR destination. */
-                asm("" : "+r"(previous_control));
-                {
-                    register u32 merged_control asm("r1")=previous_control|mask;
-                    /* Actual merged result overwrites the old-control carrier. */
-                    asm("" : "+r"(merged_control));
-                    CONTROL=merged_control;
-                }
-            }
-            /* Native returned mask remains unchanged in R0 through this store. */
-            asm("" : : "r"(mask));
+    case 0x101:
+        if (--payload->counter == 0) {
+            u32 mask;
+            u16 flags;
+
+            func_080D74E0(1, 2, 1, (s16)(payload->x - 120),
+                         (s16)(payload->y - 248),
+                         data_06008000, data_06007000);
+            mask = func_080035A8(1);
+            flags = g_control_flags_03000940;
+            flags |= mask;
+            g_control_flags_03000940 = flags;
+            func_080E0608(&payload->motion, 248, 112, 40);
+            descriptor->phase++;
         }
-        RetailCall_080e0608(&work->ramp,248,112,40);
-        event->phase++;
         break;
-    }
-    case 258:
-        if((u8)RetailCall_080e0690(&work->ramp)==0) {
-            RetailCall_080e064c(&work->ramp);
-            RetailCall_08003558((s16)(work->y-work->ramp.value),1);
+    case 0x102:
+        if (!func_080E0690(&payload->motion)) {
+            func_080E064C(&payload->motion);
+            func_08003558((s16)(payload->y - payload->motion.current), 1);
         } else {
-            work->child=RetailCall_080e051c(work->child);
-            if(work->child==0) event->phase=2;
+            payload->child = func_080E051C(payload->child);
+            if (payload->child == 0)
+                descriptor->phase = 2;
         }
         break;
     }

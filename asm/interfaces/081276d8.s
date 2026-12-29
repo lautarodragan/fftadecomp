@@ -14,3 +14,5 @@
 .thumb_set SetActorSequenceCursor, 0x0809a531
 .global UpdateBattlePendingHandleFlags
 .thumb_set UpdateBattlePendingHandleFlags, 0x0809a571
+.global func_08127380
+.thumb_set func_08127380, 0x08127381

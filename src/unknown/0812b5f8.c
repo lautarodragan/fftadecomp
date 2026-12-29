@@ -1,90 +1,165 @@
-#define ADDRESS_02003CB0 0x02003cb0
-#define ADDRESS_03003B20 0x03003b20
-#define ADDRESS_083C5C6C 0x083c5c6c
-#define ADDRESS_0841A820 0x0841a820
-#define ADDRESS_0841B320 0x0841b320
-#define ADDRESS_0841BE00 0x0841be00
-#define ADDRESS_0841CEEC 0x0841ceec
-#define ADDRESS_08422ADC 0x08422adc
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812B5F8.c
+ * Original SHA-256: 8ead6920d072f0db90ff63f394e6afc7bf6485a3b864f83bb7cd293b9dbf438a
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct {u16 phase,pad2;void *owner;u8 unknown8[12];u16 repetitions,unknown22;u32 unknown24;}Event;
-typedef struct {u8 unknown0[8];u16 length;u8 unknown10[10];u16 frame;u8 unknown22[6];}Animation;
-typedef struct {void *owner;u16 unknown4,repetitions;Animation animation;u8 copies[4][28],unknown148[28];}Work;
-typedef struct {u8 unknown0[12226],option;}Settings;
-typedef void (*CopyRoutine)(void*,const void*,u32);
-extern Settings GameSettings asm("GameSettings");
-extern CopyRoutine const CurrentCopyRoutine asm("CurrentCopyRoutine");
-extern void CallCopy(void*,const void*,u32,CopyRoutine) asm("CallCopy");
-extern void LoadResource(void*,const void*) asm("LoadResource");
-extern void InitializeCopy(void*,const void*,void*,u32) asm("InitializeCopy");
-extern void InitializeAnimation(Animation*,const void*,const void*,u32,u32) asm("InitializeAnimation");
-extern void *AdvanceAnimation(Animation*) asm("AdvanceAnimation");
-extern void ComputePoint(s32,s32,s32,volatile s16*,volatile s16*,volatile s16*) asm("ComputePoint");
-extern void ProjectPoint(s16,s16,volatile s16*,volatile s16*) asm("ProjectPoint");
-extern void DrawFrame(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32) asm("DrawFrame");
-s32 CoreRegion_0012B5F8(void *unused,Event *event,Work *work)
+// Complete [0x0812B5F8, 0x0812B7D0): 472 bytes, 236 instructions,
+// including middle literal pools.
+
+typedef struct {
+    u8 unknown_00[0x2FC2];
+    u8 mode : 2;
+    u8 unknown_2FC2 : 6;
+} ResourceState;
+
+typedef struct {
+    void *first;
+    u8 *source;
+    u16 count;
+    u8 unknown_0A[2];
+    u16 *data;
+    u16 index;
+    u16 field_12;
+    u16 field_14;
+    u8 field_16;
+    u8 unknown_17;
+    u16 field_18;
+} AnimationState;
+
+typedef struct TransferRecord {
+    u8 status;
+    u8 kind;
+    u8 unknown_02[2];
+    const void *source;
+    void *destination;
+    u32 control;
+    u8 unknown_10[8];
+    struct TransferRecord *next;
+} TransferRecord;
+
+typedef struct {
+    u16 event;
+    u8 unknown_02[2];
+    u32 value;
+    u8 unknown_08[0x0C];
+    u16 repeat;
+} Descriptor0812B5F8;
+
+typedef struct {
+    u32 value;
+    u8 unknown_04[2];
+    u16 repeat;
+    AnimationState animation;
+    TransferRecord transfers[4];
+} Payload0812B5F8;
+
+typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
+
+extern ResourceState g_state_02000000;
+extern const u8 data_0841B060[][32];
+extern const u8 data_0841BB40[][32];
+extern const u8 data_0841A560[][32];
+extern BufferCopier const data_0836D4BC[];
+extern u8 data_03003B20[];
+extern u8 data_02003CB0[];
+extern u8 data_06013C00[];
+extern const u8 data_083C5C6C[];
+extern u8 data_08422ADC[];
+extern u8 data_0841CEEC[];
+
+extern u32 func_0800543C(void *destination, const void *source);
+extern void func_08000ADC(TransferRecord *entry, const void *source,
+                          void *destination, u16 words);
+extern void func_0802B3A8(AnimationState *state, void *first, u8 *source,
+                          u16 index, u8 value);
+extern void *func_0802B3D4(AnimationState *state);
+extern void func_0801C918(s16 first, s16 height, s16 second,
+                          s16 *x, s16 *y, s16 *depth);
+extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
+extern void func_08002050(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
+                          u32 attributes, u8 priority, u32 layer);
+
+u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,
+                  Payload0812B5F8 *payload)
 {
- s16 point_x,point_y,point_z;
- s32 phase=event->phase;
- switch(phase){
- case 0:{
-  s32 option;
-  u32 option_bits;
-  const void *palette;
-  CopyRoutine const *copy_cell;
-  work->owner=event->owner;work->repetitions=event->repetitions;
-  option_bits=(u32)GameSettings.option<<30;
-  option=option_bits>>30;
-  switch(option){case 2:palette=(void*)ADDRESS_0841B320;break;case 1:palette=(void*)ADDRESS_0841BE00;break;case 0:default:palette=(void*)ADDRESS_0841A820;break;}
-  copy_cell=&CurrentCopyRoutine;
-  CallCopy((void*)ADDRESS_03003B20,palette,32,*copy_cell);
-  break;
- }
- case 1:break;
- case 256:
-  LoadResource((void*)ADDRESS_02003CB0,(void*)ADDRESS_083C5C6C);
-  event->phase=257;
-  break;
- case 257:{
-  register u32 stride asm("r6");
-  u8 *source,*destination,*first_context;
-  u32 words;
-  stride=3840;
-  asm volatile("" : "+r"(stride));
-  source=(u8*)ADDRESS_02003CB0;destination=(u8*)0x06013c00;
-  first_context=work->copies[0];
-  words=stride>>2;
-  InitializeCopy(first_context,source,destination,words);
-  asm volatile("" : "+r"(source), "+r"(destination));
-  source+=stride;destination+=stride;
-  InitializeCopy(work->copies[1],source,destination,words);
-  source+=stride;destination+=stride;
-  InitializeCopy(work->copies[2],source,destination,words);
-  source+=stride;destination+=stride;
-  InitializeCopy(work->copies[3],source,destination,words);
-  event->phase=258;
-  break;
- }
- case 258:
-  InitializeAnimation(&work->animation,(void*)ADDRESS_08422ADC,(void*)ADDRESS_0841CEEC,0,0);
-  event->phase=259;
-  break;
- case 259:{
-  Animation *animation=&work->animation;
-  void *frame;
-  u32 repetitions;
-  ComputePoint(192,240,64,&point_x,&point_y,&point_z);
-  ProjectPoint(point_x,point_y,&point_x,&point_y);
-  frame=AdvanceAnimation(animation);
-  DrawFrame(frame,point_x,point_y,0,0,0,0,0,480,3,6);
-  if(animation->frame==(s32)animation->length-1){
-   repetitions=work->repetitions-1;work->repetitions=repetitions;
-   if((u16)repetitions==0)event->phase=260;
-  }
-  break;
- }
- case 260:event->phase=3;break;
- }
- return 0;
+    switch (descriptor->event) {
+    case 0:
+        payload->value = descriptor->value;
+        payload->repeat = descriptor->repeat;
+        {
+            const u8 *palette;
+
+            switch (g_state_02000000.mode) {
+            case 2:
+                palette = data_0841B060[22];
+                break;
+            case 1:
+                palette = data_0841BB40[22];
+                break;
+            case 0:
+            default:
+                palette = data_0841A560[22];
+                break;
+            }
+            data_0836D4BC[0](data_03003B20, palette, 0x20);
+        }
+        break;
+    case 1:
+        break;
+    case 0x100:
+        func_0800543C(data_02003CB0, data_083C5C6C);
+        descriptor->event = 0x101;
+        break;
+    case 0x101:
+        {
+            u32 size = 0xF00;
+            u8 *source = data_02003CB0;
+            u8 *destination = data_06013C00;
+
+            func_08000ADC(&payload->transfers[0], source, destination, size / sizeof(u32));
+            source += size;
+            destination += size;
+            func_08000ADC(&payload->transfers[1], source, destination, size / sizeof(u32));
+            source += size;
+            destination += size;
+            func_08000ADC(&payload->transfers[2], source, destination, size / sizeof(u32));
+            source += size;
+            destination += size;
+            func_08000ADC(&payload->transfers[3], source, destination, size / sizeof(u32));
+            descriptor->event = 0x102;
+        }
+        break;
+    case 0x102:
+        func_0802B3A8(&payload->animation, data_08422ADC, data_0841CEEC, 0, 0);
+        descriptor->event = 0x103;
+        break;
+    case 0x103:
+        {
+            AnimationState *animation = &payload->animation;
+            s16 x;
+            s16 y;
+            s16 depth;
+
+            func_0801C918(0xC0, 0xF0, 0x40, &x, &y, &depth);
+            func_0801C960(x, y, &x, &y);
+            func_08002050(func_0802B3D4(animation), x, y,
+                          0, 0, 0, 0, 0, 0x1E0, 3, 6);
+            if (animation->field_14 == animation->count - 1
+                && --payload->repeat == 0)
+                descriptor->event = 0x104;
+        }
+        break;
+    case 0x104:
+        descriptor->event = 3;
+        break;
+    }
+    return 0;
 }

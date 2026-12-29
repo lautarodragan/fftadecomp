@@ -1,99 +1,221 @@
-#define ADDRESS_0200F390 0x0200f390
-#define ADDRESS_0200F3A0 0x0200f3a0
-#define ADDRESS_0300280C 0x0300280c
-#define ADDRESS_0836D4B8 0x0836d4b8
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08136084.c
+ * Original SHA-256: ef3d194da43813daf785cb69d6f37c60787cde1f8bc2ebd8c3c8d2d8f5ec6122
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned u32;
-struct Context {u8 pad0[0x8000];u16 palette0[256],palette1[256];u8 panel[0x21c];u32 field861c;u8 phase8620,active8621;u8 pad8622[0x895a-0x8622];u16 elapsed895a,duration895c;u8 lower895e,upper895f,zero8960,zero8961,flag8962,pad8963;u16 timer8964;u8 next8966,exit8967;u16 fade8968;u8 pad896a[0x8988-0x896a];u8 flag8988,pad8989[2],flag898b,pad898c,flag898d,pad898e[0x899c-0x898e];};
-extern struct Context *ctx;
-struct Shadow {u8 pad[74];volatile unsigned b74:8,b75:8,b76:8,b77:8;};
-extern struct Shadow shadow;
+/* Complete [0x08136084, 0x08136538): 1204 bytes, 444 instructions. */
+typedef struct {
+    u8 phase;
+    u8 unknown_01[0x333];
+} Effects08136084;
 
+typedef struct {
+    u8 unknown_0000[0x8000];
+    u16 palettes[2][256];
+    u8 scene[0x21C];
+    u32 field_861C;
+    Effects08136084 effects;
+    u8 unknown_8954[6];
+    u16 progress;
+    u16 duration;
+    u8 first;
+    u8 second;
+    u8 third;
+    u8 fourth;
+    u8 field_8962;
+    u8 unknown_8963;
+    u16 delay;
+    u8 next_phase;
+    u8 result;
+    u16 next_duration;
+    u8 unknown_896A[0x1E];
+    u8 field_8988;
+    u8 unknown_8989[2];
+    u8 field_898B;
+    u8 unknown_898C;
+    u8 field_898D;
+} Context08136084;
 
-#define B(o) (ctx[o])
-#define H(o) (*(u16 *)(ctx+(o)))
-#define W(o) (*(u32 *)(ctx+(o)))
-extern void *Allocate(unsigned);
-extern void ZeroDispatch(void *,unsigned,void *);
-extern unsigned Mode(void);
-extern void Setup1(void);
-extern void Setup2(void);
-extern void *Palette(unsigned,unsigned,unsigned,void *);
-extern void Refresh(void *);
-extern unsigned Ready(void *);
-extern void Prepare(void);
-extern void Setup3(void);
-extern void Setup4(void);
-extern unsigned Connected(void);
-extern void Sound(unsigned);
-extern unsigned Wait1(void);
-extern unsigned Wait2(void);
-extern unsigned Flag(void);
-extern void UpdateState(u8 *);
-extern void Cleanup(void *);
-extern void CleanupPalette(void);
-extern void Fade(unsigned,unsigned,unsigned);
-extern void RefreshFade(void);
-extern void EndSound(unsigned);
-extern void Animate(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
-extern void Finish1(void);
-extern void Finish2(void);
-extern void Remove(void *);
-extern void Common(void *);
-void Registered39_00136084(unsigned unused,u8 *state)
+typedef struct {
+    u8 unknown_00[0x4C];
+    u8 first;
+    u8 second;
+} Controls08136084;
+
+typedef struct {
+    u8 unknown_00[2];
+    u8 field_02;
+    u8 field_03;
+    u8 field_04;
+    u8 field_05;
+    u8 unknown_06[2];
+    u32 *words;
+    u8 *flags;
+} Runner08136084;
+
+typedef struct PaletteTransition PaletteTransition;
+typedef void (*Clear08136084)(void *, u32);
+extern Context08136084 *data_0200F3B0;
+extern Runner08136084 data_0200F3A0;
+extern u8 g_state_0200F390;
+extern u8 data_0300280C;
+extern Controls08136084 g_control_flags_03000940;
+extern Clear08136084 g_callbacks_0836D4B8[];
+extern void *func_08137AEC(u32);
+extern u8 func_08137B14(void);
+extern void func_08135B40(void);
+extern void func_08135E88(void);
+extern PaletteTransition *func_08147D2C(u16, u16, u16, const u16 *);
+extern void func_081369EC(PaletteTransition *);
+extern u32 func_08136538(void *);
+extern void func_081457FC(void);
+extern void func_08135984(void);
+extern void func_08135D6C(void);
+extern u16 func_0814180C(void);
+extern void func_081416DC(u16);
+extern u32 func_08136DEC(void);
+extern u32 func_08137040(void);
+extern u8 func_0813BCE4(void);
+extern void func_08136A10(u8 *);
+/* The two effects helpers receive the same observed 0x8620 object view. */
+extern void func_081379C8(Effects08136084 *);
+extern void func_081371DC(Effects08136084 *);
+extern void func_08148540(void);
+extern PaletteTransition *func_08147A7C(u16, u16, u16);
+extern void func_08148600(PaletteTransition *);
+extern void func_08141748(u16);
+extern void func_081379F0(u16, u16, u8, u8, u8, u8);
+extern void func_08137B00(u8 *);
+extern void func_08137AD0(void);
+extern void func_08006B9C(Runner08136084 *);
+
+void func_08136084(void *task, u8 *phase)
 {
- switch(*state){
- case 0:
-  ctx=Allocate(0x899c);ZeroDispatch(ctx,0x899c,*(void **)ADDRESS_0836D4B8);
-  if((u8)Mode()==2 || *(u8 *)ADDRESS_0300280C==1)*state=3;else *state=1;
-  ctx->phase8620=0;break;
- case 1:
-  Setup1();Setup2();Refresh(Palette(0,256,10,ctx->palette0));
-  Refresh(Palette(256,256,10,ctx->palette1));*state=9;ctx->next8966=2;ctx->timer8964=40;ctx->flag8988=0;break;
- case 2:if((u8)Ready(ctx->panel))*state=3;break;
- case 3:
-  Prepare();Setup3();Setup4();{struct Context *phase=ctx;phase->flag898d=0;phase->flag898b=0;}
-  if(!(u8)Connected() || (u8)Mode()==2)Sound(42);
-  Refresh(Palette(0,256,10,ctx->palette0));Refresh(Palette(256,128,10,ctx->palette1));
-  *state=9;ctx->next8966=5;ctx->timer8964=40;break;
- case 5:
-  ctx->active8621=1;if(ctx->phase8620==0)ctx->phase8620=1;
-  if(!(u8)Connected()){*state=10;ctx->fade8968=20;ctx->exit8967=5;}
-  else if((u8)Wait1()){ctx->field861c=0;*state=6;}break;
- case 6:
-  if((u8)Wait2()){*state=7;if((u8)Flag())ctx->flag8962=1;}break;
- case 7:
-  if(!(u8)Connected()){*state=10;ctx->fade8968=20;ctx->exit8967=5;}
-  else UpdateState(state);break;
- case 10:
-  ctx->phase8620=3;Cleanup(&ctx->phase8620);CleanupPalette();Fade(0,512,ctx->fade8968);RefreshFade();EndSound(5);
-  ctx->timer8964=ctx->fade8968;*state=9;ctx->next8966=255;break;
- case 11:
-  ctx->phase8620=3;Cleanup(&ctx->phase8620);CleanupPalette();Fade(0,512,ctx->fade8968);RefreshFade();EndSound(5);
-  ctx->duration895c=ctx->fade8968;ctx->elapsed895a=0;*state=8;ctx->next8966=255;
-  ctx->lower895e=shadow.b76;ctx->upper895f=shadow.b77;ctx->zero8960=0;ctx->zero8961=0;break;
- case 8:
-  Animate(ctx->duration895c,ctx->elapsed895a,ctx->lower895e,ctx->upper895f,ctx->zero8960,ctx->zero8961);
-  if(ctx->elapsed895a>=ctx->duration895c)*state=ctx->next8966;else ctx->elapsed895a++;break;
- case 9:
-  if(ctx->timer8964==0)*state=ctx->next8966;else ctx->timer8964--;break;
- case 255:
-  {register u8 *out asm("r2")=(u8 *)ADDRESS_0200F390;
-   register struct Context *root asm("r0")=ctx;
-   register unsigned offset asm("r3")=0x8967;
-   register u8 *address asm("r1");
-   register u8 value asm("r1");
-   asm("" : "+r"(root) : "r"(out),"r"(offset));
-   address=(u8 *)root+offset;
-   asm("" : "+r"(address) : "r"(out));
-   value=*address;
-   asm("" : "+r"(value) : "r"(out));
-   *out=value;}Finish1();Finish2();Remove((void *)ADDRESS_0200F3A0);break;
- }
- {register struct Context *root asm("r0")=ctx;
- register unsigned offset asm("r4")=0x8620;
- asm("" : "+r"(root) : "r"(offset));
- Common((u8 *)root+offset);}
+    switch (*phase) {
+    case 0:
+        data_0200F3B0 = func_08137AEC(0x899C);
+        g_callbacks_0836D4B8[0](data_0200F3B0, 0x899C);
+        if (func_08137B14() == 2 || data_0300280C == 1)
+            *phase = 3;
+        else
+            *phase = 1;
+        data_0200F3B0->effects.phase = 0;
+        break;
+    case 1:
+        func_08135B40();
+        func_08135E88();
+        func_081369EC(func_08147D2C(0, 256, 10, data_0200F3B0->palettes[0]));
+        func_081369EC(func_08147D2C(256, 256, 10, data_0200F3B0->palettes[1]));
+        *phase = 9;
+        data_0200F3B0->next_phase = 2;
+        data_0200F3B0->delay = 40;
+        data_0200F3B0->field_8988 = 0;
+        break;
+    case 2:
+        if ((u8)func_08136538(data_0200F3B0->scene))
+            *phase = 3;
+        break;
+    case 3:
+        func_081457FC();
+        func_08135984();
+        func_08135D6C();
+        {
+            Context08136084 *context = data_0200F3B0;
+            context->field_898D = 0;
+            context->field_898B = 0;
+        }
+        if (!(u8)func_0814180C() || func_08137B14() == 2)
+            func_081416DC(42);
+        func_081369EC(func_08147D2C(0, 256, 10, data_0200F3B0->palettes[0]));
+        func_081369EC(func_08147D2C(256, 128, 10, data_0200F3B0->palettes[1]));
+        *phase = 9;
+        data_0200F3B0->next_phase = 5;
+        data_0200F3B0->delay = 40;
+        break;
+    case 5:
+        data_0200F3B0->effects.unknown_01[0] = 1;
+        if (data_0200F3B0->effects.phase == 0)
+            data_0200F3B0->effects.phase = 1;
+        if (!(u8)func_0814180C()) {
+            *phase = 10;
+            data_0200F3B0->next_duration = 20;
+            data_0200F3B0->result = 5;
+            break;
+        }
+        if ((u8)func_08136DEC()) {
+            data_0200F3B0->field_861C = 0;
+            *phase = 6;
+        }
+        break;
+    case 6:
+        if ((u8)func_08137040()) {
+            *phase = 7;
+            if (func_0813BCE4())
+                data_0200F3B0->field_8962 = 1;
+        }
+        break;
+    case 7:
+        if (!(u8)func_0814180C()) {
+            *phase = 10;
+            data_0200F3B0->next_duration = 20;
+            data_0200F3B0->result = 5;
+            break;
+        }
+        func_08136A10(phase);
+        break;
+    case 10:
+        data_0200F3B0->effects.phase = 3;
+        func_081379C8(&data_0200F3B0->effects);
+        func_08148540();
+        func_08148600(func_08147A7C(0, 512, data_0200F3B0->next_duration));
+        func_08141748(5);
+        data_0200F3B0->delay = data_0200F3B0->next_duration;
+        *phase = 9;
+        data_0200F3B0->next_phase = 0xFF;
+        break;
+    case 11:
+        data_0200F3B0->effects.phase = 3;
+        func_081379C8(&data_0200F3B0->effects);
+        func_08148540();
+        func_08148600(func_08147A7C(0, 512, data_0200F3B0->next_duration));
+        func_08141748(5);
+        data_0200F3B0->duration = data_0200F3B0->next_duration;
+        data_0200F3B0->progress = 0;
+        *phase = 8;
+        data_0200F3B0->next_phase = 0xFF;
+        data_0200F3B0->first = g_control_flags_03000940.first;
+        data_0200F3B0->second = g_control_flags_03000940.second;
+        data_0200F3B0->third = 0;
+        data_0200F3B0->fourth = 0;
+        break;
+    case 8:
+        func_081379F0(data_0200F3B0->duration, data_0200F3B0->progress,
+                       data_0200F3B0->first, data_0200F3B0->second,
+                       data_0200F3B0->third, data_0200F3B0->fourth);
+        if (data_0200F3B0->progress >= data_0200F3B0->duration)
+            *phase = data_0200F3B0->next_phase;
+        else
+            data_0200F3B0->progress++;
+        break;
+    case 9:
+        if (data_0200F3B0->delay == 0)
+            *phase = data_0200F3B0->next_phase;
+        else
+            data_0200F3B0->delay--;
+        break;
+    case 0xFF:
+        g_state_0200F390 = data_0200F3B0->result;
+        func_08137B00((u8 *)data_0200F3B0);
+        func_08137AD0();
+        func_08006B9C(&data_0200F3A0);
+        break;
+    }
+    func_081371DC(&data_0200F3B0->effects);
 }

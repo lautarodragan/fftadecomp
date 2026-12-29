@@ -1,70 +1,112 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-struct SceneOwner { u8 unaccessed_00[6]; u8 complete; };
-struct SceneActor { u8 unaccessed_00[8]; u16 x; u16 height; u16 z; };
-struct SceneStep { u16 current; u8 opaque_02[22]; };
-struct SceneProgressState {
-    struct SceneOwner *owner; struct SceneActor *actor;
-    s16 delta_x; s16 delta_z; u16 duration; u8 mode; u8 sequence_index;
-    u8 unaccessed_16[8]; struct SceneStep x_step; struct SceneStep z_step;
-};
-typedef char XStepOffset[(u32)&(((struct SceneProgressState *)0)->x_step)==24?1:-1];
-typedef char ZStepOffset[(u32)&(((struct SceneProgressState *)0)->z_step)==48?1:-1];
-extern void AdvanceSceneStep(struct SceneStep *);
-extern u32 IsSceneStepComplete(struct SceneStep *);
-extern u32 AdvanceSceneHeightSample(struct SceneProgressState *);
-extern u8 ReadMapCellPrimaryByte(u8 column,u8 row);
-extern void UpdateBattlePendingHandleFlags(struct SceneActor *,u16 clear_mask,u16 set_mask);
-extern s32 QueryActorSequenceIndex(struct SceneActor *);
-extern u32 SelectSceneUnitModeByDistance(struct SceneProgressState *);
-extern void SetActorSequenceCursor(struct SceneActor *,u32 index);
-/* The original materializes the update decision before consuming it. */
-static __inline__ u32 UpdateSceneSequenceForDistance(struct SceneProgressState *state)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/081276D8.c
+ * Original SHA-256: cd3f4a665fac0a2957ec40d58ca7f32606cb22efbae49f0652b94cd6eed207cf
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 complete;
+} Completion081276D8;
+
+typedef struct {
+    u8 unknown_00[8];
+    s16 x;
+    u16 height;
+    s16 y;
+} Object081276D8;
+
+typedef struct TransitionState {
+    u16 first;
+    u16 second;
+    u16 target_first;
+    u16 target_second;
+    u16 step_first;
+    u16 step_second;
+    s16 delta_first;
+    s16 delta_second;
+    s16 error;
+    s16 half_second;
+    s16 remaining;
+} TransitionState;
+
+typedef struct {
+    TransitionState transition;
+} Ramp081276D8;
+
+typedef struct {
+    Completion081276D8 *completion;
+    Object081276D8 *object;
+    s16 x;
+    s16 y;
+    u16 value;
+    u8 flags;
+    u8 animation;
+    u8 unknown_10[8];
+    Ramp081276D8 first;
+    Ramp081276D8 second;
+} State081276D8;
+
+extern void func_080076F4(TransitionState *state);
+extern u32 func_08127C94(State081276D8 *state);
+extern u8 func_0801CC18(u8 column, u8 row);
+extern void func_0809A570(void *object, u32 clear, u32 set);
+extern u32 func_0809A53C(Object081276D8 *object);
+extern u32 func_08127380(State081276D8 *state);
+extern void func_0809A530(void *object, u32 value);
+extern u32 func_08007894(const void *ramp);
+
+static inline u8 update_animation(State081276D8 *state)
 {
-    u32 next_sequence = SelectSceneUnitModeByDistance(state);
-    if (next_sequence != state->sequence_index) {
-        state->sequence_index = next_sequence;
+    u32 animation = func_08127380(state);
+
+    if (animation != state->animation) {
+        state->animation = animation;
         return 1;
     }
     return 0;
 }
-u32 AdvanceSceneActorCoordinateAndSequence(struct SceneProgressState *state)
+
+/* Complete target: [0x081276D8, 0x081277C8), 240 bytes. */
+u16 func_081276D8(State081276D8 *state)
 {
-    u32 phase = 0x102;
-    u32 sequence_index;
-    register u32 changed __asm__("r0");
+    u16 status = 0x102;
     u32 first_complete;
     u32 second_complete;
-    AdvanceSceneStep(&state->x_step);
-    state->actor->x = state->x_step.current;
-    AdvanceSceneStep(&state->z_step);
-    state->actor->z = state->z_step.current;
-    if ((u8)AdvanceSceneHeightSample(state) != 0) {
-        state->actor->height = (u8)ReadMapCellPrimaryByte(
-            (u8)((s16)state->actor->x >> 5),
-            (u8)((s16)state->actor->z >> 5)) << 4;
-        UpdateBattlePendingHandleFlags(state->actor,0,0x100);
-        sequence_index = QueryActorSequenceIndex(state->actor);
-        state->sequence_index = sequence_index;
-        if ((u8)sequence_index != 0) state->sequence_index = sequence_index - 1;
-        changed = UpdateSceneSequenceForDistance(state);
-        /* Native tests the materialized update result after its shared join.
-           The initialized empty operand emits no instructions or memory effects. */
-        asm("" : "+r"(changed));
-        if (changed != 0)
-            SetActorSequenceCursor(state->actor,state->sequence_index);
-        phase = 0x101;
+
+    func_080076F4(&state->first.transition);
+    state->object->x = state->first.transition.first;
+    func_080076F4(&state->second.transition);
+    state->object->y = state->second.transition.first;
+
+    if ((u8)func_08127C94(state)) {
+
+        state->object->height = func_0801CC18((u8)(state->object->x >> 5),
+                                              (u8)(state->object->y >> 5)) << 4;
+        func_0809A570(state->object, 0, 0x100);
+        state->animation = func_0809A53C(state->object);
+        if (state->animation != 0)
+            state->animation--;
+
+        if (update_animation(state))
+            func_0809A530(state->object, state->animation);
+        status = 0x101;
     }
-    first_complete = IsSceneStepComplete(&state->x_step);
-    second_complete = IsSceneStepComplete(&state->z_step);
-    if (first_complete != 0 && second_complete != 0) {
-        state->actor->height = (u8)ReadMapCellPrimaryByte(
-            (u8)((s16)state->actor->x >> 5),
-            (u8)((s16)state->actor->z >> 5)) << 4;
-        UpdateBattlePendingHandleFlags(state->actor,0,0x100);
-        state->owner->complete = 1;
-        phase = 3;
+
+    first_complete = func_08007894(&state->first.transition);
+    second_complete = func_08007894(&state->second.transition);
+    if (first_complete && second_complete) {
+        state->object->height = func_0801CC18((u8)(state->object->x >> 5),
+                                              (u8)(state->object->y >> 5)) << 4;
+        func_0809A570(state->object, 0, 0x100);
+        state->completion->complete = 1;
+        status = 3;
     }
-    return phase;
+    return status;
 }

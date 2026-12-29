@@ -34,3 +34,13 @@
 .set gSceneLifecycle, 0x020159cc
 .global gSceneSystem
 .set gSceneSystem, 0x0200f390
+.global func_08009FF8
+.thumb_set func_08009FF8, 0x08009ff9
+.global func_08121A48
+.thumb_set func_08121A48, 0x08121a49
+.global func_08121E74
+.thumb_set func_08121E74, 0x08121e75
+.global func_08121E9C
+.thumb_set func_08121E9C, 0x08121e9d
+.global func_0812237C
+.thumb_set func_0812237C, 0x0812237d

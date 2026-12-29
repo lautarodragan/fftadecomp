@@ -238,8 +238,24 @@ pre-existing `undone/` candidates were not rechecked against the new selection
   refers to it, and its catalogue ranges (31,800 + 928 + 352 B) are removed
   from the known-code denominator (`excluded_non_code_ranges` in
   `data/original-code-catalogue.json`).
-* Lane G code left: `0x08A39458` (672 B, Thumb, a sprite-drawing routine with
-  stack arguments); `0x08A38FC8` is now selected.
+* Lane G code is complete: `0x08A39458` (`EmitSpriteEntries`, 672 B, the OAM
+  writer behind `0x08A397D8`) is plain C written with the types of
+  shubshub's matched sibling `0x08A3915C`. The same types made
+  `0x08A38FC8` plain C, and the pinned `0x08A397D8`, `0x08A39774`,
+  `0x08A39884` and `0x08A398B8` were replaced by their exact upstream
+  files: no lane G module uses `register asm` pins or asm barriers.
+
+## 1d. Register-pin cleanup in lane F (2026-12-29)
+
+Of the 128 lane F modules that needed `register asm` pins or empty asm
+barriers, 118 have a file at the same address in shubshub `ee15e505`, and all
+118 compile exactly (34,654 B), after pinning include paths, adding two
+upstream headers (`history_unit.h`, `positioned_equipment.h`) to
+`pin-ee15e505`, excluding duplicate external names, binding five `g_object_*`
+and one `g_table_*` name, and replacing two array initializers by their ROM
+constants. They replace the local sources in place (same paths), are credited
+in `data/upstream-imports.*`, and contain no `asm` statements. Ten pinned lane
+F modules (6,330 B) have no upstream file yet.
 
 ## 2. Plan
 

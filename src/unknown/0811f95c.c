@@ -1,346 +1,240 @@
-#define ADDRESS_03003920 0x03003920
-#define ADDRESS_083A77B8 0x083A77B8
-#define ADDRESS_083A77CC 0x083A77CC
-#define ADDRESS_0850903C 0x0850903C
-#define ADDRESS_088F3D90 0x088F3D90
-#define ADDRESS_0894D17C 0x0894D17C
-#define ADDRESS_0894D18C 0x0894D18C
-#define ADDRESS_0894D3B0 0x0894D3B0
-#define ADDRESS_0894D69C 0x0894D69C
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811F95C.c
+ * Original SHA-256: dda85231f5813439d6c0cfd4ca179bd7adeb774b8953da2d02a0a566c3540793
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-typedef struct StageEvent {
-    u16 state, opaque02;
-    u8 *signal;
-    u8 opaque08[12];
-    u16 index;
-    u8 opaque22[6];
-} StageEvent;
-typedef struct IndexedStageWork {
-    u16 flags, tick;
-    u8 opaque04[4];
-    u8 index, opaque09[3];
-    u8 *signal;
-    u16 remaining, opaque18;
+/* Complete [0x0811F95C, 0x0811FD74): 1048 bytes including literal pools.
+ * func_081204A8 registers this callback with payload size 0x103C. */
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    u8 *output;
+    u8 unknown_08[0xC];
+    u16 category;
+} Script0811F95C;
+
+typedef struct {
+    u8 first;
+    u8 second;
+    u8 unknown_02[2];
+} Size0811F95C;
+
+typedef struct {
+    u16 flags;
+    u16 counter;
+    u8 unknown_04[4];
+    u8 index;
+    u8 unknown_09[3];
+    u8 *output;
+    u16 remaining;
+    u8 unknown_12[2];
     u8 *destination;
-    const u8 *source;
-    void *sprite, *optional, *background;
-    void *sequences[4];
-    u16 tilemap[2048];
-    u8 opaque4152[4];
-} IndexedStageWork;
-typedef struct MapDimensions { u8 width, height, opaque02[2]; } MapDimensions;
-extern u16 StageDisplayFlags;
-extern const void *const StageBackgrounds[];
-extern const void *const StageSequencesA[];
-extern const void *const StageSequencesB[];
-extern const u8 *const StageTileSources[];
-extern const u16 StageTileByteCounts[];
-#define StageMapSources ((const u16 *const *)ADDRESS_083A77B8)
-#define StageMapDimensions ((const MapDimensions *)ADDRESS_083A77CC)
-extern const s16 StageScales[];
-extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
-extern void SetupStageLayer(u32,u32,u32,u32,u32,void *,void *) asm("RetailCall_080d74e0");
-extern u32 GetStageLayerMask(u32) asm("RetailCall_080035a8");
-extern void *StartSequence(const void *,void *) asm("RetailCall_080d4704");
-extern void *PollSequence(void *) asm("RetailCall_080d4774");
-extern void *StartBackground(const void *,void *) asm("RetailCall_080d3e9c");
-extern void *PollBackground(void *) asm("RetailCall_080d3f08");
-extern void SetBackgroundParameters(void *,u32,u32) asm("RetailCall_080d3f84");
-extern void SetupOptional(u32,u32,u32,u32,u32,u32) asm("RetailCall_080d4a28");
-extern void *CreateOptional(u32,const void *,u32,u32) asm("RetailCall_080d4b64");
-extern void PrepareOptional(void *) asm("RetailCall_0800bd7c");
-extern void SetOptionalIndex(void *,u32) asm("RetailCall_0800bdf8");
-extern void ReleaseOptional(void *,u32) asm("RetailCall_080d4d14");
-extern void *GetCopyContext(void) asm("RetailCall_080d3af8");
-extern void CopyStageWords(void *,const void *,void *,u32) asm("RetailCall_08000adc");
-extern void CopyStageHalfwords(void *,const void *,void *,u32) asm("RetailCall_08000a98");
-extern void *CreateStageSprite(const void *,u32,s32,s32,u32,u32,u32,u32) asm("RetailCall_080d5cc0");
-extern void SetSpriteFlag(void *,u32) asm("RetailCall_080110f8");
-extern void TransformSprite(void *,s32,s32,u32) asm("RetailCall_080112cc");
-extern void ReleaseSprite(void *) asm("RetailCall_08011428");
-#define READ_INDEX() (*(const volatile u8 *)&work->index)
-#define READ_TICK() (*(const volatile u16 *)&work->tick)
-#define READ_REMAINING() (*(const volatile u16 *)&work->remaining)
+    u8 *source;
+    void *object;
+    void *sprite;
+    void *fade;
+    void *tasks[4];
+    u16 buffer[0x800];
+} Payload0811F95C;
 
-/* One real phase-update operation, shared by two source predecessors.
- * Keep its initialized R2 observation at one inline source site so the
- * pinned compiler can compare the complete duplicated tail truthfully. */
-static __inline__ void AdvanceChunkEventPhase(StageEvent *event)
+extern u16 data_03003920[];
+extern u8 data_06008000[];
+extern u8 data_06007000[];
+extern u16 data_06006000[];
+extern const u8 data_0894D17C[];
+extern const u8 data_0894D18C[];
+extern const u8 data_0894D3B0[];
+extern const u8 data_0894D69C[];
+extern const u8 data_088F3D90[];
+extern const u8 data_0850903C[];
+extern const u8 *const data_083A775C[];
+extern const u8 *const data_083A7770[];
+extern const u8 *const data_083A7784[];
+extern const u8 *const data_083A7798[];
+extern const u16 data_083A77AC[];
+extern const u16 *const data_083A77B8[];
+extern const Size0811F95C data_083A77CC[];
+extern const s16 data_083A77E0[];
+
+typedef struct TransferRecord TransferRecord;
+
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void func_080D74E0(u8 first, u8 second, u8 third, s16 x, s16 y,
+                          void *first_buffer, void *second_buffer);
+extern u16 func_080035A8(u8 index);
+extern void *func_080D4704(const void *resource, void *parent);
+extern void *func_080D3E9C(const void *resource, void *parent);
+extern void func_080D3F84(void *task, u8 first, u8 second);
+extern void *func_080D3F08(void *task);
+extern void *func_080D4774(void *task);
+extern void func_080D4A28(u8 first, u8 second, u16 third, s16 fourth, s16 fifth, u32 mode);
+extern void *func_080D4B64(u8, const void *, u16, u8);
+extern void func_0800BD7C(void *sprite);
+extern void func_0800BDF8(void *sprite, u16 value);
+extern TransferRecord *func_080D3AF8(void);
+extern void func_08000ADC(TransferRecord *entry, const void *source,
+                          void *destination, u16 words);
+extern void func_08000A98(TransferRecord *entry, const void *source,
+                          void *destination, u16 count);
+extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
+extern void func_080110F8(void *object, u8 enabled);
+extern void func_080112CC(void *object, s16 x, s16 y, u16 value);
+extern void func_08011428(void *object);
+extern void func_080D4D14(void *sprite, u8 mode);
+
+u32 func_0811F95C(void *task, Script0811F95C *script, Payload0811F95C *payload)
 {
-    register StageEvent *chunk_event asm("r2") = event;
-    asm("" : "+r"(chunk_event));
-    chunk_event->state++;
-}
-s32 AdvanceIndexedAuthoredStage(void *,StageEvent *,IndexedStageWork *) asm("RemainingBand43_0011F95C");
-s32 AdvanceIndexedAuthoredStage(void *parent_in,StageEvent *event_in,IndexedStageWork *work_in)
-{
-    register void *parent asm("r4") = parent_in;
-    register StageEvent *event asm("r8") = event_in;
-    register IndexedStageWork *work asm("r5") = work_in;
-    register u32 flags asm("r1");
-    register u32 mask asm("r0");
-    register u32 paused asm("r6");
-    u16 zero_half;
-    u16 white_half;
-    u16 *tilemap_snapshot;
-    asm("" : "+r"(parent), "+r"(event), "+r"(work));
-    flags = work->flags;
-    mask = 0x8000;
-    asm("" : "+r"(flags), "+r"(mask));
-    mask &= flags;
-    paused = (u16)mask;
-    asm("" : "+r"(paused));
-    if (paused) return 0;
-    switch (event->state) {
-    case 0: {
-        u8 *clear_base;
-        u32 clear_control;
-        register u32 clear_delta asm("r3");
-        register u16 *fill_address asm("r0");
-        register u32 fill_literal asm("r2");
-        register u32 fill_store asm("r1");
-        register StageEvent *initial_event asm("r1") = event;
-        asm("" : "+r"(initial_event));
-        work->index = initial_event->index;
-        work->signal = initial_event->signal;
-        *work->signal = paused;
-        zero_half = paused;
-        clear_base = (u8 *)ADDRESS_03003920;
-        clear_control = 0x01000010;
-        asm("" : "+r"(clear_base), "+r"(clear_control));
-        CpuSet(&zero_half,clear_base,clear_control);
-        fill_address = &white_half;
-        asm("" : "+r"(fill_address));
-        fill_literal = 0x7FFF;
-        asm("" : "+r"(fill_literal));
-        fill_store = fill_literal;
-        asm("" : "+r"(fill_store));
-        *fill_address = fill_store;
-        clear_delta = 0x220;
-        asm("" : "+r"(clear_delta));
-        clear_base += clear_delta;
-        asm("" : "+r"(clear_base));
-        CpuSet(fill_address,clear_base,clear_control);
-        break; }
+    u16 zero;
+    u16 fill;
+    u16 *fill_source;
+    u16 count;
+    u8 done;
+    u16 k;
+    u8 row;
+    u8 col;
+    u16 value;
+
+    if (payload->flags & 0x8000)
+        return 0;
+
+    switch (script->state) {
+    case 0:
+        payload->index = script->category;
+        payload->output = script->output;
+        *payload->output = 0;
+        /* CpuFill16(0, data_03003920, 0x20) */
+        zero = 0;
+        func_0814186C(&zero, data_03003920, 0x01000010);
+        /* CpuFill16(0x7FFF, data_03003920 + 0x220, 0x20): the SDK's vu16
+         * temporary, spelled through a pointer until fftadecomp-kit#164.
+         * The ROM loads 0x7FFF into r2 and copies it to r1 before the
+         * store (0x0811F9F4-0x0811F9F8). */
+        fill_source = &fill;
+        *fill_source = 0x7FFF;
+        func_0814186C(fill_source, data_03003920 + 0x110, 0x01000010);
+        break;
     case 1:
         break;
-    case 256:
-    {
-        u32 layer_mask;
-        register u32 display_flags asm("r1");
-        SetupStageLayer(1,0,0,0,paused,(void *)0x06008000,(void *)0x06007000);
-        layer_mask = GetStageLayerMask(1);
-        display_flags = StageDisplayFlags;
-        asm("" : "+r"(display_flags));
-        display_flags |= layer_mask;
-        StageDisplayFlags = display_flags;
-        work->sequences[0] = StartSequence((const void *)ADDRESS_0894D17C,parent);
-        work->background = StartBackground((const void *)ADDRESS_0894D69C,parent);
-        SetBackgroundParameters(work->background,2,63);
-        goto shared_increment;
-    }
-    case 257:
-        work->background = PollBackground(work->background);
-        if (work->background) break;
-        *work->signal = 1;
-        work->sequences[0] = PollSequence(work->sequences[0]);
-        if (work->sequences[0]) break;
-        if (READ_INDEX()) {
-            u32 layer_mask;
-            register u32 display_flags asm("r1");
-            SetupOptional(0,2,0,0,paused,1);
-            work->optional = CreateOptional(0,(const void *)ADDRESS_088F3D90,412,8);
-            PrepareOptional(work->optional);
-            SetOptionalIndex(work->optional,(u16)(READ_INDEX()-1));
-            layer_mask = GetStageLayerMask(2);
-            display_flags = StageDisplayFlags;
-            asm("" : "+r"(display_flags));
-            display_flags |= layer_mask;
-            StageDisplayFlags = display_flags;
-        }
-        work->source = StageTileSources[READ_INDEX()];
-        work->destination = (u8 *)0x06000000;
-        work->remaining = StageTileByteCounts[READ_INDEX()];
-        {
-            register StageEvent *advance_event asm("r1") = event;
-            asm("" : "+r"(advance_event));
-            advance_event->state++;
-        }
+    case 0x100:
+        func_080D74E0(1, 0, 0, 0, 0, data_06008000, data_06007000);
+        g_control_flags_03000940.display |= func_080035A8(1);
+        payload->tasks[0] = func_080D4704(data_0894D17C, task);
+        payload->fade = func_080D3E9C(data_0894D69C, task);
+        func_080D3F84(payload->fade, 2, 0x3F);
+        script->state++;
         break;
-    case 258:
-    {
-        u32 final_chunk = 0;
-        register u32 chunk asm("r4");
-        register u32 remaining_compare asm("r0");
-        register u32 maximum_chunk asm("r3");
-        remaining_compare = READ_REMAINING();
-        asm("" : : "r"(remaining_compare));
-        maximum_chunk = 4096;
-        asm("" : "+r"(maximum_chunk));
-        if (remaining_compare > maximum_chunk) chunk = maximum_chunk;
-        else { chunk = READ_REMAINING(); final_chunk = 1; }
-        asm("" : "+r"(chunk));
-        CopyStageWords(GetCopyContext(),work->source,work->destination,chunk >> 2);
-        work->destination += chunk;
-        work->source += chunk;
-        work->remaining = READ_REMAINING() - chunk;
-        if (final_chunk) {
-            /* This predecessor performs the same real update as state 260.
-             * The initialized event access is identical on both edges. */
-            AdvanceChunkEventPhase(event);
+    case 0x101:
+        payload->fade = func_080D3F08(payload->fade);
+        if (payload->fade != 0)
+            break;
+        *payload->output = 1;
+        payload->tasks[0] = func_080D4774(payload->tasks[0]);
+        if (payload->tasks[0] != 0)
+            break;
+        if (payload->index != 0) {
+            func_080D4A28(0, 2, 0, 0, 0, 1);
+            payload->sprite = func_080D4B64(0, data_088F3D90, 0x19C, 8);
+            func_0800BD7C(payload->sprite);
+            func_0800BDF8(payload->sprite, payload->index - 1);
+            g_control_flags_03000940.display |= func_080035A8(2);
         }
+        payload->source = (u8 *)data_083A7798[payload->index];
+        payload->destination = (u8 *)0x06000000;
+        payload->remaining = data_083A77AC[payload->index];
+        script->state++;
         break;
-    }
-    case 259:
-    {
-        u16 cursor;
-        u8 row;
-        u32 index;
-        const MapDimensions *first_dimensions;
-        white_half = paused;
-        {
-            register u16 *clear_map asm("r4") = work->tilemap;
-            asm("" : "+r"(clear_map));
-            CpuSet(&white_half,clear_map,0x01000800);
-            cursor = 0;
-            row = 0;
-            {
-                register u32 first_index asm("r1") = READ_INDEX();
-                asm("" : "+r"(first_index));
-                index = first_index;
+    case 0x102:
+        done = 0;
+        if (payload->remaining > 0x1000) {
+            count = 0x1000;
+        } else {
+            count = payload->remaining;
+            done = 1;
+        }
+        func_08000ADC(func_080D3AF8(), payload->source, payload->destination,
+                      count >> 2);
+        payload->destination += count;
+        payload->source += count;
+        payload->remaining -= count;
+        if (done)
+            script->state++;
+        break;
+    case 0x103:
+        /* CpuFill16(0, payload->buffer, 0x1000) */
+        fill = 0;
+        func_0814186C(&fill, payload->buffer, 0x01000800);
+        k = 0;
+        for (row = 0; row < data_083A77CC[payload->index].second; row++) {
+            for (col = 0; col < data_083A77CC[payload->index].first; col++) {
+                value = data_083A77B8[payload->index][k];
+                if (value == 0x3FF)
+                    value = 0;
+                if (col < 32)
+                    payload->buffer[row * 32 + col] = value;
+                else
+                    payload->buffer[0x400 + row * 32 + (col & 31)] = value;
+                k++;
             }
-            first_dimensions = &StageMapDimensions[index];
-            asm("" : "+r"(first_dimensions));
-            tilemap_snapshot = clear_map;
         }
-        if (paused < first_dimensions->height) {
-            register u16 *scan_map asm("r6") = tilemap_snapshot;
-            asm("" : "+r"(scan_map));
-            do {
-                u8 column = 0;
-                const MapDimensions *row_dimensions;
-                register u32 next_row asm("r12");
-                row_dimensions = &StageMapDimensions[index];
-                asm("" : "+r"(row_dimensions));
-                next_row = row + 1;
-                asm("" : "+r"(next_row));
-                if (column < row_dimensions->width) {
-                    register u32 row_base asm("r4");
-                    register const u16 *const *map_sources asm("r10") = StageMapSources;
-                    register u32 sentinel asm("r9") = 0x3FF;
-                    asm("" : "+r"(map_sources), "+r"(sentinel));
-                    row_base = (u32)row << 5;
-                    asm("" : "+r"(row_base));
-                    do {
-                        u32 tile = map_sources[index][cursor];
-                        u32 destination;
-                        if (tile == sentinel) tile = 0;
-                        if (column <= 31) destination = row_base + column;
-                        else {
-                            u32 wrapped_column = (column & 31) + 1024;
-                            asm("" : "+r"(wrapped_column));
-                            destination = row_base + wrapped_column;
-                        }
-                        *(u16 *)((u32)scan_map + (destination << 1)) = tile;
-                        cursor++;
-                        column++;
-                        {
-                            register u32 refreshed_index asm("r1") = READ_INDEX();
-                            asm("" : "+r"(refreshed_index));
-                            index = refreshed_index;
-                        }
-                    } while (column < StageMapDimensions[index].width);
-                }
-                row = next_row;
-                {
-                    register u32 refreshed_index asm("r1") = READ_INDEX();
-                    asm("" : "+r"(refreshed_index));
-                    index = refreshed_index;
-                }
-            } while (row < StageMapDimensions[index].height);
-        }
-        CopyStageHalfwords(GetCopyContext(),tilemap_snapshot,(void *)0x06006000,2048);
-        {
-            register StageEvent *advance_event asm("r1") = event;
-            asm("" : "+r"(advance_event));
-            advance_event->state++;
-        }
+        func_08000A98(func_080D3AF8(), payload->buffer, data_06006000, 0x800);
+        script->state++;
         break;
-    }
-    case 260:
-        work->sequences[0] = StartSequence((const void *)ADDRESS_0894D18C,parent);
-        work->sequences[1] = StartSequence(StageSequencesA[READ_INDEX()],parent);
-        work->sequences[2] = StartSequence(StageSequencesB[READ_INDEX()],parent);
-        work->sequences[3] = StartSequence((const void *)ADDRESS_0894D3B0,parent);
-        work->background = StartBackground(StageBackgrounds[READ_INDEX()],parent);
-        SetBackgroundParameters(work->background,2,63);
-        work->sprite = CreateStageSprite((const void *)ADDRESS_0850903C,READ_INDEX(),120,80,895,7,paused,paused);
-        SetSpriteFlag(work->sprite,1);
-        {
-            AdvanceChunkEventPhase(event);
-        }
+    case 0x104:
+        payload->tasks[0] = func_080D4704(data_0894D18C, task);
+        payload->tasks[1] = func_080D4704(data_083A7770[payload->index], task);
+        payload->tasks[2] = func_080D4704(data_083A7784[payload->index], task);
+        payload->tasks[3] = func_080D4704(data_0894D3B0, task);
+        payload->fade = func_080D3E9C(data_083A775C[payload->index], task);
+        func_080D3F84(payload->fade, 2, 0x3F);
+        payload->object = func_080D5CC0(data_0850903C, payload->index, 0x78, 0x50,
+                                        0x37F, 7, 0, 0);
+        func_080110F8(payload->object, 1);
+        script->state++;
         break;
-    case 261:
-    {
-        void *last;
-        u32 layer_mask;
-        if (READ_TICK() <= 83) {
-            register void *sprite_arg asm("r0") = work->sprite;
-            register const s16 *scale_table asm("r2") = StageScales;
-            register u32 tick_index asm("r1");
-            s32 scale;
-            asm("" : "+r"(sprite_arg), "+r"(scale_table));
-            tick_index = READ_TICK();
-            asm("" : : "r"(tick_index));
-            scale = scale_table[tick_index];
-            TransformSprite(sprite_arg,scale,scale,0);
-            work->tick = READ_TICK()+1;
+    case 0x105:
+        if (payload->counter < 0x54) {
+            func_080112CC(payload->object, data_083A77E0[payload->counter],
+                          data_083A77E0[payload->counter], 0);
+            payload->counter++;
         }
-        work->background = PollBackground(work->background);
-        if (work->background) break;
-        work->sequences[0] = PollSequence(work->sequences[0]);
-        if (work->sequences[0]) break;
-        work->sequences[1] = PollSequence(work->sequences[1]);
-        if (work->sequences[1]) break;
-        work->sequences[2] = PollSequence(work->sequences[2]);
-        if (work->sequences[2]) break;
-        last = PollSequence(work->sequences[3]);
-        work->sequences[3] = last;
-        if (last) break;
-        layer_mask = GetStageLayerMask(1);
-        StageDisplayFlags &= ~layer_mask;
-        ReleaseSprite(work->sprite);
-        work->sprite = last;
-        if (work->optional) {
-            ReleaseOptional(work->optional,0);
-            work->optional = last;
+        payload->fade = func_080D3F08(payload->fade);
+        if (payload->fade != 0)
+            break;
+        payload->tasks[0] = func_080D4774(payload->tasks[0]);
+        if (payload->tasks[0] != 0)
+            break;
+        payload->tasks[1] = func_080D4774(payload->tasks[1]);
+        if (payload->tasks[1] != 0)
+            break;
+        payload->tasks[2] = func_080D4774(payload->tasks[2]);
+        if (payload->tasks[2] != 0)
+            break;
+        payload->tasks[3] = func_080D4774(payload->tasks[3]);
+        if (payload->tasks[3] != 0)
+            break;
+        g_control_flags_03000940.display &= ~func_080035A8(1);
+        func_08011428(payload->object);
+        payload->object = 0;
+        if (payload->sprite != 0) {
+            func_080D4D14(payload->sprite, 0);
+            payload->sprite = 0;
         }
-        work->tick = 20;
-shared_increment:
-        {
-            register StageEvent *tail_event asm("r4") = event;
-            asm("" : "+r"(tail_event));
-            tail_event->state++;
-        }
+        payload->counter = 0x14;
+        script->state++;
         break;
-    }
-    case 262:
-    {
-        u32 next_tick = READ_TICK()-1;
-        work->tick = (u16)next_tick;
-        if (!(next_tick << 16)) {
-            register u32 reset_phase asm("r0") = 2;
-            asm("" : "+r"(reset_phase));
-            event->state = reset_phase;
-        }
+    case 0x106:
+        if (--payload->counter == 0)
+            script->state = 2;
         break;
-    }
     }
     return 0;
 }
-typedef char WorkSize[(sizeof(IndexedStageWork)==4156)?1:-1];
-typedef char EventSize[(sizeof(StageEvent)==28)?1:-1];
-typedef char DimensionsStride[(sizeof(MapDimensions)==4)?1:-1];

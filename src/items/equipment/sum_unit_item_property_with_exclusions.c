@@ -1,63 +1,53 @@
-#include "items/property_access.h"
-#ifndef WORKER3_CORE_REGION_0012F5E0_INTERFACES_H
-#define WORKER3_CORE_REGION_0012F5E0_INTERFACES_H
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812F5E0.c
+ * Original SHA-256: 5068493f570eeb4a0e8dbac6e5a98fb496a2be7fdb2d245efb6aaaac90302e3f
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
+typedef struct Unit Unit;
 
-extern u8 UnitStateE9HasBit0(const void *unit);
-extern s32 GetUnitExcludedItemIds(const void *unit, u16 ids[2]);
-extern u32 GetItemProperty(u16 item_id, u8 selector);
-extern u32 GetUnitDefaultProperty10(const void *unit);
-extern u32 ReadUnitField(const void *unit, u8 selector);
+extern u8 func_080CD95C(const Unit *unit);
+extern s32 func_0812F0D8(const void *unit, u16 *entries);
+extern s32 func_080CA7A4(u16 entry, u8 field);
+extern s32 func_08130820(const Unit *unit);
+extern s32 func_080C7EA4(const void *unit, u32 selector);
 
-#endif
-
-
-/* Sum the unit's item-derived property after excluding its paired item IDs. */
-u32 SumUnitItemPropertyWithExclusions(const void *unit, u16 initial_item_id, u16 property) __asm__("CoreRegion_0012F5E0");
-u32 SumUnitItemPropertyWithExclusions(const void *unit, u16 initial_item_id, u16 property)
+/* [0x0812F5E0, 0x0812F690), 176 bytes. */
+s32 func_0812F5E0(const Unit *unit, u16 entry, u32 attribute)
 {
-    u16 excluded_item_ids[2];
-    s32 excluded_count;
-    register u32 total __asm__("r6");
-    s32 field_index;
+    u16 field = attribute;
+    u16 selected[2];
+    s32 count, total, i, j;
 
-    if (UnitStateE9HasBit0(unit) != 0)
+    if (func_080CD95C(unit))
         return 0;
-
     total = 0;
-    /* Consume the initialized accumulator before collecting excluded item IDs. */
-    asm("" : "+r"(total));
-    excluded_count = GetUnitExcludedItemIds(unit, excluded_item_ids);
-    if (excluded_count <= 0)
-        excluded_count = 0;
-
-    if (property != ITEM_STAT_WEAPON_ATTACK) {
-        excluded_count = 0;
+    count = func_0812F0D8(unit, selected);
+    if (count <= 0)
+        count = 0;
+    if (field != 10) {
+        count = 0;
+    } else if (entry) {
+        total = func_080CA7A4(entry, 10);
     } else {
-        u32 initial_value;
-        if (initial_item_id != 0)
-            initial_value = ReadItemWeaponAttack(initial_item_id);
-        else
-            initial_value = GetUnitDefaultProperty10(unit);
-        total = initial_value;
+        total = func_08130820(unit);
     }
-
-    for (field_index = 0; field_index <= 4; field_index++) {
-        u16 item_id = (u16)ReadUnitField(unit, (u8)(field_index + 29));
-        s32 exclusion_index;
-
-        if (item_id == 0)
+    for (i = 0; i < 5; i++) {
+        u16 item = func_080C7EA4(unit, (u8)(i + 29));
+        if (!item)
             continue;
-        exclusion_index = 0;
-        while (exclusion_index < excluded_count) {
-            if (excluded_item_ids[exclusion_index] == item_id)
+        for (j = 0; j < count; j++)
+            if (selected[j] == item)
                 break;
-            exclusion_index++;
-        }
-        if (exclusion_index >= excluded_count)
-            total += GetItemProperty(item_id, (u8)property);
+        if (j < count)
+            continue;
+        total += func_080CA7A4(item, field);
     }
     return total;
 }

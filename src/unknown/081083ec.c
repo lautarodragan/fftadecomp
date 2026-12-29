@@ -1,124 +1,83 @@
-#define ADDRESS_0810835D 0x0810835d
-#define ADDRESS_083A0EF4 0x083a0ef4
-#define ADDRESS_083A0F34 0x083a0f34
-#define ADDRESS_083A0F38 0x083a0f38
-#define ADDRESS_083A0F40 0x083a0f40
-#define ADDRESS_088F5B18 0x088f5b18
-#define ADDRESS_0894848C 0x0894848c
-#define ADDRESS_0894BF74 0x0894bf74
-#define ADDRESS_0894DC70 0x0894dc70
-
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;
-typedef struct {u16 phase,pad;void *actor;u32 unknown8,flags,unknown16;u16 definition,variant;u32 unknown24;} Event;
-typedef struct {s16 x,y;u8 unknown4,variant,flag,completion,unknown8,count,delay,unknown11;u16 index,unknown14;void *children[4],*record,*blend,*palette_a,*palette_b,*actor,*opening,*script;u32 unknown60,unknown64;void *stage;} Work;
-extern void *RetailCall_080e03f8(void*,const void*,u32,u32,const void*,void*) __asm__("RetailCall_080e03f8");
-extern void RetailCall_080d38b4(void) __asm__("RetailCall_080d38b4");
-extern void *RetailCall_080e05dc(void*) __asm__("RetailCall_080e05dc");
-extern u32 RetailCall_080d8858(void*,u32) __asm__("RetailCall_080d8858");
-extern void *RetailCall_080ddf68(void*,void**,u32,u32,u8*,const void*,u32,u32,void*) __asm__("RetailCall_080ddf68");
-extern void RetailCall_080dbdc8(void*,s16*,s16*) __asm__("RetailCall_080dbdc8");
-extern void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*) __asm__("RetailCall_080dfd8c");
-extern void RetailCall_080d7220(const void*,u32,u32,s32,s32,u32) __asm__("RetailCall_080d7220");
-extern void *RetailCall_080d3e9c(const void*,void*) __asm__("RetailCall_080d3e9c"),*RetailCall_080d4704(const void*,void*) __asm__("RetailCall_080d4704");
-extern void *RetailCall_080d3f08(void*) __asm__("RetailCall_080d3f08"),*RetailCall_080d4774(void*) __asm__("RetailCall_080d4774");
-extern u32 RetailCall_080035a8(u32) __asm__("RetailCall_080035a8"),RetailCall_080e0570(void**,u32) __asm__("RetailCall_080e0570");
-extern void *RetailCall_080dd4a4(void*,u32) __asm__("RetailCall_080dd4a4"),*RetailCall_08005b6c(void*,u32,const void*,void*) __asm__("RetailCall_08005b6c");
-extern u32 RetailCall_080de1f0(void*) __asm__("RetailCall_080de1f0");
-
-typedef struct {u16 control;} Shadow;
-extern Shadow DisplayShadow __asm__("DisplayShadow");
-#define ADVANCE() do {register s32 advanced_phase asm("r0")=event->phase+1;asm volatile("" : "+r"(advanced_phase));next_phase=advanced_phase;goto store_phase;}while(0)
-s32 OriginalAuthoredAction_001083EC(void *parent,Event *event,Work *work)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/081083EC.c
+ * Original SHA-256: ed736e68ebe3c4219d14588197034688945bfc10f3bd183d3773ccdc94af5709
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* Target: 0x081083EC..0x08108630, 580 bytes. */
+typedef struct { u16 phase, unknown_02; void *actor; u32 unknown_08,flags; u8 unknown_10[6]; u16 flag; } Descriptor;
+typedef struct {
+ s16 x,y; u8 unknown_04,flag,mode,ready,unknown_08,count,timer,unknown_0b; u16 index,unknown_0e;
+ void *children[4]; void *output,*timeline,*effect,*other,*actor,*initial,*output_task,*unknown_3c,*unknown_40,*record;
+} Payload;
+/* Scheduler 08005954 copies a 28-byte descriptor (docs/audio-duration-helpers.md). */
+typedef struct {u32 unknown_00; void *actor; u8 unknown_08[12]; u16 index,unknown_16; u32 unknown_18;} Child;
+extern const u8 data_083A0EF4[],data_083A0F34[],data_083A0F38[],data_088F5B18[],data_0894DC70[],data_0894BF74[],data_0894848C[],data_083A0F40[];
+extern u16 g_control_flags_03000940;
+extern u32 func_0810835C();
+extern void *func_080E03F8(void *,const void *,u8,u8,u32,void *);
+extern void func_080D38B4(void);
+extern void *func_080E05DC(void *);
+extern u8 func_080D8858(void *,u16);
+extern void *func_080DDF68(void *,void **,u16,u8,u8 *,const void *,u16,u16,void *);
+extern void func_080DBDC8(void *,s16 *,s16 *);
+extern void *func_080DFD8C(const void *,u8,u16,u16,void *);
+extern void func_080D7220(const void *,u8,u16,s16,s16,u32);
+extern void *func_080D3E9C(const void *,void *);
+extern void *func_080D4704(const void *,void *);
+extern void *func_080D3F08(void *);
+extern void *func_080D4774(void *);
+extern u32 func_080035A8(u8);
+extern u8 func_080E0570(void **, u16);
+extern void *func_080DD4A4(void *,u8);
+extern void *func_08005B6C(u32 (*)(),u32,void *,void *);
+extern u8 func_080DE1F0(void *);
+u32 func_081083EC(void *task,Descriptor *descriptor,Payload *payload)
 {
- Event child_event;
- s32 phase=event->phase,next_phase;
- switch(phase){
- case 0:{
-  u32 variant=event->variant;
-  u32 count;
-  work->variant=variant;
-  work->actor=event->actor;
-  count=2;
-  if((u8)variant!=0)count=0;
-  if(event->flags&2)work->flag=1;
-  work->opening=RetailCall_080e03f8(work->actor,(void*)ADDRESS_083A0EF4,count,0,(void*)phase,parent);
-  break;
- }
- case 1:RetailCall_080d38b4();break;
- case 256:{
-  void *opening=RetailCall_080e05dc(work->opening);
-  u32 count,parameter;
-  work->opening=opening;
-  if(opening!=0)break;
-  count=RetailCall_080d8858(work->actor,0);
-  work->count=count;
-  if((u8)count==0){next_phase=2;goto store_phase;}
-  parameter=92;
-  if(work->flag!=0)parameter=148;
-  work->script=RetailCall_080ddf68(work->actor,&work->record,parameter,1,&work->completion,(void*)ADDRESS_083A0F34,(u32)opening,(u32)opening,parent);
-  RetailCall_080dbdc8(work->record,&work->x,&work->y);
-  work->stage=RetailCall_080dfd8c((void*)ADDRESS_083A0F38,1,4,0,parent);
-  ADVANCE();
- }
- case 257:
-  if(work->completion==0)break;
-  RetailCall_080d7220((void*)ADDRESS_088F5B18,0,2,work->x,(s16)((u16)work->y-12),0);
-  work->blend=RetailCall_080d3e9c((void*)ADDRESS_0894DC70,parent);
-  work->palette_a=RetailCall_080d4704((void*)ADDRESS_0894BF74,parent);
-  work->palette_b=RetailCall_080d4704((void*)ADDRESS_0894848C,parent);
-  work->stage=RetailCall_080dfd8c((void*)ADDRESS_083A0F40,1,4,0,parent);
-  ADVANCE();
- case 258:{
-  void *blend=RetailCall_080d3f08(work->blend);
-  void *palette;
-  work->blend=blend;
-  if(blend!=0)break;
-  palette=RetailCall_080d4774(work->palette_a);
-  work->palette_a=palette;
-  if(palette!=0)break;
-  DisplayShadow.control&=~RetailCall_080035a8(2);
-  palette=RetailCall_080d4774(work->palette_b);
-  work->palette_b=palette;
-  if(palette!=0)break;
-  work->delay=1;
-  ADVANCE();
- }
- case 259:{
-  void **children=work->children;
-  u32 delay;
-  void *created;
-  u32 advanced;
-  RetailCall_080e0570(children,4);
-  delay=work->delay-1;
-  work->delay=delay;
-  if((u8)delay!=0)break;
-  {
-   Event *child_event_out=&child_event;
-   u32 index=work->index;
-   child_event_out->definition=index;
-   child_event_out->actor=RetailCall_080dd4a4(work->actor,(u8)index);
-   created=RetailCall_08005b6c((void*)ADDRESS_0810835D,24,child_event_out,parent);
-  }
-  {
-   void **destination=children+work->index;
-   *destination=created;
-  }
-  work->delay=30;
-  advanced=work->index+1;
-  work->index=advanced;
-  if((u16)advanced==work->count)ADVANCE();
-  break;
- }
- case 260:
-  if((u8)RetailCall_080e0570(work->children,4))ADVANCE();
-  break;
- case 261:
-  if((u8)RetailCall_080de1f0(work->record)){
-   next_phase=2;
-store_phase:
-   event->phase=next_phase;
-  }
-  break;
+ u8 animation; u16 output_mode; Child child;
+ switch(descriptor->phase) {
+ case 0:
+ payload->flag=descriptor->flag; payload->actor=descriptor->actor;
+ animation=2; if(payload->flag) animation=0;
+ if(descriptor->flags&2) payload->mode=1;
+ payload->initial=func_080E03F8(payload->actor,data_083A0EF4,animation,0,0,task); break;
+ case 1:func_080D38B4();break;
+ case 0x100:
+ payload->initial=func_080E05DC(payload->initial); if(payload->initial) break;
+ payload->count=func_080D8858(payload->actor,0); if(!payload->count) {descriptor->phase=2;break;}
+ output_mode=92; if(payload->mode) output_mode=148;
+ payload->output_task=func_080DDF68(payload->actor,&payload->output,output_mode,1,&payload->ready,data_083A0F34,0,0,task);
+ func_080DBDC8(payload->output,&payload->x,&payload->y);
+ payload->record=func_080DFD8C(data_083A0F38,1,4,0,task);descriptor->phase++;break;
+ case 0x101:
+ if(!payload->ready) break;
+ func_080D7220(data_088F5B18,0,2,payload->x,(s16)(payload->y-12),0);
+ payload->timeline=func_080D3E9C(data_0894DC70,task);
+ payload->effect=func_080D4704(data_0894BF74,task);
+ payload->other=func_080D4704(data_0894848C,task);
+ payload->record=func_080DFD8C(data_083A0F40,1,4,0,task);descriptor->phase++;break;
+ case 0x102:
+ payload->timeline=func_080D3F08(payload->timeline);if(payload->timeline)break;
+ payload->effect=func_080D4774(payload->effect);if(payload->effect)break;
+ {u32 mask=func_080035A8(2);u16 flags=g_control_flags_03000940;flags&=~mask;g_control_flags_03000940=flags;}
+ payload->other=func_080D4774(payload->other);if(payload->other)break;
+ payload->timer=1;descriptor->phase++;break;
+ case 0x103:
+ func_080E0570(payload->children,4);
+ if(--payload->timer)break;
+ child.index=payload->index;
+ child.actor=func_080DD4A4(payload->actor,(u8)payload->index);
+ payload->children[payload->index]=func_08005B6C(func_0810835C,24,&child,task);
+ payload->timer=30;
+ if(++payload->index==payload->count) descriptor->phase++;
+ break;
+ case 0x104:if(func_080E0570(payload->children,4))descriptor->phase++;break;
+ case 0x105:if(func_080DE1F0(payload->output))descriptor->phase=2;break;
  }
  return 0;
 }

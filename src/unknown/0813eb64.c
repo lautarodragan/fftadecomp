@@ -1,55 +1,46 @@
-#include "ffta/types.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0813EB64.c
+ * Original SHA-256: 1cfa0cbf04b81c4cb00c759f0fc0da6fe9aaa10ecc6b5a3c3eae959fdfef0df0
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
 typedef struct {
-    u8 state;
-    u8 reserved_01;
+    u8 mode;
+    u8 unknown_01;
     u16 elapsed;
     u16 duration;
-    u8 start;
-    u8 end;
-} PreferenceTransition;
+    u8 first;
+    u8 last;
+} BrightnessTransition;
 
-extern volatile u8 PlayerPreferences[];
-extern s32 DivideSigned(s32 numerator, s32 denominator);
-
-void AdvancePackedPreference(PreferenceTransition *transition)
-    asm("CoreRegistered40_0013EB64");
-
-void AdvancePackedPreference(PreferenceTransition *transition)
+/* The interpolation at 0x0813EB7A repeats func_081369B0. */
+static inline s16 interpolate(s16 first, s16 last, u16 duration, u16 elapsed)
 {
-    u8 state = transition->state;
-    register s32 value asm ("r4");
-    s32 end;
-    u32 duration;
-    u32 elapsed;
-    register u32 late_elapsed asm ("r1");
+    if (elapsed >= duration)
+        return last;
+    first += (last - first) * elapsed / duration;
+    return first;
+}
 
-    switch (state) {
-    case 1:
-        value = transition->start;
-        asm ("" : "+r" (value));
-        end = transition->end;
-        duration = transition->duration;
-        elapsed = transition->elapsed;
-        if (elapsed >= duration)
-            value = end;
-        else
-            value += DivideSigned((end - value) * (s32)elapsed, duration);
-
-        asm ("" : "+r" (value));
-        PlayerPreferences[78] = value;
-        late_elapsed = transition->elapsed;
-        asm ("" : "+r" (late_elapsed));
-        if (transition->duration <= late_elapsed)
-            transition->state = 0;
-        else {
-            register u32 next_elapsed asm ("r0") = late_elapsed + 1;
-            asm ("" : "+r" (next_elapsed));
-            transition->elapsed = next_elapsed;
-        }
-        break;
+/* Complete target: [0x0813EB64, 0x0813EBB2), 78 bytes. */
+void func_0813EB64(BrightnessTransition *state)
+{
+    switch (state->mode) {
     case 0:
-    default:
+        break;
+    case 1:
+        g_control_flags_03000940.bldy_lo = interpolate(state->first, state->last,
+                                                      state->duration, state->elapsed);
+        if (state->duration <= state->elapsed)
+            state->mode = 0;
+        else
+            state->elapsed++;
         break;
     }
 }

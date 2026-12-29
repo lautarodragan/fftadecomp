@@ -12,3 +12,11 @@
 .thumb_set RequestRecordMode1, 0x080dd289
 .global RouteDefinitionRequest
 .thumb_set RouteDefinitionRequest, 0x08141571
+.global func_080DD248
+.thumb_set func_080DD248, 0x080dd249
+.global func_080DD288
+.thumb_set func_080DD288, 0x080dd289
+.global func_080DD2C8
+.thumb_set func_080DD2C8, 0x080dd2c9
+.global func_080DD304
+.thumb_set func_080DD304, 0x080dd305

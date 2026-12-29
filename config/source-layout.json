@@ -49952,6 +49952,15 @@
       "previous_source_sha256": "80cf5b5da6effb8dd9cb970bd91f77912d3844eea381c0a2d854f543c130e75c"
     },
     {
+      "name": "Embedded42_00A39458",
+      "entry": "0x08A39458",
+      "source": "src/graphics/08a39458.c",
+      "domain": "graphics",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Embedded42_00A396F8",
       "entry": "0x08A396F8",
       "source": "src/unknown/08a396f8.c",

@@ -1,94 +1,115 @@
-#include "ffta/unsigned_types.h"
-struct Owner {u8 unknown00[6];u8 completed;};
-struct DisplaySnapshot {u16 control;u8 unknown02[72];u8 flags74;u8 unknown75[5];};
-struct DisplayShadow {u16 control;u8 unknown02[72];volatile u8 flags74;u8 unknown75[5];};
-struct DialogWorkspace {
- struct Owner *owner;
- u8 unknown04[4];
- void *dialog;
- u8 timer,mode,message;
- u8 unknown15[85];
- struct DisplaySnapshot saved;
-};
-struct DialogEvent {u16 state;u8 unknown02[2];struct Owner *owner;u8 unknown08[12];u16 mode,message;};
-extern struct DisplayShadow gDisplayShadow;
-extern u8 gDialogFirstData[],gDialogSecondData[];
-extern void *AllocateSceneTaskBytes(u32);
-extern void ReleaseSceneTaskAllocation(void *);
-extern void CopyDisplayBytes(void *,const void *,u32);
-extern void InitializeManagedDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
-extern void SetManagedDialogOutputFlags(u16);
-extern u32 PollManagedDialog(void);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08125FA8.c
+ * Original SHA-256: 2593bdcaf6cdf5e528b6e12602fc9846c59f82324b24448bd5f081df673afdef
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
-u32 AdvanceManagedSceneDialog(void *node,struct DialogEvent *event,struct DialogWorkspace *workspace) asm("CoreRegion_00125FA8");
-u32 AdvanceManagedSceneDialog(void *node,struct DialogEvent *event,struct DialogWorkspace *workspace)
+/* Complete target [0x08125FA8, 0x08126118): 368 bytes, 153 instructions.
+ * The 0x50-byte snapshot at state+0x64 is a byte copy of the control block
+ * at 0x03000940; only the two members restored from it are named. */
+typedef struct {
+    u8 unknown_00[6];
+    u8 complete;
+} Owner08125FA8;
+
+typedef struct {
+    u16 phase;
+    u16 unknown_02;
+    Owner08125FA8 *owner;
+    u8 unknown_08[0xC];
+    u16 kind;
+    u16 variant;
+} Request08125FA8;
+
+typedef struct {
+    u16 display;
+    u8 unknown_02[0x48];
+    u8 bldcnt_lo;
+    u8 unknown_4B[5];
+} SavedControl08125FA8;
+
+typedef struct {
+    Owner08125FA8 *owner;
+    u8 unknown_04[4];
+    void *window;
+    u8 timer;
+    u8 kind;
+    u8 variant;
+    u8 unknown_0F[0x55];
+    SavedControl08125FA8 saved_control;
+} State08125FA8;
+
+extern u8 data_030008B0[];
+extern u8 data_03000990[];
+extern void *func_08121B64(u32 size);
+extern void func_08121B78(u8 *object);
+extern void *func_081443FC(void *, const void *, u32);
+extern void func_0801174C(void *, u32, u32, void *, void *, u32, u32,
+                          u32, u32, u32);
+extern void func_0801339C(u16);
+extern u16 func_08011860(void);
+
+u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
 {
- register struct DialogWorkspace *work asm("r5")=workspace;
- /* Original R5 holds the initialized workspace through callback-visible phases. */
- asm("" : "+r"(work));
- switch(event->state) {
- case 1:
-  if(work->dialog) {
-   ReleaseSceneTaskAllocation(work->dialog);
-   work->dialog=0;
-  }
-  break;
- case 0: {
-  u32 flags;
-  struct DisplayShadow *shadow;
-  work->owner=event->owner;
-  work->mode=event->mode;
-  work->message=event->message;
-  work->timer=0;
-  shadow=&gDisplayShadow;
-  /* The initialized display base survives the copy before its RMW uses. */
-  asm("" : "+r"(shadow));
-  CopyDisplayBytes(&work->saved,shadow,80);
-  shadow->control|=0xc00;
-  flags=shadow->flags74&0xe3;
-  shadow->flags74=flags;
-  break;
- }
- case 256: {
-  void *dialog=AllocateSceneTaskBytes(0xa04);
-  work->dialog=dialog;
-  switch(work->mode) {
-  case 1:
-   InitializeManagedDialog(dialog,1,work->message,gDialogFirstData,gDialogSecondData,2,2,24,4,928);
-   SetManagedDialogOutputFlags(2);
-   break;
-  case 2:
-   InitializeManagedDialog(dialog,2,work->message,gDialogFirstData,gDialogSecondData,2,2,24,0,928);
-   SetManagedDialogOutputFlags(2);
-   break;
-  }
-  event->state=257;
-  break;
- }
- case 257:
-  if((u16)PollManagedDialog()!=0)event->state=258;
-  break;
- case 258: {
-  u32 timer=work->timer;
-  if(timer!=0) {
-   timer--;
-   work->timer=timer;
-   if((u8)timer!=0)break;
-  }
-  ReleaseSceneTaskAllocation(work->dialog);
-  work->dialog=0;
-  event->state=259;
-  break;
- }
- case 259: {
-  u8 flags;
-  gDisplayShadow.control=work->saved.control;
-  flags=work->saved.flags74;
-  gDisplayShadow.flags74=flags;
-  work->owner->completed=1;
-  event->state=3;
-  break;
- }
- }
- return 0;
+    switch (request->phase) {
+    case 1:
+        if (state->window) {
+            func_08121B78(state->window);
+            state->window = 0;
+        }
+        break;
+    case 0: {
+        __typeof__(g_control_flags_03000940) *control;
+
+        state->owner = request->owner;
+        state->kind = request->kind;
+        state->variant = request->variant;
+        state->timer = 0;
+        control = &g_control_flags_03000940;
+        func_081443FC(&state->saved_control, control, 0x50);
+        control->display |= 0xC00;
+        control->bldcnt_lo &= ~0x1C;
+        break;
+    }
+    case 0x100:
+        state->window = func_08121B64(0xA04);
+        switch (state->kind) {
+        case 1:
+            func_0801174C(state->window, 1, state->variant, data_030008B0,
+                          data_03000990, 2, 2, 24, 4, 0x3A0);
+            func_0801339C(2);
+            break;
+        case 2:
+            func_0801174C(state->window, 2, state->variant, data_030008B0,
+                          data_03000990, 2, 2, 24, 0, 0x3A0);
+            func_0801339C(2);
+            break;
+        }
+        request->phase = 0x101;
+        break;
+    case 0x101:
+        if (func_08011860())
+            request->phase = 0x102;
+        break;
+    case 0x102:
+        if (state->timer && --state->timer)
+            break;
+        func_08121B78(state->window);
+        state->window = 0;
+        request->phase = 0x103;
+        break;
+    case 0x103:
+        g_control_flags_03000940.display = state->saved_control.display;
+        g_control_flags_03000940.bldcnt_lo = state->saved_control.bldcnt_lo;
+        state->owner->complete = 1;
+        request->phase = 3;
+        break;
+    }
+    return 0;
 }

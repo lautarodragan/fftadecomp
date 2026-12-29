@@ -1,236 +1,183 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-typedef struct Axis { u16 value; u8 opaque02[10]; } Axis;
-typedef struct SceneEvent {
-    u16 state, opaque02;
-    u8 *signal;
-    s32 displacement;
-    u8 opaque12[8];
-    u16 mode, parameter, height, opaque26;
-} SceneEvent;
-typedef struct CurveStageWork {
-    u16 flags, tick;
-    u8 opaque04[4];
-    u8 index, signal, restarted, opaque11;
-    Axis x, y, blend_a, blend_b;
-    void *child;
-    u8 opaque64[4];
-} CurveStageWork;
-typedef struct Coordinate { s16 x, y; } Coordinate;
-typedef struct StageDisplay {
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0811FFD8.c
+ * Original SHA-256: 978d10c54bfb59e705fc5de6329da8f450c4d8c7128adae6af1b1bcf08fb99ef
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+
+/* Complete [0x0811FFD8, 0x08120398): 960 bytes, including its literal pools. */
+
+typedef struct {
+    u16 state;
+    u16 unknown_02;
+    u8 *output;
+    s32 unknown_08;
+    u8 unknown_0c[8];
+    u16 category;
+    u16 variant;
+    u16 delay;
+    u16 unknown_1a;
+} ObjectScript;
+
+typedef struct InterpolationState {
+    s16 current;
+    s16 remaining;
+    s16 error;
+    s16 step;
+    s16 period;
+    s16 distance;
+} InterpolationState;
+
+typedef struct {
     u16 flags;
-    u8 opaque02[72];
-    volatile u8 control74, control75, blend76, blend77;
-} StageDisplay;
-typedef s32 (*SceneCallback)(void *,SceneEvent *,void *);
-extern StageDisplay CurveStageDisplay;
-extern const Coordinate CurveStarts[], CurveEnds[];
-extern const u8 StageLayerKinds[], StageChildParameters[], StageChildTimes[];
-extern const s16 StageChildDisplacements[];
-extern void InitAxis(Axis *,s32,s32,s32) asm("RetailCall_080e0608");
-extern void AdvanceAxis(Axis *) asm("RetailCall_080e064c");
-extern u32 IsAxisComplete(Axis *) asm("RetailCall_080e0690");
-extern void SetupStageLayer(u32,u32,u32,s32,s32,void *,void *) asm("RetailCall_080d74e0");
-extern u32 GetStageLayerMask(u32) asm("RetailCall_080035a8");
-extern void SetStageScrollX(s32,u32) asm("RetailCall_08003508");
-extern void SetStageScrollY(s32,u32) asm("RetailCall_08003558");
-extern void *CreateSceneChild(SceneCallback,u32,const SceneEvent *,void *) asm("RetailCall_08005b6c");
-extern void *PollSceneChild(void *) asm("RetailCall_080e051c");
-extern s32 StageRasterChild(void *,SceneEvent *,void *) asm("StageRasterChild_0811FD75");
-extern void ClearStageBackground(void) asm("RetailCall_080d4020");
-#define READ_INDEX() (*(const volatile u8 *)&work->index)
-#define READ_TICK() (*(const volatile u16 *)&work->tick)
-#define UPDATE_SCROLL() \
-    SetStageScrollX((s16)-work->x.value,0); \
-    SetStageScrollY((s16)-work->y.value,0)
-#define UPDATE_BLEND() \
-    CurveStageDisplay.blend76 = work->blend_a.value; \
-    CurveStageDisplay.blend77 = work->blend_b.value
-s32 AdvanceIndexedCurveStage(void *,SceneEvent *,CurveStageWork *) asm("RemainingBand43_0011FFD8");
-s32 AdvanceIndexedCurveStage(void *parent,SceneEvent *event_in,CurveStageWork *work_in)
+    u16 timer;
+    u8 unknown_04[4];
+    u8 index;
+    u8 done;
+    u8 fading;
+    u8 unknown_0b;
+    InterpolationState scroll_x;
+    InterpolationState scroll_y;
+    InterpolationState blend_a;
+    InterpolationState blend_b;
+    void *child;
+} Payload0811FFD8;
+
+typedef struct {
+    s16 x;
+    s16 y;
+} Point;
+
+extern const Point data_083A7928[5];
+extern const Point data_083A793C[5];
+extern const u8 data_083A7950[5];
+extern const u8 data_083A7955[5];
+extern const u8 data_083A795A[5];
+extern const s16 data_083A7960[5];
+extern u8 data_06006000[];
+
+typedef u32 (*ObjectCallback)(void *, ObjectScript *, void *);
+extern void *func_08005B6C(ObjectCallback callback, u16 size,
+                           ObjectScript *script, void *parent);
+extern u32 func_0811FD74(void *, ObjectScript *, void *);
+extern void func_080D74E0(u8, u8, u8, s16, s16, void *, void *);
+extern u16 func_080035A8(u8);
+extern void func_080E0608(InterpolationState *, s16, s16, s16);
+extern void func_080E064C(InterpolationState *);
+extern u8 func_080E0690(InterpolationState *);
+extern void *func_080E051C(void *);
+extern void func_08003508(s16, u8);
+extern void func_08003558(s16, u8);
+extern void func_080D4020(void);
+
+u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
 {
-    register SceneEvent *event asm("r9") = event_in;
-    CurveStageWork *work;
-    register u32 flags asm("r1");
-    register u32 mask asm("r0");
-    register u32 paused asm("r10");
-    register SceneEvent *store_event __asm__("r3");
-    register u32 store_value __asm__("r0");
-    SceneEvent first_child_event;
-    SceneEvent second_child_event;
-    {
-        register CurveStageWork *input_work asm("r2") = work_in;
-        asm("" : "+r"(event), "+r"(input_work));
-        work = input_work;
-    }
-    flags = work->flags;
-    mask = 0x8000;
-    asm("" : "+r"(flags), "+r"(mask));
-    mask &= flags;
-    mask = (u16)mask;
-    paused = mask;
-    asm("" : "+r"(paused));
-    if (mask) return 0;
-    switch (event->state) {
+    ObjectScript first;
+    ObjectScript second;
+
+    if (payload->flags & 0x8000)
+        return 0;
+
+    switch (script->state) {
     case 0:
-        {
-            register SceneEvent *mode_event __asm__("r1") = event;
-            __asm__("" : "+r"(mode_event));
-            work->index = mode_event->mode;
-        }
+        payload->index = script->category;
         break;
     case 1:
         break;
-    case 256:
-    {
-        register const u8 *kind_base __asm__("r0") = StageLayerKinds;
-        u32 index;
-        register u32 kind __asm__("r1");
-        register const Coordinate *starts __asm__("r5");
-        register const Coordinate *initial_point __asm__("r2");
-        register const Coordinate *ends __asm__("r6");
-        s32 x, y;
-        u32 layer_mask;
-        register u32 display_flags __asm__("r1");
-        register s32 from __asm__("r1");
-        register s32 to __asm__("r2");
-        register Axis *first_axis __asm__("r0");
-        register Axis *second_axis __asm__("r0");
-        __asm__("" : "+r"(kind_base));
-        index = READ_INDEX();
-        kind = *(const u8 *)(index + (u32)kind_base); __asm__("" : "+r"(kind));
-        starts = CurveStarts; __asm__("" : "+r"(starts));
-        initial_point = (const Coordinate *)((index << 2) + (u32)starts); __asm__("" : "+r"(initial_point));
-        x = (s16)-(u16)initial_point->x;
-        y = (s16)-(u16)initial_point->y;
-        SetupStageLayer(0,kind,0,x,y,(void *)0x06000000,(void *)0x06006000);
-        layer_mask = GetStageLayerMask(0);
-        display_flags = CurveStageDisplay.flags; __asm__("" : "+r"(display_flags));
-        display_flags |= layer_mask;
-        CurveStageDisplay.flags = (u16)display_flags;
-        first_axis = &work->x; __asm__("" : "+r"(first_axis));
-        index = READ_INDEX();
-        from = starts[index].x; __asm__("" : "+r"(from));
-        ends = CurveEnds; __asm__("" : "+r"(ends));
-        to = ends[index].x; __asm__("" : "+r"(to));
-        InitAxis(first_axis,from,to,260);
-        second_axis = &work->y; __asm__("" : "+r"(second_axis));
-        index = READ_INDEX();
-        from = starts[index].y;
-        to = ends[index].y;
-        InitAxis(second_axis,from,to,260);
-        first_child_event.mode = paused;
-        first_child_event.parameter = StageChildParameters[READ_INDEX()];
-        first_child_event.height = 80;
-        first_child_event.signal = &work->signal;
-        first_child_event.displacement = StageChildDisplacements[READ_INDEX()];
-        work->child = CreateSceneChild(StageRasterChild,360,&first_child_event,parent);
-        CurveStageDisplay.control74 = 65;
-        CurveStageDisplay.control75 = 62;
-        InitAxis(&work->blend_a,0,0,60);
-        InitAxis(&work->blend_b,16,6,60);
-        goto shared_scene_increment;
-    }
-    case 257:
-    {
-        u32 next_tick;
-        AdvanceAxis(&work->x);
-        AdvanceAxis(&work->y);
-        AdvanceAxis(&work->blend_a);
-        AdvanceAxis(&work->blend_b);
-        UPDATE_SCROLL();
-        UPDATE_BLEND();
-        next_tick = READ_TICK()+1;
-        work->tick = (u16)next_tick;
-        if ((u16)next_tick > 19) {
-            store_event = event; __asm__("" : "+r"(store_event));
-            store_value = (u32)store_event->state + 1;
-            __asm__("" : "+r"(store_value));
-            goto shared_state_store;
-        }
+    case 0x100:
+        func_080D74E0(0, data_083A7950[payload->index], 0,
+                      -data_083A7928[payload->index].x,
+                      -data_083A7928[payload->index].y,
+                      (void *)0x06000000, data_06006000);
+        g_control_flags_03000940.display |= func_080035A8(0);
+        func_080E0608(&payload->scroll_x, data_083A7928[payload->index].x,
+                      data_083A793C[payload->index].x, 0x104);
+        func_080E0608(&payload->scroll_y, data_083A7928[payload->index].y,
+                      data_083A793C[payload->index].y, 0x104);
+        first.category = 0;
+        first.variant = data_083A7955[payload->index];
+        first.delay = 0x50;
+        first.output = &payload->done;
+        first.unknown_08 = data_083A7960[payload->index];
+        payload->child = func_08005B6C(func_0811FD74, 0x168, &first, parent);
+        g_control_flags_03000940.bldcnt_lo = 0x41;
+        g_control_flags_03000940.bldcnt_hi = 0x3E;
+        func_080E0608(&payload->blend_a, 0, 0, 60);
+        func_080E0608(&payload->blend_b, 16, 6, 60);
+        script->state++;
         break;
-    }
-    case 258:
-    {
-        Axis *blend = &work->blend_a;
-        register u32 comparison_tick __asm__("r2");
-        if (!(u8)IsAxisComplete(blend)) {
-            register Axis *other_blend __asm__("r5");
-            AdvanceAxis(blend);
-            other_blend = &work->blend_b; __asm__("" : "+r"(other_blend));
-            AdvanceAxis(other_blend);
-            UPDATE_BLEND();
-            if ((u8)IsAxisComplete(blend) && !work->restarted) {
-                InitAxis(blend,0,0,20);
-                InitAxis(other_blend,6,12,20);
-                work->restarted = 1;
+    case 0x101:
+        func_080E064C(&payload->scroll_x);
+        func_080E064C(&payload->scroll_y);
+        func_080E064C(&payload->blend_a);
+        func_080E064C(&payload->blend_b);
+        func_08003508(-payload->scroll_x.current, 0);
+        func_08003558(-payload->scroll_y.current, 0);
+        g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
+        g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+        if (++payload->timer >= 20)
+            script->state++;
+        break;
+    case 0x102:
+        if (!func_080E0690(&payload->blend_a)) {
+            func_080E064C(&payload->blend_a);
+            func_080E064C(&payload->blend_b);
+            g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
+            g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+            if (func_080E0690(&payload->blend_a) && !payload->fading) {
+                func_080E0608(&payload->blend_a, 0, 0, 20);
+                func_080E0608(&payload->blend_b, 6, 12, 20);
+                payload->fading = 1;
             }
         }
-        if (work->child) work->child = PollSceneChild(work->child);
-        AdvanceAxis(&work->x);
-        AdvanceAxis(&work->y);
-        UPDATE_SCROLL();
-        work->tick = READ_TICK()+1;
-        comparison_tick = READ_TICK(); __asm__("" : "+r"(comparison_tick));
-        if (comparison_tick == 260u-StageChildTimes[READ_INDEX()]) {
-            second_child_event.mode = 1;
-            second_child_event.parameter = StageChildParameters[READ_INDEX()];
-            second_child_event.height = 80;
-            second_child_event.signal = &work->signal;
-            second_child_event.displacement = StageChildDisplacements[READ_INDEX()];
-            work->child = CreateSceneChild(StageRasterChild,360,&second_child_event,parent);
+        if (payload->child != 0)
+            payload->child = func_080E051C(payload->child);
+        func_080E064C(&payload->scroll_x);
+        func_080E064C(&payload->scroll_y);
+        func_08003508(-payload->scroll_x.current, 0);
+        func_08003558(-payload->scroll_y.current, 0);
+        payload->timer++;
+        if (payload->timer == 0x104 - data_083A795A[payload->index]) {
+            second.category = 1;
+            second.variant = data_083A7955[payload->index];
+            second.delay = 0x50;
+            second.output = &payload->done;
+            second.unknown_08 = data_083A7960[payload->index];
+            payload->child = func_08005B6C(func_0811FD74, 0x168, &second, parent);
         }
-        if (READ_TICK() > 239) {
-            InitAxis(blend,0,0,20);
-            InitAxis(&work->blend_b,12,16,20);
-            {
-                store_event = event; __asm__("" : "+r"(store_event));
-                store_value = (u32)store_event->state + 1;
-                __asm__("" : "+r"(store_value));
-                goto shared_state_store;
-            }
+        if (payload->timer >= 240) {
+            func_080E0608(&payload->blend_a, 0, 0, 20);
+            func_080E0608(&payload->blend_b, 12, 16, 20);
+            script->state++;
         }
         break;
-    }
-    case 259:
-    {
-        Axis *x_axis = &work->x;
-        AdvanceAxis(x_axis);
-        AdvanceAxis(&work->y);
-        AdvanceAxis(&work->blend_a);
-        AdvanceAxis(&work->blend_b);
-        UPDATE_SCROLL();
-        UPDATE_BLEND();
-        if ((u8)IsAxisComplete(x_axis)) {
-            work->signal = 1;
-            work->child = PollSceneChild(work->child);
-            if (!work->child) {
-shared_scene_increment:
-                {
-                    register SceneEvent *increment_event __asm__("r1") = event;
-                    __asm__("" : "+r"(increment_event));
-                    increment_event->state++;
-                }
-            }
+    case 0x103:
+        func_080E064C(&payload->scroll_x);
+        func_080E064C(&payload->scroll_y);
+        func_080E064C(&payload->blend_a);
+        func_080E064C(&payload->blend_b);
+        func_08003508(-payload->scroll_x.current, 0);
+        func_08003558(-payload->scroll_y.current, 0);
+        g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
+        g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+        if (func_080E0690(&payload->scroll_x)) {
+            payload->done = 1;
+            payload->child = func_080E051C(payload->child);
+            if (payload->child == 0)
+                script->state++;
         }
         break;
-    }
-    case 260:
-    {
-        u32 layer_mask = GetStageLayerMask(0);
-        CurveStageDisplay.flags &= ~layer_mask;
-        ClearStageBackground();
-        store_value = 2;
-        store_event = event;
-shared_state_store:
-        store_event->state = (u16)store_value;
+    case 0x104:
+        g_control_flags_03000940.display &= ~func_080035A8(0);
+        func_080D4020();
+        script->state = 2;
         break;
-    }
     }
     return 0;
 }
-typedef char WorkSize[(sizeof(CurveStageWork)==68)?1:-1];
-typedef char EventSize[(sizeof(SceneEvent)==28)?1:-1];
-typedef char CurveSize[(sizeof(Axis)==12)?1:-1];
-typedef char CoordinateStride[(sizeof(Coordinate)==4)?1:-1];

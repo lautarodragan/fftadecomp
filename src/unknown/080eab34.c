@@ -1,47 +1,69 @@
-#define ADDRESS_088F4D48 0x088f4d48
-#define ADDRESS_0894D6E8 0x0894d6e8
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080EAB34.c
+ * Original SHA-256: 547258e4de70b18910dfbd9b3beb71a32b4dca8ef6e64899d776b831aee13fca
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+/* 0x080EAB34 - 172 bytes
+ * 30b582b0041c151c0988012946d0012902dc002905d041e080204000814215d03ce0084800910191012103220023ecf75dfb0548211ce9f797f928610220e8812ce00000484d8f08e8d694082869e9f7c1f92861288801302880287b1cf75cff011c0904a87b2a7b8018287368680e4a80186860ac68a63cac6000022402240c00140915401a00040014032118f7a2fc24042414201c032118f7c4fc002002b030bc02bc08470000b4feffff
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct Task Task;
-typedef struct {u16 phase;}Event;
-typedef struct {u16 time,unknown2;u32 x_q8,y_q8;u8 angle,unknown13;u16 angle_step;Task *auxiliary;}Work;
-extern void PlaceResource(const void*,u32,u32,u32,s32,u32) asm("PlaceResource");
-extern Task *CreateAuxiliary(const void*,Task*) asm("CreateAuxiliary");
-extern Task *PollAuxiliary(Task*) asm("PollAuxiliary");
-extern u32 SineValue(u8) asm("SineValue");
-extern void ScrollX(s16,u8) asm("ScrollX");
-extern void ScrollY(s16,u8) asm("ScrollY");
+typedef struct ScrollDescriptor {
+    u16 phase;
+} ScrollDescriptor;
 
-s32 RemainingBand43_000EAB34(Task *parent,Event *event,Work *work)
+typedef struct ScrollState {
+    u16 counter;
+    u16 unknown_02;
+    s32 x;
+    s32 y;
+    u8 angle;
+    u8 unknown_0D;
+    u16 angle_step;
+    void *child;
+} ScrollState;
+
+void func_080D7220(const void *record, u8 bank, u8 layer,
+                   s16 x, s16 y, u16 flags);
+void *func_080D3E9C(const void *record, void *parent);
+void *func_080D3F08(void *child);
+s32 func_08007A4C(u8 angle);
+void func_08003508(s16 coordinate, u8 layer);
+void func_08003558(s16 coordinate, u8 layer);
+
+u32 func_080EAB34(void *task, void *descriptor, void *payload)
 {
- s32 phase=event->phase;
- switch(phase){
- case 0:
-  PlaceResource((void*)ADDRESS_088F4D48,1,3,0,0,0);
-  work->auxiliary=CreateAuxiliary((void*)ADDRESS_0894D6E8,parent);
-  work->angle_step=2;break;
- case 1:break;
- case 256:{
-  register u32 sine_work asm("r1");
-  u32 x_q8,y_q8,x_bits;
-  u16 y;
-  s32 x,wobble;
-  work->auxiliary=PollAuxiliary(work->auxiliary);
-  ++work->time;
-  sine_work=SineValue(work->angle);
-  asm volatile("" : "+r"(sine_work));
-  sine_work<<=16;
-  work->angle+=((u8*)&work->angle_step)[0];
-  x_q8=work->x_q8-332U;work->x_q8=x_q8;
-  y_q8=work->y_q8-166U;work->y_q8=y_q8;
-  x_bits=x_q8<<8;
-  y=(y_q8<<8)>>16;
-  x=(s32)x_bits>>16;
-  wobble=(s32)sine_work>>20;
-  asm volatile("" : "+r"(x), "+r"(wobble));
-  ScrollX((s16)(x-wobble),3);
-  ScrollY((s16)y,3);
-  break;
- }
- }
- return 0;
+    ScrollDescriptor *control = descriptor;
+    ScrollState *state = payload;
+    s16 wave_offset;
+    s16 x;
+    s16 y;
+
+    switch (control->phase) {
+    case 0:
+        func_080D7220((const void *)0x088F4D48, 1, 3, 0, 0, 0);
+        state->child = func_080D3E9C((const void *)0x0894D6E8, task);
+        state->angle_step = 2;
+        break;
+    case 1:
+        break;
+    case 0x100:
+        state->child = func_080D3F08(state->child);
+        state->counter++;
+        wave_offset = (s16)func_08007A4C(state->angle) >> 4;
+        state->angle += state->angle_step;
+        state->x -= 332;
+        state->y -= 166;
+        x = state->x >> 8;
+        y = state->y >> 8;
+        func_08003508(x - wave_offset, 3);
+        func_08003558(y, 3);
+        break;
+    }
+    return 0;
 }

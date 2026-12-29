@@ -1,82 +1,85 @@
-#include "ffta/unsigned_types.h"
-typedef struct DialogResources {
-    u8 opaque00[16];
-    void *first;
-    void *second;
-} DialogResources;
-typedef struct DialogWorkspace {
-    u8 opaque00[20];
-    u8 *buffer;
-} DialogWorkspace;
-typedef struct DialogState {
-    u8 opaque00[394];
-    u16 style;
-    u8 opaque396[8];
-    void *window404;
-    void *window408;
-    u8 opaque412[8];
-    u8 coordinate420, coordinate421;
-    u8 opaque422[10];
-    u8 width432, height433;
-} DialogState;
-extern u8 NativeDialogScratch[];
-extern DialogResources *DialogResourceRoot;
-extern DialogWorkspace DialogWorkspaceState;
-extern DialogState NativeDialogState;
-extern void SetupDialogRecord(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
-extern void FillNativeHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
-extern void ConfigureDialogWindow(void *,u32,u32,u32,u32,u32,u32) asm("RetailCall_08016344");
-extern void ConfigureDialogFrame(void *,u32,u32,u32,u32,u32,u32) asm("RetailCall_08016560");
-extern u16 *GetDialogGridCell(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
-extern u32 LoadDialogTileResource(void *,u32,u32) asm("RetailCall_08018524");
-extern void FillNativeTileSequence(u32,u16 *,u32,u32) asm("RetailCall_08035678");
-void InitNativeSaveRestoreDialog(void) asm("Remaining38_00138A3C");
-void InitNativeSaveRestoreDialog(void)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08138A3C.c
+ * Original SHA-256: 1a75ab7c1659c0b725f2f660c7d55baa1f55719cdc30e87000b90362d10f3279
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x10];
+    const void *second;
+    const void *first;
+} Sources08138A3C;
+
+typedef struct {
+    u8 unknown_00[0x14];
+    u16 *tiles;
+} Buffers08138A3C;
+
+typedef struct {
+    u8 unknown_00[0x0e];
+    u16 tile;
+    u8 unknown_10[8];
+    u16 *first_plane;
+    u16 *second_plane;
+    u8 unknown_20[8];
+    u8 stride;
+    u8 height;
+    u8 unknown_2a[10];
+    u8 x;
+    u8 y;
+    u8 unknown_36[22];
+} Window08138A3C;
+
+extern Sources08138A3C *data_030027D8;
+extern Buffers08138A3C data_03002740;
+extern Window08138A3C data_030009E0[];
+extern u8 data_02003CB0[];
+extern u8 data_0600CD20[];
+
+void *func_0808A268(s32 index, u8 kind, const void *first,
+    const void *second, u16 *first_tiles, u16 *second_tiles,
+    void *third, void *fourth, u8 left, u8 top, u8 width, u8 height,
+    u8 x, u8 y, u8 first_width, u8 first_height, u8 second_width,
+    u8 second_height);
+void func_0814186C(const void *source, void *destination, u32 control);
+void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+                   u8 stride, u16 tile, u8 palette);
+void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+                   u8 stride, u16 tile, u8 palette);
+u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
+u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
+
+void func_08138A3C(void)
 {
-    register void *scratch asm("r9") = NativeDialogScratch;
-    DialogResources *resources;
-    DialogState *state;
-    void *resource_second, *resource_first;
-    void *first_window;
-    u32 first_coordinate, second_coordinate;
-    u8 *workspace;
-    u16 zero_half;
-    u16 *cell;
+    u8 *buffer = data_02003CB0;
+    u16 zero;
+    u16 *destination;
     u32 count;
-    asm("" : "+r"(scratch));
-    resources = DialogResourceRoot;
-    resource_second = resources->second;
-    resource_first = resources->first;
-    workspace = DialogWorkspaceState.buffer;
-    SetupDialogRecord(5,12,resource_second,resource_first,
-                      workspace,workspace+364,0,0,16,5,
-                      13,14,16,5,13,14,13,14);
-    state = &NativeDialogState;
-    asm("" : "+r"(state));
-    state->width432 = 16;
-    state->height433 = 5;
+
+    func_0808A268(5, 12, data_030027D8->first, data_030027D8->second,
+                  data_03002740.tiles, data_03002740.tiles + 182, 0, 0,
+                  16, 5, 13, 14, 16, 5, 13, 14, 13, 14);
+    data_030009E0[5].x = 16;
+    data_030009E0[5].y = 5;
+    data_030009E0[5].tile = 617;
+    zero = 0;
+    func_0814186C(&zero, data_0600CD20, 0x01000600);
+    func_08016344(data_030009E0[5].second_plane,
+                  data_030009E0[5].stride, data_030009E0[5].height,
+                  0xc0, data_030009E0[5].stride, 5, 12);
+    func_08016560(data_030009E0[5].first_plane, 13, 14,
+                  0xc0, 13, 1, 12);
     {
-        u32 style_offset = 394;
-        register u16 *style_field asm("r1");
-        asm("" : "+r"(style_offset));
-        style_field = (u16 *)((u32)state+style_offset);
-        asm("" : "+r"(style_field), "+r"(style_offset));
-        style_offset += 223;
-        *style_field = style_offset;
-    }
-    zero_half = 0;
-    FillNativeHalfwords(&zero_half,(void *)0x0600CD20,0x01000600);
-    first_window = state->window408;
-    first_coordinate = state->coordinate420;
-    second_coordinate = state->coordinate421;
-    ConfigureDialogWindow(first_window,first_coordinate,second_coordinate,
-                          192,first_coordinate,5,12);
-    ConfigureDialogFrame(state->window404,13,14,192,13,1,12);
-    {
-        register u32 pattern asm("r5") = 0xC044;
-        asm("" : "+r"(pattern));
-        cell = GetDialogGridCell(5,1,1,1);
-        count = LoadDialogTileResource(scratch,68,32);
-        FillNativeTileSequence(pattern,cell,count,1);
+        u16 value = 0xc044;
+        destination = func_0808B8E4(5, 1, 1, 1);
+        count = func_08018524(buffer, 0x44, 0x20);
+        func_08035678(value, destination, count, 1);
     }
 }

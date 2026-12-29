@@ -1,30 +1,31 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080C486C.c
+ * Original SHA-256: 7d62d9e0c0644194716b0d83f5d228970005a57161126fe70c67bf9e95b2f86b
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-/* The loop count is a snapshot; the returned signed count is a fresh read. */
-int CoreRegion30_000C486C(u8 *incoming_context, u32 *destination)
+typedef struct {
+    u32 value;
+    u8 unknown_04[0x324];
+} Record080C486C;
+
+// Complete [0x080C486C, 0x080C48A4): 56 bytes, 26 instructions.
+s16 func_080C486C(void *object, u32 *output)
 {
-    u8 *context;
-    u16 count;
-    {
-        register u8 *entry_context asm("r1") = incoming_context;
-        /* Only entry transfer requires R1; the later pointer has ordinary lifetime. */
-        asm("" : "+r" (entry_context));
-        context = entry_context;
+    u32 base = (u32)object;
+    s32 index;
+
+    for (index = 0; index < *(u16 *)(base + 0x2964); index++) {
+        u32 displacement = index * sizeof(Record080C486C);
+        u32 records = base + 0x5C;
+
+        *output++ = *(u32 *)(displacement + records);
     }
-    count = *(u16 *)(context + 0x2964);
-    if (count != 0) {
-        register u8 *source asm("r2") = context + 92;
-        register u32 stride asm("r4") = 808;
-        u32 remaining;
-        /* Native makes the stride available before copying the loop-count snapshot. */
-        asm("" : "+r" (source) : "r" (stride));
-        remaining = count;
-        do {
-            *destination++ = *(u32 *)source;
-            source += stride;
-            --remaining;
-        } while (remaining != 0);
-    }
-    return *(s16 *)(context + 0x2964);
+    return *(s16 *)(base + 0x2964);
 }

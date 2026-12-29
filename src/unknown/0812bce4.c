@@ -1,14 +1,44 @@
-#include "ffta/unsigned_types.h"
-extern u32 CreateSceneGroup(void (*callback)(void), u32 bytes, void *event, void *parent);
-extern void SceneActorEffectCallback(void);
-void StartSceneActorEffect(u8 *context, u32 value) asm("Remaining38_0012BCE4");
-void StartSceneActorEffect(u8 *context, u32 value)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812BCE4.c
+ * Original SHA-256: b1f416fdad1d09de020e62d3ffc9aff60b6abcdca2118508db8c22d2eec9bcca
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: none (compiled unchanged).
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+/* 0812BCE4: 40 bytes. Start the completion task with a selection. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 complete;
+} CompletionOwner;
+
+typedef struct {
+    u16 state;
+    u8 unknown_02[2];
+    CompletionOwner *owner;
+    u8 unknown_08[12];
+    u16 selection;
+    u8 unknown_16[6];
+} TaskRequest;
+
+typedef struct TaskState TaskState;
+typedef u32 (*TaskCallback)(void *, TaskRequest *, TaskState *);
+
+extern u32 func_0812B7F0(void *, TaskRequest *, TaskState *);
+extern void func_08121B8C(TaskCallback, u16, TaskRequest *, u32);
+
+void func_0812BCE4(CompletionOwner *owner, u8 selection)
 {
-    u32 event[7];
-    register u32 actor asm("r1") = (u8)value;
-    asm("" : "+r"(actor));
-    context[6] = 0;
-    event[1] = (u32)context;
-    ((u16 *)event)[10] = actor;
-    CreateSceneGroup(SceneActorEffectCallback, 68, event, 0);
+    TaskRequest request;
+
+    owner->complete = 0;
+    request.owner = owner;
+    request.selection = selection;
+    func_08121B8C(func_0812B7F0, 0x44, &request, 0);
 }

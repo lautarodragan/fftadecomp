@@ -64,3 +64,23 @@
 .thumb_set StopObject, 0x08011429
 .global UnitField19IsZero
 .thumb_set UnitField19IsZero, 0x080c8281
+.global data_083A26AC
+.set data_083A26AC, 0x083a26ac
+.global data_083A26D0
+.set data_083A26D0, 0x083a26d0
+.global data_083A26D8
+.set data_083A26D8, 0x083a26d8
+.global data_083A26E0
+.set data_083A26E0, 0x083a26e0
+.global data_085086D4
+.set data_085086D4, 0x085086d4
+.global data_088EB938
+.set data_088EB938, 0x088eb938
+.global data_088F2D18
+.set data_088F2D18, 0x088f2d18
+.global data_0894CCAC
+.set data_0894CCAC, 0x0894ccac
+.global func_080DD304
+.thumb_set func_080DD304, 0x080dd305
+.global func_080EFAB0
+.thumb_set func_080EFAB0, 0x080efab1

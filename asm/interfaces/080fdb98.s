@@ -74,3 +74,25 @@
 .thumb_set SelectTarget, 0x080dd4a5
 .global SetActorFlag
 .thumb_set SetActorFlag, 0x080de3bd
+.global data_08149D94
+.set data_08149D94, 0x08149d94
+.global data_0839D7E4
+.set data_0839D7E4, 0x0839d7e4
+.global data_0839D7FC
+.set data_0839D7FC, 0x0839d7fc
+.global data_0839D800
+.set data_0839D800, 0x0839d800
+.global data_0839D804
+.set data_0839D804, 0x0839d804
+.global data_0839D80C
+.set data_0839D80C, 0x0839d80c
+.global data_088F58E0
+.set data_088F58E0, 0x088f58e0
+.global data_0894A028
+.set data_0894A028, 0x0894a028
+.global data_0894A050
+.set data_0894A050, 0x0894a050
+.global data_0894BE84
+.set data_0894BE84, 0x0894be84
+.global data_0894BEAC
+.set data_0894BEAC, 0x0894beac

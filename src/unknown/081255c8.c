@@ -1,51 +1,55 @@
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-struct UnitRecordView { u8 prefix[40]; u16 flags; u8 remaining[222]; };
-typedef char UnitStride[sizeof(struct UnitRecordView)==264?1:-1];
-typedef char FlagsOffset[(u32)&(((struct UnitRecordView *)0)->flags)==40?1:-1];
-struct SceneActor;
-extern struct UnitRecordView gUnitRecords[];
-extern u8 *FindUnitPoolRecordById(u32);
-extern u32 ResolveSceneUnitByEncodedId(u32);
-extern void *GetBattleActionRegistry(void);
-extern struct SceneActor *FindPrimaryActor(void *,const void *);
-struct SceneActor *ResolveSceneCommandPrimaryActor(u32 selector_argument)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/081255C8.c
+ * Original SHA-256: 45ad3d90e1e522ad8e35fb5f9bbe502dba6617ce254784474f6f6cd0457156db
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+typedef struct {
+    u8 unknown_00[0x28];
+    u16 flags;
+    u8 unknown_2A[0xDE];
+} SceneRecord;
+
+typedef struct {
+    SceneRecord first[24];
+    u8 unknown_18C0[0x1684];
+    SceneRecord second[12];
+} State;
+
+extern State g_state_02000080;
+extern SceneRecord *func_080C83CC(u8 category);
+extern SceneRecord *func_08121CB4(u8 selector);
+extern void *func_08096D7C(void);
+extern void *func_08099560(void *object, void *record);
+
+static inline SceneRecord *current_record(void)
 {
-    u32 selector=(u8)selector_argument;
-    u32 result;
-    register u32 selected_mask __asm__("r4");
-    register struct UnitRecordView *record __asm__("r2");
-    register s32 ordinal __asm__("r3");
-    register u32 record_flags __asm__("r1");
-    register u32 tested_mask __asm__("r0");
-    if(selector!=255)goto explicit_selector;
-    record=gUnitRecords;
-    ordinal=0;
-    selected_mask=0x400;
-    /* Native keeps the initialized selection mask across the whole scan. */
-    asm("" : "+r"(record), "+r"(ordinal), "+r"(selected_mask));
-scan_record:
-    record_flags=record->flags;
-    asm("" : : "r"(record_flags));
-    tested_mask=selected_mask;
-    asm("" : "+r"(tested_mask));
-    tested_mask &= record_flags;
-    asm("" : : "r"(tested_mask));
-    if(tested_mask!=0)goto found_record;
-    ordinal++;
-    record++;
-    if(ordinal<=23)goto scan_record;
-    result=0;
-    goto selected_unit;
-explicit_selector:
-    if((s32)(selector<<24)>=0)goto positive_selector;
-    result=ResolveSceneUnitByEncodedId(selector);
-    goto selected_unit;
-found_record:
-    result=(u32)record;
-    goto selected_unit;
-positive_selector:
-    result=(u32)FindUnitPoolRecordById(selector);
-selected_unit:
-    return FindPrimaryActor(GetBattleActionRegistry(),(const void *)result);
+    SceneRecord *record = g_state_02000080.first;
+    s32 index;
+
+    for (index = 0; index < 24; index++, record++) {
+        if (record->flags & 0x400)
+            return record;
+    }
+    return 0;
+}
+
+/* Complete target: 0x081255C8..0x08125622, 90 bytes. */
+void *func_081255C8(u8 selector)
+{
+    SceneRecord *record;
+
+    if (selector == 0xFF)
+        record = current_record();
+    else if ((s8)selector < 0)
+        record = func_08121CB4(selector);
+    else
+        record = func_080C83CC(selector);
+    return func_08099560(func_08096D7C(), record);
 }

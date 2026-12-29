@@ -14,3 +14,7 @@
 .thumb_set Unit, 0x08125579
 .global Value
 .thumb_set Value, 0x08022239
+.global func_08121C98
+.thumb_set func_08121C98, 0x08121c99
+.global func_08126764
+.thumb_set func_08126764, 0x08126765
