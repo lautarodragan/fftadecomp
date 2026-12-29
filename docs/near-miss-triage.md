@@ -87,3 +87,28 @@ motion, `.LCn` numbering and GCSE PRE order as hash effects).
 Remaining near-miss work, best value first: 0x080A12FC (slot order only),
 0x080198D4 (one ORRS), 0x08001244 (exact inside one translation unit with
 the five functions from 0x08000EC8), 0x080018A0, 0x0807D240.
+
+## Tooling used
+
+- `tools/find_opcode_siblings.py --rom ROM ADDR SIZE` ranks selected modules
+  by opcode-skeleton similarity. Three of the six matches started from its
+  top hit (0x080154D8 from 0x08015110, 0x0801F2EC from 0x0801F1A8,
+  0x080014C8 from 0x08A39458).
+- decomp-permuter-agbcc (pinned `1f7ef872b12f`, outside the checkout) with a
+  bounded `timeout` per function and `--better-only --stop-on-zero`. The run
+  directory holds the preprocessed `base.c`; `compile.sh` runs the pinned
+  agbcc `-O2 -mthumb-interwork`, assembles, renames `__asm__` symbol
+  bindings back with `objcopy --redefine-syms` (pycparser cannot parse
+  them), re-inserts stripped `__attribute__((packed))` and links at the
+  original address with the external symbols; `target.o` is the linked
+  candidate with its `.text` replaced by the original bytes, so both sides
+  have the same mapping symbols. Its hints were used for 0x0806F994 (89
+  iterations), 0x08098E7C (a named difference local, an inline helper) and
+  0x080A12FC (comparison operand order); every committed form was rewritten
+  by hand.
+- Binding recovery for candidates whose callees have only local names: link
+  with placeholder addresses, align the instruction streams and read the
+  original call targets and literal words at aligned positions.
+- A `.LCn` sweep: prefix the candidate with a separate-section function that
+  forces N constant labels (see patterns.md, "Constant-pool label
+  numbering").
