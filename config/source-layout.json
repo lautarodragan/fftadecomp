@@ -1208,6 +1208,15 @@
       "previous_source_sha256": "9808a0500b9cc6cb184510c1e198699fd38b8fbfc9a6a98c79b5b3cfd09e6d56"
     },
     {
+      "name": "func_08003F10",
+      "entry": "0x08003F10",
+      "source": "src/unknown/08003f10.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_004AC0",
       "entry": "0x08004AC0",
       "source": "src/link/serial/08004ac0.c",
@@ -1323,6 +1332,24 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/080053d4.c",
       "previous_source_sha256": "60f24eb8add07f9e0a6989b9a24deb4fbfd2dd25e1a9bc7fdda83e64eaf1e1f1"
+    },
+    {
+      "name": "func_08005408",
+      "entry": "0x08005408",
+      "source": "src/unknown/08005408.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08005424",
+      "entry": "0x08005424",
+      "source": "src/unknown/08005424.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreFrontier_0000543C",
@@ -1530,6 +1557,24 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08005c34.c",
       "previous_source_sha256": "0faa43ee31bc9446ded202d662c023dd38e3384621413dea76a68dff8ae2c370"
+    },
+    {
+      "name": "func_08005C4C",
+      "entry": "0x08005C4C",
+      "source": "src/unknown/08005c4c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08005C50",
+      "entry": "0x08005C50",
+      "source": "src/unknown/08005c50.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "ExpandStreamChunk_08005C54",
@@ -1910,6 +1955,24 @@
       "previous_source_sha256": "e0ab248b14cd01aed0760e9628f2b15d8ce41e5957342f71a538b5814e5355a8"
     },
     {
+      "name": "func_080071A0",
+      "entry": "0x080071A0",
+      "source": "src/unknown/080071a0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_080071A4",
+      "entry": "0x080071A4",
+      "source": "src/unknown/080071a4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "FindIndexedArchiveRecord",
       "entry": "0x080071A8",
       "source": "src/unknown/080071a8.c",
@@ -1935,6 +1998,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/080071e8.c",
       "previous_source_sha256": "2516778f744d072fc1ed88a7c9d64e2cd294407ec27be5fd15cbd5634ae29834"
+    },
+    {
+      "name": "func_08007234",
+      "entry": "0x08007234",
+      "source": "src/unknown/08007234.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Upstream351_08007244",
@@ -2369,6 +2441,15 @@
       "previous_source_sha256": "6171c70ed773af7d1130a894598e17f6d01afff6f8b0d19f58a42e4446e144bf"
     },
     {
+      "name": "func_08009888",
+      "entry": "0x08009888",
+      "source": "src/unknown/08009888.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "IsolatedCore57_000098C4",
       "entry": "0x080098C4",
       "source": "src/unknown/080098c4.c",
@@ -2619,6 +2700,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0800a154.c",
       "previous_source_sha256": "a4d491d276f84df142845e444a9c9ea97f96686b57446e45cad04c9123f65692"
+    },
+    {
+      "name": "func_0800A1A8",
+      "entry": "0x0800A1A8",
+      "source": "src/unknown/0800a1a8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "IsolatedCore57_0000A1AC",
@@ -2961,6 +3051,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0800b47c.c",
       "previous_source_sha256": "9366a70d943887631fa7aa16667e938868104f118adb773e49dd43429b9542b1"
+    },
+    {
+      "name": "func_0800B568",
+      "entry": "0x0800B568",
+      "source": "src/unknown/0800b568.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "ParityUpstream_0800BB60",
@@ -3413,6 +3512,24 @@
       "previous_source_sha256": "b806d1224c989a8f5662e0cb6c62344bea2a357ba40da8c96782c25aed2f8b89"
     },
     {
+      "name": "func_0800C344",
+      "entry": "0x0800C344",
+      "source": "src/unknown/0800c344.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0800C348",
+      "entry": "0x0800C348",
+      "source": "src/unknown/0800c348.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0800C34C",
       "entry": "0x0800C34C",
       "source": "src/unknown/0800c34c.c",
@@ -3438,6 +3555,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0800c4b4.c",
       "previous_source_sha256": "004452387dc6380f01ac2348dc9b1b672cb7c83a5bab2855e43a6bbc2ee4c8a1"
+    },
+    {
+      "name": "func_0800C5F4",
+      "entry": "0x0800C5F4",
+      "source": "src/unknown/0800c5f4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0800C600",
@@ -3521,6 +3647,24 @@
       "previous_source_sha256": "2e1a728ede12d1aa015637703a8d3e4c8f25f730b0de089438f4eeda3eaf9066"
     },
     {
+      "name": "func_0800C718",
+      "entry": "0x0800C718",
+      "source": "src/unknown/0800c718.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0800C71C",
+      "entry": "0x0800C71C",
+      "source": "src/unknown/0800c71c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Buffer55_0000C720",
       "entry": "0x0800C720",
       "source": "src/unknown/0800c720.c",
@@ -3537,6 +3681,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0800c804.c",
       "previous_source_sha256": "ef8d6916f50e9ab04ad46b17355fbc25289ed357fadf8cd33ca798a726dd3dfe"
+    },
+    {
+      "name": "func_0800CC8C",
+      "entry": "0x0800CC8C",
+      "source": "src/unknown/0800cc8c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Source52_0000CE08",
@@ -3917,6 +4070,15 @@
       "previous_source_sha256": "cc2b6b787c8181953a1596f7d77de166f3ecb252efbbc71efc8b22f5c2874ae9"
     },
     {
+      "name": "func_0800E110",
+      "entry": "0x0800E110",
+      "source": "src/unknown/0800e110.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0800E1A0",
       "entry": "0x0800E1A0",
       "source": "src/unknown/0800e1a0.c",
@@ -4178,6 +4340,15 @@
       "previous_source_sha256": "da68200c3360d1bd9cb4ede2946edbd7acb14f7d81701446cec21e031c0aaa28"
     },
     {
+      "name": "func_080100E0",
+      "entry": "0x080100E0",
+      "source": "src/unknown/080100e0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0801010C",
       "entry": "0x0801010C",
       "source": "src/unknown/0801010c.c",
@@ -4268,6 +4439,15 @@
       "previous_source_sha256": "9c41809c5872e73e40d1d65c1be849d950e041e1b0883a2ec6cfade149a2ee50"
     },
     {
+      "name": "func_080104C0",
+      "entry": "0x080104C0",
+      "source": "src/unknown/080104c0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_010514",
       "entry": "0x08010514",
       "source": "src/unknown/08010514.c",
@@ -4275,6 +4455,33 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08010514.c",
       "previous_source_sha256": "a198ca100d8c44cb8bd3394a3045baec218c68cfd91cc8043476a975b5dff0bc"
+    },
+    {
+      "name": "func_08010560",
+      "entry": "0x08010560",
+      "source": "src/unknown/08010560.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801057C",
+      "entry": "0x0801057C",
+      "source": "src/unknown/0801057c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801059C",
+      "entry": "0x0801059C",
+      "source": "src/unknown/0801059c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_080105B8",
@@ -4403,6 +4610,15 @@
       "previous_source_sha256": "2f7f1cb30e6f10835c2f6ad22742e305969362adde439fc311413c450bce81a8"
     },
     {
+      "name": "func_08011004",
+      "entry": "0x08011004",
+      "source": "src/unknown/08011004.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Source52_00011010",
       "entry": "0x08011010",
       "source": "src/unknown/08011010.c",
@@ -4437,6 +4653,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08011034.c",
       "previous_source_sha256": "5833ecbf1fb32822396c24508d67ebb01afc3304addd824239b60e41209f3565"
+    },
+    {
+      "name": "func_0801103C",
+      "entry": "0x0801103C",
+      "source": "src/unknown/0801103c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "sub_08011040",
@@ -4493,6 +4718,24 @@
       "previous_source_sha256": "2d090eff33b571ab1d017f2c71da3f8ea67762295a9521cae94c2eeeded0bc54"
     },
     {
+      "name": "func_08011108",
+      "entry": "0x08011108",
+      "source": "src/unknown/08011108.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08011110",
+      "entry": "0x08011110",
+      "source": "src/unknown/08011110.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Source52_00011118",
       "entry": "0x08011118",
       "source": "src/unknown/08011118.c",
@@ -4547,6 +4790,15 @@
       "previous_source_sha256": "cf37e1d71822e103ea03024b235477fa0c7d07b9a765cb89a16aa82c0faac4f0"
     },
     {
+      "name": "func_08011148",
+      "entry": "0x08011148",
+      "source": "src/unknown/08011148.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Source52_00011150",
       "entry": "0x08011150",
       "source": "src/unknown/08011150.c",
@@ -4556,6 +4808,15 @@
       "previous_source_sha256": "0ffb46a34da1d05d614f3d6c7d93bbb3f57ec23cb695eba7d02672de346392f4"
     },
     {
+      "name": "func_08011154",
+      "entry": "0x08011154",
+      "source": "src/unknown/08011154.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Source52_0001115C",
       "entry": "0x0801115C",
       "source": "src/unknown/0801115c.c",
@@ -4563,6 +4824,24 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/0801115c.c",
       "previous_source_sha256": "8d873070679176b87f85684fa10b149d1b436cddf66debc7c1f124173c1f0b81"
+    },
+    {
+      "name": "func_08011180",
+      "entry": "0x08011180",
+      "source": "src/unknown/08011180.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08011188",
+      "entry": "0x08011188",
+      "source": "src/unknown/08011188.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Source52_00011198",
@@ -4806,6 +5085,24 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08011710.c",
       "previous_source_sha256": "dfb5a0c322c975a50445de8707a4d1b8950130b9b2ff9699508bf496b8749c30"
+    },
+    {
+      "name": "func_08011744",
+      "entry": "0x08011744",
+      "source": "src/unknown/08011744.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_08011748",
+      "entry": "0x08011748",
+      "source": "src/unknown/08011748.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "SceneTaskDependency_0001174C",
@@ -5420,6 +5717,15 @@
       "previous_source_sha256": "88c8f98a4975f5a69289b8a485f5476ebe2944fadf29a1f6d09cc683878b1a80"
     },
     {
+      "name": "func_08015110",
+      "entry": "0x08015110",
+      "source": "src/unknown/08015110.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "RenderEncodedTextCenteredInWidth",
       "entry": "0x0801539C",
       "source": "src/text/0801539c.c",
@@ -5427,6 +5733,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/text/0801539c.c",
       "previous_source_sha256": "a02368cba4a0db1b1fc48b08668ca212ee4b2fc0f37e21d2fefffd36ee76e831"
+    },
+    {
+      "name": "func_080153FC",
+      "entry": "0x080153FC",
+      "source": "src/unknown/080153fc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_080157A8",
@@ -6032,6 +6347,15 @@
       "previous_source_sha256": "1df32e3be31ce0e5076a9bf95badabff9af3b4ce305f5eb4e1b5b389decbd4a8"
     },
     {
+      "name": "func_08017FC0",
+      "entry": "0x08017FC0",
+      "source": "src/unknown/08017fc0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_08017FC4",
       "entry": "0x08017FC4",
       "source": "src/unknown/08017fc4.c",
@@ -6039,6 +6363,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/08017fc4.c",
       "previous_source_sha256": "a89cf18d7a59de4f5df960bb34e32f99fcf1841900cb878cefb7f6fe4f679a69"
+    },
+    {
+      "name": "func_08017FE4",
+      "entry": "0x08017FE4",
+      "source": "src/unknown/08017fe4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreFrontier_00017FE8",
@@ -6761,6 +7094,15 @@
       "previous_source_sha256": "063ca82f34e4cf2720aac1f972f54456ffa4f9a366f4f30b6848a99e722e6ed1"
     },
     {
+      "name": "func_0801AD54",
+      "entry": "0x0801AD54",
+      "source": "src/unknown/0801ad54.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0801AD60",
       "entry": "0x0801AD60",
       "source": "src/unknown/0801ad60.c",
@@ -6777,6 +7119,24 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0801ada4.c",
       "previous_source_sha256": "a64bee40de93920cec88a4812d901d8712e8ce4e6afb3795643ff9a9e74c6265"
+    },
+    {
+      "name": "func_0801ADE0",
+      "entry": "0x0801ADE0",
+      "source": "src/unknown/0801ade0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801ADF4",
+      "entry": "0x0801ADF4",
+      "source": "src/unknown/0801adf4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreGlobal36_0001AE00",
@@ -6833,6 +7193,15 @@
       "previous_source_sha256": "3418a5a29bae74ef73720c4ec2fbcaddf49ea211c22198180d32b69d2cf18ca3"
     },
     {
+      "name": "func_0801AE8C",
+      "entry": "0x0801AE8C",
+      "source": "src/unknown/0801ae8c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0801AE9C",
       "entry": "0x0801AE9C",
       "source": "src/unknown/0801ae9c.c",
@@ -6858,6 +7227,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/graphics/tilemap/redraw_scrolled_map_tilemaps.c",
       "previous_source_sha256": "23fdbc9592028bbb04f07aceeecd89115701867e4fc29a06525c272ea23b9069"
+    },
+    {
+      "name": "func_0801B5D4",
+      "entry": "0x0801B5D4",
+      "source": "src/unknown/0801b5d4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Registered39_0001B630",
@@ -7022,6 +7400,15 @@
       "previous_source_sha256": "20670938dffa3ae8bacf784c34d8b4da2bd3d0d969d2651b1f48190ac4204541"
     },
     {
+      "name": "func_0801BDA4",
+      "entry": "0x0801BDA4",
+      "source": "src/unknown/0801bda4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_0001BDB0",
       "entry": "0x0801BDB0",
       "source": "src/unknown/0801bdb0.c",
@@ -7092,6 +7479,15 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/0801ca78.c",
       "previous_source_sha256": "2a0e044627b154f6b83e1971365e032ba5a4c13c8904f81af938117e48c6b576"
+    },
+    {
+      "name": "func_0801CA98",
+      "entry": "0x0801CA98",
+      "source": "src/unknown/0801ca98.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0801CAB8",
@@ -7427,6 +7823,15 @@
       "previous_source_sha256": "be89b5901d880e2ef45dbe957b48de5c4fad2c56ff30f4844fad615c09adb4de"
     },
     {
+      "name": "func_0801DC18",
+      "entry": "0x0801DC18",
+      "source": "src/unknown/0801dc18.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0801DC24",
       "entry": "0x0801DC24",
       "source": "src/unknown/0801dc24.c",
@@ -7607,6 +8012,51 @@
       "previous_source_sha256": "6df7e04a97f31506aaedcde2b4a6096b684f880f6900fc69cc2660ed773043a7"
     },
     {
+      "name": "func_0801E54C",
+      "entry": "0x0801E54C",
+      "source": "src/unknown/0801e54c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801E558",
+      "entry": "0x0801E558",
+      "source": "src/unknown/0801e558.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801E564",
+      "entry": "0x0801E564",
+      "source": "src/unknown/0801e564.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801E574",
+      "entry": "0x0801E574",
+      "source": "src/unknown/0801e574.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "func_0801E580",
+      "entry": "0x0801E580",
+      "source": "src/unknown/0801e580.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0801E58C",
       "entry": "0x0801E58C",
       "source": "src/unknown/0801e58c.c",
@@ -7677,6 +8127,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0801e658.c",
       "previous_source_sha256": "7eb23196d5d6c943cd8ab9df1940e63c8863d17f5f2905c04e7aca9024bc6a1c"
+    },
+    {
+      "name": "func_0801E668",
+      "entry": "0x0801E668",
+      "source": "src/unknown/0801e668.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_0801E674",
@@ -11844,6 +12303,15 @@
       "basis": "ownership_not_established",
       "previous_source": "src/unknown/08031978.c",
       "previous_source_sha256": "79a5bd5c7959952600172f708922c19b5bab61947d87ac1cb48588512392f50c"
+    },
+    {
+      "name": "func_0803197C",
+      "entry": "0x0803197C",
+      "source": "src/unknown/0803197c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "func_08034C94",
@@ -18740,6 +19208,15 @@
       "previous_source_sha256": "62130cfda4226bf8639cf5c1f0adf9c97a50ba5967b41b85d4818aea9c225ec0"
     },
     {
+      "name": "func_08069658",
+      "entry": "0x08069658",
+      "source": "src/unknown/08069658.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreClosure31_0006B228",
       "entry": "0x0806B228",
       "source": "src/unknown/0806b228.c",
@@ -22808,6 +23285,15 @@
       "previous_source_sha256": "61447a468e9bf37f8a20497a60af78bb84879089b13d604e885478e50fbafde3"
     },
     {
+      "name": "func_08099F0C",
+      "entry": "0x08099F0C",
+      "source": "src/unknown/08099f0c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_00099F58",
       "entry": "0x08099F58",
       "source": "src/battle/08099f58.c",
@@ -22860,6 +23346,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/0809a09c.c",
       "previous_source_sha256": "f90666f6c7de132207a82317509bbc74b00e8cbfd03bf5ed379f71248c3d8dec"
+    },
+    {
+      "name": "func_0809A0C8",
+      "entry": "0x0809A0C8",
+      "source": "src/unknown/0809a0c8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "UpstreamEntry_09A0D4",
@@ -24059,6 +24554,15 @@
       "previous_source_sha256": "4dbe01b38e23ed35c30bff18ecd03ac7f41ecfa4c3d226180ef81f27de4641a5"
     },
     {
+      "name": "func_0809F968",
+      "entry": "0x0809F968",
+      "source": "src/unknown/0809f968.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_0009F9A8",
       "entry": "0x0809F9A8",
       "source": "src/unknown/0809f9a8.c",
@@ -25092,6 +25596,15 @@
       "basis": "ownership_not_established",
       "previous_source": "reconstruction/src/unknown/080a929c.c",
       "previous_source_sha256": "14fe8f2796044369484f95012e10395886aba0ac9d8da18e2db317b36af876eb"
+    },
+    {
+      "name": "func_080A92E4",
+      "entry": "0x080A92E4",
+      "source": "src/unknown/080a92e4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "Imported_080A93FC_20261030",

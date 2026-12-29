@@ -1,69 +1,129 @@
-#include "jobs/interfaces/08026f9c_bindings.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08026F9C.c
+ * Original SHA-256: 875faf76416bb1fd6edcf5acf27c9964f08e41390f9cda965ffad22180588cc5
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-void CollectAvailableFlag10AbilityRows(struct AbilityMenuContext *context, struct AbilityScanState *scan) __asm__("Source52_00026F9C");
-void CollectAvailableFlag10AbilityRows(struct AbilityMenuContext *context, struct AbilityScanState *scan)
+typedef struct {
+    u8 unknown_00[0xc];
+    u8 visible_entries;
+    u8 state;
+    u8 unknown_0e[6];
+} MenuState;
+
+typedef struct {
+    u8 unknown_00[0x80];
+    MenuState menu;
+    s32 *indices;
+    u8 *enabled;
+} MenuContext;
+
+typedef struct {
+    u8 unknown_00[4];
+    u16 id;
+    u8 type;
+    u8 unknown_07;
+} MenuEntry;
+
+typedef struct {
+    MenuEntry *entries;
+    u8 first;
+    u8 last;
+    u8 kind;
+    u8 width;
+    u8 severity;
+    u8 count;
+} MenuList;
+
+typedef struct {
+    u16 name;
+    u8 unknown_02[2];
+    u8 cost;
+    u8 category;
+    u8 unknown_06[22];
+} ResourceEntry;
+
+typedef struct {
+    u8 unknown_00[0x1C];
+    u16 points;
+} Unit;
+
+typedef struct {
+    u8 unknown_00[0x18];
+    Unit *unit;
+} BattleContext;
+
+extern BattleContext *data_0200F438;
+extern const ResourceEntry data_0855187C[];
+extern const void *g_table_085567F0[];
+extern u8 func_080CD560(const void *object, u8 index);
+extern u32 func_080CCD50(u16 index, u8 selector);
+extern u8 func_080CDB3C(const Unit *unit);
+extern u16 func_080161BC(const u8 *text);
+
+/* Complete target: [0x08026F9C, 0x080270CC), 304 bytes, 138 instructions. */
+void func_08026F9C(MenuContext *context, MenuList *list)
 {
-    struct AbilityMenuLayout *layout = &context->layout;
-    s32 index;
-    register s32 count asm("r10");
-    scan->cost_width = 0;
-    index = scan->first;
-    /* Preserve the actual zero-count working definition after the first index load. */
-    count = 0;
-    asm ("" : "+r" (count));
-    for (; index <= scan->last; ++index) {
-        const struct AbilityListEntry *entry = scan->entries + index;
-        register const struct AbilityDefinition *definition asm("r5");
-        u8 name_width;
-        if (entry->kind != 1 && entry->kind != 4)
-            continue;
-        if (!IsAbilityAvailable(gActiveAbilitySelection->unit, index))
-            continue;
-        if (!GetAbilityProperty(entry->ability_id, 21))
-            continue;
-        {
-            u32 definition_byte_offset = (u32)entry->ability_id * 28;
-            /* Define the actual preserved pointer only at the original
-               final ADD; its inputs retain their preceding C arithmetic. */
-            asm ("add %0, %1, %2"
-                : "=&l" (definition)
-                : "l" (definition_byte_offset), "l" (gAbilityDefinitions)
-                : "cc");
-        }
-        context->indices[count] = index;
-        if (UnitStateEBHasBit3(gActiveAbilitySelection->unit)
-            && !GetAbilityProperty(entry->ability_id, 20)) {
-            if (definition->mp_cost != 0) {
-                u32 cost = definition->mp_cost;
-                if (scan->cost_width <= 2)
-                    scan->cost_width = 3;
-                if (cost > 99)
-                    scan->cost_width = 4;
-            }
-            goto disable_row;
-        } else {
-            if (definition->mp_cost != 0) {
-                u32 cost = definition->mp_cost;
-                if (scan->cost_width <= 2)
-                    scan->cost_width = 3;
-                if (cost > 99)
-                    scan->cost_width = 4;
-                if (*(const u16 *)(gActiveAbilitySelection->unit + 28) < cost)
-                    goto disable_row;
-            }
-            goto row_ready;
-        }
-    disable_row:
-        context->enabled[count] = 0;
-    row_ready:
-        ++count;
-        name_width = ReadEncodedTextTileWidth(gAbilityNames[definition->name_id]);
-        if (name_width > scan->name_width)
-            scan->name_width = name_width;
-    }
-    if (scan->cost_width != 0)
-        layout->cost_marker = 9;
-    scan->count = count;
-}
+    MenuState *menu = &context->menu;
+    s32 i;
+    s32 count;
 
-/* Symbol-only existing helper binding; no helper body or extra instruction. */
+    list->severity = 0;
+    i = list->first;
+    count = 0;
+    for (; i <= list->last; i++) {
+        MenuEntry *entry = &list->entries[i];
+
+        if ((entry->type == 1 || entry->type == 4) &&
+            func_080CD560(data_0200F438->unit, i) &&
+            func_080CCD50(entry->id, 0x15)) {
+            const ResourceEntry *resource = &data_0855187C[entry->id];
+            u8 width;
+
+            context->indices[count] = i;
+            /* The check chain of func_08026D44 (src/08026D44.c), copied and
+               cut down to its two cost checks, each leaving the block by
+               break.  The checks are at 0x08027010-0x08027070 and share one
+               enabled[count] = 0 store at 0x08027072; every exit joins at
+               count++ (0x0802707E).  The block runs once: the ROM's only
+               backward branch is the outer loop's, at 0x080270A2. */
+            while (1) {
+                if (func_080CDB3C(data_0200F438->unit) && !func_080CCD50(entry->id, 0x14)) {
+                    if (resource->cost) {
+                        u32 cost = resource->cost;
+
+                        if (list->severity < 3)
+                            list->severity = 3;
+                        if (cost > 99)
+                            list->severity = 4;
+                    }
+                    context->enabled[count] = 0;
+                    break;
+                }
+                if (resource->cost) {
+                    u32 cost = resource->cost;
+
+                    if (list->severity < 3)
+                        list->severity = 3;
+                    if (cost > 99)
+                        list->severity = 4;
+                    if (data_0200F438->unit->points < cost)
+                        context->enabled[count] = 0;
+                    break;
+                }
+                break;
+            }
+            count++;
+            width = func_080161BC(g_table_085567F0[resource->name]);
+            if (width > list->width)
+                list->width = width;
+        }
+    }
+    if (list->severity)
+        menu->state = 9;
+    list->count = count;
+}

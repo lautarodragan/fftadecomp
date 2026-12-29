@@ -1,398 +1,200 @@
-#ifndef FFTA_DMA_QUEUE_H
-#define FFTA_DMA_QUEUE_H
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080A8BC4.c
+ * Original SHA-256: eb3d9d2179daff2e983240af975e705871e07b72de6a1169e999229989f81fbe
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-/* Layout is verified by instruction offsets; some field roles are inferred. */
-struct DmaRequest {
-    u8 state;
-    u8 flags;
-    u16 unused02;
-    u32 source;
-    u32 destination;
+typedef struct TransferRecord {
+    u8 status;
+    u8 kind;
+    u8 unknown_02[2];
+    const void *source;
+    void *destination;
     u32 control;
-    u16 remaining;
-    u16 source_stride;
-    u16 destination_stride;
-    u16 unused16;
-    struct DmaRequest *next;
-};
+    u8 unknown_10[8];
+    struct TransferRecord *next;
+} TransferRecord;
 
-extern struct DmaRequest *gDmaQueueHead;
-extern u16 gDmaProcessMode;
-extern u32 gDmaFixedSourceValue;
+/* The graphics an effect kind loads: its animations and sprites, the first
+ * tile of its tiles in the unpacked sheet and their size in bytes. */
+typedef struct {
+    const u8 *animations;
+    const u8 *sprites;
+    u16 tile;
+    u16 size;
+} EffectGraphic;
 
-/* Software shadow of one DMA channel's source, destination, and control. */
-struct DmaChannelState {
-    u32 source;
-    u32 destination;
-    u32 control;
-    u8 state;
-    u8 flags;
-    u16 unused0e;
-};
+/* One of the two tile banks: the kind loaded in it, 0 while it is empty, and
+ * how many effects started since it was last used. */
+typedef struct {
+    u16 kind;
+    u16 age;
+} EffectBank;
 
-extern struct DmaChannelState gDmaActiveChannels[4];
-extern struct DmaChannelState gDmaPendingChannels[4];
-extern u16 gDmaChannelBusy[4];
-extern volatile u32 * const gDmaHardwareChannels[4];
-extern volatile u32 * const gDmaWaitHardwareChannels[4];
-
-void StopCompletedDmaChannels(void);
-void InitializeDmaChannels(void);
-void ProcessDmaChannelShadows(void);
-void ProcessDmaQueue(void);
-void WaitForDmaChannelIdle(u32 channel);
-void DisableDmaChannel(u32 channel);
-void StageDmaChannelTransfer(u32 channel, u32 source, u32 destination,
-                             u32 control);
-int TryStageDmaTransfer(u32 source, u32 destination, u32 control);
-void CancelDmaChannel(u32 channel);
-int TryStartDmaFill32(u32 value, u32 destination, u32 count);
-int TryStartDmaFill16(u16 value, u32 destination, u32 count);
-int TryStartDmaCopy32(u32 source, u32 destination, u16 count);
-int TryStartDmaCopy16(u32 source, u32 destination, u16 count);
-
-void QueueDmaCopy16(struct DmaRequest *request, u32 source, u32 destination,
-                    u16 count);
-void QueueDmaCopy32(struct DmaRequest *request, u32 source, u32 destination,
-                    u16 count);
-void QueueDmaFixedSource16(struct DmaRequest *request, u16 source,
-                           u32 destination, u16 count);
-void QueueDmaFixedSource32(struct DmaRequest *request, u32 source,
-                           u32 destination, u16 count);
-void QueueDmaSequence16(struct DmaRequest *request, u32 source, u32 destination,
-                        u16 count, u16 remaining, u16 source_stride,
-                        u16 destination_stride);
-void QueueDmaSequence32(struct DmaRequest *request, u32 source, u32 destination,
-                        u16 count, u16 remaining, u16 source_stride,
-                        u16 destination_stride);
-void QueueDmaFixedSequence16(struct DmaRequest *request, u16 source,
-                             u32 destination, u16 count, u16 remaining,
-                             u16 destination_stride);
-void QueueDmaFixedSequence32(struct DmaRequest *request, u32 source,
-                             u32 destination, u16 count, u16 remaining,
-                             u16 destination_stride);
-
-#endif
-
-
-typedef signed short s16;
-typedef signed int s32;
-struct WorkspaceRecord {
-    const void *asset;
-    const u32 *definition;
-    s16 value;
+typedef struct {
+    const u8 *sprites;
+    const u8 *animations;
+    s16 number;
     u8 digits[4];
-    u16 field14, field16;
-    u8 unknown18[6];
-    const u8 *stream;
-    u8 positive, enabled, mode, unknown31;
-    s16 x, height, y;
-    u16 screen_x, screen_y, depth;
-};
-struct DefinitionSlot { u16 mode, age; };
-struct WorkspaceDescriptor {
-    const u32 *definition;
-    const void *asset;
-    u16 tile_offset, byte_count;
-};
-struct Workspace {
-    u8 unknown0[16];
-    struct DmaRequest transfers[2];
-    u8 transfer_cursor, unknown73;
-    u16 tile_base;
-    u8 *buffer;
-};
-typedef char DmaSize[sizeof(struct DmaRequest) == 28 ? 1 : -1];
-typedef char WorkspaceSize[sizeof(struct Workspace) == 80 ? 1 : -1];
-typedef char DescriptorSize[sizeof(struct WorkspaceDescriptor) == 12 ? 1 : -1];
-typedef char RecordSize[(sizeof(struct WorkspaceRecord) == 44) ? 1 : -1];
-extern const struct WorkspaceDescriptor gWorkspaceDescriptors[];
-extern const u32 gNumericWorkspaceDefinition[];
-extern const u8 gNumericWorkspaceAsset[];
-extern void ProjectBattlePoint(s16, s16, s16, u16 *, u16 *, u16 *);
+    s16 index;
+    s16 remaining;
+    u8 unknown_12[2];
+    const u8 *current;
+    const u8 *script;
+    u8 palette;
+    u8 active;
+    u8 kind;
+    u8 unknown_1F;
+    s16 x;
+    s16 height;
+    s16 z;
+    s16 screen_x;
+    s16 screen_y;
+    s16 depth;
+} EffectSlot;
 
-void CoreConsumer_000A8BC4(void *unused_container,
-        struct WorkspaceRecord *record, s16 value, s16 x, s16 height, s16 y,
-        s32 mode_arg, struct DefinitionSlot *slots_arg, struct Workspace *workspace_arg)
+typedef struct {
+    u8 unknown_00[0x10];
+    TransferRecord transfers[2];
+    u8 transfer;
+    u8 unknown_49;
+    u16 tile;
+    u8 *graphics;
+} EffectManager;
+
+extern const u8 data_0841BE70[];
+extern const u8 data_0841D050[];
+extern const EffectGraphic data_083943FC[];
+extern u8 data_06010000[];
+extern void func_0801C918(s16 x, s16 height, s16 z, s16 *screen_x,
+                          s16 *screen_y, s16 *depth);
+extern void func_08000ADC(TransferRecord *entry, const void *source,
+                          void *destination, u16 words);
+
+/* 0x080A8BC4..0x080A8DB8: 500 bytes, including the literal pools.
+ * Starts an effect in a free slot.  Kinds 0 and 1 show a number: its decimal
+ * digits, without leading zeros and ended by 0xFF.  Any other kind needs its
+ * graphics in one of two tile banks: a bank that holds the kind is reused,
+ * otherwise an empty bank or the one unused for longest is loaded.
+ * F0 B5 57 46 4E 46 45 46 E0 B4 85 B0 0D 1C 0D 98 0E 99 0F 9C A0 46 10 9F
+ * BA 46 11 9F 01 26 6E 77 00 24 2B 84 68 84 A9 84 12 04 12 14 10 1C 00 2A
+ * 00 DA 50 42 28 81 40 46 A8 77 2C 77 41 46 01 29 44 DC 00 29 42 DB 00 2A
+ * 00 DB 2E 77 1B 48 68 60 1B 48 28 60 00 22 91 46 08 23 EF 5E 64 26 2C 1C
+ * 26 34 02 94 28 1C 28 30 03 90 29 1C 2A 31 04 91 02 22 90 46 1C 3C 38 1C
+ * 31 1C 99 F0 3B FD 01 1C 08 1C 70 43 3F 1A 00 29 02 D1 4B 46 00 2B 05 D0
+ * 21 70 01 34 01 20 81 44 FF 20 20 70 01 21 49 42 88 44 30 1C 0A 21 99 F0
+ * 25 FD 06 1C 42 46 00 2A E1 DA 68 68 01 68 40 18 A8 61 78 E0 70 BE 41 08
+ * 50 D0 41 08 00 20 48 80 2A 81 70 E0 0D 4B 40 46 44 00 20 18 80 00 C1 18
+ * 0A 68 6A 60 19 1D 40 18 00 68 28 60 10 68 12 18 AA 61 00 22 A4 46 29 1C
+ * 26 31 02 91 2B 1C 28 33 03 93 2C 1C 2A 34 04 94 09 E0 00 00 FC 43 39 08
+ * 90 00 53 46 C1 18 08 88 40 45 D7 D0 01 32 01 2A F6 DD 00 24 00 23 00 22
+ * 51 46 08 88 3E 1C 48 36 4A 21 C9 19 89 46 00 28 0D D0 51 46 48 88 A0 42
+ * 01 DD 13 1C 04 1C 04 31 01 32 01 2A 03 DC 08 88 00 28 F3 D1 13 1C 98 00
+ * 50 44 00 22 92 46 00 21 44 46 04 80 41 80 2B 81 63 46 43 44 9B 00 21 48
+ * 1B 18 1C 89 64 01 08 21 68 5E C2 00 12 18 31 78 C8 00 40 1A 80 00 10 30
+ * 38 18 F9 6C 09 19 0A 32 4C 46 24 88 12 19 52 01 17 4F D2 19 5B 89 9B 08
+ * 57 F7 BE FE 30 78 01 30 30 70 00 06 00 0E 01 28 01 D9 50 46 30 70 00 20
+ * 28 82 E8 81 20 21 68 5E 22 22 A9 5E 24 23 EA 5E 03 9C 00 94 04 9F 01 97
+ * 02 9B 73 F7 C3 FD 69 8C 28 8C 09 18 A8 8C 40 18 68 85 05 B0 38 BC 98 46
+ * A1 46 AA 46 F0 BC 01 BC 00 47 00 00 FC 43 39 08 00 00 01 06
+ */
+void func_080A8BC4(void *list, EffectSlot *slot, s16 value, s16 x, s16 height,
+                   s16 z, s32 kind, EffectBank *banks, EffectManager *manager)
 {
-    struct { u16 *screen_y; u16 *depth; } projection_outgoing;
-    s32 magnitude;
-    u16 *screen_x;
-    u16 *screen_y;
-    u16 *depth;
-    s32 index;
-    struct DefinitionSlot *slot;
-    register s32 mode __asm__("r8") = mode_arg;
-    register struct DefinitionSlot *slots __asm__("r10");
-    struct Workspace *workspace;
-    register u32 enabled_value __asm__("r6");
-    register u32 initial_clear __asm__("r4");
-    /* These are three independently captured incoming words, in native
-     * order. Only the addressable workspace requires a low register. */
-    {
-        /* This incoming stack word is copied through R7 to SL before the
-         * next stack word initializes the workspace pointer. It is dead
-         * before workspace R7 is live; R7 is not reserved for the function. */
-        register struct DefinitionSlot *incoming_slots __asm__("r7") = slots_arg;
-        __asm__("" : "+r" (incoming_slots));
-        slots = incoming_slots;
-    }
-    workspace = workspace_arg;
-    __asm__("" : "+r" (mode), "+r" (slots), "+l" (workspace));
-    enabled_value = 1;
-    __asm__("" : "+r" (enabled_value));
-    record->enabled = enabled_value;
-    initial_clear = 0;
-    __asm__("" : "+r" (initial_clear));
-    record->x = x;
-    record->height = height;
-    record->y = y;
-    magnitude = value;
-    if (value < 0)
-        magnitude = -value;
-    record->value = magnitude;
-    record->mode = mode;
-    record->positive = initial_clear;
-    switch (mode) {
+    s32 i;
+
+    slot->active = 1;
+    slot->x = x;
+    slot->height = height;
+    slot->z = z;
+    slot->number = value < 0 ? -value : value;
+    slot->kind = kind;
+    slot->palette = 0;
+    switch (kind) {
     case 0:
     case 1: {
-        register s32 written __asm__("r9");
-        s32 remainder, divisor, pass;
-        u8 *digit;
-        if (value >= 0)
-            record->positive = enabled_value;
-        record->definition = gNumericWorkspaceDefinition;
-        record->asset = gNumericWorkspaceAsset;
-        written = 0;
-        __asm__("" : "+r" (written));
-        remainder = record->value;
-        divisor = 100;
-        {
-            /* Native C22..C38 reuses the real screen-X address as the
-             * destructive digits cursor, 38 - 28 = 10 bytes from record. */
-            register u16 *numeric_screen_x __asm__("r4") = &record->screen_x;
-            __asm__("" : "+r" (numeric_screen_x));
-            screen_x = numeric_screen_x;
-            screen_y = &record->screen_y;
-            depth = &record->depth;
-            pass = 2;
-            digit = (u8 *)numeric_screen_x - 28;
-        }
-        do {
-            s32 quotient = remainder / divisor;
-            remainder -= quotient * divisor;
-            __asm__("" : "+r" (written));
-            if (quotient != 0 || written != 0) {
-                *digit++ = quotient;
-                ++written;
-                *digit = 255;
+        s32 count;
+        s32 rest;
+        s32 divisor;
+        s32 place;
+
+        /* The byte is already 0 for a negative number, so the ROM stores only
+         * the 1 (0x080A8C0E). */
+        if (value < 0)
+            slot->palette = 0;
+        else
+            slot->palette = 1;
+        slot->animations = data_0841BE70;
+        slot->sprites = data_0841D050;
+        count = 0;
+        rest = slot->number;
+        for (place = 0, divisor = 100; place < 3; place++, divisor /= 10) {
+            s32 digit = rest / divisor;
+
+            rest -= digit * divisor;
+            if (digit != 0 || count != 0) {
+                slot->digits[count++] = digit;
+                slot->digits[count] = 0xFF;
             }
-            --pass;
-            divisor /= 10;
-        } while (pass >= 0);
-        record->stream = (const u8 *)record->definition + record->definition[0];
+        }
+        slot->script = slot->animations + *(const u32 *)slot->animations;
         break;
     }
-    /* Original backward cache-hit edge enters this shared exit block. */
-cache_hit:
-        slot->age = 0;
-        record->value = index;
-        goto project;
-    default: {
-        register s32 selected __asm__("r3");
-        s32 oldest;
-        u8 *transfer_cursor;
-        u32 first_mode;
-        register u16 *tile_base_ptr __asm__("r9");
-        register u32 cursor_clear __asm__("sl");
-        register const struct WorkspaceDescriptor *descriptor __asm__("r3");
-        s32 descriptor_twice;
-        register s32 descriptor_scale __asm__("ip");
-        {
-            register const u8 *definition_base __asm__("r3") = (const u8 *)gWorkspaceDescriptors;
-            register const u8 *asset_base __asm__("r1");
-            register s32 byte_offset __asm__("r0");
-            __asm__("" : "+r" (definition_base));
-            descriptor_twice = mode * 2;
-            byte_offset = (descriptor_twice + mode) * 4;
-            __asm__("" : "+r" (byte_offset));
-            record->definition = *(const u32 * const *)((u32)byte_offset + (u32)definition_base);
-            asset_base = definition_base + 4;
-            __asm__("" : "+r" (asset_base));
-            record->asset = *(const void * const *)((u32)byte_offset + (u32)asset_base);
-        }
-        record->stream = (const u8 *)record->definition + record->definition[0];
-        index = 0;
-        __asm__("" : "+l" (index));
-        /* The initial table calculation has consumed its low temporary. The
-         * native cache phase keeps a separate doubled-selector snapshot. */
-        descriptor_scale = descriptor_twice;
-        __asm__("" : "+r" (descriptor_scale));
-        /* Each native capture ends at its own outgoing-object spill.
-         * These initialized words do not occupy their registers at the call. */
-        {
-            register u16 *captured_x __asm__("r1") = &record->screen_x;
-            __asm__("" : "+r" (captured_x));
-            screen_x = captured_x;
-        }
-        {
-            register u16 *captured_y __asm__("r3") = &record->screen_y;
-            __asm__("" : "+r" (captured_y));
-            screen_y = captured_y;
-        }
-        {
-            register u16 *captured_depth __asm__("r4") = &record->depth;
-            __asm__("" : "+r" (captured_depth));
-            depth = captured_depth;
-        }
-        goto cache_test;
-cache_scan: {
-            /* Retail adds the scaled byte offset before the actual base.
-             * agbcc canonicalizes pointer+integer as pointer-first; preserve
-             * the unsigned 32-bit address operation without a raw address. */
-            slot = (struct DefinitionSlot *)((u32)(index * sizeof(*slots)) + (u32)slots);
-            if (slot->mode == mode)
-                goto cache_hit;
-        }
-        ++index;
-cache_test:
-        if (index <= 1)
-            goto cache_scan;
-        oldest = 0;
-        selected = 0;
-        /* Actual selected ordinal spans only the no-call cache scan and
-         * commit; its final consumer is record->value, before DMA setup. */
-        __asm__("" : "+r" (selected));
-        index = 0;
-        /* Only this initial halfword value crosses the address setup. The
-         * scan iterator is still born separately on the nonzero arm. */
-        {
-            /* Native copies SL to R1 for this one halfword read. The lookup
-             * pointer dies here, before cursor/tile-base address setup. */
-            register const struct DefinitionSlot *first_slot __asm__("r1") = slots;
-            __asm__("" : "+r" (first_slot));
-            first_mode = first_slot->mode;
-            __asm__("" : "+l" (first_mode));
-        }
-        transfer_cursor = &workspace->transfer_cursor;
-        __asm__("" : "+l" (transfer_cursor));
-        /* This actual field address survives both scan outcomes in R9;
-         * the table symbol is rematerializable, not its replacement. */
-        tile_base_ptr = &workspace->tile_base;
-        __asm__("" : "+r" (tile_base_ptr));
-        if (first_mode != 0) {
-            slot = slots;
-            __asm__("" : "+l" (slot));
-            do {
-                if (slot->age > oldest) {
-                    selected = index;
-                    oldest = slot->age;
+    default:
+        slot->animations = data_083943FC[kind].animations;
+        slot->sprites = data_083943FC[kind].sprites;
+        slot->script = slot->animations + *(const u32 *)slot->animations;
+        for (i = 0; ; i++) {
+            /* The kind is in neither bank.  The ROM enters the loop at this
+             * test (0x080A8CC4 to 0x080A8CDA) and has the comparison of the
+             * kinds, 0x080A8CCC-0x080A8CD6, in front of it. */
+            if (i >= 2) {
+                s32 offset;
+                s32 tile;
+                s32 oldest = 0;
+                s32 bank = 0;
+                s32 j;
+
+                for (j = 0; j < 2; j++) {
+                    if (banks[j].kind == 0) {
+                        bank = j;
+                        break;
+                    }
+                    if (banks[j].age > oldest) {
+                        bank = j;
+                        oldest = banks[j].age;
+                    }
                 }
-                ++slot;
-                ++index;
-                if (index > 1)
-                    break;
-                if (slot->mode == 0) {
-                    selected = index;
-                    break;
-                }
-            } while (1);
-        }
-        {
-            /* Original two-instruction address formation reuses its scaled
-             * ordinal in R0; this pointer ends after the two cache writes. */
-            register struct DefinitionSlot *selected_slot __asm__("r0") = &slots[selected];
-            __asm__("" : "+r" (selected_slot));
-            cursor_clear = 0;
-            __asm__("" : "+r" (cursor_clear));
-            selected_slot->mode = mode;
-            selected_slot->age = 0;
-            record->value = selected;
-        }
-        /* Keep the actual doubled selector through both cache scans. The
-         * descriptor sum is formed here, after the cache updates. */
-        __asm__ __volatile__("" : "+r" (descriptor_scale));
-        descriptor = (const struct WorkspaceDescriptor *)((const u8 *)gWorkspaceDescriptors +
-                              ((descriptor_scale + mode) * 4));
-        /* The real descriptor survives from its address calculation to the
-         * final byte-count halfword, which becomes QueueDmaCopy32 arg R3. */
-        __asm__("" : "+r" (descriptor));
-        {
-            u32 source_offset = (u32)descriptor->tile_offset << 5;
-            u32 slot_tiles = record->value * 9;
-            struct DmaRequest *request = &workspace->transfers[*transfer_cursor];
-            u32 source = (u32)(workspace->buffer + source_offset);
-            u32 destination;
-            u16 words;
-            /* Native adds the ten-tile bias to this real scaled slot before
-             * the separately observed workspace tile-base halfword. */
-            slot_tiles += 10;
-            __asm__("" : "+r" (slot_tiles));
-            destination = (slot_tiles + *tile_base_ptr) << 5;
-            {
-                /* Original final address ADD: real byte offset R2 and the
-                 * MMIO bank base R7. No load/body/pool is hidden here. */
-                register u32 vram_bank __asm__("r7") = 0x06010000;
-                __asm__("add %0, %0, %1" : "+l" (destination)
-                        : "l" (vram_bank) : "cc");
+                banks[bank].kind = kind;
+                banks[bank].age = 0;
+                slot->number = bank;
+                /* The ROM computes both, all but the + 10, before the record's
+                 * address (0x080A8D2E-0x080A8D38). */
+                offset = data_083943FC[kind].tile * 32;
+                tile = slot->number * 9 + 10;
+                func_08000ADC(&manager->transfers[manager->transfer],
+                              manager->graphics + offset,
+                              data_06010000 + (tile + manager->tile) * 32,
+                              data_083943FC[kind].size / 4);
+                if (++manager->transfer > 1)
+                    manager->transfer = 0;
+                break;
             }
-            words = descriptor->byte_count >> 2;
-            QueueDmaCopy32(request, source, destination, words);
-        }
-        ++*transfer_cursor;
-        if (*transfer_cursor > 1) {
-            register u32 reset_value __asm__("r0") = cursor_clear;
-            /* Native D6E retains this actual fullword zero in R0 only
-             * through D70's byte store. No unused value or scratch clobber. */
-            __asm__("" : "+r" (reset_value));
-            *transfer_cursor = reset_value;
+            if (banks[i].kind == kind) {
+                banks[i].age = 0;
+                slot->number = i;
+                break;
+            }
         }
         break;
     }
-    }
-project:
-    record->field16 = 0;
-    record->field14 = 0;
-    /* Actual signed-halfword ABI producers and the real two outgoing words.
-     * No C halfword re-promotion occurs between these loads and the call. */
-    {
-        register s32 projection_x __asm__("r0");
-        register s32 projection_height __asm__("r1");
-        register s32 projection_y __asm__("r2");
-        __asm__ __volatile__(
-            "mov r1, #32\n\tldrsh %0, [%3, r1]\n\t"
-            "mov r2, #34\n\tldrsh %1, [%3, r2]\n\t"
-            "mov r3, #36\n\tldrsh %2, [%3, r3]"
-            : "=&r" (projection_x), "=&r" (projection_height), "=&r" (projection_y)
-            : "l" (record), "m" (record->x), "m" (record->height), "m" (record->y)
-            : "r3", "cc");
-        {
-            register u16 *screen_y_argument __asm__("r4") = screen_y;
-            __asm__("" : "+r" (screen_y_argument));
-            projection_outgoing.screen_y = screen_y_argument;
-        }
-        {
-            register u16 *depth_argument __asm__("r7") = depth;
-            __asm__("" : "+r" (depth_argument));
-            projection_outgoing.depth = depth_argument;
-        }
-        __asm__ __volatile__("ldr r3, %3\n\tbl ProjectBattlePoint"
-            : "+r" (projection_x), "+r" (projection_height), "+r" (projection_y)
-            : "m" (screen_x), "m" (projection_outgoing.screen_y),
-              "m" (projection_outgoing.depth)
-            : "r3", "ip", "lr", "cc", "memory");
-    }
-    {
-        /* Original reads height first, adds X in the full working word,
-         * then retains that partial sum while the final Y halfword is read. */
-        register u32 partial __asm__("r1") = (u16)record->height;
-        __asm__("" : "+r" (partial));
-        partial += (u16)record->x;
-        __asm__("" : "+r" (partial));
-        record->depth = (u16)record->y + partial;
-    }
+    slot->remaining = 0;
+    slot->index = 0;
+    func_0801C918(slot->x, slot->height, slot->z, &slot->screen_x,
+                  &slot->screen_y, &slot->depth);
+    slot->depth = slot->x + slot->height + slot->z;
 }

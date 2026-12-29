@@ -28,15 +28,6 @@
       "status": "unmatched_candidate"
     },
     {
-      "address": "0x0800B568",
-      "rom_offset": 46440,
-      "original_bytes": 1528,
-      "module": "CoreFrontier_0000B568",
-      "source": "undone/0800B568.c",
-      "source_sha256": "437fccd3202d569e322e0471800158b896bce1ccb2edc1be40993cdcd0684161",
-      "status": "unmatched_candidate"
-    },
-    {
       "address": "0x080191B0",
       "rom_offset": 102832,
       "original_bytes": 92,
@@ -62,17 +53,6 @@
       "source": "undone/080221E4.c",
       "source_sha256": "f7dc61e55930c07413e114b3ba4ea437d578089cb48b68b6a6d5285be0867a26",
       "status": "unmatched_candidate"
-    },
-    {
-      "address": "0x0803197C",
-      "rom_offset": 203132,
-      "original_bytes": 13080,
-      "module": "CoreRegion_0003197C",
-      "source": "undone/0803197C.c",
-      "source_sha256": "154fd4374d11acb453fdfeec7f2083bddb1b5ee3dcd36744264bd406ea557379",
-      "status": "unmatched_candidate",
-      "bindings": "undone/0803197C.bindings.s",
-      "note": "Builds with include/abi/interfaces/0803197c_bindings.h (recreated: numeric-offset field views of the 0x03002810 scene context and its node, the 0x0201F460..64 state bytes, 71 unprototyped helper bindings) and undone/0803197C.bindings.s. Far from exact: 10,296 of 13,080 bytes generated, no case block identical; state 47 alone is 828 of 2,220 bytes. Needs a rewrite per state, not tuning."
     },
     {
       "address": "0x08039424",
@@ -119,16 +99,6 @@
       "source_sha256": "e0a34e6a37ed163139c1275fd6d384b12c25ed82916d8fc80a90fe7768812d2a",
       "status": "unmatched_candidate",
       "note": "Pure C, 45 of 254 bytes differ (loop induction: current pointer must stay unreduced); see the source header. A separate byte offset for next (index = following; next_offset += 4) gives the original induction registers but moves the increment block ahead of the test (95 bytes differ)."
-    },
-    {
-      "address": "0x08069658",
-      "rom_offset": 431704,
-      "original_bytes": 7120,
-      "module": "SceneNestedState_00069658",
-      "source": "undone/08069658.c",
-      "source_sha256": "38bbc48f3196bc4370c68dc3b41d51c6d143c1049fd18e3c0530408fe1891bbc",
-      "status": "unmatched_candidate",
-      "note": "Sibling: src/inventory/0806b6d0.c (the sell sub-task, exact, pure C, same 256-entry switch shape). Of the candidate 21 case bodies none matches; differences are temporary registers, statement order and short vs long branches to the common tail. -100 bytes."
     },
     {
       "address": "0x0806D664",
@@ -367,12 +337,6 @@
     }
   ],
   "without_retained_source": [
-    {
-      "address": "08003F10",
-      "rom_offset": 16144,
-      "original_bytes": 2992,
-      "module": "Entry_08003F10"
-    },
     {
       "address": "080000FC",
       "rom_offset": 252,

@@ -64,6 +64,21 @@ each file still needs the full local and integrated proof. Local `.rodata` from
 array initializers must be replaced first (patterns: "Library objects and
 their original toolchain").
 
+Sweep of every lane at `ee15e505` (2026-12-29): 71 more files were exact, 57
+uncovered (27,270 bytes incl. `0x0803197C`, 13,080 B, and `0x08069658`,
+7,120 B, whose local `undone/` rewrites were far off) and 14 pure-C
+replacements for mixed modules. Three recurring adjustments, none a source
+change: a function the external symbol table already names needs
+`external_exclude_symbols` (otherwise the link fails with a duplicate
+definition); a 2-, 6- or 14-byte function followed by alignment needs
+`trailing_alignment_bytes: 2`; and where a mixed module's only purpose for its
+inline assembly was the trailing `.hword 0` pad (ROM pads with zero, agbcc
+with `mov r8, r8`), the pure-C module ends at the last instruction with
+`trailing_alignment_bytes: 2` instead, giving up 2 covered padding bytes.
+Counterexample: files that compile to a frame-pointer prologue
+(`push {r7, lr}; mov r7, sp`, e.g. `0x080004B0`, `0x0800058C`) belong to a
+different build profile and do not match at `-O2`; they are not near misses.
+
 ## Deliver a reviewable change
 
 Submit source, required headers/bindings, selection/index updates and compact

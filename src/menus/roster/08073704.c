@@ -1,793 +1,480 @@
-/* ASM-derived MENU299-73704 reconstruction; M2C CFG assistance.
- * Whole original 2440B owner. Known widths and native callback ABI override
- * the tool's guesses. Offset views make no whole-workspace capacity claim.
- * Flag-byte layout corroborated by upstream fftadecomp f6df61ff src/0807411C.c.
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08073704.c
+ * Original SHA-256: a81291b54aacabd910338f91bd44aee94c93079b0a920d7a8d037b2e4e6caa64
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef void (*TaskCallback)(u32, u8 *);
-extern void TaskCallback_08076560(u32, u8 *);
-extern void TaskCallback_0808BAD0(u32, u8 *);
-extern void TaskCallback_0807411C(u32, u8 *);
-/* 76B transition stride is native 08073F86 MUL76; native C case uses slot3+byte5. */
-struct TransitionRecord { u8 tag; u8 unknown1[4]; u8 field5; u8 unknown6[70]; };
-typedef char TransitionRecordSize[sizeof(struct TransitionRecord)==76?1:-1];
-struct InputState { u16 held; u16 pressed; u16 repeated; };
-struct MenuTransferFlags {
-    u8 bit0:1, unknown1:1, bits23:2, upper:4;
-} __attribute__((packed));
-struct MenuFlagByte {
-    u8 bit0:1, bit1:1, bit2:1, bit3:1, bit4:1, bit5:1, upper:2;
-} __attribute__((packed));
-typedef char MenuFlagByteSize[sizeof(struct MenuFlagByte)==1 ? 1 : -1];
-extern u8 *gMenuWorkspace;
-extern struct InputState gInput;
-extern u8 gResumeState, gFollowingState, gTransitionIndex;
-extern u8 gRosterSelection[], gUnitRecords[], gTaskGroup[];
-extern u8 gDisplayContext[], gTransitionBank[], gTextScratch[];
-extern const u8 gMenuText[], gFrameTilesA[], gFrameTilesB[];
-#define BYTE_AT(p,n) (*(u8 *)((u8 *)(p)+(n)))
-#define HALF_AT(p,n) (*(u16 *)((u8 *)(p)+(n)))
-#define SIGNED_HALF_AT(p,n) (*(s16 *)((u8 *)(p)+(n)))
-#define PTR_AT(p,n) (*(void **)((u8 *)(p)+(n)))
-#define MENU_FLAGS(p) ((struct MenuFlagByte *)((u8 *)(p)+0x98b))
-extern void HandleRosterInput(u16 keys, u32 fast);
-extern void RetailCall_081416dc(u32);
-extern void RetailCall_08087b30(u32);
-extern void RetailCall_08072b74(u32);
-extern u32 RetailCall_0808a084(void *);
-extern void RetailCall_08074848(void), RetailCall_0807408c(void);
-extern void RetailCall_08089540(void), RetailCall_08073380(u32);
-extern void RetailCall_080735e0(void), RetailCall_08073254(void);
-extern void RetailCall_08071378(void), RetailCall_0807478c(void);
-extern void RetailCall_08141540(u32), RetailCall_08141520(u32);
-extern s32 RetailCall_081426b8(s32, s32), RetailCall_08142950(s32, s32);
-extern void RetailCall_080725b8(u32);
-extern void RetailCall_0804c7a0(void *, u32);
-extern void RetailCall_08072130(u32, void *);
-extern u32 RetailCall_0808ef90(u32), RetailCall_08071888(u32);
-extern void RetailCall_0800543c(void *, const void *);
-extern void RetailCall_0814186c(const void *, void *, u32);
-extern void RetailCall_08006adc(void *, u32, TaskCallback);
-extern void RetailCall_08080e00(void);
-extern void RetailCall_0804c524(void *,u32,u32,u32,u32,u32,u32,const void *,const void *,u32,u32);
-extern void RetailCall_080734cc(void), RetailCall_0808a604(u32,u32);
-extern void RetailCall_08087160(void), RetailCall_08087300(void);
-extern void RetailCall_080712d0(void), RetailCall_080748a8(void);
-extern void RetailCall_08021ad0(void *), RetailCall_08006b5c(void *);
-/* Native retains the display-context object base and reads its word4 member;
- * folding the field address into an independent absolute symbol loses that graph. */
-static inline void *ReadDisplayContextObject(void)
-{
-    u8 *display_context_base = gDisplayContext;
-    asm("" : "+r"(display_context_base));
-    return PTR_AT(display_context_base, 4);
-}
-static inline u8 *ReadTaskGroupState(void)
-{
-    u8 *task_group_base = gTaskGroup;
-    asm("" : "+r"(task_group_base));
-    return PTR_AT(task_group_base, 12);
-}
-void CoreFrame32_00073704(u32 unused_slot, u8 *state) {
-    u32 selected_index;
-    register s32 observed_state asm("r2");
-    u8 *late_mode_field;
-    u8 *late_inactive_field;
-    u32 late_mode;
-    u32 late_inactive;
-    u32 selected_scroll_negated;
-    register u32 motion_field_offset asm("r3");
-    s32 scaled_x_word, scaled_y_word;
-    s16 temp_r2_3;
-    s16 temp_r2_8;
-    s32 temp_r5_2;
-    s32 temp_r5_3;
-    u32 temp_r0_10;
-    u32 temp_r0_7;
-    u16 temp_r1_2;
-    u16 temp_r1_3;
-    u16 temp_r4_2;
-    u16 temp_r5;
-    u8 temp_r0_2;
-    u8 temp_r0_3;
-    u8 temp_r1;
-    u8 temp_r1_25;
-    u8 temp_r1_5;
-    struct MenuFlagByte temp_r2_5;
-    struct MenuFlagByte temp_r2_7;
-    register u32 temp_r3 asm("r3");
-    u8 temp_r3_3;
-    struct MenuFlagByte temp_r3_4;
-    void *temp_r0;
-    void *temp_r0_11;
-    void *temp_r0_12;
-    void *temp_r0_4;
-    void *temp_r0_5;
-    void *temp_r0_6;
-    void *temp_r0_8;
-    void *temp_r0_9;
-    void *temp_r1_10;
-    void *temp_r1_11;
-    void *temp_r1_12;
-    void *temp_r1_13;
-    void *temp_r1_14;
-    void *temp_r1_15;
-    void *temp_r1_16;
-    void *temp_r1_17;
-    void *temp_r1_18;
-    void *temp_r1_19;
-    void *temp_r1_20;
-    void *temp_r1_21;
-    void *temp_r1_22;
-    void *temp_r1_23;
-    void *temp_r1_24;
-    void *temp_r1_26;
-    void *temp_r1_27;
-    void *temp_r1_28;
-    void *temp_r1_4;
-    void *temp_r1_6;
-    void *temp_r1_7;
-    void *temp_r1_8;
-    void *temp_r1_9;
-    void *temp_r2_10;
-    void *temp_r2_11;
-    void *temp_r2_2;
-    void *temp_r2_4;
-    void *temp_r2_6;
-    void *temp_r2_9;
-    void *temp_r3_2;
-    register void *temp_r4 asm("r4");
-    void *temp_r4_3;
-    void *temp_r4_4;
-    void *temp_r4_5;
-    void *temp_r4_6;
-    void *var_r0;
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-    register u8 **timer_root_cell asm("r5");
-    u8 previous_timer;
-    previous_timer = BYTE_AT(gMenuWorkspace, 36)++;
-    timer_root_cell = &gMenuWorkspace;
-    asm("" : "+r" (timer_root_cell));
-    if (previous_timer > 15) {
-        BYTE_AT(gMenuWorkspace, 0x24) = 0U;
+/*
+ * Complete target [0x08073704, 0x0807408C): 2440 bytes, 959 instructions,
+ * including the literal pools.  Task callback 0 of the map screen
+ * (registered by func_08070414), a state machine on *state.  Field names
+ * follow src/0807411C.c (the panel flags at +0x98B), src/08073380.c and
+ * src/08073254.c (motion state), src/08072B74.c (availability and grid
+ * slots), src/0808BAD0.c (+0x95E) and src/08078818.c (unit records, input,
+ * windows).
+ */
+
+typedef struct {
+    u8 unknown_00[0x28];
+    u16 flags;
+    u8 unknown_2a[0xDE];
+} Unit08073704;
+
+typedef struct {
+    u8 unknown_00[0x14];
+    u8 selection;
+    u8 unknown_15;
+} Selection08073704;
+
+typedef struct {
+    u8 unknown_0000[0x80];
+    Unit08073704 units[24];
+    u8 unknown_1940[0x20D0 - 0x1940];
+    Selection08073704 selection;
+} GameState08073704;
+
+typedef struct {
+    u16 unknown_00;
+    u8 flags;
+    u8 status;
+    u16 item;
+    u16 column;
+    u16 row;
+    s16 x;
+    s16 y;
+    u8 unknown_0e[6];
+} GridSlot08073704;
+
+typedef struct {
+    u8 unknown_000[0x24];
+    u8 ticks;
+    u8 timer;
+    u16 scroll;
+    u8 unknown_028[0x440 - 0x28];
+    void *menu;
+    u8 unknown_444[0x44D - 0x444];
+    u8 field_44d;
+    u8 unknown_44e;
+    u8 unknown_44f;
+    u8 mode;
+    u8 unknown_451[2];
+    u8 unknown_453;
+    u8 unknown_454[0x95E - 0x454];
+    u8 active : 1;
+    u8 unknown_95e_1 : 1;
+    u8 bits_95e_2 : 2;
+    u8 unknown_95e_4 : 4;
+    u8 unknown_95f[0x96C - 0x95F];
+    u8 unknown_96c;
+    u8 unknown_96d[3];
+    u8 unknown_flag_0 : 1;
+    u8 moving : 1;
+    u8 unknown_flags_2 : 6;
+    u8 unknown_971[0x986 - 0x971];
+    u8 unknown_986;
+    u8 unknown_987;
+    u8 unknown_988;
+    u8 unknown_989[2];
+    u8 flag_0 : 1;
+    u8 flag_1 : 1;
+    u8 flag_2 : 1;
+    u8 flag_3 : 1;
+    u8 flag_4 : 1;
+    u8 flag_5 : 1;
+    u8 flag_6 : 2;
+    u8 unknown_98c[0x994 - 0x98C];
+    s16 camera_position;
+    u8 unknown_996[2];
+    u16 render_z;
+    u8 unknown_99a[2];
+    u16 unknown_99c;
+    u8 unknown_99e[0x9BA - 0x99E];
+    u8 availability[24];
+    u8 unknown_9d2[0x1A];
+    GridSlot08073704 slots[24];
+    u8 unknown_bcc[0xBE4 - 0xBCC];
+    u16 unknown_be4;
+    u8 unknown_be6[2];
+    s16 x_be8;
+    s16 y_bea;
+    s16 step_bec;
+    s16 step_bee;
+    u16 unknown_bf0;
+    u16 unknown_bf2;
+    u8 unknown_bf4[0xC08 - 0xBF4];
+    u16 unknown_c08;
+    u8 unknown_c0a[0xC1C - 0xC0A];
+    u8 unknown_c1c;
+    u8 unknown_c1d[0x1D09 - 0xC1D];
+    u8 unknown_1d09;
+    u8 unknown_1d0a[2];
+    Unit08073704 *record;
+} State08073704;
+
+typedef struct {
+    u8 state;
+    u8 unknown_01[4];
+    u8 step;
+    u8 unknown_06[0x46];
+} Window08073704;
+
+typedef struct {
+    u16 held;
+    u16 pressed;
+    u16 repeated;
+} InputState;
+
+typedef struct {
+    u32 unknown_00;
+    Entry *entries;
+} Entries08073704;
+
+extern State08073704 *data_03002818;
+extern GameState08073704 g_state_02000000;
+extern InputState data_03000000;
+extern Table data_03002730;
+extern Window08073704 data_030009E0[];
+extern Entries08073704 data_03000E30;
+extern u8 data_0200F220;
+extern u8 data_0200F221;
+extern u8 data_0200F222;
+extern u8 data_02003CB0[];
+extern const u8 data_083BB7F0[];
+extern u8 data_0600AB60[];
+extern u8 data_0894EAF4[];
+extern u8 data_0894EB80[];
+
+extern void func_081416DC(u16 value);
+extern void func_08087B30(u8 index);
+extern void func_08072B74(int preserve_selection);
+/* src/0808A084.c takes nothing and returns a u8, but this caller passes
+ * &unknown_96c (0x080737EC-0x080737F0) and uses the result without
+ * narrowing it (0x080737FC): its declaration here differed. */
+extern int func_0808A084(u8 *unused);
+extern void func_08074848(void);
+extern void func_0807408C(void);
+extern void func_08089540(void);
+extern void func_08073380(u32 value);
+extern void func_080735E0(void);
+extern void func_08072C78(u16 keys, int fast);
+extern void func_08073254(void);
+extern void func_08071378(void);
+extern u32 func_0800543C(void *destination, const void *source);
+extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void func_08141540(u16 song_id);
+extern void func_08141520(u16 value);
+extern void func_080725B8(int clear);
+extern void func_0807478C(void);
+extern void func_0804C7A0(Entry *entries, u16 index);
+extern void func_08072130(int selection, u8 *availability);
+extern int func_0808EF90(int count);
+extern int func_08071888(int all);
+extern void func_08076560(void *unused, u8 *state);
+extern void func_0808BAD0(u32 unused, u8 *state);
+extern void func_0807411C(u8 index, u8 *phase);
+extern void func_08080E00(void);
+extern void func_0804C524(Entry *base, u16 index, u32 selector,
+                          u8 a4, u8 a5, u32 a6, u8 a7, u32 a8,
+                          u8 *row, u16 a10, u8 a11);
+extern void func_080734CC(void);
+extern int func_0808A604(int index, u16 mode);
+extern void func_08087554(u8 period, u8 phase);
+extern void func_08087160(void);
+extern void func_08087300(void);
+extern void func_080712D0(void);
+extern void *func_08021AD0(void *owner);
+extern void func_08006B5C(Table *runner);
+extern void func_080748A8(void);
+
+/* The 0x020020D0 record is reached through its address, as in
+ * src/08054E14.c: 0x0807389A-0x080738A0 add 0x2050 to the unit array base and
+ * read [base, #0x14]; 0x08073B2A loads 0x020020D0 and reads #0x14 and #0x15. */
+#define SELECTION (&g_state_02000000.selection)
+
+/* The panel request the ROM repeats three times: 0x08073B38-0x08073B80,
+ * 0x08073BAE-0x08073BF6 and 0x08073FB2-0x08073FF8.  Case 14 passes the
+ * current graphic: 0x08073FCC-0x08073FDE mask bit 5 out of the flags and
+ * back in. */
+#define REQUEST_PANEL(graphic)                              \
+    {                                                       \
+        data_03002818->flag_0 = 1;                          \
+        data_03002818->flag_1 = 1;                          \
+        data_03002818->flag_5 = (graphic);                  \
+        data_03002818->flag_3 = ~data_03002818->flag_2;     \
     }
-    observed_state = *state;
-    asm("" : "+r" (observed_state));
-    switch (observed_state) {                       /* original signed int dispatch */
-    case 0x0:
-        RetailCall_081416dc(0);
-        /* fallthrough */
-    case 0x1: {
-        register u8 *record_bank asm("r8");
-        u8 **selected_record_cell;
-        u32 record_byte_offset;
-        u32 selected_record_flags;
-        u32 selected_record_side;
-        u32 bank_to_selection;
-        register u32 transfer_flag_offset asm("r3");
-        register u8 *transfer_flag_field asm("r1");
-        register u32 inactive_field_offset asm("r3");
-        BYTE_AT(gMenuWorkspace, 0x44d) = 0;
-        RetailCall_08087b30(0xFF);
-        RetailCall_08072b74(0);
-        selected_index = RetailCall_0808a084(gMenuWorkspace + 0x96C);
-        temp_r2_9 = gMenuWorkspace;
-        selected_record_cell = (u8 **)((u8 *)temp_r2_9 + 0x1d0c);
-        record_byte_offset = 0x108 * selected_index;
-        record_bank = gUnitRecords;
-        asm("" : "+h" (record_bank));
-        /* The scaled ordinal is consumed destructively as the address word;
-         * the independent retained record bank remains live for its later step. */
-        record_byte_offset += (u32)record_bank;
-        temp_r1_14 = (void *)record_byte_offset;
-        *selected_record_cell = temp_r1_14;
-        /* Native reads and masks this real selected-record field before
-         * forming the separate workspace byte destination. */
-        selected_record_flags = 0x1C & HALF_AT(temp_r1_14, 0x28);
-        BYTE_AT(temp_r2_9, 0x1d09) = selected_record_flags;
-        RetailCall_08074848();
-        RetailCall_0807408c();
-        RetailCall_08089540();
-        RetailCall_08073380(0);
-        RetailCall_080735e0();
-        temp_r1_15 = gMenuWorkspace;
-        ((struct MenuTransferFlags *)((u8 *)temp_r1_15 + 0x95e))->bits23 = 0;
-        transfer_flag_field = gMenuWorkspace;
-        transfer_flag_offset = 0x970;
-        /* Actual following ADD operand already binds this initialized offset. */
-        /* Actual field pointer += byte offset: original ADD R1,R1,R3.
-         * Both operands are defined and the result feeds the real byte RMW.
-         * Owning only this 2B ADD avoids the extra address-copy temporary. */
-        asm("add %0, %0, %1" : "+l"(transfer_flag_field)
-            : "l"(transfer_flag_offset) : "cc");
-        *transfer_flag_field = (u8)(*transfer_flag_field | 1);
-        temp_r1_17 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_17)->bit0 = 1;
-        temp_r1_18 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_18)->bit1 = 1;
-        temp_r1_19 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_19)->bit2 = 0;
-        temp_r1_20 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_20)->bit3 = 1;
-        temp_r1_21 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_21)->bit4 = 0;
-        temp_r1_22 = gMenuWorkspace;
-        MENU_FLAGS(temp_r1_22)->upper = 0;
-        temp_r3_2 = gMenuWorkspace;
-        bank_to_selection = 0x2050;
-        /* The original mutates its retained bank before the byte20 read;
-         * folding this into a fresh base+0x2064 address loses that operation. */
-        asm("add %0, %1" : "+h"(record_bank) : "l"(bank_to_selection));
-        /* Native reads the actual byte20 and projects bit7 before computing
-         * the flag-byte destination address from the captured workspace. */
-        {
-            /* Native 0807389E copies the retained high bank into the actual
-             * byte-load base R2; preserve that value at its real use. */
-            register const u8 *bank_read_base asm("r2") = record_bank;
-            asm("" : : "r"(bank_read_base));
-            selected_record_side = BYTE_AT(bank_read_base, 20) >> 7;
-        }
-        MENU_FLAGS(temp_r3_2)->bit5 = selected_record_side;
-        {
-            register u8 *inactive_root asm("r0") = gMenuWorkspace;
-            inactive_field_offset = 0x988;
-            /* Original 080738B8 short offset is independent of flag offset98B. */
-            /* Actual following ADD operand already binds this initialized offset. */
-            /* Same observed destructive address phase as the matched970field;
-             * root R0 becomes the real 988 byte destination before FF exists. */
-            asm("add %0, %0, %1" : "+l"(inactive_root)
-                : "l"(inactive_field_offset) : "cc");
-            *inactive_root = 0xFF;
-        }
-        BYTE_AT(gMenuWorkspace, 0x25) = 0xFU;
-        HandleRosterInput(0xFFFFU, 0);
-        RetailCall_08073254();
-        RetailCall_08071378();
-        HALF_AT(gMenuWorkspace, 0x26) = 8U;
-        gResumeState = 3U;
+
+void func_08073704(u8 index, u8 *state)
+{
+    int x, y;
+
+    if (data_03002818->ticks++ > 15)
+        data_03002818->ticks = 0;
+
+    switch (*state) {
+    case 0:
+        func_081416DC(0);
+        /* falls through (0x080737D0 to 0x080737D4) */
+    case 1:
+        data_03002818->field_44d = 0;
+        func_08087B30(0xFF);
+        func_08072B74(0);
+        data_03002818->record =
+            &g_state_02000000.units[func_0808A084(&data_03002818->unknown_96c)];
+        data_03002818->unknown_1d09 = data_03002818->record->flags & 0x1C;
+        func_08074848();
+        func_0807408C();
+        func_08089540();
+        func_08073380(0);
+        func_080735E0();
+        data_03002818->bits_95e_2 = 0;
+        data_03002818->unknown_flag_0 = 1;
+        data_03002818->flag_0 = 1;
+        data_03002818->flag_1 = 1;
+        data_03002818->flag_2 = 0;
+        data_03002818->flag_3 = 1;
+        data_03002818->flag_4 = 0;
+        data_03002818->flag_6 = 0;
+        data_03002818->flag_5 = SELECTION->selection >> 7;
+        data_03002818->unknown_988 = 0xFF;
+        data_03002818->timer = 15;
+        func_08072C78(0xFFFF, 0);
+        func_08073254();
+        func_08071378();
+        data_03002818->scroll = 8;
+        data_0200F220 = 3;
         *state = 7;
-        return;
-    }
-    case 0x2: {
-        register u8 *setup_scratch asm("r4");
-        register u8 timer_clear asm("r4");
-        s16 *scroll_delta_target;
-        register u32 scroll_delta_field_offset asm("r3");
-        u8 *setup_mode_field;
-        register u32 setup_fast asm("r1");
-        setup_scratch = gTextScratch;
-        /* Native 0807391C captures this real base before the feedback call;
-         * both text services consume that same pointer before R4 becomes zero. */
-        asm("" : "+r"(setup_scratch));
-        RetailCall_08089540();
-        RetailCall_0800543c(setup_scratch, gMenuText);
-        RetailCall_0814186c(setup_scratch, (void *)0x0600AB60, 0x1C0);
-        RetailCall_08074848();
-        RetailCall_0807408c();
-        setup_mode_field = gMenuWorkspace + 0x450;
-        setup_fast = 1;
-        /* Native one full-word 1 supplies both the byte publication and the
-         * actual int fast argument; the byte store must not narrow its carrier. */
-        asm("" : "+r"(setup_fast));
-        *setup_mode_field = setup_fast;
-        HandleRosterInput(0xFFFFU, setup_fast);
-        temp_r1_23 = gMenuWorkspace;
-        selected_scroll_negated = 0U - (u16)SIGNED_HALF_AT(temp_r1_23, 0x994);
-        /* Native 0807395A loads the independent target-field offset 0x99C;
-         * it does not increment the already consumed source offset 0x994. */
-        scroll_delta_field_offset = 0x99C;
-        asm("" : "+r"(scroll_delta_field_offset));
-        scroll_delta_target = (s16 *)((u8 *)temp_r1_23 + scroll_delta_field_offset);
-        /* Native zero is defined before the field publication, retained across
-         * the refresh call, and consumed by the real timer-byte clear. */
-        timer_clear = 0;
-        asm("" : : "r"(timer_clear));
-        *scroll_delta_target = (s16)selected_scroll_negated;
-        RetailCall_080735e0();
-        BYTE_AT(gMenuWorkspace, 0x24) = timer_clear;
-        gResumeState = 3U;
-        *state = 0xE;
-        return;
-    }
-    case 0x3: {
-        register u32 bit1_mask asm("r8");
-        register u8 flag_bit1 asm("r9");
-        temp_r4 = gMenuWorkspace;
-        /* Original 22-byte decode of the real flag byte. The two constant
-         * masks have distinct native lifetimes (QI R9 and SI R8); the final
-         * word result is explicitly narrowed before its genuine consumers.
-         * One actual RAM byte is read through the initialized root input. */
-        asm("mov r1, #151\n\tlsl r1, r1, #4\n\t"
-            "add r0, %3, r1\n\tldrb r1, [r0]\n\t"
-            "mov %2, #2\n\tmov %0, %2\n\t"
-            "mov r0, #2\n\tmov %1, r0\n\t"
-            "and r0, r1\n\tlsl r0, r0, #24\n\tlsr %2, r0, #24"
-            : "=h"(flag_bit1), "=h"(bit1_mask), "=&l"(temp_r3)
-            : "r"(temp_r4) : "r0", "r1", "cc", "memory");
-        if (temp_r3 != 0) {
-            goto refresh_roster;
-        }
-        temp_r1_2 = gInput.pressed;
-        if (1 & temp_r1_2) {
-            {
-                register u32 mode_field_offset asm("r1") = 0x450;
-                register u8 *mode_field asm("r0");
-                /* Native 739C0..C6 keeps the workspace root and defines a
-                 * separate field address before storing the real R2 state. */
-                /* Actual following ADD operand already binds this initialized offset. */
-                asm("add %0, %1, %2" : "=l"(mode_field)
-                    : "l"(temp_r4), "l"(mode_field_offset) : "cc");
-                asm("" : "+r"(observed_state));
-                *mode_field = (u8)observed_state;
-            }
-            {
-                register u8 *publication_root asm("r0") = gMenuWorkspace;
-                register u32 count_field_offset asm("r2") = 0xBE4;
-                register u16 *count_field asm("r1");
-                register u32 cursor_zero asm("r2");
-                register u32 cursor_field_offset asm("r3");
-                /* Original count address dies at STRH before R3 is reused for
-                 * the independent cursor field. R2 zero is a real later store. */
-                /* Actual following ADD operand already binds this initialized offset. */
-                asm("add %0, %1, %2" : "=l"(count_field)
-                    : "l"(publication_root), "l"(count_field_offset) : "cc");
-                cursor_zero = 0;
-                asm("" : "+r"(cursor_zero));
-                *count_field = (u16)temp_r3;
-                cursor_field_offset = 0xC1C;
-                /* Actual following ADD operand already binds this initialized offset. */
-                asm("add %0, %0, %1" : "+l"(publication_root)
-                    : "l"(cursor_field_offset) : "cc");
-                *publication_root = cursor_zero;
-            }
-            RetailCall_08141540(0x64);
-            temp_r4_4 = gMenuWorkspace;
-            {
-                register u32 selected_index_word asm("r1") = 0x986;
-                register u8 *selected_index_field asm("r0");
-                /* Native39E0..E4 reuses the offset carrier for the zero-extended
-                 * index byte. UnlikeT18, no hard offset survives the read. */
-                asm("add %0, %2, %1\n\tldrb %1, [%0]"
-                    : "=&l"(selected_index_field), "+l"(selected_index_word)
-                    : "l"(temp_r4_4) : "cc", "memory");
-                temp_r0_6 = (u8 *)temp_r4_4 + selected_index_word * 20;
-            }
-            {
-                register u32 selected_y_offset asm("r2") = 0x9F8;
-                s32 selected_y;
-                /* Native 739EE..9FC destructively changes this same field
-                 * offset by100 after the selected-record halfword read. */
-                asm("" : "+r"(selected_y_offset));
-                selected_y = SIGNED_HALF_AT(temp_r0_6, selected_y_offset);
-                selected_y_offset -= 100;
-                asm("" : "+r"(selected_y_offset));
-                {
-                    register s32 workspace_y_word asm("r1") = (s32)((u8 *)temp_r4_4 + selected_y_offset);
-                    /* Native39FA..FC zeroes R3 and destructively replaces the
-                     * real field address R1 with its signed halfword value. */
-                    asm("mov r3, #0\n\tldrsh %0, [%0, r3]"
-                        : "+l"(workspace_y_word) : : "r3", "cc", "memory");
-                    temp_r5_3 = selected_y - workspace_y_word + 0x2C;
-                }
-            }
-            temp_r2_8 = SIGNED_HALF_AT(temp_r0_6, 0x9f6);
-            scaled_x_word = temp_r2_8 * 8;
-            motion_field_offset = 0xbe8;
-            asm("" : "+r"(motion_field_offset));
-            HALF_AT(temp_r4_4, motion_field_offset) = (s16)scaled_x_word;
-            scaled_y_word = temp_r5_3 * 8;
-            motion_field_offset += 2;
-            asm("" : "+r"(motion_field_offset));
-            HALF_AT(temp_r4_4, motion_field_offset) = (s16)scaled_y_word;
-            HALF_AT(temp_r4_4, 0xbf0) = ({
-                register u32 extent_word asm("r0");
-                /* Original full-word constant is formed in R0 after its
-                 * destination address, then stored through the real u16 field. */
-                asm("mov %0, #128\n\tlsl %0, %0, #3"
-                    : "=l"(extent_word) : : "cc");
-                extent_word;
-            });
-            motion_field_offset += 8;
-            /* Following real ADD already consumes the initialized R3 offset. */
-            {
-                register u16 *extent_field asm("r1");
-                register u32 extent_word asm("r0");
-                /* Native 3A28/3CEA derives the actual destination separately
-                 * from its offset R3, before defining the stored extent. */
-                asm("add %0, %1, %2" : "=l"(extent_field)
-                    : "l"(temp_r4_4), "l"(motion_field_offset) : "cc");
-                asm("mov %0, #224\n\tlsl %0, %0, #1"
-                    : "=l"(extent_word) : : "cc");
-                *extent_field = extent_word;
-            }
-            HALF_AT(temp_r4_4, 0xbec) = RetailCall_081426b8((0x80 - temp_r2_8) * 8, 0x1E);
-            HALF_AT(temp_r4_4, 0xbee) = RetailCall_081426b8((0x38 - temp_r5_3) * 8, 0x1E);
-            BYTE_AT(temp_r4_4, 0x453) = 8;
-            RetailCall_08141520(0x9D);
-            temp_r1_12 = gMenuWorkspace;
-            MENU_FLAGS(temp_r1_12)->bit0 = 0;
-            RetailCall_080725b8(1);
-            RetailCall_0807478c();
-            RetailCall_0804c7a0(ReadDisplayContextObject(), 0x18);
-            gResumeState = 9U;
-            *state = 4;
-            return;
-        }
-        /* Native 3AC8 copies the surviving mask R8 into a real low
-         * working word before destructively intersecting pressed keys. */
-        {
-        register u32 pressed_bit1 asm("r0");
-        asm("mov %0, %1\n\tand %0, %2" : "=&l"(pressed_bit1)
-            : "h"(bit1_mask), "l"(temp_r1_2) : "cc");
-        if (pressed_bit1) {
-            RetailCall_08141540(0x69);
-            gResumeState = 0xFF;
-            *state = 8;
-            return;
-        }
-        }
-        HandleRosterInput(gInput.repeated, 0);
-        temp_r2_2 = gMenuWorkspace;
-        temp_r0_2 = BYTE_AT(temp_r2_2, 0x25);
-        if (temp_r0_2 != 0) {
-            BYTE_AT(temp_r2_2, 0x25) = (u8) (temp_r0_2 - 1);
-            goto refresh_roster;
-        }
-        if (BYTE_AT(temp_r2_2, 0x450) == 8) {
-            goto refresh_roster;
-        }
-        temp_r1_3 = gInput.pressed;
-        temp_r4_2 = 0x100 & temp_r1_3;
-        /* Original priority and physical fallthrough: L, then R, then Select.
-         * The L path branches forward to the single shared refresh tail. */
-        if (temp_r4_2 != 0) {
-        u8 *roster_selection_base;
-        RetailCall_08141540(0x9C);
-        /* Actual immutable object base is born after the feedback helper;
-         * byte20/21 remain member offsets of that one call-crossing base. */
-        roster_selection_base = gRosterSelection;
-        asm("" : : "r"(roster_selection_base));
-        temp_r1_5 = BYTE_AT(roster_selection_base, 20);
-        if ((0x7F & temp_r1_5) != BYTE_AT(roster_selection_base, 21)) {
-            temp_r1_6 = gMenuWorkspace;
-            MENU_FLAGS(temp_r1_6)->bit0 = 1;
-            temp_r1_7 = gMenuWorkspace;
-            BYTE_AT(temp_r1_7, 0x98b) |= flag_bit1;
-            {
-                register u8 *side_flag_root asm("r2") = gMenuWorkspace;
-                u32 selected_side = BYTE_AT(roster_selection_base, 20) >> 7;
-                /* Root lives across projection; the projected scalar dies
-                 * destructively in its real bitfield publication. UnlikeT26,
-                 * no fixed R1 interval survives through the lowered AND. */
-                asm("" : "+r"(side_flag_root), "+r"(selected_side));
-                MENU_FLAGS(side_flag_root)->bit5 = selected_side;
-            }
-            temp_r1_8 = gMenuWorkspace;
-            temp_r2_5 = *MENU_FLAGS(temp_r1_8);
-            MENU_FLAGS(temp_r1_8)->bit3 = ~temp_r2_5.bit2;
-            BYTE_AT(roster_selection_base, 20) = (u8) ((0x80 & BYTE_AT(roster_selection_base, 20)) | BYTE_AT(roster_selection_base, 21));
-            RetailCall_08072130(BYTE_AT(roster_selection_base, 20), gMenuWorkspace + 0x9BA);
-        } else {
-            {
-                register u32 toggled_side_word asm("r0") = 0x80;
-                /* Native 3BA8..AC uses the mask as destructive word result;
-                 * the real byte read remains in R1 and C owns the byte store. */
-                asm("eor %0, %1" : "+l"(toggled_side_word)
-                    : "l"(temp_r1_5) : "cc");
-                BYTE_AT(roster_selection_base, 20) = toggled_side_word;
-            }
-            temp_r1_9 = gMenuWorkspace;
-            MENU_FLAGS(temp_r1_9)->bit0 = 1;
-            temp_r1_10 = gMenuWorkspace;
-            BYTE_AT(temp_r1_10, 0x98b) |= flag_bit1;
-            {
-                register u8 *side_flag_root asm("r2") = gMenuWorkspace;
-                u32 selected_side = BYTE_AT(roster_selection_base, 20) >> 7;
-                /* Root lives across projection; the projected scalar dies
-                 * destructively in its real bitfield publication. UnlikeT26,
-                 * no fixed R1 interval survives through the lowered AND. */
-                asm("" : "+r"(side_flag_root), "+r"(selected_side));
-                MENU_FLAGS(side_flag_root)->bit5 = selected_side;
-            }
-            temp_r1_11 = gMenuWorkspace;
-            temp_r2_7 = *MENU_FLAGS(temp_r1_11);
-            MENU_FLAGS(temp_r1_11)->bit3 = ~temp_r2_7.bit2;
-            RetailCall_08072130(BYTE_AT(roster_selection_base, 20), gMenuWorkspace + 0x9BA);
-        }
-        RetailCall_08071378();
-        RetailCall_080725b8(0);
-        HandleRosterInput(0xFFFFU, 0);
-        BYTE_AT(gMenuWorkspace, 0x25) = 0xFU;
-            goto refresh_roster;
-        }
-        {
-            temp_r5 = 0x200 & temp_r1_3;
-            if (temp_r5 != 0) {
-                u8 *roster_index_base;
-                RetailCall_08141540(0x64);
-                roster_index_base = gRosterSelection;
-                asm("" : : "r"(roster_index_base));
-                temp_r0_3 = BYTE_AT(roster_index_base, 21);
-                if ((u32) temp_r0_3 <= 3U) {
-                    BYTE_AT(roster_index_base, 21) = (u8) (temp_r0_3 + 1);
-                } else {
-                    BYTE_AT(roster_index_base, 21) = (u8) temp_r4_2;
-                }
-                RetailCall_08071378();
-                RetailCall_080725b8(0);
-                HandleRosterInput(0xFFFFU, 0);
-                goto refresh_roster;
-            }
-            {
-            register u32 select_key_word asm("r0") = 8;
-            /* Native 3C78..7C preserves the loaded key word and destructively
-             * intersects the independent real mask before the C condition. */
-            asm("and %0, %1" : "+l"(select_key_word)
-                : "l"(temp_r1_3) : "cc");
-            if (select_key_word) {
-                if (RetailCall_0808ef90(6) == 0) {
-                    RetailCall_08141540(0x6A);
-                    return;
-                }
-                /* Native 08073C96 materializes this actual mode after the
-                 * query, independently of the earlier switch selector. */
-                late_mode_field = gMenuWorkspace + 0x450;
-                asm("mov %0, %1" : "=l"(late_mode) : "I"(3) : "cc");
-                *late_mode_field = (u8)late_mode;
-                temp_r4_3 = gMenuWorkspace;
-                HALF_AT(temp_r4_3, 0xbe4) = temp_r5;
-                temp_r0_4 = temp_r4_3 + (BYTE_AT(temp_r4_3, 0x986) * 0x14);
-                temp_r5_2 = (SIGNED_HALF_AT(temp_r0_4, 0x9f8) - SIGNED_HALF_AT(temp_r4_3, 0x994)) + 0x2C;
-                temp_r2_3 = SIGNED_HALF_AT(temp_r0_4, 0x9f6);
-                scaled_x_word = temp_r2_3 * 8;
-                motion_field_offset = 0xbe8;
-                asm("" : "+r"(motion_field_offset));
-                HALF_AT(temp_r4_3, motion_field_offset) = (s16)scaled_x_word;
-                scaled_y_word = temp_r5_2 * 8;
-                motion_field_offset += 2;
-                asm("" : "+r"(motion_field_offset));
-                HALF_AT(temp_r4_3, motion_field_offset) = (s16)scaled_y_word;
-                HALF_AT(temp_r4_3, 0xbf0) = ({
-                register u32 extent_word asm("r0");
-                /* Original full-word constant is formed in R0 after its
-                 * destination address, then stored through the real u16 field. */
-                asm("mov %0, #128\n\tlsl %0, %0, #3"
-                    : "=l"(extent_word) : : "cc");
-                extent_word;
-            });
-                motion_field_offset += 8;
-                /* Following real ADD already consumes the initialized R3 offset. */
-                {
-                register u16 *extent_field asm("r1");
-                register u32 extent_word asm("r0");
-                /* Native 3A28/3CEA derives the actual destination separately
-                 * from its offset R3, before defining the stored extent. */
-                asm("add %0, %1, %2" : "=l"(extent_field)
-                    : "l"(temp_r4_3), "l"(motion_field_offset) : "cc");
-                asm("mov %0, #224\n\tlsl %0, %0, #1"
-                    : "=l"(extent_word) : : "cc");
-                *extent_field = extent_word;
-            }
-                HALF_AT(temp_r4_3, 0xbec) = RetailCall_081426b8((0x80 - temp_r2_3) * 8, 0x1E);
-                HALF_AT(temp_r4_3, 0xbee) = RetailCall_081426b8((0x38 - temp_r5_2) * 8, 0x1E);
-                BYTE_AT(temp_r4_3, 0x453) = 8;
-                RetailCall_08141520(0x9D);
-                RetailCall_080725b8(1);
-                temp_r1_4 = gMenuWorkspace;
-                MENU_FLAGS(temp_r1_4)->bit0 = 0;
-                RetailCall_0807478c();
-                gResumeState = 0xAU;
-                *state = 5;
-                goto refresh_roster;
-            }
-            }
-            goto refresh_roster;
-                }
-refresh_roster:
-        RetailCall_08073254();
-        RetailCall_08071378();
-        return;
+        break;
+    case 2: {
+        u8 *buffer = data_02003CB0;
 
+        func_08089540();
+        func_0800543C(buffer, data_083BB7F0);
+        func_0814186C(buffer, data_0600AB60, 0x1C0);
+        func_08074848();
+        func_0807408C();
+        data_03002818->mode = 1;
+        func_08072C78(0xFFFF, 1);
+        data_03002818->unknown_99c = -data_03002818->camera_position;
+        func_080735E0();
+        data_03002818->ticks = 0;
+        data_0200F220 = 3;
+        *state = 0xE;
+        break;
     }
-    case 0x4:
-        RetailCall_08073254();
-        if (RetailCall_08071888(0) == 0) {
-            return;
+    case 3:
+        /* Cross-jumping merged this copy of the tail with the one closing
+           the case (0x08073D48, branched to from 0x080739B0).  Written as one
+           if around the whole case, the switch value would also replace the
+           constant 3 at 0x08073C96, as it does at 0x080739C6. */
+        if (data_03002818->moving) {
+            func_08073254();
+            func_08071378();
+            break;
         }
-        temp_r0_8 = gMenuWorkspace;
-        HALF_AT(temp_r0_8, 0xc08) = 0;
-        HALF_AT(temp_r0_8, 0x998) = 0;
-        {
-            register u8 *registration_group asm("r0") = gTaskGroup;
-            register TaskCallback registration_callback asm("r2") = TaskCallback_08076560;
-            register u32 registration_slot asm("r1");
-            /* T23 observed correct pointer-before-slot argument definition. */
-            asm("" : "+r"(registration_group), "+r"(registration_callback));
-            registration_slot = 1;
-            /* Native case4 owns this call separately from case5. Attach writes
-             * callbacks[slot] and slot_state[slot]; preserve these real effects.
-             * All caller-clobbered values and LR/CC are declared. */
-            asm volatile("bl RetailCall_08006adc"
-                : "+r"(registration_group), "+r"(registration_slot),
-                  "+r"(registration_callback)
-                : : "r3", "r12", "lr", "cc", "memory");
+        if (data_03000000.pressed & 1) {
+            data_03002818->mode = 3;
+            data_03002818->unknown_be4 = 0;
+            data_03002818->unknown_c1c = 0;
+            func_08141540(0x64);
+            /* y is loaded straight into r5 and adjusted in place
+               (0x080739F4, 0x080739FE, 0x08073A00). */
+            y = data_03002818->slots[data_03002818->unknown_986].y;
+            y -= data_03002818->camera_position;
+            y += 44;
+            x = data_03002818->slots[data_03002818->unknown_986].x;
+            data_03002818->x_be8 = x * 8;
+            data_03002818->y_bea = y * 8;
+            data_03002818->unknown_bf0 = 0x400;
+            data_03002818->unknown_bf2 = 0x1C0;
+            data_03002818->step_bec = (0x80 - x) * 8 / 30;
+            data_03002818->step_bee = (0x38 - y) * 8 / 30;
+            data_03002818->unknown_453 = 8;
+            func_08141520(0x9D);
+            data_03002818->flag_0 = 0;
+            func_080725B8(1);
+            func_0807478C();
+            func_0804C7A0(data_03000E30.entries, 0x18);
+            data_0200F220 = 9;
+            *state = 4;
+            break;
         }
-        goto resume_menu_state;
-    case 0x5:
-        RetailCall_08073254();
-        if (RetailCall_08071888(1) == 0) {
-            return;
+        if (data_03000000.pressed & 2) {
+            func_08141540(0x69);
+            data_0200F220 = 0xFF;
+            *state = 8;
+            break;
         }
-        RetailCall_08006adc(gTaskGroup, 1, TaskCallback_0808BAD0);
-        goto resume_menu_state;
-    case 0x6:
-        return;
-    case 0x9: {
-        register u8 *loaded_task_group asm("r0") = gTaskGroup;
-        u8 *held_task_group;
-        u8 task_state;
-        /* Native keeps the group object, not the address of its word12 cell.
-         * The R0 base is consumed by the first field read before the held copy. */
-        asm("" : "+r"(loaded_task_group));
-        task_state = BYTE_AT(PTR_AT(loaded_task_group, 12), 1);
-        held_task_group = loaded_task_group;
-        asm("" : "+r"(held_task_group));
-        if (task_state == 0xFD) {
-            if (1 & BYTE_AT(gMenuWorkspace, 0x95e)) {
-                RetailCall_08080e00();
-                temp_r0_9 = gMenuWorkspace;
-                ((struct MenuTransferFlags *)((u8 *)temp_r0_9 + 0x95e))->bit0 = 0;
+        func_08072C78(data_03000000.repeated, 0);
+        if (data_03002818->timer) {
+            data_03002818->timer--;
+        } else if (data_03002818->mode != 8) {
+            if (data_03000000.pressed & 0x100) {
+                func_08141540(0x9C);
+                if ((SELECTION->selection & 0x7F)
+                    != SELECTION->unknown_15) {
+                    REQUEST_PANEL(SELECTION->selection >> 7);
+                    SELECTION->selection =
+                        (SELECTION->selection & 0x80)
+                        | SELECTION->unknown_15;
+                    func_08072130(SELECTION->selection,
+                                  data_03002818->availability);
+                } else {
+                    SELECTION->selection ^= 0x80;
+                    REQUEST_PANEL(SELECTION->selection >> 7);
+                    func_08072130(SELECTION->selection,
+                                  data_03002818->availability);
+                }
+                func_08071378();
+                func_080725B8(0);
+                func_08072C78(0xFFFF, 0);
+                data_03002818->timer = 15;
+            } else if (data_03000000.pressed & 0x200) {
+                func_08141540(0x64);
+                if (SELECTION->unknown_15 <= 3)
+                    SELECTION->unknown_15++;
+                else
+                    SELECTION->unknown_15 = 0;
+                func_08071378();
+                func_080725B8(0);
+                func_08072C78(0xFFFF, 0);
+            } else if (data_03000000.pressed & 8) {
+                if (func_0808EF90(6) == 0) {
+                    func_08141540(0x6A);
+                    break;
+                }
+                data_03002818->mode = 3;
+                data_03002818->unknown_be4 = 0;
+                y = data_03002818->slots[data_03002818->unknown_986].y;
+                y -= data_03002818->camera_position;
+                y += 44;
+                x = data_03002818->slots[data_03002818->unknown_986].x;
+                data_03002818->x_be8 = x * 8;
+                data_03002818->y_bea = y * 8;
+                data_03002818->unknown_bf0 = 0x400;
+                data_03002818->unknown_bf2 = 0x1C0;
+                data_03002818->step_bec = (0x80 - x) * 8 / 30;
+                data_03002818->step_bee = (0x38 - y) * 8 / 30;
+                data_03002818->unknown_453 = 8;
+                func_08141520(0x9D);
+                func_080725B8(1);
+                data_03002818->flag_0 = 0;
+                func_0807478C();
+                data_0200F220 = 10;
+                *state = 5;
+            }
+        }
+        func_08073254();
+        func_08071378();
+        break;
+    case 4:
+        func_08073254();
+        if (func_08071888(0)) {
+            data_03002818->unknown_c08 = 0;
+            data_03002818->render_z = 0;
+            func_08006ADC(&data_03002730, 1, (u32)func_08076560);
+            *state = data_0200F220;
+        }
+        break;
+    case 5:
+        func_08073254();
+        if (func_08071888(1)) {
+            func_08006ADC(&data_03002730, 1, (u32)func_0808BAD0);
+            *state = data_0200F220;
+        }
+        break;
+    case 6:
+        /* The compare tree tests 6 (0x08073768) and branches to the exit. */
+        break;
+    case 9:
+        if (data_03002730.flags[1] == 0xFD) {
+            if (data_03002818->active) {
+                func_08080E00();
+                data_03002818->active = 0;
             }
             *state = 0xFB;
         }
-        if (BYTE_AT(PTR_AT(held_task_group, 12), 1) != 0xFF) {
-            return;
+        if (data_03002730.flags[1] == 0xFF)
+            *state = 2;
+        break;
+    case 10:
+        if (data_03002730.flags[1] == 0xFF) {
+            func_0804C524(data_03000E30.entries, 25, 0, 0, 0, 0, 3,
+                          (u32)data_0894EAF4, data_0894EB80, 0x1B0, 0);
+            *state = 2;
         }
-        goto block_84;
-    }
-    case 0xA:
-        if (BYTE_AT(ReadTaskGroupState(), 1) != 0xFF) {
-            return;
+        break;
+    case 11:
+        if (data_03002818->mode == 8) {
+            func_080734CC();
+            data_030009E0[3].step = 1;
+            func_0808A604(3, 11);
+            *state = 12;
         }
-        RetailCall_0804c524(ReadDisplayContextObject(), 0x19, 0, 0, 0, 0, 3, gFrameTilesA, gFrameTilesB, 0x1B0, 0);
-block_84:
-        *state = 2;
-        return;
-    case 0xB: {
-        register u8 *transition_root_b asm("r0");
-        if (BYTE_AT(gMenuWorkspace, 0x450) != 8) {
-            return;
+        break;
+    case 12:
+        if (data_03000000.pressed & 1) {
+            data_0200F222 = 3;
+            /* Indexed through data_0200F222: adds #0xE4, then [r0, #5]
+               (0x08073EB4-0x08073EB8), where case 11 adds #0xE9. */
+            data_030009E0[data_0200F222].step = 1;
+            func_0808A604(data_0200F222, 12);
+            data_0200F220 = 3;
+            *state = 13;
         }
-        RetailCall_080734cc();
-        transition_root_b = gTransitionBank;
-        asm("" : "+r"(transition_root_b));
-        BYTE_AT(transition_root_b, 233) = 1;
-        RetailCall_0808a604(3, 0xB);
-        *state = 0xC;
-        return;
-    }
-    case 0xC: {
-        register u8 *transition_root asm("r0");
-        register u32 resume_after_transition asm("r4");
-        if (!(1 & gInput.pressed)) {
-            return;
+        break;
+    case 7:
+        data_03002818->timer = (data_03002818->timer + 1) % 240;
+        if (--data_03002818->scroll == 0) {
+            *state = data_0200F220;
+            data_0200F220 = data_0200F221;
         }
-        gTransitionIndex = 3;
-        transition_root = gTransitionBank;
-        asm("" : "+r"(transition_root));
-        /* Native 3EB2 defines a separate full word after the record base load.
-         * It survives the transition helper and supplies only the resume byte. */
-        asm("mov %0, %1" : "=l"(resume_after_transition) : "I"(3) : "cc");
-        ((struct TransitionRecord *)transition_root)[3].field5 = 1;
-        RetailCall_0808a604(3, 0xC);
-        gResumeState = (u8)resume_after_transition;
-        *state = 0xD;
-        return;
-    }
-    case 0x7:
-        temp_r4_5 = gMenuWorkspace;
-        BYTE_AT(temp_r4_5, 0x25) = RetailCall_08142950(BYTE_AT(temp_r4_5, 0x25) + 1, 0xF0);
-        temp_r1_13 = gMenuWorkspace;
-        temp_r0_7 = HALF_AT(temp_r1_13, 0x26) - 1;
-        HALF_AT(temp_r1_13, 0x26) = temp_r0_7;
-        if (((u32) temp_r0_7 << 0x10) == 0) {
-            *state = gResumeState;
-            gResumeState = (u8) gFollowingState;
-        }
-        var_r0 = gMenuWorkspace;
-        goto block_99;
-    case 0x8:
-        temp_r4_6 = gMenuWorkspace;
-        BYTE_AT(temp_r4_6, 0x25) = RetailCall_08142950(BYTE_AT(temp_r4_6, 0x25) + 1, 0xF0);
-        temp_r1_24 = gMenuWorkspace;
-        temp_r0_10 = HALF_AT(temp_r1_24, 0x26) + 1;
-        HALF_AT(temp_r1_24, 0x26) = temp_r0_10;
-        if ((u16)temp_r0_10 == 8) {
-            if (1 & BYTE_AT(temp_r1_24, 0x95e)) {
-                RetailCall_08080e00();
-                temp_r0_11 = gMenuWorkspace;
-                ((struct MenuTransferFlags *)((u8 *)temp_r0_11 + 0x95e))->bit0 = 0;
+        func_08087554(8, data_03002818->scroll);
+        break;
+    case 8:
+        data_03002818->timer = (data_03002818->timer + 1) % 240;
+        if (++data_03002818->scroll == 8) {
+            if (data_03002818->active) {
+                func_08080E00();
+                data_03002818->active = 0;
             }
-            *state = gResumeState;
-            gResumeState = (u8) gFollowingState;
-            timer_root_cell = &gMenuWorkspace;
+            *state = data_0200F220;
+            data_0200F220 = data_0200F221;
         }
-        var_r0 = *timer_root_cell;
-block_99:
-        RetailCall_08087554(8, (u8) HALF_AT(var_r0, 0x26));
-        return;
-    case 0xD: {
-        register struct TransitionRecord *transition_records asm("r2") =
-            (struct TransitionRecord *)gTransitionBank;
-        /* Native 08073F80 defines the real record bank before the index load. */
-        asm("" : "+r"(transition_records));
-        /* Original 08073F90 takes the nonzero exit, then the zero edge jumps
-         * to the existing common resume store. Keep that explicit CFG order. */
-        if (transition_records[gTransitionIndex].tag != 0) {
-            return;
-        }
-        goto resume_menu_state;
-    }
-    case 0xE:
-        RetailCall_08073254();
-        if (BYTE_AT(gMenuWorkspace, 36)++ > 10) {
-            temp_r1_26 = gMenuWorkspace;
-            MENU_FLAGS(temp_r1_26)->bit0 = 1;
-            temp_r1_27 = gMenuWorkspace;
-            MENU_FLAGS(temp_r1_27)->bit1 = 1;
-            {
-                register u8 *flag_field asm("r2") = gMenuWorkspace + 0x98b;
-                register u32 flag_snapshot asm("r3");
-                register u32 copied_bit5 asm("r1");
-                register u32 copied_flags asm("r0");
-                /* Original same-byte bit5 publication is a real one-load RMW:
-                 * (snapshot & ~32) | (snapshot & 32). Preserve the observed
-                 * destructive word masks; C still forms its field and stores
-                 * the byte. Outputs are early-clobber and RAM read explicit. */
-                asm("ldrb %0, [%3]\n\t"
-                    "mov %1, #32\n\tand %1, %0\n\t"
-                    "mov %2, #33\n\tneg %2, %2\n\t"
-                    "and %2, %0\n\torr %2, %1"
-                    : "=&l"(flag_snapshot), "=&l"(copied_bit5), "=&l"(copied_flags)
-                    : "l"(flag_field) : "cc", "memory");
-                *flag_field = copied_flags;
-            }
-            temp_r2_11 = gMenuWorkspace;
-            temp_r3_4 = *MENU_FLAGS(temp_r2_11);
-            MENU_FLAGS(temp_r2_11)->bit3 = ~temp_r3_4.bit2;
-            temp_r1_28 = gMenuWorkspace;
-            BYTE_AT(temp_r1_28, 0x970) = (u8) (BYTE_AT(temp_r1_28, 0x970) | 1);
-            RetailCall_080725b8(0);
-resume_menu_state:
-            *state = gResumeState;
-            return;
+        func_08087554(8, data_03002818->scroll);
+        break;
+    case 13:
+        if (data_030009E0[data_0200F222].state == 0)
+            *state = data_0200F220;
+        break;
+    case 14:
+        func_08073254();
+        if (data_03002818->ticks++ > 10) {
+            REQUEST_PANEL(data_03002818->flag_5);
+            data_03002818->unknown_flag_0 = 1;
+            func_080725B8(0);
+            *state = data_0200F220;
         }
         break;
     case 0xFD:
-        if (BYTE_AT(gMenuWorkspace, 0x96c) == 0xFF) {
-        case 0xFB:
-            RetailCall_08006adc(gTaskGroup, 4, TaskCallback_0807411C);
-            RetailCall_08087160();
-            RetailCall_08087300();
-            RetailCall_080712d0();
-            *state = 1;
-            return;
-        }
+        if (data_03002818->unknown_96c != 0xFF)
+            break;
+        /* falls through (0x0807402A to 0x0807402C) */
+    case 0xFB:
+        func_08006ADC(&data_03002730, 4, (u32)func_0807411C);
+        func_08087160();
+        func_08087300();
+        func_080712D0();
+        *state = 1;
         break;
     case 0xFF:
-        RetailCall_08021ad0(PTR_AT(gMenuWorkspace, 0x440));
-        RetailCall_080748a8();
-        RetailCall_08006b5c(gTaskGroup);
-        /* Native 08074072 materializes the inactive sentinel after all
-         * teardown calls. This real instruction is a 2-byte mixed island. */
-        late_inactive_field = gMenuWorkspace + 0x44f;
-        asm("mov %0, %1" : "=l"(late_inactive) : "I"(255) : "cc");
-        *late_inactive_field = (u8)late_inactive;
+        func_08021AD0(data_03002818->menu);
+        func_080748A8();
+        func_08006B5C(&data_03002730);
+        data_03002818->unknown_44f = 0xFF;
         break;
     }
 }

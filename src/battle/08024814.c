@@ -1,52 +1,46 @@
-#include "ffta/unsigned_types.h"
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08024814.c
+ * Original SHA-256: 80a0c5e66e30751887a3c49bdc392ea3d53b14e9dd4e0581ed2dbb4aa34a68c0
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-enum {
-    MOVEMENT_TICK_LAST_VALUE = 40,
-    DIRECTION_BUTTON_MASK = 0x00f0,
+/* 0x08024814..0x0802485E: 74 bytes / 32 instructions. */
+struct Object08024814 {
+    u8 unknown_00[4];
+    u8 state;
+    u8 unknown_05[2];
+    u8 counter;
 };
 
-struct BattleMovementInputState {
-    u8 unknown_00_to_03[4];
-    u8 mode; /* Observed controller states 0, 3, and 4 select distinct paths. */
-    u8 unknown_05_to_06[2];
-    u8 tick; /* Advances through 40, then wraps; mode 0 skips the update. */
+struct Input08024814 {
+    u8 unknown_00[0x14];
+    u16 buttons;
 };
 
-extern volatile u8 gSceneRuntimeBase[];
-extern void HandleMovementModeThree(struct BattleMovementInputState *state);
-extern void UpdateBattleMovementGrid(struct BattleMovementInputState *state);
+extern struct Input08024814 g_state_0200F390;
+extern void func_08025174(struct Object08024814 *object);
+extern void func_08024AD8(struct Object08024814 *object);
 
-/* Mode 0 is inactive. Mode 3 delegates to its own handler; other active modes
- * except 4 accept directional input and delegate grid updates. Each active
- * frame advances the observed byte timer. Broader mode meanings remain
- * tentative until the adjacent battle state machine is recovered. */
-void UpdateBattleMovementInputGate(struct BattleMovementInputState *state)
+void func_08024814(struct Object08024814 *object)
 {
-    register u32 runtime_base __asm__("r0");
-    register u16 direction_buttons __asm__("r1");
+    if (object->state == 0)
+        return;
 
-    if (state->mode != 0) {
-        if (state->mode == 3) {
-            HandleMovementModeThree(state);
-        } else if (state->mode != 4) {
-            /* Retail reads the direction halfword from runtime base + 0x14. */
-            runtime_base = (u32)gSceneRuntimeBase;
-            __asm__ volatile ("ldrh %1, [%0, #20]"
-                              : "+r"(runtime_base), "=r"(direction_buttons)
-                              :
-                              : "memory");
-            if ((direction_buttons & DIRECTION_BUTTON_MASK) != 0) {
-                state->mode = 1;
-                UpdateBattleMovementGrid(state);
-            }
+    if (object->state == 3) {
+        func_08025174(object);
+    } else if (object->state != 4) {
+        if (g_state_0200F390.buttons & 0xF0) {
+            object->state = 1;
+            func_08024AD8(object);
         }
-
-        if (state->tick > MOVEMENT_TICK_LAST_VALUE)
-            state->tick = 0;
-        else
-            ++state->tick;
     }
-}
 
-/* Retail leaves a zero halfword in this alignment slot. */
-__asm__(".hword 0");
+    if (object->counter > 40)
+        object->counter = 0;
+    else
+        ++object->counter;
+}

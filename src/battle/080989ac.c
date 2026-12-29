@@ -1,84 +1,58 @@
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-struct Actor;
-struct OccupancyOwner { u8 unknown_00[16]; void *actors; };
-struct Actor { u8 unknown_00[60]; void *grid; u8 unknown_40[64]; struct OccupancyOwner *occupancy; };
-struct RouteCell { s8 x, y; u8 unknown_02[2]; };
-struct OccupancyQuery { u32 unknown_00; s8 x, y; u16 unknown_06; struct Actor *occupant; };
-extern int ReadGridCell(void *, int, int) __asm__("Import_080989AC_ReadGridCell");
-extern int TraceRoute(void *, struct RouteCell *, int, int) __asm__("Import_080989AC_TraceRoute");
-extern int CheckBattleCoordinateGate(struct Actor *, int, int, int) __asm__("Import_080989AC_CheckCoordinateGate");
-extern int FindCoordinateOccupant(void *, struct OccupancyQuery *) __asm__("CoordinateOccupantCallback");
-extern void VisitActors(void *, int (*)(void *, struct OccupancyQuery *), struct OccupancyQuery *) __asm__("Import_080989AC_VisitActors");
-int SelectUsableRoutePrefix(struct Actor *actor, u8 initial_x, u8 initial_y, u8 limit, struct RouteCell *route) __asm__("CoreFrontier_000989AC");
-int SelectUsableRoutePrefix(struct Actor *actor, u8 initial_x, u8 initial_y, u8 limit, struct RouteCell *route)
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/080989AC.c
+ * Original SHA-256: 8ebd9ed835f0716b41c17790c2c89ed295047ee8bbf7c73e6475b8cdc10151c0
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/movement_tile.h"
+
+typedef struct {
+    s8 x;
+    s8 y;
+    u8 unknown_02[2];
+} PathStep;
+
+extern s32 func_081492D0(PathGrid *grid, PathStep *path, u8 x, u8 y);
+static inline Actor *object_at(Scene *scene, s8 x, s8 y)
 {
-    struct OccupancyQuery query;
-    register struct OccupancyOwner **initial_owner_field __asm__("r4");
-    register struct OccupancyOwner **owner __asm__("r10");
-    register struct Actor *initial_occupant __asm__("r0");
-    register struct RouteCell *cursor __asm__("r6");
-    int ordinal;
-    if (!ReadGridCell(actor->grid, initial_x, initial_y))
+    TileSearch search;
+
+    search.match = 0;
+    search.x = x;
+    search.y = y;
+    func_080C7CC0(scene->objects, func_0809ABB0, &search);
+    return search.match;
+}
+
+static inline s32 can_stop(Actor *actor, s8 x, s8 y, u8 range)
+{
+    Actor *object;
+    if (!func_08097504(actor, x, y, range))
+        return 0;
+    object = object_at(actor->scene, x, y);
+    if (object != 0 && object != actor)
+        return 0;
+    return 1;
+}
+
+/* Path candidate selection, 0x080989AC..0x08098A88 (220 bytes). */
+s32 func_080989AC(Actor *actor, u8 x, u8 y, u8 range, PathStep *path)
+{
+    s32 count;
+    s32 i;
+
+    if (!func_08149384(actor->grid, x, y))
         return -1;
-    initial_owner_field = &actor->occupancy;
-    {
-        struct OccupancyOwner *initial_owner = *initial_owner_field;
-        query.occupant = 0;
-        query.x = initial_x;
-        query.y = initial_y;
-        VisitActors(initial_owner->actors, FindCoordinateOccupant, &query);
-    }
-    /* Read the real callback output and define the scan owner at this boundary. */
-    __asm__("ldr %0, %3\n\tmov %1, %2"
-        : "=&l" (initial_occupant), "=&r" (owner)
-        : "r" (initial_owner_field), "m" (query.occupant));
-    if (initial_occupant)
+    if (object_at(actor->scene, x, y) != 0)
         return -1;
-    {
-        int count = TraceRoute(actor->grid, route, initial_x, initial_y);
-        if (count <= 0)
-            return -1;
-        ordinal = count - 1;
+    count = func_081492D0(actor->grid, path, x, y);
+    if (count <= 0)
+        return -1;
+    for (i = count - 1; i >= 0; i--) {
+        if (can_stop(actor, path[i].x, path[i].y, range))
+            break;
     }
-    if (ordinal >= 0) {
-        register struct OccupancyQuery *scan_query __asm__("r9") = &query;
-        __asm__("" : "+r" (scan_query));
-        {
-            u32 byte_offset = ordinal * sizeof(struct RouteCell);
-            /* Real cursor begins at the final address ADD, after scalar arithmetic. */
-            __asm__("add %0, %1, %2"
-                : "=&l" (cursor) : "l" (byte_offset), "l" (route) : "cc");
-        }
-        while (ordinal >= 0) {
-        register int x __asm__("r5") = cursor->x;
-        register int y __asm__("r4") = cursor->y;
-        /* Actual signed coordinates survive the gate call for byte publication. */
-        __asm__("" : "+r" (x), "+r" (y));
-        if (CheckBattleCoordinateGate(actor, x, y, limit)) {
-            register struct OccupancyOwner *current_owner __asm__("r0");
-            register struct OccupancyOwner **owner_address __asm__("r1") = owner;
-            int available;
-            /* Real owner-word producer; C keeps the query writes and list-head load. */
-            __asm__("ldr %0, [%1]"
-                : "=&l" (current_owner)
-                : "l" (owner_address), "m" (*owner_address));
-            query.occupant = 0;
-            scan_query->x = x;
-            scan_query->y = y;
-            VisitActors(current_owner->actors, FindCoordinateOccupant, &query);
-            {
-            struct Actor *occupant = query.occupant;
-            available = 1;
-            if (occupant != 0 && occupant != actor)
-                available = 0;
-            }
-            if (available)
-                break;
-        }
-        --cursor;
-        --ordinal;
-        }
-    }
-    return ordinal + 1;
+    return i + 1;
 }

@@ -1,125 +1,114 @@
-/* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-struct Selection {u16 state,depth;u16 stack[37];u16 message;u8 unknown80,pending;u8 gap[2];u32 flags;int choice,result;u8 gap96[4];u16 signature_a,signature_b;};
-struct Current {u32 value;int selected;};
-struct Game {u8 gap[0x1f64];u32 currency;u8 gap2[0x20d0-0x1f68];struct Current current;};
-extern struct Selection *gSelection;
-extern struct Game gGame;
-extern u32 PollDialog(void);
-extern u32 ReadDialogResult(void);
-extern void CloseDialog(void);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08063BB8.c
+ * Original SHA-256: a866f1e680387d6f9ff851619d63aa88f6235a0d5569a5ce98771fe3d4ef6cd1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
+typedef struct {
+    u16 current;
+    u16 count;
+    u16 entries[32];
+    void *context;
+    u8 unknown_48[6];
+    u16 message;
+    u8 mode;
+    u8 timer;
+    u8 unknown_52[2];
+    u32 flags;
+    s32 saved_result;
+    s32 result;
+    u32 unknown_60;
+    u16 field_64;
+    u16 field_66;
+} CommandState;
 
-void AdvanceSelectionConfirmation(void)
+typedef struct {
+    u8 unknown_00[0x1F64];
+    u32 resource;
+} GlobalState;
+
+extern CommandState *data_0200F450;
+extern u8 g_state_02000000[];
+extern u32 func_08011860(void);
+extern s8 func_08013380(void);
+extern void func_08013364(void);
+
+static inline void queue_command(CommandState *state, u16 command)
 {
-    if ((u16)PollDialog()) {
-        int result = (s8)ReadDialogResult();
-        if (result < 0) {
-            struct Selection *selection = gSelection;
-            selection->flags = (selection->flags & ~1u) | 4;
-            CloseDialog();
-            {
-                struct Selection *next = gSelection;
-                next->state = 31;
-                next->stack[next->depth++] = 31;
-                next->state = 52;
-                next->stack[next->depth++] = 52;
-                next->state = 66;
-            }
-        } else if (result > 0) {
-            struct Selection *selection = gSelection;
-            selection->flags &= ~1u;
-            selection->flags &= ~4u;
-            selection->choice = -1;
-            selection->result = -1;
-            selection->message = 196;
-            selection->signature_a = 0x9001;
-            selection->signature_b = 0x1234;
-            selection->state = 33;
-            selection->stack[selection->depth++] = 33;
-            selection->state = 55;
-            selection->stack[selection->depth++] = 55;
-            selection->state = 52;
-            selection->stack[selection->depth++] = 52;
-            selection->state = 54;
-            selection->stack[selection->depth++] = 54;
-            selection->state = 43;
-            selection->stack[selection->depth++] = 43;
-            selection->state = 40;
-            selection->stack[selection->depth++] = 40;
-            selection->state = 57;
-            selection->stack[selection->depth++] = 57;
-            selection->state = 52;
-            selection->stack[selection->depth++] = 52;
-            selection->state = 53;
-            selection->stack[selection->depth++] = 53;
-            selection->state = 66;
-        } else if (gGame.currency <= 4999) {
-            struct Selection *selection = gSelection;
-            selection->flags &= ~1u;
-            selection->flags &= ~4u;
-            selection->choice = -1;
-            selection->result = -1;
-            selection->message = 204;
-            selection->signature_a = 0x9001;
-            selection->signature_b = 0x1234;
-            selection->state = 33;
-            selection->stack[selection->depth++] = 33;
-            selection->state = 55;
-            selection->stack[selection->depth++] = 55;
-            selection->state = 52;
-            selection->stack[selection->depth++] = 52;
-            selection->state = 54;
-            selection->stack[selection->depth++] = 54;
-            selection->state = 43;
-            selection->stack[selection->depth++] = 43;
-            selection->state = 40;
-            selection->stack[selection->depth++] = 40;
-            selection->state = 57;
-            selection->stack[selection->depth++] = 57;
-            selection->state = 52;
-            selection->stack[selection->depth++] = 52;
-            selection->state = 53;
-            selection->stack[selection->depth++] = 53;
-            selection->state = 66;
-        } else {
-            struct Selection *selection = gSelection;
-            int selected;
-            selection->flags &= ~4u;
-            /* Keep the observed object base plus word offset; C folds it into
-               the literal, changing the complete retail placement. */
-            asm volatile("ldr %0, [%1, #4]" : "=r"(selected)
-                         : "r"(&gGame.current) : "memory");
-            selection->result = selection->choice = selected;
-            selection->pending = 16;
-            {
-                struct Selection *next = gSelection;
-                next->signature_a = 0x9001;
-                next->signature_b = 0x1234;
-                next->message = 195;
-            next->state = 36;
-            next->stack[next->depth++] = 36;
-            next->state = 33;
-            next->stack[next->depth++] = 33;
-            next->state = 55;
-            next->stack[next->depth++] = 55;
-            next->state = 52;
-            next->stack[next->depth++] = 52;
-            next->state = 54;
-            next->stack[next->depth++] = 54;
-            next->state = 43;
-            next->stack[next->depth++] = 43;
-            next->state = 40;
-            next->stack[next->depth++] = 40;
-            next->state = 57;
-            next->stack[next->depth++] = 57;
-            next->state = 52;
-            next->stack[next->depth++] = 52;
-            next->state = 53;
-            next->stack[next->depth++] = 53;
-            next->state = 67;
-            }
-        }
+    state->current = command;
+    state->entries[state->count++] = state->current;
+}
+
+/* State dispatcher table 0x08393918, slot 35. */
+void func_08063BB8(void)
+{
+    s8 choice;
+
+    if ((u16)func_08011860() == 0)
+        return;
+    choice = func_08013380();
+    if (choice < 0) {
+        data_0200F450->flags = (data_0200F450->flags & ~1u) | 4u;
+        func_08013364();
+        queue_command(data_0200F450, 0x1F);
+        queue_command(data_0200F450, 0x34);
+        data_0200F450->current = 0x42;
+    } else if (choice > 0) {
+        data_0200F450->flags &= ~1u;
+        data_0200F450->flags &= ~4u;
+        data_0200F450->result = data_0200F450->saved_result = -1;
+        data_0200F450->message = 0xC4;
+        data_0200F450->field_64 = 0x9001;
+        data_0200F450->field_66 = 0x1234;
+        queue_command(data_0200F450, 0x21);
+        queue_command(data_0200F450, 0x37);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x36);
+        queue_command(data_0200F450, 0x2B);
+        queue_command(data_0200F450, 0x28);
+        queue_command(data_0200F450, 0x39);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x35);
+        data_0200F450->current = 0x42;
+    } else if (((GlobalState *)g_state_02000000)->resource < 5000) {
+        data_0200F450->flags &= ~1u;
+        data_0200F450->flags &= ~4u;
+        data_0200F450->result = data_0200F450->saved_result = -1;
+        data_0200F450->message = 0xCC;
+        data_0200F450->field_64 = 0x9001;
+        data_0200F450->field_66 = 0x1234;
+        queue_command(data_0200F450, 0x21);
+        queue_command(data_0200F450, 0x37);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x36);
+        queue_command(data_0200F450, 0x2B);
+        queue_command(data_0200F450, 0x28);
+        queue_command(data_0200F450, 0x39);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x35);
+        data_0200F450->current = 0x42;
+    } else {
+        data_0200F450->flags &= ~4u;
+        data_0200F450->result = data_0200F450->saved_result =
+            ((const Record *)(g_state_02000000 + 0x20D0))->field_04;
+        data_0200F450->timer = 0x10;
+        data_0200F450->field_64 = 0x9001;
+        data_0200F450->field_66 = 0x1234;
+        data_0200F450->message = 0xC3;
+        queue_command(data_0200F450, 0x24);
+        queue_command(data_0200F450, 0x21);
+        queue_command(data_0200F450, 0x37);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x36);
+        queue_command(data_0200F450, 0x2B);
+        queue_command(data_0200F450, 0x28);
+        queue_command(data_0200F450, 0x39);
+        queue_command(data_0200F450, 0x34);
+        queue_command(data_0200F450, 0x35);
+        data_0200F450->current = 0x43;
     }
 }

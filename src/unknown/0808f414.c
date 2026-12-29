@@ -1,432 +1,164 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0808F414.c
+ * Original SHA-256: 5c9ec98f7d2b3aea0d5100c6314938d823764c03be23a40b074d08049ae9ddd8
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-typedef struct ProjectedRect {
-    s32 minX;
-    s32 maxX;
-    s32 minY;
-    s32 maxY;
-} ProjectedRect;
+/* Complete [0x0808F414, 0x0808F638): 548 bytes, 265 instructions, including
+ * the literal pool at 0x0808F5F0.
+ * Walks a node tree depth first (child, then next, then parent), draws every
+ * node whose shape changed or that is flagged, gathers the bounds of its
+ * parts, and links the visited nodes into the list at *head.
+ * f0b557464e464546e0b48bb0071c8a4600200a9001225242099700210891002f
+ * 00d1f7e0ae235b00f818016800290bd0914209d0b024640038190068904200d1
+ * dfe03a1c0f1ceae7b0256d0078190068904200d1d5e0aa267600b819ac225200
+ * b9180268086882420fd139882120084001280ad10a9b18040014012800dda7e0
+ * 02200840002800d0a2e0aa246400e419a146ac256d00781900682060002800d1
+ * 96e00020002405a9088016266e44b0463080a821490078180068002805d092f7
+ * 63fc05a9424692f735fc0622b85e0823f95e0a243a5f05ab00255b5f46460025
+ * 745f00944e46346801943c1c2e3402943c7d03947c7d04948ff7b4fb38880321
+ * 084338800621785e0822b95e0a23fa5e06ac6d461a35009507ab0193231c8df7
+ * f1f92e4e494608680022a15e05aa0023d25e891800242a5f454600242b5fd218
+ * 3b7d7c7d00943d1c403501953468b2f077fe3a1c3e321070a0267600b919a868
+ * 8860e868c860386c0860686848601035012080460a9909048946137898451dda
+ * bc19a168a868814200dba060bb1919682868814200db1860bb19d968e8688142
+ * 00dcd860bb1959686868814200dc586001208044103511788845e2db3888084a
+ * 111c08403880802040024844000c0a9053461868002805d11f6008e020403908
+ * dfff0000089cb4256d00601907600897b0267600b8190068002802d03a1c071c
+ * 0de70998874205d03a1cb22149005018076804e70bb038bc9846a146aa46f0bc
+ * 01bc0047
+ */
 
-typedef struct SceneNode SceneNode;
-struct SceneNode {
+/* The callee behind data_08394020 (IWRAM 0x03006414, ROM copy 0x08A38FC8) fills
+ * each part as x at +8, x + width at +C, y at +0, y + height at +4
+ * (0x08A390A8..0x08A390BE). */
+typedef struct {
+    s32 top;
+    s32 bottom;
+    s32 left;
+    s32 right;
+} Bounds0808F414;
+
+typedef struct Node0808F414 {
     u16 flags;
-    u8 unknown02[4];
-    s16 x, height, y;
-    u8 unknown0C[8];
-    u8 modeA, modeB;
-    u8 unknown16[24];
-    u8 queryResults[16];
-    u8 rectCount;
-    u8 unknown3F;
-    ProjectedRect rectangles[16];
-    ProjectedRect bounds;
-    const void *handle;
-    const void *cachedDescriptor;
-    const void *requestedDescriptor;
-    SceneNode *child, *sibling, *parent;
-    SceneNode *outputNext;
-};
-typedef char SceneNodeLayoutCheck[sizeof(SceneNode) == 364 ? 1 : -1];
+    u8 unknown_02[4];
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 unknown_0c[8];
+    u8 option_14;
+    u8 option_15;
+    u8 unknown_16[0x18];
+    u8 results[0x10];
+    u8 part_count;
+    u8 unknown_3f;
+    Bounds0808F414 parts[16];
+    /* One record.  The ROM forms its address, node + 0x140, before it adds a
+     * member's offset (0x0808F570-0x0808F574, 0x0808F594-0x0808F596). */
+    Bounds0808F414 bounds[1];
+    const u32 *source;
+    void *shape;
+    void *pending_shape;
+    struct Node0808F414 *child;
+    struct Node0808F414 *next;
+    struct Node0808F414 *parent;
+    struct Node0808F414 *link;
+} Node0808F414;
 
-#define NODE_OFFSET(field) ((u32)&((SceneNode *)0)->field)
-#define KEEP_LOW(value) __asm__("" : "+l"(value))
+/* Stores the smaller (larger) of a and b in result.  The loop below passes the
+ * bound itself as both result and a.  The ROM keeps the bound on a strict
+ * compare (blt at 0x0808F59C and 0x0808F5A8, bgt at 0x0808F5B4 and 0x0808F5C0)
+ * and stores only the part's value; the arm that stores the bound back leaves
+ * no store.  Its trace is the base node + 0x140, which the ROM computes again
+ * after each of the first three compares (0x0808F5A0, 0x0808F5AC,
+ * 0x0808F5B8). */
+#define SET_MIN(result, a, b) ((a) < (b) ? ((result) = (a)) : ((result) = (b)))
+#define SET_MAX(result, a, b) ((a) > (b) ? ((result) = (a)) : ((result) = (b)))
 
-#define MERGE_RECT_EDGE(output, input, member, ordering)                            \
-    do {                                                                             \
-        register s32 currentEdge __asm__("r1") = (output)->member;                    \
-        register s32 incomingEdge __asm__("r0");                                      \
-        KEEP_LOW(currentEdge);                                                       \
-        incomingEdge = (input)->member;                                              \
-        KEEP_LOW(incomingEdge);                                                      \
-        if (currentEdge ordering incomingEdge)                                        \
-            (output)->member = incomingEdge;                                         \
-    } while (0)
+extern const void *func_08021D9C(const u32 *value);
+extern void func_08021D48(const void *context, s16 *x, s16 *y);
+/* The five halfwords are passed sign-extended (0x0808F4E0-0x0808F4F4), so this
+ * caller saw signed parameters; src/0801EC78.c has u16. */
+extern void func_0801EC78(s16 first, s16 second, s16 third, s16 fourth, s16 fifth,
+                          void *list, u8 *results, u8 first_option, u8 second_option);
+extern void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
+                          s16 *depth);
+extern s32 (*data_08394020)(void *shape, s32 x, s32 y, u8 first_option,
+                           u8 second_option, Bounds0808F414 *parts);
 
-typedef struct SceneWalkLocals {
-    s16 xOffset, yOffset;
-    s16 projectedX, projectedY, projectedDepth;
-    u16 alignment;
-    SceneNode *volatile tail;
-    SceneNode *volatile root;
-    volatile u32 rebuiltCount;
-} SceneWalkLocals;
-typedef char SceneWalkLayoutCheck[sizeof(SceneWalkLocals) == 24 ? 1 : -1];
-
-typedef u32 (*SceneRectProjector)(const void *, s32, s32, u8, u8, ProjectedRect *);
-extern SceneRectProjector sceneRectProjector;
-extern const void *ReadSceneHandle(const void *handle);
-extern void ReadSceneOffsets(const void *object, s16 *x, s16 *y);
-extern void QuerySceneDescriptors(s16 x, s16 height, s16 y, s16 xOffset, s16 yOffset,
-                                  const void *descriptor, u8 *out, u8 modeA, u8 modeB);
-extern void ProjectSceneCoordinates(s16 x, s16 height, s16 y,
-                                    s16 *outX, s16 *outY, s16 *outDepth);
-
-void GatherProjectedSceneNodes(SceneNode *root, SceneNode **head)
-    __asm__("CoreFrontier_0008F414");
-void GatherProjectedSceneNodes(SceneNode *root, SceneNode **head)
+void func_0808F414(Node0808F414 *node, Node0808F414 **head)
 {
-    SceneWalkLocals locals;
-    SceneNode *node = root;
-    register SceneNode **retainedHead __asm__("sl");
-    SceneNode *previous;
+    Node0808F414 *last;
+    Node0808F414 *prev;
+    Node0808F414 *root;
+    s16 count;
 
-    KEEP_LOW(node);
-    retainedHead = head;
-    __asm__("" : "+r"(retainedHead));
-    locals.rebuiltCount = 0;
-    previous = (SceneNode *)-1;
-    locals.root = node;
-    {
-        register SceneNode *initialTail __asm__("r1") = 0;
+    count = 0;
+    prev = (Node0808F414 *)-1;
+    root = node;
+    last = 0;
 
-        __asm__("" : "+l"(initialTail));
-        locals.tail = initialTail;
-    }
-
-walk:
-    if (node != 0) {
-        register SceneNode *child __asm__("r1");
-        u16 flags;
-
-        {
-            register u32 childOffset __asm__("r3") = NODE_OFFSET(child);
-
-            register SceneNode **childSlot __asm__("r0");
-
-            KEEP_LOW(childOffset);
-            childSlot = (SceneNode **)((u8 *)node + childOffset);
-            KEEP_LOW(childSlot);
-            child = *childSlot;
-            KEEP_LOW(child);
+    while (node != 0) {
+        if (node->child != 0 && node->child != prev && node->next != prev) {
+            prev = node;
+            node = node->child;
+            continue;
         }
-        if (child != 0 && child != previous) {
-            register u32 siblingOffset __asm__("r4") = NODE_OFFSET(sibling);
+        if (node->next != prev) {
+            if (node->shape != node->pending_shape || (node->flags & 0x21) != 1
+                || (count <= 1 && !(node->flags & 2))) {
+                node->shape = node->pending_shape;
+                if (node->shape != 0) {
+                    s16 offset_x = 0, offset_y = 0;
+                    s16 screen_x, screen_y, depth;
+                    s32 i;
+                    Bounds0808F414 *part;
 
-            register SceneNode **siblingSlot __asm__("r0");
+                    if (node->source != 0)
+                        func_08021D48(func_08021D9C(node->source), &offset_x, &offset_y);
+                    func_0801EC78(node->x, node->y, node->z, offset_x, offset_y,
+                                  node->shape, node->results, node->option_14,
+                                  node->option_15);
+                    node->flags |= 3;
+                    func_0801C918(node->x, node->y, node->z, &screen_x, &screen_y, &depth);
+                    node->part_count = data_08394020(node->shape, screen_x + offset_x,
+                                                     screen_y + offset_y, node->option_14,
+                                                     node->option_15, node->parts);
+                    part = node->parts;
+                    node->bounds->left = part->left;
+                    node->bounds->right = part->right;
+                    node->bounds->top = part->top;
+                    node->bounds->bottom = part->bottom;
+                    part++;
+                    for (i = 1; i < node->part_count; i++, part++) {
+                        SET_MIN(node->bounds->left, node->bounds->left, part->left);
+                        SET_MIN(node->bounds->top, node->bounds->top, part->top);
+                        SET_MAX(node->bounds->right, node->bounds->right, part->right);
+                        SET_MAX(node->bounds->bottom, node->bounds->bottom, part->bottom);
+                    }
+                    node->flags &= ~0x20;
+                    count++;
+                }
+            }
 
-            KEEP_LOW(siblingOffset);
-            siblingSlot = (SceneNode **)((u8 *)node + siblingOffset);
-            KEEP_LOW(siblingSlot);
-            if (*siblingSlot == previous)
-                goto backtrack;
-            previous = node;
-            node = child;
-            goto walk;
-        }
-        {
-            register u32 siblingOffset __asm__("r5") = NODE_OFFSET(sibling);
-
-            register SceneNode **siblingSlot __asm__("r0");
-
-            KEEP_LOW(siblingOffset);
-            siblingSlot = (SceneNode **)((u8 *)node + siblingOffset);
-            KEEP_LOW(siblingSlot);
-            if (*siblingSlot == previous)
-                goto backtrack;
-        }
-        {
-            register u32 cachedOffset __asm__("r6") = NODE_OFFSET(cachedDescriptor);
-
-            register const void **firstSlot __asm__("r0");
-            register const void **wantedSlot __asm__("r1");
-            register u32 wantedOffset __asm__("r2");
-            register const void *current __asm__("r2");
-            register const void *wanted __asm__("r0");
-
-            KEEP_LOW(cachedOffset);
-            firstSlot = (const void **)((u8 *)node + cachedOffset);
-            KEEP_LOW(firstSlot);
-            wantedOffset = NODE_OFFSET(requestedDescriptor);
-            KEEP_LOW(wantedOffset);
-            wantedSlot = (const void **)((u8 *)node + wantedOffset);
-            KEEP_LOW(wantedSlot);
-            current = *firstSlot;
-            KEEP_LOW(current);
-            wanted = *wantedSlot;
-            KEEP_LOW(wanted);
-            if (current != wanted)
-                goto rebuild;
-        }
-        flags = node->flags;
-        if ((flags & 33) == 1) {
-            register u32 rawCount __asm__("r3") = locals.rebuiltCount;
-
-            register s32 signedCount __asm__("r0");
-
-            KEEP_LOW(rawCount);
-            signedCount = (s16)rawCount;
-            KEEP_LOW(signedCount);
-            if (signedCount > 1) {
-                goto append;
-            } else {
-                register u32 activeBit __asm__("r0") = 2;
-                register u32 flagBits __asm__("r1") = flags;
-
-                __asm__("" : "+l"(activeBit), "+l"(flagBits));
-                activeBit &= flagBits;
-                KEEP_LOW(activeBit);
-                if (activeBit != 0)
-                    goto append;
+            if (*head == 0)
+                *head = node;
+            else
+                last->link = node;
+            last = node;
+            if (node->next != 0) {
+                prev = node;
+                node = node->next;
+                continue;
             }
         }
-
-rebuild:
-        {
-            register u32 cacheAddress __asm__("r4") =
-                (u32)&((SceneNode *)0)->cachedDescriptor;
-            register const void **cachedSlot __asm__("r9");
-            register u32 requestOffset __asm__("r5");
-            register const void *requested __asm__("r0");
-            const void **writeSlot;
-
-            __asm__("" : "+l"(cacheAddress));
-            cacheAddress += (u32)node;
-            __asm__("" : "+l"(cacheAddress));
-            writeSlot = (const void **)cacheAddress;
-            cachedSlot = writeSlot;
-            __asm__("" : "+r"(cachedSlot));
-            requestOffset = NODE_OFFSET(requestedDescriptor);
-            KEEP_LOW(requestOffset);
-            {
-                register const void **requestedSlot __asm__("r0");
-
-                requestedSlot = (const void **)((u8 *)node + requestOffset);
-                KEEP_LOW(requestedSlot);
-                requested = *requestedSlot;
-            }
-            __asm__("" : "+l"(requested));
-            *writeSlot = requested;
-            if (requested != 0) {
-                ProjectedRect *sample;
-                ProjectedRect *bounds;
-                register u32 boundsOffset __asm__("r6");
-                s32 ordinal;
-                u32 countBeforeMerge;
-                register u8 *countSlot __asm__("r2");
-                register s32 firstCount __asm__("r3");
-                register s32 nextCount __asm__("r1");
-                u32 projectedCount;
-                register s16 *yOffsetOut __asm__("r8");
-                register s16 *initialYOut __asm__("r6");
-                register u32 initialOffset __asm__("r0");
-                register s16 *projectionXOut __asm__("r4");
-                register s16 *projectionYOut __asm__("r5");
-                register s32 xInput __asm__("r0");
-                register s32 heightInput __asm__("r1");
-                register s32 yInput __asm__("r2");
-
-                initialOffset = 0;
-                /* The original resets the dead saved r4 before the first write. */
-                __asm__ volatile("movs r4, #0" : "+l"(initialOffset) : : "r4", "cc");
-                {
-                    register s16 *initialXOut __asm__("r1") = &locals.xOffset;
-
-                    /* This independent OUT is the address of the first store. */
-                    __asm__("" : "+l"(initialXOut));
-                    *initialXOut = initialOffset;
-                }
-                {
-                    enum { OUTGOING_ARGUMENT_BYTES = 20 };
-                    register u32 ySlotOffset __asm__("r6") =
-                        OUTGOING_ARGUMENT_BYTES + (u32)&((SceneWalkLocals *)0)->yOffset;
-
-                    /* Fixed 44-byte frame: this high add reads SP without changing it. */
-                    __asm__("add %0, sp" : "+l"(ySlotOffset));
-                    initialYOut = (s16 *)ySlotOffset;
-                    __asm__("" : "+l"(initialYOut));
-                }
-                yOffsetOut = initialYOut;
-                __asm__("" : "+r"(yOffsetOut));
-                *initialYOut = initialOffset;
-                if (node->handle != 0)
-                    ReadSceneOffsets(ReadSceneHandle(node->handle), &locals.xOffset, yOffsetOut);
-                QuerySceneDescriptors(node->x, node->height, node->y, locals.xOffset,
-                    ({
-                        register s16 *offsetAddress __asm__("r6") = yOffsetOut;
-
-                        KEEP_LOW(offsetAddress);
-                        *offsetAddress;
-                    }), ({
-                        register const void **descriptorAddress __asm__("r6") = cachedSlot;
-
-                        KEEP_LOW(descriptorAddress);
-                        *descriptorAddress;
-                    }), node->queryResults, node->modeA, node->modeB);
-                {
-                    register u32 flagBits __asm__("r0") = node->flags;
-                    register u32 setBits __asm__("r1");
-
-                    KEEP_LOW(flagBits);
-                    setBits = 3;
-                    KEEP_LOW(setBits);
-                    flagBits |= setBits;
-                    KEEP_LOW(flagBits);
-                    node->flags = flagBits;
-                }
-                xInput = node->x;
-                heightInput = node->height;
-                yInput = node->y;
-                projectionXOut = &locals.projectedX;
-                projectionYOut = &locals.projectedY;
-                __asm__("" : "+l"(projectionXOut), "+l"(projectionYOut)
-                           : "l"(xInput), "l"(heightInput), "l"(yInput));
-                ProjectSceneCoordinates(xInput, heightInput, yInput,
-                                        projectionXOut, projectionYOut, &locals.projectedDepth);
-                {
-                    register SceneRectProjector *projectorSlot __asm__("r6") = &sceneRectProjector;
-                    register const void **descriptorSlot __asm__("r1");
-                    register const void *descriptor __asm__("r0");
-                    register s32 screenX __asm__("r1");
-                    register s32 offsetX __asm__("r2");
-                    register s32 screenY __asm__("r2");
-                    register s16 *offsetYSlot __asm__("r5");
-                    register s32 offsetY __asm__("r3");
-
-                    KEEP_LOW(projectorSlot);
-                    descriptorSlot = cachedSlot;
-                    KEEP_LOW(descriptorSlot);
-                    descriptor = *descriptorSlot;
-                    KEEP_LOW(descriptor);
-                    screenX = *projectionXOut;
-                    KEEP_LOW(screenX);
-                    offsetX = locals.xOffset;
-                    KEEP_LOW(offsetX);
-                    screenX += offsetX;
-                    KEEP_LOW(screenX);
-                    screenY = *projectionYOut;
-                    KEEP_LOW(screenY);
-                    offsetYSlot = yOffsetOut;
-                    KEEP_LOW(offsetYSlot);
-                    offsetY = *offsetYSlot;
-                    KEEP_LOW(offsetY);
-                    screenY += offsetY;
-                    KEEP_LOW(screenY);
-                    projectedCount = (*projectorSlot)(descriptor, screenX, screenY, node->modeA,
-                                                     node->modeB, node->rectangles);
-                }
-                countSlot = &node->rectCount;
-                KEEP_LOW(countSlot);
-                *countSlot = projectedCount;
-                sample = node->rectangles;
-                boundsOffset = (u32)&((SceneNode *)0)->bounds;
-                __asm__("" : "+l"(boundsOffset));
-                bounds = (ProjectedRect *)((u8 *)node + boundsOffset);
-                bounds->minY = sample->minY;
-                bounds->maxY = sample->maxY;
-                bounds->minX = sample->minX;
-                bounds->maxX = sample->maxX;
-                sample++;
-                ordinal = 1;
-                {
-                    register u32 countAtMerge __asm__("r1") = locals.rebuiltCount;
-
-                    KEEP_LOW(countAtMerge);
-                    countAtMerge <<= 16;
-                    KEEP_LOW(countAtMerge);
-                    countBeforeMerge = countAtMerge;
-                }
-                firstCount = *(volatile u8 *)countSlot;
-                KEEP_LOW(firstCount);
-                if (ordinal < firstCount) {
-                    ProjectedRect *firstLane;
-
-                    __asm__("" : "+l"(boundsOffset));
-                    firstLane = (ProjectedRect *)((u8 *)node + boundsOffset);
-                    do {
-                        register ProjectedRect *mergeBounds __asm__("r3");
-
-                        MERGE_RECT_EDGE(firstLane, sample, minY, >=);
-                        KEEP_LOW(boundsOffset);
-                        mergeBounds = (ProjectedRect *)((u8 *)node + boundsOffset);
-                        KEEP_LOW(mergeBounds);
-                        MERGE_RECT_EDGE(mergeBounds, sample, minX, >=);
-                        KEEP_LOW(boundsOffset);
-                        mergeBounds = (ProjectedRect *)((u8 *)node + boundsOffset);
-                        KEEP_LOW(mergeBounds);
-                        MERGE_RECT_EDGE(mergeBounds, sample, maxY, <=);
-                        KEEP_LOW(boundsOffset);
-                        mergeBounds = (ProjectedRect *)((u8 *)node + boundsOffset);
-                        KEEP_LOW(mergeBounds);
-                        MERGE_RECT_EDGE(mergeBounds, sample, maxX, <=);
-                        {
-                            register s32 nextOrdinalStep __asm__("r0") = 1;
-
-                            KEEP_LOW(nextOrdinalStep);
-                            ordinal += nextOrdinalStep;
-                        }
-                        sample++;
-                        nextCount = *(volatile u8 *)countSlot;
-                        KEEP_LOW(nextCount);
-                    } while (ordinal < nextCount);
-                }
-                {
-                    register u32 flagBits __asm__("r0") = node->flags;
-                    register u32 clearBits __asm__("r2") = 0xFFDF;
-                    register u32 clearMask __asm__("r1");
-
-                    __asm__("" : "+l"(flagBits), "+l"(clearBits));
-                    clearMask = clearBits;
-                    __asm__("" : "+l"(clearMask));
-                    flagBits &= clearMask;
-                    __asm__("" : "+l"(flagBits));
-                    node->flags = flagBits;
-                }
-                locals.rebuiltCount = (countBeforeMerge + 0x10000u) >> 16;
-            }
-        }
-append:
-        {
-            register SceneNode **outputHead __asm__("r3") = retainedHead;
-
-            KEEP_LOW(outputHead);
-            if (*outputHead == 0) {
-                *outputHead = node;
-            } else {
-                register SceneNode *tail __asm__("r4") = locals.tail;
-                register u32 linkOffset __asm__("r5");
-                register SceneNode **link __asm__("r0");
-
-                KEEP_LOW(tail);
-                linkOffset = NODE_OFFSET(outputNext);
-                KEEP_LOW(linkOffset);
-                link = (SceneNode **)((u8 *)tail + linkOffset);
-                KEEP_LOW(link);
-                *link = node;
-            }
-        }
-        locals.tail = node;
-
-        {
-            register u32 siblingOffset __asm__("r6") = NODE_OFFSET(sibling);
-            register SceneNode **siblingSlot __asm__("r0");
-            SceneNode *sibling;
-
-            KEEP_LOW(siblingOffset);
-            siblingSlot = (SceneNode **)((u8 *)node + siblingOffset);
-            KEEP_LOW(siblingSlot);
-            sibling = *siblingSlot;
-            if (sibling != 0) {
-                previous = node;
-                node = sibling;
-                goto walk;
-            }
-        }
-backtrack:
-        if (node != locals.root) {
-            register u32 parentOffset __asm__("r1");
-            register SceneNode **parentSlot __asm__("r0");
-
-            previous = node;
-            parentOffset = NODE_OFFSET(parent);
-            KEEP_LOW(parentOffset);
-            parentSlot = (SceneNode **)((u8 *)previous + parentOffset);
-            KEEP_LOW(parentSlot);
-            node = *parentSlot;
-            goto walk;
-        }
+        if (node == root)
+            break;
+        prev = node;
+        node = node->parent;
     }
 }

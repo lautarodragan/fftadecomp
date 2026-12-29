@@ -1,54 +1,64 @@
-#include "ffta/unsigned_types.h"
-extern const u32 SceneRelativeBook[];
-extern u8 EwramSceneState[];
-extern u8 *LookupSceneScriptRecord(u32);
-extern u32 UnsignedRemainder(u32, u32);
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08009A24.c
+ * Original SHA-256: 7fc559b8ddbf5a9f33b8a50b7287716ad3905f43fc413bc6cef9f9ddf3783ef8
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
-static inline u16 CurrentSceneRecordId(void)
+typedef struct {
+    u8 field_00;
+    u8 field_01;
+    u8 field_02;
+    u8 unknown_03;
+} Entry08009A14;
+
+typedef struct {
+    u8 unknown_0000[0x2192];
+    u16 current;
+    u8 unknown_2194[0x3C2A - 0x2194];
+    u8 index;
+} State08009A24;
+
+/* Archive entry 0x3D (g_table_089C1484 + 0x30D38) is itself a table of 26 word
+ * offsets, each measured from the start of g_table_089C1484; its first offset,
+ * 0x30DA0, is where the 26 words end.  The ROM indexes it base first
+ * (`adds r0, r4, r0` at 0x08009A72), while the archive's own offset table is
+ * indexed offset first (`adds r0, r0, r6` at 0x08009A48). */
+typedef struct {
+    u32 offsets[26];
+} Bank08009A24;
+
+extern State08009A24 g_state_02000000;
+extern const u8 g_table_089C1484[];
+
+const Entry08009A14 *func_08009A14(u16 index);
+
+/* Target [0x08009A24, 0x08009A90), 108 complete bytes:
+ * 70b50004050cef2d03d9aa20fff7f0ff05e01248124940180088fff7e9ff8178
+ * 8800104e801900688419ef2d12d83d2910d10a480c4940180078002802d00138
+ * 0006000e0a2139f121f80006800d201800688419201c70bc02bc084700000002
+ * 9221000084149c082a3c0000
+ */
+const u8 *func_08009A24(u16 index)
 {
-    register u32 root __asm__("r0") = (u32)EwramSceneState;
-    register u32 offset __asm__("r1") = 0x2192;
-    __asm__("" : "+r"(root), "+r"(offset));
-    return *(u16 *)(root + offset);
-}
-static inline u32 CurrentScenePageCounter(void)
-{
-    register u32 root __asm__("r0") = (u32)EwramSceneState;
-    register u32 offset __asm__("r1") = 0x3C2A;
-    __asm__("" : "+r"(root), "+r"(offset));
-    return *(u8 *)(root + offset);
-}
-const u8 *LookupSceneRelativeText(u32 incoming) __asm__("Remaining38_00009A24");
-const u8 *LookupSceneRelativeText(u32 incoming)
-{
-    register u32 selector __asm__("r5") = (u16)incoming;
-    const u8 *record;
-    u32 page;
-    register u32 page_byte_offset __asm__("r0");
-    register const u32 *book __asm__("r6");
-    const u8 *text;
-    __asm__("" : "+r"(selector));
-    if (selector > 239)
-        record = LookupSceneScriptRecord(170);
+    const Entry08009A14 *entry;
+    const u8 *result;
+    u8 value;
+
+    if (index >= 0xF0)
+        entry = func_08009A14(0xAA);
     else
-        record = LookupSceneScriptRecord(CurrentSceneRecordId());
-    page = record[2];
-    page_byte_offset = page << 2;
-    __asm__("" : "+r"(page_byte_offset));
-    book = SceneRelativeBook;
-    __asm__("" : "+r"(book));
-    text = (const u8 *)(*(const u32 *)(page_byte_offset + (u32)book) + (u32)book);
-    if (selector <= 239 && page == 61) {
-        u32 counter = CurrentScenePageCounter();
-        u32 child;
-        register u32 child_address __asm__("r0");
-        if (counter != 0)
-            counter = (u8)(counter - 1);
-        child = (u8)UnsignedRemainder(counter, 10);
-        child_address = child * 4;
-        __asm__(".Lw4_09a24_child_add_begin:\n\tadd %0,%1,%0\n.Lw4_09a24_child_add_end:"
-                : "+l"(child_address) : "l"((u32)text) : "cc");
-        text = (const u8 *)(*(const u32 *)child_address + (u32)book);
+        entry = func_08009A14(g_state_02000000.current);
+
+    result = g_table_089C1484 + ((const u32 *)g_table_089C1484)[entry->field_02];
+    if (index < 0xF0 && entry->field_02 == 0x3D) {
+        value = g_state_02000000.index;
+        if (value != 0)
+            value--;
+        result = g_table_089C1484 + ((const Bank08009A24 *)result)->offsets[value / 10];
     }
-    return text;
+    return result;
 }

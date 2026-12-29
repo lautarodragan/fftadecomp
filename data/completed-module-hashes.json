@@ -807,6 +807,12 @@
       "sha256": "65922cc303e542ca1f25c1b58511f0e5bc68b0eefdb4066cf9bf9ad195630f6a"
     },
     {
+      "name": "func_08003F10",
+      "rom_offset": 16144,
+      "original_bytes": 2992,
+      "sha256": "8bc78062a15e1f5b108aba05aaace4d356caae1fa8a5610c45676c46f3d633c0"
+    },
+    {
       "name": "UpstreamEntry_004AC0",
       "rom_offset": 19136,
       "original_bytes": 220,
@@ -883,6 +889,18 @@
       "rom_offset": 21460,
       "original_bytes": 50,
       "sha256": "098dba60b397d8344dd4c633ef4e22f672a88c9d688ab00800754ddc88ae954a"
+    },
+    {
+      "name": "func_08005408",
+      "rom_offset": 21512,
+      "original_bytes": 28,
+      "sha256": "ddfe757da4fd7f8241c1a638f0f3e859ca8cb0fd1fd69fa2daa5f579ae865429"
+    },
+    {
+      "name": "func_08005424",
+      "rom_offset": 21540,
+      "original_bytes": 24,
+      "sha256": "3f3a288f9bff9f711665366312fcce6ec373cdfab2469e3c8bca3a8361f6315d"
     },
     {
       "name": "CoreFrontier_0000543C",
@@ -1021,6 +1039,18 @@
       "rom_offset": 23604,
       "original_bytes": 24,
       "sha256": "7fee90067f24b703cb2863e6902edb735918a714b93b6a93e56e198be17072a0"
+    },
+    {
+      "name": "func_08005C4C",
+      "rom_offset": 23628,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_08005C50",
+      "rom_offset": 23632,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
       "name": "ExpandStreamChunk_08005C54",
@@ -1275,6 +1305,18 @@
       "sha256": "e2282056fb7629c1349bf86ea51de56439b4bd6d9deb682033476d4260d2683d"
     },
     {
+      "name": "func_080071A0",
+      "rom_offset": 29088,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_080071A4",
+      "rom_offset": 29092,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
       "name": "FindIndexedArchiveRecord",
       "rom_offset": 29096,
       "original_bytes": 60,
@@ -1291,6 +1333,12 @@
       "rom_offset": 29160,
       "original_bytes": 76,
       "sha256": "b9755d10f269f53300df435c0746d0591bc410b0c7bcb335a7c16adccecf2bca"
+    },
+    {
+      "name": "func_08007234",
+      "rom_offset": 29236,
+      "original_bytes": 14,
+      "sha256": "b5e2ad1b420a16a62279f48101905122c94aa2cef38c6f5940d4502ffab3d5ee"
     },
     {
       "name": "Upstream351_08007244",
@@ -1581,6 +1629,12 @@
       "sha256": "44bf25879e0e8b0f6ec13a0fbcf6b17362995c521d01f8c61a97b0d50514f0bc"
     },
     {
+      "name": "func_08009888",
+      "rom_offset": 39048,
+      "original_bytes": 60,
+      "sha256": "95513bedaf3eb0ddcd76820cdd1c985ac48038e109172aa94e5eb9d6eaca4ce2"
+    },
+    {
       "name": "IsolatedCore57_000098C4",
       "rom_offset": 39108,
       "original_bytes": 48,
@@ -1747,6 +1801,12 @@
       "rom_offset": 41300,
       "original_bytes": 84,
       "sha256": "de7ef581374fcae826b006104c6b280dbbfd0896625b354e22ccee475f3e8041"
+    },
+    {
+      "name": "func_0800A1A8",
+      "rom_offset": 41384,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
       "name": "IsolatedCore57_0000A1AC",
@@ -1975,6 +2035,12 @@
       "rom_offset": 46204,
       "original_bytes": 236,
       "sha256": "83d1d9c4e6718945a55dd83c13ffd780588d207dc0cb827a4c0d223fca106dad"
+    },
+    {
+      "name": "func_0800B568",
+      "rom_offset": 46440,
+      "original_bytes": 1528,
+      "sha256": "672a048eb285eb23d6fa1699409fe8f75bded5ee4b7f1ccf0b83bc7da1edd875"
     },
     {
       "name": "ParityUpstream_0800BB60",
@@ -2277,6 +2343,18 @@
       "sha256": "89351cbfdec24e17ebbcda384e03ef1d3483ca33a039b9615dbcfc1b2fe3ad2f"
     },
     {
+      "name": "func_0800C344",
+      "rom_offset": 49988,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_0800C348",
+      "rom_offset": 49992,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
       "name": "func_0800C34C",
       "rom_offset": 49996,
       "original_bytes": 128,
@@ -2293,6 +2371,12 @@
       "rom_offset": 50356,
       "original_bytes": 320,
       "sha256": "c6d6ae60535de05d825bbee9eee235c75d08b321162757be40dcb5fba421c9a4"
+    },
+    {
+      "name": "func_0800C5F4",
+      "rom_offset": 50676,
+      "original_bytes": 12,
+      "sha256": "f58f9161d32bf0a7ddd8a64a02a488d5e08a319edd7e33e2853594fbdc015999"
     },
     {
       "name": "func_0800C600",
@@ -2349,6 +2433,18 @@
       "sha256": "9879cdd61a0e6ea0263ca5c06aeb7f79d0d3c64c2be3a8db8a7d237d8131679f"
     },
     {
+      "name": "func_0800C718",
+      "rom_offset": 50968,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_0800C71C",
+      "rom_offset": 50972,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
       "name": "Buffer55_0000C720",
       "rom_offset": 50976,
       "original_bytes": 226,
@@ -2359,6 +2455,12 @@
       "rom_offset": 51204,
       "original_bytes": 480,
       "sha256": "4b7ceb147f4abc9eff443c5926649876170d9ec718fd376182b44d87984947ab"
+    },
+    {
+      "name": "func_0800CC8C",
+      "rom_offset": 52364,
+      "original_bytes": 380,
+      "sha256": "3a4f66e26915a587a2addb9f65e53c4c4fe473060cad33ff4337bd18b2c64e05"
     },
     {
       "name": "Source52_0000CE08",
@@ -2613,6 +2715,12 @@
       "sha256": "a47e5f64cc65775cf327f81c9537c8223ea737e394f7997be1ce4b9fe9474118"
     },
     {
+      "name": "func_0800E110",
+      "rom_offset": 57616,
+      "original_bytes": 144,
+      "sha256": "b26cfdba7222495acbcf9d9bc850e70558095f619ef20b07ccdb7e0aed114a0c"
+    },
+    {
       "name": "func_0800E1A0",
       "rom_offset": 57760,
       "original_bytes": 200,
@@ -2787,6 +2895,12 @@
       "sha256": "16c194475c12923b1008cbf4b7f3a1e5c3f000fff89f2488d0681ef6b26c7b43"
     },
     {
+      "name": "func_080100E0",
+      "rom_offset": 65760,
+      "original_bytes": 44,
+      "sha256": "d5ddff8ed1a5efc2da7153d81ffd6d58dc80cd09266955ad9ace5be6a2dd30f9"
+    },
+    {
       "name": "func_0801010C",
       "rom_offset": 65804,
       "original_bytes": 82,
@@ -2847,10 +2961,34 @@
       "sha256": "e23a8a33189d7c39b03d43528c23127082efdf0b72da6cf2e6e8a2487db71e4c"
     },
     {
+      "name": "func_080104C0",
+      "rom_offset": 66752,
+      "original_bytes": 84,
+      "sha256": "fe477fb1619c76e64f11e3a3641b0751403951bbd748efe31c1e6013a50019f4"
+    },
+    {
       "name": "UpstreamEntry_010514",
       "rom_offset": 66836,
       "original_bytes": 76,
       "sha256": "114d001fda6892ef4824b12198b7b05d69ef5af0d2cb59b6c9fd1a53f5951855"
+    },
+    {
+      "name": "func_08010560",
+      "rom_offset": 66912,
+      "original_bytes": 28,
+      "sha256": "9d6b9d40e29bba69227612979d0ec5f105455d08775715817b3325c8ca0b302f"
+    },
+    {
+      "name": "func_0801057C",
+      "rom_offset": 66940,
+      "original_bytes": 32,
+      "sha256": "82be37117a751add285db4ef7eb99717ec903d849282594f9026260e345bc50c"
+    },
+    {
+      "name": "func_0801059C",
+      "rom_offset": 66972,
+      "original_bytes": 28,
+      "sha256": "47dde2fef5bc7280735ac97ce09f2778a6686d69f86501bc535b6cea786f0d2b"
     },
     {
       "name": "func_080105B8",
@@ -2937,6 +3075,12 @@
       "sha256": "4dd2e339fb08372559886588a1253d969029b0e68810d44d841aaa5bc2f9014b"
     },
     {
+      "name": "func_08011004",
+      "rom_offset": 69636,
+      "original_bytes": 12,
+      "sha256": "009abdff27e1bfd13e344c132815957afe4cee5c6e980f1ae6328acbad05a1cb"
+    },
+    {
       "name": "Source52_00011010",
       "rom_offset": 69648,
       "original_bytes": 4,
@@ -2959,6 +3103,12 @@
       "rom_offset": 69684,
       "original_bytes": 8,
       "sha256": "a66a166117c6ac50291a8c637ae31d956c2acdb1d22fb09436384a12f0438d8c"
+    },
+    {
+      "name": "func_0801103C",
+      "rom_offset": 69692,
+      "original_bytes": 4,
+      "sha256": "a9ad3bb68650bbaa76895a0458547ea3deeaaba9ca967e3008bb12dd9982349c"
     },
     {
       "name": "sub_08011040",
@@ -2997,6 +3147,18 @@
       "sha256": "06cbd9425724a0c943c9faaf859644830ca8f000896a677e461bb873ae91764e"
     },
     {
+      "name": "func_08011108",
+      "rom_offset": 69896,
+      "original_bytes": 6,
+      "sha256": "23083625c01e114eaa17f745384c5638ee11f07956617010139defa172593554"
+    },
+    {
+      "name": "func_08011110",
+      "rom_offset": 69904,
+      "original_bytes": 6,
+      "sha256": "b4db2255a18f92625aa70a07b03d27fef8d43723e34e8017ad3fd27d3bcf834e"
+    },
+    {
       "name": "Source52_00011118",
       "rom_offset": 69912,
       "original_bytes": 6,
@@ -3033,16 +3195,40 @@
       "sha256": "05bfbb60410f58060fa20fd8959ffe0832773c7ee3ad3f1f8e654c1e032cb7cb"
     },
     {
+      "name": "func_08011148",
+      "rom_offset": 69960,
+      "original_bytes": 6,
+      "sha256": "cf241e1c9e4c153f477f80c72664aa2c19df6ba5cad83142987f296cdc00ea10"
+    },
+    {
       "name": "Source52_00011150",
       "rom_offset": 69968,
       "original_bytes": 4,
       "sha256": "581e9ec0636be531cc1614262eca56bf773fbce514c23f69ac5c44c411ac3df5"
     },
     {
+      "name": "func_08011154",
+      "rom_offset": 69972,
+      "original_bytes": 6,
+      "sha256": "d72029d0923b49d77278400bc9dc76735b9f0f9b932b5d4d1d9486c9590ccc55"
+    },
+    {
       "name": "Source52_0001115C",
       "rom_offset": 69980,
       "original_bytes": 36,
       "sha256": "a4e60e15ef2b47dd7a055b2dfb52b580801ea09cde3ed7347d6ab6f3e18a8d34"
+    },
+    {
+      "name": "func_08011180",
+      "rom_offset": 70016,
+      "original_bytes": 8,
+      "sha256": "637741cfb4126e105ec8f782dd756e11a52a61bae1d1ddb76c1de2d26e6e951b"
+    },
+    {
+      "name": "func_08011188",
+      "rom_offset": 70024,
+      "original_bytes": 14,
+      "sha256": "008575483ce989ef327f783489218d36617a6b64fad2fb283b0b3bf092d8adb6"
     },
     {
       "name": "Source52_00011198",
@@ -3205,6 +3391,18 @@
       "rom_offset": 71440,
       "original_bytes": 52,
       "sha256": "e657ae51a91553db500cb042a02ffa356609c8bedc4bfe2e6b14428be8921f20"
+    },
+    {
+      "name": "func_08011744",
+      "rom_offset": 71492,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_08011748",
+      "rom_offset": 71496,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
       "name": "SceneTaskDependency_0001174C",
@@ -3615,10 +3813,22 @@
       "sha256": "c448ec2ea61a38f4e6ffafa5303d4fa8c75b812c720868966bb7960274aad5fe"
     },
     {
+      "name": "func_08015110",
+      "rom_offset": 86288,
+      "original_bytes": 652,
+      "sha256": "6e3fc4e251d30f4d5c882864a74935b9159d14a1097886f6a26923e23c6a2889"
+    },
+    {
       "name": "RenderEncodedTextCenteredInWidth",
       "rom_offset": 86940,
       "original_bytes": 96,
       "sha256": "9453f1777ca961f9500e00bfabc5dd9412ba349cdcdb6138487150c4d5ae2258"
+    },
+    {
+      "name": "func_080153FC",
+      "rom_offset": 87036,
+      "original_bytes": 218,
+      "sha256": "d5c4c237cd5aa35fe20b68ab2a0d59c0753a0dcbfd267651d11a4ed832974530"
     },
     {
       "name": "func_080157A8",
@@ -4023,10 +4233,22 @@
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
+      "name": "func_08017FC0",
+      "rom_offset": 98240,
+      "original_bytes": 2,
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
       "name": "func_08017FC4",
       "rom_offset": 98244,
       "original_bytes": 30,
       "sha256": "3255b1d9b7eb83504bddcfbce95231d7982338cbba8d080851bcfd3b6435400f"
+    },
+    {
+      "name": "func_08017FE4",
+      "rom_offset": 98276,
+      "original_bytes": 4,
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
     },
     {
       "name": "CoreFrontier_00017FE8",
@@ -4509,6 +4731,12 @@
       "sha256": "d0ced86e95f012d7e2e80307c299fad3f0bf9188ce876e88b7e3f06ba0c0ab6c"
     },
     {
+      "name": "func_0801AD54",
+      "rom_offset": 109908,
+      "original_bytes": 12,
+      "sha256": "a2fd2fe5da5afc5c256c829184e7515d067ac70a5aef13cc0231153995194df2"
+    },
+    {
       "name": "func_0801AD60",
       "rom_offset": 109920,
       "original_bytes": 68,
@@ -4519,6 +4747,18 @@
       "rom_offset": 109988,
       "original_bytes": 60,
       "sha256": "a43161883abd91f8ab55825a233b6318f79677b1815a46d1f2a9b59d54a644f8"
+    },
+    {
+      "name": "func_0801ADE0",
+      "rom_offset": 110048,
+      "original_bytes": 20,
+      "sha256": "5ee0d3625d297044b7cab6d99191aff7b622e7a29abd11cc80cb0fd684a518b0"
+    },
+    {
+      "name": "func_0801ADF4",
+      "rom_offset": 110068,
+      "original_bytes": 12,
+      "sha256": "76a85b783169c4303236a24aca9b0d7dd7747c2e16dadc3f1b6372d6361560e6"
     },
     {
       "name": "CoreGlobal36_0001AE00",
@@ -4557,6 +4797,12 @@
       "sha256": "613a5968155740d14a6cbb90ae992463e592a360ce66554aba62c5336c8ccda6"
     },
     {
+      "name": "func_0801AE8C",
+      "rom_offset": 110220,
+      "original_bytes": 16,
+      "sha256": "feacbd871a7d3b8621d04bb288e7dcecefafa3a960367da9ebe3671d77945a53"
+    },
+    {
       "name": "func_0801AE9C",
       "rom_offset": 110236,
       "original_bytes": 46,
@@ -4573,6 +4819,12 @@
       "rom_offset": 110344,
       "original_bytes": 1740,
       "sha256": "1e14a6ded2344fe0e6d0d5d633164f08bd8f941f695a51c655efab14f4bba47f"
+    },
+    {
+      "name": "func_0801B5D4",
+      "rom_offset": 112084,
+      "original_bytes": 92,
+      "sha256": "2ca6ebca1fa18f4efe56bce28935959afcd1f06a96aaf547a3841f7f6649aee2"
     },
     {
       "name": "Registered39_0001B630",
@@ -4683,6 +4935,12 @@
       "sha256": "d64972751db4979e22597ea82c3f9e66cf82494694953b70f0a1d3d9d323c615"
     },
     {
+      "name": "func_0801BDA4",
+      "rom_offset": 114084,
+      "original_bytes": 12,
+      "sha256": "0c87ebb3d18c99cc8e0a073aa855ea518ff77bfaf652798c3da9bd4c52549b48"
+    },
+    {
       "name": "CoreFrontier_0001BDB0",
       "rom_offset": 114096,
       "original_bytes": 12,
@@ -4729,6 +4987,12 @@
       "rom_offset": 117368,
       "original_bytes": 32,
       "sha256": "dbde99fd245e7c42708043685bb3836d3d84a6baa034ba92cb9fdd062ac9a273"
+    },
+    {
+      "name": "func_0801CA98",
+      "rom_offset": 117400,
+      "original_bytes": 32,
+      "sha256": "54edd6acfc649a40e56c2918b0ffe7ce4ea170d09ff85de003fa1371550e9cb6"
     },
     {
       "name": "func_0801CAB8",
@@ -4953,6 +5217,12 @@
       "sha256": "6c68b55d7bf1789520fe1b62b13c929ee74b92e10e7cf75b034dfa89ccb098a7"
     },
     {
+      "name": "func_0801DC18",
+      "rom_offset": 121880,
+      "original_bytes": 12,
+      "sha256": "63937f924d67b9c458dd1e036ff1dfd9dec982f7837d9b70fca9b7955246c828"
+    },
+    {
       "name": "func_0801DC24",
       "rom_offset": 121892,
       "original_bytes": 56,
@@ -5073,6 +5343,36 @@
       "sha256": "24d46a194bd76792cc6e7dc65c9cd3e5a9e49731ae6f42c7b8e2e1c4faed34b9"
     },
     {
+      "name": "func_0801E54C",
+      "rom_offset": 124236,
+      "original_bytes": 12,
+      "sha256": "95447666e488bc069b9cb3e73f018332c9c82baba9740ced05cc5b5519dc06f3"
+    },
+    {
+      "name": "func_0801E558",
+      "rom_offset": 124248,
+      "original_bytes": 12,
+      "sha256": "55309a4d48eb146f97040acc0c5d07f6e5058931d55e039f7c3487b14ce67655"
+    },
+    {
+      "name": "func_0801E564",
+      "rom_offset": 124260,
+      "original_bytes": 16,
+      "sha256": "9b3b8f37dbd7c975f6d29561a577ced97abf77c0cf3e7525f047f2966d6526a2"
+    },
+    {
+      "name": "func_0801E574",
+      "rom_offset": 124276,
+      "original_bytes": 12,
+      "sha256": "8e89eecd638009d2d2d810f12fd7b2606f4f910e53537e7ce83dc53ad20b7814"
+    },
+    {
+      "name": "func_0801E580",
+      "rom_offset": 124288,
+      "original_bytes": 12,
+      "sha256": "29fdc7300a38d2a69224c3da5fa9c676816a2a077c9a2534067023d7d44109ae"
+    },
+    {
       "name": "func_0801E58C",
       "rom_offset": 124300,
       "original_bytes": 84,
@@ -5119,6 +5419,12 @@
       "rom_offset": 124504,
       "original_bytes": 16,
       "sha256": "8b5765601506a3065dbf19d6de18e95d33c058f4f42b8e651551817beb4a8b6c"
+    },
+    {
+      "name": "func_0801E668",
+      "rom_offset": 124520,
+      "original_bytes": 12,
+      "sha256": "baa300514ff17d0a6e2a3d83fd1b0056ae599f714b6b5e37d39cc60c752a2738"
     },
     {
       "name": "func_0801E674",
@@ -6251,8 +6557,8 @@
     {
       "name": "UpdateBattleMovementInputGate",
       "rom_offset": 149524,
-      "original_bytes": 76,
-      "sha256": "498d3528e9001e798fe5b4ed5605b32c1bf0276d48d66f681e24af7296c03436"
+      "original_bytes": 74,
+      "sha256": "72aace1eec65217e9bb3152fd6286a34271996d14729c787d62f53607eee6649"
     },
     {
       "name": "SceneRegisteredRoot_00024860",
@@ -7897,6 +8203,12 @@
       "rom_offset": 203128,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "name": "func_0803197C",
+      "rom_offset": 203132,
+      "original_bytes": 13080,
+      "sha256": "e3df503531c3e2c5e651214312e00d30c85cfdb21deb73a96b278afe80f969de"
     },
     {
       "name": "func_08034C94",
@@ -12495,6 +12807,12 @@
       "sha256": "ea97d9b48dd6e191a928bb925e73faf5a42999b2a7f8158eaabc60217262624a"
     },
     {
+      "name": "func_08069658",
+      "rom_offset": 431704,
+      "original_bytes": 7120,
+      "sha256": "6ff852e01bb772a68a39b3e6d50b8fbc1c3f64600436e4f42fe5a5689ac93606"
+    },
+    {
       "name": "CoreClosure31_0006B228",
       "rom_offset": 438824,
       "original_bytes": 76,
@@ -15207,6 +15525,12 @@
       "sha256": "7b299e209baddcfeff7938e13cba7d97aada773a775b97aeed658200e3e48230"
     },
     {
+      "name": "func_08099F0C",
+      "rom_offset": 630540,
+      "original_bytes": 76,
+      "sha256": "7a69e6c254146063dbaaf6afeffbbee42faa222cbb41cd77f92745da37ad81ab"
+    },
+    {
       "name": "CoreFrontier_00099F58",
       "rom_offset": 630616,
       "original_bytes": 86,
@@ -15241,6 +15565,12 @@
       "rom_offset": 630940,
       "original_bytes": 42,
       "sha256": "8c88b7feb3adad3bc62b05460609fadb0c959daab9b86f1d8706281d67a0c774"
+    },
+    {
+      "name": "func_0809A0C8",
+      "rom_offset": 630984,
+      "original_bytes": 10,
+      "sha256": "adec6ffbebd7d85cc31f55f2e7794ca9ceebbd9af248789827f801d9811a5efe"
     },
     {
       "name": "UpstreamEntry_09A0D4",
@@ -16041,6 +16371,12 @@
       "sha256": "71cb8c5866cdfaff54b3b2569ab282aeb9d2e89a07e0fa886744563a59c54e72"
     },
     {
+      "name": "func_0809F968",
+      "rom_offset": 653672,
+      "original_bytes": 62,
+      "sha256": "9213ee4a399546c55404ea135324885afb36ee243a54ce08afb979eaf1c14f36"
+    },
+    {
       "name": "CoreFrontier_0009F9A8",
       "rom_offset": 653736,
       "original_bytes": 24,
@@ -16271,8 +16607,8 @@
     {
       "name": "BattleCallbackProducer_000A433C",
       "rom_offset": 672572,
-      "original_bytes": 3992,
-      "sha256": "afad22d3a56759c03d4de0a89d5e1586027e612f94dbbb7431c87c83cfa906cb"
+      "original_bytes": 3990,
+      "sha256": "293122c5711c4cbe3652f64fa17f1bca3c81597fc74834a4481f18e3e579c6fc"
     },
     {
       "name": "func_080A52D4",
@@ -16729,6 +17065,12 @@
       "rom_offset": 692892,
       "original_bytes": 72,
       "sha256": "dae53cdfe7957956eeb69012ab72582c00467f4d78761f27e9882834c50a83f5"
+    },
+    {
+      "name": "func_080A92E4",
+      "rom_offset": 692964,
+      "original_bytes": 280,
+      "sha256": "dddc9e258d885bfb79c3e2f561725cf0e2227c9d9989c52f6b996c850721007f"
     },
     {
       "name": "Imported_080A93FC_20261030",
@@ -33009,8 +33351,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "6f23c9b21e5f0924dd7c93aa04a14fe0dc5d3749dca2948c26112b6f675bfabd",
-  "function_table_sha256": "379246bd268bc2cc345fe4af8739b263c925aff0280c2234a4df8dc51423f14a",
-  "function_range_count": 5782,
+  "module_set_sha256": "bac5e467e605e88601382c2fc6d9e84911fd4c8b013f99898fa4268cf2f5ffce",
+  "function_table_sha256": "79347673ce551fa65f1dc2c3b9caf4d99d710b8441a1fb77e626fba16facfa4a",
+  "function_range_count": 5838,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
