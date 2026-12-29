@@ -214,7 +214,8 @@
       "module": "Registered39_0008D624",
       "source": "undone/0808D624.c",
       "source_sha256": "24a4c40bb1e193b047ccb7906bf316a64378e0236386f5fb60bcec1bbc37f07d",
-      "status": "unmatched_candidate"
+      "status": "unmatched_candidate",
+      "note": "The retained source is not this function: it defines func_0808CBDC, which src/inventory/0808cbdc.c already covers exactly. 0x0808D624 (6,224 B) has no real candidate: a task step taking (index, &state) with an if-tree over about 13 states (frame 0xA0, state pointer spilled to sp+0x88)."
     },
     {
       "address": "0x08098E7C",
