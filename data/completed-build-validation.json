@@ -8,7 +8,7 @@
   "retained_original_bytes": 15494452,
   "compiler_starts": 5590,
   "module_cache_hits": 0,
-  "elapsed_seconds": 245.33012915599102,
+  "elapsed_seconds": 538.614806218,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -46,10 +46,10 @@
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "0dbaf77a0088625ea949606c444fe6f4effd5925",
+    "commit": "246b1a40db096654895e1675db0a6cb9681e3567",
     "path": "data/completed-build-validation.json",
-    "sha256": "29294a4df14c244573b91d5faadc86b0b617a093b15b196b7bd59c919b317416",
-    "source_module_count": 5589,
-    "compiled_original_bytes": 1278304
+    "sha256": "490a06afca62c14b035e1990feae4a63fe57e85abb94ba7ca67a5ee062272251",
+    "source_module_count": 5590,
+    "compiled_original_bytes": 1282764
   }
 }

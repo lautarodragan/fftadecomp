@@ -136,6 +136,14 @@ its output; deduplicate original ranges and separate C, mixed, imports and
 retained resources. Percentages describe a pinned catalogue, not gameplay
 completion. An unchanged selection does not need a new ROM build for guide edits.
 
+Real code that no catalogue row covers belongs in the known-code denominator.
+Through `undone/`, record the evidence (prologue/epilogue, callers, neighbouring
+functions) in the entry's `known_code` field, then regenerate the generated
+`verified_code_extensions` with `tools/integrate_reconstruction_snapshot.py
+extensions`; never hand-edit that key (tests/test_known_code_extensions.py).
+Counterexample: 0x080D29D4-0x080D2BF4 has no catalogue row but is two exact
+modules, already counted through their spans.
+
 ## Compact evidence and cleanup
 
 Keep source in Git and one compact validation summary with commit, original span,

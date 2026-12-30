@@ -153,7 +153,9 @@ lanes E/F):
 | Nonexact (`080A84E8`: 2 extra bytes, 8 differ; `08131E90`: 3 differ) | 2 | 514 |
 
 Their ranges stay in the denominator via `verified_code_extensions` in
-`data/original-code-catalogue.json` (consumed by `update_source_progress.py`).
+`data/original-code-catalogue.json` (consumed by `update_source_progress.py`;
+generated from undone/index.json by `integrate_reconstruction_snapshot.py
+extensions`, which also takes the entries with a `known_code` field).
 
 Open items for the lanes: 229 binding names are module-local views bound to
 different addresses in different modules (`gOpeningSequence`, `root`,

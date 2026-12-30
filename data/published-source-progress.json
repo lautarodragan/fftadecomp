@@ -6,17 +6,17 @@
   "original_assembly_bytes": 2548,
   "original_assembly_modules": 4,
   "built_original_bytes": 1282764,
-  "known_original_code_bytes": 1351398,
-  "percent": 94.73271382671871,
-  "percent_including_original_assembly": 94.92125931812834,
+  "known_original_code_bytes": 1352318,
+  "percent": 94.66826589603924,
+  "percent_including_original_assembly": 94.85668311743244,
   "modules": 5590,
   "historical_catalogue_bytes": 1170050,
-  "verified_source_extension_bytes": 181348,
+  "verified_source_extension_bytes": 182268,
   "upstream_import_original_bytes": 813276,
-  "denominator_id": "2725f8e7afbe97cce0657d46d0aee6e8c3b8bc6d87717dccb76731b7b703bc0b",
+  "denominator_id": "6fae196aaf0ed510aaeb5b72e47fa29b21e52c01abde0989665a8a17cda0dca9",
   "inputs": {
     "src/completed-index.json": "56a36021e18f4449244de555a3a69e2b2c5073610cb456a13c4645da1a0802fa",
-    "data/completed-build-validation.json": "490a06afca62c14b035e1990feae4a63fe57e85abb94ba7ca67a5ee062272251",
-    "data/original-code-catalogue.json": "36eb73c101e607f92932e6f0d75e6423bf26ec9c6aa36ae6176211131aba5f00"
+    "data/completed-build-validation.json": "470d771eb409a18d38313304fc47ca86e038e9fd2a5f31727f4caf43031a1f20",
+    "data/original-code-catalogue.json": "4c2422a83ef138eb633e91db782a06fe371956fc29fedc5372480753447f37b5"
   }
 }

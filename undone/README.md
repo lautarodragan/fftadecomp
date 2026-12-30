@@ -46,6 +46,17 @@ integrated build. `snapshot_source` names their path at commit `278238bc`.
 Their ranges stay in the known-code denominator (`verified_code_extensions`
 in `data/original-code-catalogue.json`).
 
+A `known_code` field holds the evidence that a candidate's original span is
+real code that no catalogue row covers (prologue/epilogue, callers, the
+neighbouring functions). Such spans are known code too: they join
+`verified_code_extensions`, which is generated from this index by
+`python3 tools/integrate_reconstruction_snapshot.py extensions` (no ROM
+needed). Re-run it whenever such an entry, or a `snapshot_nonexact` one,
+is added or leaves the tier, then `tools/update_source_progress.py`;
+tests/test_known_code_extensions.py fails while the catalogue is stale.
+The span then stays in the denominator through the exact module that
+replaces the entry.
+
 A `NONMATCHING` build mode (WIP C compiled in place of the original bytes)
 does not exist yet; most candidates are not proven equivalent, so such an
 image would be experimental at best. The official build and the integrated

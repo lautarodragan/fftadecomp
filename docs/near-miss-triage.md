@@ -557,6 +557,7 @@ the tail of 0x080D241C past 0x080D2828. The catalogue itself is unchanged.
 Adding those ranges would change the official denominator, and
 `verified_code_extensions` is regenerated from the `snapshot_nonexact`
 entries by tools/integrate_reconstruction_snapshot.py.
+(Lane 23: both ranges are in the denominator now; see below.)
 
 ## Lane 23: 0x080AD66C exact in plain C (2026-12-30)
 
@@ -595,3 +596,21 @@ rotation and with it the cross-jumping of command 6 into command 4 of the
 0x0809B470 dispatch differ. The field form gets r6 into the rotation and sl
 for the state but cannot give the `[sl, #2]` accesses. 0x080A23B8 was not
 started in this lane (see undone/index.json for its frame notes).
+
+## Lane 23: known-code denominator (2026-12-30)
+
+Tech lead's decision: real code belongs in the denominator. 0x0800E268 (492 B; Thumb prologue/epilogue, literal pool up to
+func_0800E454, bl callers 0x0800F956 and 0x0800F962) and the tail of
+0x080D241C past 0x080D2828 (428 B; 0x080D2820 is code, not the literal
+pool data/functions.csv names, and the function ends at its epilogue at
+0x080D29D0; bl callers 0x080488E8 and 0x08122328) carry a `known_code`
+evidence field in undone/index.json. `verified_code_extensions` is now
+generated from those entries and the `snapshot_nonexact` ones by
+`tools/integrate_reconstruction_snapshot.py extensions` (the metadata step
+calls the same function); tests/test_known_code_extensions.py checks the
+catalogue against it. The old generated entry (0x0813B2A8, closed since)
+dropped out; it is inside a catalogue row anyway. Denominator 1,351,398 ->
+1,352,318, official 94.733% -> 94.668%. 0x080D29D4-0x080D2BF4 (544 B, no
+catalogue row) is two exact Thumb modules (OriginalGameplayDependency_000D29D4
+and _000D2AD0), already counted through their spans. Still outside: the
+debug monitor's ARM program at 0x08FE2000 (284 B), which has no undone entry.
