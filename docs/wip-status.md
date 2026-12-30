@@ -8,7 +8,7 @@ Statuses are computed by the script; scores are instructions off, as
 | Measure | Bytes | Share of known code |
 | --- | ---: | ---: |
 | **Exact (official)** | 1,275,756 | 94.403% |
-| Exact + WIP C (compiles and links; not official) | 1,299,268 | 96.143% |
+| Exact + WIP C (compiles and links; not official) | 1,320,706 | 97.729% |
 
 The second row is a progress indicator only: WIP C is never counted in
 an official coverage metric, and a WIP file leaves the tier only when it
@@ -18,7 +18,7 @@ matches and passes the normal gates.
 | --- | ---: | --- | --- | ---: | --- | --- |
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2026-12-30 |
 | 0x0800E268 | 492 | undone/0800E268.c | unverified | 119 | plain C | 2026-12-30 |
-| 0x08046A4C | 12,756 | undone/08046A4C.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x08046A4C | 12,756 | undone/08046A4C.c | unverified | 7301 | plain C | 2026-12-30 |
 | 0x0804DF08 | 254 | undone/0804DF08.c | unverified | 26 | plain C | 2026-12-30 |
 | 0x0806D664 | 2,700 | undone/0806D664.c | unverified | 73 | mixed (2 asm statements, 15 pins/constraints) | 2026-12-30 |
 | 0x0806D664 | 2,700 | undone/0806D664.nopin.c | unverified | 291 | mixed (2 asm statements, 0 pins/constraints) | 2026-12-30 |
@@ -28,16 +28,16 @@ matches and passes the normal gates.
 | 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 595 | mixed (3 asm statements, 3 pins/constraints) | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 749 | mixed (3 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - | plain C | 2026-12-30 |
-| 0x0809B88C | 3,626 | undone/0809B88C.c | does_not_compile | - | plain C | 2026-12-30 |
-| 0x080A23B8 | 5,056 | undone/080A23B8.c | does_not_compile | - | plain C | 2026-12-30 |
+| 0x0809B88C | 3,626 | undone/0809B88C.c | unverified | 1521 | plain C | 2026-12-30 |
+| 0x080A23B8 | 5,056 | undone/080A23B8.c | unverified | 3628 | plain C | 2026-12-30 |
 | 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.c | unverified | 156 | mixed (4 asm statements, 10 pins/constraints) | 2026-12-30 |
-| 0x080AD66C | 4,460 | undone/080AD66C.plain.c | unverified | 14 (was 56) | plain C | 2026-12-30 |
+| 0x080AD66C | 4,460 | undone/080AD66C.plain.c | unverified | 14 | plain C | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.nopin.c | unverified | 282 | mixed (2 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 170 | mixed (25 asm statements, 46 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 674 | mixed (6 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | does_not_link | - | mixed (0 asm statements, 12 pins/constraints) | 2026-12-30 |
-| 0x080B8414 | 8,790 | undone/080B8414.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x080B8414 | 8,790 | undone/080B8414.c | no_candidate | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080D241C | 1,464 | undone/080D241C.c | unverified | 182 | plain C | 2026-12-30 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |
