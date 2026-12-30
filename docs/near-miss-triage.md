@@ -569,3 +569,29 @@ depth weight also lands on the &dx base (a global pseudo), and with dx
 alone &dx and &dz trade r2/r3 (18 off). With both: exact, 4,460 bytes, now
 src/unknown/080ad66c.c. One level (7500) is not enough; the statement
 wrapped whole doubles the address too.
+
+## Lane 22: 0x0809B88C 1320 -> 951 (2026-12-30)
+
+No new exact function. 0x0809B88C (undone/, plain C) moved from 1,320 to 951
+instructions off and from 162 to 50 bytes short, in five measured steps
+(patterns.md, "CFG, returns and loops", lane 22 rows):
+
+| Step | Score | Bytes short | Change |
+| --- | ---: | ---: | --- |
+| lane 21 | 1320 | 162 | |
+| animation clamp as `switch` (0,1 / 2,3) | 1317 | 150 | the original's signed range tests |
+| state read as `record->state` | 1151 | 54 | loop.c hoists record+220 before the loop (the original's entry); most pop tails stop cross-jumping |
+| route position as an inline helper taking &x/&y | 1149 | 38 | x/y addressable at sp+8/sp+12, &y hoisted to sp+28 |
+| state 20's counter as volatile `data_03000940[76]++` | 1145 | 30 | |
+| `goto finish` into the early-return block | 1002 | 30 | the shared finish copy between the early return and the loop |
+| block-scoped segment temporaries in states 2/3 | 976 | 22 | they take r8/r9 in local-alloc; the state pointer gets sl and r6 joins the reload rotation |
+| coordinate words as an 8-byte pair struct | 951 | 50 | `[pair, #4]`; state 3 at its original size |
+
+What is left: the original reads the continuation depth through the state
+pointer (`[sl, #2]`) and stores the just-pushed state as a constant, which a
+pointer variable (`s[1]++`) reproduces, but with a pointer variable the
+candidate is at 1110: only r0-r5 are ever spilled there, so the reload
+rotation and with it the cross-jumping of command 6 into command 4 of the
+0x0809B470 dispatch differ. The field form gets r6 into the rotation and sl
+for the state but cannot give the `[sl, #2]` accesses. 0x080A23B8 was not
+started in this lane (see undone/index.json for its frame notes).

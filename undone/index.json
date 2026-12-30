@@ -225,10 +225,10 @@
       "original_bytes": 5056,
       "module": "BattleCoreFlow_000A23B8",
       "source": "undone/080A23B8.c",
-      "source_sha256": "cbdd1d4cc53c82c6821a5f32b28d76e3c66f83f8fd94b4f06a384f5b4ea87e12",
+      "source_sha256": "de44091033685b1ee17ab98ac279405abb8b8f3764b24ec96d5404b6050b7412",
       "status": "unmatched_candidate",
       "blocker": "compiles with ffta/types.h alone (the lost header only supplied the base types); far from the original: the draft reads and writes every field through volatile accessors, which prevents the original scheduling and CSE",
-      "tried": "include replaced by ffta/types.h (2026-12-30); no tuning yet"
+      "tried": "include replaced by ffta/types.h (2026-12-30); no tuning yet; lane 22 (measurement only, not kept): the accessors without volatile score 3835 (worse, 320 bytes short). Retail: 832 bytes of locals (sub via `ldr r4,=-0x340; add sp,r4`), record in r9, actor/lookup contexts stored to sp+748/752, the u8 stack parameters 5, 7 and 8 read from sp+864/872/876 and stored to sp+760/764/768 (parameter 6 at sp+868 is read later), reaction_flag to sp+796"
     },
     {
       "address": "0x080A5B98",

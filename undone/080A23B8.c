@@ -8,7 +8,13 @@
  *   the base types); far from the original: the draft reads and writes every
  *   field through volatile accessors, which prevents the original scheduling
  *   and CSE
- * Tried: include replaced by ffta/types.h (2026-12-30); no tuning yet
+ * Tried: include replaced by ffta/types.h (2026-12-30); no tuning yet; lane
+ *   22 (measurement only, not kept): the accessors without volatile score
+ *   3835 (worse, 320 bytes short). Retail: 832 bytes of locals (sub via `ldr
+ *   r4,=-0x340; add sp,r4`), record in r9, actor/lookup contexts stored to
+ *   sp+748/752, the u8 stack parameters 5, 7 and 8 read from sp+864/872/876
+ *   and stored to sp+760/764/768 (parameter 6 at sp+868 is read later),
+ *   reaction_flag to sp+796
  * WIP-STATUS-END */
 #include "ffta/types.h"
 
