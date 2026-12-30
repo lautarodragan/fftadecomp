@@ -20,6 +20,46 @@
       "status": "unmatched_candidate"
     },
     {
+      "address": "0x0800C9E4",
+      "rom_offset": 51684,
+      "original_bytes": 268,
+      "module": "func_0800C9E4",
+      "source": "undone/0800C9E4.c",
+      "source_sha256": "d2524e1208dd2c1466dcbdc69891e0fe0c9721b2380b80edc0bd9cdef27c8c11",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: circular affine scanline profile; 260 bytes, 47 instructions differ (details in the file header)."
+    },
+    {
+      "address": "0x0800CAF0",
+      "rom_offset": 51952,
+      "original_bytes": 268,
+      "module": "func_0800CAF0",
+      "source": "undone/0800CAF0.c",
+      "source_sha256": "7fd729bcb8864eb101b39672ddb532b733ec04399b2cb1bc57382ef9c029f656",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: elliptic affine scanline profile; 268 bytes, 26 instructions differ."
+    },
+    {
+      "address": "0x0800CBFC",
+      "rom_offset": 52220,
+      "original_bytes": 144,
+      "module": "func_0800CBFC",
+      "source": "undone/0800CBFC.c",
+      "source_sha256": "f5ca1b758d9d7528b271f49238978e9648b8cf0a9901bb3be2dc5c56f247d7d1",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: third affine scanline profile; 140 bytes, 14 instructions differ, all in one store."
+    },
+    {
+      "address": "0x0800E268",
+      "rom_offset": 57960,
+      "original_bytes": 492,
+      "module": "func_0800E268",
+      "source": "undone/0800E268.c",
+      "source_sha256": "0ed8193c4aae161315c0f290e28a1f766bbf359b9c77640542eb9d2b28058482",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; 456 bytes, 154 instructions differ."
+    },
+    {
       "address": "0x080198D4",
       "rom_offset": 104660,
       "original_bytes": 280,
@@ -235,6 +275,26 @@
       "status": "snapshot_nonexact",
       "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
       "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
+    },
+    {
+      "address": "0x08FE176C",
+      "rom_offset": 16652140,
+      "original_bytes": 164,
+      "module": "func_08FE176C",
+      "source": "undone/08FE176C.c",
+      "source_sha256": "79eea8f587d208e16259426ef60a6850db9b864c6681fadc143babc0a83243de",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor step-breakpoint planter; 164 bytes, 24 instructions differ; extra bindings listed in the file header."
+    },
+    {
+      "address": "0x08FE24B4",
+      "rom_offset": 16655540,
+      "original_bytes": 352,
+      "module": "func_08FE24B4",
+      "source": "undone/08FE24B4.c",
+      "source_sha256": "6cfd6a7f389f8de9941aaa4d3308a6573b4c8a4cc2d1deb5855cc8ddb4d6767e",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor memory fill; 352 bytes, 17 instructions differ, one register swap."
     }
   ],
   "without_retained_source": []

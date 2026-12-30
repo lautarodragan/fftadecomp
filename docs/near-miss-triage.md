@@ -143,3 +143,29 @@ Details of what was used in this lane:
   its pins makes agbcc fail on the remaining operand constraints), and the
   lost-header 0x0809B88C / 0x080A23B8 (about 1,900 and 3,600 instructions
   off). The rest of the mixed pool is multi-hour work per function.
+
+## Uncatalogued gaps (same lane, 2026-12-30)
+
+Ranges that no module and no catalogue row covers, found by walking
+`src/completed-index.json` for gaps. Matching one adds its bytes to both the
+published and the known-code totals, so the percentage moves much less than
+the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
+
+| Range | Bytes | What it is | State |
+| --- | ---: | --- | --- |
+| 0x08FE1EC8 | 60 | debug monitor single-step driver | **exact** (src/engine/08fe1ec8.c) |
+| 0x08FE211C | 308 | debug monitor flash probe | **exact** (src/engine/08fe211c.c) |
+| 0x08FE2250 | 302 | flash erase, parameter blocks at the bottom | **exact** (src/engine/08fe2250.c) |
+| 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/engine/08fe2380.c) |
+| 0x08FE24B4 | 352 | memory fill | 17 instructions, one register swap (undone/) |
+| 0x08FE176C | 164 | step-breakpoint planter | 24 instructions (undone/) |
+| 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 14, 26, 47 instructions; one shared store shape (undone/) |
+| 0x0800E268 | 492 | shape-table span renderer | 154 instructions (undone/) |
+| 0x08FE1810, 0x08FE1B04 | 224, 964 | condition test and ARM single step (GDB's `arm_get_next_pc`) | **blocked**: their `switch` jump tables hold the monitor's run addresses (ROM + 0x01002000), and modules are linked at their ROM address |
+| 0x08FE1FCC | 44 | end of step (IME restore) | **blocked**: a leaf with a branch that returns with `bx lr`; pinned agbcc always pushes lr there |
+| 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
+| 0x0801BDBC | 2,908 | a large map/collision routine (280-byte frame, nine calls) | not attempted |
+
+A per-module link address (`-Ttext` at the run address, with the bytes still
+placed at the ROM offset) would unlock 0x08FE1810 and 0x08FE1B04 (1,188
+bytes): both are straight GDB-derived C next to matched siblings.
