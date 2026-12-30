@@ -7,8 +7,8 @@ Statuses are computed by the script; scores are instructions off, as
 
 | Measure | Bytes | Share of known code |
 | --- | ---: | ---: |
-| **Exact (official)** | 1,270,922 | 94.045% |
-| Exact + WIP C (compiles and links; not official) | 1,299,264 | 96.143% |
+| **Exact (official)** | 1,273,864 | 94.263% |
+| Exact + WIP C (compiles and links; not official) | 1,299,262 | 96.142% |
 
 The second row is a progress indicator only: WIP C is never counted in
 an official coverage metric, and a WIP file leaves the tier only when it
@@ -39,7 +39,6 @@ matches and passes the normal gates.
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | does_not_link | - | mixed (0 asm statements, 12 pins/constraints) | 2026-12-30 |
 | 0x080B8414 | 8,790 | undone/080B8414.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080D241C | 1,464 | undone/080D241C.c | unverified | 199 | plain C | 2026-12-30 |
-| 0x080EBB58 | 2,944 | undone/080EBB58.c | exact_with_asm | 0 | mixed (18 asm statements, 117 pins/constraints) | 2026-12-30 |
 | 0x081023E8 | 1,886 | undone/081023E8.c | unverified | 26 | mixed (0 asm statements, 25 pins/constraints) | 2026-12-30 |
 | 0x081023E8 | 1,886 | undone/081023E8.nopin.c | unverified | 142 | plain C | 2026-12-30 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |

@@ -109052,6 +109052,33 @@
       "binary_sha256": "401603c09b4533e8f5f3251bd8d220fb93888b0b96d0a7a409bc1901003a39d5"
     },
     {
+      "name": "GraphicsObjectCallback48RetailAsm",
+      "kind": "c",
+      "offset": 965464,
+      "size": 2942,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080ebb58.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080ebb58.s",
+      "external_exclude_symbols": [
+        "GraphicsObjectCallback48RetailAsm"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "GraphicsObjectCallback48RetailAsm",
+          "offset": 965464,
+          "size": 2942
+        }
+      ],
+      "binary_sha256": "ab3dfb95922419b2621dde5882740a9fe4f1b5b475c8b2cb896cfbab4b599756"
+    },
+    {
       "name": "func_080EC6D8",
       "kind": "c",
       "offset": 968408,

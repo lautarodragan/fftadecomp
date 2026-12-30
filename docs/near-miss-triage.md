@@ -18,7 +18,7 @@ They are diagnostics, not acceptance.
 | ARM-mode routines (`0x08005088`, `0x080050C8`) | 1 | 316 | ARM C or original assembly evidence; out of scope for Thumb agbcc |
 | Candidate does not compile: headers lost with the December 7 publication (`0x08046A4C`, `0x08098E7C`, `0x0809B88C`, `0x080A23B8`, `0x080B8414`) | 5 | 30,722 | Rewrite; the retained C needs its context recreated first |
 | No real candidate (`0x0808D624`, `0x080A5B98`, `0x080154D8`) | 3 | 11,944 | Fresh reconstruction |
-| Candidate is mixed (instruction-bearing inline asm) or register-pinned C: `0x080B5A08`, `0x080AD66C`, `0x080AF230`, `0x080B351C`, `0x080EBB58`, `0x08082AEC`, `0x0806D664`, `0x081023E8`, `0x08134B88`, `0x0807A094`, `0x0807C28C`, `0x080A12FC`, `0x080B3150`, `0x0813B2A8` | 14 | 36,474 | Plain-C rewrite; `0x080EBB58` already matches *with* its asm |
+| Candidate is mixed (instruction-bearing inline asm) or register-pinned C: `0x080B5A08`, `0x080AD66C`, `0x080AF230`, `0x080B351C`, `0x080EBB58`, `0x08082AEC`, `0x0806D664`, `0x081023E8`, `0x08134B88`, `0x0807A094`, `0x0807C28C`, `0x080A12FC`, `0x080B3150`, `0x0813B2A8` | 14 | 36,474 | Plain-C rewrite; `0x080EBB58` is exact plain C since lane 15 |
 | Pure-C near miss, register allocation only: `0x08001244` (6 instr.), `0x0804DF08` (26) | 2 | 374 | See the per-entry notes |
 | Pure-C near miss, structural (insertions, order, size): `0x080198D4`, `0x0801F2EC`, `0x080D241C` (1,036 B uncovered), `0x0807D240` | 4 | 3,354 | |
 | Upstream `Parked/` sources and siblings (`0x080014C8`, `0x080016D4`, `0x080018A0`, `0x0806F994`) | 4 | 1,732 | Upstream sources that did not build or match as published |
@@ -374,3 +374,32 @@ selection: `build_completed.py --build-dir` with `tools/agbcc_diag`'s binary
 installed as `toolchain/agbcc` (old_agbcc unchanged) rebuilt all 5,586 modules
 (5,582 compiled by it) with zero cache hits, `whole_image_identical`, and `cmp`
 against the retail ROM passed.
+
+## Lane 15: 0x080EBB58 in plain C (2026-12-30)
+
+0x080EBB58 (GraphicsObjectCallback48RetailAsm, 2,942 bytes plus 2 of trailing
+alignment, src/unknown/080ebb58.c) is exact in plain C: 94.045% ->
+94.263%. The asm version (150 instruction-bearing asm statements, 39 pins, 45
+barriers) was a register-level transliteration; the rewrite started from
+scratch (850 instructions off on the first readable draft) and closed in
+about ten steps, each measured with the pinned compiler:
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| first draft | 850 | the four scanline phases as one inline helper, natural C |
+| table as a packed struct | 303 | `struct __attribute__((packed)) { u16 count; u16 attribute[160]; }` read through one pointer: the original's `adds r0, r4, r0; ldrb [r0, #2]` indexing and the table pointer in sl |
+| display bits in two steps | 281 | `control = display \| 0x2000; display = control \| 0x8000` (and `& 0xDFFF`, `& 0x7FFF` in phase 262) |
+| field loads first | 103 | `phase = w->phase; vertical = w->vertical;` before the shifts, `renderer = w->renderer` before the windows and table pointers |
+| ramp read | 11 | `Ramp.value` volatile, read into a u16 and sign-extended: ldrh + lsls/asrs instead of ldrsh; this also removed a duplicated exit test of the row loop |
+| camera pointer, AND split | exact | `u16 *cameraY = &camera[1]` as in the asm version; phase 262's two ANDs |
+
+Things that did not work, for the record: writing the helper as a macro (GCSE's
+PRE hoists `&upper`/`&lower` into sl/r9 for the whole switch); declaring the
+ramps inside the inline helper or the case locals inside their case blocks
+(new frame slots per expansion, frame 144 or 172); reading `upper->value` in
+each arm (the pointer parameters get spill slots). The rules are in
+patterns.md (Expression shape, Local frame layout).
+
+Also removed: `d7/wp` and `e8/wr*`, quick_match work directories that lane 14
+committed by mistake (they held build products and the original bytes of
+those ranges). Give `--work` an absolute path outside the checkout.

@@ -66,3 +66,17 @@
 .thumb_set TaskFinished, 0x8005bb1
 .global WindowMask
 .thumb_set WindowMask, 0x80035d1
+.global data_08399014
+.set data_08399014, 0x08399014
+.global data_088F4D70
+.set data_088F4D70, 0x088f4d70
+.global data_08399074
+.set data_08399074, 0x08399074
+.global data_0894E6C0
+.set data_0894E6C0, 0x0894e6c0
+.global data_08399044
+.set data_08399044, 0x08399044
+.global data_08399080
+.set data_08399080, 0x08399080
+.global data_08399088
+.set data_08399088, 0x08399088

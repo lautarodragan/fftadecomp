@@ -36713,6 +36713,15 @@
       "previous_source_sha256": "47b6077c5685a0ce246110be3f66870516432a8ee93d7ad9f09189f6a1e5c09b"
     },
     {
+      "name": "GraphicsObjectCallback48RetailAsm",
+      "entry": "0x080EBB58",
+      "source": "src/unknown/080ebb58.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_080EC6D8",
       "entry": "0x080EC6D8",
       "source": "src/unknown/080ec6d8.c",
