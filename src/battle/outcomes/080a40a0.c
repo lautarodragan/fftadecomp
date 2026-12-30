@@ -82,12 +82,11 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
             target_index = 0;
             if (target_index < block->target_count) {
                 register u8 *live_target_count __asm__("ip") = &block->target_count;
-                register u32 *target_flags __asm__("r1");
-                register u32 actor_offset __asm__("r2");
+                u32 *target_flags;
+                u32 actor_offset;
                 Actor **target_write;
                 u8 *actor_base;
-                register u32 target_mask __asm__("r8");
-                __asm__("" : "+r"(live_target_count));
+                u32 target_mask;
                 target_flags = &block->first_target.word_flags;
                 actor_offset = 0;
                 /* Native flag cursor R1 coexists with the actual zero byte offset R2 here. */
@@ -95,7 +94,6 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
                 target_write = collected + collected_count;
                 target_mask = 0x1000;
                 /* The native loop mask exists before the independent actor-array base. */
-                __asm__("" : "+r"(target_mask));
                 actor_base = (u8 *)&block->first_target;
                 __asm__("" : "+r"(actor_base));
                 do {
@@ -117,7 +115,7 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
             }
             index++;
             {
-                register u32 collection_stride __asm__("r0") = sizeof(*block);
+                u16 collection_stride = sizeof(*block);
                 __asm__("" : "+r"(collection_stride));
                 block = (OutcomeBlock *)((u8 *)block + collection_stride);
             }
@@ -126,9 +124,8 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
     if (!collected_count)
         return;
     block = ({
-        register OutcomeContext *append_context __asm__("r3") = context;
+        OutcomeContext *append_context = context;
         /* Native loads this actual root once, retaining it through live-count scaling. */
-        __asm__("" : "+r"(append_context));
         (OutcomeBlock *)append_context + append_context->count;
     });
     index = 0;

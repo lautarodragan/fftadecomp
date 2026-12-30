@@ -82,7 +82,7 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
     u32 condition;
     register u32 flag_condition asm("r1");
     register u32 threshold_phase asm("r2");
-    register u8 *threshold_base asm("r0");
+    u8 *threshold_base;
     register u32 threshold_alternative asm("r6");
     u8 *threshold_parameter;
     s32 equipment_count, index;
@@ -158,7 +158,6 @@ flag_test:
             /* Exact observed two-input R1 predicate, always defined. */
             /* The shared numeric flag is only read at this boundary; the
              * actual AND/argument load already defined its full word. */
-            asm("" : : "r"(flag_condition));
             /* This shared numeric flag test has a direct edge to the
              * common success block; it has no local result definition. */
             if (flag_condition != 0)
@@ -174,7 +173,6 @@ flag_test:
             /* Native forms the field base in R0 before loading the actual
              * ordinal in R6; only the resulting pointer survives the call. */
             threshold_base = (u8 *)rule->parameters;
-            asm("" : "+r"(threshold_base));
             threshold_alternative = alternative;
             asm("" : "+r"(threshold_alternative));
             threshold_parameter = threshold_base + threshold_alternative;
@@ -214,10 +212,8 @@ flag_test:
                 goto reject;
             parameter_base = rule->parameters;
             /* Native base+5 precedes the outer ordinal load. */
-            asm("" : "+l"(parameter_base));
             parameter_address = parameter_base + alternative;
             /* This real byte address survives the equipment/property calls. */
-            asm("" : "+l"(parameter_address));
             if (!*parameter_address)
                 break;
             if (ability && !GetAbilityProperty(ability, 3))
@@ -268,7 +264,6 @@ flag_test:
                     /* Native kind15 defines its one in R1 only after the
                      * byte-address is dead; kind16 uses a separate R3 mask. */
                     register u32 one asm("r1") = 1;
-                    asm("" : "+r" (one));
                     condition = shifted & one;
                 }
                 goto test_condition;
@@ -309,24 +304,21 @@ flag_test:
                 scanned_equipment[0] = phase;
             /* Same actual 264B word feeds allocation and both copies. */
             copy_byte_count = 264;
-            asm("" : "+l"(copy_byte_count));
             actor_copy = AllocateBattleMemory(copy_byte_count);
             target_copy = AllocateBattleMemory(copy_byte_count);
             simulation_index = 0;
             copy_cell = &gCopyBytes;
             /* Original saves the cell address; its contents are reloaded
              * independently for each callback, preserving mutation visibility. */
-            asm("" : "+r"(copy_cell));
 simulate_status:
             (*copy_cell)(actor_copy, actor, copy_byte_count);
             (*copy_cell)(target_copy, target, copy_byte_count);
             {
-                register u32 normalized_result asm("r0") = EvaluateCopiedUnitStatus(
+                u32 normalized_result = EvaluateCopiedUnitStatus(
                     actor_copy, target_copy, ability, scanned_equipment[0],
                     gSimulatedStatusIds[simulation_index], 0);
                 /* Original promotes the byte-return in R0 before its genuine
                  * saved-result copy; input-only preserves the 0..255 fact. */
-                asm("" : : "r"(normalized_result));
                 result = normalized_result;
             }
             if (result)

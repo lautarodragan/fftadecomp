@@ -108,9 +108,7 @@ render_record:
                             int minimum = 4;
                             const unsigned char *priority = record->priorities;
                             int low_count = graphics[0];
-                            register int remaining __asm__("r0") = graphics[1];
-
-                            remaining <<= 8;
+                            int remaining = (graphics[1]) << 8;
                             remaining |= low_count;
 
                             if (remaining > 0) {

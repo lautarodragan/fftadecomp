@@ -59,11 +59,8 @@ u32 StepSceneSuspendResumeTransitions(void)
    gDisplayFlags=merged;
   }
   {
-   register u32 old_control __asm__("r1")=gDisplayFlags;
-   register u32 merged_control __asm__("r0");
-   register u32 display_bits __asm__("r3");
-   display_bits=7232;
-   merged_control=display_bits|old_control;
+   u32 merged_control;
+   merged_control=7232|gDisplayFlags;
    gDisplayFlags=merged_control;
   }
   SetMode(6);gKeys.flags|=1;gScene.state=14;break;

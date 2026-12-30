@@ -14,7 +14,7 @@ u32 HandleMissionChoiceInput(void)
 {
     u32 changed=0;
     u32 pressed=KeyState.pressed;
-    register u32 decrement_snapshot __asm__("r2")=pressed;
+    u16 decrement_snapshot=pressed;
     u8 *dialog;
     u32 confirmed;
     dialog=MissionMenu.dialog;

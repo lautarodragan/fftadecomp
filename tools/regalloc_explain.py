@@ -19,7 +19,18 @@ it prints the allocator's inputs and decision:
   "Registers to be allocated in sorted order";
 
 then which pseudo holds the register the original uses there (the
-competitor) and source-level changes that move the decision.  refs are
+competitor) and source-level changes that move the decision.
+
+For block-local pseudos it also replays local-alloc (the "local-alloc
+model" section): the final-pass order is rebuilt from the dumped
+priorities, registers held by hard registers are inferred from the gaps
+(below the register each quantity got, every register no earlier
+overlapping quantity held), and every single move of one quantity to
+another rank is simulated. It reports the move that gives the original's
+register (and what else it changes), the refs or life that move needs, and
+whether the quantity took a suggested register in the first pass or is a
+tie of several pseudos instead; patterns.md "Local allocation" lists the
+source shapes behind those cases.  refs are
 weighted by loop depth (flow.c adds loop_depth for each use or set), ties go
 to the lower quantity/allocno number, i.e. the pseudo created first.
 
@@ -228,6 +239,13 @@ def explain(args):
         if len(f) == 4 and f[2] in 'Tt':
             syms[f[3]] = (int(f[0], 16) & ~1, int(f[1], 16))
     text_start = link
+    # C names renamed with an asm label (`f(...) asm("Symbol")`): dumps use the
+    # C name, the ELF the label
+    labels = dict(re.findall(r'\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:__asm__|asm)\s*\(\s*"([A-Za-z_.$][\w.$]*)"\s*\)',
+                             (work / 'qm/t.i').read_text()))
+    for c_name, label in labels.items():
+        if label in syms and c_name not in syms:
+            syms[c_name] = syms[label]
     if args.function:
         name = args.function
     else:
@@ -303,11 +321,168 @@ def explain(args):
     print('\n# pseudos behind the differences')
     for p in sorted((k for k in wants if not isinstance(k, tuple)), key=lambda p: -sum(wants[p].values())):
         describe(p, wants[p], info, g, qtys, qty_of, hard_of, order)
+    predict_local(wants, qtys, qty_of)
     for k in (k for k in wants if isinstance(k, tuple)):
         print(f'\n- operand in hard register {k[1]} without a pseudo in its insn (reload register, '
               f'argument or return register); the original uses {fmt_regs(wants[k])}. '
               'Reload registers follow the round-robin order described in patterns.md ("Reload registers").')
     return 0
+
+
+# ---------------------------------------------------------------- local-alloc model
+
+LOCAL_REGS = range(8)  # LO_REGS: what Thumb local quantities can take
+
+
+def qty_priority(q):
+    return priority(q['refs'], q['death'] - q['birth'], q['size'])
+
+
+def overlaps(a, b):
+    return a['birth'] < b['death'] and b['birth'] < a['death']
+
+
+def suggested(q):
+    return set(q['copy_regs']) | set(q['sugg_regs'])
+
+
+def local_order(block):
+    """block_alloc's final-pass order: priority descending, then quantity number."""
+    return sorted(block, key=lambda q: (-qty_priority(q), q['qty']))
+
+
+def infer_blocked(block):
+    """Registers each quantity could not take for reasons outside the quantity
+    list (hard registers live over its life: arguments, return values, call
+    clobbers). Inferred from the dump: in the final order, every register below
+    the one it got that no earlier overlapping quantity held was blocked."""
+    blocked = {}
+    placed = []
+    first = [q for q in block if q['phys'] in suggested(q)]
+    for q in first + [q for q in local_order(block) if q not in first]:
+        held = {x['phys'] for x in placed if overlaps(x, q)}
+        if q['phys'] >= 0:
+            blocked[q['qty']] = {r for r in LOCAL_REGS if r < q['phys'] and r not in held}
+        else:
+            blocked[q['qty']] = set(LOCAL_REGS) - held
+        placed.append(q)
+    return blocked
+
+
+def simulate(block, blocked, order=None, fixed=None):
+    """Replay local-alloc: quantities placed in their suggested register (the
+    first pass) keep it; the others take the lowest register free over their
+    whole life, in ORDER (default: the compiler's)."""
+    fixed = dict(fixed or {q['qty']: q['phys'] for q in block if q['phys'] in suggested(q)})
+    result = dict(fixed)
+    for q in order or local_order(block):
+        if q['qty'] in result:
+            continue
+        held = {result[x['qty']] for x in block if x['qty'] in result and overlaps(x, q)}
+        free = [r for r in LOCAL_REGS if r not in held and r not in blocked.get(q['qty'], set())]
+        result[q['qty']] = free[0] if free else -1
+    return result
+
+
+def need_to_beat(q, rival_pri):
+    """Smallest refs (same life) or largest life (same refs) that puts Q ahead."""
+    life = q['death'] - q['birth']
+    refs = next((n for n in range(q['refs'], 200) if priority(n, life, q['size']) > rival_pri), None)
+    shorter = next((l for l in range(life, 1, -1) if priority(q['refs'], l, q['size']) > rival_pri), None)
+    return refs, shorter if shorter is not None else 'none (2 is the shortest)'
+
+
+def predict_local(wants, qtys, qty_of):
+    """For the block-local pseudos behind the differences, find the allocation
+    order (or the tie) that gives the original's registers, and say which
+    source-level change produces it."""
+    targets = {}
+    for p, want in wants.items():
+        if isinstance(p, tuple) or p not in qty_of:
+            continue
+        q = qty_of[p]
+        targets.setdefault((q['block'], q['qty']), collections.Counter()).update(want)
+    if not targets:
+        return
+    print('\n# local-alloc model (block_alloc replayed from the dump)')
+    for (b, n), want in sorted(targets.items()):
+        block = [x for x in qtys if x['block'] == b]
+        q = next(x for x in block if x['qty'] == n)
+        goal = want.most_common(1)[0][0]
+        blocked = infer_blocked(block)
+        base = simulate(block, blocked)
+        if base.get(n) != q['phys']:
+            print(f'- quantity {n} (block {b}): the replay does not reproduce our register '
+                  f'({HARD_NAME.get(base.get(n))} vs {HARD_NAME.get(q["phys"])}); no prediction')
+            continue
+        name = f'quantity {n} (pseudos {q["regs"]}, block {b})'
+        if q['phys'] in suggested(q):
+            print(f'- {name} took its suggested register {HARD_NAME.get(q["phys"])} in the first pass '
+                  '(a copy to/from that hard register: argument setup, return value, or a tied operand). '
+                  'The original lacks that copy or suggestion: compute the value in a different statement '
+                  'from the one that passes or returns it, or pass/return a different variable')
+            continue
+        if goal in blocked.get(n, set()):
+            print(f'- {name}: {HARD_NAME.get(goal)} is occupied by a hard register during its life '
+                  f'{q["birth"]}..{q["death"]} in our build; the original value must live where '
+                  f'{HARD_NAME.get(goal)} is free: shorter (computed after that argument/return value dies) '
+                  'or not crossing that call')
+            continue
+        order = local_order(block)
+        # every single move of one quantity to another rank: which give Q its goal?
+        moves = []
+        for x in order:
+            if x['qty'] in {k for k, v in base.items() if v >= 0 and x['phys'] in suggested(x)}:
+                continue
+            rest = [y for y in order if y is not x]
+            for i in range(len(rest) + 1):
+                alt = rest[:i] + [x] + rest[i:]
+                if alt == order:
+                    continue
+                r = simulate(block, blocked, alt)
+                if r.get(n) == goal:
+                    hit = sum(1 for (bb, nn), w in targets.items() if bb == b and r.get(nn) == w.most_common(1)[0][0])
+                    moves.append((-hit, abs(order.index(x) - i), x, i, rest, r))
+        moves.sort(key=lambda m: (m[0], m[1]))
+        if moves:
+            _, _, x, i, rest, r = moves[0]
+            xp = qty_priority(x)
+            if i < len(rest) and order.index(x) > i:
+                rival = rest[i]
+                verb = 'ahead of'
+            else:
+                rival = rest[i - 1]
+                verb = 'behind'
+            rp_ = qty_priority(rival)
+            changes = ', '.join(f'quantity {k} {HARD_NAME.get(base[k])}->{HARD_NAME.get(v)}'
+                                for k, v in sorted(r.items()) if v != base.get(k))
+            print(f'- {name}: gets {HARD_NAME.get(goal)} if quantity {x["qty"]} (pseudos {x["regs"]}, priority {xp}, '
+                  f'life {x["birth"]}..{x["death"]}, refs {x["refs"]}) is allocated {verb} quantity {rival["qty"]} '
+                  f'(priority {rp_}); that changes {changes}')
+            if verb == 'ahead of':
+                refs, life = need_to_beat(x, rp_)
+                print(f'    needs priority > {rp_}' + (' (a tie: born first wins)' if rp_ == xp else '') +
+                      f': refs {x["refs"]} -> {refs} at the same life, or a life of {life} half-insns '
+                      f'(now {x["death"] - x["birth"]}; 2 per insn). Source: an extra use of that value, '
+                      'computing it closer to its use, or computing the rival earlier/using it later')
+            else:
+                refs, life = need_to_beat(rival, xp)
+                print(f'    i.e. quantity {rival["qty"]} needs priority > {xp}: refs {rival["refs"]} -> {refs} '
+                      f'at the same life, or a life of {life} half-insns (now {rival["death"] - rival["birth"]})')
+        else:
+            print(f'- {name}: no single reordering of this block gives it {HARD_NAME.get(goal)}; the original\'s '
+                  'quantities differ (different ties or lifetimes): compare the insn ranges above with the '
+                  'original\'s instruction order')
+        tied = [x for x in block if x is not q and overlaps(x, q) is False and
+                (x['death'] == q['birth'] or q['death'] == x['birth']) and x['phys'] == goal]
+        for x in tied:
+            print(f'    quantity {x["qty"]} ({HARD_NAME.get(goal)}) ends where this one starts: the original may '
+                  'have tied them into one quantity (a two-address operand that dies there, or a copy; '
+                  'patterns.md "Two-address destinations")')
+        if len(q['regs']) > 1:
+            print(f'    this quantity ties pseudos {q["regs"]} (an operand that died in the insn setting the other); '
+                  'if the original keeps them apart, the operand order or the narrow-local rule in patterns.md '
+                  '"Local allocation" applies')
 
 
 def fmt_regs(counter):

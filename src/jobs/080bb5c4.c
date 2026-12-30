@@ -5,13 +5,9 @@ static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struc
 {
     struct Record *sought=record;
     int index=0;
-    register u8 *count_address asm("r0");
     int count;
-    register u8 *saved_count_address asm("r4");
     struct WeightedEntry *cursor;
-    count_address=&list->count;
-    count=*count_address;
-    saved_count_address=count_address;
+    count=list->count;
     if (index<count) {
         int retained_bound=count;
         cursor=list->entries;
@@ -24,9 +20,9 @@ static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struc
     cursor=0;
 found:
     if (!cursor) {
-        u32 old_count=*saved_count_address;
+        u32 old_count=list->count;
         asm("" : "+r"(old_count));
-        *saved_count_address=old_count+1;
+        list->count=old_count+1;
         old_count=(u32)(u8)old_count*8;
         {
             u8 *append_base=(u8 *)list;

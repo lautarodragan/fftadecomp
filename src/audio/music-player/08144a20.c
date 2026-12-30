@@ -20,7 +20,7 @@ void SelectAudioDispatchRecord(AudioDispatchContext *incoming_context, AudioDisp
     register const u8 *cursor asm("r2");
     register u32 value asm("r3");
     register void *return_address asm("ip");
-    register u32 record_offset asm("r2");
+    u32 record_offset;
     register const AudioDispatchRecord *record_base asm("r3");
 
     /* This dispatch ABI carries the caller return in IP across custom helpers. */
@@ -32,9 +32,7 @@ void SelectAudioDispatchRecord(AudioDispatchContext *incoming_context, AudioDisp
     /* Cursor lifetime ends at the stream update. Native next reuses R2
        for the 12-byte index before reading the table base into R3. */
     record_offset = value * sizeof(AudioDispatchRecord);
-    asm ("" : "+r" (record_offset));
     record_base = context->records;
-    asm ("" : "+r" (record_base), "+r" (record_offset));
     cursor = (const u8 *)(record_offset + (u32)record_base);
     value = ((const AudioDispatchRecord *)cursor)->words[0];
     /* Helper validates cursor, preserves R0/R1/R2/IP and returns value in R3. */

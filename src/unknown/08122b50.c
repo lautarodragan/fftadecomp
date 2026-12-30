@@ -13,9 +13,7 @@ u32 CreateSceneEntryFromCommand(u32 *scene_context, const u8 *command)
         (const u8 *)(definition_offset + (u32)table_base);
     register u16 base_value __asm__("r1") =
         (u16)(definition[0] | ((u16)definition[1] << 8));
-    register u16 command_value __asm__("r3") =
-        (u16)(command[1] | ((u16)command[2] << 8));
-    u16 value = (u16)(base_value + command_value);
+    u16 value = (u16)(base_value + ((u16)(command[1] | ((u16)command[2] << 8))));
 
     CreateSceneContextEntry(scene_context, value, 0x80);
     return 0x110;

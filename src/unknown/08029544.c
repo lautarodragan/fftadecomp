@@ -22,11 +22,9 @@ void ConfigureBattleSelectionRecord(u8 mode)
     int expanded = 0;
     u8 code = 0;
     void *allocation;
-    register u32 old_flags asm("r1") = gBattleStateFlags;
-    register u32 mask asm("r4") = 0x0c00;
-    register u32 merged_flags asm("r0");
+    u32 merged_flags;
     /* Preserve the observed old-halfword operand across mask formation. */
-    merged_flags = mask | old_flags;
+    merged_flags = 0x0c00 | gBattleStateFlags;
     gBattleStateFlags = merged_flags;
     switch (mode) {
     case 1: expanded = 1; code = 1; break;

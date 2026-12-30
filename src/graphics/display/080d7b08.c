@@ -101,7 +101,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *arg0, TileEvent *arg1, TilePayload
     u32 current_format;
     u32 current_tile_limit;
     const u8 *x_step_table;
-    register s32 palette_format asm("r0");
+    s32 palette_format;
     s32 var_r3_3;
     u16 *temp_r1_13;
     u32 temp_r0_2;
@@ -148,7 +148,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *arg0, TileEvent *arg1, TilePayload
     register u32 var_r3_2 asm("r3");
     u16 var_r4;
     register u32 var_r7 asm("r7");
-    register u32 var_sl asm("r10");
+    u32 var_sl;
     register u8 *var_r2_2 asm("r2");
     register u8 *var_r2_3 asm("r2");
 
@@ -234,7 +234,6 @@ u32 RemainingBand43_000D7B08(struct TaskNode *arg0, TileEvent *arg1, TilePayload
             sp40 = &arg2->tile_dest[temp_r3_4 << data_0839552A[arg2->format]];
             sp38 = 0;
             var_r7 = 0;
-            asm("" : "+l"(var_r7));
             sp20 = 0;
             temp_r3_5 = arg2->y;
             sp24 = (u32) temp_r3_5;
@@ -267,7 +266,6 @@ tile_chunk_loop:
                 x_selector = x_selector_in;
                 temp_r4 = arg2->flip_y;
                 var_r8 = sp34;
-                asm("" : : "r"(var_r8));
                 sp50 = arg2->bank0;
                 sp54 = arg2->bank1;
                 sp58 = (u32) arg2->transparent;
@@ -296,28 +294,26 @@ tile_chunk_loop:
                     *sp90 = (s16) sp4C;
                     {
                         register const u16 *fill_input asm("r0");
-                        register u8 *fill_output asm("r1");
-                        register u32 fill_control asm("r2");
+                        u8 *fill_output;
+                        u32 fill_control;
                         /* Native DB4/DB6/DB8 prepares these real ABI inputs. */
                         fill_input = sp90;
                         fill_output = sp34;
                         asm("" : "+r"(fill_input), "+r"(fill_output));
                         fill_control = 0x01000010U;
-                        asm("" : "+r"(fill_control));
                         RetailCall_0814186c(fill_input, fill_output, fill_control);
                     }
                 } else {
                     *sp90 = (s16) ((sp58 << 8) | sp58);
                     {
                         register const u16 *fill_input asm("r0");
-                        register u8 *fill_output asm("r1");
-                        register u32 fill_control asm("r2");
+                        u8 *fill_output;
+                        u32 fill_control;
                         /* Native DE6/DE8/DEA uses the same preparation order. */
                         fill_input = sp90;
                         fill_output = sp34;
                         asm("" : "+r"(fill_input), "+r"(fill_output));
                         fill_control = 0x01000020U;
-                        asm("" : "+r"(fill_control));
                         RetailCall_0814186c(fill_input, fill_output, fill_control);
                     }
                 }
@@ -338,14 +334,12 @@ tile_chunk_loop:
                     sp84 = x_selector * 8;
 render_row:
                     var_r9 = 0;
-                    asm("" : : "r"(var_r9));
                     sp8C = var_r2 + 1;
                     {
                         u32 row_table_index;
                         register const u8 *row_table asm("r4");
                         row_table_index = TileRowIndex(var_r2, sp88);
                         row_table = data_08395500;
-                        asm("" : "+r"(row_table));
                         sp74 = (u8 *)(row_table_index + (u32)row_table);
                     }
 render_pixel:
@@ -406,7 +400,6 @@ render_pixel:
                                 /* The native comparison consumes a 512 word,
                                  * rather than a folded comparison with 511. */
                                 tile_bank_limit = 0x200U;
-                                asm("" : "+l"(tile_bank_limit));
                                 if (tile_word >= tile_bank_limit) {
                                     register u32 bank_bias asm("r3");
                                     register u32 tile_byte_offset asm("r0");
@@ -437,7 +430,6 @@ render_pixel:
                                 asm volatile("add %0, %1" : "+l"(tile_column_index)
                                     : "r"(var_r9) : "cc");
                                 column_table = data_08395500;
-                                asm("" : "+r"(column_table));
                                 temp_r1_7 = *(const u8 *)(tile_column_index + (u32)column_table);
                                 var_r6 = var_r2_2[temp_r1_7 >> 1];
                                 column_low_bit = 1;
@@ -454,7 +446,7 @@ render_pixel:
                             if (var_r6 == 0) {
                                 register u32 second_map_address asm("r0");
                                 register const u16 *second_map_base asm("r4");
-                                register s32 second_empty_tile asm("r0");
+                                s32 second_empty_tile;
                                 second_map_address = temp_r4_2 << 1;
                                 second_map_base = sp70;
                                 /* Native F12 forms the actual second map address. */
@@ -482,7 +474,6 @@ render_pixel:
                                         : "l"(second_tile_mask) : "cc");
                                     palette_work = temp_r2_4 >> 0xC;
                                     second_bank_limit = 0x200U;
-                                    asm("" : "+l"(second_bank_limit));
                                     if (second_tile_word >= second_bank_limit) {
                                         register u32 bank_bias asm("r3");
                                         register u32 tile_byte_offset asm("r0");
@@ -511,7 +502,6 @@ render_pixel:
                                     asm volatile("add %0, %1" : "+l"(second_column_index)
                                         : "r"(var_r9) : "cc");
                                     second_column_table = data_08395500;
-                                    asm("" : "+r"(second_column_table));
                                     temp_r1_9 = *(const u8 *)(second_column_index + (u32)second_column_table);
                                     var_r7_2 = var_r2_3[temp_r1_9 >> 1];
                                     second_column_low_bit = 1;
@@ -560,7 +550,6 @@ select_second_color:
                         }
 color_selected:
                         /* Native merge carries the real pixel and palette words. */
-                        asm("" : "+r"(var_r2_4), "+r"(var_r3));
                         if (sp4C == 0) {
                             if (1 & var_r9) {
                                 register u32 high_nibble asm("r1");
@@ -608,7 +597,6 @@ color_selected:
                         }
                         temp_r0_8 = var_r9 + 1;
                         var_r9 = temp_r0_8;
-                        asm("" : : "r"(var_r9));
                     }
                     if ((u32) temp_r0_8 <= 7U)
                         goto render_pixel;

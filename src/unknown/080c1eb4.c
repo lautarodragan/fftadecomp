@@ -45,16 +45,16 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *,OwnerC1EB4 *);
 
 void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
     /* Actual output root lives across all callbacks in native R8. */
-    register OutputC1EB4 *arg0 asm("r8") = output;
-    register ContextC1EB4 *entryContext asm("r0");
+    OutputC1EB4 *arg0 = output;
+    ContextC1EB4 *entryContext;
     OwnerC1EB4 *buffer0[13];
     OwnerC1EB4 *buffer_a[13];
     OwnerC1EB4 *buffer_b[13];
     OwnerC1EB4 *sp9C;
     register OwnerC1EB4 *self asm("r6");
-    register CopyC1EB4 *copy_slot0 asm("r10");
+    CopyC1EB4 *copy_slot0;
     CopyC1EB4 *copy_slot1;
-    register CopyC1EB4 *copy_slot2 asm("r10");
+    CopyC1EB4 *copy_slot2;
     CopyC1EB4 *copy_slot3;
     register CopyC1EB4 *copy_slot4 asm("r10");
     s32 final_random;
@@ -76,9 +76,9 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
     s32 temp_r0_5;
     s32 temp_r0_6;
     s32 temp_r4_11;
-    register s32 temp_r4_3 asm("r4");
+    s32 temp_r4_3;
     register s32 temp_r4_4 asm("r4");
-    register s32 temp_r4_5 asm("r4");
+    s32 temp_r4_5;
     register s32 temp_r4_6 asm("r4");
     s32 temp_r4_8;
     register s32 var_r1_3 asm("r1");
@@ -103,7 +103,7 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
     u16 *var_r6_2;
     u32 temp_r0_3;
     u16 temp_r1_2;
-    register u32 temp_r1_3 asm("r1");
+    u32 temp_r1_3;
     register s32 temp_r3 asm("r3");
     register u32 temp_r3_2 asm("r3");
     register s32 temp_r3_3 asm("r3");
@@ -122,19 +122,15 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
     u8 temp_r4_9;
     u8 var_r4;
 
-    asm("" : "+r"(arg0));
     sp9C = arg1;
     /* Native observes Owner+128 before forming the high-root destination. */
     entryContext = arg1->context;
-    asm("" : "+r"(entryContext));
     {
-        register OutputC1EB4 *headerRoot asm("r1") = arg0;
+        OutputC1EB4 *headerRoot = arg0;
         /* One actual destination base owns both header stores. */
-        asm("" : : "r"(headerRoot), "r"(entryContext));
         headerRoot->context = entryContext;
         {
             register OwnerC1EB4 *savedOwner asm("r2") = sp9C;
-            asm("" : : "r"(savedOwner), "r"(headerRoot));
             headerRoot->owner = savedOwner;
             /* The same actual owner is the source of the immediately
              * following Unit load; no second owner observation is required. */
@@ -155,8 +151,7 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
         var_r4 ^= 1;
     }
     if ((RetailCall_080c8298(({
-            register OwnerC1EB4 *predicateOwner asm("r1") = sp9C;
-            asm("" : "+r"(predicateOwner));
+            OwnerC1EB4 *predicateOwner = sp9C;
             predicateOwner->unit;
         })) << 0x18) != 0) {
         {
@@ -185,22 +180,19 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *arg1) {
             context;
         }), buffer0+temp_r4);
             /* Keep the real full-word sum before the u16 group count. */
-            asm("" : "+r"(total));
             temp_r4_2 = (u16) total;
             /* This actual narrowed total supplies both the store and loop. */
-            asm("" : "+r"(temp_r4_2));
         }
         arg0->second.count = temp_r4_2;
         if (temp_r4_2 != 0) {
-            register u32 entry_stride asm("r5");
+            u32 entry_stride;
             var_r3 = buffer0;
             var_r2 = arg0->second.entries;
             /* Native materializes the real 808-byte record stride before
              * copying the total into the loop's independent countdown. */
             entry_stride = sizeof(EntryC1EB4);
-            asm("" : "+r"(entry_stride));
             {
-                register u32 initial_count asm("r1") = temp_r4_2;
+                u32 initial_count = temp_r4_2;
                 /* Only the initial copy crosses this register boundary;
                  * the loop induction variable remains compiler owned. */
                 asm("" : "+r"(initial_count));
@@ -254,7 +246,6 @@ first_scan:
             if (*var_r5 == self) {
                 temp_r4_3 = temp_r3 - 1;
                 /* The real reduced count survives the copy callback in R4. */
-                asm("" : "+r"(temp_r4_3));
                 if (var_r2_2 < temp_r4_3) {
                     RetailCall_08142250(var_r5, var_r1_2,
                         (temp_r4_3 - var_r2_2) * 4, *copy_slot0);
@@ -299,7 +290,6 @@ first_not_found:
                     : "m"(owner_root->owner), "l"(append_slot));
                 *append_slot = owner_value;
             }
-            asm("" : : "l"(side0_group));
             RetailCall_080c1b8c(sp9C, side0_group, buffer_a, (s32) appended_count);
         }
         temp_r3_3 = (u16) RetailCall_08099d34(({
@@ -318,16 +308,13 @@ first_not_found:
         }
         /* The real excluded owner remains live through this scan. */
         var_r2_3 = 0;
-        asm("" : "+r"(temp_r3_3), "+r"(self), "+r"(var_r2_3));
         if (var_r2_3 < temp_r3_3) {
             copy_slot1=&data_0836D4BC;
-            asm("" : "+l"(copy_slot1));
             var_r1_4 = (buffer_a+1);
             var_r5_2 = buffer_a;
 loop_20:
             if (*var_r5_2 == self) {
                 temp_r4_4 = temp_r3_3 - 1;
-                asm("" : "+r"(temp_r4_4));
                 if (var_r2_3 < temp_r4_4) {
                     RetailCall_08142250(var_r5_2, var_r1_4, (temp_r4_4 - var_r2_3) * 4, *copy_slot1);
                 }
@@ -353,8 +340,7 @@ block_25:
                 : "=&l"(count_shift), "=&l"(call_count)
                 : "l"(var_r1_5) : "cc");
             {
-                register GroupC1EB4 *second_group asm("r1") = &arg0->second;
-                asm("" : "+r"(second_group));
+                GroupC1EB4 *second_group = &arg0->second;
                 RetailCall_080c1b8c(sp9C, second_group, buffer_a, (s32)call_count);
             }
         }
@@ -369,16 +355,13 @@ block_25:
                 : "m"(context_root->context));
             context;
         }), buffer_b);
-        asm("" : "+r"(temp_r3_4));
         {
             register OutputC1EB4 *owner_root asm("r2") = arg0;
             /* Owned 2B: this scan's excluded owner is loaded through R2. */
             asm("ldr %0, %1" : "=l"(self) : "m"(owner_root->owner));
         }
         /* The real excluded owner remains live through this scan. */
-        asm("" : "+r"(self));
         var_r2_4 = 0;
-        asm("" : "+r"(var_r2_4));
         side1_group=&arg0->first;
         /* Native keeps this real call-crossing base in a low register. */
         asm("" : "+l"(side1_group));
@@ -390,7 +373,6 @@ block_25:
         }
         var_r9=&arg0->ability_count;
         /* This actual count address survives the later callback phases. */
-        asm("" : "+r"(var_r9));
         if (var_r2_4 < temp_r3_4) {
             copy_slot2=&data_0836D4BC;
             asm("" : "+r"(copy_slot2));
@@ -399,7 +381,6 @@ block_25:
 loop_29:
             if (*var_r5_3 == self) {
                 temp_r4_5 = temp_r3_4 - 1;
-                asm("" : "+r"(temp_r4_5));
                 if (var_r2_4 < temp_r4_5) {
                     RetailCall_08142250(var_r5_3, var_r1_6, (temp_r4_5 - var_r2_4) * 4, *copy_slot2);
                 }
@@ -417,10 +398,8 @@ loop_29:
 block_34:
             var_r1_7 = (s32) temp_r3_4;
         }
-        asm("" : "+r"(var_r1_7));
         {
             register u32 narrowed asm("r0") = (u32)var_r1_7 << 16;
-            asm("" : "+r"(narrowed));
             temp_r3_5 = narrowed >> 16;
             asm("" : "+r"(temp_r3_5));
         }
@@ -428,7 +407,6 @@ block_34:
             u32 appended_count;
             register u32 append_index asm("r1") = temp_r3_5;
             register u32 next_count asm("r0") = (append_index + 1) << 16;
-            asm("" : "+r"(next_count), "+r"(append_index));
             appended_count = next_count >> 16;
             {
                 register OwnerC1EB4 **append_slot asm("r1") = buffer_b + append_index;
@@ -440,7 +418,6 @@ block_34:
                     : "m"(owner_root->owner), "l"(append_slot));
                 *append_slot = owner_value;
             }
-            asm("" : : "l"(side1_group));
             RetailCall_080c1b8c(sp9C, side1_group, buffer_b, (s32)appended_count);
         }
         temp_r3_6 = (u16) RetailCall_08099d08(({
@@ -452,25 +429,20 @@ block_34:
                 : "m"(context_root->context));
             context;
         }), buffer_b);
-        asm("" : "+r"(temp_r3_6));
         {
             register OutputC1EB4 *owner_root asm("r2") = arg0;
             /* Owned 2B: this scan's excluded owner is loaded through R2. */
             asm("ldr %0, %1" : "=l"(self) : "m"(owner_root->owner));
         }
         /* The real excluded owner remains live through this scan. */
-        asm("" : "+r"(self));
         var_r2_5 = 0;
-        asm("" : "+r"(var_r2_5));
         if (var_r2_5 < temp_r3_6) {
             copy_slot3=&data_0836D4BC;
-            asm("" : "+l"(copy_slot3));
             var_r1_8 = (buffer_b+1);
             var_r5_4 = buffer_b;
 loop_37:
             if (*var_r5_4 == self) {
                 temp_r4_6 = temp_r3_6 - 1;
-                asm("" : "+r"(temp_r4_6));
                 if (var_r2_5 < temp_r4_6) {
                     RetailCall_08142250(var_r5_4, var_r1_8, (temp_r4_6 - var_r2_5) * 4, *copy_slot3);
                 }
@@ -496,8 +468,7 @@ block_42:
                 : "=&l"(count_shift), "=&l"(call_count)
                 : "l"(var_r1_9) : "cc");
             {
-                register GroupC1EB4 *second_group asm("r1") = &arg0->second;
-                asm("" : "+r"(second_group));
+                GroupC1EB4 *second_group = &arg0->second;
                 RetailCall_080c1b8c(sp9C, second_group, buffer_b, (s32)call_count);
             }
         }
@@ -533,7 +504,6 @@ block_42:
         register u32 returned_count asm("r0") = var_r0;
         /* Both original context queries return this working word in R0;
          * only the final byte store narrows it. */
-        asm("" : "+r"(returned_count));
         arg0->candidate_count = (u8)returned_count;
     }
     temp_r0_3 = RetailCall_08134094(spA0, ({
@@ -556,25 +526,22 @@ block_42:
         if (var_r5_5 < ability_limit) {
         do {
             u32 ability_offset;
-            register u16 ability_id asm("r1");
+            u16 ability_id;
             register s32 pending_index asm("r10");
             {
-                register u32 offset_definition asm("r0") = (u32)var_r5_5 * sizeof(u16);
+                u32 offset_definition = (u32)var_r5_5 * sizeof(u16);
                 register u16 *early_base asm("r1") = spA0;
                 register u16 *early_slot asm("r2");
                 asm("" : "+r"(early_base));
                 early_slot = (u16 *)((u8 *)early_base + offset_definition);
-                asm("" : "+r"(early_slot));
                 ability_id = *early_slot;
                 /* The real offset survives the early read; the real loaded
                  * ID is input-only so its known u16 normalization survives. */
-                asm("" : "+r"(offset_definition) : "r"(ability_id));
                 ability_offset = offset_definition;
             }
             /* This snapshot really remains in SL until the post-callback
              * latch. It is not copied into a second saved low value. */
             pending_index = var_r5_5 + 1;
-            asm("" : "+r"(pending_index));
             if (ability_id != 0) {
                 temp_r5 = (const u8 *)RetailCall_080ccd50(ability_id, 9U);
                 var_r6 = 0;
@@ -595,7 +562,7 @@ block_42:
             asm("ldr %0, %1" : "=l"(unit_value) : "m"(unit_owner->unit));
             unit_value;
         });
-                    register u16 *late_base asm("r1") = spA0;
+                    u16 *late_base = spA0;
                     asm("" : "+r"(unit), "+r"(late_base));
                     temp_r4_7 = (u16 *)((u8 *)late_base + ability_offset);
                     temp_r0_4 = (u8) RetailCall_0812f1dc((u16) (u8) RetailCall_0813413c(unit, *temp_r4_7));
@@ -604,7 +571,6 @@ block_42:
                     }
                 }
             }
-            asm("" : : "r"(pending_index));
             var_r5_5 = pending_index;
             {
                 register u16 *limit_root asm("r2") = var_r9;
@@ -617,22 +583,19 @@ block_42:
     {
         u16 *compact_count;
         {
-            register s32 initial_index asm("r5") = 0;
-            asm("" : "+r"(initial_index));
+            s32 initial_index = 0;
             var_r5_6 = initial_index;
         }
         compact_count = var_r9;
-        asm("" : "+l"(compact_count));
         if (var_r5_6 < (s32)*var_r9) {
         copy_slot4=&data_0836D4BC;
-        asm("" : "+r"(copy_slot4));
         {
             register u16 *next_cursor asm("r6") = &arg0->abilities[1];
             asm("" : "+r"(next_cursor));
             var_r6_2 = next_cursor;
         }
         {
-            register OutputC1EB4 *cleanupRoot asm("r4") = arg0;
+            OutputC1EB4 *cleanupRoot = arg0;
             /* This moving first cursor is formed at cleanup, after its actual
              * second cursor. It is not the earlier stable ability-list base. */
             asm("" : "+r"(cleanupRoot) : "r"(var_r6_2));
@@ -647,12 +610,10 @@ block_42:
                 (u16 *)slot_address;
             }) == 0) {
                 temp_r1_3 = *compact_count;
-                asm("" : "+r"(temp_r1_3));
                 if ((s32) (temp_r1_3 - 1) > 0) {
-                    register s32 next_index asm("r2") = var_r5_6 + 1;
+                    s32 next_index = var_r5_6 + 1;
                     /* The original size uses count - next_index, retaining
                      * the loaded count separately from the guard's count-1. */
-                    asm("" : "+r"(next_index));
                     RetailCall_08142250(var_r4_3, var_r6_2, (temp_r1_3 - next_index) * 2, *copy_slot4);
                 }
                 var_r6_2--;
@@ -664,7 +625,6 @@ block_42:
             var_r4_3++;
             var_r5_6 += 1;
             compact_count = var_r9;
-            asm("" : "+l"(compact_count));
         } while (var_r5_6 < (s32) ({
             register u16 *limit_root asm("r1") = var_r9;
             register u32 limit_value asm("r1");
@@ -687,9 +647,7 @@ block_42:
             if (var_r6_3 < (s32)entry_count) {
             u16 *shuffle_base;
             shuffle_count = var_r9;
-            asm("" : "+r"(shuffle_count));
             shuffle_base = spA0;
-            asm("" : "+l"(shuffle_base));
         do {
             temp_r4_8 = RetailCall_08142950((s32) (s16) RetailCall_08002804(), (s32) *shuffle_count);
             temp_r0_5 = RetailCall_08142950((s32) (s16) RetailCall_08002804(), (s32) *shuffle_count);
@@ -720,10 +678,9 @@ block_42:
             unit_value;
         }), 2U) != 0x3D)) {
         {
-            register u16 *append_count asm("r2") = var_r9;
+            u16 *append_count = var_r9;
             /* The same real low count address spans the ability-zero store
              * and the following reload/increment. Do not cache the value. */
-            asm("" : "+r"(append_count));
             *({
                 register u32 slot_address asm("r0") = (u32)*append_count * sizeof(u16);
                 register u16 *append_base asm("r1") = spA0;
@@ -736,7 +693,6 @@ block_42:
         final_random=(s16)RetailCall_08002804();
         temp_r4_10 = ({
             register u16 *after_rng_count asm("r2") = var_r9;
-            asm("" : "+r"(after_rng_count));
             *after_rng_count;
         });
         temp_r0_6 = RetailCall_08142950(final_random, (s32) temp_r4_10);

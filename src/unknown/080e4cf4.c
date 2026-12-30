@@ -77,16 +77,10 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
   (void)((volatile u8 *)display)[68];display[68]=value;
   (void)((volatile u8 *)display)[69];display[69]=63;
   {
-   u32 shadow=*(u16 *)display;
-   register u32 enable_mask __asm__("r2");
-   register u32 working __asm__("r0");
+   u32 working;
    /* Fresh H0, the actual constant, and its destructive working copy have
     * separate native definitions after the preceding B69 store. */
-   enable_mask=0x8000;
-   __asm__("" : "+r"(enable_mask));
-   working=enable_mask;
-   __asm__("" : "+r"(working));
-   working|=shadow;
+   working = 0x8000 | (*(u16 *)display);
    *(u16 *)display=working;
   }
   ++event->phase;break;

@@ -46,12 +46,10 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
     register struct StageEvent *event __asm__("r10")=event_arg;
     register struct StageState *state __asm__("r5")=state_arg;
     int phase;
-    __asm__("" : "+r"(task), "+r"(event), "+r"(state));
     phase=event_arg->state;
     switch(phase) {
     case 0: {
-        register struct StageEvent *initial __asm__("r1")=event;
-        __asm__("" : "+r"(initial));
+        struct StageEvent *initial=event;
         state->type=initial->type;
         state->subtype=initial->subtype;
         state->record=initial->record;
@@ -59,8 +57,7 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
         break;
     }
     case 256: {
-        register u32 direction __asm__("r4")=(u8)ReadActorDirection(state->record);
-        __asm__("" : "+r"(direction));
+        u32 direction=(u8)ReadActorDirection(state->record);
         ReadActorPosition(state->record,(u16*)&state->x,(u16*)&state->y);
         if(state->type!=16) {
             switch(state->subtype) {
@@ -70,22 +67,18 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                 state->variant=0;
                 break;
             case 1: {
-                register int signed_direction __asm__("r0")=(s8)direction;
+                int signed_direction=(s8)direction;
                 register u32 facing __asm__("r4");
-                __asm__("" : "+r"(signed_direction));
                 facing=1;
-                __asm__("" : "+r"(facing));
                 if(signed_direction<=1) facing=0;
                 {
-                    register void *child_record __asm__("r0")=state->record;
-                    register u32 facing_argument __asm__("r2")=facing;
-                    register u32 child_zero __asm__("r4");
+                    void *child_record=state->record;
+                    u32 facing_argument=facing;
+                    u32 child_zero;
                     register void *child_parent __asm__("r3");
                     /* Capture the consumed facing before R4 becomes the zero
                      * shared by the outgoing word and post-call byte store. */
-                    __asm__("" : "+r"(child_record), "+r"(facing_argument));
                     child_zero=0;
-                    __asm__("" : "+r"(child_zero));
                     state->actor_child=CreateActorChild(child_record,5,facing_argument,4,child_zero,({ child_parent=task; __asm__("" : "+r"(child_parent)); child_parent; }));
                     SetFollowupDelay(state->actor_child,36);
                     state->variant=child_zero;
@@ -105,9 +98,7 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
         } else {
             u32 action=0;
             register u32 skip_transition __asm__("r8");
-            __asm__("" : "+r"(action));
             skip_transition=action;
-            __asm__("" : "+r"(skip_transition));
             switch(state->subtype) {
             case 0:
                 action=88;
@@ -115,7 +106,7 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                 state->variant=1;
                 break;
             case 4: {
-                register u32 byte_offset __asm__("r0");
+                u32 byte_offset;
                 u16 *offset;
                 u32 frame_base;
                 {
@@ -130,11 +121,9 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                 }
                 action=84;
                 byte_offset=(s8)direction*4;
-                __asm__("" : "+r"(byte_offset));
                 /* Original forms the row from the numeric frame base, then
                  * applies the signed byte offset and the small-object bias. */
                 frame_base=(u32)&work.small.offsets-16;
-                __asm__("" : "+r"(frame_base));
                 frame_base+=byte_offset;
                 frame_base+=16;
                 offset=(u16*)frame_base;
@@ -143,13 +132,11 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                     register u32 origin_x __asm__("r4")=(u16)state->x;
                     /* Direction has been consumed. These two observed values
                      * coexist only until the following halfword store. */
-                    __asm__("" : "+r"(offset_x), "+r"(origin_x));
                     state->x=offset_x+origin_x;
                 }
                 {
-                    register u32 offset_y __asm__("r0")=offset[1];
+                    u16 offset_y=offset[1];
                     register u32 origin_y __asm__("r6")=(u16)state->y;
-                    __asm__("" : "+r"(offset_y), "+r"(origin_y));
                     state->y=offset_y+origin_y;
                 }
                 state->variant=2;
@@ -159,8 +146,8 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
             case 6: {
                 register u32 large_pointer __asm__("r7")=(u32)&work.large;
                 register u32 large_base __asm__("ip");
-                register u32 group __asm__("r1");
-                register u32 byte_offset __asm__("r0");
+                u32 group;
+                u32 byte_offset;
                 u16 *offset;
                 __asm__("mov %0, %1" : "=r"(large_base) : "r"(large_pointer));
                 {
@@ -176,32 +163,27 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                         : : "r2", "r3", "r6", "r7", "memory");
                 }
                 group=0;
-                __asm__("" : "+r"(group));
                 action=84;
                 if(state->subtype==6) {group=1;action=88;}
                 byte_offset=(s8)direction*4;
-                __asm__("" : "+r"(byte_offset));
                 group<<=4;
-                __asm__("" : "+r"(group));
                 byte_offset+=group;
                 offset=(u16*)(byte_offset+large_base);
                 {
-                    register u32 offset_x __asm__("r1")=offset[0];
-                    register u32 origin_x __asm__("r2")=(u16)state->x;
-                    __asm__("" : "+r"(offset_x), "+r"(origin_x));
+                    u32 offset_x=offset[0];
+                    u32 origin_x=(u16)state->x;
                     state->x=offset_x+origin_x;
                 }
                 {
                     register u32 offset_y __asm__("r0")=offset[1];
                     register u32 origin_y __asm__("r4")=(u16)state->y;
-                    __asm__("" : "+r"(offset_y), "+r"(origin_y));
                     state->y=offset_y+origin_y;
                 }
                 state->variant=0;
                 break;
             }
             case 7: {
-                register u32 byte_offset __asm__("r0");
+                u32 byte_offset;
                 u16 *offset;
                 u32 frame_base;
                 work.small.offsets=data_08149C74;
@@ -211,24 +193,20 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
                     skip_transition=flag_source;
                 }
                 byte_offset=(s8)direction*4;
-                __asm__("" : "+r"(byte_offset));
                 /* Original forms the row from the numeric frame base, then
                  * applies the signed byte offset and the small-object bias. */
                 frame_base=(u32)&work.small.offsets-16;
-                __asm__("" : "+r"(frame_base));
                 frame_base+=byte_offset;
                 frame_base+=16;
                 offset=(u16*)frame_base;
                 {
                     register u32 offset_value __asm__("r0")=offset[0];
                     register u32 origin_value __asm__("r7")=(u16)state->x;
-                    __asm__("" : "+r"(offset_value), "+r"(origin_value));
                     state->x=offset_value+origin_value;
                 }
                 {
-                    register u32 offset_value __asm__("r0")=offset[1];
-                    register u32 origin_value __asm__("r1")=(u16)state->y;
-                    __asm__("" : "+r"(offset_value), "+r"(origin_value));
+                    u32 offset_value=offset[1];
+                    u32 origin_value=(u16)state->y;
                     state->y=offset_value+origin_value;
                 }
                 state->variant=4;
@@ -249,13 +227,12 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
             if(!transition_decision) {
                 SetActorAction(state->record,action);
                 {
-                    register void *transition_record __asm__("r0")=state->record;
-                    register u8 *ready_out __asm__("r1")=&state->ready;
-                    register u32 transition_zero __asm__("r3")=skip_transition;
+                    void *transition_record=state->record;
+                    u8 *ready_out=&state->ready;
+                    u32 transition_zero=skip_transition;
                     register void *transition_parent __asm__("r4");
                     /* These three real inputs coexist before the two outgoing
                      * zero stores; R3 is then free for the fourth argument 2. */
-                    __asm__("" : "+r"(transition_record), "+r"(ready_out), "+r"(transition_zero));
                     state->transition=CreateTransition(transition_record,ready_out,1,2,transition_zero,60,transition_zero,({ transition_parent=task; __asm__("" : "+r"(transition_parent)); transition_parent; }));
                 }
             } else {
@@ -265,13 +242,12 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
         }
         {
             register struct StageEvent *phase_event __asm__("r6")=event;
-            __asm__("" : "+r"(phase_event));
             phase_event->state++;
         }
         break;
     }
     case 257: {
-        register void *actor_pending __asm__("r2");
+        void *actor_pending;
         register void *overlay_parent __asm__("r6");
         u32 delay=state->delay;
         if(delay) {
@@ -280,7 +256,6 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
             if((u16)delay) break;
         }
         actor_pending=PollActorChild(state->actor_child);
-        __asm__("" : "+r"(actor_pending));
         state->actor_child=actor_pending;
         if(actor_pending) break;
         if(state->transition && !state->ready) break;
@@ -318,15 +293,15 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
         {
             u32 clear_zero=(u32)PollActorChild(state->transition);
             u8 *destination;
-            register u16 *clear_second __asm__("r0");
+            u16 *clear_second;
             register struct StageEvent *phase_event __asm__("r2");
-            register u32 done __asm__("r0");
+            u32 done;
             state->transition=(void*)clear_zero;
             if(clear_zero) break;
             work.small.clear.first=clear_zero;
             destination=data_03003920;
             {
-                register u8 *fill_destination __asm__("r1")=destination;
+                u8 *fill_destination=destination;
                 /* The persistent destination and the actual call argument
                  * coexist before the copy-control word is loaded. */
                 __asm__("" : "+r"(destination), "+r"(fill_destination));
@@ -337,13 +312,12 @@ u32 RemainingBand43_000E1A38(void *task_arg,struct StageEvent *event_arg,struct 
             clear_second=&work.small.clear.second;
             *clear_second=clear_zero;
             {
-                register u32 destination_step __asm__("r1")=512;
+                u32 destination_step=512;
                 /* R1 holds the actual byte stride only until the update, then
                  * receives the new destination as the second call argument. */
-                __asm__("" : "+r"(destination_step));
                 destination+=destination_step;
                 {
-                    register u8 *fill_destination __asm__("r1")=destination;
+                    u8 *fill_destination=destination;
                     __asm__("" : "+r"(destination), "+r"(fill_destination));
                     CpuSet(clear_second,fill_destination,0x01000070);
                 }

@@ -71,7 +71,7 @@ void Source52_00026580(u8 *context)
     } else {
         {
             u8 *destination = GLOBAL_CONTEXT;
-            register u32 type_offset asm("r1") = 1152;
+            u16 type_offset = 1152;
             asm("" : "+r"(destination), "+r"(type_offset));
             destination += type_offset;
             destination += cursor;
@@ -141,11 +141,10 @@ void Source52_00026580(u8 *context)
         if (maximum_gate > 10) {
             u32 increment = maximum + 245;
             u32 updated_byte;
-            register u32 old_byte asm("r2");
-            register u8 *read_context asm("r2");
+            u32 old_byte;
+            u8 *read_context;
             register u8 *write_context asm("r3");
             read_context = context;
-            asm("" : "+r"(read_context));
             old_byte = read_context[11];
             updated_byte = increment + old_byte;
             write_context = context;

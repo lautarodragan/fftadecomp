@@ -28,11 +28,7 @@ void IsolatedCore57_00028BDC(void)
  (void)*field;
  *field=144;
  {
-  register u32 control __asm__("r1")=*(volatile u16 *)shadow;
-  register u32 mask __asm__("r3")=8192;
-  register u32 updated __asm__("r0");
-  __asm__("" : "+r"(control), "+r"(mask), "+r"(shadow));
-  updated=mask;
-  *(volatile u16 *)shadow=updated|control;
+  u32 control=*(volatile u16 *)shadow;
+  *(volatile u16 *)shadow=8192|control;
  }
 }

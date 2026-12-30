@@ -22,7 +22,7 @@ void CoreFrontier_0002F4F4(void)
    (void)*field; *field=zero;
    {
      u32 value=*field;
-     register u32 offset __asm__("r2")=59;
+     u16 offset=59;
      register volatile u8 *saved __asm__("ip");
      register u32 discarded __asm__("r2");
      register volatile u8 *store_field __asm__("r4");

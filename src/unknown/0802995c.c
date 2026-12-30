@@ -88,7 +88,7 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
     case 1: {
         u8 *request_address = &window->animation_request;
         u32 request;
-        register s32 vertical_delta __asm__("r1");
+        s8 vertical_delta;
         s32 horizontal;
         s32 vertical;
         s32 scaled_row;
@@ -110,8 +110,7 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
             UpdatePreviewFlags(window->group, 2, 1);
         }
         AdvancePreviewOwner(window->owner);
-        vertical_delta = window->vertical_offset;
-        vertical_delta -= 7;
+        vertical_delta = window->vertical_offset - 7;
         horizontal = window->x * 8 + 24;
         row = window->y;
         vertical_delta = (s8)vertical_delta;

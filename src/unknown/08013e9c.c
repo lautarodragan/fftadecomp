@@ -9,7 +9,6 @@ u16 SceneTaskDependency_00013E9C(void *destination, const u8 *bank,
     register const u16 *index_cell asm("r2") = (const u16 *)bank + index;
     const u8 *entry;
     register const u8 *payload asm("r2");
-    register u16 header asm("r1");
     u32 alternate;
     u32 compressed;
     u16 result;
@@ -18,9 +17,8 @@ u16 SceneTaskDependency_00013E9C(void *destination, const u8 *bank,
         *out_b = (*(const u16 *)entry & 240) >> 4;
     if (out_a)
         *out_a = 0;
-    header = *(const u16 *)entry;
-    alternate = header & 1;
-    compressed = (header & 2) >> 1;
+    alternate = (*(const u16 *)entry) & 1;
+    compressed = ((*(const u16 *)entry) & 2) >> 1;
     payload = entry + 2;
     if (compressed) {
         DecodeRecordPayload(scratch, payload);

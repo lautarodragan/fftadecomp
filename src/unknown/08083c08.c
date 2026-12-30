@@ -91,7 +91,7 @@ enum { MENU_SETTINGS_OFFSET = 0x2D34 };
 u8 CoreScene34_00083C08(u32 index)
 {
     MenuState *initial_root;
-    register MenuState *entry_root asm("r3");
+    MenuState *entry_root;
     register u32 delay asm("r6");
     u16 pressed;
     u8 old_row;
@@ -99,23 +99,19 @@ u8 CoreScene34_00083C08(u32 index)
 
     entry_root = data_03002818;
     /* Bind only the actual load result; later field calculations use a normal pointer. */
-    asm("" : "+r"(entry_root));
     initial_root = entry_root;
     {
         register u32 raw_delay asm("r2");
-        register u32 delay_offset asm("r1");
+        u32 delay_offset;
         register u8 *delay_address asm("r4");
         delay_offset = 0x42B;
-        asm("" : "+r"(delay_offset));
         delay_address = (u8 *)initial_root + delay_offset;
         /* Actual byte load defines a zero-extended captured word in R2. */
         asm("ldrb %0, [%1]" : "=l"(raw_delay)
             : "l"(delay_address), "m"(*delay_address));
         delay = raw_delay;
-        asm("" : "+r"(delay) : "r"(raw_delay));
         if (delay) {
             register u32 expired_delay asm("r0") = raw_delay - 1;
-            asm("" : "+r"(expired_delay));
             *delay_address = expired_delay;
             return 6;
         }
@@ -173,7 +169,6 @@ u8 CoreScene34_00083C08(u32 index)
         u32 action_base = (u32)initial_root + index * 204;
         register u32 action_field asm("r1") = 0x2CC6;
         /* Both are real values already live across the original field load. */
-        asm("" : "+r"(action_field) : "r"(action_base));
         *(u16 *)(action_base + action_field) = pressed;
         return 6;
     }
@@ -182,7 +177,7 @@ u8 CoreScene34_00083C08(u32 index)
     }
     else if (data_03000000.repeated == 128) {
         register u32 down_slot asm("r2");
-        register u32 down_cursor_offset asm("r3");
+        u32 down_cursor_offset;
         register u32 down_old_row asm("r9");
         register u32 cursor_address asm("r0");
         register u8 current_byte asm("r0");
@@ -193,8 +188,7 @@ u8 CoreScene34_00083C08(u32 index)
             : "=&l"(down_slot) : "l"(index), "l"(initial_root) : "r0", "cc");
         /* Matching input defines the real constant; the actual address
          * input is computed before R3 is reused, without a new C owner. */
-        asm("" : "=r" (down_cursor_offset)
-            : "0" ((u32)0x2D20), "r" (down_slot));
+        down_cursor_offset = (u32)0x2D20;
         cursor_address = down_slot + down_cursor_offset;
         /* The two actual LDRB outputs are bytes. The address input and
          * current-byte output share R0 only after its last pointer use. */
@@ -202,22 +196,21 @@ u8 CoreScene34_00083C08(u32 index)
             : "=h"(down_old_row), "=r"(current_byte)
             : "r"(cursor_address), "m"(((MenuCursor *)cursor_address)->row) : "r3");
         {
-            register s32 signed_row asm("r0") = (s8)current_byte;
+            s32 signed_row = (s8)current_byte;
             /* Native signed word exists before its actual +1 consumer. */
             asm("" : "+r"(signed_row));
             next = signed_row + 1;
         }
         if (data_03000000.held & 512) {
             register u32 page_field_offset asm("r1") = 0x2D16;
-            register u32 page asm("r4");
+            u32 page;
             register u32 row_address asm("r0");
             u16 offset;
             u16 count;
             s16 row;
-            register u16 *offset_address asm("r6");
+            u16 *offset_address;
 
             /* Original field-address producer, reused for count then row. */
-            asm("" : "+r"(page_field_offset));
             page = *(u8 *)((u8 *)down_slot + page_field_offset);
             /* Input-only: actual loaded byte remains known zero-extended. */
             asm("" : : "r"(page));
@@ -230,21 +223,17 @@ u8 CoreScene34_00083C08(u32 index)
             asm("" : "+r"(offset_address));
             offset = *offset_address;
             page_field_offset += 2;
-            asm("" : "+r"(page_field_offset));
             count = *(u16 *)((u8 *)down_slot + page_field_offset);
             page_field_offset += 25;
-            asm("" : "+r"(page_field_offset));
             row_address = down_slot + page_field_offset;
-            asm("" : "+r"(row_address));
             row = *(u8 *)row_address;
 
             if (offset + row < count - 1) {
                 s32 page_end = offset + (s32)page;
                 if (page_end < count) {
-                    register s32 doubled_page asm("r0") = (s32)page << 1;
+                    s32 doubled_page = (s32)page << 1;
                     s32 double_end;
                     /* Actual word shift result R0, then offset addition. */
-                    asm("" : "+r"(doubled_page));
                     double_end = offset + doubled_page;
 
                     if (double_end < count)
@@ -271,8 +260,7 @@ u8 CoreScene34_00083C08(u32 index)
                     if (page > count)
                         next = count - 1;
                     else {
-                        register u32 last_row asm("r0") = page - 1;
-                        asm("" : "+r"(last_row));
+                        u32 last_row = page - 1;
                         next = last_row;
                     }
                 }
@@ -281,7 +269,6 @@ u8 CoreScene34_00083C08(u32 index)
         {
             register MenuState *preview_root asm("r3") = data_03002818;
             /* Actual loaded root word, only until these pre-call field uses. */
-            asm("" : : "r"(preview_root));
             if (preview_root->preview_enabled) {
                 EntryTable *table = preview_root->records[index].secondary;
                 u16 selected = func_08017B68(&preview_root->records[index].list,
@@ -305,7 +292,7 @@ u8 CoreScene34_00083C08(u32 index)
         s32 up_next_working;
         s8 up_signed_row;
         register u32 up_slot asm("r3") = (u32)initial_root;
-        register u32 up_cursor_offset asm("r2");
+        u32 up_cursor_offset;
         register u32 up_cursor_address asm("r0");
         register u32 up_old_row asm("r9");
         register u8 up_current_byte asm("r0");
@@ -313,13 +300,13 @@ u8 CoreScene34_00083C08(u32 index)
         /* Original Up destructively updates the parent R3, unlike Down R2. */
         asm("mov r0, #204\n\tmul r0, %1\n\tadd %0, r0, %0"
             : "+l"(up_slot) : "l"(index) : "r0", "cc");
-        asm("" : "=r"(up_cursor_offset) : "0"((u32)0x2D20), "r"(up_slot));
+        up_cursor_offset = (u32)0x2D20;
         up_cursor_address = up_slot + up_cursor_offset;
         asm("ldrb r2, [%2, #17]\n\tmov %0, r2\n\tldrb %1, [%2, #17]"
             : "=h"(up_old_row), "=r"(up_current_byte)
             : "r"(up_cursor_address), "m"(((MenuCursor *)up_cursor_address)->row) : "r2");
         {
-            register s32 signed_row asm("r0") = (s8)up_current_byte;
+            s32 signed_row = (s8)up_current_byte;
             asm("" : "+r"(signed_row));
             up_next = (u8)(signed_row - 1);
         }
@@ -332,13 +319,10 @@ u8 CoreScene34_00083C08(u32 index)
             u16 cursor;
 
             up_field_offset = 0x2D1A;
-            asm("" : "+r"(up_field_offset));
             up_offset_address = (u16 *)(up_slot + up_field_offset);
             offset = *up_offset_address;
             up_field_offset += 23;
-            asm("" : "+r"(up_field_offset));
             up_row_address = up_slot + up_field_offset;
-            asm("" : "+r"(up_row_address));
             cursor = *(u8 *)up_row_address;
 
             if (offset == 0) {
@@ -372,10 +356,9 @@ u8 CoreScene34_00083C08(u32 index)
             }
         }
         {
-            register MenuState *preview_root asm("r3") = data_03002818;
+            MenuState *preview_root = data_03002818;
             register u32 preview_flag_offset asm("r2");
             /* Separate true Up loaded-root lifetime; later reads remain fresh. */
-            asm("" : : "r"(preview_root));
             preview_flag_offset = 0x95D;
             asm("" : "+r"(preview_flag_offset));
             {
@@ -383,7 +366,6 @@ u8 CoreScene34_00083C08(u32 index)
                 register u8 *preview_flag_address asm("r0") =
                     (u8 *)preview_root + preview_flag_offset;
                 /* The real address dies at this ordinary single byte read. */
-                asm("" : "+r"(preview_flag_address));
                 preview_flag = *preview_flag_address;
                 /* Original byte-to-word producer: consume actual high word,
                  * R1 is a scratch, and the shifted word survives only preview. */

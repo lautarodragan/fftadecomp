@@ -20,7 +20,7 @@ void AdvanceBattleCoordinateStep(struct CoordinateStep *state)
     u32 desired_angle;
     s32 difference;
     register s32 angle_step asm("r1");
-    register s32 component asm("r0");
+    s16 component;
     s32 displacement;
     /* The original finishes narrowing the X argument before reading Y. */
     delta_y = (u32)state->target_y - (u32)state->current_y;

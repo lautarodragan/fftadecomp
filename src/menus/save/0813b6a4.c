@@ -46,7 +46,7 @@ void UpdateNativeRestoreDisplaySequence(void)
     u16 ordinal = 0;
     u16 single_sprite[4];
     RestoreCursorState *cursor;
-    register s32 cursor_x asm("r2");
+    s32 cursor_x;
     s32 cursor_y;
     RestoreDisplayRecord *records;
     u32 cursor_index, relative_x, relative_y;
@@ -159,18 +159,17 @@ void UpdateNativeRestoreDisplaySequence(void)
         if (((u32)cursor->motion_flags << 27 >> 30) != 0) {
             u32 phase;
             u32 next_phase;
-            cursor_x = cursor->x_offset + cursor->origin_x;
+            cursor_x = (cursor->x_offset + cursor->origin_x) + NativeRestoreCursorMotion[phase = cursor->motion_index];
             /* Capture the one phase byte inside the table subscript: the
              * native table base is formed before the phase-field address. */
-            cursor_x += NativeRestoreCursorMotion[phase = cursor->motion_index];
             next_phase = phase+1;
             cursor->motion_index = next_phase;
             if ((u8)next_phase > 47)
                 NativeRestoreCursorRoot->motion_index = 0;
         } else {
-            register u8 *offset_field asm("r0") = &cursor->x_offset;
-            register s32 origin_x asm("r1");
-            register u32 x_offset asm("r0");
+            u8 *offset_field = &cursor->x_offset;
+            s32 origin_x;
+            u32 x_offset;
             origin_x = cursor->origin_x;
             x_offset = *offset_field;
             cursor_x = origin_x + x_offset;

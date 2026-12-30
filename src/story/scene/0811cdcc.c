@@ -74,7 +74,6 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         actual_work->primary=ResolveSceneRecord(*ids++);
         actual_work->ids=ids;
         { register struct SceneContext *count_context __asm__("r1")=context_live;
-          __asm__("" : "+l"(count_context));
           count=count_context->count-1; }
         actual_work->count=count;
         index=0;
@@ -113,7 +112,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         u32 mask;
         u8 index;
         register void **actors __asm__("r6");
-        register u8 *planes __asm__("r8");
+        u8 *planes;
         actual_work->prelude=completed;
         if(completed) break;
         actual_work->window=CreateSceneWindow(owner_live);
@@ -135,7 +134,6 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         index=0;
         actors=actual_work->actors;
         planes=actual_work->planes;
-        __asm__("" : "+h"(planes));
         phase_ramp=&actual_work->ramp;
         for(;index<actual_work->count;index++) {
             register u32 actor_slot __asm__("r4")=(u32)index<<2;
@@ -159,14 +157,13 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         enum { SCENE_SECOND_LAYER_OUT_SP = 33 };
         register u8 *out_a __asm__("r8");
         register u8 *out_b __asm__("r9");
-        register u8 *call_a __asm__("r0");
+        u8 *call_a;
         u8 *call_b;
         register u32 mask __asm__("r4");
         register struct SceneDisplay *display __asm__("r6");
         u32 base;
         u8 index,done;
-        { register struct SceneRamp *active_ramp __asm__("r4")=&actual_work->ramp;
-          __asm__("" : "+l"(active_ramp));
+        { struct SceneRamp *active_ramp=&actual_work->ramp;
           AdvanceRamp(active_ramp);
           ApplySceneWindow(actual_work->window,120,56,active_ramp->value);
           done=RampDone(active_ramp);
@@ -178,29 +175,23 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
                           : "I"(SCENE_SECOND_LAYER_OUT_SP), "k"(scene_current_sp)
                           : "cc");
         out_b=call_b;
-        __asm__("" : "+l"(call_a), "+l"(call_b), "+h"(out_a), "+h"(out_b));
         ReadSceneWindowLayers(call_a,call_b);
         mask=LayerWindowMask(2);
-        __asm__("" : "+l"(mask));
-        { register u32 second_mask __asm__("r0")=LayerWindowMask(3);
+        { u32 second_mask=LayerWindowMask(3);
           display=&gSceneDisplay;
-          __asm__("" : "+l"(mask), "+l"(second_mask), "+l"(display));
           mask|=second_mask; }
         mask|=32;
         base=63;
-        __asm__("" : "+l"(base));
 
-        { register u32 first_value __asm__("r0")=base&~mask;
+        { u32 first_value=base&~mask;
           register volatile u8 *first_byte __asm__("r2")=&display->byte66;
-          __asm__("" : "+l"(first_value), "+l"(first_byte));
           (void)*first_byte;
           *first_byte=first_value; }
         { register u8 *read_a __asm__("r2")=out_a;
-          register u32 argument_a __asm__("r0")=*read_a;
-          __asm__("" : "+l"(read_a), "+l"(argument_a));
+          u32 argument_a=*read_a;
           mask=LayerWindowMask(argument_a); }
-        { register u8 *read_b __asm__("r1")=out_b;
-          register u32 argument_b __asm__("r0")=*read_b;
+        { u8 *read_b=out_b;
+          u32 argument_b=*read_b;
           __asm__("" : "+l"(read_b), "+l"(argument_b));
           mask|=LayerWindowMask(argument_b); }
         base&=~mask;
@@ -219,7 +210,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         struct SceneRamp *ramp;
         void **tasks;
         register u8 *copy_destination __asm__("r2");
-        register u8 *saved_delays __asm__("r8");
+        u8 *saved_delays;
         copy_destination=delays;
         saved_delays=copy_destination;
         __asm__("" : "+l"(copy_destination), "+h"(saved_delays));
@@ -230,20 +221,17 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         }
         tasks=actual_work->tasks;
         PollSceneTasks(tasks,2);
-        { register u32 next_index __asm__("r0")=actual_work->next;
-          register u32 actor_count __asm__("r1")=actual_work->count;
-          __asm__("" : "+l"(next_index), "+l"(actor_count));
+        { u32 next_index=actual_work->next;
+          u32 actor_count=actual_work->count;
           if(next_index<actor_count) {
-            register u32 counter __asm__("r0")=actual_work->counter;
-            register u32 threshold __asm__("r2")=actual_work->threshold;
-            __asm__("" : "+l"(counter), "+l"(threshold));
+            u32 counter=actual_work->counter;
+            u32 threshold=actual_work->threshold;
             if(counter==threshold) {
             u32 slot;
             register void **actors __asm__("r5");
             register u32 reloaded_next __asm__("r0");
             reloaded_next=*(volatile u8 *)&actual_work->next;
             reloaded_next<<=2;
-            __asm__("" : "+l"(reloaded_next));
             actors=actual_work->actors;
             __asm__ volatile("add %0, %1, %0" : "+l"(reloaded_next) : "l"(actors) : "cc");
             PrepareSceneActor(*(void **)reloaded_next);
@@ -282,9 +270,8 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
             gSceneDisplay.control=control;
         }
 advance_state: {
-        register struct SceneContext *common_context __asm__("r1")=context_live;
-        register u32 common_value __asm__("r0")=common_context->state+1;
-        __asm__("" : "+l"(common_context), "+l"(common_value));
+        struct SceneContext *common_context=context_live;
+        u32 common_value=common_context->state+1;
         common_context->state=common_value;
         break;
     }
@@ -296,7 +283,6 @@ advance_state: {
         write_value=2;
         write_context=context_live;
 store_individual_state:
-        __asm__("" : "+l"(write_context), "+l"(write_value));
         write_context->state=write_value;
         break;
     }

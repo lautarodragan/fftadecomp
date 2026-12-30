@@ -73,7 +73,6 @@ void InitializeSceneDisplayLayers(void)
     u32 fillMode;
     volatile u8 *shadow;
     volatile u8 *cursor;
-    register volatile u8 *aux __asm__("r0");
     volatile u8 *windowCursor;
     register struct BackgroundLayer *first __asm__("r8");
     struct BackgroundLayer *second;
@@ -131,8 +130,7 @@ void InitializeSceneDisplayLayers(void)
     SHADOW_BYTE(cursor, 64);
     ++cursor;
     SHADOW_BYTE(cursor, 49);
-    aux = shadow + 76;
-    SHADOW_BYTE(aux, 16);
+    SHADOW_BYTE((shadow + 76), 16);
     windowCursor = shadow + 77;
     SHADOW_BYTE(windowCursor, zero);
     ++windowCursor;

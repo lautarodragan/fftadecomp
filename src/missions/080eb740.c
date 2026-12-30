@@ -100,10 +100,9 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *input_parent,struct Sequenc
   second=(struct CoordinateCurve *)second_definition;
   stage_cell=&work->stage;
   do{
-   register u32 palette_address __asm__("r0")=(u32)index*4;
+   u32 palette_address = (u32)objects+((u32)index*4);
    /* The shifted ordinal is a real word before the base is added.  Keep
     * that definition separate so combine cannot retain index*4 inside PLUS. */
-   palette_address=(u32)objects+palette_address;
    /* The complete cell address is consumed by the following C load. */
    SetDefinitionPaletteMode(*(TaskNode **)palette_address,1);
    index=(u8)(index+1);

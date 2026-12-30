@@ -56,7 +56,7 @@ u32 AdvanceProjectedBattleCoordinate(void)
     {
         u16 *x_store=&projected.x;
         u16 *x_read=x_store;
-        register u32 x_offset asm("r0");
+        u16 x_offset;
         /* Native CB18..CB22 has distinct initialized address roles:
          * R2 survives to the store while R1 supplies the halfword load. */
         asm("" : "+r"(x_store), "+r"(x_read));

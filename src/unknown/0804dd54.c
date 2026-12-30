@@ -39,11 +39,8 @@ void CoreRegion_0004DD54(void)
         row = next_row;
     } while (row <= 19);
     {
-        register unsigned int flags_snapshot asm("r1") = gBackgroundFlags;
-        register unsigned int flags_result asm("r0");
-        register unsigned int flag_mask asm("r2");
-        flag_mask = 256;
-        flags_result = flag_mask | flags_snapshot;
+        unsigned int flags_result;
+        flags_result = 256 | gBackgroundFlags;
         gBackgroundFlags = flags_result;
     }
 }

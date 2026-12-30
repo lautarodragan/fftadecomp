@@ -104,11 +104,9 @@ void CoreRegion_0003C21C(u32 slot)
     /* Original forms the row product from the saved argument word. Keeping
      * this actual load inside its arithmetic producer prevents a second C
      * copy of the incoming slot from surviving into the no-call state255. */
-    u32 slot_offset = ({register u32 scale asm("r0")=204;
+    u32 slot_offset = ({u32 scale=204;
         register u32 ordinal asm("r3");
-        asm("" : "+r"(scale));
         ordinal=slot;
-        asm("" : "+r"(ordinal));
         ordinal*scale;});
     register u32 state_field_offset asm("r6");
     u8 *state_address;
@@ -135,7 +133,6 @@ void CoreRegion_0003C21C(u32 slot)
      * survives the non-setup service/transition paths. Setup does not use it. */
     state_address = (initial_workspace + slot_offset) + ({
         state_field_offset = 0x987;
-        asm("" : "+r"(state_field_offset));
         state_field_offset;
     });
     state = *state_address;
@@ -150,11 +147,10 @@ void CoreRegion_0003C21C(u32 slot)
         /* Native reads a halfword then stores its zero-extended word at
          * the real local snapshot, distinct from a long-lived register. */
         {register u32 kind_offset asm("r1")=0x996;
-         register u32 loaded_kind asm("r0");
+         u32 loaded_kind;
          asm("" : "+r"(kind_offset));
          {register const u16 *kind_address asm("r0")=
               (const u16 *)(initial_workspace+kind_offset);
-          asm("" : "+r"(kind_address));
           loaded_kind=*kind_address;}
          content_kind=loaded_kind;
          asm("" : "+m"(content_kind) : "r"(loaded_kind));}
@@ -204,7 +200,6 @@ void CoreRegion_0003C21C(u32 slot)
             const u8 *save_base = gSaveRoot;
             /* The real save-base constant is materialized before the ID read.
              * It is an input here, not an unknown modified pointer value. */
-            asm("" : : "r"(save_base));
             saved_record = (u8 *)save_base + 6*HALF_AT(gPanelWorkspace,0x994);
             definition_index = ((const struct SavedDefinitionView *)
                 saved_record)->descriptor.definition_index;
@@ -273,7 +268,6 @@ choose_default_id:
                 register u8 *row_root asm("r0") = gPanelWorkspace;
                 /* The original loads the actual root into R0 before computing
                  * the distinct 204*slot product in its own working carrier. */
-                asm("" : : "r"(row_root));
                 row_root += ({register u32 product asm("r1");
                     asm volatile("mov %0, #204\n\tldr r2, %1\n\tmul %0, r2"
                         : "=&l"(product) : "m"(slot) : "r2", "cc");
@@ -295,13 +289,12 @@ choose_default_id:
             FillRows(5,GridPointer(5,1,1,5),243,20,0xc000);
             FillRows(5,GridPointer(5,1,1,7),283,20,0xc000);
             FillRows(5,GridPointer(5,1,1,10),323,20,0xc000);
-            text = ({register const u8 *const *base asm("r0")=gDefaultTexts;
+            text = ({const u8 *const *base=gDefaultTexts;
                 asm("" : "+r"(base)); base[7];});
             DrawBanner((void *)0x06009960,GridPointer(5,1,1,2),5,text,0xe0cb,22);
             /* Original C6CE materializes this real immutable table before
              * the first ID load/scale, then retains it across callbacks. */
             preview_definitions = gPreviewDefinitions;
-            asm("" : : "r"(preview_definitions));
             text_row = preview_definitions + preview_ids[0];
             text = gPreviewTexts[text_row->text];
             {
@@ -377,7 +370,7 @@ choose_default_id:
                 DrawPreview(128,88,gPreviewDefinitions[preview_ids[3]].sprite,3);
             }
             text = ({register const u8 *const *base asm("r3")=gDefaultTexts;
-                asm("" : "+r"(base)); base[1];});
+ base[1];});
             {
                 register void *text_context asm("r0") = *preview_cell + 0xc4c;
                 register void *text_destination asm("r1") = (void *)0x0600a860;
@@ -389,7 +382,7 @@ choose_default_id:
                     : "r2", "r3", "ip", "lr", "cc", "memory");
             }
             {
-                register u8 *bank_base asm("r0")=gTransitionBank;
+                u8 *bank_base=gTransitionBank;
                 register u32 field_offset asm("r3");
                 asm("" : "+r"(bank_base));
                 field_offset=385;
@@ -401,7 +394,6 @@ choose_default_id:
                 register u8 *row_root asm("r0") = *preview_cell;
                 /* The original loads the actual root into R0 before computing
                  * the distinct 204*slot product in its own working carrier. */
-                asm("" : : "r"(row_root));
                 row_root += ({register u32 product asm("r1");
                     asm volatile("mov %0, #204\n\tldr r2, %1\n\tmul %0, r2"
                         : "=&l"(product) : "m"(slot) : "r2", "cc");
@@ -416,10 +408,9 @@ choose_default_id:
  draw_content:
         DrawBanner((void *)0x06009960,GridPointer(5,1,1,2),text_selector,text,text_flags|203,22);
         {
-            register u8 *dialogue_root asm("r0")=gPanelWorkspace;
-            register u32 field_offset asm("r1");
+            u8 *dialogue_root=gPanelWorkspace;
+            u32 field_offset;
             void *dialogue;
-            asm("" : "+r"(dialogue_root));
             field_offset=0xc08;
             asm("" : "+r"(field_offset));
             dialogue=PTR_AT(dialogue_root,field_offset);
@@ -431,7 +422,6 @@ choose_default_id:
                 register u8 *row_root asm("r0") = gPanelWorkspace;
                 /* The original loads the actual root into R0 before computing
                  * the distinct 204*slot product in its own working carrier. */
-                asm("" : : "r"(row_root));
                 row_root += ({register u32 product asm("r1");
                     asm volatile("mov %0, #204\n\tldr r2, %1\n\tmul %0, r2"
                         : "=&l"(product) : "m"(slot) : "r2", "cc");

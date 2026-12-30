@@ -1,7 +1,7 @@
 {
  "schema": "pin-census-v1",
  "generated": "2026-12-30",
- "tool": "tools/minimize_pins.py",
+ "tool": "tools/minimize_pins.py; tools/rewrite_pins.py",
  "note": "Register pins and empty asm barriers left in selected sources after greedy removal (each module stays exact). Pins that feed instruction-bearing asm are not counted.",
  "sources": [
   {
@@ -19,17 +19,10 @@
    "barriers": 2
   },
   {
-   "source": "src/battle/080269d8.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
-  },
-  {
    "source": "src/battle/08097f04.c",
-   "remaining": 4,
+   "remaining": 3,
    "status": "measured",
-   "pins": 3,
+   "pins": 2,
    "barriers": 1
   },
   {
@@ -55,10 +48,10 @@
   },
   {
    "source": "src/battle/080c4e78.c",
-   "remaining": 8,
+   "remaining": 5,
    "status": "measured",
-   "pins": 6,
-   "barriers": 2
+   "pins": 4,
+   "barriers": 1
   },
   {
    "source": "src/battle/080e87c0.c",
@@ -73,13 +66,6 @@
    "status": "measured",
    "pins": 1,
    "barriers": 1
-  },
-  {
-   "source": "src/battle/08132268.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
   },
   {
    "source": "src/battle/abilities/0807d96c.c",
@@ -97,16 +83,16 @@
   },
   {
    "source": "src/battle/actions/080e13a8.c",
-   "remaining": 9,
+   "remaining": 8,
    "status": "measured",
-   "pins": 6,
+   "pins": 5,
    "barriers": 3
   },
   {
    "source": "src/battle/coordinates/0809caf4.c",
-   "remaining": 5,
+   "remaining": 4,
    "status": "measured",
-   "pins": 2,
+   "pins": 1,
    "barriers": 3
   },
   {
@@ -209,9 +195,9 @@
   },
   {
    "source": "src/graphics/display/0813f438.c",
-   "remaining": 10,
+   "remaining": 9,
    "status": "measured",
-   "pins": 6,
+   "pins": 5,
    "barriers": 4
   },
   {
@@ -251,17 +237,17 @@
   },
   {
    "source": "src/jobs/080261d8.c",
-   "remaining": 11,
+   "remaining": 9,
    "status": "measured",
-   "pins": 7,
+   "pins": 5,
    "barriers": 4
   },
   {
    "source": "src/jobs/08026580.c",
-   "remaining": 21,
+   "remaining": 17,
    "status": "measured",
-   "pins": 12,
-   "barriers": 9
+   "pins": 9,
+   "barriers": 8
   },
   {
    "source": "src/jobs/08026d44.c",
@@ -300,16 +286,16 @@
   },
   {
    "source": "src/jobs/0809ccd4.c",
-   "remaining": 11,
+   "remaining": 9,
    "status": "measured",
-   "pins": 7,
+   "pins": 5,
    "barriers": 4
   },
   {
    "source": "src/jobs/080bb5c4.c",
-   "remaining": 9,
+   "remaining": 7,
    "status": "measured",
-   "pins": 4,
+   "pins": 2,
    "barriers": 5
   },
   {
@@ -370,9 +356,9 @@
   },
   {
    "source": "src/menus/save/0813b6a4.c",
-   "remaining": 7,
+   "remaining": 3,
    "status": "measured",
-   "pins": 5,
+   "pins": 1,
    "barriers": 2
   },
   {
@@ -390,13 +376,6 @@
    "barriers": 0
   },
   {
-   "source": "src/missions/080241b4.c",
-   "remaining": 3,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 0
-  },
-  {
    "source": "src/missions/0805daa8.c",
    "remaining": 1,
    "status": "measured",
@@ -405,9 +384,9 @@
   },
   {
    "source": "src/missions/080eb740.c",
-   "remaining": 13,
+   "remaining": 12,
    "status": "measured",
-   "pins": 7,
+   "pins": 6,
    "barriers": 6
   },
   {
@@ -461,9 +440,9 @@
   },
   {
    "source": "src/story/08030200.c",
-   "remaining": 12,
+   "remaining": 11,
    "status": "measured",
-   "pins": 6,
+   "pins": 5,
    "barriers": 6
   },
   {
@@ -594,9 +573,9 @@
   },
   {
    "source": "src/unknown/08007ad0.c",
-   "remaining": 3,
+   "remaining": 2,
    "status": "measured",
-   "pins": 2,
+   "pins": 1,
    "barriers": 1
   },
   {
@@ -678,17 +657,10 @@
   },
   {
    "source": "src/unknown/08011484.c",
-   "remaining": 4,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 1
-  },
-  {
-   "source": "src/unknown/080120f0.c",
-   "remaining": 1,
+   "remaining": 2,
    "status": "measured",
    "pins": 1,
-   "barriers": 0
+   "barriers": 1
   },
   {
    "source": "src/unknown/08012c30.c",
@@ -698,17 +670,10 @@
    "barriers": 0
   },
   {
-   "source": "src/unknown/08013434.c",
-   "remaining": 3,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 2
-  },
-  {
    "source": "src/unknown/08013e9c.c",
-   "remaining": 3,
+   "remaining": 2,
    "status": "measured",
-   "pins": 3,
+   "pins": 2,
    "barriers": 0
   },
   {
@@ -738,13 +703,6 @@
    "status": "measured",
    "pins": 0,
    "barriers": 2
-  },
-  {
-   "source": "src/unknown/080190a8.c",
-   "remaining": 2,
-   "status": "measured",
-   "pins": 2,
-   "barriers": 0
   },
   {
    "source": "src/unknown/0801cd08.c",
@@ -789,13 +747,6 @@
    "barriers": 1
   },
   {
-   "source": "src/unknown/08021e3c.c",
-   "remaining": 3,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 2
-  },
-  {
    "source": "src/unknown/08022f00.c",
    "remaining": 8,
    "status": "measured",
@@ -811,9 +762,9 @@
   },
   {
    "source": "src/unknown/08023dbc.c",
-   "remaining": 4,
+   "remaining": 3,
    "status": "measured",
-   "pins": 1,
+   "pins": 0,
    "barriers": 3
   },
   {
@@ -832,9 +783,9 @@
   },
   {
    "source": "src/unknown/080273dc.c",
-   "remaining": 9,
+   "remaining": 2,
    "status": "measured",
-   "pins": 9,
+   "pins": 2,
    "barriers": 0
   },
   {
@@ -853,38 +804,10 @@
   },
   {
    "source": "src/unknown/08028970.c",
-   "remaining": 4,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 1
-  },
-  {
-   "source": "src/unknown/08028bdc.c",
-   "remaining": 4,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 1
-  },
-  {
-   "source": "src/unknown/08028c34.c",
-   "remaining": 4,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 1
-  },
-  {
-   "source": "src/unknown/08029544.c",
-   "remaining": 3,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 0
-  },
-  {
-   "source": "src/unknown/0802995c.c",
    "remaining": 1,
    "status": "measured",
-   "pins": 1,
-   "barriers": 0
+   "pins": 0,
+   "barriers": 1
   },
   {
    "source": "src/unknown/08029dd4.c",
@@ -958,9 +881,9 @@
   },
   {
    "source": "src/unknown/0802f4f4.c",
-   "remaining": 7,
+   "remaining": 6,
    "status": "measured",
-   "pins": 5,
+   "pins": 4,
    "barriers": 2
   },
   {
@@ -1028,10 +951,10 @@
   },
   {
    "source": "src/unknown/080363c0.c",
-   "remaining": 4,
+   "remaining": 2,
    "status": "measured",
-   "pins": 3,
-   "barriers": 1
+   "pins": 2,
+   "barriers": 0
   },
   {
    "source": "src/unknown/08036440.c",
@@ -1132,20 +1055,6 @@
    "barriers": 2
   },
   {
-   "source": "src/unknown/0804dd54.c",
-   "remaining": 3,
-   "status": "measured",
-   "pins": 3,
-   "barriers": 0
-  },
-  {
-   "source": "src/unknown/0804ebd0.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
-  },
-  {
    "source": "src/unknown/0804f28c.c",
    "remaining": 1,
    "status": "measured",
@@ -1196,10 +1105,10 @@
   },
   {
    "source": "src/unknown/080535e8.c",
-   "remaining": 6,
+   "remaining": 1,
    "status": "measured",
-   "pins": 4,
-   "barriers": 2
+   "pins": 0,
+   "barriers": 1
   },
   {
    "source": "src/unknown/080541b0.c",
@@ -1210,10 +1119,10 @@
   },
   {
    "source": "src/unknown/08057388.c",
-   "remaining": 6,
+   "remaining": 1,
    "status": "measured",
-   "pins": 4,
-   "barriers": 2
+   "pins": 0,
+   "barriers": 1
   },
   {
    "source": "src/unknown/0805e924.c",
@@ -1252,9 +1161,9 @@
   },
   {
    "source": "src/unknown/08066ad0.c",
-   "remaining": 9,
+   "remaining": 8,
    "status": "measured",
-   "pins": 5,
+   "pins": 4,
    "barriers": 4
   },
   {
@@ -1263,13 +1172,6 @@
    "status": "measured",
    "pins": 0,
    "barriers": 1
-  },
-  {
-   "source": "src/unknown/08068548.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
   },
   {
    "source": "src/unknown/0806b460.c",
@@ -1371,17 +1273,17 @@
   },
   {
    "source": "src/unknown/080751ac.c",
-   "remaining": 16,
+   "remaining": 12,
    "status": "measured",
-   "pins": 11,
-   "barriers": 5
+   "pins": 8,
+   "barriers": 4
   },
   {
    "source": "src/unknown/08076420.c",
-   "remaining": 5,
+   "remaining": 2,
    "status": "measured",
-   "pins": 4,
-   "barriers": 1
+   "pins": 2,
+   "barriers": 0
   },
   {
    "source": "src/unknown/0807bcd8.c",
@@ -1468,13 +1370,6 @@
    "barriers": 1
   },
   {
-   "source": "src/unknown/0808f638.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
-  },
-  {
    "source": "src/unknown/0808f848.c",
    "remaining": 15,
    "status": "measured",
@@ -1546,9 +1441,9 @@
   },
   {
    "source": "src/unknown/080a8194.c",
-   "remaining": 5,
+   "remaining": 4,
    "status": "measured",
-   "pins": 3,
+   "pins": 2,
    "barriers": 2
   },
   {
@@ -1637,9 +1532,9 @@
   },
   {
    "source": "src/unknown/080c738c.c",
-   "remaining": 2,
+   "remaining": 1,
    "status": "measured",
-   "pins": 1,
+   "pins": 0,
    "barriers": 1
   },
   {
@@ -1742,10 +1637,10 @@
   },
   {
    "source": "src/unknown/080e4cf4.c",
-   "remaining": 8,
+   "remaining": 4,
    "status": "measured",
-   "pins": 4,
-   "barriers": 4
+   "pins": 2,
+   "barriers": 2
   },
   {
    "source": "src/unknown/080e6590.c",
@@ -1812,9 +1707,9 @@
   },
   {
    "source": "src/unknown/080eeb50.c",
-   "remaining": 9,
+   "remaining": 8,
    "status": "measured",
-   "pins": 6,
+   "pins": 5,
    "barriers": 3
   },
   {
@@ -1833,9 +1728,9 @@
   },
   {
    "source": "src/unknown/080f0ef4.c",
-   "remaining": 3,
+   "remaining": 2,
    "status": "measured",
-   "pins": 1,
+   "pins": 0,
    "barriers": 2
   },
   {
@@ -1937,13 +1832,6 @@
    "barriers": 0
   },
   {
-   "source": "src/unknown/08118d20.c",
-   "remaining": 1,
-   "status": "measured",
-   "pins": 1,
-   "barriers": 0
-  },
-  {
    "source": "src/unknown/08119914.c",
    "remaining": 3,
    "status": "measured",
@@ -1959,16 +1847,16 @@
   },
   {
    "source": "src/unknown/08122b50.c",
-   "remaining": 3,
+   "remaining": 2,
    "status": "measured",
-   "pins": 3,
+   "pins": 2,
    "barriers": 0
   },
   {
    "source": "src/unknown/08122d74.c",
-   "remaining": 2,
+   "remaining": 1,
    "status": "measured",
-   "pins": 2,
+   "pins": 1,
    "barriers": 0
   },
   {
@@ -2001,9 +1889,9 @@
   },
   {
    "source": "src/unknown/081242a0.c",
-   "remaining": 5,
+   "remaining": 4,
    "status": "measured",
-   "pins": 4,
+   "pins": 3,
    "barriers": 1
   },
   {

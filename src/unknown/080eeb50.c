@@ -78,7 +78,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
   {
    u32 observed=*(u16 *)shadow;
    register u32 literal_mask __asm__("r3")=0x2000;
-   register u32 combined __asm__("r0")=literal_mask;
+   u16 combined=literal_mask;
    __asm__("" : "+r"(combined) : "r"(observed), "r"(literal_mask));
    combined|=observed;
    *(u16 *)shadow=combined;

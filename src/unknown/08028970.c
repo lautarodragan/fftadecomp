@@ -52,8 +52,8 @@ u32 TaskConstructor45_00028970(u8 *input_request)
    u32 queried=Call_08017B68(request+56,*(s8 *)(row_control+17));
    u8 *context=ContextCell;
    u16 index;
-   u32 mode;
-   register u32 loaded_mode __asm__("r1");
+   u16 mode;
+   u32 loaded_mode;
    { u8 *initial_context=context;
      __asm__("" : "+r"(initial_context));
      *(u16 *)initial_context=queried+1; }
@@ -64,9 +64,9 @@ reject:
      return 0;
    }
    {
-     register u8 *mode_context __asm__("r3")=ContextCell;
-     loaded_mode=mode_context[4];
+     u8 *mode_context=ContextCell;
      context=mode_context;
+     loaded_mode=mode_context[4];
      mode=loaded_mode;
    }
    if(mode==5) {
@@ -97,7 +97,7 @@ reject:
      *(u32 *)(context+20)=value;
      *(u32 *)(context+24)=value;
    } else {
-     register u32 mode_delta __asm__("r0")=loaded_mode;
+     u32 mode_delta=loaded_mode;
      if((u8)(mode_delta-13)<=1) {
      u32 shifted=(u32)index<<16;
      u32 *entries;

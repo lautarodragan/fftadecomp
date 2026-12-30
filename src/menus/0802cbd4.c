@@ -41,19 +41,18 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
  struct {u16 first,second;} metrics;
  u8 *first_glyphs; /* Same actual field in both mutually exclusive arms. */
  if((u8)HasAlternatePanel(panel->unit)) {
-  register u32 palette __asm__("r4");
+  u32 palette;
   u32 tile_mask;
   u16 *entry;
   int count;
   struct Unit *unit;
-  register u16 *second_output __asm__("r8");
+  u16 *second_output;
   u8 *second_glyphs;
   void **copy_slot;
   ResetAlternatePanel(panel);
   /* The original retains the slot address before palette callbacks,
    * but reads the slot contents after each callback. */
   copy_slot=&gCopyMethod;
-  __asm__("" : "+r"(copy_slot));
   CopyData(gPanelPalette,GetPalette(10),32,*copy_slot);
   CopyData(gPanelPalette+88,GetSubpalette(23)+24,2,*copy_slot);
   ClearData(map,238,gClearMethod);
@@ -61,7 +60,6 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   CopyData(map,data_083BD948,136,*copy_slot);
   palette=13;
   /* Native R4 retains the bank through the property call and tile loop. */
-  __asm__("" : "+r"(palette));
   switch(ReadPanelUnitProperty(panel->unit,1)) {case 20:palette=14;break;case 22:palette=15;break;}
   unit=panel->unit;
   second_output=({
@@ -73,32 +71,26 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
    actual_address;
   });
   /* Preserve the actual second OUT address across both glyph calls. */
-  __asm__("" : "+r"(second_output));
   second_glyphs=({
    register u32 address __asm__("r1")=1448;
    /* The original first forms a byte offset, then adds the panel base
     * destructively in that same short R1 interval. */
    __asm__("" : "+r"(address));
    address += (u32)panel;
-   __asm__("" : "+r"(address));
    (u8 *)address;
   });
   tile_mask=0xfff;
   /* Native mask and bank are prepared before the tile iterator. */
-  __asm__("" : "+r"(tile_mask));
   palette <<= 12;
-  __asm__("" : "+r"(palette));
   entry=map+34;
   count=5;
   do {
-   register u32 loaded __asm__("r1")=*entry;
-   register u32 updated __asm__("r0")=tile_mask;
+   u32 loaded=*entry;
+   u32 updated=tile_mask;
    /* The original keeps the loaded halfword separate from the working mask. */
    __asm__("" : "+r"(updated) : "r"(loaded));
    updated &= loaded;
-   __asm__("" : "+r"(updated));
    updated += palette;
-   __asm__("" : "+r"(updated));
    *entry=updated;
    entry++;
    count--;
@@ -109,10 +101,9 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   GetPanelMetrics(panel,unit,&metrics.first,second_output);
   BuildMetricGlyphs(first_glyphs,metrics.first,416);
   BuildMetricGlyphs(second_glyphs,({
-   register u16 *address __asm__("r4")=second_output;
+   u16 *address=second_output;
    /* Native's short address borrow after the first glyph call. This is
     * tested independently of the rejected first-glyph R2/R5 producer. */
-   __asm__("" : "+r"(address));
    *address;
   }),608);
  } else {
@@ -123,13 +114,11 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
    register u8 *base __asm__("r1")=gPanelStorage;
    register u32 offset __asm__("r2");
    /* Actual CCDC..CCE2 base load, then unchanged byte offset and ADD. */
-   __asm__("" : "+r"(base));
    offset=0xbdc;
    __asm__("add %0, %0, %1" : "+l"(base) : "l"(offset) : "cc");
    base;
   }),(void *)0x06009740,32);
   copy_slot=&gCopyMethod;
-  __asm__("" : "+r"(copy_slot));
   CopyData(gPanelPalette+88,GetPalette(12)+24,2,*copy_slot);
   CopyData(map,data_083BD78C,238,*copy_slot);
   DrawPanelValue(map,panel->unit->current_hp,42,1);

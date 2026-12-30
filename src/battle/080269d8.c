@@ -11,15 +11,13 @@ u32 Source52_000269D8(const struct UnitEquipmentView *unit)
     int slot;
     for (slot=0;slot<5;slot++) {
         u32 byte_offset = slot * 2;
-        register const u8 *equipment_base __asm__("r1");
-        u16 item_id;
+        const u8 *equipment_base;
         /* Retain each actual address working value at its native phase. */
         equipment_base = (const u8 *)unit + 42;
         equipment_base += byte_offset;
         /* Consume the actual derived slot address before loading its halfword. */
-        item_id = *(const u16 *)equipment_base;
-        if (item_id != 0) {
-            if ((u8)RetailCall_080cb1f4(item_id))
+        if ((*(const u16 *)equipment_base) != 0) {
+            if ((u8)RetailCall_080cb1f4(*(const u16 *)equipment_base))
                 matching_count++;
         } else {
             has_empty = 1;

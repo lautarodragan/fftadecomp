@@ -53,13 +53,8 @@ void RenderEquipmentRowSelection(u32 selected_row)
  do {
   if((u32)index!=loop_selection) {
    u16 *row_tilemap;
-   register u32 tile_word __asm__("r2");
-   register u32 stored_word __asm__("r1");
    row_tilemap=ResolvePreviewTilemap(0,1,index+2,19);
-   tile_word=0xd0be;
-   __asm__("" : "+r"(tile_word));
-   stored_word=tile_word;
-   *row_tilemap=stored_word;
+   *row_tilemap=0xd0be;
   } else {
    const volatile u8 *count_address=gEquipmentMenuOwner+0x95c;
    u32 style;

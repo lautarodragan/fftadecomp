@@ -44,23 +44,23 @@ extern void Position(void*,U8,U8,U8);extern int Modulo(int,int);
 #define SHADOW(n,v) SHADOW_##n(v)
 
 void CoreRegion_00087FB8(void){
- U8 *record=gMenuRecordList.records,*root,*data;U16 ordinal=0,scratch[4];register U8 **root_cell __asm__("r8");U32 tick,index,mode,delta;register U32 flags __asm__("r4");int x,y;register int base __asm__("r5");register const S8*wave __asm__("r6");
+ U8 *record=gMenuRecordList.records,*root,*data;U16 ordinal=0,scratch[4];register U8 **root_cell __asm__("r8");U32 tick,index,mode,delta;U32 flags;int x,y;int base;const S8*wave;
  for(;ordinal<gMenuRecordList.count;ordinal=(U16)(ordinal+1),record+=28){
  if(!B(record,13))continue;
  switch(B(record,12)){
- case 0:case 1:{register U32 reset_tick __asm__("r4");register U32 relative __asm__("r0")=H(P(record,0),H(record,8)*4);register U8 *base_ptr __asm__("r1");
- __asm__("" : "+r"(relative));relative<<=2;__asm__("" : "+r"(relative));base_ptr=P(record,24);__asm__("" : "+r"(base_ptr));relative=W(base_ptr,relative);__asm__("" : "+r"(relative));data=base_ptr+relative;
+ case 0:case 1:{U32 reset_tick;U32 relative=H(P(record,0),H(record,8)*4);U8 *base_ptr;
+relative<<=2;base_ptr=P(record,24);relative=W(base_ptr,relative);data=base_ptr+relative;
  if(B(record,12)==1)DrawA(data,B(record,16),B(record,17),B(record,20),0,0,0,0,H(record,22),B(record,19),0);
  else DrawB(data,B(record,16),B(record,17),B(record,20),0,0,0,0,H(record,22),B(record,19),B(record,18));
- { register U32 frame_tick __asm__("r0")=B(record,15)+1;
- reset_tick=0;__asm__("" : "+r"(reset_tick));B(record,15)=frame_tick;frame_tick<<=24;__asm__("" : "+r"(frame_tick));
- {register U32 current_frame __asm__("r3")=H(record,8);
- register U8 *frame_table __asm__("r2")=P(record,0);register U16 *duration_row __asm__("r1");__asm__("" : "+r"(frame_table));
+ { U32 frame_tick=B(record,15)+1;
+ reset_tick=0;B(record,15)=frame_tick;frame_tick<<=24;
+ {U32 current_frame=H(record,8);
+ U8 *frame_table=P(record,0);U16 *duration_row;
  duration_row=(U16*)(current_frame*4+(U32)frame_table);
- __asm__("" : "+r"(duration_row) : "r"(current_frame));frame_tick>>=24;
- {register U32 cyclic_frame __asm__("r2")=current_frame;
+frame_tick>>=24;
+ {U32 cyclic_frame=current_frame;
  __asm__("" : "+r"(cyclic_frame) : "r"(duration_row), "r"(frame_tick));
- if(frame_tick>=duration_row[1]){B(record,15)=reset_tick;if(H(record,10)==1)H(record,8)=Modulo(cyclic_frame+1,B(record,14));else {register U32 next_frame __asm__("r1")=current_frame+1;__asm__("" : "+r"(next_frame));if((int)next_frame<B(record,14))H(record,8)=next_frame;}}}}}break;}
+ if(frame_tick>=duration_row[1]){B(record,15)=reset_tick;if(H(record,10)==1)H(record,8)=Modulo(cyclic_frame+1,B(record,14));else {U32 next_frame=current_frame+1;if((int)next_frame<B(record,14))H(record,8)=next_frame;}}}}}break;}
  case 2:scratch[0]=1;scratch[1]=0;scratch[2]=0;scratch[3]=H(record,8);DrawB(scratch,B(record,16),B(record,17),B(record,20),0,0,0,0,0,B(record,19),B(record,18));break;
  case 3:DrawB(P(record,4),B(record,16),B(record,17),0,0,0,0,0,0,B(record,19),B(record,18));break;
  case 4:DrawA(P(record,4),B(record,16),B(record,17),0,0,0,0,0,0,B(record,19),B(record,18));break;
@@ -68,28 +68,28 @@ void CoreRegion_00087FB8(void){
  case 5:{register U32 frame_reset __asm__("r1");DrawB((char*)P(record,4)+B(record,15)*8,B(record,16),B(record,17),0,0,0,0,0,0,B(record,19),B(record,18));tick=H(record,10)+1;__asm__("mov %0,#0" : "=r"(frame_reset) : : "cc");H(record,10)=tick;tick=(U16)tick;if(tick>=H(record,8)){H(record,10)=0;tick=++B(record,15);if((U8)tick>=B(record,14))B(record,15)=frame_reset;}break;}
  }
  }
- {register U8 **first_cell __asm__("r5")=&data_03002818;U8 *first_root;root_cell=first_cell;__asm__("" : : "r"(root_cell), "r"(first_cell));
+ {register U8 **first_cell __asm__("r5")=&data_03002818;U8 *first_root;root_cell=first_cell;
  first_root=*first_cell;if(B(first_root,0x452))DrawA(P(first_root,0x454),SH(first_root,0x458),SH(first_root,0x45a),0,0,1,1,0,536,B(first_root,0x452),0);}
- {register U8 **wave_cell __asm__("r5")=root_cell;register U8 *wave_root __asm__("r2");U32 wave_mode;register U8 *field_address __asm__("r0");register U32 enable_offset __asm__("r1"),marker_offset __asm__("r3"),flags_offset __asm__("r5");__asm__("" : : "r"(wave_cell));wave_root=*wave_cell;__asm__("" : "+r"(wave_root));
- enable_offset=0x45c;__asm__("" : "+r"(enable_offset));field_address=wave_root+enable_offset;__asm__("" : "+r"(field_address));if((U32)*field_address<<31){marker_offset=0x569;__asm__("" : "+r"(marker_offset));field_address=wave_root+marker_offset;__asm__("" : "+r"(field_address));if(*field_address){
- flags_offset=0x45d;__asm__("" : "+r"(flags_offset));field_address=wave_root+flags_offset;__asm__("" : "+r"(field_address));flags=*field_address;wave_mode=(flags<<27)>>30;
+ {register U8 **wave_cell __asm__("r5")=root_cell;U8 *wave_root;U32 wave_mode;U8 *field_address;register U32 enable_offset __asm__("r1"),marker_offset __asm__("r3"),flags_offset __asm__("r5");wave_root=*wave_cell;
+ enable_offset=0x45c;__asm__("" : "+r"(enable_offset));field_address=wave_root+enable_offset;if((U32)*field_address<<31){marker_offset=0x569;field_address=wave_root+marker_offset;if(*field_address){
+ flags_offset=0x45d;__asm__("" : "+r"(flags_offset));field_address=wave_root+flags_offset;flags=*field_address;wave_mode=(flags<<27)>>30;
  if(wave_mode==0)goto wave_mode_zero;
- if(wave_mode==1){register U32 frame_offset __asm__("r7");register U8 *frame_field __asm__("r1");
- {register U32 bias_offset __asm__("r0")=0x56c;register U8 *bias_field __asm__("r1");register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0");register int bias_value __asm__("r1");
- __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;__asm__("" : "+r"(bias_field));marker_offset-=5;baseline_field=(S16*)(wave_root+marker_offset);__asm__("" : "+r"(baseline_field));baseline_value=*baseline_field;__asm__("" : "+r"(baseline_value));bias_value=*bias_field;base=baseline_value+bias_value;}wave=data_08393CA2;frame_offset=0x568;__asm__("" : "+r"(frame_offset));frame_field=wave_root+frame_offset;__asm__("" : "+r"(frame_field));index=*frame_field;x=base+*(const S8*)(index+(U32)wave);
- {register U32 shifted_flags __asm__("r0")=flags<<26;flags=shifted_flags>>31;}if(!flags){tick=index+1;*frame_field=tick;if((U8)tick>47){register U8 **first_wrap_cell __asm__("r1")=root_cell;__asm__("" : : "r"(first_wrap_cell));B(*first_wrap_cell,frame_offset)=flags;}}
+ if(wave_mode==1){U32 frame_offset;U8 *frame_field;
+ {register U32 bias_offset __asm__("r0")=0x56c;U8 *bias_field;register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0");int bias_value;
+ __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;marker_offset-=5;baseline_field=(S16*)(wave_root+marker_offset);baseline_value=*baseline_field;bias_value=*bias_field;base=baseline_value+bias_value;}wave=data_08393CA2;frame_offset=0x568;frame_field=wave_root+frame_offset;__asm__("" : "+r"(frame_field));index=*frame_field;x=base+*(const S8*)(index+(U32)wave);
+ {U32 shifted_flags=flags<<26;flags=shifted_flags>>31;}if(!flags){tick=index+1;*frame_field=tick;if((U8)tick>47){register U8 **first_wrap_cell __asm__("r1")=root_cell;B(*first_wrap_cell,frame_offset)=flags;}}
  else x=base+wave[24];
- }else{register U32 frame_offset __asm__("r7");register U8 *frame_field __asm__("r1");
- {register U32 bias_offset __asm__("r3")=0x56c;register U8 *bias_field __asm__("r1");register U32 baseline_offset __asm__("r5");register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0");register int bias_value __asm__("r1");
- __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;__asm__("" : "+r"(bias_field));baseline_offset=0x564;__asm__("" : "+r"(baseline_offset));baseline_field=(S16*)(wave_root+baseline_offset);__asm__("" : "+r"(baseline_field));baseline_value=*baseline_field;__asm__("" : "+r"(baseline_value));bias_value=*bias_field;base=baseline_value+bias_value;}wave=data_08393CD2;frame_offset=0x568;__asm__("" : "+r"(frame_offset));frame_field=wave_root+frame_offset;__asm__("" : "+r"(frame_field));index=*frame_field;x=base+*(const S8*)(index+(U32)wave);
- {register U32 shifted_flags __asm__("r0")=flags<<26;flags=shifted_flags>>31;}if(!flags){tick=index+1;*frame_field=tick;if((U8)tick>47){register U8 **second_wrap_cell __asm__("r5")=root_cell;__asm__("" : : "r"(second_wrap_cell));B(*second_wrap_cell,frame_offset)=flags;}}
+ }else{U32 frame_offset;U8 *frame_field;
+ {register U32 bias_offset __asm__("r3")=0x56c;register U8 *bias_field __asm__("r1");register U32 baseline_offset __asm__("r5");register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0");int bias_value;
+ __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;baseline_offset=0x564;__asm__("" : "+r"(baseline_offset));baseline_field=(S16*)(wave_root+baseline_offset);baseline_value=*baseline_field;bias_value=*bias_field;base=baseline_value+bias_value;}wave=data_08393CD2;frame_offset=0x568;frame_field=wave_root+frame_offset;index=*frame_field;x=base+*(const S8*)(index+(U32)wave);
+ {register U32 shifted_flags __asm__("r0")=flags<<26;flags=shifted_flags>>31;}if(!flags){tick=index+1;*frame_field=tick;if((U8)tick>47){register U8 **second_wrap_cell __asm__("r5")=root_cell;B(*second_wrap_cell,frame_offset)=flags;}}
  else{x=base+wave[8];*frame_field=8;}
  }
  goto wave_position;
  wave_mode_zero:{register U32 bias_offset __asm__("r1")=0x56c;register U8 *bias_field __asm__("r0");register U32 baseline_offset __asm__("r3");register S16 *baseline_field __asm__("r1");register int baseline_value __asm__("r1"),bias_value __asm__("r0");
- __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;__asm__("" : "+r"(bias_field));baseline_offset=0x564;__asm__("" : "+r"(baseline_offset));baseline_field=(S16*)(wave_root+baseline_offset);__asm__("" : "+r"(baseline_field));baseline_value=*baseline_field;bias_value=*bias_field;x=baseline_value+bias_value;}
- wave_position:root=data_03002818;{register U32 bias_offset __asm__("r0")=0x56d;register U8 *bias_field __asm__("r1");register U32 baseline_offset __asm__("r3");register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0"),bias_value __asm__("r1");
- __asm__("" : "+r"(bias_offset));bias_field=root+bias_offset;__asm__("" : "+r"(bias_field));baseline_offset=0x566;__asm__("" : "+r"(baseline_offset));baseline_field=(S16*)(root+baseline_offset);__asm__("" : "+r"(baseline_field));__asm__("mov r5,#0\n\tldrsh %0,[%1,r5]" : "=r"(baseline_value) : "0"(baseline_field), "m"(*baseline_field) : "r5", "cc");bias_value=*bias_field;y=baseline_value+bias_value;}
+ __asm__("" : "+r"(bias_offset));bias_field=wave_root+bias_offset;baseline_offset=0x564;__asm__("" : "+r"(baseline_offset));baseline_field=(S16*)(wave_root+baseline_offset);baseline_value=*baseline_field;bias_value=*bias_field;x=baseline_value+bias_value;}
+ wave_position:root=data_03002818;{U32 bias_offset=0x56d;U8 *bias_field;U32 baseline_offset;register S16 *baseline_field __asm__("r0");register int baseline_value __asm__("r0"),bias_value __asm__("r1");
+bias_field=root+bias_offset;baseline_offset=0x566;baseline_field=(S16*)(root+baseline_offset);__asm__("mov r5,#0\n\tldrsh %0,[%1,r5]" : "=r"(baseline_value) : "0"(baseline_field), "m"(*baseline_field) : "r5", "cc");bias_value=*bias_field;y=baseline_value+bias_value;}
  if((U32)(x-1)<=238 && y>0 && y<=179)Position(gMenuRecordList.records,B(root,0x569),(U8)x,(U8)y);
  else Position(gMenuRecordList.records,B(data_03002818,0x569),(U8)x,200);
  }

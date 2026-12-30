@@ -143,7 +143,7 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             u16 type_eleven_x;
             u16 type_eleven_y;
             register u32 positioned_x asm("r0");
-            register u32 positioned_y asm("r1");
+            u16 positioned_y;
             register u32 projected_out_x asm("r5");
             register u32 projected_out_y asm("r6");
             point_offsets = gDefinitionPointOffsets;

@@ -24,7 +24,7 @@ u32 InitializeUnitThreeRowPanel(u8 *incoming)
     u8 *scratch_load;
     u8 *scratch;
     u8 **root_cell;
-    register u8 *flag_address __asm__("r0");
+    u8 *flag_address;
     u32 flag_offset;
     u32 one;
     u8 *owner;
@@ -46,9 +46,8 @@ u32 InitializeUnitThreeRowPanel(u8 *incoming)
     scratch_load = ResourceScratch;
     scratch = scratch_load;
     root_cell = &SceneDisplayRoot;
-    flag_address = *root_cell;
     flag_offset = 0xBF5;
-    flag_address += flag_offset;
+    flag_address = *root_cell + flag_offset;
     one = 1;
     *flag_address = one;
     owner = *root_cell;
@@ -105,8 +104,6 @@ u32 InitializeUnitThreeRowPanel(u8 *incoming)
         u16 *row;
         u32 tile_id;
         u16 *cell;
-        register u32 tile_word __asm__("r2");
-        register u32 stored_tile __asm__("r1");
         const u8 *label_base;
         u32 label_index;
         const u8 *label;
@@ -114,10 +111,7 @@ u32 InitializeUnitThreeRowPanel(u8 *incoming)
         tile_id = (u16)(11*index+423);
         DrawWindowTileRun(4,row,tile_id,11,0xC000);
         cell = GetWindowCell(4,1,0,index+3);
-        tile_word = 0xD00C;
-        __asm__("" : "+r"(tile_word));
-        stored_tile = tile_word;
-        *cell = (u16)stored_tile;
+        *cell = (u16)0xD00C;
         label_base = UnitMenuLabels;
         label_index = (index>>1)+49;
         label = *(const u8 **)(label_base+4*label_index);

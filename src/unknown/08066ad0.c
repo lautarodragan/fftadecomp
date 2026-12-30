@@ -14,7 +14,7 @@ u32 ProcessChoiceInput(struct ChoiceState *state)
 {
     u32 changed = 0;
     u32 pressed;
-    register u32 decrement_snapshot __asm__("r2");
+    u16 decrement_snapshot;
     u32 confirmed;
     pressed = KeyState.pressed;
     decrement_snapshot = pressed;

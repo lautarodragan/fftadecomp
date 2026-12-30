@@ -21,7 +21,7 @@ extern struct DefinitionObject *gDefinitionObjectList2;
 extern struct DefinitionObject *gDefinitionObjectList3;
 struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject *object_pointer)
 {
-    register struct DefinitionObject *pending asm("r1") = object_pointer;
+    struct DefinitionObject *pending = object_pointer;
     /* Keep the actual pending-pointer snapshot before its NULL/state query. */
     if (pending != 0) {
         register u32 complete asm("r0");
@@ -32,7 +32,7 @@ struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject 
         /* Preserve the initialized native numeric predicate before its test. */
         asm("" : "+r" (complete));
         if (complete) {
-            register struct DefinitionObject *object asm("r2") = pending;
+            struct DefinitionObject *object = pending;
             struct DefinitionObject **head;
             struct DefinitionObject *previous;
             struct DefinitionObject *next;

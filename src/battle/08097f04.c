@@ -55,7 +55,7 @@ u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistr
     s32 actor_y;
     s32 found_y;
     struct CoordinateSearch search;
-    register struct BattleActorView *found __asm__("r0");
+    struct BattleActorView *found;
     u32 query_x;
     u32 query_y;
     struct BattleRegistry *search_registry;
@@ -99,8 +99,7 @@ u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistr
     found = search.found;
     if (found != 0 && found != actor) {
         actor_y = actor->y;
-        found_y = found->y;
-        found_y += 48;
+        found_y = found->y + 48;
         if (actor_y > found_y)
             cell_value = found_y >> 4;
     }

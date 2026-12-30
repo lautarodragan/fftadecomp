@@ -28,9 +28,7 @@ void InitializeMenuOverlayWindow(void)
         descriptor->selector,32,5,1,12);
     BindOverlayDescriptor(descriptor,window,OverlayMenuRoot+1308);
     {
-        u32 old_flags = window[28];
-        register u32 enable_mask __asm__("r0") = 1;
-        enable_mask |= old_flags;
+        u32 enable_mask = 1 | (window[28]);
         window[28] = (u8)enable_mask;
     }
     AdvanceOverlayWindow(window,descriptor->advance);

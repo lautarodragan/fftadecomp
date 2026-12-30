@@ -20,14 +20,12 @@ void Source52_000273DC(struct RecordState *state)
 {
     u32 header_offset = 128;
     struct RecordHeader *header;
-    register struct RecordRoot **root_cell asm("r9");
-    register struct RecordRoot **initial_cell asm("r1");
+    struct RecordRoot **root_cell;
     u16 code;
     u16 first_category;
     header = (struct RecordHeader *)(header_offset + (u32)state);
-    initial_cell = &RecordRootCell;
-    root_cell = initial_cell;
-    code = (*initial_cell)->code;
+    root_cell = (&RecordRootCell);
+    code = (*(&RecordRootCell))->code;
     first_category = code & 0x4000;
     if (first_category != 0) {
         CopyBytes *copy_cell = &RecordCopyCell;
@@ -44,7 +42,7 @@ void Source52_000273DC(struct RecordState *state)
         {
             const u8 *bank = PackedRecordBank;
             u8 *scratch;
-            register struct RecordRoot **decode_cell asm("r4");
+            struct RecordRoot **decode_cell;
             struct RecordRoot *decode_root;
             register u32 current_code asm("r4");
             u32 category_mask;
@@ -52,7 +50,7 @@ void Source52_000273DC(struct RecordState *state)
             u32 header_value;
             struct RecordHeader *header_target;
             u32 *output;
-            register struct RecordRoot **result_cell asm("r2");
+            struct RecordRoot **result_cell;
             scratch = allocation + 128;
             decode_cell = root_cell;
             decode_root = *decode_cell;
@@ -79,7 +77,7 @@ void Source52_000273DC(struct RecordState *state)
         {
             const u8 *bank = PackedRecordBank;
             u8 *scratch;
-            register struct RecordRoot **decode_cell asm("r4");
+            struct RecordRoot **decode_cell;
             struct RecordRoot *decode_root;
             register u32 current_code asm("r5");
             u32 category_mask;
@@ -87,7 +85,7 @@ void Source52_000273DC(struct RecordState *state)
             u32 header_value;
             struct RecordHeader *header_target;
             u32 *output;
-            register struct RecordRoot **result_cell asm("r2");
+            struct RecordRoot **result_cell;
             scratch = allocation + 128;
             decode_cell = root_cell;
             decode_root = *decode_cell;
@@ -108,7 +106,7 @@ void Source52_000273DC(struct RecordState *state)
     } else {
         state->allocation = AllocateRecordBuffer_08005B28(64);
         {
-            register struct RecordRoot **property_cell asm("r1") = root_cell;
+            struct RecordRoot **property_cell = root_cell;
             *state->resolved = GetRecordProperty_080CCD50((*property_cell)->code, 0);
         }
         CopyRecordText_08018C24(state->allocation,

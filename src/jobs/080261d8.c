@@ -81,7 +81,7 @@ void Source52_000261D8(u8 *context)
         } else {
             ((u32 *)WORD(context, 148))[slot] = first_type;
         }
-        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
+        { u16 next_slot = slot + 1; slot = (u8)next_slot; }
     }
 
     }
@@ -101,7 +101,7 @@ void Source52_000261D8(u8 *context)
             ((u8)Call_080c95a8(13) == 1 && descriptor[1] == 30))
             ((u8 *)WORD(context, 152))[slot] = status;
         UPDATE_MAXIMUM(descriptor[1]);
-        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
+        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
     }
 
     if (descriptor[2] == 0) {
@@ -120,7 +120,7 @@ void Source52_000261D8(u8 *context)
             ((u8)Call_080c95a8(13) == 1 && descriptor[2] == 30))
             ((u8 *)WORD(context, 152))[slot] = disabled14;
         UPDATE_MAXIMUM(descriptor[2]);
-        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
+        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
     }
 
     if (descriptor[3] == 0) {

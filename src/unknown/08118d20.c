@@ -177,17 +177,15 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
     }
     case 268: {
         TaskNode **motions;
-        register u32 cursor __asm__("r2");
         u32 parity,flags;
         if((u8)QuerySequenceReadiness()!=0) break;
         motions=work->motions;
         PollMotionArray(motions,4);
-        cursor=work->cursor;
-        parity=cursor&1;
+        parity=work->cursor&1;
         flags=2;
         if(parity!=0) flags=4;
         motions[work->cursor&3]=CreateTargetMotion(work->target,gAuthoredTargetMotion,
-                          (u8)(12-(cursor&6)),10,flags|8,parent,10);
+                          (u8)(12-(work->cursor&6)),10,flags|8,parent,10);
         ++work->cursor;
         if(work->cursor==work->count) ++event->phase;
         else {

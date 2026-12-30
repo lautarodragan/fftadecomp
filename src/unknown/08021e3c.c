@@ -2,19 +2,12 @@ typedef signed short s16;
 struct SequenceRange {unsigned char unknown0[12];s16 index,limit;};
 int Remaining38_00021E3C(struct SequenceRange *object)
 {
-    struct SequenceRange *base = object;
-    struct SequenceRange *reload = base;
-    register int index __asm__("r1");
+    struct SequenceRange *reload = object;
     int result;
-    /* Native retains two defined aliases through the signed comparison and
-     * reloads the second alias only on the subtract-one path. */
-    asm("" : "+r" (base), "+r" (reload));
-    index=base->index;
-    if(index<base->limit)
-        result = index;
+    /* The subtract-one path reads the index through a second pointer. */
+    if(object->index<object->limit)
+        result = object->index;
     else
         result = reload->index-1;
-    /* Original comparison snapshot remains live in r1 at the shared exit. */
-    asm("" : : "r" (index), "r" (base));
     return result;
 }

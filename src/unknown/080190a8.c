@@ -32,9 +32,9 @@ extern u16 CopyEncodedTextToBuffer(u8 *output, const u8 *source);
 #if defined(CALLBACK_G_190A8)
 u32 WriteMissionProperty47OrDefaultText(u8 *output)
 {
-    register volatile MissionTextContext *context asm("r0");
-    register const u8 *selected_record asm("r2");
-    u16 mission_id;
+    volatile MissionTextContext *context;
+    const u8 *selected_record;
+    u32 mission_id;
     u32 property_46;
 
     context = TEXT_CONTEXT;

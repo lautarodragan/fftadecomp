@@ -78,7 +78,7 @@ void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
     if(definition_flags&mask_operand){*state=2;break;}}
   }
   }
-  {u8 *volatile *owner=Context;u8 *mode_data;u8 *mode_address;u32 mode_value;register u32 mode_local __asm__("r1");
+  {u8 *volatile *owner=Context;u8 *mode_data;u8 *mode_address;s16 mode_value;u32 mode_local;
   mode_data=owner[1];mode_address=mode_data+169;mode_value=*mode_address;mode_local=mode_value;
   if(mode_local==2){mode_address+=4;*mode_address=mode_value;*state=mode_local;}
   else if(mode_local==4){u8 *record_root=owner[0];u8 *record;record=record_root+mode_data[170]*6+0x21e;{u32 low=record[4];u32 high=record[5];{u32 bitmask=1;high&=bitmask;}high<<=8;high|=low;*(u16*)(mode_data+32)=high;}{u8 *target=owner[1];u32 invalid;invalid=65535;*(u16*)(target+34)=invalid;}{u8 *selected_pair=owner[1];u32 snapshot;snapshot=selected_pair[169];selected_pair[173]=snapshot;}*state=2;}

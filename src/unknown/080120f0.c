@@ -315,10 +315,8 @@ u32 DispatchActiveDialogCommand(void)
         break;
     }
     case 33-33: {
-        register u8 *cue_cursor __asm__("r1")=CURRENT->cursor;
-        u8 cue;
-        cue=cue_cursor[2];
-        if (cue) PlayDialogCue(cue+147);
+        u8 *cue_cursor=CURRENT->cursor;
+        if (cue_cursor[2]) PlayDialogCue((cue_cursor[2])+147);
         CURRENT->control28=1;
         CURRENT->cursor+=3;
         break;

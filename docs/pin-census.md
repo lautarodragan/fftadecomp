@@ -1,6 +1,7 @@
 # Register pins and asm barriers: census
 
-Generated with `tools/minimize_pins.py` on 2026-12-30. Per-source counts are
+Generated with `tools/minimize_pins.py` on 2026-12-30, then
+updated after `tools/rewrite_pins.py` (below). Per-source counts are
 in [data/pin-census.json](../data/pin-census.json); WIP candidates carry
 theirs in `undone/index.json` (`scaffolding`).
 
@@ -67,6 +68,33 @@ thirds of the remaining pins. The callee-saved pins (189) are global
 allocation priorities (`floor_log2(refs) * refs / live_length`; see
 patterns.md "Global allocation priority"); 0x080799C0 shows that they can
 come from source structure far from the pinned value.
+
+## Source shapes instead of pins (tools/rewrite_pins.py)
+
+After the deletion pass, `tools/rewrite_pins.py` tried, for every remaining
+pin to r0-r3 in a single-module source, the source shapes that local-alloc
+explains (patterns.md "Local allocation (scratch registers)"): the pin
+removed together with its barriers and the pins of related variables, then
+inlining, merging, commuting, the local's width and a statement swap, one or
+two steps deep, keeping a rewrite only if the module stays exact with no new
+agbcc warning, then retrying deletion on the rest.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Sites (pins + barriers + copies) | 1,178 | 1,075 |
+| Register pins | 705 | 617 |
+| Of which to r0-r3 (any role) | 516 | 438 |
+| Selected sources with sites | 299 | 283 |
+
+73 pins were replaced in 66 modules; 15 more pins and 15 barriers then
+went in the deletion pass. What the 73 needed: removal together with the
+pins and barriers around them (23), inlining a single-definition local
+(22), the local's real width (16), merging two statements (6), a
+combination or a swap (6). 209 single-module sources had an r0-r3 pin; the
+search found nothing for 143 of them (the naked music-player entries, call-argument and
+return-value pins, and scratch pins whose original quantities differ
+elsewhere in the block). `tools/regalloc_explain.py` now replays
+local-alloc for those ("local-alloc model").
 
 ## WIP tier
 

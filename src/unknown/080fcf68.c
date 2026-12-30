@@ -88,16 +88,14 @@ u32 OriginalActionCallback_000FCF68(TaskNode *incoming_task,struct ScanlineEvent
     switch(event_input->phase) {
     case 0: {
         u8 count;
-        register struct ScanlineEvent *source_event __asm__("r1") = event;
-        register u32 variant_snapshot __asm__("r0");
-        register void *record_snapshot __asm__("r4");
+        struct ScanlineEvent *source_event = event;
+        u32 variant_snapshot;
+        void *record_snapshot;
         /* Original source base is consumed by the two actual field reads. */
-        __asm__("" : : "r"(source_event));
         variant_snapshot=source_event->variant;
         work->variant=variant_snapshot;
         record_snapshot=source_event->record;
         /* Both actual snapshots feed the following store/count/helper. */
-        __asm__("" : : "r"(variant_snapshot), "r"(record_snapshot));
         work->record=record_snapshot;
         count=2;
         if((u8)variant_snapshot!=0) count=0;
@@ -114,9 +112,8 @@ u32 OriginalActionCallback_000FCF68(TaskNode *incoming_task,struct ScanlineEvent
         if(work->continuation==0) goto set_phase_two;
         goto advance_event;
     case 257: {
-        register u32 ready_snapshot __asm__("r0") = work->ready;
+        u32 ready_snapshot = work->ready;
         /* One original byte read feeds both actual conditions. */
-        __asm__("" : : "r"(ready_snapshot));
         if(ready_snapshot==0) break;
         if(ready_snapshot==2) {
             next_phase=264;
@@ -173,7 +170,7 @@ u32 OriginalActionCallback_000FCF68(TaskNode *incoming_task,struct ScanlineEvent
         stage_resource=ScanlineStageRamp;
         goto create_stage;
     case 261: {
-        register struct ScanlineRamp *ramp __asm__("r6") = &work->ramp;
+        struct ScanlineRamp *ramp = &work->ramp;
         /* Original real ramp producer; task is dead on this phase path. */
         __asm__("" : : "r"(ramp));
         /* This phase first forms the ramp before polling it. */
@@ -258,7 +255,6 @@ advance_event:
         {
             register u16 *advance_address __asm__("r1") = &event->phase;
             register u32 advanced_phase __asm__("r0");
-            __asm__("" : : "r"(advance_address));
             advanced_phase=(u32)*advance_address+1;
             /* FD300: separate actual advance store, not the final set store. */
             __asm__("strh %1, %0" : "=m"(*advance_address) : "r"(advanced_phase));

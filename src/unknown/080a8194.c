@@ -24,8 +24,7 @@ BattleRecord *BattleCallbackProducer_000A8194(void *actor,u16 first,u16 second,u
   ClearBytesCell(cursor,clear_size);
   *marker=255;
   {
-   /* Original loop defines this R0 step only after the byte sentinel store. */
-   register u32 pointer_step __asm__("r0") = 708;
+   u16 pointer_step = 708;
    __asm__("" : "+r"(pointer_step));
    marker+=pointer_step;
    cursor+=pointer_step;

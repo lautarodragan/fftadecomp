@@ -234,6 +234,67 @@ tied to.
 | --- | --- | --- |
 | 0x0804C044 (1,168 B): four tests of one flags byte all as `MOVS r0,#k / ANDS r0,r1`, including the last one, after which the flags register is dead | Are the tests reading the field directly (`root->flags & k`) rather than a `u8` local? The QImode load reaches each AND as `(subreg:SI (reg:QI))`, which regmove skips (it needs a REG), so the destination stays on the constant | A `u8 flags = root->flags;` local is an SImode zero-extended pseudo: at its last use regmove retargeted the AND onto it (`ANDS r1,r0`); casts, operand order, `!= 0`, ternaries and wider locals all kept that |
 
+## Local allocation (scratch registers)
+
+A pseudo whose life is one basic block is placed by local-alloc
+(`block_alloc` in vendor/agbcc/gcc/local-alloc.c), before global allocation.
+Most r0-r3 pins in the selection stood in for one of its decisions. How it
+works, as read from the source and checked against the `.lreg` dumps of
+`tools/regalloc_explain.py`:
+
+1. **Quantities.** Scanning the block, every local pseudo gets a quantity
+   when it is first set; quantity numbers follow birth order. Birth and death
+   are counted in half-insns: a value set by insn *n* is born at 2n, an input
+   that dies in insn *n* dies at 2n, an output that is never used dies at
+   2n+1. A value set in one insn and used in the next lives 2.
+2. **Ties.** An insn whose output may share a register with an input that
+   dies in it (a move, a two-address ALU op, a load whose address register
+   dies there) puts both pseudos in one quantity (`combine_regs`). The tied
+   quantity has the union of the lives and the sum of the refs. A copy from or
+   to a hard register (an argument, a call result, the return value) is not a
+   tie but a *suggestion* for that register.
+3. **First pass.** Quantities with suggestions are placed first, in their
+   suggested register if it is free over their whole life: copy suggestions
+   before plain ones, fewer suggestions first, then by priority.
+4. **Final pass.** The rest are placed in decreasing
+   `floor_log2(refs) * refs / (death - birth)`, ties to the lower quantity
+   number (born first); refs are weighted by loop depth (1 at top level, 2
+   in a loop). Each takes the *lowest-numbered* register free over its life:
+   r0 first, skipping hard registers live there (arguments not yet copied,
+   call results, call-clobbered registers if it crosses a call).
+
+So among the block's temporaries, the shortest-lived (relative to its refs)
+takes the lowest free register; a long-lived one gets what is left; a load
+through a pointer that dies there reuses the pointer's register. A scratch
+register that differs from the original means the original's quantities
+were different: other lives, another tie, another suggestion. The shapes
+below produced the original's registers in the selection (2026-12-30,
+`tools/rewrite_pins.py`, which tries them mechanically and keeps a rewrite
+only if the module stays exact; 73 pin replacements in 66 modules, 88
+pins and 103 sites fewer in all):
+
+| Pinned shape | Readable shape that matched | Why (local-alloc / regmove) |
+| --- | --- | --- |
+| A local read once from a field and used twice: `u16 h = *p; a = h & 1; b = (h & 2) >> 1;` with `h` pinned (0x08013E9C, 0x080269D8, 0x08118D20, 0x080F0EF4, 0x08068548, 0x080120F0, 0x08132268) | Read the field at each use: `a = *p & 1; b = (*p & 2) >> 1;` (CSE keeps one load) | The local is one SImode pseudo, so regmove ties the last two-address op to it; the field read reaches the ops as a fresh (or `subreg`) value and the output stays on the other operand (see "Two-address destinations") |
+| A large constant OR/AND split into statements, the constant and the result pinned: `r = 512; r \|= flags;` (0x08013434, 0x08028BDC, 0x08028C34, 0x08029544, 0x0804DD54, 0x0804EBD0, 0x080C738C, 0x080E4CF4, 0x08122D74) | One expression, usually with the field read in it: `u32 r = 512 \| context->flags;`, `*shadow = 16384 \| control;` | The constant gets its own quantity and is copied into the result (`adds r0,r3,#0; orrs r0,r1`), which is the original's code; the split form ties the result to the constant and loses the copy |
+| `v = field; v OP= k;` with `v` pinned (0x08097F04, 0x0802995C, 0x0808F638, 0x0813B6A4, 0x080EB740) | `v = field OP k;` | One pseudo fewer: the loaded value dies in the OP and shares the result's quantity |
+| A pinned u32 scratch that only holds a 16-bit (or 8-bit) value (0x080A8194 `pointer_step = 708`, 0x08007AD0, 0x08023DBC, 0x0802F4F4, 0x0809CAF4, 0x080E13A8, 0x080EEB50, 0x08066AD0, 0x081242A0, 0x080261D8, 0x08030200; 16 of the 73 replacements) | Declare it with its real width: `u16 pointer_step = 708;`, `s16 component;` | Assigning a narrow local inserts the zero/sign extension at the definition instead of at the uses, which changes the insns and so the quantities; the declared width is visible this way |
+| A pointer copied into a pinned local just to be dereferenced (0x080BB5C4 `count_address`, 0x080363C0 `flag_base`, 0x08021E3C `base`, 0x080273DC) | Use the expression: `count = list->count; ... list->count = old + 1;` | The extra pseudo lived across the block and pushed the temporaries up one register |
+| A pin that is needed only while its neighbours are pinned (23 of the 73: 0x080B264C, 0x080535E8, 0x08057388, 0x0807C7E8, 0x08087FB8, 0x080C1EB4 ...) | Remove it together with the barriers on its variable and the pins of the variables in its definition | Pins and barriers on related values hold each other in place; tools/minimize_pins.py removes sites one at a time or in halves and keeps them |
+
+Use `tools/regalloc_explain.py` on the unpinned candidate first: its
+"local-alloc model" section replays `block_alloc` from the dump (registers
+held by hard registers are inferred from the gaps), tries every single
+reordering of the block's quantities, and reports which one gives the
+original's register and what priority (refs or life) that needs, or that
+none does (then the original has different ties: look at the table above).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A minimal pair, `f1(u8 *p, u8 *q) { u32 a = p[0], b = p[1]; q[0] = b; q[1] = a; }` | Which load's address dies in it? `b`'s load is the last use of `p`, so `b` takes p's r0 and `a` gets r2 (r1 holds `q`), whatever the store order | Storing `a` first does not move it: the tie, not the order, decides |
+| Three loads stored in reverse order | The shortest life wins the lowest free register: the last load ties to the pointer (r0), the middle one gets r2, the first (longest) r3 | |
+| `u32 r = *p \| 512; *p = r; return r;` against `u32 f = *p; u32 r = 512; r \|= f;` | The first keeps 512 in its own register and copies it (`adds r1,r3,#0`); the second ORs into the constant's register | Which of the two the original used is visible in the copy |
+
 ## Reload registers (round-robin)
 
 Constants too large for an ADD immediate (struct offsets past 255, e.g.

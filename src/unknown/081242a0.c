@@ -54,7 +54,7 @@ struct Actor *SceneActionDependency_001242A0(u8 id,u8 x,u8 y,u8 z,u8 flag_select
             if (cursor->flags&0x400) {unit=cursor;goto unit_selected;}
             ++slot;
             {
-                register u32 displacement asm("r0")=sizeof(struct Unit);
+                u16 displacement=sizeof(struct Unit);
                 asm("" : "+r"(displacement));
                 cursor=(struct Unit *)((u8 *)cursor+displacement);
             }

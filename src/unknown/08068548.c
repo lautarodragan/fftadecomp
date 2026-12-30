@@ -36,8 +36,7 @@ void RenderSelectedRecordSignedStats(u8 *panel)
  DrawSelectedRecordStat(88,128,3,(u16)stats[19]);
  DrawSelectedRecordStat(88,140,3,(u16)stats[20]);
  {
-  register u32 flags __asm__("r1")=ResolveSelectedRecordControl(*(u32*)(panel+16))[9];
-  if((flags&1)==0){
+  if(((ResolveSelectedRecordControl(*(u32*)(panel+16))[9])&1)==0){
    DrawSelectedRecordStat(168,88,1,(u16)stats[22]);
    DrawSelectedRecordStat(168,100,1,(u16)stats[23]);
    DrawSelectedRecordStat(216,100,2,(u16)stats[21]);

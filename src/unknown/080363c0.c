@@ -8,8 +8,7 @@ u32 FindSceneSelectorRecord(u32 selector_value, volatile u8 *record_table)
 {
     u8 selector;
     volatile u8 *table = record_table;
-    volatile u8 *flag_base;
-    register u32 flag_offset __asm__("r1");
+    u32 flag_offset;
     register volatile u8 *flag_ptr __asm__("r0");
     register u32 record_offset __asm__("r0");
     u8 slot;
@@ -18,15 +17,13 @@ u32 FindSceneSelectorRecord(u32 selector_value, volatile u8 *record_table)
     selector = (u8)selector_value;
 
     /* Both gates read 0x02002e58; retail loads the offset twice. */
-    flag_base = gEwramBase;
     flag_offset = 0x2e58;
-    __asm__ volatile ("" : "+r" (flag_base), "+r" (flag_offset));
-    flag_ptr = flag_base + flag_offset;
+    flag_ptr = gEwramBase + flag_offset;
     if ((*flag_ptr & 1) == 0 && selector == 9)
         return 0;
 
     flag_offset = 0x2e58;
-    flag_ptr = flag_base + flag_offset;
+    flag_ptr = gEwramBase + flag_offset;
     if ((*flag_ptr & 2) == 0 && selector == 28)
         return 0;
 

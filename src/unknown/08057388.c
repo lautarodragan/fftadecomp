@@ -11,18 +11,16 @@ void DrawAlternateNativeListTextRow(const u8 *,NativeTextList *,u32,u32) asm("Sc
 void DrawAlternateNativeListTextRow(const u8 *encoded_text,NativeTextList *list,
                          u32 row_input,u32 style_input)
 {
-    register const u8 *content asm("r8") = encoded_text;
+    const u8 *content = encoded_text;
     NativeTextList *incoming_list = list;
     u32 incoming_row = row_input;
-    register u32 incoming_style asm("r3") = style_input;
-    register u32 row_work asm("r1");
-    register u32 style_work asm("r5");
+    u32 incoming_style = style_input;
+    u32 row_work;
+    u32 style_work;
     NativeTextList *active_list;
     u32 style;
     u32 physical_row;
     u8 *buffer;
-    asm("" : "+r"(content), "+r"(incoming_list),
-             "+r"(incoming_row), "+r"(incoming_style));
     active_list = incoming_list;
     row_work = incoming_row;
     style_work = incoming_style;

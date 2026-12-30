@@ -95,8 +95,7 @@ u32 ChooseBattlePositionFromGroupCentroids(struct BattleChoiceContext *choice)
     choice->x = owner->unit->x;
     choice->y = owner->unit->y;
     {
-        /* Native materializes both helper outcomes in R0 before one test. */
-        register u32 secondary_centroid_present __asm__("r0");
+        u32 secondary_centroid_present;
         {
             struct ChoiceOwner **actors = choice->secondary_distance_group;
             struct ChoiceOwner *excluded = owner;

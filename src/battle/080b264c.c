@@ -43,14 +43,13 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
 {
     int pending=0;
     u8 *flags;
-    register u32 countdown_snapshot asm("r1");
+    u32 countdown_snapshot;
     if(action->pool!=0) {
         u16 capacity=action->capacity;
         struct Particle *particle=action->pool;
         s8 *cooldown=&action->cooldown;
         if(pending<capacity) {
-            register int remaining asm("r10")=capacity;
-            asm("" : "+h"(remaining));
+            int remaining=capacity;
             do {
             if(particle->remaining==0)particle->sprite=0;
             else if(particle->sprite!=0) {
@@ -79,7 +78,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                     particle->scale_x=scale_x;particle->scale_y-=32;
                     if((u16)scale_x<=127)particle->scale_x=128;
                     if(particle->scale_y<=255)particle->scale_y=256;
-                    alpha=particle->angle;asm("" : "+l"(alpha));alpha=-alpha;if(alpha>255)alpha-=255;
+                    alpha=particle->angle;alpha=-alpha;if(alpha>255)alpha-=255;
                     Draw(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,({register u32 angle_arg asm("r1");asm volatile("lsl %0, %1, #24\n\tlsr %0, %0, #16" : "=l"(angle_arg) : "l"(alpha) : "cc");angle_arg;}),1);
                 }
             }
@@ -90,8 +89,8 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         if(*cooldown>0){(*cooldown)--;pending=1;}
         else {
             s16 projected_x,projected_y;
-            register struct Particle *scan_particle asm("r5");
-            register int index asm("r6");
+            struct Particle *scan_particle;
+            int index;
             goto scan_particles;
         hit_particle:
             action->effect_x=other->x+RANDOM_MOD(17);
@@ -106,24 +105,19 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             Project(other->x,other->height,other->z,&projected_x,&projected_y);
             projected_y-=8;
             scan_particle=action->pool;
-            asm("" : "+l"(scan_particle));
             index=0;
-            asm("" : "+l"(index));
             if(index<action->capacity)do {
                 if(scan_particle->sprite) {
-                    register int dx asm("r2");
+                    int dx;
                     register int dy asm("r0");
-                    register s32 scaled_x asm("r1");
-                    register u32 shifted_y asm("r0");
-                    register u32 projected_y_high asm("r3");
-                    register int hit_pending asm("r2");
+                    s32 scaled_x;
+                    u32 shifted_y;
+                    u32 projected_y_high;
+                    int hit_pending;
                     scaled_x=(s32)((u32)scan_particle->x<<8);
                     shifted_y=(u32)scan_particle->y<<8;
-                    asm("" : "+l"(shifted_y));
                     projected_y_high=shifted_y>>16;
-                    asm("" : "+l"(scaled_x), "+l"(projected_y_high));
                     hit_pending=1;
-                    asm("" : "+l"(hit_pending));
                     pending=hit_pending;
                     dx=(scaled_x>>16)-({
                         register int x_address asm("r0")=(int)&projected_x;
@@ -131,21 +125,16 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                         asm volatile("ldrsh %0, [%0, %2]" : "+l"(x_address) : "m"(*(const s16*)x_address), "l"(zero_offset));
                         x_address;
                     });
-                    asm("" : "+l"(dx));
                     if(dx<0)dx=-dx;
                     dy=(s32)(projected_y_high<<16);
-                    asm("" : "+l"(dy));
                     dy=dy>>16;
-                    asm("" : "+l"(dy));
                     dy=dy-projected_y;
-                    asm("" : "+l"(dy));
                     if(dy<0)dy=-dy;
                     if(dx+dy<=15)goto hit_particle;
                 }
                 {
-                    register u32 shifted_index asm("r0")=(u32)index<<16;
-                    register u32 increment asm("r6")=0x10000;
-                    asm("" : "+l"(shifted_index), "+l"(increment));
+                    u32 shifted_index=(u32)index<<16;
+                    u32 increment=0x10000;
                     shifted_index+=increment;
                     scan_particle++;
                     index=shifted_index>>16;
@@ -155,13 +144,11 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
     }
   pool_done:
     {
-        register u8 *flags_base asm("r2")=&action->flags;
+        u8 *flags_base=&action->flags;
         register u32 flags_byte asm("r1");
-        register u32 flags_mask asm("r0");
+        u32 flags_mask;
         flags_byte=*flags_base;
-        asm("" : "+l"(flags_byte));
         flags_mask=flags_byte&16;
-        asm("" : "+l"(flags_base), "+l"(flags_mask));
         flags=flags_base;
         if(flags_mask && (u8)PollTask(task)) {
         action->feedback_x=2;action->feedback_y=2;action->feedback_z=2;action->feedback_mode=6;
@@ -172,11 +159,9 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
     case 0: {
         int height;
         {
-            register u32 old_flags asm("r1")=*flags;
-            register u32 flag_bit asm("r0")=2;
-            asm("" : "+l"(old_flags), "+l"(flag_bit));
+            u32 old_flags=*flags;
+            u32 flag_bit=2;
             flag_bit|=old_flags;
-            asm("" : "+l"(flag_bit));
             *flags=flag_bit;
         }
         action->actor->flags&=~1;
@@ -185,7 +170,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         action->actor->z=((((s16)other->z>>5)-action->dz)<<5)+16;
         action->target_x=((((s16)other->x>>5)-action->dx*4)<<5)+16;
         action->target_z=((((s16)other->z>>5)-action->dz*4)<<5)+16;
-        action->dx=({register s32 signed_dx asm("r0")=action->dx;asm("" : "+l"(signed_dx));-signed_dx;});action->dz=({register s32 signed_dz asm("r0")=action->dz;asm("" : "+l"(signed_dz));-signed_dz;});
+        action->dx=({s32 signed_dx=action->dx;-signed_dx;});action->dz=({s32 signed_dz=action->dz;-signed_dz;});
         action->target=(s16)other->height<<8;
         height=((s16)other->height-48)<<8;
         action->height=height;action->velocity=2304;action->actor->height=height>>8;
@@ -198,7 +183,6 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         int velocity,limit,falling;
         /* Actual context+4 base/owner alias graph; AE7D8 cause2 restored this
          * complete native read/store/reload sequence. */
-        asm("" : "+r"(vertical));
         vertical->current+=action->velocity;
         velocity=action->velocity-153;action->velocity=velocity;limit=vertical->target;
         if(limit>=vertical->current && velocity<=0){vertical->current=limit;falling=0;}else falling=1;
@@ -209,21 +193,17 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             gHandleRoutine(action->actor->primary,1,0,0,0,0);
             action->state=2;*flags&=253;
             {
-                register volatile u8 *shadow_base asm("r2")=SHADOW;
-                register volatile u8 *shadow_cursor asm("r1");
-                asm("" : "+l"(shadow_base));
+                volatile u8 *shadow_base=SHADOW;
+                volatile u8 *shadow_cursor;
                 shadow_cursor=shadow_base+74;
-                asm("" : "+l"(shadow_cursor));
                 (void)*shadow_cursor;*shadow_cursor=64;
                 shadow_cursor++;
                 (void)*shadow_cursor;*shadow_cursor=63;
                 shadow_cursor++;
                 (void)*shadow_cursor;*shadow_cursor=16;
                 {
-                    register volatile u8 *shadow_last asm("r0")=shadow_base+77;
-                    asm("" : "+l"(shadow_last));
+                    volatile u8 *shadow_last=shadow_base+77;
                     (void)*shadow_last;
-                    asm("" : "+l"(shadow_last));
                     *shadow_last=0;
                 }
             }
@@ -235,34 +215,28 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     }
     case 2: {
-        register volatile u8 *shadow_base asm("r8")=SHADOW;
-        register volatile u8 *shadow_cursor asm("r6");
-        asm("" : "+h"(shadow_base));
+        volatile u8 *shadow_base=SHADOW;
+        volatile u8 *shadow_cursor;
         shadow_cursor=shadow_base+77;
-        asm("" : "+l"(shadow_cursor));
         if(*shadow_cursor<=15) {
             u32 next=*shadow_cursor+1;
             (void)*shadow_cursor;*shadow_cursor=next;
-        } else if(({register int offset asm("r2");register int signed_count asm("r0");countdown_snapshot=action->countdown;asm("" : "+l"(countdown_snapshot));offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0)goto decrement_countdown;
+        } else if(({register int offset asm("r2");register int signed_count asm("r0");countdown_snapshot=action->countdown;offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0)goto decrement_countdown;
         else {
             Animate(action->actor,3,action->direction,0);Cue(224);Cue(242);
             gHandleRoutine(action->actor->primary,0,0,0,0,0);
             action->countdown=64;
             {
-                register volatile u8 *shadow_76 asm("r1")=shadow_base+76;
-                asm("" : "+l"(shadow_76));
+                volatile u8 *shadow_76=shadow_base+76;
                 (void)*shadow_76;
-                asm("" : "+l"(shadow_76));
                 *shadow_76=12;
             }
             (void)*shadow_cursor;*shadow_cursor=6;
             action->state=3;
             {
-                register u32 old_flags asm("r1")=*flags;
-                register u32 flag_bit asm("r0")=16;
-                asm("" : "+l"(old_flags), "+l"(flag_bit));
+                u32 old_flags=*flags;
+                u32 flag_bit=16;
                 flag_bit|=old_flags;
-                asm("" : "+l"(flag_bit));
                 *flags=flag_bit;
             }
             action->hit_sound=137;action->cooldown=0;
@@ -278,12 +252,12 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             register u32 second asm("r5");
             int x,y,z;
             action->countdown--;
-            first=Random();asm("" : "+l"(first));second=Random();asm("" : "+l"(second));x=(s16)action->actor->x;
-            x+=(s16)SignedRemainder(({first=(s16)first;asm("" : "+l"(first));(s32)first;}),17);x-=(s16)SignedRemainder(({second=(s16)second;asm("" : "+l"(second));(s32)second;}),17);
-            first=Random();asm("" : "+l"(first));second=Random();asm("" : "+l"(second));y=(s16)action->actor->height;
-            y+=(s16)SignedRemainder(({first=(s16)first;asm("" : "+l"(first));(s32)first;}),17);y-=(s16)SignedRemainder(({second=(s16)second;asm("" : "+l"(second));(s32)second;}),17);y+=16;
-            first=Random();asm("" : "+l"(first));second=Random();asm("" : "+l"(second));z=(s16)action->actor->z;
-            z+=(s16)SignedRemainder(({first=(s16)first;asm("" : "+l"(first));(s32)first;}),17);z-=(s16)SignedRemainder(({second=(s16)second;asm("" : "+l"(second));(s32)second;}),17);
+            first=Random();second=Random();x=(s16)action->actor->x;
+            x+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);x-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);
+            first=Random();second=Random();y=(s16)action->actor->height;
+            y+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);y-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);y+=16;
+            first=Random();second=Random();z=(s16)action->actor->z;
+            z+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);z-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);
             AdmitParticle(action->pool,action->capacity,x,y,z);
         } else {
             actor->flags=bits&~1;action->countdown=32;Cue(243);action->state=4;
@@ -294,7 +268,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         /* The second real H34 observation needs a low-register displacement.
          * Pass that actual constant to reload instead of defining a fixed R5
          * local before it: the emitted LDRSH still performs the same read. */
-        if(({register int signed_count asm("r0");countdown_snapshot=action->countdown;asm("" : "+l"(countdown_snapshot));asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(34));signed_count;})>0)goto decrement_countdown;
+        if(({register int signed_count asm("r0");countdown_snapshot=action->countdown;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(34));signed_count;})>0)goto decrement_countdown;
         Animate(action->actor,7,action->direction,0);action->state=5;
         break;
     case 5:
@@ -312,11 +286,10 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     case 7:
         if(pending==0) {
-            if(({register int offset asm("r3");register int signed_count asm("r0");countdown_snapshot=action->countdown;asm("" : "+l"(countdown_snapshot));offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0) {
+            if(({register int offset asm("r3");register int signed_count asm("r0");countdown_snapshot=action->countdown;offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0) {
             decrement_countdown:
                 {
-                    register u32 decremented asm("r0")=countdown_snapshot-1;
-                    asm("" : "+l"(decremented));
+                    u32 decremented=countdown_snapshot-1;
                     action->countdown=decremented;
                 }
                 return 1;
@@ -354,7 +327,6 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
     case 8: {
         struct Vertical *vertical=(struct Vertical*)&action->velocity;
         int velocity,limit,falling;
-        asm("" : "+r"(vertical));
         vertical->current+=action->velocity;
         velocity=action->velocity-153;action->velocity=velocity;limit=vertical->target;
         if(limit>=vertical->current && velocity<=0){vertical->current=limit;falling=0;}else falling=1;
@@ -362,18 +334,13 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         if(falling==0) {
             Animate(other,5,other->direction,0);
             {
-                register volatile u8 *shadow_base asm("r0")=SHADOW;
-                register volatile u8 *shadow_74 asm("r2");
-                asm("" : "+l"(shadow_base));
+                volatile u8 *shadow_base=SHADOW;
+                volatile u8 *shadow_74;
                 shadow_74=shadow_base+74;
-                asm("" : "+l"(shadow_74));
                 (void)*shadow_74;
-                asm("" : "+l"(shadow_74));
                 *shadow_74=0;
                 shadow_base+=75;
-                asm("" : "+l"(shadow_base));
                 (void)*shadow_base;
-                asm("" : "+l"(shadow_base));
                 *shadow_base=0;
             }
             action->effect_x=other->x;action->effect_height=other->height;action->effect_z=other->z;

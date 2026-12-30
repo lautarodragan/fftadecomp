@@ -64,7 +64,6 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
             s32 next_position;
             s16 before;
             s32 x_result;
-            register u32 late_after asm("r5");
             /* Native captures the signed target before the actor/cell phase. */
             actor = motion->actor;
             position = &actor->x;
@@ -84,7 +83,6 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
                  * the difference, then narrows the difference separately. */
                 before = difference_target - previous;
                 after = difference_target - next_position;
-                late_after = after;
             }
             if (before <= 0) {
                 if ((s16)after >= 0)
@@ -93,7 +91,7 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
                     goto moving_x;
             }
             {
-                register s32 later_sign asm("r0") = (s32)(late_after << 16);
+                s32 later_sign = (s32)(after << 16);
                 if (later_sign > 0)
                     goto moving_x;
             }

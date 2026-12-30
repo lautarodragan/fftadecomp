@@ -7,15 +7,14 @@ u32 SetBackgroundLayersFromCommand(void *scene_context, const u8 *command)
 {
     volatile u16 *shadow;
     register u16 previous __asm__("r1");
-    register u16 value __asm__("r0");
+    u16 value;
 
     (void)scene_context;
-    /* Retail keeps the read value in r1 and the updated value in r0. */
+    /* Retail keeps the read value in r1. */
     if (command[1] != 0) {
         shadow = (volatile u16 *)ADDRESS_03000940;
         previous = *shadow;
-        value = 0x0300;
-        value |= previous;
+        value = 0x0300 | previous;
     } else {
         shadow = (volatile u16 *)ADDRESS_03000940;
         previous = *shadow;

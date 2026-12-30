@@ -117,17 +117,14 @@ static inline void DrawChoiceTileRun(u32 layer, u16 *position, u16 tile,
     *fill = 0; \
     { register u16 *fill_argument __asm__("r0")=fill; \
       /* Native clear source is copied before the other arguments. */ \
-      __asm__("" : "+l"(fill_argument)); \
       tiles = gChoiceVram; \
-      __asm__("" : "+r"(tiles) : "r"(fill_argument)); \
       CpuSetChoice(fill_argument,tiles,0x010002c0); } \
     if (graphic != 0) { \
         LoadChoiceGraphic(buffer,graphic); \
-        { register u8 *buffer_argument __asm__("r0")=buffer; \
+        { u8 *buffer_argument=buffer; \
           /* The real source argument precedes the VRAM load. */ \
           __asm__("" : "+l"(buffer_argument)); \
           tiles = gChoiceVram; \
-          __asm__("" : "+r"(tiles) : "r"(buffer_argument)); \
           CpuSetChoice(buffer_argument,tiles,128); } \
         palette=(GetChoicePalette(graphic)&15)<<12; \
         DrawChoiceTileRun(8,LocateChoiceLayer(8,1,5,2),555,4,palette); \
@@ -167,7 +164,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
         {
             register struct UnitChoiceContext **root_definition __asm__("r5")=&gUnitChoiceContext;
             /* Only the actual C85C definition is bound. Ordinary C owns the reload phases. */
-            __asm__("" : "+l"(root_definition));
             context_root=root_definition;
         }
         CopyChoiceUnit(&(*context_root)->unit_snapshot,(*context_root)->unit,264);
@@ -175,25 +171,20 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register struct UnitChoiceContext *visible_context __asm__("r0")=*context_root;
             register u32 visible_offset __asm__("r7");
             u8 *visible_target;
-            __asm__("" : "+l"(visible_context));
             visible_offset=(u32)&((struct UnitChoiceContext *)0)->choice_visible;
-            __asm__("" : "+l"(visible_offset) : "r"(visible_context));
             visible_target=(u8 *)visible_context+visible_offset;
             {
                 /* The real zero remains a known full-word C value. Its
                  * fill and stack-argument uses survive the following calls. */
                 clear_word=0;
-                __asm__("" : : "l"(clear_word), "r"(visible_target));
             }
             *visible_target=1;
         }
         {
-            register struct UnitChoiceContext *query_context __asm__("r0")=(*context_root);
-            register u32 query_field_offset __asm__("r1");
+            struct UnitChoiceContext *query_context=(*context_root);
+            u32 query_field_offset;
             /* C87E..C884: the real input field offset dies at Query. */
-            __asm__("" : "+l"(query_context));
             query_field_offset=(u32)&((struct UnitChoiceContext *)0)->field45c;
-            __asm__("" : "+l"(query_field_offset) : "r"(query_context));
             (*context_root)->fieldc1f=QueryChoiceField((u8 *)query_context+query_field_offset);
         }
         ResetChoicePresentation();
@@ -204,7 +195,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
     int remaining, row; u16 palette; u16 *position;
     u8 *buffer;
     register u8 *buffer_definition __asm__("r6");
-    register u16 *tiles __asm__("r1");
+    u16 *tiles;
     u16 *fill;
     /* Native C8BC: actual buffer definition before the fill address.
      * The ordinary pointer owns the three calls after this short phase. */
@@ -219,7 +210,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
     if (graphic != 0) {
         LoadChoiceGraphic(buffer,graphic);
         {
-            register u8 *buffer_argument __asm__("r0")=buffer;
+            u8 *buffer_argument=buffer;
             /* C8D6: the real source argument precedes the VRAM load. */
             __asm__("" : "+l"(buffer_argument));
             tiles = gChoiceVram;
@@ -243,7 +234,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u8 *resume_target __asm__("r0")=&gChoiceNextState;
             register u32 resume_value __asm__("r1");
             /* Native C942 defines the actual address before C944's word. */
-            __asm__("" : "+l"(resume_target));
             __asm__("mov %0, #7" : "=l"(resume_value)
                     : "r"(resume_target) : "cc");
             *resume_target=resume_value;
@@ -257,34 +247,28 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register struct UnitChoiceContext *field_context __asm__("r0")=gUnitChoiceContext;
             register u32 field_offset __asm__("r3");
             /* Native C98C: real field's offset dies before the next root read. */
-            __asm__("" : "+l"(field_context));
             field_offset=(u32)&((struct UnitChoiceContext *)0)->choice_index;
             __asm__("" : "+l"(field_offset) : "r"(field_context));
             *(u8 *)((u8 *)field_context+field_offset)=1;
         }
         {
             register struct UnitChoiceContext *field_context __asm__("r0")=gUnitChoiceContext;
-            register u32 field_offset __asm__("r1");
+            u32 field_offset;
             /* Native C996: real field's offset dies before the next root read. */
-            __asm__("" : "+l"(field_context));
             field_offset=(u32)&((struct UnitChoiceContext *)0)->choice_visible;
             __asm__("" : "+l"(field_offset) : "r"(field_context));
             *(u8 *)((u8 *)field_context+field_offset)=1;
         }
         {
             struct UnitChoiceContext *copy_root=gUnitChoiceContext;
-            register struct ChoiceUnitSnapshot *copy_destination __asm__("r0")=&copy_root->unit_snapshot;
+            struct ChoiceUnitSnapshot *copy_destination=&copy_root->unit_snapshot;
             register u32 unit_offset __asm__("r3")=(u32)&((struct UnitChoiceContext *)0)->unit;
             /* C99C..C9A6: prepare the actual destination before the short
              * unit-field offset. R3 dies at Copy, so Enum reforms the field. */
-            __asm__("" : "+l"(copy_destination));
-            __asm__("" : "+l"(unit_offset)
-                    : "r"(copy_destination), "r"(copy_root));
             {
-                register struct ChoiceUnitSnapshot *copy_source __asm__("r1")=
+                struct ChoiceUnitSnapshot *copy_source=
                     *(struct ChoiceUnitSnapshot **)((u8 *)copy_root+unit_offset);
                 /* C9A6: source read precedes the real byte count argument. */
-                __asm__("" : "+l"(copy_source) : "r"(copy_destination));
                 CopyChoiceUnit(copy_destination,copy_source,264);
             }
         }
@@ -293,17 +277,12 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u32 source_offset __asm__("r2");
             register u8 *source_pointer __asm__("r1");
             register u32 source_value __asm__("r1");
-            register u32 destination_offset __asm__("r3");
+            u32 destination_offset;
             /* C9B0..C9BC: one root read, byte read, then byte publication. */
-            __asm__("" : "+l"(field_context));
             source_offset=(u32)&((struct UnitChoiceContext *)0)->source_index;
-            __asm__("" : "+l"(source_offset) : "r"(field_context));
             source_pointer=(u8 *)field_context+source_offset;
-            __asm__("" : "+l"(source_pointer) : "r"(field_context));
             source_value=*source_pointer;
-            __asm__("" : "+l"(source_value) : "r"(field_context));
             destination_offset=(u32)&((struct UnitChoiceContext *)0)->fieldc1f;
-            __asm__("" : "+l"(destination_offset) : "r"(field_context), "r"(source_value));
             *(u8 *)((u8 *)field_context+destination_offset)=source_value;
         }
         ResetChoicePresentation();
@@ -312,30 +291,23 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register struct UnitChoiceContext *category_context __asm__("r0")=gUnitChoiceContext;
             register u32 category_offset __asm__("r1");
             /* C9C8..C9CE: actual field offset dies at this byte write. */
-            __asm__("" : "+l"(category_context));
             category_offset=(u32)&((struct UnitChoiceContext *)0)->category;
-            __asm__("" : "+l"(category_offset) : "r"(category_context));
             *(u8 *)((u8 *)category_context+category_offset)=1;
         }
         /* C9D0 through CA0A: this actual scalar OUT pointer survives Enum
          * and owns every conditional scan store, before the root reuses R6. */
         initial_selection=&selected_initial;
-        __asm__("" : "+l"(initial_selection));
         ordinal=0;
-        __asm__("" : "+l"(ordinal));
         {
             register int *zero_target __asm__("r0")=initial_selection;
             /* C9D2..C9D6: the real loop ordinal also clears its OUT. */
-            __asm__("" : "+l"(zero_target) : "r"(ordinal));
             *zero_target=ordinal;
         }
         {
-            register struct UnitChoiceContext *unit_context __asm__("r0")=gUnitChoiceContext;
-            register u32 unit_field_offset __asm__("r2");
+            struct UnitChoiceContext *unit_context=gUnitChoiceContext;
+            u32 unit_field_offset;
             /* C9D8..C9E0: the actual unit offset dies at the source load. */
-            __asm__("" : "+l"(unit_context));
             unit_field_offset=(u32)&((struct UnitChoiceContext *)0)->unit;
-            __asm__("" : "+l"(unit_field_offset) : "r"(unit_context));
             count=(u8)EnumerateUnitChoices(*(void **)((u8 *)unit_context+unit_field_offset),scratch.initial.ids);
         }
         {
@@ -385,27 +357,22 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
         /* CA1E: the loop OUT pointer is dead; the actual root-cell
          * address now occupies R6 through Prepare and UpdateDisplay. */
         initial_render_root=&gUnitChoiceContext;
-        __asm__("" : "+l"(initial_render_root));
         {
             register struct UnitChoiceContext *count_context __asm__("r0")=*initial_render_root;
             register u32 count_offset __asm__("r1")=(u32)&((struct UnitChoiceContext *)0)->choice_count;
             register u8 *count_target __asm__("r0");
-            __asm__("" : "+l"(count_context));
             __asm__("" : "+l"(count_offset) : "r"(count_context));
             count_target=(u8 *)count_context+count_offset;
-            __asm__("" : "+l"(count_target));
             initial_zero=0;
             /* CA26: this defined zero is an input, not an unknown output.
              * Later clear and actual outgoing arguments consume it. */
-            __asm__("" : : "l"(initial_zero), "r"(count_target));
             *count_target=ordinal;
         }
         {
-            register struct UnitChoiceContext *selected_context __asm__("r0")=*initial_render_root;
-            register int selected_value __asm__("r1");
+            struct UnitChoiceContext *selected_context=*initial_render_root;
+            int selected_value;
             register u32 selected_offset __asm__("r2");
             /* CA2A..CA34: each actual input is defined at its native use. */
-            __asm__("" : "+l"(selected_context));
             selected_value=selected_initial;
             __asm__("" : "+l"(selected_value) : "r"(selected_context));
             selected_offset=(u32)&((struct UnitChoiceContext *)0)->choice_index;
@@ -413,19 +380,17 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             *(u8 *)((u8 *)selected_context+selected_offset)=selected_value;
         }
         {
-            register struct UnitChoiceContext *display_context __asm__("r0")=*initial_render_root;
+            struct UnitChoiceContext *display_context=*initial_render_root;
             register u32 display_definition __asm__("r3");
             /* CA36..CA3E: this real offset survives both rendering calls. */
-            __asm__("" : "+l"(display_context));
             display_definition=(u32)&((struct UnitChoiceContext *)0)->display;
-            __asm__("" : "+l"(display_definition) : "r"(display_context));
             __asm__("mov %0, %1" : "=r"(initial_display_offset) : "l"(display_definition));
             graphic=(u8)PrepareChoiceDisplay(*(struct AbilityListObject **)((u8 *)display_context+initial_display_offset),initial_call_selection);
         }
         do {
     int remaining, row; u16 palette; u16 *position;
     u8 *buffer = gChoiceGraphicBuffer;
-    register u16 *tiles __asm__("r1");
+    u16 *tiles;
     u16 *fill = &scratch.initial.fill;
     *fill = initial_zero;
     tiles = gChoiceVram;
@@ -434,11 +399,10 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
     if (graphic != 0) {
         LoadChoiceGraphic(buffer,graphic);
         {
-            register u8 *buffer_argument __asm__("r0")=buffer;
+            u8 *buffer_argument=buffer;
             /* Actual source argument precedes the VRAM argument. */
             __asm__("" : "+l"(buffer_argument));
             tiles = gChoiceVram;
-            __asm__("" : "+r"(tiles) : "r"(buffer_argument));
             CpuSetChoice(buffer_argument,tiles,128);
         }
         palette=(GetChoicePalette(graphic)&15)<<12;
@@ -457,9 +421,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u8 *resume_target __asm__("r0")=&gChoiceNextState;
             register u32 resume_value __asm__("r1");
             /* CACC..CAD0: real target, then its actual byte value. */
-            __asm__("" : "+l"(resume_target));
             resume_value=7;
-            __asm__("" : "+l"(resume_value) : "r"(resume_target));
             *resume_target=resume_value;
         }
         input_state_value=10;
@@ -478,9 +440,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u32 source_value __asm__("r1");
             register u32 destination_offset __asm__("r3");
             /* CB1E..CB2C: one root read, byte read, then byte publication. */
-            __asm__("" : "+l"(field_context));
             source_offset=(u32)&((struct UnitChoiceContext *)0)->cycling_enabled;
-            __asm__("" : "+l"(source_offset) : "r"(field_context));
             /* CB20/CB22: actual address and byte definition, not extra USEs. */
             __asm__("add %0, %1, %2" : "=l"(source_pointer)
                     : "l"(field_context), "l"(source_offset) : "cc");
@@ -504,8 +464,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             unit_offset=(u32)&((struct UnitChoiceContext *)0)->unit;
             /* This actual short offset dies at Copy, like the initial
              * state's field load; Enum later reloads its own offset. */
-            __asm__("" : "+l"(unit_offset)
-                    : "r"(destination), "r"(copy_root));
             /* CB34..CB3A: source pointer then the actual saved 264-byte count. */
             __asm__("add %0, %2, %3\n\tldr %0, [%0]\n\tmov %1, #132\n\tlsl %1, %1, #1"
                     : "=l"(unit_argument), "=l"(copy_bytes)
@@ -517,7 +475,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u32 visible_offset __asm__("r1");
             /* CB42..CB48: this real R1 offset dies at the byte store;
              * the following reset call cannot share this definition. */
-            __asm__("" : "+l"(visible_context));
             visible_offset=(u32)&((struct UnitChoiceContext *)0)->choice_visible;
             /* CB46..CB48: actual address, then the working one shared
              * by visibility/category stores across both following calls. */
@@ -532,16 +489,13 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register struct UnitChoiceContext *category_context __asm__("r0")=gUnitChoiceContext;
             register u32 category_offset __asm__("r2");
             /* CB56..CB5C: this consumed offset dies at the second R4 store. */
-            __asm__("" : "+l"(category_context));
             category_offset=(u32)&((struct UnitChoiceContext *)0)->category;
             __asm__("add %0, %0, %1" : "+l"(category_context)
                     : "l"(category_offset) : "cc");
             *(u8 *)category_context=refresh_enabled;
         }
         refresh_selection=&selected_refresh;
-        __asm__("" : "+l"(refresh_selection));
         ordinal=0;
-        __asm__("" : "+l"(ordinal));
         {
             register int *zero_target __asm__("r0");
             /* CB62..CB68: same real 264-byte copy quantity addresses
@@ -589,14 +543,11 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             }
         }
         refresh_root=&gUnitChoiceContext;
-        __asm__("" : "+l"(refresh_root));
         {
             register struct UnitChoiceContext *count_context __asm__("r0")=*refresh_root;
             register u32 count_offset __asm__("r1")=(u32)&((struct UnitChoiceContext *)0)->choice_count;
             /* CBB2..CBB8: this actual field offset is short lived;
              * the next byte read reuses R1 rather than retaining 1132. */
-            __asm__("" : "+l"(count_context));
-            __asm__("" : "+l"(count_offset) : "r"(count_context));
             {
                 register u8 *count_target __asm__("r0");
                 __asm__("add %0, %1, %2" : "=l"(count_target)
@@ -604,7 +555,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                 refresh_zero=0;
                 /* CBB6: this real zero survives Prepare and the clear,
                  * then supplies the outgoing display stack arguments. */
-                __asm__("" : : "l"(refresh_zero), "r"(count_target));
                 *count_target=ordinal;
             }
         }
@@ -613,9 +563,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u32 saved __asm__("r1");
             register u32 saved_offset __asm__("r2")=(u32)&((struct UnitChoiceContext *)0)->saved_index;
             register u32 index_offset __asm__("r3");
-            __asm__("" : "+l"(index_context));
             /* CBBE: the source offset is consumed before R3 is defined. */
-            __asm__("" : "+l"(saved_offset) : "r"(index_context));
             {
                 register u8 *saved_address __asm__("r1");
                 /* CBBE/CBC0: the original address/read reuse R1. */
@@ -634,7 +582,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
         do {
     int remaining, row; u16 palette; u16 *position;
     u8 *buffer = gChoiceGraphicBuffer;
-    register u16 *tiles __asm__("r1");
+    u16 *tiles;
     u16 *fill = &scratch.initial.fill;
     *fill = refresh_zero;
     tiles = gChoiceVram;
@@ -643,11 +591,10 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
     if (graphic != 0) {
         LoadChoiceGraphic(buffer,graphic);
         {
-            register u8 *buffer_argument __asm__("r0")=buffer;
+            u8 *buffer_argument=buffer;
             /* Actual source argument precedes the VRAM argument. */
             __asm__("" : "+l"(buffer_argument));
             tiles = gChoiceVram;
-            __asm__("" : "+r"(tiles) : "r"(buffer_argument));
             CpuSetChoice(buffer_argument,tiles,128);
         }
         palette=(GetChoicePalette(graphic)&15)<<12;
@@ -667,7 +614,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u8 *resume_target __asm__("r0")=&gChoiceNextState;
             register u32 resume_value __asm__("r1");
             /* CC62..CC66: actual target, MOV and byte-store effects. */
-            __asm__("" : "+l"(resume_target));
             __asm__("mov %0, #7" : "=l"(resume_value)
                     : "r"(resume_target) : "cc");
             __asm__("strb %1, [%2]" : "=m"(*resume_target)
@@ -683,9 +629,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register u8 *resume_target __asm__("r0")=&gChoiceNextState;
             register u32 resume_value __asm__("r1");
             /* CD4C only: preserve distinct case2/case5 publication graphs. */
-            __asm__("" : "+l"(resume_target));
             resume_value=7;
-            __asm__("" : "+l"(resume_value) : "r"(resume_target));
             *resume_target=resume_value;
         }
         input_state_value=10;
@@ -710,12 +654,10 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
         graphic=(u8)PrepareChoiceDisplay(gUnitChoiceContext->display,&selected6);
         RENDER_CURRENT_GRAPHIC();
         {
-            register struct ChoiceRuntime *height_root __asm__("r0")=&gUnitChoiceRuntime;
+            struct ChoiceRuntime *height_root=&gUnitChoiceRuntime;
             register u32 height_offset __asm__("r2");
             /* CEE4..CEEE: real offset dies at the transition-height store. */
-            __asm__("" : "+l"(height_root));
             height_offset=(u32)&((struct ChoiceRuntime *)0)->transition_height;
-            __asm__("" : "+l"(height_offset) : "r"(height_root));
             *(u8 *)((u8 *)height_root+height_offset)=10;
         }
         gChoiceNextState=7;
@@ -737,7 +679,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                 register u32 inactive_value __asm__("r3");
                 /* CF2C..CF32: actual root read, consumed offset and zero
                  * definition. The zero survives the phase store to the active store. */
-                __asm__("" : "+l"(phase_context));
                 phase_offset=(u32)&((struct UnitChoiceContext *)0)->input_phase;
                 __asm__("add %0, %0, %2\n\tmov %1, #0"
                         : "+l"(phase_context), "=l"(inactive_value)
@@ -754,7 +695,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                     register struct UnitChoiceContext *active_context __asm__("r0")=gUnitChoiceContext;
                     register u32 active_offset __asm__("r1");
                     /* CF38..CF3E: fresh root, offset dying at the real zero store. */
-                    __asm__("" : "+l"(active_context));
                     active_offset=(u32)&((struct UnitChoiceContext *)0)->choice_active;
                     __asm__("add %0, %0, %1" : "+l"(active_context)
                             : "l"(active_offset) : "cc");
@@ -780,7 +720,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                     register struct UnitChoiceContext *active_context __asm__("r0")=gUnitChoiceContext;
                     register u32 active_offset __asm__("r1");
                     /* CF6E..CF76: actual root, consumed offset, then zero store. */
-                    __asm__("" : "+l"(active_context));
                     active_offset=(u32)&((struct UnitChoiceContext *)0)->choice_active;
                     __asm__("add %0, %0, %1" : "+l"(active_context)
                             : "l"(active_offset) : "cc");
@@ -792,7 +731,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                     register u8 *destination __asm__("r2");
                     /* CF7A: this value/copy/store tail is shared with
                      * case3 and case2, before the later input blocks. */
-                    __asm__("" : "+l"(input_state_value));
                     __asm__("mov %0, %1" : "=l"(destination)
                             : "r"(state), "r"(input_state_value));
                     *destination=input_state_value;
@@ -805,9 +743,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                     register struct UnitChoiceContext *active_context __asm__("r0")=gUnitChoiceContext;
                     register u32 active_offset __asm__("r3");
                     /* CF9E: actual context read precedes the consumed short offset. */
-                    __asm__("" : "+l"(active_context));
                     active_offset=(u32)&((struct UnitChoiceContext *)0)->choice_active;
-                    __asm__("" : "+l"(active_offset) : "l"(active_context));
                     *(u8 *)((u8 *)active_context+active_offset)=0;
                 }
                 goto terminal_state_18;
@@ -847,9 +783,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                                 register u8 *resume_target __asm__("r0")=&gChoiceNextState;
                                 register u32 resume_value __asm__("r1");
                                 /* Native CFEC: address and byte value have separate short lives. */
-                                __asm__("" : "+l"(resume_target));
                                 resume_value=6;
-                                __asm__("" : "+l"(resume_value) : "r"(resume_target));
                                 *resume_target=resume_value;
                             }
                             input_state_value=13;
@@ -868,9 +802,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                                 register u8 *resume_target __asm__("r0")=&gChoiceNextState;
                                 register u32 resume_value __asm__("r1");
                                 /* Native D01C: address and byte value have separate short lives. */
-                                __asm__("" : "+l"(resume_target));
                                 resume_value=5;
-                                __asm__("" : "+l"(resume_value) : "r"(resume_target));
                                 *resume_target=resume_value;
                             }
                             input_state_value=15;
@@ -888,7 +820,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                     register struct UnitChoiceContext *phase_context __asm__("r0")=gUnitChoiceContext;
                     register u32 phase_offset __asm__("r7");
                     /* D026..D02C: fresh context read followed by short real phase offset. */
-                    __asm__("" : "+l"(phase_context));
                     phase_offset=(u32)&((struct UnitChoiceContext *)0)->input_phase;
                     __asm__("add %0, %0, %1" : "+l"(phase_context)
                             : "l"(phase_offset) : "cc");
@@ -918,9 +849,7 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
             register struct UnitChoiceContext *context __asm__("r1")=gUnitChoiceContext;
             register u32 cycling_offset __asm__("r7");
             /* The actual context definition precedes its short flag-offset use. */
-            __asm__("" : "+l"(context));
             cycling_offset=(u32)&((struct UnitChoiceContext *)0)->cycling_enabled;
-            __asm__("" : "+l"(cycling_offset) : "l"(context));
             if(*(u8 *)((u8 *)context+cycling_offset)==1 && context->choice_count>1)
                 context->choice_active=7;
             {
@@ -997,7 +926,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                 register u32 active_offset __asm__("r7")=
                     (u32)&((struct UnitChoiceContext *)0)->choice_active;
                 /* D12C: real literal offset has a short life, ending at this store. */
-                __asm__("" : "+l"(active_offset));
                 *(u8 *)((u8 *)gUnitChoiceContext+active_offset)=7;
             }
             {
@@ -1072,7 +1000,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                 register u32 active_offset __asm__("r7")=
                     (u32)&((struct UnitChoiceContext *)0)->choice_active;
                 /* D1B0: real literal offset dies at the active-byte store. */
-                __asm__("" : "+l"(active_offset));
                 *(u8 *)((u8 *)gUnitChoiceContext+active_offset)=7;
             }
             {
@@ -1121,7 +1048,6 @@ void UpdateUnitChoiceController(void *unused, u8 *incoming_state)
                 register u8 *destination __asm__("r3");
                 /* D200..D206: fresh byte in R0, then the real state copy. */
                 transition_value=gChoiceNextState;
-                __asm__("" : "+l"(transition_value));
                 __asm__("mov %0, %1" : "=l"(destination)
                         : "r"(state), "r"(transition_value));
                 *destination=transition_value;

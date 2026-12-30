@@ -170,6 +170,21 @@ changing a byte, and lowered five WIP scores (docs/pin-census.md). What it
 keeps is the real question: each remaining site is one allocation or alias
 decision the source does not reproduce yet.
 
+`tools/rewrite_pins.py` is the next step for what it keeps. For each pin
+(r0-r3 by default, `--all-registers` for all) it removes the pin alone and
+with its connected barriers, then tries the source shapes that most often
+stood in for a scratch pin (patterns.md "Local allocation (scratch
+registers)"): inlining a single-definition local into its uses, merging
+`v = A; v OP= B;`, commuting the operands, the local's integer width and
+swapping the definition with a neighbouring statement, one and two steps
+deep, and keeps the first rewrite under which the module stays exact with no
+new agbcc warning (`--not-worse` for a WIP candidate). On 2026-12-30 it
+replaced 73 pins in 66 selected modules (88 pins fewer
+after the follow-up deletion; docs/pin-census.md). For a pin it cannot
+replace, run `tools/regalloc_explain.py` on the unpinned source: its
+"local-alloc model" section says which reordering of the block's quantities
+would give the original's register and what refs or life that needs.
+
 ## The WIP tier
 
 C that is close but not exact is kept in `undone/` (undone/README.md), with

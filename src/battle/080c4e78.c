@@ -186,7 +186,7 @@ next_grid_x:
             {
                 u32 selected_x=candidates[selected_candidate].x;
                 u32 selected_y;
-                register struct DistantPositionChoice *destination asm("r3")=choice;
+                struct DistantPositionChoice *destination=choice;
                 destination->x=selected_x;
                 selected_y=candidates[selected_candidate].y;
                 destination->y=selected_y;
@@ -194,17 +194,13 @@ next_grid_x:
                  * through the destination after publishing the pair. */
                 {
                     s32 direction_x=(s8)(cluster_center_x-selected_x);
-                    /* R3 still holds the actual destination while native X
-                     * delta is formed; its next phase begins at cluster_center_y. */
-                    asm("" : : "l" (destination), "r" (direction_x));
                     choice->direction=ChooseBattleDisplacementDirection((s8)direction_x,
                                                       (s8)(cluster_center_y-selected_y));
                 }
             }
             {
-                register u32 prior_flags asm("r1")=choice->flags;
                 {
-                    u32 updated_flags=prior_flags|2;
+                    u32 updated_flags=choice->flags|2;
                     choice->flags=updated_flags;
                 }
             }

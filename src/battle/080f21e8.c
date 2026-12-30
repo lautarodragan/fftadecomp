@@ -32,9 +32,8 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
         RetailCall_0800bc90(1,0,3);
         {
             u32 enabled = RetailCall_080035a8(3);
-            register u32 shadow asm("r1") = g_control_flags_03000940.display;
+            u32 shadow = g_control_flags_03000940.display;
             shadow |= enabled;
-            asm("" : "+r"(shadow));
             g_control_flags_03000940.display = shadow;
         }
         blend=RetailCall_080d3e9c(data_0894DAC0,parent);
@@ -44,8 +43,7 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
         work->raster=raster;
         {
             /* Retail negates the actual x before adding the screen offset. */
-            register s32 negative_x asm("r2") = -(s32)(u16)work->x;
-            asm("" : "+r"(negative_x));
+            s32 negative_x = -(s32)(u16)work->x;
             RetailCall_080d987c(raster,0,(s16)(negative_x + 48));
         }
         i=0;do {work->records[i].life=27;i=(u8)(i+1);}while(i<=10);
@@ -99,7 +97,7 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
         do {
             u32 handle_offset=i*sizeof(TimedRecord);
             u32 life=work->records[i].life;
-            register u32 tested_life asm("r1")=life;
+            u32 tested_life=life;
             asm("" : "+r"(tested_life));
             if(tested_life) {
                 if(tested_life==27) {
@@ -143,9 +141,8 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
                 work->script=script;
                 if(!script) {
                     u32 disabled = RetailCall_080035a8(3);
-                    register u32 shadow asm("r1") = g_control_flags_03000940.display;
+                    u32 shadow = g_control_flags_03000940.display;
                     shadow &= ~disabled;
-                    asm("" : "+r"(shadow));
                     g_control_flags_03000940.display = shadow;
                     RetailCall_080d4d14(work->layer,1);
                     work->layer=script;

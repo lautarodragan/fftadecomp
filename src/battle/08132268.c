@@ -2,8 +2,7 @@
 
 void ApplyOrReplaceUnitStatusSlot27(volatile ApplicationContext *context)
 {
-    u16 previous_flags;
-    register u16 updated_flags __asm__("r0");
+    u16 updated_flags;
     u16 *flags_field;
 
     /* Retail reads context+0x26 once after the helper, then writes it without another call. */
@@ -11,8 +10,7 @@ void ApplyOrReplaceUnitStatusSlot27(volatile ApplicationContext *context)
 
     if ((u8)EffectResolutionCall_080CD8FC(context->affected)) {
         SetUnitStateE8Bit4(context->affected, 0);
-        previous_flags = *flags_field;
-        updated_flags = 256 | previous_flags;
+        updated_flags = 256 | *flags_field;
         *flags_field = updated_flags;
     } else {
         EffectApplicationCall_08131DD4(context, 7);

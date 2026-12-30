@@ -86,13 +86,9 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
             }
         }
         {
-            /* Original zero-extended field value is consumed twice before
-             * its R2 carrier becomes the count argument. No call crosses
-             * this initialized fullword view. */
-            register u32 position asm("r2")=work->index;
-            flags=(position&1)?4:2;
+            flags=(work->index&1)?4:2;
             definition=&gDefinitions[selected];
-            count=12-(position&6);
+            count=12-(work->index&6);
         }
         effects[work->index&3]=CreateRecordEffect(record,definition,count,10,flags,task,10);
         if(selected==6) {
