@@ -20,7 +20,20 @@
  *   `following` out of r2; no source shape tried gives the index a conflict
  *   with r1. 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic
  *   agbcc): gcse: unchanged at every size; prio: best 25 (index pseudo 26),
- *   so neither GCSE order nor priority
+ *   so neither GCSE order nor priority 2026-12-30 (lane 16): the .greg
+ *   reading of the register shift: in the candidate `index` is live only from
+ *   the latch copy (`index = following`) to `following = index + 1`, so it
+ *   conflicts with nothing in the loop's test blocks and takes r0 (r1 with
+ *   current computed first). The original's r2/r3/r4 for
+ *   index/following/offset is what global allocation gives when index also
+ *   conflicts with r0 and r1, i.e. when its lifetime overlaps the `ldrsh
+ *   r0`/`ldrsh r1` cursor and time temporaries (pseudos 33/35) of the loop
+ *   top, or when the `mov r1, r9` copy of blend is a pseudo rather than a
+ *   reload. Neither shape was found: current computed first (47-50), a
+ *   loop-body or function-scope `keys` copy (26-50), next built in two steps
+ *   (`next = keys; next += following`, 39-47), `index = following` as the
+ *   for-increment (83), and dropping `following` (`current += index++; next =
+ *   index < 2 ? ... : 0`, 42, different induction).
  * WIP-STATUS-END */
 /* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a
