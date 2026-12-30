@@ -362,6 +362,13 @@ compiler; the probes with tools/diag_scan.py):
 | 0x081023E8.nopin | 426 | 142 | case 256 rewritten as readable plain C: field-by-field writes of DImode `Point` locals give the original's and/orr halfword merges, `from` written through a pointer keeps strh, a u8 `duration += 12`, the offset table copied as 12 + 4 bytes, and one `do { } while (0)` around the `last` stores (target outranks the spilled event parameter). Left: the order of GCSE's PRE copies before the bindings loop (frame 116 instead of 112); no single-pseudo or table-size lever on the rewrite |
 | 0x080AD66C.nopin | 403 | 282 | lane 13's "compiler pseudo 2091" is the user variable draw_x of the second particle-walk expansion: two `do { } while (0)` levels around its read reproduce the probe at the full 4,460 bytes. prio on the result: best 276, so the rest is structural; the 4 READ_ACTOR_CELL asm statements are still there |
 
+Probed without a change: 0x0807D240 (the 616/617 lead is a local-allocation
+pair in one arm; what keeps the arms' tails apart in the original is the
+reload registers of the offset constant and state's low copy, i.e. reload
+round-robin order) and 0x080D241C (the original cross-jumps the mid-function
+`return 0`s into the early `group == 0` copy; every `goto fail` spelling is
+undone by jump optimization). Details in undone/index.json.
+
 The diagnostic compiler's no-switch identity now holds for the whole
 selection: `build_completed.py --build-dir` with `tools/agbcc_diag`'s binary
 installed as `toolchain/agbcc` (old_agbcc unchanged) rebuilt all 5,586 modules

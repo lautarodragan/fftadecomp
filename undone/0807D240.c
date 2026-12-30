@@ -10,7 +10,16 @@
  *   table 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc):
  *   gcse: unchanged at every size; prio: 251 -> 221 with the refs of pseudos
  *   616/617 (a compiler temporary pair) halved; the 26-byte gap is the
- *   cross-jumped *state stores
+ *   cross-jumped *state stores 2026-12-30 (lane 14): the probe's 616/617 are
+ *   the data_0200F235 address and the constant 4 of `data_0200F235 = 4;` in
+ *   the pressed == 16 arm (local allocation); with the refs shift the two
+ *   arms' tails get different registers and stop cross-jumping (221, 1708
+ *   bytes). The tails' registers are reloads (the offset constant and the low
+ *   copy of state's r9), so round-robin reload order decides the merge
+ *   (patterns.md, "Reload registers"). Neutral (251): one or two do-while(0)
+ *   levels around the flag store, the state store or the choice_active store
+ *   in either arm, a block-local flag pointer; the state store before the
+ *   flag store 244-245 at +6 bytes
  * WIP-STATUS-END */
 /* Unmatched pure-C candidate for [0x0807D240, 0x0807D8EA), 1706 bytes; the
  * ability-choice controller (19 states), a reduced variant of

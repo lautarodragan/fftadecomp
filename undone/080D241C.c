@@ -25,7 +25,15 @@
  *   13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at
  *   every size; prio: 199 -> 168 with pseudo 118's refs halved (the `d + 40`
  *   address of a constant store) or 125's (its constant 9); the shared
- *   failure block stays
+ *   failure block stays 2026-12-30 (lane 14): the original's mid-function
+ *   `return 0`s jump to the early `group == 0` copy (`movs r0, #0; b.n`
+ *   epilogue) and the last one (`row->kind == 0`) stays a separate
+ *   fall-through copy; here every copy, the early one included, is
+ *   cross-jumped into the last. Every mid return as `goto fail` with `fail:`
+ *   inside the early `if (group == 0)` gives the identical 199 (jump
+ *   optimization undoes it); also the last as `goto fail` 341 (368 bytes
+ *   short). prio's 168 lead is a local-allocation pair (the work + 40 address
+ *   and the constant 9 of `d->skill_a = 9`)
  * WIP-STATUS-END */
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop
