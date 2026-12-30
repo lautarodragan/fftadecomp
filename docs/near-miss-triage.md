@@ -165,7 +165,7 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/engine/08fe1b04.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |
 | 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/engine/08fe1fcc.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
-| 0x0801BDBC | 2,908 | map collision step: floor lift + wall push (280-byte frame, nine calls) | 168 instructions at full size (undone/; lane 10: frame layout and almost every shape reproduced, register allocation and late spill slots left) |
+| 0x0801BDBC | 2,908 | map collision step: floor lift + wall push (280-byte frame, nine calls) | 33 instructions at full size, all register/stack-slot/branch-target (undone/; lane 10: frame layout and shapes; lane 11: copies and reload order; left: GCSE bucket order of the late spill slots, one r8/r9 pair, one threaded branch) |
 
 Modules now take an optional `link_address` (build_rom.py, compare_module_build.py,
 prepare_module_selection.py, `tools/quick_match.py --link-address`): the
@@ -238,3 +238,30 @@ registers: one `height` variable for the loop and post-loop heights
 (patterns.md, "Global allocation priority"). The greedy toggle runner used
 (declaration order, widths, loop forms, statement order; accepting only
 score and shape improvements) is in the lane's scratch, not in the tree.
+
+## Lane 11: 0x0801BDBC (2026-12-30)
+
+168 -> 33 instructions off (undone/0801BDBC.c, now `equivalent_not_matching`):
+PushX/PushZ take the difference before the out pointer (CSE's copy swap needs
+the argument and the parameter copy adjacent), the push sum through a `u16`
+local (operand order), the zero stores ordered `xs; zs; xe; ze` (reload reuses
+r0), `ctx.from`/`ctx.to` stored directly (the original's &ctx reload), and
+Fall's centre through a `CellCenter3(Cell3 *, Vec3 *)` wrapper (pointer
+parameters are copied after promoted scalar arguments). Rows in patterns.md.
+
+What is left, each confirmed with a diagnostic agbcc (scratch only, never a
+build input):
+
+- 21 lines: the late spill slots sp+244..272 are GCSE pseudos numbered in
+  hash-bucket order. The candidate has 1385 insns at GCSE (693 buckets); a
+  forced table size of 677, 711, 747, 749, 789 or 791 gives the original
+  order. So the original had a different insn count at GCSE (about 1352-1355
+  or 1420-1423 with these pseudo numbers). Neutral parameter-type changes move
+  the count by 2-9 each and do not reach it.
+- 9 lines: n and the cbox pointer swap r8/r9; n's live length is doubled by
+  update_equiv_regs' first-set-is-a-constant quirk. A pointer live length of
+  250-350 or 24 weighted refs for n gives the original registers.
+- 1 line: one branch the original threads straight to NewHeight's `-1`.
+
+With the forced table size and the forced live length the candidate is 1
+instruction off, so these three are the whole remaining difference.
