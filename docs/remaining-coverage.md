@@ -34,7 +34,7 @@ module spans.
 
 | Kind | Bytes | Items | C feasible? |
 | --- | ---: | --- | --- |
-| Lost-header C (`does_not_compile`: the December 7 headers are gone) | 30,228 → 8,790 | 0x080B8414 (8,790) left; 0x08046A4C, 0x080A23B8 and 0x0809B88C compile again (see below) | 0x080B8414 has no real candidate: the retained file is only a wrapper around a body that exists nowhere; fresh reconstruction needed. |
+| Lost-header C (`does_not_compile`: the December 7 headers are gone) | 30,228 → 8,790 | 0x080B8414 (8,790) left; 0x08046A4C, 0x080A23B8 and 0x0809B88C compile again (see below) | 0x080B8414 was rewritten from the disassembly (lane 28): plain C, 4 instructions off (docs/near-miss-triage.md). |
 | No real candidate (retained file is another function) | 11,224 | 0x0808D624 (6,224: a 13-state task step), 0x080A5B98 (5,000: retained source is a 24-byte trampoline) | Yes: fresh reconstruction from the disassembly. |
 | Pinned / inline-asm draft that does not link | 8,740 | 0x080B5A08 (12 pins; five callees unbound) | Yes: needs bindings, then a plain-C rewrite. |
 | Original library assembly, built and verified | 2,548 | crt0 (404), m4a SoundMain (948), MPlayMain (684), ply_note (512) | No: hand-written SDK assembly (the m4a routines are ARM/Thumb asm in the SDK itself). Already exact; reported in its own category. |
@@ -58,8 +58,9 @@ link again (scores in docs/wip-status.md): 0x08046A4C (12,756 B; callee
 prototypes in `include/items/interfaces/08046a4c_bindings.h`, its asm entry
 replaced by a plain uninitialised local), 0x080A23B8 (5,056 B; needed only
 `ffta/types.h`) and 0x0809B88C (3,626 B; `include/abi/interfaces/0809b88c_bindings.h`).
-That moves 21,438 bytes into the WIP tier. 0x080B8414 is reclassified as
-`no_candidate` (8,790 B): its retained source is a wrapper only.
+That moves 21,438 bytes into the WIP tier. 0x080B8414's retained source was
+a wrapper only; lane 28's fresh plain-C reconstruction (4 off) moved its
+8,790 bytes into the WIP tier too.
 
 ## Note on the official number
 

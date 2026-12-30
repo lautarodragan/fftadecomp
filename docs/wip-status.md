@@ -35,5 +35,5 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 674 | mixed (6 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | does_not_link | - | mixed (0 asm statements, 12 pins/constraints) | 2026-12-30 |
-| 0x080B8414 | 8,790 | undone/080B8414.c | unverified | 4 (was 27) | plain C | 2026-12-30 |
+| 0x080B8414 | 8,790 | undone/080B8414.c | unverified | 4 | plain C | 2026-12-30 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |

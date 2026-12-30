@@ -721,3 +721,40 @@ shifted branch targets):
 agbcc_diag GR_LOG (`KICK?` lines) found the state-pointer/r6 conflict; LA_REFS
 and LA_LEN on the locals or the state pointer reproduced the fix before the
 plain-C lever was found.
+
+## Lane 28: 0x080B8414 fresh reconstruction, no candidate -> 4 (2026-12-30)
+
+The retained file was only a stack-metadata wrapper around a body that
+existed nowhere. The range is one 8,790-byte function (frame 0x9C): the
+per-frame update of the roster unit selection menu that 0x080B8100 creates
+(src/battle/080b8100.c), called from state 14 of src/engine/08092784.c with
+the pressed and repeated buttons. A prologue moves and draws the seven
+panels, then a switch on the menu's state stack (37 entries, case 31 is the
+default) runs the state; the case blocks follow jump-table order except 16
+and 17, which sit between 12 and 13. The draft was written straight from the
+disassembly (about two hours) and compiled at the first attempt. Scores as
+tools/quick_match.py counts them (scratchpad casediff totals in brackets):
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| first draft | 2053 [1560] | 8,836 bytes, macros for the stack, the panel slides and the cursor focus |
+| stack operations as inlines on `&menu->stack`, clear as an inline | 1681 [1178] | one base pseudo: CSE folds the depth after a clear |
+| cursor stores through `g_state_0200F390.cursor` | 1650 [1098] | the ROM forms 0x0200F390 from 0x0200F3AC for them |
+| 2/0 side selector as a nested if | 1421 [933] | `movs r1,#2` before the flag test |
+| cursor reads through `&cursor.position`, placement test as an inline taking points/count/x/y by value | 846 [561] | |
+| free-point search as an inline with output pointers, marker loop as an inline | 728 [514] | |
+| `void *` parameter copied into the menu pointer | 728 | prologue exact |
+| case 4 search as while + inner wrap, case 12 flag reads from memory, `(x << 5) + 16` | 665 [341] | |
+| case 20's `flags \|= 3` in both arms after the camera call | 346 [154] | jump2 cross-jumps the call; all later cases exact |
+| no `**focus` variable in cases 13/15, case 13's MapPosition at its block top | 27 | every spill slot matches |
+| case 20: block-scoped object pointers, the selected point in a local `{s16 x, z, y}` | 4 | |
+
+Left (3 instructions and one trailing alignment halfword): case 4's
+`menu->index = 0` before its search loop. The original forms the address
+with both registers from the reload rotation (`ldr r0,=0x25F; adds r1,r6,r0`),
+which suggests the address pseudo had no hard register there (an equivalent
+address substituted by reload); the candidate's local-alloc gives it r0 and
+the constant takes r1. AGBCC_QTY_DUMP shows no quantity overlapping it, so
+neither priority nor declaration order moves it. Tried without change: for/
+while/for(;;) spellings of the loop, an inline helper (worse: 351/393),
+the coordinate temporaries' types and order.

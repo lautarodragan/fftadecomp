@@ -3,11 +3,10 @@
  * Status: unverified (plain C; measured 2026-12-30)
  * Score: 4 instructions off (8792 bytes generated; inserted_or_deleted 1,
  *   register 3)
- * Blocker: fresh plain-C reconstruction (lane 28, 2026-12-30): first draft
- *   from the disassembly; one function, a 37-way switch on the state stack in
- *   jump-table order (cases 16 and 17 sit between 12 and 13), panel slide
- *   macros, placement inlines; remaining differences are block layout,
- *   register allocation and spill slots
+ * Blocker: fresh plain-C reconstruction (lane 28, 2026-12-30), 4 off: case
+ *   4's `menu->index = 0` before its search loop forms the address in r0
+ *   (local-alloc) where the ROM has both registers from the reload rotation
+ *   (`ldr r0,=0x25F; adds r1,r6,r0`), plus one trailing alignment halfword
  * Tried: 2026-12-30 (lane 28): first draft from the disassembly (2053 off);
  *   state stack as inline functions on a MenuStateStack pointer (the ROM
  *   folds the depth after a clear, so current/depth share one base); cursor
@@ -38,8 +37,29 @@
 #include "ffta/types.h"
 #include "graphics/display_control_shadow.h"
 
-/* The roster unit selection menu of src/battle/080b8100.c, as its per-frame
- * update sees it. */
+/* [0x080B8414, 0x080BA66A): the per-frame update of the roster unit
+ * selection menu that src/battle/080b8100.c creates (called from
+ * src/engine/08092784.c state 14 with the pressed and repeated buttons; it
+ * returns 0 when the menu is done). One function: the panel motion/draw
+ * prologue, then a switch on the menu's state stack whose case blocks sit in
+ * jump-table order except 16 and 17, which come between 12 and 13.
+ *
+ * Shapes the ROM needs (all plain C, lane 28 2026-12-30):
+ * - state-stack operations as inlines on a MenuStateStack pointer, so the
+ *   current/depth stores share one base and a clear folds into the next push;
+ * - the menu pointer copied from a void * parameter (the copy follows the
+ *   u16 extensions of the two button masks);
+ * - cursor writes through g_state_0200F390.cursor, cursor reads through
+ *   &cursor.position (the ROM loads 0x0200F3B8 for them);
+ * - PlacementVariant as a nested if returning 2 or 0;
+ * - the placement loops as inlines that take points/count by value and
+ *   outputs by address;
+ * - no MenuSceneObject ** variables in cases 13 and 15: the ROM's sp+148 is
+ *   the CSE temporary for &menu->focus, spilled from a hard register;
+ * - case 20 sets the busy flags inside both branches after the camera call
+ *   (jump2 then cross-jumps the two calls) and builds the selected point in
+ *   a local with s16 fields;
+ * - (x << 5) + 16 rather than x * 32 + 16 for the MapPosition coordinates. */
 enum { MENU_UNIT_CAPACITY = 24, MENU_DISPLAY_COUNT = 7, MENU_STATE_STORAGE = 34 };
 
 typedef struct { u16 x, z, y, unknown_06; } MapPosition;
@@ -447,8 +467,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
     case 4: {
         ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
         s16 x = entry->points[PlacementVariant()][0] * 32 + 16;
-        u8 column = entry->points[PlacementVariant()][0];
-        s16 z = func_0801CC18(column, entry->points[PlacementVariant()][1]) * 16;
+        s16 z = func_0801CC18(entry->points[PlacementVariant()][0], entry->points[PlacementVariant()][1]) * 16;
 
         func_08096F3C(x, z, entry->points[PlacementVariant()][1] * 32 + 16);
         menu->flags |= 3;
