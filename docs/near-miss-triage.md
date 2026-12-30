@@ -480,3 +480,28 @@ Also in this lane:
   17), now have `recorded_state` `excluded_non_code` instead of `unassessed`,
   so the contributor page no longer offers them as work. The rows stay for
   their identities.
+
+## Lane 19: 0x080AD66C in plain C (2026-12-30)
+
+0x080AD66C (CoreRegion_000AD66C, 4,460 bytes) has a readable plain-C
+candidate, undone/080AD66C.plain.c, at 56 instructions off with the full
+size (the asm versions: 156 pinned, 282 without pins). Written from scratch
+from the types and the case structure, each step measured with the pinned
+compiler:
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| first draft | 950 | natural C: inline StepAxis/UpdateParticles helpers, macros for the effect spawn and tile arithmetic (4,376 bytes) |
+| address-taken locals in their blocks | 921 | scalar locals get frame slots at their first `&`; the boxes are BLKmode and allocated at the declaration, so they belong in the subphase == 2 block (frame 144) |
+| trail fields from the first trail's field | 811 | `WordAt(index * 88, &motion->trails[0].axis.velocity)` (scalar argument first) for the selected trail's words |
+| projection operand order, particle loop shape | 585 | `target - (position >> 8) * dx`; the occupied scan written out with its flag (the original stores and retests it) |
+| walking trail pointer | 370 | `for (i = 0, trail = ...; i < 2; i++, trail++)` with the descriptor read through `trails[i]`: biv elimination, `flags + 4` base |
+| StepTrail on the trail itself, draw_x lever in both loops | 382 (sec. diff 199) | accesses off the trail register, not trail + 4 |
+| statement macros without do-while | 130 | patterns.md (CSE equivalence paths): loop notes end CSE1's block |
+| no `trails` variable, collision reads in order | 60 | the base becomes a loop register in the original's spill slot |
+| `alpha = fade; alpha = -alpha` | 56 | |
+
+Left: register choices only (the particle loops' screen x in r2 instead of
+r6, the trail loop's preheader order, two case 1 temporaries). The two asm
+statements of the nopin version (`trail_array = flags + 4`, the clamp copy)
+are not needed by the plain version.

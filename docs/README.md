@@ -14,6 +14,7 @@ remain as links to those topics. You do not need to read every document.
 | Verify an external submission | [Import guide](../.agents/skills/ffta-decomp/references/contribution-imports.md) |
 | Explicit downstream build extensions | [Extensions](optional-build-extensions.md) |
 | Claim a function / submit a PR | [Contributing](../CONTRIBUTING.md) |
+| What the remaining non-exact code is | [Remaining coverage](remaining-coverage.md), [WIP status](wip-status.md) |
 | Addresses, ranges and current publication | [Catalogue](../data/functions.csv), [source index](../src/completed-index.json) |
 | Platform references and licenses | [Resources](gba-asm-to-c-resources.md), [reference pins](../vendor/README.md) |
 

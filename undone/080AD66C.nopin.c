@@ -5,9 +5,12 @@
  * Score: 282 instructions off (4460 bytes generated; branch_target 47,
  *   inserted_or_deleted 96, opcode 5, register 79, register_and_slot 6,
  *   stack_slot 49)
- * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
- *   rewrite is needed before it can be selected (13 instruction-bearing asm
- *   statements)
+ * Blocker: plain-C rewrite undone/080AD66C.plain.c at 56 off with the full
+ *   4,460 bytes (lane 19); the primary and .nopin.c keep instruction-bearing
+ *   asm. What is left in the plain version is register choice: the screen x
+ *   of both particle updates takes r2 where the original has r6, the trail
+ *   loop preheader orders its giv inits differently, and a few local
+ *   temporaries in case 1 swap registers
  * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
  *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
@@ -26,7 +29,26 @@
  *   + 4` (any C spelling, `&motion->trails` or casts of `flags + 4`, is
  *   folded by CSE to motion + 68: 480 off, +4 bytes) and the clamp copy `add
  *   %0, %1, #0` before `horizontal->position = ...` (plain assignment 426,
- *   re-reading `motion->horizontal.limit` 382)
+ *   re-reading `motion->horizontal.limit` 382) 2026-12-30 (lane 19): readable
+ *   rewrite from scratch, 950 -> 56 with the pinned compiler, no asm: (1) do
+ *   { } while (0) statement macros (SPAWN_EFFECT, REVERSE) were the largest
+ *   single cost (258 -> 130): their loop notes end CSE's block, so the zero
+ *   mask registers of the halfword-store expansions and the stored effect
+ *   bytes were not reused; plain-block macros fix it; (2) the trail loop as
+ *   `for (i = 0, trail = motion->trails; i < 2; i++, trail++)` with the
+ *   descriptor read as motion->trails[i].descriptor: i is eliminated into
+ *   pointer compares and the trails base comes out as `flags + 4` without any
+ *   asm (the earlier `trail_array = flags + 4` asm is not needed); a `trails`
+ *   user variable for the base puts it at a low pseudo number and shifts
+ *   every spill slot by 4 (114 -> 60 when removed); (3) trail fields of a
+ *   selected trail addressed from the same field of trail 0 plus index * 88
+ *   (an inline WordAt(bytes, base): the scalar argument first) for case 1's
+ *   velocity and distance; (4) the collision boxes as two struct locals in
+ *   the subphase == 2 block, front/back in the inner blocks (frame 144); (5)
+ *   the draw_x lever (two do-while levels) now applies to both particle
+ *   updates (a single inline function). Not needed any more: the clamp-copy
+ *   asm (the default subphase arm uses StepAxis like the others), the
+ *   TrailSet substructure, explicit goto layouts.
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;
