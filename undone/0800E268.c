@@ -23,7 +23,12 @@
  *   the entry); every spelling of `(s16)shape->count` (`(s16)(u16)`, `+ 0`,
  *   `& 0xFFFF`, via u32/s32, a volatile read) still expands as ldrsh; nested
  *   `if (row >= 0) { if (row > 159) break; ... }` and a while loop are
- *   identical (119), a combined range test 138, an explicit goto layout 156
+ *   identical (119), a combined range test 138, an explicit goto layout 156;
+ *   the count read through an inline helper (`static inline s16 AsS16(u16 v)`
+ *   or `RowCount(shape)`) stops the exit-test duplication: the entry becomes
+ *   `i = 0; b.n` to the bottom test, the original's jump-into-the-checks
+ *   shape, but without its `count > 0` entry test and still with ldrsh (468
+ *   bytes, 132)
  * WIP-STATUS-END */
 /* func_0800E268: [0x0800E268, 0x0800E454), 492 bytes; unmatched candidate
  * (fresh reconstruction, near-miss lane 2026-12-30): 456 bytes, 154
