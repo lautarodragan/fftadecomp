@@ -6,7 +6,7 @@
  *   register 2)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (29 pinned locals; the
- *   plain-C alternative undone/081023E8.nopin.c is 91 instructions off)
+ *   plain-C alternative undone/081023E8.nopin.c is 36 instructions off)
  * Tried: pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102
  *   pins/barriers at the same score (26). The 26 are one block: the original
  *   stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z
@@ -78,7 +78,36 @@
  *   here, i.e. from &first not being in r6. Note for the next attempt: the
  *   .greg 'conflicts' lines are printed after allocation (find_reg ORs each
  *   allocated register into the conflicts of its rivals), so the r4/r5/r6
- *   entries there are not evidence of a local pseudo in r6.
+ *   entries there are not evidence of a local pseudo in r6. 2026-12-30 (lane
+ *   17): 91 -> 36. The source of the r6 conflict is local-alloc: the 0xFFFF
+ *   merge mask (one pseudo, set in the first point's y merge and reused by
+ *   CSE for last.y, live across the first Motion call) is a block-local
+ *   quantity of case 256's main block, and with the `do { } while (0)` around
+ *   all three `last` stores its weighted refs are 3, so it outranks the other
+ *   call-crossing quantities and takes r6 (AGBCC_QTY_DUMP: phys=6). &first
+ *   then conflicts with r6 from that insn on (agbcc_diag GR_WATCH, new), so
+ *   global-alloc gives it r8 and bufferA is spilled; reload later evicts the
+ *   mask from r6 (its stack slot is assigned late, sp+108 instead of the
+ *   original's sp+84). Forcing the mask global (agbcc_diag LA_GLOBAL, new)
+ *   gives 48. In plain C: the do-while around the last.z store only (mask
+ *   refs 2, it takes r9 locally and is evicted by global-alloc, as the
+ *   original's slot order shows) gives 42 with frame 112, bufferA in r8 and
+ *   &first in r6; reading `buffer_b = work->bufferB` before `p = &from`
+ *   restores the original's bufferB/&from copy order (36). Left (case 256
+ *   only): (1) the second Motion call recomputes &work->main and &last (`adds
+ *   r0, r7, #16; add r2, sp, #68`) instead of loading the PRE copies from
+ *   sp+88/92/96: any do-while before the call does this (an empty `do { }
+ *   while (0);` after the stores gives the identical 36); without one the
+ *   call uses the copies, but reload's choices in the from/last stores and
+ *   later phases differ (145, +8 bytes); (2) orientation and bufferC take
+ *   stack slots in the reverse order (sp+108/104; the original 104/108; they
+ *   are evicted by reload and get slots in pseudo order: the orientation
+ *   index temporary is numbered after the buffer_c user variable; a u32
+ *   orientation variable is 108-111); (3) the from.x load order (offset first
+ *   in the original; `source->x + offset` +110). Neutral: orientation
+ *   declared before the buffers (36). Worse: no do-while (145), do-while
+ *   around last.x only (190), around last.y nested (280), around the dx or dz
+ *   read (145, 160).
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;

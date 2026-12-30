@@ -40,5 +40,5 @@ matches and passes the normal gates.
 | 0x080B8414 | 8,790 | undone/080B8414.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080D241C | 1,464 | undone/080D241C.c | unverified | 199 | plain C | 2026-12-30 |
 | 0x081023E8 | 1,886 | undone/081023E8.c | unverified | 26 | mixed (0 asm statements, 25 pins/constraints) | 2026-12-30 |
-| 0x081023E8 | 1,886 | undone/081023E8.nopin.c | unverified | 91 (was 114) | plain C | 2026-12-30 |
+| 0x081023E8 | 1,886 | undone/081023E8.nopin.c | unverified | 36 (was 91) | plain C | 2026-12-30 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |

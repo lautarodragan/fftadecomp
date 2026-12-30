@@ -13,7 +13,15 @@ Diagnostics only (tools/regalloc_explain.py, tools/diag_scan.py). Two patches:
   LA_LEN=<regno>:<n> (a pseudo's weighted refs / live length after
   update_equiv_regs), LA_DBL=<regno> (double a live length), LA_NODBL=<regno>
   (skip update_equiv_regs' doubling; LA_DBLLOG=1 logs it) and CSE_SWAPLOG=1
-  (log CSE's equivalence-order and copy-swap decisions).
+  (log CSE's equivalence-order and copy-swap decisions), LA_GLOBAL=<regno>
+  (treat a pseudo as not local to one basic block, so local-alloc leaves it to
+  global-alloc), GR_LOG=1 (log every global-alloc find_reg call: the pseudo,
+  its refs/live length, hard-register conflicts and the register chosen, and
+  the local-register usage when it tries to evict a local-alloc register) and
+  GR_WATCH=<regno> (log each insn that adds a hard register to that pseudo's
+  conflicts while global_conflicts runs, and each globally allocated rival;
+  unlike the .greg `conflicts` lines this shows the conflicts before
+  allocation).
 
 With no switch set it does not change code generation; regalloc_explain.py
 checks that the diagnostic compiler's output equals the pinned compiler's for

@@ -11,13 +11,14 @@
  }
 --- a/local-alloc.c
 +++ b/local-alloc.c
-@@ -308,6 +308,9 @@
+@@ -308,6 +308,10 @@
    /* Promote REG_EQUAL notes to REG_EQUIV notes and adjust status of affected
       registers.  */
    update_equiv_regs ();
 +  if (getenv ("LA_DBL")) { int r_ = atoi (getenv ("LA_DBL")); REG_LIVE_LENGTH (r_) *= 2; }
 +  if (getenv ("LA_LEN")) { int r_, l_; sscanf (getenv ("LA_LEN"), "%d:%d", &r_, &l_); REG_LIVE_LENGTH (r_) = l_; }
 +  if (getenv ("LA_REFS")) { int r_, l_; sscanf (getenv ("LA_REFS"), "%d:%d", &r_, &l_); REG_N_REFS (r_) = l_; }
++  if (getenv ("LA_GLOBAL")) { int r_ = atoi (getenv ("LA_GLOBAL")); REG_BASIC_BLOCK (r_) = REG_BLOCK_GLOBAL; }
  
    /* This sets the maximum number of quantities we can have.  Quantity
       numbers start at zero and we can have one for each pseudo.  */
@@ -49,3 +50,29 @@
  
  	  validate_change (prev, & SET_DEST (PATTERN (prev)), dest, 1);
  	  validate_change (insn, & SET_DEST (sets[0].rtl),
+--- a/global.c
++++ b/global.c
+@@ -270,0 +271,9 @@
++static int diag_watch_alloc = -1; static HARD_REG_SET diag_prev;
++static void diag_check (int uid, const char *where)
++{
++  if (diag_watch_alloc < 0) return;
++  if (hard_reg_conflicts[diag_watch_alloc] != diag_prev)
++    fprintf (stderr, "GR_WATCH conflicts %lx -> %lx at %s uid %d\n", (unsigned long) diag_prev, (unsigned long) hard_reg_conflicts[diag_watch_alloc], where, uid);
++  diag_prev = hard_reg_conflicts[diag_watch_alloc];
++}
++
+@@ -651,0 +661 @@
++  if (getenv ("GR_WATCH") && atoi (getenv ("GR_WATCH")) < max_regno) { diag_watch_alloc = reg_allocno[atoi (getenv ("GR_WATCH"))]; CLEAR_HARD_REG_SET (diag_prev); }
+@@ -690,0 +701 @@
++	diag_check (INSN_UID (BLOCK_HEAD (b)), "block-start");
+@@ -790,0 +802 @@
++	  diag_check (INSN_UID (insn), "insn");
+@@ -963,0 +976 @@
++  if (getenv ("GR_LOG")) fprintf (stderr, "FR pseudo %d alt %d retry %d calls %d refs %d len %d conf %lx used1 %lx pref %lx\n", allocno_reg[allocno], alt_regs_p, retrying, allocno_calls_crossed[allocno], allocno_n_refs[allocno], allocno_live_length[allocno], (unsigned long) hard_reg_conflicts[allocno], (unsigned long) used1, (unsigned long) regs_someone_prefers[allocno]);
+@@ -1139,0 +1153 @@
++      if (getenv ("GR_LOG")) { int q_; fprintf (stderr, "KICK? pseudo %d mine %d/%d:", allocno_reg[allocno], allocno_n_refs[allocno], allocno_live_length[allocno]); for (q_ = 0; q_ < FIRST_PSEUDO_REGISTER; q_++) if (local_reg_n_refs[q_]) fprintf (stderr, " r%d=%d/%d%s", q_, local_reg_n_refs[q_], local_reg_live_length[q_], TEST_HARD_REG_BIT (used2, q_) ? "x" : ""); fprintf (stderr, "\n"); }
+@@ -1196,0 +1211 @@
++      if (getenv ("GR_LOG")) fprintf (stderr, "FR pseudo %d -> r%d\n", allocno_reg[allocno], best_reg);
+@@ -1219,0 +1235 @@
++	    if (j == diag_watch_alloc) fprintf (stderr, "GR_WATCH rival pseudo %d took r%d\n", allocno_reg[allocno], best_reg);
