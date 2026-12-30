@@ -149062,6 +149062,30 @@
       "binary_sha256": "b62ddbccc9b5e0127b4d51b31beb0d48f0712658bf3aa1da4e93cd8768a15144"
     },
     {
+      "name": "DebugMonitorEndStep_FE1FCC",
+      "kind": "c",
+      "offset": 16654284,
+      "size": 44,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fprologue-bugfix"
+      ],
+      "source": "src/engine/08fe1fcc.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe1f04.s",
+      "functions": [
+        {
+          "name": "func_08FE1FCC",
+          "offset": 16654284,
+          "size": 44
+        }
+      ],
+      "binary_sha256": "cbc18044d106e7063247dac15b27f62ed3c0c81a85a0639ef22b97ed294e3b63"
+    },
+    {
       "name": "DebugMonitorFlashProbe_FE211C",
       "kind": "c",
       "offset": 16654620,

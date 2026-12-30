@@ -163,7 +163,7 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x0800E268 | 492 | shape-table span renderer | 154 instructions (undone/) |
 | 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |
 | 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | one register swap at its run address 0x09FE3B04 (undone/): the original keeps the PC in r5 and the instruction in r6 |
-| 0x08FE1FCC | 44 | end of step (IME restore) | **left**: a leaf with a branch that returns with `bx lr` and saves nothing. Pinned agbcc saves lr in every leaf that contains a branch (thumb_far_jump_used_p's conservative answer); no pinned-agbcc module in the ROM returns that way, so this is another compiler or hand-written assembly. src/engine/08fe1f04.c holds an inlined copy of the same code |
+| 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/engine/08fe1fcc.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
 | 0x0801BDBC | 2,908 | a large map/collision routine (280-byte frame, nine calls) | not attempted |
 

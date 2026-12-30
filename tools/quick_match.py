@@ -59,7 +59,7 @@ def compare(args):
     includes = ['-I', str(ROOT / 'include')] + sum((['-I', i] for i in args.include), [])
     run(['clang', '-E', '-P', '-x', 'c', '-nostdinc', *includes, *['-D' + d for d in args.define],
          args.source, '-o', str(work / 't.i')])
-    run([str(ROOT / 'build/toolchain/agbcc'), '-O2', '-mthumb-interwork', str(work / 't.i'),
+    run([str(ROOT / 'build/toolchain' / args.compiler), '-O2', '-mthumb-interwork', *args.cflag, str(work / 't.i'),
          '-o', str(work / 't.s')])
     run([*AS, str(work / 't.s'), '-o', str(work / 't.o')])
     objs = [str(work / 't.o')]
@@ -142,6 +142,10 @@ def main():
                         help="link .text here instead of at ADDRESS (a module's link_address)")
     parser.add_argument('--trailing', type=int, default=0, help='drop this many generated alignment bytes')
     parser.add_argument('--work', default=str(ROOT / 'build/quick-match'))
+    parser.add_argument('--compiler', default='agbcc', choices=['agbcc', 'old_agbcc'],
+                        help='old_agbcc only for library modules with a recorded profile')
+    parser.add_argument('--cflag', action='append', default=[],
+                        help='extra compiler flag, only to check a recorded library profile')
     parser.add_argument('--max-lines', type=int, default=200)
     parser.add_argument('-q', '--quiet', action='store_true')
     sys.exit(compare(parser.parse_args()))

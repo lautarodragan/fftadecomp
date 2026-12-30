@@ -33423,6 +33423,12 @@
       "sha256": "b62ddbccc9b5e0127b4d51b31beb0d48f0712658bf3aa1da4e93cd8768a15144"
     },
     {
+      "name": "DebugMonitorEndStep_FE1FCC",
+      "rom_offset": 16654284,
+      "original_bytes": 44,
+      "sha256": "cbc18044d106e7063247dac15b27f62ed3c0c81a85a0639ef22b97ed294e3b63"
+    },
+    {
       "name": "DebugMonitorFlashProbe_FE211C",
       "rom_offset": 16654620,
       "original_bytes": 308,
@@ -33453,8 +33459,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "f80bb79f1111525b1b45447eb1af90fc7fae114d71ca376af7c35e9eeeb99dff",
-  "function_table_sha256": "4ff5c69bfb44dfb5d823539df7b3bd54c6ffc5cc1f1b58af2c518a513b4a2dda",
-  "function_range_count": 5861,
+  "module_set_sha256": "29471b15b001a5b634275ca8dc7aa54542b5918199c7947647aea994f1308d3f",
+  "function_table_sha256": "0e05a6f56e897b9b7250ce55958e6cdbe005404959978f5aac5a5bc3a741aeda",
+  "function_range_count": 5862,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

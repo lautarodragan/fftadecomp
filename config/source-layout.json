@@ -50132,6 +50132,15 @@
       "previous_source_sha256": "e81034a14d2a9207fe8e6339c2cdc61606a376ed48d2f6570e533cb6a4eede56"
     },
     {
+      "name": "DebugMonitorEndStep_FE1FCC",
+      "entry": "0x08FE1FCC",
+      "source": "src/engine/08fe1fcc.c",
+      "domain": "engine",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "DebugMonitorFlashProbe_FE211C",
       "entry": "0x08FE211C",
       "source": "src/engine/08fe211c.c",
