@@ -7,7 +7,7 @@ Statuses are computed by the script; scores are instructions off, as
 
 | Measure | Bytes | Share of known code |
 | --- | ---: | ---: |
-| **Exact (official)** | 1,262,464 | 93.749% |
+| **Exact (official)** | 1,263,234 | 93.806% |
 | Exact + WIP C (compiles and links; not official) | 1,296,358 | 96.266% |
 
 The second row is a progress indicator only: WIP C is never counted in
@@ -34,11 +34,10 @@ matches and passes the normal gates.
 | 0x0807D240 | 1,706 | undone/0807D240.c | unverified | 251 | plain C | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 595 | mixed (3 asm statements, 4 pins/constraints) | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 749 | mixed (3 asm statements, 0 pins/constraints) | 2026-12-30 |
-| 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - (was 3341) | plain C | 2026-12-30 |
+| 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - (was - (was 3341)) | plain C | 2026-12-30 |
 | 0x0809B88C | 3,626 | undone/0809B88C.c | does_not_compile | - | plain C | 2026-12-30 |
-| 0x080A12FC | 770 | undone/080A12FC.c | unverified | 15 | plain C | 2026-12-30 |
 | 0x080A23B8 | 5,056 | undone/080A23B8.c | does_not_compile | - | plain C | 2026-12-30 |
-| 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - (was 2341) | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - (was - (was 2341)) | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.c | unverified | 208 | mixed (4 asm statements, 50 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.nopin.c | unverified | 403 | mixed (4 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 201 | mixed (25 asm statements, 214 pins/constraints) | 2026-12-30 |

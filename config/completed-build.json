@@ -73976,6 +73976,30 @@
       "binary_sha256": "c7c5b9dd4c79a44d839cef0d1035a232b5a374cb4a88b371772dc648564c338d"
     },
     {
+      "name": "CoreClosure31_000A12FC",
+      "kind": "c",
+      "offset": 660220,
+      "size": 770,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080a12fc.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080a12fc.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "CoreClosure31_000A12FC",
+          "offset": 660220,
+          "size": 770
+        }
+      ],
+      "binary_sha256": "5b9d6fe2002d06be7536901186dcf51d23188756b21cf1d6fbf2c60d4104f6e1"
+    },
+    {
       "name": "BattleStateDependency_000A1600",
       "kind": "c",
       "offset": 660992,

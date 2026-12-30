@@ -31731,6 +31731,16 @@
       "source_sha256": "03156fd0899ea34878adbdd957287fefc295d1ca72fedb93ff73f920280e3c1d"
     },
     {
+      "name": "CoreClosure31_000A12FC",
+      "entry": "0x080A12FC",
+      "rom_offset": 660220,
+      "original_bytes": 770,
+      "kind": "c",
+      "source": "src/unknown/080a12fc.c",
+      "source_sha256": "e697e032173b4e01680634149f6ea0d94a6723e4309a078c1585033100b58f69",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "BattleStateDependency_000A1600",
       "entry": "0x080A1600",
       "rom_offset": 660992,
@@ -67637,6 +67647,10 @@
       "sha256": "6764696758219d508d1ee36accb6a6f19a7d4d8f733f7b29e5b613f647f7688a"
     },
     {
+      "path": "asm/interfaces/080a12fc.s",
+      "sha256": "c1dcb96f2ed6b600905ced240c8106e90c3e51a3a57e27227fa74b803664de92"
+    },
+    {
       "path": "asm/interfaces/080a1600.s",
       "sha256": "c1edda6d954ea81f8fa5234b04ee6e1b142a2f7b879e43ddd228bb71b76958ec"
     },
@@ -88327,6 +88341,10 @@
     {
       "path": "src/unknown/080a0ff0.c",
       "sha256": "9ea3cf5ad7c8604939f55ea636b4a734954d884cbed1c90a36021f5022f2bc16"
+    },
+    {
+      "path": "src/unknown/080a12fc.c",
+      "sha256": "e697e032173b4e01680634149f6ea0d94a6723e4309a078c1585033100b58f69"
     },
     {
       "path": "src/unknown/080a1a14.c",

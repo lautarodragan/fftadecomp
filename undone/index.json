@@ -229,22 +229,6 @@
       "tried": "about 1,900 instructions off when the context was approximated"
     },
     {
-      "address": "0x080A12FC",
-      "rom_offset": 660220,
-      "original_bytes": 770,
-      "module": "CoreClosure31_000A12FC",
-      "source": "undone/080A12FC.c",
-      "source_sha256": "0e6ac798bf4aa4ed3e687aa1aa7c16df30bca89648844e60b6ad39803557678f",
-      "status": "unmatched_candidate",
-      "note": "Pure C (near-miss lane 2026-12-29), same size; only five spill slots are ordered differently (GCSE PRE insertion order, see the file header).",
-      "blocker": "the order of five GCSE-PRE spill slots (sp+108..124), which follows the unit's insn count at GCSE",
-      "tried": "declaration order, loop spellings, an inline helper for the leading call, comparison operand order",
-      "quick_match_args": [
-        "--trailing",
-        "2"
-      ]
-    },
-    {
       "address": "0x080A23B8",
       "rom_offset": 664504,
       "original_bytes": 5056,

@@ -24833,6 +24833,15 @@
       "previous_source_sha256": "03156fd0899ea34878adbdd957287fefc295d1ca72fedb93ff73f920280e3c1d"
     },
     {
+      "name": "CoreClosure31_000A12FC",
+      "entry": "0x080A12FC",
+      "source": "src/unknown/080a12fc.c",
+      "domain": "unknown",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "BattleStateDependency_000A1600",
       "entry": "0x080A1600",
       "source": "src/engine/080a1600.c",

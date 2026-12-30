@@ -37,7 +37,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | unchanged |
 | 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | **exact** pure C (inline clear helper, returned count; second lane) |
 | 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | **exact** (sibling's statement-per-partial byte assembly, macro helper) |
-| 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8, same size, only 5 spill slots ordered differently (GCSE PRE order) |
+| 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8; exact since 2026-12-30 (src/unknown/080a12fc.c: `s16` target coordinates give GCSE the 173-bucket table that orders the PRE spill slots) |
 | 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | unchanged |
 | 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | 26 bytes short (19-entry jump table: empty `case 18`) |
 | 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | mixed; unchanged |
