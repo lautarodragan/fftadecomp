@@ -58,7 +58,13 @@
  *   remaining trail_dx copy: an s8/int/u8 local, a comma expression, a
  *   pointer pair (-12 bytes); for the preheader: trail initialised in its
  *   declaration (34), declaration orders, `moving = 0` as a statement, a
- *   do-while body, `i <= 1` (all 14).
+ *   do-while body, `i <= 1` (all 14). diag_scan prio on the 14-off plain
+ *   version: best 11, by doubling the weighted refs of the loaded byte of
+ *   `motion->trail_dx = motion->dx` (a 2-ref, 8-insn local quantity) or
+ *   halving those of the &trail_dx address; i.e. the r0/r1 swap is a
+ *   local-allocation tie. A `struct Direction { s8 x, z; }` pair copied as
+ *   one struct assignment is worse (244, 12 bytes short). Nothing in the scan
+ *   touches the preheader order (a loop.c insertion order, not allocation).
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;
