@@ -16,11 +16,10 @@ catalogue ranges, its verified extensions and every built module span
 | WIP C inside the denominator (compiles and links) | 22,592 (44,030 after the lost-header update below) |
 | **Neither exact C nor WIP C** | **53,050** (31,612 after the lost-header update below) |
 
-`wip_status.py`'s "Exact + WIP C" row adds 23,512 WIP bytes; 920 of them are
-outside the denominator (0x0800E268, 492 B, is not in the catalogue; the
-catalogue row for 0x080D241C stops at 0x080D2828, so 428 of its 1,464 bytes
-are not counted). The difference between 52,130 (75,642 − 23,512) and
-53,050 is that overcount.
+`wip_status.py`'s "Exact + WIP C" row counts WIP bytes inside the
+denominator only (22,592; since lane 20). The 920 WIP bytes outside it are
+0x0800E268 (492 B, not in the catalogue) and the 428 bytes of 0x080D241C
+past the catalogue row's end at 0x080D2828.
 
 ## Breakdown by kind
 
