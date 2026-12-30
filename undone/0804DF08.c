@@ -18,7 +18,9 @@
  *   lives: the entry block's `mov r1, r9` copy of blend is reused for `next =
  *   blend + offset` after the branch (reload inheritance), which needs
  *   `following` out of r2; no source shape tried gives the index a conflict
- *   with r1.
+ *   with r1. 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic
+ *   agbcc): gcse: unchanged at every size; prio: best 25 (index pseudo 26),
+ *   so neither GCSE order nor priority
  * WIP-STATUS-END */
 /* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a

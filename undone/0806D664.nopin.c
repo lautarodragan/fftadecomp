@@ -7,7 +7,18 @@
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected
  * Tried: stripping the pins: about 291-426 instructions off
- *   (near-miss-triage.md)
+ *   (near-miss-triage.md); 2026-12-30: tools/rewrite_pins.py --not-worse
+ *   --all-registers (393 candidates) found no pin replacement that keeps 73.
+ *   The 73 are all in case 121 (plus the branch offsets after it): the
+ *   original keeps the item_window offset (0x1690) live across
+ *   RenderWindowStep in r4 and forms the x offset as `adds r4,#16`, then
+ *   rematerializes 0x16A0 (movs/lsls) for DrawTextTiles; the root address is
+ *   hoisted into r9 and each controller read is a fresh low temporary. Case
+ *   121 written with plain CONTROLLER-> reads is 483 off (28 bytes short):
+ *   the x offset becomes one shared constant in sl and `state` loses r8
+ *   2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse:
+ *   unchanged (pinned and nopin); prio: pinned 73 -> 67 (pseudo 733 refs
+ *   halved), nopin 291 -> 285; the plain-C rewrite of the pins is the work
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;

@@ -14,7 +14,11 @@
  *   through the spilled pointer. `from.x = ...` (or a block-local `&from`
  *   pointer, or `&from.x`) gives the direct stack store but 87 off (+6 bytes
  *   elsewhere); swapping the X operands through the pointer, or writing all
- *   three through `from`, 165-187 off
+ *   three through `from`, 165-187 off 2026-12-30 (lane 13, tools/diag_scan.py
+ *   with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio:
+ *   pinned unchanged, nopin 426 -> 249 with user pseudo 111's refs doubled
+ *   (`high_mask = 0xffff0000`, 3 refs, constant-equivalent); wrapping its set
+ *   in `do { } while (0)` gives 322 at +6 bytes
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;

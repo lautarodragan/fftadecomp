@@ -326,19 +326,19 @@ single-pseudo shift):
 | 0x0800E268 | 119 | 119 (all 71) | 114 (several) | structural (row loop, count read) |
 | 0x0804DF08 | 26 | 26 (all 30) | 25 | neither: the r1 conflict of the index (reload inheritance) |
 | 0x0806D664 (pins) | 73 | 73 (all 323) | 67 (pseudo 733 refs halved) | pins dominate; plain-C rewrite still needed |
-| 0x0806D664.nopin | 291 | 291 | not run | |
+| 0x0806D664.nopin | 291 | 291 | 285 | no single rival |
 | 0x0807A094 | 190 | 190 (all 187) | **19** (GCSE's table pseudo refs halved, or the save base's doubled) | priority: closed |
-| 0x0807A094.asm | 542 | 542 | not run | superseded |
-| 0x0807C28C (pins) / nopin | 318 / 366 | unchanged | not run | |
+| 0x0807A094.asm | 542 | 542 | not run | superseded (removed) |
+| 0x0807C28C (pins) / nopin | 318 / 366 | unchanged | nopin 358 | no single rival |
 | 0x0807D240 | 251 | 251 (all 199) | 221 (pseudos 616/617) | partly priority, mostly the cross-jumped stores (26 bytes short) |
-| 0x08082AEC (pins) / nopin | 595 / 749 | unchanged | not run | |
-| 0x080AD66C (pins) / nopin | 156 / 403 | 156 / 389 (one size, 533) | not run | |
-| 0x080AF230 (pins) | 170 | 170 at 4 sizes, 187 at the other 440 | not run | natural size already among the best |
-| 0x080B351C (pins) / nopin | 386 / 674 | unchanged | not run | |
+| 0x08082AEC (pins) / nopin | 595 / 749 | unchanged | nopin 627 (pseudos 937/938, temporaries) | |
+| 0x080AD66C (pins) / nopin | 156 / 403 | 156 / 389 (one size, 533) | nopin **282** (compiler pseudo 2091 refs 4 -> 8) | a priority lever is worth trying on the plain-C route |
+| 0x080AF230 (pins) | 170 | 170 at 4 sizes, 187 at the other 440 | not run (28 pins) | natural size already among the best |
+| 0x080B351C (pins) / nopin | 386 / 674 | unchanged | nopin 584 (pseudos 718/719) | |
 | 0x080D241C | 199 | 199 (all 207) | 168 (pseudo 118 refs 8 -> 4) | partly priority; the shared failure block is structural |
 | 0x080EBB58 (asm) | 0 | 0 | - | exact only with asm; plain-C version still to write |
 | 0x081023E8 (pins) | 26 | 26 (all 260) | 26 | pins dominate |
-| 0x081023E8.nopin | 426 | 426 | not run | |
+| 0x081023E8.nopin | 426 | 426 | **249** (user `high_mask`, refs 3 -> 6) | priority, but the nopin text is transliterated asm and needs a readable rewrite first |
 | 0x08134B88 (pins) | 30 | **26** at 13 of 178 sizes (273, 279, 285, ...) | 30 | 4 lines are GCSE pseudo order; the rest is held by the pins |
 
 Not scored (does not compile, no candidate or ARM): 0x08005088, 0x08046A4C,

@@ -7,7 +7,9 @@
  *   stack_slot 20)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (100 asm statements)
- * Tried: pins stripped: 291-426 instructions off
+ * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
+ *   tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural
+ *   size and three others, 187 at the remaining 440 sizes
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;

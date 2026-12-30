@@ -6,7 +6,20 @@
  *   register_and_slot 1, stack_slot 4)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (129 asm statements)
- * Tried: none in this tier
+ * Tried: 2026-12-30: the 30 off are spill slots and the reload registers that
+ *   follow them. Slots +92/+96 hold four GCSE PRE pseudos (the `x + 1` of the
+ *   loop indices, reg/v 56, 210, 381, 383; -dG dump: `PRE/HOIST ... copying
+ *   expression N to reg 565..568`), numbered in hash-bucket order (raw hash
+ *   13773 + regno for `(plus:SI (reg) (const_int 1))`, bucket = raw mod table
+ *   size, table 443 now). The original has the first two swapped; with these
+ *   pseudo numbers only tables of 303-325 buckets give that order (8 extra
+ *   insns give 447: the first two swap but the others move too, 32 off), so
+ *   the original's index variables have other pseudo numbers (other locals or
+ *   declaration blocks before them). Adjacent declaration swaps: no change
+ *   2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse:
+ *   30 -> 26 at 13 of 178 forced sizes (273, 279, 285, 289, ...; natural
+ *   443): 4 lines are GCSE pseudo order, the rest is held by the pins; prio:
+ *   unchanged
  * WIP-STATUS-END */
 #ifndef ACTION_RULE_SELECTION_INTERFACES_H
 #define ACTION_RULE_SELECTION_INTERFACES_H

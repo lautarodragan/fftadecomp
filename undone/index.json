@@ -17,11 +17,11 @@
       "original_bytes": 492,
       "module": "func_0800E268",
       "source": "undone/0800E268.c",
-      "source_sha256": "f9437e6d9643f00bb7287f57df6c0a011136adf47f65d16d9508ca9df50bad34",
+      "source_sha256": "01d405ab4efa81693d21f34740d4f3a30f3e6c6f1b8ac4ca1d07a61947b33235",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; full size (492 bytes) since lane 8, 119 instructions differ.",
       "blocker": "the row loop: the original computes row << 16 once per iteration (GCSE keeps a copy in r5 for the increment, `(r5 + 0x10000) >> 16`, and the body indexes with `asrs #14` of it), so x moves to r8 and frame_count is spilled to sp; it also re-reads the shape count with ldrh + lsls/asrs where this source gets ldrsh. Here the increment recomputes row << 16",
-      "tried": "first reconstruction; 2026-12-30 (lane 8): State x/y as u16 and sign-extended sums kept in s32 temporaries (`sx = (s16)dx; sx += state->x; x = (s16)sx`, the same for y) give the original's lsls/asrs pairs; the increment written as `y = (s16)row, row = y + 1` with an int y (fold no longer shortens it to `row + 1`) reaches the full 492 bytes; a u16 `countdown` local for `--state->countdown` stored back as the restart frame (`strh r4`) and a block-local placed-frame pointer for the duration read (154 -> 119). Neutral or worse: `row = (s16)row + 1` in one expression, an s16 row, y assigned at the top of the body, the sum and narrowing in one statement; 2026-12-30 (lane 9): the loop entry: the original tests `(s16)count > 0` as `ldrh; lsls #16; cmp #0` and jumps into the bottom copy of the row checks (the checks are not duplicated at the entry); every spelling of `(s16)shape->count` (`(s16)(u16)`, `+ 0`, `& 0xFFFF`, via u32/s32, a volatile read) still expands as ldrsh; nested `if (row >= 0) { if (row > 159) break; ... }` and a while loop are identical (119), a combined range test 138, an explicit goto layout 156; the count read through an inline helper (`static inline s16 AsS16(u16 v)` or `RowCount(shape)`) stops the exit-test duplication: the entry becomes `i = 0; b.n` to the bottom test, the original's jump-into-the-checks shape, but without its `count > 0` entry test and still with ldrsh (468 bytes, 132)"
+      "tried": "first reconstruction; 2026-12-30 (lane 8): State x/y as u16 and sign-extended sums kept in s32 temporaries (`sx = (s16)dx; sx += state->x; x = (s16)sx`, the same for y) give the original's lsls/asrs pairs; the increment written as `y = (s16)row, row = y + 1` with an int y (fold no longer shortens it to `row + 1`) reaches the full 492 bytes; a u16 `countdown` local for `--state->countdown` stored back as the restart frame (`strh r4`) and a block-local placed-frame pointer for the duration read (154 -> 119). Neutral or worse: `row = (s16)row + 1` in one expression, an s16 row, y assigned at the top of the body, the sum and narrowing in one statement; 2026-12-30 (lane 9): the loop entry: the original tests `(s16)count > 0` as `ldrh; lsls #16; cmp #0` and jumps into the bottom copy of the row checks (the checks are not duplicated at the entry); every spelling of `(s16)shape->count` (`(s16)(u16)`, `+ 0`, `& 0xFFFF`, via u32/s32, a volatile read) still expands as ldrsh; nested `if (row >= 0) { if (row > 159) break; ... }` and a while loop are identical (119), a combined range test 138, an explicit goto layout 156; the count read through an inline helper (`static inline s16 AsS16(u16 v)` or `RowCount(shape)`) stops the exit-test duplication: the entry becomes `i = 0; b.n` to the bottom test, the original's jump-into-the-checks shape, but without its `count > 0` entry test and still with ldrsh (468 bytes, 132) 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at every forced table size (47-187); prio: best single-pseudo shift 114 (pseudos 72/79/381), so the residual is structural (the row loop)"
     },
     {
       "address": "0x08046A4C",
@@ -48,11 +48,11 @@
       "original_bytes": 254,
       "module": "CoreRegion_0004DF08",
       "source": "undone/0804DF08.c",
-      "source_sha256": "f4122fe3c0b494e470a20b473456aa44e1b70e39926c6d6d3498dce96c505efe",
+      "source_sha256": "d2bcbfc0b23c8711eb1be46adaa8bf958e259cd4f9e4a53e80af9ded895d66af",
       "status": "unmatched_candidate",
       "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header).",
       "blocker": "a one-register shift of index/following/offset (r0/r2/r3 instead of r2/r3/r4)",
-      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction); 2026-12-30: current before following, the sibling 0x08006720's `index + 1 < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58 off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because nothing excludes r0/r1 for it; the original's index sits in r2, so some value or hard register must be live in r0/r1 across the loop entry there 2026-12-30: current-first with an inline `GetKey(blend, index)` helper (any of three spellings), a block-local keys pointer, if-assigned next: 41-50 off. The original's index is in r2 because r1 is occupied while it lives: the entry block's `mov r1, r9` copy of blend is reused for `next = blend + offset` after the branch (reload inheritance), which needs `following` out of r2; no source shape tried gives the index a conflict with r1."
+      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction); 2026-12-30: current before following, the sibling 0x08006720's `index + 1 < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58 off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because nothing excludes r0/r1 for it; the original's index sits in r2, so some value or hard register must be live in r0/r1 across the loop entry there 2026-12-30: current-first with an inline `GetKey(blend, index)` helper (any of three spellings), a block-local keys pointer, if-assigned next: 41-50 off. The original's index is in r2 because r1 is occupied while it lives: the entry block's `mov r1, r9` copy of blend is reused for `next = blend + offset` after the branch (reload inheritance), which needs `following` out of r2; no source shape tried gives the index a conflict with r1. 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at every size; prio: best 25 (index pseudo 26), so neither GCSE order nor priority"
     },
     {
       "address": "0x0806D664",
@@ -60,10 +60,10 @@
       "original_bytes": 2700,
       "module": "SceneNestedState_0006D664",
       "source": "undone/0806D664.c",
-      "source_sha256": "ad990efbef5491b29875a1bba1d7c479302eb28eb06d24e6ca81b7305d1fbcb3",
+      "source_sha256": "7bf731bad7077e67f1e532d25da2828daec02a7c8de7746e05182e07a23f0eec",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "stripping the pins: about 291-426 instructions off (near-miss-triage.md); 2026-12-30: tools/rewrite_pins.py --not-worse --all-registers (393 candidates) found no pin replacement that keeps 73. The 73 are all in case 121 (plus the branch offsets after it): the original keeps the item_window offset (0x1690) live across RenderWindowStep in r4 and forms the x offset as `adds r4,#16`, then rematerializes 0x16A0 (movs/lsls) for DrawTextTiles; the root address is hoisted into r9 and each controller read is a fresh low temporary. Case 121 written with plain CONTROLLER-> reads is 483 off (28 bytes short): the x offset becomes one shared constant in sl and `state` loses r8",
+      "tried": "stripping the pins: about 291-426 instructions off (near-miss-triage.md); 2026-12-30: tools/rewrite_pins.py --not-worse --all-registers (393 candidates) found no pin replacement that keeps 73. The 73 are all in case 121 (plus the branch offsets after it): the original keeps the item_window offset (0x1690) live across RenderWindowStep in r4 and forms the x offset as `adds r4,#16`, then rematerializes 0x16A0 (movs/lsls) for DrawTextTiles; the root address is hoisted into r9 and each controller read is a fresh low temporary. Case 121 written with plain CONTROLLER-> reads is 483 off (28 bytes short): the x offset becomes one shared constant in sl and `state` loses r8 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio: pinned 73 -> 67 (pseudo 733 refs halved), nopin 291 -> 285; the plain-C rewrite of the pins is the work",
       "quick_match_args": [
         "--sup",
         "undone/bindings/0806D664.s"
@@ -114,11 +114,11 @@
       "original_bytes": 1372,
       "module": "CoreScene34_0007C28C",
       "source": "undone/0807C28C.c",
-      "source_sha256": "daf38c432184311e988c0e1c2324a864c3798fd8e0129838319fb821fb2af391",
+      "source_sha256": "56c0f46b15b8c260f986b91f9b963f16beddb456fe5142fbf8e744b74c23316f",
       "status": "unmatched_candidate",
       "note": "Calls: 0x080CD0EC (EnumerateEquipmentAbilities), gAbilityScene = 0x03002818. A plain-C rewrite without asm is 84 bytes short: the original re-reads gAbilityScene after every store and spills most cursors (frame 0x52C); the asm-constrained candidate is 48 bytes short.",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; the plain rewrite is 84 bytes short (the original re-reads gAbilityScene after every store and spills most cursors)",
-      "tried": "pins stripped, a plain rewrite",
+      "tried": "pins stripped, a plain rewrite 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: best 358 (pseudo 118)",
       "quick_match_args": [
         "--sup",
         "undone/bindings/0807C28C.s"
@@ -161,11 +161,11 @@
       "original_bytes": 1706,
       "module": "CoreScene34_0007D240",
       "source": "undone/0807D240.c",
-      "source_sha256": "6eadbbe24208bba820e169bc8a03cf43639894fea90e1bf509b2ea4eb921bdb6",
+      "source_sha256": "1df3423b4595aaf7b0bc51f1de58505b0fcf30deb6492462fc65671c46771845",
       "status": "unmatched_candidate",
       "note": "Pure C, 26 bytes short (empty case 18 added for the 19-entry jump table); register choice and cross-jumped *state stores remain (see file header).",
       "blocker": "26 bytes short: cross-jumped *state stores (the original stores through a different low copy of r9 per path) and register choice in cases 3/4",
-      "tried": "case bodies in ROM order, an empty case 18 for the 19-entry jump table"
+      "tried": "case bodies in ROM order, an empty case 18 for the 19-entry jump table 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at every size; prio: 251 -> 221 with the refs of pseudos 616/617 (a compiler temporary pair) halved; the 26-byte gap is the cross-jumped *state stores"
     },
     {
       "address": "0x08082AEC",
@@ -173,10 +173,10 @@
       "original_bytes": 2744,
       "module": "CoreScene34_00082AEC",
       "source": "undone/08082AEC.c",
-      "source_sha256": "8440f48f58980a8eb26a41ad6a7818e02e0126e5bc089960a9084b9190cc0039",
+      "source_sha256": "6a037e0613edadf6734e070435443996f14fc41eb087c19dd6c81a727e80b6a1",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier",
+      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 749 -> 627 (pseudos 937/938, two-insn temporaries)",
       "alternatives": [
         {
           "source": "undone/08082AEC.nopin.c",
@@ -256,10 +256,10 @@
       "original_bytes": 4460,
       "module": "CoreRegion_000AD66C",
       "source": "undone/080AD66C.c",
-      "source_sha256": "d8ae122aabbbe93a4b3f2c394decdbb26bfb016ba6d29aaaf41d768b43f933e3",
+      "source_sha256": "33fc43c4ee40255e8e5afa7fd2657602aacfe2353651a82bf6b5be8a6415d120",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (13 instruction-bearing asm statements)",
-      "tried": "pins stripped: 291-426 instructions off",
+      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged, nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282 with compiler pseudo 2091's refs doubled (4 -> 8, live 29)",
       "alternatives": [
         {
           "source": "undone/080AD66C.nopin.c",
@@ -296,10 +296,10 @@
       "original_bytes": 3392,
       "module": "CoreRegion_000AF230",
       "source": "undone/080AF230.c",
-      "source_sha256": "e827ef1fa44794cd67bcffe35beb70ced4be82bd22d9d5e72664e90b48b4966a",
+      "source_sha256": "331c946c63abf9fd6630a1055260df3753e3e8e9f639688f674668c3089c9d67",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (100 asm statements)",
-      "tried": "pins stripped: 291-426 instructions off",
+      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes",
       "scaffolding": {
         "pins": 28,
         "barriers": 16,
@@ -359,10 +359,10 @@
       "original_bytes": 3248,
       "module": "BattleCallbackProducer_000B351C",
       "source": "undone/080B351C.c",
-      "source_sha256": "48ac6009959c555a5a7eafb53e1325205ea3219e39674ae227c54dec0cdbfc0b",
+      "source_sha256": "c80ed4559f2af01ef9a502aae81da601b75af093e15d4360a21903934e049098",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier",
+      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 674 -> 584 (pseudos 718/719)",
       "alternatives": [
         {
           "source": "undone/080B351C.nopin.c",
@@ -451,11 +451,11 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "1ad37b832d89292432e18cf49aa7bdfb1d16a9d62793f776a6009641d965f85b",
+      "source_sha256": "851b7db106ddb749d0021733b5ca6653018ceb1d5cd040e6eb12a374a15ced66",
       "status": "unmatched_candidate",
       "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment.",
       "blocker": "the shared failure block for the first `return 0`, the `previous` spill across the random call (frame 56 vs 52) and the draw-loop registers",
-      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use) 2026-12-30: in the draw loop CSE makes `previous` the canonical register of `previous = weight` (make_regs_eqv prefers the copy when it lives longer), so `weight + bonus` reads previous and weight dies at the copy; the original keeps weight in r4 across both calls and previous in r2 with caller-save stores (sp+52, frame 56). An int weight with a u16 previous gives 189; for/do/goto spellings of the loop 194-234; `u32 limit = weight + bonus` before the calls restores the 56-byte frame and r9 for the row (201).; 2026-12-30 (lane 9): the first `return 0` is not cross-jumped in the original: it stays `movs r0,#0; b epilogue` and the final `movs r0,#0` (row kind 0) still falls into the epilogue. jump.c (jump2) first cross-jumps a `return` jump with the code falling into the return label (minimum 1 insn) and only then with another jump to the label (minimum 2), so in the original the code before the label was not a lone `return 0` when the switch returns were merged into the first block; `if (row->kind != 0) goto found; return 0;`, `return group` after `group = 0` (199) and `return row->kind` (208) do not change it",
+      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use) 2026-12-30: in the draw loop CSE makes `previous` the canonical register of `previous = weight` (make_regs_eqv prefers the copy when it lives longer), so `weight + bonus` reads previous and weight dies at the copy; the original keeps weight in r4 across both calls and previous in r2 with caller-save stores (sp+52, frame 56). An int weight with a u16 previous gives 189; for/do/goto spellings of the loop 194-234; `u32 limit = weight + bonus` before the calls restores the 56-byte frame and r9 for the row (201).; 2026-12-30 (lane 9): the first `return 0` is not cross-jumped in the original: it stays `movs r0,#0; b epilogue` and the final `movs r0,#0` (row kind 0) still falls into the epilogue. jump.c (jump2) first cross-jumps a `return` jump with the code falling into the return label (minimum 1 insn) and only then with another jump to the label (minimum 2), so in the original the code before the label was not a lone `return 0` when the switch returns were merged into the first block; `if (row->kind != 0) goto found; return 0;`, `return group` after `group = 0` (199) and `return row->kind` (208) do not change it 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at every size; prio: 199 -> 168 with pseudo 118's refs halved (the `d + 40` address of a constant store) or 125's (its constant 9); the shared failure block stays",
       "quick_match_args": [
         "--sup",
         "undone/bindings/080D241C.s"
@@ -545,10 +545,10 @@
       "original_bytes": 1886,
       "module": "RemainingBand43_001023E8",
       "source": "undone/081023E8.c",
-      "source_sha256": "ae4366d63378885155fcdf6970de01ccc6f9ea04e37b66a3998c0206a526ba32",
+      "source_sha256": "f4dfbeaa56c8a6349110d139dfa2de90cd6452a50142ace59d04c9cde61d588b",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (29 pinned locals; 426 instructions off without them)",
-      "tried": "pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102 pins/barriers at the same score (26). The 26 are one block: the original stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z through the pointer spilled at sp+92, the candidate stores all three through the spilled pointer. `from.x = ...` (or a block-local `&from` pointer, or `&from.x`) gives the direct stack store but 87 off (+6 bytes elsewhere); swapping the X operands through the pointer, or writing all three through `from`, 165-187 off",
+      "tried": "pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102 pins/barriers at the same score (26). The 26 are one block: the original stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z through the pointer spilled at sp+92, the candidate stores all three through the spilled pointer. `from.x = ...` (or a block-local `&from` pointer, or `&from.x`) gives the direct stack store but 87 off (+6 bytes elsewhere); swapping the X operands through the pointer, or writing all three through `from`, 165-187 off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio: pinned unchanged, nopin 426 -> 249 with user pseudo 111's refs doubled (`high_mask = 0xffff0000`, 3 refs, constant-equivalent); wrapping its set in `do { } while (0)` gives 322 at +6 bytes",
       "quick_match_args": [
         "--sup",
         "undone/bindings/081023E8.s"
@@ -603,10 +603,10 @@
       "original_bytes": 1616,
       "module": "CoreFrontier_00134B88",
       "source": "undone/08134B88.c",
-      "source_sha256": "b79a338536df0b1aeaa576cae5e7d3feb57da6ccf3e7404b87e74bbbeddf9be0",
+      "source_sha256": "0b463311f876507a83a0505edeadcceef7824dd8eef34f34143c5b6011eb2865",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (129 asm statements)",
-      "tried": "2026-12-30: the 30 off are spill slots and the reload registers that follow them. Slots +92/+96 hold four GCSE PRE pseudos (the `x + 1` of the loop indices, reg/v 56, 210, 381, 383; -dG dump: `PRE/HOIST ... copying expression N to reg 565..568`), numbered in hash-bucket order (raw hash 13773 + regno for `(plus:SI (reg) (const_int 1))`, bucket = raw mod table size, table 443 now). The original has the first two swapped; with these pseudo numbers only tables of 303-325 buckets give that order (8 extra insns give 447: the first two swap but the others move too, 32 off), so the original's index variables have other pseudo numbers (other locals or declaration blocks before them). Adjacent declaration swaps: no change",
+      "tried": "2026-12-30: the 30 off are spill slots and the reload registers that follow them. Slots +92/+96 hold four GCSE PRE pseudos (the `x + 1` of the loop indices, reg/v 56, 210, 381, 383; -dG dump: `PRE/HOIST ... copying expression N to reg 565..568`), numbered in hash-bucket order (raw hash 13773 + regno for `(plus:SI (reg) (const_int 1))`, bucket = raw mod table size, table 443 now). The original has the first two swapped; with these pseudo numbers only tables of 303-325 buckets give that order (8 extra insns give 447: the first two swap but the others move too, 32 off), so the original's index variables have other pseudo numbers (other locals or declaration blocks before them). Adjacent declaration swaps: no change 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 30 -> 26 at 13 of 178 forced sizes (273, 279, 285, 289, ...; natural 443): 4 lines are GCSE pseudo order, the rest is held by the pins; prio: unchanged",
       "quick_match_args": [
         "--sup",
         "undone/bindings/08134B88.s"

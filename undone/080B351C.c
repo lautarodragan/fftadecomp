@@ -6,7 +6,9 @@
  *   inserted_or_deleted 135, opcode 76, register 84)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected
- * Tried: none in this tier
+ * Tried: none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the
+ *   diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin
+ *   version: 674 -> 584 (pseudos 718/719)
  * WIP-STATUS-END */
 #include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h"
 

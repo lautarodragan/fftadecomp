@@ -8,7 +8,10 @@
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (13 instruction-bearing asm
  *   statements)
- * Tried: pins stripped: 291-426 instructions off
+ * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
+ *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
+ *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
+ *   with compiler pseudo 2091's refs doubled (4 -> 8, live 29)
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;

@@ -28,7 +28,10 @@
  *   or `RowCount(shape)`) stops the exit-test duplication: the entry becomes
  *   `i = 0; b.n` to the bottom test, the original's jump-into-the-checks
  *   shape, but without its `count > 0` entry test and still with ldrsh (468
- *   bytes, 132)
+ *   bytes, 132) 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic
+ *   agbcc): gcse: unchanged at every forced table size (47-187); prio: best
+ *   single-pseudo shift 114 (pseudos 72/79/381), so the residual is
+ *   structural (the row loop)
  * WIP-STATUS-END */
 /* func_0800E268: [0x0800E268, 0x0800E454), 492 bytes; unmatched candidate
  * (fresh reconstruction, near-miss lane 2026-12-30): 456 bytes, 154

@@ -6,7 +6,9 @@
  *   inserted_or_deleted 290, opcode 29, register 260)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected
- * Tried: none in this tier
+ * Tried: none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the
+ *   diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin
+ *   version: 749 -> 627 (pseudos 937/938, two-insn temporaries)
  * WIP-STATUS-END */
 /* Same-target retained reconstruction by worker2 and worker4, continued by worker8.
  * Prior source and compile provenance are retained in local evidence.

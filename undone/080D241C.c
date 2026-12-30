@@ -21,7 +21,11 @@
  *   label (minimum 2), so in the original the code before the label was not a
  *   lone `return 0` when the switch returns were merged into the first block;
  *   `if (row->kind != 0) goto found; return 0;`, `return group` after `group
- *   = 0` (199) and `return row->kind` (208) do not change it
+ *   = 0` (199) and `return row->kind` (208) do not change it 2026-12-30 (lane
+ *   13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged at
+ *   every size; prio: 199 -> 168 with pseudo 118's refs halved (the `d + 40`
+ *   address of a constant store) or 125's (its constant 9); the shared
+ *   failure block stays
  * WIP-STATUS-END */
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop

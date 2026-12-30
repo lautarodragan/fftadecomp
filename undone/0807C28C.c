@@ -8,7 +8,9 @@
  *   rewrite is needed before it can be selected; the plain rewrite is 84
  *   bytes short (the original re-reads gAbilityScene after every store and
  *   spills most cursors)
- * Tried: pins stripped, a plain rewrite
+ * Tried: pins stripped, a plain rewrite 2026-12-30 (lane 13,
+ *   tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned
+ *   and nopin); prio on the nopin version: best 358 (pseudo 118)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H

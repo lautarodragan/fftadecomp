@@ -7,7 +7,10 @@
  *   through a different low copy of r9 per path) and register choice in cases
  *   3/4
  * Tried: case bodies in ROM order, an empty case 18 for the 19-entry jump
- *   table
+ *   table 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc):
+ *   gcse: unchanged at every size; prio: 251 -> 221 with the refs of pseudos
+ *   616/617 (a compiler temporary pair) halved; the 26-byte gap is the
+ *   cross-jumped *state stores
  * WIP-STATUS-END */
 /* Unmatched pure-C candidate for [0x0807D240, 0x0807D8EA), 1706 bytes; the
  * ability-choice controller (19 states), a reduced variant of
