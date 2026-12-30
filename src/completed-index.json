@@ -33197,6 +33197,16 @@
       "upstream_source_sha256": "6c294061dc62ca2a205b5a488d11cb571ba824a1d614aa0d4d7bd766f538c14a"
     },
     {
+      "name": "CoreRegion_000AD66C",
+      "entry": "0x080AD66C",
+      "rom_offset": 710252,
+      "original_bytes": 4460,
+      "kind": "c",
+      "source": "src/unknown/080ad66c.c",
+      "source_sha256": "ffc3ee089b658425dac6c86f8f9942101f6edfe224d8950bc64a5d232fb70c61",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreRegionRepair_000AE7D8",
       "entry": "0x080AE7D8",
       "rom_offset": 714712,
@@ -68091,6 +68101,10 @@
       "sha256": "ce32e7794049cf13c510bcf1ede012c0a3bebd455e9455358ae0483f9e57e317"
     },
     {
+      "path": "asm/interfaces/080ad66c.s",
+      "sha256": "d668f90409af6f21767a9501b72637303ff22cc492490ad44bb157f0e59bcdc3"
+    },
+    {
       "path": "asm/interfaces/080ae7d8.s",
       "sha256": "23cdda41ca423b22e4f38b29a9aca0595a32566678621b5b9d76f286f8c3457a"
     },
@@ -88913,6 +88927,10 @@
     {
       "path": "src/unknown/080ab358.c",
       "sha256": "c4029be164559a754d9b8e99a310ecb7c4f11e3b2543ed0e67d9820d76b45b84"
+    },
+    {
+      "path": "src/unknown/080ad66c.c",
+      "sha256": "ffc3ee089b658425dac6c86f8f9942101f6edfe224d8950bc64a5d232fb70c61"
     },
     {
       "path": "src/unknown/080b4238.c",

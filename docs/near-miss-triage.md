@@ -557,3 +557,15 @@ the tail of 0x080D241C past 0x080D2828. The catalogue itself is unchanged.
 Adding those ranges would change the official denominator, and
 `verified_code_extensions` is regenerated from the `snapshot_nonexact`
 entries by tools/integrate_reconstruction_snapshot.py.
+
+## Lane 23: 0x080AD66C exact in plain C (2026-12-30)
+
+The last 3 off (the r0/r1 swap in `motion->trail_dx = motion->dx`) is a
+local-allocation priority: the byte (2 refs over 4 insns, 5000) ranked
+below its store address (2 over 2, 10000). Reading dx into an s8 local two
+`do { } while (0)` levels deep counts the load at depth 3 (4 refs, 20000),
+so the byte takes r0 first. The same lever on the dz read is needed: the
+depth weight also lands on the &dx base (a global pseudo), and with dx
+alone &dx and &dz trade r2/r3 (18 off). With both: exact, 4,460 bytes, now
+src/unknown/080ad66c.c. One level (7500) is not enough; the statement
+wrapped whole doubles the address too.

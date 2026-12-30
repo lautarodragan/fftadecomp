@@ -26039,6 +26039,15 @@
       "previous_source_sha256": "e3e75a28e5b703df3656e544979197e4fee7e954bb6bc771869111f808a1fd8d"
     },
     {
+      "name": "CoreRegion_000AD66C",
+      "entry": "0x080AD66C",
+      "source": "src/unknown/080ad66c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegionRepair_000AE7D8",
       "entry": "0x080AE7D8",
       "source": "src/engine/080ae7d8.c",
