@@ -7,9 +7,9 @@
   "scope": "Integrated completed-source build. Distinct original spans. Separate from daily native ledger receipt statistics.",
   "new_import_functions": 0,
   "new_import_original_bytes": 0,
-  "total_attributed_import_functions": 2581,
-  "total_attributed_import_original_bytes": 812480,
-  "published_completed_original_bytes": 1266532,
+  "total_attributed_import_functions": 2582,
+  "total_attributed_import_original_bytes": 813276,
+  "published_completed_original_bytes": 1267328,
   "not_credited_candidates": 0,
   "whole_image_verified": true,
   "entries": [
@@ -165,6 +165,23 @@
       "upstream_source_sha256": "d2f7b4ff8695e38e3f94e225ed950e3e53928ee68d1ff3fba2b6c25ee132def9",
       "validation": "whole_range_and_final_image_verified",
       "binary_sha256": "d883a53ce5bc4c3b4dd08bf37fddef575da1c3cae2c6d30886fbbbc9976eaac6",
+      "local_adaptation": "source_header_documented"
+    },
+    {
+      "name": "func_080018A0",
+      "entry": "0x080018A0",
+      "rom_offset": 6304,
+      "original_bytes": 796,
+      "kind": "c",
+      "source": "src/graphics/sprites/080018a0.c",
+      "source_sha256": "a24823a34ec27bf75cba2ad4467f5ccf06392ba4c654f3f3ff3c8d56a0fb044c",
+      "origin": "upstream_import_with_local_adaptation",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080018A0/080018A0.c",
+      "upstream_source_sha256": "6615696bbe2988eb0b9460e3677e1669a9ba56cf423d2c5f95fdd2c210f2efad",
+      "validation": "whole_range_and_final_image_verified",
+      "binary_sha256": "d2faf191b334f119a02ea3e146d67431580db260c64c8a78b02424e31a791418",
       "local_adaptation": "source_header_documented"
     },
     {
@@ -42491,7 +42508,7 @@
       "binary_sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "published_completed_modules": 5579,
+  "published_completed_modules": 5580,
   "whole_image_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "validation_report": "completed-build-validation.json",
   "publication_note": "December 3 reconstruction snapshot folded into the master selection; attributed upstream imports are counted from the integrated source index. No new upstream fetch.",
@@ -42502,6 +42519,6 @@
   },
   "latest_import_scope": "Latest previously published pinned upstream increment; no upstream fetch/import in this structural change.",
   "source_layout_validation_commit": "316355dad2f53dbee6752dbf560d828a130918a8",
-  "adapted_import_functions": 239,
-  "adapted_import_original_bytes": 111354
+  "adapted_import_functions": 240,
+  "adapted_import_original_bytes": 112150
 }

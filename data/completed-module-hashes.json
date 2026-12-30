@@ -153,6 +153,12 @@
       "sha256": "d883a53ce5bc4c3b4dd08bf37fddef575da1c3cae2c6d30886fbbbc9976eaac6"
     },
     {
+      "name": "func_080018A0",
+      "rom_offset": 6304,
+      "original_bytes": 796,
+      "sha256": "d2faf191b334f119a02ea3e146d67431580db260c64c8a78b02424e31a791418"
+    },
+    {
       "name": "GetOamBank48Index",
       "rom_offset": 7100,
       "original_bytes": 24,
@@ -33477,8 +33483,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "d41872f51afb5cf7cc3ad3bf15bac013c28a180e7e8ca385f18087b567e028b1",
-  "function_table_sha256": "de9c0eeeaf59c23479163766b06612e303d1ff13d2426f2b792d6b2e169b8546",
-  "function_range_count": 5865,
+  "module_set_sha256": "a7b3382e94696ccc36611378bfc80d5d677344c01d04e8f4938e3d3cc8f23888",
+  "function_table_sha256": "8eb8bb93603f1e718dffff27cfdf70e74e8bb4e392bb6cc6ec95abab61a57187",
+  "function_range_count": 5866,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

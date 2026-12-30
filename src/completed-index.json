@@ -282,6 +282,20 @@
       "upstream_source_sha256": "d2f7b4ff8695e38e3f94e225ed950e3e53928ee68d1ff3fba2b6c25ee132def9"
     },
     {
+      "name": "func_080018A0",
+      "entry": "0x080018A0",
+      "rom_offset": 6304,
+      "original_bytes": 796,
+      "kind": "c",
+      "source": "src/graphics/sprites/080018a0.c",
+      "source_sha256": "a24823a34ec27bf75cba2ad4467f5ccf06392ba4c654f3f3ff3c8d56a0fb044c",
+      "origin": "upstream_import_with_local_adaptation",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080018A0/080018A0.c",
+      "upstream_source_sha256": "6615696bbe2988eb0b9460e3677e1669a9ba56cf423d2c5f95fdd2c210f2efad"
+    },
+    {
       "name": "GetOamBank48Index",
       "entry": "0x08001BBC",
       "rom_offset": 7100,
@@ -62635,6 +62649,10 @@
       "sha256": "0614350d876867402d9d18f922255dc73be0a0c30c2d70f12ed1038fb71517bd"
     },
     {
+      "path": "asm/interfaces/080018a0.s",
+      "sha256": "15e77025f03484ddf8721fe775a15623636cf2c2f2dfa14b8989c90402f5540c"
+    },
+    {
       "path": "asm/interfaces/0800216c.s",
       "sha256": "9aae0719e2be133d139dc3362c23f52bc491093c7e5b97f8a4526f2aaefbc606"
     },
@@ -74083,6 +74101,10 @@
       "sha256": "b07f3451fa87a09621c2043c1b5feacf3c5c54d71700020482d3f49177eab2a8"
     },
     {
+      "path": "include/abi/upstream/shubshub/pin-ee15e505/oam_lists.h",
+      "sha256": "b7229e24ab16b77d39154ee8d584a0b935454ffc5eea4975e4e5440e45b8f957"
+    },
+    {
       "path": "include/abi/upstream/shubshub/pin-ee15e505/object_list.h",
       "sha256": "5caf34cfd3339b501feb0c13cfd494c0f68248e81bd3a15987fafab1d54e977e"
     },
@@ -77657,6 +77679,10 @@
     {
       "path": "src/graphics/sprites/080016d4.c",
       "sha256": "5b1a396e587208bf8a69eb1395ebc3ffc122096e4d31b46476543469c10bbddc"
+    },
+    {
+      "path": "src/graphics/sprites/080018a0.c",
+      "sha256": "a24823a34ec27bf75cba2ad4467f5ccf06392ba4c654f3f3ff3c8d56a0fb044c"
     },
     {
       "path": "src/graphics/sprites/query_projected_sprite_cell_state.c",

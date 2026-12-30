@@ -937,6 +937,36 @@
       "upstream_source_sha256": "d2f7b4ff8695e38e3f94e225ed950e3e53928ee68d1ff3fba2b6c25ee132def9"
     },
     {
+      "name": "func_080018A0",
+      "kind": "c",
+      "offset": 6304,
+      "size": 796,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/graphics/sprites/080018a0.c",
+      "origin": "upstream_import_with_local_adaptation",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080018a0.s",
+      "external_exclude_symbols": [
+        "func_080018A0"
+      ],
+      "functions": [
+        {
+          "name": "func_080018A0",
+          "offset": 6304,
+          "size": 796
+        }
+      ],
+      "binary_sha256": "d2faf191b334f119a02ea3e146d67431580db260c64c8a78b02424e31a791418",
+      "upstream_repository": "https://github.com/shubshub/fftadecomp",
+      "upstream_commit": "ee15e50544c499f1d3c7656af3908184ba3c83e1",
+      "upstream_source": "Parked/080018A0/080018A0.c",
+      "upstream_source_sha256": "6615696bbe2988eb0b9460e3677e1669a9ba56cf423d2c5f95fdd2c210f2efad"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"

@@ -1,18 +1,6 @@
 {
   "candidates": [
     {
-      "address": "0x080018A0",
-      "rom_offset": 6304,
-      "original_bytes": 796,
-      "module": "func_080018A0",
-      "source": "undone/080018A0.c",
-      "source_sha256": "2534ee89fe6d44db0637342656c8f0281e7b3046df463def24cc3bd42565886f",
-      "status": "unmatched_candidate",
-      "note": "Near-miss lane 2026-12-29: shubshub ee15e505 Parked/080018A0 adapted (volatile OAM views, 0x08A3915C sibling types, in-body matrix copy); 796 bytes, 95 instructions differ, register and stack-slot choices only (details in the file header). The catalogue row stops at 0x08001AF8.",
-      "blocker": "register and stack-slot choices only (95 instructions) after the control flow matched",
-      "tried": "volatile OAM views, sibling 0x08A3915C types, in-body matrix copy; a loop-invariant QImode constant fixed the frame; permuter hints changed semantics"
-    },
-    {
       "address": "0x08005088",
       "rom_offset": 20616,
       "original_bytes": 64,

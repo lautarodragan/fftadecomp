@@ -227,6 +227,15 @@
       "previous_source_sha256": null
     },
     {
+      "name": "func_080018A0",
+      "entry": "0x080018A0",
+      "source": "src/graphics/sprites/080018a0.c",
+      "domain": "graphics/sprites",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "GetOamBank48Index",
       "entry": "0x08001BBC",
       "source": "src/unknown/08001bbc.c",
