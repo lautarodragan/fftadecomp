@@ -17,9 +17,9 @@ matches and passes the normal gates.
 | Address | Size | Source | Status | Score | Form | Last change |
 | --- | ---: | --- | --- | ---: | --- | --- |
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2026-12-30 |
-| 0x0800C9E4 | 268 | undone/0800C9E4.c | unverified | 37 (was 47) | plain C | 2026-12-30 |
-| 0x0800CAF0 | 268 | undone/0800CAF0.c | unverified | 9 (was 26) | plain C | 2026-12-30 |
-| 0x0800E268 | 492 | undone/0800E268.c | unverified | 154 | plain C | 2026-12-30 |
+| 0x0800C9E4 | 268 | undone/0800C9E4.c | unverified | 37 | plain C | 2026-12-30 |
+| 0x0800CAF0 | 268 | undone/0800CAF0.c | unverified | 9 | plain C | 2026-12-30 |
+| 0x0800E268 | 492 | undone/0800E268.c | unverified | 119 (was 154) | plain C | 2026-12-30 |
 | 0x08046A4C | 12,756 | undone/08046A4C.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0804DF08 | 254 | undone/0804DF08.c | unverified | 26 | plain C | 2026-12-30 |
 | 0x0806D664 | 2,700 | undone/0806D664.c | unverified | 73 | mixed (2 asm statements, 15 pins/constraints) | 2026-12-30 |

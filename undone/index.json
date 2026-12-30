@@ -41,11 +41,11 @@
       "original_bytes": 492,
       "module": "func_0800E268",
       "source": "undone/0800E268.c",
-      "source_sha256": "603ddc856be7e5b7e4275d1f32fa3773272ce6b645140bd15e259447ccae1f8d",
+      "source_sha256": "fa262f6670244bf515076a3b66269a63e0ff00dba65e03e7b00e290b1f8aa2dd",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; 456 bytes, 154 instructions differ.",
-      "blocker": "the row loop: the original re-reads the shape count with ldrh and keeps row << 16 as an induction variable (frame-count spill)",
-      "tried": "first reconstruction only"
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; full size (492 bytes) since lane 8, 119 instructions differ.",
+      "blocker": "the row loop: the original computes row << 16 once per iteration (GCSE keeps a copy in r5 for the increment, `(r5 + 0x10000) >> 16`, and the body indexes with `asrs #14` of it), so x moves to r8 and frame_count is spilled to sp; it also re-reads the shape count with ldrh + lsls/asrs where this source gets ldrsh. Here the increment recomputes row << 16",
+      "tried": "first reconstruction; 2026-12-30 (lane 8): State x/y as u16 and sign-extended sums kept in s32 temporaries (`sx = (s16)dx; sx += state->x; x = (s16)sx`, the same for y) give the original's lsls/asrs pairs; the increment written as `y = (s16)row, row = y + 1` with an int y (fold no longer shortens it to `row + 1`) reaches the full 492 bytes; a u16 `countdown` local for `--state->countdown` stored back as the restart frame (`strh r4`) and a block-local placed-frame pointer for the duration read (154 -> 119). Neutral or worse: `row = (s16)row + 1` in one expression, an s16 row, y assigned at the top of the body, the sum and narrowing in one statement"
     },
     {
       "address": "0x08046A4C",
