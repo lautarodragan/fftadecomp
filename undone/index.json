@@ -378,11 +378,10 @@
       "original_bytes": 8790,
       "module": "CoreStateGate_000B8414",
       "source": "undone/080B8414.c",
-      "source_sha256": "ff6ac6c07130781d2499bee33869f0b39acadc0a52c234f5d79c950de92e5086",
+      "source_sha256": "370ca101d8d5fc72795657962b0c2516cd036cba693f0de1d5d470630010ab05",
       "status": "unmatched_candidate",
-      "blocker": "no real candidate: the retained source is only a stack-metadata wrapper around AdvanceBattleSceneRecordBody, which exists nowhere; the original is one 8,790-byte function (frame 0x9C) and needs a fresh reconstruction",
-      "tried": "none",
-      "no_candidate": true
+      "blocker": "fresh plain-C reconstruction (lane 28, 2026-12-30): first draft from the disassembly; one function, a 37-way switch on the state stack in jump-table order (cases 16 and 17 sit between 12 and 13), panel slide macros, placement inlines; remaining differences are block layout, register allocation and spill slots",
+      "tried": "2026-12-30 (lane 28): first draft written from the disassembly; replaces the stack-metadata wrapper"
     },
     {
       "address": "0x08134B88",
