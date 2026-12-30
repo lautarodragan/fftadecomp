@@ -10,7 +10,15 @@
  * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
  *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
- *   with compiler pseudo 2091's refs doubled (4 -> 8, live 29)
+ *   with compiler pseudo 2091's refs doubled (4 -> 8, live 29) 2026-12-30
+ *   (lane 14): pseudo 2091 is the user variable draw_x of the second
+ *   UPDATE_PARTICLES expansion (case 6); two `do { } while (0)` levels around
+ *   its read give the probe's 282 with the pinned compiler and the full 4,460
+ *   bytes (one level 319; the same in the case-4 expansion 294 alone, 384-400
+ *   combined). diag_scan prio on that version: best single shift 276 (pseudos
+ *   2071/1680), so the rest is structural (frame-slot order, the trail + 88
+ *   hoist, block order); the nopin version still has the 4 READ_ACTOR_CELL
+ *   asm statements
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;

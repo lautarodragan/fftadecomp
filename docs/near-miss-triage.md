@@ -351,3 +351,19 @@ of 0x0807A094's 190 lines, and the remainder were two local source shapes.
 A probe result that names a compiler pseudo (GCSE's PRE/hoist registers,
 numbered above the user variables) cannot be retyped; raise or lower its
 rival instead.
+
+## Lane 14: prio-scan leads (2026-12-30)
+
+No new exact match; two WIP alternatives moved (both measured with the pinned
+compiler; the probes with tools/diag_scan.py):
+
+| Entry | Was | Now | What moved it |
+| --- | ---: | ---: | --- |
+| 0x081023E8.nopin | 426 | 142 | case 256 rewritten as readable plain C: field-by-field writes of DImode `Point` locals give the original's and/orr halfword merges, `from` written through a pointer keeps strh, a u8 `duration += 12`, the offset table copied as 12 + 4 bytes, and one `do { } while (0)` around the `last` stores (target outranks the spilled event parameter). Left: the order of GCSE's PRE copies before the bindings loop (frame 116 instead of 112); no single-pseudo or table-size lever on the rewrite |
+| 0x080AD66C.nopin | 403 | 282 | lane 13's "compiler pseudo 2091" is the user variable draw_x of the second particle-walk expansion: two `do { } while (0)` levels around its read reproduce the probe at the full 4,460 bytes. prio on the result: best 276, so the rest is structural; the 4 READ_ACTOR_CELL asm statements are still there |
+
+The diagnostic compiler's no-switch identity now holds for the whole
+selection: `build_completed.py --build-dir` with `tools/agbcc_diag`'s binary
+installed as `toolchain/agbcc` (old_agbcc unchanged) rebuilt all 5,586 modules
+(5,582 compiled by it) with zero cache hits, `whole_image_identical`, and `cmp`
+against the retail ROM passed.

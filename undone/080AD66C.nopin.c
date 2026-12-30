@@ -2,8 +2,8 @@
  * Range: [0x080AD66C, 0x080AE7D8), 4460 bytes
  * Status: unverified (mixed (4 asm statements, 0 pins/constraints); measured
  *   2026-12-30)
- * Score: 403 instructions off (4456 bytes generated; branch_target 84,
- *   inserted_or_deleted 191, opcode 8, register 65, register_and_slot 6,
+ * Score: 282 instructions off (4460 bytes generated; branch_target 47,
+ *   inserted_or_deleted 96, opcode 5, register 79, register_and_slot 6,
  *   stack_slot 49)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (13 instruction-bearing asm
@@ -11,7 +11,15 @@
  * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
  *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
- *   with compiler pseudo 2091's refs doubled (4 -> 8, live 29)
+ *   with compiler pseudo 2091's refs doubled (4 -> 8, live 29) 2026-12-30
+ *   (lane 14): pseudo 2091 is the user variable draw_x of the second
+ *   UPDATE_PARTICLES expansion (case 6); two `do { } while (0)` levels around
+ *   its read give the probe's 282 with the pinned compiler and the full 4,460
+ *   bytes (one level 319; the same in the case-4 expansion 294 alone, 384-400
+ *   combined). diag_scan prio on that version: best single shift 276 (pseudos
+ *   2071/1680), so the rest is structural (frame-slot order, the trail + 88
+ *   hoist, block order); the nopin version still has the 4 READ_ACTOR_CELL
+ *   asm statements
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;
@@ -80,7 +88,12 @@ int RetailCall_08099c1c(struct Actor *,int,int);
         : "l"(cell), "m"(*(cell))); observed_actor;})
 #define RANDOM_MOD(n) RetailCall_08142950((s16)RetailCall_08002804(),(n))
 /* Both native phase bodies contain this same inline row walk. No helper extraction. */
-#define UPDATE_PARTICLES(next_particle_label) { \
+/* Lever (lane 14): the second expansion wraps the Draw X read in two
+ * do { } while (0) levels (raises draw_x's weighted refs 4 -> 8, the
+ * pseudo diag_scan prio named; 403 -> 282 and the full 4,460 bytes). */
+#define W0(s) s
+#define W2(s) do{do{s}while(0);}while(0);
+#define UPDATE_PARTICLES(next_particle_label,W) { \
     u32 capacity = motion->capacity; \
     struct Particle *particle = motion->pool; \
     if (capacity != 0) { \
@@ -112,7 +125,7 @@ int RetailCall_08099c1c(struct Actor *,int,int);
             } \
             { int draw_x; int draw_y; \
             /* This is the separate fresh X observation after the screen join. */ \
-            draw_x=particle->x>>8; \
+            W(draw_x=particle->x>>8;); \
             draw_y=particle->y>>8; \
             alpha=-particle->fade; if(alpha>255)alpha-=255; \
             RetailCall_080018a0(particle->sprite,draw_x,draw_y,particle->flags, \
@@ -645,7 +658,7 @@ horizontal_complete:
             int scale_x=(s16)(RANDOM_MOD(257)+128);
             RetailCall_080018a0(data_08394560,primary_x,primary_y,0,0,0,0,2,0,scale_x,(s16)(RANDOM_MOD(257)+128),0,1);
         }
-        { UPDATE_PARTICLES(particle_case4_next); }
+        { UPDATE_PARTICLES(particle_case4_next,W0); }
         occupied=0;
         particle=motion->pool;
         for(ordinal=0;ordinal<motion->capacity;ordinal++,particle++) {
@@ -699,7 +712,7 @@ horizontal_complete:
                 }
             }
         }
-        { UPDATE_PARTICLES(particle_case6_next); }
+        { UPDATE_PARTICLES(particle_case6_next,W2); }
         if(occupied==0 && RetailCall_08099c64(motion->actor)) {
             RetailCall_08022854(motion->pool);motion->pool=0;
             RetailCall_0809836c(motion->actor,3,motion->direction,0);

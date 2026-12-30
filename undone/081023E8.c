@@ -5,8 +5,8 @@
  * Score: 26 instructions off (1888 bytes generated; inserted_or_deleted 24,
  *   register 2)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
- *   rewrite is needed before it can be selected (29 pinned locals; 426
- *   instructions off without them)
+ *   rewrite is needed before it can be selected (29 pinned locals; the
+ *   plain-C alternative undone/081023E8.nopin.c is 142 instructions off)
  * Tried: pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102
  *   pins/barriers at the same score (26). The 26 are one block: the original
  *   stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z
@@ -18,7 +18,24 @@
  *   with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio:
  *   pinned unchanged, nopin 426 -> 249 with user pseudo 111's refs doubled
  *   (`high_mask = 0xffff0000`, 3 refs, constant-equivalent); wrapping its set
- *   in `do { } while (0)` gives 322 at +6 bytes
+ *   in `do { } while (0)` gives 322 at +6 bytes 2026-12-30 (lane 14): nopin
+ *   rewritten as readable plain C for case 256 (426 -> 142): Point locals are
+ *   DImode (8 bytes, word aligned), so `first`/`last` written field by field
+ *   give the original's and/orr halfword merges; `from` written through a
+ *   `Point *p = &from` keeps the strh stores; u8 `duration = Divide(dist, 5);
+ *   duration += 12;` gives the `lsls #24; adds 0x0c000000; lsrs #24` form;
+ *   timing and buffers C/D read into locals before the offset copy; the
+ *   offset table copied as 12 + 4 bytes (a single 16-byte struct copy gives
+ *   `str [r1]` instead of `str [sp, #36]`); one `do { } while (0)` around the
+ *   `last` stores raises target's refs over event's (event spilled to sp+80,
+ *   target in r9: 235 -> 142). Left: the order of GCSE's PRE copies before
+ *   the bindings loop (original: &main, bufferA, &first, bufferB, &from,
+ *   &last; candidate: &first first and bufferB derived from &main + 140),
+ *   which swaps &first into r8 and spills bufferA (frame 116 instead of 112);
+ *   diag_scan prio and gcse on the rewrite: no single-pseudo or table-size
+ *   lever (best 141). Neutral or worse: a `sum` temporary or operand order
+ *   for the squares, main/bufferA as locals (237-270), more do-while levels
+ *   around `last` or around the dx/dy/dz reads (288-556)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;
