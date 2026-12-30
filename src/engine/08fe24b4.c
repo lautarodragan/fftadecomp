@@ -1,14 +1,21 @@
-/* func_08FE24B4: [0x08FE24B4, 0x08FE2614), 352 bytes; unmatched candidate
- * (fresh reconstruction, near-miss lane 2026-12-30): 352 bytes, 17
- * instructions differ, all one register swap: the original keeps the work
- * base in r8 and the fill byte in ip, this source the other way round.
- * The debug monitor's memory fill (command argument's low byte, length at
- * +0xC4): aligns to 32 bytes with halfwords, fills 32-byte blocks with
- * words (bytes in the 0x0E000000 save memory), then halfwords and a last
- * byte; a set abort halfword stops it with error -1.  Uses
- * asm/interfaces/08fe211c.s.  Declaration order, the work access form
- * and the fill byte's type did not change the swap; the label count
- * before it (src/engine/08fe2380.c etc. in one unit) did not either. */
+/* func_08FE24B4: [0x08FE24B4, 0x08FE2614), 352 bytes.  The debug
+ * monitor's memory fill (second monitor program; see
+ * include/abi/upstream/shubshub/headers-abf21d825bd8/debug_monitor.h): fills
+ * the work area's length of bytes from its address with the low byte of the
+ * command argument.  An odd start writes the high byte of its halfword;
+ * halfwords then align the address to 32 bytes; 32-byte blocks are filled
+ * with words (with bytes in the 0x0E000000 save memory) until a set abort
+ * halfword stops the fill with error -1; halfwords and a last low byte
+ * finish it.
+ *
+ * Source shapes the original shows:
+ * - the work area is addressed through an integer pointer, not the work
+ *   area's symbol: with the symbol the base and the fill byte come out in
+ *   each other's registers (r8 and ip);
+ * - the 32-byte block size is a local (kept in r7 for the compare, the
+ *   byte loop's bound and both steps);
+ * - the destination is volatile (each halfword is read back before its
+ *   byte is merged). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -26,13 +33,13 @@ typedef struct {
     u8 unknown_0C0[4];
     u32 length;
     u16 abort;
-} Work;
+} DebugMonitorWork_08FE24B4;
 
-extern Work DebugMonitorWork asm("g_debugMonitorWork09FE2000");
+#define DEBUG_MONITOR_WORK ((DebugMonitorWork_08FE24B4 *)0x09FE2000)
 
 void func_08FE24B4(void)
 {
-    Work *work = &DebugMonitorWork;
+    DebugMonitorWork_08FE24B4 *work = DEBUG_MONITOR_WORK;
     u8 value = work->argument;
     u32 length = work->length;
     u32 head;

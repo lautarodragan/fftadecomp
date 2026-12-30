@@ -148939,6 +148939,29 @@
       "binary_sha256": "4bc5020c90c1576f7a450b3d732a65e1ef45694210e1f382c84385f7d4db5fa8"
     },
     {
+      "name": "DebugMonitorPlantStep_FE176C",
+      "kind": "c",
+      "offset": 16652140,
+      "size": 164,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe176c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe176c.s",
+      "functions": [
+        {
+          "name": "func_08FE176C",
+          "offset": 16652140,
+          "size": 164
+        }
+      ],
+      "binary_sha256": "90f9c2737d63793109d017ce5e367c9eb800cd78a5a5cfb73c63272de274a039"
+    },
+    {
       "name": "DebugMonitorCondition_FE1810",
       "kind": "c",
       "offset": 16652304,
@@ -149107,6 +149130,28 @@
         }
       ],
       "binary_sha256": "6d6aca18e7721e945dba95c18005d6470f6a8c2ded36bf81b7319f65ccdc644a"
+    },
+    {
+      "name": "DebugMonitorFill_FE24B4",
+      "kind": "c",
+      "offset": 16655540,
+      "size": 352,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe24b4.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "functions": [
+        {
+          "name": "func_08FE24B4",
+          "offset": 16655540,
+          "size": 352
+        }
+      ],
+      "binary_sha256": "bc7c53bbcc70180d26bfda03549183ec4770150dd89fa5839afad83f4caf48d1"
     },
     {
       "name": "UpstreamEntry_FE2614",

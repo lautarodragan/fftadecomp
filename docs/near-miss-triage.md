@@ -157,8 +157,8 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE211C | 308 | debug monitor flash probe | **exact** (src/engine/08fe211c.c) |
 | 0x08FE2250 | 302 | flash erase, parameter blocks at the bottom | **exact** (src/engine/08fe2250.c) |
 | 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/engine/08fe2380.c) |
-| 0x08FE24B4 | 352 | memory fill | 17 instructions, one register swap (undone/) |
-| 0x08FE176C | 164 | step-breakpoint planter | 2 instructions, one load order (undone/) |
+| 0x08FE24B4 | 352 | memory fill | **exact** (src/engine/08fe24b4.c; integer work-area pointer) |
+| 0x08FE176C | 164 | step-breakpoint planter | **exact** (src/engine/08fe176c.c; integer work-area pointer, goto retry loop) |
 | 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 14, 26, 47 instructions; one shared store shape (undone/) |
 | 0x0800E268 | 492 | shape-table span renderer | 154 instructions (undone/) |
 | 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |

@@ -50087,6 +50087,15 @@
       "previous_source_sha256": "0cb874250d827d1efb305fcba7b1fa4ee4335d1c00fb0d660e266709e03ccccd"
     },
     {
+      "name": "DebugMonitorPlantStep_FE176C",
+      "entry": "0x08FE176C",
+      "source": "src/engine/08fe176c.c",
+      "domain": "engine",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "DebugMonitorCondition_FE1810",
       "entry": "0x08FE1810",
       "source": "src/engine/08fe1810.c",
@@ -50144,6 +50153,15 @@
       "name": "DebugMonitorFlashErase_FE2380",
       "entry": "0x08FE2380",
       "source": "src/engine/08fe2380.c",
+      "domain": "engine",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
+      "name": "DebugMonitorFill_FE24B4",
+      "entry": "0x08FE24B4",
+      "source": "src/engine/08fe24b4.c",
       "domain": "engine",
       "basis": "ownership_not_established",
       "previous_source": null,

@@ -277,16 +277,6 @@
       "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
     },
     {
-      "address": "0x08FE176C",
-      "rom_offset": 16652140,
-      "original_bytes": 164,
-      "module": "func_08FE176C",
-      "source": "undone/08FE176C.c",
-      "source_sha256": "8a64aa52808fbbf25b9b38900bde25f4342787b56caf2f58786d277897ed3ece",
-      "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor step-breakpoint planter; 164 bytes, 2 instructions differ (one load order); extra bindings and shapes in the file header."
-    },
-    {
       "address": "0x08FE1B04",
       "rom_offset": 16653060,
       "original_bytes": 964,
@@ -295,16 +285,6 @@
       "source_sha256": "7a899341d5c0c73a188668d388027646175df13444a385145643348e7aa8f691",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810."
-    },
-    {
-      "address": "0x08FE24B4",
-      "rom_offset": 16655540,
-      "original_bytes": 352,
-      "module": "func_08FE24B4",
-      "source": "undone/08FE24B4.c",
-      "source_sha256": "6cfd6a7f389f8de9941aaa4d3308a6573b4c8a4cc2d1deb5855cc8ddb4d6767e",
-      "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor memory fill; 352 bytes, 17 instructions differ, one register swap."
     }
   ],
   "without_retained_source": []
