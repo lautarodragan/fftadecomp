@@ -287,6 +287,26 @@
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor step-breakpoint planter; 164 bytes, 2 instructions differ (one load order); extra bindings and shapes in the file header."
     },
     {
+      "address": "0x08FE1810",
+      "rom_offset": 16652304,
+      "original_bytes": 224,
+      "module": "func_08FE1810",
+      "source": "undone/08FE1810.c",
+      "source_sha256": "2d03621a808a7a0731b5a90a7f07a7943d99276dfc1d4e59b19f6e6947974f81",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor condition test; exact when linked at the run address 0x09FE3810, blocked because modules link at their ROM address (jump table words); details in the file header."
+    },
+    {
+      "address": "0x08FE1B04",
+      "rom_offset": 16653060,
+      "original_bytes": 964,
+      "module": "func_08FE1B04",
+      "source": "undone/08FE1B04.c",
+      "source_sha256": "7a899341d5c0c73a188668d388027646175df13444a385145643348e7aa8f691",
+      "status": "unmatched_candidate",
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810."
+    },
+    {
       "address": "0x08FE24B4",
       "rom_offset": 16655540,
       "original_bytes": 352,
