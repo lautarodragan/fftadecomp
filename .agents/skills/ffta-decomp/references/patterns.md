@@ -90,6 +90,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | 0x0800C9E4 (268 B): a long-lived copy of a subexpression (`mov sl, r1` of `radius * 2`) placed right after the expression that computes it, where the candidate's PRE inserts the copy at the end of the block (or makes the variable the computation's destination) | Is the variable assigned the same expression *after* the use (`numerator = (radius * 2 + 1) << 16; double_radius = radius * 2;`)? CSE replaces the second `radius * 2` with the register of the first and leaves a plain copy in place | `double_radius = radius * 2; numerator = (double_radius + 1) << 16;` makes the pseudo the destination (4 off); no variable lets GCSE's PRE place the copy (10 off); a u16 variable adds extensions (28) |
 | 0x081023E8 (1,886 B), phases 261/262: `x = tween + source` with both operands halfword field loads; the original loads the tween value first, into r0 (`adds r1, r7, #0x20c; ldrh r0, [r8]; ldrh r1, [r1]; adds r0, r0, r1`) where `work->a.value + work->source.x` loads the source first | Write the *other* operand first: `work->source.x + work->a.value` gives the original's load order without the asm version's register pins and barriers (144 -> 113 with both phases) | Only these commutative halfword sums; in the same function `from.x = offsets[o].x + source->x` must keep the offset first (the swap is +91) |
 | 0x081023E8: a 16-byte local table copied as ldmia/stmia of 12 bytes and then `ldr r0, [r0]; str r0, [sp, #36]` (the tail word read through the advanced source pointer) | Copy through a walking pointer: `const Prefix12 *t = &Table.prefix; local.prefix = *t++; local.tail = *(const u32 *)t;`. Copying `Table.prefix` and `Table.tail` by name reloads the table address (`ldr r1, =Table; ldr r0, [r1, #12]`); a whole-struct copy stores the tail with `str [r1]` | |
+| 0x081023E8: before each `Root((a*a + b*b) << 8)` call the original sums into r1 and copies to r0 (`adds r1, r1, r0; lsls r1, #8; adds r0, r1, #0`) where the candidate sums straight into r0 | One variable for both radicands, with the shift as its own statement: `sum = dx*dx + dz*dz; sum <<= 8; flat = Root(sum) >> 4; sum = flat*flat; sum += dy*dy; sum <<= 8;` (114 -> 91) | Separate variables per radicand or the shift inside the argument: 114-164 |
 
 ## Register residuals and syntax
 
@@ -166,6 +167,13 @@ that changes *refs* or *live length* of the two rivals without changing code.
 `tools/regalloc_explain.py` prints both priorities; the greg dump's
 "Registers to be allocated in sorted order" lists the order. Statements that
 cross-jumping later merges still count: refs are measured before jump2.
+The greg dump's `;; N conflicts:` lines are printed *after* allocation:
+find_reg ORs every register it hands out into the hard-register conflicts
+of that allocno's rivals, so a hard register listed there may only mean a
+conflicting pseudo was given it, not that a local pseudo or hard register
+occupies it (0x081023E8: r4-r6 listed for every case-256 PRE copy, with no
+local pseudo in r6 in the range). Read the sorted order and the
+dispositions instead.
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
 | --- | --- | --- |

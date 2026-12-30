@@ -6,7 +6,7 @@
  *   register 2)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (29 pinned locals; the
- *   plain-C alternative undone/081023E8.nopin.c is 114 instructions off)
+ *   plain-C alternative undone/081023E8.nopin.c is 91 instructions off)
  * Tried: pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102
  *   pins/barriers at the same score (26). The 26 are one block: the original
  *   stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z
@@ -68,7 +68,17 @@
  *   the `source`/`target` pointers, refs or live length doubled), so no
  *   single-pseudo lever. Neutral or worse: a `Point *f = &first` alias in the
  *   helper (349), `do { } while (0)` around the first stores (177-253),
- *   `source->x + offset` operand order for `from` (205).
+ *   `source->x + offset` operand order for `from` (205). Later in lane 16:
+ *   114 -> 91 with one `sum` variable for both radicands (`sum = dx*dx +
+ *   dz*dz; sum <<= 8; flat = Root(sum) >> 4; sum = flat*flat; sum += dy*dy;
+ *   sum <<= 8; ...`): the sums land in r1 and are copied to r0 as in the
+ *   original; separate variables or the shift inside the argument keep the
+ *   sum in r0 (114-164). The squares' mul copies are reloads (r6/r2 here,
+ *   r2/r3 in the original), so they follow from r6 being a spill register
+ *   here, i.e. from &first not being in r6. Note for the next attempt: the
+ *   .greg 'conflicts' lines are printed after allocation (find_reg ORs each
+ *   allocated register into the conflicts of its rivals), so the r4/r5/r6
+ *   entries there are not evidence of a local pseudo in r6.
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;
