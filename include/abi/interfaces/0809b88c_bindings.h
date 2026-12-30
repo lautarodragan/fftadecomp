@@ -1,9 +1,11 @@
 #ifndef ABI_INTERFACES_0809B88C_BINDINGS_H
 #define ABI_INTERFACES_0809B88C_BINDINGS_H
-/* Context for the WIP draft undone/0809B88C.c (AdvanceBattleSceneRecordProgression).
- * Recreated 2026-12-30 from the draft's uses and the retail instructions;
+/* Context for src/unknown/0809b88c.c (AdvanceBattleSceneRecordProgression).
+ * Recreated 2026-12-30 from the function's uses and the retail instructions;
  * the record is the battle route record of 0x0809B470/0x0809B544
- * (node at +0, route points at +4, facing at +39). Diagnostic context only. */
+ * (node at +0, route points at +4, facing at +39). The globals are bound in
+ * asm/interfaces/0809b88c.s, the callees by address in
+ * asm/external_thumb_symbols.s. */
 typedef unsigned char record_u8;
 typedef unsigned short record_u16;
 typedef unsigned int record_u32;

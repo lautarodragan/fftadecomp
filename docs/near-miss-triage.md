@@ -691,3 +691,33 @@ with the original one (156); both are global, and the copies merge only
 if both get the same register. 156 is allocated first and skips r0-r2 in
 find_reg's pass 0 (`regs_someone_prefers`), so it takes r3 and 395 r1; the
 ROM has r1 in both. Tail variants (duration reads) are 111-115 (index.json).
+
+## Lane 27: 0x0809B88C exact in plain C (2026-12-30)
+
+0x0809B88C (AdvanceBattleSceneRecordProgression, 3,626 bytes plus 2 of
+trailing alignment, src/unknown/0809b88c.c) is exact in plain C. The range
+already lay inside the known-code denominator (the catalogue rows
+PushRecordState .. DirectionForDelta after it are its inlined helpers).
+Steps from lane 22's 951, scores as tools/quick_match.py counts them (the
+normalized hunk count of scratchpad hunks.py in brackets, which ignores
+shifted branch targets):
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| lane 22 | 951 [852] | |
+| pushes through inline helpers taking &state, new state stored by `SetStateAt(next, PushStateAt(...))` | 1386 [681] | `[sl,#2]` depth reads, the pushed state reused as a constant |
+| `38 != 3` pushes in the then-arm of cases 4-7 | 1249 [496] | cases 4/5 cross-jump into 6 and 7 as in the ROM |
+| node read in each expression (states 0, 12, 13, 18), state 9 `if (w > 0) w -= 1` | 1177 [479] | |
+| state 1's clear call reads the global back (no `workspace` local) | 564 [412] | |
+| saved position in x, limit test before the index read | 543 [388] | |
+| walk loop with goto exits, interpolation call in do-while(0), doubles | 432 [275] | the loop head stays on top; r6 local beats the state pointer in global.c's kick test |
+| state 3 sets state 4 (no push of 3), node stores through a union | 406 [250] | the ROM re-reads the node pointer after each halfword store |
+| state 1's allocation cast, block-local workspace reads and step deltas, remainder from the quotient, `w && --w`, saved_height declared before accumulated | 295 [168] | the cast forms the global's address before the call; spill slots follow declaration order |
+| limit swap through a block-local base and result, state 6/7 `+=` with the index in the store | 222 [129] | |
+| `/` for the sign and the height index (__divsi3), __fixdfsi conversions | 136 [52] | the libcall loads the divisor first; this fixed the reload rotation from state 22 on |
+| per-expression node reads in states 3/25/26, step deltas, table as array member | 117 [33] | |
+| state 2 `break` after the route check, block-local base for the speed block | exact | the jump straight to the shared return keeps reload inheritance of r6 |
+
+agbcc_diag GR_LOG (`KICK?` lines) found the state-pointer/r6 conflict; LA_REFS
+and LA_LEN on the locals or the state pointer reproduced the fix before the
+plain-C lever was found.

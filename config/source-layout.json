@@ -24221,6 +24221,15 @@
       "previous_source_sha256": "c48e387cd344e17dbb7f3e51c0813097ba20f1cf55548f1f585929083168342f"
     },
     {
+      "name": "AdvanceBattleSceneRecordProgression",
+      "entry": "0x0809B88C",
+      "source": "src/unknown/0809b88c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_0009C6B8",
       "entry": "0x0809C6B8",
       "source": "src/unknown/0809c6b8.c",

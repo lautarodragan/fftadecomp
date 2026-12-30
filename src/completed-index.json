@@ -30977,6 +30977,16 @@
       "upstream_source_sha256": "1486d5f28da7627d538a6e8730923b7dcb7d7672b76eb34af169e9d1e82371d1"
     },
     {
+      "name": "AdvanceBattleSceneRecordProgression",
+      "entry": "0x0809B88C",
+      "rom_offset": 637068,
+      "original_bytes": 3626,
+      "kind": "c",
+      "source": "src/unknown/0809b88c.c",
+      "source_sha256": "a5c4ad2a90e44f9b3f1306cad795d109159b135abef03489e18d55da4b50f737",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreFrontier_0009C6B8",
       "entry": "0x0809C6B8",
       "rom_offset": 640696,
@@ -67677,6 +67687,10 @@
       "sha256": "2fddbf4a6ad6c984727bee3348991bfe9e8d7d996f2cea136bdd23e3fb40b617"
     },
     {
+      "path": "asm/interfaces/0809b88c.s",
+      "sha256": "5654b0cc54807548f3903d6cb9f2d07f89a5a301012cc80b8251e1cf05272cc0"
+    },
+    {
       "path": "asm/interfaces/0809caf4.s",
       "sha256": "2927f0b351df6d69712aa140a2798370e887a9466f3fae0be7968835d7153bda"
     },
@@ -73647,6 +73661,10 @@
     {
       "path": "include/abi/interfaces/0809b470_bindings.h",
       "sha256": "a7be548540aa2dc9d285b226d21a28cc0092520006d60589025528db39f130fb"
+    },
+    {
+      "path": "include/abi/interfaces/0809b88c_bindings.h",
+      "sha256": "d045037b88f92af5ce937859be091d7d2bee82dea5b058113254b81489335679"
     },
     {
       "path": "include/abi/interfaces/0809c9e8_bindings.h",
@@ -88371,6 +88389,10 @@
     {
       "path": "src/unknown/0809b818.c",
       "sha256": "c48e387cd344e17dbb7f3e51c0813097ba20f1cf55548f1f585929083168342f"
+    },
+    {
+      "path": "src/unknown/0809b88c.c",
+      "sha256": "a5c4ad2a90e44f9b3f1306cad795d109159b135abef03489e18d55da4b50f737"
     },
     {
       "path": "src/unknown/0809c6b8.c",
