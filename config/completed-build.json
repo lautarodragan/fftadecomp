@@ -11378,6 +11378,33 @@
       "binary_sha256": "4b7ceb147f4abc9eff443c5926649876170d9ec718fd376182b44d87984947ab"
     },
     {
+      "name": "func_0800CBFC",
+      "kind": "c",
+      "offset": 52220,
+      "size": 142,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0800cbfc.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0800cbfc.s",
+      "external_exclude_symbols": [
+        "func_0800CBFC"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_0800CBFC",
+          "offset": 52220,
+          "size": 142
+        }
+      ],
+      "binary_sha256": "e24ec2eef3b5cf28fd27f4641d46a9417ba545a7140ab86fc069d608776c1151"
+    },
+    {
       "name": "func_0800CC8C",
       "kind": "c",
       "offset": 52364,

@@ -7,8 +7,8 @@ Statuses are computed by the script; scores are instructions off, as
 
 | Measure | Bytes | Share of known code |
 | --- | ---: | ---: |
-| **Exact (official)** | 1,264,780 | 93.907% |
-| Exact + WIP C (compiles and links; not official) | 1,296,358 | 96.252% |
+| **Exact (official)** | 1,264,922 | 93.908% |
+| Exact + WIP C (compiles and links; not official) | 1,296,356 | 96.241% |
 
 The second row is a progress indicator only: WIP C is never counted in
 an official coverage metric, and a WIP file leaves the tier only when it
@@ -17,9 +17,8 @@ matches and passes the normal gates.
 | Address | Size | Source | Status | Score | Form | Last change |
 | --- | ---: | --- | --- | ---: | --- | --- |
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2026-12-30 |
-| 0x0800C9E4 | 268 | undone/0800C9E4.c | unverified | 47 | plain C | 2026-12-30 |
-| 0x0800CAF0 | 268 | undone/0800CAF0.c | unverified | 26 | plain C | 2026-12-30 |
-| 0x0800CBFC | 144 | undone/0800CBFC.c | unverified | 14 | plain C | 2026-12-30 |
+| 0x0800C9E4 | 268 | undone/0800C9E4.c | unverified | 37 (was 47) | plain C | 2026-12-30 |
+| 0x0800CAF0 | 268 | undone/0800CAF0.c | unverified | 9 (was 26) | plain C | 2026-12-30 |
 | 0x0800E268 | 492 | undone/0800E268.c | unverified | 154 | plain C | 2026-12-30 |
 | 0x08046A4C | 12,756 | undone/08046A4C.c | does_not_compile | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0804DF08 | 254 | undone/0804DF08.c | unverified | 26 | plain C | 2026-12-30 |

@@ -3719,6 +3719,15 @@
       "previous_source_sha256": "ef8d6916f50e9ab04ad46b17355fbc25289ed357fadf8cd33ca798a726dd3dfe"
     },
     {
+      "name": "func_0800CBFC",
+      "entry": "0x0800CBFC",
+      "source": "src/unknown/0800cbfc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0800CC8C",
       "entry": "0x0800CC8C",
       "source": "src/unknown/0800cc8c.c",

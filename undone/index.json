@@ -17,11 +17,11 @@
       "original_bytes": 268,
       "module": "func_0800C9E4",
       "source": "undone/0800C9E4.c",
-      "source_sha256": "ec8f6c607639d6f0d764dde65999a35969e58bb43c228ed4c0ed7f0671ab4442",
+      "source_sha256": "92e40950672ddb7f060856622cdd411884ec95498fc7b5e79a892beafb2c6376",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: circular affine scanline profile; 260 bytes, 47 instructions differ (details in the file header).",
-      "blocker": "the else arm of the scale store: the original keeps separate stores per arm (division result in r1), this source shares one",
-      "tried": "operand order, casts, `/`, temporaries, ternary, inline helpers (patterns.md row for the affine trio)"
+      "blocker": "the scale store matches now; remaining: `radius * 2` is copied into sl right after the numerator (the original keeps it for the diameter) and the make_offsets block (screen_y read order, in-place `radius >>= 1`, the &line pointer at the start of the if block, see 0x0800CAF0)",
+      "tried": "operand order, casts, `/`, temporaries, ternary, inline helpers (patterns.md row for the affine trio) 2026-12-30 (lane 8): one `w` local for width and quotient (47 -> 37); the 0x0800CAF0 make_offsets spellings (screen_y local, in-place radius shift, `last`) give 256 bytes (58-63)"
     },
     {
       "address": "0x0800CAF0",
@@ -29,23 +29,11 @@
       "original_bytes": 268,
       "module": "func_0800CAF0",
       "source": "undone/0800CAF0.c",
-      "source_sha256": "fb6daae231c4183fdd5ff891d19126aef543db579894b2cb951cbe7d0d488187",
+      "source_sha256": "cf10577f0f358757957fa96ec428a056ec66edb398e0bba99d86d02656abe8de",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: elliptic affine scanline profile; 268 bytes, 26 instructions differ.",
-      "blocker": "same shared-store shape as 0x0800C9E4",
-      "tried": "as 0x0800C9E4"
-    },
-    {
-      "address": "0x0800CBFC",
-      "rom_offset": 52220,
-      "original_bytes": 144,
-      "module": "func_0800CBFC",
-      "source": "undone/0800CBFC.c",
-      "source_sha256": "d772942e65f77e16f71b5fdb2f77e78efe9c7ec55456a8c717ff5373df537b2c",
-      "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: third affine scanline profile; 140 bytes, 14 instructions differ, all in one store.",
-      "blocker": "same shared-store shape as 0x0800C9E4 (14 instructions, all in one store)",
-      "tried": "as 0x0800C9E4 2026-12-30: s32/u32/s16/u16/int prototypes for the divider and (s16), (u32), `/ 256` and temporary spellings of the shift: all 14."
+      "blocker": "the make_offsets block: the first func_080075CC call loads &line into r0 after the stack argument (not precomputed) and a fresh &line pointer is set in r6 at the start of the `if (count != 0)` block; here CSE keeps one &line pseudo across the call. With `last = diameter - 1` before `count` the diameter gets r0 (it needs priority over the count temporaries) but the subtraction moves ahead of the count",
+      "tried": "as 0x0800C9E4 2026-12-30 (lane 8): the scale store now matches (one `w` local for the width and the scaled quotient, as in the exact 0x0800CBFC); a `screen_y` local read before `offsets`; `last = diameter - 1` before `count` (26 -> 9); `func_080076A0((LineState *)angle)`; neutral or worse: offsets before top (27), `angle = &line.x` first in the block (20), a block-local `LineState *l` (22), `line.x` read directly (27), a `LineState *state = &line` for the first call (13, CSE keeps it), line declared before spans (33), diameter as s32/u32 or `diameter--` (9-14), `count = top + diameter` (14)"
     },
     {
       "address": "0x0800E268",
