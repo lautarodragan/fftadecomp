@@ -145,8 +145,9 @@ def main():
                         help='do not link asm/external_thumb_symbols.s (modules with external_symbols: false)')
     parser.add_argument('--trailing', type=int, default=0, help='drop this many generated alignment bytes')
     parser.add_argument('--work', default=str(ROOT / 'build/quick-match'))
-    parser.add_argument('--compiler', default='agbcc', choices=['agbcc', 'old_agbcc'],
-                        help='old_agbcc only for library modules with a recorded profile')
+    parser.add_argument('--compiler', default='agbcc', choices=['agbcc', 'old_agbcc', 'agbcc_diag'],
+                        help='old_agbcc only for library modules with a recorded profile; '
+                             'agbcc_diag (tools/agbcc_diag) only for diagnosis, never for a match claim')
     parser.add_argument('--cflag', action='append', default=[],
                         help='extra compiler flag, only to check a recorded library profile')
     parser.add_argument('--max-lines', type=int, default=200)

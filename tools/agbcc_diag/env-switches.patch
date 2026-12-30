@@ -1,0 +1,51 @@
+--- a/gcse.c
++++ b/gcse.c
+@@ -2318,6 +2318,8 @@
+      Making it an odd number is simplest for now.
+      ??? Later take some measurements.  */
+   expr_hash_table_size |= 1;
++  if (getenv ("GCSE_HSIZE")) expr_hash_table_size = atoi (getenv ("GCSE_HSIZE"));
++  if (getenv ("GCSE_HLOG")) fprintf (stderr, "HSIZE %d cuid %d\n", expr_hash_table_size, n_insns);
+   n = expr_hash_table_size * sizeof (struct expr *);
+   expr_hash_table = (struct expr **) gmalloc (n);
+ }
+--- a/local-alloc.c
++++ b/local-alloc.c
+@@ -308,6 +308,9 @@
+   /* Promote REG_EQUAL notes to REG_EQUIV notes and adjust status of affected
+      registers.  */
+   update_equiv_regs ();
++  if (getenv ("LA_DBL")) { int r_ = atoi (getenv ("LA_DBL")); REG_LIVE_LENGTH (r_) *= 2; }
++  if (getenv ("LA_LEN")) { int r_, l_; sscanf (getenv ("LA_LEN"), "%d:%d", &r_, &l_); REG_LIVE_LENGTH (r_) = l_; }
++  if (getenv ("LA_REFS")) { int r_, l_; sscanf (getenv ("LA_REFS"), "%d:%d", &r_, &l_); REG_N_REFS (r_) = l_; }
+ 
+   /* This sets the maximum number of quantities we can have.  Quantity
+      numbers start at zero and we can have one for each pseudo.  */
+@@ -849,7 +852,9 @@
+ 	    {
+ 	      /* Note that the statement below does not affect the priority
+ 		 in local-alloc!  */
++	      if (!(getenv ("LA_NODBL") && atoi (getenv ("LA_NODBL")) == regno))
+ 	      REG_LIVE_LENGTH (regno) *= 2;
++	      if (getenv ("LA_DBLLOG")) fprintf (stderr, "DBL %d insn %d\n", regno, INSN_UID (insn));
+ 
+ 
+ 	      /* If the register is referenced exactly twice, meaning it is
+--- a/cse.c
++++ b/cse.c
+@@ -869,6 +869,7 @@
+ 		      && (uid_cuid[REGNO_LAST_UID (new)]
+ 			  > uid_cuid[REGNO_LAST_UID (firstr)]))))))
+     {
++      if (getenv ("CSE_SWAPLOG")) fprintf (stderr, "EQV first new %d old %d firstr %d newlast %d firstrlast %d blk %d..%d\n", new, old, firstr, uid_cuid[REGNO_LAST_UID (new)], uid_cuid[REGNO_LAST_UID (firstr)], cse_basic_block_start, cse_basic_block_end);
+       reg_prev_eqv[firstr] = new;
+       reg_next_eqv[new] = firstr;
+       reg_prev_eqv[new] = -1;
+@@ -7554,6 +7555,7 @@
+ 	{
+ 	  rtx dest = SET_DEST (sets[0].rtl);
+ 	  rtx note = find_reg_note (prev, REG_EQUIV, NULL_RTX);
++	  if (getenv ("CSE_SWAPLOG")) fprintf (stderr, "SWAP insn %d prev %d dest %d src %d blk %d..%d\n", INSN_UID (insn), INSN_UID (prev), REGNO (dest), REGNO (SET_SRC (sets[0].rtl)), cse_basic_block_start, cse_basic_block_end);
+ 
+ 	  validate_change (prev, & SET_DEST (PATTERN (prev)), dest, 1);
+ 	  validate_change (insn, & SET_DEST (sets[0].rtl),
