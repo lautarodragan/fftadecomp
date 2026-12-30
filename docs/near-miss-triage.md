@@ -35,7 +35,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x0806F994 | 296 | 2 | 0 / 0 / 0 / 2 / 0 | **exact** (post-store re-read through a u8 local) |
 | 0x080198D4 | 280 | 4 | 2 / 0 / 0 / 2 / 0 | 5: mask copy fixed (`(s16)glyph`), ORRS destination remains |
 | 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | unchanged |
-| 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | candidate pins registers; unchanged |
+| 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | **exact** pure C (inline clear helper, returned count; second lane) |
 | 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | **exact** (sibling's statement-per-partial byte assembly, macro helper) |
 | 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8, same size, only 5 spill slots ordered differently (GCSE PRE order) |
 | 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | unchanged |
@@ -126,3 +126,20 @@ Details of what was used in this lane:
 - A `.LCn` sweep: prefix the candidate with a separate-section function that
   forces N constant labels (see patterns.md, "Constant-pool label
   numbering").
+
+## Second lane (same day)
+
+- `Object_08000EC8`: [0x08000EC8, 0x080012BC) compiled as one translation
+  unit; 0x08001244 exact (+120 B). Imports stay credited per function
+  (`upstream_functions`).
+- 0x080B3150 rewritten in pure C from its pinned candidate (+540 B).
+- Tried without a match (time-boxed): 0x080A12FC (GCSE slot order),
+  0x080198D4, 0x080018A0 (permuter hints changed semantics), 0x0807D240,
+  0x0804DF08, 0x0813B2A8 (106 instructions, register allocation),
+  0x080D241C (`goto fail` to share the first failure block makes agbcc drop
+  the whole switch: do not use), 0x080AF230 / 0x080AD66C / 0x0806D664 /
+  0x081023E8 / 0x0807C28C with their pins stripped (291 to 426 instructions
+  off; even the pinned versions are 136 to 318 off), 0x080EBB58 (stripping
+  its pins makes agbcc fail on the remaining operand constraints), and the
+  lost-header 0x0809B88C / 0x080A23B8 (about 1,900 and 3,600 instructions
+  off). The rest of the mixed pool is multi-hour work per function.
