@@ -450,6 +450,7 @@ US-0000DE20-000020,Buffer55_0000DE20,56864,0x0800DE20,0x0800DE21,0x0800DE40,32,t
 US-0000DE40-000022,Buffer55_0000DE40,56896,0x0800DE40,0x0800DE41,0x0800DE62,34,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/Buffer55_0000DE40.s
 US-0000DE64-00000C,Buffer55_0000DE64,56932,0x0800DE64,0x0800DE65,0x0800DE70,12,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/Buffer55_0000DE64.s
 US-0000DE70-00004E,Buffer55_0000DE70,56944,0x0800DE70,0x0800DE71,0x0800DEBE,78,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/Buffer55_0000DE70.s
+US-0000E268-0001EC,func_0800E268,57960,0x0800E268,0x0800E269,0x0800E454,492,thumb,declared_function,unclassified,unclassified,c,unassessed,
 US-000105B8-00000C,CoreFrontier_000105B8,67000,0x080105B8,0x080105B9,0x080105C4,12,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_000105B8.s
 US-000105C4-000196,CoreDependency29_000105C4,67012,0x080105C4,0x080105C5,0x0801075A,406,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_29/CoreDependency29_000105C4.s
 US-0001075C-00006C,CountObjectAnimationSteps,67420,0x0801075C,,0x080107C8,108,unknown,module_span,unclassified,unclassified,c,unassessed,
@@ -3419,8 +3420,7 @@ US-000D2300-00007E,GetMissionRewardWeightBonus,860928,0x080D2300,,0x080D237E,126
 US-000D237E-000002,CompilerAlignmentPadding,861054,0x080D237E,,0x080D2380,2,data,data_or_alignment,unclassified,unclassified,c,unassessed,
 US-000D2380-00009A,SelectMissionRewardGroupRoot,861056,0x080D2380,,0x080D241A,154,unknown,declared_function,missions,missions,c,published_exact,
 US-000D241A-000002,CompilerAlignmentPadding,861210,0x080D241A,,0x080D241C,2,data,data_or_alignment,unclassified,unclassified,c,unassessed,
-US-000D241C-000404,SelectWeightedMissionReward,861212,0x080D241C,,0x080D2820,1028,unknown,declared_function,unclassified,unclassified,c,unassessed,
-US-000D2820-000008,CompilerLiteralPool,862240,0x080D2820,,0x080D2828,8,data,data_or_alignment,unclassified,unclassified,c,unassessed,
+US-000D241C-0005B8,SelectWeightedMissionReward,861212,0x080D241C,0x080D241D,0x080D29D4,1464,thumb,declared_function,unclassified,unclassified,c,unassessed,
 US-000D2BF4-0000CE,CoreDependency29_000D2BF4,863220,0x080D2BF4,0x080D2BF5,0x080D2CC2,206,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_29/CoreDependency29_000D2BF4.s
 US-000D2CC4-000090,CoreClosure31_000D2CC4,863428,0x080D2CC4,0x080D2CC5,0x080D2D54,144,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_31_32/CoreClosure31_000D2CC4.s
 US-000D2D54-00008C,CoreFrontier_000D2D54,863572,0x080D2D54,0x080D2D55,0x080D2DE0,140,thumb,declared_function,missions,missions,c,published_exact,asm/core_frontier_26/CoreFrontier_000D2D54.s

@@ -614,3 +614,20 @@ dropped out; it is inside a catalogue row anyway. Denominator 1,351,398 ->
 catalogue row) is two exact Thumb modules (OriginalGameplayDependency_000D29D4
 and _000D2AD0), already counted through their spans. Still outside: the
 debug monitor's ARM program at 0x08FE2000 (284 B), which has no undone entry.
+
+## Lane 25: function catalogue rows for known code (2026-12-30)
+
+data/functions.csv and data/functions.json (the contributor page's copy)
+now agree with the known-code evidence: the two rows
+`US-000D241C-000404 SelectWeightedMissionReward` (1,028 B) and
+`US-000D2820-000008 CompilerLiteralPool` (8 B, which is code inside the
+function) are replaced by one Thumb row `US-000D241C-0005B8` (1,464 B, to
+0x080D29D4), and 0x0800E268 gets the row `US-0000E268-0001EC func_0800E268`
+(492 B). No tool writes these files; the identity is
+`US-<offset>-<size>`, so a corrected span is a new identity. Both rows stay
+`unassessed` until their code is exact. tests/test_function_catalogue.py
+checks identities against spans, that rows are sorted and disjoint, that the
+JSON mirrors the CSV's spans, and that every undone/ candidate with a
+`known_code` field has a row of exactly its span. The catalogue is the
+historical manifest: published modules outside it (about 950, e.g.
+src/unknown/0800e1a0.c) still have no row; the denominator does not read it.
