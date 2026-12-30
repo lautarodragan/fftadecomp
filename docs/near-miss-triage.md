@@ -631,3 +631,20 @@ JSON mirrors the CSV's spans, and that every undone/ candidate with a
 `known_code` field has a row of exactly its span. The catalogue is the
 historical manifest: published modules outside it (about 950, e.g.
 src/unknown/0800e1a0.c) still have no row; the denominator does not read it.
+
+### Lane 25: near misses (2026-12-30)
+
+| Candidate | Before | After | What changed |
+| --- | --- | --- | --- |
+| 0x080D241C | 182 | 83 | the row draw and unit build as a static inline helper returned by the entry function (the `return 0`s now cross-jump into the early copy, as in the ROM), u8 weight |
+| 0x0800E268 | 119 | 113 | volatile `count` read into a u16 local in the loop condition (ldrh + lsls/asrs), the row loop's variables in their own block (the ROM's frame and spill) |
+| 0x08134B88 | 30 | 30 | minimize_pins removes none of its 150 sites; a mechanical plain-C version is 373 off |
+
+0x080D241C's remaining difference is one register: CSE ties `previous`
+to `weight` at the copy `previous = weight`, so the ROM's caller-saved
+previous (r2, stored at sp+52, frame 56) does not appear. 0x0800E268's
+loop layout (entry `count > 0`, `b.n` into the bottom checks) appears when
+the whole loop is a static inline helper, but that version has one live
+value fewer (472 bytes); in the function body the entry copy of the
+checks gets other temporaries and is not cross-jumped. 0x08134B88 needs a
+structural plain-C rewrite before the GCSE levers can be tried pin-free.

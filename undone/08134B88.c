@@ -19,7 +19,17 @@
  *   2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse:
  *   30 -> 26 at 13 of 178 forced sizes (273, 279, 285, 289, ...; natural
  *   443): 4 lines are GCSE pseudo order, the rest is held by the pins; prio:
- *   unchanged
+ *   unchanged 2026-12-30 (lane 25): tools/minimize_pins.py on the current
+ *   form removes none of its 150 sites without a worse score (450 compiles);
+ *   a mechanical plain-C version (every pin and empty barrier dropped, each
+ *   of the 19 instruction asm statements replaced by the C it computes: the
+ *   ldrh as a field read, the add pairs as additions, the movs as
+ *   assignments, the asr as `(int)x >> 6`) compiles to 1,624 bytes, 373 off
+ *   (inserted_or_deleted 184, branch_target 75, register 70, opcode 35,
+ *   stack_slot 9): the goto layout that the asm form follows is not what
+ *   agbcc builds from plain C, so a pin-free candidate needs a structural
+ *   rewrite (natural loops and switch) before the GCSE table-size and
+ *   pseudo-number levers apply
  * WIP-STATUS-END */
 #ifndef ACTION_RULE_SELECTION_INTERFACES_H
 #define ACTION_RULE_SELECTION_INTERFACES_H
