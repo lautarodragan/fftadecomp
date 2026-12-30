@@ -35,7 +35,19 @@
  *   diag_scan prio and gcse on the rewrite: no single-pseudo or table-size
  *   lever (best 141). Neutral or worse: a `sum` temporary or operand order
  *   for the squares, main/bufferA as locals (237-270), more do-while levels
- *   around `last` or around the dx/dy/dz reads (288-556)
+ *   around `last` or around the dx/dy/dz reads (288-556) 2026-12-30 (lane
+ *   15): the PRE copy order is reproduced (main, bufferA, &first, bufferB,
+ *   &from, &last) by (1) building `first` inside an inline helper
+ *   `StartFirstMotion(void **main, void *buffer, const Point *source, void
+ *   *node)` that calls Motion (its parameters are evaluated, so their
+ *   expressions get GCSE indices, before the first.z read-modify-write
+ *   creates the &first copy: GCSE inserts the PRE copies in expression-index
+ *   order and numbers them in hash-bucket order) and (2) reading `buffer_b =
+ *   work->bufferB;` into a local before `p = &from`. Score 144-146 (bufferB
+ *   is no longer derived from &main + 140), but the allocation still differs:
+ *   the candidate keeps &first in r8 and spills bufferA (frame 116);
+ *   diag_scan prio on it: best single shift 139 (pseudo 240 refs halved). Not
+ *   kept
  * WIP-STATUS-END */
 /* Readable plain-C rewrite of the motion-start phase (case 256; lane 14).
  * The other phases are still the earlier transliteration. Notes: a Point

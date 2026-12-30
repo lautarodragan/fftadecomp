@@ -403,3 +403,23 @@ patterns.md (Expression shape, Local frame layout).
 Also removed: `d7/wp` and `e8/wr*`, quick_match work directories that lane 14
 committed by mistake (they held build products and the original bytes of
 those ranges). Give `--work` an absolute path outside the checkout.
+
+Follow-ups probed in the same lane (no new match):
+
+- 0x081023E8.nopin (142): the PRE copy order before the bindings loop is a
+  matter of GCSE expression indices. GCSE inserts the PRE copies in index
+  order (first appearance as a SET source in the insn stream) and numbers
+  the new pseudos in hash-bucket order; the candidate's `first.z`
+  read-modify-write creates the &first address copy before the Motion
+  arguments. Building `first` in an inline helper that takes `&work->main`
+  and `work->bufferA` as parameters, plus `buffer_b = work->bufferB;` read
+  before `p = &from`, gives the original order (main, bufferA, &first,
+  bufferB, &from, &last) and removes the `&main + 140` derivation, but the
+  score is 144-146: &first still takes r8 and bufferA is spilled (frame
+  116). diag_scan prio on that version: best 139. Recorded in
+  undone/index.json, not kept.
+- 0x080AD66C.nopin (282): the four READ_ACTOR_CELL asm reads and the ldrsb
+  asm are not needed (plain `motion->actor->x` and `motion->trail_dx` give
+  identical output); two one-instruction asm statements remain
+  (`trail_array = flags + 4`, which CSE folds to motion + 68 in every C
+  spelling tried, and the clamp copy before `horizontal->position = ...`).

@@ -18,7 +18,14 @@
  *   combined). diag_scan prio on that version: best single shift 276 (pseudos
  *   2071/1680), so the rest is structural (frame-slot order, the trail + 88
  *   hoist, block order); the nopin version still has the 4 READ_ACTOR_CELL
- *   asm statements
+ *   asm statements 2026-12-30 (lane 15): nopin without READ_ACTOR_CELL (the
+ *   four actor reads are plain `motion->actor->x` etc.) and without the ldrsb
+ *   asm (`int x_direction = motion->trail_dx;`): the same 282, identical
+ *   output. Two one-instruction asm statements are left: `trail_array = flags
+ *   + 4` (any C spelling, `&motion->trails` or casts of `flags + 4`, is
+ *   folded by CSE to motion + 68: 480 off, +4 bytes) and the clamp copy `add
+ *   %0, %1, #0` before `horizontal->position = ...` (plain assignment 426,
+ *   re-reading `motion->horizontal.limit` 382)
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;

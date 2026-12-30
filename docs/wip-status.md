@@ -32,7 +32,7 @@ matches and passes the normal gates.
 | 0x080A23B8 | 5,056 | undone/080A23B8.c | does_not_compile | - | plain C | 2026-12-30 |
 | 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.c | unverified | 156 | mixed (4 asm statements, 10 pins/constraints) | 2026-12-30 |
-| 0x080AD66C | 4,460 | undone/080AD66C.nopin.c | unverified | 282 | mixed (4 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x080AD66C | 4,460 | undone/080AD66C.nopin.c | unverified | 282 | mixed (2 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 170 | mixed (25 asm statements, 46 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 674 | mixed (6 asm statements, 0 pins/constraints) | 2026-12-30 |
