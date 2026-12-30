@@ -41,11 +41,11 @@
       "original_bytes": 144,
       "module": "func_0800CBFC",
       "source": "undone/0800CBFC.c",
-      "source_sha256": "34f7990cfe973c4bd25289596702a740102b9540af6f0c5bab55587d4b3c1832",
+      "source_sha256": "d772942e65f77e16f71b5fdb2f77e78efe9c7ec55456a8c717ff5373df537b2c",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: third affine scanline profile; 140 bytes, 14 instructions differ, all in one store.",
       "blocker": "same shared-store shape as 0x0800C9E4 (14 instructions, all in one store)",
-      "tried": "as 0x0800C9E4"
+      "tried": "as 0x0800C9E4 2026-12-30: s32/u32/s16/u16/int prototypes for the divider and (s16), (u32), `/ 256` and temporary spellings of the shift: all 14."
     },
     {
       "address": "0x0800E268",
@@ -84,11 +84,11 @@
       "original_bytes": 254,
       "module": "CoreRegion_0004DF08",
       "source": "undone/0804DF08.c",
-      "source_sha256": "eede8e3057aa32f68a60c7f02b63b1e3808cf298b6c5e0476bdafc984f133031",
+      "source_sha256": "f4122fe3c0b494e470a20b473456aa44e1b70e39926c6d6d3498dce96c505efe",
       "status": "unmatched_candidate",
       "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header).",
       "blocker": "a one-register shift of index/following/offset (r0/r2/r3 instead of r2/r3/r4)",
-      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction); 2026-12-30: current before following, the sibling 0x08006720's `index + 1 < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58 off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because nothing excludes r0/r1 for it; the original's index sits in r2, so some value or hard register must be live in r0/r1 across the loop entry there"
+      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction); 2026-12-30: current before following, the sibling 0x08006720's `index + 1 < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58 off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because nothing excludes r0/r1 for it; the original's index sits in r2, so some value or hard register must be live in r0/r1 across the loop entry there 2026-12-30: current-first with an inline `GetKey(blend, index)` helper (any of three spellings), a block-local keys pointer, if-assigned next: 41-50 off. The original's index is in r2 because r1 is occupied while it lives: the entry block's `mov r1, r9` copy of blend is reused for `next = blend + offset` after the branch (reload inheritance), which needs `following` out of r2; no source shape tried gives the index a conflict with r1."
     },
     {
       "address": "0x0806D664",
@@ -150,11 +150,11 @@
       "original_bytes": 1592,
       "module": "CoreScene34_0007A094",
       "source": "undone/0807A094.c",
-      "source_sha256": "e96672ca4effa99e29d646ad263d023f2de5baa76218416cf1cf6ab04f1a0b4d",
+      "source_sha256": "26ab520684b1fcc4a24a75c0f2739081e819c2ea9f7631eb4041a1559cf17880",
       "status": "unmatched_candidate",
       "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618). Later: the sibling source with `first` scoped to the unfiltered branch and extra_phase pinned to r9 reproduces all five mode arms except scratch registers, but its output loops then diverge (indexed bank rows, re-read item bytes); swapping in loops written from the disassembly brings the arms back to the q.c state. No combination converged.",
       "blocker": "register allocation only, 36 bytes short (plain C, 209 instructions off): extra_count gets sl where the original has r9, because the filtered loop's `unavailable` (refs 6, live 50, priority 2400) is allocated before it (refs 14, live 186, priority 2258) and takes r9; the original then keeps the save base (inventory - 0x1940) in sl for the flags test, the candidate rematerializes &g_state + 0x2FC1",
-      "tried": "sibling 0x080799C0 shape (88%), per-arm save base; 2026-12-30: the sibling's own pins reduced to extra_phase(r10), root(r4)+barrier and two `total` barriers (arms 3 and 4) with the sibling still exact, the r0 eligibility pin replaced by `u32 r = f(); u = 1; u &= r;`; without those remaining pins the sibling is 156 bytes short, so the target needs the same unknown source shape. `first` at function scope vs. only in the unfiltered branch (the first keeps both arm bases on the sibling), `total = collect(...); inventory_count = total;`, natural `total = a + b` after the arms, s32 counts, chained root assignment: all worse; 2026-12-30 (second pass): the sibling's two plain-C facts (per-arm `total += extra_count` with s32 extra_count, one function-scope `row` for both loops) took the plain C from 486 to 209 and made it the primary; then function-scope `unavailable` (263), function-scope equipped/quantity (209), u8/u16/u32 `unavailable` (209), unsampled loop-2 reads as in the sibling (307), `first` at function scope (228) or before the flags test (215); 2026-12-30 (third pass): `unavailable` in the filtered loop crosses the helper call (set before it), which is why it competes for r9; assigning it after the call (or `unavailable = equipped >= quantity`) takes it off the call and changes the whole tail (498). A function-scope `SaveInventory *save` for the flags test: assigned before the first collect in every arm 211, between the two collects 428, after them 209, used for the collects too 499. Needed: extra_count priority above 2400 (one more weighted ref, 15 instead of 14, or a live length below 175) or `unavailable` below 2258 (refs 5 or a life of 54+)",
+      "tried": "sibling 0x080799C0 shape (88%), per-arm save base; 2026-12-30: the sibling's own pins reduced to extra_phase(r10), root(r4)+barrier and two `total` barriers (arms 3 and 4) with the sibling still exact, the r0 eligibility pin replaced by `u32 r = f(); u = 1; u &= r;`; without those remaining pins the sibling is 156 bytes short, so the target needs the same unknown source shape. `first` at function scope vs. only in the unfiltered branch (the first keeps both arm bases on the sibling), `total = collect(...); inventory_count = total;`, natural `total = a + b` after the arms, s32 counts, chained root assignment: all worse; 2026-12-30 (second pass): the sibling's two plain-C facts (per-arm `total += extra_count` with s32 extra_count, one function-scope `row` for both loops) took the plain C from 486 to 209 and made it the primary; then function-scope `unavailable` (263), function-scope equipped/quantity (209), u8/u16/u32 `unavailable` (209), unsampled loop-2 reads as in the sibling (307), `first` at function scope (228) or before the flags test (215); 2026-12-30 (third pass): `unavailable` in the filtered loop crosses the helper call (set before it), which is why it competes for r9; assigning it after the call (or `unavailable = equipped >= quantity`) takes it off the call and changes the whole tail (498). A function-scope `SaveInventory *save` for the flags test: assigned before the first collect in every arm 211, between the two collects 428, after them 209, used for the collects too 499. Needed: extra_count priority above 2400 (one more weighted ref, 15 instead of 14, or a live length below 175) or `unavailable` below 2258 (refs 5 or a life of 54+) 2026-12-30: a separate index for the filtered loop (`j`, or `k` for the first) 198 (from 209); `row->unavailable = equipped >= quantity` without the local changes the whole function (498).",
       "alternatives": [
         {
           "source": "undone/0807A094.asm.c",
@@ -512,11 +512,11 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "9b9a7a9fdda3ddcbad705fd7c5b91ceb83e977285ef0c8ebb63ebc9642caebbf",
+      "source_sha256": "89f77d421594b6ae2f264b39e1a5dc22b999a67bcf6236e1aba3130b7fe14ddc",
       "status": "unmatched_candidate",
       "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment.",
       "blocker": "the shared failure block for the first `return 0`, the `previous` spill across the random call (frame 56 vs 52) and the draw-loop registers",
-      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use)",
+      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use) 2026-12-30: in the draw loop CSE makes `previous` the canonical register of `previous = weight` (make_regs_eqv prefers the copy when it lives longer), so `weight + bonus` reads previous and weight dies at the copy; the original keeps weight in r4 across both calls and previous in r2 with caller-save stores (sp+52, frame 56). An int weight with a u16 previous gives 189; for/do/goto spellings of the loop 194-234; `u32 limit = weight + bonus` before the calls restores the 56-byte frame and r9 for the row (201).",
       "quick_match_args": [
         "--sup",
         "undone/bindings/080D241C.s"

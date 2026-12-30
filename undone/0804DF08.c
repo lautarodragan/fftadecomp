@@ -12,6 +12,13 @@
  *   off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because
  *   nothing excludes r0/r1 for it; the original's index sits in r2, so some
  *   value or hard register must be live in r0/r1 across the loop entry there
+ *   2026-12-30: current-first with an inline `GetKey(blend, index)` helper
+ *   (any of three spellings), a block-local keys pointer, if-assigned next:
+ *   41-50 off. The original's index is in r2 because r1 is occupied while it
+ *   lives: the entry block's `mov r1, r9` copy of blend is reused for `next =
+ *   blend + offset` after the branch (reload inheritance), which needs
+ *   `following` out of r2; no source shape tried gives the index a conflict
+ *   with r1.
  * WIP-STATUS-END */
 /* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a

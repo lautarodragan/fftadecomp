@@ -6,7 +6,14 @@
  * Blocker: the shared failure block for the first `return 0`, the `previous`
  *   spill across the random call (frame 56 vs 52) and the draw-loop registers
  * Tried: `goto fail` to share the block (agbcc then drops the whole switch:
- *   do not use)
+ *   do not use) 2026-12-30: in the draw loop CSE makes `previous` the
+ *   canonical register of `previous = weight` (make_regs_eqv prefers the copy
+ *   when it lives longer), so `weight + bonus` reads previous and weight dies
+ *   at the copy; the original keeps weight in r4 across both calls and
+ *   previous in r2 with caller-save stores (sp+52, frame 56). An int weight
+ *   with a u16 previous gives 189; for/do/goto spellings of the loop 194-234;
+ *   `u32 limit = weight + bonus` before the calls restores the 56-byte frame
+ *   and r9 for the row (201).
  * WIP-STATUS-END */
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop

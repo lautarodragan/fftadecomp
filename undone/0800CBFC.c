@@ -5,7 +5,9 @@
  *   inserted_or_deleted 9, opcode 2, register 2)
  * Blocker: same shared-store shape as 0x0800C9E4 (14 instructions, all in one
  *   store)
- * Tried: as 0x0800C9E4
+ * Tried: as 0x0800C9E4 2026-12-30: s32/u32/s16/u16/int prototypes for the
+ *   divider and (s16), (u32), `/ 256` and temporary spellings of the shift:
+ *   all 14.
  * WIP-STATUS-END */
 /* func_0800CBFC: [0x0800CBFC, 0x0800CC8C), 144 bytes; unmatched candidate
  * (fresh reconstruction, near-miss lane 2026-12-30): 140 bytes, 14

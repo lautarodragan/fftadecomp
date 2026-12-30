@@ -25,7 +25,18 @@
  *   function-scope `unavailable` (263), function-scope equipped/quantity
  *   (209), u8/u16/u32 `unavailable` (209), unsampled loop-2 reads as in the
  *   sibling (307), `first` at function scope (228) or before the flags test
- *   (215)
+ *   (215); 2026-12-30 (third pass): `unavailable` in the filtered loop
+ *   crosses the helper call (set before it), which is why it competes for r9;
+ *   assigning it after the call (or `unavailable = equipped >= quantity`)
+ *   takes it off the call and changes the whole tail (498). A function-scope
+ *   `SaveInventory *save` for the flags test: assigned before the first
+ *   collect in every arm 211, between the two collects 428, after them 209,
+ *   used for the collects too 499. Needed: extra_count priority above 2400
+ *   (one more weighted ref, 15 instead of 14, or a live length below 175) or
+ *   `unavailable` below 2258 (refs 5 or a life of 54+) 2026-12-30: a separate
+ *   index for the filtered loop (`j`, or `k` for the first) 198 (from 209);
+ *   `row->unavailable = equipped >= quantity` without the local changes the
+ *   whole function (498).
  * WIP-STATUS-END */
 /* Original-range C reconstruction with upstream type/scan reuse:
  * https://github.com/shubshub/fftadecomp commit aac1e1343862fc1cfc96148120ca2c6e1336334b
