@@ -3,13 +3,22 @@
  * Status: unverified (plain C; measured 2026-12-30)
  * Score: 176 instructions off (2908 bytes generated; branch_target 108,
  *   inserted_or_deleted 30, opcode 4, register 13, stack_slot 21)
- * Blocker: register allocation and late spill slots: in Fall's loop n and the
- *   cbox pointer swap r8/r9; the late compiler pseudos (half, &ctx, the loop
- *   hoists) get spill slots sp+244..272 in a different order; the context
- *   pointer for `ctx.to` is folded to [sp,#68] where the original reloads
- *   &ctx into r3; PushZ lacks the original's copy of d (`adds r6, r2, #0`)
- *   and both push sums have their operands swapped (`adds r0, r6, r1` for the
- *   original's `adds r0, r1, r6`); 4 bytes short
+ * Blocker: three things left (35 off with the pinned compiler, 12 with a
+ *   forced GCSE bucket count): (1) the late GCSE pseudos (half, &ctx, the
+ *   cell/pos hoists, two shifted loop values) get spill slots sp+244..272 in
+ *   a rotated order. Their pseudo numbers follow PRE's walk over the
+ *   expression hash table (pre_delete creates each reaching reg in bucket
+ *   order), and the bucket of an expression is its hash modulo max_cuid/2|1;
+ *   this source has 1385 insns at GCSE (693 buckets). A diagnostic compiler
+ *   forcing 507..1293 odd sizes shows that 677, 711, 747, 749, 789, 791 (and
+ *   others) give the original's slots, so the original had a different insn
+ *   count when GCSE ran (e.g. 1352-1355 or 1420-1423), not a different
+ *   expression set; (2) Fall's loop: n and the cbox pointer swap r8/r9
+ *   (global priority: the pointer copy loop.c hoists into the inner preheader
+ *   has 20 weighted refs over 190 insns, n 18 over 220); (3) Fall's centre:
+ *   `add r5, sp, #112` (&center) comes after the cell.y/cell.z loads where
+ *   the original computes it first (inline parameter copies of pointer
+ *   arguments are emitted after the promoted s8 arguments are loaded)
  * Tried: 2026-12-30 (lane 10): first reconstruction 1692 -> 481. Frame
  *   layout: inline WorldToCell(Cell3 *, Vec3 *) over WorldToCellXYZ(&x, &y,
  *   &z, px, py, pz), Fall as an inline function (its frame is one temp slot;
@@ -47,7 +56,21 @@
  *   parameter (`s16 sd = d;`), which reproduces the original's `lsrs; adds
  *   r6, r2, #0; lsls/asrs` for x (219 -> 168). Neutral: `d + b->w` vs `b->w +
  *   d`, an `e` copy variable, a u16 local with an s16 copy, a generic helper
- *   indexing `(&a->w)[k]` (materialises the field addresses, 313).
+ *   indexing `(&a->w)[k]` (materialises the field addresses, 313). Lane 11
+ *   (2026-12-30): 168 -> 35. PushX/PushZ take d first (`PushZ(u16 d, s16
+ *   *out, ...)`): with `out` first, &out->z is computed between the argument
+ *   and the parameter copy of d, which stops CSE's copy swap (cse_insn swaps
+ *   `(set A expr) (set B A)` only when the previous insn sets A), so PushZ
+ *   lost the original's `adds r6, r2, #0`; the sum written `u16 w = b->w;
+ *   *out = w + d;` gives the original's operand order (b->w + d is
+ *   canonicalised to d + w). `xs = 0; zs = 0; xe = 0; ze = 0;` (xe set after
+ *   zs) lets reload reuse r0 for both zero stores into r8/r9 (168 -> 48
+ *   together). `ctx.from = from; ctx.to = to;` stored directly and
+ *   InitContext(&ctx, to, size) for the rest gives the original's &ctx reload
+ *   for the `to` store (48 -> 35). Neutral: CellToWorld argument order
+ *   (x,cx,y,...), PushZ through Vec2 *, `d + b->w`, `(int)` casts. Worse:
+ *   InitContext through SetBox, a context pointer used for all block-2
+ *   accesses, `n = 0` placed later.
  * WIP-STATUS-END */
 /* func_0801BDBC (alternative, undone/index.json): the primary candidate with
  * Fall's overlap counter `n` as u32 instead of u8 (176 instead of 272 off:
