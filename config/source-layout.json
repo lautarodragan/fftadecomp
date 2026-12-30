@@ -47351,6 +47351,15 @@
       "previous_source_sha256": "046a64ca360cc7e606668acf98d35ff44ff7dcc9bc1f0d2b464af64e545f0b8e"
     },
     {
+      "name": "CoreFrontier_0013B2A8",
+      "entry": "0x0813B2A8",
+      "source": "src/saves/storage/write_save_slot.c",
+      "domain": "saves/storage",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0813B480",
       "entry": "0x0813B480",
       "source": "src/saves/save-image-policy/0813b480.c",

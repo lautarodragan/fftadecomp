@@ -789,64 +789,6 @@
       }
     },
     {
-      "address": "0x0813B2A8",
-      "rom_offset": 1290920,
-      "original_bytes": 470,
-      "module": "CoreFrontier_0013B2A8",
-      "source": "undone/0813B2A8.c",
-      "source_sha256": "318980819903137907de8c4367498430c06272e56a5ce0f966ffa3c2bc59c8bd",
-      "status": "snapshot_nonexact",
-      "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
-      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header).",
-      "blocker": "exact only with register pins (inline asm above the 10% limit); the plain-C alternative undone/0813B2A8.plain.c differs in register allocation (header copy spilled to sp+48)",
-      "tried": "plain-C alternative with gotos for the block order",
-      "quick_match_args": [
-        "--sup",
-        "undone/bindings/0813B2A8.s",
-        "--trailing",
-        "2"
-      ],
-      "alternatives": [
-        {
-          "source": "undone/0813B2A8.plain.c",
-          "note": "pure-C alternative (lane F)",
-          "quick_match_args": [
-            "--sup",
-            "undone/bindings/0813B2A8.plain.s",
-            "--trailing",
-            "2"
-          ]
-        }
-      ],
-      "scaffolding": {
-        "pins": 11,
-        "barriers": 6,
-        "instruction_asm_statements": 14,
-        "pinned": [
-          "compact_length(r1)",
-          "initial_result(r2)",
-          "committed_word(r1)",
-          "first_block(r2)",
-          "selected_base(r6)",
-          "commit_header(r2)",
-          "tested_block(r4)",
-          "next_index(r0)",
-          "first_old_count(r1)",
-          "next_index(r0)",
-          "next_old_count(r2)"
-        ],
-        "barrier_operands": [
-          "compact_length",
-          "first_block",
-          "first_old_count",
-          "next_old_count",
-          "old_count_address",
-          "tested_block"
-        ],
-        "measured_by": "tools/minimize_pins.py, 2026-12-30: each listed pin/barrier is needed (removing it alone makes the score worse); instruction-bearing asm is not touched by the tool"
-      }
-    },
-    {
       "address": "0x08FE1B04",
       "rom_offset": 16653060,
       "original_bytes": 964,

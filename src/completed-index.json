@@ -58692,6 +58692,16 @@
       "upstream_source_sha256": "bc9a749ab5b759b30ead313e645ac8c666d523ca5fb501a39f8e15c6753bf802"
     },
     {
+      "name": "CoreFrontier_0013B2A8",
+      "entry": "0x0813B2A8",
+      "rom_offset": 1290920,
+      "original_bytes": 470,
+      "kind": "c",
+      "source": "src/saves/storage/write_save_slot.c",
+      "source_sha256": "1b29fe3dc3e6b537616daf5ed2ab426498cb464dc1714fa2662581dfc11e0899",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_0813B480",
       "entry": "0x0813B480",
       "rom_offset": 1291392,
@@ -72803,6 +72813,10 @@
       "sha256": "7f017c21a22374533b9e5ea4c201d5fb94019bbc45f30759e34c4ec1fd321ad8"
     },
     {
+      "path": "asm/interfaces/0813b2a8.s",
+      "sha256": "92daa6fbb3db5fdf0615fdd4624d3e05af18d730abb35b4068da5065f2f351c3"
+    },
+    {
       "path": "asm/interfaces/0813b57c.s",
       "sha256": "87b9823b12ef3a9837bfcadccc6060347139929355665f906a16c29e3a24ba87"
     },
@@ -79597,6 +79611,10 @@
     {
       "path": "src/saves/storage/read_validate_encoded_save_image.c",
       "sha256": "9b54d6dc16866de9e36e1df381566da77faf07806fa5cdea7a2551ee163e48fe"
+    },
+    {
+      "path": "src/saves/storage/write_save_slot.c",
+      "sha256": "1b29fe3dc3e6b537616daf5ed2ab426498cb464dc1714fa2662581dfc11e0899"
     },
     {
       "path": "src/story/08030200.c",

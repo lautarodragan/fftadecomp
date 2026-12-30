@@ -139781,6 +139781,30 @@
       "binary_sha256": "7ee4f5afe54a38fdff5ec862cc7f753d3d93ae666d87e89b2c2c19eab3dd6622"
     },
     {
+      "name": "CoreFrontier_0013B2A8",
+      "kind": "c",
+      "offset": 1290920,
+      "size": 470,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/saves/storage/write_save_slot.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0813b2a8.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "WriteSaveSlot",
+          "offset": 1290920,
+          "size": 470
+        }
+      ],
+      "binary_sha256": "dd9b9faa5f4552b0ca7d6d8ca7ed31bc995b68b9aaff4f4870b12e5d765c443a"
+    },
+    {
       "name": "func_0813B480",
       "kind": "c",
       "offset": 1291392,
