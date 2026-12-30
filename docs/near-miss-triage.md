@@ -648,3 +648,21 @@ the whole loop is a static inline helper, but that version has one live
 value fewer (472 bytes); in the function body the entry copy of the
 checks gets other temporaries and is not cross-jumped. 0x08134B88 needs a
 structural plain-C rewrite before the GCSE levers can be tried pin-free.
+
+## Lane 24: 0x080A23B8 exact in plain C (2026-12-30)
+
+The 5,056-byte action resolver (BattleCoreFlow_000A23B8, now
+src/unknown/080a23b8.c) was a volatile-accessor transliteration 3,628
+instructions off and 216 bytes short. A rewrite from the disassembly with
+record, target-row and unit structs went 1,040 -> 741 -> 292 -> 54 -> exact:
+
+| Step | Score | Change |
+| --- | --- | --- |
+| first structured draft | 1,040 | rows as `rec->rows[i].field`, function-pointer clear/copy, switch on the record kind |
+| arm order, switches, OR of a comparison | 741 | drain/damage test inverted (damage arm first), nested switch on the tag, `result \|= (status & 0x200) != 0` |
+| classification in inline helpers | 292 | the inlined `&rec->rows[i]` argument forms the ROM's `(rec + i*44) + 32` row base |
+| switch written in each helper, case 3 total reused for the HP | 54 | allocation of the effect pass (found with agbcc_diag `LA_REFS`) |
+| inline unit setter, u32 byte deltas, `SignedAmount()` | exact | load order of two global stores, operand order of the displacement sums, one sign-extended amount for two tests |
+
+The new rules are in patterns.md (Expression shape, CFG, Address
+definitions, Global allocation priority).

@@ -74443,6 +74443,32 @@
       "binary_sha256": "320cefe0b3dd97c3e772d60cc7a8f9b2b1105c24e557906450f4ae17524b127b"
     },
     {
+      "name": "BattleCoreFlow_000A23B8",
+      "kind": "c",
+      "offset": 664504,
+      "size": 5056,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080a23b8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080a23b8.s",
+      "external_exclude_symbols": [
+        "BattleCoreFlow_000A23B8"
+      ],
+      "functions": [
+        {
+          "name": "BattleCoreFlow_000A23B8",
+          "offset": 664504,
+          "size": 5056
+        }
+      ],
+      "binary_sha256": "d42ccd99a5e1ab471e034407c1422912ebcc51a4574ad960eb1539fe786f89a0"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
