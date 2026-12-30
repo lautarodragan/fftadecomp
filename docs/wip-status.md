@@ -24,7 +24,7 @@ matches and passes the normal gates.
 | 0x0806D664 | 2,700 | undone/0806D664.nopin.c | unverified | 291 | mixed (2 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0807C28C | 1,372 | undone/0807C28C.c | unverified | 318 | mixed (8 asm statements, 16 pins/constraints) | 2026-12-30 |
 | 0x0807C28C | 1,372 | undone/0807C28C.nopin.c | unverified | 366 | mixed (8 asm statements, 0 pins/constraints) | 2026-12-30 |
-| 0x0807D240 | 1,706 | undone/0807D240.c | unverified | 251 | plain C | 2026-12-30 |
+| 0x0807D240 | 1,706 | undone/0807D240.c | unverified | 249 | plain C | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 595 | mixed (3 asm statements, 3 pins/constraints) | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 749 | mixed (3 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - | plain C | 2026-12-30 |
