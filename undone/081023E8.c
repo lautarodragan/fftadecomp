@@ -6,7 +6,7 @@
  *   register 2)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (29 pinned locals; the
- *   plain-C alternative undone/081023E8.nopin.c is 142 instructions off)
+ *   plain-C alternative undone/081023E8.nopin.c is 114 instructions off)
  * Tried: pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102
  *   pins/barriers at the same score (26). The 26 are one block: the original
  *   stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z
@@ -47,7 +47,28 @@
  *   is no longer derived from &main + 140), but the allocation still differs:
  *   the candidate keeps &first in r8 and spills bufferA (frame 116);
  *   diag_scan prio on it: best single shift 139 (pseudo 240 refs halved). Not
- *   kept
+ *   kept 2026-12-30 (lane 16): 142 -> 114 with three source changes. (1)
+ *   Phases 261/262 in plain C, readable: `x = work->source.x + work->a.value`
+ *   (source operand first) reproduces the original's load order (tween value
+ *   first, into r0) without the pins and barriers of the asm version; written
+ *   `a.value + source.x` the loads swap (+29). `angle = ~angle + 1` keeps the
+ *   original's mvn/add (`angle = -angle` is +12). (2) Lane 15's
+ *   StartFirstMotion helper and `buffer_b` read kept. (3) The offset table
+ *   copied through a walking pointer (`const OffsetCopyPrefix *t =
+ *   &Offsets.copy.first; offsets.copy.first = *t++; offsets.copy.tail =
+ *   *(const u32 *)t;`) gives the original's `ldr r0, [r0]` from the advanced
+ *   ldmia pointer and `str [sp, #36]` (a whole-struct copy gives `str [r1]`).
+ *   Left (all case 256): &first in r8 and bufferA spilled (original: bufferA
+ *   r8, &first r6, frame 112 vs 116). In the .greg dump every PRE copy of the
+ *   bindings-loop region (&main, bufferA, &first, bufferB, &from, &last) has
+ *   hard-register conflicts with r4, r5 and r6, so the only free callee-saved
+ *   low register r6 is not available to &first; no local pseudo in that
+ *   region is allocated to r6, and the source of the r6 conflict was not
+ *   found. diag_scan prio on this version: best 107 (user pseudos 109/110,
+ *   the `source`/`target` pointers, refs or live length doubled), so no
+ *   single-pseudo lever. Neutral or worse: a `Point *f = &first` alias in the
+ *   helper (349), `do { } while (0)` around the first stores (177-253),
+ *   `source->x + offset` operand order for `from` (205).
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;
