@@ -62483,6 +62483,16 @@
       "contributor": "gg"
     },
     {
+      "name": "Embedded42_00A398B0",
+      "entry": "0x08A398B0",
+      "rom_offset": 10721456,
+      "original_bytes": 6,
+      "kind": "c",
+      "source": "src/unknown/08a398b0.c",
+      "source_sha256": "3faa961b8a27352cc0f6209a93aec3abb628c825d1b1d2359b9dde331dca6ebe",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "Embedded42_00A398B8",
       "entry": "0x08A398B8",
       "rom_offset": 10721464,
@@ -96259,6 +96269,10 @@
     {
       "path": "src/unknown/08a398a8.c",
       "sha256": "5fa44747eef8cef25acb20aa863003fb78276fcb1113514a8bee713f95c4db27"
+    },
+    {
+      "path": "src/unknown/08a398b0.c",
+      "sha256": "3faa961b8a27352cc0f6209a93aec3abb628c825d1b1d2359b9dde331dca6ebe"
     },
     {
       "path": "src/unknown/08a398b8.c",

@@ -453,3 +453,29 @@ local-register eviction test, `LA_GLOBAL=<regno>` keeps a pseudo out of
 local-alloc (91 -> 48 here with the mask forced global, which confirmed the
 reading). Combined with `AGBCC_QTY_DUMP` (phys of each local quantity) this
 locates "why is register X not free" in one run.
+
+## Lane 18 (2026-12-30)
+
+One uncatalogued function became exact plain C; two WIP candidates were read
+with the new diagnostic switches (no new match among them).
+
+| Entry | Bytes | What |
+| --- | ---: | --- |
+| 0x08A398B0 | 6 (+2 alignment) | **exact** (src/unknown/08a398b0.c): `context->control63 = value`, between 0x08A398A8 and 0x08A398B8 in the block copied to IWRAM; table slot 0x08394050 points at its installed address 0x03006CFC. No catalogue row covered it. A gap walk over every catalogue, selection, snapshot and `undone/` range finds no other non-fill bytes below the first resource (0x0814942C); the only other gaps are the debug monitor's ARM program (0x08FE2000) and the resource area |
+| 0x080D241C | 199 -> 182 | the goto layout replaced by a natural `for (;; row++)` loop with the dispatch code inside it: expand_end_loop rotates the leading draw and its `break` to the bottom, which is the original's layout (190); `int weight` and `u16 previous` then 182. The return merge is read in the `.greg` RTL (patterns.md, "CFG, returns and loops"): every mid `return 0` is its own block before jump2, and jump2 tries the fall-through `return 0` before the epilogue first, so all copies merge there |
+| 0x0804DF08 | 26 (unchanged) | GR_WATCH on `index`: its only hard-register conflict is r0, from the local quantity `index << 2`; the original's register shift is what a *pseudo* copy of blend born at the loop top would give (it would take r1). Every source spelling of such a copy is merged by CSE or lives across the loop (undone/index.json) |
+
+Also in this lane:
+
+- No-switch identity of the current diagnostic compiler (build/toolchain/agbcc_diag
+  with GR_LOG/GR_WATCH/LA_GLOBAL, sha256 7e583214...): installed as
+  `toolchain/agbcc` in a `--build-dir` (old_agbcc unchanged),
+  `build_completed.py --jobs 2` compiled all 5,588 modules of a103dce8
+  (5,584 with it) with zero cache hits, `whole_image_identical`, and `cmp`
+  against the retail ROM passed.
+- The eight `*Body` rows of data/functions.csv (and data/functions.json) at
+  0x08A39920-0x08A41B10, which lie wholly inside
+  original-code-catalogue.json's `excluded_non_code_ranges` (0xFF fill, lane
+  17), now have `recorded_state` `excluded_non_code` instead of `unassessed`,
+  so the contributor page no longer offers them as work. The rows stay for
+  their identities.

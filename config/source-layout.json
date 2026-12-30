@@ -50168,6 +50168,15 @@
       "previous_source_sha256": "5fa44747eef8cef25acb20aa863003fb78276fcb1113514a8bee713f95c4db27"
     },
     {
+      "name": "Embedded42_00A398B0",
+      "entry": "0x08A398B0",
+      "source": "src/unknown/08a398b0.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "Embedded42_00A398B8",
       "entry": "0x08A398B8",
       "source": "src/unknown/08a398b8.c",

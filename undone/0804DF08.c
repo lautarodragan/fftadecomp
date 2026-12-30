@@ -33,7 +33,20 @@
  *   loop-body or function-scope `keys` copy (26-50), next built in two steps
  *   (`next = keys; next += following`, 39-47), `index = following` as the
  *   for-increment (83), and dropping `following` (`current += index++; next =
- *   index < 2 ? ... : 0`, 42, different induction).
+ *   index < 2 ? ... : 0`, 42, different induction). 2026-12-30 (lane 18,
+ *   GR_WATCH/AGBCC_QTY_DUMP with the current-first order): index's only
+ *   hard-register conflict is r0, from the local quantity `index << 2` (block
+ *   4, uid 26); r1 is free because the `mov r1, r9` copy of blend is a
+ *   reload. The original's r2/r3/r4 for index/following/offset is exactly
+ *   what global allocation gives if a pseudo copy of blend is born at the
+ *   loop top (before `current = blend + index * 4`) and used for `next =
+ *   blend + offset` after the `following < 2` branch: it would take r1 (index
+ *   then conflicts with r0 and r1). Every source copy of blend is merged back
+ *   by CSE (a loop-body `keys = blend->keys`, 47) or lives across the whole
+ *   loop (a `keys` declared before the loop: keys in r3, 31); also
+ *   `(BlendKeyframe *)blend + index` (41), through a `u8 *` base (41),
+ *   index/following as separate counters (67), a continue form of the time
+ *   test (50), the second time test through `blend->keys[following]` (37)
  * WIP-STATUS-END */
 /* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a

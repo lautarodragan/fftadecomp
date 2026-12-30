@@ -149170,6 +149170,32 @@
       "origin": "gg_contribution"
     },
     {
+      "name": "Embedded42_00A398B0",
+      "kind": "c",
+      "offset": 10721456,
+      "size": 6,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/08a398b0.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "func_08A398B0"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08A398B0",
+          "offset": 10721456,
+          "size": 6
+        }
+      ],
+      "binary_sha256": "b3e17f5f9f44acd173abf64adab35c14a1640ae802e406bc7a6ff31c1d459e8d"
+    },
+    {
       "name": "Embedded42_00A398B8",
       "kind": "c",
       "offset": 10721464,
