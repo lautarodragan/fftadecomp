@@ -488,11 +488,11 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "89f77d421594b6ae2f264b39e1a5dc22b999a67bcf6236e1aba3130b7fe14ddc",
+      "source_sha256": "1ad37b832d89292432e18cf49aa7bdfb1d16a9d62793f776a6009641d965f85b",
       "status": "unmatched_candidate",
       "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment.",
       "blocker": "the shared failure block for the first `return 0`, the `previous` spill across the random call (frame 56 vs 52) and the draw-loop registers",
-      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use) 2026-12-30: in the draw loop CSE makes `previous` the canonical register of `previous = weight` (make_regs_eqv prefers the copy when it lives longer), so `weight + bonus` reads previous and weight dies at the copy; the original keeps weight in r4 across both calls and previous in r2 with caller-save stores (sp+52, frame 56). An int weight with a u16 previous gives 189; for/do/goto spellings of the loop 194-234; `u32 limit = weight + bonus` before the calls restores the 56-byte frame and r9 for the row (201).",
+      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use) 2026-12-30: in the draw loop CSE makes `previous` the canonical register of `previous = weight` (make_regs_eqv prefers the copy when it lives longer), so `weight + bonus` reads previous and weight dies at the copy; the original keeps weight in r4 across both calls and previous in r2 with caller-save stores (sp+52, frame 56). An int weight with a u16 previous gives 189; for/do/goto spellings of the loop 194-234; `u32 limit = weight + bonus` before the calls restores the 56-byte frame and r9 for the row (201).; 2026-12-30 (lane 9): the first `return 0` is not cross-jumped in the original: it stays `movs r0,#0; b epilogue` and the final `movs r0,#0` (row kind 0) still falls into the epilogue. jump.c (jump2) first cross-jumps a `return` jump with the code falling into the return label (minimum 1 insn) and only then with another jump to the label (minimum 2), so in the original the code before the label was not a lone `return 0` when the switch returns were merged into the first block; `if (row->kind != 0) goto found; return 0;`, `return group` after `group = 0` (199) and `return row->kind` (208) do not change it",
       "quick_match_args": [
         "--sup",
         "undone/bindings/080D241C.s"

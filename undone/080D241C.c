@@ -13,7 +13,15 @@
  *   previous in r2 with caller-save stores (sp+52, frame 56). An int weight
  *   with a u16 previous gives 189; for/do/goto spellings of the loop 194-234;
  *   `u32 limit = weight + bonus` before the calls restores the 56-byte frame
- *   and r9 for the row (201).
+ *   and r9 for the row (201).; 2026-12-30 (lane 9): the first `return 0` is
+ *   not cross-jumped in the original: it stays `movs r0,#0; b epilogue` and
+ *   the final `movs r0,#0` (row kind 0) still falls into the epilogue. jump.c
+ *   (jump2) first cross-jumps a `return` jump with the code falling into the
+ *   return label (minimum 1 insn) and only then with another jump to the
+ *   label (minimum 2), so in the original the code before the label was not a
+ *   lone `return 0` when the switch returns were merged into the first block;
+ *   `if (row->kind != 0) goto found; return 0;`, `return group` after `group
+ *   = 0` (199) and `return row->kind` (208) do not change it
  * WIP-STATUS-END */
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop
