@@ -11,3 +11,15 @@ __pycache__/
 *.sqlite3*
 
 AGENTS.local.md
+
+# Local work directories and binary artifacts. quick_match and similar tools
+# write retail ROM bytes (o.bin) into their work directories; never commit them.
+*.bin
+*.elf
+*.o
+*.obj
+*.lz
+*.lz77
+/scratch/
+/work/
+/tmp/

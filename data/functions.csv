@@ -2047,7 +2047,7 @@ US-00068AE0-000130,SceneRegisteredRoot_00068AE0,428768,0x08068AE0,0x08068AE1,0x0
 US-00068C10-000938,SceneNestedTask_00068C10,429072,0x08068C10,0x08068C11,0x08069548,2360,thumb,declared_function,items,items,c,published_exact,asm/nested_task_registration_17/SceneNestedTask_00068C10.s
 US-00069548-00002C,CoreClosure31_00069548,431432,0x08069548,0x08069549,0x08069574,44,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_31_32/CoreClosure31_00069548.s
 US-00069574-0000E4,ContinueGameMenuChoice,431476,0x08069574,0x08069575,0x08069658,228,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_31_32/CoreClosure31_00069574.s
-US-00069658-001BD0,SceneNestedState_00069658,431704,0x08069658,0x08069659,0x0806B228,7120,thumb,declared_function,items,items,assembly,bounded_blocked,asm/nested_task_state_18/SceneNestedState_00069658.s
+US-00069658-001BD0,SceneNestedState_00069658,431704,0x08069658,0x08069659,0x0806B228,7120,thumb,declared_function,items,items,c,published_exact,asm/nested_task_state_18/SceneNestedState_00069658.s
 US-0006B228-00004C,SelectInventoryOperationContinuation,438824,0x0806B228,0x0806B229,0x0806B274,76,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_31_32/CoreClosure31_0006B228.s
 US-0006B274-0000C4,SceneTaskDependency_0006B274,438900,0x0806B274,0x0806B275,0x0806B338,196,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/nested_task_dependencies_19/SceneTaskDependency_0006B274.s
 US-0006B338-000128,CoreClosure31_0006B338,439096,0x0806B338,0x0806B339,0x0806B460,296,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_31_32/CoreClosure31_0006B338.s
@@ -2166,7 +2166,7 @@ US-00079690-0000BC,CoreScene34_00079690,497296,0x08079690,0x08079691,0x0807974C,
 US-0007974C-0000EC,CoreScene34_0007974C,497484,0x0807974C,0x0807974D,0x08079838,236,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_34/CoreScene34_0007974C.s
 US-00079838-000188,CoreScene34_00079838,497720,0x08079838,0x08079839,0x080799C0,392,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_34/CoreScene34_00079838.s
 US-000799C0-0006D4,CoreScene34_000799C0,498112,0x080799C0,0x080799C1,0x0807A094,1748,thumb,declared_function,items,items,c,published_exact,asm/core_frontier_27_34/CoreScene34_000799C0.s
-US-0007A094-000638,CoreScene34_0007A094,499860,0x0807A094,0x0807A095,0x0807A6CC,1592,thumb,declared_function,items,items,assembly,frozen_nonexact,asm/core_frontier_27_34/CoreScene34_0007A094.s
+US-0007A094-000638,CoreScene34_0007A094,499860,0x0807A094,0x0807A095,0x0807A6CC,1592,thumb,declared_function,items,items,c,published_exact,asm/core_frontier_27_34/CoreScene34_0007A094.s
 US-0007A6CC-000068,CoreScene34_0007A6CC,501452,0x0807A6CC,0x0807A6CD,0x0807A734,104,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_34/CoreScene34_0007A6CC.s
 US-0007A734-000068,CoreScene34_0007A734,501556,0x0807A734,0x0807A735,0x0807A79C,104,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_34/CoreScene34_0007A734.s
 US-0007A79C-000B20,EquipmentChangeApplyController,501660,0x0807A79C,0x0807A79D,0x0807B2BC,2848,thumb,declared_function,unclassified,unclassified,c,unassessed,asm/core_frontier_27_34/CoreScene34_0007A79C.s
@@ -2379,7 +2379,7 @@ US-0009716C-00008C,FindOrCreatePrimaryBattleActor,618860,0x0809716C,0x0809716D,0
 US-000971F8-00009E,DetachBattleActorMemberships,619000,0x080971F8,0x080971F9,0x08097296,158,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_consumers/core-component-03/CoreConsumer_000971F8.s
 US-00097298-0001DE,ResetBattleUnitTransientState,619160,0x08097298,,0x08097476,478,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-00097478-00008C,CheckBattleObjectSlotGate,619640,0x08097478,,0x08097504,140,unknown,declared_function,unclassified,unclassified,c,published_exact,
-US-00097504-0000D8,CheckBattleCoordinateGate,619780,0x08097504,,0x080975DC,216,unknown,declared_function,unclassified,unclassified,c,bounded_blocked,
+US-00097504-0000D8,CheckBattleCoordinateGate,619780,0x08097504,,0x080975DC,216,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-000975DC-000128,ApplyActorVisualState,619996,0x080975DC,0x080975DD,0x08097704,296,thumb,declared_function,battle,battle,c,published_exact,asm/core_consumers/scene-unit-state-0836c/CoreConsumer_000975DC.s
 US-00097704-000098,RefreshUnitValueHandles,620292,0x08097704,0x08097705,0x0809779C,152,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_consumers/scene-unit-state-0836c/CoreConsumer_00097704.s
 US-0009779C-000076,MarkActorGridCell,620444,0x0809779C,0x0809779D,0x08097812,118,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_30/CoreRegion30_0009779C.s
@@ -2394,7 +2394,7 @@ US-00098A88-000126,CoreFrontier_00098A88,625288,0x08098A88,0x08098A89,0x08098BAE
 US-00098BB0-000070,CountFilteredActor,625584,0x08098BB0,0x08098BB1,0x08098C20,112,thumb,declared_function,battle,battle,c,published_exact,asm/core_frontier_30/CoreRegion30_00098BB0.s
 US-00098C20-0000C8,OrderBattleActorsByCoordinates,625696,0x08098C20,0x08098C21,0x08098CE8,200,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_00098C20.s
 US-00098CE8-000192,RebuildBattleUnitMembershipLists,625896,0x08098CE8,0x08098CE9,0x08098E7A,402,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_26/CoreFrontier_00098CE8.s
-US-00098E7C-0001EE,EffectDirect_00098E7C,626300,0x08098E7C,0x08098E7D,0x0809906A,494,thumb,declared_function,battle,battle,assembly,bounded_blocked,asm/effect_direct_13/EffectDirect_00098E7C.s
+US-00098E7C-0001EE,EffectDirect_00098E7C,626300,0x08098E7C,0x08098E7D,0x0809906A,494,thumb,declared_function,battle,battle,c,published_exact,asm/effect_direct_13/EffectDirect_00098E7C.s
 US-0009906C-0000EE,CoreFrontier_0009906C,626796,0x0809906C,0x0809906D,0x0809915A,238,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_0009906C.s
 US-0009915C-0000AE,BattleStateDependency_0009915C,627036,0x0809915C,0x0809915D,0x0809920A,174,thumb,declared_function,saves,saves,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_0009915C.s
 US-0009920C-0000D4,InitializeBattleJobRecordFields,627212,0x0809920C,0x0809920D,0x080992E0,212,thumb,declared_function,jobs,jobs,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_0009920C.s
@@ -2601,7 +2601,7 @@ US-000A0DEC-000204,CoreRegion30_000A0DEC,658924,0x080A0DEC,0x080A0DED,0x080A0FF0
 US-000A0FF0-0000E4,CoreFrontier_000A0FF0,659440,0x080A0FF0,0x080A0FF1,0x080A10D4,228,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_000A0FF0.s
 US-000A10D4-000108,BattleStateDependency_000A10D4,659668,0x080A10D4,0x080A10D5,0x080A11DC,264,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A10D4.s
 US-000A11DC-000120,AdvanceBattleCandidateSelection,659932,0x080A11DC,0x080A11DD,0x080A12FC,288,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_30/CoreRegion30_000A11DC.s
-US-000A12FC-000302,CoreClosure31_000A12FC,660220,0x080A12FC,0x080A12FD,0x080A15FE,770,thumb,declared_function,jobs,jobs,assembly,frozen_nonexact,asm/core_frontier_31_32/CoreClosure31_000A12FC.s
+US-000A12FC-000302,CoreClosure31_000A12FC,660220,0x080A12FC,0x080A12FD,0x080A15FE,770,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_31_32/CoreClosure31_000A12FC.s
 US-000A1600-000414,BattleStateDependency_000A1600,660992,0x080A1600,0x080A1601,0x080A1A14,1044,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A1600.s
 US-000A1A14-000142,BattleStateDependency_000A1A14,662036,0x080A1A14,0x080A1A15,0x080A1B56,322,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A1A14.s
 US-000A1B58-000028,InitializeDirectionChoiceObject,662360,0x080A1B58,0x080A1B59,0x080A1B80,40,thumb,declared_function,unclassified,unclassified,c,unassessed,asm/core_frontier_26/CoreFrontier_000A1B58.s
@@ -2652,7 +2652,7 @@ US-000A83A4-000038,BattleStateDependency_000A83A4,689060,0x080A83A4,0x080A83A5,0
 US-000A83DC-000010,CoreDependency29_000A83DC,689116,0x080A83DC,0x080A83DD,0x080A83EC,16,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_27_29/CoreDependency29_000A83DC.s
 US-000A83EC-000044,BattleStateDependency_000A83EC,689132,0x080A83EC,0x080A83ED,0x080A8430,68,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A83EC.s
 US-000A8430-000068,BattleStateDependency_000A8430,689200,0x080A8430,0x080A8431,0x080A8498,104,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A8430.s
-US-000A84E8-0001D2,CoreRegion30_000A84E8,689384,0x080A84E8,0x080A84E9,0x080A86BA,466,thumb,declared_function,jobs,jobs,assembly,frozen_nonexact,asm/core_frontier_30/CoreRegion30_000A84E8.s
+US-000A84E8-0001D2,CoreRegion30_000A84E8,689384,0x080A84E8,0x080A84E9,0x080A86BA,466,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_30/CoreRegion30_000A84E8.s
 US-000A86EC-000012,CoreRegion30_000A86EC,689900,0x080A86EC,0x080A86ED,0x080A86FE,18,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000A86EC.s
 US-000A8700-0000B4,CoreRegion30_000A8700,689920,0x080A8700,0x080A8701,0x080A87B4,180,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000A8700.s
 US-000A87B4-000028,CoreRegion30_000A87B4,690100,0x080A87B4,0x080A87B5,0x080A87DC,40,thumb,declared_function,battle,battle,c,published_exact,asm/core_frontier_30/CoreRegion30_000A87B4.s
@@ -2689,7 +2689,7 @@ US-000A925C-000014,CoreConsumer_000A925C,692828,0x080A925C,0x080A925D,0x080A9270
 US-000A9270-000028,BeginBattleActionWorkspace,692848,0x080A9270,0x080A9271,0x080A9298,40,thumb,declared_function,battle,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A9270.s
 US-000A9298-000002,BattleStateDependency_000A9298,692888,0x080A9298,0x080A9299,0x080A929A,2,thumb,declared_function,battle,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A9298.s
 US-000A929C-000048,EndBattleActionWorkspace,692892,0x080A929C,0x080A929D,0x080A92E4,72,thumb,declared_function,battle,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A929C.s
-US-000A92E4-000118,CoreConsumer_000A92E4,692964,0x080A92E4,0x080A92E5,0x080A93FC,280,thumb,declared_function,battle,unclassified,assembly,bounded_blocked,asm/core_consumers/core-component-05/CoreConsumer_000A92E4.s
+US-000A92E4-000118,CoreConsumer_000A92E4,692964,0x080A92E4,0x080A92E5,0x080A93FC,280,thumb,declared_function,battle,unclassified,c,published_exact,asm/core_consumers/core-component-05/CoreConsumer_000A92E4.s
 US-000A9420-000028,SceneRegisteredRoot_000A9420,693280,0x080A9420,0x080A9421,0x080A9448,40,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/scene_task_roots_20/SceneRegisteredRoot_000A9420.s
 US-000A9448-000024,BattleStateDependency_000A9448,693320,0x080A9448,0x080A9449,0x080A946C,36,thumb,declared_function,battle,unclassified,c,published_exact,asm/battle_state_dependencies_25/BattleStateDependency_000A9448.s
 US-000A946C-00000A,sub_080A946C,693356,0x080A946C,0x080A946D,0x080A9476,10,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/recovered_worker2/secondary-small-09c/sub_080A946C.s
@@ -2730,7 +2730,7 @@ US-000B0E78-000A48,CoreRegion_000B0E78,724600,0x080B0E78,0x080B0E79,0x080B18C0,2
 US-000B18C0-000D8C,CoreRegion_000B18C0,727232,0x080B18C0,0x080B18C1,0x080B264C,3468,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_28/CoreRegion_000B18C0.s
 US-000B264C-0008D2,CoreRegion_000B264C,730700,0x080B264C,0x080B264D,0x080B2F1E,2258,thumb,declared_function,unclassified,unclassified,mixed,published_exact,asm/core_frontier_28/CoreRegion_000B264C.s
 US-000B2F20-000230,BattleCallbackProducer_000B2F20,732960,0x080B2F20,0x080B2F21,0x080B3150,560,thumb,declared_function,items,items,c,published_exact,asm/battle_callback_producers_22/BattleCallbackProducer_000B2F20.s
-US-000B3150-00021C,BattleCallbackProducer_000B3150,733520,0x080B3150,0x080B3151,0x080B336C,540,thumb,declared_function,jobs,jobs,assembly,bounded_blocked,asm/battle_callback_producers_22/BattleCallbackProducer_000B3150.s
+US-000B3150-00021C,BattleCallbackProducer_000B3150,733520,0x080B3150,0x080B3151,0x080B336C,540,thumb,declared_function,jobs,jobs,c,published_exact,asm/battle_callback_producers_22/BattleCallbackProducer_000B3150.s
 US-000B336C-0001B0,BattleCallbackProducer_000B336C,734060,0x080B336C,0x080B336D,0x080B351C,432,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/battle_callback_producers_22/BattleCallbackProducer_000B336C.s
 US-000B351C-000CB0,BattleCallbackProducer_000B351C,734492,0x080B351C,0x080B351D,0x080B41CC,3248,thumb,declared_function,unclassified,unclassified,assembly,bounded_blocked,asm/battle_callback_producers_22/BattleCallbackProducer_000B351C.s
 US-000B41CC-00006C,QueryUnitRecordTraversalRule,737740,0x080B41CC,0x080B41CD,0x080B4238,108,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_30/CoreRegion30_000B41CC.s
@@ -2885,10 +2885,10 @@ US-000BE5F4-0001B8,CoreRegion30_000BE5F4,779764,0x080BE5F4,0x080BE5F5,0x080BE7AC
 US-000BE7AC-000134,CoreRegion30_000BE7AC,780204,0x080BE7AC,0x080BE7AD,0x080BE8E0,308,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000BE7AC.s
 US-000BE8E0-00010E,CoreRegion30_000BE8E0,780512,0x080BE8E0,0x080BE8E1,0x080BE9EE,270,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000BE8E0.s
 US-000BE9F0-0000D8,ChooseNearestEligibleUnitDirection,780784,0x080BE9F0,0x080BE9F1,0x080BEAC8,216,thumb,declared_function,jobs,jobs,c,published_exact,asm/core_frontier_30/CoreRegion30_000BE9F0.s
-US-000BEAC8-000460,CoreRegion30_000BEAC8,781000,0x080BEAC8,0x080BEAC9,0x080BEF28,1120,thumb,declared_function,unclassified,unclassified,assembly,frozen_nonexact,asm/core_frontier_30/CoreRegion30_000BEAC8.s
+US-000BEAC8-000460,CoreRegion30_000BEAC8,781000,0x080BEAC8,0x080BEAC9,0x080BEF28,1120,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000BEAC8.s
 US-000BEF28-00067A,CoreRegion30_000BEF28,782120,0x080BEF28,0x080BEF29,0x080BF5A2,1658,thumb,declared_function,battle,battle,c,published_exact,asm/core_frontier_30/CoreRegion30_000BEF28.s
 US-000BF5A4-00021E,CoreRegion30_000BF5A4,783780,0x080BF5A4,0x080BF5A5,0x080BF7C2,542,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000BF5A4.s
-US-000BF7C4-0005EC,CoreRegion30_000BF7C4,784324,0x080BF7C4,0x080BF7C5,0x080BFDB0,1516,thumb,declared_function,unclassified,unclassified,assembly,frozen_nonexact,asm/core_frontier_30/CoreRegion30_000BF7C4.s
+US-000BF7C4-0005EC,CoreRegion30_000BF7C4,784324,0x080BF7C4,0x080BF7C5,0x080BFDB0,1516,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_30/CoreRegion30_000BF7C4.s
 US-000BFDB0-00041E,CoreRegion30_000BFDB0,785840,0x080BFDB0,0x080BFDB1,0x080C01CE,1054,thumb,declared_function,battle,battle,c,published_exact,asm/core_frontier_30/CoreRegion30_000BFDB0.s
 US-000C01D0-00017C,CoreRegion30_000C01D0,786896,0x080C01D0,0x080C01D1,0x080C034C,380,thumb,declared_function,battle,battle,c,published_exact,asm/core_frontier_30/CoreRegion30_000C01D0.s
 US-000C034C-000110,InitializeBattleSelection,787276,0x080C034C,0x080C034D,0x080C045C,272,thumb,declared_function,saves,saves,c,published_exact,asm/core_frontier_26/CoreFrontier_000C034C.s
@@ -3857,7 +3857,7 @@ US-000EABE0-0001A8,RemainingBand43_000EABE0,961504,0x080EABE0,0x080EABE1,0x080EA
 US-000EAFC8-00020C,RemainingBand43_000EAFC8,962504,0x080EAFC8,0x080EAFC9,0x080EB1D4,524,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_core_band_43/RemainingBand43_000EAFC8.s
 US-000EB410-000104,RemainingBand43_000EB410,963600,0x080EB410,0x080EB411,0x080EB514,260,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_core_band_43/RemainingBand43_000EB410.s
 US-000EB514-00022C,RemainingBand43_000EB514,963860,0x080EB514,0x080EB515,0x080EB740,556,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_core_band_43/RemainingBand43_000EB514.s
-US-000EBB58-000B80,GraphicsObjectCallback48RetailAsm,965464,0x080EBB58,0x080EBB59,0x080EC6D8,2944,thumb,declared_function,unclassified,unclassified,assembly,unassessed,asm/graphics_object_callback_48.s
+US-000EBB58-000B80,GraphicsObjectCallback48RetailAsm,965464,0x080EBB58,0x080EBB59,0x080EC6D8,2944,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/graphics_object_callback_48.s
 US-000EC6D8-000104,RemainingBand43_000EC6D8,968408,0x080EC6D8,0x080EC6D9,0x080EC7DC,260,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_core_band_43/RemainingBand43_000EC6D8.s
 US-000EC7DC-000500,RemainingBand43_000EC7DC,968668,0x080EC7DC,0x080EC7DD,0x080ECCDC,1280,thumb,declared_function,unclassified,unclassified,assembly,unassessed,asm/remaining_core_band_43/RemainingBand43_000EC7DC.s
 US-000ECCDC-0000B0,RemainingBand43_000ECCDC,969948,0x080ECCDC,0x080ECCDD,0x080ECD8C,176,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_core_band_43/RemainingBand43_000ECCDC.s
@@ -4254,7 +4254,7 @@ US-0012455C-000004,OriginalCCompanion_0012455C,1197404,0x0812455C,0x0812455D,0x0
 US-00124560-0000E8,SceneActionDependency_00124560,1197408,0x08124560,0x08124561,0x08124648,232,thumb,declared_function,battle,battle,c,published_exact,asm/core_scene_actions_05/SceneActionDependency_00124560.s
 US-00124648-0000C8,SceneActionDependency_00124648,1197640,0x08124648,0x08124649,0x08124710,200,thumb,declared_function,saves,saves,c,published_exact,asm/core_scene_actions_05/SceneActionDependency_00124648.s
 US-00124710-0000A2,SceneActionDependency_00124710,1197840,0x08124710,0x08124711,0x081247B2,162,thumb,declared_function,missions,missions,c,published_exact,asm/core_scene_actions_05/SceneActionDependency_00124710.s
-US-001247B4-000088,UpdateSceneEntityActions_081247B4,1198004,0x081247B4,,0x0812483C,136,unknown,declared_function,unclassified,unclassified,c,frozen_nonexact,
+US-001247B4-000088,UpdateSceneEntityActions_081247B4,1198004,0x081247B4,,0x0812483C,136,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-0012483C-000012,OriginalCCompanion_0012483C,1198140,0x0812483C,0x0812483D,0x0812484E,18,thumb,module_span,unclassified,unclassified,assembly,unassessed,asm/original_c_companions_57/OriginalCCompanion_0012483C.s
 US-00124850-000100,FilterSceneEntitiesForTransition_08124850,1198160,0x08124850,,0x08124950,256,unknown,declared_function,unclassified,unclassified,c,unassessed,
 US-00124950-000022,OriginalCCompanion_00124950,1198416,0x08124950,0x08124951,0x08124972,34,thumb,module_span,unclassified,unclassified,assembly,unassessed,asm/original_c_companions_57/OriginalCCompanion_00124950.s
@@ -5139,7 +5139,7 @@ US-00148830-000030,CoreLibrary42_00148830,1345584,0x08148830,0x08148831,0x081488
 US-00148860-0000B2,CoreFrontier_00148860,1345632,0x08148860,0x08148861,0x08148912,178,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_00148860.s
 US-00148914-0000F2,CoreFrontier_00148914,1345812,0x08148914,0x08148915,0x08148A06,242,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/core_frontier_26/CoreFrontier_00148914.s
 US-00148A0C-00008C,TraceBattlePathSegment,1346060,0x08148A0C,,0x08148A98,140,unknown,module_span,unclassified,unclassified,c,published_exact,
-US-00148A98-0000C8,InterpolateBattlePathRecords,1346200,0x08148A98,,0x08148B60,200,unknown,module_span,unclassified,unclassified,c,frozen_nonexact,
+US-00148A98-0000C8,InterpolateBattlePathRecords,1346200,0x08148A98,,0x08148B60,200,unknown,module_span,unclassified,unclassified,c,published_exact,
 US-00148B60-0005D0,CoreLibrary42_00148B60,1346400,0x08148B60,0x08148B61,0x08149130,1488,thumb,declared_function,unclassified,unclassified,c,published_exact,asm/remaining_library_42/CoreLibrary42_00148B60.s
 US-00149130-00000C,GetBattleObjectStatePool,1347888,0x08149130,,0x0814913C,12,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-0014913C-000010,BattleObjectIndexOffset,1347900,0x0814913C,,0x0814914C,16,unknown,declared_function,unclassified,unclassified,c,published_exact,
@@ -5151,7 +5151,7 @@ US-0014922C-000004,CompilerLiteralPool,1348140,0x0814922C,,0x08149230,4,data,dat
 US-00149230-000038,SetBattleObjectAuxiliaryBytes,1348144,0x08149230,,0x08149268,56,unknown,module_span,unclassified,unclassified,c,published_exact,
 US-00149268-000040,ClearActiveBattleObjectTransientState,1348200,0x08149268,,0x081492A8,64,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-001492A8-000028,ClearBattleObjectTransientState,1348264,0x081492A8,,0x081492D0,40,unknown,declared_function,unclassified,unclassified,c,published_exact,
-US-001492D0-000084,TraceBattlePathUntilCellType15,1348304,0x081492D0,,0x08149354,132,unknown,module_span,unclassified,unclassified,c,bounded_blocked,
+US-001492D0-000084,TraceBattlePathUntilCellType15,1348304,0x081492D0,,0x08149354,132,unknown,module_span,unclassified,unclassified,c,published_exact,
 US-00149368-00001C,IsBattleObjectStateFour,1348456,0x08149368,,0x08149384,28,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-00149384-000026,GetBattleCoordinateOccupant,1348484,0x08149384,,0x081493AA,38,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-001493AC-000014,GetBattleCoordinateValue,1348524,0x081493AC,,0x081493C0,20,unknown,declared_function,unclassified,unclassified,c,published_exact,

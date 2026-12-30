@@ -52,9 +52,26 @@ def disassemble(path, address):
     return lines
 
 
+def check_work_dir(work):
+    """Refuse a work directory that git would track: it receives retail bytes (o.bin)."""
+    resolved = work.resolve()
+    try:
+        resolved.relative_to(ROOT)
+    except ValueError:
+        return
+    probe = resolved / 'ab.json'  # disassembly of retail code; *.bin is ignored globally
+    ignored = subprocess.run(['git', '-C', str(ROOT), 'check-ignore', '-q', str(probe)],
+                             capture_output=True).returncode == 0
+    if not ignored:
+        sys.exit(f'quick_match: refusing --work {work}: it is inside the repository and not git-ignored, '
+                 'and the work directory receives retail ROM bytes and disassembly (o.bin, ab.json). Use a path outside the '
+                 'checkout (e.g. a scratch directory) or under build/.')
+
+
 def compare(args):
     address = int(args.address, 16)
     work = Path(args.work)
+    check_work_dir(work)
     work.mkdir(parents=True, exist_ok=True)
     includes = ['-I', str(ROOT / 'include')] + sum((['-I', i] for i in args.include), [])
     run(['clang', '-E', '-P', '-x', 'c', '-nostdinc', *includes, *['-D' + d for d in args.define],

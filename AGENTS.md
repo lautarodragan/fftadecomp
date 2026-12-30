@@ -38,6 +38,10 @@ explicit paths. Publish only when authorized. Run relevant tests and
 
 Keep ROMs, extracted ASM, story/dialogue text, translations, assets, saves, local
 reports, credentials and machine-specific configuration outside tracked source.
+Diagnostic work directories (`tools/quick_match.py --work`, compiler dumps) hold
+retail bytes and disassembly: keep them outside the checkout or under `build/`
+(quick_match refuses a tracked path); `tests/test_no_binary_artifacts.py` fails on
+any tracked binary outside its justified allowlist.
 Localization and mod builds must be explicit extensions, separate from original
 US matching results. Preserve attribution and licenses for adopted source.
 
