@@ -171,3 +171,22 @@ Modules now take an optional `link_address` (build_rom.py, compare_module_build.
 prepare_module_selection.py, `tools/quick_match.py --link-address`): the
 debug monitor's code is linked at its run address and still compared at its
 ROM offset, which selected 0x08FE1810.
+
+## Register-priority explainer and WIP tier (2026-12-30)
+
+- `tools/regalloc_explain.py --rom ROM SRC ADDR SIZE [quick_match options]`
+  (compiler: `python3 tools/agbcc_diag/build.py`) names the pseudos behind
+  each register-level difference with their allocation inputs, rank and the
+  competing pseudo (mismatch-diagnosis.md, "Register choices"). Checked on
+  the old 0x08FE24B4 candidate (it names the work-base / fill-byte pair and
+  the priority order that the integer-pointer fix reversed) and used on
+  0x080198D4, 0x08FE1B04 and 0x0804DF08 (patterns.md rows). It explains;
+  it has not yet produced a match by itself. Stack-slot orders (0x080A12FC)
+  and structural differences (the affine trio's shared store) are outside
+  what it reads.
+- The WIP tier (undone/README.md, docs/wip-status.md, `tools/wip_status.py`):
+  every candidate has a generated status block and an index entry with its
+  blocker, what was tried and the options it needs to link; seven pin-free
+  `.nopin.c` versions from the near-miss lane's scratch work were added as
+  alternatives, and symbol-only bindings for nine candidates are in
+  undone/bindings/ (unreviewed diagnostics).

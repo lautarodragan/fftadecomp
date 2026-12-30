@@ -6,9 +6,11 @@
       "original_bytes": 796,
       "module": "func_080018A0",
       "source": "undone/080018A0.c",
-      "source_sha256": "2d324b042f5ac4dcfc193c0731ced6f20d36f216208c5649bea0737e1e8527fb",
+      "source_sha256": "2534ee89fe6d44db0637342656c8f0281e7b3046df463def24cc3bd42565886f",
       "status": "unmatched_candidate",
-      "note": "Near-miss lane 2026-12-29: shubshub ee15e505 Parked/080018A0 adapted (volatile OAM views, 0x08A3915C sibling types, in-body matrix copy); 796 bytes, 95 instructions differ, register and stack-slot choices only (details in the file header). The catalogue row stops at 0x08001AF8."
+      "note": "Near-miss lane 2026-12-29: shubshub ee15e505 Parked/080018A0 adapted (volatile OAM views, 0x08A3915C sibling types, in-body matrix copy); 796 bytes, 95 instructions differ, register and stack-slot choices only (details in the file header). The catalogue row stops at 0x08001AF8.",
+      "blocker": "register and stack-slot choices only (95 instructions) after the control flow matched",
+      "tried": "volatile OAM views, sibling 0x08A3915C types, in-body matrix copy; a loop-invariant QImode constant fixed the frame; permuter hints changed semantics"
     },
     {
       "address": "0x08005088",
@@ -16,8 +18,10 @@
       "original_bytes": 64,
       "module": "IsolatedCore57_ARM_00005088",
       "source": "undone/08005088.c",
-      "source_sha256": "542a5e88d6fc587aa3ba38f1a8a18226e1cd416775668d2faba4af1a9e719598",
-      "status": "unmatched_candidate"
+      "source_sha256": "4705e640c6c39b9a64a5533a07eae5fd23c7223077f7512ff4bf3fb424628ef5",
+      "status": "unmatched_candidate",
+      "blocker": "ARM-mode routine: out of scope for Thumb agbcc (needs ARM C evidence or original assembly)",
+      "tried": "none beyond the first draft"
     },
     {
       "address": "0x0800C9E4",
@@ -25,9 +29,11 @@
       "original_bytes": 268,
       "module": "func_0800C9E4",
       "source": "undone/0800C9E4.c",
-      "source_sha256": "d2524e1208dd2c1466dcbdc69891e0fe0c9721b2380b80edc0bd9cdef27c8c11",
+      "source_sha256": "ec8f6c607639d6f0d764dde65999a35969e58bb43c228ed4c0ed7f0671ab4442",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: circular affine scanline profile; 260 bytes, 47 instructions differ (details in the file header)."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: circular affine scanline profile; 260 bytes, 47 instructions differ (details in the file header).",
+      "blocker": "the else arm of the scale store: the original keeps separate stores per arm (division result in r1), this source shares one",
+      "tried": "operand order, casts, `/`, temporaries, ternary, inline helpers (patterns.md row for the affine trio)"
     },
     {
       "address": "0x0800CAF0",
@@ -35,9 +41,11 @@
       "original_bytes": 268,
       "module": "func_0800CAF0",
       "source": "undone/0800CAF0.c",
-      "source_sha256": "7fd729bcb8864eb101b39672ddb532b733ec04399b2cb1bc57382ef9c029f656",
+      "source_sha256": "fb6daae231c4183fdd5ff891d19126aef543db579894b2cb951cbe7d0d488187",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: elliptic affine scanline profile; 268 bytes, 26 instructions differ."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: elliptic affine scanline profile; 268 bytes, 26 instructions differ.",
+      "blocker": "same shared-store shape as 0x0800C9E4",
+      "tried": "as 0x0800C9E4"
     },
     {
       "address": "0x0800CBFC",
@@ -45,9 +53,11 @@
       "original_bytes": 144,
       "module": "func_0800CBFC",
       "source": "undone/0800CBFC.c",
-      "source_sha256": "f5ca1b758d9d7528b271f49238978e9648b8cf0a9901bb3be2dc5c56f247d7d1",
+      "source_sha256": "34f7990cfe973c4bd25289596702a740102b9540af6f0c5bab55587d4b3c1832",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: third affine scanline profile; 140 bytes, 14 instructions differ, all in one store."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: third affine scanline profile; 140 bytes, 14 instructions differ, all in one store.",
+      "blocker": "same shared-store shape as 0x0800C9E4 (14 instructions, all in one store)",
+      "tried": "as 0x0800C9E4"
     },
     {
       "address": "0x0800E268",
@@ -55,9 +65,11 @@
       "original_bytes": 492,
       "module": "func_0800E268",
       "source": "undone/0800E268.c",
-      "source_sha256": "0ed8193c4aae161315c0f290e28a1f766bbf359b9c77640542eb9d2b28058482",
+      "source_sha256": "603ddc856be7e5b7e4275d1f32fa3773272ce6b645140bd15e259447ccae1f8d",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; 456 bytes, 154 instructions differ."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: shape-table span renderer next to src/unknown/0800e1a0.c; 456 bytes, 154 instructions differ.",
+      "blocker": "the row loop: the original re-reads the shape count with ldrh and keeps row << 16 as an induction variable (frame-count spill)",
+      "tried": "first reconstruction only"
     },
     {
       "address": "0x080198D4",
@@ -65,9 +77,11 @@
       "original_bytes": 280,
       "module": "func_080198D4",
       "source": "undone/080198D4.c",
-      "source_sha256": "f6ab9f8c5a9c2f5898d735938ab250078b664b1f0247180414028b6e2d02f004",
+      "source_sha256": "5a7af9c7bb5b14534f6eb762b160a0b4844c60dc6d541514dbf4ef99e727cc79",
       "status": "unmatched_candidate",
-      "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file. Near-miss lane 2026-12-29: `(s16)glyph & 0x7FFF` reproduces the mask copy (HImode AND, patterns.md); the ORRS destination (r0 = low byte) still differs; a bounded permuter run (6,000 iterations) found nothing."
+      "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file. Near-miss lane 2026-12-29: `(s16)glyph & 0x7FFF` reproduces the mask copy (HImode AND, patterns.md); the ORRS destination (r0 = low byte) still differs; a bounded permuter run (6,000 iterations) found nothing.",
+      "blocker": "the shared-tail ORRS destination: the original ORs into the low byte's register (r0); here the glyph variable is one global pseudo that local-alloc pseudos in r0 push to r1 (tools/regalloc_explain.py)",
+      "tried": "operand order, split statements, u16/u32/int glyph, parameter types, the call in each branch, a separate high-byte variable, (s16) mask forms, a 6,000-iteration permuter run"
     },
     {
       "address": "0x08046A4C",
@@ -75,8 +89,10 @@
       "original_bytes": 12756,
       "module": "CoreRegion_00046A4C",
       "source": "undone/08046A4C.c",
-      "source_sha256": "79f88751ba7a476432ee6dc16b180458556452240ceb202f6a5466f8f05b1738",
-      "status": "unmatched_candidate"
+      "source_sha256": "2f41cd75c4b293de779f39d0ac72f766a752eef066592be8a5f682033d83f2ab",
+      "status": "unmatched_candidate",
+      "blocker": "does not compile: its headers were lost with the December 7 publication; the context must be recreated",
+      "tried": "none in this tier"
     },
     {
       "address": "0x0804DF08",
@@ -84,9 +100,11 @@
       "original_bytes": 254,
       "module": "CoreRegion_0004DF08",
       "source": "undone/0804DF08.c",
-      "source_sha256": "399043c4edaabb380c7c98bee7ea7873d6864275f79b18f082663252c82c675b",
+      "source_sha256": "b03df8aaf4cd59f64f35ac1399c7371ee685b31ad298c265fe244d84fc1db164",
       "status": "unmatched_candidate",
-      "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header)."
+      "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header).",
+      "blocker": "a one-register shift of index/following/offset (r0/r2/r3 instead of r2/r3/r4)",
+      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction)"
     },
     {
       "address": "0x0806D664",
@@ -94,8 +112,24 @@
       "original_bytes": 2700,
       "module": "SceneNestedState_0006D664",
       "source": "undone/0806D664.c",
-      "source_sha256": "8d3cfbeef84caf612f24007026f4eec0f8d7a5d40ac4b240a3dd8bc584e04732",
-      "status": "unmatched_candidate"
+      "source_sha256": "00a1d6c22d1245d681e6db405ae62a6a0c32a08202f9cb565d52dd568d63bbc5",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
+      "tried": "stripping the pins: about 291-426 instructions off (near-miss-triage.md)",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/0806D664.s"
+      ],
+      "alternatives": [
+        {
+          "source": "undone/0806D664.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/0806D664.s"
+          ]
+        }
+      ]
     },
     {
       "address": "0x0807A094",
@@ -103,9 +137,17 @@
       "original_bytes": 1592,
       "module": "CoreScene34_0007A094",
       "source": "undone/0807A094.c",
-      "source_sha256": "54d2d4e1d6b2c227cb6bb98ccb48f944421cba250fb9a5ef275e3d13d3c96bb2",
+      "source_sha256": "99e060c4c8f25c7ca54ded981642b32f3baf821ae6102bf8f6c92a7722905892",
       "status": "unmatched_candidate",
-      "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618). Later: the sibling source with `first` scoped to the unfiltered branch and extra_phase pinned to r9 reproduces all five mode arms except scratch registers, but its output loops then diverge (indexed bank rows, re-read item bytes); swapping in loops written from the disassembly brings the arms back to the q.c state. No combination converged."
+      "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618). Later: the sibling source with `first` scoped to the unfiltered branch and extra_phase pinned to r9 reproduces all five mode arms except scratch registers, but its output loops then diverge (indexed bank rows, re-read item bytes); swapping in loops written from the disassembly brings the arms back to the q.c state. No combination converged.",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; the inventory-literal base derivation per mode arm differs",
+      "tried": "sibling 0x080799C0 shape (88%), per-arm save base",
+      "alternatives": [
+        {
+          "source": "undone/0807A094.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point"
+        }
+      ]
     },
     {
       "address": "0x0807C28C",
@@ -113,9 +155,25 @@
       "original_bytes": 1372,
       "module": "CoreScene34_0007C28C",
       "source": "undone/0807C28C.c",
-      "source_sha256": "26c7da70c7d508677e231f64aab4e607aa0118556468f9056b3ebfcd3d91cf9d",
+      "source_sha256": "284165c71bbf145b7591f1c782ad1a605d5fcff9a17647a9dc3a3c03de31b2de",
       "status": "unmatched_candidate",
-      "note": "Calls: 0x080CD0EC (EnumerateEquipmentAbilities), gAbilityScene = 0x03002818. A plain-C rewrite without asm is 84 bytes short: the original re-reads gAbilityScene after every store and spills most cursors (frame 0x52C); the asm-constrained candidate is 48 bytes short."
+      "note": "Calls: 0x080CD0EC (EnumerateEquipmentAbilities), gAbilityScene = 0x03002818. A plain-C rewrite without asm is 84 bytes short: the original re-reads gAbilityScene after every store and spills most cursors (frame 0x52C); the asm-constrained candidate is 48 bytes short.",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; the plain rewrite is 84 bytes short (the original re-reads gAbilityScene after every store and spills most cursors)",
+      "tried": "pins stripped, a plain rewrite",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/0807C28C.s"
+      ],
+      "alternatives": [
+        {
+          "source": "undone/0807C28C.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/0807C28C.s"
+          ]
+        }
+      ]
     },
     {
       "address": "0x0807D240",
@@ -123,9 +181,11 @@
       "original_bytes": 1706,
       "module": "CoreScene34_0007D240",
       "source": "undone/0807D240.c",
-      "source_sha256": "17c090521779e713255e8bb262d7787a197fb4c88a2cbb8692da1423ff9bc91f",
+      "source_sha256": "6eadbbe24208bba820e169bc8a03cf43639894fea90e1bf509b2ea4eb921bdb6",
       "status": "unmatched_candidate",
-      "note": "Pure C, 26 bytes short (empty case 18 added for the 19-entry jump table); register choice and cross-jumped *state stores remain (see file header)."
+      "note": "Pure C, 26 bytes short (empty case 18 added for the 19-entry jump table); register choice and cross-jumped *state stores remain (see file header).",
+      "blocker": "26 bytes short: cross-jumped *state stores (the original stores through a different low copy of r9 per path) and register choice in cases 3/4",
+      "tried": "case bodies in ROM order, an empty case 18 for the 19-entry jump table"
     },
     {
       "address": "0x08082AEC",
@@ -133,8 +193,16 @@
       "original_bytes": 2744,
       "module": "CoreScene34_00082AEC",
       "source": "undone/08082AEC.c",
-      "source_sha256": "0267fca5cec99a64471fdd51bdc1f0d1559112687560a2b01f0cbf30deea813d",
-      "status": "unmatched_candidate"
+      "source_sha256": "4de0281dc051e1cd792f3d99cb4ec0dd15de48d4148b590191749730a6ab756c",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
+      "tried": "none in this tier",
+      "alternatives": [
+        {
+          "source": "undone/08082AEC.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point"
+        }
+      ]
     },
     {
       "address": "0x0808D624",
@@ -142,9 +210,12 @@
       "original_bytes": 6224,
       "module": "Registered39_0008D624",
       "source": "undone/0808D624.c",
-      "source_sha256": "24a4c40bb1e193b047ccb7906bf316a64378e0236386f5fb60bcec1bbc37f07d",
+      "source_sha256": "fc89dd6799b7538938147046619d7e8c6325bb9b8da1b47a54073a894abeb05c",
       "status": "unmatched_candidate",
-      "note": "The retained source is not this function: it defines func_0808CBDC, which src/inventory/0808cbdc.c already covers exactly. 0x0808D624 (6,224 B) has no real candidate: a task step taking (index, &state) with an if-tree over about 13 states (frame 0xA0, state pointer spilled to sp+0x88)."
+      "note": "The retained source is not this function: it defines func_0808CBDC, which src/inventory/0808cbdc.c already covers exactly. 0x0808D624 (6,224 B) has no real candidate: a task step taking (index, &state) with an if-tree over about 13 states (frame 0xA0, state pointer spilled to sp+0x88).",
+      "blocker": "no real candidate: the retained source defines func_0808CBDC (already exact elsewhere); needs a fresh reconstruction",
+      "tried": "none",
+      "no_candidate": true
     },
     {
       "address": "0x0809B88C",
@@ -152,8 +223,10 @@
       "original_bytes": 3626,
       "module": "CoreStateGate_0009B88C",
       "source": "undone/0809B88C.c",
-      "source_sha256": "d07b153a457ec7f07a8f0814ea4f26a2fca39b430bf98da139251f1d1444dda7",
-      "status": "unmatched_candidate"
+      "source_sha256": "0a9f37000fbfcf5e5449c8f9f5575ba659baba798e1f0709052a6373e897d0d8",
+      "status": "unmatched_candidate",
+      "blocker": "does not compile: its headers were lost with the December 7 publication; the context must be recreated",
+      "tried": "about 1,900 instructions off when the context was approximated"
     },
     {
       "address": "0x080A12FC",
@@ -161,9 +234,15 @@
       "original_bytes": 770,
       "module": "CoreClosure31_000A12FC",
       "source": "undone/080A12FC.c",
-      "source_sha256": "cc1ea690cfedebf1d192ac107221195791be2fdeaf2588d9e9854b8a1daa2208",
+      "source_sha256": "0e6ac798bf4aa4ed3e687aa1aa7c16df30bca89648844e60b6ad39803557678f",
       "status": "unmatched_candidate",
-      "note": "Pure C (near-miss lane 2026-12-29), same size; only five spill slots are ordered differently (GCSE PRE insertion order, see the file header)."
+      "note": "Pure C (near-miss lane 2026-12-29), same size; only five spill slots are ordered differently (GCSE PRE insertion order, see the file header).",
+      "blocker": "the order of five GCSE-PRE spill slots (sp+108..124), which follows the unit's insn count at GCSE",
+      "tried": "declaration order, loop spellings, an inline helper for the leading call, comparison operand order",
+      "quick_match_args": [
+        "--trailing",
+        "2"
+      ]
     },
     {
       "address": "0x080A23B8",
@@ -171,8 +250,10 @@
       "original_bytes": 5056,
       "module": "BattleCoreFlow_000A23B8",
       "source": "undone/080A23B8.c",
-      "source_sha256": "716bfaa89fda35a153aa89c7f1c2466be1f63a91f3885ea78cea291ef05c918d",
-      "status": "unmatched_candidate"
+      "source_sha256": "b949ff94464f31095cf944821a7d931057020d66a7eb4466694f5f2262053257",
+      "status": "unmatched_candidate",
+      "blocker": "does not compile: its headers were lost with the December 7 publication; the context must be recreated",
+      "tried": "about 3,600 instructions off when the context was approximated"
     },
     {
       "address": "0x080A5B98",
@@ -180,8 +261,11 @@
       "original_bytes": 5000,
       "module": "BattleCallbackProducer_000A5B98",
       "source": "undone/080A5B98.c",
-      "source_sha256": "4f5e5efc28577f4dd12b60d661fad2dd3c2e672630f5fe52f94f1521ec20f3aa",
-      "status": "unmatched_candidate"
+      "source_sha256": "d6f4466a7fdbbd493a68dc68311c623aee9f40ff2884f4650df5a5bccda82be5",
+      "status": "unmatched_candidate",
+      "blocker": "no real candidate: the retained source is a 24-byte stack-pointer trampoline, not the 5,000-byte body",
+      "tried": "none",
+      "no_candidate": true
     },
     {
       "address": "0x080AD66C",
@@ -189,8 +273,16 @@
       "original_bytes": 4460,
       "module": "CoreRegion_000AD66C",
       "source": "undone/080AD66C.c",
-      "source_sha256": "5a5198b553cd9586ef22c2b4f081dec6fe6fe025fb2dcb9c29e7d392e435ee2e",
-      "status": "unmatched_candidate"
+      "source_sha256": "f8124ceb682405240c9fc6becff7066d60539fa063b5f5ca307f43a27ae18c85",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (13 instruction-bearing asm statements)",
+      "tried": "pins stripped: 291-426 instructions off",
+      "alternatives": [
+        {
+          "source": "undone/080AD66C.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point"
+        }
+      ]
     },
     {
       "address": "0x080AF230",
@@ -198,8 +290,10 @@
       "original_bytes": 3392,
       "module": "CoreRegion_000AF230",
       "source": "undone/080AF230.c",
-      "source_sha256": "7bfe2188ea16ca2749e4d220cc1fad4fe7d5afaf0dab34a459bbba22ddcaeb7b",
-      "status": "unmatched_candidate"
+      "source_sha256": "df22e44a578332184fbddc496f3d3d99a57292f34a992ffb14bd575ed6be37e9",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (100 asm statements)",
+      "tried": "pins stripped: 291-426 instructions off"
     },
     {
       "address": "0x080B351C",
@@ -207,8 +301,16 @@
       "original_bytes": 3248,
       "module": "BattleCallbackProducer_000B351C",
       "source": "undone/080B351C.c",
-      "source_sha256": "09e1ee68b542465a7340eb302e7d31403c9c36d35146f49bc301172aa432a255",
-      "status": "unmatched_candidate"
+      "source_sha256": "ab83b83383a8d02a22dbd80c6a8e56908161be3160a701260244eca6413369bc",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
+      "tried": "none in this tier",
+      "alternatives": [
+        {
+          "source": "undone/080B351C.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point"
+        }
+      ]
     },
     {
       "address": "0x080B5A08",
@@ -216,8 +318,14 @@
       "original_bytes": 8740,
       "module": "CoreRegion30_000B5A08",
       "source": "undone/080B5A08.c",
-      "source_sha256": "84f93b5a36a041c0dde37bd0c23988fadfb86f83ef779061c7d8b3500160198c",
-      "status": "unmatched_candidate"
+      "source_sha256": "f55eb97a84e953f29ed10b0553c1a341e3f72e971de14846dc05a4d66f206a2f",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; five callee names still lack bindings (link fails)",
+      "tried": "none in this tier",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/080B5A08.s"
+      ]
     },
     {
       "address": "0x080B8414",
@@ -225,8 +333,10 @@
       "original_bytes": 8790,
       "module": "CoreStateGate_000B8414",
       "source": "undone/080B8414.c",
-      "source_sha256": "4f2ec32d4cc6920e68d9ebe0b3d2224717d3b7a6dec988b0e2698c8ed1be9c11",
-      "status": "unmatched_candidate"
+      "source_sha256": "1e345661581b09d39443d4a7e2c5618188b93139f8ef0dcd2dcd6469827e373e",
+      "status": "unmatched_candidate",
+      "blocker": "does not compile: its headers were lost with the December 7 publication; the context must be recreated",
+      "tried": "none in this tier"
     },
     {
       "address": "0x080D241C",
@@ -234,9 +344,15 @@
       "original_bytes": 1464,
       "module": "SelectWeightedMissionReward",
       "source": "undone/080D241C.c",
-      "source_sha256": "207d083df95ae291c4d444d19d1cd2aef617dacc0982eeee4a6110c45abac6e9",
+      "source_sha256": "9b9a7a9fdda3ddcbad705fd7c5b91ceb83e977285ef0c8ebb63ebc9642caebbf",
       "status": "unmatched_candidate",
-      "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment."
+      "note": "Lane F rewrite (2026-12-29): whole span 1,464 B (the catalogue row stops at 0x080D2820); generated 1,460 B; with registers and branch offsets normalized, three differences remain (shared return block, previous spill, loop registers). See the header comment.",
+      "blocker": "the shared failure block for the first `return 0`, the `previous` spill across the random call (frame 56 vs 52) and the draw-loop registers",
+      "tried": "`goto fail` to share the block (agbcc then drops the whole switch: do not use)",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/080D241C.s"
+      ]
     },
     {
       "address": "0x080EBB58",
@@ -244,8 +360,14 @@
       "original_bytes": 2944,
       "module": "GraphicsObjectCallback48RetailAsm",
       "source": "undone/080EBB58.c",
-      "source_sha256": "7d3b6dc8e071bb796d64c78495ff41470340b42e8f808fb470906df008e03e17",
-      "status": "unmatched_candidate"
+      "source_sha256": "5ab03e7c0f0e8b02b07a8cfbb8f8e3f6465b7bae6d95b209bc30222db0b91a3a",
+      "status": "unmatched_candidate",
+      "blocker": "exact only with its 150 instruction-bearing asm statements; stripping the pins makes agbcc fail on the remaining operand constraints",
+      "tried": "pins stripped",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/080EBB58.s"
+      ]
     },
     {
       "address": "0x081023E8",
@@ -253,8 +375,24 @@
       "original_bytes": 1886,
       "module": "RemainingBand43_001023E8",
       "source": "undone/081023E8.c",
-      "source_sha256": "7170c29ce236afeca15e9d40f5edf808ced516d542f2f77843d6438c5dc20167",
-      "status": "unmatched_candidate"
+      "source_sha256": "df0c998f5bae95fd9beb2df4ee8c8929a2f033f69cffd5a01184f11fce59f77a",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (29 pinned locals; 426 instructions off without them)",
+      "tried": "pins stripped",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/081023E8.s"
+      ],
+      "alternatives": [
+        {
+          "source": "undone/081023E8.nopin.c",
+          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/081023E8.s"
+          ]
+        }
+      ]
     },
     {
       "address": "0x08134B88",
@@ -262,8 +400,14 @@
       "original_bytes": 1616,
       "module": "CoreFrontier_00134B88",
       "source": "undone/08134B88.c",
-      "source_sha256": "f50276fcf9841bffd278f6acc1fb448a7a17f3e5d65752f5b1c7ce07f88653fa",
-      "status": "unmatched_candidate"
+      "source_sha256": "54a2213e7db7ce0b7395660fdb29d37fc6ad8116ebbb78f4229f6475b77436ba",
+      "status": "unmatched_candidate",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (129 asm statements)",
+      "tried": "none in this tier",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/08134B88.s"
+      ]
     },
     {
       "address": "0x0813B2A8",
@@ -271,10 +415,30 @@
       "original_bytes": 470,
       "module": "CoreFrontier_0013B2A8",
       "source": "undone/0813B2A8.c",
-      "source_sha256": "e6a8e1dcc9a9fb86476445a2b3283d6c71fd71c2783b96c70e74e20958ad17bd",
+      "source_sha256": "f87d63577f4a609c7bc89ff09e225b474e567775153a43b5a5ea4364daddc579",
       "status": "snapshot_nonexact",
       "snapshot_source": "reconstruction/src/saves/0813b2a8.c",
-      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header)."
+      "note": "Inline assembly exceeds 10% of the instruction bytes and no documented exception applies. Lane F (2026-12-29): undone/0813B2A8.plain.c is a pure-C alternative with the flash library names (same size, 183 bytes differ, register allocation only; see its header).",
+      "blocker": "exact only with register pins (inline asm above the 10% limit); the plain-C alternative undone/0813B2A8.plain.c differs in register allocation (header copy spilled to sp+48)",
+      "tried": "plain-C alternative with gotos for the block order",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/0813B2A8.s",
+        "--trailing",
+        "2"
+      ],
+      "alternatives": [
+        {
+          "source": "undone/0813B2A8.plain.c",
+          "note": "pure-C alternative (lane F)",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/0813B2A8.plain.s",
+            "--trailing",
+            "2"
+          ]
+        }
+      ]
     },
     {
       "address": "0x08FE1B04",
@@ -282,9 +446,17 @@
       "original_bytes": 964,
       "module": "func_08FE1B04",
       "source": "undone/08FE1B04.c",
-      "source_sha256": "7a899341d5c0c73a188668d388027646175df13444a385145643348e7aa8f691",
+      "source_sha256": "4a90e6b1e84fa66e420aef2763e63a72eca6fcd1d8e1ff408ea58b51abb36b16",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810.",
+      "blocker": "one register swap at its run address: the original keeps the PC in r5 and the instruction in r6",
+      "tried": "integer addresses for the register block, a local mask, the debug monitor profile (neutral)",
+      "quick_match_args": [
+        "--sup",
+        "undone/bindings/08FE1B04.s",
+        "--link-address",
+        "0x09FE3B04"
+      ]
     }
   ],
   "without_retained_source": []

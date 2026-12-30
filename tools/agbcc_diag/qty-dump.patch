@@ -1,0 +1,57 @@
+--- a/local-alloc.c	2026-12-30 02:46:27.190224845 +0000
++++ b/local-alloc.c	2026-12-30 02:46:27.191678239 +0000
+@@ -62,6 +62,7 @@
+ #include "config.h"
+ #include "system.h"
+ #include "rtl.h"
++#include "tree.h"
+ #include "flags.h"
+ #include "basic-block.h"
+ #include "regs.h"
+@@ -1405,6 +1406,46 @@
+ 	}
+     }
+ 
++  /* Diagnostic dump (tools/agbcc_diag, never used for selection): one
++     line per quantity of this block, in the order of the final pass, with
++     the inputs of QTY_CMP_PRI and the hard register chosen.  */
++  {
++    char *qty_dump_path = getenv ("AGBCC_QTY_DUMP");
++    if (qty_dump_path)
++      {
++	FILE *qf = fopen (qty_dump_path, "a");
++	if (qf)
++	  {
++	    int k, r;
++	    for (k = 0; k < next_qty; k++)
++	      {
++		q = qty_order[k];
++		fprintf (qf, "qty %s block=%d rank=%d qty=%d regs=",
++			 current_function_decl
++			 ? IDENTIFIER_POINTER (DECL_NAME (current_function_decl))
++			 : "?", b, k, q);
++		for (i = qty_first_reg[q]; i >= 0; i = reg_next_in_qty[i])
++		  fprintf (qf, "%d%s", i, reg_next_in_qty[i] >= 0 ? "," : "");
++		fprintf (qf, " refs=%d birth=%d death=%d size=%d calls=%d"
++			 " sugg=%d copy_sugg=%d phys=%d",
++			 qty_n_refs[q], qty_birth[q], qty_death[q], qty_size[q],
++			 qty_n_calls_crossed[q], qty_phys_num_sugg[q],
++			 qty_phys_num_copy_sugg[q], qty_phys_reg[q]);
++		fprintf (qf, " copy_regs=");
++		for (r = 0; r < FIRST_PSEUDO_REGISTER; r++)
++		  if (TEST_HARD_REG_BIT (qty_phys_copy_sugg[q], r))
++		    fprintf (qf, "%d.", r);
++		fprintf (qf, " sugg_regs=");
++		for (r = 0; r < FIRST_PSEUDO_REGISTER; r++)
++		  if (TEST_HARD_REG_BIT (qty_phys_sugg[q], r))
++		    fprintf (qf, "%d.", r);
++		fprintf (qf, "\n");
++	      }
++	    fclose (qf);
++	  }
++      }
++  }
++
+   /* Now propagate the register assignments
+      to the pseudo regs belonging to the qtys.  */
+ 

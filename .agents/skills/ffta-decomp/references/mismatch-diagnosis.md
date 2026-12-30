@@ -129,3 +129,39 @@ Optional m2c drafts can help a nontrivial CFG when its context and ABI are known
 they are hypotheses, not boundary or semantic proof. Reference implementations
 likewise supply ideas, not FFTA facts. Consult one relevant example instead of
 reading an entire historical corpus or cloning every reference project.
+
+## Register choices: read the allocator's inputs
+
+For a near miss whose differences are register choices, run
+`tools/regalloc_explain.py` (build its compiler once with
+`python3 tools/agbcc_diag/build.py`: the pinned tree plus a local-alloc
+dump, checked to emit the pinned bytes). It maps each differing operand to
+its pseudo through `-dp` insn numbers and the `.lreg`/`.greg` dumps and
+prints, per pseudo, local or global allocation, refs (loop-depth weighted),
+live length or quantity birth/death, the priority
+`floor_log2(refs) * refs / length * 10000`, its rank, and the pseudo holding
+the register the original uses there. Read it as: the higher-priority pseudo
+is allocated first and takes the first free register in allocation order;
+ties go to the lower pseudo number (created first); local-alloc pseudos
+(one basic block) are placed before any global one and take the lowest free
+register, so a global pseudo that conflicts with several short locals in r0
+is pushed to r1 whatever its priority. Its suggestions are hypotheses for
+`tools/quick_match.py`, not results.
+
+Before that, check the direction of the shift over the whole function
+(original register lower or higher than ours, per differing operand). A
+consistent one-way shift (0x0804DF08: all 26 operands one register higher
+in the original) means one side keeps one extra value live, and the side
+with the higher registers is the one to inspect. Mixed directions (most
+WIP candidates; 1,353 vs 1,350 operands over the WIP tier on 2026-12-30)
+point at priority order or ties instead. The extra live value is not
+systematically on our side.
+
+## The WIP tier
+
+C that is close but not exact is kept in `undone/` (undone/README.md), with
+a generated status block (range, status, score, blocker, what was tried) and
+an index entry. `python3 tools/wip_status.py --rom "$RETAIL_ROM"` re-measures
+the whole tier and writes docs/wip-status.md, including the previous score,
+so a regression is visible. WIP C never counts in the official coverage; a
+file leaves the tier when it matches and passes the normal gates.
