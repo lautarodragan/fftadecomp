@@ -24,19 +24,18 @@ void SetDefinitionResourceCoordinates(void *object_pointer,u16 x,u16 y,u16 z)
 {
     struct DefinitionPositionObject *object = object_pointer;
     u32 changed = 0;
-    register u32 direct asm("r0");
+    u32 direct;
     if ((s16)x != object->x || (s16)z != object->z)
         changed = 1;
     object->x = x;
     object->y = y;
     object->z = z;
     {
-        register u32 mode asm("r0") = object->mode;
+        u32 mode = object->mode;
         if (mode == 0)
             direct = 1;
         else {
             /* Preserve the initialized mode at its distinct second comparison. */
-            asm("" : : "r" (mode));
             if (mode == 1 || (object->flags & 0x80))
                 direct = 1;
             else

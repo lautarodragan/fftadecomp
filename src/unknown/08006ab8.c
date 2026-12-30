@@ -9,7 +9,7 @@ void RecoveredSetCurrentTaskCallback(volatile struct TaskGroup *group,
 {
     /* The pinned compiler otherwise swaps these two reload registers. */
     register TaskU8 current_slot __asm__("r1");
-    register TaskU8 *state __asm__("r0");
+    TaskU8 *state;
     TaskU8 slot = group->current_slot;
 
     if (slot != 0xff) {

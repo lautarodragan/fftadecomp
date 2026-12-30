@@ -40,7 +40,7 @@ void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request)
     /* Original two raw records share one SP root, stride eight. */
     u8 regions[2][8];
     u8 enabled_regions_storage[2];
-    register u8 *enabled asm("r8");
+    u8 *enabled;
     u8 *active_region_flags;
     s16 scroll_x;
     s16 scroll_y;
@@ -63,7 +63,6 @@ void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request)
     regions[0][REGION_HEIGHT] = request->tile_height;
     {
         register u8 *initialFlags asm("r3") = enabled_regions_storage;
-        asm("" : "+r" (initialFlags));
         enabled = initialFlags;
         initialFlags[0] = 0;
         initialFlags[1] = 0;
@@ -89,8 +88,7 @@ void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request)
     regions[0][DESTINATION_Y] = top;
     signed_left = (s16)left;
     {
-        register u8 *relayFlags asm("r9") = enabled;
-        asm("" : "+r" (relayFlags));
+        u8 *relayFlags = enabled;
         active_region_flags = relayFlags;
     }
     if (signed_left < 0) {
@@ -130,10 +128,9 @@ void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request)
         goto regionsReady;
 enableSecondary:
         {
-            register u32 enabledValue asm("r0") = 1;
+            u32 enabledValue = 1;
             register u8 *flagAddress asm("r3") = active_region_flags;
             /* Original independent secondary-only store value/address phase. */
-            asm("" : "+r" (enabledValue), "+r" (flagAddress));
             flagAddress[1] = enabledValue;
         }
         goto regionsReady;
@@ -144,7 +141,6 @@ enablePrimary:
     active_region_flags[0] = 1;
 regionsReady:
     /* Retain the real initialized flags base through its clipping phase. */
-    asm volatile ("" : : "r" (enabled));
     source = SelectMapTilemapBuffer(request->map_bank);
     destination = SelectMapScreenBlockAddress(request->map_bank);
     if (active_region_flags[0]) {
@@ -158,8 +154,6 @@ regionsReady:
         source_row_address <<= 7;
         source_row_address += (u32)source;
         source_column_bytes = regions[0][SOURCE_X] * 2;
-        /* Original source-column R4 dies at the first final source ADD. */
-        asm("" : "+r" (source_column_bytes));
         destination_row_address = regions[0][DESTINATION_Y];
         destination_row_address <<= 6;
         destination_row_address += (u32)destination;
@@ -186,21 +180,17 @@ regionsReady:
         register u32 screen_block_offset asm("r3");
         u32 destination_row_address;
         u32 destination_column_bytes;
-        register u32 tile_width asm("r6");
+        u32 tile_width;
         u16 tile_height;
         u16 row;
         source_row_address <<= 7;
         source_row_address += (u32)source;
         source_column_bytes = regions[1][SOURCE_X] * 2;
-        /* Independent second-site column R3 dies before the0x800 page offset. */
-        asm("" : "+r" (source_column_bytes));
         destination_row_address = regions[1][DESTINATION_Y];
         destination_row_address <<= 6;
         destination_row_address += (u32)destination;
         destination_row_address += regions[1][DESTINATION_X] * 2;
         tile_width = regions[1][REGION_WIDTH];
-        /* Defined byte value is consumed as a full control-word operand in R6. */
-        asm("" : "+r" (tile_width));
         source_row_address += source_column_bytes;
         screen_block_offset = MAP_TILEMAP_SECOND_SCREEN_BLOCK_BYTES;
         /* Source column has died; original R3 now carries this actual page offset. */
@@ -211,20 +201,17 @@ regionsReady:
         if (row < tile_height) {
             register volatile MapTilemapDmaRegisterView *dma asm("r5") = (volatile MapTilemapDmaRegisterView *)0x040000b0;
             register u32 control asm("r3");
-            register u32 busy_mask asm("r8");
+            u32 busy_mask;
             /* Original one DMA0 base definition, live through the whole row loop. */
-            asm("" : "+r" (dma));
             /* Original preserved outer mask feeds control and each busy snapshot. */
             busy_mask = MAP_TILEMAP_DMA_ENABLE;
-            asm("" : "+r" (busy_mask));
             control = busy_mask;
             /* Real low working mask precedes consuming the distinct byte-width. */
-            asm("" : "+l" (control));
             control |= tile_width;
             do {
                 u32 busy;
-                register u32 next_row asm("r6");
-                register u32 normalized_row asm("r0");
+                u32 next_row;
+                u32 normalized_row;
                 dma->source = (const void *)source_row_address;
                 dma->destination = (void *)destination_row_address;
                 dma->control = control;
@@ -234,7 +221,6 @@ regionsReady:
                 destination_row_address += MAP_TILEMAP_SCREEN_ROW_BYTES;
                 next_row = (u32)row + 1;
                 /* Original fullword next row survives polling before u16 assignment. */
-                asm("" : "+r" (next_row));
                 if (busy) {
                     register u32 poll_mask asm("r4") = MAP_TILEMAP_DMA_ENABLE;
                     /* Original busy-path mask definition, used by every poll. */
@@ -244,7 +230,6 @@ regionsReady:
                 }
                 normalized_row = next_row << 16;
                 /* Original final working normalization is separate from next-row carry. */
-                asm("" : "+r" (normalized_row));
                 row = normalized_row >> 16;
             } while (row < tile_height);
         }

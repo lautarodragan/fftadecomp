@@ -16,9 +16,7 @@ u32 TestBattlePairCode(struct BattlePairRecord *first,struct BattlePairRecord *s
                 (s8)(second->x>>5),(s8)(second->y>>5))) result |= 1;
         }
         {
-            register u32 captured __asm__("r1") = result;
-            /* Native R1 captures the full accumulator before LOW8 return. */
-            __asm__("" : "+r"(captured));
+            u32 captured = result;
             return (u8)captured;
         }
     }

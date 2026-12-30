@@ -32,8 +32,7 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *,struct SequenceEvent *,stru
 s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r3")=event->phase;
- __asm__("" : "+r"(phase));
+ s32 phase=event->phase;
  switch(phase) {
  case 0: {
   u32 variant=event->variant;void *actor;u8 count;
@@ -60,9 +59,8 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
   {
    u32 mask=ReadDisplayHighMaskWord(2);
    u16 *display=(u16 *)ADDRESS_03000940;
-   register u32 control __asm__("r1")=*display;
+   u32 control=*display;
    /* The native fresh H0 word is the destructive OR accumulator. */
-   __asm__("" : "+r"(control));
    control|=mask;*display=control;
   }
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -79,12 +77,11 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
  }
  case 257: {
   TaskNode **children=work->children;
-  register u32 saved_base __asm__("r8")=(u32)children;
+  u32 saved_base=(u32)children;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   /* Initial low-pointer poll and later preserved numeric base are distinct. */
-  __asm__("" : : "r"(saved_base));
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
   pointer_snapshot=(u32)work->children[0];
@@ -93,13 +90,11 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   created=CreateDefinitionTask(gChildEntry,32,&child,parent);
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   offset+=saved_base;
   *(TaskNode **)offset=created;
   work->delay=45;
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

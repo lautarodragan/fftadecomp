@@ -17,11 +17,10 @@ void UpdateNativeUnitAbilityLabel(u8 *descriptor)
 {
     u8 *scratch=AllocateNativeUnitLabel(768);
     u16 zero;
-    register u16 *zero_address asm("r1");
+    u16 *zero_address;
     const u8 *text;
     u8 *output;
     zero_address=&zero;
-    asm("" : "+r"(zero_address));
     *zero_address=0;
     CopyNativeUnitLabelHalfwords(zero_address,scratch,0x01000180);
     if (*(u16 *)(descriptor+16)&2) {

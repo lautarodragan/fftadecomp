@@ -7,9 +7,8 @@ extern struct SceneProgressContext *gSceneProgress;
 u32 InitializeSavedSelectorSlot(u32 slot, u32 selector, u32 enabled)
 {
     u8 *first = gSceneProgress->records;
-    register u32 offset __asm__("r4") = slot * 12;
+    u32 offset = slot * 12;
     /* Keep the initialized row offset live across all four root reloads. */
-    __asm__ volatile ("" : "+r" (offset));
     first += offset;
     first[176] = 0;
     {
@@ -23,9 +22,7 @@ u32 InitializeSavedSelectorSlot(u32 slot, u32 selector, u32 enabled)
         third[179] = selector;
     }
     {
-        register u8 *last __asm__("r0") = gSceneProgress->records;
-        /* Preserve the final loaded base in R0 rather than destroying row offset. */
-        __asm__ volatile ("" : "+r" (last));
+        u8 *last = gSceneProgress->records;
         last += offset;
         last[178] = 0;
     }

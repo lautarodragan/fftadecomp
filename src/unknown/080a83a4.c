@@ -18,7 +18,7 @@ u32 ConfigureAndAdvanceGlobalCoordinates(const u32 *pair, u32 step, u32 limit, u
     /* The original keeps record in r2 for the call and uses r1 for field stores.
      * This defined-value alias constraint emits no instructions itself. */
     {
-    register struct CoordinateAdvanceRecord *fields __asm__("r1") = record;
+    struct CoordinateAdvanceRecord *fields = record;
     __asm__("" : "+r"(fields));
     fields->offset_x = offset_x;
     fields->offset_y = offset_y;

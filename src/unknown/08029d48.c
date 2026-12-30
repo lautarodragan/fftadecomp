@@ -13,12 +13,10 @@ void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette)
     u32 byte_offset;
     u32 bank;
     /* Source captures the backing buffer before calculating this cell. */
-    __asm__("" : : "r"(buffer));
     byte_offset=(y*32+x)*2;
     cell=(u16*)(byte_offset+(u32)buffer);
     first=cell+161;
     /* The first output address is materialized before the palette shift. */
-    __asm__("" : : "r"(first));
     bank=(u32)palette<<12;
     *first=0x73|bank;
     cell[162]=0x74|bank;

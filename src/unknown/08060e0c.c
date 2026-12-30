@@ -6,13 +6,10 @@ extern struct MenuChoiceView *gMenuChoiceContext;
 
 unsigned QueryMenuSlotChoice(u8 slot) {
  unsigned offset;
- register u8 *base __asm__("r1");
+ u8 *base;
  struct MenuChoiceView **cell=&gMenuChoiceContext;
- __asm__("" : "+r"(cell));
  offset=4*slot+296;
- __asm__("" : "+r"(offset));
  base=(u8 *)*cell;
  base+=offset;
- __asm__("" : "+r"(base));
  return base[2];
 }

@@ -18,10 +18,9 @@ void UpdateSlotMenuSelection(u32 slot,u32 direction,u32 selection,u32 refresh)
  u32 block=stride+0x2c88;
  ResetSelectionPlaceholder(*cell+block+172,input_direction);
  if(refresh_content==0) {
-  register u8 *row_panel asm("r0")=*cell+block+120;
+  u8 *row_panel=*cell+block+120;
   u32 shifted_selection;
   int signed_selection;
-  asm("" : "+r" (row_panel));
   shifted_selection=(u32)next_selection<<24;
   signed_selection=(int)shifted_selection>>24;
   SetMenuRowStyle(row_panel,signed_selection,11,11);

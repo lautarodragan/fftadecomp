@@ -15,7 +15,6 @@ const u8 *GetSelectionPalette(u8 index)
 {
     u32 positioned_variant = (u32)gGameState.variant << 30;
     /* Preserve the original two-shift extraction before the comparison. */
-    __asm__("" : "+r"(positioned_variant));
     if ((positioned_variant >> 30) == 2)
         return gAlternateSelectionPalettes + (u32)index * 32;
     else

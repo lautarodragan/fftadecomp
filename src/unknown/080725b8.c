@@ -30,8 +30,7 @@ void RenderRosterPanelValues(u32 clear_only)
   return;
  }
  {
-  register u32 palette __asm__("r9")=15;
-  __asm__("" : "+r"(palette));
+  u32 palette=15;
   switch(gRosterPanelMode[21]){
   case 0:{
    register u32 header_working __asm__("r4")=0xd0bf;
@@ -49,7 +48,6 @@ void RenderRosterPanelValues(u32 clear_only)
       register const u16 *x_address __asm__("r0");
       __asm__("" : "+r"(x_offset));
       x_address=(const u16*)(row+x_offset);
-      __asm__("" : "+r"(x_address));
       (u16)((s16)*x_address>>3);
      });
      u32 y=(u16)(((s16)HALF_AT(row,0x9f8)>>3)+5);
@@ -66,30 +64,24 @@ void RenderRosterPanelValues(u32 clear_only)
      u8 *volatile *owner_cell=&gRosterPanelOwner;
      s32 value_offset=0;
      register u32 palette_working __asm__("r4")=palette;
-     register u32 packed_palette __asm__("r8");
+     u32 packed_palette;
      __asm__("" : "+r"(palette_working));
      palette_working<<=28;
-     __asm__("" : "+r"(palette_working));
      packed_palette=palette_working;
-     __asm__("" : "+r"(packed_palette));
      do{
       u8 *owner=*owner_cell;
       u32 mapped_row=({
-       register const u8 *mapping __asm__("r0")=owner+0x9ba;
-       __asm__("" : "+r"(mapping));
+       const u8 *mapping=owner+0x9ba;
        mapping[value_index];
       });
       u8 *row=owner+value_offset;
-      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; __asm__("" : "+r"(x_working)); x_working+2; });
-      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; __asm__("" : "+r"(y_working)); y_working+5; });
+      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; x_working+2; });
+      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; y_working+5; });
       u16 *destination=ResolveRosterTilemap(0,1,x,y);
       u32 value=({
-       register const u8 *value_record __asm__("r2")=*owner_cell;
-       __asm__("" : "+r"(value_record));
+       const u8 *value_record=*owner_cell;
        value_record+=mapped_row*20;
-       __asm__("" : "+r"(value_record));
        value_record+=0x9ef;
-       __asm__("" : "+r"(value_record));
        ({
         register u32 loaded_value __asm__("r2")=*value_record;
         __asm__("" : "+r"(loaded_value));
@@ -97,8 +89,8 @@ void RenderRosterPanelValues(u32 clear_only)
        });
       });
       {
-       register u32 digits_argument __asm__("r1")=2;
-       register u32 value_argument __asm__("r2")=value;
+       u32 digits_argument=2;
+       u32 value_argument=value;
        __asm__("" : "+r"(digits_argument), "+r"(value_argument));
        {
         register u32 attribute_working __asm__("r4")=packed_palette;
@@ -109,13 +101,11 @@ void RenderRosterPanelValues(u32 clear_only)
       value_offset+=20;
       ++value_index;
      }while(value_index<({
-      register u8 *count_root __asm__("r0")=*owner_cell;
-      register u32 count_offset __asm__("r1");
-      __asm__("" : "+r"(count_root));
+      u8 *count_root=*owner_cell;
+      u32 count_offset;
       count_offset=0x95c;
       __asm__("" : "+r"(count_offset));
       count_root+=count_offset;
-      __asm__("" : "+r"(count_root));
       *count_root;
      }));
     }
@@ -123,19 +113,16 @@ void RenderRosterPanelValues(u32 clear_only)
    break;
   }
   case 1:{
-   register u32 header_working __asm__("r2")=0xf05e;
-   register u32 header __asm__("r8")=header_working;
+   u32 header_working=0xf05e;
+   u32 header=header_working;
    s32 header_index;
-   __asm__("" : "+r"(header_working), "+r"(header));
    header_index=0;
    if(header_index<({
-    register u8 *count_root __asm__("r0")=gRosterPanelOwner;
+    u8 *count_root=gRosterPanelOwner;
     register u32 count_offset __asm__("r4");
-    __asm__("" : "+r"(count_root));
     count_offset=0x95c;
     __asm__("" : "+r"(count_offset));
     count_root+=count_offset;
-    __asm__("" : "+r"(count_root));
     *count_root;
    })){
     u8 *volatile *owner_cell=&gRosterPanelOwner;
@@ -145,10 +132,9 @@ void RenderRosterPanelValues(u32 clear_only)
      u32 x=(u16)((s16)HALF_AT(row,0x9f6)>>3);
      u32 y=({
       register u32 y_offset __asm__("r4")=0x9f8;
-      register const u16 *y_address __asm__("r1");
+      const u16 *y_address;
       __asm__("" : "+r"(y_offset));
       y_address=(const u16*)(row+y_offset);
-      __asm__("" : "+r"(y_address));
       (u16)(((s16)*y_address>>3)+5);
      });
      u16 *destination=ResolveRosterTilemap(0,1,x,y);
@@ -169,8 +155,8 @@ void RenderRosterPanelValues(u32 clear_only)
      value_offset=0;
      do{
       u8 *row=*owner_cell+value_offset;
-      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; __asm__("" : "+r"(x_working)); x_working+2; });
-      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; __asm__("" : "+r"(y_working)); y_working+5; });
+      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; x_working+2; });
+      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; y_working+5; });
       u16 *destination=ResolveRosterTilemap(0,1,x,y);
       u8 *current_row=*owner_cell+value_offset;
       u32 record_id=HALF_AT(current_row,0x9f0);
@@ -184,19 +170,16 @@ void RenderRosterPanelValues(u32 clear_only)
    break;
   }
   case 2:{
-   register u32 header_working __asm__("r2")=0xd052;
-   register u32 header __asm__("r8")=header_working;
+   u32 header_working=0xd052;
+   u32 header=header_working;
    s32 header_index;
-   __asm__("" : "+r"(header_working), "+r"(header));
    header_index=0;
    if(header_index<({
-    register u8 *count_root __asm__("r0")=gRosterPanelOwner;
+    u8 *count_root=gRosterPanelOwner;
     register u32 count_offset __asm__("r4");
-    __asm__("" : "+r"(count_root));
     count_offset=0x95c;
     __asm__("" : "+r"(count_offset));
     count_root+=count_offset;
-    __asm__("" : "+r"(count_root));
     *count_root;
    })){
     u8 *volatile *owner_cell=&gRosterPanelOwner;
@@ -206,10 +189,9 @@ void RenderRosterPanelValues(u32 clear_only)
      u32 x=(u16)((s16)HALF_AT(row,0x9f6)>>3);
      u32 y=({
       register u32 y_offset __asm__("r4")=0x9f8;
-      register const u16 *y_address __asm__("r1");
+      const u16 *y_address;
       __asm__("" : "+r"(y_offset));
       y_address=(const u16*)(row+y_offset);
-      __asm__("" : "+r"(y_address));
       (u16)(((s16)*y_address>>3)+5);
      });
      u16 *destination=ResolveRosterTilemap(0,1,x,y);
@@ -222,32 +204,25 @@ void RenderRosterPanelValues(u32 clear_only)
    {
     header_index=0;
     if(header_index<gRosterPanelOwner[0x95c]){
-     register u8 *volatile *owner_cell __asm__("r8");
+     u8 *volatile *owner_cell;
      register u8 *pool_working __asm__("r4")=gRosterPhysicalRecordPool;
      register u8 *record_pool __asm__("r10")=pool_working;
      s32 value_offset;
      __asm__("" : "+r"(pool_working), "+r"(record_pool));
      owner_cell=&gRosterPanelOwner;
-     __asm__("" : "+r"(owner_cell));
      value_offset=0;
      {
-      register u32 palette_working __asm__("r0")=palette;
-      __asm__("" : "+r"(palette_working));
+      u32 palette_working=palette;
       palette_working<<=28;
-      __asm__("" : "+r"(palette_working));
       palette=palette_working;
-      __asm__("" : "+r"(palette));
      }
      do{
       u8 *row=({
        register u8 *volatile *cell_working __asm__("r1")=owner_cell;
-       register u8 *root_working __asm__("r0");
-       __asm__("" : "+r"(cell_working));
+       u8 *root_working;
        root_working=*cell_working;
-       __asm__("" : "+r"(root_working));
        ({
         register u8 *row_working __asm__("r3")=root_working+value_offset;
-        __asm__("" : "+r"(row_working));
         row_working;
        });
       });
@@ -256,7 +231,6 @@ void RenderRosterPanelValues(u32 clear_only)
        register const u16 *id_address __asm__("r0");
        __asm__("" : "+r"(record_offset));
        id_address=(const u16*)(row+record_offset);
-       __asm__("" : "+r"(id_address));
        *id_address;
       });
       s32 value=HALF_AT(record_pool,record_id*264+154);
@@ -264,12 +238,12 @@ void RenderRosterPanelValues(u32 clear_only)
       s32 x,y;
       u16 *destination;
       if(value<=99)digits=2;
-      x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; __asm__("" : "+r"(x_working)); x_working+2; });
-      y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; __asm__("" : "+r"(y_working)); y_working+5; });
+      x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; x_working+2; });
+      y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; y_working+5; });
       destination=ResolveRosterTilemap(0,1,x,y);
       {
        register u32 digits_argument __asm__("r1")=digits;
-       register u32 value_argument __asm__("r2")=value;
+       u32 value_argument=value;
        __asm__("" : "+r"(digits_argument), "+r"(value_argument));
        {
         register u32 attribute_working __asm__("r4")=palette;
@@ -281,10 +255,8 @@ void RenderRosterPanelValues(u32 clear_only)
       ++header_index;
      }while(header_index<({
       register u8 *volatile *cell_working __asm__("r1")=owner_cell;
-      register u8 *root_working __asm__("r0");
-      __asm__("" : "+r"(cell_working));
+      u8 *root_working;
       root_working=*cell_working;
-      __asm__("" : "+r"(root_working));
       root_working[0x95c];
      }));
     }
@@ -307,7 +279,6 @@ void RenderRosterPanelValues(u32 clear_only)
       register const u16 *x_address __asm__("r0");
       __asm__("" : "+r"(x_offset));
       x_address=(const u16*)(row+x_offset);
-      __asm__("" : "+r"(x_address));
       (u16)((s16)*x_address>>3);
      });
      u32 y=(u16)(((s16)HALF_AT(row,0x9f8)>>3)+5);
@@ -321,32 +292,25 @@ void RenderRosterPanelValues(u32 clear_only)
    {
     header_index=0;
     if(header_index<gRosterPanelOwner[0x95c]){
-     register u8 *volatile *owner_cell __asm__("r8");
+     u8 *volatile *owner_cell;
      register u8 *pool_working __asm__("r4")=gRosterPhysicalRecordPool;
      register u8 *record_pool __asm__("r10")=pool_working;
      s32 value_offset;
      __asm__("" : "+r"(pool_working), "+r"(record_pool));
      owner_cell=&gRosterPanelOwner;
-     __asm__("" : "+r"(owner_cell));
      value_offset=0;
      {
-      register u32 palette_working __asm__("r0")=palette;
-      __asm__("" : "+r"(palette_working));
+      u32 palette_working=palette;
       palette_working<<=28;
-      __asm__("" : "+r"(palette_working));
       palette=palette_working;
-      __asm__("" : "+r"(palette));
      }
      do{
       u8 *row=({
        register u8 *volatile *cell_working __asm__("r1")=owner_cell;
-       register u8 *root_working __asm__("r0");
-       __asm__("" : "+r"(cell_working));
+       u8 *root_working;
        root_working=*cell_working;
-       __asm__("" : "+r"(root_working));
        ({
         register u8 *row_working __asm__("r3")=root_working+value_offset;
-        __asm__("" : "+r"(row_working));
         row_working;
        });
       });
@@ -355,7 +319,6 @@ void RenderRosterPanelValues(u32 clear_only)
        register const u16 *id_address __asm__("r0");
        __asm__("" : "+r"(record_offset));
        id_address=(const u16*)(row+record_offset);
-       __asm__("" : "+r"(id_address));
        *id_address;
       });
       s32 value=HALF_AT(record_pool,record_id*264+158);
@@ -363,12 +326,12 @@ void RenderRosterPanelValues(u32 clear_only)
       s32 x,y;
       u16 *destination;
       if(value<=99)digits=2;
-      x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; __asm__("" : "+r"(x_working)); x_working+2; });
-      y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; __asm__("" : "+r"(y_working)); y_working+5; });
+      x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; x_working+2; });
+      y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; y_working+5; });
       destination=ResolveRosterTilemap(0,1,x,y);
       {
        register u32 digits_argument __asm__("r1")=digits;
-       register u32 value_argument __asm__("r2")=value;
+       u32 value_argument=value;
        __asm__("" : "+r"(digits_argument), "+r"(value_argument));
        {
         register u32 attribute_working __asm__("r4")=palette;
@@ -380,10 +343,8 @@ void RenderRosterPanelValues(u32 clear_only)
       ++header_index;
      }while(header_index<({
       register u8 *volatile *cell_working __asm__("r1")=owner_cell;
-      register u8 *root_working __asm__("r0");
-      __asm__("" : "+r"(cell_working));
+      u8 *root_working;
       root_working=*cell_working;
-      __asm__("" : "+r"(root_working));
       root_working[0x95c];
      }));
     }
@@ -406,7 +367,6 @@ void RenderRosterPanelValues(u32 clear_only)
       register const u16 *x_address __asm__("r0");
       __asm__("" : "+r"(x_offset));
       x_address=(const u16*)(row+x_offset);
-      __asm__("" : "+r"(x_address));
       (u16)((s16)*x_address>>3);
      });
      u32 y=(u16)(((s16)HALF_AT(row,0x9f8)>>3)+5);
@@ -428,8 +388,8 @@ void RenderRosterPanelValues(u32 clear_only)
      value_offset=0;
      do{
       u8 *row=*owner_cell+value_offset;
-      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; __asm__("" : "+r"(x_working)); x_working+2; });
-      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; __asm__("" : "+r"(y_working)); y_working+5; });
+      s32 x=({ register s32 x_working __asm__("r0")=(s16)HALF_AT(row,0x9f6)>>3; x_working+2; });
+      s32 y=({ register s32 y_working __asm__("r0")=(s16)HALF_AT(row,0x9f8)>>3; y_working+5; });
       u16 *destination=ResolveRosterTilemap(0,1,x,y);
       u8 *current_row=*owner_cell+value_offset;
       u32 record_id=HALF_AT(current_row,0x9f0);

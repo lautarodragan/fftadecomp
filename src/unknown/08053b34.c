@@ -11,11 +11,10 @@ void DrawNativeWidgetLabelAndNumber(u8 *,void *,u32) asm("CoreClosure31_00053B34
 void DrawNativeWidgetLabelAndNumber(u8 *widget,void *context,u32 number_input)
 {
     u32 number=(u8)number_input;
-    register NativeRowWorkspace *workspace asm("r1")=&NativeRowBufferWorkspace;
+    NativeRowWorkspace *workspace=&NativeRowBufferWorkspace;
     u16 *row_index;
     u8 *row_width;
     u8 *buffer;
-    asm("" : "+r"(workspace));
     row_index=(u16 *)(widget+72);
     buffer=workspace->buffer+((u32)*row_index<<5);
     row_width=widget+65;

@@ -75,20 +75,18 @@ extern void *PollStageWindow(void *) asm("RetailCall_080d9b64");
 s32 AdvanceAuthoredSecondStage(void *,SceneEvent *,SecondStageWork *) asm("RemainingBand43_0011F5E0");
 s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageWork *work_in)
 {
-    register void *parent asm("r9") = parent_in;
+    void *parent = parent_in;
     SceneEvent *event = event_in;
-    register SecondStageWork *work asm("r5") = work_in;
-    register u32 entry_flags asm("r2");
-    register u32 pause_mask asm("r0");
-    register u32 paused asm("r6");
+    SecondStageWork *work = work_in;
+    u32 entry_flags;
+    u32 pause_mask;
+    u32 paused;
     u16 zero_half;
     asm("" : "+r"(parent), "+r"(event), "+r"(work));
     entry_flags = work->flags;
     pause_mask = 0x8000;
-    asm("" : "+r"(entry_flags), "+r"(pause_mask));
     pause_mask &= entry_flags;
     paused = (u16)pause_mask;
-    asm("" : "+r"(paused));
     if (paused) return 0;
     switch (event->state) {
     case 0:
@@ -109,18 +107,16 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
     {
         const void *resource = (const void *)ADDRESS_088F66E0;
         u32 layer_mask;
-        register const s16 *scale asm("r1");
+        const s16 *scale;
         StartStageResource(resource,0,2,120,80,paused);
         scale = SecondStageScales;
         ApplyStageResource(resource,2,120,80,*scale,
             ({ const s16 *next_scale = scale;
-               asm("" : "+r"(next_scale));
                *next_scale; }),paused);
         SetStageLayer(1);
         layer_mask = GetStageLayerMask(2);
         {
-            register u32 flags_word asm("r1") = AuthoredStageDisplay.flags;
-            asm("" : "+r"(flags_word));
+            u32 flags_word = AuthoredStageDisplay.flags;
             flags_word |= layer_mask;
             AuthoredStageDisplay.flags = flags_word;
         }
@@ -152,14 +148,13 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         u32 next_tick = READ_TICK() - 1;
         register u32 zero_source asm("r3") = 0;
         register u32 display_zero asm("r8");
-        register u32 first_zero asm("r0");
+        u32 first_zero;
         register u32 lane_zero asm("r2");
         volatile u8 *byte_lane;
-        register volatile u8 *lane60_address asm("r0");
+        volatile u8 *lane60_address;
         u32 layer_mask;
         asm("" : "+r"(zero_source));
         display_zero = zero_source;
-        asm("" : "+r"(display_zero));
         work->tick = (u16)next_tick;
         if (next_tick << 16) break;
         layer_mask = GetStageLayerMask(2);
@@ -174,12 +169,10 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         byte_lane = (volatile u8 *)&AuthoredStageDisplay + 59;
         (void)*byte_lane;
         first_zero = display_zero;
-        asm("" : "+r"(first_zero));
         *byte_lane = first_zero;
         byte_lane = (volatile u8 *)&AuthoredStageDisplay + 58;
         (void)*byte_lane;
         lane_zero = display_zero;
-        asm("" : "+r"(lane_zero));
         *byte_lane = lane_zero;
         byte_lane = (volatile u8 *)&AuthoredStageDisplay + 63;
         (void)*byte_lane;
@@ -190,7 +183,6 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         *byte_lane = lane_zero;
         /* R0 starts again at the real shadow base for this separate access. */
         lane60_address = (volatile u8 *)&AuthoredStageDisplay;
-        asm("" : "+r"(lane60_address));
         lane60_address += 60;
         (void)*lane60_address;
         *lane60_address = lane_zero;
@@ -239,7 +231,7 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
             work->tick = (u16)next_tick;
             if (next_tick << 16) break;
             {
-                register u32 completion_mask asm("r0") = 2;
+                u32 completion_mask = 2;
                 asm("" : "+r"(completion_mask));
                 work->flags = completion_mask | entry_flags;
             }

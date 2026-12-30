@@ -41,17 +41,14 @@ void InitializeGameplayState(void)
     u32 zero;
 
     {
-        register ClearBytesFunction *clear asm("r5") = &gClearBytesFunction;
-        register u8 *save asm("r4");
+        ClearBytesFunction *clear = &gClearBytesFunction;
+        u8 *save;
         /* Two original object definitions; both are consumed by the clears. */
-        asm("" : "+r"(clear));
         save = gInitialSaveImage;
-        asm("" : "+r"(save));
         (*clear)(save, 0x3ca8);
         (*clear)(gInitialSecondaryRegion, 0x4000);
         SeedRandom(1);
         save += 0x2fc0;
-        asm("" : "+r"(save));
         CopyBytes(save, gInitialSaveTemplate, 4);
     }
     EnableFixedJobFlags();
@@ -59,27 +56,23 @@ void InitializeGameplayState(void)
 
     count = gInitialRosterDefinition.count;
     {
-        register const u8 *records asm("r1") = gInitialRosterDefinition.records;
-        asm("" : "+r"(records));
+        const u8 *records = gInitialRosterDefinition.records;
         initial_definition = records;
     }
     ordinal = 0;
     if (ordinal < count) {
-        register const u8 *definition asm("r4") = initial_definition;
+        const u8 *definition = initial_definition;
         /* The template cursor starts only after the empty-roster guard. */
-        asm("" : "+r"(definition));
         unit_offset = 0;
         do {
             register u32 unit_address asm("r0") = ADDRESS_02000080;
-            register u32 stride asm("r2");
+            u32 stride;
             asm("" : "+r"(unit_address));
             unit_address = unit_offset + unit_address;
             /* Numeric byte-address phase precedes its pointer consumption. */
-            asm("" : "+r"(unit_address));
             ConstructInitialUnit((u8 *)unit_address, definition, 0);
             definition += 48;
             stride = 264;
-            asm("" : "+r"(stride));
             unit_offset += stride;
             ++ordinal;
         } while (ordinal < count);
@@ -87,19 +80,15 @@ void InitializeGameplayState(void)
     InitializeValuationCategoryPairs();
 
     {
-        register u32 enabled asm("r1") = 1;
-        register u8 *save asm("r6");
+        u32 enabled = 1;
+        u8 *save;
         register int remaining asm("r5");
-        register u32 field_offset asm("r2");
-        register u8 *flag asm("r0");
+        u32 field_offset;
+        u8 *flag;
         /* Reconstruct the fresh persistent base and actual descending stores. */
-        asm("" : "+r"(enabled));
         save = gInitialSaveImage;
-        asm("" : "+r"(save));
         remaining = 8;
-        asm("" : "+r"(remaining));
         field_offset = 0x21c4;
-        asm("" : "+r"(field_offset));
         flag = save + field_offset;
         do {
             *flag = enabled;
@@ -109,11 +98,9 @@ void InitializeGameplayState(void)
 
         zero = 0;
         {
-            register u32 resource_offset asm("r0") = 0x1f64;
-            register u32 *resource asm("r1");
-            asm("" : "+r"(resource_offset));
+            u32 resource_offset = 0x1f64;
+            u32 *resource;
             resource = (u32 *)(save + resource_offset);
-            asm("" : "+r"(resource));
             *resource = 5000;
         }
         AddInventoryItem(362, 10);
@@ -123,11 +110,9 @@ void InitializeGameplayState(void)
         gInitializationByte284C = zero;
         gInitializationByte280C = zero;
         {
-            register u32 final_offset asm("r2") = 0x2185;
-            register u8 *final_flag asm("r1");
-            asm("" : "+r"(final_offset));
+            u32 final_offset = 0x2185;
+            u8 *final_flag;
             final_flag = save + final_offset;
-            asm("" : "+r"(final_flag));
             *final_flag = 1;
         }
     }

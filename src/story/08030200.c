@@ -9,16 +9,15 @@ void Reset(void) __asm__("RetailCall_08031060");void Initialize(void) __asm__("R
 #define OWNER(o) (((u8*)Context)[o])
 #define CLEAR_PREVIEW() PreviewStop(Preview[1],64);Cleanup();Destroy(Task);Release()
 #define POOL_SETUP(copy,alloc) Pool=PoolInit(PoolStorage,copy);StateBuffer=Allocate(Pool,alloc);StateSize=alloc
-#define TRANSITION2() {register u32 transition __asm__("r0")=2;__asm__("" : "+r"(transition));SetTransition(transition);}
+#define TRANSITION2() {u32 transition=2;__asm__("" : "+r"(transition));SetTransition(transition);}
 #define SCENE_EXIT(id) SetFlag(69,0);PreviewStop(Preview[1],64);SetMode(3);Cleanup();Destroy(Task);Release();SetScene(id);TRANSITION2();goto exit_scene
 #define MAIN_SETUP() Reset();Initialize();Setup();SetupMode(1);FinishSetup();CreateTask(Task,TaskGraphics,TaskData,5);Register(Callbacks,0,CallbackA);Register(Callbacks,1,CallbackB)
 /* Mission mode names remain tentative; physical widths and the ordered
  * commit/continuation decisions are taken directly from the original. */
 void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
 {
- register u8 *state __asm__("r6")=incoming_state;
+ u8 *state=incoming_state;
  u32 scene_selector;u8 *exit_owner;u32 exit_value;
- __asm__("" : "+r"(state));
  switch(*state){
  case 1:
   Reset();Initialize();Setup();SetupMode(1);CreateTask(Task,TaskGraphics,TaskData,5);FinishSetup();OWNER(132)=0;(*(s8*)(DATA+142))&=~32;BYTE(140)=0;goto register_initial_callbacks;
@@ -27,19 +26,15 @@ void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
   {
    u8 *parent_flag=(u8*)Context+132;
    register u32 half_zero __asm__("r2");
-   register u32 byte_zero __asm__("r4");
+   u32 byte_zero;
    u8 *volatile *owner;
    u16 *half_out;
    /* Native forms the first real target before defining this zero. */
-   __asm__("" : "+r"(parent_flag));
    half_zero=0;
-   __asm__("" : "+r"(half_zero));
    *parent_flag=half_zero;
    owner=Context;
    half_out=(u16*)(owner[1]+164);
-   __asm__("" : "+r"(half_out));
    byte_zero=0;
-   __asm__("" : "+r"(byte_zero));
    *half_out=half_zero;
    owner[1][169]=byte_zero;
    owner=Context;
@@ -62,43 +57,40 @@ void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
   if(!mode){InitMission();*state=2;break;}
   if(mode==1){
    u8 *definition;u8 *committed_data;CommitMission(FindMission(*(u16*)(entry_data+32)),1);committed_data=DATA;definition=MissionDefinitions+*(u16*)(committed_data+32)*70;
-   {register u32 low __asm__("r1")=definition[18];register u32 high __asm__("r0")=definition[19];__asm__("" : "+r"(low),"+r"(high));high<<=8;high|=low;__asm__("" : "+r"(high));if(high==1664){committed_data[142]|=32;BYTE(140)=Flag(128);}}
-   {u32 continuation=SelectContinuation(0,1);u8 *continuation_out=DATA+172;__asm__("" : "+r"(continuation_out));{register u32 half_zero __asm__("r3")=0;__asm__("" : "+r"(half_zero));*continuation_out=continuation;{u8 *volatile *owner=Context;u16 *half_out=(u16*)(owner[1]+164);__asm__("" : "+r"(half_out));{register u32 byte_zero __asm__("r2")=0;__asm__("" : "+r"(byte_zero));*half_out=half_zero;owner[1][169]=byte_zero;}}}}*state=2;break;
+   {u32 low=definition[18];u32 high=definition[19];high<<=8;high|=low;if(high==1664){committed_data[142]|=32;BYTE(140)=Flag(128);}}
+   {u32 continuation=SelectContinuation(0,1);u8 *continuation_out=DATA+172;{u32 half_zero=0;*continuation_out=continuation;{u8 *volatile *owner=Context;u16 *half_out=(u16*)(owner[1]+164);{u32 byte_zero=0;*half_out=half_zero;owner[1][169]=byte_zero;}}}}*state=2;break;
   }
   }
   ModeReset();
   {u8 *selected_data=DATA;
   if(selected_data[169]!=3&&*(u16*)(selected_data+30)){
-   u8 *selected=({ u32 index_offset=(u32)*(u16*)(selected_data+30)*4; __asm__("" : "+r"(index_offset)); ({ u8 *slot_base=selected_data+36; __asm__("" : "+r"(slot_base)); *(u8**)(slot_base+index_offset); }); });register u32 low __asm__("r2")=selected[0];register u32 high __asm__("r0")=selected[1];u8 *definition;register u32 definition_flags __asm__("r0");__asm__("" : "+r"(low),"+r"(high));{register u32 mask __asm__("r1")=3;__asm__("" : "+r"(high),"+r"(mask));high&=mask;__asm__("" : "+r"(high));}high<<=8;__asm__("" : "+r"(high));high|=low;__asm__("" : "+r"(high));definition=MissionDefinitions+high*70;
+   u8 *selected=({ u32 index_offset=(u32)*(u16*)(selected_data+30)*4; ({ u8 *slot_base=selected_data+36; *(u8**)(slot_base+index_offset); }); });u32 low=selected[0];u32 high=selected[1];u8 *definition;u32 definition_flags;{u32 mask=3;high&=mask;}high<<=8;high|=low;definition=MissionDefinitions+high*70;
    {
-     register u32 flags_low __asm__("r1")=definition[65];
-     register u32 flags_high __asm__("r0")=definition[66];
+     u32 flags_low=definition[65];
+     u32 flags_high=definition[66];
      /* The actual high byte owns the destructive shift and OR. */
-     __asm__("" : "+r"(flags_low),"+r"(flags_high));
      flags_high<<=8;
      flags_high|=flags_low;
      definition_flags=flags_high;
     }
-   __asm__("" : "+r"(definition_flags));
    {register u32 mask_source __asm__("r2")=2048;register u32 mask_operand __asm__("r1");
     __asm__("" : "+r"(mask_source));mask_operand=mask_source;__asm__("" : "+r"(mask_operand));
     if(definition_flags&mask_operand){*state=2;break;}}
   }
   }
-  {u8 *volatile *owner=Context;register u8 *mode_data __asm__("r4");register u8 *mode_address __asm__("r0");register u32 mode_value __asm__("r2");register u32 mode_local __asm__("r1");
-  mode_data=owner[1];__asm__("" : "+r"(mode_data));mode_address=mode_data+169;__asm__("" : "+r"(mode_address));mode_value=*mode_address;__asm__("" : "+r"(mode_value));mode_local=mode_value;__asm__("" : "+r"(mode_local));
-  if(mode_local==2){mode_address+=4;__asm__("" : "+r"(mode_address));*mode_address=mode_value;__asm__("" : "+r"(mode_local));*state=mode_local;}
-  else if(mode_local==4){u8 *record_root=owner[0];u8 *record;__asm__("" : "+r"(record_root));record=record_root+mode_data[170]*6+0x21e;{register u32 low __asm__("r2")=record[4];register u32 high __asm__("r0")=record[5];__asm__("" : "+r"(low),"+r"(high));{register u32 bitmask __asm__("r1")=1;__asm__("" : "+r"(high),"+r"(bitmask));high&=bitmask;__asm__("" : "+r"(high));}high<<=8;__asm__("" : "+r"(high));high|=low;__asm__("" : "+r"(high));*(u16*)(mode_data+32)=high;}{register u8 *target __asm__("r1")=owner[1];register u32 invalid __asm__("r0");__asm__("" : "+r"(target));invalid=65535;__asm__("" : "+r"(invalid));*(u16*)(target+34)=invalid;}{register u8 *selected_pair __asm__("r0")=owner[1];register u32 snapshot __asm__("r1");__asm__("" : "+r"(selected_pair));snapshot=selected_pair[169];__asm__("" : "+r"(snapshot));selected_pair[173]=snapshot;}*state=2;}
+  {u8 *volatile *owner=Context;u8 *mode_data;u8 *mode_address;u32 mode_value;register u32 mode_local __asm__("r1");
+  mode_data=owner[1];mode_address=mode_data+169;mode_value=*mode_address;mode_local=mode_value;
+  if(mode_local==2){mode_address+=4;*mode_address=mode_value;*state=mode_local;}
+  else if(mode_local==4){u8 *record_root=owner[0];u8 *record;record=record_root+mode_data[170]*6+0x21e;{u32 low=record[4];u32 high=record[5];{u32 bitmask=1;high&=bitmask;}high<<=8;high|=low;*(u16*)(mode_data+32)=high;}{u8 *target=owner[1];u32 invalid;invalid=65535;*(u16*)(target+34)=invalid;}{u8 *selected_pair=owner[1];u32 snapshot;snapshot=selected_pair[169];selected_pair[173]=snapshot;}*state=2;}
   else if(mode_local==5){u8 *record_root=owner[0];u8 *record;u8 *record_prefix;
    register u32 field_bias __asm__("r2");
-   __asm__("" : "+r"(record_root));
    record_prefix=record_root+mode_data[170]*6;
    /* This actual prefix is formed before the mode-5 field-bias definition. */
    __asm__("" : "+r"(record_prefix));
    field_bias=0x21e;
    __asm__("" : "+r"(field_bias));
-   record=record_prefix+field_bias;{register u32 low __asm__("r2")=record[4];register u32 high __asm__("r0")=record[5];__asm__("" : "+r"(low),"+r"(high));{register u32 bitmask __asm__("r1")=1;__asm__("" : "+r"(high),"+r"(bitmask));high&=bitmask;__asm__("" : "+r"(high));}high<<=8;__asm__("" : "+r"(high));high|=low;__asm__("" : "+r"(high));*(u16*)(mode_data+32)=high;}{register u8 *target __asm__("r1")=owner[1];register u32 invalid __asm__("r0");__asm__("" : "+r"(target));invalid=65535;__asm__("" : "+r"(invalid));*(u16*)(target+34)=invalid;}{register u8 *selected_pair __asm__("r0")=owner[1];register u32 snapshot __asm__("r1");__asm__("" : "+r"(selected_pair));snapshot=selected_pair[169];__asm__("" : "+r"(snapshot));selected_pair[173]=snapshot;}*state=2;}
-  else if(mode_local==3){BYTE(172)=SelectContinuation(1,3);{register u8 *pair __asm__("r0")=DATA;register u32 mode_snapshot __asm__("r1");__asm__("" : "+r"(pair));mode_snapshot=pair[169];__asm__("" : "+r"(mode_snapshot));pair[173]=mode_snapshot;}ContinueMission();*state=2;}
+   record=record_prefix+field_bias;{u32 low=record[4];u32 high=record[5];{u32 bitmask=1;high&=bitmask;}high<<=8;high|=low;*(u16*)(mode_data+32)=high;}{u8 *target=owner[1];u32 invalid;invalid=65535;*(u16*)(target+34)=invalid;}{u8 *selected_pair=owner[1];u32 snapshot;snapshot=selected_pair[169];selected_pair[173]=snapshot;}*state=2;}
+  else if(mode_local==3){BYTE(172)=SelectContinuation(1,3);{u8 *pair=DATA;u32 mode_snapshot;mode_snapshot=pair[169];pair[173]=mode_snapshot;}ContinueMission();*state=2;}
   }
   break;
  }
@@ -113,22 +105,22 @@ void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
  case 20:SCENE_EXIT(162);
  case 21:SetFlag(69,0);CLEAR_PREVIEW();SetTransition(8);goto exit_scene;
  case 23:
-  CLEAR_PREVIEW();Reset();Release();Reset();Release();Pool=PoolInit(PoolStorage,50752);{register void **output __asm__("r5")=&StateBuffer;__asm__("" : "+r"(output));*output=Allocate(Pool,50688);}StateSize=50688;Offered=(void*)ADDRESS_02002FC4;SetTransitionPair(10,1);goto exit_scene;
+  CLEAR_PREVIEW();Reset();Release();Reset();Release();Pool=PoolInit(PoolStorage,50752);{void **output=&StateBuffer;*output=Allocate(Pool,50688);}StateSize=50688;Offered=(void*)ADDRESS_02002FC4;SetTransitionPair(10,1);goto exit_scene;
  case 22:
-  SetMode(3);CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,50752);{register void **output __asm__("r5")=&StateBuffer;__asm__("" : "+r"(output));*output=Allocate(Pool,50688);}StateSize=50688;SetTransition(3);goto exit_scene;
+  SetMode(3);CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,50752);{void **output=&StateBuffer;*output=Allocate(Pool,50688);}StateSize=50688;SetTransition(3);goto exit_scene;
  case 24:
   SetFlag(69,0);PreviewStop(Preview[1],64);SetMode(3);Cleanup();Destroy(Task);Release();SetTransition(2);goto exit_scene;
  case 25:
-  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{register void **output __asm__("r4")=&StateBuffer;register u32 size __asm__("r5")=8928;__asm__("" : "+r"(output),"+r"(size));*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=6;goto select_scene;
+  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{void **output=&StateBuffer;u32 size=8928;*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=6;goto select_scene;
  case 26:
-  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{register void **output __asm__("r4")=&StateBuffer;register u32 size __asm__("r5")=8928;__asm__("" : "+r"(output),"+r"(size));*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=7;
+  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{void **output=&StateBuffer;u32 size=8928;*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=7;
   select_scene:SelectScene(scene_selector);
   exit_scene:exit_owner=(u8*)Context+129;exit_value=253;write_exit:*exit_owner=exit_value;*state=exit_value;break;
  case 11:DestroyChild(Task,5);*state=OWNER(129);break;
  case 13:{
   u16 *timer=(u16*)((u8*)Context+158);
   u32 working=(u32)*timer-1;
-  register u32 observed __asm__("r2")=working;
+  u32 observed=working;
   /* Original preserves the full result before STRH. Comparison narrows its
    * own value; the actual callback consumes LOW8 of this surviving copy. */
   __asm__("" : "+r"(observed) : "r"(working));
@@ -140,7 +132,6 @@ void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
   u16 *timer=(u16*)((u8*)Context+158);
   u32 working=(u32)*timer+1;
   register u32 observed __asm__("r2")=working;
-  __asm__("" : "+r"(observed) : "r"(working));
   *timer=working;
   if((u16)working==8){timer_done:*state=Next;Next=Following;}
   else Animate(8,observed);break;

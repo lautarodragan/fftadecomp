@@ -67,7 +67,6 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
             window->selector, window->overlay, 0);
         window->record = created_record;
         request_address = &window->animation_request;
-        asm("" : "+r"(request_address));
         request = *request_address;
         if (request == 1) {
             UpdatePreviewFlags(*group_address, 0, 2);
@@ -99,7 +98,6 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         u32 mode;
         u32 overlay;
 
-        asm("" : "+r"(request_address));
         request = *request_address;
         if (request == 1) {
             UpdatePreviewFlags(window->group, 0, 2);
@@ -113,7 +111,6 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         }
         AdvancePreviewOwner(window->owner);
         vertical_delta = window->vertical_offset;
-        __asm__("" : "+r"(vertical_delta));
         vertical_delta -= 7;
         horizontal = window->x * 8 + 24;
         row = window->y;

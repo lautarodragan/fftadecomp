@@ -33,16 +33,15 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register u32 phase __asm__("r3");
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ u32 phase;
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
   u16 variant=event->variant;
   void *owner;
-  register u32 count __asm__("r5");
+  u32 count;
   work->variant=variant;owner=event->owner;work->owner=owner;
-  count=3;__asm__("" : "+r"(count));if((u8)variant!=0)count=0;
+  count=3;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
   break;
  }
@@ -54,13 +53,13 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
   break;
  case 257:{
   u32 mask,count;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   ReadDefinitionOwnerCoordinates(work->owner,(u16 *)&work->x,(u16 *)&work->y);
   ConfigureDefinitionResourceCoordinates(0,2,0,work->x,work->y);
   work->resource=CreateDefinitionResource(0,gResourceRecord,800,6);
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));
-  previous|=mask;__asm__("" : "+r"(previous));*shadow=previous;
+  previous=*shadow;
+  previous|=mask;*shadow=previous;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
@@ -70,10 +69,10 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
   break;
  }
  case 258:{
-  register u32 next __asm__("r0");
-  register u32 zero __asm__("r2");
-  next=work->timer-1;__asm__("" : "+r"(next));work->timer=next;
-  zero=(u16)next;__asm__("" : "+r"(zero));if(zero!=0)break;
+  u32 next;
+  u32 zero;
+  next=work->timer-1;work->timer=next;
+  zero=(u16)next;if(zero!=0)break;
   partial.definition=316;partial.variant=work->variant;partial.owner=work->owner;
   partial.zero=zero;partial.one=1;
   work->child=CreateTaskInCurrentGroup(AdvanceNestedDefinitionChild,20,&partial,parent);
@@ -81,10 +80,10 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
  }
  case 259:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   work->resource=PollAndReleaseDefinitionResource(work->resource,0);if(work->resource!=0)break;
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));*shadow=previous&~mask;
+  previous=*shadow;*shadow=previous&~mask;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
   work->child=PollAndReleaseDefinitionChild(work->child);if(work->child==0)event->phase=2;

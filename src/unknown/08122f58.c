@@ -9,18 +9,17 @@ extern void ApplyScenePackedAction(u32 action_code, u32 middle_low,
 /* Opcode 0x1f unpacks two nibble pairs and forwards all command fields. */
 u32 ApplyScenePackedActionFromCommand(u32 *scene_context, const u8 *command)
 {
-    /* Fixed registers reproduce the retail packed-argument sequence. */
-    register const volatile u8 *command_pointer __asm__("r1") = command;
-    register u32 action_code __asm__("r0") = command_pointer[1];
-    register u32 packed_middle __asm__("r2") = command_pointer[2];
-    register u32 nibble_mask __asm__("r5") = 0x0f;
-    register u32 middle_low __asm__("r6") = nibble_mask & packed_middle;
-    register u32 middle_high __asm__("r2") = packed_middle >> 4;
-    register u32 middle_value __asm__("r3") = command_pointer[3];
-    register u32 packed_trailing __asm__("r4") = command_pointer[4];
-    register u32 trailing_low __asm__("r5") = packed_trailing & nibble_mask;
-    register u32 trailing_value __asm__("r1") = command_pointer[5];
-    register u32 trailing_high __asm__("r4") = packed_trailing >> 4;
+    const volatile u8 *command_pointer = command;
+    u32 action_code = command_pointer[1];
+    u32 packed_middle = command_pointer[2];
+    u32 nibble_mask = 0x0f;
+    u32 middle_low = nibble_mask & packed_middle;
+    u32 middle_high = packed_middle >> 4;
+    u32 middle_value = command_pointer[3];
+    u32 packed_trailing = command_pointer[4];
+    u32 trailing_low = packed_trailing & nibble_mask;
+    u32 trailing_value = command_pointer[5];
+    u32 trailing_high = packed_trailing >> 4;
 
     (void)scene_context;
     ApplyScenePackedAction(action_code, middle_low, middle_high,

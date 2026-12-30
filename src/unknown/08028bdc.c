@@ -5,13 +5,11 @@ extern void Call_0802A370(u32,u32,u32,u32);
 
 void IsolatedCore57_00028BDC(void)
 {
- register u8 *shadow __asm__("r2");
- register volatile u8 *field __asm__("r1");
+ u8 *shadow;
+ volatile u8 *field;
  Call_0802A370(0,0,0,0);
  shadow=DisplayShadow;
- __asm__("" : "+r"(shadow));
  field=shadow+68;
- __asm__("" : "+r"(shadow), "+r"(field));
  (void)*field;
  *field=31;
  field -= 2;
@@ -35,7 +33,6 @@ void IsolatedCore57_00028BDC(void)
   register u32 updated __asm__("r0");
   __asm__("" : "+r"(control), "+r"(mask), "+r"(shadow));
   updated=mask;
-  __asm__("" : "+r"(updated), "+r"(control), "+r"(shadow));
   *(volatile u16 *)shadow=updated|control;
  }
 }

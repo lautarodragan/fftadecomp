@@ -105,11 +105,10 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         work->display_effect=CreateTwoStageDisplayEffect(0,(const void *)ADDRESS_088EF398,959,6);
         {
             u32 mask;
-            register u32 control __asm__("r1");
+            u32 control;
             mask=TwoStageDisplayFlagMask(2);
             control=TwoStageDisplayFlags;
             /* Original OR destructively updates this freshly read halfword. */
-            __asm__("" : "+r"(control));
             control|=mask;
             TwoStageDisplayFlags=control;
         }
@@ -154,11 +153,10 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         work->display_effect=CreateTwoStageDisplayEffect(1,(const void *)ADDRESS_088EF44C,861,7);
         {
             u32 mask;
-            register u32 control __asm__("r1");
+            u32 control;
             mask=TwoStageDisplayFlagMask(3);
             control=TwoStageDisplayFlags;
             /* Original OR destructively updates this freshly read halfword. */
-            __asm__("" : "+r"(control));
             control|=mask;
             TwoStageDisplayFlags=control;
         }

@@ -6,7 +6,7 @@ u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
     const u16 *categories;
     s32 count;
     u8 field;
-    register const u8 *field_target __asm__("r0");
+    const u8 *field_target;
     u32 value;
     switch (rule) {
     case 15:
@@ -45,7 +45,6 @@ u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
     case 17:
         field_target = target;
         /* Preserve this branch's actual first-argument definition before selector setup. */
-        __asm__("" : "+r" (field_target));
         field = 7;
         goto read_field;
     case 6:

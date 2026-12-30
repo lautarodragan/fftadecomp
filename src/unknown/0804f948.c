@@ -37,9 +37,9 @@ void InitializeMenuRowPolicy(struct MenuContext *ctx) {
  struct MenuRecord *record;
  struct {void *continuation;struct MenuCursor *cursor;} snapshots;
  u8 mode;
- register void *new_continuation __asm__("r1");
+ void *new_continuation;
  register void *continuation_panel __asm__("r0");
- register void *continuation_function __asm__("r1");
+ void *continuation_function;
  int i;
  unsigned count;
  switch(ctx->mode) {

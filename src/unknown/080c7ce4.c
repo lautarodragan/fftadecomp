@@ -10,19 +10,15 @@ void VisitLinkedNodesFrom(const struct ListOwner *owner, struct LinkedNode *star
 void VisitLinkedNodesFrom(const struct ListOwner *owner, struct LinkedNode *start,
                          ListNodeVisitor visit, void *context)
 {
-    register void *incoming_context __asm__("r3") = context;
-    register struct LinkedNode *start_node __asm__("r5") = start;
-    register ListNodeVisitor visitor __asm__("r8");
+    void *incoming_context = context;
+    struct LinkedNode *start_node = start;
+    ListNodeVisitor visitor;
     void *visitor_context;
-    register const struct ListOwner *list_owner __asm__("r6");
+    const struct ListOwner *list_owner;
     struct LinkedNode *node;
-    __asm__("" : "+r"(start_node));
     visitor = visit;
-    __asm__("" : "+r"(visitor), "+r"(incoming_context) : "r"(start_node));
     visitor_context = incoming_context;
-    __asm__("" : "+r"(visitor_context) : "r"(visitor));
     list_owner = owner;
-    __asm__("" : "+r"(list_owner) : "r"(visitor_context));
     node = start_node;
     /* The caller supplies a valid start; callback mutations govern subsequent links. */
     do {

@@ -39,7 +39,7 @@ u32 RefreshNativeWindowFrame(NativeWindowSurface *surface)
     height = surface->current_height;
     {
         u32 origin_x = surface->origin_x;
-        register u32 row_argument asm("r1") = origin_y;
+        u32 row_argument = origin_y;
         __asm__("" : "+r"(row_argument));
         cell_offset = GetNativeWindowCellOffset(origin_x, row_argument, surface->stride);
     }

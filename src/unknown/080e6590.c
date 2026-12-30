@@ -27,12 +27,11 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *,struct SequenceEvent *,struct
 s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
  struct ChildEvent child;
- register TaskNode *parent __asm__("r8")=input_parent;
+ TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
- register struct SequenceWork *work __asm__("r5")=input_work;
- register u32 phase __asm__("r3");
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ struct SequenceWork *work=input_work;
+ u32 phase;
+ phase=event->phase;
  switch((s32)phase) {
  case 0: {
   u16 variant;void *actor;u8 count;
@@ -46,10 +45,10 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *input_parent,struct SequenceEv
  case 1:FinishDefinitionSequence();break;
  case 256: {
   TaskNode *opening;u32 count,pair;volatile u8 *display;
-  register u32 returned_mask __asm__("r0");
-  register u32 first_working __asm__("r1");
+  u32 returned_mask;
+  u32 first_working;
   register u32 stored_mask __asm__("r0");
-  register u32 all __asm__("r5");
+  u32 all;
   opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
   count=CountDefinitionTargets(work->actor,0);work->count=count;
@@ -59,7 +58,6 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *input_parent,struct SequenceEv
   display=(volatile u8 *)ADDRESS_03000940;all=63;
   first_working=all&~returned_mask;
   stored_mask=first_working;
-  __asm__("" : "+r"(stored_mask) : "r"(first_working), "r"(all));
   /* These three byte reads occur in the original before their stores.
    * Only these shadow accesses are observable; the task payload is ordinary RAM. */
   (void)display[66];display[66]=stored_mask;

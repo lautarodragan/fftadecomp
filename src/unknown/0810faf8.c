@@ -53,21 +53,15 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         SetSequenceRecord(work->record);
         ReadSequenceMaskIndices(&first_index, &second_index);
         mask = GetDisplayMask(first_index);
-        __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
-            __asm__("" : "+r"(control));
+            u32 control = *(u16 *)ADDRESS_03000940;
             control |= mask;
-            __asm__("" : "+r"(control));
             *(u16 *)ADDRESS_03000940 = control;
         }
         mask = GetDisplayMask(second_index);
-        __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
-            __asm__("" : "+r"(control));
+            u32 control = *(u16 *)ADDRESS_03000940;
             control |= mask;
-            __asm__("" : "+r"(control));
             *(u16 *)ADDRESS_03000940 = control;
         }
         work->countdown = 30;
@@ -95,12 +89,9 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         if (work->definition != 0)
             break;
         mask = GetDisplayMask(3);
-        __asm__("" : "+r"(mask));
         {
-            register u32 control __asm__("r1") = *(u16 *)ADDRESS_03000940;
-            __asm__("" : "+r"(control));
+            u32 control = *(u16 *)ADDRESS_03000940;
             control &= ~mask;
-            __asm__("" : "+r"(control));
             *(u16 *)ADDRESS_03000940 = control;
         }
         event->state = 2;

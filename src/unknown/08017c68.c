@@ -27,10 +27,9 @@ void AdvanceManagedSelectionWidget(struct SelectionWidget *widget)
         u32 flags;
         u32 animation_enabled;
         {
-            register u32 initial_flags asm("r1") = widget->flags;
-            register u32 initial_mask asm("r0") = initial_flags & 2;
+            u32 initial_flags = widget->flags;
+            u32 initial_mask = initial_flags & 2;
             /* Preserve the original mask/capture boundary with initialized values. */
-            asm("" : "+r" (initial_flags), "+r" (initial_mask));
             flags = initial_flags;
             animation_enabled = initial_mask;
         }
@@ -48,18 +47,14 @@ void AdvanceManagedSelectionWidget(struct SelectionWidget *widget)
                     u8 phase;
                     s32 step;
                     {
-                        register const s8 *base asm("r2") = (const s8 *)SelectionPhaseSteps;
-                        /* Only the initial base capture has a fixed register. */
-                        asm("" : "+r" (base));
+                        const s8 *base = (const s8 *)SelectionPhaseSteps;
                         steps = base;
                     }
                     phase = widget->phase++;
                     {
-                        register u32 address asm("r0") = phase;
+                        u32 address = phase;
                         /* Keep index first in the original address addition. */
-                        asm("" : "+r" (address));
                         address += (u32)steps;
-                        asm("" : "+r" (address));
                         step = *(const s8 *)address;
                     }
                     next_value = widget->animated_value - step;
@@ -68,20 +63,16 @@ void AdvanceManagedSelectionWidget(struct SelectionWidget *widget)
                     u8 phase;
                     u32 positioned_step;
                     {
-                        register const u8 *base asm("r2") = SelectionPhaseSteps;
-                        asm("" : "+r" (base));
+                        const u8 *base = SelectionPhaseSteps;
                         steps = base;
                     }
                     phase = widget->phase++;
                     {
-                        register u32 address asm("r0") = phase;
-                        asm("" : "+r" (address));
+                        u32 address = phase;
                         address += (u32)steps;
-                        asm("" : "+r" (address));
                         positioned_step = (u32)*(const u8 *)address << 24;
                     }
                     /* Keep the unsigned load separate from the sign extension. */
-                    asm("" : "+r" (positioned_step));
                     next_value = widget->animated_value + ((s32)positioned_step >> 24);
                 }
                 widget->animated_value = next_value;
@@ -91,7 +82,6 @@ void AdvanceManagedSelectionWidget(struct SelectionWidget *widget)
         {
             u32 callback_enabled = flags & 1;
             /* Keep the captured flags live through the final nondestructive test. */
-            asm("" : "+r" (flags), "+r" (callback_enabled));
             if (callback_enabled != 0)
                 DispatchSelectionWidget(widget, widget->callback);
         }

@@ -45,7 +45,7 @@ extern void QueryNode_0808f804(const void *, struct PositionQuery *);
 #define DRAW_CALLBACK (*(DrawCallback *)ADDRESS_08394024)
 void CoreFrontier_0008EFCC(struct Sprite *incoming, u32 x_word, u32 y_word, u32 z_word)
 {
- register struct Sprite *initial_context asm("r4");
+ struct Sprite *initial_context;
  struct Sprite *sprite;
  s16 x, y, z;
  s16 offset_x;
@@ -55,7 +55,6 @@ void CoreFrontier_0008EFCC(struct Sprite *incoming, u32 x_word, u32 y_word, u32 
  struct PositionQuery query;
  void *node;
  initial_context = incoming;
- asm("" : : "r"(initial_context));
  x = (s16)x_word;
  y = (s16)y_word;
  z = (s16)z_word;
@@ -77,9 +76,7 @@ void CoreFrontier_0008EFCC(struct Sprite *incoming, u32 x_word, u32 y_word, u32 
   delta_x = offset_x;
   screen_y = sprite->screen_y;
   delta_y = offset_y;
-  asm("" : : "r"(screen_x), "r"(delta_x), "r"(screen_y), "r"(delta_y));
   query_tree = sprite->tree;
-  asm("" : : "r"(query_tree));
   query_x = screen_x + delta_x;
   query_y = screen_y + delta_y;
   query.x = query_x;

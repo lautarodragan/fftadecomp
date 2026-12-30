@@ -14,9 +14,8 @@ void BuildPageGrid(u8 *ctx) {
  u8 *dst,*src;u32 copy,pos;
  for(y=3;y<=11;y+=4)for(x=2;x<=22;x+=4) {
   if(item<=*(u16*)(*(u8**)ctx+4)) {
-   register int drawX asm("r1")=(s16)x;
+   int drawX=(s16)x;
    u16 index;u8 status;
-   asm("" : "+r"(drawX));
    index=item;status=(u8)Cell(ctx,drawX,(s16)y,index);
    Label(view,(s16)(x-1),(s16)(y+2),index,status);item++;
   } else Empty(view,(s16)x,(s16)y);

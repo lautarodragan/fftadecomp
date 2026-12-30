@@ -13,13 +13,11 @@ void UpdateMenuRowMode(u32 slot,u8 flags,u8 rowArgument,u8 mode) asm("CoreRegion
 void UpdateMenuRowMode(u32 slot,u8 flags,u8 rowArgument,u8 mode) {
  int row;
  u32 shifted;
- register u32 working asm("r4");
- register void *request asm("r0");
+ u32 working;
+ void *request;
  SetRequestFlag(gContext+0x954+204*slot+172,flags);
  request=gContext+0x954+204*slot+120;
- asm("" : "+r"(request) : "r"(rowArgument));
  working=(u32)rowArgument<<24;
- asm("" : "+r"(working));
  shifted=working;
  row=(int)working>>24;
  GetSelection(request,row);

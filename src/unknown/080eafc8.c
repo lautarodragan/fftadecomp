@@ -41,8 +41,7 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
         CopyBytes(times,(const void *)ADDRESS_08149CC8,24);
         i=0;
         if(work->timer!=times[0]) {
-            register u32 limit __asm__("r3")=12;
-            __asm__("" : "+r" (limit));
+            u32 limit=12;
             do {
                 ++i;
                 if(i>=limit) break;

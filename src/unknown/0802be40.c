@@ -11,26 +11,20 @@ extern void QueueDmaFixedSource32(struct DmaRequest *, u16, u32, u16);
 void UpdateUnitTaskStatusIndicators(const struct UnitStatusFlagView *unit)
 {
     register struct DmaRequest *request asm("r0");
-    register u32 source asm("r1");
+    u32 source;
     if ((u8)UnitField27HasBit14(unit) != 0) {
         request = TakeUnitTaskRingRecord();
-        /* This live returned request occupies R0 until its queue constructor call. */
-        asm("" : "+r" (request));
         source = (u32)((u8 *)gUnitTaskContext + 3836);
         asm("" : "+r" (source));
         QueueDmaCopy32(request, source, 0x060138c0, 16);
     }
     if ((u8)UnitField27HasBit6(unit) != 0) {
         request = TakeUnitTaskRingRecord();
-        /* This live returned request occupies R0 until its queue constructor call. */
-        asm("" : "+r" (request));
         source = (u32)((u8 *)gUnitTaskContext + 3900);
         asm("" : "+r" (source));
         QueueDmaCopy32(request, source, 0x06013d60, 8);
     } else {
         request = TakeUnitTaskRingRecord();
-        /* This live returned request occupies R0 until its queue constructor call. */
-        asm("" : "+r" (request));
         QueueDmaFixedSource32(request, 0, 0x06013d60, 8);
     }
 }

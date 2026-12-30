@@ -43,10 +43,10 @@ u32 RemainingBand43_000F2680(void *parent,Event *event,Work *work)
  work->scripts[4]=Script((void*)ADDRESS_0894B7FC,parent);
  ConfigureScript(work->scripts[1],1);ConfigureScript(work->scripts[2],1);ConfigureScript(work->scripts[3],1);ConfigureScript(work->scripts[4],1);
  work->aux=Aux((void*)ADDRESS_0839A8C8,1,4,0,parent);++event->phase;break;}
- case 257:{u8 i;register u32 count __asm__("r8");register void **handles __asm__("r10");++work->time;i=0;count=0;__asm__("" : "+r"(count));handles=work->handles;__asm__("" : "+r"(handles));
+ case 257:{u8 i;u32 count;void **handles;++work->time;i=0;count=0;handles=work->handles;
  do {void **slot=&handles[i];void *old=*slot;
  if(old)count=(u8)(count+1);
- else {register const Spawn *base __asm__("r0")=SpawnTable;const Spawn *spawn;__asm__("" : "+r"(base));spawn=(const Spawn *)((u32)(i*8)+(u32)base);
+ else {const Spawn *base=SpawnTable;const Spawn *spawn;spawn=(const Spawn *)((u32)(i*8)+(u32)base);
  if(work->time==spawn->time) {void *created=Sprite((void*)ADDRESS_0850341C,spawn->kind,spawn->x,spawn->y,967,7,1,old);*slot=created;Activate(created);}}
  ++i;}while(i<=9);
  if(count>9)++event->phase;break;}

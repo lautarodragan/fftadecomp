@@ -13,22 +13,20 @@ extern void ClearNativeDialogueRow(void *,u16) asm("RetailCall_08013a88");
 void PopNativeDialogueTextLevel(void) asm("Source52_00012C30");
 void PopNativeDialogueTextLevel(void)
 {
-    register u8 **root_address asm("r5")=&NativeDialogueRoot;
+    u8 **root_address=&NativeDialogueRoot;
     u8 *state=*root_address;
-    register u8 *depth_slot asm("r3")=state+42;
-    register u32 raw_depth asm("r1")=*depth_slot;
+    u8 *depth_slot=state+42;
+    u32 raw_depth=*depth_slot;
     register u32 depth asm("r4")=raw_depth;
     u32 continuation;
     s32 row;
-    asm("" : "+r"(root_address), "+r"(depth_slot), "+r"(raw_depth), "+r"(depth));
     if (depth==0) {
         WORD(state,776)=(u32)(state+1804);
         state[1804]=0x40;
         (*root_address)[1805]=0x63;
         {
             u8 *terminal_base=*root_address;
-            register u32 terminal_offset asm("r2")=1806;
-            asm("" : "+r"(terminal_offset));
+            u32 terminal_offset=1806;
             terminal_base[terminal_offset]=depth;
         }
         return;
@@ -37,7 +35,6 @@ void PopNativeDialogueTextLevel(void)
         const u8 *source=state+780;
         raw_depth--;
         depth=0;
-        asm("" : "+r"(depth));
         *depth_slot=raw_depth;
         continuation=FindNativeCountedControl(source,(u8)raw_depth);
     }
@@ -49,10 +46,8 @@ void PopNativeDialogueTextLevel(void)
     u8 *reset_state=*root_address;
     {
         register u32 reset_flag asm("r0")=0x1000;
-        asm("" : "+r"(reset_flag));
         HALF(reset_state,22)=reset_flag;
         reset_flag=0x8000;
-        asm("" : "+r"(reset_flag));
         HALF(reset_state,24)=reset_flag;
     }
     if ((u8)UsesNativeExtendedProfile(reset_state[10])) {

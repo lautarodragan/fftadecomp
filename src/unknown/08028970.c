@@ -17,13 +17,12 @@ extern void Call_08141570(u32,u32);
 
 u32 TaskConstructor45_00028970(u8 *input_request)
 {
- register u8 *request __asm__("r4")=input_request;
+ u8 *request=input_request;
  u8 *widget=request+12;
  u8 *row_control=request+88;
- register u32 pressed __asm__("r5")=InputState[1];
+ u32 pressed=InputState[1];
  u32 repeated=InputState[2];
  u32 held=InputState[0];
- __asm__("" : "+r"(request), "+r"(pressed));
  if(pressed&4) {
    u32 index=Call_08017B68(request+56,*(s8 *)(row_control+17));
    u32 value=Call_08028824(request,(s16)index);
@@ -31,8 +30,7 @@ u32 TaskConstructor45_00028970(u8 *input_request)
    *(u16 *)(context+8)=value;
    if((u16)value) {
      *(u16 *)(context+8)=value-1;
-     { register u32 sentinel __asm__("r0")=0xfffe;
-       __asm__("" : "+r"(sentinel));
+     { u32 sentinel=0xfffe;
        *(u16 *)context=sentinel; }
      return 1;
    }
@@ -44,21 +42,19 @@ u32 TaskConstructor45_00028970(u8 *input_request)
    Call_08017D18(row_control,0);
    {
      u8 *context=ContextCell;
-     register u32 sentinel __asm__("r0")=0xffff;
-     __asm__("" : "+r"(sentinel));
+     u32 sentinel=0xffff;
      *(u16 *)context=sentinel;
    }
    return 1;
  }
  pressed &= 1;
- __asm__("" : "+r"(pressed));
  if(pressed) {
    u32 queried=Call_08017B68(request+56,*(s8 *)(row_control+17));
    u8 *context=ContextCell;
    u16 index;
-   register u32 mode __asm__("r5");
+   u32 mode;
    register u32 loaded_mode __asm__("r1");
-   { register u8 *initial_context __asm__("r2")=context;
+   { u8 *initial_context=context;
      __asm__("" : "+r"(initial_context));
      *(u16 *)initial_context=queried+1; }
    index=queried;
@@ -70,7 +66,6 @@ reject:
    {
      register u8 *mode_context __asm__("r3")=ContextCell;
      loaded_mode=mode_context[4];
-     __asm__("" : "+r"(mode_context), "+r"(loaded_mode));
      context=mode_context;
      mode=loaded_mode;
    }
@@ -78,29 +73,24 @@ reject:
      *(u16 *)(context+16)=index;
      *(u32 *)(context+28)=*(u32 *)(context+24);
    } else if((u8)(loaded_mode-6)<=2 || mode==15) {
-     register u8 *table __asm__("r2")=ChoiceTables[request[10]];
-     register u32 shifted __asm__("r0")=(u32)index<<16;
-     register u32 *entries __asm__("r1");
+     u8 *table=ChoiceTables[request[10]];
+     u32 shifted=(u32)index<<16;
+     u32 *entries;
      u32 id;
      u32 value;
-     __asm__("" : "+r"(shifted));
      entries=*(u32 **)(request+148);
-     __asm__("" : "+r"(entries), "+r"(shifted), "+r"(request));
      shifted=(int)shifted>>14;
      shifted+=(u32)entries;
      id=*(u32 *)shifted;
      table += id*8;
-     __asm__("" : "+r"(table));
      value=*(u16 *)(table+4);
      *(u32 *)(context+20)=value;
      if(mode==15) *(u16 *)(context+16)=value;
    } else if(mode==2) {
-     register u32 shifted __asm__("r0")=(u32)index<<16;
-     register u32 *entries __asm__("r1");
+     u32 shifted=(u32)index<<16;
+     u32 *entries;
      u32 value;
-     __asm__("" : "+r"(shifted));
      entries=*(u32 **)(request+148);
-     __asm__("" : "+r"(entries), "+r"(shifted), "+r"(request));
      shifted=(int)shifted>>14;
      shifted+=(u32)entries;
      value=*(u32 *)shifted;
@@ -108,32 +98,26 @@ reject:
      *(u32 *)(context+24)=value;
    } else {
      register u32 mode_delta __asm__("r0")=loaded_mode;
-     __asm__("" : "+r"(mode_delta));
      if((u8)(mode_delta-13)<=1) {
-     register u32 shifted __asm__("r0")=(u32)index<<16;
-     register u32 *entries __asm__("r1");
-     __asm__("" : "+r"(shifted));
+     u32 shifted=(u32)index<<16;
+     u32 *entries;
      entries=*(u32 **)(request+148);
-     __asm__("" : "+r"(entries), "+r"(shifted), "+r"(request));
      shifted=(int)shifted>>14;
      shifted+=(u32)entries;
      *(u16 *)(context+16)=*(u32 *)shifted;
    }
    }
-   __asm__("" : "+r"(request));
    Call_08141540(100);
    Call_08016D64(widget);
    Call_08017D18(row_control,0);
    return 1;
  }
  {
-   register u32 result __asm__("r0");
+   u32 result;
    if(ContextCell[5]!=0) {
      result=(u8)Call_08028708(request,repeated);
-     __asm__("" : "+r"(result));
    } else {
      result=(u8)Call_08028584(request,repeated,held);
-     __asm__("" : "+r"(result));
    }
    return result;
  }

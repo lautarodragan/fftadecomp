@@ -63,20 +63,18 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
             u16 old_position, after;
             s32 next_position;
             s16 before;
-            register s32 x_result asm("r0");
+            s32 x_result;
             register u32 late_after asm("r5");
             /* Native captures the signed target before the actor/cell phase. */
-            asm("" : "+r"(target_x));
             actor = motion->actor;
             position = &actor->x;
             /* This same derived address is consumed again by the clamp store. */
-            asm("" : "+r"(position));
             old_position = actor->x;
             next_position = motion->step_x;
             next_position += old_position;
             actor->x = next_position;
             {
-                register s32 difference_target asm("r1") = target_x;
+                s32 difference_target = target_x;
                 s32 previous;
                 /* Native keeps the clamp target distinct from the R1
                  * working value consumed by both coordinate differences. */
@@ -84,13 +82,9 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
                 previous = (s16)old_position;
                 /* Native promotes the captured pre-store halfword before
                  * the difference, then narrows the difference separately. */
-                asm("" : "+r"(previous));
                 before = difference_target - previous;
                 after = difference_target - next_position;
                 late_after = after;
-                /* The first comparison consumes normalized R1; this real
-                 * saved copy is consumed only by the later positive test. */
-                asm("" : "+r"(late_after));
             }
             if (before <= 0) {
                 if ((s16)after >= 0)
@@ -100,9 +94,6 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
             }
             {
                 register s32 later_sign asm("r0") = (s32)(late_after << 16);
-                /* The projected sign is a distinct real working value;
-                 * the original retained remainder stays in R5. */
-                asm("" : "+r"(later_sign));
                 if (later_sign > 0)
                     goto moving_x;
             }
@@ -113,25 +104,21 @@ reached_x:
 moving_x:
             x_result = 1;
 done_x:
-            /* Native joins the real 0/1 result in R0 before retaining it. */
-            asm("" : "+r"(x_result));
             x_pending = x_result;
         }
         {
             s32 target_y = motion->target_y;
-            register u16 *position asm("r6");
+            u16 *position;
             u16 old_position, after;
             s32 next_position;
             s16 before;
-            asm("" : "+r"(target_y));
             position = &actor->y;
-            asm("" : "+r"(position));
             old_position = actor->y;
             next_position = motion->step_y;
             next_position += old_position;
             actor->y = next_position;
             {
-                register s32 difference_target asm("r1") = target_y;
+                s32 difference_target = target_y;
                 s32 previous;
                 /* Native keeps the clamp target distinct from the R1
                  * working value consumed by both coordinate differences. */
@@ -139,7 +126,6 @@ done_x:
                 previous = (s16)old_position;
                 /* Native promotes the captured pre-store halfword before
                  * the difference, then narrows the difference separately. */
-                asm("" : "+r"(previous));
                 before = difference_target - previous;
                 after = difference_target - next_position;
             }
@@ -169,13 +155,11 @@ done_y:
                 && !(u8)RetailCall_080cdadc(motion->actor->unit)) {
                 s32 height;
                 {
-                    register Actor *cell_actor asm("r0") = motion->actor;
-                    register s32 cell_x asm("r1");
+                    Actor *cell_actor = motion->actor;
+                    s32 cell_x;
                     s32 cell_y;
-                    asm("" : "+r"(cell_actor));
                     cell_x = CELL_COMPONENT(cell_actor->x);
                     /* Finalize X before consuming the retained actor for Y. */
-                    asm("" : "+r"(cell_x), "+r"(cell_actor));
                     cell_y = CELL_COMPONENT(cell_actor->y);
                     height = RetailCall_08099c1c(cell_actor,
                         cell_x, cell_y) * 16;
@@ -184,12 +168,10 @@ done_y:
                 if (height == (s16)actor->height) {
                     RetailCall_0809836c(actor, 4, actor->direction, 0);
                     {
-                        register u32 sequence_phase asm("r3") = 11;
-                        asm("" : "+r"(sequence_phase));
+                        u32 sequence_phase = 11;
                         motion->phase = sequence_phase;
                         PUSH_PHASE_VALUE(motion, sequence_phase);
                         sequence_phase = 8;
-                        asm("" : "+r"(sequence_phase));
                         motion->phase = sequence_phase;
                         motion->countdown = 16;
                         PUSH_PHASE_VALUE(motion, sequence_phase);
@@ -211,13 +193,11 @@ done_y:
                 }
             } else {
                 {
-                    register Actor *cell_actor asm("r0") = motion->actor;
-                    register s32 cell_x asm("r1");
+                    Actor *cell_actor = motion->actor;
+                    s32 cell_x;
                     s32 cell_y;
-                    asm("" : "+r"(cell_actor));
                     cell_x = CELL_COMPONENT(cell_actor->x);
                     /* Finalize X before consuming the retained actor for Y. */
-                    asm("" : "+r"(cell_x), "+r"(cell_actor));
                     cell_y = CELL_COMPONENT(cell_actor->y);
                     motion->target_height = RetailCall_08099c1c(cell_actor,
                         cell_x, cell_y) << 12;
@@ -232,7 +212,7 @@ done_y:
     case 2: {
         s32 current = motion->current_height + motion->velocity;
         s32 velocity, target, pending;
-        register u32 sequence_phase asm("r3");
+        u32 sequence_phase;
         motion->current_height = current;
         velocity = motion->velocity - 153;
         motion->velocity = velocity;
@@ -247,14 +227,12 @@ done_y:
         if (pending)
             break;
         sequence_phase = 11;
-        asm("" : "+r"(sequence_phase));
         motion->phase = sequence_phase;
         if (motion->effect != 0) {
             Actor *actor;
             u32 disabled;
             {
-                register Actor *animation_actor asm("r0") = motion->actor;
-                asm("" : "+r"(animation_actor));
+                Actor *animation_actor = motion->actor;
                 RetailCall_0809836c(animation_actor, 5, animation_actor->direction, 0);
             }
             disabled = (u8)(motion->flags & 2);
@@ -270,7 +248,6 @@ done_y:
         } else {
             PUSH_PHASE_VALUE(motion, sequence_phase);
             sequence_phase = 7;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             motion->countdown = 16;
             PUSH_PHASE_VALUE(motion, sequence_phase);
@@ -283,35 +260,26 @@ done_y:
         register s32 distance asm("r1") = (s16)actor->height;
         s32 step;
         register s32 amount asm("r1");
-        /* Native R1 first holds signed height, then its distance, then the
-         * division numerator. Each definition consumes the preceding phase. */
-        asm("" : "+r"(distance));
         distance = motion->target_height - distance;
-        asm("" : "+r"(distance));
         if (distance < 0)
             distance = -distance;
         amount = motion->current_height - distance;
-        /* Native retains this numerator in R1 before forming call R0. */
-        asm("" : "+r"(amount));
         step = amount / 6;
         if (step <= 0)
             step = 1;
         actor->height -= step;
         {
-            register Actor *actor_after asm("r2") = motion->actor;
+            Actor *actor_after = motion->actor;
             /* The updated root is a new value after the observed height store. */
-            asm("" : "+r"(actor_after));
             if (motion->target_height < (s16)actor_after->height)
                 break;
             actor_after->height = motion->target_height;
         }
         {
-            register Actor *cell_actor asm("r0") = motion->actor;
-            register s32 cell_x asm("r1");
+            Actor *cell_actor = motion->actor;
+            s32 cell_x;
             s32 cell_y;
-            asm("" : "+r"(cell_actor));
             cell_x = CELL_COMPONENT(cell_actor->x);
-            asm("" : "+r"(cell_x), "+r"(cell_actor));
             cell_y = CELL_COMPONENT(cell_actor->y);
             motion->target_height = RetailCall_08099c1c(cell_actor,
                 cell_x, cell_y) * 16;
@@ -323,21 +291,17 @@ done_y:
         Actor *actor = motion->actor;
         s32 distance = motion->target_height - (s16)actor->height;
         s32 step;
-        register u32 saved_six asm("r6");
+        u32 saved_six;
         if (distance < 0)
             distance = -distance;
         saved_six = 6;
-        /* This actual phase value survives the original division/flag calls;
-         * its later phase/stack stores consume the same R6 carrier. */
-        asm("" : "+r"(saved_six));
         step = distance / 6;
         if (!step)
             step = 1;
         actor->height -= step;
         {
-            register Actor *actor_after asm("r2") = motion->actor;
+            Actor *actor_after = motion->actor;
             /* The updated root is a new value after the observed height store. */
-            asm("" : "+r"(actor_after));
             if (motion->target_height < (s16)actor_after->height)
                 break;
             actor_after->height = motion->target_height;
@@ -345,16 +309,13 @@ done_y:
         RetailCall_0809a570(motion->actor, 2, 0);
         {
             register u32 sequence_phase asm("r2") = 11;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             motion->countdown = 3;
             PUSH_PHASE_VALUE(motion, sequence_phase);
             sequence_phase = 8;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             PUSH_PHASE_VALUE(motion, sequence_phase);
             sequence_phase = 10;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             PUSH_PHASE_VALUE(motion, sequence_phase);
             motion->phase = sequence_phase;
@@ -364,11 +325,9 @@ done_y:
             motion->phase = saved_six;
             PUSH_PHASE_VALUE(motion, saved_six);
             sequence_phase = 7;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             PUSH_PHASE_VALUE(motion, sequence_phase);
             sequence_phase = 5;
-            asm("" : "+r"(sequence_phase));
             motion->phase = sequence_phase;
             PUSH_PHASE_VALUE(motion, sequence_phase);
             motion->phase = 9;
@@ -381,22 +340,20 @@ done_y:
         motion->countdown = (u8)motion->countdown - 1;
         break;
     case 8: {
-        register Actor *actor asm("r0") = motion->actor;
-        register s32 direction asm("r2") = actor->direction;
-        register u32 action asm("r1") = 0;
-        register u32 trailing_zero asm("r3") = 0;
+        Actor *actor = motion->actor;
+        s32 direction = actor->direction;
+        u32 action = 0;
+        u32 trailing_zero = 0;
         /* These are the four actual initialized native outgoing arguments.
          * Keep the last zero definition in its original case-owned block. */
-        asm("" : "+r"(trailing_zero)
-            : "r"(actor), "r"(action), "r"(direction));
         RetailCall_0809836c(actor, action, direction, trailing_zero);
         goto pop_phase;
     }
     case 5: {
-        register Actor *actor asm("r0") = motion->actor;
-        register s32 direction asm("r2") = actor->direction;
+        Actor *actor = motion->actor;
+        s32 direction = actor->direction;
         register u32 action asm("r1") = 3;
-        register u32 trailing_zero asm("r3") = 0;
+        u32 trailing_zero = 0;
         /* These are the four actual initialized native outgoing arguments.
          * Keep the last zero definition in its original case-owned block. */
         asm("" : "+r"(trailing_zero)
@@ -405,10 +362,10 @@ done_y:
         goto pop_phase;
     }
     case 6: {
-        register Actor *actor asm("r0") = motion->actor;
-        register s32 direction asm("r2") = actor->direction;
+        Actor *actor = motion->actor;
+        s32 direction = actor->direction;
         register u32 action asm("r1") = 4;
-        register u32 trailing_zero asm("r3") = 0;
+        u32 trailing_zero = 0;
         /* These are the four actual initialized native outgoing arguments.
          * Keep the last zero definition in its original case-owned block. */
         asm("" : "+r"(trailing_zero)

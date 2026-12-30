@@ -43,16 +43,15 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
  TaskNode *parent=input_parent;
  register struct SequenceEvent *event __asm__("r6")=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  struct ChildEvent child;
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
  phase=event->phase;
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
   s32 definition;
-  register const u8 *counts_base __asm__("r0");
-  register u32 direct __asm__("r3");
+  const u8 *counts_base;
+  u32 direct;
   u32 selector,address;u8 count;
   work->kind=phase;
   definition=event->definition;
@@ -65,14 +64,12 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
   }
   /* Direct/variant/owner are deliberately not initialized in the other arm. */
   counts_base=gOpeningCounts;
-  __asm__("" : : "r"(counts_base));
   selector=work->kind;address=selector+(u32)counts_base;
   count=*(const u8 *)address;
   if(work->variant!=0)count=0;
   direct=work->direct;
   if(direct==0) {
    /* The actual initialized zero is the full fifth outgoing pointer word. */
-   __asm__("" : "+r"(direct));
    work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequences[selector],count,1,(const void *)direct,parent);
   } else work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequences[selector],count,7,0,parent);
   break;
@@ -92,8 +89,7 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
   PlaceDefinitionResource(gModelResource,0,2,120,96,0);
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   {
-   register u32 previous __asm__("r1")=*shadow;
-   __asm__("" : "+r"(previous));
+   u32 previous=*shadow;
    previous|=mask;*shadow=previous;
   }
   work->palettes[0]=CreateDefinitionPaletteTask(gPalette0,parent);
@@ -111,40 +107,35 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
  }
  case 258: {
   TaskNode **children=work->children;
-  register u32 saved_base __asm__("r8");
-  register u32 shifted_delay __asm__("r0");
+  u32 saved_base;
+  u32 shifted_delay;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal;
-  register u32 destination __asm__("r1");
+  u32 destination;
   TaskNode *created;
   PollDefinitionTaskArray(children,2);
   shifted_delay=work->delay-1;work->delay=shifted_delay;
   shifted_delay<<=24;
-  __asm__("" : "+r"(shifted_delay));
   /* Native R8 receives the real base after the wrapping timer definition. */
   saved_base=(u32)children;
-  __asm__("" : "+r"(saved_base));
   if(shifted_delay!=0)break;
   pointer_snapshot=(u32)work->children[0];
   slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
   child.ordinal=work->ordinal;child.direct=work->direct;
   {
    u32 direct=work->direct;
-   register u32 ordinal __asm__("r1")=work->ordinal;
+   u32 ordinal=work->ordinal;
    /* Native captures both fresh bytes before CMP; the same ordinal enters either consumer.
       Input-only observes the actual initialized byte snapshot; the physical caller word is declared full-width below. */
-   __asm__("" : : "r"(direct), "r"(ordinal));
    if(direct!=0)child.record=work->records[ordinal];
    else child.record=GetDefinitionTargetRecord(work->owner,ordinal);
   }
   created=CreateDefinitionTask(gChildEntry,36,&child,parent);
   destination=slot<<2;
-  __asm__("" : "+r"(destination));
   destination+=saved_base;*(TaskNode **)destination=created;
   work->delay=50;
   if(work->direct==0 && (u8)TestEquipmentRecordFlag7(child.record)==0)work->delay-=10;
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   if((shifted_ordinal>>24)==work->count)++event->phase;
   break;
  }
@@ -159,14 +150,12 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *input_parent,struct Seq
   {
    /* The fresh halfword is the actual initialized BIC destination, not the returned mask. */
    register u32 previous __asm__("r1")=*shadow;
-   __asm__("" : "+r"(previous));
    previous&=~mask;*shadow=previous;
   }
   if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
   mask=ReadDisplayHighMaskWord(2);
   {
    register u32 previous __asm__("r1")=*shadow;
-   __asm__("" : "+r"(previous));
    previous&=~mask;*shadow=previous;
   }
   event->phase=2;

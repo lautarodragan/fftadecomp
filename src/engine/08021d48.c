@@ -12,17 +12,14 @@ void CoreFrontier_00021D48(struct SignedPairSource *state, s16 *out_x, s16 *out_
     *out_y = state->y;
     if (state->flags & 0x20) {
         int value = *out_x;
-        asm("" : "+r" (value));
         *out_x = -value;
     }
     if (state->flags & 0x200) {
         int value = *out_x;
-        asm("" : "+r" (value));
         *out_x = -value;
     }
     if (state->flags & 0x400) {
         int value = *out_x;
-        asm("" : "+r" (value));
         *out_x = -value;
     }
 }

@@ -10,19 +10,16 @@ u32 AdvanceManagedSelectionHandoff(void)
 {
     struct SelectionRequest *request=&gSelectionRequest;
     u32 completion;
-    __asm__("" : "+r"(request));
     switch(request->substate) {
     case 0:
         BeginManagedSelection(request->index);
         request->substate=1;
         break;
     case 1: {
-        register u32 shifted __asm__("r0")=(u32)ServiceManagedSelection()<<16;
-        register u32 result __asm__("r1")=shifted>>16;
-        __asm__("" : "+r"(shifted) : "r"(result));
+        u32 shifted=(u32)ServiceManagedSelection()<<16;
+        u32 result=shifted>>16;
         if(shifted!=0) {
             shifted=result<<16;
-            __asm__("" : "+r"(shifted));
             if((s32)shifted<0) {
                 request->status=128;
                 request->substate=2;

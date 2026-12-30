@@ -18,9 +18,7 @@ void UpdateOwnerRecordFlags(struct RecordListOwner *owner,u32 clear_mask,u32 set
     update.clear_mask = clear_mask;
     update.set_mask = set_mask;
     {
-    register WordCallback callback __asm__("r1") = UpdateVisitedRecordFlags;
-    /* Original callback literal lives in r1 before constructing the argument pointer. */
-    __asm__("" : "+r"(callback));
+    WordCallback callback = UpdateVisitedRecordFlags;
     context.argument = &update;
     context.callback = callback;
     }

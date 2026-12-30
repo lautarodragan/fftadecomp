@@ -12,15 +12,13 @@ void *ProjectActorAndApplyValue(void *record,
     u16 *x,u16 *y,u16 *z,u16 value)
 {
     s32 signed_value;
-    register u32 shifted_value __asm__("r1");
+    u32 shifted_value;
     record = record != 0 ? ((struct ActorRecordReference *)record)->actor : 0;
     if (z == 0)
         ProjectDefinitionActorPosition(record,x,y);
     else
         CopyDefinitionRecordCoordinates(record,x,y,z);
     shifted_value = (u32)value << 16;
-    /* Native R1 retains the initialized bits for both signed and unsigned views. */
-    __asm__("" : : "r" (shifted_value));
     signed_value = (s32)shifted_value >> 16;
     if (signed_value != -1) {
         if (signed_value == -2)

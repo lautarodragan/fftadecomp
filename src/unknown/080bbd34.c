@@ -28,7 +28,7 @@ u32 UpdateCoordinateEffectCadence(struct CoordinateCadence *rows,s32 count,
     u32 four;
     s32 remaining;
     s32 phase;
-    register s32 active_ticks __asm__("r0");
+    s32 active_ticks;
     /* Original null-owner branch returns the already materialized zero,
      * bypassing the non-null path's pending-value move. */
     if(owner==0)
@@ -39,8 +39,6 @@ u32 UpdateCoordinateEffectCadence(struct CoordinateCadence *rows,s32 count,
         remaining=count;
         do {
             active_ticks=rows->ticks;
-            /* Original first load defines a full signed R0 before testing. */
-            asm("" : "+r" (active_ticks));
             if(active_ticks!=0) {
                 pending=1;
                 /* Preserve the actual initialized row address across the

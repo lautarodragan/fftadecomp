@@ -7,11 +7,10 @@ typedef unsigned int u32;
  * and the key is not yet established by natural scene execution. */
 void *FindSceneRecordById(u32 selector, void *table)
 {
-    register u32 index __asm__("r2") = 0;
+    u32 index = 0;
     u8 *record = (u8 *)table + 0xb0;
 
     /* Keep the retail initialization order without emitting an instruction. */
-    __asm__ volatile ("" : "+r" (index));
     for (;;) {
         if (record[3] != selector) {
             record += 12;

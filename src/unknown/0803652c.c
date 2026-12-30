@@ -12,14 +12,14 @@ void UpdateSceneSelectorRecordFields(u32 selector_value, u32 unused_fallback)
 {
     /* Keep the retail compiler's register lifetimes across the helper calls. */
     register u32 selector __asm__("r6") = (u8)selector_value;
-    register s32 record_index __asm__("r2") =
+    s32 record_index =
         (s32)FindSceneSelectorFieldSlot(selector);
-    register u32 iteration __asm__("r3");
-    register volatile u8 *record __asm__("r5");
+    u32 iteration;
+    volatile u8 *record;
     u32 upper_bits_mask;
-    register volatile u8 *save_base __asm__("r1");
-    register u32 field_offset __asm__("r1");
-    register volatile u8 *record_base __asm__("r0");
+    volatile u8 *save_base;
+    u32 field_offset;
+    volatile u8 *record_base;
     register u32 mask_seed __asm__("r0");
 
     if (record_index < 0)
@@ -27,28 +27,22 @@ void UpdateSceneSelectorRecordFields(u32 selector_value, u32 unused_fallback)
 
     iteration = 0;
     save_base = gSaveData;
-    __asm__ volatile ("" : "+r" (save_base));
     record_base = (volatile u8 *)((u32)(record_index * 6) + (u32)save_base);
-    __asm__ volatile ("" : "+r" (record_base));
     field_offset = 0x2e36;
-    __asm__ volatile ("" : "+r" (field_offset));
     record = record_base + field_offset;
 
     /* Materialize the high-three-bit mask before the four candidate calls. */
     mask_seed = 32;
-    __asm__ volatile ("" : "+r" (mask_seed));
     mask_seed = (u32)-mask_seed;
     __asm__ volatile ("" : "+r" (mask_seed));
     upper_bits_mask = mask_seed;
-    __asm__ volatile ("" : "+r" (upper_bits_mask));
 
     do {
         u32 field_type = iteration + 1;
         register u32 candidate __asm__("r1");
-        register u32 current __asm__("r0");
+        u32 current;
 
         candidate = GetSceneSelectorCandidateIfUnused(selector, field_type);
-        __asm__ volatile ("" : "+r" (candidate));
         if (candidate != 0) {
             candidate &= 0x1f;
             current = record[0];

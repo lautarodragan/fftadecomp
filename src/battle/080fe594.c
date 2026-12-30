@@ -67,16 +67,13 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         work->variant=raw_variant;
         work->record=event->record;
         count_source=IndexedInitialCounts;
-        __asm__("" : : "r"(count_source),"r"(raw_variant));
         count=*(const u8 *)((u32)count_source+(u32)work->index);
         if((u8)raw_variant!=0) count=0;
         initial_source=IndexedInitialResources;
-        __asm__("" : : "r"(initial_source));
         work->initial=CreateIndexedInitial(work->record,
             *(const void **)((u32)initial_source+(u32)work->index*4),count,1,0,task);
         IndexedStageInitializer(&work->stage_data,8);
         stage_source=IndexedStageParameters;
-        __asm__("" : : "r"(stage_source));
         work->stage_data.parameter=*(const u16 *)((u32)stage_source+(u32)work->index*2);
         break;
     }
@@ -90,7 +87,7 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         const u16 *value_source;
         const void *descriptor;
         u32 resource_index,resource_value;
-        register u32 control __asm__("r1");
+        u32 control;
         work->initial=PollIndexedInitial(work->initial);
         if(work->initial!=0) break;
         if((u8)CountIndexedTargets(work->record,0)==0) {
@@ -102,33 +99,26 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         if((u8)ReadIndexedProjectedActorFlag(work->projected)!=0) work->y-=8;
         work->positioned=CreateIndexedPositioned(work->x,work->y,0,1,
             ({ const u8 *ids_base=IndexedPositionedIds;
-               __asm__("" : : "r"(ids_base));
                *(const u8 *)((u32)ids_base+(u32)work->index); }),work->positioned_output,
             ({ const void *const *positioned_source=IndexedPositionedSequences;
-               __asm__("" : : "r"(positioned_source));
                *(const void **)((u32)positioned_source+(u32)work->index*4); }),task);
         ConfigureIndexedResourceCoordinates(0,2,0,work->x,work->y);
         descriptor_source=IndexedResourceDescriptors;
-        __asm__("" : : "r"(descriptor_source));
         resource_index=work->index;
         descriptor=*(const void **)((u32)descriptor_source+resource_index*4);
         value_source=IndexedResourceValues;
-        __asm__("" : : "r"(value_source),"r"(resource_index));
         resource_value=*(const u16 *)((u32)value_source+resource_index*2);
         work->resource=CreateIndexedResource(0,descriptor,resource_value,6);
         mask=IndexedDisplayMask(2);
         control=IndexedDisplayFlags;
-        __asm__("" : "+r"(control));
         control|=mask;
         IndexedDisplayFlags=control;
         sequence_source=IndexedSequences;
-        __asm__("" : : "r"(sequence_source));
         work->sequence=CreateIndexedSequence(
             *(const void **)((u32)sequence_source+(u32)work->index*4),task);
         secondary_flags=2;
         if(work->index!=1) secondary_flags=10;
         secondary_source=IndexedSecondarySequences;
-        __asm__("" : : "r"(secondary_source));
         work->secondary=CreateIndexedSecondary(target,
             *(const void **)((u32)secondary_source+(u32)work->index*4),12,
             *(const u8 *)((u32)IndexedSecondaryParameters+(u32)work->index),secondary_flags,task,

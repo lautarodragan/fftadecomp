@@ -18,13 +18,12 @@ void RenderNativeDefaultWindowRow(void)
     u8 *queue_state;
     u8 *buffer=NativeDefaultRowScratch+704*(initial_state[7]+initial_state[8]);
     struct NativeDefaultRowRequest *request;
-    register struct NativeDefaultRowLayer *queue_layer asm("r3");
+    struct NativeDefaultRowLayer *queue_layer;
     u8 *destination;
     NativeDefaultRowClear(buffer,704);
     RenderNativeDefaultRowText(NativeDefaultRowState+16,(u32)buffer,NativeDefaultRowCatalog[0],0,1);
     request=TakeNativeDefaultRowRequest();
     queue_layer=&NativeDefaultRowLayer;
-    asm("" : "+r"(queue_layer));
     queue_state=NativeDefaultRowState;
     destination=queue_layer->buffer+8640+704*(queue_state[7]+queue_state[8]);
     QueueNativeDefaultRowCopy(request,(u32)buffer,(u32)destination,176);

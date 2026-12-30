@@ -19,24 +19,19 @@ s32 ScoreBattlePointByGroupDistance(struct PointPlanner *planner, u8 x, u8 y)
     u32 total = 0;
     s8 side = 0;
     do {
-        register s32 current_side __asm__("r4") = side;
+        s32 current_side = side;
         struct GroupSet *group;
         s8 index;
-        register s32 count __asm__("r1");
+        s32 count;
         /* The source keeps the signed side live before reading this group. */
-        __asm__("" : "+r" (current_side));
         group = planner->groups[current_side];
         index = 0;
         count = group->count;
-        /* R1 is the real initial count snapshot, before its later R6 copy. */
-        __asm__("" : "+r" (count));
         if (index < (s32)count) {
             s32 query_x = (s8)x;
             s32 query_y = (s8)y;
             struct BattleOwner *owner = planner->owner;
-            register s32 limit __asm__("r6") = count;
-            /* The retail snapshot is copied into R6 after the owner capture. */
-            __asm__("" : "+r" (limit));
+            s32 limit = count;
             do {
                 struct BattleOwner *other = group->records[index].owner;
                 if (other != owner) {

@@ -11,7 +11,7 @@ u32 GetManagedSelectionTileOffset(struct SelectionTileRows *list, u32 input_row)
     s16 sum;
     u32 index;
     u32 row_stride;
-    register u32 remainder asm("r0");
+    u32 remainder;
 
     sum = (u16)(list->top + (s8)input_row);
     if (sum < 0)
@@ -23,8 +23,6 @@ u32 GetManagedSelectionTileOffset(struct SelectionTileRows *list, u32 input_row)
     index = (u16)index;
     remainder = (u16)SelectionRowSignedModulo(index, list->period);
     /* Native materializes each factor separately before the product. */
-    asm("" : "+r" (remainder));
     row_stride = (u32)list->width * 2;
-    asm("" : "+r" (row_stride));
     return (u16)(remainder * row_stride + list->tile_base);
 }

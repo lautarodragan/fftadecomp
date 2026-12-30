@@ -41,13 +41,12 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct Sequen
 {
  TaskNode *parent=input_parent;
  register struct SequenceEvent *event __asm__("r5")=input_event;
- register struct SequenceWork *work __asm__("r6")=input_work;
- register s32 phase __asm__("r3");
+ struct SequenceWork *work=input_work;
+ s32 phase;
  /* All real incoming pointers are initialized before local binding use.
   * Parent stays ordinary: never bind a nullable pointer to hard R7. */
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
  phase=event->phase;
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
   u32 variant=event->variant;void *actor;u8 count;
@@ -58,20 +57,18 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct Sequen
  }
  case 1:FinishDefinitionSequence();break;
  case 256: {
-  register TaskNode *opening __asm__("r4");
+  TaskNode *opening;
   register void *record __asm__("r8");
   u32 count,duration;u8 y;
   TaskNode *palette,*stage;void *queried_record;
   opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
   /* Actual full returned NULL survives through the sixth model word. */
-  __asm__("" : "+r"(opening));
   count=CountDefinitionTargets(work->actor,0);
   if((u8)count==0){event->phase=2;break;}
   queried_record=GetDefinitionTargetRecord(work->actor,0);
   record=queried_record;
   /* The complete record pointer survives all subsequent resource calls. */
-  __asm__("" : : "r"(record));
   work->projected=ProjectDefinitionRecord(queried_record,&work->x,&work->y,0);
   PlaceDefinitionResource(gModelResource,0,2,work->x,work->y,(u32)opening);
   palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);work->palette=palette;
@@ -96,7 +93,7 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct Sequen
   ++event->phase;
   break;
  case 258: {
-  register TaskNode *stage __asm__("r4");
+  TaskNode *stage;
   u32 mask;u16 *display,value;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0)break;
@@ -105,7 +102,6 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *input_parent,struct Sequen
   stage=PollDefinitionStage(work->stage);work->stage=stage;
   if(stage!=0)break;
   /* The native returned NULL is stored after the opaque palette release. */
-  __asm__("" : "+r"(stage));
   if(work->palette!=0){ReleaseDefinitionPalette(work->palette);work->palette=stage;}
   work->positioned=PollPositionedDefinitionTask(work->positioned);
   if(work->positioned!=0)break;

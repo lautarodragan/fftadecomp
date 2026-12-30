@@ -78,29 +78,25 @@ void SceneRegisteredRoot_0008F638(void)
             SceneRecord *next;
             const unsigned char *graphics;
 
-            __asm__("" : "+r"(draw_slot));
             goto render_record;
             do {
                 record = next;
 render_record:
                 {
                     unsigned char *record_bytes = (unsigned char *)record;
-                    register unsigned int slot_offset __asm__("r1") = SCENE_GRAPHICS_SLOT_OFFSET;
+                    unsigned int slot_offset = SCENE_GRAPHICS_SLOT_OFFSET;
 
                     /* Keep the offset live from the graphics slot to the tree slot. */
-                    __asm__("" : "+l"(slot_offset));
                     graphics = *(const unsigned char **)(record_bytes + slot_offset);
                     if (graphics != 0) {
                         SceneTree *volatile *tree;
-                        register SceneTree *volatile *slot __asm__("r0");
-                        register SceneTree *tree_value __asm__("r1");
+                        SceneTree *volatile *slot;
+                        SceneTree *tree_value;
 
                         slot_offset -= sizeof(SceneTree *);
                         slot = (SceneTree *volatile *)(record_bytes + slot_offset);
-                        __asm__("" : "+l"(slot));
                         tree_value = *slot;
                         tree = slot;
-                        __asm__("" : "+l"(tree_value));
                         if (tree_value == 0) {
                             (*draw_slot)(graphics, record->x, record->y,
                                         record->variant, record->mosaic, record->color_mode,
@@ -116,7 +112,6 @@ render_record:
 
                             remaining <<= 8;
                             remaining |= low_count;
-                            __asm__("" : "+l"(remaining));
 
                             if (remaining > 0) {
                                 do {

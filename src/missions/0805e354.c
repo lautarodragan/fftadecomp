@@ -15,7 +15,6 @@ u8 CoreFrontier_0005E354(void)
         {
             struct MissionContext **root_cell = &gMissionContext;
             /* Actual cell survives the conditional write, then supplies a fresh root. */
-            __asm__("" : "+r"(root_cell));
             if ((*root_cell)->unit) (*root_cell)->continuation=20;
             else (*root_cell)->continuation=12;
             state_byte=&(*root_cell)->state;
@@ -24,11 +23,10 @@ u8 CoreFrontier_0005E354(void)
         goto accepted;
     case 3:
     case 4: {
-        register u32 shifted_index __asm__("r0") = (u32)ReadPanelIndex() << 16;
+        u32 shifted_index = (u32)ReadPanelIndex() << 16;
         u32 index;
         s32 signed_index;
         /* One actual shifted return word feeds both original extraction sites. */
-        __asm__("" : "+r"(shifted_index));
         index = shifted_index >> 16;
         signed_index = (s32)shifted_index >> 16;
         if (signed_index<0) {

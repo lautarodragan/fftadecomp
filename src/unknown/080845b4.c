@@ -42,7 +42,6 @@ void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)
     /* The original constructs this fresh object address before extending the
      * independently retained amount. Keep that actual definition boundary. */
     selection_before_query=((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection;
-    asm("" : : "r"(selection_before_query));
     amount_high=low_amount<<24;
     signed_amount=(s32)amount_high>>24;
     QueryClampedSelectionIndex(selection_before_query,signed_amount);
@@ -50,19 +49,13 @@ void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)
         DispatchGuardedRowAttribute(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,signed_amount,11);
         SetSelectionRowPosition(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->secondary,amount_high>>24);
         {
-            register u32 selected asm("r0") = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
-            /* Original keeps this full helper return in R0 through the fresh
-             * root load and byte write; only STRB narrows the value. */
-            asm("" : "+r"(selected));
+            u32 selected = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
             gOwnerSelectionRoot[ordinal_bytes+0x2cbe]=selected;
         }
     } else {
         HandleSelectionByOrdinal(ordinal,signed_amount,((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection);
         {
-            register u32 selected asm("r0") = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
-            /* Original keeps this full helper return in R0 through the fresh
-             * root load and byte write; only STRB narrows the value. */
-            asm("" : "+r"(selected));
+            u32 selected = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
             gOwnerSelectionRoot[ordinal_bytes+0x2cbe]=selected;
         }
         ApplySceneKeyWithCallerTag(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,saved_parameter,1);

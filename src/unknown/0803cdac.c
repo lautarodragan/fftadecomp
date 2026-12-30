@@ -16,31 +16,25 @@ typedef char Entry36Size36[(sizeof(struct Entry36)==36)?1:-1];
 void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
 {
     int count = *count_out;
-    register int row_index asm("r0");
-    register const struct Row *row_base asm("r1");
-    register u32 row_address asm("r0");
-    register const struct Row *row asm("r3");
+    int row_index;
+    const struct Row *row_base;
+    u32 row_address;
+    const struct Row *row;
     int entry;
     row_base = gChoices;
     /* The original ROM base is defined before the subtracted index. */
-    asm("" : "+r"(row_base));
     row_index = group - 2;
     /* Original SUB result is a full working value consumed by row addressing. */
-    asm("" : "+r"(row_index));
     row_address = (u32)row_index * sizeof(*row);
-    asm("" : "+r"(row_address));
     row = (const struct Row *)(row_address + (u32)row_base);
-    asm("" : "+r"(row));
     entry = row->values[1];
     if (entry) {
         struct Choice *choice;
-        register u32 choice_address asm("r1");
+        u32 choice_address;
         --entry;
         choice_address = (u32)count * sizeof(*choice);
-        asm("" : "+r"(choice_address));
         choice_address += (u32)choices;
         /* Consume the original destructive byte-offset-to-row address. */
-        asm("" : "+r"(choice_address));
         choice = (struct Choice *)choice_address;
         choice->index = count;
         choice->enabled = 1;
@@ -54,13 +48,11 @@ void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
     entry = row->values[2];
     if (entry) {
         struct Choice *choice;
-        register u32 choice_address asm("r1");
+        u32 choice_address;
         --entry;
         choice_address = (u32)count * sizeof(*choice);
-        asm("" : "+r"(choice_address));
         choice_address += (u32)choices;
         /* Consume the original destructive byte-offset-to-row address. */
-        asm("" : "+r"(choice_address));
         choice = (struct Choice *)choice_address;
         choice->index = count;
         choice->enabled = 1;
@@ -74,13 +66,11 @@ void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
     entry = row->values[3];
     if (entry) {
         struct Choice *choice;
-        register u32 choice_address asm("r1");
+        u32 choice_address;
         --entry;
         choice_address = (u32)count * sizeof(*choice);
-        asm("" : "+r"(choice_address));
         choice_address += (u32)choices;
         /* Consume the original destructive byte-offset-to-row address. */
-        asm("" : "+r"(choice_address));
         choice = (struct Choice *)choice_address;
         choice->index = count;
         choice->enabled = 1;
@@ -94,13 +84,11 @@ void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
     entry = row->values[4];
     if (entry && GetGameFlag(1448)) {
         struct Choice *choice;
-        register u32 choice_address asm("r1");
+        u32 choice_address;
         --entry;
         choice_address = (u32)count * sizeof(*choice);
-        asm("" : "+r"(choice_address));
         choice_address += (u32)choices;
         /* Consume the original destructive byte-offset-to-row address. */
-        asm("" : "+r"(choice_address));
         choice = (struct Choice *)choice_address;
         choice->index = count;
         choice->enabled = 1;
@@ -113,24 +101,18 @@ void CoreRegion_0003CDAC(int *count_out, int group, struct Choice *choices)
     }
     row_base = gChoices;
     /* The original ROM base is defined before the subtracted index. */
-    asm("" : "+r"(row_base));
     row_index = group - 2;
-    asm("" : "+r"(row_index));
     row_address = (u32)row_index * sizeof(*row);
-    asm("" : "+r"(row_address));
     row_address += (u32)row_base;
     /* The post-helper row is a separate one-use derived address. */
-    asm("" : "+r"(row_address));
     entry = ((const struct Row *)row_address)->values[5];
     if (entry) {
         struct Choice *choice;
-        register u32 choice_address asm("r1");
+        u32 choice_address;
         --entry;
         choice_address = (u32)count * sizeof(*choice);
-        asm("" : "+r"(choice_address));
         choice_address += (u32)choices;
         /* Consume the original destructive byte-offset-to-row address. */
-        asm("" : "+r"(choice_address));
         choice = (struct Choice *)choice_address;
         choice->index = count;
         choice->enabled = 1;

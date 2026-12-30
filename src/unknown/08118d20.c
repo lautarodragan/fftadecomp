@@ -183,10 +183,6 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
         motions=work->motions;
         PollMotionArray(motions,4);
         cursor=work->cursor;
-        /* The original post-poll byte snapshot occupies full R2 through its
-         * parity and later mask6 uses. This is initialized before this
-         * input-only constraint; no incoming R2 or outgoing count is live. */
-        __asm__("" : : "r" (cursor));
         parity=cursor&1;
         flags=2;
         if(parity!=0) flags=4;

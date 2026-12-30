@@ -7,7 +7,6 @@ unsigned CycleMenuSubindex(struct CycleContext *ctx,u16 keys) {
  u8 value=root->subindex;
  unsigned maximum=5;
  if(root->group==16) {
-  __asm__("" : "+r"(root));
   if(root->option==2) return value;
  }
  if(keys&16) {

@@ -126,7 +126,6 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
             __asm__("" : "+r"(sequence));
         } else {
             sequence=VariantSequenceFar;
-            __asm__("" : "+r"(sequence));
         }
         work->sequence=CreateVariantSequence(sequence,task);
         work->auxiliary=CreateVariantAuxiliary((const void *)ADDRESS_0894D69C,task);

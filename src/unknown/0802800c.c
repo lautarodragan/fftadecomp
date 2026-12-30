@@ -45,12 +45,11 @@ void CommitSelectionCacheAndFinishRoot(struct SelectionPayloadView *payload)
     if (payload->work_buffer3 != 0)
         FreeCurrentTaskGroupAllocation_08005B40(payload->work_buffer3);
     {
-        register struct ManagedSelectionView **selection_slot __asm__("r1") = &gManagedSelection;
+        struct ManagedSelectionView **selection_slot = &gManagedSelection;
         u32 cache_offset;
         struct ManagedSelectionView *selection;
         struct CachedSelection *cached;
         /* Retain the cell address before indexing, but read its pointer later. */
-        __asm__("" : "+r"(selection_slot));
         cache_offset = (u32)payload->cache_slot * 4 + 0x444;
         selection = *selection_slot;
         cached = (struct CachedSelection *)((u8 *)selection + cache_offset);

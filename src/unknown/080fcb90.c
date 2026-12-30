@@ -144,7 +144,6 @@ s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEv
         if(work->special==1) gLayerContext.field194=22;
         layer_resource=gLayerResource;
         /* The actual resource address is defined before the preserved zero. */
-        __asm__("" : : "r"(layer_resource));
         zero=0;
         LoadLayerResource(layer_resource,0,2,0,zero,zero,1);
         work->object=CreateDefinitionObject(0,0,0,parent);

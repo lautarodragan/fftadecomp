@@ -157,6 +157,19 @@ WIP candidates; 1,353 vs 1,350 operands over the WIP tier on 2026-12-30)
 point at priority order or ties instead. The extra live value is not
 systematically on our side.
 
+## Removing scaffolding
+
+Register pins and empty asm barriers are often left over from earlier
+attempts. `tools/minimize_pins.py` removes them greedily and keeps every
+removal under which the score does not get worse (an exact module stays
+exact), then writes the minimal source and a report of what is left
+(`--module NAME` for a selected module, `--undone ADDR` for a WIP candidate,
+`--sites` to list them). Run it before analysing a pinned candidate: on
+2026-12-30 it removed 4,435 of 5,613 sites from the selection without
+changing a byte, and lowered five WIP scores (docs/pin-census.md). What it
+keeps is the real question: each remaining site is one allocation or alias
+decision the source does not reproduce yet.
+
 ## The WIP tier
 
 C that is close but not exact is kept in `undone/` (undone/README.md), with

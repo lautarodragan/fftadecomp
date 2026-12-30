@@ -23,13 +23,12 @@ void AdvanceMenuTransition(void *task,u8 *state)
   u16 background_zero;
   u16 text_zero;
   u32 clear_value;
-  register u8 *mode_address __asm__("r1");
+  u8 *mode_address;
   PrepareMenuTransition();
   InitializeTransitionGroup(gTransitionGroup,gTransitionWorkspace,gTransitionNode,9);
   SetTransitionCallback(gTransitionGroup,0,TransitionPrimaryCallback);
   SetTransitionCallback(gTransitionGroup,1,TransitionSecondaryCallback);
   mode_address=&gTransitionMode;
-  __asm__("" : "+r"(mode_address));
   clear_value=0;
   *mode_address=9;
   background_zero=clear_value;

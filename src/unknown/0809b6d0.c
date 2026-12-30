@@ -44,7 +44,7 @@ selected_coordinate:
 static inline s32 SelectFirstMovementCoordinate(s32 current, s32 target,
                                           s32 proposal)
 {
-    register s32 selected __asm__("r1");
+    s32 selected;
     if (target < current) {
         selected = proposal;
         /* The first-axis CMP consumes the initialized selected r1 alias. */

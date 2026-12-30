@@ -12,19 +12,17 @@ extern void QueueCopy32(void *, const void *, void *, u16);
 
 void TaskConstructor45_0002BD90(u8 *scratch, u32 input_number, u32 input_offset)
 {
-    register u32 number __asm__("r5") = (u16)input_number;
-    register u32 saved_number __asm__("r9") = number;
-    register u32 offset __asm__("sl") = (u16)input_offset;
-    register u8 *incoming __asm__("r0") = scratch;
-    register u8 *context __asm__("r4");
-    register u8 *glyphs __asm__("r8");
+    u32 number = (u16)input_number;
+    u32 saved_number = number;
+    u32 offset = (u16)input_offset;
+    u8 *incoming = scratch;
+    u8 *context;
+    u8 *glyphs;
     u8 *output;
     CopyCallback *copy_cell;
     /* True entry snapshots persist while the context bases are constructed. */
-    __asm__("" : "+r"(number), "+r"(saved_number), "+r"(offset), "+r"(incoming));
     context = *(u8 **)ADDRESS_0200F440;
     glyphs = context + 0x65C;
-    __asm__("" : : "r"(incoming), "r"(glyphs));
     output = incoming;
     copy_cell = (CopyCallback *)ADDRESS_0836D4BC;
     CallCopy(output, context + 0x8DC, 32, *copy_cell);

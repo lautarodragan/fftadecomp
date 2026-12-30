@@ -40,12 +40,10 @@ void BeginManagedSelectionMode(u8 mode, struct TaskNode *parent)
                        164, (const u32 *)&request, parent);
     } else {
         u32 mode_index;
-        register struct SelectionStartTemplate *request_fields __asm__("r1") = &request;
+        struct SelectionStartTemplate *request_fields = &request;
         const u8 *palette;
         void (**copy_service)(void *, const void *, u32);
         void *destination;
-        /* The original prepares R1 before computing the full R0 mode index. */
-        __asm__("" : "+r"(request_fields));
         mode_index = (u32)mode - 1;
         request_fields->mode_index = mode_index;
         /* This callee ignores R0; preserve the observed full caller value. */
@@ -54,7 +52,6 @@ void BeginManagedSelectionMode(u8 mode, struct TaskNode *parent)
         destination = &gSelectionPaletteColor;
         /* The native frame retains these addresses across the palette query;
          * the callback itself is still read only after that query returns. */
-        __asm__("" : "+r"(copy_service), "+r"(destination));
         palette = GetSelectionPalette(12);
         (*copy_service)(destination, palette + 24, 2);
         CreateTaskNode(gManagedSelection->group, RunSelectionController,

@@ -15,12 +15,10 @@ extern void SetUnitStateEABit3(struct BattleUnit *,u8 enabled);
 void ClearEligibleUnitsStateEABit3(const struct BattleContext *context,
                                   struct BattleUnit **selected_unit)
 {
-    register const struct BattleContext *saved_context asm("r5") = context;
-    register struct BattleUnit **saved_selection asm("r4");
+    const struct BattleContext *saved_context = context;
+    struct BattleUnit **saved_selection;
     struct BattleNode *node;
-    asm("" : "+r"(saved_context));
     saved_selection = selected_unit;
-    asm("" : "+r"(saved_selection));
     while ((node = SelectEligibleContextListNode(saved_context,saved_selection)) != 0)
         SetUnitStateEABit3(node->unit,0);
 }

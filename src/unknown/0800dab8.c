@@ -14,8 +14,7 @@ void CoreDependency29_0000DAB8(void *object, s16 first_index, u8 count,
     u16 fill_value;
     if (first_index <= 159) {
         u8 *destination = RetailCall_0800c614(object);
-        register u16 *fill_destination asm("r2") = &fill_value;
-        asm("" : "+r"(fill_destination));
+        u16 *fill_destination = &fill_value;
         *fill_destination = ((u32)high_value << 8) | low_value;
         RetailCall_0814186c(&fill_value, destination + first_index * 2,
             0x01000000 | count);

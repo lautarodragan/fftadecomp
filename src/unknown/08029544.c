@@ -26,10 +26,7 @@ void ConfigureBattleSelectionRecord(u8 mode)
     register u32 mask asm("r4") = 0x0c00;
     register u32 merged_flags asm("r0");
     /* Preserve the observed old-halfword operand across mask formation. */
-    asm("" : "+r" (old_flags), "+r" (mask));
     merged_flags = mask | old_flags;
-    /* The observed OR result occupies r0 independently of its old-value input. */
-    asm("" : "+r" (merged_flags));
     gBattleStateFlags = merged_flags;
     switch (mode) {
     case 1: expanded = 1; code = 1; break;

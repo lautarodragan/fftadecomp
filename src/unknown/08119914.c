@@ -74,25 +74,21 @@ s32 AdvanceAuthoredDirectionResourceSequence(TaskNode *parent,struct DirectionSe
   register s32 x __asm__("r3");
   register u32 origin_x __asm__("r4");
   register const void *resource __asm__("r1");
-  register const struct DirectionOffset *row __asm__("r0");
+  const struct DirectionOffset *row;
   if(work->completion==0) break;
   raw_direction=ReadRecordDirection(work->record);
   resource=gCoordinateResource;
   /* Actual resource pointer is defined after the getter and before the
    * signed row calculation; the same full pointer is the later call input. */
-  __asm__("" : : "r"(resource));
   direction=(s8)raw_direction;
   row=&offsets.pair[direction];
   /* The real row-X working definition precedes the origin-X load. */
   x=row->x;
-  __asm__("" : "+r"(x));
   origin_x=(u16)work->x;
   x+=origin_x;
-  __asm__("" : "+r"(x) : "r"(origin_x));
   x=(s16)x;
   /* The same initialized row address survives the X working calculation
    * until its actual final Y halfword load; no call crosses this interval. */
-  __asm__("" : : "r"(row));
   y=(s16)(row->y+(u16)work->y);
   LoadCoordinateResource(resource,0,2,x,y,0);
   work->auxiliary=CreateAuxiliary(gAuxiliaryA,parent);

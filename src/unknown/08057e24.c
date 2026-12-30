@@ -9,8 +9,7 @@ void RefreshThreeRowRecordIndicators(u8 *panel,const u8 *records,unsigned style)
  u16 zero;
  u16 ordinal;
  u16 index;
- register unsigned clear_value asm("r1")=0;
- asm("" : "+r" (clear_value));
+ unsigned clear_value=0;
  panel[23]=4;
  zero=clear_value;
  CopyTiles(&zero,*(void **)(panel+12),0x01000000|2*((unsigned)panel[21]*panel[22]));

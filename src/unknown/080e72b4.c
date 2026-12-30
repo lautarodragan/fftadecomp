@@ -49,9 +49,8 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *,struct SequenceEvent *,struct
 s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r3")=event->phase;
+ s32 phase=event->phase;
  /* Actual full phase also supplies the phase0 zero outgoing word. */
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
   u16 variant;void *actor;u8 count;
@@ -92,7 +91,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   break;
  case 257: {
   struct DefinitionRamp *ramp=&work->ramp;
-  register TaskNode *palette __asm__("r4");
+  TaskNode *palette;
   u32 mask;u16 value;u16 *display;
   if((u8)IsDefinitionRampComplete(ramp)==0) {
    AdvanceDefinitionRamp(ramp);
@@ -105,7 +104,6 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   if(palette!=0)break;
   /* The full returned NULL remains the native model-clear/outgoing carrier
    * across release and mask helpers, then is consumed by the actual call. */
-  __asm__("" : "+r"(palette));
   ReleaseDefinitionResource(work->model,0);
   work->model=palette;
   mask=ReadDisplayHighMaskWord(2);
@@ -132,17 +130,13 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   break;
  }
  case 259: {
-  register u32 initial_address __asm__("r2")=20;
-  register u32 saved_base __asm__("r8");
-  register u32 offset __asm__("r4");
+  u32 initial_address=20;
+  u32 saved_base;
+  u32 offset;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
   TaskNode *created;
-  /* The real offset20 is defined in R2 before adding the complete work base;
-   * the saved R8 address is used by the poll and later destination only. */
-  __asm__("" : "+r"(initial_address));
   initial_address+=(u32)work;
   saved_base=initial_address;
-  __asm__("" : : "r"(saved_base));
   PollDefinitionTaskArray((TaskNode **)saved_base,2);
   if(--work->delay!=0)break;
   pointer_snapshot=(u32)work->children[0];
@@ -151,13 +145,11 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   child.ordinal=work->ordinal;
   created=CreateDefinitionTask(gChildEntry,36,&child,parent);
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   offset+=saved_base;
   *(TaskNode **)offset=created;
   work->delay=50;
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

@@ -7,9 +7,8 @@ struct EffectCounterInput {
 };
 u32 ClassifyEffectCounterTotal(const struct EffectCounterInput *input)
 {
-    register const u8 *added __asm__("r1") = &input->added;
+    const u8 *added = &input->added;
     u8 total;
-    __asm__("" : "+r"(added));
     total = input->weighted * 2 + *added;
     if (total <= 2)
         return 0;
@@ -18,8 +17,7 @@ u32 ClassifyEffectCounterTotal(const struct EffectCounterInput *input)
     if (total <= 11)
         return 2;
     {
-        register u32 tier __asm__("r0") = 3;
-        __asm__("" : "+r"(tier));
+        u32 tier = 3;
         return tier;
     }
 }

@@ -12,6 +12,5 @@ u32 ReadEffectFlagRateSlot5(struct EffectRateContext *context)
     else
         rate = 0;
     /* Both paths define the physical return carrier before the shared join. */
-    __asm__("" : "+r" (rate));
     return rate;
 }

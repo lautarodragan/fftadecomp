@@ -17,7 +17,7 @@ extern void Child(u32,u8*) __asm__("Child_08051db4");extern void RowRenderer(voi
 void SceneNestedTask_000510B0(u32 unused,u8 *state)
 {
  u8 snapshot[100];
- register void *terminal_dialog __asm__("r0");
+ void *terminal_dialog;
  switch(*state){
  case 0:{
   u8 dialog_state;void *dialog;
@@ -50,7 +50,6 @@ void SceneNestedTask_000510B0(u32 unused,u8 *state)
     u8 *pane=owner+PANE;
     /* This already-initialized address is observed read-only at its
      * original ADD boundary and then used by the actual byte read. */
-    __asm__("" : : "r"(pane));
     pane;
    })[17]]];
    SelectMessage(owner,message,&Gfx,RenderState,2);CloseView(Scene);FinalizeView();BYTE(RETURN_STATE)=23;*state=220;
@@ -59,11 +58,9 @@ void SceneNestedTask_000510B0(u32 unused,u8 *state)
  case 101:DialogMode(OBJECT(DIALOG),4);Message(OBJECT(DIALOG),115);*state=102;break;
  case 102:
   terminal_dialog=OBJECT(DIALOG);
-  __asm__("" : "+r"(terminal_dialog));
   goto terminal_dialog_check;
  case 103:
   terminal_dialog=OBJECT(DIALOG);
-  __asm__("" : "+r"(terminal_dialog));
  terminal_dialog_check:
   if(!DialogState(terminal_dialog))*state=255;
   break;

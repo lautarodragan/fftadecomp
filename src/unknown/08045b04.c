@@ -31,12 +31,9 @@ void InitializeNativeDetailCaptionPanel(void)
     const u8 *caption;
     context = gNativeDetailContext;
     resource = *(void **)(context+148);
-    /* Actual initialized R0 root survives the W148 load until W144. */
-    asm("" : "+r"(context));
     header = *(void **)(context+144);
     graphics = gNativeMenuGraphics;
     /* Original full graphics object precedes its W24 load. */
-    asm("" : "+r"(graphics));
     planes = *(u8 **)(graphics+24);
     ConfigureNativeMenuWindow(6,12,resource,header,
         planes,planes+120,planes+240,planes+360,
@@ -50,20 +47,14 @@ void InitializeNativeDetailCaptionPanel(void)
     WriteNativeTilePairs(6,NativeLayerCell(6,1,1,1),0x24f,13,0xb000);
     zero_target = &zero;
     /* Actual store target is formed before the zero; call uses &zero afresh. */
-    asm("" : "+r"(zero_target));
     *zero_target = 0;
     CopyNativeHalfwords(&zero,(void *)0x0600c9e0,0x010001e0);
     /* Fresh context after the opaque writer/fill helpers. */
     context = gNativeDetailContext;
-    /* Fresh R0 definition after CpuSet; consumed before the next call. */
-    asm("" : "+r"(context));
     text_context = context+0xc4c;
     text_origin = 0x0600ca20;
-    /* Native R1 origin is materialized before caption root/member definitions. */
-    asm("" : "+r"(text_origin));
     caption_root = gNativeCaptionResources;
     /* Original ROM root precedes the separate +172 pointer-field load. */
-    asm("" : "+r"(caption_root));
     caption = *(const u8 * const *)(caption_root+172);
     ProcessNativeEncodedText(text_context,text_origin,caption,5,1);
 }

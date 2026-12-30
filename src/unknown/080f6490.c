@@ -18,12 +18,11 @@ u32 RemainingBand43_000F6490(Task *task,Event *event,Work *work)
  case 1: break;
  case 256: {
   unsigned bit=work->mode&1;
-  register unsigned flags __asm__("r3")=2;
-  register void *record __asm__("r0");
-  register const void *sequence __asm__("r1");
+  unsigned flags=2;
+  void *record;
+  const void *sequence;
   if(bit)flags=4;
   record=work->record;sequence=(const void *)ADDRESS_0839B8A8;
-  __asm__("" : "+r"(record), "+r"(sequence), "+r"(flags));
   flags|=8;
   work->child=create(record,sequence,12,0,flags,task,0);
   event->state++;
@@ -34,6 +33,5 @@ u32 RemainingBand43_000F6490(Task *task,Event *event,Work *work)
   if(work->child==0)event->state=2;
   break;
  }
- __asm__ volatile ("" : "+r" (task));
  return 0;
 }

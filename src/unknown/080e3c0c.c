@@ -33,9 +33,8 @@ s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *,struct SequenceEvent *,struc
 s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r3")=event->phase;
+ s32 phase=event->phase;
  /* Actual full dispatch word also supplies the phase0 zero stack argument. */
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
   u16 variant;void *actor;u8 selector,count;
@@ -43,10 +42,9 @@ s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *
   variant=event->variant;work->variant=variant;
   actor=event->actor;work->actor=actor;
   {
-   register const u8 *counts_base __asm__("r0")=gOpeningCounts;
+   const u8 *counts_base=gOpeningCounts;
    u32 address;
    /* Real table base precedes the fresh byte selector and dies at the load. */
-   __asm__("" : : "r"(counts_base));
    selector=work->selector;
    address=(u32)selector+(u32)counts_base;
    count=*(const u8 *)address;
@@ -95,17 +93,15 @@ s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *
  case 258: {
   u32 initial_address=8;
   TaskNode **children;
-  register u32 saved_base __asm__("r8");
+  u32 saved_base;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   /* The native defines the actual byte offset before adding the work base. */
-  __asm__("" : "+r"(initial_address));
   initial_address+=(u32)work;
   children=(TaskNode **)initial_address;
   saved_base=initial_address;
   /* The actual child-cell base survives both poll and constructor calls. */
-  __asm__("" : : "r"(saved_base));
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
   pointer_snapshot=(u32)work->children[0];
@@ -114,15 +110,11 @@ s32 AdvanceAuthoredIndexedTargetSequence(TaskNode *parent,struct SequenceEvent *
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   created=CreateDefinitionTask(gChildEntry,48,&child,parent);
   offset=slot<<2;
-  /* The shifted slot is the actual destructive address target, not a
-   * second copied base; R0 constructor result remains untouched. */
-  __asm__("" : "+r"(offset));
   offset+=saved_base;
   *(TaskNode **)offset=created;
   work->delay=gSpawnDelays[work->selector];
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

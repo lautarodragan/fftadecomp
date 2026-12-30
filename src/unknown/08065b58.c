@@ -45,7 +45,6 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
             message = work->message;
             if (message == 25 || message == 27 || message == 28) {
                 /* Each original call consumes a fresh callback-visible message byte. */
-                __asm__("" : : : "memory");
                 OpenChoiceDialog(-1, 10, work->message, 20, 0, 0);
             } else {
                 __asm__("" : : : "memory");
@@ -60,13 +59,12 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
             if (flags & 64) {
                 u32 cleared_flags = 0xFFBF;
                 /* Actual full-word mask is the destructive AND working value. */
-                __asm__("" : "+r"(cleared_flags));
                 cleared_flags &= flags;
                 work->flags = cleared_flags;
                 event->phase = 259;
             } else {
                 u32 message = work->message;
-                register u32 working_message __asm__("r0");
+                u32 working_message;
                 if ((u8)(message - 16) <= 1)
                     goto common_definition;
                 /* Only the failed narrow-range path defines this full-word stage. */
@@ -95,13 +93,11 @@ common_definition:
             if (flags & 128) {
                 u32 cleared_flags = 0xFF7F;
                 /* Actual full-word mask is the destructive AND working value. */
-                __asm__("" : "+r"(cleared_flags));
                 cleared_flags &= flags;
                 work->flags = cleared_flags;
                 event->phase = 3;
             } else {
                 u32 resume_requested = 64;
-                __asm__("" : "+r"(resume_requested));
                 resume_requested &= flags;
                 if (resume_requested) {
                     SetDialogFlag1();

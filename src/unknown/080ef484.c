@@ -36,8 +36,6 @@ u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *
         work->resource=CreateResource(1,gResource,930,6);
         mask=GetLayerMask(3);
         control=mask|gDisplayControl;
-        /* The native OR result remains in R1 until its halfword store. */
-        __asm__("" : "+r"(control));
         gDisplayControl=control;
         work->auxiliary=CreateAuxiliary(gAuxiliary,task);
         BeginInterpolation(&work->interpolation,work->y,(s16)(work->y-24),60);

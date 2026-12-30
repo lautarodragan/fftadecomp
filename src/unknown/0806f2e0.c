@@ -14,10 +14,7 @@ void InitializeNativeShopChoiceTemplate(u16 *tilemap)
         u16 column;
         shifted_offset <<= 16;
         /* The actual wrapping shift result is consumed before normalization. */
-        __asm__("" : "+r" (shifted_offset));
         row_offset = shifted_offset >> 16;
-        /* Native retains the initialized normalized inner-loop offset in R4. */
-        __asm__("" : "+r" (row_offset));
         column = 0;
         row++;
         do {

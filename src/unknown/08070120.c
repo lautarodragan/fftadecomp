@@ -14,7 +14,7 @@ void UpdateNativeShopValuePair(struct NativeShopValuePanel *, u16, u16)
 void UpdateNativeShopValuePair(struct NativeShopValuePanel *panel, u16 first, u16 second)
 {
     {
-        register u32 offset __asm__("r2") = panel->stride;
+        u32 offset = panel->stride;
         offset *= panel->row + 1;
         /* The initialized first product is consumed in its native R2 carrier. */
         __asm__("" : "+r" (offset));
@@ -24,7 +24,7 @@ void UpdateNativeShopValuePair(struct NativeShopValuePanel *panel, u16 first, u1
         FillNativeShopTiles((u16 *)(panel->buffer + offset), first, 12, 3);
     }
     {
-        register u32 offset __asm__("r1") = panel->stride;
+        u32 offset = panel->stride;
         offset *= panel->row + 1;
         /* The independent post-call product is consumed in native R1. */
         __asm__("" : "+r" (offset));

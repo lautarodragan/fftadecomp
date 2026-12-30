@@ -111,7 +111,7 @@ void AdvanceAuthoredSceneTimeline(void *unused, u8 *state) {
     u8 connected;
     u8 entry_phase;
     u8 cue_index;
-    register u32 stop_index __asm__("r6");
+    u32 stop_index;
     u8 init_index;
     register u32 event_index __asm__("r6");
     u8 *snapshot_0;
@@ -168,7 +168,7 @@ void AdvanceAuthoredSceneTimeline(void *unused, u8 *state) {
         register u8 **workspace_cell __asm__("r5");
         register u32 cue_stride __asm__("r4");
         Cue(0x31A);
-        workspace_cell=&scene_workspace;__asm__("" : "+r"(workspace_cell));
+        workspace_cell=&scene_workspace;
         snapshot_0 = RequestSceneWorkspace(0xCB70);
         *workspace_cell = snapshot_0;
         CallClearViaR2(snapshot_0, 0xCB70, clear_callback);
@@ -190,7 +190,7 @@ void AdvanceAuthoredSceneTimeline(void *unused, u8 *state) {
         WORD_AT((*workspace_cell), 0x8FD8) = (s32) entry_phase;
         *state_slot = 1;
         init_index = 0;
-        cue_stride = 0x4C; __asm__("" : "+r"(cue_stride));
+        cue_stride = 0x4C;
         do {
             InitializeCueObject((*workspace_cell) + ((init_index * cue_stride) + 0xC9F4));
             init_index += 1;
@@ -253,8 +253,8 @@ block_51:
                 u32 cue_object_stride;
                 cue_index = 0;
                 do {
-                    register u32 entry_time __asm__("r1");
-                    register const u32 *tick_address __asm__("r0");
+                    u32 entry_time;
+                    const u32 *tick_address;
                     cue_offset = cue_index * 0x14;
                     cue_descriptor = cue_table + cue_offset;
                     snapshot_45 = scene_workspace;
@@ -262,24 +262,22 @@ block_51:
                      * original object-address MULs. Keep known ROM field
                      * roots independent; no ASM operand creates this value. */
                     cue_object_stride = 0x4C;
-                    tick_address = (const u32 *)(snapshot_45 + 0x8FD8); __asm__("" : "+r"(tick_address));
-                    entry_time = WORD_AT(cue_table, cue_offset); __asm__("" : "+r"(entry_time));
+                    tick_address = (const u32 *)(snapshot_45 + 0x8FD8);
+                    entry_time = WORD_AT(cue_table, cue_offset);
                     cue_tick = *tick_address;
                     if (entry_time == cue_tick) {
-                        register u32 begin_offset __asm__("r0") = cue_index;
+                        u32 begin_offset = cue_index;
                         /* Original copy/MUL has its own destructive value;
                          * the loop ordinal survives the callback. */
-                        __asm__("" : "+r"(begin_offset));
                         begin_offset *= cue_object_stride;
                         BeginCueObject(snapshot_45 + (begin_offset + 0xC9F4), BYTE_AT(cue_descriptor, 0x10), WORD_AT(cue_table, cue_offset + 8), WORD_AT(cue_table, cue_offset + 12), (s32) HALF_AT(cue_descriptor, 0x12), (s32) BYTE_AT(cue_descriptor, 0x11));
                     } else if (WORD_AT(cue_table, cue_offset + 4) == cue_tick) {
-                        register u32 stop_offset __asm__("r0") = cue_index;
-                        __asm__("" : "+r"(stop_offset));
+                        u32 stop_offset = cue_index;
                         stop_offset *= cue_object_stride;
                         StopCueObject(snapshot_45 + (stop_offset + 0xC9F4));
                     }
                     {
-                        register u32 advance_offset __asm__("r1") = cue_index;
+                        u32 advance_offset = cue_index;
                         __asm__("" : "+r"(advance_offset));
                         advance_offset *= cue_object_stride;
                         AdvanceCueObject(scene_workspace + (advance_offset + 0xC9F4));
@@ -306,15 +304,14 @@ block_51:
             WORD_AT(snapshot_26, 0x8FE4) = (s32) ((s32) WORD_AT(snapshot_26, 0x8FE4) + 1);
         }
         if (BYTE_AT((scene_workspace), 0x91D3) != 0) {
-            register u32 cleared __asm__("r4");
-            register u8 *clear_address __asm__("r0");
+            u32 cleared;
+            u8 *clear_address;
             if ((ReadSceneFlag(0x44) << 0x18) == 0) {
                 ShowSceneText(0x2A);
             }
             clear_address = scene_workspace + 0x91D3;
             cleared = 0;
             /* Both actual values first meet at the following store. */
-            __asm__("" : "+r"(clear_address), "+r"(cleared));
             *clear_address = cleared;
             SetOwnerActive(scene_workspace + 0x94C0, 1);
             InitializeOwner(scene_workspace + 0x94C0, (const void *)ADDRESS_083A8FE0, 0, 0x2BC, 0x19, cleared, cleared, cleared, 2, -1, cleared, cleared);
@@ -354,12 +351,11 @@ block_51:
             stop_stride = 0x4C;
             /* Independent native preheader definitions, all initialized
              * before their first consumers in the stop loop. */
-            __asm__("" : "+r"(stop_index), "+r"(stop_cell), "+r"(stop_stride));
             do {
                 StopCueObject((*stop_cell) + ((stop_index * stop_stride) + 0xC9F4));
                 {
-                    register u32 next_stop __asm__("r0");
-                    next_stop = stop_index + 1; __asm__("" : "+r"(next_stop));
+                    u32 next_stop;
+                    next_stop = stop_index + 1;
                     stop_index = (u8)next_stop;
                 }
             } while ((u32) stop_index <= 4U);
@@ -372,10 +368,10 @@ block_51:
         if (BYTE_AT((scene_workspace), 0x91DA) == 0) {
 
         } else {
-            register u16 *fill_target __asm__("r0");
-            register u32 fill_zero __asm__("r5");
-            fill_target = &first_fill; __asm__("" : "+r"(fill_target));
-            fill_zero = 0; __asm__("" : "+r"(fill_zero));
+            u16 *fill_target;
+            u32 fill_zero;
+            fill_target = &first_fill;
+            fill_zero = 0;
             *fill_target = fill_zero;
             CopyHalfwords(fill_target, scene_palette_buffer, 0x01000100);
             second_fill = fill_zero;
@@ -387,20 +383,20 @@ block_51:
         break;
     case 0x2:{
         register void **clear_cell __asm__("r4");
-        register void *clear_fn __asm__("r2");
-        register u8 *clear_target __asm__("r0");
+        void *clear_fn;
+        u8 *clear_target;
         SetRectangleActive(scene_workspace + 0x8B8C, 0);
         SetRectangleActive(scene_workspace + 0x8BB0, 0);
-        clear_cell=&clear_callback; __asm__("" : "+r"(clear_cell));
+        clear_cell=&clear_callback;
         CallClearViaR2(scene_workspace + 0x8FDC, 0x190, *clear_cell);
-        clear_target = scene_workspace + 0x916C; __asm__("" : "+r"(clear_target));
-        clear_fn = *clear_cell; __asm__("" : "+r"(clear_fn));
+        clear_target = scene_workspace + 0x916C;
+        clear_fn = *clear_cell;
         CallClearViaR2(clear_target, 0x64, clear_fn);
-        clear_target = scene_workspace + 0x91D0; __asm__("" : "+r"(clear_target));
-        clear_fn = *clear_cell; __asm__("" : "+r"(clear_fn));
+        clear_target = scene_workspace + 0x91D0;
+        clear_fn = *clear_cell;
         CallClearViaR2(clear_target, 0x64, clear_fn);
-        clear_target = scene_workspace + 0x8B6C; __asm__("" : "+r"(clear_target));
-        clear_fn = *clear_cell; __asm__("" : "+r"(clear_fn));
+        clear_target = scene_workspace + 0x8B6C;
+        clear_fn = *clear_cell;
         CallClearViaR2(clear_target, 0x14, clear_fn);
         ResetSceneResources();
         SceneOperation_13f438();
@@ -412,11 +408,11 @@ block_51:
         *state_slot = 3;
         break;}
     case 0x3:
-        event_index = 0; __asm__("" : "+r"(event_index));
+        event_index = 0;
         do {
             snapshot_33 = scene_workspace;
             if ((WORD_AT(snapshot_33, 0x8FD8) == cue_timestamps[event_index]) && ((BYTE_AT(snapshot_33, 0x9234) == 0) || (cue_selectors[event_index] == 0))) {
-                register u8 *event_flag_base __asm__("r0") = snapshot_33 + 0x91D0;
+                u8 *event_flag_base = snapshot_33 + 0x91D0;
                 event_flag_base[event_index] = 1;
             }
             {
@@ -454,16 +450,15 @@ block_51:
         }
         snapshot_7 = scene_workspace;
         if (BYTE_AT(snapshot_7, 0x91D4) != 0) {
-            register void **buffer_callback_cell __asm__("r2");
-            register u32 cleared_pair __asm__("r1");
-            register u8 *first_flag __asm__("r0");
+            void **buffer_callback_cell;
+            u32 cleared_pair;
+            u8 *first_flag;
             SetOwnerActive(snapshot_7 + 0xA67C, 0);
             buffer_callback_cell = &clear_callback;
             CallClearViaR2(scene_buffers.first, 0x800, *buffer_callback_cell);
             first_flag=scene_workspace + 0x91D4;
             cleared_pair=0;
             /* Same actual initialized base/zero consumers; one estimated insn. */
-            __asm__("" : "+r"(first_flag), "+r"(cleared_pair));
             *first_flag = cleared_pair;
             BYTE_AT((scene_workspace), 0x91D2) = cleared_pair;
             SetRectangleActive(scene_workspace + 0x8B8C, cleared_pair);
@@ -516,9 +511,9 @@ block_51:
         }
         snapshot_11 = scene_workspace;
         if (BYTE_AT(snapshot_11, 0x91DD) != 0) {
-            register void **buffer_callback_cell __asm__("r2");
+            void **buffer_callback_cell;
             SetOwnerActive(snapshot_11 + 0xB838, 0);
-            buffer_callback_cell = &clear_callback; __asm__("" : "+r"(buffer_callback_cell));
+            buffer_callback_cell = &clear_callback;
             CallClearViaR2(scene_buffers_second.first, 0x800, *buffer_callback_cell);
             BYTE_AT((scene_workspace), 0x91DD) = 0U;
             SetRectangleActive(scene_workspace + 0x8BB0, 0);
@@ -566,7 +561,7 @@ block_51:
         }
         snapshot_16 = scene_workspace;
         if (BYTE_AT(snapshot_16, 0x91E4) != 0) {
-            register void **buffer_callback_cell __asm__("r2");
+            void **buffer_callback_cell;
             SetOwnerActive(snapshot_16 + 0xA67C, 0);
             SetRectangleActive(scene_workspace + 0x8B8C, 0);
             buffer_callback_cell = &clear_callback;
@@ -605,7 +600,7 @@ block_51:
         }
         snapshot_20 = scene_workspace;
         if (BYTE_AT(snapshot_20, 0x91EA) != 0) {
-            register void **buffer_callback_cell __asm__("r2");
+            void **buffer_callback_cell;
             SetOwnerActive(snapshot_20 + 0xB838, 0);
             SetRectangleActive(scene_workspace + 0x8BB0, 0);
             buffer_callback_cell = &clear_callback;
@@ -714,7 +709,7 @@ block_51:
                     QueueTransition(skip_transition);
                     SetTransitionMode(scene_workspace + 0x8B84, 0);
                     {
-                        register struct DisplayShadow *shadow_base __asm__("r0") = SHADOW;
+                        struct DisplayShadow *shadow_base = SHADOW;
                         __asm__("" : "+r"(shadow_base));
                         shadow_base->b78 = flag_value;
                     }

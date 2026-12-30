@@ -14,22 +14,20 @@ extern void NotifyCounterMode(u32,u32) asm("RetailCall_0808a604");
 void UpdateNativeCounterGlyphTiles(u32) asm("CoreRegion_00035D00");
 void UpdateNativeCounterGlyphTiles(u32 mode_in)
 {
-    register u32 mode asm("r9") = mode_in;
-    register u8 *scratch asm("r6") = NativeCounterScratch;
+    u32 mode = mode_in;
+    u8 *scratch = NativeCounterScratch;
     u8 *glyph_tiles = scratch + 256;
     register const u8 *frame asm("r8") = NativeCounterFrame;
-    register const u8 *variants asm("r5") = NativeCounterVariants;
+    const u8 *variants = NativeCounterVariants;
     register u8 *state asm("r4") = NativeCounterState;
     s32 variant;
-    register u32 variant_address asm("r0");
+    u32 variant_address;
     u32 zero;
-    register void *frame_vram asm("r1");
-    register u32 halfword_count asm("r2");
+    void *frame_vram;
+    u32 halfword_count;
     asm("" : "+r"(mode), "+r"(scratch), "+r"(glyph_tiles), "+r"(frame), "+r"(variants));
-    asm("" : "+r"(state));
     variant = SignedRemainder((s32)state[0x2FBA]-1,6);
     variant_address = (u32)variant + (u32)variants;
-    asm("" : "+r"(variant_address));
     CopyCounterFrame(frame,scratch,*(const u8 *)variant_address >> 1,12);
     frame_vram = (void *)0x06010BC0;
     halfword_count = 128;

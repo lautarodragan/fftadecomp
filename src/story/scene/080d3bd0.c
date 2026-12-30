@@ -31,20 +31,17 @@ extern volatile u8 sequenceDisplayShadow[];
 static inline unsigned int ReadSequenceWord(const u8 *data)
 {
     u16 low = data[0];
-    register unsigned int high __asm__("r0") = data[1];
+    unsigned int high = data[1];
 
-    __asm__("" : "+l"(high) : "l"(low));
     high = (high << 8) | low;
-    __asm__("" : "+l"(high));
     return high;
 }
 
 static inline s16 ReadSequenceCallDuration(const u8 *data)
 {
-    register unsigned int low __asm__("r4") = data[0];
-    register unsigned int high __asm__("r3") = data[1];
+    unsigned int low = data[0];
+    unsigned int high = data[1];
 
-    __asm__("" : "+l"(high), "+l"(low));
     high = (high << 8) | low;
     return (s16)high;
 }
@@ -57,13 +54,12 @@ void LoadNextSequenceTransition(SequenceContext *context)
     const u8 *entry;
     unsigned int sentinel = 0xFFFFu;
 
-    __asm__("" : "+l"(sentinel));
 next_entry:
     {
-        register unsigned int resetIndex __asm__("r4");
-        register unsigned int nextIndex __asm__("r0");
+        unsigned int resetIndex;
+        unsigned int nextIndex;
         register unsigned int countHigh __asm__("r1");
-        register unsigned int countLow __asm__("r2");
+        unsigned int countLow;
         u8 a;
 
         entry = definition + 6 + 4 * context->index;
@@ -75,15 +71,11 @@ next_entry:
         context->currentA = a;
         context->currentB = entry[3];
         nextIndex = context->index + 1u;
-        __asm__("" : "+l"(nextIndex));
         context->index = nextIndex;
         countLow = definition[4];
         countHigh = definition[5] << 8;
-        __asm__("" : "+l"(nextIndex), "+l"(countHigh), "+l"(countLow));
         nextIndex = (u16)nextIndex;
-        __asm__("" : "+l"(nextIndex), "+l"(countHigh), "+l"(countLow));
         countHigh |= countLow;
-        __asm__("" : "+l"(countHigh));
         if (nextIndex >= countHigh && (context->flags & 1))
             context->index = resetIndex;
         goto next_entry;
@@ -115,23 +107,18 @@ transition:
             u8 a;
 
             lastDestination = sequenceDisplayShadow;
-            __asm__("" : "+l"(lastDestination));
             a = context->currentA;
             firstDestination = lastDestination + 76;
             firstOldValue = *firstDestination;
-            __asm__("" : : "l"(firstOldValue));
             *firstDestination = a;
             lastValue = context->currentB;
             lastDestination += 77;
         } else {
             lastDestination = sequenceDisplayShadow;
-            __asm__("" : "+l"(lastDestination));
             lastValue = context->currentA;
             lastDestination += 78;
         }
-        __asm__("" : "+l"(lastDestination));
         lastOldValue = *lastDestination;
-        __asm__("" : : "l"(lastOldValue));
         *lastDestination = lastValue;
     }
 }

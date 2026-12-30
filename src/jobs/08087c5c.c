@@ -93,7 +93,7 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
     u8 property_slot;
     u8 unit_index;
     u16 *clear_field, *clear_lower;
-    register u32 clear_zero asm("r2");
+    u32 clear_zero;
     u8 *callback_area;
     u32 threshold_word;
     u32 saved_record_byte;
@@ -111,8 +111,6 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
     callback_area = record_work.callback_area;
     clear_lower = &record_work.clear_fields[0];
     clear_zero = 0;
-    /* Same original five real stores as retained C16, before cursor r0. */
-    asm ("" : "+r" (clear_zero));
     clear_field = &record_work.clear_fields[4];
     do {
         *clear_field-- = clear_zero;
@@ -121,7 +119,6 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
     UnitAreaInitializers[0](callback_area, 156U);
     saved_record_byte = record_work.field04;
     /* Preserve the actual full-word snapshot before its later byte view. */
-    asm ("" : "+r" (saved_record_byte));
     if ((u8)UnitField01AboveOne(&record_work) != 0) {
         const u8 *threshold_row = ThresholdRows08087C5C[record_work.field04];
         threshold_word = threshold_row[2];
@@ -160,13 +157,9 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
             else
                 selected_job = 1;
             /* Retain the actual QI byte result, not a promoted SI copy. */
-            asm ("" : "+r" (selected_job));
             {
                 register struct UnitRecord08087C5C *byte_store_record asm("r2") =
                     selection_record;
-                /* Native r2 owns this actual address only at the byte store.
-                 * It ends here, before r0 becomes the next helper argument. */
-                asm ("" : : "r" (byte_store_record));
                 byte_store_record->field04 = selected_job;
             }
         }

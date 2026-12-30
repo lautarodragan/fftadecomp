@@ -13,7 +13,6 @@ u32 GetPathSegmentOrientation(u32 incoming_reverse,u32 incoming_table,u32 incomi
     /* Original full-word packed accumulator survives both retained calls in R4. */
     register u32 accumulated __asm__("r4") = 0;
     u32 index = 0;
-    __asm__("" : "+r"(accumulated));
     while (index <= 4) {
         u32 position = start+index;
         u32 current_snapshot;

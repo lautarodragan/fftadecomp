@@ -11,7 +11,6 @@ void AdvanceMissionInteractionChoice(u8 mode)
     first_count = gGameContext.count;
     options = &gGameContext;
     /* Separate the initial count read from the real navigation-cache definition. */
-    __asm__("" : : "r" (options));
     if (first_count==4) {
         if (mode==0) {
             if (pressed&1) {
@@ -37,17 +36,14 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 ShowChoiceDialogue(gMissionContext->dialog,3);
                 gMissionContext->continuation=13;
                 state_target = &gMissionContext->state;
-                __asm__("" : "+r" (state_target));
             } else {
                 PlayChoiceSound(100);
                 CloseMessage();
                 gMissionContext->continuation = 0;
                 state_target = &gMissionContext->state;
-                __asm__("" : "+r" (state_target));
             }
             /* Original state2 is defined at this shared store, after both addresses. */
             state_value = 2;
-            __asm__("" : "+r" (state_value));
             *state_target = state_value;
             gMissionContext->transient=0;
             return;

@@ -9,14 +9,12 @@ extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
 void RefreshUnitQueryLabelStyle(u8 *incoming) __asm__("CoreScene34_00074FA4");
 void RefreshUnitQueryLabelStyle(u8 *incoming)
 {
-    register u8 *unit __asm__("r4") = incoming;
-    register const u8 *label_root __asm__("r0") = UnitMenuLabels;
-    register const u8 *label __asm__("r5");
-    register u32 flags __asm__("r1");
-    register u32 mask __asm__("r0");
-    __asm__("" : "+r"(unit), "+r"(label_root));
+    u8 *unit = incoming;
+    const u8 *label_root = UnitMenuLabels;
+    const u8 *label;
+    u32 flags;
+    u32 mask;
     label = *(const u8 **)(label_root + 212);
-    __asm__("" : "+r"(label));
     flags = *(u16 *)(unit + 40);
     mask = 28;
     __asm__("" : "+r"(flags), "+r"(mask));
@@ -27,63 +25,49 @@ void RefreshUnitQueryLabelStyle(u8 *incoming)
         (u8)QueryUnitMenuField(unit,4) != 0 ||
         (u8)QueryUnitMenuField(unit,12) != 0 ||
         (u8)QueryUnitMenuField(unit,6) != 0)) {
-        register u16 *cell __asm__("r0");
+        u16 *cell;
         register u32 tile_word __asm__("r2");
         register u32 stored_tile __asm__("r1");
-        register u16 *row __asm__("r1");
-        register u32 tile_id __asm__("r2");
-        register u8 *font __asm__("r0");
-        register u32 font_offset __asm__("r1");
-        register u8 *tile_destination __asm__("r1");
+        u16 *row;
+        u32 tile_id;
+        u8 *font;
+        u32 font_offset;
+        u8 *tile_destination;
         cell = GetWindowCell(4,1,0,9);
         tile_word = 0xD00C;
         __asm__("" : "+r"(tile_word));
         stored_tile = tile_word;
-        __asm__("" : "+r"(stored_tile));
         *cell = (u16)stored_tile;
         row = GetWindowCell(4,1,1,8);
-        __asm__("" : "+r"(row));
         tile_id = 489;
-        __asm__("" : "+r"(tile_id));
         DrawWindowTileRun(4,row,tile_id,10,0xC000);
         font = SceneDisplayRoot;
-        __asm__("" : "+r"(font));
         font_offset = 0x68C;
-        __asm__("" : "+r"(font_offset));
         font += font_offset;
-        __asm__("" : "+r"(font));
         tile_destination = (u8 *)0x0600BD20;
-        __asm__("" : "+r"(tile_destination));
         DrawUnitMenuLabel(font,tile_destination,label,0,1);
         return;
     } else {
-        register u16 *cell __asm__("r0");
+        u16 *cell;
         register u32 tile_word __asm__("r2");
         register u32 stored_tile __asm__("r1");
-        register u16 *row __asm__("r1");
-        register u32 tile_id __asm__("r2");
-        register u8 *font __asm__("r0");
-        register u32 font_offset __asm__("r1");
-        register u8 *tile_destination __asm__("r1");
+        u16 *row;
+        u32 tile_id;
+        u8 *font;
+        u32 font_offset;
+        u8 *tile_destination;
         cell = GetWindowCell(4,1,0,9);
         tile_word = 0xD00C;
         __asm__("" : "+r"(tile_word));
         stored_tile = tile_word;
-        __asm__("" : "+r"(stored_tile));
         *cell = (u16)stored_tile;
         row = GetWindowCell(4,1,1,8);
-        __asm__("" : "+r"(row));
         tile_id = 489;
-        __asm__("" : "+r"(tile_id));
         DrawWindowTileRun(4,row,tile_id,10,0xC000);
         font = SceneDisplayRoot;
-        __asm__("" : "+r"(font));
         font_offset = 0x68C;
-        __asm__("" : "+r"(font_offset));
         font += font_offset;
-        __asm__("" : "+r"(font));
         tile_destination = (u8 *)0x0600BD20;
-        __asm__("" : "+r"(tile_destination));
         DrawUnitMenuLabel(font,tile_destination,label,1,1);
     }
 }

@@ -12,6 +12,5 @@ u32 SetSceneHandleWildcardAndCheckActivity(volatile u8 *scene_context,
     if ((HasSceneHandle(scene_context[7]) << 24) == 0) {
         return 0x110;
     }
-    __asm__ volatile ("" ::: "cc");
     return 0x113;
 }

@@ -12,7 +12,7 @@ extern unsigned OverrideUnsignedRemainder(unsigned,unsigned);
 extern struct PaletteSlotEntry *GetActorPaletteSlotEntry(unsigned);
 extern u16 ReadOverrideUnitPropertyAndSlot(void *,u8 *);
 unsigned ProcessActorPaletteOverride(void *ignored,u16 *state,struct ActorPaletteContext *ctx) {
- register unsigned next_state __asm__("r0");
+ unsigned next_state;
  switch(*state) {
  case 0: {
   void *unit;
@@ -30,7 +30,6 @@ unsigned ProcessActorPaletteOverride(void *ignored,u16 *state,struct ActorPalett
   ctx->actor->palette_slot=ctx->slot;
   if(handle) MarkActorPaletteHandle(handle);
   next_state=257;
-  __asm__("" : "+r"(next_state));
   *state=next_state;
   break;
  }
@@ -57,7 +56,6 @@ unsigned ProcessActorPaletteOverride(void *ignored,u16 *state,struct ActorPalett
    ctx->actor->palette_slot=slot;
   }
   next_state=258;
-  __asm__("" : "+r"(next_state));
   *state=next_state;
   break;
  case 258:

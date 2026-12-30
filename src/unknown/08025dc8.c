@@ -105,7 +105,7 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
     }
     {
         /* Native captures the controller argument before the callback address. */
-        register void *controller_argument asm("r0") = controller;
+        void *controller_argument = controller;
         asm("" : "+r" (controller_argument));
         BindManagedControllerCallbacks(controller_argument, ADDRESS_08017E81, callback);
     }

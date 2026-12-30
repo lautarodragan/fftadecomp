@@ -16,9 +16,9 @@ struct Task *CreateActorRequest(void *actor,u8 mode,u16 value,u16 delay,struct T
     startup.request.delay=delay;
     startup.event.request=&startup.request;
     {
-        register const void *callback __asm__("r0")=gActorRequestEntry;
-        register u32 payload_size __asm__("r1")=12;
-        register struct Event *event __asm__("r2")=&startup.event;
+        const void *callback=gActorRequestEntry;
+        u32 payload_size=12;
+        struct Event *event=&startup.event;
         /* Preserve the observed ordering of these three real call inputs. */
         __asm__("" : "+r"(callback),"+r"(payload_size),"+r"(event));
         return CreateTask(callback,payload_size,event,parent);

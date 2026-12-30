@@ -10,14 +10,9 @@ extern void ReleaseContainerAllocation(void *pool, void *allocation);
 static inline void ClearContainerListInline(struct TreeContainer *owner)
 {
     struct TreeContainer *clear_owner = owner;
-    register void *pool __asm__("r6");
+    void *pool;
     struct ListNode *head;
-    /* Keep the defined clear alias separate, using an ordinary pseudo.
-     * Hard r7 memory addresses undergo frame elimination in this compiler. */
-    __asm__("" : "+r" (clear_owner));
     pool = owner->pool;
-    /* Original retains this defined entry-pool snapshot in r6 across calls. */
-    __asm__("" : "+r" (pool));
     head = owner->head;
     if (head != 0) {
         struct ListNode *next = head->next;
@@ -29,13 +24,12 @@ static inline void ClearContainerListInline(struct TreeContainer *owner)
 }
 static inline void FreeTreeNodesInline(struct TreeContainer *container)
 {
-    register struct TreeContainer *clear_owner __asm__("r8") = container;
+    struct TreeContainer *clear_owner = container;
     void *pool;
     struct TreeNode *node;
     struct TreeNode *previous;
     struct TreeNode *root;
     /* The original retains this separate root-clear alias across traversal. */
-    __asm__("" : "+r" (clear_owner));
     pool = container->pool;
     node = container->root;
     previous = (struct TreeNode *)-1;
@@ -62,9 +56,8 @@ scan_node:
         }
     }
     {
-        register struct TreeNode *cleared __asm__("r0") = 0;
+        struct TreeNode *cleared = 0;
         /* Preserve the original defined zero value before root-address materialization. */
-        __asm__("" : "+r" (cleared));
         clear_owner->root = cleared;
     }
 }
@@ -72,10 +65,9 @@ scan_node:
  * both phases, retained across container release, and returned in full. */
 void *DestroyTreeContainer(struct TreeContainer *container)
 {
-    register struct TreeContainer *final_owner __asm__("r9") = container;
+    struct TreeContainer *final_owner = container;
     void *pool;
     /* Defined incoming alias retained for the original final pool reload. */
-    __asm__("" : "+r" (final_owner));
     ClearContainerListInline(container);
     FreeTreeNodesInline(container);
     pool = final_owner->pool;

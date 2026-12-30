@@ -21,7 +21,6 @@ u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
             u8 *firstValue;
             ReadLayers(&first,&second);
             firstValue=&first;
-            __asm__("" : "+r" (firstValue));
             layer=second;
             if (layer>*firstValue) layer=*firstValue;
             work->child=CreateTimedChild(2,layer,0,(const void *)ADDRESS_08398A80,parent);

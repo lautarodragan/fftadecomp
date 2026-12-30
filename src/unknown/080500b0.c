@@ -33,7 +33,7 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
  u16 *first;
  void *second;
  void *transfer;
- register unsigned tail_offset __asm__("r1");
+ unsigned tail_offset;
  u8 *tail;
  gTextState.selection=selected;
  gTextState.word0=0;
@@ -43,9 +43,7 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
  buffer=AllocateText(512);
  if(ctx->choices[selected-1]) {
   tail_offset=256;
-  __asm__("" : "+r"(tail_offset));
   tail=buffer+tail_offset;
-  __asm__("" : "+r"(tail));
   ComposeFixedText(buffer,(void *)ADDRESS_084C3798,tail,9,0,0);
  }
  else {

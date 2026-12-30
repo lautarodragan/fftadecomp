@@ -30,11 +30,8 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   CopyCountedPaletteGroupsToShadow(record,6,0,0,enabled);
   if(work->variant!=6) palette=DefaultObjectPalette;
   else palette=SpecialObjectPalette;
-  /* Actual initialized first argument remains R0 through the fresh selector load. */
-  __asm__("" : "+r"(palette));
   selector_base=PaletteSelectors;
   /* Original ROM base is defined before the fresh byte index; dies at the load. */
-  __asm__("" : "+r"(selector_base));
   selector_offset=work->variant;
   selector_address=(const u8 *)(selector_offset+(u32)selector_base);
   CopyCountedPaletteGroupsToShadow(palette,8,1,*selector_address,enabled);
@@ -93,7 +90,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   u16 value;
   SequenceDescriptor *descriptor;
   u16 *code;
-  register u32 code_value __asm__("r0");
+  u32 code_value;
   CopyBytes(selectors,DescriptorSelectors,8);
   child=PollPositionedDefinition(work->positioned);
   work->positioned=child;
@@ -115,7 +112,6 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   descriptor->selector=selectors[variant-3];
   code_value=298;
   /* This initialized value is immediately consumed by the real halfword store. */
-  __asm__("" : "+r"(code_value));
   *code=code_value;
   work->descriptor_sequence=CreateSecondarySequence(descriptor,1,4,0,parent);
   if((u8)(variant-5)<=1)

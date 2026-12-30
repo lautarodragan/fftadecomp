@@ -17,23 +17,19 @@ void f_target(u8 *request,u32 input_direction,u32 input_row,u32 input_scroll)
  u8 direction=input_direction;
  u8 row=input_row;
  u8 scroll=input_scroll;
- register u8 *control __asm__("r9")=request+92;
- register u8 *target __asm__("r0")=request+112;
- register u8 *widget __asm__("r8");
- __asm__("" : "+r"(control), "+r"(target));
+ u8 *control=request+92;
+ u8 *target=request+112;
+ u8 *widget;
  {
-  register u32 widget_offset __asm__("r1")=60;
-  register u8 *widget_address __asm__("r1");
-  __asm__("" : "+r"(widget_offset), "+r"(target));
+  u32 widget_offset=60;
+  u8 *widget_address;
   widget_offset += (u32)request;
   widget_address=(u8 *)widget_offset;
-  __asm__("" : "+r"(widget_address), "+r"(target));
   widget=widget_address;
-  __asm__("" : "+r"(widget), "+r"(target));
  }
  Call_08017FBC(target,direction);
  if (!scroll) {
-  register u32 selected __asm__("r1")=row;
+  u32 selected=row;
   __asm__("" : "+r"(selected));
   Call_08017FB0(control,selected);
  }
@@ -42,8 +38,7 @@ void f_target(u8 *request,u32 input_direction,u32 input_row,u32 input_scroll)
    Call_08017884(widget,direction,1);
  }
  {
-  register u8 *current __asm__("r0")=control;
-  __asm__("" : "+r"(current));
+  u8 *current=control;
   Call_08017AF4(widget,*(s8 *)(current+17),11);
  }
 }

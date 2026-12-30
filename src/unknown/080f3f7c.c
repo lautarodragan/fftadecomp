@@ -41,14 +41,12 @@ u32 RemainingBand43_000F3F7C(void *unused,SceneEvent *event,SceneWork *work)
   break;
  }
  case 257: {
-  register ScalarRamp *advanceInput __asm__("r4")=&work->ramp;
+  ScalarRamp *advanceInput=&work->ramp;
   ScalarRamp *ramp;
   u8 index;
   void **handles;
-  __asm__("" : "+r"(advanceInput));
   AdvanceRamp(advanceInput);
   index=0;
-  __asm__("" : "+r"(advanceInput));
   ramp=advanceInput;
   handles=work->handles;
   do {

@@ -36,7 +36,6 @@ unsigned int Scene51_0012260C(void *unused,u8 *command)
         selected = 0;
         if (index < count) {
         cursor = records;
-        __asm__ volatile("" : "+r"(cursor));
         for (; index < count; ++cursor,++index) {
             record = *cursor;
             if ((u8)Check8240(record->unit)) continue;
@@ -60,7 +59,7 @@ primary_setup:
         goto primary_test;
 primary_next:
         {
-        register unsigned int byte_step __asm__("r0");
+        unsigned int byte_step;
         ++index;
         byte_step = sizeof(struct Unit);
         __asm__("" : "+r"(byte_step));
@@ -83,7 +82,6 @@ mark:
         selection1 = (u8 *)((unsigned int)unit - 0xE4B);
         selection2 = (u8 *)((unsigned int)unit - 0xE4A);
         game_base = (u8 *)((unsigned int)unit - 0x2FC4);
-        __asm__("" : "+r"(game_base));
         selected_field = (u16 *)((unsigned int)unit + 0xCE2);
         for (; index <= 11; index++,unit++) {
             if (unit == selected) {

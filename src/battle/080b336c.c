@@ -88,14 +88,13 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
     }
     {
         u8 *allocation;
-        register u8 **store_cell asm("r1");
-        register u8 **buffer_cell asm("r5");
+        u8 **store_cell;
+        u8 **buffer_cell;
         allocation=AllocateTransferBuffer(512);
         /* The original full address first serves the allocation store in R1.
          * Only after that store and zero-index definition does its copy become
          * the saved cell used for per-frame post-call reloads. */
         store_cell=&root->owned_buffer;
-        asm("" : "+l"(store_cell));
         *store_cell=allocation;
         index=0;
         buffer_cell=store_cell;

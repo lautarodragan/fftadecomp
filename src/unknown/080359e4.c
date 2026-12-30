@@ -5,14 +5,11 @@ struct ResetView { u8 unknown[1214]; u8 reset[0]; };
 extern u8 *gPanelContext asm("PanelContext");
 void ConfigurePanel(u32 index,u32 value) asm("CoreRegion_000359E4");
 void ConfigurePanel(u32 index,u32 value) {
- register u8 *destination asm("r2")=gPanelContext;
- asm("" : "+r"(destination));
+ u8 *destination=gPanelContext;
  destination+=204*index;
  destination+=2439;
- asm("" : "+r"(destination));
  {
- register u32 zero asm("r3")=0;
- asm("" : "+r"(zero));
+ u32 zero=0;
  *destination=zero;
  ((struct CodeView *)gPanelContext)->codes[index]=value;
  ((struct ResetView *)gPanelContext)->reset[index]=zero;

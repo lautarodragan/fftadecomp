@@ -9,18 +9,16 @@ extern void ReconcileDefinitionResource(struct Resource*);
 void SetDefinitionResourceDetached(struct Resource*,u8) __asm__("Source52_00010884");
 void SetDefinitionResourceDetached(struct Resource *incoming,u8 detached)
 {
-    register struct Resource *entry __asm__("r0")=incoming;
-    register u32 request __asm__("r1")=(u32)detached<<24;
+    struct Resource *entry=incoming;
+    u32 request=(u32)detached<<24;
     struct Resource *resource;
     /* Preserve full shifted LOW8 truth and entry pointer before the native capture. */
-    __asm__("" : "+r"(request), "+r"(entry));
     resource=entry;
     if(request) {
-        register u32 active __asm__("r0");
-        register u32 mode __asm__("r0")=resource->mode;
+        u32 active;
+        u32 mode=resource->mode;
         if(mode==0)goto activeA;
         /* Retain the distinct native compare after the zero-mode edge. */
-        __asm__("" : "+r"(mode));
         if(mode==1 || (resource->flags&128)) {
 activeA:
             active=1;
@@ -30,11 +28,10 @@ activeA:
         if(active)return;
         resource->flags|=128;
     }else {
-        register u32 active __asm__("r0");
-        register u32 mode __asm__("r0")=resource->mode;
+        u32 active;
+        u32 mode=resource->mode;
         if(mode==0)goto activeB;
         /* Retain the distinct native compare after the zero-mode edge. */
-        __asm__("" : "+r"(mode));
         if(mode==1 || (resource->flags&128)) {
 activeB:
             active=1;

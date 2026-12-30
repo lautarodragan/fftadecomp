@@ -79,7 +79,7 @@ objects and effects. Keep measured output effects distinct from pass-traced caus
 | 0x080198D4 (280 B): the shared-tail `orrs` writes the high byte's register (r1) where the original writes the low byte's (r0) | tools/regalloc_explain.py: `glyph` is one global pseudo (set in both arms), and four short local pseudos (bytes, the 0x7FFF constant) are placed in r0 by local-alloc first, so the global goes to r1. The original's OR result must be a different pseudo from the shifted high byte | A separate high-byte variable, `(pair[0] << 8) \| pair[1]`, a low-byte local, the call in each arm: 4 to 43 instructions off; not yet exact |
 | 0x08FE1B04 (964 B): PC and instruction swapped (r5/r6) | tools/regalloc_explain.py: both global, crossing calls; the instruction (42 refs, length 308, priority 6818) is allocated before the PC (30 refs, length 270, priority 4444) and takes r5. The original allocates the PC first: it needs priority above 6818 (37 refs at that length, or a live length below 176) | A separate `next` result variable (229-245 off), a local offset in the B/BL arm, a later instruction load: 76-79 off |
 | 0x0800C9E4 / 0x0800CAF0 / 0x0800CBFC (268/268/144 B): `if (empty) *scale = 256; else *scale = Div(n, r - l) >> 8;` where the original stores in each arm (the division result in r1: `subs r1,r0,r1; ...; asrs r1,r0,#8; strh r1`) and the candidate's arms share one store (`subs r1,r1,r0`; result in r0, cross-jumped) | Not found: operand order, casts, `/`, temporaries, ternary and inline helpers all give the candidate's allocation. The permuter only finds semantic changes (moving `scale++` into one arm) | Unresolved; 14, 26 and 47 instructions off |
-| 0x080799C0 (1,748 B): after a call, `movs r1,#1; ands r1,r0` (the constant loaded into the result's register, the return value left in r0) where the candidate copies the return value first (`adds r1,r0,#0; movs r0,#1; ands r1,r0`); the result is a multi-set local (`unavailable = 1` on the other arm) | Is the AND written with the constant assigned first (`u32 r = f(); unavailable = 1; unavailable &= r;`)? regmove ties a two-address AND's output to the first operand that dies; `unavailable = f() & 1` makes that the call value. When the result is a fresh temporary (`if (f() & 1)`) the constant is tied naturally | `1 & f()`, `f() & 1` through u8/u16/u32 temporaries, `!= 0`, `!!`, ternaries, an inline helper and u8/u16 prototypes all kept the copy; `unavailable = 1; unavailable &= f();` without the temporary changed the whole function (CSE). Exact on 0x080799C0 together with its remaining pins (not yet pure C) |
+| 0x080799C0 (1,748 B): after a call, `movs r1,#1; ands r1,r0` (the constant loaded into the result's register, the return value left in r0) where the candidate copies the return value first (`adds r1,r0,#0; movs r0,#1; ands r1,r0`); the result is a multi-set local (`unavailable = 1` on the other arm) | Is the AND written with the constant assigned first (`u32 r = f(); unavailable = 1; unavailable &= r;`)? regmove ties a two-address AND's output to the first operand that dies; `unavailable = f() & 1` makes that the call value. When the result is a fresh temporary (`if (f() & 1)`) the constant is tied naturally | `1 & f()`, `f() & 1` through u8/u16/u32 temporaries, `!= 0`, `!!`, ternaries, an inline helper and u8/u16 prototypes all kept the copy; `unavailable = 1; unavailable &= f();` without the temporary changed the whole function (CSE). Exact on 0x080799C0, now pure C ("Global allocation priority" and "Alias bases" below) |
 
 
 ## Register residuals and syntax
@@ -123,6 +123,41 @@ whose only set the loop pass moves out of the loop keeps its own number.
 | Same function: a pointer set on both arms of a test reached by a shared tail call | Is the variable assigned in each arm (also on the arm that skips the loop)? That gave the original duplicated `add r2,#52; str` on the early arm | Folding the test into `count = 0` or relying on GCSE/loop hoisting of `&menu->list` did not thread the early arm |
 | 0x0808C630 (916 B): callee-saved r6/r7 swapped for one record pointer live across calls | Check the widths of values computed next to it: a u16 cost instead of u32 fixed the pointer's register | Moving the declarations into inner scopes or reordering them did not change the choice |
 | 0x080A12FC (770 B): five spilled values formed just before a loop (shifted s8/s16 argument values and two addresses) take the original's slots in a different order; nothing else differs | Were they inserted by GCSE's PRE (insn numbers above the function's own, `PRE/HOIST ... copying expression N to reg R` in the `-dG` dump)? PRE numbers its new pseudos in hash-bucket order, and the bucket is the raw `hash_expr_1` value modulo the table size `n_insns / 2 \| 1` (the dump prints it: `Expression hash table (167 buckets ...)`). Compute the raw hashes by hand (ashift/plus of a reg and a constant: code + mode + (CONST_INT << 7) + c + (REG << 7) + regno; enum values from rtl.def/machmode.def), find the table sizes that give the original order (here only 173), then look for a readable spelling with that many insns at GCSE: an inline helper taking the target coordinates as `s16` (conversions that fold away later) gave 173 buckets and the exact module (src/unknown/080a12fc.c) | Declaration order, loop spellings, inline helpers without narrowed parameters and operand-order changes kept 167 buckets or changed the code; other parameter types gave 163-183 buckets with real code changes |
+
+## Global allocation priority (which value spills)
+
+global.c allocates pseudos in order of `floor_log2(refs) * refs / live_length`
+(refs weighted by loop depth), so when the original spills a long-lived value
+that the candidate keeps in a callee-saved register, look for a source shape
+that changes *refs* or *live length* of the two rivals without changing code.
+`tools/regalloc_explain.py` prints both priorities; the greg dump's
+"Registers to be allocated in sorted order" lists the order. Statements that
+cross-jumping later merges still count: refs are measured before jump2.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x080799C0 (1,748 B): five mode arms (two inlined scans each) cross-jumped into one tail `lsls/lsrs; mov sl,r0; add r7,sl`; the original keeps the second scan count in sl and spills the output `count`, the candidate did the opposite (the count's priority 1919 against the extra count's 645) and needed a pin plus two `total` barriers | Is the tail statement written in every arm? `extra_count = collect(...); total += extra_count;` in each arm (s32 `extra_count`) gives the extra count 14 refs instead of 6 (priority 2121 > 1919); the five copies are cross-jumped into the original single tail | One shared `extra = extra_count; total += extra;` after the chain, `total = inventory + extra` per arm (469 off) and barriers on `total` in two arms (exact only with the pin) |
+
+## Alias bases and PRE of loads
+
+alias.c gives each pseudo a base (`find_base_value`): an argument, a symbol,
+the frame. Two memory references with different known bases never conflict,
+so stores through a list pointer derived from an argument do not kill loads
+from a stack array, and GCSE's PRE reuses an earlier load instead of
+re-reading. A pointer *set twice with unrelated values* has no base
+(`record_set`: the second set clears it; `p = p + k` keeps it), so stores
+through it may alias anything. A loaded or asm-produced pointer has no base
+either; that is what a pin plus `asm("" : "+r"(p))` silently changed.
+
+```c
+EquipmentRow *row;                  /* one cursor, set in both branches */
+if (!(flags & 2)) { row = rows; do { ... row->equipped = item->equipped; ... } while (...); }
+else              { row = rows; do { ... row->equipped = item->equipped; ... } while (...); }
+```
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| 0x080799C0: the original re-reads `item->equipped`/`quantity` (`ldrb r0,[r5,#3]` again) for the row stores after comparing them; the pin-free candidate's PRE reused the compare's load (`PRE: redundant insn ... reaching reg` in the `-dG` dump), and the extra spilled pseudo moved the next spill slot by 4 (only difference) | Is the row cursor one function-scope variable assigned in both loops' setup? Then its base is unknown, the row stores kill the item loads and the reloads come back. Exact, with `initial_rows = list->entries; list->rows = initial_rows;` replacing the pinned r4 root | Block-local cursors (each set once) kept the PRE; also making the index and item cursors function-scope changed the loops (581 off). The GCSE hash-table size was the same both ways (329 buckets): check the PRE lines before counting insns |
 
 ## Narrowing at call sites and counters
 

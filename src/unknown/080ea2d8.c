@@ -21,9 +21,8 @@ s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *,struct SequenceEvent *,struc
 s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r3")=event->phase;
+ s32 phase=event->phase;
  /* The actual full phase snapshot supplies phase0's zero fifth argument. */
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
   u32 variant=event->variant;
@@ -49,7 +48,7 @@ s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *parent,struct SequenceEvent *
  case 257: {
   TaskNode **children=work->children;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
@@ -61,13 +60,11 @@ s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *parent,struct SequenceEvent *
   created=CreateDefinitionTask(gChildEntry,44,&child,parent);
   /* Only after the child call does the live slot become a byte displacement. */
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   /* Actual low-register memory address retains the array root first. */
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=50;
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

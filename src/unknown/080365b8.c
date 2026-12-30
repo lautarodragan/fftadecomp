@@ -25,9 +25,8 @@ extern void SetDisplayRecordPosition(void *display, u16 slot, u8 y, u8 height);
 
 static __inline__ void *GetActiveDisplayRecords(void)
 {
-    register void **display_base __asm__("r0") = (void **)ADDRESS_03000E30;
+    void **display_base = (void **)ADDRESS_03000E30;
     /* Keep the base load followed by a +4 field load, as in retail. */
-    __asm__ volatile("" : "+r" (display_base));
     return display_base[1];
 }
 
@@ -36,8 +35,8 @@ static __inline__ void *GetActiveDisplayRecords(void)
 /* Refresh the vertical display window and its one-byte transition timer. */
 void UpdateScenePositionRecord(void)
 {
-    register u32 shift __asm__("r5");
-    register u32 height __asm__("r4");
+    u32 shift;
+    u32 height;
     u32 shift_gate;
     ScenePositionRecord *record;
     u8 *scene;
@@ -52,12 +51,10 @@ void UpdateScenePositionRecord(void)
 
     record = RECORD;
     {
-        register u32 bottom __asm__("r0") = record->bottom_y;
-        register u32 top __asm__("r1") = record->top_y;
+        u32 bottom = record->bottom_y;
+        u32 top = record->top_y;
         /* Preserve the retail subtraction and 16-bit wrap before clamping. */
-        __asm__ volatile("" : "+r" (bottom), "+r" (top));
         bottom -= top;
-        __asm__ volatile("" : "+r" (bottom));
         height = (u16)bottom;
     }
     if (height > 239)
@@ -96,10 +93,9 @@ void UpdateScenePositionRecord(void)
     SetDisplayRecordPosition(DISPLAY, 0, RECORD->previous_source_y, 240);
 after_display:
     {
-        register u32 scene_address __asm__("r0") =
+        u32 scene_address =
             *(volatile u32 *)ADDRESS_03002810;
         u8 *counter;
-        __asm__ volatile("" : "+r" (scene_address));
         counter = (u8 *)(scene_address + 0xf3e);
         if (*counter != 0)
             --*counter;

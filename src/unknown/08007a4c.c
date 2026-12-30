@@ -6,8 +6,8 @@ typedef signed short s16;
 
 s32 CoreFrontier_00007A4C(u32 index)
 {
-    register u32 offset asm("r0");
-    register u32 base asm("r1");
+    u32 offset;
+    u32 base;
 
     offset = index << 24;
     base = ADDRESS_08149568;

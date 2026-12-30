@@ -147,7 +147,6 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
          * the original ONE separately survives for the later AND. */
         __asm__("" : "+r"(one) : "r"(timer));
         phase=one;
-        __asm__("" : "+r"(phase) : "r"(one), "r"(timer));
         phase^=timer;
         resources=work->resources;
         /* Actual pre-mask array address is retained in R8 through the loop.
@@ -173,7 +172,7 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
         u32 phase, timer;
         u8 index;
         void **scan_resources;
-        register void **release_resources __asm__("r8");
+        void **release_resources;
         timer=(u32)work->timer-1;
         work->timer=timer;
         phase=1;
@@ -184,7 +183,6 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
         /* Original 10074A/752 has a scan base and a separately retained
          * release consumer before the loop.  Both are initialized real
          * addresses; the empty annotation emits no instruction. */
-        __asm__("" : "+r"(release_resources) : "r"(scan_resources));
         for(;index<=1;index++) {
             if(scan_resources[index]!=0) SetResourcePhase179(scan_resources[index],phase);
         }

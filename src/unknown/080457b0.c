@@ -17,32 +17,28 @@ void InitializeNativeCompactTextWindow(void)
     u32 context_148=*(u32 *)(context+148);
     u32 context_144=*(u32 *)(context+144);
     u8 *buffer;
-    register u8 *buffer_state asm("r0");
-    register u8 *layout_state asm("r2");
+    u8 *buffer_state;
+    u8 *layout_state;
     u16 *tiles;
-    register volatile u16 *frame_output asm("r0");
+    volatile u16 *frame_output;
     u32 columns;
     u32 rows;
     u16 zero;
-    register u16 *zero_address asm("r1");
+    u16 *zero_address;
     buffer_state=NativeWindowBufferState;
-    asm("" : "+r"(buffer_state));
     buffer=*(u8 **)(buffer_state+24);
     ConfigureNativeWindowRecord(6,12,context_148,context_144,
         buffer,buffer+120,buffer+240,buffer+360,
         7,7,15,4,7,7,15,4,15,4);
     CopyNativeWindowPlaneRows(6);
     layout_state=NativeWindowLayouts;
-    asm("" : "+r"(layout_state));
     frame_output=*(volatile u16 **)(layout_state+480);
-    asm("" : "+r"(frame_output));
     columns=layout_state[496];
     rows=layout_state[497];
     RenderNativeWindowFrame(frame_output,columns,rows,2048,columns,13,3,11);
     tiles=ResolveNativeWindowTilemap(6,1,1,1);
     WriteNativeWindowTilePairs(6,tiles,0x24f,13,0xb000);
     zero_address=&zero;
-    asm("" : "+r"(zero_address));
     *zero_address=0;
     FillNativeWindowHalfwords(&zero,(void *)0x0600c9e0,0x010001e0);
     RenderNativeWindowText(NativeWindowContext+3148,0x0600ca20,NativeWindowTextResources[15],5,1);

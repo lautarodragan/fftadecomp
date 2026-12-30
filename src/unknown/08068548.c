@@ -9,33 +9,25 @@ extern void DrawSelectedRecordStat(u32,u32,u32,u32);
 void RenderSelectedRecordSignedStats(u8 *panel) __asm__("RemainingCore48_00068548");
 void RenderSelectedRecordSignedStats(u8 *panel)
 {
- register u8 *list_root __asm__("r4")=*(u8**)panel;
- register void *cursor __asm__("r0");
- register const u8 *row_address __asm__("r1");
+ u8 *list_root=*(u8**)panel;
+ void *cursor;
+ const u8 *row_address;
  u32 ordinal;
  const u8 *selected;
  const s8 *stats;
- __asm__("" : "+r"(list_root));
  cursor=panel+80;
- __asm__("" : "+r"(cursor));
  row_address=panel+129;
- __asm__("" : "+r"(row_address));
  ordinal=ResolveSelectedRecordOrdinal(cursor,(s8)*row_address);
  {
-  register u32 selected_offset __asm__("r0")=(u32)(u16)ordinal<<2;
-  __asm__("" : "+r"(selected_offset));
+  u32 selected_offset=(u32)(u16)ordinal<<2;
   list_root+=0x424;
-  __asm__("" : "+r"(list_root));
   list_root+=selected_offset;
-  __asm__("" : "+r"(list_root));
   selected=*(u8**)list_root;
  }
  {
-  register u32 record_offset __asm__("r0")=(u32)*(u16*)selected<<5;
-  register const s8 *table __asm__("r1");
-  __asm__("" : "+r"(record_offset));
+  u32 record_offset=(u32)*(u16*)selected<<5;
+  const s8 *table;
   table=gSelectedRecordStatTable;
-  __asm__("" : "+r"(table));
   stats=(const s8*)(record_offset+(u32)table);
  }
  DrawSelectedRecordStat(88,92,3,(u16)stats[16]);
@@ -45,7 +37,6 @@ void RenderSelectedRecordSignedStats(u8 *panel)
  DrawSelectedRecordStat(88,140,3,(u16)stats[20]);
  {
   register u32 flags __asm__("r1")=ResolveSelectedRecordControl(*(u32*)(panel+16))[9];
-  __asm__("" : "+r"(flags));
   if((flags&1)==0){
    DrawSelectedRecordStat(168,88,1,(u16)stats[22]);
    DrawSelectedRecordStat(168,100,1,(u16)stats[23]);

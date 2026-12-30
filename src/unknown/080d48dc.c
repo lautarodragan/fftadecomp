@@ -9,15 +9,12 @@ u32 PollStageHandleArray(void **tasks,u32 count_word)
     u32 all_done=1;
     u16 index;
     for(index=0;index<count;index++) {
-        register u32 offset __asm__("r1")=(u32)index*4;
+        u32 offset=(u32)index*4;
         void *task;
-        register u32 saved_offset __asm__("r4");
-        __asm__("" : "+r"(offset));
+        u32 saved_offset;
         task=*(void **)(offset+(u32)tasks);
         /* The first read consumes the ordinal offset before its saved copy. */
-        __asm__("" : "+r"(task) : "r"(offset));
         saved_offset=offset;
-        __asm__("" : "+r"(saved_offset));
         if(task) {
             u32 raw=IsTaskStateTwo(task);
             u32 ready;
@@ -33,10 +30,7 @@ u32 PollStageHandleArray(void **tasks,u32 count_word)
                before its branch and the byte offset across the opaque query. */
             __asm__("" : "+r"(ready));
             if(ready) {
-                register void **slot __asm__("r4")=(void **)(saved_offset+(u32)tasks);
-                /* The byte offset dies; its R4 becomes the actual slot base
-                   that must survive ReleaseTask for the following zero store. */
-                __asm__("" : "+r"(slot));
+                void **slot=(void **)(saved_offset+(u32)tasks);
                 ReleaseTask(*slot);
                 *slot=0;
             } else {

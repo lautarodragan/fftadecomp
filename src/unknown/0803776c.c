@@ -9,15 +9,13 @@ void RenderNativeIconTilemapAndText(u8 *buffer,u16 *tilemap,u32 icon_id,const u8
 {
     u16 tile=initial_tile;
     u8 *scratch=NativeIconTileScratch;
-    register u32 row_byte_offset asm("r4");
-    register u16 *second_row asm("r4");
+    u32 row_byte_offset;
+    u16 *second_row;
     u8 *context;
     tilemap[0]=tile++;
     tilemap[1]=tile++;
     row_byte_offset=stride*2;
-    asm("" : "+r"(row_byte_offset));
     second_row=(u16 *)(row_byte_offset+(u32)tilemap);
-    asm("" : "+r"(second_row));
     second_row[0]=tile++;
     second_row[1]=tile;
     LoadNativeIconTile(scratch,(u8)icon_id);

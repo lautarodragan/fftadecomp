@@ -19,7 +19,6 @@ u32 RefreshNativeDialogTargetBuffer(void)
         u32 y_argument;
         u32 root_address;
         /* Preserve this actual captured root separately from the later reload. */
-        asm("" : "+r"(context));
         pixels=*(void **)(*(u8 **)context+20);
         x=(u8)(context[10]+1);
         signed_y=*(s8 *)(context+11);
@@ -32,7 +31,6 @@ u32 RefreshNativeDialogTargetBuffer(void)
         /* Native rematerializes the actual pointer-cell address after the
          * coordinate branch, rather than retaining the old address over it. */
         root_address=ADDRESS_02009190;
-        asm("" : "+r"(root_address));
         context=*(u8 **)root_address;
         TransferNativeWindowRectangle(pixels,x,y_argument,context[9],context[16],32,
             *(u16 *)(context+12),11);

@@ -16,14 +16,10 @@ u32 VaryUnitPropertyAmount(EffectContext *context)
         /* The normal-path carrier receives the signed narrowed helper value. */
         register s32 factor __asm__("r4") =
             (s16)SignedRemainder((s16)NextRandom(), 257);
-        __asm__("" : "+r" (factor));
         factor += 128;
         {
-            /* The original destructive multiply works in the helper's R0
-             * result carrier; the shifted output then returns to R4. */
-            register u32 product __asm__("r0") =
+            u32 product =
                 UnitProperty(context->actor, 20);
-            __asm__("" : "+r" (product));
             product *= (u32)factor;
             factor = product >> 8;
         }

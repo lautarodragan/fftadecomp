@@ -35,21 +35,18 @@ void RemainingBand43_000ED308(struct RowContext *scene)
     }
 
     {
-        register u32 initial_index __asm__("r5") = 0;
-        __asm__ volatile("" : "+r"(initial_index));
+        u32 initial_index = 0;
         index = initial_index;
     }
     leading = scene->leading_rows;
     if (leading < 0)
         index = (u8)(0u - (u32)leading);
     if (index <= 30) {
-        register const volatile u8 *even __asm__("r6") =
+        const volatile u8 *even =
             ScanlinePairSourceBytes;
-        register const volatile u8 *odd __asm__("r12");
+        const volatile u8 *odd;
 
-        __asm__ volatile("" : "+r"(even));
         odd = even + 1;
-        __asm__ volatile("" : "+r"(odd));
         do {
             value = even[2 * index];
             (void)row[0];

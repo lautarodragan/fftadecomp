@@ -13,27 +13,24 @@ void CoreRegion_0004DD54(void)
 {
     void *storage;
     u16 *map;
-    register const u16 *source_base asm("r6");
-    register int row asm("r1");
+    const u16 *source_base;
+    int row;
     storage = AllocateMenuStorage(19200);
     DecodeCustomLzssGraphics(storage, gBackgroundImage);
     CpuSet(storage, (void *)0x06000000, 9600);
     FreeMenuStorage(storage);
     source_base = gBackgroundMap;
-    asm("" : "+r"(source_base));
     map = gBackgroundRoot.map;
     row = 0;
     do {
-        register int scaled_row asm("r0") = row << 4;
-        register int next_row asm("r4") = row + 1;
+        int scaled_row = row << 4;
+        int next_row = row + 1;
         const u16 *source;
         u16 *destination;
         int remaining;
-        register unsigned int destination_offset asm("r0");
-        asm("" : "+r"(scaled_row), "+r"(next_row) : "r"(row));
+        unsigned int destination_offset;
         source = (const u16 *)((unsigned int)((scaled_row - row) * 4) + (unsigned int)source_base);
         destination_offset = row << 6;
-        asm("" : "+r"(destination_offset));
         destination = (u16 *)(destination_offset + (unsigned int)map);
         remaining = 29;
         do {
@@ -45,11 +42,8 @@ void CoreRegion_0004DD54(void)
         register unsigned int flags_snapshot asm("r1") = gBackgroundFlags;
         register unsigned int flags_result asm("r0");
         register unsigned int flag_mask asm("r2");
-        asm("" : "+r"(flags_snapshot));
         flag_mask = 256;
-        asm("" : "+r"(flag_mask));
         flags_result = flag_mask | flags_snapshot;
-        asm("" : "+r"(flags_result));
         gBackgroundFlags = flags_result;
     }
 }

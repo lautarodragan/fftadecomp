@@ -8,7 +8,6 @@ void RefreshCurrencyPanel(void) {
  u8 *save=gSave;
  u32 currency;
  void *buffer;
- asm("" : "+r" (save));
  currency=*(u32 *)(save+0x1f64);
  buffer=GetPanelBuffer(2,1,1,1);
  DrawPanelNumber(buffer,8,currency,0xd000);

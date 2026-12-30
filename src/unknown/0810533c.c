@@ -79,7 +79,6 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
   mask=ReadDisplayHighBitMask(2);
   flags=DisplayShadowControl;
   flags|=mask;
-  __asm__("" : "+r"(flags));
   DisplayShadowControl=flags;
   work->authored=CreateAuthoredSequence(AuthoredSequenceData,parent);
   index=0;

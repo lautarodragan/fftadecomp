@@ -9,19 +9,16 @@ extern struct SharedPhaseState gSharedPhaseState;
 
 u32 IsSharedStateSelectorThree(void)
 {
-    register const u8 *state_bytes asm("r1") = (const u8 *)&gSharedPhaseState;
+    const u8 *state_bytes = (const u8 *)&gSharedPhaseState;
     register u32 condition_offset asm("r2") = 552;
-    register u32 selector_offset asm("r2");
-    register const u8 *read_address asm("r0");
+    u32 selector_offset;
+    const u8 *read_address;
     /* The original keeps base, independent offsets and read addresses separate. */
     asm("" : "+r" (state_bytes), "+r" (condition_offset));
     read_address = state_bytes + condition_offset;
-    asm("" : "+r" (read_address));
     if (*read_address != 0) {
         selector_offset = 553;
-        asm("" : "+r" (selector_offset));
         read_address = state_bytes + selector_offset;
-        asm("" : "+r" (read_address));
         if (*read_address == 3)
             return 1;
     }

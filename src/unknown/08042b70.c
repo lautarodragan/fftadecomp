@@ -16,7 +16,6 @@ void BindMenuRowContent(u32 identifier,u32 row,void *buffer,u8 *definition,void 
  else if(content_kind==1) LoadMenuIconKind1(scratch,(u8)content_id);
  CopyTiles(scratch,buffer,64);
  caption=*(void **)(*(u8 **)(definition+24)+20*row_index+8);
- asm("" : "+r" (caption));
  if(enabled!=0)
   DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,caption,0,1);
  else

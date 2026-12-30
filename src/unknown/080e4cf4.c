@@ -29,12 +29,12 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *,struct SequenceEvent *,str
 s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
  register TaskNode *parent __asm__("r8")=input_parent;
- register struct SequenceEvent *entry_event __asm__("r1")=input_event;
+ struct SequenceEvent *entry_event=input_event;
  register struct SequenceWork *entry_work __asm__("r2")=input_work;
  struct SequenceEvent *event;
  struct SequenceWork *work;
  struct ChildEvent child;
- register s32 phase __asm__("r1");
+ s32 phase;
  /* The complete entry parent snapshot is preserved across all helpers and
   * consumed by the three native call sites, independently of child cursors. */
  __asm__("" : "+r"(parent), "+r"(entry_event), "+r"(entry_work));
@@ -56,13 +56,10 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
  }
  case 1:FinishDefinitionSequence();break;
  case 256: {
-  register TaskNode *opening __asm__("r4");
+  TaskNode *opening;
   TaskNode *auxiliary;u32 count,mask,value;u8 *display;
   opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
-  /* The original keeps this full returned NULL in R4 across the following
-   * calls, then consumes it as both outgoing model words. */
-  __asm__("" : "+r"(opening));
   count=CountDefinitionTargets(work->actor,0);work->count=count;
   if((u8)count==0){event->phase=2;break;}
   work->delay=1;
@@ -75,18 +72,16 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
   /* This initialized working mask is overwritten by BIC before its byte
    * store; the later independent literal 63 is defined after the B69 read. */
   value=63;
-  __asm__("" : "+r"(value));
   value&=~mask;
   /* The two otherwise-unused byte reads precede their actual stores. */
   (void)((volatile u8 *)display)[68];display[68]=value;
   (void)((volatile u8 *)display)[69];display[69]=63;
   {
-   register u32 shadow __asm__("r1")=*(u16 *)display;
+   u32 shadow=*(u16 *)display;
    register u32 enable_mask __asm__("r2");
    register u32 working __asm__("r0");
    /* Fresh H0, the actual constant, and its destructive working copy have
     * separate native definitions after the preceding B69 store. */
-   __asm__("" : "+r"(shadow));
    enable_mask=0x8000;
    __asm__("" : "+r"(enable_mask));
    working=enable_mask;
@@ -119,7 +114,6 @@ s32 AdvanceAuthoredAuxiliaryTargetSequence(TaskNode *input_parent,struct Sequenc
   /* This is the actual full shifted value after the byte store. Its
    * unsigned projection is consumed next, not a mask kept across calls. */
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

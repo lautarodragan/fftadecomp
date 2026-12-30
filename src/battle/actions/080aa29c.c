@@ -151,8 +151,6 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         }
         motion->actor->height = motion->height >> 8;
         RetailCall_080a9e6c(motion, 4);
-        /* Defined on both clamp branches; original R8 survives this call. */
-        asm("" : "+r"(moving));
         if (moving)
             break;
         RetailCall_0809836c(motion->actor, 4, motion->direction, 0);
@@ -246,7 +244,6 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         {
             register s8 *step_ptr asm("r2") = &motion->dx;
             /* Original short address carrier, immediately consumed by LDRSB. */
-            asm("" : "+r"(step_ptr));
             step = *step_ptr;
             if (step)
                 motion->actor->x += step * 2;
@@ -254,7 +251,6 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         {
             register s8 *step_ptr asm("r2") = &motion->dz;
             /* Original short address carrier, immediately consumed by LDRSB. */
-            asm("" : "+r"(step_ptr));
             step = *step_ptr;
             if (step)
                 motion->actor->z += step * 2;
@@ -303,7 +299,6 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         {
             register s8 *step_ptr asm("r2") = &motion->dx;
             /* Original short address carrier, immediately consumed by LDRSB. */
-            asm("" : "+r"(step_ptr));
             step = *step_ptr;
             if (step)
                 motion->actor->x += step * 2;
@@ -311,7 +306,6 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         {
             register s8 *step_ptr asm("r2") = &motion->dz;
             /* Original short address carrier, immediately consumed by LDRSB. */
-            asm("" : "+r"(step_ptr));
             step = *step_ptr;
             if (step)
                 motion->actor->z += step * 2;

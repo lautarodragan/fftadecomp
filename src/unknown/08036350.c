@@ -9,11 +9,11 @@ extern volatile u8 gEwramBase[];
 u32 ResolveCurrentSceneSelector(u32 selector_value)
 {
     u8 selector = (u8)selector_value;
-    register volatile u8 *record_table __asm__("r3") = (volatile u8 *)ADDRESS_02002C10;
-    register u32 first_flag_offset __asm__("r1");
-    register volatile u8 *first_flag_ptr __asm__("r0");
-    register volatile u8 *second_base __asm__("r0");
-    register u32 second_flag_offset __asm__("r1");
+    volatile u8 *record_table = (volatile u8 *)ADDRESS_02002C10;
+    u32 first_flag_offset;
+    volatile u8 *first_flag_ptr;
+    volatile u8 *second_base;
+    u32 second_flag_offset;
     register u32 record_offset __asm__("r0");
     u8 slot;
 
@@ -23,16 +23,13 @@ u32 ResolveCurrentSceneSelector(u32 selector_value)
 
     /* Both tests read EWRAM 0x02002e58 through distinct retail address forms. */
     first_flag_offset = 146;
-    __asm__ volatile ("" : "+r" (first_flag_offset));
     first_flag_offset <<= 2;
     first_flag_ptr = record_table + first_flag_offset;
-    __asm__ volatile ("" : "+r" (first_flag_ptr));
     if ((*first_flag_ptr & 1) == 0 && selector == 9)
         return 0;
 
     second_base = gEwramBase;
     second_flag_offset = 0x2e58;
-    __asm__ volatile ("" : "+r" (second_base), "+r" (second_flag_offset));
     if ((second_base[second_flag_offset] & 2) == 0 && selector == 28)
         return 0;
 

@@ -35,30 +35,24 @@ typedef char PhaseSelector[(FIELD_OFFSET(struct BattlePhaseInitialState,selector
  * clear and registry implementations retain their complete original effects. */
 struct BattlePhaseInitialState *InitializeBattlePhasePolicy(struct BattleRegistry *registry)
 {
-    register struct BattleRegistry *initial_registry asm("r4") = registry;
-    register struct BattlePhaseInitialState *phase asm("r5");
-    asm("" : "+r"(initial_registry));
+    struct BattleRegistry *initial_registry = registry;
+    struct BattlePhaseInitialState *phase;
     phase = &gBattlePhaseInitialState;
-    asm("" : "+r"(phase));
     gBattlePhaseClear(phase, sizeof(*phase));
     phase->route = CreateBattleRouteRecord();
     phase->registry = initial_registry;
     {
-        register u16 *selector asm("r1") = &phase->selector;
-        register u32 inactive asm("r2");
-        register u8 *pending asm("r0");
-        asm("" : "+r"(selector));
+        u16 *selector = &phase->selector;
+        u32 inactive;
+        u8 *pending;
         inactive = 0;
-        asm("" : "+r"(inactive));
         *selector = 8;
         pending = &phase->pending;
-        asm("" : "+r"(pending));
         *pending = inactive;
     }
     SetBattleRegistryFlag8(initial_registry, 1);
     if ((u8)ReadGameFlag(13) != 0) {
-        register u32 *policy asm("r0") = &phase->policy_flags;
-        asm("" : "+r"(policy));
+        u32 *policy = &phase->policy_flags;
         *policy |= 0x800;
     }
     return phase;

@@ -7,10 +7,9 @@ void HighlightThreeRowMenu(void)
 {
  u8 *root=gMenuContext;
  u8 *view=root+0x14bc;
- register u8 *cursor asm("r0")=root+0x14dc;
+ u8 *cursor=root+0x14dc;
  u8 index;
  int selected;
- asm("" : "+r" (cursor));
  index=0;
  selected=*(s8 *)(cursor+17);
  do {

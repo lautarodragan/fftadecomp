@@ -13,7 +13,6 @@ u8 HasSaveCollectionRecord(void)
     while (index < 20) {
         u8 *entry_base = (u8 *)((u32)(index * 16) + (u32)base);
         /* Preserve the retail order of the two address additions. */
-        __asm__ volatile("" : "+r"(entry_base));
         if (*(u32 *)(entry_base + offset) != 0)
             return 1;
         index++;
@@ -30,7 +29,6 @@ u8 CountSaveCollectionRecords(void)
 
     while (index < 20) {
         u8 *entry_base = (u8 *)((u32)(index * 16) + (u32)base);
-        __asm__ volatile("" : "+r"(entry_base));
         if (*(u32 *)(entry_base + offset) != 0)
             count++;
         index++;
@@ -41,12 +39,10 @@ u8 CountSaveCollectionRecords(void)
 /* Saturate the saved collection counter at 99. */
 void IncrementSaveCounterBelow99(void)
 {
-    register u8 *base __asm__("r0") = gSaveData;
-    register u32 offset __asm__("r2") = 0x1f68;
+    u8 *base = gSaveData;
+    u32 offset = 0x1f68;
     u8 *counter;
 
-    /* The named registers reproduce the separate retail base and offset. */
-    __asm__ volatile("" : "+r"(base), "+r"(offset));
     counter = base + offset;
     if (*counter < 99)
         ++*counter;

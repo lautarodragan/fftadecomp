@@ -8,8 +8,8 @@ typedef unsigned int InitU32;
 void InitializeFourRecordHeaders(void *storage)
 {
     volatile InitU8 *record = (volatile InitU8 *)storage;
-    register InitU32 cleared_value asm("r2") = 0;
-    register int remaining asm("r1") = 3;
+    InitU32 cleared_value = 0;
+    int remaining = 3;
 
     do {
         *(volatile InitU32 *)record = cleared_value;

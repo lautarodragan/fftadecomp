@@ -29,11 +29,10 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   variant=event->variant;work->variant=(u8)variant;
   actor=event->actor;work->actor=actor;
   {
-   register const u8 *counts_base __asm__("r0")=gOpeningCounts;
+   const u8 *counts_base=gOpeningCounts;
    u32 count_address;
    /* This real table address is defined before the fresh style index.
     * The base dies at its indexed byte load, before call setup. */
-   __asm__("" : : "r"(counts_base));
    style=work->style;
    count_address=(u32)style+(u32)counts_base;
    count=*(const u8 *)count_address;
@@ -72,7 +71,6 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   /* This is the actual full shifted value after the byte store. Its
    * unsigned projection is consumed next, not a mask kept across calls. */
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

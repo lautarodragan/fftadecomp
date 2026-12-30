@@ -154,7 +154,6 @@ clamp_high:
     u16 first_value;
     u16 second_value;
     mirror = (volatile u16 *)ADDRESS_03000940;
-    asm("" : : "r" (mirror));
     mirror_owner = *slot;
     mirror_state = mirror_owner->record;
     first_value = mirror_state->current;

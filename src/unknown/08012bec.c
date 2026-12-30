@@ -19,7 +19,6 @@ void AdvanceStreamUntilYield(void)
     u32 previous_state;
     struct InputSnapshot *input;
     struct StreamContext **stream_slot = (struct StreamContext **)ADDRESS_0200918C;
-    __asm__("" : "+r"(stream_slot));
     goto advance;
 check_input:
     input = &gInputSnapshot;

@@ -35,8 +35,8 @@ typedef char stack_offset_check[(u32)&((struct ActorListProgression *)0)->stack=
 /* Keep physical case order, live cursor reloads and the shared pop tail. */
 u32 AdvanceBattleActorList(struct ActorListProgression *state, u16 input)
 {
-    register struct BattleActorView **selected_slot __asm__("r1");
-    register u32 record_offset __asm__("r0");
+    struct BattleActorView **selected_slot;
+    u32 record_offset;
     struct UnitFlagView *unit;
     u32 incremented_ticks;
     switch (state->phase) {
@@ -60,11 +60,7 @@ u32 AdvanceBattleActorList(struct ActorListProgression *state, u16 input)
     case 3:
         record_offset = (u32)state->cursor << 2;
         selected_slot = state->records;
-        /* Original keeps byte offset R0 separate from array base R1. */
-        __asm__("" : "+r"(record_offset), "+r"(selected_slot));
         selected_slot = (struct BattleActorView **)((u8 *)selected_slot + record_offset);
-        /* Original constructs this R1 address before loading argument R0. */
-        __asm__("" : "+r"(selected_slot));
         InitializeActorDisposalSequence(state->subsequence, *selected_slot);
         state->phase = 4;
         break;

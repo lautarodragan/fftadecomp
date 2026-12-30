@@ -9,10 +9,9 @@ extern u32 MapMissionRowStyle(u32);
 u8 SelectMissionRowStyle(struct MissionListContext *menu,u32 row)
 {
  struct SelectedMission *selected=menu->owner->entries[row];
- register u32 category_bits asm("r0")=GetMissionProperty(selected->mission_id,2)<<24;
+ u32 category_bits=GetMissionProperty(selected->mission_id,2)<<24;
  u32 style;
  category_bits+=CATEGORY_HIGH_BYTE_BIAS;
- asm("" : "+r" (category_bits));
  style=category_bits>>24;
  if(GetMissionProperty(selected->mission_id,1)==1)style=6;
  return MapMissionRowStyle(style);

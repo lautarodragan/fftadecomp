@@ -105,11 +105,9 @@ typedef char PointSize[(sizeof(TargetPoint) == 8) ? 1 : -1];
 #define READ_ROW_COUNT(record) ((record)->row_count)
 #define RECORD_ROWS(record) ((TargetRow *)((u8 *)(record) + 32))
 #define APPEND_ROW(record, target) do { \
-    register u32 row_offset asm("r1") = READ_ROW_COUNT(record) * 44; \
+    u32 row_offset = READ_ROW_COUNT(record) * 44; \
     u8 *row_base; \
-    asm("" : "+r"(row_offset)); \
     row_base = (u8 *)(record) + 32; \
-    asm volatile ("" : "+r"(row_base)); \
     ((TargetRow *)(row_base + row_offset))->context = (target); \
     (record)->row_count = READ_ROW_COUNT(record) + 1; \
 } while (0)
@@ -134,7 +132,7 @@ u32 ResolveActionTargets(TargetRecord *record,
     TargetPoint source_point, target_point;
     u32 requested_x = (u8)requested_x_word;
     u32 requested_y = (u8)requested_y_word;
-    register u32 action asm("r9") = (u16)action_word;
+    u32 action = (u16)action_word;
     u32 equipment = (u16)equipment_word;
     u32 mode = (u8)mode_word;
     u32 flag = (u8)flag_word;
@@ -146,7 +144,6 @@ u32 ResolveActionTargets(TargetRecord *record,
     u16 flags;
     s32 index;
 
-    asm("" : "+r"(action));
     original_action = action;
     if (action == 223)
         action = 0;
@@ -164,21 +161,18 @@ u32 ResolveActionTargets(TargetRecord *record,
 
     lookup_y_shift = requested_y_shift;
     {
-        register s32 phase_x_input asm("r8") = requested_x_shift;
+        s32 phase_x_input = requested_x_shift;
         asm("" : "=r"(lookup_x_shift), "+g"(lookup_y_shift)
                 : "0"(phase_x_input));
     }
     if (source) {
         UnitCoordinates *unit = source->unit;
         u32 unit_x = unit->x;
-        register UnitCoordinates *facing_unit asm("r2") = unit;
+        UnitCoordinates *facing_unit = unit;
         /* Separate actual facing root survives the coordinate comparisons. */
-        asm("" : "+r"(facing_unit));
         if ((signed_requested_x == unit_x && signed_requested_y == unit->y)
             || mode == 12) {
-            register UnitCoordinates *facing_read asm("r0") = facing_unit;
-            /* Native facing load begins by copying the surviving R2 root to R0. */
-            asm("" : "+r"(facing_read));
+            UnitCoordinates *facing_read = facing_unit;
             record->classification = facing_read->facing;
         } else {
             record->classification = RetailCall_0809d6bc(
@@ -194,12 +188,10 @@ u32 ResolveActionTargets(TargetRecord *record,
     if (mode == 12) {
         /* This branch deliberately appends a null source as well. */
         {
-            register u32 row_offset asm("r1") = READ_ROW_COUNT(record) * 44;
+            u32 row_offset = READ_ROW_COUNT(record) * 44;
             u8 *row_base;
             /* Native multiply is complete before materializing the +32 base. */
-            asm("" : "+r"(row_offset));
             row_base = (u8 *)record + 32;
-            asm volatile ("" : "+r"(row_base));
             ((TargetRow *)(row_base + row_offset))->context = source;
             record->row_count = READ_ROW_COUNT(record) + 1;
         }
@@ -260,7 +252,6 @@ u32 ResolveActionTargets(TargetRecord *record,
                     s32 source_y = (s8)source->unit->y;
                     u32 projected_output = (u32)&record->point_x;
                     s32 source_x;
-                    asm("" : "+r"(projected_output));
                     source_x = (s8)*source_x_address;
                     source_point.x = source_x * 32 + 16;
                     source_point.y = source_y * 32 + 16;
@@ -296,8 +287,8 @@ u32 ResolveActionTargets(TargetRecord *record,
             first_count = RetailCall_08099d08(lookup_context, (u32 *)first_cursor);
             saved_first_count = first_count;
             if (first_count > 0) {
-                register u32 first_special_action asm("r10") = 301;
-                register u8 *first_count_address asm("r6") = &record->row_count;
+                u32 first_special_action = 301;
+                u8 *first_count_address = &record->row_count;
                 register s32 remaining asm("r5") = saved_first_count;
                 do {
                     if (action == first_special_action &&
@@ -306,8 +297,8 @@ u32 ResolveActionTargets(TargetRecord *record,
                     if ((u8)RetailCall_080cdcec((u32)(*first_cursor)->unit))
                         goto next_first_context;
                     {
-                        register u32 row_offset asm("r1") = *first_count_address * 44;
-                        register u8 *row_base asm("r0") = (u8 *)record + 32;
+                        u32 row_offset = *first_count_address * 44;
+                        u8 *row_base = (u8 *)record + 32;
                         ((TargetRow *)(row_base + row_offset))->context = *first_cursor;
                         *first_count_address = *first_count_address + 1;
                     }
@@ -318,11 +309,11 @@ next_first_context:
         }
         {
             UnitContext **second_cursor = (UnitContext **)(scratch + 96);
-            register s32 second_count asm("r8") =
+            s32 second_count =
                 RetailCall_08099d34(lookup_context, (u32 *)second_cursor);
-            register s32 second_index asm("r5") = 0;
+            s32 second_index = 0;
             if (second_index < second_count) {
-                register u32 second_special_action asm("r10") = 301;
+                u32 second_special_action = 301;
                 register u8 *second_count_address asm("r6") = &record->row_count;
                 do {
                     if (action == second_special_action &&
@@ -331,8 +322,8 @@ next_first_context:
                     if ((u8)RetailCall_080cdcec((u32)(*second_cursor)->unit))
                         goto next_second_context;
                     {
-                        register u32 row_offset asm("r1") = *second_count_address * 44;
-                        register u8 *row_base asm("r0") = (u8 *)record + 32;
+                        u32 row_offset = *second_count_address * 44;
+                        u8 *row_base = (u8 *)record + 32;
                         ((TargetRow *)(row_base + row_offset))->context = *second_cursor;
                         *second_count_address = *second_count_address + 1;
                     }
@@ -379,7 +370,7 @@ next_second_context:
             }
             fallback_index = 0;
             if (fallback_index < query_count) {
-                register u8 *fallback_count_address asm("r6") = &record->row_count;
+                u8 *fallback_count_address = &record->row_count;
                 const CandidateCoordinate *fallback_cursor = coordinates;
                 do {
                     UnitContext *fallback_target = (UnitContext *)RetailCall_08099644(
@@ -393,8 +384,8 @@ next_second_context:
                         (u8)RetailCall_0812e470((u32)fallback_target->unit) == 0)
                         goto next_fallback;
                     {
-                        register u32 row_offset asm("r1") = *fallback_count_address * 44;
-                        register u8 *row_base asm("r0") = (u8 *)record + 32;
+                        u32 row_offset = *fallback_count_address * 44;
+                        u8 *row_base = (u8 *)record + 32;
                         ((TargetRow *)(row_base + row_offset))->context = fallback_target;
                         *fallback_count_address = *fallback_count_address + 1;
                     }
@@ -422,8 +413,8 @@ next_fallback:
                     (u8)RetailCall_0812e470((u32)admitted_target->unit) == 0)
                     goto next_coordinate;
                 {
-                    register u32 row_offset asm("r1") = *all_count_address * 44;
-                    register u8 *row_base asm("r0") = (u8 *)record + 32;
+                    u32 row_offset = *all_count_address * 44;
+                    u8 *row_base = (u8 *)record + 32;
                     ((TargetRow *)(row_base + row_offset))->context = admitted_target;
                     *all_count_address = *all_count_address + 1;
                 }
@@ -441,7 +432,7 @@ common_processors:
             RetailCall_080a3848((u32)record, lookup_context, flag);
     }
     if (required_context && (mode == 4 || mode == 6)) {
-        register s32 membership_sample asm("r0");
+        s32 membership_sample;
         TargetRow *row;
         if (*(volatile u8 *)&record->row_count == 0)
             return 0; /* This original exit deliberately leaves action normalized. */

@@ -23,10 +23,9 @@ extern void AdvanceScanlineRamp(struct ScanlineRamp *);
 /* The preliminary byte read and each H0 sample are separate observations. */
 #define EXPAND_EDGE(pair, lane)                                         \
     do {                                                                \
-        register u32 edge __asm__("r0") = (pair)[lane];                  \
-        register u32 delta __asm__("r1");                                \
+        u32 edge = (pair)[lane];                  \
+        u32 delta;                                \
         u32 sum;                                                         \
-        __asm__("" : "+l"(edge));                                       \
         delta = ramp.value;                                              \
         __asm__("" : "+l"(delta));                                      \
         edge += delta;                                                   \
@@ -58,48 +57,42 @@ void DistortWindowScanlinePairs(struct WindowTask *task, u32 rawX, u32 rawY,
     u32 width = (u16)rawWidth;
     u32 rows = (u16)rawRows;
     u32 initialDelta = (u16)rawDelta;
-    register s32 centerX __asm__("r1");
+    s32 centerX;
     s32 centerY;
     struct ScanlineRamp ramp;
-    register volatile u8 *buffer __asm__("r3");
+    volatile u8 *buffer;
     volatile u8 * volatile savedBuffer;
-    register u32 initialPackedRow __asm__("r5");
+    u32 initialPackedRow;
     u32 packedRow;
     u32 row;
 
     centerX = (s16)rawX;
-    __asm__("" : "+l"(centerX));
     centerY = (s16)rawY;
     DrawBaseWindow(task, centerX, centerY, width, rows);
     ResetScanlineRamp(&ramp, (s16)initialDelta, 0, (s16)rows);
     buffer = GetWindowScanlines(task);
-    __asm__("" : "+l"(buffer));
 
     initialPackedRow = (rows - 1u) << 16;
-    __asm__("" : "+l"(initialPackedRow));
     row = initialPackedRow >> 16;
     if ((s32)initialPackedRow < 0)
         return;
 
     do {
-        register u32 shiftedIndex __asm__("r1");
-        register u32 loopPackedRow __asm__("r5");
-        register u32 decrement __asm__("r1");
-        register u32 nextPackedRow __asm__("r0");
+        u32 shiftedIndex;
+        u32 loopPackedRow;
+        u32 decrement;
+        u32 nextPackedRow;
         s32 above, below;
-        register struct ScanlineRamp *stepRamp __asm__("r0");
+        struct ScanlineRamp *stepRamp;
 
         stepRamp = &ramp;
         __asm__("" : "+l"(stepRamp));
         savedBuffer = buffer;
         AdvanceScanlineRamp(stepRamp);
         shiftedIndex = row << 16;
-        __asm__("" : "+l"(shiftedIndex));
         above = centerY - ((s32)shiftedIndex >> 16);
         loopPackedRow = shiftedIndex;
-        __asm__("" : "+l"(loopPackedRow));
         buffer = savedBuffer;
-        __asm__("" : "+l"(buffer));
         if (above >= 0) {
             volatile u8 *pair = (volatile u8 *)(((u32)above << 1) + (u32)buffer);
             EXPAND_EDGE(pair, 1);
@@ -112,9 +105,7 @@ void DistortWindowScanlinePairs(struct WindowTask *task, u32 rawX, u32 rawY,
             CONTRACT_EDGE(pair, 0);
         }
         decrement = 0xffff0000u;
-        __asm__("" : "+l"(decrement));
         nextPackedRow = loopPackedRow + decrement;
-        __asm__("" : "+l"(nextPackedRow));
         packedRow = nextPackedRow;
         row = packedRow >> 16;
     } while ((s32)packedRow >= 0);

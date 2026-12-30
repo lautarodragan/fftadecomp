@@ -30,7 +30,6 @@ void SelectGeneratedMissionRecord(u32 identifier)
         u32 *fallback_copy_address = &gCopyRoutine;
         /* The original defines the real copy-word address before preparing
            the destination, then reads the word for the fourth argument. */
-        asm("" : "+l" (fallback_copy_address));
         CopyTrampoline(&gContext->selection,records,16,*fallback_copy_address);
     }
     FreeBuffer(gContext->allocator,records);

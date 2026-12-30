@@ -13,9 +13,8 @@ extern u32 UpdateBattleTreeNode(struct TreeNode *, void *workspace);
 
 void UpdateEnabledBattleTree(void)
 {
-    register struct BattleTreeVisitView *workspace __asm__("r2") = (struct BattleTreeVisitView *)ADDRESS_0200F9E8;
+    struct BattleTreeVisitView *workspace = (struct BattleTreeVisitView *)ADDRESS_0200F9E8;
     /* Retain the original base for the guard, tree load and callback userdata. */
-    __asm__("" : "+r" (workspace));
     if (workspace->enabled != 0)
         TraverseBattleTreeReverse(workspace->tree, UpdateBattleTreeNode, workspace);
 }

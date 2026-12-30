@@ -44,7 +44,6 @@ const void *ReadMappedJobContentPointer(u8 index)
     u32 pointer_index;
 
     /* Keep the pointer-table base live across the property lookup. */
-    __asm__ volatile("" : "+r"(content_pointers));
     job = gMappedJobIds[index];
     pointer_index = ReadJobNameId(job, job);
     return content_pointers[pointer_index];

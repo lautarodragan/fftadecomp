@@ -16,8 +16,7 @@ extern void SetUnitStateEDBit3(struct BattleUnit *,u8 enabled);
 static __inline__ struct UnitCategoryView *ReadCurrentTargetForSelection(
     struct UnitCategoryView **target_ref)
 {
-    register struct UnitCategoryView *current_target asm("r1") = *target_ref;
-    asm("" : : "r"(current_target));
+    struct UnitCategoryView *current_target = *target_ref;
     return current_target;
 }
 
@@ -25,12 +24,10 @@ static __inline__ struct UnitCategoryView *ReadCurrentTargetForSelection(
  * mutation, matching the original alias-visible load/call sequence. */
 void ClearEligibleUnitsStateEDBit3(u32 selector,struct UnitCategoryView **target_ref)
 {
-    register u32 saved_selector asm("r5") = selector;
-    register struct UnitCategoryView **saved_target_ref asm("r4");
+    u32 saved_selector = selector;
+    struct UnitCategoryView **saved_target_ref;
     struct BattleNode *node;
-    asm("" : "+r"(saved_selector));
     saved_target_ref = target_ref;
-    asm("" : "+r"(saved_target_ref));
     while ((node = FindLowestEligibleUnitRecord(saved_selector,ReadCurrentTargetForSelection(saved_target_ref))) != 0)
         SetUnitStateEDBit3(node->unit,0);
 }

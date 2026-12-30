@@ -7,7 +7,6 @@ void WritePairedNativeMenuTileRows(u32 index,u16 *destination,u16 tile,u16 width
     u32 stride;
     /* Preserve the original display-root plus record-offset calculation;
        no value is fabricated, and no instruction is emitted here. */
-    asm("" : "+r"(display_base));
     stride=(display_base+76*index)[40];
     if (width!=0) {
         u32 row_bytes=(u32)stride*2;

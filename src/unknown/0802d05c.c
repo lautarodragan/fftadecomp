@@ -19,10 +19,9 @@ void DrawPrimaryUnitTaskGraphic(struct PrimaryTaskGraphic *payload)
     u16 position = (u16)payload->secondary_x;
     void *graphic;
     if (payload->status & 16) {
-        register u32 columns __asm__("r1") = payload->columns * 8;
-        register int signed_position __asm__("r0") = (s16)position;
+        u32 columns = payload->columns * 8;
+        int signed_position = (s16)position;
         /* Preserve the original pre-subtraction sign extension, not just final low16 equivalence. */
-        __asm__("" : "+r"(signed_position) : "r"(columns));
         position = signed_position - columns;
     }
     graphic = payload->graphic;

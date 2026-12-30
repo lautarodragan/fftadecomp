@@ -38,9 +38,9 @@ void RenderRecordDetailRow(u8 *panel,u32 identifier,u32 number_a,u32 number_b,u3
  u16 used;
  u8 *number_buffer;
  register u8 **cell asm("r9");
- register u8 *panel_view asm("r2");
+ u8 *panel_view;
  register u32 scaled asm("r0");
- register u8 *display asm("r1");
+ u8 *display;
  /* Preserve the actual incoming panel value across icon decoding and the
   * later row-palette call; keep the original formal, not a new hard-reg copy. */
  asm("" : "+r" (panel));
@@ -50,9 +50,7 @@ void RenderRecordDetailRow(u8 *panel,u32 identifier,u32 number_a,u32 number_b,u3
  panel_view=panel;
  asm("" : "+r" (panel_view));
  scaled=(u32)(scaled*panel_view[21])<<17;
- asm("" : "+r" (scaled));
  display=gDisplay;
- asm("" : "+r" (display));
  scaled >>= 16;
  {
   register u32 tile_origin asm("r3")=*(u16 *)(panel_view+28);
@@ -64,22 +62,15 @@ void RenderRecordDetailRow(u8 *panel,u32 identifier,u32 number_a,u32 number_b,u3
  {
   register u8 **first_cell asm("r4")=&gMenuRoot;
   /* Actual short first-root value and long retained root cell. */
-  asm("" : "+r" (first_cell));
   cell=first_cell;
-  asm("" : "+r" (cell));
   DrawText(*first_cell+0x39f4,buffer+128,gNames[({
-  register struct RecordDefinition *table asm("r2")=gRecords;
+  struct RecordDefinition *table=gRecords;
   /* The native table base is defined before scaling the actual record ID.
    * Keep this inside the real name argument, after the names-table base. */
-  asm("" : "+r" (table));
   {
-   register u32 ordinal asm("r3")=record_id;
-   /* Original R3 is the unscaled ID, ending at the 32-byte row scale. */
-   asm("" : "+r" (ordinal));
+   u32 ordinal=record_id;
    {
-    register u32 byte_offset asm("r4")=ordinal<<5;
-    /* Original R4 is first the actual byte offset, then the row address. */
-    asm("" : "+r" (byte_offset));
+    u32 byte_offset=ordinal<<5;
     byte_offset+=(u32)table;
     record=(struct RecordDefinition *)byte_offset;
    }
@@ -90,17 +81,13 @@ void RenderRecordDetailRow(u8 *panel,u32 identifier,u32 number_a,u32 number_b,u3
  used=TextWidth(gNames[record->name])+2;
  ClearTiles(buffer+64*used,(u16)(2*(13-used)));
  {
-  register u32 number_offset asm("r0")=832;
+  u32 number_offset=832;
   /* Real byte displacement, ending when the number buffer is formed. */
-  asm("" : "+r" (number_offset));
   number_buffer=buffer+number_offset;
  }
  ClearTiles(number_buffer,4);
  if(RecordProperty(record_id,3)!=30){
   register u8 **active_cell asm("r1")=cell;
-  /* Native first branch: R1 observes the retained cell, then is reused
-   * for the number destination after the font context has been formed. */
-  asm("" : "+r" (active_cell));
   {
    u8 *root=*active_cell;
    register u32 font_offset asm("r2")=0x39f4;
@@ -110,18 +97,11 @@ void RenderRecordDetailRow(u8 *panel,u32 identifier,u32 number_a,u32 number_b,u3
   }
  } else {
   register u8 **active_cell asm("r3")=cell;
-  /* Native special-label branch uses its own short R3 observation. */
-  asm("" : "+r" (active_cell));
   {
    u8 *root=*active_cell;
-   register u32 font_offset asm("r1")=0x39f4;
-   /* Native context offset ends before R1 becomes the label cell/destination. */
-   asm("" : "+r" (font_offset));
+   u32 font_offset=0x39f4;
    DrawText(root+font_offset,number_buffer,gSpecialLabel,text_style,({
-    register u32 reset asm("r3")=1;
-    /* Actual fifth argument: R3 holds one until the SP+0 store, before
-     * the same register receives the style argument from R7. */
-    asm("" : "+r" (reset));
+    u32 reset=1;
     reset;
    }));
   }

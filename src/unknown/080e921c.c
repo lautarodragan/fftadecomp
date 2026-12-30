@@ -28,15 +28,13 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *,struct SequenceEvent 
 s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r3")=event->phase;
- __asm__("" : "+r"(phase));
+ s32 phase=event->phase;
  switch(phase) {
  case 0: {
-  register u32 definition __asm__("r1");
+  u32 definition;
   u32 variant;void *actor;u8 count;
   /* The native signed-halfword load defines a complete word before XOR. */
   definition=(s32)event->definition;
-  __asm__("" : "+r"(definition));
   definition^=35;
   work->flag=((0U-definition)|definition)>>31;
   variant=event->variant;work->variant=variant;
@@ -47,12 +45,11 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
  }
  case 1:FinishDefinitionSequence();break;
  case 256: {
-  register TaskNode *opening __asm__("r8");
+  TaskNode *opening;
   u32 count;
   opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
   /* Real full returned NULL survives all target/resource/palette calls. */
-  __asm__("" : "+r"(opening));
   count=CountDefinitionTargets(work->actor,0);work->count=count;
   if((u8)count==0){event->phase=2;break;}
   TransferDefinitionResource(GetDefinitionResourceBuffer(),0,(void *)0x0600ffc0,16);
@@ -69,7 +66,7 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
  case 257: {
   TaskNode **children=work->children;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
@@ -79,12 +76,10 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   created=CreateDefinitionTask(gChildEntry,44,&child,parent);
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=62;
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

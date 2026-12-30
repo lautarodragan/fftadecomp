@@ -19,21 +19,19 @@ enum {
 
 void ClearEightStridedHalfwordRows(void *context)
 {
-    register struct StridedHalfwordRowsView *transfer asm("r5") = (struct StridedHalfwordRowsView *)((char *)context + STRIDED_ROWS_CONTEXT_OFFSET);
+    struct StridedHalfwordRowsView *transfer = (struct StridedHalfwordRowsView *)((char *)context + STRIDED_ROWS_CONTEXT_OFFSET);
     unsigned char *destination;
     u16 zero;
     u16 *scratch = &zero;
     int remaining;
-    register unsigned int zero_value asm("r8");
-    asm("" : "+r" (transfer));
+    unsigned int zero_value;
     destination = transfer->destination;
     asm("" : "+r" (scratch));
     remaining = STRIDED_CLEAR_ROW_COUNT - 1;
     zero_value = 0;
-    asm("" : "+r" (zero_value) : "r" (remaining));
     for (; remaining >= 0; remaining--) {
         unsigned int control;
-        register unsigned int fill_bit asm("r0");
+        unsigned int fill_bit;
         *scratch = zero_value;
         control = transfer->halfword_count;
         fill_bit = BIOS_CPU_SET_SOURCE_FIXED;

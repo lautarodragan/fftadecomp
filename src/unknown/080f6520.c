@@ -170,11 +170,10 @@ u32 AdvanceDescriptorActorTargetSequence(TaskNode *task,struct DescriptorActionE
         work->display_effect=CreateDescriptorDisplayEffect(0,(const void *)ADDRESS_088EF6CC,684,7);
         {
             u32 mask;
-            register u32 control __asm__("r1");
+            u32 control;
             mask=DescriptorDisplayFlagMask(2);
             control=DescriptorDisplayFlags;
             /* Original OR consumes the fresh halfword as its working value. */
-            __asm__("" : "+r"(control));
             control|=mask;
             DescriptorDisplayFlags=control;
         }

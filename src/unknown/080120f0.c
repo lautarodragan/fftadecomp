@@ -71,7 +71,6 @@ u32 DispatchActiveDialogCommand(void)
 {
     u32 operation=(u32)LIVE_DIALOG->cursor[1]-33;
     struct DialogCommandContext **current_dialog_cell=(struct DialogCommandContext **)ADDRESS_0200918C;
-    asm volatile("" : "+r"(current_dialog_cell) : "r"(operation));
     switch (operation) {
     case 110-33: {
         struct DialogCommandContext *context=LIVE_DIALOG;
@@ -318,7 +317,6 @@ u32 DispatchActiveDialogCommand(void)
     case 33-33: {
         register u8 *cue_cursor __asm__("r1")=CURRENT->cursor;
         u8 cue;
-        asm volatile("" : "+r"(cue_cursor));
         cue=cue_cursor[2];
         if (cue) PlayDialogCue(cue+147);
         CURRENT->control28=1;

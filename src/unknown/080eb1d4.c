@@ -30,17 +30,17 @@ s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *input_parent,struct Seq
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  u8 child_event[28];
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch(phase){
  case 0:{
   u16 captured_variant=event->variant;
   void *owner;
-  register u32 variant __asm__("r0");
+  u32 variant;
   work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;__asm__("" : "+r"(variant));
+  variant=(u8)captured_variant;
   if(variant!=0)break;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,4,4,(const void *)variant,parent);
   break;
@@ -64,12 +64,12 @@ s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *input_parent,struct Seq
   work->positioned=CreatePositionedDefinitionTask(0,0,0,0,2,work->output,gPositionSequence,parent);
   work->timer=30;++event->phase;break;
  case 259:{
-  register u32 working __asm__("r0");
-  register u32 remaining __asm__("r2");
+  u32 working;
+  u32 remaining;
   TaskNode *child=work->child;
   if(child!=0 && IsTaskStateTwo(child)!=0){RemoveCurrentGroupTask(work->child);work->child=0;}
-  working=work->timer-1;__asm__("" : "+r"(working));
-  work->timer=working;remaining=(u16)working;__asm__("" : "+r"(remaining));
+  working=work->timer-1;
+  work->timer=working;remaining=(u16)working;
   if(remaining!=0)break;
   PlaceDefinitionResource(gResource,0,2,120,80,remaining);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);

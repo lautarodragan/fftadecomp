@@ -15,11 +15,10 @@ extern u8 gUnitPoolB[];
 /* Search the two observed unit pools in retail priority order. */
 u8 *FindUnitPoolRecordById(u32 requested_id)
 {
-    register u8 *record __asm__("r1");
+    u8 *record;
     u8 unit_id = (u8)requested_id;
     register s32 slot __asm__("r2");
-    /* Retail holds each pool limit in r4 while scanning with a signed compare. */
-    register s32 slot_limit __asm__("r4");
+    s32 slot_limit;
 
     /* Keep the retail search's shared found and not-found exits explicit. */
     if (unit_id > 1)

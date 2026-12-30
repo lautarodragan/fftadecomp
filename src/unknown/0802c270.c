@@ -15,18 +15,14 @@ extern void QueueFill32(void *, u32, void *, u16);
 void TaskConstructor45_0002C270(u8 *view)
 {
     register u32 guard_word __asm__("r1") = *(u16 *)(view + 16);
-    register u32 guard_mask __asm__("r0");
-    register u32 suppressed __asm__("r6");
+    u32 guard_mask;
+    u32 suppressed;
     u16 current;
     u16 total;
     /* Preserve the original halfword-read, masked-left-shift and normalization. */
-    __asm__("" : : "r"(guard_word));
     guard_mask = 16;
-    __asm__("" : : "r"(guard_mask));
     guard_mask = (guard_mask & guard_word) << 16;
-    __asm__("" : "+r"(guard_mask));
     suppressed = guard_mask >> 16;
-    __asm__("" : "+r"(suppressed));
     if (suppressed != 0)
         return;
     Decimal(view + 1000, *(u16 *)(*(u8 **)(view + 12) + 214), 608);
@@ -34,7 +30,7 @@ void TaskConstructor45_0002C270(u8 *view)
     Labeled(view + 1128, current, 928);
     Decimal(view + 1192, total, 1216);
     {
-    register u8 *mode_base __asm__("r0") = (u8 *)ADDRESS_020020D0;
+    u8 *mode_base = (u8 *)ADDRESS_020020D0;
     /* Preserve the original base-plus-byte-offset phase and literal identity. */
     __asm__("" : "+r"(mode_base));
     if (mode_base[181] == 0) {
@@ -42,9 +38,8 @@ void TaskConstructor45_0002C270(u8 *view)
         u8 *context = *(u8 **)ADDRESS_0200F440;
         QueueCopy32(request, context + 0xBDC, (void *)0x060139C0, 16);
         {
-            register u32 tile_offset __asm__("r2") = 1024;
+            u32 tile_offset = 1024;
             /* This site's third argument is constructed before its first two. */
-            __asm__("" : : "r"(tile_offset));
             Decimal(view + 1064, (*(u8 **)(view + 12))[9], tile_offset);
         }
         QueueFill32(NextRequest(), 0, (void *)0x060139A0, 8);
@@ -58,9 +53,8 @@ void TaskConstructor45_0002C270(u8 *view)
             register u8 *target __asm__("r0") = view + 1384;
             register u32 value __asm__("r1") = *(u16 *)(*(u8 **)(view + 12) + 30);
             register u32 first_offset __asm__("r2") = 448;
-            register u32 compact __asm__("r3") = 1;
+            u32 compact = 1;
             /* Preserve the true fifth argument until its outgoing stack store. */
-            __asm__("" : : "r"(target), "r"(value), "r"(first_offset), "r"(compact));
             Split(target, value, first_offset, 1088, compact);
         }
     }

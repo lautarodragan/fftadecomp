@@ -19,7 +19,6 @@ enum {
         left = leftWord >> 16;                                          \
         if ((s32)leftWord < 0)                                          \
             left = 0;                                                   \
-        __asm__("" : "+l"(left));                                       \
         rightWord = (u32)((center) + (extent) + 1) << 16;               \
         right = rightWord >> 16;                                        \
         if (((s32)rightWord >> 16) > WINDOW_WIDTH)                      \
@@ -52,9 +51,9 @@ void DrawClippedWindowCircle(u32 rawCenterX, u32 rawCenterY, u32 rawRadius,
     u32 shiftedCenterX;
     s32 centerX, centerY;
     s32 horizontal;
-    register s32 vertical __asm__("r6");
+    s32 vertical;
     register s32 error __asm__("r5");
-    register u32 left __asm__("r3");
+    u32 left;
     u32 right;
 
     __asm__("" : "+l"(xWord), "+l"(yWord), "+l"(radius), "+h"(half_selector));
@@ -64,7 +63,6 @@ void DrawClippedWindowCircle(u32 rawCenterX, u32 rawCenterY, u32 rawRadius,
     vertical = 0;
     __asm__("" : "+l"(vertical));
     error = -2 * horizontal;
-    __asm__("" : "+l"(error));
     error += 3;
     if (horizontal < 0)
         return;
@@ -94,9 +92,7 @@ void DrawClippedWindowCircle(u32 rawCenterX, u32 rawCenterY, u32 rawRadius,
         }
         vertical++;
         biasedError = error + 2;
-        __asm__("" : "+l"(biasedError));
         verticalTerm = 4 * vertical;
-        __asm__("" : "+l"(verticalTerm));
         error = biasedError + verticalTerm;
     } while (horizontal >= vertical);
 }

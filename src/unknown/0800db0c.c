@@ -25,14 +25,12 @@ void CoreDependency29_0000DB0C(void *object, s16 first_index, u8 count,
         int index = first_index;
         int sample;
         if (index >= 0) {
-            register volatile u8 *initial_destination asm("r0") =
+            volatile u8 *initial_destination =
                 destination + index * 2;
-            asm("" : "+r"(initial_destination));
             (void)*initial_destination;
             *initial_destination = first_low;
             {
-                register volatile u8 *high_destination asm("r0") = destination;
-                asm("" : "+r"(high_destination));
+                volatile u8 *high_destination = destination;
                 high_destination += 1;
                 high_destination += index * 2;
                 (void)*high_destination;
@@ -46,21 +44,17 @@ void CoreDependency29_0000DB0C(void *object, s16 first_index, u8 count,
             RetailCall_080076a0(&low_curve);
             RetailCall_080076a0(&high_curve);
             if (index >= 0) {
-                register int byte_offset asm("r2") = index * 2;
-                register int low_output asm("r0");
-                asm("" : "+r"(byte_offset));
+                int byte_offset = index * 2;
+                int low_output;
                 low_output = low_curve.from_x;
-                asm("" : "+r"(low_output));
                 (void)destination[index * 2];
                 destination[index * 2] = low_output;
                 {
-                    register volatile u8 *high_destination asm("r0") = destination;
-                    asm("" : "+r"(high_destination));
+                    volatile u8 *high_destination = destination;
                     high_destination += 1;
                     high_destination += byte_offset;
                     {
-                        register int high_output asm("r1") = high_curve.from_x;
-                        asm("" : "+r"(high_output));
+                        int high_output = high_curve.from_x;
                         (void)*high_destination;
                         *high_destination = high_output;
                     }

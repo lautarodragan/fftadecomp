@@ -55,7 +55,6 @@ void UpdateBattleActionObjects(struct BattleRegistry *registry)
             object = slot->object;
             descriptor_word_index = 2 * slot->descriptor_index + 1;
             /* Original forms the complete word index before byte scaling. */
-            __asm__("" : "+r"(descriptor_word_index));
             (*first_callback)(object, descriptors[descriptor_word_index]);
             (*(const ObjectWordCallback *)ADDRESS_08394040)(slot->object, 1);
             UpdateObjectCoordinates(slot->object, slot->x, slot->y, slot->z);
@@ -64,11 +63,9 @@ void UpdateBattleActionObjects(struct BattleRegistry *registry)
         --remaining;
     } while (remaining >= 0);
     record_update_mask = 2;
-    __asm__("" : "+r"(record_update_mask));
     if ((registry->flags & record_update_mask) == 0) {
         registry->flags ^= 64;
         record_callback = UpdateBattleRecordObject;
-        __asm__("" : "+r"(record_callback));
         visit.argument = registry;
         visit.callback = record_callback;
         VisitBattleRecords(registry->records, VisitRecordOwner, &visit);

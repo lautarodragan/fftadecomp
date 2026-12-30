@@ -97,10 +97,8 @@ int RetailCall_08099c1c(struct Actor *,int,int);
             screen_target=particle; \
             /* All three are real initialized values live at this original \
              * read-stage join, before the first target-coordinate read. */ \
-             \
             target_x=screen_target->target_x>>8; \
             /* This live result overlaps the base until the second word read. */ \
-             \
             target_y=screen_target->target_y>>8; \
             if (target_x<0 || target_y<0 || target_x>239 || target_y>159) { \
                 if (x< -8 || y< -8 || x>239 || y>159) { particle->sprite=0; goto next_particle_label; } \
@@ -112,7 +110,6 @@ int RetailCall_08099c1c(struct Actor *,int,int);
             { int draw_x; int draw_y; \
             /* This is the separate fresh X observation after the screen join. */ \
             draw_x=particle->x>>8; \
-             \
             draw_y=particle->y>>8; \
             alpha=-particle->fade; if(alpha>255)alpha-=255; \
             RetailCall_080018a0(particle->sprite,draw_x,draw_y,particle->flags, \

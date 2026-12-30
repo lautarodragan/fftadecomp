@@ -26,8 +26,7 @@ s32 ScaleTwoStageEffectAmount(EffectContext *context)
         return amount;
     {
         /* Copy before the destructive modulo32 multiply, then signed shift. */
-        register u32 product __asm__("r0") = (u32)amount;
-        __asm__("" : "+r" (product));
+        u32 product = (u32)amount;
         product *= (u32)ratio;
         amount = (s32)product >> 8;
     }
@@ -36,8 +35,7 @@ s32 ScaleTwoStageEffectAmount(EffectContext *context)
     if (amount > 999)
         amount = 999;
     {
-        register u32 product __asm__("r0") = (u32)ratio;
-        __asm__("" : "+r" (product));
+        u32 product = (u32)ratio;
         product *= (u32)amount;
         return (s32)product >> 8;
     }

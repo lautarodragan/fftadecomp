@@ -66,7 +66,7 @@ u32 ReadValidateEncodedSaveImage(u8 slot,u8 *image)
         ++attempt;
     } while (attempt <= SAVE_READ_LAST_RETRY);
     {
-        register u32 failed_status asm("r0") = 0;
+        u32 failed_status = 0;
         /* Preserve the native numeric failed-validation result before its test. */
         asm("" : "+r" (failed_status));
         if (failed_status == 0)

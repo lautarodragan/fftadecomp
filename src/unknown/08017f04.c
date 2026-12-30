@@ -38,13 +38,11 @@ void AdvanceAndDrawManagedSelectionBlink(struct SelectionBlinkWidget *widget)
     if ((widget->flags & 8) != 0) {
         u16 y = (u8)ReadManagedSelectionShiftedByte(widget->data) * 8 + 8 + widget->y;
         u32 draw_y = y;
-        register u32 blink asm("r4");
+        u32 blink;
         /* Finish the native truncation before the final blink read. */
-        asm("" : "+r" (draw_y));
         blink = widget->blink;
         draw_y += blink;
         /* Complete Y before preparing the remaining outgoing arguments. */
-        asm("" : "+r" (draw_y) : "r" (blink));
         /* The native Y wraps before the fresh blink-byte addition. */
         SubmitSelectionTransformedSprite(SelectionBlinkSprite, widget->x,
                                          draw_y, 0,

@@ -33,7 +33,7 @@ void UpdateBufferedTransfers(void)
     BufferRecord **first_table;
     BufferRecord *record;
     u8 *buffer;
-    register u8 *selected_buffer asm("r0");
+    u8 *selected_buffer;
     void *parameter;
     u16 parameter_enabled;
     int i;
@@ -50,7 +50,6 @@ void UpdateBufferedTransfers(void)
             selected_buffer = record->buffers[1];
         else
             selected_buffer = record->buffers[0];
-        asm("" : "+r"(selected_buffer));
         buffer = selected_buffer;
         parameter_enabled = record->parameter_enabled;
         parameter = 0;
@@ -66,10 +65,8 @@ void UpdateBufferedTransfers(void)
     for (; i < 4; i++) {
         u32 channel_offset = (u32)i << 1;
         s16 *channel_slot;
-        register u32 channel_base asm("r1");
-        asm("" : "+r"(channel_offset));
+        u32 channel_base;
         channel_base = (u32)&state->channels[0];
-        asm("" : "+r"(channel_base));
         channel_slot = (s16 *)(channel_offset + channel_base);
         if (*channel_slot != -1)
             CancelChannel(*channel_slot);
@@ -85,13 +82,11 @@ void UpdateBufferedTransfers(void)
         if (destination == 0x04000000)
             *(u16 *)ADDRESS_03000940 = *(u16 *)buffer;
         else if (destination - 0x04000008 <= 75) {
-            register u32 shadow_base asm("r3") = ADDRESS_03000942;
-            register u32 adjusted_shadow_base asm("r0");
+            u32 shadow_base = ADDRESS_03000942;
+            u32 adjusted_shadow_base;
             asm("" : "+r"(shadow_base));
             adjusted_shadow_base = shadow_base - 0x04000008;
-            asm("" : "+r"(adjusted_shadow_base));
             shadow_base = destination + adjusted_shadow_base;
-            asm("" : "+r"(shadow_base));
             CopyHalfwords(buffer, (void *)shadow_base, record->byte_count >> 1);
         }
         else if (destination - 0x05000000 <= 0x3ff)

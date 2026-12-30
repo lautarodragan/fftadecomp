@@ -48,8 +48,6 @@ mark:
 advance_cursor:
     {
         register struct Record *advance __asm__("r1") = *(struct Record *volatile *)&words.record;
-        /* This defined late pointer occupies the original r1 address role. */
-        __asm__("" : "+r" (advance));
         extent = advance->extent;
         order = advance->order;
         scan->cursor = extent + order;

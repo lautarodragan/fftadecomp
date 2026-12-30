@@ -58,11 +58,9 @@ u32 AdvanceMissionModalTransition(void)
     struct MissionMenu *menu;
     u32 phase;
     {
-        register struct MissionMenu *entry_view __asm__("r0")=&MissionMenu;
-        register u32 loaded_phase __asm__("r1");
-        __asm__("" : "+r"(entry_view));
+        struct MissionMenu *entry_view=&MissionMenu;
+        u32 loaded_phase;
         loaded_phase=entry_view->phase;
-        __asm__("" : "+r"(loaded_phase) : "r"(entry_view));
         menu=entry_view;
         phase=loaded_phase;
     }
@@ -73,58 +71,50 @@ u32 AdvanceMissionModalTransition(void)
         MissionMenu.phase=1;
         break;
     case 1: {
-        register u8 *game __asm__("r4");
+        u8 *game;
         u8 *selected_context;
-        register u8 *choice_destination __asm__("r0");
+        u8 *choice_destination;
         u32 rule_mask;
         u16 *pending;
-        register struct MissionHead *head __asm__("r1");
+        struct MissionHead *head;
         void *data;
-        register u32 choice_zero __asm__("r2");
+        u32 choice_zero;
         if (!(u8)TransitionReady()) break;
         CopyBytes(PaletteDestination,GetSelectionPalette(12)+24,2);
         game=GameState;
         __asm__("" : "+r"(game));
         selected_context=game+0x3c2a;
         {
-            register u32 rule_offset __asm__("r0")=(u32)*selected_context * 12;
+            u32 rule_offset=(u32)*selected_context * 12;
             const struct ContextRule *rule;
-            __asm__("" : "+r"(rule_offset));
             rule=(const struct ContextRule *)((const u8 *)ContextRules+rule_offset);
             rule_mask=(u16)(rule->flags & 8);
         }
-        __asm__("" : "+r"(rule_mask));
         if (rule_mask) {
             struct MissionHead *rule_head=(struct MissionHead *)(game+0x20d0);
             rule_head->mission_object=0;
             {
-                register u32 context_value __asm__("r1")=*selected_context;
-                __asm__("" : "+r"(context_value));
+                u32 context_value=*selected_context;
                 game[0x2184]=context_value;
             }
             rule_head->mode=1;
             {
-                register u32 data_offset __asm__("r1")=0x2fc4;
-                register void *rule_data __asm__("r0");
-                __asm__("" : "+r"(data_offset));
+                u32 data_offset=0x2fc4;
+                void *rule_data;
                 rule_data=game+data_offset;
-                __asm__("" : "+r"(rule_data) : "r"(game));
                 rule_head->data=rule_data;
             }
             goto start_modal;
         }
         {
-            register u32 pending_offset __asm__("r2")=0x3c28;
-            __asm__("" : "+r"(pending_offset));
+            u32 pending_offset=0x3c28;
             pending=(u16 *)(game+pending_offset);
         }
         if (*pending) {
             if (ReadSaveByte(13)==1) {
                 {
-                    register u32 head_offset __asm__("r3")=0x20d0;
-                    __asm__("" : "+r"(head_offset));
+                    u32 head_offset=0x20d0;
                     head=(struct MissionHead *)(game+head_offset);
-                    __asm__("" : "+r"(head));
                 }
                 {
                     u32 pending_id=*pending;
@@ -135,42 +125,33 @@ u32 AdvanceMissionModalTransition(void)
                 head->mode=4;
                 head->mission_object=(void *)(u32)rule_mask;
                 {
-                    register u32 choice_offset __asm__("r1")=0x2184;
-                    __asm__("" : "+r"(choice_offset));
+                    u32 choice_offset=0x2184;
                     choice_destination=game+choice_offset;
-                    __asm__ __volatile__("" : "+r"(choice_destination));
                 }
             } else {
                 void *mission=FindLiveMissionRecord(*pending);
                 head=(struct MissionHead *)(game+0x20d0);
-                __asm__("" : "+r"(head));
                 head->mission_object=mission;
                 head->mode=5;
                 choice_zero=0;
                 __asm__("" : "+r"(choice_zero));
                 head->mission_id=rule_mask;
                 choice_destination=game+0x2184;
-                __asm__ __volatile__("" : "+r"(choice_destination));
             }
             *choice_destination=choice_zero;
             game=GameState;
-            __asm__("" : "+r"(game));
             if (game[0x3c2a]==8) {
                 data=FindUnitPoolRecordById(10);
                 head=(struct MissionHead *)(game+0x20d0);
-                __asm__("" : "+r"(head));
                 goto store_modal_data;
             }
             head=(struct MissionHead *)(game+0x20d0);
-            __asm__("" : "+r"(head));
             goto default_modal_data;
         }
         head=(struct MissionHead *)(game+0x20d0);
-        __asm__("" : "+r"(head));
         head->mission_object=0;
         {
             register u32 context_value __asm__("r2")=*selected_context;
-            __asm__("" : "+r"(context_value));
             game[0x2184]=context_value;
         }
         head->mode=1;

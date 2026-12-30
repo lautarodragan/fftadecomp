@@ -44,7 +44,6 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
     case 0:
         StartTransitionCoordinates(state->node->x, state->node->y, state->node->z);
         state->selector = 1;
-        __asm__ __volatile__("" : : "m"(state->selector));
         break;
     case 1:
         if (PollTransitionCoordinates() != 0)
@@ -67,14 +66,13 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
         TransitionObjectFields(state->node->object, 1, 0, 0, 0, 0);
         PlayTransitionSound(200);
         state->selector = 3;
-        __asm__ __volatile__("" : : "m"(state->selector));
         break;
     case 3:
         {
             s32 shadow_complete = 0;
             struct BattleTransitionNode *node;
             s32 difference, step;
-            register s32 rounded __asm__("r2");
+            s32 rounded;
             state->counter++;
             if ((s16)state->counter > 1) {
                 state->counter = 0;
@@ -91,14 +89,11 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
                 }
             }
             {
-                register s32 target_y __asm__("r2") = state->original_y;
-                register struct BattleTransitionNode *working_node __asm__("r1");
-                __asm__("" : "+r"(target_y));
+                s32 target_y = state->original_y;
+                struct BattleTransitionNode *working_node;
                 working_node = state->node;
                 difference = target_y - working_node->y;
                 rounded = difference;
-                __asm__("" : "+r"(rounded));
-                __asm__("" : "+r"(working_node) : "r"(difference), "r"(rounded));
                 node = working_node;
             }
             if (difference < 0)
@@ -122,7 +117,6 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
             }
             if (step == 0 && shadow_complete != 0) {
                 state->selector = 4;
-        __asm__ __volatile__("" : : "m"(state->selector));
                 state->counter = 0;
             }
         }
@@ -137,12 +131,10 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
             if (node->direction > 3) {
                 node->direction = 0;
                 {
-                    register struct BattleTransitionNode *call_node __asm__("r0") = state->node;
-                    __asm__("" : : "r"(call_node));
+                    struct BattleTransitionNode *call_node = state->node;
                     ApplyTransitionNodeOperation(call_node, 8, call_node->direction, 0);
                 }
                 state->selector = 5;
-        __asm__ __volatile__("" : : "m"(state->selector));
             } else {
                 ApplyTransitionNodeOperation(node, 9, node->direction, 0);
             }
@@ -154,19 +146,15 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
             PlayTransitionSound(135);
             SetTransitionNodeDuration(state->node, 60, 0);
             state->selector = 8;
-        __asm__ __volatile__("" : : "m"(state->selector));
             state->continuation[state->depth++] = 8;
             state->selector = 9;
-        __asm__ __volatile__("" : : "m"(state->selector));
             state->continuation[state->depth++] = 9;
             state->selector = 6;
-        __asm__ __volatile__("" : : "m"(state->selector));
         }
         break;
     case 6:
         state->effect = CreateTransitionEffect(state->content);
         state->selector = 7;
-        __asm__ __volatile__("" : : "m"(state->selector));
         break;
     case 7:
         if (PollTransitionEffect(state->effect) != 0)
@@ -179,14 +167,12 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
         ApplyTransitionNodeOperation(state->node, 0, state->node->direction, 0);
         {
             struct BattleTransitionNode *node = state->node;
-            register u8 *unit __asm__("r0") = node->unit;
-            register u32 direction __asm__("r1") = (u8)node->direction;
-            __asm__("" : "+r"(direction) : "r"(unit));
+            u8 *unit = node->unit;
+            u32 direction = (u8)node->direction;
             unit[248] = (u8)direction;
         }
     pop_continuation:
         state->selector = state->continuation[--state->depth];
-        __asm__ __volatile__("" : : "m"(state->selector));
         break;
     }
     goto pending;

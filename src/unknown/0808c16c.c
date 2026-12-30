@@ -21,16 +21,14 @@ void InitializeNativeMenuPanelWindow(void)
     u8 *planes;
     u8 *display;
     u16 *first_tile_destination;
-    /* Original tile is defined in R8 before its readback for the H470 store. */
-    register u32 first_tile asm("r8");
-    register u32 display_zero asm("r0");
+    u32 first_tile;
+    u32 display_zero;
     u16 *destination;
     u16 *output;
     u32 columns;
     u32 rows;
     u32 frame_lines;
     /* Actual graphics root is defined before its +24 pointer load. */
-    asm("" : "+r"(graphics));
     planes = *(u8 **)(graphics+24);
     ConfigureNativeMenuWindow(6,12,resource,header,
         planes,planes+468,planes+936,planes+1404,
@@ -41,12 +39,9 @@ void InitializeNativeMenuPanelWindow(void)
     display[509] = 1;
     first_tile_destination = (u16 *)(display+470);
     /* The original address precedes the retained first tile definition. */
-    asm("" : "+r"(first_tile_destination));
     /* Actual zero is live across the tile definition and H470 publication. */
     display_zero=0;
-    asm("" : "+r"(display_zero));
     first_tile = 0x30d;
-    asm("" : "+r"(first_tile));
     *first_tile_destination = first_tile;
     display[457] = (u8)display_zero;
     display[528] = 1;
@@ -54,10 +49,8 @@ void InitializeNativeMenuPanelWindow(void)
     {
         u8 *frame_line_destination=display+530;
         /* The native byte destination is defined before the full 11 value. */
-        asm("" : "+r"(frame_line_destination));
         frame_lines = 11;
         /* This same real word feeds the byte write and later outgoing word. */
-        asm("" : "+r"(frame_lines));
         *frame_line_destination = (u8)frame_lines;
     }
     display[531] = 8;

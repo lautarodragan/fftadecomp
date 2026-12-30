@@ -33,7 +33,7 @@ extern u32 Call_08011860(void);
 
 u32 Source52_0002FC74(void)
 {
- register u8 *context __asm__("r2")=PairContext;
+ u8 *context=PairContext;
  if(!context) return 1;
  switch(context[4]) {
  case 0:
@@ -57,8 +57,7 @@ u32 Source52_0002FC74(void)
    break;
  case 10: {
    u32 pressed=InputState[1];
-   register u32 repeated __asm__("r5")=InputState[2];
-   __asm__("" : "+r"(repeated));
+   u32 repeated=InputState[2];
    if(pressed&3) {
      if(pressed&1) Call_08141540(100);
      else Call_08141570(1,105);
@@ -67,16 +66,13 @@ u32 Source52_0002FC74(void)
      break;
    }
    if(pressed&4) {
-     register u32 pair __asm__("r0");
+     u32 pair;
      u8 *record;
-     register struct WorkRam *pair_base __asm__("r1")=&WorkRam;
-     __asm__("" : "+r"(pair_base) : : "memory");
+     struct WorkRam *pair_base=&WorkRam;
      context=PairContext;
      pair=(int)*(s16 *)(context+12)*2;
      pair_base=(struct WorkRam *)((u8 *)pair_base+0x3c34);
-     __asm__("" : "+r"(pair), "+r"(pair_base));
      pair+=(u32)pair_base;
-     __asm__("" : "+r"(pair));
      pair=*(u16 *)pair;
      if(pair==0) goto invalid_pair;
      record=EligibilityRecords+pair*16;
@@ -93,7 +89,7 @@ accept_pair:
 movement:
 
    if(repeated&48) {
-     register u32 position __asm__("r0");
+     u32 position;
      register u16 *field __asm__("r1");
      u8 *toggle_context;
      PairContext[15]^=1;
@@ -101,11 +97,9 @@ movement:
      if(toggle_context[15]==0) {
        position=(*(u16 *)toggle_context-1)*8+2;
        field=(u16 *)(toggle_context+0x124c);
-       __asm__("" : "+r"(position), "+r"(field));
      } else {
        position=(*(u16 *)toggle_context+11)*8+6;
        field=(u16 *)(toggle_context+0x124c);
-       __asm__("" : "+r"(position), "+r"(field));
      }
      *field=position;
      Call_08141540(109);
@@ -119,11 +113,10 @@ movement:
        else *(u16 *)(context+12)=0;
      } else {
       repeated &= 64;
-      __asm__("" : "+r"(repeated));
       if(repeated) {
-       register u32 selected __asm__("r2");
-       register u32 new_selected __asm__("r0");
-       register u8 *down_context __asm__("r1");
+       u32 selected;
+       u32 new_selected;
+       u8 *down_context;
        Call_080023D0(InputState);
        Call_08141540(109);
        down_context=PairContext;
@@ -139,15 +132,13 @@ movement:
  }
  case 17: {
    u32 record;
-   register u32 entry __asm__("r1");
+   u32 entry;
    register u32 base_value __asm__("r3");
    register u32 sum __asm__("r0");
-   register struct WorkRam *pair_base __asm__("r0")=&WorkRam;
-   __asm__("" : "+r"(pair_base) : : "memory");
+   struct WorkRam *pair_base=&WorkRam;
    context=PairContext;
    entry=(int)*(s16 *)(context+12)*2;
    pair_base=(struct WorkRam *)((u8 *)pair_base+0x3c34);
-   __asm__("" : "+r"(entry), "+r"(pair_base));
    entry+=(u32)pair_base;
    base_value=1208;
    __asm__("" : "+r"(entry), "+r"(pair_base), "+r"(base_value));

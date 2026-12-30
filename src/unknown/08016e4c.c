@@ -26,7 +26,5 @@ void BindControlBranchResource(struct ControlResourceRouteView *control,
     if (control->format_flags & 0x0800)
         base_tile = 74;
     data_argument = data;
-    /* The native call prepares the actual R0 pointer before R1's tile base. */
-    __asm__("" : "+r"(data_argument));
     BuildControlResourceTiles_08018524(data_argument, base_tile, resource_tag);
 }

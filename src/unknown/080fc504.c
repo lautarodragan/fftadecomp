@@ -85,7 +85,6 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
              * The mask result in R0 is an input, not the overwritten result. */
             register u32 merged_shadow __asm__("r1") =
                 SequenceDisplayShadow | mask;
-            __asm__("" : "+r"(merged_shadow));
             SequenceDisplayShadow = merged_shadow;
         }
         work->resource = CreateSequenceResource(SequenceResourceData, parent);
@@ -113,7 +112,7 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
         u32 ordinal;
         u32 child_slot_address;
         TaskNode *child;
-        register EventRecord *child_payload __asm__("r4");
+        EventRecord *child_payload;
         if ((u8)IsSequenceMotionFinished(horizontal) == 0) {
             AdvanceSequenceMotion(horizontal);
             AdvanceSequenceMotion(&work->vertical);
@@ -129,7 +128,6 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
         /* Native FC770 defines the retained payload address before the
          * ordinal load. It survives the target-query call and feeds creation. */
         child_payload = &child_event;
-        __asm__("" : "+r"(child_payload));
         ordinal = work->ordinal;
         child_payload->ordinal = ordinal;
         child_payload->source = ReadSequenceTarget(work->source, (u8)ordinal);
@@ -144,8 +142,7 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
         {
             /* This full-word increment is stored before LOW16 comparison.
              * It is a new value, distinct from the pre-callback query ordinal. */
-            register u32 next_ordinal __asm__("r0") = work->ordinal + 1;
-            __asm__("" : "+r"(next_ordinal));
+            u32 next_ordinal = work->ordinal + 1;
             work->ordinal = next_ordinal;
             if ((u16)next_ordinal == work->target_count)
                 event->state++;

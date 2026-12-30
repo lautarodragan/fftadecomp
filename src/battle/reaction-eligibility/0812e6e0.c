@@ -30,7 +30,7 @@ u32 CanApplyBattleReaction(void *actor, void *target, u16 action, u16 reaction)
  __asm__("" : "+r" (actor));
  GetEquipmentItemsForUnit(actor, equipment.actor);
  {
-  register void *equipment_unit __asm__("r0") = target;
+  void *equipment_unit = target;
   __asm__("" : "+r" (equipment_unit));
   GetEquipmentItemsForUnit(equipment_unit, equipment.target);
  }
@@ -86,7 +86,6 @@ accepted:
   if (GetAbilityProperty(action, 3) == 0)
    goto rejected;
   blocked_value = GetAbilityProperty(action, 17);
-  __asm__("" : "+r" (blocked_value));
   if (blocked_value == 0) {
    __asm__ __volatile__(".L_reaction_case6_accept:");
    goto accepted;
@@ -99,9 +98,7 @@ accepted:
   {
    u32 target_x, target_y, actor_x;
    target_x = ((u8 *)target)[246];
-   __asm__ __volatile__("" : : "r" (target_x));
    target_y = ((u8 *)target)[247];
-   __asm__ __volatile__("" : : "r" (target_y));
    actor_x = ((u8 *)actor)[246];
    __asm__ __volatile__("" : : "r" (actor_x));
    accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
@@ -109,7 +106,6 @@ accepted:
                                  ({ u16 *target_items = equipment.target;
                                     __asm__("" : "+l" (target_items));
                                     target_items[0]; }), 1);
-   __asm__("" : "+r" (accepted_value));
   }
   goto nonzero_result;
  case 8:
@@ -125,9 +121,7 @@ accepted:
   {
    u32 target_x, target_y, actor_x;
    target_x = ((u8 *)target)[246];
-   __asm__ __volatile__("" : : "r" (target_x));
    target_y = ((u8 *)target)[247];
-   __asm__ __volatile__("" : : "r" (target_y));
    actor_x = ((u8 *)actor)[246];
    __asm__ __volatile__("" : : "r" (actor_x));
    accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
@@ -146,9 +140,7 @@ accepted:
   {
    u32 target_x, target_y, actor_x;
    target_x = ((u8 *)target)[246];
-   __asm__ __volatile__("" : : "r" (target_x));
    target_y = ((u8 *)target)[247];
-   __asm__ __volatile__("" : : "r" (target_y));
    actor_x = ((u8 *)actor)[246];
    __asm__ __volatile__("" : : "r" (actor_x));
    accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
@@ -213,7 +205,6 @@ nonzero_result:
   if (GetAbilityProperty(action, 28) == 0)
    goto rejected;
   blocked_value = GetAbilityProperty(action, 17);
-  __asm__("" : "+r" (blocked_value));
 zero_result:
   if (blocked_value != 0)
    goto rejected;

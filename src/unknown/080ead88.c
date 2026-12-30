@@ -33,17 +33,17 @@ s32 AdvanceAuthoredPairedChildOwnerFlags(TaskNode *input_parent,struct SequenceE
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  u8 child_event[28];
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch(phase){
  case 0:{
   u16 captured_variant=event->variant;
   void *owner;
-  register u32 variant __asm__("r0");
+  u32 variant;
   work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;__asm__("" : "+r"(variant));
+  variant=(u8)captured_variant;
   if(variant!=0)break;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,6,4,(const void *)variant,parent);
   break;
@@ -64,10 +64,10 @@ s32 AdvanceAuthoredPairedChildOwnerFlags(TaskNode *input_parent,struct SequenceE
   work->second_child=CreateDefinitionTask(gSecondChildEntry,728,child_event,parent);
   work->timer=120;++event->phase;break;
  case 258:{
-  register u32 working __asm__("r0");
-  register u32 remaining __asm__("r1");
-  working=work->timer-1;__asm__("" : "+r"(working));
-  work->timer=working;remaining=(u16)working;__asm__("" : "+r"(remaining));
+  u32 working;
+  u32 remaining;
+  working=work->timer-1;
+  work->timer=working;remaining=(u16)working;
   if(remaining!=0)break;
   PlaceDefinitionResource(gResource,0,2,0,(s32)remaining,remaining);
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
@@ -77,15 +77,15 @@ s32 AdvanceAuthoredPairedChildOwnerFlags(TaskNode *input_parent,struct SequenceE
  }
  case 259:
   if(work->timer!=0){
-   register u32 working __asm__("r0");
-   register u32 remaining __asm__("r5");
-   working=work->timer-1;__asm__("" : "+r"(working));
-   work->timer=working;remaining=(u16)working;__asm__("" : "+r"(remaining));
+   u32 working;
+   u32 remaining;
+   working=work->timer-1;
+   work->timer=working;remaining=(u16)working;
    if(remaining==0){
     u32 mask;u16 *shadow;
-    register u32 previous __asm__("r1");
+    u32 previous;
     mask=ReadDisplayHighMaskWord(3);shadow=(u16 *)ADDRESS_03000940;
-    previous=*shadow;__asm__("" : "+r"(previous));*shadow=previous&~mask;
+    previous=*shadow;*shadow=previous&~mask;
     RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)remaining;
     RemoveCurrentGroupTask(work->second_child);work->second_child=(TaskNode *)remaining;
     work->fade=CreateDefinitionFadeTask(0,30,parent);

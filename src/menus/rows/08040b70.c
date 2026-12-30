@@ -87,7 +87,6 @@ void CoreRegion_00040B70(u32 slot,s8 row)
     current_flags=NativeMenuRowRoot->records[slot].flags;
     marker_mask=128;
     /* Original mask is formed after the pointer and before its byte load. */
-    asm("" : "+r"(marker_mask) : "r"(current_flags));
     flags=current_flags->flags;
     if(flags&marker_mask) {
         if(flags&8) {
@@ -103,35 +102,28 @@ void CoreRegion_00040B70(u32 slot,s8 row)
             remainder=NativeRowRemainder(selected,(s8)display->circular_rows>>1);
             byte_displacement=2*(remainder*step);
             /* Keep the real return-derived byte product until address formation. */
-            asm("" : "+r"(byte_displacement));
             cursor=first+byte_displacement;
             /* Actual final cursor is computed after the call, before stores. */
-            asm("" : "+r"(cursor));
             *(u16*)cursor=0xD00B;
             *(u16*)(cursor+2**stride)=0xD00C;
         } else {
             u16 **map_address=&NativeMenuRowDisplays[display_id].tiles;
             s8 *stride=&display->stride;
-            register s32 step asm("r5")=*stride;
+            s32 step=*stride;
             s32 offset;
             u8 *first;
             s32 remainder;
             register s32 byte_displacement asm("r0");
             register u8 *cursor asm("r1");
 
-            /* Native else-arm signed stride remains R5 through doubling/modulo.
-             * The initialized actual value is callee-preserved; base stays R4. */
-            asm("" : "+r"(step));
             offset=(((s8)display->row+1)*step)*2;
             first=(u8*)*map_address+offset;
             step*=2;
             remainder=NativeRowRemainder(selected,(s8)display->circular_rows>>1);
             byte_displacement=2*(remainder*step);
             /* Keep the real return-derived byte product until address formation. */
-            asm("" : "+r"(byte_displacement));
             cursor=first+byte_displacement;
             /* Actual final cursor is computed after the call, before stores. */
-            asm("" : "+r"(cursor));
             *(u16*)cursor=0xD00B;
             *(u16*)(cursor+2**stride)=0xD00C;
         }

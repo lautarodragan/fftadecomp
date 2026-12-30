@@ -9,8 +9,7 @@ extern u32 IsAbilityAvailable(void *unit,u32 ability);
 u32 CanUseBattleChoice(u32 incoming)
 {
  register u32 choice __asm__("r5")=(u8)incoming;
- register u32 later_choice __asm__("r6")=choice;
- __asm__("" : "+r"(choice), "+r"(later_choice));
+ u32 later_choice=choice;
  if ((u8)UnitStateECBit0(BattleChoice->unit)) {
 reject:
   return 0;

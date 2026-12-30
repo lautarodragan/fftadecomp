@@ -12,9 +12,8 @@ void UpdateSelectedRecordPreview(u32 x,u32 y)
  u16 vertical=y;
  UpdateRecordCard(gMenuContext+0x1bc0);
  if((u8)ReadRecordCardStatus(gMenuContext+0x1bc0)==1) {
-  register u8 *records asm("r1")=gRecordData;
+  u8 *records=gRecordData;
   u8 *root;
-  asm("" : "+r" (records));
   root=gMenuContext;
   if(*(u32 *)(16*(u32)root[0x1bb6]+(u32)records+0x2e78)!=0) {
    void *frame=AdvancePreviewAnimation(root+0x33e8);

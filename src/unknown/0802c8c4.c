@@ -32,31 +32,25 @@ extern void RetailCall_08000adc(struct DmaRequest *, u32, u32, u16);
 
 void TaskConstructor45_0002C8C4(struct UnitDisplayTask *input_state)
 {
-    register struct UnitDisplayTask *state asm("r6") = input_state;
-    register u32 loaded_flags asm("r1");
+    struct UnitDisplayTask *state = input_state;
+    u32 loaded_flags;
     register u32 masked_flags asm("r0");
     register u32 enabled asm("r4");
     u16 graphics_zero;
     u16 text_zero;
     u8 *graphics;
-    asm("" : "+r"(state));
     loaded_flags = state->flags;
-    asm("" : "+r"(loaded_flags));
     masked_flags = 2;
-    asm("" : "+r"(masked_flags));
     masked_flags &= loaded_flags;
-    asm("" : "+r"(masked_flags));
     enabled = (u16)masked_flags;
-    asm("" : "+r"(enabled));
     if (enabled) {
         MemoryCopy *copy;
         u8 **resource;
         int magnitude;
-        register void *magnitude_destination asm("r0");
+        void *magnitude_destination;
         graphics = state->graphics;
         {
-            register u16 *clear_source asm("r1") = &graphics_zero;
-            asm("" : "+r"(clear_source));
+            u16 *clear_source = &graphics_zero;
             *clear_source = 0;
             RetailCall_0814186c(clear_source, graphics, 0x01000180);
         }
@@ -66,7 +60,6 @@ void TaskConstructor45_0002C8C4(struct UnitDisplayTask *input_state)
         if (state->magnitude < 0)
             RetailCall_08142250(state->graphics + 256, *resource + 0xa3c, 32, *copy);
         magnitude_destination = state->graphics + 288;
-        asm("" : "+r"(magnitude_destination));
         magnitude = state->magnitude;
         if (magnitude < 0)
             magnitude = -magnitude;

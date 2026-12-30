@@ -9,27 +9,23 @@ void RenderEquipmentRowLabels(u8 *context,u32 alternate_layout)
  if(alternate_layout==0){
   row=context+0x106;
   if(*row!=255){
-   register u16 *destination __asm__("r1")=ResolveEquipmentRowTilemap(4,1,3,*row*2+2);
-   __asm__("" : "+r"(destination));
+   u16 *destination=ResolveEquipmentRowTilemap(4,1,3,*row*2+2);
    DrawEquipmentRowText(4,destination,*row*26+0x1ab,11,0xc000);
   }
   row=context+0x105;
   {
-   register u16 *destination __asm__("r1")=ResolveEquipmentRowTilemap(4,1,3,*row*2+2);
-   __asm__("" : "+r"(destination));
+   u16 *destination=ResolveEquipmentRowTilemap(4,1,3,*row*2+2);
    DrawEquipmentRowText(4,destination,*row*26+0x1ab,11,0xb000);
   }
  }else{
   row=context+0x106;
   if(*row!=255){
-   register u16 *destination __asm__("r1")=ResolveEquipmentRowTilemap(4,1,3,*row*2+4);
-   __asm__("" : "+r"(destination));
+   u16 *destination=ResolveEquipmentRowTilemap(4,1,3,*row*2+4);
    DrawEquipmentRowText(4,destination,13*(*row*2+2)+0x1ab,11,0xc000);
   }
   row=context+0x105;
   {
-   register u16 *destination __asm__("r1")=ResolveEquipmentRowTilemap(4,1,3,*row*2+4);
-   __asm__("" : "+r"(destination));
+   u16 *destination=ResolveEquipmentRowTilemap(4,1,3,*row*2+4);
    DrawEquipmentRowText(4,destination,13*(*row*2+2)+0x1ab,11,0xb000);
   }
  }

@@ -77,7 +77,7 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
     case 256: {
         s16 x,y;
         u32 mask;
-        register u32 control __asm__("r1");
+        u32 control;
         work->initial=PollResourceTransitionInitial(work->initial);
         if(work->initial!=0) break;
         if((u8)SkipResourceTransition(work->record)!=0) {
@@ -91,7 +91,6 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
         work->resource=CreateResourceTransitionResource(0,(const void *)ADDRESS_088EF398,959,6);
         mask=ResourceTransitionMask(2);
         control=ResourceTransitionDisplayFlags;
-        __asm__("" : "+r"(control));
         control|=mask;
         ResourceTransitionDisplayFlags=control;
         work->sequence=CreateResourceTransitionSequence((const void *)ADDRESS_0894D90C,task);

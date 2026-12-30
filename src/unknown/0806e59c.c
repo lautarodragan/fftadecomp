@@ -8,16 +8,14 @@ extern void DrawMenuRowMarker(void *,int,unsigned,unsigned,unsigned);
 extern unsigned QueryMenuRowCount(void *);
 
 void RefreshVariableMenuRowMarkers(void) {
- register struct MarkerPanel *panel __asm__("r4")=&gMarkerContext->panel;
+ struct MarkerPanel *panel=&gMarkerContext->panel;
  struct MarkerCursor *cursor=&gMarkerContext->cursor;
  int selected;
  u8 i=0;
  unsigned count;
- __asm__("" : "+r"(cursor), "+r"(i), "+r"(panel));
  selected=cursor->selected;
  for(;;) {
   count=(unsigned short)QueryMenuRowCount(panel);
-  __asm__("" : "+r"(count));
   if(i>=count) break;
   if(i==selected) DrawMenuRowMarker(panel,i,11,2,(u8)(panel->height-2));
   else DrawMenuRowMarker(panel,(s8)i,255,2,(u8)(panel->height-2));

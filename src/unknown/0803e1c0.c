@@ -12,7 +12,7 @@ extern u32 MeasureNativeQuantityText(const u8 *) asm("RetailCall_080161bc");
 void RenderNativeResourceQuantityMessage(u32,u32,const u8 *,s32) asm("CoreRegion_0003E1C0");
 void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *incoming_message,s32 kind)
 {
-    register const u8 *message asm("r9")=incoming_message;
+    const u8 *message=incoming_message;
     u16 id=resource_id;
     u32 count=(u8)quantity;
     u8 *initial_surface=NativeQuantityTextSurface;
@@ -21,9 +21,9 @@ void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *
     CreateNativeQuantityWindow(5,initial_surface,0,0,id,0,kind,2,1);
     if (count>1) {
         u16 *digits=NativeQuantityTextScratch;
-        register u8 *format_output asm("r0");
+        u8 *format_output;
         s32 skipped;
-        register u8 *surface asm("r8");
+        u8 *surface;
         u32 width;
         format_output=(u8 *)digits;
         asm("" : "+r"(format_output));
@@ -33,20 +33,15 @@ void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *
             ++skipped;
         digits += skipped;
         surface=NativeQuantityTextSurface;
-        asm("" : "+r"(surface));
         position=ResolveNativeQuantityTextPosition(5,(u32)surface,0,2);
-        asm("" : "+r"(position));
         RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,(const u8 *)digits,1,1);
         width=(u16)MeasureNativeQuantityText((const u8 *)digits);
         position=ResolveNativeQuantityTextPosition(5,(u32)surface,width,2);
-        asm("" : "+r"(position));
         RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,NativeQuantityLabels[17],1,1);
         position=ResolveNativeQuantityTextPosition(5,(u32)surface,4,2);
-        asm("" : "+r"(position));
         RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,message,1,1);
     } else {
         position=ResolveNativeQuantityTextPosition(5,(u32)initial_surface,0,2);
-        asm("" : "+r"(position));
         RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,message,1,1);
     }
 }

@@ -117,17 +117,13 @@ void func_0808C630(u32 item)
                 data_03002818->destinations[i] = icons.rows[i];
                 graphic = list.entries[i].sources[0];
                 {
-                    /* Each native call defines this original constant in R0.
-                     * Its argument lifetime ends at that call, rather than
-                     * preserving a common buffer-address value across calls. */
-                    register void *buffer __asm__("r0") = data_02003CB0;
+                    void *buffer = data_02003CB0;
                     __asm__("" : "+r"(buffer));
                     func_080CB9E0(buffer, graphic);
                 }
                 {
                     void *destination = icons.rows[i];
-                    register const void *buffer __asm__("r0") = data_02003CB0;
-                    __asm__("" : "+r"(buffer));
+                    const void *buffer = data_02003CB0;
                     func_0814186C(buffer, destination, 0x80);
                 }
                 palette = func_080CBA14(list.entries[i].sources[0]);

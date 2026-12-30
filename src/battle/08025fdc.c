@@ -9,7 +9,7 @@ u8 Source52_00025FDC(u8 mode)
     u8 *last;
     u8 *entry;
     register u8 *range_work asm("r0");
-    register unsigned entry_offset asm("r0");
+    unsigned entry_offset;
     switch (mode) {
     case 6:
         table = GetOptions(gContext->unit,1,&range[0],&range[1]);
@@ -22,14 +22,12 @@ u8 Source52_00025FDC(u8 mode)
     }
     if (FindRecord(GetContentContext(),gContext->unit)) {
         range_work = range;
-        asm("" : "+r"(range_work));
         index = *range_work;
         range_work += 1;
         asm("" : "+r"(range_work) : "r"(index));
         last = range_work;
         if (index <= *last) {
             entry_offset = index*8 + 4;
-            asm("" : "+r"(entry_offset));
             entry = (u8 *)(entry_offset + (unsigned)table);
             do {
                 if ((entry[2] == 1 || entry[2] == 4) && CheckOption(gContext->unit,index) && ReadOptionProperty(*(u16 *)entry,21)) return 1;
@@ -40,7 +38,6 @@ u8 Source52_00025FDC(u8 mode)
     } else {
         if (special == 1) return 1;
         range_work = range;
-        asm("" : "+r"(range_work));
         index = *range_work;
         range_work += 1;
         asm("" : "+r"(range_work) : "r"(index));

@@ -4,7 +4,6 @@ extern const u8 SceneSelectorCategoryTable[];
 u32 GetOriginalSceneSelectorCategory(u32 selector) asm("Remaining38_00038CDC");
 u32 GetOriginalSceneSelectorCategory(u32 selector)
 {
-    register u32 shifted_selector asm("r0") = selector << 24;
-    asm("" : "+r"(shifted_selector));
+    u32 shifted_selector = selector << 24;
     return SceneSelectorCategoryTable[(shifted_selector >> 22) - 4];
 }

@@ -17,7 +17,7 @@ void InitializeNativeListCaptionWindow(void) __asm__("CoreRegion_00045668");
 void InitializeNativeListCaptionWindow(void)
 {
     u8 *scratch=gNativeCaptionScratch;
-    register u8 *context asm("r0");
+    u8 *context;
     void *resource;
     void *header;
     u8 *graphics;
@@ -29,16 +29,12 @@ void InitializeNativeListCaptionWindow(void)
     s32 row;
     s32 next_row;
     u16 zero;
-    register u16 *zero_target asm("r1");
+    u16 *zero_target;
     /* The scratch object is defined before the window and survives its calls. */
-    asm("" : "+r"(scratch));
     context=gNativeDetailContext;
     resource=*(void **)(context+148);
-    /* Locally initialized R0 root dies at W144 before the first call. */
-    asm("" : "+r"(context));
     header=*(void **)(context+144);
     graphics=gNativeMenuGraphics;
-    asm("" : "+r"(graphics));
     plane=*(u8 **)(graphics+20);
     ConfigureNativeMenuWindow(5,12,resource,header,plane,plane+616,0,0,
         1,9,28,11,1,9,28,11,28,11);
@@ -48,16 +44,13 @@ void InitializeNativeListCaptionWindow(void)
     FillNativeTextRows(*(u16 **)(display+404),28,11,192,28,1,12);
     initial_tile=0xc03e;
     /* Actual tile definition precedes both cell lookup and descriptor loading. */
-    asm("" : "+r"(initial_tile));
     cells=NativeLayerCell(5,1,1,1);
     tile_count=LoadNativeWindowDescriptorTiles(scratch,62,17);
     WriteSequentialNativeTiles(initial_tile,cells,tile_count,1);
     {
-        register u16 *caption_tile_destination asm("r1")=(u16 *)(display+394);
-        register u32 caption_tile_word asm("r0");
-        asm("" : "+r"(caption_tile_destination));
+        u16 *caption_tile_destination=(u16 *)(display+394);
+        u32 caption_tile_word;
         caption_tile_word=383;
-        asm("" : "+r"(caption_tile_word) : "r"(caption_tile_destination));
         *caption_tile_destination=(u16)caption_tile_word;
     }
     display[424]=26;
@@ -74,7 +67,6 @@ void InitializeNativeListCaptionWindow(void)
     } while(row<=7);
     zero_target=&zero;
     /* Preserve address-before-zero and the independently formed CpuSet source. */
-    asm("" : "+r"(zero_target));
     *zero_target=0;
     CopyNativeHalfwords(&zero,(void *)0x0600afe0,0x01000d00);
 }

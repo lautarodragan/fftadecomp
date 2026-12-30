@@ -8,7 +8,7 @@
   "retained_original_bytes": 15511434,
   "compiler_starts": 5577,
   "module_cache_hits": 0,
-  "elapsed_seconds": 251.12757470199722,
+  "elapsed_seconds": 231.67249503300263,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -16,12 +16,12 @@
     "sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19"
   },
   "compilation_driver_sha256": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
-  "validation_note": "Complete final-path build of the master selection: every selected module compiled with zero cache hits, each complete original range was compared, one image was written and its on-disk hash verified.",
+  "validation_note": "Register pins and empty asm barriers removed by tools/minimize_pins.py from 472 selected sources (unchanged bytes); 0x080799C0 plain C",
   "verified_date": "2026-12-30",
   "source_module_count": 5577,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "c543c225ff4de8c6454cb46cfc7953211c0c5b09d0e545b9a5261ba9d43540e2",
+    "src/completed-index.json": "cb69629d84a745577ccd05999191f57109fff382957cfa12fa3130fb370e7c74",
     "config/completed-build.json": "811470be8c74aa3a669ae692ae6e584bf4ac1b7ce65c48e7120e00d5a671f7cd",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
@@ -46,9 +46,9 @@
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "557f3768eab078ad97a60186dfb3669079643d44",
+    "commit": "dec6a9b5e5f208ea787968a71e02e60cca19f739",
     "path": "data/completed-build-validation.json",
-    "sha256": "7216af3551256294e83102e5765817a08611e62df9c17e0ef45d3299d4ee929e",
+    "sha256": "c96d74fbb27782b4e73ecaaffcee215f6b0748516b0ce583b55250517337bf8a",
     "source_module_count": 5577,
     "compiled_original_bytes": 1265782
   }

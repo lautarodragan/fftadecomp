@@ -38,9 +38,7 @@ void RenderMenuValueRow(struct MenuTileRows *rows, u8 icon_kind,
     selection_index = (u16)QuerySelectionIndex(rows, (s8)relative_row);
     selection_index = SignedModulo(selection_index, rows->last_row + 1);
     {
-        register u32 tile_width __asm__("r1") = rows->width;
-        /* Original first-phase width remains in R1 through the clear count. */
-        __asm__("" : : "r"(tile_width));
+        u32 tile_width = rows->width;
         first_tile = (u16)(selection_index * tile_width * 2 + rows->first_tile);
         row_tiles = MenuTileLayer.tiles + ((u32)first_tile << 5);
         ClearTileUnits(row_tiles, tile_width * 2);

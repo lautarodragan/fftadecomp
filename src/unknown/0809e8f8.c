@@ -26,7 +26,7 @@ extern void ApplyNodeOperation(struct BattleNode *,u16,s32,u16);
 
 u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
 {
-    register volatile struct ShadowLane *lane __asm__("r2");
+    volatile struct ShadowLane *lane;
     register u32 lane_value __asm__("r0");
     switch (record->phase) {
     case 0:
@@ -38,7 +38,7 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
         record->phase=1;
         break;
     case 1: {
-        register volatile struct TransitionShadow *base __asm__("r0") = &gTransitionShadow;
+        volatile struct TransitionShadow *base = &gTransitionShadow;
         __asm__("" : "+r"(base));
         lane=&base->lanes[3];
         if (lane->value > 15)
@@ -48,7 +48,7 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
         break;
     }
     case 2: {
-        register volatile struct TransitionShadow *base __asm__("r0") = &gTransitionShadow;
+        volatile struct TransitionShadow *base = &gTransitionShadow;
         __asm__("" : "+r"(base));
         lane=&base->lanes[2];
         if (lane->value != 0) {
@@ -56,28 +56,22 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
             goto store_lane;
         } else {
             {
-                register struct BattleNode *flags_node __asm__("r0") = record->node;
-                register u32 flags __asm__("r1");
-                register u32 mask __asm__("r2");
+                struct BattleNode *flags_node = record->node;
+                u32 flags;
+                u32 mask;
 
-                __asm__("" : "+l"(flags_node));
                 flags=flags_node->flags;
-                __asm__("" : "+l"(flags));
                 mask=0xfffff7dfU;
-                __asm__("" : "+l"(mask));
                 flags&=mask;
-                __asm__("" : "+l"(flags));
                 mask=8;
-                __asm__("" : "+l"(mask));
                 flags|=mask;
                 flags_node->flags=flags;
                 RefreshNodeBoundary(flags_node);
             }
             PlayTransitionSound(144);
             {
-                register struct BattleNode *operation_node __asm__("r0") = record->node;
+                struct BattleNode *operation_node = record->node;
 
-                __asm__("" : "+l"(operation_node));
                 ApplyNodeOperation(operation_node,0,operation_node->direction,0);
             }
             record->phase=3;
@@ -85,7 +79,7 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
         break;
     }
     case 3: {
-        register volatile struct TransitionShadow *base __asm__("r0") = &gTransitionShadow;
+        volatile struct TransitionShadow *base = &gTransitionShadow;
         __asm__("" : "+r"(base));
         lane=&base->lanes[2];
         if (lane->value > 15)
@@ -93,7 +87,6 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
 increment_lane:
         lane_value=lane->value+1;
 store_lane:
-        __asm__("" : "+l"(lane), "+l"(lane_value));
         lane->value=lane_value;
         break;
 advance_phase_three:
@@ -101,21 +94,18 @@ advance_phase_three:
         break;
     }
     case 4: {
-        register volatile struct TransitionShadow *base __asm__("r1") = &gTransitionShadow;
+        volatile struct TransitionShadow *base = &gTransitionShadow;
         __asm__("" : "+r"(base));
         {
-            register volatile struct ShadowLane *end_lane __asm__("r4") = &base->lanes[3];
+            volatile struct ShadowLane *end_lane = &base->lanes[3];
 
-            __asm__("" : "+l"(end_lane));
             if (end_lane->value != 0) {
                 end_lane->value=end_lane->value-1;
             } else {
                 register volatile struct ShadowLane *reset_cursor __asm__("r3") = &base->lanes[0];
 
-                __asm__("" : "+l"(reset_cursor));
                 reset_cursor->value=0;
                 ++reset_cursor;
-                __asm__("" : "+l"(reset_cursor));
                 reset_cursor->value=0;
                 base->lanes[2].value=16;
                 end_lane->value=0;

@@ -27,41 +27,37 @@ void RefreshMappedJobList(void) __asm__("CoreClosure31_0005ABB0");
 void RefreshMappedJobList(void)
 {
     u8 *owner = gMenuOwner;
-    register struct MenuRowView *controls __asm__("r0") =
+    struct MenuRowView *controls =
         (struct MenuRowView *)(owner + 0xd40);
     u8 row;
     u32 keys;
 
     /* The actual control base is formed before its separate byte field read. */
-    __asm__("" : "+r"(controls));
     row = controls->row;
     keys = gMenuKeyShadow;
 
     if (keys & 64) {
         u32 selected;
         u32 record_offset;
-        register u32 record_base __asm__("r3");
+        u32 record_base;
 
         row = (u8)(row - 1);
         PreserveMenuScrollObject(owner + 0xd54, 64);
         selected = (u8)QueryClampedSelectionIndex(gMenuOwner + 0xd20, (s8)row);
         record_base = (u32)gSelectionState;
-        __asm__("" : "+r"(record_base));
         record_offset = (u32)selected * 16;
 
         if (*(u32 *)(record_offset + record_base + 0x2e78) != 0) {
             const u8 *text = ReadMappedJobContentPointer(selected);
             RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
         } else {
-            register u32 flag_base __asm__("r0") = record_base + 0x2e7c;
-            __asm__("" : "+r"(flag_base));
+            u32 flag_base = record_base + 0x2e7c;
             if (*(u8 *)(record_offset + flag_base) != 0) {
                 const u8 *text = ReadMappedJobContentPointer(selected);
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 4);
             } else {
-                register const u8 *table __asm__("r0") = gCommonTextPointers;
+                const u8 *table = gCommonTextPointers;
                 const u8 *text;
-                __asm__("" : "+r"(table));
                 text = *(const u8 *const *)(table + 152);
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
             }
@@ -71,34 +67,31 @@ void RefreshMappedJobList(void)
     }
 
     {
-    register u32 active_keys __asm__("r0") = (u32)keys & 128;
+    u32 active_keys = (u32)keys & 128;
     /* This fullword predicate is the original R0 result, separate from keys. */
     __asm__("" : "+r"(active_keys));
     if (active_keys) {
         u32 selected;
         u32 record_offset;
-        register u32 record_base __asm__("r3");
+        u32 record_base;
 
         row = (u8)(row + 1);
         PreserveMenuScrollObject(owner + 0xd54, 128);
         selected = (u8)QueryClampedSelectionIndex(gMenuOwner + 0xd20, (s8)row);
         record_base = (u32)gSelectionState;
-        __asm__("" : "+r"(record_base));
         record_offset = (u32)selected * 16;
 
         if (*(u32 *)(record_offset + record_base + 0x2e78) != 0) {
             const u8 *text = ReadMappedJobContentPointer(selected);
             RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
         } else {
-            register u32 flag_base __asm__("r0") = record_base + 0x2e7c;
-            __asm__("" : "+r"(flag_base));
+            u32 flag_base = record_base + 0x2e7c;
             if (*(u8 *)(record_offset + flag_base) != 0) {
                 const u8 *text = ReadMappedJobContentPointer(selected);
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 4);
             } else {
-                register const u8 *table __asm__("r0") = gCommonTextPointers;
+                const u8 *table = gCommonTextPointers;
                 const u8 *text;
-                __asm__("" : "+r"(table));
                 text = *(const u8 *const *)(table + 152);
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
             }

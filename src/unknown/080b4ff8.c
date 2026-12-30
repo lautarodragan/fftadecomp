@@ -10,11 +10,9 @@ void StepBattleColorOscillation(struct BattleColorOscillation *state, u32 bank)
 {
     u16 *color = BattleColorShadow + bank * 16;
     int entry = 2;
-    register u32 red_direction_mask asm("r8") = 1;
+    u32 red_direction_mask = 1;
     u8 *direction;
 
-    /* Native R8 holds the initialized red-direction bit across the loop. */
-    asm("" : "+r" (red_direction_mask));
     direction = state->channel_directions;
 
     /* Native counter2..15 updates fourteen colors starting at bank offset0. */

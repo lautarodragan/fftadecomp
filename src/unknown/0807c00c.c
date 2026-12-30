@@ -31,8 +31,8 @@ void CoreScene34_0007C00C(u32 enabled)
  u16 *tile_destination;
  u8 *flag_destination;
  u32 tile;
- register u32 one asm("r5");
- register u32 attributes asm("r0");
+ u32 one;
+ u32 attributes;
  u8 *windows;
  u16 *destination;
  u8 *tiles;
@@ -48,19 +48,14 @@ void CoreScene34_0007C00C(u32 enabled)
  windows[0x294] = enabled;
  windows[0x295] = 8;
  zero_source = &zero;
- asm("" : "+r"(zero_source));
  *zero_source = 0;
  RetailCall_0814186c(zero_source, (void *)0x0600c560, 0x010002c0);
  tile_destination = (u16 *)(windows + 0x26e);
- asm("" : "+r"(tile_destination));
  tile = 0x22b;
- asm("" : : "r"(tile));
  *tile_destination = tile;
  windows[0x261] = 0;
  flag_destination = windows + 0x2a8;
- asm("" : "+r"(flag_destination));
  one = 1;
- asm("" : : "r"(one));
  *flag_destination = one;
  windows[0x2a9] = one;
  windows[0x2aa] = 11;
@@ -71,6 +66,5 @@ void CoreScene34_0007C00C(u32 enabled)
  RetailCall_08016560(*(u16 **)(windows + 0x278), 10, 5, 0xc0, 12, one, 12);
  destination = RetailCall_0808b8e4(8, 1, 1, 2);
  attributes = 0xe000;
- asm("" : : "r"(attributes));
  RetailCall_0808b7c0(8, destination, tile, 11, attributes);
 }

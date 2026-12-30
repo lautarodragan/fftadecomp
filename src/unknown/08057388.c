@@ -12,8 +12,8 @@ void DrawAlternateNativeListTextRow(const u8 *encoded_text,NativeTextList *list,
                          u32 row_input,u32 style_input)
 {
     register const u8 *content asm("r8") = encoded_text;
-    register NativeTextList *incoming_list asm("r1") = list;
-    register u32 incoming_row asm("r2") = row_input;
+    NativeTextList *incoming_list = list;
+    u32 incoming_row = row_input;
     register u32 incoming_style asm("r3") = style_input;
     register u32 row_work asm("r1");
     register u32 style_work asm("r5");

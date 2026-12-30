@@ -31,15 +31,15 @@ void ClearAffectedValueAndIncrementBattleCounters(volatile ApplicationContext *c
     if (context->flags & 16) return;
     ApplicationHalf(context->affected, 24) = 0;
     {
-        register u8 *counter_address __asm__("r0") = (u8 *)context->actor + 241;
-        register u32 count __asm__("r1") = *counter_address;
+        u8 *counter_address = (u8 *)context->actor + 241;
+        u32 count = *counter_address;
         if (count <= 254) count = count + 1;
         *counter_address = count;
     }
     if (!(u8)RetailCall_080cd8cc(context->affected)) {
         {
-            register u8 *counter_address __asm__("r0") = (u8 *)context->affected + 242;
-            register u32 count __asm__("r1") = *counter_address;
+            u8 *counter_address = (u8 *)context->affected + 242;
+            u32 count = *counter_address;
             if (count <= 254) count = count + 1;
             *counter_address = count;
         }

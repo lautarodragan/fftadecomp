@@ -60,7 +60,6 @@ u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
         SetWavePosition(work->first,120,80,work->firstCurve.value);
         before=work->counter;
         remaining=before;
-        __asm__("" : "+r" (remaining));
         if(remaining) {work->counter=before-1;break;}
         TickCurve(&work->secondCurve);
         SetWavePosition(work->second,120,80,work->secondCurve.value);

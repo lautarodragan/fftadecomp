@@ -55,8 +55,7 @@ unsigned ProcessActorEffectDisplay(void *parent,Event *event,Work *work)
             SetLayerControl(control,work->layer);
             mask=LayerMask(work->layer);
             {
-                register unsigned shadow asm("r1")=DisplayShadow|mask;
-                asm("" : "+r" (shadow));
+                unsigned shadow=DisplayShadow|mask;
                 DisplayShadow=shadow;
             }
             ProjectActor(work->data.actor,&work->x,&work->y);

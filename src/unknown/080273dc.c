@@ -18,19 +18,15 @@ typedef char result_offset[(FIELD_OFFSET(struct RecordState,resolved)==148)?1:-1
 typedef char allocation_offset[(FIELD_OFFSET(struct RecordState,allocation)==160)?1:-1];
 void Source52_000273DC(struct RecordState *state)
 {
-    register u32 header_offset asm("r0") = 128;
-    register struct RecordHeader *header asm("r8");
+    u32 header_offset = 128;
+    struct RecordHeader *header;
     register struct RecordRoot **root_cell asm("r9");
     register struct RecordRoot **initial_cell asm("r1");
     u16 code;
     u16 first_category;
-    asm("" : "+r" (header_offset));
     header = (struct RecordHeader *)(header_offset + (u32)state);
-    asm("" : : "r" (header));
     initial_cell = &RecordRootCell;
-    asm("" : "+r" (initial_cell));
     root_cell = initial_cell;
-    asm("" : : "r" (root_cell));
     code = (*initial_cell)->code;
     first_category = code & 0x4000;
     if (first_category != 0) {
@@ -38,7 +34,6 @@ void Source52_000273DC(struct RecordState *state)
         u8 *destination = RecordPalette;
         const u8 *source;
         u8 *allocation;
-        asm("" : "+r" (copy_cell), "+r" (destination));
         source = RecordPaletteSource_080CBABC(0);
         (*copy_cell)(destination, source + 8, 6);
         destination += 18;
@@ -47,104 +42,73 @@ void Source52_000273DC(struct RecordState *state)
         allocation = AllocateRecordBuffer_08005B28(256);
         state->allocation = allocation;
         {
-            register const u8 *bank asm("r1") = PackedRecordBank;
-            register u8 *scratch asm("r2");
+            const u8 *bank = PackedRecordBank;
+            u8 *scratch;
             register struct RecordRoot **decode_cell asm("r4");
-            register struct RecordRoot *decode_root asm("r3");
+            struct RecordRoot *decode_root;
             register u32 current_code asm("r4");
-            register u32 category_mask asm("r5");
-            register u32 index asm("r3");
-            register u32 header_value asm("r0");
-            register struct RecordHeader *header_target asm("r1");
-            register u32 *output asm("r1");
+            u32 category_mask;
+            u32 index;
+            u32 header_value;
+            struct RecordHeader *header_target;
+            u32 *output;
             register struct RecordRoot **result_cell asm("r2");
-            asm("" : "+r" (bank));
             scratch = allocation + 128;
-            asm("" : "+r" (scratch));
             decode_cell = root_cell;
-            asm("" : "+r" (decode_cell));
             decode_root = *decode_cell;
-            asm("" : "+r" (decode_root));
             current_code = decode_root->code;
-            asm("" : "+r" (current_code));
             category_mask = 0x3fff;
-            asm("" : "+r" (category_mask));
             index = category_mask & current_code;
-            asm("" : "+r" (index));
             DecodePackedRecord_08013E9C(allocation, bank, scratch, index, 0, 0);
-            asm("" : "+r" (category_mask));
             header_value = 24;
-            asm("" : "+r" (header_value));
             header_target = header;
-            asm("" : "+r" (header_target));
             header_target->length = header_value;
             header_value = 2;
-            asm("" : "+r" (header_value));
             header_target->kind = header_value;
             output = state->resolved;
-            asm("" : "+r" (output));
             result_cell = root_cell;
-            asm("" : "+r" (result_cell));
             category_mask &= (*result_cell)->code;
-            asm("" : "+r" (category_mask));
             *output = category_mask;
         }
     } else {
-        register u32 secondary_test asm("r0") = 0x8000;
-        asm("" : "+r" (secondary_test));
+        u32 secondary_test = 0x8000;
         secondary_test &= code;
-        asm("" : "+r" (secondary_test));
         if (secondary_test != 0) {
         u8 *allocation = AllocateRecordBuffer_08005B28(256);
         state->allocation = allocation;
         {
-            register const u8 *bank asm("r1") = PackedRecordBank;
-            register u8 *scratch asm("r2");
+            const u8 *bank = PackedRecordBank;
+            u8 *scratch;
             register struct RecordRoot **decode_cell asm("r4");
-            register struct RecordRoot *decode_root asm("r3");
+            struct RecordRoot *decode_root;
             register u32 current_code asm("r5");
-            register u32 category_mask asm("r4");
-            register u32 index asm("r3");
-            register u32 header_value asm("r0");
-            register struct RecordHeader *header_target asm("r1");
-            register u32 *output asm("r1");
+            u32 category_mask;
+            u32 index;
+            u32 header_value;
+            struct RecordHeader *header_target;
+            u32 *output;
             register struct RecordRoot **result_cell asm("r2");
-            asm("" : "+r" (bank));
             scratch = allocation + 128;
-            asm("" : "+r" (scratch));
             decode_cell = root_cell;
-            asm("" : "+r" (decode_cell));
             decode_root = *decode_cell;
-            asm("" : "+r" (decode_root));
             current_code = decode_root->code;
-            asm("" : "+r" (current_code));
             category_mask = 0x7fff;
-            asm("" : "+r" (category_mask));
             index = category_mask & current_code;
-            asm("" : "+r" (index));
             DecodePackedRecord_08013E9C(allocation, bank, scratch, index, 0, 0);
-            asm("" : "+r" (category_mask));
             header_value = 24;
-            asm("" : "+r" (header_value));
             header_target = header;
-            asm("" : "+r" (header_target));
             header_target->length = header_value;
             header_value = 2;
-            asm("" : "+r" (header_value));
             header_target->kind = header_value;
             output = state->resolved;
-            asm("" : "+r" (output));
             result_cell = root_cell;
-            asm("" : "+r" (result_cell));
             category_mask &= (*result_cell)->code;
-            asm("" : "+r" (category_mask));
             *output = category_mask;
         }
     } else {
         state->allocation = AllocateRecordBuffer_08005B28(64);
         {
             register struct RecordRoot **property_cell asm("r1") = root_cell;
-            asm("" : "+r" (property_cell));
             *state->resolved = GetRecordProperty_080CCD50((*property_cell)->code, 0);
         }
         CopyRecordText_08018C24(state->allocation,

@@ -15,8 +15,7 @@ void InitializeFlaggedSceneGraphics(void)
     u32 bytes;
     u8 *root;
     register const u8 *first_source asm("r4") = SceneBaseGraphics;
-    register u8 *runtime asm("r0");
-    asm("" : "+r"(first_source));
+    u8 *runtime;
     CopySceneWords(first_source,SceneVramBase,528);
     source = SceneFlagGraphics;
     bytes = 384;
@@ -26,7 +25,6 @@ void InitializeFlaggedSceneGraphics(void)
     }
     CopySceneWords(source,SceneVramFlag,bytes >> 2);
     runtime = SceneRuntime;
-    asm("" : "+r"(runtime));
     if ((*(u16 *)(runtime + 148) & 2) != 0) {
         root = SceneResourceRoot;
         if (root != 0)

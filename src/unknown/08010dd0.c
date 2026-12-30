@@ -40,7 +40,6 @@ void CoreFrontier_00010DD0(void)
                 struct SpriteEntry **head;
                 struct SpriteEntry *previous;
                 struct SpriteEntry *next;
-                asm("" : "+r"(unlinked));
                 head = 0;
                 switch (entry->list) {
                 case 0: head = &SPRITE_RUNTIME.list0; break;

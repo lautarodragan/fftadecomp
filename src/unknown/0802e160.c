@@ -30,7 +30,6 @@ void CoreFrontier_0002E160(void)
     if (row < PairContext[8]) {
         do {
             label_id = 2 * row;
-            __asm__("" : "+r"(label_id));
             destination = WorkTiles + 704 * row;
             ClearBytesCell(destination, 704);
             label_id = PairBank.pair_bytes[label_id];
@@ -38,8 +37,7 @@ void CoreFrontier_0002E160(void)
                 text = LookupPairLabel(label_id);
                 RenderPairLabel(PairContext + 16, destination, text, 0, 1);
             } else {
-                register void *text_context __asm__("r0") = PairContext + 16;
-                __asm__("" : "+r"(text_context));
+                void *text_context = PairContext + 16;
                 text = FallbackText;
                 RenderPairLabel(text_context, destination, text, 0, 1);
             }
@@ -51,24 +49,20 @@ void CoreFrontier_0002E160(void)
             {
                 const u8 *definition_base;
                 register u32 definition_offset __asm__("r0") = label_id * 16;
-                __asm__("" : "+r"(definition_offset));
                 /* Original forms the table base separately, then reads lane 1. */
                 definition_base = (const u8 *)Definitions;
-                __asm__("" : "+r"(definition_base));
                 label_id = definition_base[definition_offset + 1];
             }
             if (label_id != 0) {
                 text = LookupPairLabel(label_id);
                 RenderPairLabel(PairContext + 16, destination, text, 0, 1);
             } else {
-                register void *text_context __asm__("r0") = PairContext + 16;
-                __asm__("" : "+r"(text_context));
+                void *text_context = PairContext + 16;
                 text = FallbackText;
                 RenderPairLabel(text_context, destination, text, 0, 1);
             }
             {
-                register u32 row_address __asm__("r0") = 104u * row + (u32)PairContext;
-                __asm__("" : "+r"(row_address));
+                u32 row_address = 104u * row + (u32)PairContext;
                 BuildPairTileRow((void *)(row_address + 0x4b4),
                                  0, 0, 11, 1, 26,
                                  (u16)(22 * (row + PairContext[8]) + 270), 8);

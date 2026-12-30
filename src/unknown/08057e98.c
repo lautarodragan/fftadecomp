@@ -7,8 +7,7 @@ extern void DrawTileCodes(void *,u32,u32,u32);
 extern void DrawNumberTiles(void *,u32,u32);
 static inline void *PanelTileAddress(u8 *panel,u32 offset)
 {
- register u32 byte_offset asm("r1")=offset;
- asm("" : "+r" (byte_offset));
+ u32 byte_offset=offset;
  return *(u8 **)(panel+12)+byte_offset;
 }
 void DrawThreeRowRecordDetails(u8 *panel,u32 ordinal,u32 identifier,u32 mode)
@@ -22,8 +21,8 @@ void DrawThreeRowRecordDetails(u8 *panel,u32 ordinal,u32 identifier,u32 mode)
  u32 tile_product;
  u16 row_base;
  u16 tile_base;
- register u8 *record_base asm("r1");
- register u8 *record_address asm("r0");
+ u8 *record_base;
+ u8 *record_address;
  u8 *record;
  u8 palette;
  u16 position;
@@ -31,15 +30,11 @@ void DrawThreeRowRecordDetails(u8 *panel,u32 ordinal,u32 identifier,u32 mode)
  u16 column;
  u16 *map;
  row_product=5*row;
- asm("" : "+r" (row_product));
  row_base=row_product*stride;
  tile_product=5*(resolved&3);
- asm("" : "+r" (tile_product));
  tile_base=*(u16 *)(panel+28)+tile_product*stride;
  record_base=gRecordData;
- asm("" : "+r" (record_base));
  record_address=(u8 *)(264*record_id+(u32)record_base);
- asm("" : "+r" (record_address));
  record=record_address;
  palette=GetRecordPalette(record[135]);
  switch(detail_mode){

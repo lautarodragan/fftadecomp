@@ -35,7 +35,7 @@ u32 RemainingBand43_000F1948(void *parent,Event *event,Work *work)
  case 256:
  Setup(0,2,1,work->x,work->y);Layer(0,0,2);
  work->model=Model(0,(void*)ADDRESS_088F104C,186,6);
- Enable(1);{u32 mask=Mask(2);register u32 merged __asm__("r1")=*(u16*)ADDRESS_03000940|mask;__asm__("" : "+r"(merged));*(u16*)ADDRESS_03000940=merged;}
+ Enable(1);{u32 mask=Mask(2);u32 merged=*(u16*)ADDRESS_03000940|mask;*(u16*)ADDRESS_03000940=merged;}
  work->blend=Blend((void*)ADDRESS_0894DB48,parent);
  work->scriptA=Script((void*)ADDRESS_089492DC,parent);
  work->scriptB=Script((void*)ADDRESS_0894B268,parent);

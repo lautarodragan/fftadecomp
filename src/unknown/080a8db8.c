@@ -30,7 +30,6 @@ void StepBattleObjectSequence(struct BattleSequenceView *state)
     u32 payload_index;
     remaining = state->remaining - 1;
     clear_value = 0;
-    __asm__("" : "+r"(clear_value));
     state->remaining = remaining;
     if ((s16)remaining <= 0) {
         state->current = (const u8 *)clear_value;
@@ -44,10 +43,8 @@ void StepBattleObjectSequence(struct BattleSequenceView *state)
             state->enabled = 0;
         } else {
             entry_offset = 4 * index + 2;
-            __asm__("" : "+r"(entry_offset));
             entry = (const struct SequenceEntry *)(sequence + entry_offset);
             payload_index = entry->payload_index;
-            __asm__("" : "+r"(payload_index));
             data = state->relative_offsets;
             state->current = (const u8 *)data + data[payload_index];
             ++state->next_entry;

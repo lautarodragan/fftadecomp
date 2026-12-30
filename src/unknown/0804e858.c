@@ -34,8 +34,7 @@ u32 AdvanceModeEightMenu(void *task, struct MenuControl *control, u8 *menu)
   break;
  case 0x102:
   if(ReleaseFinishedMenuResources(menu)) {
-   register u32 completed_selection asm("r0")=0xfffe;
-   asm("" : "+r" (completed_selection));
+   u32 completed_selection=0xfffe;
    *(u16 *)(menu+6)=completed_selection; control->state=0x105;
   } break;
  }

@@ -37,13 +37,11 @@ extern const u8 gPropertyBytes_08527244[];
 /* The ROM row is accessed as two individual bytes in the original. */
 #define UPDATE_MAXIMUM(number) \
     { \
-        register const u32 *item_bank asm("r2") = gItemWords_085567F0; \
+        const u32 *item_bank = gItemWords_085567F0; \
         register const u8 *property_row asm("r0"); \
         register u32 index asm("r0"); \
         u32 item, result; \
-        asm("" : "+r"(item_bank)); \
         property_row = (gPropertyBytes_08527244 + 4 * (number)); \
-        asm("" : "+r"(property_row)); \
         index = property_row[0] | ((u32)property_row[1] << 8); \
         asm("" : "+r"(index)); \
         item = item_bank[index]; \
@@ -57,7 +55,7 @@ void Source52_000261D8(u8 *context)
     u8 *descriptor;
     u8 *unit;
     u8 *type_bytes;
-    register u32 slot asm("r6") = 0;
+    u32 slot = 0;
     u32 maximum = 6;
     register u32 status asm("r8");
     u32 gate_status;
@@ -66,7 +64,6 @@ void Source52_000261D8(u8 *context)
     u32 enabled;
     u16 output_half;
 
-    asm("" : "+r"(slot));
     {
     u32 initial_result = Call_08096d7c(6);
     if (Call_080970e8(initial_result, LIVE_UNIT) != 0 &&
@@ -75,7 +72,6 @@ void Source52_000261D8(u8 *context)
     } else {
         u8 *first_destination = ROOT + 1152;
         first_destination += slot;
-        asm("" : "+r"(first_destination));
         first_type = 12;
         *first_destination = first_type;
         if ((u8)Call_080c9540(2) != 0) {
@@ -85,7 +81,7 @@ void Source52_000261D8(u8 *context)
         } else {
             ((u32 *)WORD(context, 148))[slot] = first_type;
         }
-        { register u32 next_slot asm("r0") = slot + 1; asm("" : "+r"(next_slot)); slot = (u8)next_slot; }
+        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
     }
 
     }
@@ -93,14 +89,11 @@ void Source52_000261D8(u8 *context)
     descriptor = (u8 *)Call_080c7ea4(LIVE_UNIT, 34);
     gate_status = (u8)Call_080c9540(2);
     status = gate_status;
-    asm("" : : "r"(status));
     if (gate_status != 0) {
         HALF(summary, 4)--;
     } else {
-        register u8 *phase_destination asm("r0") = ROOT + 1152;
-        asm("" : "+r"(phase_destination));
+        u8 *phase_destination = ROOT + 1152;
         phase_destination += slot;
-        asm("" : "+r"(phase_destination));
         *phase_destination = 13;
         ((u32 *)WORD(context, 148))[slot] = descriptor[1];
         if ((u8)Call_08025fdc(6) == 0 ||
@@ -108,16 +101,15 @@ void Source52_000261D8(u8 *context)
             ((u8)Call_080c95a8(13) == 1 && descriptor[1] == 30))
             ((u8 *)WORD(context, 152))[slot] = status;
         UPDATE_MAXIMUM(descriptor[1]);
-        { register u32 next_slot asm("r0") = slot + 1; asm("" : "+r"(next_slot)); slot = (u8)next_slot; }
+        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
     }
 
     if (descriptor[2] == 0) {
         HALF(summary, 4)--;
     } else {
-        register u32 disabled14 asm("r8");
-        register u8 *type_destination asm("r0");
+        u32 disabled14;
+        u8 *type_destination;
         type_destination = ROOT + 1152;
-        asm("" : "+r"(type_destination));
         type_destination += slot;
         disabled14 = 0;
         asm("" : "+r"(disabled14) : "r"(type_destination));
@@ -128,16 +120,15 @@ void Source52_000261D8(u8 *context)
             ((u8)Call_080c95a8(13) == 1 && descriptor[2] == 30))
             ((u8 *)WORD(context, 152))[slot] = disabled14;
         UPDATE_MAXIMUM(descriptor[2]);
-        { register u32 next_slot asm("r0") = slot + 1; asm("" : "+r"(next_slot)); slot = (u8)next_slot; }
+        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
     }
 
     if (descriptor[3] == 0) {
         HALF(summary, 4)--;
     } else {
-        register u32 disabled15 asm("r8");
-        register u8 *type_destination asm("r0");
+        u32 disabled15;
+        u8 *type_destination;
         type_destination = ROOT + 1152;
-        asm("" : "+r"(type_destination));
         type_destination += slot;
         disabled15 = 0;
         asm("" : "+r"(disabled15) : "r"(type_destination));
@@ -147,7 +138,7 @@ void Source52_000261D8(u8 *context)
             ((u8)Call_080c95a8(13) == 1 && descriptor[3] == 30))
             ((u8 *)WORD(context, 152))[slot] = disabled15;
         UPDATE_MAXIMUM(descriptor[3]);
-        { register u32 next_slot asm("r0") = slot + 1; asm("" : "+r"(next_slot)); slot = (u8)next_slot; }
+        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
     }
 
     unit = LIVE_UNIT;
@@ -155,15 +146,13 @@ void Source52_000261D8(u8 *context)
     if ((u8)Call_080260e0(LIVE_UNIT, &output_half) == 0) {
         HALF(summary, 4)--;
     } else {
-        register u8 *phase_destination asm("r0") = ROOT + 1152;
-        asm("" : "+r"(phase_destination));
+        u8 *phase_destination = ROOT + 1152;
         phase_destination += slot;
-        asm("" : "+r"(phase_destination));
         *phase_destination = 16;
         ((u32 *)WORD(context, 148))[slot] = output_half;
         if ((u8)Call_08025f8c(0) == 0)
             ((u8 *)WORD(context, 152))[slot] = 0;
-        { register u32 next_slot asm("r0") = slot + 1; asm("" : "+r"(next_slot)); slot = (u8)next_slot; }
+        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
     }
 
     if ((u8)Call_080c9540(2) != 0 ||
@@ -172,10 +161,8 @@ void Source52_000261D8(u8 *context)
         (u8)Call_080cd4c0(LIVE_UNIT) == 0) {
         HALF(summary, 4)--;
     } else {
-        register u8 *phase_destination asm("r0") = ROOT + 1152;
-        asm("" : "+r"(phase_destination));
+        u8 *phase_destination = ROOT + 1152;
         phase_destination += slot;
-        asm("" : "+r"(phase_destination));
         *phase_destination = 17;
         ((u32 *)WORD(context, 148))[slot] = 15;
         if ((u8)Call_08025f8c(0) == 0)
@@ -183,8 +170,7 @@ void Source52_000261D8(u8 *context)
     }
 
     {
-        register u32 raw_count asm("r0") = HALF(summary, 4);
-        asm("" : "+r"(raw_count));
+        u32 raw_count = HALF(summary, 4);
         value = raw_count;
         asm("" : "+r"(raw_count) : "r"(value));
         summary[3] = (u8)raw_count;
@@ -194,9 +180,8 @@ void Source52_000261D8(u8 *context)
     summary[2] = (u8)maximum;
     summary[0] = (u8)(28 - maximum);
     if ((u8)maximum > 10) {
-        register u32 increment asm("r0") = maximum + 245;
+        u32 increment = maximum + 245;
         /* Actual full-word displacement precedes the fresh byte read. */
-        asm("" : "+r"(increment));
         context[11] = increment + context[11];
     } else
         summary[9] &= 0xef;

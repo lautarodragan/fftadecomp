@@ -5,7 +5,7 @@
 /* Access the active IWRAM OAM bank. */
 void SetOamBank16Index(u32 next_index)
 {
-    register volatile u32 *indices __asm__("r2") = (volatile u32 *)ADDRESS_03003168;
+    volatile u32 *indices = (volatile u32 *)ADDRESS_03003168;
     u8 bank;
     /* Keep the retail base-load order before the volatile bank read. */
     __asm__ volatile ("" : "+r" (indices));

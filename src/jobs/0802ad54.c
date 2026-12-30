@@ -34,15 +34,12 @@ void SceneRegisteredRoot_0002AD54(struct Modal *modal)
   CreateMessage(modal,modal->argument1,modal->argument2,gFontA,gFontB,(s8)gStyle[modal->style.raw*4],(s8)(gStyle+1)[modal->style.raw*4],(gStyle+2)[modal->style.raw*4],(gStyle+3)[modal->style.raw*4],modal->text);
   {
   u8 orientation;
-  register void *actor __asm__("r2")=FindRecord(modal->unit_id);
-  __asm__("" : "+r"(actor));
+  void *actor=FindRecord(modal->unit_id);
   orientation=0;
   {
-   register u32 style_work __asm__("r0")=modal->style.raw;
-   register u32 style_mask __asm__("r1")=1;
-   __asm__("" : "+r"(style_work), "+r"(style_mask));
+   u32 style_work=modal->style.raw;
+   u32 style_mask=1;
    style_work &= style_mask;
-   __asm__("" : "+r"(style_work));
    if(style_work==0) orientation=1;
   }SetActor(actor,orientation);}
   SetMessageFlags(3);modal->state=3;break;
@@ -54,11 +51,9 @@ void SceneRegisteredRoot_0002AD54(struct Modal *modal)
   second=GetJobProperty(modal->job_id,modal->job_id,10);
   orientation=0;
   {
-   register u32 style_work __asm__("r0")=modal->style.raw;
-   register u32 style_mask __asm__("r1")=1;
-   __asm__("" : "+r"(style_work), "+r"(style_mask));
+   u32 style_work=modal->style.raw;
+   u32 style_mask=1;
    style_work &= style_mask;
-   __asm__("" : "+r"(style_work));
    if(style_work==0) orientation=1;
   }SetPortrait(first,second,orientation,18432);SetMessageFlags(3);modal->state=3;break;
  }

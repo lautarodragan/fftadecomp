@@ -64,8 +64,9 @@ def compare(args):
     run([*AS, str(work / 't.s'), '-o', str(work / 't.o')])
     objs = [str(work / 't.o')]
     omit = sum((['--defsym', 'OMIT_' + name + '=1'] for name in defined_symbols(work / 't.o')), [])
-    run([*AS, *omit, str(ROOT / 'asm/external_thumb_symbols.s'), '-o', str(work / 'ext.o')])
-    objs.append(str(work / 'ext.o'))
+    if not args.no_external_symbols:
+        run([*AS, *omit, str(ROOT / 'asm/external_thumb_symbols.s'), '-o', str(work / 'ext.o')])
+        objs.append(str(work / 'ext.o'))
     for i, sup in enumerate(args.sup):
         run([*AS, sup, '-o', str(work / f'sup{i}.o')])
         objs.append(str(work / f'sup{i}.o'))
@@ -140,6 +141,8 @@ def main():
     parser.add_argument('--symbol-map', help='optional JSON {name: ["thumb_set"|"set", address]}')
     parser.add_argument('--link-address', type=lambda v: int(v, 0), default=None,
                         help="link .text here instead of at ADDRESS (a module's link_address)")
+    parser.add_argument('--no-external-symbols', action='store_true',
+                        help='do not link asm/external_thumb_symbols.s (modules with external_symbols: false)')
     parser.add_argument('--trailing', type=int, default=0, help='drop this many generated alignment bytes')
     parser.add_argument('--work', default=str(ROOT / 'build/quick-match'))
     parser.add_argument('--compiler', default='agbcc', choices=['agbcc', 'old_agbcc'],

@@ -19,7 +19,6 @@ void ClearCategorySelection(u8 category)
     struct SelectionContext *context;
     struct ChoiceSlot *slot;
     /* The original address of the context cell is defined before the slot offset. */
-    __asm__("" : "+r"(context_cell));
     slot_offset = (unsigned)category * 4 + 0xA04;
     context = *context_cell;
     slot = (struct ChoiceSlot *)((u8 *)context + slot_offset);

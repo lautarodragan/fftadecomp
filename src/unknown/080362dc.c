@@ -22,8 +22,6 @@ u32 TryInitializeSceneRecordPosition(u32 selector)
         coordinate = GetSceneRecordPixelX(selected);
         {
             register u8 *scene __asm__("r1") = (u8 *)*SCENE_STATE_POINTER;
-            /* Preserve the retail pointer-load register without extra code. */
-            __asm__ volatile ("" : "+r" (scene));
             record = *(u16 **)(scene + 4);
             record[3] = coordinate + 6;
         }
@@ -32,7 +30,6 @@ u32 TryInitializeSceneRecordPosition(u32 selector)
         coordinate = GetSceneRecordPixelY(selected);
         {
             register u8 *scene __asm__("r1") = (u8 *)*SCENE_STATE_POINTER;
-            __asm__ volatile ("" : "+r" (scene));
             record = *(u16 **)(scene + 4);
             record[4] = coordinate + 4;
         }

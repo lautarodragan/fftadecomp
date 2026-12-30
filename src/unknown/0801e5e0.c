@@ -13,9 +13,8 @@ void SetCurrentCoordinates(int x,s16 y)
     struct CoordinateState *state = (struct CoordinateState *)ADDRESS_02007F40;
     state->x = x;
     {
-    register int current_y __asm__("r0") = state->y;
+    int current_y = state->y;
     /* Native materializes the signed current Y before comparing incoming Y. */
-    __asm__("" : "+r"(current_y));
     if (current_y != y) {
         state->y = y;
         changed = 1;

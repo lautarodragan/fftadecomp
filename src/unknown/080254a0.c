@@ -54,7 +54,7 @@ u32 ResolveBattleSelectionValue(void)
     case 13:
     case 14:
         {
-            register u32 selected_value asm("r0") = gActiveSelection->selected_value;
+            u32 selected_value = gActiveSelection->selected_value;
             /* This original case-owned loaded value has a distinct return phase. */
             asm("" : "+r"(selected_value));
             return selected_value;

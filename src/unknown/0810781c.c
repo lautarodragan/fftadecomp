@@ -66,7 +66,6 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
   flags=DisplayShadowControl;
   flags|=mask;
   /* Proven actual mask result / halfword-store interval; no instruction emitted. */
-  __asm__("" : "+r"(flags));
   DisplayShadowControl=flags;
   work->authored=CreateAuthoredSequence(AuthoredSequence,parent);
   work->target_sequence=CreateTargetSequence(work->target,TargetSequenceData,12,90,10,parent,90);

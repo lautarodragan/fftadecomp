@@ -42,7 +42,6 @@ extern u32 ReadDisplayedSpeed(const u8 *) __asm__("ReadUnitEquipmentValue14");
 
 #define READ_ROW(GETTER, OFFSET) \
     shifted = (u32)GETTER(unit) << 16; \
-    __asm__("" : "+r"(shifted)); \
     previous = *(s16 *)(gPreviewContext + (OFFSET)); \
     value = shifted >> 16; \
     comparison = (s32)shifted >> 16; \
@@ -55,16 +54,13 @@ extern u32 ReadDisplayedSpeed(const u8 *) __asm__("ReadUnitEquipmentValue14");
 
 #define GLOBAL_STRIDE_ROW(GETTER, OFFSET, X, Y, BASE, DIGITS) do { \
     ROW_VALUES; \
-    register u8 *renderer __asm__("r1"); \
-    register u32 output_stride __asm__("r1"); \
+    u8 *renderer; \
+    u32 output_stride; \
     READ_ROW(GETTER, OFFSET); \
     destination = GetPreviewTilePosition(3, 1, X, Y); \
     renderer = gTileRenderers; \
-    __asm__("" : "+r"(renderer)); \
     output_stride = renderer[268]; \
-    __asm__("" : "+r"(output_stride)); \
     output_value = value; \
-    __asm__("" : "+r"(output_value)); \
     RenderPreviewNumber(destination, output_stride, BASE, output_value, \
                         DIGITS, 0, attributes); \
 } while (0)
@@ -74,7 +70,6 @@ extern u32 ReadDisplayedSpeed(const u8 *) __asm__("ReadUnitEquipmentValue14");
     READ_ROW(GETTER, OFFSET); \
     destination = GetPreviewTilePosition(0, 1, X, Y); \
     output_value = value; \
-    __asm__("" : "+r"(output_value)); \
     RenderPreviewNumber(destination, 32, BASE, output_value, DIGITS, 0, attributes); \
 } while (0)
 
@@ -82,12 +77,10 @@ void RenderEquipmentPreviewStats(u8 *) __asm__("CoreScene34_0007614C");
 
 void RenderEquipmentPreviewStats(u8 *unit)
 {
-    register const u16 *source __asm__("r0") = gPreviewTemplate;
-    register u8 *renderer __asm__("r1");
+    const u16 *source = gPreviewTemplate;
+    u8 *renderer;
 
-    __asm__("" : "+r"(source));
     renderer = gTileRenderers;
-    __asm__("" : "+r"(renderer));
     CopyPreviewTemplate(source, *(u16 **)(renderer + 256), 192, 254);
 
     GLOBAL_STRIDE_ROW(ReadDisplayedMove, PREVIEW_PREVIOUS_MOVE_OFFSET, 6, 1, 100, 1);

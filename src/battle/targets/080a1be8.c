@@ -65,7 +65,6 @@ s32 StepBattleDirectionChoice(
     next_direction = (s8)choice->direction;
     first_mask = pressed & DIRECTION_CHOICE_DOWN;
     /* This first directional condition precedes the preserved old snapshot. */
-    asm ("" : : "r" (first_mask));
     old_direction = next_direction;
     if (first_mask) next_direction = 0;
     if (pressed & DIRECTION_CHOICE_LEFT) next_direction = 1;
@@ -105,8 +104,6 @@ s32 StepBattleDirectionChoice(
         /* Current step is the actual fullword input of the reversal. */
         asm ("" : "+r" (step));
         previous_offset = choice->animation_offset;
-        /* Original R7 snapshot is live only from the byte load to this sum. */
-        asm ("" : "+r" (previous_offset));
         offset = step + previous_offset;
         choice->animation_offset = offset;
         if ((s8)step > 0) {

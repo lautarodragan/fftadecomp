@@ -101,25 +101,20 @@ u32 AdvanceActorTargetApproachSequence(TaskNode *parent, EventRecord *event,
     case 259: {
         u8 thresholds[3];
         DefinitionRamp *x_ramp, *y_ramp;
-        register DefinitionRamp *prepared_x __asm__("r5");
-        register DefinitionRamp *prepared_y __asm__("r4");
+        DefinitionRamp *prepared_x;
+        DefinitionRamp *prepared_y;
         void **children;
         u8 index;
         u32 zero;
         void *resource;
         CopyBytes(thresholds, ThresholdSource, 3);
         prepared_x = &work->x_ramp;
-        __asm__("" : "+r"(prepared_x));
         AdvanceDefinitionRamp(prepared_x);
         prepared_y = &work->y_ramp;
-        __asm__("" : "+r"(prepared_y));
         AdvanceDefinitionRamp(prepared_y);
         SetResourceCoordinates(work->primary_resource, (s16)prepared_x->value,
                                (s16)prepared_y->value, 0);
         index = 0;
-        /* Actual preparation pointers survive the three calls in R5/R4;
-         * their separate snapshots remain live across the following loop. */
-        __asm__("" : "+r"(prepared_x), "+r"(prepared_y));
         x_ramp = prepared_x;
         y_ramp = prepared_y;
         children = work->children;

@@ -29,7 +29,7 @@ void InitializeBattleCoordinateTransition(struct BattleCoordinateTransition *sta
     s32 delta_x, delta_y;
     s32 signed_offset_x = offset_x;
     s32 signed_offset_y = offset_y;
-    register u16 *projected_y_out asm("r6");
+    u16 *projected_y_out;
     register u16 *current_y_out asm("r5");
 
     /* These signed values are live across the projection, not extended afterward. */
@@ -46,7 +46,6 @@ void InitializeBattleCoordinateTransition(struct BattleCoordinateTransition *sta
     if (state->step == 0)
         state->step = 256;
     current_y_out = &current.y;
-    asm("" : "+r"(current_y_out));
     ReadCurrentCoordinates(&current.x, current_y_out);
     state->saved_x = current.x;
     state->saved_y = *current_y_out;

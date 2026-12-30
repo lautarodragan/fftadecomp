@@ -43,7 +43,6 @@ void CoreFrontier_0002F400(u32 allocation_bytes)
     ClearPairContextCell(allocation, 4696);
     before_count = BattlePairContextCell;
     count_base = BattlePairWorkRam;
-    asm("" : "+r"(count_base));
     before_count->row_limit = count_base[0x3c32];
     after_count = BattlePairContextCell;
     after_count->x = 1;

@@ -41,9 +41,9 @@ TaskNode *CreateDefinitionTaskRequest(u16 definition_id, void *owner, u32 argume
     event.argument = argument;
     event.flags = 0;
     if (definition_id <= 0x155) {
-        register const struct TaskDefinition *base __asm__("r1");
-        register u32 index __asm__("r0");
-        register const struct TaskDefinition *definition __asm__("r0");
+        const struct TaskDefinition *base;
+        u32 index;
+        const struct TaskDefinition *definition;
         if ((u8)IsDefinitionUnitGateBlocked(owner, definition_id) != 0)
             event.flags = 2;
         variant = (u8)HasRecordFlagBitThree(owner);
@@ -52,28 +52,22 @@ TaskNode *CreateDefinitionTaskRequest(u16 definition_id, void *owner, u32 argume
         /* The verified standard arm holds base in r1 and index in r0.
          * Branch-local bindings preserve those lifetimes with defined values. */
         base = StandardDefinitions;
-        __asm__("" : "+r" (base));
         index = (u32)definition_id - 1;
         /* Keep the original named table and subtract-before-scale index.
          * Defined read/write index and read-only base emit no instructions. */
-        __asm__("" : "+r" (index) : "r" (base));
         /* The final address reuses the offset register, offset first. */
         definition = (const struct TaskDefinition *)(index * 8 + (u32)base);
-        __asm__("" : "+r" (definition));
         callback = definition->callback;
         payload_size = definition->payload_size;
     } else {
-        register const struct TaskDefinition *base __asm__("r0");
-        register u32 index __asm__("r1");
-        register const struct TaskDefinition *definition __asm__("r1");
+        const struct TaskDefinition *base;
+        u32 index;
+        const struct TaskDefinition *definition;
         /* The extended arm instead holds base in r0 and index in r1. */
         base = ExtendedDefinitions;
-        __asm__("" : "+r" (base));
         index = (u32)definition_id - 0x156;
-        __asm__("" : "+r" (index) : "r" (base));
         /* The final address reuses the offset register, offset first. */
         definition = (const struct TaskDefinition *)(index * 8 + (u32)base);
-        __asm__("" : "+r" (definition));
         callback = definition->callback;
         payload_size = definition->payload_size;
         if (definition_id == 0x159) {

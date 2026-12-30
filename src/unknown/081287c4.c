@@ -33,7 +33,7 @@ u32 CoreRegion_001287C4(void *task, Descriptor *descriptor, Payload *payload)
  case 0: {
   s16 current[2];
   s16 *current_values;
-  register s16 *query_first __asm__("r0");
+  s16 *query_first;
   s32 dx, dy;
   s32 divisor;
   Motion *motion;

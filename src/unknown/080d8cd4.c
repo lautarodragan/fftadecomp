@@ -12,7 +12,7 @@ u32 QueryRecordPositionBoundary(void *handle)
 {
     union PositionPair pair;
     register s16 *first __asm__("r4")=&pair.half[0];
-    register s16 *second __asm__("r5")=&pair.half[1];
+    s16 *second=&pair.half[1];
     s8 *record;
     s32 y;
     __asm__("" : "+r"(first), "+r"(second));

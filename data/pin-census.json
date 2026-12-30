@@ -1,0 +1,2101 @@
+{
+ "schema": "pin-census-v1",
+ "generated": "2026-12-30",
+ "tool": "tools/minimize_pins.py",
+ "note": "Register pins and empty asm barriers left in selected sources after greedy removal (each module stays exact). Pins that feed instruction-bearing asm are not counted.",
+ "sources": [
+  {
+   "source": "src/battle/08025f8c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/battle/08025fdc.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/battle/080269d8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/battle/08097f04.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/080a0254.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/080b336c.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 3
+  },
+  {
+   "source": "src/battle/080c1c38.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/080c4e78.c",
+   "remaining": 8,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 2
+  },
+  {
+   "source": "src/battle/080e87c0.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 3
+  },
+  {
+   "source": "src/battle/0813158c.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/08132268.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/battle/abilities/0807d96c.c",
+   "remaining": 31,
+   "status": "measured",
+   "pins": 19,
+   "barriers": 12
+  },
+  {
+   "source": "src/battle/actions/080aa29c.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 0
+  },
+  {
+   "source": "src/battle/actions/080e13a8.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 3
+  },
+  {
+   "source": "src/battle/coordinates/0809caf4.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 3
+  },
+  {
+   "source": "src/battle/effect-predicates-and-values/08131780.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/battle/equipment/080caba8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/reaction-eligibility/0812e6e0.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 9
+  },
+  {
+   "source": "src/battle/selection/080bd8cc.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/battle/targets/080a1be8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/engine/resources/dictionary/decode_entry_to_active_buffer.c",
+   "remaining": 22,
+   "status": "measured",
+   "pins": 17,
+   "barriers": 5
+  },
+  {
+   "source": "src/engine/tasks/080207f4.c",
+   "remaining": 10,
+   "status": "measured",
+   "pins": 8,
+   "barriers": 2
+  },
+  {
+   "source": "src/graphics/0800de70.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 3
+  },
+  {
+   "source": "src/graphics/08068620.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/graphics/actors/080aa894.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/graphics/display/08000718.c",
+   "remaining": 1,
+   "status": "not measured: quick_match cannot build this module alone",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/graphics/display/080d9f60.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 3
+  },
+  {
+   "source": "src/graphics/display/0811435c.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 3
+  },
+  {
+   "source": "src/graphics/display/0813dd58.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/graphics/display/0813f438.c",
+   "remaining": 10,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 4
+  },
+  {
+   "source": "src/graphics/dma/080007c8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/graphics/tilemap/0802979c.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/items/08027800.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/items/0806779c.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 3
+  },
+  {
+   "source": "src/items/0806ed30.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/jobs/080261d8.c",
+   "remaining": 11,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 4
+  },
+  {
+   "source": "src/jobs/08026580.c",
+   "remaining": 21,
+   "status": "measured",
+   "pins": 12,
+   "barriers": 9
+  },
+  {
+   "source": "src/jobs/08026d44.c",
+   "remaining": 8,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 1
+  },
+  {
+   "source": "src/jobs/0805abb0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/jobs/08070604.c",
+   "remaining": 16,
+   "status": "not measured: quick_match cannot build this module alone",
+   "pins": 6,
+   "barriers": 10
+  },
+  {
+   "source": "src/jobs/08087c5c.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 2
+  },
+  {
+   "source": "src/jobs/0809966c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/jobs/0809ccd4.c",
+   "remaining": 11,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 4
+  },
+  {
+   "source": "src/jobs/080bb5c4.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 5
+  },
+  {
+   "source": "src/jobs/0812d474.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/libraries/ascii/character_classes_and_case.c",
+   "remaining": 5,
+   "status": "not measured: shared by several modules",
+   "pins": 2,
+   "barriers": 3
+  },
+  {
+   "source": "src/menus/08054314.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/menus/08135b40.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 2
+  },
+  {
+   "source": "src/menus/details/0806e66c.c",
+   "remaining": 11,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 4
+  },
+  {
+   "source": "src/menus/items/0802b164.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 4
+  },
+  {
+   "source": "src/menus/rows/0803ff9c.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 0
+  },
+  {
+   "source": "src/menus/rows/08040b70.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 0
+  },
+  {
+   "source": "src/menus/save/0813b6a4.c",
+   "remaining": 7,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 2
+  },
+  {
+   "source": "src/menus/units/update_unit_preview_choice_menu.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/missions/08009ff8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/missions/080241b4.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/missions/0805daa8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/missions/080eb740.c",
+   "remaining": 13,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 6
+  },
+  {
+   "source": "src/missions/08119d74.c",
+   "remaining": 14,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 9
+  },
+  {
+   "source": "src/missions/0812260c.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/missions/rewards-and-live-record-outcomes/08045df4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/saves/08023af4.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/saves/0802de58.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 0
+  },
+  {
+   "source": "src/saves/08124f24.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/saves/storage/read_validate_encoded_save_image.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/story/08030200.c",
+   "remaining": 12,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 6
+  },
+  {
+   "source": "src/story/0811ef58.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/story/scene/080d3bd0.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/text/0801920c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08001bbc.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001bd4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001bec.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001c04.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001c1c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001c34.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001c4c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08001c64.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08002b68.c",
+   "remaining": 2,
+   "status": "not measured: shared by several modules",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080032f8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08003454.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080038c8.c",
+   "remaining": 4,
+   "status": "not measured: shared by several modules",
+   "pins": 0,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/08006ab8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08007a4c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08007a60.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08007ad0.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08007c84.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/08009394.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0800977c.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080099c4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08009a90.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0800c4b4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0800c720.c",
+   "remaining": 15,
+   "status": "measured",
+   "pins": 10,
+   "barriers": 5
+  },
+  {
+   "source": "src/unknown/0800c804.c",
+   "remaining": 29,
+   "status": "measured",
+   "pins": 23,
+   "barriers": 6
+  },
+  {
+   "source": "src/unknown/080107d4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08010884.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08010dd0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08011484.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080120f0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08012c30.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08013434.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08013e9c.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08016e4c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08016e88.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08017180.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08017e80.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080190a8.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0801cd08.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0801d8b8.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0801d8e8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0801d938.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08021378.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08021da8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08021e3c.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08022f00.c",
+   "remaining": 8,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080230bc.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/08023dbc.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080254a0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08025dc8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080273dc.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 9,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080280f4.c",
+   "remaining": 20,
+   "status": "measured",
+   "pins": 16,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/08028434.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08028970.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08028bdc.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08028c34.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08029544.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0802995c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08029dd4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0802b8e8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0802be40.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0802c270.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0802c398.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/0802c8c4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0802d0b0.c",
+   "remaining": 11,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 5
+  },
+  {
+   "source": "src/unknown/0802d550.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0802e008.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0802e160.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0802f4f4.c",
+   "remaining": 7,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0802fc74.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080301b0.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08035a68.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08035bd4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08035d00.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0803616c.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080362a4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080362dc.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08036350.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080363c0.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08036440.c",
+   "remaining": 23,
+   "status": "not changed: a data policy pins the compiler assembly",
+   "pins": 13,
+   "barriers": 10
+  },
+  {
+   "source": "src/unknown/0803652c.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08036584.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08038524.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08038b58.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08039d1c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0803d290.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0803e1c0.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0803e2e0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08042b70.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08044d90.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08045b04.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0804a2e4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0804c044.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0804dd54.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0804ebd0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0804f28c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0804f948.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080502ec.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080503e4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08050844.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0805093c.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08050a8c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080535e8.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080541b0.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08057388.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0805e924.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0805f708.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0805fb9c.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/08065b58.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080665b0.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08066ad0.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/08066c98.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08068548.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0806b460.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0806d590.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0806e960.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0806f2e0.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08070120.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080725b8.c",
+   "remaining": 76,
+   "status": "measured",
+   "pins": 51,
+   "barriers": 25
+  },
+  {
+   "source": "src/unknown/08073254.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 8,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080734cc.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080735e0.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08074908.c",
+   "remaining": 16,
+   "status": "measured",
+   "pins": 10,
+   "barriers": 6
+  },
+  {
+   "source": "src/unknown/08074ce8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08074dc4.c",
+   "remaining": 18,
+   "status": "measured",
+   "pins": 10,
+   "barriers": 8
+  },
+  {
+   "source": "src/unknown/08074fa4.c",
+   "remaining": 7,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080750d8.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080751ac.c",
+   "remaining": 16,
+   "status": "measured",
+   "pins": 11,
+   "barriers": 5
+  },
+  {
+   "source": "src/unknown/08076420.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0807bcd8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0807dc24.c",
+   "remaining": 20,
+   "status": "measured",
+   "pins": 13,
+   "barriers": 7
+  },
+  {
+   "source": "src/unknown/08080e00.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080845b4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08085678.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08085820.c",
+   "remaining": 10,
+   "status": "measured",
+   "pins": 8,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08087160.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08087b30.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/08088f5c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0808aaf0.c",
+   "remaining": 7,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0808c354.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0808c630.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0808f638.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0808f848.c",
+   "remaining": 15,
+   "status": "measured",
+   "pins": 11,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/080922cc.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080993f4.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0809a2d8.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0809b6d0.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0809d98c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0809dcc4.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0809e8f8.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/080a39f8.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080a5a7c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080a8194.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080a83a4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080a8430.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080a925c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080a9d18.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080b4ff8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080bbd34.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080bcdf8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080bdb9c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c286c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c72e4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c72f8.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c7378.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c738c.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080c83cc.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080cecf4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080ced34.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080d3a50.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080d3a88.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080d48dc.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080d5c20.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080d6530.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080d8924.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080d8cd4.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080dc224.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080dd4d4.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080de074.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080e4054.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080e4cf4.c",
+   "remaining": 8,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 4
+  },
+  {
+   "source": "src/unknown/080e6590.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 5,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080e7130.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080e8384.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080e8d40.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080e9920.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080ea4a0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080ead88.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080eafc8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080eb1d4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080eeb50.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 6,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/080ef484.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080f0594.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/080f0ef4.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/080f38c4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080f9094.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080f9838.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/080fc504.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/081004b8.c",
+   "remaining": 4,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/0810533c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08105930.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0810781c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0810faf8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08111c7c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08112594.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08113ce0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/081168b4.c",
+   "remaining": 7,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 6
+  },
+  {
+   "source": "src/unknown/081179b4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08118d20.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08119914.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0811f5e0.c",
+   "remaining": 6,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/08122b50.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 3,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08122d74.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 2,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08122ec0.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08122f8c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/081234fc.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08123c58.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/081242a0.c",
+   "remaining": 5,
+   "status": "measured",
+   "pins": 4,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08127b80.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08127bc4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08127c10.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/081287c4.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 3
+  },
+  {
+   "source": "src/unknown/081310b4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/081310e4.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08131694.c",
+   "remaining": 2,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/0813c0ec.c",
+   "remaining": 9,
+   "status": "measured",
+   "pins": 7,
+   "barriers": 2
+  },
+  {
+   "source": "src/unknown/08147fd8.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/08148830.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 0
+  },
+  {
+   "source": "src/unknown/0814914c.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/unknown/08149268.c",
+   "remaining": 1,
+   "status": "measured",
+   "pins": 0,
+   "barriers": 1
+  },
+  {
+   "source": "src/worldmap/locations/08044e44.c",
+   "remaining": 3,
+   "status": "measured",
+   "pins": 1,
+   "barriers": 2
+  }
+ ]
+}

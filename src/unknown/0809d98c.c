@@ -22,7 +22,7 @@ apply_values:
     if (matched != 0) {
         s32 signed_first = (s16)first;
         u8 *owned = matched->owned;
-        register u32 second_value __asm__("r3") = second;
+        u32 second_value = second;
         /* Only the store phase needs this observed R3 value.
            Initialized read-only allocation constraint; no emitted instruction. */
         asm("" : : "r"(second_value));

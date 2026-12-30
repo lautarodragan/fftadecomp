@@ -58,9 +58,7 @@ void BuildEligibleEquipmentChoices(struct ItemListContext *context)
         }
     }
     {
-        /* The actual R1 snapshot precedes storage narrowing and stays live
-         * through the independent halfword count test. */
-        register s32 visible_count asm("r1") = choice_count;
+        s32 visible_count = choice_count;
         asm("" : "+r" (visible_count));
         list->count = choice_count;
         if (list->count <= 5) {

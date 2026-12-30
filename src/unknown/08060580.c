@@ -15,11 +15,9 @@ u16 ResolveMenuContentId(u8 *context,u16 row) {
    struct ContentContext *root=gContentContext;
    int index=(s16)row-2;
    u8 *entry;
-   __asm__("" : "+r"(root), "+r"(index));
    entry=root->entries[index+root->origin];
    if(entry==0 || entry[0]==0) result=gMenuContentIds[64]+1;
    else {
-    __asm__("" : "+r"(entry));
     result=MapMenuEntryId(entry[0])+1;
    }
   } else result=gMenuContentIds[67]+1;

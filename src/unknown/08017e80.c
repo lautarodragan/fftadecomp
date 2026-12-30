@@ -30,7 +30,7 @@ void DrawManagedSelectionPhase(struct SelectionPhaseWidget *widget)
     u32 flags;
     u8 plain;
     {
-        register struct SelectionPhaseWidget *captured asm("r3") = widget;
+        struct SelectionPhaseWidget *captured = widget;
         /* Preserve the branch-specific object alias captured before flags. */
         asm("" : "+r" (captured));
         draw_widget = captured;
@@ -38,8 +38,7 @@ void DrawManagedSelectionPhase(struct SelectionPhaseWidget *widget)
     flags = widget->flags;
     asm("" : "+r" (flags));
     {
-        register u32 plain_mask asm("r0") = flags & 4;
-        asm("" : "+r" (plain_mask));
+        u32 plain_mask = flags & 4;
         plain = plain_mask;
     }
     if (plain != 0) {
@@ -51,7 +50,6 @@ void DrawManagedSelectionPhase(struct SelectionPhaseWidget *widget)
     } else {
         u32 horizontal = flags & 8;
         u32 x_offset;
-        asm("" : "+r" (horizontal));
         x_offset = 0;
         if (horizontal != 0)
             x_offset = 24;

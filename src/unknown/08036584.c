@@ -8,10 +8,10 @@ extern void UpdateSceneSelectorRecordFields(u32 selector_value);
 void UpdateCurrentSceneSelectorValue(u32 selector_value)
 {
     register u32 selector __asm__("r4") = selector_value;
-    register volatile u8 *current __asm__("r1");
-    register u32 offset __asm__("r0");
+    volatile u8 *current;
+    u32 offset;
     register u32 previous __asm__("r2");
-    register u32 mask __asm__("r0");
+    u32 mask;
 
     /* Keep the original byte truncation after copying the argument to r4. */
     __asm__ volatile ("" : "+r" (selector));
@@ -19,9 +19,7 @@ void UpdateCurrentSceneSelectorValue(u32 selector_value)
     UpdateSceneSelectorRecordFields(selector);
 
     current = gSaveData;
-    __asm__ volatile ("" : "+r" (current));
     offset = 0x2e54;
-    __asm__ volatile ("" : "+r" (offset));
     current += offset;
 
     selector &= 0x1f;
@@ -29,7 +27,6 @@ void UpdateCurrentSceneSelectorValue(u32 selector_value)
     mask = 32;
     __asm__ volatile ("" : "+r" (mask));
     mask = (u32)-mask;
-    __asm__ volatile ("" : "+r" (mask));
     mask &= previous;
     mask |= selector;
     *current = (u8)mask;

@@ -168,7 +168,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         /* The original enters the next polling stage in this same call. */
     case 263: {
         u32 delay;
-        register u32 raw_delay __asm__("r0");
+        u32 raw_delay;
         void *cell;
         u32 parity, flags, byte_offset;
         TaskNode *motion;
@@ -177,7 +177,6 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
         raw_delay=(u32)work->delay-1;
         work->delay=raw_delay;
         /* Publish the byte before capturing the complete LOW8 call value. */
-        __asm__("" : "+r"(raw_delay));
         delay=(u8)raw_delay;
         if(delay!=0) break;
         cell=GetAlternatingTarget(work->record,work->ordinal);

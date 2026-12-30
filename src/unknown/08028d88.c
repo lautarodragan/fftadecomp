@@ -25,7 +25,7 @@ u32 FinishManagedSelectionTransitionIfReady(void *state)
     struct ManagedWidget *primary;
     struct ManagedWidget *secondary;
     struct ManagedSelectionWorkspace **workspace;
-    register struct BattleModeRecord *mode_record asm("r0");
+    struct BattleModeRecord *mode_record;
 
     primary = (struct ManagedWidget *)((u32)state + 88);
     secondary = (struct ManagedWidget *)((u32)state + 108);
@@ -33,7 +33,6 @@ u32 FinishManagedSelectionTransitionIfReady(void *state)
         return 0;
     /* Retail materializes the first argument before the shared cell address. */
     mode_record = (struct BattleModeRecord *)ADDRESS_0200F3AC;
-    asm("" : "+r" (mode_record));
     workspace = (struct ManagedSelectionWorkspace **)ADDRESS_0200F438;
     RestoreManagedBattleRecordMode(mode_record,
                                   (*workspace)->saved_input_mode);

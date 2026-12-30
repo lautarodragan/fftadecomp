@@ -32,17 +32,16 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  u8 child_event[28];
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch(phase){
  case 0:{
   u16 captured_variant=event->variant;
   void *owner;
-  register u32 variant __asm__("r0");
+  u32 variant;
   work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;__asm__("" : "+r"(variant));
+  variant=(u8)captured_variant;
   if(variant!=0)break;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,5,4,(const void *)variant,parent);
   break;
@@ -55,9 +54,9 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
   }else{work->fade=CreateDefinitionFadeTask(1,30,parent);++event->phase;}
   break;
  case 257:{
-  register TaskNode *cleared __asm__("r1");
+  TaskNode *cleared;
   work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  cleared=PollDefinitionFadeTask(work->fade);__asm__("" : "+r"(cleared));
+  cleared=PollDefinitionFadeTask(work->fade);
   work->fade=cleared;if(cleared!=0)break;
   PlaceDefinitionResource(gResource,1,3,0,(s32)cleared,(u32)cleared);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -74,19 +73,19 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
   break;
  case 259:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   /* Unlike the guarded EA4A0 timer, zero entry wraps and is published here. */
   if(--work->timer!=0)break;
   mask=ReadDisplayHighMaskWord(3);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));*shadow=previous&~mask;
+  previous=*shadow;*shadow=previous&~mask;
   work->fade=CreateDefinitionFadeTask(0,30,parent);
   ClearRelatedRecordFlags(work->owner);
   BeginDefinitionControlRelease(work->control);
   ++event->phase;break;
  }
  case 260:{
-  register TaskNode *cleared __asm__("r5");
-  cleared=PollDefinitionFadeTask(work->fade);__asm__("" : "+r"(cleared));
+  TaskNode *cleared;
+  cleared=PollDefinitionFadeTask(work->fade);
   work->fade=cleared;if(cleared!=0)break;
   if(IsTaskStateTwo(work->child)==0)break;
   RemoveCurrentGroupTask(work->child);work->child=cleared;

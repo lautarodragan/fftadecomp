@@ -66,7 +66,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         payload->unit = request->unit;
         payload->flags = request->flags;
         {
-            register u32 initial_x __asm__("r2") = (u16)-136;
+            u32 initial_x = (u16)-136;
             register u32 origin_value __asm__("r3");
             register u16 *horizontal __asm__("r0");
             /* Lower the original halfword stores directly, without a separate signed member temporary. */
@@ -130,7 +130,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         DrawPrimaryContents(payload);
     write_both:
         {
-            register u16 *horizontal __asm__("r2") = gLayer2.horizontal;
+            u16 *horizontal = gLayer2.horizontal;
             u32 x_offset = (u16)payload->x;
             register u32 origin_value __asm__("r3") = 512;
             horizontal_origin = origin_value;
@@ -146,7 +146,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         payload->secondary_x += 18;
         {
             register u32 initial_index __asm__("r0") = payload->transfer_index;
-            register u32 initial_count __asm__("r1") = payload->transfer_count;
+            u32 initial_count = payload->transfer_count;
             /* These are the original pre-call count operands, not a cached post-call limit. */
             __asm__("" : "+r"(initial_index) : "r"(initial_count));
             if (initial_index < initial_count) {
@@ -155,7 +155,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
             payload->source += payload->transfer_bytes;
             payload->destination += payload->transfer_bytes;
             {
-                register u32 advanced_index __asm__("r0") = ++payload->transfer_index;
+                u32 advanced_index = ++payload->transfer_index;
                 register u32 current_count __asm__("r2") = payload->transfer_count;
                 /* The queue/copy helper may replace the live count; obtain it again. */
                 __asm__("" : "+r"(advanced_index) : "r"(current_count));

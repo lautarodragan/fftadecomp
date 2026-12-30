@@ -30,9 +30,7 @@ void InitializeMenuOverlayWindow(void)
     {
         u32 old_flags = window[28];
         register u32 enable_mask __asm__("r0") = 1;
-        __asm__("" : "+r"(enable_mask));
         enable_mask |= old_flags;
-        __asm__("" : "+r"(enable_mask));
         window[28] = (u8)enable_mask;
     }
     AdvanceOverlayWindow(window,descriptor->advance);

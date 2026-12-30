@@ -34,9 +34,9 @@ void RefreshUnitTaskRecord(struct BattleUnit *unit)
     struct UnitTaskContext *root = gUnitTaskContext;
     struct RecordState *state = &root->records;
     u16 *palette;
-    register u32 palette_index asm("r1");
-    register MemoryCopy *copy_slot asm("r2");
-    register u8 *destination asm("r0");
+    u32 palette_index;
+    MemoryCopy *copy_slot;
+    u8 *destination;
     state->property = ReadUnitRecordPropertyAndSlot(unit, &state->palette_selector);
     if (unit->flags & 1) {
         const u16 *source = GetUnitPalette(state->palette_selector);
@@ -44,18 +44,13 @@ void RefreshUnitTaskRecord(struct BattleUnit *unit)
         TransformPalette(source, palette, 16, 153);
         /* Retail keeps the initialized palette ordinal in R1 through its byte store. */
         palette_index = 9;
-        asm("" : "+r" (palette_index));
         state->palette_selector = palette_index;
         /* The observed callback-cell address precedes the independent offset shift. */
         copy_slot = &gMemoryCopy;
-        asm("" : "+r" (copy_slot));
         /* The same R1 then holds the byte offset before the destination base load. */
         palette_index <<= 5;
-        asm("" : "+r" (palette_index));
         destination = (u8 *)gUnitTaskPalettes;
-        asm("" : "+r" (destination));
         destination += palette_index;
-        asm("" : "+r" (destination));
         (*copy_slot)(destination, palette, 32);
     }
     state->entry = CreateOrRefreshRecord(state->group, state->entry, 0, 20, state->property, 0, 0);

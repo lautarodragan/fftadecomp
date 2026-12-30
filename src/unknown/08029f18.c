@@ -19,9 +19,7 @@ void RenderNativeCurrencyDelta(u32 delta,struct NativeCurrencySurface *surface,
     s32 index;
     u16 *destination;
     {
-        register u16 *entry_buffer __asm__("r2") = requested_buffer;
-        /* Consume the initialized incoming R2 value after formal normalization. */
-        __asm__("" : "+r" (entry_buffer));
+        u16 *entry_buffer = requested_buffer;
         buffer = entry_buffer;
     }
     if (!buffer)

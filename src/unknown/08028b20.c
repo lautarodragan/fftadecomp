@@ -51,25 +51,21 @@ u32 RestoreCachedSelectionAndRestart(struct SelectionPayloadView *payload)
 {
     if (gManagedSelection->cache_active != 0) {
         struct CachedSelection *cached = &gManagedSelection->cached[payload->cache_slot];
-        register struct SelectionRestartGateView *gate __asm__("r1") =
+        struct SelectionRestartGateView *gate =
             (struct SelectionRestartGateView *)((u8 *)payload + 128);
         u16 next_option;
         /* The native cursor prepares the +128 gate before reading the cache. */
-        __asm__("" : "+r"(gate));
         next_option = (u16)(cached->option + 1);
         if (gate->next_mode != 0 && gate->expected_option == next_option) {
             u32 selected_choice = cached->choice;
             u32 selected_option;
             struct SelectionCacheValuesView *values;
-            register u8 *option_target __asm__("r1");
+            u8 *option_target;
             /* Read the choice before moving the native address cursor. */
-            __asm__("" : "+r"(selected_choice), "+r"(gate));
             values = (struct SelectionCacheValuesView *)((u8 *)gate - 46);
             values->choice = selected_choice;
             selected_option = cached->option;
             option_target = &values->option;
-            /* Keep the real byte destination in R1 after the option read. */
-            __asm__("" : "+r"(option_target) : "r"(selected_option));
             *option_target = selected_option;
             SetSelectionControlMode_08017508(payload->control_prefix, 16);
             BeginManagedSelectionMode_080253B0(payload->next_mode, payload->parent);

@@ -28,7 +28,6 @@ void WriteNativeWindowDescriptorSpans(struct NativeWindowTileContext *window,u16
         }
         /* Preserve the ordinary projection before its actual count carrier. */
         position=start;
-        asm("" : "+r"(position));
         if((s32)width>(s32)(used+1)) {
             u16 *base;
             u32 tile_work;
@@ -75,7 +74,6 @@ void WriteNativeWindowDescriptorSpans(struct NativeWindowTileContext *window,u16
         }
         /* Preserve the ordinary projection before its actual count carrier. */
         position=start;
-        asm("" : "+r"(position));
         if((s32)width>(s32)(used+span+1)) {
             u16 *base;
             u32 tile_work;

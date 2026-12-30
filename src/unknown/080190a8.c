@@ -38,9 +38,7 @@ u32 WriteMissionProperty47OrDefaultText(u8 *output)
     u32 property_46;
 
     context = TEXT_CONTEXT;
-    asm("" : "+r"(context));
     selected_record = context->selected_record;
-    asm("" : "+r"(selected_record));
     mission_id = selected_record
         ? SELECTED_MISSION_ID(selected_record)
         : context->fallback_mission_id;
@@ -49,9 +47,7 @@ u32 WriteMissionProperty47OrDefaultText(u8 *output)
     /* Only the selected path masks the ID; the fallback stays full u16. */
     if ((u16)property_46 != 0) {
         context = TEXT_CONTEXT;
-        asm("" : "+r"(context));
         selected_record = context->selected_record;
-        asm("" : "+r"(selected_record));
         mission_id = selected_record
             ? SELECTED_MISSION_ID(selected_record)
             : context->fallback_mission_id;

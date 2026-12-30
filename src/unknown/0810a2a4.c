@@ -21,13 +21,12 @@ u32 RemainingBand43_0010A2A4(Task *task,Event *event,Work *work)
  case 1:break;
  case 256: {
   unsigned bit;
-  register unsigned flags __asm__("r3");
-  register void *record __asm__("r0");
-  register const void *sequence __asm__("r1");
+  unsigned flags;
+  void *record;
+  const void *sequence;
   work->positioned=positioned(work->x,work->y,0,1,3,work->opaque16,(const void *)ADDRESS_083A1AD4,task);
   bit=work->mode&1;flags=2;if(bit)flags=4;
   record=work->record;sequence=(const void *)ADDRESS_083A1B1C;
-  __asm__("" : "+r"(record), "+r"(sequence), "+r"(flags));
   flags|=8;
   work->effect=create(record,sequence,12,30,flags,task,30);
   event->state++;break;

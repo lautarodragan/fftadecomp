@@ -3,18 +3,15 @@
 
 static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struct Record *record)
 {
-    register struct Record *sought asm("r5")=record;
-    register int index asm("r2")=0;
+    struct Record *sought=record;
+    int index=0;
     register u8 *count_address asm("r0");
-    register int count asm("r1");
+    int count;
     register u8 *saved_count_address asm("r4");
-    register struct WeightedEntry *cursor asm("r1");
-    asm("" : "+r"(sought), "+r"(index));
+    struct WeightedEntry *cursor;
     count_address=&list->count;
     count=*count_address;
-    asm("" : "+r"(count) : "r"(count_address));
     saved_count_address=count_address;
-    asm("" : : "r"(saved_count_address), "r"(count));
     if (index<count) {
         int retained_bound=count;
         cursor=list->entries;
@@ -26,16 +23,13 @@ static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struc
     }
     cursor=0;
 found:
-    asm("" : "+r"(cursor));
     if (!cursor) {
-        register u32 old_count asm("r0")=*saved_count_address;
+        u32 old_count=*saved_count_address;
         asm("" : "+r"(old_count));
         *saved_count_address=old_count+1;
         old_count=(u32)(u8)old_count*8;
-        asm("" : "+r"(old_count));
         {
-            register u8 *append_base asm("r2")=(u8 *)list;
-            asm("" : : "r"(append_base), "r"(old_count));
+            u8 *append_base=(u8 *)list;
             cursor=(struct WeightedEntry *)(append_base+old_count);
         }
     }
@@ -47,7 +41,7 @@ void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_fir
     int frame_count,index;
     struct Record *ignored;
     register void *frame asm("r5");
-    register void *produced_frame asm("r0");
+    void *produced_frame;
     struct Header *header;
     if (gGame.blocked==1) return;
     ignored=0;
@@ -65,16 +59,14 @@ void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_fir
         else allowed=HasEligibleFrame(frames,0,0);
         if (allowed) {
             u32 weight=1;
-            register struct WeightedEntry *entry asm("r1");
+            struct WeightedEntry *entry;
             produced_frame=GetFrame(frames,0);
         frame=produced_frame;
         asm("" : : "r"(frame), "r"(produced_frame));
             header=GetFrameHeader(produced_frame);
             entry=FindOrAppend(list,header->record);
-            asm("" : "+r"(entry));
             if (entry->record) {
-                register u32 old_weight asm("r0")=entry->weight;
-                asm("" : "+r"(old_weight));
+                u32 old_weight=entry->weight;
                 if (old_weight>=weight) weight=old_weight;
             }
             entry->record=header->record;
@@ -85,7 +77,6 @@ void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_fir
     for (index=0;index<frame_count;++index) {
         produced_frame=GetFrame(frames,index);
         frame=produced_frame;
-        asm("" : : "r"(frame), "r"(produced_frame));
         header=GetFrameHeader(produced_frame);
         if (header->record && header->record!=ignored &&
             !(u8)UnitHasExclusionFlag(header->record->unit)) {
@@ -95,28 +86,24 @@ void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_fir
             int relation;
             for (relation=0;relation<relations;++relation) {
                 struct Relation *candidate=GetFrameRelation(frame,relation);
-                register int weight asm("r0");
+                int weight;
                 if (!current->record || current->record==candidate->record ||
                     !(u8)GetRelationFlag(candidate,3)) {
                     weight=0;
-                    asm("" : "+r"(weight));
                 } else if (current->operation==184) {
                     weight=10;
                     asm("" : "+r"(weight));
                 } else {
                     weight=1;
-                    asm("" : "+r"(weight));
                 }
                 if (weight>best) best=weight;
             }
             {
                 /* Native post-relation copy: signed max becomes the unsigned
                  * selected byte weight, separate from the signed accumulator. */
-                register u32 selected_weight asm("r6")=(u32)best;
-                asm("" : "+r"(selected_weight));
+                u32 selected_weight=(u32)best;
                 if (selected_weight) {
-                    register struct WeightedEntry *entry asm("r1")=FindOrAppend(list,header->record);
-                    asm("" : "+r"(entry));
+                    struct WeightedEntry *entry=FindOrAppend(list,header->record);
                     if (!entry->record || (u32)entry->weight<selected_weight) {
                         entry->record=header->record;
                         entry->weight=selected_weight;

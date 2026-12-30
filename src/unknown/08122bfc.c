@@ -15,7 +15,6 @@ u32 ProcessSceneCommandWhenStateAllows(u32 *scene_context, const u8 *command)
     volatile u16 *scene_runtime_state;
 
     /* Retain the base-plus-offset load used by the retail Thumb routine. */
-    __asm__ volatile("" : "+r" (runtime_base));
     scene_runtime_state = (volatile u16 *)(runtime_base + 0x96);
 
     if (*scene_runtime_state == 3)

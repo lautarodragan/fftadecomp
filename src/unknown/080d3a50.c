@@ -9,19 +9,15 @@ void SetCurrentTaskPayloadFlag2(u8 disable)
 {
     struct TaskPayload *payload = GetCurrentTaskPayload(*(struct TaskNode **)ADDRESS_020159C0);
     register u32 flags __asm__("r0");
-    register u32 previous_flags __asm__("r1");
+    u32 previous_flags;
     if (disable != 0) {
         previous_flags = payload->flags;
-        __asm__("" : "+r"(previous_flags));
         flags = 0xfffb;
         flags &= previous_flags;
     } else {
         previous_flags = payload->flags;
-        __asm__("" : "+r"(previous_flags));
         flags = 4;
         flags |= previous_flags;
     }
-    /* Retail keeps the merged full-word result in r0 until the halfword store. */
-    __asm__("" : "+r"(flags));
     payload->flags = flags;
 }

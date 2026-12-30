@@ -44,8 +44,6 @@ u32 AdvancePathInterpolation(struct PathInterpolationState *state,
         do {
             {
                 register double produced asm("r0") = __muldf3(0.125, (double)state->current_index);
-                /* Capture only the actual R0/R1 numeric return; the snapshot is ordinary C. */
-                asm("" : "+r" (produced));
                 fraction = produced;
             }
             /* State-relative address view: only the four coefficient lanes are accessed. */
@@ -53,14 +51,10 @@ u32 AdvancePathInterpolation(struct PathInterpolationState *state,
                 + state->current_index * sizeof(double));
             {
                 register double produced asm("r0") = fraction * fraction;
-                /* Capture only the actual R0/R1 numeric return; the snapshot is ordinary C. */
-                asm("" : "+r" (produced));
                 square = produced;
             }
             {
                 register double produced asm("r0") = square * fraction;
-                /* Capture only the actual R0/R1 numeric return; the snapshot is ordinary C. */
-                asm("" : "+r" (produced));
                 cube = produced;
             }
             coefficient->coefficients[0] = cube / 6.0;
@@ -100,7 +94,6 @@ u32 AdvancePathInterpolation(struct PathInterpolationState *state,
         upper_coefficients = state->coefficients + 16;
         lower_coefficients = state->coefficients;
         /* Preserve the actual initialized embedded bases consumed across runtime calls. */
-        asm("" : "+r" (upper_coefficients), "+r" (lower_coefficients));
         do {
             first_value = first_current[2] * lower_coefficients[0];
             first_value += first_current[1] * lower_coefficients[8];

@@ -64,7 +64,6 @@ s32 AdvanceAuthoredVariantTargetSequence(TaskNode *parent,struct SequenceEvent *
   /* This is the actual full shifted value after the byte store. Its
    * unsigned projection is consumed next, not a mask kept across calls. */
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

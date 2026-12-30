@@ -26,12 +26,11 @@ void ApplySceneModeFourProgression(void)
         u8 *unit;
         u8 *counter_tail;
         s32 remaining;
-        register u8 *save_base __asm__("r0");
-        register u32 displacement __asm__("r2");
+        u8 *save_base;
+        u32 displacement;
         SetGameFlag(69, 1);
         save_base = gEwramBase;
         displacement = 0x1f6c;
-        __asm__("" : "+r"(save_base), "+r"(displacement));
         counter = (u16 *)(save_base + displacement);
         if (*counter <= 65534)
             ++*counter;
@@ -48,7 +47,7 @@ void ApplySceneModeFourProgression(void)
                 if (ReadSaveByte(13) != 1) {
                     u16 flags = *(u16 *)(unit + 40);
                     if (flags & 1) {
-                        register u32 merged_flags __asm__("r0") = 128 | flags;
+                        u32 merged_flags = 128 | flags;
                         __asm__("" : "+r"(merged_flags));
                         *(u16 *)(unit + 40) = (u16)merged_flags;
                     }

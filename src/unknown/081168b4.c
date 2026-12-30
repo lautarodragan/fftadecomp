@@ -35,37 +35,37 @@ s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *input_parent,struct Se
 {
  struct PartialEvent partial;
  TaskNode *parent=input_parent;
- register struct SequenceEvent *event __asm__("r6")=input_event;
+ struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register u32 phase __asm__("r3");
+ u32 phase;
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
   u16 variant=event->variant;
-  register void *owner __asm__("r4");
-  register u32 nonzero __asm__("r0");
-  register u32 ordinal __asm__("r4");
-  register u32 advanced __asm__("r0");
+  void *owner;
+  u32 nonzero;
+  u32 ordinal;
+  u32 advanced;
   u32 count;
-  work->variant=variant;owner=event->owner;__asm__("" : "+r"(owner));work->owner=owner;
+  work->variant=variant;owner=event->owner;work->owner=owner;
   count=4;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,7,(const void *)phase,parent);
   nonzero=ReadDefinitionTargetRowCount(work->owner);work->count=nonzero;
-  nonzero<<=24;__asm__("" : : "r"(nonzero));
-  ordinal=0;__asm__("" : "+r"(ordinal));
+  nonzero<<=24;
+  ordinal=0;
   if(nonzero!=0){
    do{
     RefreshActorCurrentDirection(GetSelectedDefinitionRecord(work->owner,ordinal));
-    advanced=ordinal+1;__asm__("" : "+r"(advanced));ordinal=(u8)advanced;
+    advanced=ordinal+1;ordinal=(u8)advanced;
    }while(ordinal<work->count);
   }
   break;
  }
  case 1:FinishDefinitionSequence();break;
  case 256:{
-  register TaskNode *opening __asm__("r1");
-  opening=PollDefinitionEffectTask(work->opening);__asm__("" : "+r"(opening));work->opening=opening;
+  TaskNode *opening;
+  opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
   ConfigureDefinitionRecordResource(gResourceRecord,0,2,0,(u32)opening,(u32)opening);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -80,10 +80,10 @@ s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *input_parent,struct Se
   ++event->phase;break;
  case 258:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));*shadow=previous&~mask;
+  previous=*shadow;*shadow=previous&~mask;
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
   work->child=PollAndReleaseDefinitionChild(work->child);if(work->child!=0)break;
   work->timer=1;++event->phase;break;
@@ -97,16 +97,16 @@ s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *input_parent,struct Se
   /* The original continues into readiness and motion creation in the same call. */
  }
  case 260:{
-  register TaskNode **children __asm__("r8");
+  TaskNode **children;
   register u32 ordinal __asm__("r2");
-  register u32 odd __asm__("r0");
-  register u32 flags __asm__("r4");
-  register u32 next __asm__("r0");
+  u32 odd;
+  u32 flags;
+  u32 next;
   TaskNode *created;
   if((u8)ReadDefinitionReadiness()!=0)break;
-  children=work->motions;__asm__("" : : "r"(children));
+  children=work->motions;
   PollAndReleaseChildArray(children,4);
-  ordinal=work->ordinal;__asm__("" : : "r"(ordinal));
+  ordinal=work->ordinal;
   odd=ordinal&1;__asm__("" : : "r"(odd));
   flags=2;__asm__("" : "+r"(flags));if(odd!=0)flags=4;
   created=CreateDefinitionMotionTask(work->record,gMotionRow,(u8)(12-(ordinal&6)),10,({ flags|=8;__asm__("" : "+r"(flags));flags; }),parent,10);

@@ -23,14 +23,13 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
     switch(event->phase) {
     case 0: {
         u32 mask;
-        register u32 combined __asm__("r1");
+        u32 combined;
         work->x=event->x;
         work->y=event->y;
         InitCurve(&work->scroll,224,106,60);
         SetupLayer(1,2,1,(s16)(u16)(work->x-120),(s16)(u16)(work->y-work->scroll.value),(void *)0x06008000,(void *)0x06007000);
         mask=LayerMask(1);
         combined=*(u16 *)ADDRESS_03000940|mask;
-        __asm__("" : "+r" (combined));
         *(u16 *)ADDRESS_03000940=combined;
         work->aux=CreateAux((const void *)ADDRESS_083A33D4,1,4,0,parent);
         work->counter=52;

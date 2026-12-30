@@ -39,14 +39,13 @@ int AdvanceBattleCandidateSets(Context *context)
         context->next_candidate=RetailCall_080c26ec(context->primary_rows,
             &context->target,equipment,0,context->rule_operand,context->next_candidate);
         if (context->next_candidate==255) {
-            register unsigned int reset __asm__("r0") = 0;
+            unsigned int reset = 0;
             /* Native post-sentinel definition, consumed only by this clear. */
-            __asm__("" : "+r"(reset));
             context->next_candidate=reset;
             context->phase=phase;
             {
                 unsigned int next_ordinal = *ordinal + 1;
-                register unsigned int phase_zero __asm__("r1") = 0;
+                unsigned int phase_zero = 0;
                 /* Distinct native zero while the updated ordinal is live. */
                 __asm__("" : "+r"(phase_zero));
                 *ordinal=next_ordinal;

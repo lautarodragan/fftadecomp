@@ -33,7 +33,6 @@ static inline u8 IsEquipmentCategoryAllowed(const struct EquipmentValidationUnit
     u8 category=GetItemProperty(item,EQUIPMENT_ITEM_CATEGORY);
     if (category==22) return unit->field_06==4;
     if (class_mask&(1u<<(category-1))) goto check_special_category;
-    asm("" : : "r"(predicate_slot_b_value));
     if (category==20 && predicate_slot_b_value==15) goto check_special_category;
 category_rejected:
     return 0;
@@ -51,7 +50,7 @@ u32 ValidateEquipmentCombination(const struct EquipmentValidationUnitView *unit,
     u16 equipped_items[5];
     u8 type_counts[8];
     register u32 slot_b_value asm("r8");
-#define CAPTURED_SLOT_B_VALUE() ({ asm("" : : "r"(slot_b_value)); slot_b_value; })
+#define CAPTURED_SLOT_B_VALUE() ({ slot_b_value; })
     int slot;
     ClearEquipmentCounters(type_counts,8);
     CopyEquipmentItems(equipped_items,equipment,10);
@@ -68,13 +67,10 @@ u32 ValidateEquipmentCombination(const struct EquipmentValidationUnitView *unit,
         equipment_type=GetItemProperty(item,EQUIPMENT_ITEM_TYPE);
         switch(equipment_type) {
         case 1: {
-            register u32 old_count asm("r4")=type_counts[1];
-            register u32 first_low7_mask asm("r0")=127;
+            u32 old_count=type_counts[1];
+            u32 first_low7_mask=127;
             u32 ordinary_weapon;
-            asm("" : "+r"(old_count));
-            asm("" : "+r"(first_low7_mask));
             if ((old_count&first_low7_mask)>1 || type_counts[2]) return slot==(s8)selected_slot_byte?EQUIPMENT_SELECTED_SLOT_REJECTED:EQUIPMENT_COMBINATION_REJECTED;
-            asm("" : : "r"(old_count));
             if (CAPTURED_SLOT_B_VALUE()==7 && ((GetItemProperty(item,7)>>1)&1)) {
 reload_second:
                 second_count=type_counts[2];

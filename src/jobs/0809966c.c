@@ -15,7 +15,7 @@ struct BattleRecordView *SelectFirstStatus14Actor(void *context)
 
 struct BattleRecordView *SelectFirstStatus14Actor(void *context)
 {
-    register struct BattleRecordView **records asm("r5")=RetailCall_08022840(52);
+    struct BattleRecordView **records=RetailCall_08022840(52);
     s32 count;
     struct BattleRecordView *selected;
     s32 index;

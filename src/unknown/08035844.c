@@ -12,7 +12,6 @@ void ConfigureScenePanel(u32 mode) {
  u8 *clear;
  ((struct ChildFlags *)child)->mode=mode;
  clear=(u8 *)gSceneContext+0xf3e;
- asm("" : "+r" (clear));
  zero=0;
  *clear=zero;
  ConfigurePanel(gControlRoot[1],0,zero,gSceneContext->child[6],240,zero,10,gPanelResourceA,gPanelResourceB,0xffa6);

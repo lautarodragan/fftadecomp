@@ -27,7 +27,6 @@ static inline u16 WrappedCoordinateMagnitude(s32 delta)
     else magnitude=delta;
     /* The native helper-shaped result is first LOW16 unsigned, then the
      * caller interprets that result as signed16 (including -32768). */
-    asm("" : "+r"(magnitude));
     return magnitude;
 }
 /* This operational pending step is called by the battle controller; the
@@ -37,27 +36,26 @@ u32 AdvanceProjectedBattleCoordinate(void)
 {
     struct ProjectedPoint projected;
     u16 delta_x,delta_y;
-    register s32 abs_x asm("r5");
-    register s32 abs_y asm("r4");
+    s32 abs_x;
+    s32 abs_y;
     s16 largest;
     register s32 chosen asm("r0");
-    register u32 shifted_x asm("r1");
+    u32 shifted_x;
     s32 signed_x;
     s32 signed_y;
     {
     struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
     struct BattleCoordinateNode *node=state->node;
     s32 px=node->x, ph=node->height, py=node->y;
-    register u16 *y_out asm("r5");
+    u16 *y_out;
     u32 y_added;
-    asm("" : "+l" (px), "+l" (ph), "+l" (py));
     y_out=&projected.y;
     asm("" : "+r" (y_out));
     ProjectBattleCoordinate(px,ph,py,
                            &projected.x,y_out,&projected.depth);
     {
-        register u16 *x_store asm("r2")=&projected.x;
-        register u16 *x_read asm("r1")=x_store;
+        u16 *x_store=&projected.x;
+        u16 *x_read=x_store;
         register u32 x_offset asm("r0");
         /* Native CB18..CB22 has distinct initialized address roles:
          * R2 survives to the store while R1 supplies the halfword load. */
@@ -73,24 +71,19 @@ u32 AdvanceProjectedBattleCoordinate(void)
     /* Native CB40..CB52 keeps the shifted word until both its low16
      * snapshot and signed working value are defined. */
     shifted_x=(u32)(projected.x-(u16)state->x)<<16;
-    asm("" : "+r"(shifted_x));
     delta_y=y_added-state->y;
     }
     delta_x=shifted_x>>16;
     signed_x=(s32)shifted_x>>16;
     abs_x=signed_x;
-    asm("" : "+r"(abs_x));
     if(signed_x<0) abs_x=-signed_x;
     signed_y=(s16)delta_y;
     abs_y=signed_y;
-    asm("" : "+r"(abs_y));
     if(signed_y<0) abs_y=-signed_y;
     if(abs_x>abs_y) {
         chosen=signed_x;
-        asm("" : "+r"(chosen));
     } else {
         chosen=signed_y;
-        asm("" : "+r"(chosen));
     }
     largest=WrappedCoordinateMagnitude(chosen);
     if(largest<=1) {
@@ -121,11 +114,10 @@ u32 AdvanceProjectedBattleCoordinate(void)
     struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
     AdvanceBattleCoordinateInterpolation(&state->interpolation);
     {
-        register u32 x_bits asm("r0")=(u32)state->interpolation.current_x<<8;
-        register u32 y_bits asm("r1")=(u32)state->interpolation.current_y<<8;
+        u32 x_bits=(u32)state->interpolation.current_x<<8;
+        u32 y_bits=(u32)state->interpolation.current_y<<8;
         /* Both actual scaled words exist before either final signed shift,
          * matching CC1E..CC28. The helper still receives signed16 values. */
-        asm("" : "+r"(x_bits), "+r"(y_bits));
         PublishBattleCoordinates((s32)x_bits>>16,(s32)y_bits>>16);
     }
     }

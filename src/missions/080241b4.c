@@ -50,25 +50,20 @@ u32 StepSceneSuspendResumeTransitions(void)
   BeginEnter();GetChoices(&first_display_mask_index,&second_display_mask_index);
   if(PollPrimary()) {
    u32 mask=ChoiceMask(first_display_mask_index);
-   register u32 merged __asm__("r1")=gDisplayFlags|mask;
-   __asm__ volatile("" : "+r"(merged) : "r"(mask));
+   u32 merged=gDisplayFlags|mask;
    gDisplayFlags=merged;
   }
   if(PollSecondary()) {
    u32 mask=ChoiceMask(second_display_mask_index);
-   register u32 merged __asm__("r1")=gDisplayFlags|mask;
-   __asm__ volatile("" : "+r"(merged) : "r"(mask));
+   u32 merged=gDisplayFlags|mask;
    gDisplayFlags=merged;
   }
   {
    register u32 old_control __asm__("r1")=gDisplayFlags;
    register u32 merged_control __asm__("r0");
    register u32 display_bits __asm__("r3");
-   __asm__ volatile("" : "+r"(old_control));
    display_bits=7232;
-   __asm__ volatile("" : "+r"(display_bits));
    merged_control=display_bits|old_control;
-   __asm__ volatile("" : "+r"(merged_control));
    gDisplayFlags=merged_control;
   }
   SetMode(6);gKeys.flags|=1;gScene.state=14;break;

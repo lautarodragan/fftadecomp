@@ -13,22 +13,18 @@ void HandleWrappedMenuInput(u8 *menu,u32 directions,u32 modifiers)
  u8 *cursor=menu+104;
  register u32 selected asm("r4")=0;
  u32 update=0;
- asm("" : "+r" (selected));
  if(direction&128){
   u32 next_shifted;
-  register u32 first_row asm("r1");
+  u32 first_row;
   ResetInputState(gInputState);
   if(modifier&512){PageMenu(menu,128);return;}
   selected=(u32)cursor[17]<<24;
-  asm("" : "+r" (selected));
   ClearSelection(menu,selected>>24);
   if(menu[10]>1)PlaySound(109);
   next_shifted=selected+0x01000000u;
   selected=next_shifted>>24;
-  asm("" : "+r" (selected));
   if(((int)next_shifted>>24)>=menu[10])selected=0;
   first_row=selected;
-  asm("" : "+r" (first_row));
   SetCursor(cursor,first_row);
   goto publish;
  }else if(direction&64){
@@ -36,15 +32,12 @@ void HandleWrappedMenuInput(u8 *menu,u32 directions,u32 modifiers)
   ResetInputState(gInputState);
   if((modifier&512) && menu[8]!=1){PageMenu(menu,64);return;}
   selected=(u32)cursor[17]<<24;
-  asm("" : "+r" (selected));
   ClearSelection(menu,selected>>24);
   if(menu[10]>1)PlaySound(109);
   next_shifted=selected+0xff000000u;
   selected=next_shifted>>24;
-  asm("" : "+r" (selected));
   if((int)next_shifted<0){
    register u32 wrapped asm("r0")=menu[10]-1;
-   asm("" : "+r" (wrapped));
    selected=(u8)wrapped;
   }
   update=1;

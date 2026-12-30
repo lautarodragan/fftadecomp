@@ -13,7 +13,6 @@ void InitializeBattleWorkRegion(void)
     void *region = (void *)ADDRESS_02015738;
     /* Form the native destination literal before the callback address load.
      * This defined read/write operand emits no instruction or memory effect. */
-    __asm__("" : "+r"(region));
     (*(ClearStateBytes *)ADDRESS_0836D4B8)(region, 248);
     InitializeBattleWorkSubregion();
 }

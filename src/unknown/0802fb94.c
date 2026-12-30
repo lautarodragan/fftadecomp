@@ -35,7 +35,6 @@ void InitializeBattlePairSelectionContext(void)
     ClearPairContextCell(allocation, 4696);
     before_count = BattlePairContextCell;
     count_base = BattlePairWorkRam;
-    asm("" : "+r"(count_base));
     before_count->row_limit = count_base[0x3c32] - 1;
     after_count = BattlePairContextCell;
     after_count->x = 3;

@@ -3,8 +3,14 @@
  * Git blob 34eaf8873c7905ab6083f041fd7a0288d1041a92.
  * T4 imported the body unchanged; this version adapts its real value phases.
  * O2-REFILL69-010: typed cursors and documented, initialized constraints.
- * 2026-12-30: pins reduced to extra_phase, the root and two count barriers.
- * Whole retail range 080799C0..0807A094; no emitted inline instructions.
+ * 2026-12-30: plain C, no register pins or asm barriers. Two source facts
+ * replaced the last four: each mode arm adds its own extra count to the
+ * total (the arms are cross-jumped into one tail, but per-arm uses raise the
+ * extra count's allocation priority above `count`, which the original
+ * spills), and one function-scope `row` cursor serves both loops (a pointer
+ * set in two places has no known alias base, so the row stores keep killing
+ * the item loads and the original re-reads `equipped`/`quantity`).
+ * Whole retail range 080799C0..0807A094.
  */
 #include "abi/upstream/shubshub/pin-f6df61ff/ffta.h"
 
@@ -103,10 +109,10 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
     ItemStock items[256];
     u16 indices[256];
     EquipmentRow *initial_rows;
-    /* Original output-count spill precedes the captured bank count. */
+    EquipmentRow *row; /* shared by both loops */
     s32 count;
-    u8 inventory_count, extra_count;
-    register s32 extra_phase asm("r10");
+    u8 inventory_count;
+    s32 extra_count;
     s32 total, i;
     u16 first = 0xFFFF;
 
@@ -120,48 +126,43 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
     list->first_row = 0;
     list->row_height = 16;
     list->unknown_17 = 0;
-    {
-        /* Original low R4 root dies after IP capture and this store;
-         * the input list pointer is reloaded at that real consumer. */
-        register EquipmentRow *root asm("r4") = list->entries;
-        __asm__("" : "+r"(root));
-        initial_rows = root;
-        list->rows = root;
-    }
+    initial_rows = list->entries;
+    list->rows = initial_rows;
 
     if (mode == 0) {
         inventory_count = collect(g_state_02000000.inventory, 361, 21, 24, items, indices);
         total = inventory_count;
         extra_count = collect(g_state_02000000.extra, 14, 21, 24,
                               items + total, indices + total);
+        total += extra_count;
     } else if (mode == 1) {
         inventory_count = collect(g_state_02000000.inventory, 361, 24, 27, items, indices);
         total = inventory_count;
         extra_count = collect(g_state_02000000.extra, 14, 24, 27,
                               items + total, indices + total);
+        total += extra_count;
     } else if (mode == 2) {
         inventory_count = collect(g_state_02000000.inventory, 361, 1, 20, items, indices);
         total = inventory_count;
         extra_count = collect(g_state_02000000.extra, 14, 1, 20,
                               items + total, indices + total);
+        total += extra_count;
     } else if (mode == 3) {
         inventory_count = collect(g_state_02000000.inventory, 361, 20, 21, items, indices);
         total = inventory_count;
-        __asm__("" : "+r"(total));
         extra_count = collect(g_state_02000000.extra, 14, 20, 21,
                               items + total, indices + total);
+        total += extra_count;
     } else {
         inventory_count = collect(g_state_02000000.inventory, 361, 27, 30, items, indices);
         total = inventory_count;
-        __asm__("" : "+r"(total));
         extra_count = collect(g_state_02000000.extra, 14, 27, 30,
                               items + total, indices + total);
+        total += extra_count;
     }
-    /* The second scan count becomes the real SL bank/total operand. */
-    extra_phase = extra_count;
-    total += extra_phase;
     count = 0;
-    /* Both native branches compare the input ordinal with the individual bank counts. */
+    /* Both branches compare the input ordinal with the individual bank counts
+     * (`i < extra_count`, not the cumulative end of the extra bank). */
     if (!(g_state_02000000.flags & 2)) {
         i = 0;
         if (i < total) {
@@ -170,7 +171,6 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
             u16 *index_cursor;
             ItemStock *item_cursor;
             EquipmentRow *rows;
-            EquipmentRow *row;
             index_cursor = indices;
             item_cursor = items;
             rows = initial_rows;
@@ -200,7 +200,7 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
                 if (i < inventory_count) {
                     row->bank = 0;
                     row->slot = *index_cursor;
-                } else if (i < extra_phase) {
+                } else if (i < extra_count) {
                     rows[count].bank = 1;
                     rows[count].slot = *index_cursor;
                 } else {
@@ -220,7 +220,7 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
             u16 *index_cursor = indices;
             ItemStock *item_cursor = items;
             EquipmentRow *rows = initial_rows;
-            EquipmentRow *row = rows;
+            row = rows;
             do {
                 s32 unavailable = 0;
                 if (func_080CB48C(data_03002818->unit,
@@ -236,7 +236,7 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
                 if (i < inventory_count) {
                     row->bank = 0;
                     row->slot = *index_cursor;
-                } else if (i < extra_phase) {
+                } else if (i < extra_count) {
                     rows[count].bank = 1;
                     rows[count].slot = *index_cursor;
                 } else {

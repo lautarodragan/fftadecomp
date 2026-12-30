@@ -40,15 +40,15 @@ ranges are already covered by selected modules. They were removed.
 | 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8; exact since 2026-12-30 (src/unknown/080a12fc.c: `s16` target coordinates give GCSE the 173-bucket table that orders the PRE spill slots) |
 | 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | unchanged |
 | 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | 26 bytes short (19-entry jump table: empty `case 18`) |
-| 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | mixed; unchanged |
+| 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | plain C, 209 (sibling 0x080799C0's per-arm count and shared row cursor; register allocation only, 36 bytes short) |
 | 0x08082AEC | 2,744 | 595 | 260 / 0 / 16 / 29 / 290 | mixed; unchanged |
-| 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | mixed (13 instruction-bearing asm statements); unchanged |
-| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | mixed (100); unchanged |
-| 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | pinned; unchanged |
+| 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | mixed (13 instruction-bearing asm statements); 156 after minimize_pins (6 of 46 pins/barriers left) |
+| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | mixed (100); 170 and full size after minimize_pins (44 of 212 left) |
+| 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | pinned; 386 after minimize_pins (8 of 34 left) |
 | 0x080EBB58 | 2,944 | 0 | — | exact with recovered bindings, but mixed (150 instruction-bearing asm statements) |
 | 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | mixed (129); unchanged |
 | 0x081023E8 | 1,886 | 26 | 2 / 0 / 0 / 0 / 24 | 29 pinned locals; 426 instructions off without the pins |
-| 0x0806D664 | 2,700 | 136 | 41 / 0 / 22 / 25 / 48 | mixed (21); unchanged |
+| 0x0806D664 | 2,700 | 136 | 41 / 0 / 22 / 25 / 48 | mixed (21); 73 after minimize_pins (12 of 39 left) |
 | 0x0807C28C | 1,372 | 318 | 55 / 0 / 13 / 38 / 212 | pinned; unchanged |
 | 0x08098E7C | 494 | — | did not compile | **exact** (views recovered, inline search helpers) |
 | 0x080154D8 | 720 | — | no candidate | **exact** (from sibling 0x08015110) |

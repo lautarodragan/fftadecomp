@@ -47,14 +47,12 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
             s32 signed_step = action->step_x;
             /* Actual native SI producer before NEG and byte narrowing.  The
              * initialized read/write operand emits no instruction. */
-            __asm__("" : "+r"(signed_step));
             action->step_x = -signed_step;
         }
         {
             s32 signed_step = action->step_y;
             /* Actual native SI producer before NEG and byte narrowing.  The
              * initialized read/write operand emits no instruction. */
-            __asm__("" : "+r"(signed_step));
             action->step_y = -signed_step;
         }
         action->state = 1;
@@ -150,14 +148,12 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
             s32 signed_step = action->step_x;
             /* Actual native SI producer before NEG and byte narrowing.  The
              * initialized read/write operand emits no instruction. */
-            __asm__("" : "+r"(signed_step));
             action->step_x = -signed_step;
         }
             {
             s32 signed_step = action->step_y;
             /* Actual native SI producer before NEG and byte narrowing.  The
              * initialized read/write operand emits no instruction. */
-            __asm__("" : "+r"(signed_step));
             action->step_y = -signed_step;
         }
             action->state = 4;
@@ -173,12 +169,10 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
          * R0 is the signed result.  Equal base/result registers make the
          * pinned Thumb backend emit LDRB/LSL/ASR instead of MOV0/LDRSB. */
         component = &action->step_x;
-        __asm__("" : "+r"(component));
         x = *component;
         if (x != 0)
             action->actor->x += x * 4;
         component = &action->step_y;
-        __asm__("" : "+r"(component));
         y = *component;
         if (y != 0)
             action->actor->y += y * 4;

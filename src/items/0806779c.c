@@ -21,7 +21,7 @@ const char *RemainingCore48_0006779C(struct SelectionMenu *menu,u16 index)
         return content_names[name];
     }
     case 5: {
-        register const u8 *category __asm__("r1") = menu->parent->entries[(s16)index].category;
+        const u8 *category = menu->parent->entries[(s16)index].category;
         register u32 name_base __asm__("r2") = 498;
         register u32 name __asm__("r0");
         __asm__("" : "+r"(category), "+r"(name_base));
@@ -32,14 +32,11 @@ const char *RemainingCore48_0006779C(struct SelectionMenu *menu,u16 index)
         return content_names[name];
     }
     case 6: {
-        register struct SelectionParent *parent __asm__("r1") = menu->parent;
-        register u32 offset __asm__("r0") = (s16)index * 4;
-        register union SelectionEntry *entry __asm__("r1");
-        __asm__("" : "+r"(parent), "+r"(offset));
+        struct SelectionParent *parent = menu->parent;
+        u32 offset = (s16)index * 4;
+        union SelectionEntry *entry;
         entry = parent->entries;
-        __asm__("" : "+r"(entry));
         entry = (union SelectionEntry *)((u8 *)entry + offset);
-        __asm__("" : "+r"(entry));
         return GetCategoryName(entry->id);
     }
     case 7:

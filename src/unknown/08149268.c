@@ -14,7 +14,6 @@ void ClearActiveBattleObjectTransientState(volatile u8 *object)
         __asm__ volatile("" : "+r" (object));
         state = object[0x980];
         /* Evaluate the signed mask after loading the observed state byte. */
-        __asm__ volatile("" : "+r" (state));
         high_bit_mask = -128;
         high_bit_mask &= state;
         object[0x980] = high_bit_mask;

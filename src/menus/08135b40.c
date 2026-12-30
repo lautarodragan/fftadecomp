@@ -57,58 +57,49 @@ void Registered39_00135B40(void)
 {
     volatile u16 fill;
     u32 fill_word;
-    register u32 dma_destination __asm__("r2");
-    register u32 dma_control __asm__("r3");
-    register u32 fill_value __asm__("r4");
-    register volatile u16 *fill_source __asm__("r0");
+    u32 dma_destination;
+    u32 dma_control;
+    u32 fill_value;
+    volatile u16 *fill_source;
     volatile u8 *cursor;
     register u32 byte_zero __asm__("r2");
     volatile u16 *shadow;
-    register void *map_a __asm__("r0");
-    register void *characters_b __asm__("r2");
-    register volatile struct Layer *layer_b __asm__("r4");
+    void *map_a;
+    void *characters_b;
+    volatile struct Layer *layer_b;
 
     if ((u8)RetailCall_08137b14() == 2) {
         fill_source = &fill;
         fill_value = 0;
-        __asm__ volatile("" : "+r"(fill_source), "+r"(fill_value));
     } else {
         register u32 bright_fill __asm__("r1");
 
         fill_source = &fill;
-        __asm__ volatile("" : "+r"(fill_source));
         bright_fill = 0x7FFF;
         __asm__ volatile("" : "+r"(bright_fill));
         fill_value = bright_fill;
-        __asm__ volatile("" : "+r"(fill_value));
     }
 
     *fill_source = fill_value;
     {
-        register volatile struct DmaRegisters *dma __asm__("r0") = &MenuDma3;
-        register volatile u16 *source __asm__("r1") = &fill;
-        register u32 readback __asm__("r1");
-        register u32 step __asm__("r1");
+        volatile struct DmaRegisters *dma = &MenuDma3;
+        volatile u16 *source = &fill;
+        u32 readback;
+        u32 step;
 
-        __asm__ volatile("" : "+r"(dma), "+r"(source));
         dma->source = source;
         dma_destination = MENU_DMA_DESTINATION_ADDRESS;
         __asm__ volatile("" : "+r"(dma_destination));
         dma->destination = (void *)dma_destination;
         dma_control = 0x81000100;
-        __asm__ volatile("" : "+r"(dma_control));
         dma->control = dma_control;
         readback = dma->control;
-        __asm__ volatile("" : : "r"(readback));
 
         source = &fill;
-        __asm__ volatile("" : "+r"(source));
         *source = fill_value;
         dma->source = source;
         step = 0x200;
-        __asm__ volatile("" : "+r"(step));
         dma_destination += step;
-        __asm__ volatile("" : "+r"(dma_destination));
         dma->destination = (void *)dma_destination;
         dma->control = dma_control;
         (void)dma->control;
@@ -120,7 +111,6 @@ void Registered39_00135B40(void)
     shadow = MenuDisplayShadow.half;
     (void)shadow[5];
     byte_zero = 0;
-    __asm__ volatile("" : "+r"(byte_zero));
     shadow[5] = 0;
     COPY_SHADOW(shadow[6], shadow[5]);
     WRITE_SHADOW(shadow[7], 0);
@@ -130,19 +120,16 @@ void Registered39_00135B40(void)
     WRITE_SHADOW(shadow[11], 0);
     COPY_SHADOW(shadow[12], shadow[11]);
     {
-        register u32 layer_control __asm__("r0");
+        u32 layer_control;
 
         (void)shadow[1];
         layer_control = 0x3D83;
-        __asm__ volatile("" : "+r"(layer_control));
         shadow[1] = layer_control;
         (void)shadow[2];
         layer_control = 0x3E0A;
-        __asm__ volatile("" : "+r"(layer_control));
         shadow[2] = layer_control;
         (void)shadow[3];
         layer_control = 0x3F09;
-        __asm__ volatile("" : "+r"(layer_control));
         shadow[3] = layer_control;
     }
 
@@ -174,35 +161,28 @@ void Registered39_00135B40(void)
     WRITE_SHADOW(*cursor, byte_zero);
     {
         register volatile u8 *even_slot __asm__("r0");
-        register volatile u8 *odd_slot __asm__("r1");
+        volatile u8 *odd_slot;
 
         even_slot = MenuDisplayShadow.byte + 60;
-        __asm__ volatile("" : "+r"(even_slot));
         WRITE_SHADOW(*even_slot, byte_zero);
         odd_slot = MenuDisplayShadow.byte + 61;
-        __asm__ volatile("" : "+r"(odd_slot));
         WRITE_SHADOW(*odd_slot, byte_zero);
         even_slot = MenuDisplayShadow.byte + 64;
-        __asm__ volatile("" : "+r"(even_slot));
         WRITE_SHADOW(*even_slot, byte_zero);
         odd_slot = MenuDisplayShadow.byte + 65;
-        __asm__ volatile("" : "+r"(odd_slot));
         WRITE_SHADOW(*odd_slot, byte_zero);
     }
     {
-        register u32 display_control __asm__("r0") = 0x1040;
+        u32 display_control = 0x1040;
 
-        __asm__ volatile("" : "+r"(display_control));
         shadow[0] = display_control;
     }
 
     {
-        register volatile struct Layer *layer_a __asm__("r1") = &MenuLayerA;
+        volatile struct Layer *layer_a = &MenuLayerA;
 
-        __asm__ volatile("" : "+r"(layer_a));
         layer_a->characters = (void *)0x06000000;
         map_a = (void *)0x0600E800;
-        __asm__ volatile("" : "+r"(map_a));
         layer_a->map = map_a;
         layer_a->scroll_y = 0;
         layer_a->scroll_x = 0;
@@ -210,9 +190,7 @@ void Registered39_00135B40(void)
         ((struct Layer *)layer_a)->width = 32;
 
         layer_b = &MenuLayerB;
-        __asm__ volatile("" : "+r"(layer_b));
         characters_b = (void *)0x06008000;
-        __asm__ volatile("" : "+r"(characters_b));
         layer_b->characters = characters_b;
         layer_b->map = (void *)0x0600F000;
         layer_b->scroll_y = 0;

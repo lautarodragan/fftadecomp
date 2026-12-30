@@ -12,7 +12,7 @@ extern void *ResolveTextBuffer(void *,u32,u32);
 extern void SubmitPanelText(u32,void *,void *,u32);
 void ConfigureTextPopup(u32 rows)
 {
- register void *scratch asm("r9")=gTextScratch;
+ void *scratch=gTextScratch;
  u32 y;
  u32 child_kind;
  u8 height;
@@ -24,8 +24,7 @@ void ConfigureTextPopup(u32 rows)
  u8 *resources;
  void *grid;
  void *text;
- register u32 text_attribute asm("r5");
- asm("" : "+r" (scratch));
+ u32 text_attribute;
  child_kind=(*(u8 **)(gSceneContext+4))[11];
  y=1;
  if(child_kind<=80) {
@@ -48,7 +47,6 @@ void ConfigureTextPopup(u32 rows)
   FillPanelBuffer(4,GetPanelBuffer(4,1,1,4),251,24,0xc000);
  }
  text_attribute=0xc03e;
- asm("" : "+r" (text_attribute));
  grid=GetPanelBuffer(4,1,1,1);
  text=ResolveTextBuffer(scratch,62,18);
  SubmitPanelText(text_attribute,grid,text,1);

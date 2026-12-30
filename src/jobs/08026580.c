@@ -8,13 +8,11 @@ extern const u8 *const gContentPointers_085567F0[];
 
 #define UPDATE_MAXIMUM(number) \
     { \
-        register const u8 *const *bank asm("r2") = CONTENT_POINTERS; \
+        const u8 *const *bank = CONTENT_POINTERS; \
         register const u8 *row asm("r0"); \
         register u32 index asm("r0"); \
         u16 metric; \
-        asm("" : "+r"(bank)); \
         row = CONTENT_WORDS + 4 * (number); \
-        asm("" : "+r"(row)); \
         index = row[0] | ((u32)row[1] << 8); \
         asm("" : "+r"(index)); \
         metric = (u16)ContentMetric(bank[index]); \
@@ -40,11 +38,10 @@ void Source52_00026580(u8 *context)
         *(u16 *)(terminal + 4) -= 1;
     } else {
         {
-            register u8 *destination asm("r0") = GLOBAL_CONTEXT;
+            u8 *destination = GLOBAL_CONTEXT;
             register u32 type_offset asm("r3") = 1152;
             asm("" : "+r"(destination), "+r"(type_offset));
             destination += type_offset;
-            asm("" : "+r"(destination));
             *destination = 13;
         }
         {
@@ -56,17 +53,14 @@ void Source52_00026580(u8 *context)
             (u8)SelectedPredicateTwo(*(u8 **)(GLOBAL_CONTEXT + 24)) != 0)
             (*(u8 **)(context + 152))[0] = 0;
         UPDATE_MAXIMUM(({
-            register const u32 *entries asm("r1") = *(u32 **)(context + 148);
+            const u32 *entries = *(u32 **)(context + 148);
             register u32 first_slot asm("r3");
             register u32 scaled_offset asm("r0");
-            register const u32 *entry asm("r0");
-            asm("" : "+r"(entries));
+            const u32 *entry;
             first_slot = cursor;
             asm("" : "+r"(first_slot));
             scaled_offset = 4 * first_slot;
-            asm("" : "+r"(scaled_offset));
             entry = (const u32 *)(scaled_offset + (u32)entries);
-            asm("" : "+r"(entry));
             *entry;
         }));
         cursor = (u8)(cursor + 1);
@@ -76,13 +70,11 @@ void Source52_00026580(u8 *context)
         *(u16 *)(terminal + 4) -= 1;
     } else {
         {
-            register u8 *destination asm("r0") = GLOBAL_CONTEXT;
+            u8 *destination = GLOBAL_CONTEXT;
             register u32 type_offset asm("r1") = 1152;
             asm("" : "+r"(destination), "+r"(type_offset));
             destination += type_offset;
-            asm("" : "+r"(destination));
             destination += cursor;
-            asm("" : "+r"(destination));
             *destination = 14;
         }
         {
@@ -101,13 +93,11 @@ void Source52_00026580(u8 *context)
         *(u16 *)(terminal + 4) -= 1;
     } else {
         {
-            register u8 *destination asm("r0") = GLOBAL_CONTEXT;
+            u8 *destination = GLOBAL_CONTEXT;
             register u32 type_offset asm("r3") = 1152;
             asm("" : "+r"(destination), "+r"(type_offset));
             destination += type_offset;
-            asm("" : "+r"(destination));
             destination += cursor;
-            asm("" : "+r"(destination));
             *destination = 15;
         }
         {
@@ -122,10 +112,9 @@ void Source52_00026580(u8 *context)
     }
 
     {
-        register u32 raw_count asm("r0") = *(u16 *)(terminal + 4) - 3;
-        register u32 snapshot asm("r1");
-        register u32 working_count asm("r2");
-        asm("" : "+r"(raw_count));
+        u32 raw_count = *(u16 *)(terminal + 4) - 3;
+        u32 snapshot;
+        u32 working_count;
         snapshot = raw_count;
         asm("" : "+r"(raw_count) : "r"(snapshot));
         *(u16 *)(terminal + 4) = raw_count;
@@ -135,36 +124,29 @@ void Source52_00026580(u8 *context)
         if ((u16)raw_count <= 5) {
             register u32 spacing_delta asm("r0") = 2 * (6 - working_count);
             register u32 old_spacing asm("r3");
-            asm("" : "+r"(spacing_delta));
             old_spacing = terminal[1];
-            asm("" : "+r"(old_spacing));
             terminal[1] = (u8)(spacing_delta + old_spacing);
         }
     }
     {
-        register u32 maximum_byte asm("r0") = maximum;
-        asm("" : "+r"(maximum_byte));
+        u32 maximum_byte = maximum;
         terminal[2] = (u8)maximum_byte;
     }
     {
-        register u32 top asm("r0") = 28;
-        register u32 maximum_snapshot asm("r1") = maximum;
-        register u32 maximum_gate asm("r0");
-        asm("" : "+r"(top), "+r"(maximum_snapshot));
+        u32 top = 28;
+        u32 maximum_snapshot = maximum;
+        u32 maximum_gate;
         terminal[0] = (u8)(top - maximum_snapshot);
         maximum_gate = (u8)maximum_snapshot;
-        asm("" : "+r"(maximum_gate));
         if (maximum_gate > 10) {
-            register u32 increment asm("r0") = maximum + 245;
+            u32 increment = maximum + 245;
             u32 updated_byte;
             register u32 old_byte asm("r2");
             register u8 *read_context asm("r2");
             register u8 *write_context asm("r3");
-            asm("" : "+r"(increment));
             read_context = context;
             asm("" : "+r"(read_context));
             old_byte = read_context[11];
-            asm("" : "+r"(old_byte));
             updated_byte = increment + old_byte;
             write_context = context;
             asm("" : "+r"(write_context) : "r"(updated_byte));

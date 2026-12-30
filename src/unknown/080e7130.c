@@ -23,12 +23,12 @@ u32 RemainingBand43_000E7130(Task *task,Event *event,Work *work)
  case 256: {
   register unsigned selected __asm__("r4");
   unsigned one,scriptflags;
-  register unsigned mode __asm__("r1");
-  register unsigned bit __asm__("r0");
-  register unsigned flags __asm__("r3");
-  register void *record __asm__("r0");
-  register const u8 *sequence __asm__("r1");
-  register u32 sequence_offset __asm__("r1");
+  unsigned mode;
+  unsigned bit;
+  unsigned flags;
+  void *record;
+  const u8 *sequence;
+  u32 sequence_offset;
   work->first=model(ModelDefinition,4,work->x,work->y,work->z,0x34d,7);
   work->second=model(ModelDefinition,5,work->x,work->y,work->z,0x34d,7);
   depth(work->first,-1);depth(work->second,1);
@@ -40,9 +40,7 @@ u32 RemainingBand43_000E7130(Task *task,Event *event,Work *work)
   bit=one;__asm__("" : "+r"(bit));bit&=mode;
   flags=2;if(bit)flags=4;
   record=work->record;sequence_offset=20*selected;
-  __asm__("" : "+r"(sequence_offset));
   sequence_offset+=(u32)EffectSequences;sequence=(const u8 *)sequence_offset;
-  __asm__("" : "+r"(record), "+r"(sequence), "+r"(flags));
   work->effect=create(record,sequence,12,0,flags,task,30);
   mode=work->mode;bit=one;__asm__("" : "+r"(bit));bit&=mode;
   scriptflags=8;if(bit)scriptflags=16;

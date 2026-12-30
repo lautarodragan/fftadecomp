@@ -11,7 +11,7 @@ void CoreRegion_00044E44(u8 slot)
     TrackedLocation *state;
     PersistentLocation *persistent;
     PolicyWord initial_flags;
-    register u16 mode_source asm("r1");
+    u16 mode_source;
     u32 mode;
     register u8 chosen asm("r0");
     u8 count;
@@ -22,9 +22,6 @@ void CoreRegion_00044E44(u8 slot)
     persistent = (PersistentLocation *)(gSaveData + 0x2e2e + 6 * slot);
     mode_source = state->flags.raw;
     mode = ((u32)mode_source << 22) >> 28;
-    /* Actual R1 word feeds extraction before being captured as the R3
-     * policy snapshot. Both values have real later consumers. */
-    asm("" : "+r"(mode_source));
     initial_flags.raw = mode_source;
     switch (mode) {
     case 3: {
@@ -95,14 +92,14 @@ void CoreRegion_00044E44(u8 slot)
         u8 index;
         u8 random_index;
         u32 random_value;
-        register u8 *filtered_cursor asm("r4");
+        u8 *filtered_cursor;
         count = EnumerateLocationNeighbors(state->current_location, neighbors);
         if (count == 0)
             goto none;
         associated = ResolveAssociatedLocation(persistent->association.bits.index);
         if (associated == state->current_location) {
             u8 direct_index;
-            register u32 selected_neighbor asm("r0");
+            u32 selected_neighbor;
             direct_index = UnsignedRemainder((u8)NextRandom15(), count);
             /* The LDRB defines a full word; STRB later consumes its low byte.
              * Keep this real source value at its predecessor boundary. */
@@ -135,7 +132,6 @@ choose_filtered:
         filtered_cursor = filtered;
         /* Actual cursor definition follows random generation and precedes
          * remainder; it survives that call, then advances to the chosen byte. */
-        asm("" : "+r"(filtered_cursor));
         random_index = UnsignedRemainder((u8)random_value, filtered_count);
         filtered_cursor += random_index;
         chosen = *filtered_cursor;

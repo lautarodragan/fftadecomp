@@ -39,13 +39,11 @@ void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
    Call_08141540(109);
    Call_08025DC8(request,0);
    if(ContextCell[4]==2) {
-     register u32 index __asm__("r0")=Call_08017B68(widget,(s8)row);
-     register u8 *context __asm__("r2")=ContextCell;
-     register u32 *entries __asm__("r1");
+     u32 index=Call_08017B68(widget,(s8)row);
+     u8 *context=ContextCell;
+     u32 *entries;
      index <<= 16;
-     __asm__("" : "+r"(index), "+r"(context));
      entries=*(u32 **)(request+148);
-     __asm__("" : "+r"(entries), "+r"(index), "+r"(context));
      index >>= 14;
      index += (u32)entries;
      *(u32 *)(context+24)=*(u32 *)index;

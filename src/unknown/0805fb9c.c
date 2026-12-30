@@ -19,17 +19,13 @@ void InitializeMenuPanelDescriptor(u8 *context) {
  CopyFunction *copy_cell=&gDescriptorCopy;
  CopyFunction copy_function;
  const struct PanelDescriptor *template;
- register struct PanelDescriptor *copy_destination __asm__("r4");
- register struct PanelDescriptor *descriptor __asm__("r5");
- __asm__("" : "+r"(copy_cell));
+ struct PanelDescriptor *copy_destination;
+ struct PanelDescriptor *descriptor;
  copy_destination=(struct PanelDescriptor *)(context+132);
- __asm__("" : "+r"(copy_destination));
  template=&gPanelTemplates[context[0]];
  copy_function=*copy_cell;
- __asm__("" : "+r"(copy_function) : "r"(template));
  InvokeDescriptorCopy(copy_destination,template,16,copy_function);
  descriptor=copy_destination;
- __asm__("" : "+r"(descriptor));
  switch(context[0]) {
  case 3:case 7: {
   unsigned count=gPanelRoot[27];

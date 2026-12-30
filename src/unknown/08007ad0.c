@@ -15,15 +15,14 @@ extern s32 ReadAngleY(u8);
 void AdvanceBattleCoordinateStep(struct CoordinateStep *state)
 {
     s32 delta_x = (u32)state->target_x - (u32)state->current_x;
-    register s32 bios_x asm("r0") = (s32)((u32)delta_x << 8) >> 16;
+    s32 bios_x = (s32)((u32)delta_x << 8) >> 16;
     s32 delta_y;
     u32 desired_angle;
     s32 difference;
     register s32 angle_step asm("r1");
     register s32 component asm("r0");
-    register s32 displacement asm("r1");
+    s32 displacement;
     /* The original finishes narrowing the X argument before reading Y. */
-    asm("" : "+r"(bios_x));
     delta_y = (u32)state->target_y - (u32)state->current_y;
     desired_angle = (u16)BiosArcTan2(bios_x,
                                     (s32)((u32)delta_y << 8) >> 16) >> 8;
@@ -42,16 +41,12 @@ void AdvanceBattleCoordinateStep(struct CoordinateStep *state)
         state->angle = (u32)state->angle - 256;
     component = (s16)ReadAngleX((u8)state->angle);
     /* Keep the actual table result while loading the live step multiplier. */
-    asm("" : "+r"(component));
     displacement = (u32)state->step * (u32)component;
     /* The original retains the defined product accumulator through its shift. */
-    asm("" : "+r"(displacement));
     displacement >>= 8;
     state->current_x = (u32)state->current_x + (u32)displacement;
     component = (s16)ReadAngleY((u8)state->angle);
-    asm("" : "+r"(component));
     displacement = (u32)state->step * (u32)component;
-    asm("" : "+r"(displacement));
     displacement >>= 8;
     state->current_y = (u32)state->current_y + (u32)displacement;
 }

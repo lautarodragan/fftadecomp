@@ -27,17 +27,16 @@ s32 AdvanceAuthoredTargetPropertySequence(TaskNode *input_parent,struct Sequence
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register u32 phase __asm__("r3");
+ u32 phase;
  u8 offsets[2];
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
   u16 variant=event->variant;
   void *owner;
-  register u32 count __asm__("r5");
+  u32 count;
   work->variant=variant;owner=event->owner;work->owner=owner;
-  count=4;__asm__("" : "+r"(count));if((u8)variant!=0)count=0;
+  count=4;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
   break;
  }
@@ -56,7 +55,7 @@ s32 AdvanceAuthoredTargetPropertySequence(TaskNode *input_parent,struct Sequence
   work->operation=CreateProjectedAuthoredSequence(work->owner,4,parent);
   ++event->phase;break;
  case 258:{
-  register u32 selection __asm__("r5");
+  u32 selection;
   u32 stage_variant;
   CopyBytes(offsets,gOffsets,2);
   if((u8)ReadDefinitionTargetRowCount(work->owner)==0){
@@ -66,7 +65,7 @@ s32 AdvanceAuthoredTargetPropertySequence(TaskNode *input_parent,struct Sequence
   }
   if(work->variant==0&&(u8)IsActionEffectChildAtState258(work->operation)==0)break;
   work->first=CreatePositionedDefinitionTask(work->x,work->y,0,1,4,work->first_output,gFirstProjection,parent);
-  selection=0;__asm__("" : "+r"(selection));
+  selection=0;
   if((u8)HasDefinitionTargetNegativeProperty(work->record)!=0){
    work->second=CreatePositionedDefinitionTask(work->x,work->y,0,1,3,work->second_output,gSecondProjection,parent);
    selection=1;

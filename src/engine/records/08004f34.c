@@ -35,7 +35,6 @@ u8 ReadSerialPacketPayloads(u32 (*destination)[4])
     ReadyProbe08004F34 probe = (ReadyProbe08004F34)SerialReceiveReadyProbeCode;
 
     /* Preserve the runtime ARM entry as an indirect interworking call. */
-    __asm__("" : "+r" (probe));
     *(u32 *)ready = probe();
     data_030028A0.field_03 = 0;
     for (i = 0; i < 2; i++) {

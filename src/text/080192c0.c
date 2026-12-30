@@ -31,8 +31,7 @@ u32 WriteMissionConditionalByteText(u8 *output)
 {
     const volatile u8 *record =
         (const volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
-    /* Retail keeps this selected byte live in r2 across the flag test. */
-    register u32 value __asm__("r2") = record[3];
+    u32 value = record[3];
 
     if ((record[2] & 0x1c) != 0) {
         u16 mission_id = SELECTED_RECORD_ID(record);

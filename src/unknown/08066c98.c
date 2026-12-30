@@ -20,8 +20,8 @@ void InitializeNativeDescriptorMenu(u8 *context)
     u8 *descriptor=context+24;
     u8 *window=context+40;
     u8 *asset=NativeMenuAssetScratch;
-    register u32 zero_byte asm("r1");
-    register u32 zero_halfword asm("r0");
+    u32 zero_byte;
+    u32 zero_halfword;
     DecodeNativeMenuAsset(asset,NativeMenuAssetBank);
     CopyNativeMenuHalfwords(asset+6272,NativeMenuLayer.buffer+17920,496);
     asset += 5888;

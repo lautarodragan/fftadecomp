@@ -13,44 +13,32 @@ extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source);
  * literal; no narrative mode labels are inferred from these initial values. */
 void InitializeProgressionDefaults(void)
 {
-    register u8 *save asm("r4") = gInitialProgressionSave;
-    asm("" : "+r"(save));
+    u8 *save = gInitialProgressionSave;
     {
-        register u32 first_offset asm("r1") = 0x2190;
-        register u8 *destination asm("r0");
+        u32 first_offset = 0x2190;
+        u8 *destination;
         register u32 initial_progression asm("r1");
-        register u32 second_offset asm("r2");
-        asm("" : "+r"(first_offset));
+        u32 second_offset;
         destination = save + first_offset;
-        asm("" : "+r"(destination));
         initial_progression = 1;
-        asm("" : "+r"(initial_progression));
         *destination = initial_progression;
         second_offset = 0x2191;
-        asm("" : "+r"(second_offset));
         destination = save + second_offset;
-        asm("" : "+r"(destination));
         *destination = initial_progression;
     }
     {
-        register u32 primary_offset asm("r1") = 0x1f1c;
-        register u8 *destination asm("r0");
-        asm("" : "+r"(primary_offset));
+        u32 primary_offset = 0x1f1c;
+        u8 *destination;
         destination = save + primary_offset;
-        asm("" : "+r"(destination));
         CopyEncodedTextToBuffer(destination, gPrimaryDefaultNames[2]);
     }
     {
-        register u32 secondary_offset asm("r2") = 0x21a0;
-        register const u8 *const *defaults asm("r0");
-        asm("" : "+r"(secondary_offset));
+        u32 secondary_offset = 0x21a0;
+        const u8 *const *defaults;
         save += secondary_offset;
-        asm("" : "+r"(save));
         defaults = gSecondaryDefaultNames;
-        asm("" : "+r"(defaults));
         {
-            register const u8 *source asm("r1") = defaults[0];
-            asm("" : "+r"(source));
+            const u8 *source = defaults[0];
             CopyEncodedTextToBuffer(save, source);
         }
     }

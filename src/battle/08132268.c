@@ -2,8 +2,7 @@
 
 void ApplyOrReplaceUnitStatusSlot27(volatile ApplicationContext *context)
 {
-    /* Retail loads flags in r1, then merges into r0; these bindings preserve that live pair. */
-    register u16 previous_flags __asm__("r1");
+    u16 previous_flags;
     register u16 updated_flags __asm__("r0");
     u16 *flags_field;
 

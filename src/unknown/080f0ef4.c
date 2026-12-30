@@ -53,7 +53,6 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
          * before either retained array address. Its real updated value is
          * narrowed at the original low-byte wrap, not by a QI ASM output. */
         index=0;
-        asm("" : "+r"(index));
         effects=work->effects;
         optional=work->optional;
         do {
@@ -70,10 +69,7 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
         actor=ResolveRecordPosition(record,&x,&y,0);
         selected=work->mode;
         {
-            /* Original R0 is a short dispatch copy. The working selected
-             * value survives in its own C quantity for the definition and
-             * service consumers; this initialized view dies at its tests. */
-            register u32 dispatch_mode asm("r0") = selected;
+            u32 dispatch_mode = selected;
             asm("" : "+r"(dispatch_mode));
             if(dispatch_mode==0) {
                 if(!(u8)RecordSpecialFlag(record)) {
@@ -94,7 +90,6 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
              * its R2 carrier becomes the count argument. No call crosses
              * this initialized fullword view. */
             register u32 position asm("r2")=work->index;
-            asm("" : "+r"(position));
             flags=(position&1)?4:2;
             definition=&gDefinitions[selected];
             count=12-(position&6);
@@ -145,9 +140,7 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
         effects=work->effects;
         optional=work->optional;
         for(;index<=3;index++) {
-            /* This actual scaled offset survives the first poll for the
-             * second slot, matching the native R5 definition/last use. */
-            register u32 byte_offset asm("r5")=index*4;
+            u32 byte_offset=index*4;
             struct Task **slot;
             asm("" : "+r"(byte_offset));
             slot=(struct Task **)((u8*)effects+byte_offset);

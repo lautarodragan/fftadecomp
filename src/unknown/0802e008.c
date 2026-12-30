@@ -13,14 +13,11 @@ void CoreFrontier_0002E008(void)
  u32 offset;
  u32 target;
  {
-  register u8 *state __asm__("r0")=PairContext;
+  u8 *state=PairContext;
   register u32 count __asm__("r1")=state[8];
-  register u32 zero __asm__("r2");
-  __asm__("" : "+r"(state), "+r"(count));
+  u32 zero;
   state +=1125;
-  __asm__("" : "+r"(state), "+r"(count));
   zero=0;
-  __asm__("" : "+r"(zero), "+r"(state), "+r"(count));
   *state=count;
   state=PairContext+1126;
   *state=zero;

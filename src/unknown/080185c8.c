@@ -28,7 +28,6 @@ void InitializeNativeDialogContext(struct NativeDialogWindow *context,const u8 *
     /* Actual pointer-cell address is defined before the size constant;
      * its loaded callback is consumed inR2 by the retained dispatch veneer. */
     clear_routine_cell=&gNativeClearRoutine;
-    asm("" : "+r"(clear_routine_cell));
     DispatchNativeClear(context,984,*clear_routine_cell);
     /* The actual clear callback may replace the published current context. */
     current=gNativeDialogWindow;

@@ -12,7 +12,6 @@ void RefreshMenuRowMarkers(void) {
  struct MarkerCursor *cursor=&gMarkerContext->cursor;
  int selected;
  u8 i=0;
- __asm__("" : "+r"(cursor), "+r"(i));
  selected=cursor->selected;
  do {
   if(i==selected) DrawMenuRowMarker(panel,(s8)(i*3),11,2,(u8)(panel->height-2));

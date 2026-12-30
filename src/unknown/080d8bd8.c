@@ -33,7 +33,6 @@ void ProjectRecordMapPosition(const void *record, u16 *out_x,
     const struct RecordGridPosition *position;
     /* Preserve the four real addresses formed before the first retail call.
      * These input-only operands are initialized and emit no instructions. */
-    __asm__("" : : "r"(world_height), "r"(world_y), "r"(column), "r"(row));
     position = GetRecordPositionReference(record);
     *column = position->column;
     *row = position->row;

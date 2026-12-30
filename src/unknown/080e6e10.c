@@ -23,10 +23,7 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
 {
  struct ChildEvent pair_event;
  struct ChildEvent delayed_event;
- register s32 phase __asm__("r3")=event->phase;
- /* The full zero-extended phase drives dispatch; phase0 is also the actual
-  * fifth outgoing opening word before R3 is reused for the fourth argument. */
- __asm__("" : "+r"(phase));
+ s32 phase=event->phase;
  switch(phase) {
  case 0: {
   u32 variant;void *actor;u8 count;

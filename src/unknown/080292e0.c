@@ -8,14 +8,10 @@ void TaskConstructor45_000292E0(u8 *object)
 {
     int index = 0;
     const u8 *asset = ActionPairAssetA;
-    register u32 zero asm("r4");
-    register struct ActionDrawPoint *point asm("r5");
-    asm("" : "+r" (index));
-    asm("" : "+r" (asset));
+    u32 zero;
+    struct ActionDrawPoint *point;
     zero = 0;
-    asm("" : "+r" (zero));
     point = (struct ActionDrawPoint *)(object + 128);
-    asm("" : "+r" (point));
     do {
         DrawActionPair_08001F34(asset, point->x + 8, point->y, 0,
             zero, zero, zero, zero, index != 0 ? 16 : index, zero, zero);

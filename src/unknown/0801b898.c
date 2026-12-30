@@ -27,7 +27,6 @@ void AdvanceAdaptiveCoordinateRequest(void)
 {
     struct CoordinateRequest *request = &CoordinateRequest;
     /* Keep the real request header as the address anchor; no hard binding. */
-    asm("" : "+r" (request));
     AdvanceCoordinateCurveBy(&request->curves[0],
                              request->current_control);
     AdvanceCoordinateCurveBy(&request->curves[1],

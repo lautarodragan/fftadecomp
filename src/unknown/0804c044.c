@@ -98,10 +98,9 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 const u8 *list;
                 u32 tick, frame_index;
                 RestoreFrame *duration_frame;
-                register RestoreFrame *duration_frames asm("r2");
-                register s32 loop_frame_index asm("r2");
+                RestoreFrame *duration_frames;
+                s32 loop_frame_index;
                 /* Original scales the actual table-byte offset before bank. */
-                asm("" : : "r"(resource_offset));
                 bank = record->resource_bank;
                 list = bank + *(const u32 *)(bank + resource_offset);
                 if (record->format == 1)
@@ -114,20 +113,16 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 record->tick = tick;
                 /* Actual low-byte truncation starts before frame metadata. */
                 tick = tick << 24;
-                asm("" : "+r"(tick));
                 frame_index = record->frame_index;
                 /* Original retains a distinct full-word copy for modulo mode. */
                 /* Native loads this real frames base into R2 before scaling the
                  * index; it dies when the duration-row address is formed,
                  * before the separate R2 modulo snapshot is initialized. */
                 duration_frames = record->frames;
-                asm("" : "+r"(duration_frames));
                 duration_frame = (RestoreFrame *)(4 * frame_index + (u32)duration_frames);
-                asm("" : : "r"(duration_frame));
                 /* The native low-byte value is complete before R2 becomes
                  * the independent modulo snapshot. */
                 tick >>= 24;
-                asm("" : "+r"(tick));
                 loop_frame_index = frame_index;
                 asm("" : "+r"(loop_frame_index));
                 if (tick >= duration_frame->duration) {
@@ -159,10 +154,9 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
             {
                 u32 resource = record->frames[record->frame_index].resource_index;
                 u32 resource_offset = resource * 4;
-                register const u8 *bank asm("r1");
-                register u32 list_offset asm("r0");
+                const u8 *bank;
+                u32 list_offset;
                 register const u8 *list asm("r4");
-                asm("" : : "r"(resource_offset));
                 bank = record->resource_bank;
                 /* The loaded relative offset is an actual R0 value before
                  * the independent R6 list-address producer. */

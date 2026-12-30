@@ -33,15 +33,14 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  register struct SequenceWork *work __asm__("r6")=input_work;
- register u32 phase __asm__("r3");
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=input_event->phase;__asm__("" : "+r"(phase));
+ u32 phase;
+ phase=input_event->phase;
  switch((s32)phase){
  case 0:{
   u16 variant=event->variant;
   register void *owner __asm__("r4");
   u32 count;
-  work->variant=variant;owner=event->owner;__asm__("" : "+r"(owner));work->owner=owner;
+  work->variant=variant;owner=event->owner;work->owner=owner;
   count=3;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
   break;
@@ -49,13 +48,12 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
  case 1:FinishDefinitionSequence();break;
  case 256:{
   register TaskNode *opening __asm__("r9");
-  register TaskNode *returned __asm__("r0");
+  TaskNode *returned;
   void *record,*projection;
   u8 *shadow;
   u32 low_mask;
-  register u32 window_mask __asm__("r4");
+  u32 window_mask;
   returned=PollDefinitionEffectTask(work->opening);opening=returned;
-  __asm__("" : : "r"(opening), "r"(returned));
   work->opening=returned;if(returned!=0)break;
   if((u8)CheckDefinitionOwnerReadiness(work->owner,0)==0){event->phase=2;break;}
   record=GetDefinitionTargetRecord(work->owner,0);
@@ -78,7 +76,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
   (void)*(volatile u8 *)(shadow+63);shadow[63]=(u32)opening;
   (void)*(volatile u8 *)(shadow+62);shadow[62]=255;
   {
-   register u32 observed __asm__("r1")=*(u16 *)shadow;
+   u32 observed=*(u16 *)shadow;
    register u32 literal_mask __asm__("r3")=0x2000;
    register u32 combined __asm__("r0")=literal_mask;
    __asm__("" : "+r"(combined) : "r"(observed), "r"(literal_mask));
@@ -88,33 +86,32 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct S
   work->second_object=CreateDefinitionOverlayTask(2,0,1,1,gObjectSequence,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
   work->timer=72;
-  {register struct SequenceEvent *advance_event __asm__("r1")=event;
+  {struct SequenceEvent *advance_event=event;
    __asm__("" : "+r"(advance_event));++advance_event->phase;}
   break;
  }
  case 257:
   if(--work->timer==0){
    register struct SequenceEvent *timer_event __asm__("r2")=event;
-   __asm__("" : "+r"(timer_event));++timer_event->phase;
+++timer_event->phase;
   }
   break;
  case 258:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
-  register u32 filter __asm__("r0");
+  u32 previous;
+  u32 filter;
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));
-  previous&=~mask;__asm__("" : "+r"(previous));
-  filter=0xdfff;__asm__("" : "+r"(filter));*shadow=previous&filter;
+  previous=*shadow;
+  previous&=~mask;
+  filter=0xdfff;*shadow=previous&filter;
   work->motion=PollAndReleaseDefinitionMotion(work->motion);if(work->motion!=0)break;
   work->first_object=PollDefinitionObjectTask(work->first_object);if(work->first_object!=0)break;
   work->second_object=PollDefinitionObjectTask(work->second_object);
   if(work->second_object==0){
-   register u32 finished_phase __asm__("r0")=2;
-   register struct SequenceEvent *finished_event __asm__("r3")=event;
-   __asm__("" : "+r"(finished_phase), "+r"(finished_event));
+   u32 finished_phase=2;
+   struct SequenceEvent *finished_event=event;
    finished_event->phase=finished_phase;
   }
   break;

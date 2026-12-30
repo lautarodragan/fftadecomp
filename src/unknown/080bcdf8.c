@@ -28,51 +28,40 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
     __asm__("Source52_000BCDF8");
 void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
 {
-    register struct IndicatorContext *context __asm__("r5") = input;
-    register u8 *mode_address __asm__("r4");
-    register s32 entry_mode __asm__("r0");
+    struct IndicatorContext *context = input;
+    u8 *mode_address;
+    s32 entry_mode;
     u32 all_inactive;
     /* Keep the native context and current-mode address across real updates. */
-    __asm__("" : "+r"(context));
     mode_address = (u8 *)context + 456;
-    __asm__("" : "+r"(mode_address));
     entry_mode = *mode_address;
     /* Retain the initialized signed dispatch value and explicit default arm. */
-    __asm__("" : "+r"(entry_mode));
     switch (entry_mode) {
     case 0: {
-        register u8 *requested_address __asm__("r0") = (u8 *)context + 458;
-        register u32 requested_mode __asm__("r1");
-        /* The initialized R0 address and R1 value retain native formation. */
-        __asm__("" : "+r"(requested_address));
+        u8 *requested_address = (u8 *)context + 458;
+        u32 requested_mode;
         requested_mode = *requested_address;
         if (requested_mode != 1) {
             /* Keep the two native accepted values as separate comparisons. */
-            __asm__("" : "+r"(requested_mode));
             if (requested_mode != 2)
                 return;
         }
         *mode_address = (u8)requested_mode;
         {
-            register u16 *transition_field __asm__("r0") = &context->field_1d0;
-            /* The native final address reuses R0 instead of the dead context. */
-            __asm__("" : "+r"(transition_field));
+            u16 *transition_field = &context->field_1d0;
             *transition_field = (u16)requested_mode;
         }
         return;
     }
     case 1: {
-        register u32 maintain_mode __asm__("r1");
+        u32 maintain_mode;
         register u8 *requested_address __asm__("r6");
         struct IndicatorNode *node;
         u32 mode_after;
         u32 requested_after;
         /* Preserve the observed dispatch value, not a substituted case constant. */
-        __asm__("" : "+r"(entry_mode));
         maintain_mode = 0;
-        __asm__("" : "+r"(maintain_mode));
         requested_address = (u8 *)context + 458;
-        __asm__("" : "+r"(requested_address));
         if (entry_mode == *requested_address)
             maintain_mode = 1;
         UpdateIndicatorModeOne(context, maintain_mode);
@@ -81,9 +70,8 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         if (mode_after == requested_after)
             return;
         {
-            register struct IndicatorNode **head_address __asm__("r0") = &context->head;
+            struct IndicatorNode **head_address = &context->head;
             /* Form the native head-cell address before the scan accumulator. */
-            __asm__("" : "+r"(head_address));
             all_inactive = 1;
             node = *head_address;
         }
@@ -95,16 +83,13 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         break;
     }
     case 2: {
-        register u32 maintain_mode __asm__("r1");
+        u32 maintain_mode;
         register u8 *requested_address __asm__("r6");
         struct IndicatorNode *node;
         u32 mode_after;
         u32 requested_after;
-        __asm__("" : "+r"(entry_mode));
         maintain_mode = 0;
-        __asm__("" : "+r"(maintain_mode));
         requested_address = (u8 *)context + 458;
-        __asm__("" : "+r"(requested_address));
         if (entry_mode == *requested_address)
             maintain_mode = 1;
         UpdateIndicatorModeTwo(context, maintain_mode);
@@ -113,9 +98,8 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         if (mode_after == requested_after)
             return;
         {
-            register struct IndicatorNode **head_address __asm__("r0") = &context->head;
+            struct IndicatorNode **head_address = &context->head;
             /* Form the native head-cell address before the scan accumulator. */
-            __asm__("" : "+r"(head_address));
             all_inactive = 1;
             node = *head_address;
         }
@@ -130,19 +114,16 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         return;
     }
     if (all_inactive != 0) {
-        register u8 *requested_address __asm__("r6") = (u8 *)context + 458;
-        register u32 saved_requested_mode __asm__("r4");
+        u8 *requested_address = (u8 *)context + 458;
+        u32 saved_requested_mode;
         /* These callee-saved values survive the real full-context clear. */
-        __asm__("" : "+r"(requested_address));
         saved_requested_mode = *requested_address;
         {
-            register ClearIndicatorBytes clear_bytes __asm__("r2") =
+            ClearIndicatorBytes clear_bytes =
                 *(ClearIndicatorBytes *)ADDRESS_0836D4B8;
             register struct IndicatorContext *clear_context __asm__("r0");
             /* Preserve native callback, context, then size argument formation. */
-            __asm__("" : "+r"(clear_bytes));
             clear_context = context;
-            __asm__("" : "+r"(clear_context) : "r"(clear_bytes));
             clear_bytes(clear_context, 536);
         }
         *requested_address = (u8)saved_requested_mode;

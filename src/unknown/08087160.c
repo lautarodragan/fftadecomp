@@ -29,25 +29,22 @@ extern void RetailCall_0814186c(const void *source, void *destination, u32 contr
 void CoreScene34_00087160(void)
 {
  u16 first_zero;
- register u32 tile_base asm("r3");
- register u32 wide_width asm("r4");
- register u32 fill_zero asm("r6");
+ u32 tile_base;
+ u32 wide_width;
+ u32 fill_zero;
  u16 *fill_source;
- register u16 *palette_work asm("r4");
+ u16 *palette_work;
  u32 fill_mode;
  u16 second_zero;
  fill_source = &first_zero;
- asm("" : "+r"(fill_source));
  fill_zero = 0;
  asm("" : "+r"(fill_zero));
  *fill_source = fill_zero;
  palette_work = (u16 *)ADDRESS_03003860;
- asm("" : "+r"(palette_work));
  fill_mode = 0x01000100;
  RetailCall_0814186c(fill_source, palette_work, fill_mode);
  second_zero = fill_zero;
  palette_work += 256;
- asm("" : "+r"(palette_work));
  RetailCall_0814186c(&second_zero, palette_work, fill_mode);
  SHADOW.bg1vofs = 4;
  SHADOW.bg0vofs = SHADOW.bg1vofs;
@@ -80,36 +77,31 @@ void CoreScene34_00087160(void)
  SHADOW.winout_lo = 0x3f;
  SHADOW.winout_hi = fill_zero;
  {
-  register struct BackgroundLayer *first asm("r1");
+  struct BackgroundLayer *first;
   first = (struct BackgroundLayer *)ADDRESS_03000E60;
-  asm("" : "+r"(first));
   tile_base = 0x06008000;
-  asm("" : : "r"(tile_base));
   first->tiles = tile_base;
   first->map = 0x06007000;
   first->scroll_x = 0;
   first->scroll_y = 0;
   wide_width = 64;
-  asm("" : : "r"(wide_width));
   first->width = wide_width;
   first->height = 32;
  }
  {
-  register struct BackgroundLayer *second asm("r0");
+  struct BackgroundLayer *second;
   second = (struct BackgroundLayer *)ADDRESS_03000E80;
-  asm("" : "+r"(second));
   INITIALIZE_LAYER(second, 0x06006000, wide_width);
  }
  {
-  register struct BackgroundLayer *third asm("r0");
+  struct BackgroundLayer *third;
   third = (struct BackgroundLayer *)ADDRESS_030008B0;
   asm("" : "+r"(third));
   INITIALIZE_LAYER(third, 0x06005800, 32);
  }
  {
-  register struct BackgroundLayer *fourth asm("r0");
+  struct BackgroundLayer *fourth;
   fourth = (struct BackgroundLayer *)ADDRESS_03000990;
-  asm("" : "+r"(fourth));
   INITIALIZE_LAYER(fourth, 0x06005000, 32);
  }
 }

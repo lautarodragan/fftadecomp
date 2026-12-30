@@ -38,14 +38,12 @@ extern s32 RetailCall_081426b8(s32, s32);
 static inline u16 ScalePaletteColor(u16 color, s32 scale, u32 red_mask, u32 component_mask)
 {
     s32 component;
-    register u32 red_field asm("r0") = red_mask;
-    register s32 red_product asm("r2");
+    u32 red_field = red_mask;
+    s32 red_product;
     u32 packed;
     u32 shifted_color;
-    asm("" : "+r"(red_field));
     red_field &= color;
     red_product = (s32)red_field * scale;
-    asm("" : "+r"(red_product));
     packed = (u32)(red_product >> 5);
     shifted_color = (u32)color << 16;
     component = ((shifted_color >> 21) & component_mask) * scale;
@@ -69,9 +67,8 @@ u32 CoreGlobal36_00022F00(u8 mode)
     s32 sample;
     s32 scale;
     int remaining;
-    register u32 red_mask asm("r9");
+    u32 red_mask;
     u32 component_mask;
-    asm("" : "+r"(curve));
     switch (mode) {
     case 15: {
         struct PaletteRuntime *owner =
@@ -92,12 +89,10 @@ u32 CoreGlobal36_00022F00(u8 mode)
         if (owner->mode_counter == 255)
             RetailCall_0801db78();
         if (RetailCall_08007894(curve) != 0) {
-            register PaletteCallback *callback_slot asm("r2") =
+            PaletteCallback *callback_slot =
                 (PaletteCallback *)ADDRESS_0836D4B8;
-            register u16 *callback_buffer asm("r0") = (u16 *)ADDRESS_03003860;
-            register u32 callback_bytes asm("r1") = 1024;
-            asm("" : "+r"(callback_slot), "+r"(callback_buffer),
-                "+r"(callback_bytes));
+            u16 *callback_buffer = (u16 *)ADDRESS_03003860;
+            u32 callback_bytes = 1024;
             RetailCall_0814224c(callback_buffer, callback_bytes, *callback_slot);
             return 1;
         }
@@ -107,15 +102,12 @@ u32 CoreGlobal36_00022F00(u8 mode)
     RetailCall_080076f4(curve);
     first = ((struct PaletteRuntime *)ADDRESS_0200F390)->palette;
     bank_bytes = 512;
-    asm("" : "+r"(bank_bytes));
     second = (const u16 *)((u32)first + bank_bytes);
     first_output = (u16 *)ADDRESS_03003860;
     second_output_address = bank_bytes;
     asm("" : "+r"(second_output_address));
     second_output_address += (u32)first_output;
-    asm("" : "+r"(second_output_address));
     second_output = (u16 *)second_output_address;
-    asm("" : "+r"(second_output));
     sample = RetailCall_081426b8(64, (s16)curve->target_second);
     sample *= (s16)curve->first;
     sample = (s16)RetailCall_08007a60((u8)sample);
@@ -124,7 +116,6 @@ u32 CoreGlobal36_00022F00(u8 mode)
     component_mask = 31;
     asm("" : "+r"(component_mask));
     red_mask = 31;
-    asm("" : "+r"(red_mask));
     scale = 32 - distance;
     do {
         *first_output++ = ScalePaletteColor(*first, scale, red_mask, component_mask);

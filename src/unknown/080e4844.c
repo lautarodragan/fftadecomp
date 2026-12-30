@@ -107,7 +107,7 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
     }
     case 257:
     {
-        register u32 raw_count __asm__("r0") = instance->delay;
+        u32 raw_count = instance->delay;
         u32 count;
         u32 mode;
         u32 flag_bit;
@@ -115,7 +115,6 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
         /* The native raw decrement stays in R0 through STRH; only its
          * subsequent LOW16 working value becomes the later call argument. */
         raw_count -= 1;
-        __asm__("" : "+r" (raw_count));
         instance->delay = raw_count;
         count = (u16)raw_count;
         if (count != 0)
@@ -126,11 +125,10 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
         instance->auxiliary = CreateAuxiliary(AuxiliarySequence, parent);
         {
             u32 mask = DisplayMask(2);
-            register u32 display __asm__("r1") = gDisplayShadow.control;
+            u32 display = gDisplayShadow.control;
             /* Native R1 is the loaded shadow and destructive OR result, not
              * the helper mask in R0. Both definitions exist in readable C. */
             display |= mask;
-            __asm__("" : "+r" (display));
             gDisplayShadow.control = display;
         }
         flag_bit = instance->flags & 1;

@@ -56,7 +56,7 @@ struct BattlePhaseSnapshot *CreateBattlePhaseSnapshot(
     struct BattlePhaseSnapshot *snapshot = AllocateSnapshot(808);
     u8 category;
     CopyRoutine const *copy_cell;
-    register u8 *palette_destination asm("r4");
+    u8 *palette_destination;
     u32 clear_cursor;
 
     CallClear(snapshot, 808, gClearRoutine);
@@ -83,10 +83,9 @@ struct BattlePhaseSnapshot *CreateBattlePhaseSnapshot(
     QueueDmaCopy32((struct DmaRequest *)snapshot->copy_request,
                    (u32)snapshot->allocation, 0x06009c00, 368);
     {
-        register u32 request_offset asm("r2") = 688;
+        u32 request_offset = 688;
         struct DmaRequest *request;
         /* Materialize the observed request address before the other arguments. */
-        asm("" : "+r"(request_offset));
         request = (struct DmaRequest *)((u8 *)snapshot + request_offset);
         QueueDmaSequence16(request,
                        gSequenceSources[category],
@@ -98,19 +97,16 @@ struct BattlePhaseSnapshot *CreateBattlePhaseSnapshot(
     palette_destination = gPaletteDestination;
     CallCopy(palette_destination, GetPaletteBank(12), 32, *copy_cell);
     {
-        register u32 palette_step asm("r7") = 512;
-        /* The second palette destination retains this defined offset in r7. */
-        asm("" : "+r"(palette_destination), "+r"(palette_step));
+        u32 palette_step = 512;
         palette_destination += palette_step;
     }
     CallCopy(palette_destination, GetPaletteBank(11), 32, *copy_cell);
 
     /* Preserve the post-helper reverse clear, including halfword zero. */
     {
-        register u32 clear_value asm("r1") = 0;
-        register u32 clear_offset asm("r2") = 320;
+        u32 clear_value = 0;
+        u32 clear_offset = 320;
         /* Both defined operands have the original short-lived clear-loop roles. */
-        asm("" : "+r"(clear_value), "+r"(clear_offset));
         clear_cursor = (u32)snapshot + clear_offset;
         do {
             *(u16 *)clear_cursor = (u16)clear_value;

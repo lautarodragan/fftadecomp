@@ -19,24 +19,21 @@ extern void UpdateNativePairWindowObjects(void) asm("RetailCall_0802eb58");
 void RenderSelectedNativePairRecord(void) asm("CoreFrontier_0002F100");
 void RenderSelectedNativePairRecord(void)
 {
-    register const u8 *selection_base asm("r1")=NativeSelectionMemory;
+    const u8 *selection_base=NativeSelectionMemory;
     u8 *initial_state;
     u8 *queue_state;
-    register struct NativePairLayer *queue_layer asm("r3");
+    struct NativePairLayer *queue_layer;
     const u8 *record;
     u8 *buffer;
     u8 selector;
     s32 selection_offset;
-    register const u8 *selection_byte asm("r0");
+    const u8 *selection_byte;
     struct NativePairCopyRequest *request;
     u8 *destination;
-    asm("" : "+r"(selection_base));
     initial_state=NativePairWindowState;
     selection_offset=2*(s32)*(s16 *)(initial_state+12);
     selection_base += 0x1F3C;
-    asm("" : "+r"(selection_base));
     selection_byte=(const u8 *)((u32)selection_offset+(u32)selection_base);
-    asm("" : "+r"(selection_byte));
     record=NativePairRecordTable+16*(*selection_byte);
     buffer=NativePairWindowScratch+704*(initial_state[7]+initial_state[8]);
     selector=record[1];
@@ -49,7 +46,6 @@ void RenderSelectedNativePairRecord(void)
     }
     request=TakeNativePairWindowRequest();
     queue_layer=&NativePairWindowLayer;
-    asm("" : "+r"(queue_layer));
     queue_state=NativePairWindowState;
     destination=queue_layer->buffer+8640+704*(queue_state[7]+queue_state[8]);
     QueueNativePairWindowCopy(request,(u32)buffer,(u32)destination,176);

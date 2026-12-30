@@ -45,7 +45,7 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
     u16 state = event->state;
     switch (state) {
     case 0: {
-        register u32 count __asm__("r4");
+        u32 count;
         u32 mode;
         targets->parameter = event->parameter;
         targets->record = event->record;
@@ -58,7 +58,6 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
         if (targets->parameter != 0)
             count = 0;
         /* Actual unmodified 0-or-5 count is live here before mode selection. */
-        __asm__("" : : "r"(count));
         mode = 1;
         if (targets->variant == 2)
             mode = 7;
@@ -89,7 +88,6 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
             register u32 index_zero __asm__("r3") = 0;
             /* Native E4126..412A defines this real zero after computing the
              * combined shadow, rather than keeping an earlier NULL alive. */
-            __asm__("" : "+r"(index_zero) : "r"(combined_shadow));
             gDefinitionDisplayShadow = combined_shadow;
             targets->delay = 1;
             targets->target_index = index_zero;

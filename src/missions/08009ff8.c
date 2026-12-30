@@ -9,10 +9,8 @@ void ConsumeProgressFlag543(void)
 {
     register unsigned int flag_to_read __asm__("r0") = 543;
     /* Distinct call-argument definitions; neither value crosses a helper. */
-    __asm__ volatile ("" : : "r" (flag_to_read));
     if (GetGameFlag(flag_to_read)) {
-        register unsigned int flag_to_clear __asm__("r0") = 543;
-        __asm__ volatile ("" : : "r" (flag_to_clear));
+        unsigned int flag_to_clear = 543;
         SetGameFlag(flag_to_clear, 0);
     }
 }

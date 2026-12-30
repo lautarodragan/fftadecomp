@@ -13,22 +13,18 @@ u16 SceneTaskDependency_00013E9C(void *destination, const u8 *bank,
     u32 alternate;
     u32 compressed;
     u16 result;
-    asm("" : "+r"(index_cell));
     entry = bank + *index_cell;
     if (out_b)
         *out_b = (*(const u16 *)entry & 240) >> 4;
     if (out_a)
         *out_a = 0;
     header = *(const u16 *)entry;
-    asm("" : "+r"(header));
     alternate = header & 1;
     compressed = (header & 2) >> 1;
     payload = entry + 2;
-    asm("" : "+r"(payload));
     if (compressed) {
         DecodeRecordPayload(scratch, payload);
         payload = scratch;
-        asm("" : "+r"(payload));
     }
     if (alternate)
         result = ExpandRecordA(destination, payload);

@@ -28,21 +28,18 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *,struct SequenceEven
 s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- register s32 phase __asm__("r1")=event->phase;
- __asm__("" : "+r"(phase));
+ s32 phase=event->phase;
  switch(phase) {
  case 0: {
-  register u32 raw_definition __asm__("r2")=(u16)event->definition;
-  register u32 flags __asm__("r3");
-  register void *actor __asm__("r6");
-  register u32 kind __asm__("r4");
+  u32 raw_definition=(u16)event->definition;
+  u32 flags;
+  void *actor;
+  u32 kind;
   u32 variant;u8 count;
-  __asm__("" : "+r"(raw_definition), "+r"(event));
   {
-  register s32 signed_definition __asm__("r0")=event->definition;
-  __asm__("" : "+r"(signed_definition));
+  s32 signed_definition=event->definition;
   if(signed_definition!=231) {
-   register u32 index __asm__("r0")=raw_definition;
+   u32 index=raw_definition;
    index-=24;work->kind=index;work->transition=phase;
    flags=1;
   } else {
@@ -54,7 +51,7 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct Sequen
   actor=event->actor;
   work->actor=actor;
   {
-   register const u8 *counts __asm__("r0")=gOpeningCounts;
+   const u8 *counts=gOpeningCounts;
    u32 address;
    kind=work->kind;
    address=(u32)kind+(u32)counts;
@@ -62,29 +59,27 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct Sequen
   }
   if((u8)variant!=0)count=0;
   {
-   register const void *const *sequences __asm__("r1")=gOpeningSequences;
-   register u32 index __asm__("r0");
-   register const void *sequence __asm__("r1");
+   const void *const *sequences=gOpeningSequences;
+   u32 index;
+   const void *sequence;
    index=kind<<2;
    index+=(u32)sequences;
    /* Consume the address before R0 takes the actor/stack argument roles.
     * The original full pointer result now lives in the actual R1 input. */
    sequence=*(const void **)index;
-   __asm__("" : : "r"(sequence));
    work->opening=CreateDefinitionEffectTaskWordMode(actor,sequence,count,flags,0,parent);
   }
   break;
  }
  case 1:FinishDefinitionSequence();break;
  case 256: {
-  register u32 blocked __asm__("r4");
+  u32 blocked;
   work->opening=PollDefinitionEffectTask(work->opening);
   if(work->opening!=0)break;
   if(work->transition!=0) {
    blocked=(u8)ReadSceneBlocked(work->actor);
    if(blocked!=0){event->phase=2;break;}
    /* Actual zero-extended LOW8 result supplies the later full outgoing word. */
-   __asm__("" : "+r"(blocked));
    work->transition_task=CreateRecordPhaseTask(work->actor,&work->record,0x8007,2,&work->completion,gRecordPhaseSequence,5,blocked,parent);
    ++event->phase;
   } else event->phase=259;
@@ -113,7 +108,7 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct Sequen
  case 260: {
   TaskNode **children=work->children;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
@@ -125,12 +120,10 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct Sequen
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   created=CreateDefinitionTask(gChildEntry,52,&child,parent);
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=gChildDelays[work->kind];
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

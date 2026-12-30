@@ -31,7 +31,7 @@ u32 RemainingBand43_000EEF98(void *parent,Event *event,Work *work)
  case 256:{int flags,channel;
  Setup(0,2,0,work->x,work->y);
  work->layer=CreateLayer(0,(void*)ADDRESS_088ED7EC,957,6);
- {u32 mask=LayerMask(2);u16 *control=&DisplayControl;register u32 combined __asm__("r1")=*control|mask;__asm__("" : "+r"(combined));*control=combined;}
+ {u32 mask=LayerMask(2);u16 *control=&DisplayControl;u32 combined=*control|mask;*control=combined;}
  work->first=CreateFirst(work->x,work->y,0,1,1,&work->output,(void*)ADDRESS_08399A04,parent);
  work->script=CreateScript((void*)ADDRESS_0894D690,parent);
  work->second=CreateFirst_unused((void*)ADDRESS_08949474,parent);

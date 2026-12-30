@@ -11,17 +11,13 @@ int StoreCachedMissionRecord(struct MissionRecord *record)
 {
     /* The ordinal is live through both ID branches and the success return. */
     register int index asm("r6")=0;
-    asm("" : "+r"(index));
 scan_slot:
     {
         struct MissionCollectionState *state=MissionCollectionRoot->state;
-        register unsigned int offset asm("r1")=index*sizeof(struct MissionRecord *);
-        /* Preserve the original embedded-array base before adding the ordinal.
-           Both empty constraints consume initialized actual addresses. */
-        register struct MissionRecord **base asm("r0")=state->cached;
-        register struct MissionRecord **slot asm("r3");
+        unsigned int offset=index*sizeof(struct MissionRecord *);
+        struct MissionRecord **base=state->cached;
+        struct MissionRecord **slot;
         struct MissionRecord *current;
-        asm("" : "+r"(base) : "r"(offset));
         slot=(struct MissionRecord **)((unsigned int)base+offset);
         asm("" : "+r"(slot));
         current=*slot;

@@ -34,28 +34,25 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
  register TaskNode *parent __asm__("r8")=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  struct ChildEvent child;
  /* Capture every incoming value before the phase uses the old R1 home. */
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
  phase=event->phase;
- __asm__("" : "+r"(phase));
  switch(phase) {
  case 0: {
-  register u32 raw_definition __asm__("r2");
+  u32 raw_definition;
   s32 signed_definition;
   u32 mode,variant,selector,address;
   u8 count;void *actor;
-  register const u8 *counts_base __asm__("r0");
-  register const void *sequence __asm__("r1");
+  const u8 *counts_base;
+  const void *sequence;
   raw_definition=(u16)event->definition;
   /* The original unsigned snapshot precedes a distinct signed memory read. */
-  __asm__("" : "+r"(raw_definition));
   signed_definition=event->definition;
   if(signed_definition!=233) {
-   register u32 selector_working __asm__("r0")=raw_definition;
+   u32 selector_working=raw_definition;
    /* This native working copy dies at the byte store, before ABI setup. */
-   __asm__("" : "+r"(selector_working));
    selector_working-=30;
    work->selector=selector_working;work->special=phase;mode=1;
   } else {
@@ -64,44 +61,37 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
   variant=event->variant;work->variant=variant;
   actor=event->actor;work->actor=actor;
   counts_base=gOpeningCounts;
-  __asm__("" : : "r"(counts_base));
   selector=work->selector;address=selector+(u32)counts_base;
   count=*(const u8 *)address;
   if((u8)variant!=0)count=0;
   sequence=gOpeningSequences[selector];
-  /* The actual loaded pointer is ready before any R0 call setup. */
-  __asm__("" : : "r"(sequence));
   work->opening=CreateDefinitionEffectTask(actor,sequence,count,mode,0,parent);
   break;
  }
  case 1:FinishDefinitionSequence();break;
  case 256: {
-  register TaskNode *opening __asm__("r1");
+  TaskNode *opening;
   u32 zero_word,mask,value;
   u8 *display,*byte68,*byte69;
   opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
   if(opening!=0)break;
-  __asm__("" : "+r"(opening));
   zero_word=(u32)opening;
   PlaceDefinitionResource(gModelResource,1,3,0,(s32)zero_word,zero_word);
   mask=ReadDisplayLowMaskWord(3);
   display=(u8 *)DisplayBytesView;
   value=63;
-  __asm__("" : "+r"(value));
   value&=~mask;
   byte68=display+68;
   (void)*(volatile u8 *)byte68;*byte68=value;
   byte69=display+69;
   (void)*(volatile u8 *)byte69;*byte69=63;
   {
-   register u32 shadow __asm__("r1")=*(u16 *)display;
+   u32 shadow=*(u16 *)display;
    register u32 enable_mask __asm__("r2");
    register u32 working __asm__("r0");
-   __asm__("" : "+r"(shadow));
    enable_mask=0x8000;
    __asm__("" : "+r"(enable_mask));
    working=enable_mask;
-   __asm__("" : "+r"(working));
    /* E88C4 retires the actual R2 mask after its copy to working/R0.
     * Express that original full-word definition in C.  The input-only
     * annotation observes this initialized physical value; it neither
@@ -111,10 +101,9 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
    working|=shadow;*(u16 *)display=working;
   }
   if(work->special!=0) {
-   register u32 rejected __asm__("r4")=(u8)TestDefinitionActor(work->actor);
+   u32 rejected=(u8)TestDefinitionActor(work->actor);
    if(rejected!=0){event->phase=2;break;}
    /* The actual captured LOW8 zero is the full eighth outgoing word. */
-   __asm__("" : "+r"(rejected));
    work->motion=CreateRecordMotion(work->actor,&work->record,0x8007,2,&work->ready,gMotionSequence,5,rejected,parent);
    ++event->phase;
   } else event->phase=259;
@@ -138,7 +127,7 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
  case 260: {
   TaskNode **children=work->children;
   u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  register u32 offset __asm__("r4");
+  u32 offset;
   TaskNode *created;
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
@@ -148,12 +137,10 @@ s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct Seq
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   created=CreateDefinitionTask(gChildEntry,52,&child,parent);
   offset=slot<<2;
-  __asm__("" : "+r"(offset));
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=gSpawnDelays[work->selector];
   raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
   shifted_ordinal=raw_ordinal<<24;
-  __asm__("" : "+r"(shifted_ordinal));
   ordinal=shifted_ordinal>>24;
   if(ordinal==work->count)++event->phase;
   break;

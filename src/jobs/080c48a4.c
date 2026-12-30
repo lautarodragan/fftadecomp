@@ -51,11 +51,7 @@ static inline u32 CalculateTargetEligibility(void *actor, void *target, u16 abil
 
 u8 CoreRegion30_000C48A4(void *actor, void *target, u16 ability)
 {
-    register u32 result __asm__("r0") = CalculateTargetEligibility(actor, target, ability);
+    u32 result = CalculateTargetEligibility(actor, target, ability);
 
-    /* Original shared tail normalizes the completed value in R0. The input is
-     * fully defined by C; the instruction-free read/write constraint retains
-     * the late fullword definition before the original low-byte conversion. */
-    __asm__ volatile("" : "+r"(result));
     return (u8)result;
 }

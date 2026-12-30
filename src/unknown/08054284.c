@@ -8,7 +8,6 @@ extern void DrawMenuShiftRow(void *,unsigned,unsigned);
 void ShiftMenuContentRow(struct ShiftMenuContext *ctx,u16 id,u8 ordinal,u16 mode) {
  u8 *scratch=MenuShiftScratch;
  unsigned stride;
- __asm__("" : "+r"(scratch));
  stride=3*ctx->width;
  if(mode==128) {
   CopyMenuShift(ctx->buffer+2*stride,scratch,3*stride);

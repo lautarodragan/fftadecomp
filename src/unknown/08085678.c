@@ -13,29 +13,24 @@ void InitializeNativeJobMenuWindow(u32 configuration)
     u8 *owner=gNativeJobMenuOwner;
     u32 frame_resource=*(u32 *)(owner+12);
     u32 window_resource=*(u32 *)(owner+20);
-    register u8 *buffer_root asm("r0")=gNativeJobMenuBuffers;
+    u8 *buffer_root=gNativeJobMenuBuffers;
     u8 *buffer;
-    register u8 *display asm("r2");
+    u8 *display;
     u16 zero;
-    asm("" : "+r"(buffer_root));
     buffer=*(u8 **)(buffer_root+16);
     ConfigureNativeJobMenuWindow(4,12,frame_resource,window_resource,
         buffer,buffer+52,0,0,16,18,13,2,16,18,13,2,13,2);
     display=gNativeJobMenuDisplays;
-    asm("" : "+r"(display));
     display[356]=configuration;
     display[357]=18;
     {
-        register u32 tile_offset asm("r0")=318;
+        u32 tile_offset=318;
         register u16 *tile_address asm("r3");
         register u32 clear asm("r1");
         /* The real byte-offset producer becomes the subsequent tile value. */
-        asm("" : "+r"(tile_offset));
         tile_address=(u16 *)(display+tile_offset);
         /* Actual H318 address is live before the distinct postcall zero. */
-        asm("" : "+r"(tile_address));
         clear=0;
-        asm("" : "+r"(clear));
         *tile_address=tile_offset+81;
         display[305]=clear;
     }
@@ -44,7 +39,6 @@ void InitializeNativeJobMenuWindow(u32 configuration)
     display[378]=12;
     display[379]=2;
     /* Retain the actual base through its last field-store consumer. */
-    asm("" : : "r"(display));
     FillNativeJobMenuPairedRows(4,ResolveNativeJobMenuTilemap(4,1,0,0),0,12);
     zero=0;
     CopyNativeJobMenuHalfwords(&zero,(void *)0x0600B4E0,0x010002C0);

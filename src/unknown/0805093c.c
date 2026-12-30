@@ -29,8 +29,7 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
     u8 *cursor;
     int next_row;
     u32 direction;
-    register u8 *call_context __asm__("r0");
-    __asm__("" : "+r"(list));
+    u8 *call_context;
     cursor=context+104;
     if (!(pressed&128))
         goto up_input;
@@ -46,7 +45,6 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
         u32 selected;
         int end;
         raw_row=cursor[17];
-        __asm__("" : "+r"(raw_row));
         row_bits=raw_row<<24;
         old_row=(int)row_bits>>24;
         selected=(u16)QueryClampedRow(list,old_row);
@@ -60,7 +58,6 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
     if (context[10]>1)
         RequestMenuFeedback(109);
     call_context=context;
-    __asm__("" : "+r"(call_context));
     direction=128;
 normal_move:
     MoveMenuCursor(call_context,direction,next_row,0);
@@ -70,7 +67,6 @@ down_wrap:
         goto no_change;
     RequestMenuFeedback(109);
     call_context=context;
-    __asm__("" : "+r"(call_context));
     direction=128;
     goto wrap_move;
 up_input:
@@ -86,7 +82,6 @@ up_input:
         u32 row_bits;
         int old_row;
         raw_row=cursor[17];
-        __asm__("" : "+r"(raw_row));
         row_bits=raw_row<<24;
         old_row=(int)row_bits>>24;
         if ((u16)QueryClampedRow(list,old_row)!=0)
@@ -111,9 +106,7 @@ up_wrap:
 wrap_move:
     MoveMenuCursor(call_context,direction,next_row,1);
     {
-        register u32 committed_state __asm__("r0")=0xfffd;
-        /* Native defines the full literal in R0 immediately before STRH. */
-        __asm__("" : "+r"(committed_state));
+        u32 committed_state=0xfffd;
         *(u16*)(context+6)=committed_state;
     }
     return 1;

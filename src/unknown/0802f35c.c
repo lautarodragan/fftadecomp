@@ -10,11 +10,10 @@ void CoreFrontier_0002F35C(u32 advance)
  u8 *context;
  if((u8)advance) {
    u32 next;
-   register u32 zero __asm__("r3");
+   u32 zero;
    context=PairContext;
    next=*(u16 *)(context+4694)+1;
    zero=0;
-   __asm__("" : "+r"(next), "+r"(zero));
    *(u16 *)(context+4694)=next;
    if((s16)next>5) {
      *(u16 *)(context+4694)=zero;
@@ -23,20 +22,17 @@ void CoreFrontier_0002F35C(u32 advance)
      if((s16)next>2) *(u16 *)(context+4688)=zero;
    }
    {
-     register u8 *row_context __asm__("r1")=PairContext;
-     register u32 position __asm__("r0")=*(s16 *)(row_context+12)*16;
-     __asm__("" : "+r"(row_context), "+r"(position));
+     u8 *row_context=PairContext;
+     u32 position=*(s16 *)(row_context+12)*16;
      *(u16 *)(row_context+4690)=position;
    }
  }
  Call_08017FE8(PairContext+4680);
  {
-   register u8 *indicator_context __asm__("r2")=PairContext;
-   register u32 flag_offset __asm__("r1")=1127;
-   register u8 *flag_field __asm__("r0");
-   __asm__("" : "+r"(indicator_context), "+r"(flag_offset));
+   u8 *indicator_context=PairContext;
+   u32 flag_offset=1127;
+   u8 *flag_field;
    flag_field=indicator_context+flag_offset;
-   __asm__("" : "+r"(flag_field), "+r"(indicator_context));
    if(*flag_field)
      Call_08001CF0(IndicatorAsset,(*(u16 *)indicator_context+1)*8,*(u16 *)(indicator_context+2)*8-4,0,0,0,0,0,0,0,0);
  }

@@ -6,8 +6,7 @@ extern void InvokeClearRoutine(void *destination, u32 bytes, ClearRoutine routin
 /* Reset the game-owned grid and record pool through the existing IWRAM clear. */
 void ResetBattleGrid(void *grid)
 {
-    register ClearRoutine volatile *callback_cell __asm__("r2") = (ClearRoutine volatile *)ADDRESS_0836D4B8;
+    ClearRoutine volatile *callback_cell = (ClearRoutine volatile *)ADDRESS_0836D4B8;
     /* Materialize the actual callback-cell address before the count argument. */
-    __asm__("" : "+r"(callback_cell));
     InvokeClearRoutine(grid, 0x4504, *callback_cell);
 }

@@ -122,7 +122,7 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             s16 type_seven_x;
             s16 type_seven_y;
             s16 type_seven_z;
-            register u32 next_state asm("r4");
+            u32 next_state;
             CopyDefinitionBytes(direction_order,gDefinitionDirectionOrder,4);
             CopyDefinitionBytes(direction_options,gDefinitionDirectionOptions,4);
             CopyDefinitionRecordCoordinates(payload->record,(u16 *)&type_seven_x,
@@ -135,7 +135,6 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
              * type-seven path defines its state value in that saved R4 now,
              * independently of type seventeen's later R0 definition. */
             next_state = 258;
-            asm("" : "+r" (next_state));
             event->state = next_state;
             break;
         }
@@ -153,19 +152,11 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             /* Each original row value is read before its independent OUT
              * value, then captured with the signed low-halfword ABI width. */
             positioned_x = point_offsets.entries[(s8)direction].x;
-            /* Original R0 first holds the actual row value and then its
-             * signed low-halfword sum, consumed before Y is constructed. */
-            asm("" : : "r" (positioned_x));
             /* Each OUT address has its last use here; the original replaces
              * that address carrier with its actual unsigned halfword value. */
             projected_out_x = type_eleven_x;
-            asm("" : : "r" (projected_out_x));
             positioned_x = (s16)(positioned_x + projected_out_x);
-            asm("" : : "r" (positioned_x));
             positioned_y = point_offsets.entries[(s8)direction].y;
-            /* The original initializes its real Y accumulator in ABI R1
-             * before consuming the independent OUT value in R6. */
-            asm("" : : "r" (positioned_y));
             projected_out_y = type_eleven_y;
             asm("" : : "r" (projected_out_y));
             positioned_y = (s16)(positioned_y + projected_out_y);
@@ -181,7 +172,7 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             u16 type_seventeen_x;
             u16 type_seventeen_y;
             u16 type_seventeen_z;
-            register u32 next_state asm("r0");
+            u32 next_state;
             CopyDefinitionBytes(direction_order,gDefinitionDirectionOrder,4);
             CopyDefinitionBytes(direction_options,gDefinitionDirectionOptions,4);
             resource_offsets = gDefinitionResourceOffsets;
@@ -197,7 +188,6 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             /* This path defines a fresh full-word state value in R0 after the
              * option call; it does not inherit type seven's R4 state carrier. */
             next_state = 258;
-            asm("" : "+r" (next_state));
             event->state = next_state;
             break;
         }
@@ -209,11 +199,11 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
     case 258: {
         void *remaining;
         register u8 *shadow asm("r4");
-        register u8 *destination asm("r1");
-        register u16 *second_fill_source asm("r0");
-        register u32 shadow_step asm("r2");
-        register u32 finished_state asm("r0");
-        register struct DefinitionEvent *finished_event asm("r3");
+        u8 *destination;
+        u16 *second_fill_source;
+        u32 shadow_step;
+        u32 finished_state;
+        struct DefinitionEvent *finished_event;
         remaining = PollAndReleaseDefinitionObject(payload->output.resource);
         payload->output.resource = remaining;
         if (remaining != 0)
@@ -221,41 +211,34 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
         *(u16 *)(void *)direction_order = (u32)remaining;
         shadow = gDefinitionShadows;
         destination = shadow;
-        asm("" : : "r" (destination));
         CopyOrFillHalfwords(direction_order,destination,0x01000040);
         /* Native materializes SP18 before this halfword store, then passes
          * that same source pointer to the next real BIOS fill call. */
         second_fill_source = (u16 *)(void *)(direction_order + 2);
-        asm("" : : "r" (second_fill_source));
         *second_fill_source = (u32)remaining;
-        asm("" : : "r" (shadow));
         /* Native defines the full offset only for this actual base update. */
         shadow_step = 512;
-        asm("" : : "r" (shadow_step));
         shadow += shadow_step;
         asm("" : : "r" (shadow));
         destination = shadow;
-        asm("" : : "r" (destination));
         CopyOrFillHalfwords(second_fill_source,destination,0x01000070);
         *(u32 *)(void *)direction_options = (u32)remaining;
         CopyOrFillFastWords(direction_options,gDefinitionTileTail,0x01000010);
         /* The original defines full state 2 before reloading its actual
          * event pointer; both values die at this halfword publication. */
         finished_state = 2;
-        asm("" : : "r" (finished_state));
         finished_event = event;
-        asm("" : : "r" (finished_event));
         finished_event->state = finished_state;
         break;
     }
     case 259: {
         TaskNode *remaining;
         register u8 *shadow asm("r4");
-        register u8 *destination asm("r1");
-        register u16 *second_fill_source asm("r0");
-        register u32 shadow_step asm("r6");
-        register u32 finished_state asm("r0");
-        register struct DefinitionEvent *finished_event asm("r1");
+        u8 *destination;
+        u16 *second_fill_source;
+        u32 shadow_step;
+        u32 finished_state;
+        struct DefinitionEvent *finished_event;
         remaining = PollAndReleasePositionedDefinitionTask(payload->position_task);
         payload->position_task = remaining;
         if (remaining != 0)
@@ -263,30 +246,23 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
         *(u16 *)(void *)direction_order = (u32)remaining;
         shadow = gDefinitionShadows;
         destination = shadow;
-        asm("" : : "r" (destination));
         CopyOrFillHalfwords(direction_order,destination,0x01000040);
         /* Native materializes SP18 before this halfword store, then passes
          * that same source pointer to the next real BIOS fill call. */
         second_fill_source = (u16 *)(void *)(direction_order + 2);
-        asm("" : : "r" (second_fill_source));
         *second_fill_source = (u32)remaining;
-        asm("" : : "r" (shadow));
         /* Native defines the full offset only for this actual base update. */
         shadow_step = 512;
-        asm("" : : "r" (shadow_step));
         shadow += shadow_step;
         asm("" : : "r" (shadow));
         destination = shadow;
-        asm("" : : "r" (destination));
         CopyOrFillHalfwords(second_fill_source,destination,0x01000070);
         *(u32 *)(void *)direction_options = (u32)remaining;
         CopyOrFillFastWords(direction_options,gDefinitionTileTail,0x01000010);
         /* The original defines full state 2 before reloading its actual
          * event pointer; both values die at this halfword publication. */
         finished_state = 2;
-        asm("" : : "r" (finished_state));
         finished_event = event;
-        asm("" : : "r" (finished_event));
         finished_event->state = finished_state;
         break;
     }

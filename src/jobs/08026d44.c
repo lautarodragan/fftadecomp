@@ -25,21 +25,15 @@ void Source52_00026D44(StageContext *context, StageState *state)
 
     state->status = 0;
     ordinal = state->first_ordinal;
-    asm("" : "+r"(ordinal));
     cursor = 0;
-    asm("" : "+r"(cursor));
     while (ordinal <= state->last_ordinal) {
         {
-            register int row_ordinal asm("r0") = ordinal;
+            int row_ordinal = ordinal;
             register u32 row_offset asm("r1");
             register u8 *row_base asm("r0");
-            asm("" : "+r"(row_ordinal));
             row_offset = 8 * row_ordinal;
-            asm("" : "+r"(row_offset));
             row_base = state->record_base;
-            asm("" : "+r"(row_base) : "r"(row_offset));
             record = row_base + row_offset;
-            asm("" : "+r"(record));
         }
         if (record[6] != 1 && record[6] != 4)
             goto next_record;
@@ -49,9 +43,8 @@ void Source52_00026D44(StageContext *context, StageState *state)
 
         record_id = *(u16 *)(record + 4);
         {
-            register const u8 *definition_work asm("r0") =
+            const u8 *definition_work =
                 (const u8 *)(28 * record_id + (u32)ABILITY_ROWS);
-            asm("" : "+r"(definition_work));
             definition = definition_work;
         }
         context->stage_words[cursor] = ordinal;
@@ -95,20 +88,18 @@ after_save_mode_gate:
         }
 
         {
-        register u32 raw_id asm("r0") = *(u16 *)(record + 4);
+        u32 raw_id = *(u16 *)(record + 4);
         register u32 gate_id asm("r1") = raw_id;
         register u32 normalized_id asm("r0");
         asm("" : "+r"(gate_id) : "r"(raw_id));
         if (gate_id == 217) {
-            register u32 image_base asm("r0") = (u32)gInitialSaveImage;
-            asm("" : "+r"(image_base));
+            u32 image_base = (u32)gInitialSaveImage;
             if (*(u32 *)(image_base + 0x1f64) <= 99) {
                 context->stage_bytes[cursor] = 0;
                 goto processed;
             }
         }
         normalized_id = (u16)gate_id;
-        asm("" : "+r"(normalized_id));
         if ((normalized_id == 148 || normalized_id == 211) &&
             (u8)TestDefinitionClass() == 0) {
             context->stage_bytes[cursor] = 0;
@@ -116,8 +107,7 @@ after_save_mode_gate:
         }
         }
         {
-        register u32 value_gate asm("r0") = *(u16 *)(record + 4);
-        asm("" : "+r"(value_gate));
+        u32 value_gate = *(u16 *)(record + 4);
         if ((value_gate == 222 || value_gate == 124) &&
             (u8)TestDefinitionValue(
                 *(u8 **)(GLOBAL_CONTEXT + 24), definition[5]) == 0) {
@@ -126,15 +116,13 @@ after_save_mode_gate:
         }
         }
         {
-        register u32 range_work asm("r0") = *(u16 *)(record + 4);
-        asm("" : "+r"(range_work));
+        u32 range_work = *(u16 *)(record + 4);
         if (range_work == 88) {
             if ((u8)TestDefinitionCode(*(u8 **)(GLOBAL_CONTEXT + 24)) != 0)
                 context->stage_bytes[cursor] = 0;
             goto processed;
         }
         range_work -= 202;
-        asm("" : "+r"(range_work));
         if ((u16)range_work <= 8 &&
             (u8)TestDefinitionRange(*(volatile u16 *)(record + 4)) == 0) {
             context->stage_bytes[cursor] = 0;
@@ -142,8 +130,7 @@ after_save_mode_gate:
         }
         }
         {
-        register u32 context_gate asm("r0") = *(u16 *)(record + 4);
-        asm("" : "+r"(context_gate));
+        u32 context_gate = *(u16 *)(record + 4);
         if (context_gate == 33 && (u8)TestSpecialContext(context) == 0) {
             /* Caller explicitly normalizes R0 into R1 before the shared store. */
             context->stage_bytes[cursor] = 0;
@@ -158,8 +145,7 @@ save_mode_gate:
 processed:
         cursor++;
         {
-            register const u8 *const *metric_bank asm("r1") = CONTENT_POINTERS;
-            asm("" : "+r"(metric_bank));
+            const u8 *const *metric_bank = CONTENT_POINTERS;
             content_index = *(u16 *)definition;
             metric = (u8)MetricFromContent(metric_bank[content_index]);
         }

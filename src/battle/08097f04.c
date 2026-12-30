@@ -59,7 +59,6 @@ u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistr
     u32 query_x;
     u32 query_y;
     struct BattleRegistry *search_registry;
-    __asm__("" : "+r"(actor));
     flags = actor->flags;
     if (flags & 1)
         goto done;

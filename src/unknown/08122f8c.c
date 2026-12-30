@@ -13,7 +13,7 @@ u32 ProcessSceneActionRecordFromCommand(u32 *scene_context,
 {
     u32 command_selector;
     register u32 packed_subtype_and_flags __asm__("r2");
-    register u32 nibble_mask __asm__("r4");
+    u32 nibble_mask;
     u32 command_subtype;
     u32 command_flags;
     u32 command_argument;

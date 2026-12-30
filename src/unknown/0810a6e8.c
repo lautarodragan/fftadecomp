@@ -30,7 +30,7 @@ u32 RemainingBand43_0010A6E8(void *parent,Event *event,Work *work)
  if((u8)Predicate(work->record)){int channel;
  Setup(0,2,0,work->x,(s16)(work->y-12));
  work->layer=CreateLayer(0,(void*)ADDRESS_088F1870,975,6);
- {u32 mask=LayerMask(2);u16 *control=&DisplayControl;register u32 combined __asm__("r1")=*control|mask;__asm__("" : "+r"(combined));*control=combined;}
+ {u32 mask=LayerMask(2);u16 *control=&DisplayControl;u32 combined=*control|mask;*control=combined;}
  work->script=CreateScript((void*)ADDRESS_0894D690,parent);
  work->child=CreateFirst((void*)ADDRESS_0894CB4C,parent);
  if(work->mode&1)channel=16;else channel=8;

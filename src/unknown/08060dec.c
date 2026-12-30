@@ -12,7 +12,6 @@ void ResetMissionChooserRequest(u8 slot, u8 request_value)
     u16 *request;
 
     /* The real singleton address is defined before the slot offset. */
-    asm("" : "+r"(context_root_address));
     byte_offset = (u32)slot * 4U + 296U;
     context = *(u8 **)context_root_address;
     request = (u16 *)(context + byte_offset);

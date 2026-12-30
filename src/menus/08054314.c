@@ -32,8 +32,8 @@ void RenderMenuCategoryText(struct MenuTileRows *rows, void *text_context,
     u32 tile_offset;
     u8 *row_tiles;
     u8 *text_tiles;
-    register u32 category_id __asm__("r5") = category_input;
-    register u32 text_id __asm__("r0");
+    u32 category_id = category_input;
+    u32 text_id;
     u32 text_offset;
     const u8 *text;
     const u8 *content_archive;
@@ -41,7 +41,6 @@ void RenderMenuCategoryText(struct MenuTileRows *rows, void *text_context,
     u8 glyph;
 
     /* This original category snapshot remains live across every helper. */
-    __asm__("" : : "r"(category_id));
     glyph = (u8)glyph_input;
     if (category_id > 85)
         LoadItemIconGraphic(icon_pixels, 394);

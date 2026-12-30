@@ -23,7 +23,6 @@ struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject 
 {
     register struct DefinitionObject *pending asm("r1") = object_pointer;
     /* Keep the actual pending-pointer snapshot before its NULL/state query. */
-    asm("" : : "r" (pending));
     if (pending != 0) {
         register u32 complete asm("r0");
         if (pending->state == 2)
@@ -38,7 +37,6 @@ struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject 
             struct DefinitionObject *previous;
             struct DefinitionObject *next;
             /* This unlink view begins only on the completed branch. */
-            asm("" : : "r" (object));
             head = 0;
         switch (object->group) {
         case 0: head = &gDefinitionObjectList0; break;

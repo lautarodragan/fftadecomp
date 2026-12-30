@@ -15,7 +15,6 @@ void IsolatedCore57_0009DCC4(const void *unit, StatusCycle *cycle)
     register int countdown __asm__("r1") = (cycle->timing & ~0x80) - 1;
     int phase;
     if (countdown < 0) countdown = 0;
-    __asm__("" : "+r" (countdown));
     cycle->timing = (cycle->timing & 0x80) | countdown;
     if (countdown <= 0) {
         cycle->timing = (cycle->timing & 0x80) | 4;

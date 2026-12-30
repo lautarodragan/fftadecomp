@@ -40,24 +40,21 @@ void LoadNativeShopScreenResources(void)
     DecodeNativeShopA7((const void *)ADDRESS_083A9CA4,scratch,0,0);
     CopyNativeShopScreen(scratch + 0x800,(void *)0x0600A8A0,32);
     {
-        register u32 source_offset __asm__("r1") = 0x240;
+        u32 source_offset = 0x240;
         /* Native offset producer dies at the following pointer addition. */
-        __asm__("" : "+r" (source_offset));
         CopyNativeShopScreen(scratch + source_offset,(void *)0x06015800,320);
     }
     DecodeNativeShopA7((const void *)ADDRESS_083D3D64,scratch,0,0);
     {
-        register u32 source_offset __asm__("r2") = 0x1280;
+        u32 source_offset = 0x1280;
         /* Native offset producer dies at the following pointer addition. */
-        __asm__("" : "+r" (source_offset));
         CopyNativeShopScreen(scratch + source_offset,(void *)0x0600A920,64);
     }
     shared_asset = (const u8 *)ADDRESS_083AEEA4;
     DecodeNativeShopBytes(scratch,shared_asset);
     {
-        register u32 source_offset __asm__("r1") = 0x220;
+        u32 source_offset = 0x220;
         /* Native offset producer dies at the following pointer addition. */
-        __asm__("" : "+r" (source_offset));
         CopyNativeShopScreen(scratch + source_offset,(void *)0x06015A80,96);
     }
     LoadNativeShopDescriptorTiles(scratch,832,5);
@@ -65,14 +62,13 @@ void LoadNativeShopScreenResources(void)
     LoadNativeShopDescriptorTiles(scratch,844,2);
     DecodeNativeShopBytes(scratch,shared_asset);
     {
-        register u32 source_offset __asm__("r2") = 0x9A0;
+        u32 source_offset = 0x9A0;
         /* Native retained scratch pointer advances using this short-lived offset. */
-        __asm__("" : "+r" (source_offset));
         scratch += source_offset;
     }
     CopyNativeShopScreen(scratch,(void *)0x0600E680,32);
     {
-        register const struct NativeShopLanguageRow *language_rows __asm__("r1") = (const struct NativeShopLanguageRow *)ADDRESS_08393E78;
+        const struct NativeShopLanguageRow *language_rows = (const struct NativeShopLanguageRow *)ADDRESS_08393E78;
         /* Native retains the initialized table base in R1 during selector extraction. */
         __asm__("" : "+r" (language_rows));
         language = gNativeShopSaveLanguage.language;

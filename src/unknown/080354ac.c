@@ -19,7 +19,6 @@ void ConfigureMenuPreviewContent(u8 selector0,u8 selector1,u16 encoded_id) {
   encoded_id &=0x7fff;
   if(encoded_id>127) {
    struct PreviewRecord *record=&gPreviewRecords[encoded_id];
-   __asm__("" : "+r"(record));
    value0=record->value11;
    value1=record->value13;
   } else {

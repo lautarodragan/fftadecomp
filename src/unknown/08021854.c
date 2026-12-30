@@ -25,23 +25,20 @@ extern void CopyTreeNodeWords(struct TreeNode *, struct Record **, u32 *);
 
 struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 alternate)
 {
-    register struct Owner *entry __asm__("r0") = entry_owner;
-    register u32 bounds_mode __asm__("r4") = alternate;
+    struct Owner *entry = entry_owner;
+    u32 bounds_mode = alternate;
     struct Owner *owner;
     struct Iterator *iterator;
     struct Iterator *result;
     struct SelectionContext selection;
     u32 key;
-    register s32 count __asm__("r6");
+    s32 count;
     s32 index;
     struct Record **cursor;
     /* Preserve both defined incoming values until the original mode snapshot. */
-    __asm__("" : "+r" (bounds_mode), "+r" (entry));
     owner = entry;
     ClearSelectionTree(owner->container);
     count = CountOwnerList(owner->container);
-    /* Both original count lifetimes occupy r6; retain this defined helper result. */
-    __asm__("" : "+r" (count));
     if (count == 0) {
         result = 0;
         goto finished;
@@ -70,12 +67,11 @@ struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 altern
     iterator->array = AllocateIteratorMemory(owner->pool, count * 4);
     CollectSelectionTree(owner->container, (struct TreeNode **)iterator->array);
     for (index = 0; index < count; index++) {
-        register struct Record **array __asm__("r0") = iterator->array;
+        struct Record **array = iterator->array;
         u32 byte_offset;
         u32 entry_address;
         struct Record **entry;
         /* Original live array base precedes the independent index shift. */
-        __asm__("" : "+r" (array));
         byte_offset = (u32)index * 4;
         /* The actual fullword offset becomes the entry address before dereference. */
         entry_address = byte_offset;

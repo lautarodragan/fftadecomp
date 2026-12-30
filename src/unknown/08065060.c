@@ -56,7 +56,6 @@ u32 RemainingCore48_00065060(TaskNode *task)
             /* Both are actual initialized native address operands: keep the
              * slot-field base materialized while signed byte_offset is live.
              * This emits no instruction and fabricates no output value. */
-            asm("" : : "r"(slots), "r"(byte_offset));
             return *(u16 *)(slots + byte_offset) | 0x20000;
         }
     case 7:

@@ -153,7 +153,6 @@ extern void ResumeInventoryMenu(u8,u8*);
  * The macro contains the real store; the empty operand emits no instructions. */
 #define PUBLISH_NEXT_STATE(value) \
     ({ u32 next_state = (u32)(value); \
-        \
        *state = next_state; })
 
 void SceneNestedState_0006D664(u8 slot, u8 *state_arg)

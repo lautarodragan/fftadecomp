@@ -37,15 +37,14 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register u32 phase __asm__("r3");
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ u32 phase;
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
   u16 variant=event->variant;
-  register void *owner __asm__("r4");
+  void *owner;
   u32 count;
-  work->variant=variant;owner=event->owner;__asm__("" : "+r"(owner));work->owner=owner;
+  work->variant=variant;owner=event->owner;work->owner=owner;
   count=3;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
   break;
@@ -66,7 +65,7 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   ++event->phase;break;
  case 258:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   if((u8)ReadDefinitionTargetRowCount(work->owner)==0){
    work->operation=PollAndReleaseAuthoredOperation(work->operation);
    if(work->operation==0)event->phase=2;
@@ -77,8 +76,8 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   ConfigureDefinitionResourceCoordinates(0,2,0,work->x,work->y);
   work->palette=CreateDefinitionResource(0,gPaletteResource,904,6);
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));
-  previous|=mask;__asm__("" : "+r"(previous));*shadow=previous;
+  previous=*shadow;
+  previous|=mask;*shadow=previous;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->sequence=CreateDefinitionMotionTask(work->record,gMotionRow,12,30,10,parent,30);
   work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
@@ -95,12 +94,12 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
  }
  case 260:{
   u32 mask;u16 *shadow;
-  register u32 previous __asm__("r1");
+  u32 previous;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   work->palette=PollAndReleaseDefinitionResource(work->palette,0);if(work->palette!=0)break;
   /* This clear happens on every reached cleanup entry, before the remaining polls. */
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));*shadow=previous&~mask;
+  previous=*shadow;*shadow=previous&~mask;
   work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);if(work->positioned!=0)break;
   work->object=PollAndReleaseDefinitionObject(work->object);if(work->object!=0)break;
   work->sequence=PollAndReleaseDefinitionMotion(work->sequence);if(work->sequence==0)event->phase=2;

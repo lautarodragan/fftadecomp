@@ -7,7 +7,6 @@ extern unsigned ReadMenuItemClass(unsigned);
 unsigned QueryModeFiveMenuClass(struct MenuClassContext *ctx,unsigned index) {
  u16 value=ctx->root->record_values[index*2];
  unsigned id;
- __asm__("" : "+r"(value));
  id=394;
  if(value<=85) --id;
  return (u8)ReadMenuItemClass(id)+13;

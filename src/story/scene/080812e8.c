@@ -34,50 +34,41 @@ void AdvanceAnimationState(void *context, AnimationState *state, u32 advance)
     flags = state->flags;
     if (advance != 0 && (flags & 2) != 0) {
         u32 modulus;
-        register u32 remainderIndex __asm__("r0");
+        u32 remainderIndex;
 
         if ((flags & 128) == 0) {
-            register const s8 *table __asm__("r2") = animationDeltas;
-            register u32 address __asm__("r0");
-            register u32 sample __asm__("r0");
+            const s8 *table = animationDeltas;
+            u32 address;
+            u32 sample;
             u8 index;
 
-            __asm__("" : "+r"(table));
             index = (*(volatile u8 *)&state->sampleIndex)++;
             address = index;
             address += (u32)table;
-            __asm__("" : "+r"(address));
             sample = *(const u8 *)address;
-            __asm__("" : "+r"(sample));
             state->value = (s8)sample + state->value;
             remainderIndex = *(volatile u8 *)&state->sampleIndex;
-            __asm__ volatile ("" : "+r"(remainderIndex));
             modulus = 48;
         } else {
-            register const s8 *table __asm__("r2") = animationSamples;
-            register u32 address __asm__("r0");
-            register u32 sample __asm__("r0");
+            const s8 *table = animationSamples;
+            u32 address;
+            u32 sample;
             u8 index;
 
-            __asm__("" : "+r"(table));
             index = (*(volatile u8 *)&state->sampleIndex)++;
             address = index;
             address += (u32)table;
-            __asm__("" : "+r"(address));
             sample = *(const u8 *)address;
-            __asm__("" : "+r"(sample));
             state->value = (s8)sample;
             remainderIndex = *(volatile u8 *)&state->sampleIndex;
-            __asm__ volatile ("" : "+r"(remainderIndex));
             modulus = 40;
         }
         state->sampleIndex = AnimationRemainder(remainderIndex, modulus);
     }
     {
-        register u32 dispatch __asm__("r0") = 1;
+        u32 dispatch = 1;
 
         dispatch &= flags;
-        __asm__("" : "+r"(dispatch));
         if (dispatch != 0)
             DispatchAnimationCallback(context, state, state->callback);
     }

@@ -15,17 +15,14 @@ void *DestroyActorQueueLists(struct ActorQueueLists *queue)
     void *final_pool;
     VisitLinkedNodes(queue->primary, ReleaseNodeOwnedContainer, (void *)0);
     {
-        register void *visit_pool __asm__("r2") = queue->pool;
-        register void *primary_owner __asm__("r0");
-        __asm__("" : "+r"(visit_pool));
+        void *visit_pool = queue->pool;
+        void *primary_owner;
         primary_owner = queue->primary;
-        __asm__("" : "+r"(primary_owner) : "r"(visit_pool));
         release_allocation = ReleaseNodeAllocation;
         VisitLinkedNodes(primary_owner, release_allocation, visit_pool);
     }
     {
-        register void *visit_pool __asm__("r2") = queue->pool;
-        __asm__("" : "+r"(visit_pool));
+        void *visit_pool = queue->pool;
         VisitLinkedNodes(queue->secondary, release_allocation, visit_pool);
     }
     DestroyTreeContainer(queue->secondary);

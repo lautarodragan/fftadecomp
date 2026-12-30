@@ -31,21 +31,19 @@ s32 AdvanceAuthoredSharedOutputSequence(TaskNode *input_parent,struct SequenceEv
 {
  struct PartialEvent partial;
  TaskNode *parent=input_parent;
- register struct SequenceEvent *event __asm__("r6")=input_event;
+ struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register u32 phase __asm__("r1");
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ u32 phase;
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
   void *owner;
   void **owner_cell;
-  register u32 variant __asm__("r0");
+  u32 variant;
   work->variant=event->variant;
-  owner_cell=&work->owner;__asm__("" : : "r"(owner_cell));
+  owner_cell=&work->owner;
   owner=event->owner;*owner_cell=owner;
   variant=work->variant;if(variant!=0)break;
-  __asm__("" : "+r"(variant));
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,4,4,(const void *)variant,parent);
   break;
  }
@@ -55,10 +53,10 @@ s32 AdvanceAuthoredSharedOutputSequence(TaskNode *input_parent,struct SequenceEv
   else{work->fade=CreateDefinitionFadeTask(1,30,parent);++event->phase;}
   break;
  case 257:{
-  register TaskNode *fade __asm__("r1");
+  TaskNode *fade;
   TaskNode *palette;
   work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  fade=PollDefinitionFadeTask(work->fade);__asm__("" : "+r"(fade));work->fade=fade;if(fade!=0)break;
+  fade=PollDefinitionFadeTask(work->fade);work->fade=fade;if(fade!=0)break;
   ConfigureDefinitionRecordResource(gResourceRecord,0,2,120,(u32)fade,(u32)fade);
   palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);work->palette=palette;SetDefinitionPaletteEnabled(palette,1);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -74,10 +72,10 @@ s32 AdvanceAuthoredSharedOutputSequence(TaskNode *input_parent,struct SequenceEv
   work->auxiliary=CreateDefinitionAuxiliaryTask(gEndingSequence,parent);work->timer=30;++event->phase;
   break;
  case 259:{
-  register u32 next __asm__("r0");
-  register u32 zero __asm__("r4");
-  next=work->timer-1;__asm__("" : "+r"(next));work->timer=next;
-  zero=(u16)next;__asm__("" : "+r"(zero));if(zero!=0)break;
+  u32 next;
+  u32 zero;
+  next=work->timer-1;work->timer=next;
+  zero=(u16)next;if(zero!=0)break;
   RemoveCurrentGroupTask(work->first);work->first=(TaskNode *)zero;
   RemoveCurrentGroupTask(work->second);work->second=(TaskNode *)zero;
   RemoveDefinitionPaletteTask(work->palette);

@@ -15,12 +15,11 @@ void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *
 
 void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *interleaved_output)
 {
-    register const u16 *first_plane asm("r6") = planes;
-    register volatile unsigned char *destination asm("r4") = interleaved_output;
+    const u16 *first_plane = planes;
+    volatile unsigned char *destination = interleaved_output;
     unsigned char pair_index = 0;
     unsigned int byte_mask = INTERLEAVE_BYTE_MASK;
     const u16 *second_plane;
-    asm("" : "+r" (first_plane), "+r" (byte_mask));
     second_plane = first_plane + INTERLEAVE_PLANE_HALFWORD_COUNT;
     do {
         unsigned int plane_byte_offset = (unsigned int)pair_index * 2;
@@ -28,9 +27,7 @@ void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *
         unsigned int halfword_value = *(const u16 *)source_byte_address;
         register unsigned int high_byte_working asm("r2") = halfword_value << 16;
         register unsigned int low_byte_working asm("r0");
-        asm("" : "+r" (high_byte_working) : "r" (halfword_value));
         low_byte_working = byte_mask;
-        asm("" : "+r" (low_byte_working) : "r" (halfword_value));
         low_byte_working &= halfword_value;
         asm("" : : "r" (low_byte_working));
         (void)destination[0];
@@ -41,7 +38,6 @@ void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *
 
         halfword_value = second_plane[pair_index];
         high_byte_working = halfword_value << 16;
-        asm("" : "+r" (high_byte_working) : "r" (halfword_value));
         low_byte_working = byte_mask;
         asm("" : "+r" (low_byte_working) : "r" (halfword_value));
         low_byte_working &= halfword_value;

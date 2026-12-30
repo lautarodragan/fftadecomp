@@ -36,17 +36,17 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct Sequence
  TaskNode *parent=input_parent;
  struct SequenceEvent *event=input_event;
  struct SequenceWork *work=input_work;
- register s32 phase __asm__("r1");
+ s32 phase;
  u8 child_event[28];
  __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch(phase) {
  case 0: {
   u16 captured_variant=event->variant;
   void *owner;
-  register u32 variant __asm__("r0");
+  u32 variant;
   work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;__asm__("" : "+r"(variant));
+  variant=(u8)captured_variant;
   if(variant!=0)break;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,4,4,(const void *)variant,parent);
   break;
@@ -61,10 +61,10 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct Sequence
   }else{work->fade=CreateDefinitionFadeTask(1,30,parent);++event->phase;}
   break;
  case 257: {
-  register TaskNode *cleared __asm__("r1");
+  TaskNode *cleared;
   TaskNode *control;
   work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  cleared=PollDefinitionFadeTask(work->fade);__asm__("" : "+r"(cleared));
+  cleared=PollDefinitionFadeTask(work->fade);
   work->fade=cleared;if(cleared!=0)break;
   /* The actual full NULL result supplies the fifth and sixth stack words. */
   PlaceDefinitionResource(gResource,0,2,0,(s32)cleared,(u32)cleared);
@@ -82,8 +82,8 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct Sequence
  }
  case 258: {
   u32 ready=1,mask;u16 *shadow;
-  register u32 previous __asm__("r1");
-  register u32 clear_zero __asm__("r4");
+  u32 previous;
+  u32 clear_zero;
   if(work->timer!=0 && --work->timer==0){
    work->fade=CreateDefinitionFadeTask(0,30,parent);
    ClearRelatedRecordFlags(work->owner);
@@ -94,8 +94,8 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct Sequence
   if(ready==0)break;
   BeginDefinitionControlRelease(work->control);
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;__asm__("" : "+r"(previous));previous&=~mask;
-  clear_zero=0;__asm__("" : "+r"(clear_zero));*shadow=previous;
+  previous=*shadow;previous&=~mask;
+  clear_zero=0;*shadow=previous;
   RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)clear_zero;
   ++event->phase;break;
  }

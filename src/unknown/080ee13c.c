@@ -22,18 +22,17 @@ s32 AdvanceAuthoredTargetRowChildSequence(TaskNode *,struct SequenceEvent *,stru
 s32 AdvanceAuthoredTargetRowChildSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
 {
  TaskNode *parent=input_parent;
- register struct SequenceEvent *event __asm__("r6")=input_event;
- register struct SequenceWork *work __asm__("r5")=input_work;
- register u32 phase __asm__("r3");
+ struct SequenceEvent *event=input_event;
+ struct SequenceWork *work=input_work;
+ u32 phase;
  struct ChildEvent child;
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;__asm__("" : "+r"(phase));
+ phase=event->phase;
  switch((s32)phase){
  case 0:{
-  register void *owner __asm__("r4");
+  void *owner;
   u16 variant;u32 count;
   variant=event->variant;work->variant=variant;
-  owner=event->owner;__asm__("" : "+r"(owner));work->owner=owner;
+  owner=event->owner;work->owner=owner;
   count=5;if((u8)variant!=0)count=0;
   work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
   break;
@@ -62,12 +61,12 @@ s32 AdvanceAuthoredTargetRowChildSequence(TaskNode *input_parent,struct Sequence
   break;
  case 259:{
   TaskNode **children=work->children;
-  register u32 working __asm__("r4");
+  u32 working;
   u32 pointer_snapshot,ordinal,shifted_ordinal;TaskNode *created;
   PollDefinitionTaskArray(children,2);
   if(--work->delay!=0)break;
   pointer_snapshot=(u32)work->children[0];working=0U-pointer_snapshot;
-  __asm__("" : "+r"(working));working|=pointer_snapshot;working>>=31;
+working|=pointer_snapshot;working>>=31;
   /* The getter precedes the fresh ordinal load into the partial child event. */
   child.record=GetDefinitionTargetRecord(work->owner,work->ordinal);
   child.ordinal=work->ordinal;
@@ -75,7 +74,7 @@ s32 AdvanceAuthoredTargetRowChildSequence(TaskNode *input_parent,struct Sequence
   working<<=2;working=(u32)((u8 *)children+working);*(TaskNode **)working=created;
   work->delay=84;
   ordinal=work->ordinal+1;work->ordinal=ordinal;
-  shifted_ordinal=ordinal<<24;__asm__("" : "+r"(shifted_ordinal));
+  shifted_ordinal=ordinal<<24;
   if((shifted_ordinal>>24)==work->count)++event->phase;
   break;
  }

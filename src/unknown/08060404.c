@@ -8,15 +8,13 @@ u32 InitializeReadyPanel(u8 *object) {
  if((u8)IsReady(object[7])) {
   InitializePanel(object);
   if(object[0]==4) {
-   register u8 *root asm("r2")=gPanelOwner;
+   u8 *root=gPanelOwner;
    const u16 *counts=(const u16 *)(root+312);
-   register u32 offset asm("r0");
-   register u8 *itemAddress asm("r2");
+   u32 offset;
+   u8 *itemAddress;
    offset=(counts[0]+counts[1])*4;
-   asm("" : "+r"(offset), "+r"(root));
    itemAddress=root+32;
    itemAddress+=offset;
-   asm("" : "+r"(itemAddress));
    *(void **)(object+12)=StartChild(*(void **)itemAddress,4);
   }
   return 1;

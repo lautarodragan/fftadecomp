@@ -19,9 +19,6 @@ u32 IsDefinitionUnitGateBlocked(void *context, u16 definition_id)
     const u8 *base = (const u8 *)DefinitionEntries;
     u32 offset = (u32)definition_id * 8 - 8;
     const struct DefinitionEntry *entry;
-    /* Retail keeps the table symbol and scaled-minus-eight offset separate.
-     * Both operands are defined; this empty constraint emits no instructions. */
-    __asm__("" : "+r" (offset) : "r" (base));
     entry = (const struct DefinitionEntry *)(base + offset);
     if (entry->selector == 16 &&
         !UnitField03InRange6To18(GetNestedRecordUnit(GetRecordNestedPointer(context))))

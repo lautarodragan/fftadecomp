@@ -103,7 +103,7 @@ u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
             PlayTaskSound(156);
             {
                 /* Keep the observed settings root before its byte181 field. */
-                register u8 *selection __asm__("r1") = (u8 *)ADDRESS_020020D0;
+                u8 *selection = (u8 *)ADDRESS_020020D0;
                 __asm__("" : "+r"(selection));
                 selection += 181;
                 *selection ^= 1;

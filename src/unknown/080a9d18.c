@@ -12,7 +12,6 @@ void UpdateBattleRecordViews(u8 *root)
 {
     register s32 index __asm__("r5")=0;
     do {
-        __asm__("" : "+r"(index));
         {
         u8 *record=(u8*)((u32)(index*396)+(u32)root);
         u8 *flags=record+64;
@@ -21,13 +20,11 @@ void UpdateBattleRecordViews(u8 *root)
         if(active) {
             s32 view=0;
             u8 *view_flags=flags;
-            __asm__("" : "+r"(view_flags) : "r"(view));
             do {
                 if(*view_flags&4) {
                     s32 displacement=view*88;
                     u8 *object_base=record+68;
                     void **object;
-                    __asm__("" : "+r"(object_base));
                     object=(void**)(object_base+displacement);
                     if(*object) {
                         u8 *window=record+displacement;

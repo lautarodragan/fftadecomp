@@ -23,14 +23,12 @@ void ConfigureSelectionBranchResources(struct SelectionBranchGateView *gate,
         u8 *branch_data = data;
         /* Keep this real copy across configuration, with the original data
          * pointer retained separately for the second branch's +192 view. */
-        __asm__("" : "+r"(branch_data));
         SetControlBranchResourceTags_08016E1C(control,
             gate->resource_tags.bytes.first, gate->resource_tags.bytes.second);
         if (gate->resource_tags.bytes.first != 0)
             BindControlBranchResource_08016E4C(control, branch_data, 1);
         if (gate->resource_tags.bytes.second != 0) {
             branch_data = data + 192;
-            __asm__("" : "+r"(branch_data));
             BindControlBranchResource_08016E4C(control, branch_data, 0);
         }
     }

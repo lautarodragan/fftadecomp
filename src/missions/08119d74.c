@@ -56,13 +56,13 @@ extern TaskNode *PollDefinitionObject(TaskNode *);
 s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *,struct OffsetQueueEvent *,struct OffsetQueueWork *) __asm__("OriginalActionCallback_00119D74");
 s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *input_parent,struct OffsetQueueEvent *input_event,struct OffsetQueueWork *input_work)
 {
- register TaskNode *parent __asm__("r9");
+ TaskNode *parent;
  struct OffsetQueueEvent *event;
  struct OffsetQueueWork *work;
  register TaskNode *entry_parent __asm__("r0")=input_parent;
  register struct OffsetQueueEvent *entry_event __asm__("r1")=input_event;
  register struct OffsetQueueWork *entry_work __asm__("r2")=input_work;
- register u32 phase __asm__("r3");
+ u32 phase;
  /* Retain the real incoming pointer only through its phase read.
     The event/work roots keep their existing ordinary body lifetimes. */
  parent=entry_parent;
@@ -82,12 +82,12 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *input_parent,struct OffsetQueueEv
  case 256: {
   u32 variant,y,mask,control,zero;
   TaskNode **objects;
-  register struct ObjectFieldPair *data __asm__("r12");
+  struct ObjectFieldPair *data;
   register const u8 *table __asm__("r5");
   u16 index;
-  register u32 table_count __asm__("r0");
-  register u32 count_low __asm__("r1");
-  register u32 loop_work __asm__("r6");
+  u32 table_count;
+  u32 count_low;
+  u32 loop_work;
   struct SequenceRamp *ramp;
   work->opening=PollDefinitionEffect(work->opening);if(work->opening!=0) break;
   variant=work->variant;
@@ -95,8 +95,8 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *input_parent,struct OffsetQueueEv
    work->repeat_delay=1;
    work->count=(u8)QueryDefinitionTargets(work->actor,0,60,parent);
    if(work->count==0) {
-    register u32 next_phase __asm__("r0")=259;
-    __asm__("" : "+r"(next_phase));event->phase=next_phase;
+    u32 next_phase=259;
+event->phase=next_phase;
    } else event->phase=258;
    break;
   }
@@ -125,53 +125,48 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *input_parent,struct OffsetQueueEv
   gDisplayShadow.byte68=63&~ReadLowDisplayMask(3);
   gDisplayShadow.control|=0x6000;
   table=gOffsetsA;
-  data=GetDefinitionObjectData(work->objects[0]);__asm__("" : "+r"(data));
+  data=GetDefinitionObjectData(work->objects[0]);
   index=0;
   count_low=table[0];table_count=table[1];
-  __asm__("" : "+r"(count_low), "+r"(table_count));
-  table_count=(table_count<<8)|count_low;__asm__("" : "+r"(table_count));
+  table_count=(table_count<<8)|count_low;
   ramp=&work->ramp;
   if((u32)index<table_count) {
    loop_work=88;__asm__("" : "+r"(loop_work));
    do {
-   register u32 field_work __asm__("r1")=index+32;
+   u32 field_work=index+32;
    struct ObjectFieldPair *field;
-   register u32 source_offset __asm__("r3");
-   register const u8 *source_address __asm__("r0");
-   __asm__("" : "+r"(field_work));
+   u32 source_offset;
+   const u8 *source_address;
    field_work<<=1;field_work+=(u32)data;__asm__("" : "+r"(field_work));
    field=(struct ObjectFieldPair *)field_work;
-   source_offset=(u32)index<<1;__asm__("" : "+r"(source_offset));
+   source_offset=(u32)index<<1;
    __asm__("" : "+r"(table));
-   source_address=table+2;__asm__("" : "+r"(source_address));
+   source_address=table+2;
    source_address+=source_offset;
    field->high=*source_address+loop_work;
-   source_address=table+3;__asm__("" : "+r"(source_address));
+   source_address=table+3;
    source_address+=source_offset;
    field->low=*source_address+loop_work;
    ++index;
    count_low=table[0];table_count=table[1];
-  __asm__("" : "+r"(count_low), "+r"(table_count));
-  table_count=(table_count<<8)|count_low;__asm__("" : "+r"(table_count));
+  table_count=(table_count<<8)|count_low;
    } while((u32)index<table_count);
   }
   table=gOffsetsB;
-  data=GetDefinitionObjectData(objects[1]);__asm__("" : "+r"(data));
+  data=GetDefinitionObjectData(objects[1]);
   index=0;
   count_low=table[0];table_count=table[1];
-  __asm__("" : "+r"(count_low), "+r"(table_count));
-  table_count=(table_count<<8)|count_low;__asm__("" : "+r"(table_count));
+  table_count=(table_count<<8)|count_low;
   if((u32)index<table_count) {
-   loop_work=32;__asm__("" : "+r"(loop_work));
+   loop_work=32;
    do {
-   register u32 field_work __asm__("r1")=index+loop_work;
+   u32 field_work=index+loop_work;
    struct ObjectFieldPair *field;
-   register u32 source_offset __asm__("r3");
+   u32 source_offset;
    register const u8 *source_address __asm__("r0");
-   __asm__("" : "+r"(field_work));
    field_work<<=1;field_work+=(u32)data;__asm__("" : "+r"(field_work));
    field=(struct ObjectFieldPair *)field_work;
-   source_offset=(u32)index<<1;__asm__("" : "+r"(source_offset));
+   source_offset=(u32)index<<1;
    __asm__("" : "+r"(table));
    source_address=table+2;__asm__("" : "+r"(source_address));
    source_address+=source_offset;

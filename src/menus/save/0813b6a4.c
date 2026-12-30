@@ -62,10 +62,9 @@ void UpdateNativeRestoreDisplaySequence(void)
                 const u8 *list;
                 u32 tick, frame_index;
                 RestoreFrame *duration_frame;
-                register RestoreFrame *duration_frames asm("r2");
-                register s32 loop_frame_index asm("r2");
+                RestoreFrame *duration_frames;
+                s32 loop_frame_index;
                 /* Original scales the actual table-byte offset before bank. */
-                asm("" : : "r"(resource_offset));
                 bank = record->resource_bank;
                 list = bank + *(const u32 *)(bank + resource_offset);
                 if (record->format == 1)
@@ -78,20 +77,16 @@ void UpdateNativeRestoreDisplaySequence(void)
                 record->tick = tick;
                 /* Actual low-byte truncation starts before frame metadata. */
                 tick = tick << 24;
-                asm("" : "+r"(tick));
                 frame_index = record->frame_index;
                 /* Original retains a distinct full-word copy for modulo mode. */
                 /* Native loads this real frames base into R2 before scaling the
                  * index; it dies when the duration-row address is formed,
                  * before the separate R2 modulo snapshot is initialized. */
                 duration_frames = record->frames;
-                asm("" : "+r"(duration_frames));
                 duration_frame = (RestoreFrame *)(4 * frame_index + (u32)duration_frames);
-                asm("" : : "r"(duration_frame));
                 /* The native low-byte value is complete before R2 becomes
                  * the independent modulo snapshot. */
                 tick >>= 24;
-                asm("" : "+r"(tick));
                 loop_frame_index = frame_index;
                 asm("" : "+r"(loop_frame_index));
                 if (tick >= duration_frame->duration) {
@@ -123,10 +118,9 @@ void UpdateNativeRestoreDisplaySequence(void)
             {
                 u32 resource = record->frames[record->frame_index].resource_index;
                 u32 resource_offset = resource * 4;
-                register const u8 *bank asm("r1");
-                register u32 list_offset asm("r0");
+                const u8 *bank;
+                u32 list_offset;
                 register const u8 *list asm("r6");
-                asm("" : : "r"(resource_offset));
                 bank = record->resource_bank;
                 /* The loaded relative offset is an actual R0 value before
                  * the independent R6 list-address producer. */
@@ -166,8 +160,6 @@ void UpdateNativeRestoreDisplaySequence(void)
             u32 phase;
             u32 next_phase;
             cursor_x = cursor->x_offset + cursor->origin_x;
-            /* Original X accumulator is R2 from this real sum through clipping. */
-            asm("" : "+r"(cursor_x));
             /* Capture the one phase byte inside the table subscript: the
              * native table base is formed before the phase-field address. */
             cursor_x += NativeRestoreCursorMotion[phase = cursor->motion_index];
@@ -179,29 +171,17 @@ void UpdateNativeRestoreDisplaySequence(void)
             register u8 *offset_field asm("r0") = &cursor->x_offset;
             register s32 origin_x asm("r1");
             register u32 x_offset asm("r0");
-            /* The native byte-field address survives the independent signed
-             * origin read. The R1 origin ends at the separate R2 sum. */
-            asm("" : : "r"(offset_field));
             origin_x = cursor->origin_x;
-            asm("" : "+r"(origin_x));
             x_offset = *offset_field;
-            asm("" : "+r"(x_offset));
             cursor_x = origin_x + x_offset;
-            /* Original X accumulator is R2 from this real sum through clipping. */
-            asm("" : "+r"(cursor_x));
         }
         {
-        register RestoreCursorState *coordinate_cursor asm("r4") = NativeRestoreCursorRoot;
-        /* Native replaces the root-cell address in R4 with the freshly read
-         * coordinate root; this actual base lasts through the index read. */
-        asm("" : "+r"(coordinate_cursor));
+        RestoreCursorState *coordinate_cursor = NativeRestoreCursorRoot;
         cursor_y = coordinate_cursor->y_offset + coordinate_cursor->origin_y;
         if ((u32)(cursor_x-1) <= 238 && cursor_y > 0 && cursor_y <= 179)
             SetRestoreRecordCoordinates(NativeRestoreDisplayRegistry.records,
                 ({
-                    register const u8 *index_field asm("r1") = &coordinate_cursor->record_index;
-                    /* Actual argument-address R1 is distinct from root R4. */
-                    asm("" : "+r"(index_field));
+                    const u8 *index_field = &coordinate_cursor->record_index;
                     *index_field;
                 }),(u8)cursor_x,(u8)cursor_y);
         else

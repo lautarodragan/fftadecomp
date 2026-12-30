@@ -14,17 +14,14 @@ unsigned SnapMenuTarget(s16 *x,s16 *y)
     unsigned ordinal;
     i=0;
     root_cell=&gTargetContext;
-    __asm__("" : "+r"(root_cell));
     features=&gTargetFeatures;
-    __asm__("" : "+r"(features));
     ordinal=1;
     for(;i<30;++ordinal,++i) {
-        register u8 **working_root __asm__("r1")=root_cell;
+        u8 **working_root=root_cell;
         struct MenuTarget *target;
         int tx;
         int ty;
         /* Retained cell and actual low read base are separate values. */
-        __asm__("" : "+r"(working_root));
         target=(struct MenuTarget *)((u32)i*sizeof(struct MenuTarget)
                +(u32)*(struct MenuTarget **)((*working_root)+0x67c));
         /* Both real address values survive through the indexed consumer. */
@@ -36,18 +33,15 @@ unsigned SnapMenuTarget(s16 *x,s16 *y)
         if(!(*features&1) && i==8) return 0;
         {
             register u8 *working_features __asm__("r2")=features;
-            __asm__("" : "+r"(working_features));
             if(!(*working_features&2) && i==27) return 0;
         }
         if(*x==tx+8 && *y==ty+8) {
             register u8 **counter_cell __asm__("r1")=root_cell;
             u8 *counter;
-            __asm__("" : "+r"(counter_cell));
             counter=(*counter_cell)+0xf3c;
             if(*counter<=29) ++*counter;
         } else {
             register u8 **dwell_cell __asm__("r1")=root_cell;
-            __asm__("" : "+r"(dwell_cell));
             if(*((*dwell_cell)+0xf3c)==0) {
                 if(*x<tx+8) ++*x;else if(*x>tx+8) --*x;
                 if(*y<ty+8) ++*y;else if(*y>ty+8) --*y;

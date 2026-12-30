@@ -9,17 +9,14 @@ extern u8 InputState[];
 
 u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
 {
-    register u8 *request __asm__("r5") = input_request;
+    u8 *request = input_request;
     u16 keys = input_keys;
-    register u8 *row_control __asm__("r6") = request + 88;
-    register int row __asm__("r4") = 0;
+    u8 *row_control = request + 88;
+    int row = 0;
     int changed = 0;
-    __asm__("" : "+r"(request), "+r"(row_control), "+r"(row));
     if (keys & 128) {
-        register u8 *target __asm__("r0") = request + 56;
-        __asm__("" : "+r"(target));
+        u8 *target = request + 56;
         row = *(s8 *)(row_control + 17);
-        __asm__("" : "+r"(row), "+r"(target));
         Call_08017AF4(target, row, 255);
         if (*(s8 *)(request + 9) > 1) Call_08141540(109);
         Call_080023D0(InputState);
@@ -27,17 +24,14 @@ u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
         if ((s8)row >= *(s8 *)(request + 9)) row = 0;
         goto apply;
     } else if (keys & 64) {
-        register u8 *target __asm__("r0") = request + 56;
-        __asm__("" : "+r"(target));
+        u8 *target = request + 56;
         row = *(s8 *)(row_control + 17);
-        __asm__("" : "+r"(row), "+r"(target));
         Call_08017AF4(target, row, 255);
         if (*(s8 *)(request + 9) > 1) Call_08141540(109);
         Call_080023D0(InputState);
         row = (u8)(row - 1);
         if ((s8)row < 0) {
-            register u32 count __asm__("r0") = request[9];
-            __asm__("" : "+r"(count));
+            u32 count = request[9];
             row = (u8)(count - 1);
         }
         changed = 1;
@@ -45,13 +39,10 @@ u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
     if (changed) {
 apply:
         row = (u32)row << 24;
-        __asm__("" : "+r"(row));
         Call_08017FB0(row_control, (u32)row >> 24);
         {
-            register u8 *target __asm__("r0") = request + 56;
-            __asm__("" : "+r"(target), "+r"(row));
+            u8 *target = request + 56;
             row >>= 24;
-            __asm__("" : "+r"(row), "+r"(target));
             Call_08017AF4(target, row, 11);
         }
     }
