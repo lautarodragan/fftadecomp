@@ -7,7 +7,14 @@
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected (29 pinned locals; 426
  *   instructions off without them)
- * Tried: pins stripped
+ * Tried: pins stripped; 2026-12-30: tools/minimize_pins.py removed 76 of 102
+ *   pins/barriers at the same score (26). The 26 are one block: the original
+ *   stores the `from` X through a rematerialized `add r1, sp, #60` and Y/Z
+ *   through the pointer spilled at sp+92, the candidate stores all three
+ *   through the spilled pointer. `from.x = ...` (or a block-local `&from`
+ *   pointer, or `&from.x`) gives the direct stack store but 87 off (+6 bytes
+ *   elsewhere); swapping the X operands through the pointer, or writing all
+ *   three through `from`, 165-187 off
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32; enum { DURATION_BIAS_SHIFTED = 0x0c000000u };
 typedef struct {u16 x,y,z;} Point;
