@@ -165,7 +165,7 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/engine/08fe1b04.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |
 | 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/engine/08fe1fcc.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
-| 0x0801BDBC | 2,908 | map collision step: floor lift + wall push (280-byte frame, nine calls) | 272 instructions at full size (undone/; lane 10: frame layout and almost every shape reproduced, register allocation left) |
+| 0x0801BDBC | 2,908 | map collision step: floor lift + wall push (280-byte frame, nine calls) | 168 instructions at full size (undone/; lane 10: frame layout and almost every shape reproduced, register allocation and late spill slots left) |
 
 Modules now take an optional `link_address` (build_rom.py, compare_module_build.py,
 prepare_module_selection.py, `tools/quick_match.py --link-address`): the
@@ -227,14 +227,13 @@ keys pointer, an incremented single index: 26-50), 0x0807A094 (per-arm
 ## Lane 10 (2026-12-30)
 
 0x0801BDBC (2,908 bytes, uncatalogued, no caller found) has its first
-reconstruction in undone/0801BDBC.c: 1,692 -> 272 instructions off, full
+reconstruction in undone/0801BDBC.c: 1,692 -> 168 instructions off, full
 size. The whole 128-byte local layout matches (inline helper frames as temp
 slots, late ADDRESSOF structs: patterns.md, "Local frame layout") and the
-shape diff is about 16 instructions; what is left is register allocation in
-Fall's cell loop (the sign-extended dx takes r6 instead of r5, which pushes
-dx << 16 into r3 with caller-save stores and makes the frame 284), the spill
-slots of the late compiler pseudos (sp+244..272), the `&ctx` reload for
-`ctx.to` and Overlap's `d` copy. The step that mattered most for the
+shape diff is about 9 instructions; what is left is an r8/r9 swap in Fall's
+cell loop, the spill slots of the late compiler pseudos (sp+244..272), the
+`&ctx` reload for `ctx.to` and PushZ's `d` copy (patterns.md rows for the
+single `n++` tail and the merged `height` variable). The step that mattered most for the
 registers: one `height` variable for the loop and post-loop heights
 (patterns.md, "Global allocation priority"). The greedy toggle runner used
 (declaration order, widths, loop forms, statement order; accepting only
