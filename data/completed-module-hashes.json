@@ -17355,6 +17355,12 @@
       "sha256": "f087e62f047fa277e5fe0727dc6d51373c46180e27e9df1d24bbd152e50255d7"
     },
     {
+      "name": "BattleCallbackProducer_000B3150",
+      "rom_offset": 733520,
+      "original_bytes": 540,
+      "sha256": "a1bcd95b82dd7de5e264dcf9751131959afcc38f6aca69d343a7d3cd78a9c887"
+    },
+    {
       "name": "BattleCallbackProducer_000B336C",
       "rom_offset": 734060,
       "original_bytes": 432,
@@ -33405,8 +33411,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "9ec0d491cdc350cfde504bdb6c61ede96f9dbf9abe4bfd4ab4a77f8aa7ea872a",
-  "function_table_sha256": "95fc5d37ab41b6d92890e8380d3bb22ff083b9d81b13b61184851fce4f279d99",
-  "function_range_count": 5853,
+  "module_set_sha256": "af4dc695d16834047113d711ed8f6ecef271b1502c047623aacefae60ebfa4b5",
+  "function_table_sha256": "ad2ba1850108952e49cd87a70c28d703867399e647c1d5ae93c4202bbe8a63fb",
+  "function_range_count": 5854,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

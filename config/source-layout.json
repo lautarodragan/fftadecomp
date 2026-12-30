@@ -26030,6 +26030,15 @@
       "previous_source_sha256": "e3cef29ff45e0bf476bf676f969977b78423de0b6f13ce65294e5cf159a130df"
     },
     {
+      "name": "BattleCallbackProducer_000B3150",
+      "entry": "0x080B3150",
+      "source": "src/battle/080b3150.c",
+      "domain": "battle",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "BattleCallbackProducer_000B336C",
       "entry": "0x080B336C",
       "source": "src/battle/080b336c.c",
