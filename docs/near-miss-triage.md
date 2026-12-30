@@ -190,3 +190,20 @@ ROM offset, which selected 0x08FE1810.
   `.nopin.c` versions from the near-miss lane's scratch work were added as
   alternatives, and symbol-only bindings for nine candidates are in
   undone/bindings/ (unreviewed diagnostics).
+
+## Allocation-input lane (2026-12-30)
+
+Three candidates became exact pure C (1,546 bytes; 93.806% -> 93.907%,
+the known-code total grew by 196 bytes that no catalogue row covered):
+
+| Entry | Bytes | Was | What closed it (patterns.md) |
+| --- | ---: | --- | --- |
+| 0x0813B2A8 | 470 | exact only with 12% inline asm; plain C 106 off | caller-save rule: an index crossing 5 calls needs more than 20 loop-weighted refs to get r3; its reset in `do { } while (0)` adds one. The chunk argument written inside the call loads the function-pointer cell first |
+| 0x080198D4 | 280 | 4 off | the measurement and `return` written in each arm (cross-jumped by jump2) instead of a shared `glyph` |
+| 0x080018A0 | 796 | 95 off (frame 64 vs 60) | the height read once into its own local and one extent variable per axis (agbcc does not split live ranges) |
+
+Tried without a match (recorded in undone/index.json): 0x0804DF08,
+0x080D241C (CSE makes the copy `previous` canonical for `weight`),
+0x0807A094 (split filtered-loop index: 209 -> 198), the affine scanline
+store, 0x081023E8's `from` block, 0x080B5A08 with placeholder bindings
+(3,157 instructions off: not a near miss).
