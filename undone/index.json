@@ -282,9 +282,9 @@
       "original_bytes": 164,
       "module": "func_08FE176C",
       "source": "undone/08FE176C.c",
-      "source_sha256": "79eea8f587d208e16259426ef60a6850db9b864c6681fadc143babc0a83243de",
+      "source_sha256": "8a64aa52808fbbf25b9b38900bde25f4342787b56caf2f58786d277897ed3ece",
       "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor step-breakpoint planter; 164 bytes, 24 instructions differ; extra bindings listed in the file header."
+      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor step-breakpoint planter; 164 bytes, 2 instructions differ (one load order); extra bindings and shapes in the file header."
     },
     {
       "address": "0x08FE24B4",
