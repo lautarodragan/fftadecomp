@@ -159,10 +159,10 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/engine/08fe2380.c) |
 | 0x08FE24B4 | 352 | memory fill | **exact** (src/engine/08fe24b4.c; integer work-area pointer) |
 | 0x08FE176C | 164 | step-breakpoint planter | **exact** (src/engine/08fe176c.c; integer work-area pointer, goto retry loop) |
-| 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 14, 26, 47 instructions; one shared store shape (undone/) |
-| 0x0800E268 | 492 | shape-table span renderer | 154 instructions (undone/) |
+| 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 0x0800CBFC **exact** (src/unknown/0800cbfc.c; one local for the divisor and the scaled quotient); 0x0800CAF0 9 and 0x0800C9E4 37 instructions (undone/) |
+| 0x0800E268 | 492 | shape-table span renderer | 119 instructions, full size (undone/) |
 | 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |
-| 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | one register swap at its run address 0x09FE3B04 (undone/): the original keeps the PC in r5 and the instruction in r6 |
+| 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/engine/08fe1b04.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |
 | 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/engine/08fe1fcc.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
 | 0x0801BDBC | 2,908 | a large map/collision routine (280-byte frame, nine calls) | not attempted |
@@ -207,3 +207,19 @@ Tried without a match (recorded in undone/index.json): 0x0804DF08,
 0x0807A094 (split filtered-loop index: 209 -> 198), the affine scanline
 store, 0x081023E8's `from` block, 0x080B5A08 with placeholder bindings
 (3,157 instructions off: not a near miss).
+
+## Lane 8 (2026-12-30)
+
+Two candidates became exact pure C (1,106 bytes, both uncatalogued ranges;
+93.907% -> 93.912%):
+
+| Entry | Bytes | Was | What closed it (patterns.md) |
+| --- | ---: | --- | --- |
+| 0x0800CBFC | 142 (+2 pad) | 14 off | one local for the divisor and the scaled quotient (`w = r - l; w = Div(n, w) >> 8`): neither input is tied to it, so the arms store from different registers and are not cross-jumped ("Local allocation") |
+| 0x08FE1B04 | 964 | 70 off (register swap) | exits that return `pc += 4; return pc;` themselves add references to `pc`, which then outranks the instruction word in global allocation; jump2 merges the copies back into one tail ("Global allocation priority") |
+
+WIP progress: 0x0800CAF0 26 -> 9, 0x0800C9E4 47 -> 37, 0x0800E268 154 ->
+119 at full size. Tried without a match (time-boxed, recorded in
+undone/index.json where new): 0x0804DF08 (current-first loops with a local
+keys pointer, an incremented single index: 26-50), 0x0807A094 (per-arm
+`total` spellings: 740+).

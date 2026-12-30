@@ -751,24 +751,6 @@
         ],
         "measured_by": "tools/minimize_pins.py, 2026-12-30: each listed pin/barrier is needed (removing it alone makes the score worse); instruction-bearing asm is not touched by the tool"
       }
-    },
-    {
-      "address": "0x08FE1B04",
-      "rom_offset": 16653060,
-      "original_bytes": 964,
-      "module": "func_08FE1B04",
-      "source": "undone/08FE1B04.c",
-      "source_sha256": "ba07af6b82ea7642ba49728d587e4acea47d1b30d7cfecbda0f966054612f36e",
-      "status": "unmatched_candidate",
-      "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810.",
-      "blocker": "one register swap at its run address: the original keeps the PC in r5 and the instruction in r6. regalloc_explain: insn has 42 refs over a live length of 306 (priority 6862), the PC 30 refs over 270 (4444); the PC is allocated first only with 38+ refs, a live length below 174, or with insn at 31 refs or fewer",
-      "tried": "integer addresses for the register block, a local mask, the debug monitor profile (neutral); 2026-12-30: GDB-style pc_val copy and/or separate nextpc result (245-247 off), a block-local B/BL offset (neutral), the LDM loop's i set before its bit mask (76 -> 70, kept)",
-      "quick_match_args": [
-        "--sup",
-        "undone/bindings/08FE1B04.s",
-        "--link-address",
-        "0x09FE3B04"
-      ]
     }
   ],
   "without_retained_source": []

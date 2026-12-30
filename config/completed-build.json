@@ -149141,6 +149141,30 @@
       "binary_sha256": "dafff538ab600b03109e62e1c0af803882cbdffcdca40fbad0a8ac8127eaa624"
     },
     {
+      "name": "DebugMonitorNextPc_FE1B04",
+      "kind": "c",
+      "offset": 16653060,
+      "size": 964,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe1b04.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe1b04.s",
+      "functions": [
+        {
+          "name": "func_08FE1B04",
+          "offset": 16653060,
+          "size": 964
+        }
+      ],
+      "binary_sha256": "a107315d7171c1eca2e71189f8813ffc3bbb688217bc4d59bd701cb30a610e31",
+      "link_address": 167656196
+    },
+    {
       "name": "DebugMonitorStep_FE1EC8",
       "kind": "c",
       "offset": 16654024,
