@@ -29,10 +29,10 @@
       "original_bytes": 12756,
       "module": "CoreRegion_00046A4C",
       "source": "undone/08046A4C.c",
-      "source_sha256": "b0b5f4fdbdfe357559d84d7820d66f176feafa45879f842537c31ff6db4ab275",
+      "source_sha256": "f454ac1cc1f27ff5929d8c98d288a45765a76b4fa20678ae4a039cf414c74c2c",
       "status": "unmatched_candidate",
-      "blocker": "compiles; the original dispatches through a 256-entry jump table with 68 distinct case targets (default 0x08049BA8) and the generated body is still about 2,350 bytes short: states 11, 12, 17 and 20 have separate bodies in the original (116-274 instructions each) where the draft shares one, and state 86 (725 instructions), state 1/initialisation, 29 and 37 are each 60-340 instructions short; the draft also uses volatile accessors for the 0x0201F4xx progression globals",
-      "tried": "callee prototypes recreated in include/items/interfaces/08046a4c_bindings.h from the names asm/external_thumb_symbols.s binds (2026-12-30); the asm entry that captured entry SP-92 replaced by a plain uninitialised local (the original reads sp+52 once and never writes it); the if-chain over the state byte rewritten as a switch with the cases in the original jump-table layout order (7301 -> 5726)"
+      "blocker": "compiles; the generated body is still about 1,580 bytes short of the 12,756-byte original: state 86 alone is 335 instructions short (725 in the original), states 37, 29, 1 (initialisation) and 40/85 are 30-80 short, and some states repeat a tail in each arm that the draft writes once (state 8: set_state(87) in both arms, kept apart in the original by different registers); the draft also uses volatile accessors for the 0x0201F4xx progression globals",
+      "tried": "callee prototypes recreated in include/items/interfaces/08046a4c_bindings.h from the names asm/external_thumb_symbols.s binds (2026-12-30); the asm entry that captured entry SP-92 replaced by a plain uninitialised local (the original reads sp+52 once and never writes it); the if-chain over the state byte rewritten as a switch with the cases in the original jump-table layout order (7301 -> 5726); states that shared one block (11/12/17/20, 15/16, 32/33, 42/44, 60/62, 68/69, 78/81, 87/253) expanded per state through a `{ }` macro taking the state as a constant; the initialisation path moved into case 1 and case 255 falls into the shared exit as in the original; set_state as a macro on 204 * slot (the original recomputes the slot offset at every store and sets the value last, which keeps jump2 from cross-jumping the store tails) (5726 -> 4648)"
     },
     {
       "address": "0x0804DF08",
