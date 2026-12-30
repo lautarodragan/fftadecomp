@@ -33393,6 +33393,12 @@
       "sha256": "4bc5020c90c1576f7a450b3d732a65e1ef45694210e1f382c84385f7d4db5fa8"
     },
     {
+      "name": "DebugMonitorCondition_FE1810",
+      "rom_offset": 16652304,
+      "original_bytes": 224,
+      "sha256": "dc5b00a78aec3ace0c2b4f2aadb4901106be69841e15506ab5b0a3d7949fcb7a"
+    },
+    {
       "name": "UpstreamEntry_FE18F0",
       "rom_offset": 16652528,
       "original_bytes": 530,
@@ -33435,8 +33441,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "e92fa898a2f691d96a7700323b5fb16b9b683e32cc2db20f71d21cf43362c8fd",
-  "function_table_sha256": "151a3fa82d8a9fe6a01250cd5cebbfc508cc3d0e2a9fb134586edd61b47bb21b",
-  "function_range_count": 5858,
+  "module_set_sha256": "aefcfa791966c489aa6cf65302393333fd3ef927d00cf99e3e0903a7f410a88f",
+  "function_table_sha256": "fd4b5ffc46b9ebf467607a95901e5edba31418e37ffeb1042ba73f41288f3100",
+  "function_range_count": 5859,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

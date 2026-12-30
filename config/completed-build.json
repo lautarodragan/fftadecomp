@@ -148939,6 +148939,30 @@
       "binary_sha256": "4bc5020c90c1576f7a450b3d732a65e1ef45694210e1f382c84385f7d4db5fa8"
     },
     {
+      "name": "DebugMonitorCondition_FE1810",
+      "kind": "c",
+      "offset": 16652304,
+      "size": 224,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe1810.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe1810.s",
+      "functions": [
+        {
+          "name": "func_08FE1810",
+          "offset": 16652304,
+          "size": 224
+        }
+      ],
+      "binary_sha256": "dc5b00a78aec3ace0c2b4f2aadb4901106be69841e15506ab5b0a3d7949fcb7a",
+      "link_address": 167655440
+    },
+    {
       "name": "UpstreamEntry_FE18F0",
       "kind": "c",
       "offset": 16652528,

@@ -62393,6 +62393,16 @@
       "upstream_source_sha256": "c211a50ee3ed83e8f1592a40d54324581f87b82780771bb6fd7021da4e8d3059"
     },
     {
+      "name": "DebugMonitorCondition_FE1810",
+      "entry": "0x08FE1810",
+      "rom_offset": 16652304,
+      "original_bytes": 224,
+      "kind": "c",
+      "source": "src/engine/08fe1810.c",
+      "source_sha256": "3442e64df08f8def0fefc231fbd1bdf8d72d91976c256ad1278989565344900a",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "UpstreamEntry_FE18F0",
       "entry": "0x08FE18F0",
       "rom_offset": 16652528,
@@ -73237,6 +73247,10 @@
       "sha256": "4acf9c79a7bba54d3e19189a89d978697913f37356357dc4cb850aa017ecc827"
     },
     {
+      "path": "asm/interfaces/08fe1810.s",
+      "sha256": "362f28925ac90aaacb2cf2ab89487f24204654583c44d82b4d3435fd57454602"
+    },
+    {
       "path": "asm/interfaces/08fe18f0.s",
       "sha256": "a9e7b22e4cf10e92b2e5b5717477ac10f2e77e7ec802bb240e2feafe84215f43"
     },
@@ -77011,6 +77025,10 @@
     {
       "path": "src/engine/08fe1638.c",
       "sha256": "0cb874250d827d1efb305fcba7b1fa4ee4335d1c00fb0d660e266709e03ccccd"
+    },
+    {
+      "path": "src/engine/08fe1810.c",
+      "sha256": "3442e64df08f8def0fefc231fbd1bdf8d72d91976c256ad1278989565344900a"
     },
     {
       "path": "src/engine/08fe18f0.c",

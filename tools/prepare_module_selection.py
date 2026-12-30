@@ -40,7 +40,7 @@ ASM_ONLY_FIELDS = {
 REPORT_CONFIG_KEYS = {
     "kind", "compiler_flags", "external_symbols", "external_exclude_symbols",
     "trailing_alignment_bytes", "functions", "linker_veneer_policy",
-    "compiler_data_policy",
+    "compiler_data_policy", "link_address",
 }
 
 
@@ -222,7 +222,7 @@ def validate_pin_record(report_path: Path, report: dict, segment: dict, config: 
     candidate = load_json(candidate_path)
     for key in ("kind", "compiler_flags", "external_symbols",
                 "external_exclude_symbols", "trailing_alignment_bytes", "functions",
-                "linker_veneer_policy"):
+                "linker_veneer_policy", "link_address"):
         require(canonical(candidate.get(key)) == canonical(config.get(key)),
                 f"compile-time candidate configuration differs from report: {key}")
     candidate_source = candidate.get("source")
@@ -281,6 +281,8 @@ def validate_pin_record(report_path: Path, report: dict, segment: dict, config: 
     }
     if "linker_veneer_policy" in config:
         effective_config["linker_veneer_policy"] = config["linker_veneer_policy"]
+    if "link_address" in config:
+        effective_config["link_address"] = config["link_address"]
     require(canonical(pin.get("effective_configuration")) == canonical(effective_config),
             "compile-time effective configuration pin differs from report/input JSON")
 
@@ -883,6 +885,12 @@ def validate_report(report_path: Path, report: dict, index_name: str, baseline: 
         proposal["compiler_data_policy"] = pin_evidence["compiler_data_policy"]
     if config.get("linker_veneer_policy") is not None:
         proposal["linker_veneer_policy"] = config["linker_veneer_policy"]
+    if config.get("link_address") is not None:
+        link_address = config["link_address"]
+        require(type(link_address) is int and 0 <= link_address <= 0xFFFFFFFF
+                and not link_address & 3,
+                f"{name}: link_address must be a word-aligned 32-bit integer")
+        proposal["link_address"] = link_address
     if diffs:
         proposal["expected_differences"] = diffs
     validate_proposal_module(proposal)

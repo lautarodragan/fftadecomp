@@ -96,7 +96,7 @@ def compare(args):
             print('auto-bound:', ' '.join(a.split()[1] for a in auto))
     elif (work / 'auto.s').exists():
         os.unlink(work / 'auto.s')
-    link = subprocess.run(['arm-none-eabi-ld', '-T', str(ROOT / 'config/symbols.ld'), '-Ttext', hex(address),
+    link = subprocess.run(['arm-none-eabi-ld', '-T', str(ROOT / 'config/symbols.ld'), '-Ttext', hex(args.link_address if args.link_address is not None else address),
                            *objs, '-o', str(work / 't.elf')], capture_output=True, text=True)
     if link.returncode:
         print(link.stderr[:3000])
@@ -114,8 +114,9 @@ def compare(args):
     if exact:
         return 0
     (work / 'o.bin').write_bytes(original)
-    a = disassemble(work / 'o.bin', address)
-    b = disassemble(work / 't.bin', address)
+    shown = args.link_address if args.link_address is not None else address
+    a = disassemble(work / 'o.bin', shown)
+    b = disassemble(work / 't.bin', shown)
     (work / 'ab.json').write_text(json.dumps({'A': a, 'B': b}))
     matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
     print('SCORE', sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in matcher.get_opcodes() if tag != 'equal'))
@@ -137,6 +138,8 @@ def main():
     parser.add_argument('--include', action='append', default=[], help='extra include directory')
     parser.add_argument('-D', dest='define', action='append', default=[])
     parser.add_argument('--symbol-map', help='optional JSON {name: ["thumb_set"|"set", address]}')
+    parser.add_argument('--link-address', type=lambda v: int(v, 0), default=None,
+                        help="link .text here instead of at ADDRESS (a module's link_address)")
     parser.add_argument('--trailing', type=int, default=0, help='drop this many generated alignment bytes')
     parser.add_argument('--work', default=str(ROOT / 'build/quick-match'))
     parser.add_argument('--max-lines', type=int, default=200)

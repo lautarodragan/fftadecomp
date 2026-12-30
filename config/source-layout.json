@@ -50087,6 +50087,15 @@
       "previous_source_sha256": "0cb874250d827d1efb305fcba7b1fa4ee4335d1c00fb0d660e266709e03ccccd"
     },
     {
+      "name": "DebugMonitorCondition_FE1810",
+      "entry": "0x08FE1810",
+      "source": "src/engine/08fe1810.c",
+      "domain": "engine",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_FE18F0",
       "entry": "0x08FE18F0",
       "source": "src/engine/08fe18f0.c",

@@ -161,14 +161,13 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE176C | 164 | step-breakpoint planter | 2 instructions, one load order (undone/) |
 | 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 14, 26, 47 instructions; one shared store shape (undone/) |
 | 0x0800E268 | 492 | shape-table span renderer | 154 instructions (undone/) |
-| 0x08FE1810, 0x08FE1B04 | 224, 964 | condition test and ARM single step (GDB's `arm_get_next_pc`) | **blocked** by the link address: their `switch` jump tables hold the monitor's run addresses (ROM + 0x01002000) and modules are linked at their ROM address. Linked at the run address, undone/08FE1810.c is exact and undone/08FE1B04.c differs by one register swap |
-| 0x08FE1FCC | 44 | end of step (IME restore) | **blocked**: a leaf with a branch that returns with `bx lr`; pinned agbcc always pushes lr there |
+| 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |
+| 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | one register swap at its run address 0x09FE3B04 (undone/): the original keeps the PC in r5 and the instruction in r6 |
+| 0x08FE1FCC | 44 | end of step (IME restore) | **left**: a leaf with a branch that returns with `bx lr` and saves nothing. Pinned agbcc saves lr in every leaf that contains a branch (thumb_far_jump_used_p's conservative answer); no pinned-agbcc module in the ROM returns that way, so this is another compiler or hand-written assembly. src/engine/08fe1f04.c holds an inlined copy of the same code |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
 | 0x0801BDBC | 2,908 | a large map/collision routine (280-byte frame, nine calls) | not attempted |
 
-A per-module link address (`-Ttext` at the run address, with the bytes still
-placed at the ROM offset and the whole image still compared) would select
-0x08FE1810 at once and 0x08FE1B04 after its last register swap (1,188 bytes
-together). It touches build_rom.py's link step and the module-key lists of
-compare_module_build.py and prepare_module_selection.py, so it was left for a
-maintainer decision.
+Modules now take an optional `link_address` (build_rom.py, compare_module_build.py,
+prepare_module_selection.py, `tools/quick_match.py --link-address`): the
+debug monitor's code is linked at its run address and still compared at its
+ROM offset, which selected 0x08FE1810.

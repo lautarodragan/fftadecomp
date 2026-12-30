@@ -79,3 +79,13 @@ proof. A trailing `0000` after the last instruction is alignment: agbcc pads
 with `46C0`, so set `trailing_alignment_bytes: 2` and leave the 2 bytes out of
 the module. Counterexample: a gap that starts mid-function (no prologue at the
 aligned entry) belongs to the neighbouring module's boundary, not a new one.
+
+Code linked to run somewhere other than its ROM address keeps its bytes at
+`offset` but declares `link_address` (an integer, word aligned) in its module:
+the build links its `.text` there (`-Ttext`), checks the function entries
+relative to it, and still compares the bytes at the ROM offset. Only absolute
+references to the module's own code change (a `switch` jump table, a code
+pointer in the pool); calls to neighbours stay PC-relative, so a supplement
+must bind them at the same run addresses. The debug monitor at 0x08FE0000
+runs at ROM + 0x01002000 (0x08FE1810 uses `link_address: 0x09FE3810`). Test a
+candidate with `tools/quick_match.py --link-address`.

@@ -80,7 +80,7 @@ ELF_SECTION_HEADER = re.compile(
 ALLOWED_OVERRIDES = {
     "source", "kind", "functions", "compiler_flags",
     "external_symbols", "external_exclude_symbols", "trailing_alignment_bytes", "linker_veneer_policy",
-    "compiler_data_policy",
+    "compiler_data_policy", "link_address",
 }
 
 
@@ -495,7 +495,7 @@ def apply_candidate_overrides(module: dict, candidate_path: Path | None,
     original_kind = module["kind"]
     for key in ("kind", "functions", "compiler_flags", "external_symbols",
                 "external_exclude_symbols", "trailing_alignment_bytes", "linker_veneer_policy",
-                "compiler_data_policy"):
+                "compiler_data_policy", "link_address"):
         if key in candidate:
             module[key] = candidate[key]
     if original_kind == "assembly" and module["kind"] in {"c", "mixed"}:
@@ -516,6 +516,10 @@ def apply_candidate_overrides(module: dict, candidate_path: Path | None,
     alignment = module.get("trailing_alignment_bytes", 0)
     if type(alignment) is not int or alignment < 0:
         raise ValueError("trailing_alignment_bytes must be a non-negative integer")
+    if "link_address" in module:
+        link_address = module["link_address"]
+        if type(link_address) is not int or not 0 <= link_address <= 0xFFFFFFFF or link_address & 3:
+            raise ValueError("link_address must be a word-aligned 32-bit integer")
     return module, sha256_file(Path(module["source"]).resolve())
 
 
@@ -899,6 +903,8 @@ def _compile_and_compare(retail_path: Path, config_path: Path, config: dict, mod
                    if "linker_veneer_policy" in module else {}),
                 **({"compiler_data_policy": module["compiler_data_policy"]}
                    if "compiler_data_policy" in module else {}),
+                **({"link_address": module["link_address"]}
+                   if "link_address" in module else {}),
             },
             "segments": [segment],
             "toolchain": toolchain,

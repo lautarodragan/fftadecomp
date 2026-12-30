@@ -1647,6 +1647,24 @@ def assemble_external_symbols(assembler, source, output, flags, cache_dir=None):
     output.write_bytes(read_cached())
 
 
+def module_link_base(module, rom_base):
+    """Address at which a module's .text is linked.
+
+    By default a module is linked at its ROM address. A module may declare
+    ``link_address`` when the original program was linked to run elsewhere
+    (the debug monitor at 0x08FE0000 runs at its ROM address + 0x01002000):
+    its bytes are still placed and compared at ``offset``, only absolute
+    references to its own code (jump tables) take the run address."""
+    if "link_address" not in module:
+        return rom_base + module["offset"]
+    value = module["link_address"]
+    if type(value) is not int or value < 0 or value > 0xFFFFFFFF or value & 3:
+        raise SystemExit(f"{module['name']}: link_address must be a word-aligned 32-bit integer")
+    if module.get("kind") not in ("c", "mixed", "assembly"):
+        raise SystemExit(f"{module['name']}: link_address applies only to compiled modules")
+    return value
+
+
 def compile_module(module, work, base, assets_dir, reference=None,
                    tool_cache_dir=None, stage_timings=None):
     validate_function_ranges(module, module.get("size"))
@@ -2624,7 +2642,7 @@ def compile_module(module, work, base, assets_dir, reference=None,
             ["-mcpu=arm7tdmi", "-mthumb-interwork"], tool_cache_dir))
         link_objects.append(str(supplement_obj))
     timed("linking", lambda: run(
-        [linker, "-T", str(ROOT / "config/symbols.ld"), "-Ttext", hex(base + module["offset"]),
+        [linker, "-T", str(ROOT / "config/symbols.ld"), "-Ttext", hex(module_link_base(module, base)),
          *link_objects, "-o", str(elf)]))
     timed("elf_validation", lambda: validate_elf_load_sections(elf))
     timed("extraction", lambda: run(
@@ -2666,7 +2684,7 @@ def verified_linker_veneers(module, work, rom_base):
         binary = Path(temp) / "text.bin"
         run(["arm-none-eabi-objcopy", "-O", "binary", "-j", ".text", str(work / (name + ".elf")), str(binary)])
         data = binary.read_bytes()
-    start = rom_base + module["offset"]
+    start = module_link_base(module, rom_base)
     prefix = bytes.fromhex("7847fde700c09fe51cff2fe1")
     result, spans = [], []
     for symbol, (address, kind) in linked.items():
@@ -2695,8 +2713,9 @@ def check_linked_function_entries(module, work, rom_base):
     functions = module.get("functions", [{"name": module["name"],
                                           "offset": module["offset"],
                                           "size": module["size"]}])
+    link_base = module_link_base(module, rom_base)
     expected = {function.get("link_symbol", module.get("link_symbol", function["name"])):
-                rom_base + function["offset"]
+                link_base + function["offset"] - module["offset"]
                 for function in functions
                 if not function["name"].startswith("Compiler")}
     output = subprocess.check_output(
@@ -2724,7 +2743,7 @@ def check_linked_function_entries(module, work, rom_base):
             object_text_symbols[fields[2]] = int(fields[0], 16)
     for name, address in expected.items():
         linked = symbols.get(name)
-        relative = address - rom_base - module["offset"]
+        relative = address - link_base
         # A linker-script absolute alias can override an object text symbol.
         # Require the compiled object's text entry at the same relative offset.
         valid = (linked is not None and linked[0] == address and
