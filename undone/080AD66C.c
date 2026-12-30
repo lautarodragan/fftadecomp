@@ -4,12 +4,13 @@
  *   2026-12-30)
  * Score: 156 instructions off (4460 bytes generated; branch_target 2,
  *   inserted_or_deleted 19, register 71, register_and_slot 6, stack_slot 58)
- * Blocker: plain-C rewrite undone/080AD66C.plain.c at 56 off with the full
+ * Blocker: plain-C rewrite undone/080AD66C.plain.c at 14 off with the full
  *   4,460 bytes (lane 19); the primary and .nopin.c keep instruction-bearing
- *   asm. What is left in the plain version is register choice: the screen x
- *   of both particle updates takes r2 where the original has r6, the trail
- *   loop preheader orders its giv inits differently, and a few local
- *   temporaries in case 1 swap registers
+ *   asm. Left in the plain version: the trail loop preheader orders its inits
+ *   differently (the original: &effect_x, offset 0, trail, the descriptor
+ *   giv, &effect_height; here trail comes first and both invariants together)
+ *   and the trail pointer increment comes after the descriptor giv; the first
+ *   byte copy `motion->trail_dx = motion->dx` swaps r0/r1
  * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
  *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
@@ -47,7 +48,17 @@
  *   the draw_x lever (two do-while levels) now applies to both particle
  *   updates (a single inline function). Not needed any more: the clamp-copy
  *   asm (the default subphase arm uses StepAxis like the others), the
- *   TrailSet substructure, explicit goto layouts.
+ *   TrailSet substructure, explicit goto layouts. Later in lane 19 (56 ->
+ *   14): the particle update reassigns x and y for Draw instead of new
+ *   draw_x/draw_y variables (the original keeps screen and draw coordinates
+ *   in one register each; the do-while lever is then not needed at all, 56 ->
+ *   29); the distance test as `distance = dx + dy; distance = (distance << 8)
+ *   >> 1;` (29 -> 19); case 1's separation as `separation = a; separation -=
+ *   b;` and `separation <<= 8;` before the store (19 -> 14). Neutral for the
+ *   remaining trail_dx copy: an s8/int/u8 local, a comma expression, a
+ *   pointer pair (-12 bytes); for the preheader: trail initialised in its
+ *   declaration (34), declaration orders, `moving = 0` as a statement, a
+ *   do-while body, `i <= 1` (all 14).
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;

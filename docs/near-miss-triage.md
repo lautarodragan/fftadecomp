@@ -484,7 +484,7 @@ Also in this lane:
 ## Lane 19: 0x080AD66C in plain C (2026-12-30)
 
 0x080AD66C (CoreRegion_000AD66C, 4,460 bytes) has a readable plain-C
-candidate, undone/080AD66C.plain.c, at 56 instructions off with the full
+candidate, undone/080AD66C.plain.c, at 14 instructions off with the full
 size (the asm versions: 156 pinned, 282 without pins). Written from scratch
 from the types and the case structure, each step measured with the pinned
 compiler:
@@ -496,12 +496,17 @@ compiler:
 | trail fields from the first trail's field | 811 | `WordAt(index * 88, &motion->trails[0].axis.velocity)` (scalar argument first) for the selected trail's words |
 | projection operand order, particle loop shape | 585 | `target - (position >> 8) * dx`; the occupied scan written out with its flag (the original stores and retests it) |
 | walking trail pointer | 370 | `for (i = 0, trail = ...; i < 2; i++, trail++)` with the descriptor read through `trails[i]`: biv elimination, `flags + 4` base |
-| StepTrail on the trail itself, draw_x lever in both loops | 382 (sec. diff 199) | accesses off the trail register, not trail + 4 |
+| StepTrail on the trail itself, lane 14's draw_x lever in both loops | 382 | accesses off the trail register, not trail + 4 (the score counts the 8 missing bytes' shifted targets; a section-aligned diff said 199) |
 | statement macros without do-while | 130 | patterns.md (CSE equivalence paths): loop notes end CSE1's block |
 | no `trails` variable, collision reads in order | 60 | the base becomes a loop register in the original's spill slot |
 | `alpha = fade; alpha = -alpha` | 56 | |
+| x and y reassigned for Draw | 29 | the original holds the screen and the draw coordinate in one register (r6/r2): one variable each, read again before the call; the do-while lever is no longer needed |
+| `distance = dx + dy; distance = (distance << 8) >> 1;` | 19 | the sum stays in dx's register |
+| case 1 separation in two statements, `separation <<= 8` | 14 | |
 
-Left: register choices only (the particle loops' screen x in r2 instead of
-r6, the trail loop's preheader order, two case 1 temporaries). The two asm
-statements of the nopin version (`trail_array = flags + 4`, the clamp copy)
+Left (14): the trail loop's preheader order (the original: &effect_x,
+offset 0, trail, the descriptor giv, &effect_height) and the trail pointer
+increment placed before the descriptor giv's, plus an r0/r1 swap in the
+`trail_dx = dx` byte copy. The asm statements of the nopin version
+(`trail_array = flags + 4`, the clamp copy) and the draw_x do-while lever
 are not needed by the plain version.
