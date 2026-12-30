@@ -47,3 +47,4 @@ matches and passes the normal gates.
 | 0x081023E8 | 1,886 | undone/081023E8.nopin.c | unverified | 426 | plain C | 2026-12-30 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |
 | 0x0801BDBC | 2,908 | undone/0801BDBC.c | unverified | 272 | plain C | 2026-12-30 |
+| 0x0801BDBC | 2,908 | undone/0801BDBC.u32n.c | unverified | 176 | plain C | 2026-12-30 |

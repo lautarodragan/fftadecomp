@@ -36,7 +36,10 @@
  *   the original stores h3 first). Neutral: `dx != 0 && dz != 0` chains,
  *   while loops, goto instead of continue, operand order in the bounds sums
  *   and table index, u8/int n, flags u8/u32. limit as s16 gives 260 but loads
- *   it with ldrh (the original uses ldrsh into an int).
+ *   it with ldrh (the original uses ldrsh into an int). Random toggle search
+ *   (casts on the call arguments, loop test spellings, statement order,
+ *   widths): only u32 `n` moves the Fall loop (kept as the alternative); with
+ *   u8 `n` nothing found below 262.
  * WIP-STATUS-END */
 /* func_0801BDBC: [0x0801BDBC, 0x0801C918), 2,908 bytes, uncatalogued range.
  * Map collision step for a moving object: `from` is the old and `to` the new
