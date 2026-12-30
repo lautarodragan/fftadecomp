@@ -29,10 +29,10 @@
       "original_bytes": 12756,
       "module": "CoreRegion_00046A4C",
       "source": "undone/08046A4C.c",
-      "source_sha256": "0ab6c1a597c4cba52941df3a6c51054383a8294200623a0040d6da660eb7d35e",
+      "source_sha256": "b0b5f4fdbdfe357559d84d7820d66f176feafa45879f842537c31ff6db4ab275",
       "status": "unmatched_candidate",
-      "blocker": "compiles; the generated body is about 3,000 bytes short of the 12,756-byte original, so whole paths are still missing or merged; the draft also uses volatile accessors for the 0x0201F4xx progression globals",
-      "tried": "callee prototypes recreated in include/items/interfaces/08046a4c_bindings.h from the names asm/external_thumb_symbols.s binds (2026-12-30); the asm entry that captured entry SP-92 replaced by a plain uninitialised local (the original reads sp+52 once and never writes it)"
+      "blocker": "compiles; the original dispatches through a 256-entry jump table with 68 distinct case targets (default 0x08049BA8) and the generated body is still about 2,350 bytes short: states 11, 12, 17 and 20 have separate bodies in the original (116-274 instructions each) where the draft shares one, and state 86 (725 instructions), state 1/initialisation, 29 and 37 are each 60-340 instructions short; the draft also uses volatile accessors for the 0x0201F4xx progression globals",
+      "tried": "callee prototypes recreated in include/items/interfaces/08046a4c_bindings.h from the names asm/external_thumb_symbols.s binds (2026-12-30); the asm entry that captured entry SP-92 replaced by a plain uninitialised local (the original reads sp+52 once and never writes it); the if-chain over the state byte rewritten as a switch with the cases in the original jump-table layout order (7301 -> 5726)"
     },
     {
       "address": "0x0804DF08",
@@ -214,10 +214,10 @@
       "original_bytes": 3626,
       "module": "CoreStateGate_0009B88C",
       "source": "undone/0809B88C.c",
-      "source_sha256": "b521353d32228ff87c5df424bb8ab9c4b8ed6a9bd83992d788851c7a4924ea12",
+      "source_sha256": "76c2bb47177f1c349471c37b33972cfbb68e2412ee5796bbd374bc538fc0c8ac",
       "status": "unmatched_candidate",
-      "blocker": "one 3,626-byte function (the helpers are inlined in the original); the generated body is still about 150 bytes short: cross-jumping merges command tails that stay separate in the original, and state/constant registers differ (state pointer in r8 instead of sl)",
-      "tried": "context recreated in include/abi/interfaces/0809b88c_bindings.h (2026-12-30); helpers made inline and the switch reordered to the original case layout; nested switch over the 0x0809B470 command; loop body ends in a shared return 1 (case bodies break); continuation stack as a struct array with expression macros (matching the original push/pop sequences)"
+      "blocker": "one 3,626-byte function (the helpers are inlined in the original); the generated body is still about 160 bytes short: cross-jumping merges command tails (0x0809B470 commands 4 and 6) that stay separate in the original because their reload registers differ, the state pointer gets r8 instead of sl, and case 3 keeps x/y in addressable stack slots (sp+8/sp+12, through hoisted pointers) where the draft has registers",
+      "tried": "context recreated in include/abi/interfaces/0809b88c_bindings.h (2026-12-30); helpers made inline and the switch reordered to the original case layout; nested switch over the 0x0809B470 command; loop body ends in a shared return 1 (case bodies break); continuation stack as a struct array with expression macros (matching the original push/pop sequences); speed selection as if/else and the direction as an if/else chain into one variable (the original sets the result before each test); tools/diag_scan.py prio: no single pseudo explains the registers (best 1320 -> 1255)"
     },
     {
       "address": "0x080A23B8",
