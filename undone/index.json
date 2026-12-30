@@ -100,11 +100,11 @@
       "original_bytes": 254,
       "module": "CoreRegion_0004DF08",
       "source": "undone/0804DF08.c",
-      "source_sha256": "b03df8aaf4cd59f64f35ac1399c7371ee685b31ad298c265fe244d84fc1db164",
+      "source_sha256": "eede8e3057aa32f68a60c7f02b63b1e3808cf298b6c5e0476bdafc984f133031",
       "status": "unmatched_candidate",
       "note": "Pure C, 31 of 254 bytes differ: loop induction now matches (two-step current pointer); a one-register shift of index/following/offset remains (see the source header).",
       "blocker": "a one-register shift of index/following/offset (r0/r2/r3 instead of r2/r3/r4)",
-      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction)"
+      "tried": "while/for spellings, a separate following index, GetKey inline helper, u8/u16 index, two-step current pointer (fixed the induction); 2026-12-30: current before following, the sibling 0x08006720's `index + 1 < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58 off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because nothing excludes r0/r1 for it; the original's index sits in r2, so some value or hard register must be live in r0/r1 across the loop entry there"
     },
     {
       "address": "0x0806D664",
@@ -137,15 +137,15 @@
       "original_bytes": 1592,
       "module": "CoreScene34_0007A094",
       "source": "undone/0807A094.c",
-      "source_sha256": "99e060c4c8f25c7ca54ded981642b32f3baf821ae6102bf8f6c92a7722905892",
+      "source_sha256": "f7e7efeb7b151ab477084551adb5e6080bf1721191d3596a9ace7ac0328e1aca",
       "status": "unmatched_candidate",
       "note": "Matched sibling: src/menus/equipment/080799c0.c. In every mode arm the original loads the 0x02001940 inventory literal and derives extra (+0x5A4) and the save base (-0x1940, later used for the flags test) from it; a plain per-arm `save = &g_state_02000000` before the first collect makes 0x02000000 the base instead (-4 bytes); after the second collect it is not related at all. The unfiltered loop keeps a dead `first = 0xFFFF` sentinel and a separate bank-row cursor (sp+0x618). Later: the sibling source with `first` scoped to the unfiltered branch and extra_phase pinned to r9 reproduces all five mode arms except scratch registers, but its output loops then diverge (indexed bank rows, re-read item bytes); swapping in loops written from the disassembly brings the arms back to the q.c state. No combination converged.",
-      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; the inventory-literal base derivation per mode arm differs",
-      "tried": "sibling 0x080799C0 shape (88%), per-arm save base",
+      "blocker": "instruction-bearing inline asm in the primary; the pure-C alternative (sibling 0x080799C0 shape) is 68 bytes short from register allocation alone: the original keeps the extra-bank base (r8) and the save base (sl) from each arm's inventory literal, total in r7 and the second count in r9, and spills count; the candidate spills those bases (rematerialized) and keeps count in a register",
+      "tried": "sibling 0x080799C0 shape (88%), per-arm save base; 2026-12-30: the sibling's own pins reduced to extra_phase(r10), root(r4)+barrier and two `total` barriers (arms 3 and 4) with the sibling still exact, the r0 eligibility pin replaced by `u32 r = f(); u = 1; u &= r;`; without those remaining pins the sibling is 156 bytes short, so the target needs the same unknown source shape. `first` at function scope vs. only in the unfiltered branch (the first keeps both arm bases on the sibling), `total = collect(...); inventory_count = total;`, natural `total = a + b` after the arms, s32 counts, chained root assignment: all worse",
       "alternatives": [
         {
           "source": "undone/0807A094.nopin.c",
-          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point"
+          "note": "pure C rewritten from the matched sibling 080799c0.c (2026-12-30): no asm, no pins; 486 instructions off, 68 bytes short"
         }
       ]
     },
@@ -430,11 +430,11 @@
       "original_bytes": 964,
       "module": "func_08FE1B04",
       "source": "undone/08FE1B04.c",
-      "source_sha256": "4a90e6b1e84fa66e420aef2763e63a72eca6fcd1d8e1ff408ea58b51abb36b16",
+      "source_sha256": "ba07af6b82ea7642ba49728d587e4acea47d1b30d7cfecbda0f966054612f36e",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (near-miss lane 2026-12-30), no catalogue row: debug monitor ARM single step (GDB arm_get_next_pc); linked at the run address 0x09FE3B04 it differs by one register swap (77 halfwords); blocked by the run-address jump table like 0x08FE1810.",
-      "blocker": "one register swap at its run address: the original keeps the PC in r5 and the instruction in r6",
-      "tried": "integer addresses for the register block, a local mask, the debug monitor profile (neutral)",
+      "blocker": "one register swap at its run address: the original keeps the PC in r5 and the instruction in r6. regalloc_explain: insn has 42 refs over a live length of 306 (priority 6862), the PC 30 refs over 270 (4444); the PC is allocated first only with 38+ refs, a live length below 174, or with insn at 31 refs or fewer",
+      "tried": "integer addresses for the register block, a local mask, the debug monitor profile (neutral); 2026-12-30: GDB-style pc_val copy and/or separate nextpc result (245-247 off), a block-local B/BL offset (neutral), the LDM loop's i set before its bit mask (76 -> 70, kept)",
       "quick_match_args": [
         "--sup",
         "undone/bindings/08FE1B04.s",

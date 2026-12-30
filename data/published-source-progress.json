@@ -15,8 +15,8 @@
   "upstream_import_original_bytes": 812480,
   "denominator_id": "79d7f2f6b6f6aec89edc579d33111c1567471477936adaeab0de6afc5c948923",
   "inputs": {
-    "src/completed-index.json": "1a28b79ccec541a924981281c53200992e55cc17da01884e203aec8d1a41770a",
-    "data/completed-build-validation.json": "7216af3551256294e83102e5765817a08611e62df9c17e0ef45d3299d4ee929e",
+    "src/completed-index.json": "c543c225ff4de8c6454cb46cfc7953211c0c5b09d0e545b9a5261ba9d43540e2",
+    "data/completed-build-validation.json": "c96d74fbb27782b4e73ecaaffcee215f6b0748516b0ce583b55250517337bf8a",
     "data/original-code-catalogue.json": "36eb73c101e607f92932e6f0d75e6423bf26ec9c6aa36ae6176211131aba5f00"
   }
 }

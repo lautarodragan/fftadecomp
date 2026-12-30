@@ -6,7 +6,12 @@
  * Blocker: a one-register shift of index/following/offset (r0/r2/r3 instead
  *   of r2/r3/r4)
  * Tried: while/for spellings, a separate following index, GetKey inline
- *   helper, u8/u16 index, two-step current pointer (fixed the induction)
+ *   helper, u8/u16 index, two-step current pointer (fixed the induction);
+ *   2026-12-30: current before following, the sibling 0x08006720's `index + 1
+ *   < 2 ? &keys[index + 1] : 0`, an if-assigned next, `current + 1` (39-58
+ *   off). regalloc_explain: index (refs 7, live 12, rank 4) takes r0 because
+ *   nothing excludes r0/r1 for it; the original's index sits in r2, so some
+ *   value or hard register must be live in r0/r1 across the loop entry there
  * WIP-STATUS-END */
 /* Pure-C candidate, 31 of 254 bytes differ (was 45). The rest of the body matches;
  * the original keeps current = blend + index*4 unreduced while next uses a

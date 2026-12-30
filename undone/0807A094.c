@@ -4,10 +4,21 @@
  *   2026-12-30)
  * Score: 549 instructions off (1588 bytes generated; branch_target 35,
  *   inserted_or_deleted 469, opcode 11, register 34)
- * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
- *   rewrite is needed before it can be selected; the inventory-literal base
- *   derivation per mode arm differs
- * Tried: sibling 0x080799C0 shape (88%), per-arm save base
+ * Blocker: instruction-bearing inline asm in the primary; the pure-C
+ *   alternative (sibling 0x080799C0 shape) is 68 bytes short from register
+ *   allocation alone: the original keeps the extra-bank base (r8) and the
+ *   save base (sl) from each arm's inventory literal, total in r7 and the
+ *   second count in r9, and spills count; the candidate spills those bases
+ *   (rematerialized) and keeps count in a register
+ * Tried: sibling 0x080799C0 shape (88%), per-arm save base; 2026-12-30: the
+ *   sibling's own pins reduced to extra_phase(r10), root(r4)+barrier and two
+ *   `total` barriers (arms 3 and 4) with the sibling still exact, the r0
+ *   eligibility pin replaced by `u32 r = f(); u = 1; u &= r;`; without those
+ *   remaining pins the sibling is 156 bytes short, so the target needs the
+ *   same unknown source shape. `first` at function scope vs. only in the
+ *   unfiltered branch (the first keeps both arm bases on the sibling), `total
+ *   = collect(...); inventory_count = total;`, natural `total = a + b` after
+ *   the arms, s32 counts, chained root assignment: all worse
  * WIP-STATUS-END */
 /* Original-range C reconstruction with upstream type/scan reuse:
  * https://github.com/shubshub/fftadecomp commit aac1e1343862fc1cfc96148120ca2c6e1336334b

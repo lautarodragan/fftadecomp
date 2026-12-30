@@ -28,16 +28,16 @@ matches and passes the normal gates.
 | 0x0806D664 | 2,700 | undone/0806D664.c | unverified | 136 | mixed (2 asm statements, 42 pins/constraints) | 2026-12-30 |
 | 0x0806D664 | 2,700 | undone/0806D664.nopin.c | unverified | 291 | mixed (2 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0807A094 | 1,592 | undone/0807A094.c | unverified | 549 | mixed (4 asm statements, 12 pins/constraints) | 2026-12-30 |
-| 0x0807A094 | 1,592 | undone/0807A094.nopin.c | unverified | 542 | mixed (4 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x0807A094 | 1,592 | undone/0807A094.nopin.c | unverified | 486 (was 542) | plain C | 2026-12-30 |
 | 0x0807C28C | 1,372 | undone/0807C28C.c | unverified | 318 | mixed (8 asm statements, 21 pins/constraints) | 2026-12-30 |
 | 0x0807C28C | 1,372 | undone/0807C28C.nopin.c | unverified | 366 | mixed (8 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x0807D240 | 1,706 | undone/0807D240.c | unverified | 251 | plain C | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 595 | mixed (3 asm statements, 4 pins/constraints) | 2026-12-30 |
 | 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 749 | mixed (3 asm statements, 0 pins/constraints) | 2026-12-30 |
-| 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - (was - (was 3341)) | plain C | 2026-12-30 |
+| 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - | plain C | 2026-12-30 |
 | 0x0809B88C | 3,626 | undone/0809B88C.c | does_not_compile | - | plain C | 2026-12-30 |
 | 0x080A23B8 | 5,056 | undone/080A23B8.c | does_not_compile | - | plain C | 2026-12-30 |
-| 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - (was - (was 2341)) | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.c | unverified | 208 | mixed (4 asm statements, 50 pins/constraints) | 2026-12-30 |
 | 0x080AD66C | 4,460 | undone/080AD66C.nopin.c | unverified | 403 | mixed (4 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 201 | mixed (25 asm statements, 214 pins/constraints) | 2026-12-30 |
@@ -52,4 +52,4 @@ matches and passes the normal gates.
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 206 pins/constraints) | 2026-12-30 |
 | 0x0813B2A8 | 470 | undone/0813B2A8.c | exact_with_asm | 0 | mixed (14 asm statements, 60 pins/constraints) | 2026-12-30 |
 | 0x0813B2A8 | 470 | undone/0813B2A8.plain.c | unverified | 106 | plain C | 2026-12-30 |
-| 0x08FE1B04 | 964 | undone/08FE1B04.c | unverified | 76 | plain C | 2026-12-30 |
+| 0x08FE1B04 | 964 | undone/08FE1B04.c | unverified | 70 (was 76) | plain C | 2026-12-30 |

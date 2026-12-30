@@ -3,6 +3,7 @@
  * Git blob 34eaf8873c7905ab6083f041fd7a0288d1041a92.
  * T4 imported the body unchanged; this version adapts its real value phases.
  * O2-REFILL69-010: typed cursors and documented, initialized constraints.
+ * 2026-12-30: pins reduced to extra_phase, the root and two count barriers.
  * Whole retail range 080799C0..0807A094; no emitted inline instructions.
  */
 #include "abi/upstream/shubshub/pin-f6df61ff/ffta.h"
@@ -101,7 +102,7 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
 {
     ItemStock items[256];
     u16 indices[256];
-    register EquipmentRow *initial_rows asm("r12");
+    EquipmentRow *initial_rows;
     /* Original output-count spill precedes the captured bank count. */
     s32 count;
     u8 inventory_count, extra_count;
@@ -125,26 +126,22 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
         register EquipmentRow *root asm("r4") = list->entries;
         __asm__("" : "+r"(root));
         initial_rows = root;
-        __asm__("" : : "r"(initial_rows));
         list->rows = root;
     }
 
     if (mode == 0) {
         inventory_count = collect(g_state_02000000.inventory, 361, 21, 24, items, indices);
         total = inventory_count;
-        __asm__("" : "+r"(total));
         extra_count = collect(g_state_02000000.extra, 14, 21, 24,
                               items + total, indices + total);
     } else if (mode == 1) {
         inventory_count = collect(g_state_02000000.inventory, 361, 24, 27, items, indices);
         total = inventory_count;
-        __asm__("" : "+r"(total));
         extra_count = collect(g_state_02000000.extra, 14, 24, 27,
                               items + total, indices + total);
     } else if (mode == 2) {
         inventory_count = collect(g_state_02000000.inventory, 361, 1, 20, items, indices);
         total = inventory_count;
-        __asm__("" : "+r"(total));
         extra_count = collect(g_state_02000000.extra, 14, 1, 20,
                               items + total, indices + total);
     } else if (mode == 3) {
@@ -162,7 +159,6 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
     }
     /* The second scan count becomes the real SL bank/total operand. */
     extra_phase = extra_count;
-    __asm__("" : "+r"(extra_phase));
     total += extra_phase;
     count = 0;
     /* Both native branches compare the input ordinal with the individual bank counts. */
@@ -170,12 +166,11 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
         i = 0;
         if (i < total) {
             /* This real table base survives the unfiltered helper calls. */
-            register const ItemDefinition *definitions asm("r8") = g_table_0851D180;
+            const ItemDefinition *definitions = g_table_0851D180;
             u16 *index_cursor;
             ItemStock *item_cursor;
             EquipmentRow *rows;
             EquipmentRow *row;
-            __asm__("" : "+r"(definitions));
             index_cursor = indices;
             item_cursor = items;
             rows = initial_rows;
@@ -185,12 +180,13 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
                 if (item_cursor->equipped >= item_cursor->quantity)
                     unavailable = 1;
                 else {
-                    /* The actual return stays in R0 until the one-bit AND. */
-                    register u32 eligibility asm("r0") =
-                        func_080CB48C(data_03002818->unit, item_cursor->id,
-                                     data_03002818->slot);
-                    __asm__("" : "+r"(eligibility));
-                    unavailable = eligibility & 1;
+                    /* The constant is assigned first: the AND then reuses its
+                     * register and the return value stays in r0. */
+                    u32 rejected = func_080CB48C(data_03002818->unit,
+                                                 item_cursor->id,
+                                                 data_03002818->slot);
+                    unavailable = 1;
+                    unavailable &= rejected;
                 }
                 if (!unavailable && first == 0xFFFF)
                     first = count;
@@ -228,9 +224,7 @@ s32 CoreScene34_000799C0(u16 mode, EquipmentList *list, u16 *selected)
             do {
                 s32 unavailable = 0;
                 if (func_080CB48C(data_03002818->unit,
-                        ({ register u16 item_id asm("r12") = item_cursor->id;
-                           __asm__("" : : "r"(item_id));
-                           item_id; }), data_03002818->slot) & 1)
+                        item_cursor->id, data_03002818->slot) & 1)
                     goto next_item;
                 if (item_cursor->equipped >= item_cursor->quantity)
                     unavailable = 1;

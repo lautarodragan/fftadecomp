@@ -138,7 +138,8 @@ def main():
     previous = {}
     if REPORT.exists():
         for row in re.findall(r'^\| (0x[0-9A-F]{8}) \| [^|]+ \| (\S+) \|[^|]+\| ([^|]+) \|', REPORT.read_text(), re.M):
-            previous[(row[0], row[1])] = row[2].strip()
+            # Keep only the measured score, not an earlier "(was N)" note.
+            previous[(row[0], row[1])] = row[2].split(' (was ')[0].strip()
     rows = []
     for entry in index['candidates']:
         if args.only and entry['address'] not in args.only:
