@@ -4818,6 +4818,16 @@
       "source_sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
     },
     {
+      "name": "func_0800CAF0",
+      "entry": "0x0800CAF0",
+      "rom_offset": 51952,
+      "original_bytes": 268,
+      "kind": "c",
+      "source": "src/unknown/0800caf0.c",
+      "source_sha256": "2c86b885e6590ab40091863e89fd0fa07fa5443d1c175bb318c387d6c395c9ac",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_0800CBFC",
       "entry": "0x0800CBFC",
       "rom_offset": 52220,
@@ -63097,6 +63107,10 @@
       "sha256": "2cab9ce4c0548567ba32a6b14f531461a256013c9831d594307884efa151550f"
     },
     {
+      "path": "asm/interfaces/0800caf0.s",
+      "sha256": "fbfbcbf4e0145f30174a6c51f732f23c2ad476faf2eede8896c1de67f24a309a"
+    },
+    {
       "path": "asm/interfaces/0800cbfc.s",
       "sha256": "cb07e0191f4e933dc8fb433509feee82826f68c3acf378a32a9bf5b44319f13f"
     },
@@ -81215,6 +81229,10 @@
     {
       "path": "src/unknown/0800c804.c",
       "sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
+    },
+    {
+      "path": "src/unknown/0800caf0.c",
+      "sha256": "2c86b885e6590ab40091863e89fd0fa07fa5443d1c175bb318c387d6c395c9ac"
     },
     {
       "path": "src/unknown/0800cbfc.c",

@@ -36,7 +36,10 @@
  *   `unavailable` below 2258 (refs 5 or a life of 54+) 2026-12-30: a separate
  *   index for the filtered loop (`j`, or `k` for the first) 198 (from 209);
  *   `row->unavailable = equipped >= quantity` without the local changes the
- *   whole function (498).
+ *   whole function (498).; 2026-12-30 (lane 9): one per-arm `total +=
+ *   extra_count` (any of the five) inside `do { } while (0)` counts that use
+ *   at loop depth 2 and is still cross-jumped: 209 -> 190 (still 36 bytes
+ *   short); the same around one `extra_count = collect(...)` 198
  * WIP-STATUS-END */
 /* Original-range C reconstruction with upstream type/scan reuse:
  * https://github.com/shubshub/fftadecomp commit aac1e1343862fc1cfc96148120ca2c6e1336334b

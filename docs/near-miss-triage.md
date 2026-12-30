@@ -159,7 +159,7 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 | 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/engine/08fe2380.c) |
 | 0x08FE24B4 | 352 | memory fill | **exact** (src/engine/08fe24b4.c; integer work-area pointer) |
 | 0x08FE176C | 164 | step-breakpoint planter | **exact** (src/engine/08fe176c.c; integer work-area pointer, goto retry loop) |
-| 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 0x0800CBFC **exact** (src/unknown/0800cbfc.c; one local for the divisor and the scaled quotient); 0x0800CAF0 9 and 0x0800C9E4 37 instructions (undone/) |
+| 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 0x0800CBFC **exact** (src/unknown/0800cbfc.c; one local for the divisor and the scaled quotient); 0x0800CAF0 **exact** (src/unknown/0800caf0.c; first iterator call through an inline helper, `offsets[top]` row cursor); 0x0800C9E4 10 instructions (undone/) |
 | 0x0800E268 | 492 | shape-table span renderer | 119 instructions, full size (undone/) |
 | 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |
 | 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/engine/08fe1b04.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |

@@ -17,7 +17,13 @@
  *   frame (`strh r4`) and a block-local placed-frame pointer for the duration
  *   read (154 -> 119). Neutral or worse: `row = (s16)row + 1` in one
  *   expression, an s16 row, y assigned at the top of the body, the sum and
- *   narrowing in one statement
+ *   narrowing in one statement; 2026-12-30 (lane 9): the loop entry: the
+ *   original tests `(s16)count > 0` as `ldrh; lsls #16; cmp #0` and jumps
+ *   into the bottom copy of the row checks (the checks are not duplicated at
+ *   the entry); every spelling of `(s16)shape->count` (`(s16)(u16)`, `+ 0`,
+ *   `& 0xFFFF`, via u32/s32, a volatile read) still expands as ldrsh; nested
+ *   `if (row >= 0) { if (row > 159) break; ... }` and a while loop are
+ *   identical (119), a combined range test 138, an explicit goto layout 156
  * WIP-STATUS-END */
 /* func_0800E268: [0x0800E268, 0x0800E454), 492 bytes; unmatched candidate
  * (fresh reconstruction, near-miss lane 2026-12-30): 456 bytes, 154
