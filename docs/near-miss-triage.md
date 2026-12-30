@@ -510,3 +510,50 @@ increment placed before the descriptor giv's, plus an r0/r1 swap in the
 `trail_dx = dx` byte copy. The asm statements of the nopin version
 (`trail_array = flags + 4`, the clamp copy) and the draw_x do-while lever
 are not needed by the plain version.
+
+## Lane 20: 0x080AD66C to 3, do-while sweep, WIP count (2026-12-30)
+
+0x080AD66C's plain version (undone/080AD66C.plain.c) is at 3 instructions
+off with the full 4,460 bytes (`equivalent_not_matching`: one r0/r1 swap).
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| lane 19 | 14 | |
+| loop body at 208 real insns (`*&` RMW stores, indexed switch arms) | 7 | pass-1 strength reduction: preheader `&effect_x`, offset, (trail), descriptor, `&effect_height` as in the original |
+| no `trail` pointer variable: every access `motion->trails[i]`, `StepAxis(&motion->trails[i].axis)` | 3 | the call argument `&trails[i]` becomes the reduced walking register; init and increment in the original's order |
+| the `*&` stores and the store helper dropped again | 3 | the indexed loop alone is small enough |
+
+Why: the `.loop` dumps show both passes. The original's interleaved
+preheader is pass-1 hoists, then pass-1 reduced-giv inits, then a pass-2
+hoist. Pass-1 reduction of `i * 88` needs the constant 88 hoisted first,
+and that movable (savings 4, lifetime 4, threshold 13) moves only when the
+loop has at most 208 real insns; the pointer version had 212. Each step
+was confirmed in the dump (`moved to` for insn 206 in pass 1).
+
+Left (3): `motion->trail_dx = motion->dx` loads the byte into r1 and puts
+the address in r0; the original has them the other way round. That is
+local allocation. The address pseudo (r22 + 308, BASE_REGS preferred)
+outranks the byte (2 refs over 2 luids against 2 over 4). The dz copy's
+address (r22 + 309) prefers STACK_REG and is left to global allocation,
+which gives the original's order. LA_GLOBAL on the dx address, or LA_REFS
+doubling the byte's refs, reproduces the original. Source shapes tried are
+in undone/index.json.
+
+do-while statement macros in the other candidates: 0x08082AEC's
+`fill_selection16` as a plain block, 595 -> 577 (nopin 749 -> 731), kept;
+its `COPY_ORDERED` is worse unwrapped (605 / 760). 0x0807D240's
+`DRAW_CHOICE_ROWS` gives 249 -> 243 but 4 bytes shorter, not kept.
+0x080A23B8 (compiles again since lane 21; 3,628 off, 216 bytes short)
+has four do-while macros. Unwrapping MarkClassification or
+MarkAmountClassification scores 3,611 / 3,615, but the candidate is then
+236 / 228 bytes short. UpdateCounterParts is unchanged. IncrementSaturatingByte
+is used before an `else` and does not compile unwrapped. None is kept: at that
+distance the scores are noise, and the file is lane 21's. 0x080B5A08 does
+not link, so it was not measured.
+
+`tools/wip_status.py` now counts WIP bytes only inside the known-code
+denominator. 920 bytes of WIP ranges are outside it: all of 0x0800E268 and
+the tail of 0x080D241C past 0x080D2828. The catalogue itself is unchanged.
+Adding those ranges would change the official denominator, and
+`verified_code_extensions` is regenerated from the `snapshot_nonexact`
+entries by tools/integrate_reconstruction_snapshot.py.

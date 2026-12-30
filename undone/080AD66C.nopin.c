@@ -5,13 +5,14 @@
  * Score: 282 instructions off (4460 bytes generated; branch_target 47,
  *   inserted_or_deleted 96, opcode 5, register 79, register_and_slot 6,
  *   stack_slot 49)
- * Blocker: plain-C rewrite undone/080AD66C.plain.c at 14 off with the full
- *   4,460 bytes (lane 19); the primary and .nopin.c keep instruction-bearing
- *   asm. Left in the plain version: the trail loop preheader orders its inits
- *   differently (the original: &effect_x, offset 0, trail, the descriptor
- *   giv, &effect_height; here trail comes first and both invariants together)
- *   and the trail pointer increment comes after the descriptor giv; the first
- *   byte copy `motion->trail_dx = motion->dx` swaps r0/r1
+ * Blocker: plain-C rewrite undone/080AD66C.plain.c at 3 off with the full
+ *   4,460 bytes (lanes 19-20); the primary and .nopin.c keep
+ *   instruction-bearing asm. Left in the plain version: one r0/r1 swap in the
+ *   byte copy `motion->trail_dx = motion->dx` (local allocation: the
+ *   &trail_dx pseudo, r22 + 308, prefers BASE_REGS and outranks the loaded
+ *   byte, 2 refs over 2 luids against 2 over 4; the dz copy's r22 + 309
+ *   prefers STACK_REG and is left to global allocation, which gives the
+ *   original's order)
  * Tried: pins stripped: 291-426 instructions off 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: pinned unchanged,
  *   nopin 403 -> 389 at one size (533); prio on the nopin version: 403 -> 282
@@ -66,6 +67,31 @@
  *   local-allocation tie. A `struct Direction { s8 x, z; }` pair copied as
  *   one struct assignment is worse (244, 12 bytes short). Nothing in the scan
  *   touches the preheader order (a loop.c insertion order, not allocation).
+ *   2026-12-30 (lane 20, 14 -> 3): the .loop dumps show the original's
+ *   trail-loop preheader (&effect_x, offset, trail, descriptor,
+ *   &effect_height) and increments (offset, trail, descriptor) are first-pass
+ *   strength reduction of i with &effect_height a second-pass hoist. That
+ *   needs the 88 constant hoisted in pass 1: its movable has savings 4 and
+ *   lifetime 4 against threshold 13, so the loop must have at most 208 real
+ *   insns (it had 212). Three natural spellings got there: no `trail` pointer
+ *   variable at all (every access `motion->trails[i]`,
+ *   StepAxis(&motion->trails[i].axis), the call argument &motion->trails[i]
+ *   becomes the reduced walking register r6 and the field addresses combine
+ *   into it), the switch arms as `motion->trails[i].height++` / `.x++` /
+ *   `.z++` instead of constant-index fields, and the plain field stores of
+ *   the landing effect (score 3; intermediate steps with `*&` stores and a
+ *   value-first StoreHalf helper reached 7 and are not needed in the final
+ *   shape). A trail pointer assigned in the loop (`trail =
+ *   &motion->trails[i]`, top or after the descriptor test) puts its field
+ *   addresses in a motion + 72 giv (209-326, +16-20 bytes); assigned in the
+ *   for increment it is reduced but ordered first (7 with the other changes).
+ *   For the trail_dx copy: LA_GLOBAL on the &trail_dx pseudo or LA_REFS
+ *   doubling the byte's refs gives the original's registers; neutral:
+ *   s8/u8/int locals, `(&motion->dx)[1]`, a cast; worse: `*&` stores (8-17),
+ *   `((s8 *)motion)[308] = ...` or `*(u8 *)&` copies (right registers,
+ *   address computed before the load), a pointer to dx for both copies (-8
+ *   bytes); TRAIL_WORD replaced by `&motion->trails[motion->subphase].field`
+ *   is worse (11-19)
  * WIP-STATUS-END */
 typedef unsigned char u8; typedef signed char s8;
 typedef unsigned short u16; typedef signed short s16;

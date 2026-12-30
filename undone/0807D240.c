@@ -28,6 +28,9 @@
  *   the pressed == 32 arm's because the `*state` stores use different reload
  *   registers for state's low copy (r7 and r2). Store orders in either arm:
  *   data_0200F235 first 225-227 (1,708 bytes), *state first 244-245
+ *   2026-12-30 (lane 20): DRAW_CHOICE_ROWS as a plain `{ }` block instead of
+ *   `do { } while (0)`: 249 -> 243 but 4 bytes shorter (1,676 of 1,706; more
+ *   cross-jumping), not kept
  * WIP-STATUS-END */
 /* Unmatched pure-C candidate for [0x0807D240, 0x0807D8EA), 1706 bytes; the
  * ability-choice controller (19 states), a reduced variant of

@@ -2,13 +2,17 @@
  * Range: [0x08082AEC, 0x080835A4), 2744 bytes
  * Status: unverified (mixed (3 asm statements, 0 pins/constraints); measured
  *   2026-12-30)
- * Score: 749 instructions off (2732 bytes generated; branch_target 55,
- *   inserted_or_deleted 436, opcode 31, register 227)
+ * Score: 731 instructions off (2732 bytes generated; branch_target 55,
+ *   inserted_or_deleted 436, opcode 31, register 209)
  * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
  *   rewrite is needed before it can be selected
  * Tried: none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the
  *   diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin
- *   version: 749 -> 627 (pseudos 937/938, two-insn temporaries)
+ *   version: 749 -> 627 (pseudos 937/938, two-insn temporaries) 2026-12-30
+ *   (lane 20): fill_selection16 as a plain `{ }` statement macro instead of
+ *   `do { } while (0)`: 595 -> 577 (pinned), 749 -> 731 (nopin), sizes
+ *   unchanged; kept. COPY_ORDERED the same way is worse (605 / 760; its body
+ *   holds a real loop), so it keeps its do-while
  * WIP-STATUS-END */
 /* Same-target retained reconstruction by worker2 and worker4, continued by worker8.
  * Prior source and compile provenance are retained in local evidence.
@@ -160,11 +164,11 @@ extern void func_08085378(void);
  * vendor/pokeemerald/include/gba/macro.h CPU_FILL/CpuFastFill (pret contributors).
  * Same-ROM whole-exact source src/graphics/display/08023fd0.c demonstrates
  * the volatile BIOS-source exception. No ordinary RAM field is qualified. */
-#define fill_selection16(VALUE, DESTINATION, SIZE) do { \
+#define fill_selection16(VALUE, DESTINATION, SIZE) { \
     volatile u16 bios_source_half = (u16)(VALUE); \
     func_0814186C((const void *)&bios_source_half, (DESTINATION), \
         (((SIZE) / 2) & 0x1FFFFF) | 0x01000000); \
-} while(0)
+}
 
 static inline void clear_selection_rows(struct Selection32 *selection)
 {
