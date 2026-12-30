@@ -31709,6 +31709,15 @@
       "previous_source_sha256": "5017f352db33acec95a7bcb2795a8b5a9939632b29623a93d9caafd69ee2e4b6"
     },
     {
+      "name": "SelectWeightedMissionReward",
+      "entry": "0x080D241C",
+      "source": "src/unknown/080d241c.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "OriginalGameplayDependency_000D29D4",
       "entry": "0x080D29D4",
       "source": "src/unknown/080d29d4.c",

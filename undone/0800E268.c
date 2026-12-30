@@ -45,7 +45,20 @@
  *   the sums in sequence (`x = (s16)dx; x += state->x; y = ...`) or as
  *   initializers 150, s16 sum variables 155, the row computed before x 154, a
  *   u16 loop index 120. prio scan of the 113 form: best 108 (pseudos
- *   73/80/393 refs)
+ *   73/80/393 refs) 2026-12-30 (lane 26): read in the -dl dumps of the 113
+ *   form: the entry copy of the row checks uses a fresh pseudo (395, made
+ *   when the exit test is duplicated at the loop entry) for `(s16)row`, the
+ *   bottom copy the original one (156); both are global (each spans the `< 0`
+ *   and `> 159` blocks), and jump2 can only merge the copies if they get the
+ *   same hard register. 156 is allocated first (priority 24000) but pass 0 of
+ *   find_reg skips regs_someone_prefers = {r0, r1, r2}, so it gets r3 and 395
+ *   later gets r1; the ROM has r1 in both copies (and the row in r3, which
+ *   here takes r1). Tail variants (measured): a named PlacedFrame pointer in
+ *   the countdown store (113), named pointers for both duration reads 111
+ *   (500 bytes), the 999 test's reads without a pointer or as a ternary 115
+ *   (496 bytes), the PLAIN/PLACED macros as byte offsets `(frame * 4 + 2)`
+ *   113. Not reached: which lower-priority allocno puts r0-r2 into 156's
+ *   preferences (GR_WATCH on 156 is the next step)
  * WIP-STATUS-END */
 /* func_0800E268: [0x0800E268, 0x0800E454), 492 bytes; unmatched candidate.
  * The shape-table version of src/unknown/0800e1a0.c (same span state, kind

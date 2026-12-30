@@ -21141,6 +21141,12 @@
       "sha256": "939da9d245d88dd9172c93da6e684bf032023f46f17557e92054b4c450ce49ba"
     },
     {
+      "name": "SelectWeightedMissionReward",
+      "rom_offset": 861212,
+      "original_bytes": 1462,
+      "sha256": "cb027f5140883ccf3c9dfadffe8d9989f1cafebae5309d040113aa4891000db6"
+    },
+    {
       "name": "OriginalGameplayDependency_000D29D4",
       "rom_offset": 862676,
       "original_bytes": 252,
@@ -33549,8 +33555,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "aa7ccdd73308fc7fffca2ac27cac8e6af873a01ddec2b14a15781055689f0a64",
-  "function_table_sha256": "918a8c027249d694688dd6f3bf52935db7f687b54b244fbf80f40ff8dc93506e",
-  "function_range_count": 5877,
+  "module_set_sha256": "01cd9136408737b9ef92a6efa1f16140831047c60567cfe711a6d85a13d8ed0d",
+  "function_table_sha256": "459c60e6b782b48fec8a91de3707a0165a833f55cdc7088acab49b4b59df817d",
+  "function_range_count": 5878,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

@@ -94135,6 +94135,33 @@
       "binary_sha256": "939da9d245d88dd9172c93da6e684bf032023f46f17557e92054b4c450ce49ba"
     },
     {
+      "name": "SelectWeightedMissionReward",
+      "kind": "c",
+      "offset": 861212,
+      "size": 1462,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/080d241c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080d241c.s",
+      "external_exclude_symbols": [
+        "SelectWeightedMissionReward"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "SelectWeightedMissionReward",
+          "offset": 861212,
+          "size": 1462
+        }
+      ],
+      "binary_sha256": "cb027f5140883ccf3c9dfadffe8d9989f1cafebae5309d040113aa4891000db6"
+    },
+    {
       "dispatch_table_bytes": 0,
       "functions": [
         {

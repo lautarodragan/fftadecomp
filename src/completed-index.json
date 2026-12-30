@@ -39701,6 +39701,16 @@
       "upstream_source_sha256": "fe29bb9a2ea55a55ad1dd2dd403c9850330dc8391f271bc872521dad70c1af7b"
     },
     {
+      "name": "SelectWeightedMissionReward",
+      "entry": "0x080D241C",
+      "rom_offset": 861212,
+      "original_bytes": 1462,
+      "kind": "c",
+      "source": "src/unknown/080d241c.c",
+      "source_sha256": "b81c50167ca4524cc622237049d1eac4af5d4795fba1f615abfb860c46309a2e",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "OriginalGameplayDependency_000D29D4",
       "entry": "0x080D29D4",
       "rom_offset": 862676,
@@ -69135,6 +69145,10 @@
       "sha256": "a9e4bc4bbb366bb15b9a769c24a7ce32a470cf114ed4f970cf13563e1895f21e"
     },
     {
+      "path": "asm/interfaces/080d241c.s",
+      "sha256": "acc12207ec9e52d2b9c8111abacc33551560013878b2678a7281687466eeefd0"
+    },
+    {
       "path": "asm/interfaces/080d29d4.s",
       "sha256": "6bf878a9d5a0aff9106d97043630f75780197f7b1dbb15b77442cd7313077ebc"
     },
@@ -90329,6 +90343,10 @@
     {
       "path": "src/unknown/080d1a18.c",
       "sha256": "6461042d13b86ce65713ac0b77487b3cc5ecaf5502960b4a75784a3aaea61c01"
+    },
+    {
+      "path": "src/unknown/080d241c.c",
+      "sha256": "b81c50167ca4524cc622237049d1eac4af5d4795fba1f615abfb860c46309a2e"
     },
     {
       "path": "src/unknown/080d29d4.c",

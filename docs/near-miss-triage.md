@@ -666,3 +666,28 @@ record, target-row and unit structs went 1,040 -> 741 -> 292 -> 54 -> exact:
 
 The new rules are in patterns.md (Expression shape, CFG, Address
 definitions, Global allocation priority).
+
+## Lane 26: 0x080D241C exact in plain C (2026-12-30)
+
+0x080D241C (SelectWeightedMissionReward, 1,462 bytes plus 2 of trailing
+alignment, src/unknown/080d241c.c) is exact in plain C. Steps from lane
+25's 83, each measured with the pinned compiler:
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| lane 25 (inline row-draw helper, u8 weight) | 83 | |
+| `do { previous = weight; } while (0)` | 90 | previous and weight apart (56-byte frame), but previous (6 refs, 1333) outranks the bonus (588), which is spilled |
+| `do { do { remaining -= previous; previous = weight; } while (0); } while (0)` | 58 | previous has 9 weighted refs over 2 calls: CALLER_SAVE_PROFITABLE (4 * 2 < 9), so once r4-r7 are taken it gets r2 with the save at sp+52 before the high registers are tried; the delta and the bonus get r8 and sl |
+| one function-level `j` for the five party job scans, `k` for the template scan | exact | update_equiv_regs doubles a counter's live length at its first `= 0` only; the shared counter (55 refs over 150) outranks the scans' pointer givs (11 over 24), so the counter takes r1 and the giv r2 as in the ROM |
+
+The diagnosis: LA_REFS=45:9 with LA_LEN=45:1000 on previous reproduced the
+58 form, and LA_LEN/LA_REFS on the first scan's counter (82) the
+counter/giv order. The 2 bytes after the epilogue are alignment (0000 in
+the ROM), so the module is 1,462 bytes with `trailing_alignment_bytes` 2.
+
+0x0800E268 (113, unchanged): the `.lreg` dump shows the entry copy of the
+row checks with a fresh pseudo for `(s16)row` (395) and the bottom copy
+with the original one (156); both are global, and the copies merge only
+if both get the same register. 156 is allocated first and skips r0-r2 in
+find_reg's pass 0 (`regs_someone_prefers`), so it takes r3 and 395 r1; the
+ROM has r1 in both. Tail variants (duration reads) are 111-115 (index.json).
