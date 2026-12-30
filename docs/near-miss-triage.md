@@ -297,3 +297,57 @@ length) and then with the pinned compiler:
 Tools (scratch, not in the tree): bin/ev.py (cuid, n/pointer stats and the
 forced-size windows), bin/cuid.py (cuid-only product), bin/combo.py (pinned
 score of listed combinations), bin/kscan.py (unused-local pseudo shift).
+
+## Lane 13: diagnostic scans of the WIP tier (2026-12-30)
+
+Two candidates became exact pure C (1,860 bytes; 93.926% -> 94.045%; 0x0807A094
+has a catalogue row, 0x0800C9E4 extends the known-code total):
+
+| Entry | Bytes | Was | What closed it (patterns.md) |
+| --- | ---: | --- | --- |
+| 0x0800C9E4 | 268 | 10 off | `double_radius = radius * 2` assigned right *after* the numerator that computes `radius * 2`: CSE reuses the numerator's register and leaves the copy to the long-lived pseudo in place, before the scale loop ("Expression shape"). Uncatalogued range |
+| 0x0807A094 | 1,592 | 190 off (36 bytes short) | the save flags read inside five nested `do { } while (0)` (raises the CSE-derived save base above GCSE's hoisted table pointer, "Global allocation priority"); the filtered loop with its own row cursor and direct item reads ("Alias bases") and `skip = 1; skip &= r;` for its skip test ("Two-address destinations") |
+
+Both scans now live in the tree: `tools/diag_scan.py` with the diagnostic
+agbcc of `tools/agbcc_diag` (the pinned tree plus `env-switches.patch`:
+GCSE_HSIZE/GCSE_HLOG, LA_REFS, LA_LEN, LA_DBL, LA_NODBL, CSE_SWAPLOG; with no
+switch set its output equals the pinned compiler's). `gcse` forces every odd
+GCSE table size within 40-60% of the natural one; `prio` doubles the live
+length and doubles/halves the weighted refs of each pseudo in turn. Both are
+for diagnosis only; every match above was measured with the pinned compiler.
+
+Triage of every scored `undone/` candidate (scores in instructions off; the
+gcse column is the best score over the forced sizes, the prio column the best
+single-pseudo shift):
+
+| Candidate | Base | gcse best (sizes) | prio best | Reading |
+| --- | ---: | --- | --- | --- |
+| 0x0800C9E4 | 10 | 10 (all 31) | - | not GCSE order; closed by statement order |
+| 0x0800E268 | 119 | 119 (all 71) | 114 (several) | structural (row loop, count read) |
+| 0x0804DF08 | 26 | 26 (all 30) | 25 | neither: the r1 conflict of the index (reload inheritance) |
+| 0x0806D664 (pins) | 73 | 73 (all 323) | 67 (pseudo 733 refs halved) | pins dominate; plain-C rewrite still needed |
+| 0x0806D664.nopin | 291 | 291 | not run | |
+| 0x0807A094 | 190 | 190 (all 187) | **19** (GCSE's table pseudo refs halved, or the save base's doubled) | priority: closed |
+| 0x0807A094.asm | 542 | 542 | not run | superseded |
+| 0x0807C28C (pins) / nopin | 318 / 366 | unchanged | not run | |
+| 0x0807D240 | 251 | 251 (all 199) | 221 (pseudos 616/617) | partly priority, mostly the cross-jumped stores (26 bytes short) |
+| 0x08082AEC (pins) / nopin | 595 / 749 | unchanged | not run | |
+| 0x080AD66C (pins) / nopin | 156 / 403 | 156 / 389 (one size, 533) | not run | |
+| 0x080AF230 (pins) | 170 | 170 at 4 sizes, 187 at the other 440 | not run | natural size already among the best |
+| 0x080B351C (pins) / nopin | 386 / 674 | unchanged | not run | |
+| 0x080D241C | 199 | 199 (all 207) | 168 (pseudo 118 refs 8 -> 4) | partly priority; the shared failure block is structural |
+| 0x080EBB58 (asm) | 0 | 0 | - | exact only with asm; plain-C version still to write |
+| 0x081023E8 (pins) | 26 | 26 (all 260) | 26 | pins dominate |
+| 0x081023E8.nopin | 426 | 426 | not run | |
+| 0x08134B88 (pins) | 30 | **26** at 13 of 178 sizes (273, 279, 285, ...) | 30 | 4 lines are GCSE pseudo order; the rest is held by the pins |
+
+Not scored (does not compile, no candidate or ARM): 0x08005088, 0x08046A4C,
+0x0808D624, 0x0809B88C, 0x080A23B8, 0x080A5B98, 0x080B5A08, 0x080B8414.
+
+Reading: the forced table size changes nothing for every plain-C candidate;
+only 0x08134B88 (pinned) and 0x080AD66C.nopin react, by 4 and 14 lines. The
+per-pseudo priority probe is the useful one: a single pseudo explained 171
+of 0x0807A094's 190 lines, and the remainder were two local source shapes.
+A probe result that names a compiler pseudo (GCSE's PRE/hoist registers,
+numbered above the user variables) cannot be retyped; raise or lower its
+rival instead.

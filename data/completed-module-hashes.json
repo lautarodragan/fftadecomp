@@ -2481,6 +2481,12 @@
       "sha256": "4b7ceb147f4abc9eff443c5926649876170d9ec718fd376182b44d87984947ab"
     },
     {
+      "name": "func_0800C9E4",
+      "rom_offset": 51684,
+      "original_bytes": 268,
+      "sha256": "fd240b911090e2f1627395f19ca60d1b9c861e211594c3d917e63eae2f8b76b0"
+    },
+    {
       "name": "func_0800CAF0",
       "rom_offset": 51952,
       "original_bytes": 268,
@@ -13579,6 +13585,12 @@
       "rom_offset": 498112,
       "original_bytes": 1748,
       "sha256": "5b5e3ab0c848c2b722884b1bd6c337ed967e70c9f04745a093e5ba516a1974de"
+    },
+    {
+      "name": "CoreScene34_0007A094",
+      "rom_offset": 499860,
+      "original_bytes": 1592,
+      "sha256": "9281f7dba7d4e97c532dd26c29a6244f5c79628b8094d9cc7415637a1cfc4d4d"
     },
     {
       "name": "CoreScene34_0007A6CC",
@@ -33507,8 +33519,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "ce79d267f783c82fef3893f38b44a8dfb8effe6a178cdaa5b4c333a8b525b4e7",
-  "function_table_sha256": "5b11131e7715dda26aade41ee63e48d9ceef5b65e6bd2965796b9210b96cba39",
-  "function_range_count": 5870,
+  "module_set_sha256": "0201bbcfb111c4b086039ce330de2c5a3fe61a4a7d11eab4d5106e73c42d9d92",
+  "function_table_sha256": "4822e5574bfb4478e49bcd25c2da09188b4285bd1b56725ac4bf6c3133e1dc72",
+  "function_range_count": 5872,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

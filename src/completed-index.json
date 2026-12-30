@@ -4818,6 +4818,16 @@
       "source_sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
     },
     {
+      "name": "func_0800C9E4",
+      "entry": "0x0800C9E4",
+      "rom_offset": 51684,
+      "original_bytes": 268,
+      "kind": "c",
+      "source": "src/unknown/0800c9e4.c",
+      "source_sha256": "0932d9077a9be0e96438ad15a35e6d31e01934ed7e22dc797aa546c794ba6530",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "func_0800CAF0",
       "entry": "0x0800CAF0",
       "rom_offset": 51952,
@@ -26067,6 +26077,16 @@
       "kind": "c",
       "source": "src/menus/equipment/080799c0.c",
       "source_sha256": "6bdeb4df238ca69e22c46bc394a6290a7574d44236ee731531b3ebeccf2b86b8"
+    },
+    {
+      "name": "CoreScene34_0007A094",
+      "entry": "0x0807A094",
+      "rom_offset": 499860,
+      "original_bytes": 1592,
+      "kind": "c",
+      "source": "src/menus/equipment/0807a094.c",
+      "source_sha256": "02dc980e80a61fa061d309a25a66c270641bddced47bf2251a3d51274cf6a539",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreScene34_0007A6CC",
@@ -63117,6 +63137,10 @@
       "sha256": "2cab9ce4c0548567ba32a6b14f531461a256013c9831d594307884efa151550f"
     },
     {
+      "path": "asm/interfaces/0800c9e4.s",
+      "sha256": "6281b22145bff9bc9abf1fb2b23cc2e62e86aa5568c8221c995521ad0005a86c"
+    },
+    {
       "path": "asm/interfaces/0800caf0.s",
       "sha256": "fbfbcbf4e0145f30174a6c51f732f23c2ad476faf2eede8896c1de67f24a309a"
     },
@@ -78749,6 +78773,10 @@
       "sha256": "6bdeb4df238ca69e22c46bc394a6290a7574d44236ee731531b3ebeccf2b86b8"
     },
     {
+      "path": "src/menus/equipment/0807a094.c",
+      "sha256": "02dc980e80a61fa061d309a25a66c270641bddced47bf2251a3d51274cf6a539"
+    },
+    {
       "path": "src/menus/equipment/render_move_jump_evasion_comparison.c",
       "sha256": "2a9adbddfc1bd0345cd3b2583a29e599af07f55b3c32fb13abbed1d1590b7aef"
     },
@@ -81243,6 +81271,10 @@
     {
       "path": "src/unknown/0800c804.c",
       "sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
+    },
+    {
+      "path": "src/unknown/0800c9e4.c",
+      "sha256": "0932d9077a9be0e96438ad15a35e6d31e01934ed7e22dc797aa546c794ba6530"
     },
     {
       "path": "src/unknown/0800caf0.c",

@@ -11378,6 +11378,32 @@
       "binary_sha256": "4b7ceb147f4abc9eff443c5926649876170d9ec718fd376182b44d87984947ab"
     },
     {
+      "name": "func_0800C9E4",
+      "kind": "c",
+      "offset": 51684,
+      "size": 268,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0800c9e4.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0800c9e4.s",
+      "external_exclude_symbols": [
+        "func_0800C9E4"
+      ],
+      "functions": [
+        {
+          "name": "func_0800C9E4",
+          "offset": 51684,
+          "size": 268
+        }
+      ],
+      "binary_sha256": "fd240b911090e2f1627395f19ca60d1b9c861e211594c3d917e63eae2f8b76b0"
+    },
+    {
       "name": "func_0800CAF0",
       "kind": "c",
       "offset": 51952,
@@ -60695,6 +60721,31 @@
         }
       ],
       "binary_sha256": "5b5e3ab0c848c2b722884b1bd6c337ed967e70c9f04745a093e5ba516a1974de"
+    },
+    {
+      "name": "CoreScene34_0007A094",
+      "kind": "c",
+      "offset": 499860,
+      "size": 1592,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/menus/equipment/0807a094.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "CoreScene34_0007A094"
+      ],
+      "functions": [
+        {
+          "name": "CoreScene34_0007A094",
+          "offset": 499860,
+          "size": 1592
+        }
+      ],
+      "binary_sha256": "9281f7dba7d4e97c532dd26c29a6244f5c79628b8094d9cc7415637a1cfc4d4d"
     },
     {
       "compiler_flags": [

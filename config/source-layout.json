@@ -3719,6 +3719,15 @@
       "previous_source_sha256": "ef8d6916f50e9ab04ad46b17355fbc25289ed357fadf8cd33ca798a726dd3dfe"
     },
     {
+      "name": "func_0800C9E4",
+      "entry": "0x0800C9E4",
+      "source": "src/unknown/0800c9e4.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0800CAF0",
       "entry": "0x0800CAF0",
       "source": "src/unknown/0800caf0.c",
@@ -20367,6 +20376,15 @@
       "basis": "reconstruction_snapshot_layout",
       "previous_source": "reconstruction/src/menus/equipment/080799c0.c",
       "previous_source_sha256": "74899e2ce4df62d4612dacad504c1930b6586fea3dcf34d693a3f0e686fc0318"
+    },
+    {
+      "name": "CoreScene34_0007A094",
+      "entry": "0x0807A094",
+      "source": "src/menus/equipment/0807a094.c",
+      "domain": "menus/equipment",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
     },
     {
       "name": "CoreScene34_0007A6CC",
