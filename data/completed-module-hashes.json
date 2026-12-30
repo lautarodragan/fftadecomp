@@ -33399,10 +33399,34 @@
       "sha256": "dafff538ab600b03109e62e1c0af803882cbdffcdca40fbad0a8ac8127eaa624"
     },
     {
+      "name": "DebugMonitorStep_FE1EC8",
+      "rom_offset": 16654024,
+      "original_bytes": 60,
+      "sha256": "479ab8fad29798790b2854f761ee96897aa7ed50f6b60eee68b22ae48b33dc66"
+    },
+    {
       "name": "UpstreamEntry_FE1F04",
       "rom_offset": 16654084,
       "original_bytes": 200,
       "sha256": "b62ddbccc9b5e0127b4d51b31beb0d48f0712658bf3aa1da4e93cd8768a15144"
+    },
+    {
+      "name": "DebugMonitorFlashProbe_FE211C",
+      "rom_offset": 16654620,
+      "original_bytes": 308,
+      "sha256": "20cf26d8a1904e7ccaaea1961109ae836698dceee79f0f15615bdc9ccf9562dd"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2250",
+      "rom_offset": 16654928,
+      "original_bytes": 302,
+      "sha256": "881f79151966c21e3bcebe263e0b303588306313a04dd6151d5e156990ec5b27"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2380",
+      "rom_offset": 16655232,
+      "original_bytes": 308,
+      "sha256": "6d6aca18e7721e945dba95c18005d6470f6a8c2ded36bf81b7319f65ccdc644a"
     },
     {
       "name": "UpstreamEntry_FE2614",
@@ -33411,8 +33435,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "af4dc695d16834047113d711ed8f6ecef271b1502c047623aacefae60ebfa4b5",
-  "function_table_sha256": "ad2ba1850108952e49cd87a70c28d703867399e647c1d5ae93c4202bbe8a63fb",
-  "function_range_count": 5854,
+  "module_set_sha256": "e92fa898a2f691d96a7700323b5fb16b9b683e32cc2db20f71d21cf43362c8fd",
+  "function_table_sha256": "151a3fa82d8a9fe6a01250cd5cebbfc508cc3d0e2a9fb134586edd61b47bb21b",
+  "function_range_count": 5858,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

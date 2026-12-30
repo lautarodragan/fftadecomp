@@ -62407,6 +62407,16 @@
       "upstream_source_sha256": "a9fce474bff73fff687f6907a55f458ec05fd5b0739b8d18d1e615f0852a9265"
     },
     {
+      "name": "DebugMonitorStep_FE1EC8",
+      "entry": "0x08FE1EC8",
+      "rom_offset": 16654024,
+      "original_bytes": 60,
+      "kind": "c",
+      "source": "src/engine/08fe1ec8.c",
+      "source_sha256": "7175aa261a20ad7d52206b1bb25f088f8dc1f83bc5dde795525c1aa80bb71c6c",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "UpstreamEntry_FE1F04",
       "entry": "0x08FE1F04",
       "rom_offset": 16654084,
@@ -62419,6 +62429,36 @@
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
       "upstream_source": "src/08FE1F04.c",
       "upstream_source_sha256": "6a58163e1c4df1a57ccdf5207cb853518398ca27a259609636b73261f7ab79d0"
+    },
+    {
+      "name": "DebugMonitorFlashProbe_FE211C",
+      "entry": "0x08FE211C",
+      "rom_offset": 16654620,
+      "original_bytes": 308,
+      "kind": "c",
+      "source": "src/engine/08fe211c.c",
+      "source_sha256": "3856a537f07328dcb49a52828139cc85c5b1b5e242a93376e8d20a0686cb6a2d",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2250",
+      "entry": "0x08FE2250",
+      "rom_offset": 16654928,
+      "original_bytes": 302,
+      "kind": "c",
+      "source": "src/engine/08fe2250.c",
+      "source_sha256": "24fa8eb67297e04eb98e18492e9c881b7bc7da2d059c14c58c316b28e79ff5b9",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2380",
+      "entry": "0x08FE2380",
+      "rom_offset": 16655232,
+      "original_bytes": 308,
+      "kind": "c",
+      "source": "src/engine/08fe2380.c",
+      "source_sha256": "352701181a5eff8997cefab55c69cc355dab5088cdf11b82b55263192a3a1326",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "UpstreamEntry_FE2614",
@@ -73201,8 +73241,24 @@
       "sha256": "a9e7b22e4cf10e92b2e5b5717477ac10f2e77e7ec802bb240e2feafe84215f43"
     },
     {
+      "path": "asm/interfaces/08fe1ec8.s",
+      "sha256": "02d234a13f9825c84db0bee2803b20f09520960745668716513e09acae0d8916"
+    },
+    {
       "path": "asm/interfaces/08fe1f04.s",
       "sha256": "7c62e968e6fcd1e2eaf263f6dbc30ae1a7071bfcbfe56cd5d5278df568353057"
+    },
+    {
+      "path": "asm/interfaces/08fe211c.s",
+      "sha256": "409133d49d00a0388f804a229f831b55c30587c7e3491a8e9340d5189dda3967"
+    },
+    {
+      "path": "asm/interfaces/08fe2250.s",
+      "sha256": "409133d49d00a0388f804a229f831b55c30587c7e3491a8e9340d5189dda3967"
+    },
+    {
+      "path": "asm/interfaces/08fe2380.s",
+      "sha256": "409133d49d00a0388f804a229f831b55c30587c7e3491a8e9340d5189dda3967"
     },
     {
       "path": "asm/interfaces/08fe2614.s",
@@ -76961,8 +77017,24 @@
       "sha256": "2237a513746df59c7cbf3e7458f59748a020424ae9de75de902e69237a98ce62"
     },
     {
+      "path": "src/engine/08fe1ec8.c",
+      "sha256": "7175aa261a20ad7d52206b1bb25f088f8dc1f83bc5dde795525c1aa80bb71c6c"
+    },
+    {
       "path": "src/engine/08fe1f04.c",
       "sha256": "e81034a14d2a9207fe8e6339c2cdc61606a376ed48d2f6570e533cb6a4eede56"
+    },
+    {
+      "path": "src/engine/08fe211c.c",
+      "sha256": "3856a537f07328dcb49a52828139cc85c5b1b5e242a93376e8d20a0686cb6a2d"
+    },
+    {
+      "path": "src/engine/08fe2250.c",
+      "sha256": "24fa8eb67297e04eb98e18492e9c881b7bc7da2d059c14c58c316b28e79ff5b9"
+    },
+    {
+      "path": "src/engine/08fe2380.c",
+      "sha256": "352701181a5eff8997cefab55c69cc355dab5088cdf11b82b55263192a3a1326"
     },
     {
       "path": "src/engine/08fe2614.c",

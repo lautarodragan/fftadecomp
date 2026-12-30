@@ -4,11 +4,11 @@
   "output_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "whole_image_identical": true,
   "rom_bytes": 16777216,
-  "compiled_original_bytes": 1263250,
-  "retained_original_bytes": 15513966,
-  "compiler_starts": 5568,
+  "compiled_original_bytes": 1264228,
+  "retained_original_bytes": 15512988,
+  "compiler_starts": 5572,
   "module_cache_hits": 0,
-  "elapsed_seconds": 289.2512405260004,
+  "elapsed_seconds": 543.2787959430007,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -17,18 +17,18 @@
   },
   "compilation_driver_sha256": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
   "validation_note": "Complete final-path build of the master selection: every selected module compiled with zero cache hits, each complete original range was compared, one image was written and its on-disk hash verified.",
-  "verified_date": "2026-12-29",
-  "source_module_count": 5568,
+  "verified_date": "2026-12-30",
+  "source_module_count": 5572,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "7391ae779cbbc4c391a77d056a1e9f76ee2a72ca3de72ac1435b10d14141351a",
-    "config/completed-build.json": "f87410f2c2fa727a5b5e0640b7154b461af16274732b3a1f9a8da4aab4b347aa",
+    "src/completed-index.json": "8991f3b9f80100c0d09de7b0732609d3ad0c69f82c3b4a3062b9eda2c7708046",
+    "config/completed-build.json": "945f6da041f041e40ad3f61087bf64b372de193e57fa923beb08adc64124a68e",
     "tools/build_rom.py": "ff7b90573d3ec50de68da2ad8047e3f2a3658c1603f801877fec8e6a6c99288b",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
     "tools/verify_completed_rom.py": "24ce6181dd7d0f47e8cf5f73f6aa3989aad84ba0e27b21d2afa692d95730565e",
-    "data/completed-module-hashes.json": "1c6d2bf68e355f93fdf20975207371c997f8cca862978155777ac678a9af1a9a",
-    "data/completed-function-hashes.csv": "ad2ba1850108952e49cd87a70c28d703867399e647c1d5ae93c4202bbe8a63fb",
-    "config/source-layout.json": "23c916f17f06d75c0997673b92dfffe86895cd0a1747d3bf11d594d6c9b12921"
+    "data/completed-module-hashes.json": "4f037134f8375352e3c230204f49862c0b2b093fb36e06cf8c3611b3a66aa650",
+    "data/completed-function-hashes.csv": "151a3fa82d8a9fe6a01250cd5cebbfc508cc3d0e2a9fb134586edd61b47bb21b",
+    "config/source-layout.json": "7a855a428f752a6ff6a8e0837270bc3c3934cd7e9ede00b4868612e21fd5ece1"
   },
   "historical_contribution": {
     "contributor": "gg",
@@ -44,12 +44,12 @@
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
-  "build_jobs": 2,
+  "build_jobs": 1,
   "prior_complete_validation": {
-    "commit": "51700bec6689e4607081cd873ba1ff0a645b4749",
+    "commit": "9d78544ff850f06e090c2d17fe7645a48171c6e6",
     "path": "data/completed-build-validation.json",
-    "sha256": "b79d3d89c5d260800bca762bd0771b76129635b645b194fd63a80d48330f0833",
-    "source_module_count": 5567,
-    "compiled_original_bytes": 1262710
+    "sha256": "29ea73e599923612ed30d5bb163a77c3adab7275da1ecfef157bbe9de610a2d5",
+    "source_module_count": 5568,
+    "compiled_original_bytes": 1263250
   }
 }

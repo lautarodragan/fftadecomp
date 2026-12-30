@@ -148966,6 +148966,29 @@
       "binary_sha256": "dafff538ab600b03109e62e1c0af803882cbdffcdca40fbad0a8ac8127eaa624"
     },
     {
+      "name": "DebugMonitorStep_FE1EC8",
+      "kind": "c",
+      "offset": 16654024,
+      "size": 60,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe1ec8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe1ec8.s",
+      "functions": [
+        {
+          "name": "func_08FE1EC8",
+          "offset": 16654024,
+          "size": 60
+        }
+      ],
+      "binary_sha256": "479ab8fad29798790b2854f761ee96897aa7ed50f6b60eee68b22ae48b33dc66"
+    },
+    {
       "name": "UpstreamEntry_FE1F04",
       "kind": "c",
       "offset": 16654084,
@@ -148990,6 +149013,76 @@
         }
       ],
       "binary_sha256": "b62ddbccc9b5e0127b4d51b31beb0d48f0712658bf3aa1da4e93cd8768a15144"
+    },
+    {
+      "name": "DebugMonitorFlashProbe_FE211C",
+      "kind": "c",
+      "offset": 16654620,
+      "size": 308,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe211c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe211c.s",
+      "functions": [
+        {
+          "name": "func_08FE211C",
+          "offset": 16654620,
+          "size": 308
+        }
+      ],
+      "binary_sha256": "20cf26d8a1904e7ccaaea1961109ae836698dceee79f0f15615bdc9ccf9562dd"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2250",
+      "kind": "c",
+      "offset": 16654928,
+      "size": 302,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe2250.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe2250.s",
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_08FE2250",
+          "offset": 16654928,
+          "size": 302
+        }
+      ],
+      "binary_sha256": "881f79151966c21e3bcebe263e0b303588306313a04dd6151d5e156990ec5b27"
+    },
+    {
+      "name": "DebugMonitorFlashErase_FE2380",
+      "kind": "c",
+      "offset": 16655232,
+      "size": 308,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/08fe2380.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08fe2380.s",
+      "functions": [
+        {
+          "name": "func_08FE2380",
+          "offset": 16655232,
+          "size": 308
+        }
+      ],
+      "binary_sha256": "6d6aca18e7721e945dba95c18005d6470f6a8c2ded36bf81b7319f65ccdc644a"
     },
     {
       "name": "UpstreamEntry_FE2614",
