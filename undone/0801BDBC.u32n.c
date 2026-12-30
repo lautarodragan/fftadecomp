@@ -3,13 +3,13 @@
  * Status: unverified (plain C; measured 2026-12-30)
  * Score: 176 instructions off (2908 bytes generated; branch_target 108,
  *   inserted_or_deleted 30, opcode 4, register 13, stack_slot 21)
- * Blocker: register allocation inside Fall's cell loop and late spill slots:
- *   the sign-extended dx (refs 9, priority 6000) takes r6 instead of the
- *   original's r5, so dx moves to r7 and dx << 16 to r3 with caller-save
- *   stores (frame 284 instead of 280); the late compiler pseudos (half, &ctx,
- *   the loop hoists) get spill slots sp+244..272 in a different order; the
- *   context pointer for `ctx.to` is folded to [sp,#68] where the original
- *   reloads &ctx; Overlap's d copy (`adds r6, r2, #0`) is missing
+ * Blocker: register allocation and late spill slots: in Fall's loop n and the
+ *   cbox pointer swap r8/r9; the late compiler pseudos (half, &ctx, the loop
+ *   hoists) get spill slots sp+244..272 in a different order; the context
+ *   pointer for `ctx.to` is folded to [sp,#68] where the original reloads
+ *   &ctx into r3; PushZ lacks the original's copy of d (`adds r6, r2, #0`)
+ *   and both push sums have their operands swapped (`adds r0, r6, r1` for the
+ *   original's `adds r0, r1, r6`); 4 bytes short
  * Tried: 2026-12-30 (lane 10): first reconstruction 1692 -> 481. Frame
  *   layout: inline WorldToCell(Cell3 *, Vec3 *) over WorldToCellXYZ(&x, &y,
  *   &z, px, py, pz), Fall as an inline function (its frame is one temp slot;
@@ -38,7 +38,16 @@
  *   it with ldrh (the original uses ldrsh into an int). Random toggle search
  *   (casts on the call arguments, loop test spellings, statement order,
  *   widths): only u32 `n` moves the Fall loop (kept as the alternative); with
- *   u8 `n` nothing found below 262.
+ *   u8 `n` nothing found below 262. Then: the z overlap with a single `n++`
+ *   reached by both arms (`if (oz >= box.h) goto counted; oz -= box.h; ...
+ *   n++; counted:`): the u8 increment is then two RTL insns instead of four
+ *   inside dx's range, which gives the Fall loop the original's registers
+ *   with u8 `n` (272 -> 219; the same `goto` form for x is worse, 235);
+ *   Overlap through PushX/PushZ inline helpers taking the difference as a u16
+ *   parameter (`s16 sd = d;`), which reproduces the original's `lsrs; adds
+ *   r6, r2, #0; lsls/asrs` for x (219 -> 168). Neutral: `d + b->w` vs `b->w +
+ *   d`, an `e` copy variable, a u16 local with an s16 copy, a generic helper
+ *   indexing `(&a->w)[k]` (materialises the field addresses, 313).
  * WIP-STATUS-END */
 /* func_0801BDBC (alternative, undone/index.json): the primary candidate with
  * Fall's overlap counter `n` as u32 instead of u8 (176 instead of 272 off:
