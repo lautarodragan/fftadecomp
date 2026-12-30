@@ -72,18 +72,6 @@
       "tried": "first reconstruction only"
     },
     {
-      "address": "0x080198D4",
-      "rom_offset": 104660,
-      "original_bytes": 280,
-      "module": "func_080198D4",
-      "source": "undone/080198D4.c",
-      "source_sha256": "5a7af9c7bb5b14534f6eb762b160a0b4844c60dc6d541514dbf4ef99e727cc79",
-      "status": "unmatched_candidate",
-      "note": "Pure C, 5 of 280 bytes differ (register choice at the shared tail); details in the file. Near-miss lane 2026-12-29: `(s16)glyph & 0x7FFF` reproduces the mask copy (HImode AND, patterns.md); the ORRS destination (r0 = low byte) still differs; a bounded permuter run (6,000 iterations) found nothing.",
-      "blocker": "the shared-tail ORRS destination: the original ORs into the low byte's register (r0); here the glyph variable is one global pseudo that local-alloc pseudos in r0 push to r1 (tools/regalloc_explain.py)",
-      "tried": "operand order, split statements, u16/u32/int glyph, parameter types, the call in each branch, a separate high-byte variable, (s16) mask forms, a 6,000-iteration permuter run"
-    },
-    {
       "address": "0x08046A4C",
       "rom_offset": 289356,
       "original_bytes": 12756,

@@ -6977,6 +6977,15 @@
       "previous_source_sha256": "b78d17d1702c2bb64710485ab9b57f3c6f6d4d50db8e8013e95d5b9e10b890c7"
     },
     {
+      "name": "func_080198D4",
+      "entry": "0x080198D4",
+      "source": "src/text/080198d4.c",
+      "domain": "text",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_080199EC",
       "entry": "0x080199EC",
       "source": "src/text/080199ec.c",
