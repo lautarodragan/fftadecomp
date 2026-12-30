@@ -3,10 +3,14 @@
  * Status: unverified (plain C; measured 2026-12-30)
  * Score: 83 instructions off (1460 bytes generated; branch_target 3,
  *   inserted_or_deleted 10, register 68, stack_slot 2)
- * Blocker: `previous` and `weight` are one register here (CSE ties the copy
- *   `previous = weight`); the ROM keeps weight in r4 and previous in r2 with
- *   caller-save stores at sp+52 (frame 56, here 52, 4 bytes short), and the
- *   party loops have their counter and pointer registers swapped
+ * Blocker: `previous` and `weight` share a register: regmove's
+ *   optimize_reg_copy_1 rewrites the use in `weight + bonus` to previous so
+ *   that weight dies at the copy `previous = weight` (the -da dumps show it
+ *   first in .regmove). When the copy is kept apart, global allocation still
+ *   differs: previous (refs 6, live 90, priority 1333) outranks bonus (refs
+ *   3, live 51, 588) and the delta, so bonus is the one spilled to sp+52; the
+ *   ROM spills previous instead (r2 with caller-save stores) and gives bonus
+ *   sl and the delta r8
  * Tried: `goto fail` to share the block (agbcc then drops the whole switch:
  *   do not use) 2026-12-30: in the draw loop CSE makes `previous` the
  *   canonical register of `previous = weight` (make_regs_eqv prefers the copy
@@ -66,6 +70,16 @@
  *   instead), int/u32/s32 previous (83), `weight <<= 1` or a ternary for the
  *   doubling (90), `bonus + weight` (83), `u32 limit` before the calls (100),
  *   the party job loops with the function's i instead of a block-local j (87)
+ *   2026-12-30 (lane 25, later): optimize_reg_copy_1 scans forward from the
+ *   copy and stops at a CODE_LABEL, a JUMP_INSN or a loop note; `do {
+ *   previous = weight; } while (0)` (loop notes) or a u8 previous with an int
+ *   weight keep weight in r4 and previous apart, with the 56-byte frame (90;
+ *   with `previous = 0` after the delta 1,464 bytes, 90), but then the
+ *   priority order above spills bonus. An inline `RandomBelow(range)` wrapper
+ *   for the draw does not stop the scan (its label is gone by then; 83).
+ *   Bonus computed inside the helper 178, passed as the call argument 92, as
+ *   the first parameter 83/90; `remaining = 100` before `previous = 0` 189
+ *   (u8 previous)
  * WIP-STATUS-END */
 /* Unmatched candidate for 0x080D241C (whole function [0x080D241C, 0x080D29D4),
  * 1,464 bytes; the catalogue's 1,028-byte span and 8-byte "literal pool" stop
