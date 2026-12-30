@@ -54,7 +54,11 @@ def validate_inputs(config, index, expected, root=ROOT):
     last_end = 0
     for module in sorted(modules, key=lambda x: x.get('offset', -1)):
         name = module['name']; offset = module.get('offset'); size = module.get('size')
-        if (module.get('kind') not in ('c', 'mixed') or module.get('match_policy', 'exact') != 'exact'
+        # Original library assembly (kind "assembly") is selected like C, but
+        # only with the provenance record build_completed.py also requires.
+        if module.get('kind') == 'assembly' and not isinstance(module.get('original_assembly'), dict):
+            raise ValueError('Assembly modules need original_assembly evidence: ' + name)
+        if (module.get('kind') not in ('c', 'mixed', 'assembly') or module.get('match_policy', 'exact') != 'exact'
                 or type(offset) is not int or type(size) is not int or size <= 0 or offset < last_end
                 or offset + size > config.get('size', 0)):
             raise ValueError('Invalid or overlapping exact source span: ' + name)

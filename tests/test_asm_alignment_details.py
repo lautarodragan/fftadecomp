@@ -3,11 +3,13 @@ from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import asmdiff
+from asm_differ_support import requires_asm_differ
 
 def dump(ops):
     return '\n'.join(f' {0x8001000+i*2:x}:\t0000      \t{x}' for i,x in enumerate(ops))
 def analyze(a,b):
     return asmdiff.analyze_dumps(dump(a),dump(b))[0]['difference_details']
+@requires_asm_differ
 class DetailTests(unittest.TestCase):
     def test_register_difference_addressed(self):
         r=analyze(['mov\tr0, r4'],['mov\tr0, r5'])['register_difference_sites'][0]

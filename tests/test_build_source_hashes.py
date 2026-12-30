@@ -48,6 +48,14 @@ class SourceHashTests(unittest.TestCase):
             with self.subTest(fault=fault), self.assertRaises(ValueError):
                 verifier.validate_inputs(config, index, expected, self.root)
 
+    def test_original_assembly_module_needs_its_evidence(self):
+        config, index = copy.deepcopy(self.config), copy.deepcopy(self.index)
+        config['modules'][0]['kind'] = index['modules'][0]['kind'] = 'assembly'
+        with self.assertRaises(ValueError):
+            verifier.validate_inputs(config, index, self.expected, self.root)
+        config['modules'][0]['original_assembly'] = {'library': 'example'}
+        self.assertEqual(len(verifier.validate_inputs(config, index, self.expected, self.root)), 1)
+
     def test_generated_native_hash_and_size_are_checked_without_rom(self):
         original = verifier.validate_inputs
         with mock.patch.object(verifier, 'validate_inputs', side_effect=lambda c, i, e: original(c, i, e, self.root)), \

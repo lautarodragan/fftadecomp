@@ -30,9 +30,24 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+# Modules the pinned asm-differ imports at load time (Levenshtein for the
+# default algorithm). Install with tools/asmdiff-requirements.txt.
+PREREQUISITES = ("colorama", "watchdog", "Levenshtein")
+
+
+def missing_prerequisites():
+    """Names of asm-differ prerequisites that cannot be imported here."""
+    return [name for name in PREREQUISITES if importlib.util.find_spec(name) is None]
+
+
 def upstream():
     if not VENDOR.is_file():
         raise ValueError("Initialize vendor/asm-differ first; see docs/asm-diff.md")
+    missing = missing_prerequisites()
+    if missing:
+        # asm-differ itself would call sys.exit(); report it as an ordinary error.
+        raise ValueError("asm-differ prerequisites missing: " + ", ".join(missing)
+                         + "; install them with `python3 -m pip install -r tools/asmdiff-requirements.txt`")
     spec = importlib.util.spec_from_file_location("ffta_asm_differ", VENDOR)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod

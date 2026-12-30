@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import find_matching_rule as lookup
 import check_matching_rewrites as checker
+from asm_differ_support import requires_asm_differ
 
 
 class GuidanceTests(unittest.TestCase):
@@ -61,6 +62,7 @@ class GuidanceTests(unittest.TestCase):
 
 class DiagnosticCliTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('arm-none-eabi-objdump'), 'optional ARM binutils not installed')
+    @requires_asm_differ
     def test_frozen_synthetic_binary_alignment_is_read_only(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)

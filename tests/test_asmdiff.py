@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import asmdiff
+from asm_differ_support import requires_asm_differ
 
 
 def dump(ops, start=0x8001000):
@@ -18,6 +19,7 @@ class AlignmentTests(unittest.TestCase):
     def analyze(self, a, b):
         return asmdiff.analyze_dumps(dump(a), dump(b))[0]
 
+    @requires_asm_differ
     def test_inserted_instruction_realigns_following_code(self):
         a = ['movs\tr0, #1', 'adds\tr1, #2', 'lsls\tr2, r2, #3',
              'str\tr1, [r4, #0]', 'ldrh\tr3, [r4, #2]', 'bx\tlr']
@@ -25,24 +27,29 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(r['diagnostic_line_counts']['inserted_lines'], 1)
         self.assertTrue(any(x['address_delta'] == 2 for x in r['shifted_runs']))
 
+    @requires_asm_differ
     def test_register_difference_not_equal_text(self):
         r = self.analyze(['adds\tr0, r1, #4'], ['adds\tr2, r3, #4'])
         self.assertEqual(r['diagnostic_line_counts']['register_only_text_differences'], 1)
 
+    @requires_asm_differ
     def test_immediate_difference_not_register_only(self):
         r = self.analyze(['movs\tr0, #1'], ['movs\tr0, #2'])
         self.assertEqual(r['diagnostic_line_counts']['other_aligned_differences'], 1)
 
+    @requires_asm_differ
     def test_changed_call_target_preserved(self):
         r = self.analyze(['bl\t0x08002000'], ['bl\t0x08003000'])
         self.assertEqual(r['diagnostic_line_counts']['other_aligned_differences'], 1)
 
+    @requires_asm_differ
     def test_equal_inputs_not_shifted(self):
         a = ['movs\tr0, #1', 'adds\tr1, #2', 'str\tr1, [r4, #0]', 'bx\tlr']
         r = self.analyze(a, a)
         self.assertFalse(r['shifted_runs'])
         self.assertFalse(r['possible_moved_sequences'])
 
+    @requires_asm_differ
     def test_unique_moved_sequence(self):
         a = ['adds\tr0, #1', 'lsls\tr1, r1, #2', 'str\tr0, [r4, #0]', 'ldrh\tr2, [r4, #2]']
         b = ['subs\tr3, #3', 'lsrs\tr5, r5, #4', 'strb\tr3, [r6, #0]', 'ldrb\tr7, [r6, #1]', 'eors\tr3, r7']
@@ -50,16 +57,19 @@ class AlignmentTests(unittest.TestCase):
         self.assertTrue(r['possible_moved_sequences'])
         self.assertEqual(r['possible_moved_sequences'][0]['confidence'], 'unique_text_window_not_CFG_proof')
 
+    @requires_asm_differ
     def test_repeated_windows_not_unique_move(self):
         mod = asmdiff.upstream(); cfg = asmdiff.config(mod)
         a = ['movs\tr0, #1'] * 12
         lines = mod.process(dump(a), cfg)
         self.assertFalse(asmdiff.moved_candidates(lines, lines, []))
 
+    @requires_asm_differ
     def test_empty_disassembly_refused(self):
         with self.assertRaisesRegex(ValueError, 'No parsed'):
             asmdiff.analyze_dumps('', '')
 
+    @requires_asm_differ
     def test_bare_pc_pool_comments_preserve_address_and_literal(self):
         for comment in ('@ (0x8001004)', '; (8001004)'):
             with self.subTest(comment=comment):
@@ -71,6 +81,7 @@ class AlignmentTests(unittest.TestCase):
                 self.assertIn('0x11223344', plain)
                 self.assertNotIn('invalid literal', plain)
 
+    @requires_asm_differ
     def test_symbol_comments_are_not_rewritten(self):
         text = dump(['ldr\tr4, [pc, #0]\t@ (8001004 <pool+4>)', 'bx\tlr', '.word\t0x11223344'])
         result, _ = asmdiff.analyze_dumps(text, text)
@@ -80,6 +91,7 @@ class AlignmentTests(unittest.TestCase):
         text = dump(['movs\tr0, #1\t@ (0x8001004)', 'ldr\tr0, [r4, #0]\t@ (0x8001004)'])
         self.assertEqual(asmdiff.BARE_POOL_COMMENT.subn(r'\1\2 \3\4', text), (text, 0))
 
+    @requires_asm_differ
     def test_parse_error_never_counts_as_an_equal_line(self):
         valid, invalid = dump(['bx\tlr']), dump(['bl\tnot_a_hex_target'])
         for a, b, side in ((invalid, valid, 'reference'), (valid, invalid, 'current')):
@@ -127,6 +139,7 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'new directory'):
             asmdiff.run(self.report, self.path)
 
+    @requires_asm_differ
     def test_parse_error_does_not_publish_output(self):
         self.segment['gba_address'] = 0x8001000
         self.save()
@@ -194,6 +207,7 @@ class GeneratedExtentTests(unittest.TestCase):
         self.assertFalse((self.path/'rejected').exists())
         self.assertEqual(self.current.read_bytes(), bytes.fromhex('7047'))
 
+    @requires_asm_differ
     def test_explicit_full_view_restores_clipped_return_without_repairing_report(self):
         self.raw = bytes.fromhex('70470847')
         self.function_size = 4
@@ -245,6 +259,7 @@ class GeneratedExtentTests(unittest.TestCase):
         self.report['compile_inputs']['artifacts'] = {}
         self.assertEqual(self.extent(), (None, None, None))
 
+    @requires_asm_differ
     def test_elf_drift_during_disassembly_does_not_publish(self):
         self.report_path.write_text(json.dumps(self.report))
         def drift(command, **kwargs):
