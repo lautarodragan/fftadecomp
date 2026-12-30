@@ -114008,6 +114008,33 @@
       "binary_sha256": "5cbdcb23af638d6d4e1599de3fab7688bbab2659369d5cc7c44aabb1547ba9ff"
     },
     {
+      "name": "RemainingBand43_001023E8",
+      "kind": "c",
+      "offset": 1057768,
+      "size": 1886,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/081023e8.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/081023e8.s",
+      "external_exclude_symbols": [
+        "RemainingBand43_001023E8"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "RemainingBand43_001023E8",
+          "offset": 1057768,
+          "size": 1886
+        }
+      ],
+      "binary_sha256": "445610d12009d37e58158e8de1ca0ec52b8179910058b0f7ef22a44a335f6296"
+    },
+    {
       "dispatch_table_bytes": 0,
       "external_symbols": true,
       "functions": [

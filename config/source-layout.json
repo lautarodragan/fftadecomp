@@ -38396,6 +38396,15 @@
       "previous_source_sha256": "1e2e59bdfc7dd47deec6940c12386b0293ada956ee407642c791c30767c4683e"
     },
     {
+      "name": "RemainingBand43_001023E8",
+      "entry": "0x081023E8",
+      "source": "src/unknown/081023e8.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "RemainingBand43_00102B48",
       "entry": "0x08102B48",
       "source": "src/unknown/08102b48.c",

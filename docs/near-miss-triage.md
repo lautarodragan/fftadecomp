@@ -423,3 +423,33 @@ Follow-ups probed in the same lane (no new match):
   identical output); two one-instruction asm statements remain
   (`trail_array = flags + 4`, which CSE folds to motion + 68 in every C
   spelling tried, and the clamp copy before `horizontal->position = ...`).
+
+## Lane 17: 0x081023E8 in plain C (2026-12-30)
+
+0x081023E8 (RemainingBand43_001023E8, 1,886 bytes plus 2 of trailing
+alignment, src/unknown/081023e8.c) is exact in plain C: 94.263% -> 94.403%.
+Lane 16 left the plain-C alternative at 91 off with &first in r8 instead of
+r6 and bufferA spilled (frame 116 vs 112). Steps, each measured with the
+pinned compiler:
+
+| Step | Score | Change |
+| --- | ---: | --- |
+| lane 16 | 91 | |
+| do-while around `last.z` only | 42 | the r6 conflict was a local-alloc quantity: the 0xFFFF merge mask (set in the first point's merge, reused by CSE for `last.y`, live across the first Motion call). The do-while lever around all three `last` stores counted its use at depth 2, so it outranked the block's other call-crossing quantities and took r6 before global allocation; &first then conflicted with r6 and got r8. With the mask's use outside the loop it takes r9 locally, global-alloc evicts it for bufferA (r8), &first gets r6 and the mask is spilled to the first slot (sp+84), as in the original |
+| `buffer_b` read before `p = &from` | 36 | GCSE copy order bufferB, &from |
+| no do-while at all | 145 | a loop before the second Motion call stops PRE from replacing its `&work->main`/`&last` arguments with the hoisted copies; without it the copies are used (but reload differs) |
+| `source->x + offset`, `source->z + offset` for `from` | 5 | the original loads the offset first; with this operand order the reload choices of the whole block follow |
+| `buffer_c`/`buffer_d` declared after `u8 orientation = ...` | exact | orientation's index temporary and buffer_c are both evicted by reload and get stack slots in pseudo order; declaring the buffers after the orientation read numbers them later (sp+104/108 as in the original) |
+
+Then phases 0 and 257-264 were rewritten readably (formatting, u8-returning
+predicates instead of `(u8)` casts, `u8 i` loops, a literal 0 instead of the
+null motion); all identical.
+
+Diagnosis used new agbcc_diag switches (tools/agbcc_diag/env-switches.patch):
+`GR_WATCH=<regno>` prints the insn that adds each hard-register conflict of
+one pseudo during global_conflicts (the `.greg` conflicts lines are
+post-allocation), `GR_LOG=1` logs every global find_reg decision and the
+local-register eviction test, `LA_GLOBAL=<regno>` keeps a pseudo out of
+local-alloc (91 -> 48 here with the mask forced global, which confirmed the
+reading). Combined with `AGBCC_QTY_DUMP` (phys of each local quantity) this
+locates "why is register X not free" in one run.

@@ -48187,6 +48187,16 @@
       "upstream_source_sha256": "bf8ed340b4fb720396c6ea33ce892ac5b8f16ef2f0185eb0b1ed927eceacf76b"
     },
     {
+      "name": "RemainingBand43_001023E8",
+      "entry": "0x081023E8",
+      "rom_offset": 1057768,
+      "original_bytes": 1886,
+      "kind": "c",
+      "source": "src/unknown/081023e8.c",
+      "source_sha256": "375c9619418a6258bc3367cc067e1135235add30bc4432c19a2f47a97dcafd61",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "RemainingBand43_00102B48",
       "entry": "0x08102B48",
       "rom_offset": 1059656,
@@ -70843,6 +70853,10 @@
       "sha256": "ed11a7ffd9cce89fff9e2a8d5cc02c44d0e8d0bfa2a178cfcc88dfbc4e69de30"
     },
     {
+      "path": "asm/interfaces/081023e8.s",
+      "sha256": "d00a9e04abdb74d354b4c1237e53eba641f2ddd9a967a9326c5d7d904f884be2"
+    },
+    {
       "path": "asm/interfaces/08102b48.s",
       "sha256": "a73bce3e4ba677f9282bfc2376f227b957bee09930078083a5b523207555caae"
     },
@@ -92933,6 +92947,10 @@
     {
       "path": "src/unknown/081022ac.c",
       "sha256": "1e2e59bdfc7dd47deec6940c12386b0293ada956ee407642c791c30767c4683e"
+    },
+    {
+      "path": "src/unknown/081023e8.c",
+      "sha256": "375c9619418a6258bc3367cc067e1135235add30bc4432c19a2f47a97dcafd61"
     },
     {
       "path": "src/unknown/08102b48.c",
