@@ -7490,6 +7490,15 @@
       "previous_source_sha256": "59efde2dd39fc5a7dfe8a9f14ee0a18f3bea93c70c6606b4bf1582a562131e68"
     },
     {
+      "name": "func_0801BDBC",
+      "entry": "0x0801BDBC",
+      "source": "src/unknown/0801bdbc.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_0001C918",
       "entry": "0x0801C918",
       "source": "src/unknown/0801c918.c",

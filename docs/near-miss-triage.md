@@ -265,3 +265,35 @@ build input):
 
 With the forced table size and the forced live length the candidate is 1
 instruction off, so these three are the whole remaining difference.
+
+## Lane 12: 0x0801BDBC exact (2026-12-30)
+
+33 -> 0: src/unknown/0801bdbc.c is byte-exact with the pinned agbcc (plain C,
+2,908 bytes, uncatalogued range). The three residuals closed separately; each
+was confirmed first with the diagnostic agbcc (forced table size / live
+length) and then with the pinned compiler:
+
+- r8/r9 (9 lines): the z overlap test inside three nested `do { } while (0)`.
+  Flow weights references by loop depth, so `n++` counts at depth 6 and n has
+  24 weighted refs (from 18), enough to outrank the cbox pointer despite its
+  doubled live length. A first set that CSE cannot fold (`n = zero_var`)
+  removes the doubling instead but overshoots: n then takes a low register.
+- threaded branch (1 line): the new height computed in the open with an int
+  temporary (`if (best == to->y) t = -1; else t = best; y = t;`). The block
+  after the join then matches the `best != to->y` test insn by insn and
+  thread_jumps (after CSE2) sends that exit straight to the -1 arm; an inline
+  helper always leaves a `reg/v` parameter copy in the block, which blocks it.
+- spill slots sp+244..272 (21 lines): GCSE's hash table size (insns / 2 | 1)
+  must be 711 (or 677, ...). Type choices that combine erases later move the
+  insn count without changing the code: s16 CellToWorld coordinates (+21),
+  s16 instead of u8 for `blocked`, TestCell's `hit`, `any`, `mx`/`mz` and an
+  s16 `moved` accumulator (+2..+6 each). A cuid-only product over nine such
+  levers (HLOG compile, 0.2 s) listed 66 combinations at 1420-1427 insns; 60
+  of them (1420-1423) are exact. The window also depends on pseudo numbers
+  (the shifted loop bounds hash to 13800 + regno): 50-100 unused top-level
+  locals made a 1359-insn variant exact at 679 buckets, which is the fallback
+  when the count cannot be reached.
+
+Tools (scratch, not in the tree): bin/ev.py (cuid, n/pointer stats and the
+forced-size windows), bin/cuid.py (cuid-only product), bin/combo.py (pinned
+score of listed combinations), bin/kscan.py (unused-local pseudo shift).

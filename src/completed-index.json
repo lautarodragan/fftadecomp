@@ -9819,6 +9819,16 @@
       "source_sha256": "59efde2dd39fc5a7dfe8a9f14ee0a18f3bea93c70c6606b4bf1582a562131e68"
     },
     {
+      "name": "func_0801BDBC",
+      "entry": "0x0801BDBC",
+      "rom_offset": 114108,
+      "original_bytes": 2908,
+      "kind": "c",
+      "source": "src/unknown/0801bdbc.c",
+      "source_sha256": "08225383bc07ab03bdfec30d7587fe2562fe8d6acf2a45553c3acefd7719499e",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreFrontier_0001C918",
       "entry": "0x0801C918",
       "rom_offset": 117016,
@@ -63599,6 +63609,10 @@
       "sha256": "00cbd07bb85275461e67ae40bad30e6da0239d97150cd3db3ade7eed81572687"
     },
     {
+      "path": "asm/interfaces/0801bdbc.s",
+      "sha256": "5b99b8c66114c9b29cb044ca061fc265e9c446f26356addd7dff065f48efc4ad"
+    },
+    {
       "path": "asm/interfaces/0801c918.s",
       "sha256": "28d4743ec06fd3644c746f0f514240b7c1a081024d8fc662817f49641eeffad9"
     },
@@ -82449,6 +82463,10 @@
     {
       "path": "src/unknown/0801bdb0.c",
       "sha256": "59efde2dd39fc5a7dfe8a9f14ee0a18f3bea93c70c6606b4bf1582a562131e68"
+    },
+    {
+      "path": "src/unknown/0801bdbc.c",
+      "sha256": "08225383bc07ab03bdfec30d7587fe2562fe8d6acf2a45553c3acefd7719499e"
     },
     {
       "path": "src/unknown/0801c918.c",
