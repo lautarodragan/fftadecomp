@@ -129,18 +129,18 @@
       "original_bytes": 2744,
       "module": "CoreScene34_00082AEC",
       "source": "undone/08082AEC.c",
-      "source_sha256": "d1a30e721ddac63db3f8b1c6cffc0172abc264223e19cad23ef7646458a93000",
+      "source_sha256": "5e76d8c50e56ab80492f3b5114d5d6d51f8fc8e2cf1d433007cc08241029dd6e",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 749 -> 627 (pseudos 937/938, two-insn temporaries) 2026-12-30 (lane 20): fill_selection16 as a plain `{ }` statement macro instead of `do { } while (0)`: 595 -> 577 (pinned), 749 -> 731 (nopin), sizes unchanged; kept. COPY_ORDERED the same way is worse (605 / 760; its body holds a real loop), so it keeps its do-while",
+      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 749 -> 627 (pseudos 937/938, two-insn temporaries) 2026-12-30 (lane 20): fill_selection16 as a plain `{ }` statement macro instead of `do { } while (0)`: 595 -> 577 (pinned), 749 -> 731 (nopin), sizes unchanged; kept. COPY_ORDERED the same way is worse (605 / 760; its body holds a real loop), so it keeps its do-while 2026-12-31 (lane 38): the nopin alternative's three `add %0, %1, %2` asm statements written as plain additions (`(u8 *)root + offset`): 731 -> 554 instructions off (2732 bytes, 12 short), so it is now asm- and pin-free; by a size-independent diff (literal offsets and branch targets normalized) it is 944 lines off against 874 with the asm and 870 for the pinned primary, i.e. the asm adds did keep the member bases independent. `offset | Zero(root)` (lane 38's cse-hiding lever) on the three offsets changes nothing (554). First differences: the member base sum order (`adds r0, r0, r6; ldr r5; adds r0, r0, r5` against `adds r0, r6, r0`), then register choice in the state dispatch prologue",
       "alternatives": [
         {
           "source": "undone/08082AEC.nopin.c",
-          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point",
+          "note": "the primary candidate with its pins, constraint asm and (lane 38) the three add asm statements removed: plain C, 554 off; kept as the plain-C starting point",
           "scaffolding": {
             "pins": 0,
             "barriers": 0,
-            "instruction_asm_statements": 3,
+            "instruction_asm_statements": 0,
             "pinned": [],
             "barrier_operands": []
           }
@@ -253,18 +253,18 @@
       "original_bytes": 3248,
       "module": "BattleCallbackProducer_000B351C",
       "source": "undone/080B351C.c",
-      "source_sha256": "c80ed4559f2af01ef9a502aae81da601b75af093e15d4360a21903934e049098",
+      "source_sha256": "07199db13e6903609331b13083af27b451911ca2729e693043db8abad2e218e3",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 674 -> 584 (pseudos 718/719)",
+      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 674 -> 584 (pseudos 718/719) 2026-12-31 (lane 38): the nopin alternative's six register-copy asm statements (`mov %0, %3; mov %1, %4; mov %2, #0` and `mov %0, %1`) written as plain assignments: 674 -> 635 instructions off (3268 bytes, 20 long), asm- and pin-free; size-independent diff 1058 lines against 412 for the pinned primary (386): the pins (clear_mask in r1, the retained record cell in r8 and its low copy) carry most of the match, so the plain-C work is to make those values naturally global pseudos (the pattern that put 0x0806D664's controller cell in r9)",
       "alternatives": [
         {
           "source": "undone/080B351C.nopin.c",
-          "note": "the primary candidate with its register pins and constraint asm removed (near-miss lane 2026-12-29); further from the original, kept as the plain-C starting point",
+          "note": "the primary candidate with its pins, constraint asm and (lane 38) the six copy asm statements removed: plain C, 635 off; kept as the plain-C starting point",
           "scaffolding": {
             "pins": 0,
             "barriers": 0,
-            "instruction_asm_statements": 6,
+            "instruction_asm_statements": 0,
             "pinned": [],
             "barrier_operands": []
           }

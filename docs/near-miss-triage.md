@@ -1091,3 +1091,55 @@ time so loop.c leaves it in the reward-row loop (life 4 against 47 insns
 with a call had hoisted it). Next there: the original's constant copy
 (`adds r4, r1, #0` before the suffix load), then the duplicate dialog-wait
 cases 81/103 that cross-jump here.
+
+## Lane 38 (2026-12-31)
+
+0x0806D664's plain-C alternative (undone/0806D664.nopin.c, no asm, no
+pins) went 213 -> 17, and it is now the original's size (2,700 bytes). The
+pinned primary is 73. Steps, each measured with the size-independent diff:
+
+1. Case 121 as the original reads it: one `u32 *cell =
+   &gRewardControllerAddress` for the whole case and every controller
+   access through `*cell` (the cell gets r9, each read a low reload), the
+   item_window offset `0x1690 | Zero(*cell)` so cse keeps it in a register
+   (r4 across RenderWindowStep), the y byte read through the variable that
+   held its offset, the x byte through an inline helper. 213 -> about 425 at
+   first, because `state` then lost r8.
+2. GR_LOG showed why: the shared `category` variable (cases 21, 100, 121)
+   had no r4 conflict when it was allocated, took r4, and state took r7. The
+   diagnostic agbcc with `RA_FORCE=28:7,27:8,682:9,697:10` (category,
+   state, cell, item_vram) gave 57, and `LA_REFS=28:2` gave 45 with no
+   other change. The plain-C equivalent was case 100: the old candidate
+   reused one `working_address` for the definition base and the price
+   address. With a separate `u32 *price_address` category takes r7, state
+   r8, the cell r9 and item_vram sl (51), and with `save = &gRewardSave`
+   for both the reward list and the parameter block, 45. This also fixed
+   the duplicate dialog-wait cases 81/103: they cross-jump into case 121's
+   store tail once that tail's reload register is the original's r4.
+3. Order of loads in case 121's category block (definition base, save
+   base, then the controller): 25 -> 17.
+
+Left (17): (a) case 21's constant copy (`ldr r1, =0x2AF; adds r4, r1, #0;
+ldrb r2, [r5, #1]; adds r4, r4, r2`; ours `ldrb r4, [r5, #1]; ldr r1;
+adds r4, r4, r1`), which shifts the jump table word and the literal
+pool alignment. cse rewrites `label += suffix` into `suffix + base`, and
+when cse is blinded with Zero, combine folds the constant into the add.
+A base assigned before the loop keeps `(plus base suffix)` to reload but
+global gives the base a high register; with its priority lowered
+(`LA_REFS`) the add is reloaded as `adds r4, r1, r4` with the suffix in r4.
+regmove cannot be the source of the copy (three-register adds have no
+matching constraint). (b) case 121's x read. With `offset += 16` in place
+the instructions are the original's, but the reload rotation after
+FillTiles is three steps behind. A scratch agbcc with `RL_SKIP=<uid>:3` at
+the y-offset reload makes case 121 exact, which places the missing reloads
+between the y-offset reload and UploadWindow's 0x1690 reload. The helper
+form used now trades that for a copy (`adds r0, r4, #0; adds r0, #16`) and
+a reused r4 for 0x1690.
+
+0x08082AEC and 0x080B351C: the nopin alternatives are now asm-free. The
+register-copy and add asm statements are written as plain assignments and
+additions. 0x08082AEC: 731 -> 554 (pinned 577; size-independent 944
+against 870 pinned). 0x080B351C: 674 -> 635 (pinned 386; size-independent
+1058 against 412). For 0x080B351C the pinned registers (clear_mask r1, the
+record cell r8) carry most of the match; the next step there is the cell
+pointer pattern of step 1.

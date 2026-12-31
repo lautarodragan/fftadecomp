@@ -19,17 +19,17 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | Address | Size | Source | Status | Score | Form | Last change |
 | --- | ---: | --- | --- | ---: | --- | --- |
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2026-12-30 |
-| 0x08046A4C | 12,756 | undone/08046A4C.c | unverified | 2605 (was 2635) | plain C | 2026-12-31 |
-| 0x0806D664 | 2,700 | undone/0806D664.c | unverified | 73 | mixed (2 asm statements, 15 pins/constraints) | 2026-12-30 |
-| 0x0806D664 | 2,700 | undone/0806D664.nopin.c | unverified | 213 (was 291) | plain C | 2026-12-31 |
+| 0x08046A4C | 12,756 | undone/08046A4C.c | unverified | 2605 | plain C | 2026-12-31 |
+| 0x0806D664 | 2,700 | undone/0806D664.c | unverified | 73 | mixed (2 asm statements, 15 pins/constraints) | 2026-12-31 |
+| 0x0806D664 | 2,700 | undone/0806D664.nopin.c | unverified | 17 (was 213) | plain C | 2026-12-31 |
 | 0x0807C28C | 1,372 | undone/0807C28C.c | unverified | 318 | mixed (8 asm statements, 16 pins/constraints) | 2026-12-30 |
 | 0x0807C28C | 1,372 | undone/0807C28C.nopin.c | unverified | 366 | mixed (8 asm statements, 0 pins/constraints) | 2026-12-30 |
-| 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 577 | mixed (3 asm statements, 3 pins/constraints) | 2026-12-30 |
-| 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 731 | mixed (3 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x08082AEC | 2,744 | undone/08082AEC.c | unverified | 577 | mixed (3 asm statements, 3 pins/constraints) | 2026-12-31 |
+| 0x08082AEC | 2,744 | undone/08082AEC.nopin.c | unverified | 554 (was 731) | plain C | 2026-12-31 |
 | 0x0808D624 | 6,224 | undone/0808D624.c | no_candidate | - | plain C | 2026-12-30 |
 | 0x080A5B98 | 5,000 | undone/080A5B98.c | no_candidate | - | mixed (1 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 170 | mixed (25 asm statements, 46 pins/constraints) | 2026-12-30 |
-| 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-30 |
-| 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 674 | mixed (6 asm statements, 0 pins/constraints) | 2026-12-30 |
+| 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-31 |
+| 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 635 (was 674) | plain C | 2026-12-31 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | unverified | 3118 | mixed (0 asm statements, 12 pins/constraints) | 2026-12-31 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |
