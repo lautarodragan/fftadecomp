@@ -39,7 +39,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | **exact** (sibling's statement-per-partial byte assembly, macro helper) |
 | 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8; exact since 2026-12-30 (src/unknown/080a12fc.c: `s16` target coordinates give GCSE the 173-bucket table that orders the PRE spill slots) |
 | 0x080D241C | 1,464 | 199 | 66 / 2 / 54 / 26 / 51 | unchanged |
-| 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | 26 bytes short (19-entry jump table: empty `case 18`) |
+| 0x0807D240 | 1,706 | 257 | 69 / 0 / 48 / 31 / 109 | **exact** (lane 37: choice-list build through two inline helpers, DRAW macro as a plain block; src/unknown/0807d240.c) |
 | 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | plain C, 209 (sibling 0x080799C0's per-arm count and shared row cursor; register allocation only, 36 bytes short) |
 | 0x08082AEC | 2,744 | 595 | 260 / 0 / 16 / 29 / 290 | mixed; unchanged |
 | 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | mixed (13 instruction-bearing asm statements); 156 after minimize_pins (6 of 46 pins/barriers left) |
@@ -1032,3 +1032,52 @@ rest of state 29; its first difference is now the reload register of the
 0x4c4 constant before the CpuSet call (candidate r2, original r0, which also
 makes the original recompute `add r0, sp, #28` for the argument), i.e. the
 reload rotation entering the state.
+
+## Lane 37 (2026-12-31)
+
+0x0807D240 is exact in plain C (1,706 bytes plus 2 of trailing alignment,
+src/unknown/0807d240.c), from 249 off. Lanes 13-20 had read the gap as
+cross-jumped `*state` tails; those were a consequence. The real
+differences were in states 0/1 and 2, the two copies of the choice-list
+loop, and their size and reload counts moved everything after them.
+
+1. The original's loop reloads the two field offsets (0x1C19 and 0x1134,
+   both into r7) on every pass; the candidate hoisted them. The `.loop`
+   dump shows why they cannot stay inside for a plain loop: a movable is
+   kept in the loop only if `threshold * savings * lifetime < insn_count`,
+   and with threshold 24-26 (no call in the loop) a one-use constant in a
+   21-insn body is always moved. In an inline function's body the copied
+   insns have the constant substituted into `(plus reg const)` (integrate
+   maps the offset register to its value), so the constant is no movable
+   at all and is split by reload, which is what the original shows (the
+   same reload register for both offsets). An inline helper for the whole
+   loop (`FillChoices(ids, count, &selected)`) matched the offsets and the
+   cross-jumped tails at once (249 -> 144).
+2. The ids array must stay a frame address inside the loop (`mov r0, sp;
+   adds r0, r3; adds r0, #8`): passed to an inline it became a hoisted
+   pseudo, because the array is at frame offset 0, so the argument expands
+   to the frame register itself, which expand copies into a pseudo (no
+   FIXED_BASE_PLUS_P constant equivalence; a `u8 *const` parameter does not
+   help). So the loop stays in the caller and only its body is inline
+   (`AddChoice(i, id, sel)`), with the clear and the enumerate call in a
+   second helper (`GetChoices(ids, sel)`).
+3. The selection pointer: the original computes `sp+264` once, stores the
+   zero through a copy of it and copies it to ip before the loop for the
+   later call. `sel = &selected; i = 0; count = GetChoices(ids, sel);`
+   with `sel` passed to AddChoice (the later call still takes
+   `&selected`) gives exactly that, and i shares the zero register with
+   the cleared selection. `i = 0` after the call, or `sel` taken after it,
+   left a fresh zero for i (45-50 off); `sel` used for the later call too
+   was 480. An `int id` local avoids the copy an `u8` local or parameter
+   adds.
+4. State 3 was then 14 off: the zero, the 0x1131 offset and the 0x2E1C
+   display offset in r6/r8/r5 instead of r5/r6/r8. `LA_REFS=84:3` (the
+   display offset, 4 refs) gives the original: its use in the
+   DRAW_CHOICE_ROWS call was counted twice because the macro was a
+   `do { } while (0)` (loop depth 2). Written as a plain `{ }` block the
+   function is exact; lane 20 had tried that on the old loops and lost 4
+   bytes to cross-jumping.
+
+Measured with a size-independent diff (pc-relative literal offsets and
+branch targets normalized, per state) so that shifted code does not hide
+progress: 189 -> 81 (whole-loop inline) -> 53 -> 15 -> 0.
