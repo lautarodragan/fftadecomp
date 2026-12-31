@@ -832,3 +832,41 @@ unrelated 90-instruction runs.
   else-branch constant reload is the only other insn of the candidate that
   needs a register above r3 (r5, because value sits in r4 and r3 is live;
   the original reloads into r3 there).
+
+## Lane 32 (2026-12-31)
+
+0x080B8414 stays at 4. The spill set is not the cause: both sides have
+{r0-r5, r7} (`SPILL_LOG`), and adding r6 gives 516. The next reload after
+case 4's index store tells more than the store itself: the original loads
+0x260 for `menu->count` into r2, so its rotation advanced two registers at
+the index store (r0 for the 0x25F constant, then r1), where the candidate's
+advanced one (r1, because the address pseudo 800 sits in r0). A scratch
+agbcc (scratchpad L32/cc, diagnosis only) with `RA_FORCE=800:1` (sets
+reg_renumber before reload) and `RL_SKIP=1711` (one extra rotation step
+after the address insn) reproduces the function except the trailing
+alignment halfword. Forcing only 800 into r1 gives 361 (the 0x260 reload
+then takes r1 and the rotation drifts until a cross-jump differs);
+spilling 800 (`RA_FORCE=800:-1`) or kicking it out of r0 during reload
+makes the constant and the sum share one reload register (`ldr r0;
+adds r0,r6,r0`) and grows the frame by 4. So in the original the address
+register r1 is itself a reload register (or another reload of that insn
+took it) and the frame did not grow; no source shape tried produces that.
+
+0x08046A4C, per-state diff 2103 -> 1948 (SCORE 3220 -> 2621). The
+candidate declared every local at function scope. A variable used by
+several states is one global pseudo, so its merged live range and refs
+decide its register everywhere: state 35 kept index in r7 across its call
+where the original has r2. Block-local shadows per state, kept when the
+per-state diff drops (16 variable/state pairs, chosen one at a time), give
+2080 -> 1965; state 35 alone gave 2103 -> 2080. In state 29 the
+original's frame names the variables: spilled pseudos get slots in
+pseudo-number order, and the original has sp+76 roster counter (also the
+counter of the reversed row reset: the original uses one variable for
+both loops), +80 any_learned, +84 unit_job, +88 ability_group, +92
+ability_count, +96 learned_count, +100 ability_index, +104/+108 the
+roster and equipment increments. Declaring state 29's variables in that
+order and counting the row reset with roster_index matches the slots up
+to +84 (1965 -> 1948). Left in state 29: the original's ability loop is
+neither strength-reduced nor reversed, so ability_group, ability_count and
+ability_index are spilled there; loop.c combines the candidate's two
+dest-address givs (combined benefit 11, 56 insns) and reduces them.
