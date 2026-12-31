@@ -871,3 +871,14 @@ to +84 (1965 -> 1948). Block-local context (states 0, 5, 40) and mode
 neither strength-reduced nor reversed, so ability_group, ability_count and
 ability_index are spilled there; loop.c combines the candidate's two
 dest-address givs (combined benefit 11, 56 insns) and reduces them.
+
+Spill set after these changes (0x08046A4C): the candidate's is {r0-r5}
+and `SPILL_ADD=7` now makes it worse (1932 -> 1997). State 9's roster scan
+with a block-scope s32 counter (lane 31's form) gives {r0-r4, r7}: states
+1, 8, 9, 11, 17 and 58 improve, 86 goes 299 -> 469 and the total is 2118.
+Adding r5 on top with the diagnostic agbcc (`SPILL_ADD=5`, i.e. the
+original's {r0-r5, r7}) gives 2096: 40 states improve (1: 102 -> 75, 37:
+35 -> 8, 11: 39 -> 15, ...), and 86 (485), 5 (113), 48 (77), 40 (74), 2,
+6 and 21 regress. Those states were tuned under the candidate's rotation,
+so the next step is to find what puts r5 in the original's set with that
+loop form, then retune 86/5/48/40 with the original's rotation.
