@@ -908,3 +908,40 @@ The restart store is written in each arm (`state->frame = 0` for flag 2 and
 in both duration arms): CSE keeps &state->frame in r2 and the zero in r4 on
 every path, and jump2 cross-jumps the copies and the two 999 tests into the
 ROM's shared tails.
+
+## Lane 34 (2026-12-31)
+
+0x080B8414 stays at 4, but the cause is now located. A scratch agbcc
+(scratchpad L34/cc, diagnosis only, not in the tree) with a `MOVE_DEAD`
+knob that moves a pseudo's REG_DEAD note before local-alloc reproduces the
+whole function except the trailing halfword when the note of the
+`menu->index` address (pseudo 800) is moved from its store (insn 1721) to
+any insn after the count's address insn (12807, 12880 or the compare
+12808). With 800 live across `&menu->count`, local-alloc ranks the shorter
+count address first (r0), 800 takes r1, reload puts 0x25F in r0 and, r1
+being busy, the 0x260 reload skips to r2: exactly the original's
+`ldr r0; adds r1,r6,r0; strb r3,[r1]; movs r2,#152`. Removing the note
+altogether aborts local-alloc. So the original source had a later use of
+that address, before the loop test, that disappears without leaving an
+instruction; no spelling found (inline setters on the menu pointer, on an
+`s8 *` or with an s16 value, the loop test through helpers, `for
+(menu->index = 0; ...)`, `0 < menu->count`, `*p < p[1]`, the count read
+first). Helper forms that score 327-380 are mostly jump-table shift: a
+size-independent diff that drops the table words and branch targets gives
+them 15, from a real index reload that cse no longer forwards.
+
+0x08046A4C, per-state diff 1932 -> 1907 (SCORE 2650 -> 2635), all in state
+29. The ability loop now has the original's shape (counter in sl,
+ability_group spilled at sp+88, no pointer giv): the two pair bytes are
+read through an inline `ability_group_byte(u32 offset, const u8 *column)`
+called as `(2U * e, ability_group + 2)` and `(2U * e, ability_group + 3)`.
+Every direct spelling folds to `(group + 2e) + 2/+3`, two DEST_ADDR givs
+that combine_givs merges and reduces; through the helper the sums stay in
+registers, DEST_REG givs are never combined, and each is "not worth
+while". Alone that gives 1931; with the low bits in their own variable
+before the retained bit (`low = progress & 127U; progress &= 128U;
+retained_flag = (u8)progress;`, the original's order and u8 truncation)
+1907. Left in that body: the original spills ability_index (+100), keeps
+the counter byte address in r7 and one 128 constant in r9 (set before the
+`& 128`, used by `threshold | 128`); the candidate has ability_index in r6,
+the address in r9 and the 128 in r3. A mask variable is substituted by cse.

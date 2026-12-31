@@ -48,7 +48,22 @@
  *   volatile store 327, the pointer taken before the flags store 371, one
  *   pointer for flags and index 368, a u8 flags temporary 13, `menu->count >
  *   menu->index` 380, other loop shapes 359-472. diag prio on every pseudo of
- *   the block (LA_REFS 1/20, LA_LEN 1/50, LA_GLOBAL): nothing below 4
+ *   the block (LA_REFS 1/20, LA_LEN 1/50, LA_GLOBAL): nothing below 4;
+ *   2026-12-31 (lane 34): a scratch agbcc that moves pseudo 800's REG_DEAD
+ *   note from the store (insn 1721) to any insn after the count's address
+ *   insn (12807, 12880 or the compare 12808; MOVE_DEAD knob in local-alloc,
+ *   diagnosis only) reproduces the function except the trailing halfword:
+ *   with 800 live across 12801 local-alloc ranks the short count address
+ *   first (r0), 800 takes r1, the 0x25F reload r0 and the 0x260 reload skips
+ *   the busy r1 to r2. So in the original the address of `menu->index` was
+ *   still live (or its death was recorded) after `&menu->count` was formed,
+ *   with no instruction left that reads it. Dropping the note entirely aborts
+ *   local-alloc. Index store or loop test through inline helpers (on the menu
+ *   pointer, `s8 *`, s16 value parameter), `for (menu->index = 0; ...)`, `0 <
+ *   menu->count`, `*p < p[1]`, count read into a local first: neutral (4) or
+ *   structurally different (judged with a size-independent diff that skips
+ *   the jump table: the score's 327-380 for helper forms are mostly
+ *   jump-table shift; c3-style helpers leave a real index reload, 15)
  * WIP-STATUS-END */
 #include "ffta/types.h"
 #include "graphics/display_control_shadow.h"
