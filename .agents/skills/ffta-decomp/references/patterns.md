@@ -428,6 +428,24 @@ constant load into the same register as `subs rX,#d` when it knows rX's value.
 | --- | --- | --- |
 | 0x080BF7C4 (1,516 B): `ldr r0,=0x20E` then a fresh `movs r4,#129; lsls r4,#2` (0x204), where the candidate had `ldr r4,=0x20E` and `subs r4,#10` | Does an earlier arm that the original cross-jumps into a shared tail contain the tail's code itself? Writing the phase restore inline in that arm (with its own block-local pointer) instead of `goto` to the shared restore added the deleted copy's reloads (r3, r4), so the next reload wrapped to r0 | Reusing the function-scope `phase` pointer in the inline copy gave the copy different registers, so cross-jumping merged only part of it (28 bytes longer). Statement order, local index/position pointers and local types in the affected block did not change the reload register |
 | 0x0801BDBC: two constant-zero stores into high registers (`movs r0,#0; mov r9,r0; mov r8,r0` in the original, a second `movs r6,#0` in the candidate) | Do other constant stores sit between them? `xs = 0; xe = 0; zs = 0; ze = 0;` interleaves a stack store and gives a fresh reload; the order `xs; zs; xe; ze` (the two register variables last) lets the second store reuse r0 (168 -> 48 with the other fixes) | |
+| 0x08046A4C (12,756 B, lane 31): the original rotates reloads through r7 as well (16 of its `ldr rX,[sp,#72]` slot reloads use r7), the candidate never does | Which registers are in the function's spill set? `finish_spills` builds `spill_regs` once, for the whole function, from every register any insn needed as a reload register (`used_spill_regs`), and the round-robin walks that list. One register more or less in the set shifts the reload of every later insn. Count the reload registers per register on both sides (`grep 'ldr.*\[sp, #N\]'` for a spilled parameter is a good probe); a register used by the original and never by the candidate means some insn of the original needed it (all lower registers live). Find that insn by looking where the original uses the register as a temporary in a high-pressure loop (0x08046A4C: state 9's roster scan, `ldrh r7,[r5]` / `mov r7,r8`) | Fixing that loop alone (block locals, an s32 counter) put r7 in but took r4 out (it had been spilled in the old loop), and other states regressed: the set has to match as a whole. A scratch agbcc with a `SPILL_ADD` knob in `finish_spills` (diagnosis only, not in the tree) shows the effect: 2160 -> 2061 per-state with r7 added |
+
+## Address sums: field access versus flat offsets
+
+`*(u8 *)((u32)p + k * i + C)`, `p[k * i + C]`, `(p + k * i)[C]` and an inline
+returning `p + k * i` all expand alike: memory_address builds
+`(plus (mult i k) p)`, so the sum takes the product's register
+(`ldr r1,[r0]; movs r0,#k; muls r0,r2; adds r0,r0,r1`) and C is added before
+the stored value is read. A field of an overlay structure,
+`((struct Area *)p)->rows[i].field`, goes through get_inner_reference:
+the variable part becomes `p + k * i` with the base first (the sum keeps p's
+register: `ldr r0,[r0]; movs r1,#k; muls r1,r2; adds r0,r0,r1`), and the
+constant part stays a bit position that emit_move_insn legitimizes after the
+value has been loaded (`adds rA,rA,rB; ldr r0,=value; ldrb r0,[r0]; ldr
+r3,=C; adds rA,rA,r3; strb r0,[rA]`). Read the operand order of the add and
+where the value load sits to tell the two apart (0x08046A4C, lane 31: the
+slot state byte at context + 204 * slot + 0x987, and the 36-byte learned
+rows at +0x694).
 
 ## CSE equivalence paths (diagnostic)
 
