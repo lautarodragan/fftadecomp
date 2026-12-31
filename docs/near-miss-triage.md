@@ -882,3 +882,24 @@ original's {r0-r5, r7}) gives 2096: 40 states improve (1: 102 -> 75, 37:
 6 and 21 regress. Those states were tuned under the candidate's rotation,
 so the next step is to find what puts r5 in the original's set with that
 loop form, then retune 86/5/48/40 with the original's rotation.
+
+## Lane 33 (2026-12-31)
+
+0x0800E268 went from 89 to 28 (plain C, still in undone/, 492 bytes). The
+original's row body copies the left edge from r8 into r1 and adds through the
+copy (`mov r1, r8; adds r0, r1, r0; ...; adds r1, r1, r0`). Forcing the
+original's global registers with the diagnostic compiler (`RA_FORCE`) on the
+89 form fixed the loop layout but not the body, so the missing live value is
+that body-local copy: it takes r1, the span base r2 and the row address r3,
+which leaves left a high register and pushes frame_count onto the stack. A
+plain copy is removed by cse2; an inline helper `Offset(u16 v, s16 left)`
+called per store re-extends the already sign-extended edge, and combine
+(after cse2) turns that into a move, so the copy stays and is born after the
+address and the loaded field. With it the loop and its body are exact. The
+statement order of the coordinate block (540 orders and spellings scanned)
+and two tail changes give the rest: the countdown decrement through an s32
+temporary (no 0xFFFF constant shared with the frame compare) and the
+plain-frame duration reads through a block-local `const Frame *`. Left: y's
+narrowing and the reload registers of the sums, the restart store's address
+(the original reuses r2 from the frame increment) and one ip reload in the
+0x8000 flag store.
