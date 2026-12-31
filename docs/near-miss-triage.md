@@ -1081,3 +1081,13 @@ loop, and their size and reload counts moved everything after them.
 Measured with a size-independent diff (pc-relative literal offsets and
 branch targets normalized, per state) so that shifted code does not hide
 progress: 189 -> 81 (whole-loop inline) -> 53 -> 15 -> 0.
+
+0x0806D664's plain-C alternative (undone/0806D664.nopin.c) is now plain C
+with no asm at all, 291 -> 213: the two `ldrb` asm statements as field
+reads, the state parameter used directly (the state_input/state copy pair
+cost a `mov r9, r8`), and in case 21 `label_index = label_base +
+Zero(item)`, which keeps the 0x2AF label base a one-use constant at loop
+time so loop.c leaves it in the reward-row loop (life 4 against 47 insns
+with a call had hoisted it). Next there: the original's constant copy
+(`adds r4, r1, #0` before the suffix load), then the duplicate dialog-wait
+cases 81/103 that cross-jump here.
