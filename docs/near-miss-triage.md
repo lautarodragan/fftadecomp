@@ -758,3 +758,34 @@ the constant takes r1. AGBCC_QTY_DUMP shows no quantity overlapping it, so
 neither priority nor declaration order moves it. Tried without change: for/
 while/for(;;) spellings of the loop, an inline helper (worse: 351/393),
 the coordinate temporaries' types and order.
+
+## Lane 30 (2026-12-31)
+
+0x080B8414 stays at 4 (the 3 instructions of case 4's index reset and the
+trailing halfword). The qty dump puts the address pseudo of
+`menu->index = 0` (800) alone in its life (block 75, birth 38, death 40;
+LA_GLOBAL shows conflicts {r3, sp} only), so local-alloc and global-alloc
+both give it r0; the original's r1 needs a quantity holding r0 across that
+insn or a register suggestion. The expander does create a constant pseudo
+(799 = 607) that combine folds. A scratch build of the diagnostic compiler
+that refuses that single combination (`COMB_NO=<insn uid>` in
+try_combine; not in the tree) ties 799 to 800 and gives
+`ldr r0; adds r0, r6, r0`, so "the constant stayed in its own pseudo" is
+not enough by itself: the constant would also have to live past the add,
+or 800 would have to be a register that already has a quantity (set
+twice, or not local). Every address and value spelling tried leaves the
+RTL unchanged (undone/index.json); the prio switches on every pseudo of the
+block give nothing below 4.
+
+0x0800E268 went from 113 to 89 (plain C, still in undone/): the frame count
+is the halfword at +0x294 (the original forms the offset as `movs #165;
+lsls #2`; the old layout read +0x296 from the pool), and every placed-frame
+read goes through one function-scope pointer assigned at each use. That
+pointer is set three times, so it is a global pseudo that local-alloc
+cannot tie to the dying offset; reload copies sl into r2 and the pointer
+lands in r3 (`mov r2, sl; adds r3, r2, r0`), as in the original, in the head
+and both tail reads. The head is now exact up to the coordinate sums. Left:
+the narrowing of x is split around y's sum in the original (`lsls r1` right
+after x's add, `asrs r1; mov r8, r1` after y's), left in r8, ranges in r7,
+the row in r3, and the original's loop entry (`count > 0`, `b.n` into the
+checks; 508 bytes against 492).
