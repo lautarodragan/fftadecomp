@@ -789,3 +789,46 @@ the narrowing of x is split around y's sum in the original (`lsls r1` right
 after x's add, `asrs r1; mov r8, r1` after y's), left in r8, ranges in r7,
 the row in r3, and the original's loop entry (`count > 0`, `b.n` into the
 checks; 508 bytes against 492).
+
+## Lane 31 (2026-12-31)
+
+0x080B8414 stays at 4. The original's `ldr r0,=0x25F; adds r1,r6,r0` needs
+r0 free at the address insn of `menu->index = 0`. A block pointer used for
+the store and the loop (371), an s32 mirror of the index (473) and the
+loop as `if` + `do while` (460) are all worse. Nothing new is live in r0
+in the original there either: r0 holds `flags | 3` until the flags store,
+then the count load.
+
+0x08046A4C, per-state diff (casediff, default counted once) 2346 -> 2103,
+SCORE 2996 -> 3220. SCORE follows the jump-table words, which move with
+the body size, so judge this function by the per-state diff. The whole-function
+hunk count is also unreliable once blocks move, because difflib pairs
+unrelated 90-instruction runs.
+
+- set_state as a field access (`((struct ProgressionSlotArea *)ctx)->
+  slots[slot].state`). The original's store tail is `ldr r0,[r0]; movs
+  r1,#204; muls r1,rS; adds r0,r0,r1; [value load]; ldr rC,=0x987; adds
+  r0,r0,rC; strb`: context first in the sum, and the 0x987 part added after
+  the stored value is read. Only the field path (get_inner_reference, bit
+  position legitimized by emit_move_insn) produces that. Every flat
+  spelling expands as (204*slot) + context. The learned rows at +0x694 are
+  36-byte structures for the same reason.
+- State 58 with both arms written out (the original keeps two store tails),
+  state 29's row reset on a block s32 (the original reverses that loop),
+  and states 9 and 29 with signed counters (the original's blt/bge/ble).
+- The main remaining cause is the reload rotation's spill set. finish_spills
+  builds one `spill_regs` list for the whole function from every register
+  any insn needed for a reload. The original's list is {r0-r5, r7}: r7
+  serves 16 of its slot-parameter reloads, the candidate's never. A scratch
+  agbcc (scratchpad L31/cc/work, `SPILL_ADD=7` and `SPILL_LOG=1` in
+  finish_spills/find_reload_regs; diagnosis only, not in the tree) takes the
+  current candidate from 2103 to 1979 per-state with r7 added. In the
+  original, r7 is the reload register inside state 9's roster scan
+  (counter r1, count r2, record-id address r5, stride r4, list base r8).
+  Writing that loop with a block s32 counter reproduces it exactly, but
+  then nothing needs r4 any more (the old loop spilled r4/r5 for its
+  high-register values) and the total gets worse (2237). The insns that
+  force r4 and r5 into the original's set are still unknown. State 35's
+  else-branch constant reload is the only other insn of the candidate that
+  needs a register above r3 (r5, because value sits in r4 and r3 is live;
+  the original reloads into r3 there).
