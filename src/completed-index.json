@@ -19622,6 +19622,16 @@
       "upstream_source_sha256": "52b0722fc854cf914cfadbf449f7f46c3c0e61adcde3d8b7e9266da32b77d512"
     },
     {
+      "name": "CoreRegion_0004DF08",
+      "entry": "0x0804DF08",
+      "rom_offset": 319240,
+      "original_bytes": 254,
+      "kind": "c",
+      "source": "src/unknown/0804df08.c",
+      "source_sha256": "2d812f98f4cd625f1110b5e674fd39e0edbd8bf0fa7ca2fe503c7970a4ccf7a1",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreRegion_0004E008",
       "entry": "0x0804E008",
       "rom_offset": 319496,
@@ -85409,6 +85419,10 @@
     {
       "path": "src/unknown/0804de8c.c",
       "sha256": "130f5cc6798f21116bdafc9684ac7e730d1fa7890231fbb97d06add0e585a4cb"
+    },
+    {
+      "path": "src/unknown/0804df08.c",
+      "sha256": "2d812f98f4cd625f1110b5e674fd39e0edbd8bf0fa7ca2fe503c7970a4ccf7a1"
     },
     {
       "path": "src/unknown/0804e008.c",

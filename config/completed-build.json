@@ -45212,6 +45212,32 @@
       "binary_sha256": "3d2ab62d10794d5350ff4c9462e54a9882f26bcc24d6a394a4478c10a637823e"
     },
     {
+      "name": "CoreRegion_0004DF08",
+      "kind": "c",
+      "offset": 319240,
+      "size": 254,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0804df08.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "CoreRegion_0004DF08"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "CoreRegion_0004DF08",
+          "offset": 319240,
+          "size": 254
+        }
+      ],
+      "binary_sha256": "b24635a88913594c24b5dd3739948d6149ae697d4cfa2eb3f4a56667981b119d"
+    },
+    {
       "dispatch_table_bytes": 0,
       "external_symbols": true,
       "functions": [

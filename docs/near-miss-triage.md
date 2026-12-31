@@ -34,7 +34,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x08001244 | 120 | 6 | 6 / 0 / 0 / 0 / 0 | **exact** inside the object module [0x08000EC8, 0x080012BC) (`.LCn` numbering, patterns.md) |
 | 0x0806F994 | 296 | 2 | 0 / 0 / 0 / 2 / 0 | **exact** (post-store re-read through a u8 local) |
 | 0x080198D4 | 280 | 4 | 2 / 0 / 0 / 2 / 0 | 5: mask copy fixed (`(s16)glyph`), ORRS destination remains |
-| 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | unchanged |
+| 0x0804DF08 | 254 | 26 | 17 / 0 / 0 / 0 / 9 | **exact** (lane 36: combine-only zero uses keep index and following live, src/unknown/0804df08.c) |
 | 0x080B3150 | 540 | 18 | 14 / 0 / 0 / 4 / 0 | **exact** pure C (inline clear helper, returned count; second lane) |
 | 0x0801F2EC | 332 | 74 | 7 / 0 / 6 / 2 / 59 | **exact** (sibling's statement-per-partial byte assembly, macro helper) |
 | 0x080A12FC | 770 | 314 | 19 / 7 / 10 / 6 / 262 | pure C from sibling 0x080A84E8; exact since 2026-12-30 (src/unknown/080a12fc.c: `s16` target coordinates give GCSE the 173-bucket table that orders the PRE spill slots) |
@@ -985,3 +985,33 @@ the exact image. Loop shapes judged with the size-independent diff
 no-op statements on the index after the reset (`menu->index =
 menu->index`, `|= 0`, a second `= 0`, `(void)menu->index`). A self-store of the count (`menu->count = menu->count`) survives
 cse, invalidates the known index and is itself removed after reload: 10.
+
+## Lane 36 (2026-12-31)
+
+0x0804DF08 is exact in plain C (254 bytes plus 2 of trailing alignment,
+src/unknown/0804df08.c), with one disclosed lever. The diagnosis went in
+three steps. (1) With the current pointer computed before `following =
+index + 1` (the original's order), index dies at that add and takes r1;
+`MOVE_DEAD` inside the loop-top block does not help. (2) A real use of
+index after the loop (a volatile store) gives the original's whole loop
+except that index and following swap r2/r3; `RA_FORCE=25:2,26:3` on that
+form leaves only the store, and `LA_REFS=25:10` gives the order: the
+original has index live through the loop tests to the exits (so it
+conflicts with the r0/r1 time and cursor temporaries, and following,
+live to the latch, conflicts with it), and index allocated before
+following. The `mov r1, r9` reload of blend is then reused for `next`
+without any pseudo copy of blend (lane 18's hypothesis is not needed).
+(3) The use must cost nothing: `(u16)value >> 16` is folded to 0 only by
+combine (nonzero_bits), after life analysis, and combine does not shrink
+the live-at-start sets. `current + Zero(index)` in the test right after
+the loop keeps index live; recompute_reg_usage does not count the folded
+use, so index keeps 8 refs over 54 insns (priority 4444) and following
+(12/22 = 5454) still went first. `Zero(following)` in the last-keyframe
+arm lengthens following to 37 insns (3783) and gives the original's
+order. The four combinations tried are exact (pinned agbcc, trailing 2):
+Zero(index) in the post-loop test or in the loop's time-hit arm, and
+Zero(following) in either store of the last-keyframe arm or in the
+second store's address. Near misses on the way: `if (index != 2)` instead of `if
+(current != 0)` (right live range, but its compare stays: 7 off), uses in
+the loop latch (folded before flow, no effect), uses in the next==0 arm
+of the loop (34 off).

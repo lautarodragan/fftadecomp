@@ -15122,6 +15122,15 @@
       "previous_source_sha256": "130f5cc6798f21116bdafc9684ac7e730d1fa7890231fbb97d06add0e585a4cb"
     },
     {
+      "name": "CoreRegion_0004DF08",
+      "entry": "0x0804DF08",
+      "source": "src/unknown/0804df08.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegion_0004E008",
       "entry": "0x0804E008",
       "source": "src/unknown/0804e008.c",
