@@ -33781,6 +33781,16 @@
       "upstream_source_sha256": "96ac664957ac286727044ef4fa744067f77e74bc17ad38559173e0b67ecc80a1"
     },
     {
+      "name": "UpdateRosterUnitSelectionMenu",
+      "entry": "0x080B8414",
+      "rom_offset": 754708,
+      "original_bytes": 8790,
+      "kind": "c",
+      "source": "src/battle/080b8414.c",
+      "source_sha256": "2cc2bec2e394d0d659ac23121a1bce59b927311372d4298e8777ac48bb9a534b",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreClosure31_000BA66C",
       "entry": "0x080BA66C",
       "rom_offset": 763500,
@@ -68285,6 +68295,10 @@
       "sha256": "bf691c3100d1e6c1fc6676fa893c2415d0a1a8da7b5d6d6a4675b93e66ce05d1"
     },
     {
+      "path": "asm/interfaces/080b8414.s",
+      "sha256": "11adcbb6d3173ea87a12420b4752326cd38dd6a646ca1ab9060fc7a50801e289"
+    },
+    {
       "path": "asm/interfaces/080ba66c.s",
       "sha256": "f3fa048774844f86a618f1aaa37767d02ca6bad875e69814553e106a3ca6304a"
     },
@@ -75507,6 +75521,10 @@
     {
       "path": "src/battle/080b8100.c",
       "sha256": "f30897a57296ac57c974e61b6a822f43148bc34f99b4330b7bd53f6d4fa78ef9"
+    },
+    {
+      "path": "src/battle/080b8414.c",
+      "sha256": "2cc2bec2e394d0d659ac23121a1bce59b927311372d4298e8777ac48bb9a534b"
     },
     {
       "path": "src/battle/080ba818.c",

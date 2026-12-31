@@ -26507,6 +26507,15 @@
       "previous_source_sha256": "f30897a57296ac57c974e61b6a822f43148bc34f99b4330b7bd53f6d4fa78ef9"
     },
     {
+      "name": "UpdateRosterUnitSelectionMenu",
+      "entry": "0x080B8414",
+      "source": "src/battle/080b8414.c",
+      "domain": "battle",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreClosure31_000BA66C",
       "entry": "0x080BA66C",
       "source": "src/graphics/080ba66c.c",

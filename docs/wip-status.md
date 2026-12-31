@@ -7,7 +7,7 @@ Statuses are computed by the script; scores are instructions off, as
 
 | Measure | Bytes | Share of known code |
 | --- | ---: | ---: |
-| **Exact (official)** | 1,290,852 | 95.455% |
+| **Exact (official)** | 1,299,642 | 96.105% |
 | Exact + WIP C (compiles and links; not official) | 1,329,494 | 98.312% |
 
 The second row is a progress indicator only: WIP C is never counted in
@@ -34,5 +34,4 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | 0x080B351C | 3,248 | undone/080B351C.c | unverified | 386 | mixed (6 asm statements, 14 pins/constraints) | 2026-12-30 |
 | 0x080B351C | 3,248 | undone/080B351C.nopin.c | unverified | 674 | mixed (6 asm statements, 0 pins/constraints) | 2026-12-30 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | does_not_link | - | mixed (0 asm statements, 12 pins/constraints) | 2026-12-30 |
-| 0x080B8414 | 8,790 | undone/080B8414.c | unverified | 4 | plain C | 2026-12-31 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2026-12-30 |

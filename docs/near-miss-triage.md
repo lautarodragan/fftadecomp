@@ -945,3 +945,43 @@ retained_flag = (u8)progress;`, the original's order and u8 truncation)
 the counter byte address in r7 and one 128 constant in r9 (set before the
 `& 128`, used by `threshold | 128`); the candidate has ability_index in r6,
 the address in r9 and the 128 in r3. A mask variable is substituted by cse.
+
+## Lane 35 (2026-12-31)
+
+0x080B8414 is exact in plain C (8,790 bytes, src/battle/080b8414.c). The
+invisible use lane 34 located is the index reset on the loop's entry path.
+Case 4's search loop tests the end at the top and resets the index there:
+
+```c
+menu->index = 0;
+for (;;) {
+    if (menu->index >= menu->count) {
+        menu->index = 0;
+        break;
+    }
+    if (!func_08099560(menu->parent, menu->units[menu->index]))
+        break;
+    menu->index++;
+}
+```
+
+On the entry path the test runs right after `menu->index = 0`, so its arm
+stores the same zero through the same address. CSE keeps that store (it
+sits after the conditional jump, in its own block), which keeps pseudo 800
+live past `&menu->count`; local-alloc then gives the count address r0 and
+800 r1, as with lane 34's MOVE_DEAD. After reload the store writes the
+value just stored and is gone by the greg dump (reload_cse_regs, the no-op
+store case), and jump2 threads the entry test straight to the pop, so the
+store leaves no instruction. The `while (index < count) { ...; index++; if
+(index >= count) { index = 0; break; } }` shape compiles to the same loop
+body but has no reset on the entry path. `do { ... } while (1)` and
+`for (menu->index = 0; ; menu->index++)` with the same top test also give
+the exact image. Loop shapes judged with the size-independent diff
+(lane 34's nd.py): `for` plus `goto found` past a reset after the loop, 13
+(the loop hoists `&menu->index` into a preheader copy, which also gives
+800 r1, but the copy stays); a guard `if (menu->count > 0)`, 6; neutral
+(4): guards `if (menu->index < menu->count)`, `for (menu->index = 0; ...)`,
+`!(index >= count)`, `(s32)` casts, bit-field index/count of type s8, and
+no-op statements on the index after the reset (`menu->index =
+menu->index`, `|= 0`, a second `= 0`, `(void)menu->index`). A self-store of the count (`menu->count = menu->count`) survives
+cse, invalidates the known index and is itself removed after reload: 10.

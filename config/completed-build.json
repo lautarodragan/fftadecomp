@@ -78922,6 +78922,33 @@
       "binary_sha256": "23503559aa73f0a5d98ff8b79616b8203b7d530a113217decc662c3519504056"
     },
     {
+      "name": "UpdateRosterUnitSelectionMenu",
+      "kind": "c",
+      "offset": 754708,
+      "size": 8790,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/battle/080b8414.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080b8414.s",
+      "external_exclude_symbols": [
+        "func_080B8414"
+      ],
+      "trailing_alignment_bytes": 2,
+      "functions": [
+        {
+          "name": "func_080B8414",
+          "offset": 754708,
+          "size": 8790
+        }
+      ],
+      "binary_sha256": "41244066efb32de43498f441b908f8f280435cf6d2cf37837702db7734f0fb86"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"

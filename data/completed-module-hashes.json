@@ -17673,6 +17673,12 @@
       "sha256": "23503559aa73f0a5d98ff8b79616b8203b7d530a113217decc662c3519504056"
     },
     {
+      "name": "UpdateRosterUnitSelectionMenu",
+      "rom_offset": 754708,
+      "original_bytes": 8790,
+      "sha256": "41244066efb32de43498f441b908f8f280435cf6d2cf37837702db7734f0fb86"
+    },
+    {
       "name": "CoreClosure31_000BA66C",
       "rom_offset": 763500,
       "original_bytes": 100,
@@ -33567,8 +33573,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "89791bd770d639038075636dd633dcc3686b75a11833a3856c0fd2521f301a2d",
-  "function_table_sha256": "4ddcec43c9da85292aaae9e49aa557c2dd374130c5d3b963a9928c16c1c01ce5",
-  "function_range_count": 5880,
+  "module_set_sha256": "d7528baf767f5f1176d04782faecb20b5f8ed6f31ba7f303f53269ae3d594a01",
+  "function_table_sha256": "0d04cd14e60bbf611a99b9809ef99f11096162094b8bd3424dccb4d26d2ff298",
+  "function_range_count": 5881,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

@@ -9,7 +9,7 @@
   "new_import_original_bytes": 0,
   "total_attributed_import_functions": 2582,
   "total_attributed_import_original_bytes": 813276,
-  "published_completed_original_bytes": 1293400,
+  "published_completed_original_bytes": 1302190,
   "not_credited_candidates": 0,
   "whole_image_verified": true,
   "entries": [
@@ -42508,7 +42508,7 @@
       "binary_sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "published_completed_modules": 5594,
+  "published_completed_modules": 5595,
   "whole_image_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "validation_report": "completed-build-validation.json",
   "publication_note": "December 3 reconstruction snapshot folded into the master selection; attributed upstream imports are counted from the integrated source index. No new upstream fetch.",
