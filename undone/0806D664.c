@@ -32,7 +32,25 @@
  *   adds r4, r4, r1`; Zero() on the suffix or the sum did not change it. The
  *   later differences are the cross-jumped duplicate dialog-wait cases (81
  *   and 103 merge here; separate in the original) and the reload rotation of
- *   the r8 state stores, then case 121
+ *   the r8 state stores, then case 121 2026-12-31 (lane 38): plain-C
+ *   alternative 213 -> 25. Case 121: the controller cell address as one
+ *   pointer variable read through for every access (r9; each read a fresh low
+ *   temporary); the item_window offset written `0x1690 | Zero(*cell)` so cse
+ *   cannot fold it (kept in r4 across RenderWindowStep, then `adds r4, #16`);
+ *   y read through the variable that held its offset (no shared 0x16A1
+ *   constant for DrawTextTiles); x read through an inline helper with `offset
+ *   + 16` as its argument. Case 100: the price address as its own pointer
+ *   instead of a reused working_address; with that the shared category
+ *   variable takes r7, state r8, the cell r9 and item_vram sl, which fixes
+ *   the reload rotation of the r8 state stores and the 81/103 cross-jump
+ *   (they now share case 121's r4 store tail). Diagnosis:
+ *   GR_LOG/RA_FORCE/LA_REFS with the diagnostic agbcc (RA_FORCE category:7
+ *   state:8 cell:9 item_vram:10 gave 57). Left (25): case 21 constant copy
+ *   (`ldr r1; adds r4, r1, #0; ldrb r2; adds r4, r4, r2`, ours `ldrb r4; ldr
+ *   r1; adds r4, r4, r1`; Zero() variants on the base or suffix do not change
+ *   it), case 121's x read (`adds r0, r4, #0; adds r0, #16` where the
+ *   original advances r4 in place; with `offset += 16` the reload rotation
+ *   after FillTiles is 3 steps behind the original), and two load orders
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
