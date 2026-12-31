@@ -292,10 +292,10 @@
       "original_bytes": 8740,
       "module": "CoreRegion30_000B5A08",
       "source": "undone/080B5A08.c",
-      "source_sha256": "f55eb97a84e953f29ed10b0553c1a341e3f72e971de14846dc05a4d66f206a2f",
+      "source_sha256": "1e20722abc6dbabd71034c2c2de74287160113a92d97664bf2ac5e0caa103818",
       "status": "unmatched_candidate",
-      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; five callee names still lack bindings (link fails)",
-      "tried": "none in this tier",
+      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; it links now but is 92 bytes long and far from the original (3118)",
+      "tried": "2026-12-31 (lane 37): the five unbound callees bound from the original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection 0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea), PollDirection 0x080A82C0, QueryCursorUnitFlags 0x0809DE00, NotifyWorkspaceEnded 0x0802D714; state 12 calls 0x080231AC then 0x0802D714 in the original, so RunDisplaySetup is rebound to 0x080231AC (it was 0x0802D714). First measurement: 3118 off, 8832 of 8740 bytes",
       "quick_match_args": [
         "--sup",
         "undone/bindings/080B5A08.s"

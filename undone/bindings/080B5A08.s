@@ -69,7 +69,7 @@
 .global ResetManagedHalfwords
 .thumb_set ResetManagedHalfwords, 0x8029515
 .global RunDisplaySetup
-.thumb_set RunDisplaySetup, 0x802d715
+.thumb_set RunDisplaySetup, 0x80231ad
 .global ServiceManagedResult
 .thumb_set ServiceManagedResult, 0x8025465
 .global SetContextFlag
@@ -90,3 +90,13 @@
 .thumb_set TestPairCode, 0x80b5519
 .global VisitContext
 .thumb_set VisitContext, 0x8099841
+.global AdvanceListSelection
+.thumb_set AdvanceListSelection, 0x80b50f1
+.global NotifyWorkspaceEnded
+.thumb_set NotifyWorkspaceEnded, 0x802d715
+.global PendingArea
+.thumb_set PendingArea, 0x80b5921
+.global PollDirection
+.thumb_set PollDirection, 0x80a82c1
+.global QueryCursorUnitFlags
+.thumb_set QueryCursorUnitFlags, 0x809de01
