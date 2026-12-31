@@ -72,7 +72,12 @@
  *   16` / `x >> 16` 113; the loop as a static inline DrawShape(shape, x, y,
  *   ranges) with s32 sums: 492 bytes and the original's loop layout but
  *   frame_count in sl (no spill) and left in r6 (113), the sums as call
- *   arguments 125
+ *   arguments 125; an s16 `left = x` assigned right after x's sum, before y's
+ *   (`x += state->x; left = x; y = (s16)dy; y += state->y;`): 492 bytes and
+ *   the original's loop entry (`count > 0`, `b.n` into the checks) without a
+ *   helper, but like the helper one live value short (frame_count in sl, no
+ *   spill, no 4-byte frame; plain in r8, placed in r9) 121; the same left
+ *   declared s16 at the old position 89 (unchanged)
  * WIP-STATUS-END */
 /* func_0800E268: [0x0800E268, 0x0800E454), 492 bytes; unmatched candidate.
  * The shape-table version of src/unknown/0800e1a0.c (same span state, kind
