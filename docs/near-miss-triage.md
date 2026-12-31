@@ -852,7 +852,7 @@ adds r0,r6,r0`) and grows the frame by 4. So in the original the address
 register r1 is itself a reload register (or another reload of that insn
 took it) and the frame did not grow; no source shape tried produces that.
 
-0x08046A4C, per-state diff 2103 -> 1948 (SCORE 3220 -> 2621). The
+0x08046A4C, per-state diff 2103 -> 1932 (SCORE 3220 -> 2650). The
 candidate declared every local at function scope. A variable used by
 several states is one global pseudo, so its merged live range and refs
 decide its register everywhere: state 35 kept index in r7 across its call
@@ -866,7 +866,8 @@ both loops), +80 any_learned, +84 unit_job, +88 ability_group, +92
 ability_count, +96 learned_count, +100 ability_index, +104/+108 the
 roster and equipment increments. Declaring state 29's variables in that
 order and counting the row reset with roster_index matches the slots up
-to +84 (1965 -> 1948). Left in state 29: the original's ability loop is
+to +84 (1965 -> 1948). Block-local context (states 0, 5, 40) and mode
+(state 5), where the state assigns them before any use: 1948 -> 1932. Left in state 29: the original's ability loop is
 neither strength-reduced nor reversed, so ability_group, ability_count and
 ability_index are spilled there; loop.c combines the candidate's two
 dest-address givs (combined benefit 11, 56 insns) and reduces them.
