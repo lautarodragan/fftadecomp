@@ -1015,3 +1015,20 @@ second store's address. Near misses on the way: `if (index != 2)` instead of `if
 (current != 0)` (right live range, but its compare stays: 7 off), uses in
 the loop latch (folded before flow, no effect), uses in the next==0 arm
 of the loop (34 off).
+
+0x08046A4C, per-state diff 1907 -> 1877 (SCORE 2635 -> 2605), all in
+state 29. The row reset ORs the literal (`.unit |= 0xff`; through the
+function-scope `unset` variable the 0xff took r8 and the counter r3, the
+original has the counter in r2, 0xff in r6 and the zero in r3): 1891.
+any_learned = 0 after unit_job, the original's store order: 1886. The
+equipment halfword and the progress counter address through inline helpers
+that keep the base sum first (`unit_halfword(2U * e, unit + 42)`,
+`unit_byte(ability_index, (u8 *)unit + 64)`), as lane 34's pair-byte
+helper: the original's `adds r0,#42; adds r0,r0,r1` and `adds r0,#64;
+adds r7,r0,r6` shapes, 1877. Forcing the three pseudos lane 34 named
+(`RA_FORCE` ability_index spilled, the counter address r7, the 128 constant
+r9) changes the diff by at most 1 and grows the frame, so they are not the
+rest of state 29; its first difference is now the reload register of the
+0x4c4 constant before the CpuSet call (candidate r2, original r0, which also
+makes the original recompute `add r0, sp, #28` for the argument), i.e. the
+reload rotation entering the state.
