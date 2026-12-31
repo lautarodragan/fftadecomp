@@ -899,7 +899,12 @@ address and the loaded field. With it the loop and its body are exact. The
 statement order of the coordinate block (540 orders and spellings scanned)
 and two tail changes give the rest: the countdown decrement through an s32
 temporary (no 0xFFFF constant shared with the frame compare) and the
-plain-frame duration reads through a block-local `const Frame *`. Left: y's
-narrowing and the reload registers of the sums, the restart store's address
-(the original reuses r2 from the frame increment) and one ip reload in the
-0x8000 flag store.
+plain-frame duration reads through a block-local `const Frame *`. That
+commit stopped at 28; the rest closed it (src/unknown/0800e268.c, exact).
+agbcc's Thumb port has no scheduler, so the original's x narrowing split
+around y's sum is a split in the source (`x <<= 16; ...; left = x >> 16`),
+and the top of the shape is read into a local before `y = (s16)y - top`.
+The restart store is written in each arm (`state->frame = 0` for flag 2 and
+in both duration arms): CSE keeps &state->frame in r2 and the zero in r4 on
+every path, and jump2 cross-jumps the copies and the two 999 tests into the
+ROM's shared tails.

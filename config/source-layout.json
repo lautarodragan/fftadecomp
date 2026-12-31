@@ -4151,6 +4151,15 @@
       "previous_source_sha256": "05919ee9e1fec575aa11d1ec302cc0d74d2a60efa48f0330fba71ab3957d66b8"
     },
     {
+      "name": "func_0800E268",
+      "entry": "0x0800E268",
+      "source": "src/unknown/0800e268.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "func_0800E454",
       "entry": "0x0800E454",
       "source": "src/unknown/0800e454.c",

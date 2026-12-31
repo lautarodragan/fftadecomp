@@ -12638,6 +12638,31 @@
       "binary_sha256": "a55e289abd2cdd1f45a49d074974736d7b92ea529b168430c786e31336bd9664"
     },
     {
+      "name": "func_0800E268",
+      "kind": "c",
+      "offset": 57960,
+      "size": 492,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0800e268.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_exclude_symbols": [
+        "func_0800E268"
+      ],
+      "functions": [
+        {
+          "name": "func_0800E268",
+          "offset": 57960,
+          "size": 492
+        }
+      ],
+      "binary_sha256": "4c12dd4dc2c586b831556647407f245f9ee4dbe4c63d93eb5f25eeab0ced44db"
+    },
+    {
       "name": "func_0800E454",
       "kind": "c",
       "offset": 58452,
