@@ -5,8 +5,8 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 744 instructions off by SCORE (per-case diff 459), 40
- *   bytes short (cases 6, 9 and 10 are 4, 4 and 34 bytes short): what is left
+ * Blocker: plain C, 760 instructions off by SCORE (per-case diff 445), 32
+ *   bytes short (cases 6, 9 and 10 are 4, 4 and 30 bytes short): what is left
  *   is mostly global register allocation. The gcse pseudo for &program_index
  *   (refs 24, live length 528; it spans cases 6, 9 and 10) has priority
  *   4*24/528 = 0.182 and is allocated before case 10's FindPendingTarget
@@ -149,7 +149,16 @@
  *   DirectionFromDelta byte as signed), BuildCoordinateList declared with an
  *   s8 direction (the original caller sign-extends the argument; the matched
  *   callee reads it only as (s8)direction), the next selector as an if/else
- *   with a store per arm 758 -> 744 (per-case 475 -> 459)
+ *   with a store per arm 758 -> 744 (per-case 475 -> 459); the member refresh
+ *   loops of cases 30 and 10 (cancel area) with the count and list read into
+ *   locals, tested, and copied into the loop variables inside the test (the
+ *   original's `adds r5, r1, #0; adds r4, r0, #0` after the branch): case 30
+ *   exact, per-case 459 -> 445 and 8 more bytes (8700 -> 8708 of 8740), but
+ *   SCORE 744 -> 760 (branch targets and registers after case 30 shift:
+ *   register 227 -> 244, branch_target 171 -> 193, inserted_or_deleted 254 ->
+ *   229). Neutral or worse: an inline helper taking (members, count) (742,
+ *   the copies coalesce), a while loop, a for loop over record->members[i]
+ *   (793)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
