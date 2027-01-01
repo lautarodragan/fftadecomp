@@ -106,7 +106,41 @@
  *   are 178, 1570 and 1885/1889, all outside the loops with r3 free (it is
  *   the first free call-used register), and no insn in the function lacks a
  *   free low register, so nothing kicks the ID; one variable for the raw
- *   choice byte and the ID (raw_choice == ability) is byte-identical (211)
+ *   choice byte and the ID (raw_choice == ability) is byte-identical (211);
+ *   lane 67 (diagnosis, no score change): GR_LOG shows the candidate already
+ *   has one reload kick per enumeration loop: global alloc first gives the ID
+ *   array base (pseudo 425/533) r2, reload takes r2 as the reload register of
+ *   the scene load and the 0x1d0c add, and retry_global_alloc moves the base
+ *   into ip; the original's `mov ip, r4; mov sl, r6` mode 5 preheader is a
+ *   hoisted zero-flags pseudo in sl (set between `enum_base = enum_out` and
+ *   `row = list->rows`; reload_cse turns `movs sl, #0` into a copy of the
+ *   zero index) with the base in ip and the definitions table on the stack:
+ *   reproduced exactly by `zf = 0` there plus dropping the early mode 5 scene
+ *   read (295: the count then takes r3 and the ID r2 everywhere); slot
+ *   layout: the original has ten slots (0x504-0x528) with 0x51c and 0x528
+ *   never referenced and mode 0's kicked cursor at 0x520 (candidate 0x51c),
+ *   so reload kicks two more slot-needing pseudos whose stores are all
+ *   deleted (the scene-chain pseudos kicked from r0 fit); with block-local
+ *   IDs (RA_KICK on the three IDs and the scene loads) the ID slot comes out
+ *   at 0x524 as in the original (195, +20 bytes, the ID array base then
+ *   spilled); SPILL_LOG with block-local IDs: after the one free register the
+ *   next spill choices are the scene value (r0) at the scene load and the ID
+ *   (r2) at the 0x1d0c add, so one more low-register occupant through the
+ *   loop body would reproduce the kicks; an occupant with an equivalent
+ *   constant (RA_FORCE on a hoisted zero into r1) is kicked alone instead
+ *   (210); RA_FORCE definition pointer r2 / ID r1 on the block-local-ID
+ *   version: 207 (mode 2 31). Not better: availability read as `(available +
+ *   64)[index]`, `availability[index + 64]`, `*(availability + 64 + index)`,
+ *   `(&availability[64])[index]` (217, `adds r0, id, r0` first) or two
+ *   pointer variables (211, tied), `u32 off1 = 0x1d0c`/`off2 = 0x1134` block
+ *   locals with byte-offset casts (211-228: cse folds them), plain
+ *   `row->flags = 0` in modes 2/3/5 (226: the hoisted zero takes ip, the ID
+ *   array base is spilled) or mode 5 only (213), a function-scope
+ *   zero_row_flags (243), one scene pointer per iteration for both scene
+ *   reads (323: no REG_EQUIV across the row stores, stored to a slot), the
+ *   mode 5 scene copy used for row_ids instead of availability (225),
+ *   LA_GLOBAL on the scene-chain pseudos (unchanged), function-scope
+ *   availability pointers (211/213)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
