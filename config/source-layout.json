@@ -20522,6 +20522,15 @@
       "previous_source_sha256": "b0de3cd8144fe78e6d1cc36919863d5769989e7afd27ac05b534cfc90b745ca9"
     },
     {
+      "name": "CoreScene34_0007C28C",
+      "entry": "0x0807C28C",
+      "source": "src/ui/abilities/0807c28c.c",
+      "domain": "ui/abilities",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreScene34_0007C7E8",
       "entry": "0x0807C7E8",
       "source": "src/unknown/0807c7e8.c",

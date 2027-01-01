@@ -26263,6 +26263,16 @@
       "upstream_source_sha256": "98d1a714c1d29303f3b7e305f81dc82acc523938228ef1861fb9ca8295490a09"
     },
     {
+      "name": "CoreScene34_0007C28C",
+      "entry": "0x0807C28C",
+      "rom_offset": 508556,
+      "original_bytes": 1372,
+      "kind": "c",
+      "source": "src/ui/abilities/0807c28c.c",
+      "source_sha256": "84f56a3db45cdf5e13ebf5c35c31d8aafa77719bcd4be236860ee603da5f1fcc",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreScene34_0007C7E8",
       "entry": "0x0807C7E8",
       "rom_offset": 509928,
@@ -66989,6 +66999,10 @@
       "sha256": "bc9978e2bd828c5e604de56f057e815691b1c685491f15def1e0199d93bacf36"
     },
     {
+      "path": "asm/interfaces/0807c28c.s",
+      "sha256": "de9e0dac197a39edd9099f891330d2fc8f902dd5b02cc8f03e60746b2289aeba"
+    },
+    {
       "path": "asm/interfaces/0807c7e8.s",
       "sha256": "8a617de9b6bc94697e47b92cda74239ce2ddf0e7f7548a1e9ed74704210e8212"
     },
@@ -80467,6 +80481,10 @@
     {
       "path": "src/ui/abilities/0807b928.c",
       "sha256": "3ae37188e538b2ea4a404abe03b50dbde95bcd82b4159a42a48828513bc1e980"
+    },
+    {
+      "path": "src/ui/abilities/0807c28c.c",
+      "sha256": "84f56a3db45cdf5e13ebf5c35c31d8aafa77719bcd4be236860ee603da5f1fcc"
     },
     {
       "path": "src/ui/graphics/08053e4c.c",

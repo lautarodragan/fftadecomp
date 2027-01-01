@@ -61127,6 +61127,29 @@
       "binary_sha256": "8275443916320811bbbc9296d1a7b8c53c8d7a1b6451bd6f807fec0a2dfdeafd"
     },
     {
+      "name": "CoreScene34_0007C28C",
+      "kind": "c",
+      "offset": 508556,
+      "size": 1372,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/ui/abilities/0807c28c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0807c28c.s",
+      "functions": [
+        {
+          "name": "BuildAbilitySelectionRows",
+          "offset": 508556,
+          "size": 1372
+        }
+      ],
+      "binary_sha256": "c58d3c7e55883162c35b1c14253c02b8d970bc5aba807b8756c2bf79879c9ebb"
+    },
+    {
       "name": "CoreScene34_0007C7E8",
       "kind": "mixed",
       "offset": 509928,

@@ -13683,6 +13683,12 @@
       "sha256": "8275443916320811bbbc9296d1a7b8c53c8d7a1b6451bd6f807fec0a2dfdeafd"
     },
     {
+      "name": "CoreScene34_0007C28C",
+      "rom_offset": 508556,
+      "original_bytes": 1372,
+      "sha256": "c58d3c7e55883162c35b1c14253c02b8d970bc5aba807b8756c2bf79879c9ebb"
+    },
+    {
       "name": "CoreScene34_0007C7E8",
       "rom_offset": 509928,
       "original_bytes": 2648,
@@ -33639,8 +33645,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "1655bd2a0714036dfa64443248b55ddb55549ae16b4928e7d45522ec5555b890",
-  "function_table_sha256": "4cef12a969611f8f6cb3e7729572b937f83847b0bf61fa9eace33f941127340f",
-  "function_range_count": 5892,
+  "module_set_sha256": "750fce27de3aca5e15c0a059c73d3134b1401c90de1e61ee71a8edb9aae6dc4d",
+  "function_table_sha256": "35bb63513a2f23e61b00f5c4953e39cbf7efefb7d6daf20c6cb9a4b2b0ee13d7",
+  "function_range_count": 5893,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }
