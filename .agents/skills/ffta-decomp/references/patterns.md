@@ -678,3 +678,18 @@ undone/) from a first draft 1637 off to 258.
 | A conditional bank pointer whose arms each load the base and the index and differ only in the offset constant, joined before `adds r1, r7` (cross-jumped after reload) | The swap written in each arm through an inline helper that takes the offset (`if (owner == 5) swap_words(0x1ee4, a, b); else swap_words(0x1940, a, b);`): a folded `data + 0x1ee4` literal is one `ldr` instead of base + offset | The base still loads after the index in the candidate (register order) |
 | A `(s8)` test on a byte whose arithmetic uses the unsigned load (`ldrb r0, [r2]; movs r1, #0; ldrsb r1, [r2, r1]; cmp r1, #17; ...; subs r0, #2`) | A `u8` field and local compared through `(s8)height` casts; an `s8` local loads once with `ldrsb` | |
 | A result check duplicated at the end of one branch (`ldr r2, [sp, #140]; cmp r2, #6` after the first branch and again after the last) and two identical calls kept apart | Does that branch end with its own `if (result == 6) ...; break;`? One shared check after the if/else lets jump2 cross-jump the two calls | |
+
+## Local-alloc versus global pseudos and reduced loop counters (lane 52)
+
+Levers that took 0x0808D624's state 19 from 80 off (8 bytes long) to exact.
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A value computed once in a straight-line block lands in r7 while call-crossing block-locals fill r4-r6 and r8-r10 (the candidate puts it in r5 and pushes another local into r8) | local-alloc never hands out r7 here (no quantity of the function gets phys 7), so an r7 value is a global pseudo. Check with agbcc_diag `LA_GLOBAL=<pseudo>` (88 from 258 with the size fixed); then give the variable a second use in another block: one local for the left column and the following loop's counter (82) | Reusing the function-scope `i` instead changes every other state that uses `i` (757) |
+| Inner-loop preheader interleaves `x = 1` with the reduced givs (`row * 2`, pointer and `index << 19` inits) and the counter's `6` comes last; the counter counts down to 0 | Is the counter an up-counter that only feeds an address (`for (column = 0; column <= 6; column++)` with `column * 4 + 1`)? gcc reverses it and strength-reduces x; a hand-written `x += 4` with an `n` down-counter puts both inits first (78 -> 59) | |
+| `cmp r0, #0; beq 1f; movs r0, #1; 1: strh r0, [p]` for a flag copy, where `f() ? 1 : 0` or `!= 0` gives `negs; lsrs #31` | `if (f()) a[n] = 1; else a[n] = 0;` (both stores cross-jumped into one strh, and the pointer/induction registers follow the original) | The same if/else before the loop change gave 201 |
+
+Diagnosis: `AGBCC_QTY_DUMP` (rank, phys per quantity of the block) showed
+the id quantity ranked after three call-crossing quantities with r4-r6 taken
+and no quantity ever given r7; `LA_GLOBAL` on the left column's pseudo then
+reproduced the original allocation of the block.
