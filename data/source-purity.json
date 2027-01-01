@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5408,
-      "bytes": 1269654
+      "modules": 5411,
+      "bytes": 1272768
     },
     "constrained": {
-      "modules": 135,
-      "bytes": 57516
+      "modules": 132,
+      "bytes": 54402
     },
     "inline_asm": {
       "modules": 60,
@@ -34,7 +34,6 @@
     "src/battle/0813158c.c",
     "src/battle/abilities/0807d96c.c",
     "src/battle/actions/080aa29c.c",
-    "src/battle/actions/080e13a8.c",
     "src/battle/coordinates/0809caf4.c",
     "src/battle/equipment/080caba8.c",
     "src/battle/reaction-eligibility/0812e6e0.c",
@@ -53,10 +52,8 @@
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
     "src/jobs/08026d44.c",
-    "src/jobs/08070604.c",
     "src/jobs/0807614c.c",
     "src/jobs/08087c5c.c",
-    "src/jobs/0809ccd4.c",
     "src/jobs/080bb5c4.c",
     "src/jobs/0812d474.c",
     "src/libraries/ascii/character_classes_and_case.c",

@@ -25545,7 +25545,7 @@
       "original_bytes": 1076,
       "kind": "c",
       "source": "src/jobs/08070604.c",
-      "source_sha256": "36cafc5e07135ea6b59991de4ab757479882430568e268ad0dd7b2ab4fb3cc28"
+      "source_sha256": "87cc00722b70b708e003aefc0f2546461674fee7a52ef0d3f2d74a2acce0002c"
     },
     {
       "name": "func_08070A38",
@@ -31134,7 +31134,7 @@
       "original_bytes": 1106,
       "kind": "c",
       "source": "src/jobs/0809ccd4.c",
-      "source_sha256": "1faecf049ccddf9a12e18e508ba73c9bed762d257551ee395bec05d6d74c116a"
+      "source_sha256": "942c972e8f93f9ef9edbf6741f5454e50ff7c787b2cc3a4d9b3f34b622987257"
     },
     {
       "name": "CoreDependency29_0009D128",
@@ -45264,7 +45264,7 @@
       "original_bytes": 932,
       "kind": "c",
       "source": "src/battle/actions/080e13a8.c",
-      "source_sha256": "11eb48bff28caf4a96e8bf439d133e19aa85e7aca32ccfca9c3d704ebcd6be3e",
+      "source_sha256": "7188f1ccb1cddb20995bad9809a8c42cf1759cbeacbbb72bd7becfbedffb9a6e",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -74940,7 +74940,7 @@
     },
     {
       "path": "include/jobs/interfaces/08070604_bindings.h",
-      "sha256": "f328ffac9ced627e22efd4aa6d5cd8639d032cf6f2a996fe7759c28ef3f3f8d9"
+      "sha256": "b27297fea55fd90f1474c88f4c6211378cc3c84ab39fda367e37a50fc5feb3c1"
     },
     {
       "path": "include/jobs/interfaces/0807e2c4_bindings.h",
@@ -76316,7 +76316,7 @@
     },
     {
       "path": "src/battle/actions/080e13a8.c",
-      "sha256": "11eb48bff28caf4a96e8bf439d133e19aa85e7aca32ccfca9c3d704ebcd6be3e"
+      "sha256": "7188f1ccb1cddb20995bad9809a8c42cf1759cbeacbbb72bd7becfbedffb9a6e"
     },
     {
       "path": "src/battle/actions/080e1a38.c",
@@ -78552,7 +78552,7 @@
     },
     {
       "path": "src/jobs/08070604.c",
-      "sha256": "36cafc5e07135ea6b59991de4ab757479882430568e268ad0dd7b2ab4fb3cc28"
+      "sha256": "87cc00722b70b708e003aefc0f2546461674fee7a52ef0d3f2d74a2acce0002c"
     },
     {
       "path": "src/jobs/08071704.c",
@@ -78616,7 +78616,7 @@
     },
     {
       "path": "src/jobs/0809ccd4.c",
-      "sha256": "1faecf049ccddf9a12e18e508ba73c9bed762d257551ee395bec05d6d74c116a"
+      "sha256": "942c972e8f93f9ef9edbf6741f5454e50ff7c787b2cc3a4d9b3f34b622987257"
     },
     {
       "path": "src/jobs/0809d8f0.c",

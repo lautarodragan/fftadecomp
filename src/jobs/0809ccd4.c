@@ -33,18 +33,42 @@ extern void RetailCall_080a92e4(s32, s32, s32, s32, u32);
 extern void RetailCall_08141520(u32);
 extern u32 RetailCall_08099c64(Actor *);
 
-/* These are actual observed stores, including repeated phase assignments.
- * Do not replace the continuation stack with an inferred bounded container. */
-#define PUSH_PHASE(m) do { \
-    u16 old_depth = (m)->depth++; \
-    (m)->saved_phase[old_depth] = (m)->phase; \
-} while (0)
-#define NEXT_PHASE(m, value) do { PUSH_PHASE(m); (m)->phase = (value); } while (0)
-#define PUSH_PHASE_VALUE(m, value) do { \
-    u16 old_depth = (m)->depth++; \
-    (m)->saved_phase[old_depth] = (value); \
-} while (0)
+/* Enter a phase; queue it as a continuation of the one entered after it. */
+#define ENTER_PHASE(value) (phase = (value), motion->phase = phase)
+#define QUEUE_PHASE() (motion->saved_phase[motion->depth++] = phase)
+
+static inline void PopPhase(Motion *motion)
+{
+    motion->phase = motion->saved_phase[--motion->depth];
+}
+
 #define CELL_COMPONENT(value) ((s32)((u32)(value) << 19) >> 24)
+
+/* Move one coordinate by its step; stop on the target once it is reached or passed. */
+static inline s32 StepToward(s16 target, u16 *position, const s8 *step)
+{
+    u16 old = *position;
+    s32 next = *step;
+    s32 goal;
+    s32 moving;
+    s32 previous;
+    s16 before;
+    s16 after;
+
+    next += old;
+    *position = next;
+    goal = target;
+    previous = (s16)old;
+    before = goal - previous;
+    after = goal - next;
+    if ((before <= 0 && after >= 0) || (before >= 0 && after <= 0)) {
+        *position = target;
+        moving = 0;
+    } else {
+        moving = 1;
+    }
+    return moving;
+}
 
 s32 CoreFrontier_0009CCD4(Motion *motion)
 {
@@ -57,93 +81,8 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
     case 1: {
         Actor *actor;
         s32 x_pending, y_pending;
-        {
-            s32 target_x = motion->target_x;
-            u16 *position;
-            u16 old_position, after;
-            s32 next_position;
-            s16 before;
-            s32 x_result;
-            /* Native captures the signed target before the actor/cell phase. */
-            actor = motion->actor;
-            position = &actor->x;
-            /* This same derived address is consumed again by the clamp store. */
-            old_position = actor->x;
-            next_position = motion->step_x;
-            next_position += old_position;
-            actor->x = next_position;
-            {
-                s32 difference_target = target_x;
-                s32 previous;
-                /* Native keeps the clamp target distinct from the R1
-                 * working value consumed by both coordinate differences. */
-                asm("" : "+r"(difference_target));
-                previous = (s16)old_position;
-                /* Native promotes the captured pre-store halfword before
-                 * the difference, then narrows the difference separately. */
-                before = difference_target - previous;
-                after = difference_target - next_position;
-            }
-            if (before <= 0) {
-                if ((s16)after >= 0)
-                    goto reached_x;
-                if (before < 0)
-                    goto moving_x;
-            }
-            {
-                s32 later_sign = (s32)(after << 16);
-                if (later_sign > 0)
-                    goto moving_x;
-            }
-reached_x:
-            *position = target_x;
-            x_result = 0;
-            goto done_x;
-moving_x:
-            x_result = 1;
-done_x:
-            x_pending = x_result;
-        }
-        {
-            s32 target_y = motion->target_y;
-            u16 *position;
-            u16 old_position, after;
-            s32 next_position;
-            s16 before;
-            position = &actor->y;
-            old_position = actor->y;
-            next_position = motion->step_y;
-            next_position += old_position;
-            actor->y = next_position;
-            {
-                s32 difference_target = target_y;
-                s32 previous;
-                /* Native keeps the clamp target distinct from the R1
-                 * working value consumed by both coordinate differences. */
-                asm("" : "+r"(difference_target));
-                previous = (s16)old_position;
-                /* Native promotes the captured pre-store halfword before
-                 * the difference, then narrows the difference separately. */
-                before = difference_target - previous;
-                after = difference_target - next_position;
-            }
-            if (before <= 0) {
-                if ((s16)after >= 0)
-                    goto reached_y;
-                if (before < 0)
-                    goto moving_y;
-            }
-            if ((s16)after > 0)
-                goto moving_y;
-reached_y:
-            *position = target_y;
-            y_pending = 0;
-            goto done_y;
-moving_y:
-            y_pending = 1;
-done_y:
-            ;
-        }
+        x_pending = StepToward(motion->target_x, &motion->actor->x, &motion->step_x);
+        y_pending = StepToward(motion->target_y, &motion->actor->y, &motion->step_y);
         if (x_pending || y_pending)
             break;
         {
@@ -164,17 +103,15 @@ done_y:
                 }
                 actor = motion->actor;
                 if (height == (s16)actor->height) {
+                    u32 phase;
+
                     RetailCall_0809836c(actor, 4, actor->direction, 0);
-                    {
-                        u32 sequence_phase = 11;
-                        motion->phase = sequence_phase;
-                        PUSH_PHASE_VALUE(motion, sequence_phase);
-                        sequence_phase = 8;
-                        motion->phase = sequence_phase;
-                        motion->countdown = 16;
-                        PUSH_PHASE_VALUE(motion, sequence_phase);
-                        motion->phase = 7;
-                    }
+                    ENTER_PHASE(11);
+                    QUEUE_PHASE();
+                    ENTER_PHASE(8);
+                    motion->countdown = 16;
+                    QUEUE_PHASE();
+                    motion->phase = 7;
                 } else {
                     s32 distance;
                     motion->target_height = height + (((s16)actor->height - height) >> 1);
@@ -210,7 +147,7 @@ done_y:
     case 2: {
         s32 current = motion->current_height + motion->velocity;
         s32 velocity, target, pending;
-        u32 sequence_phase;
+        u32 phase;
         motion->current_height = current;
         velocity = motion->velocity - 153;
         motion->velocity = velocity;
@@ -224,8 +161,7 @@ done_y:
         motion->actor->height = motion->current_height >> 8;
         if (pending)
             break;
-        sequence_phase = 11;
-        motion->phase = sequence_phase;
+        ENTER_PHASE(11);
         if (motion->effect != 0) {
             Actor *actor;
             u32 disabled;
@@ -241,28 +177,26 @@ done_y:
                     (s16)(actor->height + 48), (s16)actor->y, disabled);
             }
             RetailCall_08141520(137);
-            PUSH_PHASE(motion);
+            motion->saved_phase[motion->depth++] = motion->phase;
             motion->phase = 9;
         } else {
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            sequence_phase = 7;
-            motion->phase = sequence_phase;
+            QUEUE_PHASE();
+            ENTER_PHASE(7);
             motion->countdown = 16;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            motion->phase = sequence_phase;
+            QUEUE_PHASE();
+            ENTER_PHASE(7);
         }
         break;
     }
     case 3: {
         Actor *actor = motion->actor;
-        register s32 distance asm("r1") = (s16)actor->height;
+        s32 distance = motion->target_height - (s16)actor->height;
         s32 step;
-        register s32 amount asm("r1");
-        distance = motion->target_height - distance;
+
         if (distance < 0)
             distance = -distance;
-        amount = motion->current_height - distance;
-        step = amount / 6;
+        distance = motion->current_height - distance;
+        step = distance / 6;
         if (step <= 0)
             step = 1;
         actor->height -= step;
@@ -306,80 +240,70 @@ done_y:
         }
         RetailCall_0809a570(motion->actor, 2, 0);
         {
-            register u32 sequence_phase asm("r2") = 11;
-            motion->phase = sequence_phase;
+            u32 phase;
+
+            ENTER_PHASE(11);
             motion->countdown = 3;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            sequence_phase = 8;
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            sequence_phase = 10;
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            motion->phase = saved_six;
-            PUSH_PHASE_VALUE(motion, saved_six);
-            sequence_phase = 7;
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            sequence_phase = 5;
-            motion->phase = sequence_phase;
-            PUSH_PHASE_VALUE(motion, sequence_phase);
-            motion->phase = 9;
+            QUEUE_PHASE();
         }
+        {
+            u32 phase;
+
+            ENTER_PHASE(8);
+            QUEUE_PHASE();
+        }
+        {
+            u32 phase;
+
+            ENTER_PHASE(10);
+            QUEUE_PHASE();
+            motion->phase = phase;
+            QUEUE_PHASE();
+            motion->phase = phase;
+            QUEUE_PHASE();
+        }
+        motion->phase = saved_six;
+        motion->saved_phase[motion->depth++] = saved_six;
+        {
+            u32 phase;
+
+            ENTER_PHASE(7);
+            QUEUE_PHASE();
+        }
+        {
+            u32 phase;
+
+            ENTER_PHASE(5);
+            QUEUE_PHASE();
+        }
+        motion->phase = 9;
         break;
     }
+    case 10:
+        PopPhase(motion);
+        break;
     case 7:
         if (motion->countdown <= 0)
-            goto pop_phase;
-        motion->countdown = (u8)motion->countdown - 1;
+            PopPhase(motion);
+        else
+            motion->countdown--;
         break;
-    case 8: {
-        Actor *actor = motion->actor;
-        s32 direction = actor->direction;
-        u32 action = 0;
-        u32 trailing_zero = 0;
-        /* These are the four actual initialized native outgoing arguments.
-         * Keep the last zero definition in its original case-owned block. */
-        RetailCall_0809836c(actor, action, direction, trailing_zero);
-        goto pop_phase;
-    }
-    case 5: {
-        Actor *actor = motion->actor;
-        s32 direction = actor->direction;
-        register u32 action asm("r1") = 3;
-        u32 trailing_zero = 0;
-        /* These are the four actual initialized native outgoing arguments.
-         * Keep the last zero definition in its original case-owned block. */
-        asm("" : "+r"(trailing_zero)
-            : "r"(actor), "r"(action), "r"(direction));
-        RetailCall_0809836c(actor, action, direction, trailing_zero);
-        goto pop_phase;
-    }
-    case 6: {
-        Actor *actor = motion->actor;
-        s32 direction = actor->direction;
-        register u32 action asm("r1") = 4;
-        u32 trailing_zero = 0;
-        /* These are the four actual initialized native outgoing arguments.
-         * Keep the last zero definition in its original case-owned block. */
-        asm("" : "+r"(trailing_zero)
-            : "r"(actor), "r"(action), "r"(direction));
-        RetailCall_0809836c(actor, action, direction, trailing_zero);
-        goto pop_phase;
-    }
+    case 8:
+        RetailCall_0809836c(motion->actor, 0, motion->actor->direction, 0);
+        PopPhase(motion);
+        break;
+    case 5:
+        RetailCall_0809836c(motion->actor, 3, motion->actor->direction, 0);
+        PopPhase(motion);
+        break;
+    case 6:
+        RetailCall_0809836c(motion->actor, 4, motion->actor->direction, 0);
+        PopPhase(motion);
+        break;
     case 9:
         if (!RetailCall_08099c64(motion->actor))
             break;
-    case 10:
-pop_phase:
-        {
-            u16 new_depth = --motion->depth;
-            motion->phase = motion->saved_phase[new_depth];
-        }
+        PopPhase(motion);
         break;
     case 11:
         return 0;
