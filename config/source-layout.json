@@ -20855,6 +20855,15 @@
       "previous_source_sha256": "603213f316b08ff8f3d207f59037634bc4f8690deeadd61697d13b5c8c753942"
     },
     {
+      "name": "CoreScene34_00082AEC",
+      "entry": "0x08082AEC",
+      "source": "src/unknown/08082aec.c",
+      "domain": "unknown",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreScene34_000835A4",
       "entry": "0x080835A4",
       "source": "src/unknown/080835a4.c",

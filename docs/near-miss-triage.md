@@ -1300,3 +1300,35 @@ Left (register-normalized, 7 lines): state 4's COPY_ORDERED allocation
 state 1's order), the `owner * 204` phase stores of states 99, 1 and 0
 (root and the 204 constant swap r0/r1), state 3's second selection argument
 (see patterns.md lane 42) and a handful of reload registers after them.
+
+## Lane 43 (2027-01-01)
+
+0x08082AEC, plain C: 58 -> exact (2,744 bytes), selected as
+src/unknown/08082aec.c (CoreScene34_00082AEC) with its callee bindings in
+asm/interfaces/08082aec.s; the pinned primary and the alternative leave
+undone/.
+
+- State 4's ordered copy as a plain block (the other three copies keep the
+  do/while statement form): the loop notes had lifted the copied pointers
+  above the stack address (58 -> 50).
+- The fresh `owner * 204` phase stores of states 99, 1 and 0 through a byte
+  pointer (`p = root; p += owner * 204; p[0x2cba] = v`): root r0, product
+  copy r1 as in the original (50 -> 38).
+- State 4's first selection read through `data_03002818` directly (the row
+  product before the root load), the repaint count as `stride + (u32)root`
+  (38 -> 33); state 3's first selection argument as `stride + (u32)root`
+  (the count in member form shared 0x2C88 with the loop).
+- State 3's count: `record = (u8 *)(stride + (u32)root) + 0x2c88` and
+  `record + 0x78`, which cse folds into a fresh 0x2D00 (a literal 0x2D00 is
+  always shared with the first call's register); the 0x2D10 flag pointer
+  advanced in place so the count recomputes `stride + root`; the flag or-ed
+  as `u32` with the constant as the tied operand; the refresh block's two
+  cursor sums stride-first (33 -> 4).
+- The two cursor rows of state 3's refresh read at the literal 0x2D20: a
+  reload, rewritten by reload_cse as the original's `adds r5, #152`, and the
+  one reload-rotation step the last two reloads were missing (4 -> exact).
+
+Diagnosis: agbcc_diag `GR_LOG` for the copy's allocation order; the RTL
+dumps (`-dr`, cse2, combine, lreg) for where the 0x2D00 register came from;
+the lane 38 scratch agbcc (`RL_LOG`, `RL_SKIP=1618:2`) for the rotation.
+Rules in patterns.md (lane 43).

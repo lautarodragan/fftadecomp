@@ -70,42 +70,6 @@
       }
     },
     {
-      "address": "0x08082AEC",
-      "rom_offset": 535276,
-      "original_bytes": 2744,
-      "module": "CoreScene34_00082AEC",
-      "source": "undone/08082AEC.c",
-      "source_sha256": "e77e78176674f1fedff7831fcccd2f95123fa78f331efcf3f817000292dbda9f",
-      "status": "unmatched_candidate",
-      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 749 -> 627 (pseudos 937/938, two-insn temporaries) 2026-12-30 (lane 20): fill_selection16 as a plain `{ }` statement macro instead of `do { } while (0)`: 595 -> 577 (pinned), 749 -> 731 (nopin), sizes unchanged; kept. COPY_ORDERED the same way is worse (605 / 760; its body holds a real loop), so it keeps its do-while 2026-12-31 (lane 38): the nopin alternative's three `add %0, %1, %2` asm statements written as plain additions (`(u8 *)root + offset`): 731 -> 554 instructions off (2732 bytes, 12 short), so it is now asm- and pin-free; by a size-independent diff (literal offsets and branch targets normalized) it is 944 lines off against 874 with the asm and 870 for the pinned primary, i.e. the asm adds did keep the member bases independent. `offset | Zero(root)` (lane 38's cse-hiding lever) on the three offsets changes nothing (554). First differences: the member base sum order (`adds r0, r0, r6; ldr r5; adds r0, r0, r5` against `adds r0, r6, r0`), then register choice in the state dispatch prologue; 2027-01-01 (lane 40): the poll branch's phase address as `(u8 *)*root_cell + stride + 0x2cba` gives the original's sum order (`adds r0, r0, r6`; the member form `&(*root_cell)->records[owner].phase` sums stride + root): 554 -> 553. Its 0x2CBA add is then cross-jumped into the function's final `return ...->records[owner].phase` tail, because both load 0x2CBA into the same reload register (r1); the original's tail uses r3 (its multiply goes through r2, ours r4) and keeps the branch's own `ldr r5, =0x2cba; adds` (the next difference is in the reload rotation, not the source order). `cmp r2, #13; bge` in the original's dispatch against `cmp r2, #12; bgt` says the dispatch was a switch (tools/pool_diff.py; `< 13` in any spelling is canonicalized to `<= 12`); 2027-01-01 (lane 42): the dispatch is a real switch with two extra break-only labels, 12 and 255: 16 labels over range 255 > 10 * 16 make expand_end_case emit a balanced tree (with 14 labels, range 99 <= 140, it is a table, +368 bytes), and the 12 label makes 13 the pivot of {12, 13, 99, 255} as in the original (without it 101; without 255 a table). Then one variable per set for root (20 sets), index (4), stride inside states 4 and 3 and state 6's owner_snapshot (lane 41's block-local rule): 552 -> 292; state 2's panel address before the container, read as root + 0x2cd0 + stride; the 0x43a/0x43b copies through a local (source read first); state 10's two zero stores from one `cleared` value, which also brings r5 into the reload set: 285 -> 98; phase stores as `*((u8 *)root + stride + 0x2cba)`; the state 3 selection arguments in member form: 58 off at the original size (2,744 bytes)",
-      "alternatives": [
-        {
-          "source": "undone/08082AEC.nopin.c",
-          "note": "plain C (no pins, no asm): a real switch, block-local variables; 58 off at the original size (lane 42)",
-          "scaffolding": {
-            "pins": 0,
-            "barriers": 0,
-            "instruction_asm_statements": 0,
-            "pinned": [],
-            "barrier_operands": []
-          }
-        }
-      ],
-      "scaffolding": {
-        "pins": 0,
-        "barriers": 3,
-        "instruction_asm_statements": 3,
-        "pinned": [],
-        "barrier_operands": [
-          "bypass_phase",
-          "clear_selection_origin",
-          "close_offset"
-        ],
-        "measured_by": "tools/minimize_pins.py, 2026-12-30: each listed pin/barrier is needed (removing it alone makes the score worse); instruction-bearing asm is not touched by the tool"
-      }
-    },
-    {
       "address": "0x0808D624",
       "rom_offset": 579108,
       "original_bytes": 6224,
