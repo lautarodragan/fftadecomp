@@ -18,7 +18,10 @@
  *   case 3's countdown store through a u16 pointer (the u16 member store is
  *   expanded as an and/ior merge whose constant-0 mask cse reuses for the
  *   Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument
- *   as record->effect_b
+ *   as record->effect_b; the case 3 spawn loop's distance as `step` itself
+ *   (the original keeps step = 32 in its stack slot; a separate s32 distance,
+ *   priority 0.147, took sl before `flags`) 352 -> 328, `flags` in sl, cases
+ *   0 and 4 exact; the frame is still 124 bytes
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;

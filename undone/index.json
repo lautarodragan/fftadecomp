@@ -75,10 +75,10 @@
       "original_bytes": 3392,
       "module": "CoreRegion_000AF230",
       "source": "undone/080AF230.c",
-      "source_sha256": "a167464793a296078b72f2068a2d04b14c3a279015b9c49af2dae16c9950bc54",
+      "source_sha256": "282e76402a721822163896d0fa45023d1c13d5e34f154bbc7df270257882e36a",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (100 asm statements)",
-      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane 56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no statement expressions; full 3392 bytes): 385 with the statement expressions, 364 without; plain: `flags` (pseudo 27: 18 refs, 34 calls, length 671, priority 0.107) finds every register r0-r10 taken when global-alloc reaches it, so it lives in sp+68 (frame 124 instead of 120); case 3's countdown store through a u16 pointer (the u16 member store is expanded as an and/ior merge whose constant-0 mask cse reuses for the Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument as record->effect_b",
+      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane 56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no statement expressions; full 3392 bytes): 385 with the statement expressions, 364 without; plain: `flags` (pseudo 27: 18 refs, 34 calls, length 671, priority 0.107) finds every register r0-r10 taken when global-alloc reaches it, so it lives in sp+68 (frame 124 instead of 120); case 3's countdown store through a u16 pointer (the u16 member store is expanded as an and/ior merge whose constant-0 mask cse reuses for the Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument as record->effect_b; the case 3 spawn loop's distance as `step` itself (the original keeps step = 32 in its stack slot; a separate s32 distance, priority 0.147, took sl before `flags`) 352 -> 328, `flags` in sl, cases 0 and 4 exact; the frame is still 124 bytes",
       "scaffolding": {
         "pins": 28,
         "barriers": 16,
