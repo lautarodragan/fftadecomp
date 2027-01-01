@@ -1468,8 +1468,8 @@ RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
 
 ## Lane 48 (2027-01-01)
 
-0x08046A4C (undone, plain C): per-state diff 668 -> 595, SCORE 1296 -> 1234,
-12,728 of 12,756 bytes. Rules in patterns.md (lane 48).
+0x08046A4C (undone, plain C): per-state diff 668 -> 579, SCORE 1296 -> 1218,
+12,732 of 12,756 bytes. Rules in patterns.md (lane 48).
 
 - State 29's learned count is a `u8` and the row index post-increments it
   (`abilities[learned_count++] = ability_index`). The original computes
@@ -1482,6 +1482,16 @@ RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
   exact again, because the literal pool moved back into place (-> 601).
 - State 1's 0xffff store goes through ProgressionRosterNode, so the node is
   read again after it, as in the original (-> 595).
+- State 85 shares one SImode zero between the first two node stores and
+  the else branch's record-id store (`node[169] = cleared = 0; node[174] =
+  cleared;`), which the original keeps in r5 across both calls. The clear
+  loop goes through `unit_byte(4U * word, node + 36)` (base sum first).
+  Together: -> 589.
+- ProgressionRosterNode now spans the record id (+32), the 16 record words,
+  +166 and the mode byte (+169). State 85's first record-id store and its
+  mode store go through it, so the node is read again after them (-> 579).
+  Routing the +166 store through it too changes the reload set, and state
+  1 goes to 174 (706 overall).
 
 What is left, per state:
 - State 29 (85): the frame is still 108 bytes where the original has 112.
@@ -1510,6 +1520,15 @@ What is left, per state:
   constant reload then takes r0 where the original has r5, and 27/28/33
   move (601).
 - State 0's spilled zero: as before.
+- State 35 (35): with counter_high used as the value (no copy) the shape is
+  the original's, but &high/&low/flags land in r7/r6/r5 where the original
+  has r6/r5/r7. The flags address is a gcse pseudo (5 refs over 140 insns)
+  and is allocated first. Even with RA_FORCE on all three, the state is
+  still 20 off and state 36 no longer cross-jumps its tail (647; 651
+  forced).
+- State 13 (34): the original materializes 0x7b8 with `movs; lsls`,
+  because r7 holds the context address there. The candidate derives 0x7b8
+  from the 0x7b4 it has in r7, which follows from the entry rotation.
 - A greedy one-variable-per-set round on 601 found nothing.
 
 Tools: scratchpad L48 (copies of the lane 46 scripts; v29.py, a state 29

@@ -613,12 +613,13 @@ Levers that took 0x08046A4C's per-state diff from 1313 to 668 (undone/).
 
 ## Post-increment counters and register text bases (lane 48)
 
-Levers that took 0x08046A4C's per-state diff from 668 to 595 (undone/).
+Levers that took 0x08046A4C's per-state diff from 668 to 579 (undone/).
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
 | --- | --- | --- |
 | A byte counter's `(u8)(n + 1)` is computed and stored to its slot before the row address that uses the old value (`ldr r1, [sp, #96]; adds r0, r1, #1; lsls; lsrs; str r0, [sp, #96]; ...; adds r1, r1, r0`), where the candidate increments after the store | Is the index a post-increment of a `u8` counter (`row.abilities[n++] = v`)? expand_increment emits the truncated add before the address; `a[n] = v; n = (u8)(n + 1);` comes after | |
 | A text buffer base held in a register and the second buffer computed from it (`ldr r6, =buf; movs r0, #128; lsls r0, #1; adds r0, r0, r6; mov r8, r0`), where the candidate loads each buffer's own literal (`=buf+256`) | Is the base a local (`u8 *text = buf[0]; f(text + 0x100); g(text)`)? `buf[1]` folds to its own constant | A second local for `text + 0x100` set next to the base gives the shape but other registers (0x08046A4C state 31) |
+| A zero kept in a callee-saved register across two calls and used by stores before and after them (`movs r5, #0; strb r5, ...; bl; ...; bl; strh r5, [r0, #32]`), where the candidate sets a fresh zero after the calls | Is it one `u32` value (`a[169] = cleared = 0; a[174] = cleared; ... *(u16 *)(a + 32) = cleared;`)? Lane 42's shared zero, across calls | Stores in the other branch still take their own zeros, as in the original |
 | A value needs a callee-saved register in the original where the candidate keeps it in r1 (threshold in r5 and a copy in r1 for the compares), so one more pseudo is spilled in the original | Count the live pseudos in the body: the original has one more. Frame slots tell which pseudos spilled (pseudo-number order) | Re-reads, a `u8` type and a block-local copy did not create the copy (0x08046A4C state 29) |
 
 ## Loop motion, cse block ends and folded inline addresses (lane 44)
