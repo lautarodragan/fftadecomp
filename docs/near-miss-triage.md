@@ -46,7 +46,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | **exact** in plain C (lanes 56 and 59; src/engine/080af230.c) |
 | 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | pinned; 386 after minimize_pins (8 of 34 left) |
 | 0x080EBB58 | 2,944 | 0 | — | exact with recovered bindings, but mixed (150 instruction-bearing asm statements) |
-| 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | mixed (129); unchanged |
+| 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | **exact** in plain C (lanes 60 and 63; src/battle/abilities/08134b88.c) |
 | 0x081023E8 | 1,886 | 26 | 2 / 0 / 0 / 0 / 24 | 29 pinned locals; 426 instructions off without the pins |
 | 0x0806D664 | 2,700 | 136 | 41 / 0 / 22 / 25 / 48 | mixed (21); 73 after minimize_pins (12 of 39 left) |
 | 0x0807C28C | 1,372 | 318 | 55 / 0 / 13 / 38 / 212 | pinned; unchanged |
@@ -1691,3 +1691,28 @@ AdmitParticle (0x080A96B0) is declared with s32 coordinates: the original
 caller passes them unextended. Its upstream definition declared s16; it is
 byte-identical with s32, which is now its declaration too (local adaptation
 of src/unknown/080a96b0.c). Rules in patterns.md (lane 59).
+
+## Lane 63 (2027-01-01)
+
+0x08134B88 (CoreFrontier_00134B88, the three-pass ability rule candidate
+selection) is exact in plain C (src/battle/abilities/08134b88.c, 1,616
+bytes, no pad). Lane 60's plain-C candidate stood at 26 off, one r8/r9
+swap: the row pointer (46 weighted refs over 461 insns, priority 4989) was
+allocated before the pass-3 preheader amount copy (7 / 29, 4827).
+`-df` shows every row reference; the flags loads of passes 1 and 2 right
+after `mov rH, r0` are reload-inherited from r0, so they are the ones that
+can leave the row at flow without changing code. Pass 1 now reads the flags
+through the returned pointer inside `do { } while (0)` and sets the row to
+`first + (action_count & ~0xFF)`: cse sees no copy, combine folds the zero
+with nonzero_bits after flow, and the LOOP_BEG note stops regmove's
+optimize_reg_copy_1 from moving the read back to the row (which also
+updates REG_N_REFS). Row refs 46 -> 44 (4772 < 4827): exact. Controls: the
+flags read before a plain `row = first` moves the copy after the load (4
+off); `row = first` plus the one-trip loop is canonicalised back by cse
+(26); the zero term without the loop is undone by regmove (26); `>> 8`
+instead of `& ~0xFF` is not folded by combine (156). With the tree's
+prototypes the ability must be u16 throughout (AcceptAbilityRule u16/u8/u8,
+InitializeEffect u16/u16/u8, ApplyAbilityRule u16/u8/s16/u8/u8); a u32
+ability gets truncated at each call (101-628 off). AcceptAbilityRule's
+definition (0x081343C8) now declares the amount s16 like 0x0813522C's
+binding; its bytes are unchanged.

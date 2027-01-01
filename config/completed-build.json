@@ -138411,6 +138411,32 @@
       "binary_sha256": "4eb95a631664cb052b1d56399b0a3110c2a72f864c44a98ca2317d1aa67c4aa1"
     },
     {
+      "name": "CoreFrontier_00134B88",
+      "kind": "c",
+      "offset": 1264520,
+      "size": 1616,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/battle/abilities/08134b88.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/08134b88.s",
+      "external_exclude_symbols": [
+        "CoreFrontier_00134B88"
+      ],
+      "functions": [
+        {
+          "name": "CoreFrontier_00134B88",
+          "offset": 1264520,
+          "size": 1616
+        }
+      ],
+      "binary_sha256": "8170000adb10fd5dbdb63ef7e3e69605abe553e420ec44ec23b1decd951e103f"
+    },
+    {
       "name": "UpstreamEntry_1351D8",
       "kind": "c",
       "offset": 1266136,

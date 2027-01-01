@@ -68,9 +68,12 @@ static inline u32 QueryRuleAbilityProperty(u16 ability, u8 property)
 
 /* Seven alternatives share the rule kind. Most kinds accept on the first
  * matching parameter; kind 20 instead rejects a match and accepts exhaustion.
- * Simulated effects run on fresh copies, retaining the original copy/free order. */
+ * Simulated effects run on fresh copies, retaining the original copy/free order.
+ * signed_amount is s16, as its callers 0x0813522C and 0x08134B88 pass it
+ * sign-extended (the body reads it as (s16) throughout; the u16 spelling
+ * compiled to the same bytes). */
 u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
-                         u8 action_flag, u8 phase, u16 signed_amount,
+                         u8 action_flag, u8 phase, s16 signed_amount,
                          const u8 *status_mask, const AbilityRule *rule)
 {
     u16 equipment[2];

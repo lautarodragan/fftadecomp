@@ -46901,6 +46901,15 @@
       "previous_source_sha256": "05a0046898ea43bc980d4cbeafdb71b3b980ad9eba1278bc1b0425395de6ec7a"
     },
     {
+      "name": "CoreFrontier_00134B88",
+      "entry": "0x08134B88",
+      "source": "src/battle/abilities/08134b88.c",
+      "domain": "battle/abilities",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_1351D8",
       "entry": "0x081351D8",
       "source": "src/unknown/081351d8.c",

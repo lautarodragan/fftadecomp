@@ -57981,7 +57981,7 @@
       "original_bytes": 1606,
       "kind": "mixed",
       "source": "src/battle/abilities/081343c8.c",
-      "source_sha256": "9ebb96479b9fe6ee03228b6edf67b0fd4c8dab3b2e8d426e62bed5baf37ba4d0",
+      "source_sha256": "1dd421c975112d46ba9e93f47a3217de9df67437a6f473d0af96c8e3536fc192",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -58019,6 +58019,16 @@
       "kind": "c",
       "source": "src/unknown/08134b5c.c",
       "source_sha256": "05a0046898ea43bc980d4cbeafdb71b3b980ad9eba1278bc1b0425395de6ec7a"
+    },
+    {
+      "name": "CoreFrontier_00134B88",
+      "entry": "0x08134B88",
+      "rom_offset": 1264520,
+      "original_bytes": 1616,
+      "kind": "c",
+      "source": "src/battle/abilities/08134b88.c",
+      "source_sha256": "9e61cf99810a6babf44b202e5721e4ff1446d6f1a1121ee399890d9c7f7fe883",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "UpstreamEntry_1351D8",
@@ -72979,6 +72989,10 @@
       "sha256": "afda06eb28b6407ca87a6ac815397cdc6e439b0a5039ee991ac89b4573847093"
     },
     {
+      "path": "asm/interfaces/08134b88.s",
+      "sha256": "4ca23264abcba24a992848030e74809b9557661a9b3705a1f91dbcad39f34546"
+    },
+    {
       "path": "asm/interfaces/0813522c.s",
       "sha256": "263b98f054cc880e07ebf53a3c988dd62a8dc92f5268e590d64fba422da58f14"
     },
@@ -76056,7 +76070,11 @@
     },
     {
       "path": "src/battle/abilities/081343c8.c",
-      "sha256": "9ebb96479b9fe6ee03228b6edf67b0fd4c8dab3b2e8d426e62bed5baf37ba4d0"
+      "sha256": "1dd421c975112d46ba9e93f47a3217de9df67437a6f473d0af96c8e3536fc192"
+    },
+    {
+      "path": "src/battle/abilities/08134b88.c",
+      "sha256": "9e61cf99810a6babf44b202e5721e4ff1446d6f1a1121ee399890d9c7f7fe883"
     },
     {
       "path": "src/battle/action-calculation/080c4a40.c",

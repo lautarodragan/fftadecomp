@@ -788,6 +788,15 @@ the 26 left are one global-priority tie).
 | GCSE PRE copies of loop increments (`adds r3, r4, #1; str r3, [sp, #N]`) in a different slot order from the original | PRE numbers its reaching registers in expression hash-bucket order, `(13773 + regno) mod table size` for `(plus (reg) (const_int 1))` (table = insns / 2, 375 here; `-dG` prints the buckets); spilled ones get slots in that order. Move the index variable's declaration to change its regno: the pass-1 index declared before every other local (regno 33, bucket 306) put its copy between pass 2's (bucket 135) and pass 3's (312, 314) as in the original (33 -> 26) | Block-local in its loop (regno 52, bucket 325) or declared after the other function-scope locals, its copy comes after pass 3's; a regno above 101 would wrap to a bucket below pass 2's |
 | The pointer used throughout a function gets r8 where the original has r9, and every high register that follows is one step off | `GR_LOG=1`: it is allocated just before a short loop-invariant copy that the original puts first (0x08134B88: row 46 refs / 461 = 4989 vs the preheader copy 7 / 29 = 4827). `LA_LEN=<row>:477`, `LA_REFS=<row>:44` or `LA_LEN=<copy>:28` give EXACT, so the original's row has two fewer weighted references or 16 more live insns at flow time (`-df`: `Register N used R times across L insns`) | Per-pass row variables, returned-row temporaries (cse canonicalises them back), goto loops without loop notes and `do { } while (0)` around the search all change much more than the tie (148-697) |
 
+## Moving one reference off a long-lived pointer at flow (lane 63)
+
+Lever from 0x08134B88 (plain C 26 -> exact; src/battle/abilities/08134b88.c).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A long-lived pointer wins a global-priority tie by a hair (weighted refs too high) and every use in the output is needed, but one use right after `bl; mov rH, r0` reads through r0 (`ldrh r1, [r0, #12]`, reload inheritance) | That read can be on another pseudo at flow and still compile to the same code. Read it through the returned pointer and hide the copy from cse: `p = Get(); row = (T *)((u32)p + (count & ~0xFF)); do { f = p->flags & 1; } while (0); if (f) ...` with `count` a u8 value. cse sees no copy, combine folds the zero after flow (nonzero_bits), and the LOOP_BEG note stops regmove's optimize_reg_copy_1, which would otherwise move the read back to the row and add its weight to REG_N_REFS (row 46 -> 44 refs, exact) | `row = p` is canonicalised back by cse (the longer-lived pseudo heads the class); the read before `row = p` puts the copy after the load (`ldrh; mov r9, r0`, 4 off); without the one-trip loop regmove undoes it; `(count >> 8)` is not folded by combine (extra code) |
+| Live length counts only real insns at flow | NOTE_INSN_* notes (block scopes, deleted insns) do not add to REG_LIVE_LENGTH in agbcc's flow.c; a new `{ int x; ... }` scope changes nothing | |
+
 ## Loop-test loads, re-read bytes and stored-value registers (lane 57, 0x08046A4C)
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
