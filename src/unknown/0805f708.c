@@ -7,38 +7,28 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 extern void Call_08017FBC(u8 *,u32);
-extern void Call_08017FB0(u8 *,u32);
+extern void Call_08017FB0(u8 *,u8);
 extern void Call_08025B54(u8 *,int);
 extern void Call_08017884(u8 *,u32,u32);
 extern void Call_08017AF4(u8 *,int,u32);
 __asm__(".global Call_08017FBC\n.thumb_set Call_08017FBC,0x08017FBD\n.global Call_08017FB0\n.thumb_set Call_08017FB0,0x08017FB1\n.global Call_08025B54\n.thumb_set Call_08025B54,0x80601D1\n.global Call_08017884\n.thumb_set Call_08017884,0x08017885\n.global Call_08017AF4\n.thumb_set Call_08017AF4,0x08017AF5");
-void f_target(u8 *request,u32 input_direction,u32 input_row,u32 input_scroll)
+static inline void InlineCall_08017FB0(u8 * arg0, u32 arg1)
 {
- u8 direction=input_direction;
- u8 row=input_row;
- u8 scroll=input_scroll;
+    Call_08017FB0(arg0, arg1);
+}
+
+void f_target(u8 *request,u8 direction,u8 row,u8 scroll)
+{
  u8 *control=request+92;
  u8 *target=request+112;
- u8 *widget;
- {
-  u32 widget_offset=60;
-  u8 *widget_address;
-  widget_offset += (u32)request;
-  widget_address=(u8 *)widget_offset;
-  widget=widget_address;
- }
+ u8 *widget=request+60;
+
  Call_08017FBC(target,direction);
  if (!scroll) {
-  u32 selected=row;
-  __asm__("" : "+r"(selected));
-  Call_08017FB0(control,selected);
+  InlineCall_08017FB0(control,row);
+ } else {
+  Call_08025B54(request,(s8)row);
+  Call_08017884(widget,direction,1);
  }
- else {
-   Call_08025B54(request,(s8)row);
-   Call_08017884(widget,direction,1);
- }
- {
-  u8 *current=control;
-  Call_08017AF4(widget,*(s8 *)(current+17),11);
- }
+ Call_08017AF4(widget,*(s8 *)(control+17),11);
 }

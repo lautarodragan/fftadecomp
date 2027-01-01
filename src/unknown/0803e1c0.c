@@ -10,39 +10,32 @@ extern u32 ResolveNativeQuantityTextPosition(u32,u32,u32,u32) asm("RetailCall_08
 extern u32 RenderNativeQuantityText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
 extern u32 MeasureNativeQuantityText(const u8 *) asm("RetailCall_080161bc");
 void RenderNativeResourceQuantityMessage(u32,u32,const u8 *,s32) asm("CoreRegion_0003E1C0");
-void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *incoming_message,s32 kind)
+void RenderNativeResourceQuantityMessage(u32 resource_id,u32 quantity,const u8 *message,s32 kind)
 {
-    const u8 *message=incoming_message;
     u16 id=resource_id;
-    u32 count=(u8)quantity;
-    u8 *initial_surface=NativeQuantityTextSurface;
-    register u32 position asm("r1");
-    asm("" : "+r"(message));
-    CreateNativeQuantityWindow(5,initial_surface,0,0,id,0,kind,2,1);
+    u8 count=quantity;
+
+    CreateNativeQuantityWindow(5,NativeQuantityTextSurface,0,0,id,0,kind,2,1);
     if (count>1) {
         u16 *digits=NativeQuantityTextScratch;
-        u8 *format_output;
         s32 skipped;
-        u8 *surface;
         u32 width;
-        format_output=(u8 *)digits;
-        asm("" : "+r"(format_output));
-        FormatNativeQuantityText(format_output,(u16)count,2);
-        skipped=0;
-        while (skipped<5 && digits[skipped]==0x1881)
-            ++skipped;
+
+        FormatNativeQuantityText((u8 *)digits,count,2);
+        for (skipped=0; skipped<5; skipped++) {
+            if (digits[skipped]!=0x1881) break;
+        }
         digits += skipped;
-        surface=NativeQuantityTextSurface;
-        position=ResolveNativeQuantityTextPosition(5,(u32)surface,0,2);
-        RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,(const u8 *)digits,1,1);
+        RenderNativeQuantityText(NativeQuantityTextRoot+3148,
+            ResolveNativeQuantityTextPosition(5,(u32)NativeQuantityTextSurface,0,2),(const u8 *)digits,1,1);
         width=(u16)MeasureNativeQuantityText((const u8 *)digits);
-        position=ResolveNativeQuantityTextPosition(5,(u32)surface,width,2);
-        RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,NativeQuantityLabels[17],1,1);
-        position=ResolveNativeQuantityTextPosition(5,(u32)surface,4,2);
-        RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,message,1,1);
+        RenderNativeQuantityText(NativeQuantityTextRoot+3148,
+            ResolveNativeQuantityTextPosition(5,(u32)NativeQuantityTextSurface,width,2),NativeQuantityLabels[17],1,1);
+        RenderNativeQuantityText(NativeQuantityTextRoot+3148,
+            ResolveNativeQuantityTextPosition(5,(u32)NativeQuantityTextSurface,4,2),message,1,1);
     } else {
-        position=ResolveNativeQuantityTextPosition(5,(u32)initial_surface,0,2);
-        RenderNativeQuantityText(NativeQuantityTextRoot+3148,position,message,1,1);
+        RenderNativeQuantityText(NativeQuantityTextRoot+3148,
+            ResolveNativeQuantityTextPosition(5,(u32)NativeQuantityTextSurface,0,2),message,1,1);
     }
 }
 asm("\n.global NativeQuantityTextSurface\n.set NativeQuantityTextSurface,0x0600afe0\n\n\n\n\n\n\n");

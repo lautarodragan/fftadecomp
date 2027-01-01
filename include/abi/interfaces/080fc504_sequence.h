@@ -73,5 +73,5 @@ extern const u8 SecondarySequenceData[];
 extern const u8 SequenceResourceData[];
 extern const s8 HorizontalOffsets[4];
 extern const s8 VerticalOffsets[4];
-extern volatile u16 SequenceDisplayShadow;
+extern u16 SequenceDisplayShadow;
 #endif

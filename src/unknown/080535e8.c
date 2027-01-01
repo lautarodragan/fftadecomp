@@ -7,27 +7,15 @@ extern u8 *NativeRowTextRoot;
 extern u32 GetNativeListRow(NativeTextList *,u32) asm("RetailCall_08017b9c");
 extern void ClearNativeTextRow(void *,u16) asm("RetailCall_08013a88");
 extern u32 ProcessNativeRowText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+static inline void DrawTextRow(const u8 *content,NativeTextList *list,s8 row,u8 style)
+{
+    u8 *buffer = NativeRowBufferWorkspace.buffer + ((u32)(u16)GetNativeListRow(list,row) << 5);
+    ClearNativeTextRow(buffer,2*list->row_width);
+    ProcessNativeRowText(NativeRowTextRoot+6752,(u32)buffer,content,style,1);
+}
 void DrawNativeListTextRow(const u8 *,NativeTextList *,u32,u32) asm("SceneTaskDependency_000535E8");
 void DrawNativeListTextRow(const u8 *encoded_text,NativeTextList *list,
                          u32 row_input,u32 style_input)
 {
-    const u8 *content = encoded_text;
-    NativeTextList *incoming_list = list;
-    u32 incoming_row = row_input;
-    u32 incoming_style = style_input;
-    u32 row_work;
-    u32 style_work;
-    NativeTextList *active_list;
-    u32 style;
-    u32 physical_row;
-    u8 *buffer;
-    active_list = incoming_list;
-    row_work = incoming_row;
-    style_work = incoming_style;
-    asm("" : "+r"(row_work), "+r"(style_work));
-    style = (u8)style_work;
-    physical_row = GetNativeListRow(active_list,(s8)row_work);
-    buffer = NativeRowBufferWorkspace.buffer + ((u32)(u16)physical_row << 5);
-    ClearNativeTextRow(buffer,2*active_list->row_width);
-    ProcessNativeRowText(NativeRowTextRoot+6752,(u32)buffer,content,style,1);
+    DrawTextRow(encoded_text,list,row_input,style_input);
 }

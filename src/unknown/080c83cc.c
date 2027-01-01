@@ -2,53 +2,36 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-enum {
-    UNIT_POOL_RECORD_ID_OFFSET = 4,
-    UNIT_POOL_RECORD_STRIDE = 0x108,
-    UNIT_POOL_A_COUNT = 12,
-    UNIT_POOL_B_COUNT = 24
+struct UnitPoolRecord {
+    u8 unknown_000[4];
+    u8 id;
+    u8 unknown_005[0x103];
 };
 
-extern u8 gUnitPoolA[];
-extern u8 gUnitPoolB[];
+extern struct UnitPoolRecord gUnitPoolA[12];
+extern struct UnitPoolRecord gUnitPoolB[24];
 
 /* Search the two observed unit pools in retail priority order. */
-u8 *FindUnitPoolRecordById(u32 requested_id)
+struct UnitPoolRecord *FindUnitPoolRecordById(u32 requested_id)
 {
-    u8 *record;
     u8 unit_id = (u8)requested_id;
-    register s32 slot __asm__("r2");
-    s32 slot_limit;
+    struct UnitPoolRecord *record;
+    s32 slot;
+    s32 count;
 
-    /* Keep the retail search's shared found and not-found exits explicit. */
-    if (unit_id > 1)
-        goto search_pool_a;
-    goto not_found;
-
-found_record:
-    return record;
-
-search_pool_a:
+    if (unit_id <= 1)
+        return 0;
     record = gUnitPoolA;
-    slot_limit = UNIT_POOL_A_COUNT;
-    slot = 0;
-    do {
-        if (record[UNIT_POOL_RECORD_ID_OFFSET] == unit_id)
-            goto found_record;
-        ++slot;
-        record += UNIT_POOL_RECORD_STRIDE;
-    } while (slot < slot_limit);
-
+    count = 12;
+    for (slot = 0; slot < count; slot++, record++) {
+        if (record->id == unit_id)
+            return record;
+    }
     record = gUnitPoolB;
-    slot_limit = UNIT_POOL_B_COUNT;
-    slot = 0;
-    do {
-        if (record[UNIT_POOL_RECORD_ID_OFFSET] == unit_id)
-            goto found_record;
-        ++slot;
-        record += UNIT_POOL_RECORD_STRIDE;
-    } while (slot < slot_limit);
-
-not_found:
+    count = 24;
+    for (slot = 0; slot < count; slot++, record++) {
+        if (record->id == unit_id)
+            return record;
+    }
     return 0;
 }

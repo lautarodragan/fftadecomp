@@ -17,43 +17,22 @@ static inline void ReadEffectGridPosition(void *record,s16 *x,s16 *y) {
  *x=identity->x;
  *y=identity->y;
 }
-unsigned TriggerRecordPositionEffect(void *record,u16 mask,u16 delay,void *parent) {
+unsigned TriggerRecordPositionEffect(void *record,u16 mask,u16 delay,void *parent)
+{
  struct PositionEffectEvent event;
  s16 grid_x, grid_y;
- unsigned height;
- unsigned effect_result;
- if(delay==0) {
-  effect_result=TriggerImmediateRecordEffect(record,mask);
-  goto narrow_result;
- }
- if((u8)RecordHasEffectFlag(record,32)==0) goto fallback;
+
+
+ if(delay==0) return (u8)TriggerImmediateRecordEffect(record,mask);
+ if((u8)RecordHasEffectFlag(record,32)==0) return (u8)ReadEffectTargetRowCount(record);
+ ReadEffectGridPosition(record,&grid_x,&grid_y);
  {
-  ReadEffectGridPosition(record,&grid_x,&grid_y);
-  {
-   /* Original R1 first captures the full result, then normalizes it
-    * before either signed grid reload for the conversion call. */
-   register u32 height_working __asm__("r1") =
-       ReadGridHeight((u8)grid_x,(u8)grid_y);
-   __asm__("" : "+r" (height_working));
-   height_working=(u8)height_working;
-   /* This is input-only: retain the proven LOW8 range at the use. */
-   __asm__ __volatile__("" : : "r" (height_working));
-   height=height_working;
-  }
-  {
-   /* The world point starts only after the independent grid OUT phase.
-    * The delayed task copies this real contiguous point synchronously. */
-   s16 world[3];
-   ConvertEffectGridToWorld(grid_x,height,grid_y,&world[0],&world[1],&world[2]);
-   event.point=world;
-   event.delay=delay;
-   event.mask=mask;
-   CreateDelayedEffectTask((void *)ADDRESS_080D82E1,12,&event,parent);
-   return 0;
-  }
+ s16 world[3];
+ ConvertEffectGridToWorld(grid_x,ReadGridHeight(grid_x,grid_y),grid_y,&world[0],&world[1],&world[2]);
+ event.point=world;
+ event.delay=delay;
+ event.mask=mask;
+ CreateDelayedEffectTask((void *)ADDRESS_080D82E1,12,&event,parent);
  }
-fallback:
- effect_result=ReadEffectTargetRowCount(record);
-narrow_result:
- return (u8)effect_result;
+ return 0;
 }

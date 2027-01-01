@@ -1,33 +1,18 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern volatile u8 gSaveData[];
+struct SceneSelectorSave {
+    u8 unknown_0000[0x2e54];
+    u8 current : 5;
+    u8 flags : 3;
+};
+extern struct SceneSelectorSave gSaveData;
 extern void UpdateSceneSelectorRecordFields(u32 selector_value);
 
 /* Refresh a record, then store the current selector after the five records. */
-void UpdateCurrentSceneSelectorValue(u32 selector_value)
+void UpdateCurrentSceneSelectorValue(u8 selector)
 {
-    register u32 selector __asm__("r4") = selector_value;
-    volatile u8 *current;
-    u32 offset;
-    register u32 previous __asm__("r2");
-    u32 mask;
-
-    /* Keep the original byte truncation after copying the argument to r4. */
-    __asm__ volatile ("" : "+r" (selector));
-    selector = (u8)selector;
+    u32 selector1 = selector;
     UpdateSceneSelectorRecordFields(selector);
-
-    current = gSaveData;
-    offset = 0x2e54;
-    current += offset;
-
-    selector &= 0x1f;
-    previous = *current;
-    mask = 32;
-    __asm__ volatile ("" : "+r" (mask));
-    mask = (u32)-mask;
-    mask &= previous;
-    mask |= selector;
-    *current = (u8)mask;
+    gSaveData.current = selector1;
 }

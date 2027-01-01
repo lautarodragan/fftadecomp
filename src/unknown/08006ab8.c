@@ -1,14 +1,9 @@
 #include "engine/tasks/task_group.h"
 
-/*
- * Replace the selected callback and clear its byte state. The volatile
- * descriptor preserves the retail reload of current_slot before clearing it.
- */
-void RecoveredSetCurrentTaskCallback(volatile struct TaskGroup *group,
+void RecoveredSetCurrentTaskCallback(struct TaskGroup *group,
                                      TaskCallback callback)
 {
-    /* The pinned compiler otherwise swaps these two reload registers. */
-    register TaskU8 current_slot __asm__("r1");
+    TaskU8 current_slot;
     TaskU8 *state;
     TaskU8 slot = group->current_slot;
 

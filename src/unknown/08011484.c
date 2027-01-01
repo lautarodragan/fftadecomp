@@ -19,42 +19,42 @@ extern struct DefinitionObject *gDefinitionObjectList0;
 extern struct DefinitionObject *gDefinitionObjectList1;
 extern struct DefinitionObject *gDefinitionObjectList2;
 extern struct DefinitionObject *gDefinitionObjectList3;
-struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject *object_pointer)
+static inline u8 IsDefinitionObjectFinished(struct DefinitionObject *object)
 {
-    struct DefinitionObject *pending = object_pointer;
-    /* Keep the actual pending-pointer snapshot before its NULL/state query. */
-    if (pending != 0) {
-        register u32 complete asm("r0");
-        if (pending->state == 2)
-            complete = 1;
-        else
-            complete = 0;
-        /* Preserve the initialized native numeric predicate before its test. */
-        asm("" : "+r" (complete));
-        if (complete) {
-            struct DefinitionObject *object = pending;
-            struct DefinitionObject **head;
-            struct DefinitionObject *previous;
-            struct DefinitionObject *next;
-            /* This unlink view begins only on the completed branch. */
-            head = 0;
-        switch (object->group) {
-        case 0: head = &gDefinitionObjectList0; break;
-        case 1: head = &gDefinitionObjectList1; break;
-        case 2: head = &gDefinitionObjectList2; break;
-        case 3: head = &gDefinitionObjectList3; break;
-        }
-            previous = object->previous;
-            next = object->next;
-            if (previous != 0)
-                previous->next = next;
-            else
-                *head = next;
-            if (next != 0)
-                next->previous = previous;
-            object->state = 0;
-            return 0;
-        }
+    if (object->state == 2)
+        return 1;
+    return 0;
+}
+
+static inline void ReleaseDefinitionObject(void *pointer)
+{
+    struct DefinitionObject *object = pointer;
+    struct DefinitionObject **head = 0;
+    struct DefinitionObject *previous;
+    struct DefinitionObject *next;
+
+    switch (object->group) {
+    case 0: head = &gDefinitionObjectList0; break;
+    case 1: head = &gDefinitionObjectList1; break;
+    case 2: head = &gDefinitionObjectList2; break;
+    case 3: head = &gDefinitionObjectList3; break;
     }
-    return pending;
+    previous = object->previous;
+    next = object->next;
+    if (previous != 0)
+        previous->next = next;
+    else
+        *head = next;
+    if (next != 0)
+        next->previous = previous;
+    object->state = 0;
+}
+
+struct DefinitionObject *PollAndReleaseDefinitionObject(struct DefinitionObject *object)
+{
+    if (object != 0 && IsDefinitionObjectFinished(object)) {
+        ReleaseDefinitionObject(object);
+        return 0;
+    }
+    return object;
 }

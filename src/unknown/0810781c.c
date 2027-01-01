@@ -50,7 +50,7 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
  case 258: {
   void *target;
   u32 mask;
-  register u32 flags __asm__("r1");
+  u32 flags;
   if(work->signal!=3) break;
   if((u8)CheckSourceStage(work->source,0)==0) {event->state=259;break;}
   target=ReadSequenceTarget(work->source,0);
@@ -65,7 +65,6 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
   mask=ReadDisplayHighBitMask(2);
   flags=DisplayShadowControl;
   flags|=mask;
-  /* Proven actual mask result / halfword-store interval; no instruction emitted. */
   DisplayShadowControl=flags;
   work->authored=CreateAuthoredSequence(AuthoredSequence,parent);
   work->target_sequence=CreateTargetSequence(work->target,TargetSequenceData,12,90,10,parent,90);

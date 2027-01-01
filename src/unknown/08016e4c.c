@@ -14,8 +14,8 @@ void BindControlBranchResource(struct ControlResourceRouteView *control,
     u8 *data, u8 first)
 {
     u32 resource_tag;
-    u32 base_tile;
-    register u8 *data_argument __asm__("r0");
+    u16 base_tile;
+    u8 *data_argument;
     if (first != 0) {
         resource_tag = control->first_tag & 127;
         base_tile = 62;

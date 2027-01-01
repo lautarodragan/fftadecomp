@@ -21,13 +21,13 @@ void InitializeSceneTaskStorage(u32 amount)
     u32 storage_bytes;
     CURRENT_STORAGE = (SceneTaskStorage *)allocation;
     {
-        register void (**clear_cell)(void *, u32) __asm__("r0") = (void (**)(void *, u32))ADDRESS_0836D4B8;
+        void (**clear_cell)(void *, u32) = (void (**)(void *, u32))ADDRESS_0836D4B8;
         u32 clear_amount = 1160;
         /* Defined call operands: retain the original cell/count setup before
            dereferencing the callback; the retained count remains ordinary C. */
         storage_bytes = clear_amount;
         {
-            register void (*clear)(void *, u32) __asm__("r2") = *clear_cell;
+            void (*clear)(void *, u32) = *clear_cell;
             CallClearViaR2(allocation, clear_amount, clear);
         }
     }

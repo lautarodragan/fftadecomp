@@ -1,14 +1,11 @@
 #include "ffta/unsigned_types.h"
-#define ADDRESS_03003168 0x03003168
-#define ADDRESS_03002F58 0x03002f58
 
-/* Access the active IWRAM OAM bank. */
+/* Next free OAM slot of each display bank, and the active bank. */
+extern u32 data_03003168[2];
+extern volatile u8 data_03002F58;
+
+/* Read the active 16-entry OAM bank's next free slot. */
 u32 GetOamBank16Index(void)
 {
-    volatile u32 *indices = (volatile u32 *)ADDRESS_03003168;
-    u8 bank;
-    /* Keep the retail base-load order before the volatile bank read. */
-    __asm__ volatile ("" : "+r" (indices));
-    bank = *(volatile u8 *)ADDRESS_03002F58;
-    return indices[bank];
+    return data_03003168[data_03002F58];
 }

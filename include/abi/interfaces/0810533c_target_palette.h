@@ -70,5 +70,5 @@ extern const u8 SecondaryStartData[];
 extern const void *const PositionedSequences[];
 extern const u8 SecondaryImpactData[];
 extern const u8 TargetSequences[];
-extern volatile u16 DisplayShadowControl;
+extern u16 DisplayShadowControl;
 #endif

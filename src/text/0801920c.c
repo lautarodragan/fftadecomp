@@ -10,9 +10,9 @@ typedef char MissionPackedIdSize[(sizeof(struct MissionPackedId)==2)?1:-1];
 #define ADDRESS_08569034 0x08569034
 #define ADDRESS_08526680 0x08526680
 #define ADDRESS_085568F8 0x085568f8
-#define TEXT_CONTEXT ((volatile u8 *)ADDRESS_020020D0)
+#define TEXT_CONTEXT ((u8 *)ADDRESS_020020D0)
 #define JOB_CONTENT_POINTERS ((const u32 *)ADDRESS_085567F0)
-#define CONTEXT_COUNT (*(volatile const u8 *)ADDRESS_020021C6)
+#define CONTEXT_COUNT (*(const u8 *)ADDRESS_020021C6)
 #define CONTEXT_INDEXED_WORDS ((const u32 *)ADDRESS_08569034)
 #define SELECTED_RECORD_ID(record) \
     ((u16)(((record)[0] | ((u16)((record)[1] & 3) << 8)) & 0x03ff))
@@ -26,13 +26,12 @@ extern u32 WriteTextControlMarker(u8 *output, u8 marker);
 #if defined(CALLBACK_H_1920C)
 u32 WriteMissionConditionalByteText(u8 *output)
 {
-    const volatile u8 *record =
-        (const volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
-    /* Retail keeps this selected byte live in r2 across the flag test. */
-    register u32 value __asm__("r2") = record[3];
+    const u8 *record =
+        (const u8 *)(*(const u32 *)TEXT_CONTEXT);
+    u32 value = record[3];
 
     if ((record[2] & 0x1c) != 0) {
-        u16 mission_id = ((const volatile struct MissionPackedId *)record)->mission_id;
+        u16 mission_id = ((const struct MissionPackedId *)record)->mission_id;
         value = (u8)GetMissionProperty(mission_id, 0x10);
         if (value == 0)
             value = 0xff;
@@ -40,7 +39,7 @@ u32 WriteMissionConditionalByteText(u8 *output)
 
     if (value == 0xff) {
         CopyEncodedTextToBuffer(output,
-            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
+            (const u8 *)*(const u32 *)ADDRESS_08526680);
         return 8;
     }
 
@@ -50,8 +49,8 @@ u32 WriteMissionConditionalByteText(u8 *output)
 #elif defined(CALLBACK_H_19268)
 u32 WriteMissionPackedByteText(u8 *output)
 {
-    const volatile u8 *record =
-        (const volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
+    const u8 *record =
+        (const u8 *)(*(const u32 *)TEXT_CONTEXT);
     u8 value = (u8)(((record[2] & 3) << 6) | (record[1] >> 2));
 
     WriteUnsignedNumberText(output, value);
@@ -71,9 +70,8 @@ u32 WriteContextIndexedWordText(u8 *output)
 #elif defined(CALLBACK_H_192C0)
 u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
 {
-    u8 parameter_u8 = (u8)parameter;
-    volatile u8 *record =
-        (volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
+    u8 parameter_u8 = (u8)parameter; u8 *record =
+        (u8 *)(*(const u32 *)TEXT_CONTEXT);
     u32 field_address = (u32)record + parameter_u8;
     u8 field;
     u16 content_index;
@@ -81,11 +79,11 @@ u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
     u16 first_property;
 
     field_address -= 0x1e;
-    field = *(volatile u8 *)field_address;
+    field = *(u8 *)field_address;
     content_index = (u16)DecodeMissionItemId(field);
     if (content_index == 0) {
         CopyEncodedTextToBuffer(output,
-            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
+            (const u8 *)*(const u32 *)ADDRESS_08526680);
         return 0;
     }
 
@@ -105,7 +103,7 @@ u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
     if (GetMissionProperty(SELECTED_RECORD_ID(record),
                            (u8)(selector + 1)) != 0) {
         output += (u16)CopyEncodedTextToBuffer(
-            output, (const u8 *)*(const volatile u32 *)ADDRESS_085568F8);
+            output, (const u8 *)*(const u32 *)ADDRESS_085568F8);
     }
 
     if (first_property != 0)

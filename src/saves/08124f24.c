@@ -12,7 +12,6 @@ extern u8 ReadSaveByte(u16);
 extern void RefreshProgressionContentPool(void);
 
 
-extern u8 gEwramBase[];
 
 
 
@@ -22,41 +21,26 @@ void ApplySceneModeFourProgression(void)
 {
     WriteSaveByte(6, 1);
     if (!(gSceneRuntime.flags & 128)) {
-        u16 *counter;
         u8 *unit;
-        u8 *counter_tail;
-        s32 remaining;
-        u8 *save_base;
-        u32 displacement;
+        s32 index;
+
         SetGameFlag(69, 1);
-        save_base = gEwramBase;
-        displacement = 0x1f6c;
-        counter = (u16 *)(save_base + displacement);
-        if (*counter <= 65534)
-            ++*counter;
-        if (*counter == 10 || *counter == 20)
+        if (gSaveProgression.counter <= 65534)
+            ++gSaveProgression.counter;
+        if (gSaveProgression.counter == 10 || gSaveProgression.counter == 20)
             SetGameFlag(59, 1);
         RefreshProgressionContentPool();
         unit = SceneProgressionUnitBytes;
-        remaining = 23;
-        counter_tail = unit + 240;
-        do {
+        for (index = 0; index < 24; index++, unit += 264) {
             if (unit[4] != 0) {
-                if (counter_tail[0] != 0)
-                    --counter_tail[0];
+                if (unit[240] != 0)
+                    --unit[240];
                 if (ReadSaveByte(13) != 1) {
-                    u16 flags = *(u16 *)(unit + 40);
-                    if (flags & 1) {
-                        u32 merged_flags = 128 | flags;
-                        __asm__("" : "+r"(merged_flags));
-                        *(u16 *)(unit + 40) = (u16)merged_flags;
-                    }
+                    if (*(u16 *)(unit + 40) & 1)
+                        *(u16 *)(unit + 40) |= 128;
                 }
-                counter_tail[17] = 0;
+                unit[257] = 0;
             }
-            --remaining;
-            counter_tail += 264;
-            unit += 264;
-        } while (remaining >= 0);
+        }
     }
 }

@@ -81,9 +81,7 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
             SetSequenceActorMirror(work->actor, 1);
         mask = SequenceMask(2);
         {
-            /* Original FC686..68A accumulates in the loaded shadow value.
-             * The mask result in R0 is an input, not the overwritten result. */
-            register u32 merged_shadow __asm__("r1") =
+            u32 merged_shadow =
                 SequenceDisplayShadow | mask;
             SequenceDisplayShadow = merged_shadow;
         }

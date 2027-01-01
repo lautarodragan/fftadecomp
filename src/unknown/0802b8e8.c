@@ -14,8 +14,9 @@ void InitializeFlaggedSceneGraphics(void)
     const u8 *source;
     u32 bytes;
     u8 *root;
-    register const u8 *first_source asm("r4") = SceneBaseGraphics;
+    const u8 *first_source = SceneBaseGraphics;
     u8 *runtime;
+    source = SceneBaseGraphics;
     CopySceneWords(first_source,SceneVramBase,528);
     source = SceneFlagGraphics;
     bytes = 384;

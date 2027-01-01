@@ -14,47 +14,22 @@ extern void CopySaveHalfword2194To2192AndSetFlag21F(void);
 
 #endif
 
-
 /* The numeric save-field and request labels remain neutral. Each initialized
  * address/constant below is consumed by an original store; the empty operands
  * retain their observed definition stages without adding instructions. */
 void ResetRosterAndProgressionState(void)
 {
-    u32 save_address = (u32)gProgressionResetSave;
-    u32 address;
-    u32 first_phase;
-    u32 byte_phase;
-    u32 halfword_offset;
-    asm("" : "+r"(save_address));
-
-    first_phase = 0x3C24;
-    address = save_address + first_phase;
-    first_phase = 0;
-    asm("" : "+r"(first_phase));
-    *(u32 *)address = first_phase;
-
-    byte_phase = 0x219E;
-    asm("" : "+r"(byte_phase));
-    address = save_address + byte_phase;
-    byte_phase = 0;
-    *(u16 *)address = first_phase;
-
-    halfword_offset = 0x3C28;
-    address = save_address + halfword_offset;
-    *(u16 *)address = first_phase;
-
-    first_phase = 0x3C2A;
-    asm("" : "+r"(first_phase));
-    address = save_address + first_phase;
-    *(u8 *)address = byte_phase;
-
+    u32 t5 = 0x3C24;
+    *(u32 *)(gProgressionResetSave + t5) = 0;
+    *(u16 *)(gProgressionResetSave + 0x219E) = 0;
+    *(u16 *)(gProgressionResetSave + 0x3C28) = 0;
+    *(u8 *)(gProgressionResetSave + 0x3C2A) = 0;
     ClearFlaggedRosterStatuses();
     UpdateRosterProgressFlags();
     WriteSaveByte(13,0);
     WriteSaveByte(8,0);
     SetGameFlag(64,0);
-    save_address += 0x80;
-    ResetUnitBattleFields((struct UnitRecord *)save_address,24);
+    ResetUnitBattleFields((struct UnitRecord *)(gProgressionResetSave + 0x80),24);
     ResetSerialTimerIrq();
     QueuePersistentContentRequest(167);
     CopySaveHalfword2194To2192AndSetFlag21F();

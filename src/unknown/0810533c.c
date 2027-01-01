@@ -59,7 +59,7 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
  case 258: {
   void *target;
   u32 mask;
-  register u32 flags __asm__("r1");
+  u32 flags;
   u8 index;
   TaskNode **children;
   const void *const *palette_rows;

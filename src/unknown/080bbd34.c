@@ -25,47 +25,29 @@ u32 UpdateCoordinateEffectCadence(struct CoordinateCadence *rows,s32 count,
                                    struct Task *owner)
 {
     u32 pending=0;
-    u32 four;
-    s32 remaining;
-    s32 phase;
-    s32 active_ticks;
-    /* Original null-owner branch returns the already materialized zero,
-     * bypassing the non-null path's pending-value move. */
+    s32 index;
+
     if(owner==0)
         return 0;
-    /* Original compares the initialized zero pending word to signed count. */
-    if((s32)pending<count) {
-        four=4;
-        remaining=count;
-        do {
-            active_ticks=rows->ticks;
-            if(active_ticks!=0) {
-                pending=1;
-                /* Preserve the actual initialized row address across the
-                 * second distinct read; no memory clobber or new value. */
-                asm("" : "+r" (rows));
-                phase=rows->ticks;
-                switch(phase) {
-                case 16:
-                    EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,four,four);
-                    break;
-                case 12:
-                    EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,5,four);
-                    break;
-                case 8:
-                    EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,6,four);
-                    break;
-                case 4:
-                    EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,7,phase);
-                    break;
-                }
-                /* Original decrements a freshly read byte with one store;
-                 * the ordinary RAM write has no extra volatile RMW read. */
-                rows->ticks = rows->ticks - 1;
+    for(index=0;index<count;index++,rows++) {
+        if(rows->ticks!=0) {
+            pending=1;
+            switch(rows->ticks) {
+            case 16:
+                EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,4,4);
+                break;
+            case 12:
+                EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,5,4);
+                break;
+            case 8:
+                EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,6,4);
+                break;
+            case 4:
+                EmitCoordinateCadenceEffect(owner,rows->x,rows->height,rows->y,7,4);
+                break;
             }
-            remaining--;
-            rows++;
-        } while(remaining!=0);
+            rows->ticks--;
+        }
     }
     if((u8)PollTaskStateByte(owner)==0)
         pending=1;

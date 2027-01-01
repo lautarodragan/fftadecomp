@@ -14,3 +14,5 @@
 .thumb_set row_index, 0x08017b69
 .global set_cursor
 .thumb_set set_cursor, 0x08017fb1
+.global data_02009188
+.set data_02009188, 0x02009188

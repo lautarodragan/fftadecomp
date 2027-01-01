@@ -1,15 +1,12 @@
-#define ADDRESS_03002C50 0x03002c50
-#define ADDRESS_03000028 0x03000028
 typedef unsigned char u8;
 typedef unsigned int u32;
+
+/* Next free OAM slot of each display bank, and the active bank. */
+extern u32 data_03002C50[2];
+extern volatile u8 data_03000028;
 
 /* Read the active 48-entry OAM bank's next free slot. */
 u32 GetOamBank48Index(void)
 {
-    volatile u32 *indices = (volatile u32 *)ADDRESS_03002C50;
-    u8 bank;
-    /* Keep the retail base-load order before the volatile bank read. */
-    __asm__ volatile ("" : "+r" (indices));
-    bank = *(volatile u8 *)ADDRESS_03000028;
-    return indices[bank];
+    return data_03002C50[data_03000028];
 }

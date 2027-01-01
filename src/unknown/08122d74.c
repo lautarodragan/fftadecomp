@@ -1,24 +1,18 @@
 #include "ffta/unsigned_types.h"
-#define ADDRESS_03000940 0x03000940
 
-/* Opcode 0x0e sets or clears BG0/BG1 enable bits in the IWRAM display
- * control shadow. The shadow is later copied to the hardware register. */
+extern u16 data_03000940;
+
 u32 SetBackgroundLayersFromCommand(void *scene_context, const u8 *command)
 {
-    volatile u16 *shadow;
-    register u16 previous __asm__("r1");
+    u16 *shadow;
     u16 value;
 
-    (void)scene_context;
-    /* Retail keeps the read value in r1. */
     if (command[1] != 0) {
-        shadow = (volatile u16 *)ADDRESS_03000940;
-        previous = *shadow;
-        value = 0x0300 | previous;
+        shadow = &data_03000940;
+        value = 0x0300 | *shadow;
     } else {
-        shadow = (volatile u16 *)ADDRESS_03000940;
-        previous = *shadow;
-        value = previous & 0xfcff;
+        int t3 = *(shadow = &data_03000940) & 0xfcff;
+        do { value = t3; } while (0);
     }
     *shadow = value;
     return 0x110;

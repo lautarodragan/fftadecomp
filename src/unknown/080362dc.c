@@ -1,38 +1,30 @@
 #include "ffta/unsigned_types.h"
-#define ADDRESS_03002810 0x03002810
 
+struct SceneRecord {
+    u8 unknown_00[6];
+    u16 x;
+    u16 y;
+};
+struct SceneState {
+    void *unknown_00;
+    struct SceneRecord *record;
+};
+
+extern struct SceneState *data_03002810;
 extern u32 GetSceneSelectorValueByIndex(u32 selector);
 extern u32 GetSceneRecordPixelX(u32 record_index);
 extern u32 GetSceneRecordPixelY(u32 record_index);
 
-#define SCENE_STATE_POINTER ((u32 *)ADDRESS_03002810)
-
 /* Resolve a one-based selector before writing the current scene position.
  * Retail reads the selector three times: once for the gate and once per
- * coordinate. Preserve those reads in case the backing state changes. */
+ * coordinate. */
 u32 TryInitializeSceneRecordPosition(u32 selector)
 {
     u8 slot = (u8)selector;
-    u32 selected;
-    u32 coordinate;
-    u16 *record;
 
     if ((u8)GetSceneSelectorValueByIndex(slot) != 0) {
-        selected = (u8)(GetSceneSelectorValueByIndex(slot) - 1);
-        coordinate = GetSceneRecordPixelX(selected);
-        {
-            register u8 *scene __asm__("r1") = (u8 *)*SCENE_STATE_POINTER;
-            record = *(u16 **)(scene + 4);
-            record[3] = coordinate + 6;
-        }
-
-        selected = (u8)(GetSceneSelectorValueByIndex(slot) - 1);
-        coordinate = GetSceneRecordPixelY(selected);
-        {
-            register u8 *scene __asm__("r1") = (u8 *)*SCENE_STATE_POINTER;
-            record = *(u16 **)(scene + 4);
-            record[4] = coordinate + 4;
-        }
+        data_03002810->record->x = GetSceneRecordPixelX((u8)(GetSceneSelectorValueByIndex(slot) - 1)) + 6;
+        data_03002810->record->y = GetSceneRecordPixelY((u8)(GetSceneSelectorValueByIndex(slot) - 1)) + 4;
         return 1;
     }
     return 0;

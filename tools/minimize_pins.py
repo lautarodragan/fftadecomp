@@ -54,7 +54,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 0x08000000
 ASM = r'(?:__asm__|asm)(?:\s+(?:volatile|__volatile__))?'
-PIN = re.compile(r'\bregister\s+([^;=(){}]*?)\s*(?:__asm__|asm)\s*\(\s*"([a-z]+[0-9]*)"\s*\)')
+PIN = re.compile(r'\bregister\s+([^;={}"]*?)\s*(?:__asm__|asm)\s*\(\s*"([a-z]+[0-9]*)"\s*\)')
 EMPTY_ASM = re.compile(r'\b' + ASM + r'\s*\(\s*""\s*(?::(?P<ops>[^;]*))?\)\s*;')
 INSN_ASM = re.compile(r'\b' + ASM + r'\s*\(\s*"[^"]')
 OPERAND = re.compile(r'"([=+&]*)[a-zA-Z0-9]+"\s*\(')
@@ -155,7 +155,8 @@ def find_sites(text):
         if in_comment(m.start()) or depth[m.start()] == 0:
             continue
         decl, reg = m.group(1), m.group(2)
-        names = re.findall(r'[A-Za-z_]\w*', decl)
+        pointer = re.search(r'\(\s*\*+\s*(?:const\s+|volatile\s+)*([A-Za-z_]\w*)\s*\)\s*\(', decl)  # T (*name)(...)
+        names = [pointer.group(1)] if pointer else re.findall(r'[A-Za-z_]\w*', decl)
         var = names[-1] if names else ''
         if reg in NEVER_UNPIN or var in asm_operands:
             continue

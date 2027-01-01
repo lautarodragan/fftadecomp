@@ -50,10 +50,9 @@ extern void RequestMenuResponseDefinition(u32 index);
 
 void f_target(u8 *controller_state)
 {
-    register u8 *first_destination asm("r4") = controller_state;
+    u8 *first_destination = controller_state;
     u8 *second_destination = first_destination;
     u8 **workspace_cell = &MenuResponseWorkspace;
-    /* Keep the original cell address, not a snapshot of its loaded workspace. */
     /* Original entry retains both initialized destination aliases across calls. */
     if ((u8)ReadMenuResponseState(*workspace_cell + 0x1a88) == 4) {
         RequestMenuResponseDefinition(100);
@@ -63,7 +62,7 @@ void f_target(u8 *controller_state)
         if ((u8)ReadMenuResponseState(*workspace_cell + 0x1a88) != 1)
             return;
         RequestMenuResponseDefinition(104);
-        *second_destination = 62;
+        *first_destination = 62;
     }
     (*workspace_cell)[0x446c] = 23;
 }

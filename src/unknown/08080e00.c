@@ -11,14 +11,10 @@ void InitializeJobSelectionRow(void)
     u16 zero = 0;
     int index;
     u16 *fourth;
-    *first = zero;
-    *ResolveJobMenuCell(0,1,27,19) = zero;
-    *ResolveJobMenuCell(0,1,28,19) = zero;
-    fourth = ResolveJobMenuCell(0,1,29,19);
-    /* The actual fourth tile store consumes this initialized working zero.
-     * Its lifetime is separate from the later signed ordinal initialization. */
-    asm volatile("" : "+r"(zero));
-    *fourth = zero;
+    *first = 0;
+    *ResolveJobMenuCell(0,1,27,19) = 0;
+    *ResolveJobMenuCell(0,1,28,19) = 0;
+    *ResolveJobMenuCell(0,1,29,19) = 0;
     PrepareJobMenuObject(JobMenuResources[1],26);
     index = 0;
     while (index < *(u8 *)(JobMenuOwner+0x95c)) {

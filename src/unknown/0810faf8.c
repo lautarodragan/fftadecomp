@@ -25,7 +25,7 @@ struct TransitionWork {
 
 extern void SetSequenceRecord(void *);
 extern void ReadSequenceMaskIndices(u8 *, u8 *);
-extern u32 GetDisplayMask(u8);
+extern u16 GetDisplayMask(u8);
 extern void SetSequenceCoordinates(s16, s16);
 extern void CommitSequenceCoordinates(void);
 extern u32 ReadRecordView(void *);
@@ -37,13 +37,14 @@ extern struct TaskNode *CreateSequenceTimer(u8, u16, struct TaskNode *);
 extern struct TaskNode *PollSequenceTimer(struct TaskNode *);
 
 /* The fixed definition and phase order belong to this authored sequence. */
+#define DISPLAY_CONTROL_SHADOW (*(u16 *)ADDRESS_03000940)
+
 u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
                                      struct SequenceEvent *event,
                                      struct TransitionWork *work)
 {
     u8 first_index;
     u8 second_index;
-    register u32 mask __asm__("r0");
 
     switch (event->state) {
     case 0:
@@ -52,25 +53,15 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         work->record = event->record;
         SetSequenceRecord(work->record);
         ReadSequenceMaskIndices(&first_index, &second_index);
-        mask = GetDisplayMask(first_index);
-        {
-            u32 control = *(u16 *)ADDRESS_03000940;
-            control |= mask;
-            *(u16 *)ADDRESS_03000940 = control;
-        }
-        mask = GetDisplayMask(second_index);
-        {
-            u32 control = *(u16 *)ADDRESS_03000940;
-            control |= mask;
-            *(u16 *)ADDRESS_03000940 = control;
-        }
+        DISPLAY_CONTROL_SHADOW |= GetDisplayMask(first_index);
+        DISPLAY_CONTROL_SHADOW |= GetDisplayMask(second_index);
         work->countdown = 30;
         break;
     case 256:
         --work->countdown;
         if (work->countdown != 0)
             break;
-        SetSequenceCoordinates((s16)work->x, (s16)work->y);
+        SetSequenceCoordinates(work->x, work->y);
         CommitSequenceCoordinates();
         ApplySequenceRegion(GetRecordViewData(ReadRecordView(work->record)) + 192);
         ++event->state;
@@ -88,12 +79,7 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         work->definition = PollSequenceDefinition(work->definition);
         if (work->definition != 0)
             break;
-        mask = GetDisplayMask(3);
-        {
-            u32 control = *(u16 *)ADDRESS_03000940;
-            control &= ~mask;
-            *(u16 *)ADDRESS_03000940 = control;
-        }
+        DISPLAY_CONTROL_SHADOW &= ~GetDisplayMask(3);
         event->state = 2;
         break;
     }

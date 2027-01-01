@@ -21,7 +21,7 @@ extern u16 *GetScanlineBuffer(struct Task*);
 extern void SetScanlineFlagFour(struct Task*,u8);
 extern struct Task *PollScanline(struct Task*);
 extern void *PollResource(void*,u8);
-extern volatile u16 gDisplayControl;
+extern u16 gDisplayControl;
 extern const u8 gResource[],gAuxiliary[],gStageSequence[];
 u32 AdvanceTargetLayerEffect(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_000EF484");
 u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *work)
@@ -29,13 +29,14 @@ u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *
     switch(event->state) {
     case 0: {
         u32 mask;
-        register u32 control __asm__("r1");
+        u16 control;
         work->x=event->x;
         work->y=event->y;
         ConfigureResource(1,3,0,work->x,work->y);
         work->resource=CreateResource(1,gResource,930,6);
         mask=GetLayerMask(3);
-        control=mask|gDisplayControl;
+        control=gDisplayControl;
+        control|=mask;
         gDisplayControl=control;
         work->auxiliary=CreateAuxiliary(gAuxiliary,task);
         BeginInterpolation(&work->interpolation,work->y,(s16)(work->y-24),60);

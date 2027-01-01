@@ -5,12 +5,13 @@ extern void SetGameFlag(u16,u16);
 
 void ConsumeProgressFlag543(void) __asm__("Registered39_00009FF8");
 /* The role of flag543 is unknown; retail clears it only after a LOW8 test. */
+static inline u8 InlineGetGameFlag(u16 arg0)
+{
+    return GetGameFlag(arg0);
+}
+
 void ConsumeProgressFlag543(void)
 {
-    register unsigned int flag_to_read __asm__("r0") = 543;
-    /* Distinct call-argument definitions; neither value crosses a helper. */
-    if (GetGameFlag(flag_to_read)) {
-        unsigned int flag_to_clear = 543;
-        SetGameFlag(flag_to_clear, 0);
-    }
+    if (InlineGetGameFlag(543))
+        SetGameFlag(543, 0);
 }

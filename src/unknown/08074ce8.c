@@ -1,51 +1,47 @@
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 extern u8 *NativeChoiceWindowContext;
-extern u8 NativeChoiceWindowWorkspace[];
-extern u8 NativeChoiceWindowLayouts[];
+struct ChoiceWindowWorkspace {
+    u8 unknown_00[16];
+    u8 *buffer;
+};
+extern struct ChoiceWindowWorkspace NativeChoiceWindowWorkspace;
+struct ChoiceWindowLayouts {
+    u8 unknown_000[305];
+    u8 field_305;
+    u8 unknown_306[12];
+    u16 tile_base;
+    u8 unknown_320[36];
+    u8 mode;
+    u8 row_count;
+    u8 unknown_358[18];
+    u8 field_376;
+    u8 field_377;
+    u8 field_378;
+    u8 field_379;
+};
+extern struct ChoiceWindowLayouts NativeChoiceWindowLayouts;
 extern void *ConfigureNativeChoiceWindow(u32,u8,u32,u32,u8 *,u8 *,u8 *,u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
 extern u16 *ResolveNativeChoiceWindowCell(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeChoiceWindowTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall_0808b7c0");
 void InitializeNativeModeChoiceWindow(u32) asm("CoreScene34_00074CE8");
 void InitializeNativeModeChoiceWindow(u32 mode)
 {
-    u8 *context=NativeChoiceWindowContext;
-    u32 context_24=*(u32 *)(context+24);
-    u32 context_20=*(u32 *)(context+20);
-    u8 *workspace;
-    u8 *layout_state;
-    register u32 cleared_flag asm("r1");
-    u32 panel_tile_base;
-    u32 row_enabled;
-    u8 *buffer;
-    u16 *tile_base_address;
-    u8 *first_enabled_address;
-    u8 *last_row_address;
-    s32 previous_y;
-    workspace=NativeChoiceWindowWorkspace;
-    buffer=*(u8 **)(workspace+16);
+    u32 context_24=*(u32 *)(NativeChoiceWindowContext+24);
+    u32 context_20=*(u32 *)(NativeChoiceWindowContext+20);
+    u8 *buffer=NativeChoiceWindowWorkspace.buffer;
+    s32 row;
+
     ConfigureNativeChoiceWindow(4,12,context_24,context_20,
         buffer,buffer+364,0,0,16,6,14,13,16,6,14,13,14,13);
-    layout_state=NativeChoiceWindowLayouts;
-    layout_state[356]=mode;
-    layout_state[357]=6;
-    tile_base_address=(u16 *)(layout_state+318);
-    cleared_flag=0;
-    panel_tile_base=423;
-    *tile_base_address=panel_tile_base;
-    layout_state[305]=cleared_flag;
-    first_enabled_address=layout_state+376;
-    row_enabled=1;
-    *first_enabled_address=row_enabled;
-    layout_state[377]=row_enabled;
-    layout_state[378]=13;
-    last_row_address=layout_state+379;
-    *last_row_address=10;
-    previous_y=0;
-    do {
-        s32 next_y=previous_y+2;
-        u16 *tiles=ResolveNativeChoiceWindowCell(4,1,1,(u32)next_y);
-        WriteNativeChoiceWindowTilePairs(4,tiles,(u16)(13*previous_y+423),13,0xc000);
-        previous_y=next_y;
-    } while (previous_y<=9);
+    NativeChoiceWindowLayouts.mode=mode;
+    NativeChoiceWindowLayouts.row_count=6;
+    NativeChoiceWindowLayouts.tile_base=423;
+    NativeChoiceWindowLayouts.field_305=0;
+    NativeChoiceWindowLayouts.field_376=1;
+    NativeChoiceWindowLayouts.field_377=1;
+    NativeChoiceWindowLayouts.field_378=13;
+    NativeChoiceWindowLayouts.field_379=10;
+    for (row=0; row<10; row+=2)
+        WriteNativeChoiceWindowTilePairs(4,ResolveNativeChoiceWindowCell(4,1,1,row+2),13*row+423,13,0xc000);
 }

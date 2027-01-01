@@ -13,24 +13,8 @@ void UpdateNativeShopValuePair(struct NativeShopValuePanel *, u16, u16)
     __asm__("SceneTaskDependency_00070120");
 void UpdateNativeShopValuePair(struct NativeShopValuePanel *panel, u16 first, u16 second)
 {
-    {
-        u32 offset = panel->stride;
-        offset *= panel->row + 1;
-        /* The initialized first product is consumed in its native R2 carrier. */
-        __asm__("" : "+r" (offset));
-        offset += panel->origin;
-        offset <<= 1;
-        offset += 26;
-        FillNativeShopTiles((u16 *)(panel->buffer + offset), first, 12, 3);
-    }
-    {
-        u32 offset = panel->stride;
-        offset *= panel->row + 1;
-        /* The independent post-call product is consumed in native R1. */
-        __asm__("" : "+r" (offset));
-        offset += panel->origin;
-        offset <<= 1;
-        offset += 34;
-        FillNativeShopTiles((u16 *)(panel->buffer + offset), second, 12, 3);
-    }
+    FillNativeShopTiles((u16 *)(panel->buffer + (
+        (panel->stride * (panel->row + 1) + panel->origin) * 2 + 26)), first, 12, 3);
+    FillNativeShopTiles((u16 *)(panel->buffer + (
+        (panel->stride * (panel->row + 1) + panel->origin) * 2 + 34)), second, 12, 3);
 }

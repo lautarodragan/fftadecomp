@@ -10,21 +10,10 @@ extern void QueueDmaFixedSource32(struct DmaRequest *, u16, u32, u16);
 /* Keep both live status queries and each post-allocation context reload. */
 void UpdateUnitTaskStatusIndicators(const struct UnitStatusFlagView *unit)
 {
-    register struct DmaRequest *request asm("r0");
-    u32 source;
-    if ((u8)UnitField27HasBit14(unit) != 0) {
-        request = TakeUnitTaskRingRecord();
-        source = (u32)((u8 *)gUnitTaskContext + 3836);
-        asm("" : "+r" (source));
-        QueueDmaCopy32(request, source, 0x060138c0, 16);
-    }
-    if ((u8)UnitField27HasBit6(unit) != 0) {
-        request = TakeUnitTaskRingRecord();
-        source = (u32)((u8 *)gUnitTaskContext + 3900);
-        asm("" : "+r" (source));
-        QueueDmaCopy32(request, source, 0x06013d60, 8);
-    } else {
-        request = TakeUnitTaskRingRecord();
-        QueueDmaFixedSource32(request, 0, 0x06013d60, 8);
-    }
+    if ((u8)UnitField27HasBit14(unit) != 0)
+        QueueDmaCopy32(TakeUnitTaskRingRecord(), (u32)((u8 *)gUnitTaskContext + 3836), 0x060138c0, 16);
+    if ((u8)UnitField27HasBit6(unit) != 0)
+        QueueDmaCopy32(TakeUnitTaskRingRecord(), (u32)((u8 *)gUnitTaskContext + 3900), 0x06013d60, 8);
+    else
+        QueueDmaFixedSource32(TakeUnitTaskRingRecord(), 0, 0x06013d60, 8);
 }

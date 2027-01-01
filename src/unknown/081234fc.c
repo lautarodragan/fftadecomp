@@ -12,11 +12,7 @@ extern void ApplySceneCommandOperands(u32 *scene_context,
 u32 ApplySceneCommandFromPackedOperands(u32 *scene_context,
                                         const u8 *command)
 {
-    u32 selector = command[1];
-    /* Keep the shared packed byte in r4 across both mask operations. */
-    register u32 packed_subtype __asm__("r4") = command[2];
-
-    ApplySceneCommandOperands(scene_context, selector, packed_subtype & 0x0f,
-                              1, (packed_subtype & 0x70) >> 4, command[3]);
+    ApplySceneCommandOperands(scene_context, command[1], command[2] & 0x0f,
+                              1, (command[2] & 0x70) >> 4, command[3]);
     return 0x115;
 }

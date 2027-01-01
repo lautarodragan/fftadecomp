@@ -20,18 +20,15 @@ int AdvanceBattleCandidateSets(Context *context) __asm__("CoreRegion30_000C286C"
 int AdvanceBattleCandidateSets(Context *context)
 {
     u16 equipment;
-    u16 *ordinal;
-    u8 phase;
+
     RetailCall_0812f0d8(context->target->unit,&equipment);
-    ordinal=&context->ordinal;
-    if (*ordinal>=context->count) return 0;
-    phase=context->phase;
-    switch(phase) {
+    if (context->ordinal>=context->count) return 0;
+    switch(context->phase) {
     case 0:
         context->next_candidate=RetailCall_080c26ec(context->alternate_rows,
             &context->target,equipment,0,context->rule_operand,context->next_candidate);
         if (context->next_candidate==255) {
-            context->next_candidate=phase;
+            context->next_candidate=0;
             context->phase=1;
         }
         break;
@@ -39,18 +36,10 @@ int AdvanceBattleCandidateSets(Context *context)
         context->next_candidate=RetailCall_080c26ec(context->primary_rows,
             &context->target,equipment,0,context->rule_operand,context->next_candidate);
         if (context->next_candidate==255) {
-            unsigned int reset = 0;
-            /* Native post-sentinel definition, consumed only by this clear. */
-            context->next_candidate=reset;
-            context->phase=phase;
-            {
-                unsigned int next_ordinal = *ordinal + 1;
-                unsigned int phase_zero = 0;
-                /* Distinct native zero while the updated ordinal is live. */
-                __asm__("" : "+r"(phase_zero));
-                *ordinal=next_ordinal;
-                context->phase=phase_zero;
-            }
+            context->next_candidate=0;
+            context->phase=1;
+            context->ordinal++;
+            context->phase=0;
         }
         break;
     }

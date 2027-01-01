@@ -54,6 +54,6 @@ extern const u8 InitialSequenceData[],SecondaryStartData[],ReadyParameters[];
 extern const void *const ReadySequences[];
 extern const u8 PositionedSequence[],DisplayResource[],AuthoredSequence[];
 extern const u8 TargetSequenceData[],SecondaryImpactData[];
-extern volatile u16 DisplayShadowControl;
+extern u16 DisplayShadowControl;
 extern u32 HandshakeActorCallback(TaskNode *,HandshakeEvent *,void *);
 #endif

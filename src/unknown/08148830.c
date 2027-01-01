@@ -14,19 +14,9 @@ void ResetBattleFrameCounters(void)
 {
     struct FrameCounterState *state =
         (struct FrameCounterState *)ADDRESS_03005F30;
-    u32 *destination;
-    u32 zero;
-    u32 *sentinel_address;
-    register u32 sentinel __asm__("r0");
-    /* Native writes four words in this order, retaining one zero value. */
-    destination = &state->field_1cc;
-    zero = 0;
-    *destination = zero;
-    destination = &state->field_1c0;
-    *destination = zero;
-    sentinel_address = &state->field_1c8;
-    sentinel = 65535;
-    *sentinel_address = sentinel;
-    destination = &state->field_1c4;
-    *destination = zero;
+
+    state->field_1cc = 0;
+    state->field_1c0 = 0;
+    state->field_1c8 = 65535;
+    state->field_1c4 = 0;
 }

@@ -1,31 +1,20 @@
-#define ADDRESS_0200F898 0x0200f898
-
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct CoordinateAdvanceRecord { u32 words[2]; u16 step; u16 offset_x; u16 offset_y; u16 limit; };
+struct CoordinatePair { u32 words[2]; };
+extern struct CoordinateAdvanceRecord data_0200F898;
 extern u32 AdvanceCoordinateRecord(struct CoordinateAdvanceRecord *record);
 
-u32 ConfigureAndAdvanceGlobalCoordinates(const u32 *pair, u32 step, u32 limit, u32 offset_x, u32 offset_y) __asm__("BattleStateDependency_000A83A4");
-u32 ConfigureAndAdvanceGlobalCoordinates(const u32 *pair, u32 step, u32 limit, u32 offset_x, u32 offset_y)
+u32 ConfigureAndAdvanceGlobalCoordinates(const struct CoordinatePair *pair, u32 step, u32 limit, u32 offset_x, u32 offset_y) __asm__("BattleStateDependency_000A83A4");
+u32 ConfigureAndAdvanceGlobalCoordinates(const struct CoordinatePair *pair, u32 step, u32 limit, u32 offset_x, u32 offset_y)
 {
-    struct CoordinateAdvanceRecord *record = (struct CoordinateAdvanceRecord *)ADDRESS_0200F898;
-    if (pair != 0) {
-        u32 second = pair[1];
-        u32 first = pair[0];
-        record->words[0] = first;
-        record->words[1] = second;
-    }
-    /* The original keeps record in r2 for the call and uses r1 for field stores.
-     * This defined-value alias constraint emits no instructions itself. */
-    {
-    struct CoordinateAdvanceRecord *fields = record;
-    __asm__("" : "+r"(fields));
-    fields->offset_x = offset_x;
-    fields->offset_y = offset_y;
+    if (pair != 0)
+        *(struct CoordinatePair *)data_0200F898.words = *pair;
+    data_0200F898.offset_x = offset_x;
+    data_0200F898.offset_y = offset_y;
     if (step != 0)
-        fields->step = step;
+        data_0200F898.step = step;
     if (limit != 0)
-        fields->limit = limit;
-    }
-    return AdvanceCoordinateRecord(record);
+        data_0200F898.limit = limit;
+    return AdvanceCoordinateRecord(&data_0200F898);
 }

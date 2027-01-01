@@ -1,26 +1,15 @@
-#define ADDRESS_02015738 0x02015738
-
 typedef unsigned char u8;
-typedef unsigned int u32;
+
+extern u8 data_02015738[];
 extern void ResetSerialSession(void);
 
-
+/* Requests a serial session reset once: bits 6 and 7 of byte +0xAE of the
+ * 0x02015738 battle workspace. */
 void RequestBattleWorkSerialReset(void) __asm__("CoreFrontier_000C738C");
 void RequestBattleWorkSerialReset(void)
 {
-    u8 *region = (u8 *)ADDRESS_02015738;
-    u8 *flags_address;
-    u32 current_flags;
-    u32 masked_flags;
-    /* Preserve the native R0 base followed by the R2 field-address lifetime. */
-    __asm__("" : "+r"(region));
-    flags_address = region + 174;
-    current_flags = *flags_address;
-    masked_flags = 128 & current_flags;
-    if (masked_flags == 0) {
-        masked_flags = 192;
-        masked_flags |= current_flags;
-        *flags_address = (u8)masked_flags;
+    if ((data_02015738[174] & 128) == 0) {
+        data_02015738[174] |= 192;
         ResetSerialSession();
     }
 }

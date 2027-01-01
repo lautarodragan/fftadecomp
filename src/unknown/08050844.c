@@ -6,45 +6,36 @@ extern void ClearSelection(void *,u32);
 extern void PlaySound(u32);
 extern void SetCursor(void *,u32);
 extern void UpdateSelectionStyle(void *,u32,u32);
-void HandleWrappedMenuInput(u8 *menu,u32 directions,u32 modifiers)
+typedef signed char s8;
+
+void HandleWrappedMenuInput(u8 *menu,u16 direction,u16 modifier)
 {
- u16 direction=directions;
- u16 modifier=modifiers;
  u8 *cursor=menu+104;
- register u32 selected asm("r4")=0;
+ s8 selected=0;
  u32 update=0;
+
  if(direction&128){
-  u32 next_shifted;
-  u32 first_row;
   ResetInputState(gInputState);
   if(modifier&512){PageMenu(menu,128);return;}
-  selected=(u32)cursor[17]<<24;
-  ClearSelection(menu,selected>>24);
+  selected=cursor[17];
+  ClearSelection(menu,(u8)selected);
   if(menu[10]>1)PlaySound(109);
-  next_shifted=selected+0x01000000u;
-  selected=next_shifted>>24;
-  if(((int)next_shifted>>24)>=menu[10])selected=0;
-  first_row=selected;
-  SetCursor(cursor,first_row);
-  goto publish;
+  selected++;
+  if(selected>=menu[10])selected=0;
+  SetCursor(cursor,(u8)selected);
+  update=1;
  }else if(direction&64){
-  u32 next_shifted;
   ResetInputState(gInputState);
   if((modifier&512) && menu[8]!=1){PageMenu(menu,64);return;}
-  selected=(u32)cursor[17]<<24;
-  ClearSelection(menu,selected>>24);
+  selected=cursor[17];
+  ClearSelection(menu,(u8)selected);
   if(menu[10]>1)PlaySound(109);
-  next_shifted=selected+0xff000000u;
-  selected=next_shifted>>24;
-  if((int)next_shifted<0){
-   register u32 wrapped asm("r0")=menu[10]-1;
-   selected=(u8)wrapped;
-  }
+  selected--;
+  if(selected<0)selected=menu[10]-1;
   update=1;
  }
  if(update!=0){
-publish:
-  SetCursor(cursor,selected);
-  UpdateSelectionStyle(menu,selected,0);
+  SetCursor(cursor,(u8)selected);
+  UpdateSelectionStyle(menu,(u8)selected,0);
  }
 }
