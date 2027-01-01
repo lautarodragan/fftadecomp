@@ -12,7 +12,13 @@
  *   size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane
  *   56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no
  *   statement expressions; full 3392 bytes): 385 with the statement
- *   expressions, 364 without
+ *   expressions, 364 without; plain: `flags` (pseudo 27: 18 refs, 34 calls,
+ *   length 671, priority 0.107) finds every register r0-r10 taken when
+ *   global-alloc reaches it, so it lives in sp+68 (frame 124 instead of 120);
+ *   case 3's countdown store through a u16 pointer (the u16 member store is
+ *   expanded as an and/ior merge whose constant-0 mask cse reuses for the
+ *   Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument
+ *   as record->effect_b
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
