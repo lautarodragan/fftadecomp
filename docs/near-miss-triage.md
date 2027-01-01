@@ -1418,3 +1418,50 @@ Left (pool_diff: no constant, call, field or immediate differences):
   and the test's constant pseudo is created after the flags load. A u16
   variable for the bit gives the right ior but then the test's AND shares
   it (`adds r0, r3, #0` instead of `movs r0, #8`).
+
+## Lane 46 (2027-01-01)
+
+0x08046A4C (undone, plain C): per-state diff 1313 -> 668 (casediff, default
+counted once), SCORE 1863 -> 1296, 12,704 of 12,756 bytes. Rules in
+patterns.md (lane 46). In the order they mattered:
+
+- State 86 re-reads its node fields where the candidate had variables.
+  These are the pending byte, the mission ids and the mode byte. cse reuses
+  the test's QImode/HImode load, and the later zero_extend becomes the
+  original's copy (`ldrb r0; ...; adds r1, r0, #0`). The CpuSet destination
+  and the auxiliary-record call now read CURRENT_CONTEXT, where they had the
+  function-scope context. That context held r6 through the state, and sf
+  moved to r7. The scene halfword is now a sum, and the progression field
+  goes through a block local (1313 -> 938).
+- State 18's dead `(u8)(mode - 4)` comes from two identical NEXT_STATE
+  arms, which jump2 merges after flow has run. State 13's time test now
+  reads in the original's order, and its entry halfword comes from u32
+  byte locals (regmove otherwise copies the shared constant 1). The entry
+  now has a block-local context (-> 859).
+- State 20: a chained CURRENT_DEFINITION = definition, an arm-local
+  definition, the count through an inline, and IT03_SetInterfaceParameter
+  in both arms. States 11 and 12 pass the message straight to the call
+  (-> 761).
+- State 31: entry and count pointers, with `abilities[(*entry_byte)++]`
+  (-> 747). State 35 added 1 to an uninitialised value; it now uses the
+  counter it read. A greedy split round added state 86's last record pool
+  (-> 736).
+- State 9's store goes through a structure, whose alias set makes the node
+  be read again. The record ids use hi-first byte locals (-> 693). A
+  `(u16)` cast around the id helper loads the RECORD_ID address first
+  (-> 668).
+
+What is left:
+- The entry still swaps r4/r5. RA_FORCE on the selector and the context
+  fixes it, together with state 13's start.
+- State 0's zero is spilled and rematerialized in the original.
+  `RA_FORCE=<zero>:-1` reproduces it; no plain C form was found.
+- State 29 is unchanged at 114. The others are 31 (63: text-buffer base
+  and base + 256 in r6/r8), 86 (54), 1 (52), 35 (35: the &high/&low/flags
+  order), 85 (34), 13 (34) and 32 (33).
+- The frame is 108 bytes where the original has 112: one spill slot
+  fewer.
+
+Tools: scratchpad L46 (m.sh and dm.sh, the diagnostic compiler with
+environment switches; nd.sh, a register-normalized diff per state; gw.sh,
+RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
