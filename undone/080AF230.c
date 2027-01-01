@@ -37,7 +37,24 @@
  *   known to be 0 there; the original's fresh `movs r0, #0` is consistent
  *   with that register being the countdown store's REG_EQUIV-0 mask pseudo
  *   left without a hard register and rematerialized by reload, which needs
- *   the call result to stay out of the constant's class
+ *   the call result to stay out of the constant's class; 2027-01-01 (lane
+ *   59): case 1's extra frame slot explained: the Emit zero is a cse
+ *   canonical register (PendingCode's result through the `== 0` jump
+ *   equivalence, otherwise the countdown merge's SImode zero mask 522, which
+ *   local-alloc puts in r8; with LA_GLOBAL=522 it is left without a register
+ *   and reload rematerializes `movs #0`, frame 120). Source form:
+ *   PendingCode's result in `code`, reused for the height's `RANDOM_MOD(9) +
+ *   8` (the equivalence dies before Emit, no copy since both live in r0),
+ *   Emit declared with its u8 argument/status (as in its other callers) and
+ *   passed action->effect_a/effect_b: cse1 keeps the effect_b read, cse1
+ *   deletes the dead mask, and cse2 folds the read to a constant with no zero
+ *   register left, so the original's fresh `movs r0, #0`: frame 120, 328 ->
+ *   296; action->cooldown through the record instead of the local `cooldown`
+ *   pointer (gcse's &action->cooldown pseudo is numbered last, so its spill
+ *   slot is the frame's last as in the original's sp+116) 328 -> 326; the
+ *   direction step as `direction += data_08394579[(s16)action->countdown]`
+ *   (an s32 direction; `action->direction + table[...]` in one expression, a
+ *   table pointer local or an s8 direction are worse) 296 -> 284, case 1 exact
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
