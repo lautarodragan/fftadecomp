@@ -5,7 +5,7 @@
  * Score: 366 instructions off (1320 bytes generated; branch_target 19,
  *   inserted_or_deleted 215, opcode 44, register 88)
  * Blocker: the primary has instruction-bearing inline asm and register-pinned
- *   locals; the plain rewrite undone/0807C28C.plain.c is 231 off and 52 bytes
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 226 off and 56 bytes
  *   short: the original spills the enumerated ability ID of modes 2/3/5 (slot
  *   0x524) during reload, forms the pre-loop clear as list + 560 then #12,
  *   and keeps mode 0's zero flags in r9 with the hoisted symbol copy first in
@@ -43,7 +43,12 @@
  *   original then spills the ID (slot 0x524, shared by the three loops:
  *   reload kicked it out of r3) and reloads the scene value after the 0x1d0c
  *   constant, where the candidate keeps the ID in r3 (LA_LEN/LA_REFS on the
- *   ID: 412, not it)
+ *   ID: 412, not it); lane 62: mode 5 reading the scene pointer into a
+ *   block-local right after the definition pointer: 231 -> 226 (mode 0
+ *   improves through allocation ripple; the same read in modes 2/3 too: 265).
+ *   Not better: function-scope definitions array (313-319), function-scope
+ *   enum_base (431), enum_unit/enum_out (unchanged), block-local
+ *   index/count/row per mode (244/251/363)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
