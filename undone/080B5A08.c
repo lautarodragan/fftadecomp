@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 774 instructions off by SCORE (per-case diff 483), 52
+ * Blocker: plain C, 758 instructions off by SCORE (per-case diff 475), 52
  *   bytes short (cases 6, 9 and 10 are 16, 4 and 34 bytes short): what is
  *   left is mostly global register allocation. The gcse pseudo for
  *   &program_index (refs 24, live length 528; it spans cases 6, 9 and 10) has
@@ -138,7 +138,13 @@
  *   Worse or neutral: case 26's action-table entry through a pointer, `action
  *   + table`, a u32/s32 action local (784: the table literal then loads after
  *   the multiply as in the original, but the registers differ), the fade
- *   loop's bank increment moved to the pointer setup (956)
+ *   loop's bank increment moved to the pointer setup (956); case 6 kind 4's
+ *   capture setup with action, equipment, source and then the points address
+ *   read into locals, the same points pointer passed to BuildExchangeList
+ *   (the original computes record + 274 once, after the three loads, and
+ *   keeps it in r4 across VisitContext) 774 -> 758 (per-case 483 -> 475).
+ *   Worse: BuildExchangeList reading capture.out back (793), CollectPoints
+ *   returning the pointer (789)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
