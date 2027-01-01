@@ -9,54 +9,60 @@
  *   phase-bitfield increment has the loaded byte and the field value in
  *   swapped low registers (the original r2/r1) and the 7 mask in r1 where the
  *   original ties the AND to the field register. State 20: message +
- *   remainder operand order. State 29: the AND with 128 reuses the mark's 128
- *   where the original loads a fresh movs r0, #128. Older notes (lane 61 and
- *   earlier): State 31 (lane 57): the shape is the original's; local-alloc
- *   gives the block's later call-crossing constants (0x0600c9e0, 0xc4c, the 1
- *   stack argument: r4, r5, r6) their registers before the text base (r8, the
- *   original r6), so the entry pointer takes r6 (the original r7) and the
- *   reload rotation runs two registers behind into states 32, 33, 27 and 28;
- *   the notes below are older (lane 51) measurements. Earlier: per-state diff
- *   (lane 29/31 casediff, default counted once) 542, 12,720 bytes (frame 108
- *   bytes, the original's 112: the original also spills state 29's
- *   ability_index at sp+100). The reload-register rotation decides most of
- *   the rest; the spill set is the original's {r0-r5, r7}. Per state the
- *   largest are 29 (85), 31 (58), 1 (42), 35 (35), 32 (35), 13 (34), 0 (32),
- *   48 (24), 15 (18), 14 (17), 5 (16), 86 (15) and 255 (15). State 29: the
- *   original has one more live pseudo in the ability body (a copy of the
- *   threshold in r1 for the two compares); `u8 limit = (u8)threshold` for the
- *   compares gives that copy, and with the retained bit kept in the loaded
- *   progress and the new count its own variable state 29 goes 85 -> 52 with
- *   the original's 112-byte frame, but the function-scope context pseudo then
- *   moves (r6 -> r4) and states 1, 13, 19, 48 and 53 get worse (649 with the
- *   other lane 50 changes); in that form the original spills ability_index
- *   (+100, reloaded into r6 and inherited across the row call) and keeps
- *   ability_entry in sl, the counter in r7, the unit in r8 and the 128
- *   constant in r9, where the candidate spills ability_entry (RA_FORCE with
- *   the original's four: 45 for the state). State 48: the original loads the
- *   context address into r4 before the IP03_CountUnitSlots call as a reload
- *   (one more step in the reload rotation, which puts states 48-53 one
- *   register on) and the context into r1; the candidate takes the address
- *   into r4 before the call through a local (no reload step) and keeps the
- *   context in the function-scope pseudo (r6); a block-local context there
- *   moves the function-scope pseudo off r6 and state 1 with it (678). Reload
- *   rotation (lane 51, diagnostic RL_SKIP scan over every reload insn):
- *   single one-step shifts gain up to 16 (after state 86's last reload before
- *   state 48, in state 29 and in state 13), four of them together 69 (542 ->
- *   473), so the rotation entering states 13, 29 and 48 is one or two steps
- *   behind the original's. Entry: the function-scope state pseudo (selector
- *   and dispatch) is allocated before the entry context and takes r4 (the
- *   original has context r4, selector r5); a block-local selector or a
- *   separate dispatch variable moves both (664 at 558). State 31: the
- *   original keeps the text base in r6 and base + 256 in r8 from right after
- *   the count test and the entry pointer in r7; a second variable for base +
- *   256 gives that shape with r8/r9 (646 at 558). State 32: `if
- *   (++CURRENT_CONTEXT[133] > 24) NEXT_STATE = 27; else NEXT_STATE = 30;`
- *   matches its shape but moves the first constant reload (601 at 558); state
- *   35: counter_high used as the value gives the original's shape with
- *   &high/&low/flags in r7/r6/r5 where the original has r6/r5/r7 (647 at
- *   558); state 13: the original reloads 0x7b8 as `movs; lsls` because r7
- *   holds the context address there.
+ *   remainder operand order. State 29: the original loads the AND's 128 again
+ *   right after the mark's movs r0, #128; mov r9, r0; the candidate's QImode
+ *   set of that constant is deleted by reload_cse_regs as a no-op (r0 is
+ *   known to hold 128 in SImode; every u8 local is promoted to SImode), and
+ *   with the { u8 *row = (u8 *)unit + 64; counter = row + ability_index; }
+ *   counter (the original's adds r7, r0, r6) the state is 2 bytes short for
+ *   that reason; the ITEMS base is loaded before the shift (the integer form
+ *   moves the rotation) and low + REWARD_COUNT is summed in the other operand
+ *   order. Older notes (lane 61 and earlier): State 31 (lane 57): the shape
+ *   is the original's; local-alloc gives the block's later call-crossing
+ *   constants (0x0600c9e0, 0xc4c, the 1 stack argument: r4, r5, r6) their
+ *   registers before the text base (r8, the original r6), so the entry
+ *   pointer takes r6 (the original r7) and the reload rotation runs two
+ *   registers behind into states 32, 33, 27 and 28; the notes below are older
+ *   (lane 51) measurements. Earlier: per-state diff (lane 29/31 casediff,
+ *   default counted once) 542, 12,720 bytes (frame 108 bytes, the original's
+ *   112: the original also spills state 29's ability_index at sp+100). The
+ *   reload-register rotation decides most of the rest; the spill set is the
+ *   original's {r0-r5, r7}. Per state the largest are 29 (85), 31 (58), 1
+ *   (42), 35 (35), 32 (35), 13 (34), 0 (32), 48 (24), 15 (18), 14 (17), 5
+ *   (16), 86 (15) and 255 (15). State 29: the original has one more live
+ *   pseudo in the ability body (a copy of the threshold in r1 for the two
+ *   compares); `u8 limit = (u8)threshold` for the compares gives that copy,
+ *   and with the retained bit kept in the loaded progress and the new count
+ *   its own variable state 29 goes 85 -> 52 with the original's 112-byte
+ *   frame, but the function-scope context pseudo then moves (r6 -> r4) and
+ *   states 1, 13, 19, 48 and 53 get worse (649 with the other lane 50
+ *   changes); in that form the original spills ability_index (+100, reloaded
+ *   into r6 and inherited across the row call) and keeps ability_entry in sl,
+ *   the counter in r7, the unit in r8 and the 128 constant in r9, where the
+ *   candidate spills ability_entry (RA_FORCE with the original's four: 45 for
+ *   the state). State 48: the original loads the context address into r4
+ *   before the IP03_CountUnitSlots call as a reload (one more step in the
+ *   reload rotation, which puts states 48-53 one register on) and the context
+ *   into r1; the candidate takes the address into r4 before the call through
+ *   a local (no reload step) and keeps the context in the function-scope
+ *   pseudo (r6); a block-local context there moves the function-scope pseudo
+ *   off r6 and state 1 with it (678). Reload rotation (lane 51, diagnostic
+ *   RL_SKIP scan over every reload insn): single one-step shifts gain up to
+ *   16 (after state 86's last reload before state 48, in state 29 and in
+ *   state 13), four of them together 69 (542 -> 473), so the rotation
+ *   entering states 13, 29 and 48 is one or two steps behind the original's.
+ *   Entry: the function-scope state pseudo (selector and dispatch) is
+ *   allocated before the entry context and takes r4 (the original has context
+ *   r4, selector r5); a block-local selector or a separate dispatch variable
+ *   moves both (664 at 558). State 31: the original keeps the text base in r6
+ *   and base + 256 in r8 from right after the count test and the entry
+ *   pointer in r7; a second variable for base + 256 gives that shape with
+ *   r8/r9 (646 at 558). State 32: `if (++CURRENT_CONTEXT[133] > 24)
+ *   NEXT_STATE = 27; else NEXT_STATE = 30;` matches its shape but moves the
+ *   first constant reload (601 at 558); state 35: counter_high used as the
+ *   value gives the original's shape with &high/&low/flags in r7/r6/r5 where
+ *   the original has r6/r5/r7 (647 at 558); state 13: the original reloads
+ *   0x7b8 as `movs; lsls` because r7 holds the context address there.
  * Tried: callee prototypes recreated in
  *   include/items/interfaces/08046a4c_bindings.h from the names
  *   asm/external_thumb_symbols.s binds (2026-12-30); the asm entry that
@@ -613,7 +619,18 @@
  *   (lane 64's lever): 40 6 -> 0, 23 -> 17, SCORE 23 -> 17. With a u32/u8
  *   value local and lo first: the byte and the context swap registers and the
  *   rotation shifts into 41-47 and 58 (149); the AND with casts or operands
- *   swapped: the same.
+ *   swapped: the same. ; lane 66 (5), no gain: state 29's AND constant
+ *   (u8/u16/s8 marks with QI/HI/SI ANDs, s8 -128 (movs/negs), the OR in
+ *   QImode without a mark (the AND and OR then share one QI constant in r7),
+ *   a one-byte struct mark (SImode insertion), the retained bit read through
+ *   *counter: 23-377); state 13's phase mask (&= 7 as = & 7, %= 8, (u8)
+ *   casts, 7 & x, a u8/u32/u16 copy, one statement, the byte & 7: the AND's
+ *   SImode 7 dies as a REG and regmove sets it as the output, where the
+ *   original ties the field register; 17-31); state 20's roll sum (every
+ *   operand order, (s32)/(u32)/(u8) casts, a block-local message, message +=
+ *   roll or a sum local: 17-25, the locals +4 bytes); state 86's volatile
+ *   SELECTION_FLAGS re-read through its integer address or plain: +12/+20
+ *   bytes (kept volatile).
  * WIP-STATUS-END */
 #include "items/interfaces/08046a4c_bindings.h"
 
