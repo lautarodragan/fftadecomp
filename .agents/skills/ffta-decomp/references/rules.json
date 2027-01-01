@@ -351,6 +351,23 @@
       ],
       "document": "patterns.md",
       "heading": "Local allocation (scratch registers)"
+    },
+    {
+      "id": "knownzero",
+      "keywords": [
+        "known-zero register",
+        "stack argument zero",
+        "jump equivalence",
+        "zero mask",
+        "fresh movs #0",
+        "reload inheritance",
+        "x = b; if",
+        "fold reassociation",
+        "commutative operand swap",
+        "biv elimination"
+      ],
+      "document": "patterns.md",
+      "heading": "Known-zero stack arguments, spanning zero masks, arm shapes and fold (lane 59)"
     }
   ]
 }
