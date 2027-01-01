@@ -26183,6 +26183,15 @@
       "previous_source_sha256": "b05ce58935921361a04eec3625bf976dcb51873f3a6cfb0578010f8596a52838"
     },
     {
+      "name": "BattleCallbackProducer_000B351C",
+      "entry": "0x080B351C",
+      "source": "src/battle/080b351c.c",
+      "domain": "battle",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegion30_000B41CC",
       "entry": "0x080B41CC",
       "source": "src/jobs/080b41cc.c",

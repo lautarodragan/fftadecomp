@@ -77974,6 +77974,32 @@
       "binary_sha256": "b001e86484bf062ada2058c8aa5bbb66e7a047dd649a153bddbc500031189d00"
     },
     {
+      "name": "BattleCallbackProducer_000B351C",
+      "kind": "c",
+      "offset": 734492,
+      "size": 3248,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/battle/080b351c.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080b351c.s",
+      "external_exclude_symbols": [
+        "BattleCallbackProducer_000B351C"
+      ],
+      "functions": [
+        {
+          "name": "BattleCallbackProducer_000B351C",
+          "offset": 734492,
+          "size": 3248
+        }
+      ],
+      "binary_sha256": "6404d820c5cfd0e1cce98b10cbf8047f005e2c1eb14062e33b2d953254a6b65c"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"

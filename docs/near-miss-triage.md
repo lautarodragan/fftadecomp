@@ -1222,3 +1222,49 @@ coordinates. Left: the state 2/11/12 loops allocate the active cell before
 the stack zero (2 refs / 31 insns against 3 / 58), so the cell takes r7 where
 the original has zero r7, cell r8, callback r9; the reload rotation after
 the bitfield stores at 0x03000940.
+
+## Lane 41 (2027-01-01)
+
+0x080B351C is exact in plain C (src/battle/080b351c.c, 3,248 bytes; the
+nopin alternative went 491 -> 154 -> exact, the pinned primary is removed).
+In the order they mattered:
+
+- The state 2/11/12 record loops as `do { } while (index < count)` inside
+  the existing `if (index < count)`. Goto loops have no loop notes, so flow
+  counts every ref with depth 1 and the active cell (2 refs / 31) outranked
+  the stack zero (3 refs / 58). With loop notes the zero's two uses inside
+  the loop are weighted, the zero gets r7, the cell r8 and the callback r9
+  as in the original. State 1 stays a goto loop: as a do/while, loop.c
+  hoists its stack zero into a callee-saved register, which the original
+  does not (its zero is `movs r1, #0` inside the loop). A `for` loop with no
+  explicit hoisting is worse (loop.c hoists only the callback).
+- The state half 0x157C and the flag half 0x153C written through a
+  `u32 value : 16` bitfield. The bitfield store emits a zero mask register
+  that cse reuses for the next zero in the block: in state 11 the original
+  sets `movs r2, #0` before the state store and stores it into bldalpha_lo;
+  in state 9 the `^= 1` leaves the zero that is the last stack argument.
+- Node fields +8/+10/+12 stored through struct PackedCoordinates bitfields
+  (s32 base type). A `*(u16 *)` store does not alias the u32 cell read under
+  the type-based alias rules, so cse kept the parent pointer; the bitfield
+  store does, and the original's re-read of the cell after the strh follows
+  (states 4, 5 and 10; 313 -> 186 with the reload rotation after it).
+- Variables set several times (`result`, `active_record`,
+  `active_node_address`) are one pseudo each: global-alloc put them in r3
+  and every use became `ldr r3, [r4]; adds r0, r3, #0`. Block-local reads or
+  the read directly as an argument give the original's `ldr r0, [r4]`.
+  The state-12 fade counter in its own variable (as lane 40 did for state 2).
+- Argument and load order: the coordinate bytes as direct `(s8)p[246]`
+  arguments (as s8 locals both addresses were formed before the loads); the
+  0x3E/0x42 field copies through a block-local value (load, then the
+  destination address); the state-3 call with `(s8)source[31]` and the item
+  read as arguments.
+- The last two: state 1's fourth blend store (`bldalpha_hi = 0`) reused the
+  first bitfield store's zero mask and lost the `adds r1, #1` address
+  chain; the original materializes `movs r0, #0` after the volatile read. A
+  `u8 alpha_off = 0` set before the fade test (another extended basic
+  block) is a pseudo that global-alloc spills (it lives across calls), so
+  reload rematerializes the constant at the store. The same for the clear
+  callback in state 7: `u32 clear_size = 396` at the top of the state puts
+  the 396 after the context argument (`adds r0, r6, #0; movs r1, #198;
+  lsls r1, #1`), where a literal is precomputed into a pseudo tied to r1
+  before it.

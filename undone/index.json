@@ -194,45 +194,6 @@
       }
     },
     {
-      "address": "0x080B351C",
-      "rom_offset": 734492,
-      "original_bytes": 3248,
-      "module": "BattleCallbackProducer_000B351C",
-      "source": "undone/080B351C.c",
-      "source_sha256": "379ca06aae61c0c5cdc69a91b843347c95e977c25542314229b636f1e9ddb76a",
-      "status": "unmatched_candidate",
-      "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected",
-      "tried": "none in this tier 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: 674 -> 584 (pseudos 718/719) 2026-12-31 (lane 38): the nopin alternative's six register-copy asm statements (`mov %0, %3; mov %1, %4; mov %2, #0` and `mov %0, %1`) written as plain assignments: 674 -> 635 instructions off (3268 bytes, 20 long), asm- and pin-free; size-independent diff 1058 lines against 412 for the pinned primary (386): the pins (clear_mask in r1, the retained record cell in r8 and its low copy) carry most of the match, so the plain-C work is to make those values naturally global pseudos (the pattern that put 0x0806D664's controller cell in r9); 2027-01-01 (lane 40): nopin alternative 635 -> 491 instructions off and now the original's size (3,248 bytes); size-independent diff (pool words and branch targets normalized) 371 -> 289. The extra callee-saved register (r8-sl pushed where the original pushes r8-r9) was the count address context+0x1536 kept in r7 across the case 1/2/11/12 loops by cse/loop: the loop-end count read as `*(u16 *)(context + (0x1536 | Zero(index)))` reloads it as the original does, and the push matches (371 -> 331); the clear-mask argument of 0x08021DE4 as `Zero(index)` (a literal 0 or `clear_mask = 0` was merged with the callback's stack zeros into one callee-saved pseudo; with Zero it is a fresh r1 set before the 256: 331 -> 298); the case-2 fade counter in its own variable (it shared `index`, r5 instead of r2); in state 4 the motion-finished test as a goto into the shared block instead of repeating `maximum >= next && counter <= 0` (the original branches straight in), and the two coordinates as s8 (ldrb + lsls/asrs as the original): 298 -> 289. Left: in the case 2/11/12 loops the cell (2 refs, 31 insns) outranks the stack zero (3 refs, 58) and takes r7, the original has zero r7, cell r8, callback r9; literal zeros for the callback's stack arguments are worse (321); the bitfield stores at 0x03000940+74..77 break the address chain at the fourth store in case 1; reload-register rotation after that",
-      "alternatives": [
-        {
-          "source": "undone/080B351C.nopin.c",
-          "note": "the primary candidate with its pins, constraint asm and (lane 38) the six copy asm statements removed: plain C, 491 off at the original's size (lane 40); kept as the plain-C starting point",
-          "scaffolding": {
-            "pins": 0,
-            "barriers": 0,
-            "instruction_asm_statements": 0,
-            "pinned": [],
-            "barrier_operands": []
-          }
-        }
-      ],
-      "scaffolding": {
-        "pins": 2,
-        "barriers": 6,
-        "instruction_asm_statements": 6,
-        "pinned": [
-          "clear_mask(r1)",
-          "clear_mask(r1)"
-        ],
-        "barrier_operands": [
-          "context",
-          "context,direction",
-          "descriptor_parent_cell"
-        ],
-        "measured_by": "tools/minimize_pins.py, 2026-12-30: each listed pin/barrier is needed (removing it alone makes the score worse); instruction-bearing asm is not touched by the tool"
-      }
-    },
-    {
       "address": "0x080B5A08",
       "rom_offset": 743944,
       "original_bytes": 8740,
