@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 744 instructions off by SCORE (per-case diff 432), 28
+ * Blocker: plain C, 704 instructions off by SCORE (per-case diff 383), 28
  *   bytes short (cases 6 and 10 are 4 and 30 bytes short; case 10 mostly from
  *   the extra `mov rX, r9` of the original): what is left is mostly global
  *   register allocation. The gcse pseudo for &program_index (refs 24, live
@@ -163,7 +163,10 @@
  *   target cell made inside the test (the original's `adds r1, r7, #0; adds
  *   r0, r6, #0` after `cmp r3, r4; bge`) 760 -> 744 (per-case 445 -> 432;
  *   case 9 at its original 2844 bytes). Neutral or worse: a for loop with a
- *   cursor (763), an inline HasPoint helper (760)
+ *   cursor (763), an inline HasPoint helper (760); case 5's slot loop in the
+ *   same count/list-locals form (tested, then copied into the loop variables)
+ *   744 -> 704 (per-case 432 -> 383; cases 0 and 19 exact, case 6 74 -> 42
+ *   from the realigned registers)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
