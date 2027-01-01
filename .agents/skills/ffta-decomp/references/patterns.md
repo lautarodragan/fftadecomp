@@ -624,6 +624,16 @@ Levers that took 0x08046A4C's per-state diff from 668 to 558 (undone/).
 | A packed index whose low part is shifted before the high byte is read (`ldrb r1, [r2, #2]; lsrs r1, #6; ldrb r0, [r2, #3]; movs r2, #15; ands r0, r2; lsls r0, #2; orrs r0, r1`) | u32 locals with the shift in the first initializer (`u32 lo = d[2] >> 6, hi = d[3]; f(((hi & 15U) << 2) \| lo)`). The high part first in the `\|` makes it the orrs destination | Reading both bytes first and shifting in the expression puts the shift after the second load |
 | A value needs a callee-saved register in the original where the candidate keeps it in r1 (threshold in r5 and a copy in r1 for the compares), so one more pseudo is spilled in the original | Count the live pseudos in the body: the original has one more. Frame slots tell which pseudos spilled (pseudo-number order) | Re-reads, a `u8` type and a block-local copy did not create the copy (0x08046A4C state 29) |
 
+## Compare copies and shared function-scope pseudos (lane 50)
+
+Levers that took 0x08046A4C's per-state diff from 558 to 524 (undone/).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A value loaded once (`ldrb r5, [r0, #7]`) and copied to a low register just before the compares that use it (`adds r1, r5, #0; cmp r2, r1; ... cmp r3, r1`), while the original keeps using r5 elsewhere (0x08046A4C state 29) | Is the compare operand a `u8` copy of an already-loaded u32 (`u8 limit = (u8)threshold; if (low >= limit) ...`)? cse cannot drop the zero extension of a subreg; combine later proves it redundant and leaves a plain move, so the copy survives as its own pseudo. Lane 33's s16-parameter trick, without an inline | A `u32` copy is folded by cse; declaring the threshold itself `u8` (or re-reading it) gives no copy |
+| A change in one state moves registers in several unrelated states (0x08046A4C: 29 improved, 1, 13, 19, 48 and 53 got worse) | Does the state use a function-scope variable (`context = CURRENT_CONTEXT;`) that other states use too? It is one global pseudo, and its hard register depends on the conflicts its sets collect in every state. GR_LOG `conf` shows them; after removing a set, the pseudo can take a lower register everywhere. Drop or localize the set in another state whose only reason was that variable (state 1's `node = node_from(CURRENT_CONTEXT)`), then rerun a greedy one-variable-per-set round | RA_FORCE on the moved pseudo alone did not restore the rest (gcse pseudos allocated after it had already moved) |
+| An address pseudo kept in a callee-saved register across a call at the end of an if/else whose join reads it again (`ldr r1, [r5]; ... bl aux; ldr r0, [r5]`), where the candidate loads it from the pool again after the join | Is the code after the join a `do { } while (0)` macro? Its loop notes end cse's block at the join, and the arms' pseudo dies in them. Repeating the macro in each arm (as the original's other modes do) keeps one pseudo per arm across the call (0x08046A4C state 86, 37 -> 15) | |
+
 ## Loop motion, cse block ends and folded inline addresses (lane 44)
 
 Levers that took 0x080A5B98 (a 37-phase switch inside a retry loop, undone/)
