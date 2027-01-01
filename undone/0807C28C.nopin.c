@@ -5,7 +5,7 @@
  * Score: 366 instructions off (1320 bytes generated; branch_target 19,
  *   inserted_or_deleted 215, opcode 44, register 88)
  * Blocker: the primary has instruction-bearing inline asm and register-pinned
- *   locals; the plain rewrite undone/0807C28C.plain.c is 211 off and 68 bytes
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 208 off and 68 bytes
  *   short: the original spills the enumerated ability ID of modes 2/3/5 (slot
  *   0x524) during reload (with the two *gAbilityScene loads of each loop body
  *   reloaded from their REG_EQUIV memory, which puts the 0x1d0c/0x1134
@@ -173,7 +173,38 @@
  *   of 0x51c, so the original's unused slot is more likely a save area
  *   allocated in a later reload iteration (a call-crossing pseudo, e.g. a
  *   zero-flags pseudo, retried into r0/r1 after a kick) than a third save
- *   area in global allocation
+ *   area in global allocation; lane 70: mode 0 stores the emitted ID as
+ *   `range_scratch.emitted_ids[count] = index` (no manual cursor): loop.c
+ *   strength-reduces it into a new cursor pseudo (number above the loop-body
+ *   temporaries) whose init follows the hoisted `mov r3, r9` as in the
+ *   original (211 -> 212, mode 0 44 -> 36); `++definition, ++index` in the
+ *   mode 0 and mode 1 for clauses (the original adds 8 to the definition
+ *   pointer before the index): 212 -> 208. Not better: the same giv cursor in
+ *   mode 1 (240-242), block-local `&definitions[index]` in mode 0 (211-213,
+ *   its init then follows the copy as in the original but the row init stays
+ *   first), `row = &list->rows[count]` in mode 0 (281-341), `zero_row_flags`
+ *   initialized at its declaration or set after the row init (215-286),
+ *   in-loop `row->flags = 0` (234), availability read forms in mode 0 (`(*(u8
+ *   **)((u8 *)s + 0x1d0c))[64 + i]`, `s->availability[64 + i]`,
+ *   `(s->availability + 64)[i]`, `[i + 64]`: 210). Frame-slot diagnosis (lane
+ *   70, agbcc_diag with SLOT_LOG/RA_PIN/RA_KICKI/RA_RETRYTO; diagnosis only):
+ *   the original's unused 0x51c is the spill slot of mode 0's
+ *   availability-address temporary (scene + 0x1d0c, pseudo 171 here): it is
+ *   kicked from r0 during reload, its retry fails, and reload inheritance
+ *   deletes every slot access (the load becomes `ldr r2, =0x1d0c; ldr r0,
+ *   [r2, r1]`); because the strength-reduced cursor has a higher pseudo
+ *   number, its slot follows at 0x520 as in the original. On this file the
+ *   temporary is instead retried into r9 (the zero flags take sl); forcing
+ *   the zero into r9 only moves it to sl, and forcing its retry to fail
+ *   (RA_RETRYTO 171:-1) gives 172 (mode 0 44 -> 14, slots 0x514 r2 save,
+ *   0x518 r3 save, 0x51c unused, 0x520 cursor as in the original). So in the
+ *   original r9, sl and ip are all unavailable to that temporary in mode 0's
+ *   loop: r9 holds the zero flags (the root copy precedes the zero set), and
+ *   sl and ip are in its hard-register conflicts although no mode 0
+ *   instruction uses them; which values held them is open (ip has no
+ *   caller-save mode, so a call-crossing pseudo cannot take it via
+ *   caller-saves). The cursor kick itself comes from the r3 root-copy save
+ *   address reload (r2)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H

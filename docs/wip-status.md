@@ -21,4 +21,4 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2027-01-01 |
 | 0x0807C28C | 1,372 | undone/0807C28C.c | unverified | 318 | mixed (8 asm statements, 16 pins/constraints) | 2027-01-01 |
 | 0x0807C28C | 1,372 | undone/0807C28C.nopin.c | unverified | 366 | mixed (8 asm statements, 0 pins/constraints) | 2027-01-01 |
-| 0x0807C28C | 1,372 | undone/0807C28C.plain.c | unverified | 211 | plain C | 2027-01-01 |
+| 0x0807C28C | 1,372 | undone/0807C28C.plain.c | unverified | 208 (was 211) | plain C | 2027-01-01 |
