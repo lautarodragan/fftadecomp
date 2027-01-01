@@ -39,7 +39,23 @@ module spans.
 | Pinned / inline-asm draft that does not link | 8,740 | 0x080B5A08 (12 pins; five callees unbound) | Yes: needs bindings, then a plain-C rewrite. |
 | Original library assembly, built and verified | 2,548 | crt0 (404), m4a SoundMain (948), MPlayMain (684), ply_note (512) | No: hand-written SDK assembly (the m4a routines are ARM/Thumb asm in the SDK itself). Already exact; reported in its own category. |
 | ARM-mode routine with no undone entry | 252 | 0x080050C8 (ARM, after 0x08005088) | Not with Thumb agbcc; would need ARM-mode agbcc evidence (`-marm`) or stays original assembly. Its neighbour 0x08005088 (64, ARM) is listed as WIP but has the same blocker. |
-| Alignment halfwords inside catalogued envelopes | 60 | 30 × `0000` pads (e.g. 0x08002ECA, 0x080A6F1E, 0x080D241A, 0x08148B5E) | Bookkeeping only: the preceding module does not claim its trailing pad. Claimable by extending a module's span when the next one is 4-aligned. |
+| Alignment halfwords inside catalogued envelopes | 60 | 30 × `0000` pads (e.g. 0x08002ECA, 0x080A6F1E, 0x080D241A, 0x08148B5E) | No: not source. agbcc pads a function's end with the `46C0` nop halfword, never `0000`, so a module that claimed the pad could not match; the modules set `trailing_alignment_bytes: 2` and leave the pad out (docs/near-miss-triage.md, .agents/skills/ffta-decomp/references/boundary-and-abi.md). |
+
+## Ceiling for exact C
+
+Not everything in the denominator can become exact C under the pinned
+profile. Three parts are out of reach:
+
+- 2,548 B of SDK assembly (crt0 404, m4a SoundMain 948, MPlayMain 684,
+  ply_note 512): hand-written in the SDK itself, built from the original
+  assembly and already exact in their own category.
+- 316 B of hand-written ARM code: 0x08005088 (64 B) and 0x080050C8 (252 B).
+  The pinned Thumb agbcc cannot emit ARM, and lane 60's agbcc_arm check
+  (undone/index.json) gave an APCS frame nothing like the original.
+- 60 B of `0000` alignment pads (above): not source at all.
+
+So the C-matchable ceiling is the known-code denominator minus these
+2,924 bytes; 100% of the C-matchable code means everything else.
 
 Outside the denominator altogether (not catalogued, so neither counted nor
 missing): the debug monitor's ARM program at 0x08FE2000 (284 B, lane 18's
