@@ -102,7 +102,17 @@
  *   r0, r3, #16; adds r5, r0, #0`) 149 -> 93, 3392 bytes (per-case 100 -> 91;
  *   case 3 75 off: the stack slots of the cooldown address (sp+88 instead of
  *   sp+116) and the post-loop &dz / step - 32 / &dx, and the post-loop
- *   Project operand order); a u16 counter with (s16) tests is worse (214)
+ *   Project operand order); a u16 counter with (s16) tests is worse (214);
+ *   case 3's final Project calls with action->dz/dx read directly instead of
+ *   the project_dz_source/project_dx_source pointer locals (gcse's
+ *   &action->dz/&action->dx pseudos then get the original's sp+76/sp+84 slots
+ *   and load order), 93 -> 50 (per-case 91 -> 50; reordering the pointer
+ *   locals' declarations alone 93 -> 89); left in case 3: the height
+ *   arguments `actor->height - (step - 32)`, which fold turns into `(height +
+ *   32) - step` at the tree level (the original computes step - 32 once into
+ *   a gcse pseudo, sp+80, and subtracts it in both calls): a `rise` local
+ *   assigned before the calls (69), `(s16)(step - 32)` (50, no change), an
+ *   inline `Rise(step)` helper (s32: 93, s16: 62) do not reproduce it
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
