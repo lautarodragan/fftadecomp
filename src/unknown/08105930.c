@@ -13,10 +13,6 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   void *source;
   u32 parameter,enabled;
   const u8 *record;
-  register const u8 *palette __asm__("r0");
-  register const u8 *selector_base __asm__("r2");
-  u32 selector_offset;
-  const u8 *selector_address;
   work->variant=(u8)event->selector+17;
   mode=event->mode;
   work->mode=mode;
@@ -28,13 +24,10 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   record=VariantPaletteRecords[work->variant];
   enabled=1;
   CopyCountedPaletteGroupsToShadow(record,6,0,0,enabled);
-  if(work->variant!=6) palette=DefaultObjectPalette;
-  else palette=SpecialObjectPalette;
-  selector_base=PaletteSelectors;
-  /* Original ROM base is defined before the fresh byte index; dies at the load. */
-  selector_offset=work->variant;
-  selector_address=(const u8 *)(selector_offset+(u32)selector_base);
-  CopyCountedPaletteGroupsToShadow(palette,8,1,*selector_address,enabled);
+  if(work->variant!=6)
+   CopyCountedPaletteGroupsToShadow(DefaultObjectPalette,8,1,PaletteSelectors[work->variant],enabled);
+  else
+   CopyCountedPaletteGroupsToShadow(SpecialObjectPalette,8,1,PaletteSelectors[work->variant],enabled);
   break;
  }
  case 1:

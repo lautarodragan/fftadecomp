@@ -70,27 +70,11 @@ s32 AdvanceAuthoredDirectionResourceSequence(TaskNode *parent,struct DirectionSe
  }
  case 257: {
   struct DirectionOffsets offsets=gDirectionOffsets;
-  s32 raw_direction,direction; s32 y;
-  register s32 x __asm__("r3");
-  register u32 origin_x __asm__("r4");
-  register const void *resource __asm__("r1");
-  const struct DirectionOffset *row;
+  s8 direction;
   if(work->completion==0) break;
-  raw_direction=ReadRecordDirection(work->record);
-  resource=gCoordinateResource;
-  /* Actual resource pointer is defined after the getter and before the
-   * signed row calculation; the same full pointer is the later call input. */
-  direction=(s8)raw_direction;
-  row=&offsets.pair[direction];
-  /* The real row-X working definition precedes the origin-X load. */
-  x=row->x;
-  origin_x=(u16)work->x;
-  x+=origin_x;
-  x=(s16)x;
-  /* The same initialized row address survives the X working calculation
-   * until its actual final Y halfword load; no call crosses this interval. */
-  y=(s16)(row->y+(u16)work->y);
-  LoadCoordinateResource(resource,0,2,x,y,0);
+  direction=ReadRecordDirection(work->record);
+  LoadCoordinateResource(gCoordinateResource,0,2,(s16)((u16)work->x+offsets.pair[direction].x),
+      (s16)((u16)work->y+offsets.pair[direction].y),0);
   work->auxiliary=CreateAuxiliary(gAuxiliaryA,parent);
   work->palettes[0]=CreatePaletteSequence(gPaletteA,parent);
   work->palettes[1]=CreatePaletteSequence(gPaletteB,parent);

@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5411,
-      "bytes": 1272768
+      "modules": 5418,
+      "bytes": 1281930
     },
     "constrained": {
-      "modules": 132,
-      "bytes": 54402
+      "modules": 125,
+      "bytes": 45240
     },
     "inline_asm": {
       "modules": 60,
@@ -33,9 +33,7 @@
     "src/battle/080a0254.c",
     "src/battle/0813158c.c",
     "src/battle/abilities/0807d96c.c",
-    "src/battle/actions/080aa29c.c",
     "src/battle/coordinates/0809caf4.c",
-    "src/battle/equipment/080caba8.c",
     "src/battle/reaction-eligibility/0812e6e0.c",
     "src/battle/selection/080bd8cc.c",
     "src/engine/resources/dictionary/decode_entry_to_active_buffer.c",
@@ -69,7 +67,6 @@
     "src/saves/08023af4.c",
     "src/saves/0802de58.c",
     "src/saves/storage/read_validate_encoded_save_image.c",
-    "src/story/08030200.c",
     "src/story/scene/080d3bd0.c",
     "src/unknown/080032f8.c",
     "src/unknown/08003454.c",
@@ -90,8 +87,6 @@
     "src/unknown/080280f4.c",
     "src/unknown/0802c270.c",
     "src/unknown/0802c8c4.c",
-    "src/unknown/0802d0b0.c",
-    "src/unknown/0802fc74.c",
     "src/unknown/080301b0.c",
     "src/unknown/08035d00.c",
     "src/unknown/0803616c.c",
@@ -132,8 +127,6 @@
     "src/unknown/080e4cf4.c",
     "src/unknown/080f0ef4.c",
     "src/unknown/081004b8.c",
-    "src/unknown/08105930.c",
-    "src/unknown/08119914.c",
     "src/unknown/08122b50.c",
     "src/unknown/08123c58.c",
     "src/unknown/081242a0.c",

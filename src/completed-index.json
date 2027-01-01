@@ -15092,7 +15092,7 @@
       "original_bytes": 1136,
       "kind": "c",
       "source": "src/unknown/0802d0b0.c",
-      "source_sha256": "adb7cc9f0e64950d6f95f85062801d6ab657771aca12dd7eb9c50cc3420f3a2f"
+      "source_sha256": "2b0fcb6f2cb80e7077ff480f4e233c3c477100f9379fd94ebfeb8896740ed5c4"
     },
     {
       "name": "TaskConstructor45_0002D520",
@@ -15645,7 +15645,7 @@
       "original_bytes": 784,
       "kind": "c",
       "source": "src/unknown/0802fc74.c",
-      "source_sha256": "515ba6572c1579e8536ee2965bdd4e92514d91cb0240aab17175ddaf4993cf3f"
+      "source_sha256": "90499921f8a4b349eef4cc31fb7693b41ab6b164f0ed1f1ff00ba06a79cc07e7"
     },
     {
       "name": "func_0802FF84",
@@ -15704,7 +15704,7 @@
       "original_bytes": 3152,
       "kind": "c",
       "source": "src/story/08030200.c",
-      "source_sha256": "0ba7c48c29979da93fc2fdb3ffea0f3550eff0d42e8767625cdfa3cec6e0b056"
+      "source_sha256": "f18c5face3417e041012c5cbb096145cc8885614152659f051c0b53b76d02547"
     },
     {
       "name": "CoreRegion_00030E50",
@@ -33195,7 +33195,7 @@
       "original_bytes": 1526,
       "kind": "c",
       "source": "src/battle/actions/080aa29c.c",
-      "source_sha256": "172e3d259d934c3bf959238c7edb530453c54494e683d0bc12f6beba78686d72",
+      "source_sha256": "8349d6dcc1af199709bf63a7b089a629f5a20c19fbea2338cc0ad3425c29ee14",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -37299,7 +37299,7 @@
       "original_bytes": 642,
       "kind": "c",
       "source": "src/battle/equipment/080caba8.c",
-      "source_sha256": "64a2ed90164c1b94d65578162bd2307dbf89cd8fbe7bbda4c8eb5554f160a67e",
+      "source_sha256": "6a7b58d790b9946662539f44439fd4b43fbc1318bae73d591b7787728e0f1e62",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -48667,7 +48667,7 @@
       "original_bytes": 1040,
       "kind": "c",
       "source": "src/unknown/08105930.c",
-      "source_sha256": "6b5e29297316e8c0a6f4bc3a2c73ddf6feaa30a82096aa1f1a61813d5d83b64c"
+      "source_sha256": "e5a9e2b387a7493f3e561d0c5c3960b7c0a1c415a0266350a25674354760166b"
     },
     {
       "name": "func_08105D40",
@@ -50469,7 +50469,7 @@
       "original_bytes": 882,
       "kind": "c",
       "source": "src/unknown/08119914.c",
-      "source_sha256": "9d6e243db9acb93557c5b2eb3e2321db10cbdd819d03c5f1cb996fcec09536c9"
+      "source_sha256": "009834de3c0acd821d4ef63662568c549b57050f96e9e8f3165f18551a809777"
     },
     {
       "name": "func_08119C88",
@@ -76300,7 +76300,7 @@
     },
     {
       "path": "src/battle/actions/080aa29c.c",
-      "sha256": "172e3d259d934c3bf959238c7edb530453c54494e683d0bc12f6beba78686d72"
+      "sha256": "8349d6dcc1af199709bf63a7b089a629f5a20c19fbea2338cc0ad3425c29ee14"
     },
     {
       "path": "src/battle/actions/080d5a60.c",
@@ -76856,7 +76856,7 @@
     },
     {
       "path": "src/battle/equipment/080caba8.c",
-      "sha256": "64a2ed90164c1b94d65578162bd2307dbf89cd8fbe7bbda4c8eb5554f160a67e"
+      "sha256": "6a7b58d790b9946662539f44439fd4b43fbc1318bae73d591b7787728e0f1e62"
     },
     {
       "path": "src/battle/outcomes/080a40a0.c",
@@ -80084,7 +80084,7 @@
     },
     {
       "path": "src/story/08030200.c",
-      "sha256": "0ba7c48c29979da93fc2fdb3ffea0f3550eff0d42e8767625cdfa3cec6e0b056"
+      "sha256": "f18c5face3417e041012c5cbb096145cc8885614152659f051c0b53b76d02547"
     },
     {
       "path": "src/story/08061c30.c",
@@ -84388,7 +84388,7 @@
     },
     {
       "path": "src/unknown/0802d0b0.c",
-      "sha256": "adb7cc9f0e64950d6f95f85062801d6ab657771aca12dd7eb9c50cc3420f3a2f"
+      "sha256": "2b0fcb6f2cb80e7077ff480f4e233c3c477100f9379fd94ebfeb8896740ed5c4"
     },
     {
       "path": "src/unknown/0802d520.c",
@@ -84528,7 +84528,7 @@
     },
     {
       "path": "src/unknown/0802fc74.c",
-      "sha256": "515ba6572c1579e8536ee2965bdd4e92514d91cb0240aab17175ddaf4993cf3f"
+      "sha256": "90499921f8a4b349eef4cc31fb7693b41ab6b164f0ed1f1ff00ba06a79cc07e7"
     },
     {
       "path": "src/unknown/08030044.c",
@@ -93400,7 +93400,7 @@
     },
     {
       "path": "src/unknown/08105930.c",
-      "sha256": "6b5e29297316e8c0a6f4bc3a2c73ddf6feaa30a82096aa1f1a61813d5d83b64c"
+      "sha256": "e5a9e2b387a7493f3e561d0c5c3960b7c0a1c415a0266350a25674354760166b"
     },
     {
       "path": "src/unknown/08105d40.c",
@@ -93828,7 +93828,7 @@
     },
     {
       "path": "src/unknown/08119914.c",
-      "sha256": "9d6e243db9acb93557c5b2eb3e2321db10cbdd819d03c5f1cb996fcec09536c9"
+      "sha256": "009834de3c0acd821d4ef63662568c549b57050f96e9e8f3165f18551a809777"
     },
     {
       "path": "src/unknown/08119c88.c",

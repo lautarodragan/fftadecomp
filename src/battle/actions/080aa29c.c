@@ -107,11 +107,23 @@ extern s32 RetailCall_08099c34(struct Actor *);
 /* Complete AA29C..AA892 callback. This is a continuation of the retained
  * sol_c recovery, reconstructed from the original operations, not the old
  * hard-register variants. Only phase 5's completed return is zero. */
+static inline s32 StepVertical(struct VerticalMotion *motion)
+{
+    motion->height += motion->velocity;
+    motion->velocity -= 153;
+    if (motion->target >= motion->height && motion->velocity <= 0) {
+        motion->height = motion->target;
+        return 0;
+    }
+    return 1;
+}
+
 u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
     struct Actor *unit, u32 unused, void *effect_owner)
 {
     s8 turn_a, turn_b;
     s8 landing_a, landing_b;
+    s32 moving;
 
     switch (motion->phase) {
     case 0: {
@@ -138,17 +150,8 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         break;
     }
     case 1: {
-        struct VerticalMotion *vertical = (struct VerticalMotion *)&motion->velocity;
-        register s32 moving asm("r8");
 
-        vertical->height += motion->velocity;
-        motion->velocity -= 153;
-        if (vertical->target >= vertical->height && motion->velocity <= 0) {
-            vertical->height = vertical->target;
-            moving = 0;
-        } else {
-            moving = 1;
-        }
+        moving = StepVertical((struct VerticalMotion *)&motion->velocity);
         motion->actor->height = motion->height >> 8;
         RetailCall_080a9e6c(motion, 4);
         if (moving)
@@ -187,18 +190,9 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         break;
     }
     case 3: {
-        struct VerticalMotion *vertical = (struct VerticalMotion *)&motion->velocity;
-        s32 moving;
         s32 height;
 
-        vertical->height += motion->velocity;
-        motion->velocity -= 153;
-        if (vertical->target >= vertical->height && motion->velocity <= 0) {
-            vertical->height = vertical->target;
-            moving = 0;
-        } else {
-            moving = 1;
-        }
+        moving = StepVertical((struct VerticalMotion *)&motion->velocity);
         motion->actor->height = motion->height >> 8;
         RetailCall_080a9e6c(motion, 4);
         if (moving)
@@ -238,30 +232,13 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         break;
     }
     case 4: {
-        s32 step;
         s32 moving;
 
-        {
-            register s8 *step_ptr asm("r2") = &motion->dx;
-            /* Original short address carrier, immediately consumed by LDRSB. */
-            step = *step_ptr;
-            if (step)
-                motion->actor->x += step * 2;
-        }
-        {
-            register s8 *step_ptr asm("r2") = &motion->dz;
-            /* Original short address carrier, immediately consumed by LDRSB. */
-            step = *step_ptr;
-            if (step)
-                motion->actor->z += step * 2;
-        }
-        {
-        struct VerticalMotion *vertical = (struct VerticalMotion *)&motion->velocity;
-        vertical->height += motion->velocity;
-        motion->velocity -= 153;
-        if (vertical->target >= vertical->height && motion->velocity <= 0)
-            vertical->height = vertical->target;
-        }
+        if (motion->dx)
+            motion->actor->x += motion->dx * 2;
+        if (motion->dz)
+            motion->actor->z += motion->dz * 2;
+        StepVertical((struct VerticalMotion *)&motion->velocity);
         motion->actor->height = motion->height >> 8;
         moving = RetailCall_08099c34(motion->actor);
         if (moving)
@@ -293,34 +270,13 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         break;
     }
     case 5: {
-        s32 step;
         s32 moving;
 
-        {
-            register s8 *step_ptr asm("r2") = &motion->dx;
-            /* Original short address carrier, immediately consumed by LDRSB. */
-            step = *step_ptr;
-            if (step)
-                motion->actor->x += step * 2;
-        }
-        {
-            register s8 *step_ptr asm("r2") = &motion->dz;
-            /* Original short address carrier, immediately consumed by LDRSB. */
-            step = *step_ptr;
-            if (step)
-                motion->actor->z += step * 2;
-        }
-        {
-        struct VerticalMotion *vertical = (struct VerticalMotion *)&motion->velocity;
-        vertical->height += motion->velocity;
-        motion->velocity -= 153;
-        if (vertical->target >= vertical->height && motion->velocity <= 0) {
-            vertical->height = vertical->target;
-            moving = 0;
-        } else {
-            moving = 1;
-        }
-        }
+        if (motion->dx)
+            motion->actor->x += motion->dx * 2;
+        if (motion->dz)
+            motion->actor->z += motion->dz * 2;
+        moving = StepVertical((struct VerticalMotion *)&motion->velocity);
         motion->actor->height = motion->height >> 8;
         if (!moving) {
             motion->actor->flags |= 1;
@@ -332,3 +288,4 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
     }
     return 1;
 }
+

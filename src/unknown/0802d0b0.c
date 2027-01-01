@@ -47,12 +47,17 @@ extern void QueuePrimaryTransfer(struct TaskVisualRecord *, void *, const void *
 
 typedef char transfer_offset_check[(u32)&((struct PrimaryUnitPayload *)0)->destination==28?1:-1];
 /* Original request continuations remain separate; helpers may change payload fields. */
+static inline void SetLayerOrigins(struct PrimaryUnitPayload *payload)
+{
+    *gLayer2.horizontal = 512 - (u16)payload->x;
+    *gLayer3.horizontal = 512 - (u16)payload->x;
+}
+
 u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
                        struct PrimaryUnitPayload *payload)
 {
     u32 flags;
-    u32 next_operation;
-    register u32 horizontal_origin __asm__("r1");
+
     switch (request->operation) {
     case 1:
         if (gUnitTaskContext != 0)
@@ -65,36 +70,26 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         payload->status = 1;
         payload->unit = request->unit;
         payload->flags = request->flags;
-        {
-            u32 initial_x = (u16)-136;
-            register u32 origin_value __asm__("r3");
-            register u16 *horizontal __asm__("r0");
-            /* Lower the original halfword stores directly, without a separate signed member temporary. */
-            __asm__("" : "+r"(initial_x));
-            *(u16 *)&payload->x = (u16)initial_x;
-            payload->y = 13;
-            *(u16 *)&payload->secondary_x = (u16)initial_x;
-            payload->height = 152;
-            horizontal = gLayer2.horizontal;
-            origin_value = 512;
-            horizontal_origin = origin_value;
-            __asm__("" : "+r"(horizontal_origin) : "r"(origin_value), "r"(horizontal), "r"(initial_x));
-            *horizontal = horizontal_origin - initial_x;
-        }
-        goto write_layer3;
+        payload->x = -136;
+        payload->y = 13;
+        payload->secondary_x = -136;
+        payload->height = 152;
+        SetLayerOrigins(payload);
+        break;
     case 261:
-        if (!(payload->status & 16))
-            break;
-        goto draw;
+        if (payload->status & 16)
+            DrawPrimaryContents(payload);
+        break;
     case 269:
-        next_operation = 256;
-        goto set_request;
+        request->operation = 256;
+        break;
     case 256:
         payload->kind = 7;
         PreparePrimaryContents(payload, 7);
         payload->operation = 257;
         request->operation = 267;
-        goto write_both;
+        SetLayerOrigins(payload);
+        break;
     case 266:
         payload->unit = request->unit;
         payload->flags = request->flags;
@@ -109,8 +104,8 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
     case 267:
         UpdatePrimaryContents(payload, payload->kind);
         DrawPrimaryContents(payload);
-        next_operation = payload->operation;
-        goto set_request;
+        request->operation = payload->operation;
+        break;
     case 257:
         payload->x += 18;
         if (payload->transfer_index < payload->transfer_count) {
@@ -128,58 +123,34 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         }
         payload->secondary_x = payload->x;
         DrawPrimaryContents(payload);
-    write_both:
-        {
-            u16 *horizontal = gLayer2.horizontal;
-            u32 x_offset = (u16)payload->x;
-            register u32 origin_value __asm__("r3") = 512;
-            horizontal_origin = origin_value;
-            /* Distinct original producer, outgoing origin and store-address roles are all defined. */
-            __asm__("" : "+r"(horizontal_origin) : "r"(origin_value), "r"(horizontal), "r"(x_offset));
-            *horizontal = horizontal_origin - x_offset;
-        }
-    write_layer3:
-        *gLayer3.horizontal = horizontal_origin - (u16)payload->x;
+        SetLayerOrigins(payload);
         break;
-
     case 268:
         payload->secondary_x += 18;
-        {
-            register u32 initial_index __asm__("r0") = payload->transfer_index;
-            u32 initial_count = payload->transfer_count;
-            /* These are the original pre-call count operands, not a cached post-call limit. */
-            __asm__("" : "+r"(initial_index) : "r"(initial_count));
-            if (initial_index < initial_count) {
+        if (payload->transfer_index < payload->transfer_count) {
             QueuePrimaryTransfer(TakeUnitTaskRingRecord(), payload->destination,
                                  payload->source, payload->transfer_bytes >> 2);
             payload->source += payload->transfer_bytes;
             payload->destination += payload->transfer_bytes;
-            {
-                u32 advanced_index = ++payload->transfer_index;
-                register u32 current_count __asm__("r2") = payload->transfer_count;
-                /* The queue/copy helper may replace the live count; obtain it again. */
-                __asm__("" : "+r"(advanced_index) : "r"(current_count));
-                if (advanced_index == current_count)
-                    gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
-            }
-            }
+            if (++payload->transfer_index == payload->transfer_count)
+                gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
         }
         if (payload->secondary_x >= 0 && payload->transfer_index == payload->transfer_count) {
             payload->secondary_x = payload->x;
             payload->status = 2;
             request->operation = 258;
         }
-        goto draw;
+        DrawPrimaryContents(payload);
+        break;
     case 259:
         request->operation = 261;
         if (payload->status != 3) {
             request->operation = 262;
-            *gLayer2.horizontal = 512 - (u16)payload->x;
-            *gLayer3.horizontal = 512 - (u16)payload->x;
+            SetLayerOrigins(payload);
         }
-        goto draw;
+        DrawPrimaryContents(payload);
+        break;
     case 258:
-    draw:
         DrawPrimaryContents(payload);
         break;
     case 262:
@@ -190,8 +161,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
             request->operation = 263;
         }
         payload->secondary_x = payload->x;
-        *gLayer2.horizontal = 512 - (u16)payload->x;
-        *gLayer3.horizontal = 512 - (u16)payload->x;
+        SetLayerOrigins(payload);
         break;
     case 263:
         *gLayer2.horizontal = 0;
@@ -210,8 +180,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         ConfigureLayer(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
         ConfigureLayer(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
         gDisplayShadow.control |= 0xc00;
-        *gLayer2.horizontal = 512 - (u16)payload->x;
-        *gLayer3.horizontal = 512 - (u16)payload->x;
+        SetLayerOrigins(payload);
         payload->status = 1;
         break;
     case 264:
@@ -220,17 +189,15 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
             payload->status |= 16;
         }
         DrawPrimaryContents(payload);
-        next_operation = 261;
-        goto set_request;
+        request->operation = 261;
+        break;
     case 265:
         if (payload->status != 2) {
             RestorePrimaryContents(payload);
             payload->status = 2;
         }
         DrawPrimaryContents(payload);
-        next_operation = 258;
-    set_request:
-        request->operation = next_operation;
+        request->operation = 258;
         break;
     }
     return 0;

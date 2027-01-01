@@ -4,11 +4,31 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
-extern u8 *PairContext;
-extern u16 InputState[];
+struct PairMenu {
+ u16 column;
+ u16 unknown_02;
+ u8 state;
+ u8 unknown_05[3];
+ u8 count;
+ u8 unknown_09[3];
+ s16 selected;
+ u8 unknown_0e;
+ u8 second_page;
+ u8 unknown_10[0x834];
+ u8 graphics[0xa04];
+ u8 cursor[4];
+ s16 cursor_x;
+ s16 field_124e;
+ s16 unknown_1250;
+ s16 field_1252;
+};
+extern struct PairMenu *PairContext;
+struct InputKeys { u16 held; u16 pressed; u16 repeated; };
+extern struct InputKeys InputState;
 struct WorkRam { u8 prefix[0x3c34]; u16 pairs[0]; };
 extern struct WorkRam WorkRam;
-extern u8 EligibilityRecords[];
+struct EligibilityRecord { u8 unknown_0; u8 blocked; u8 unknown_2[14]; };
+extern struct EligibilityRecord EligibilityRecords[];
 extern u8 PaletteWork[];
 extern u8 ResourceBankA[];
 extern u8 ResourceBankB[];
@@ -33,138 +53,94 @@ extern u32 Call_08011860(void);
 
 u32 Source52_0002FC74(void)
 {
- u8 *context=PairContext;
- if(!context) return 1;
- switch(context[4]) {
+ if(!PairContext) return 1;
+ switch(PairContext->state) {
  case 0:
-   Call_0802E160();
-   context=PairContext;
-   Call_0802A2C0(context[0],context[2],26,(u8)(context[8]*2+3));
-   PairContext[4]=3;
-   break;
+  Call_0802E160();
+  Call_0802A2C0((u8)PairContext->column,(u8)PairContext->unknown_02,26,(u8)(PairContext->count*2+3));
+  PairContext->state=3;
+  break;
  case 1:
-   Call_0802F4F4();
-   PairContext=0;
-   return 1;
+  Call_0802F4F4();
+  PairContext=0;
+  return 1;
  case 3:
-   if((u8)Call_0802E3E0()) PairContext[4]=10;
-   break;
+  if((u8)Call_0802E3E0()) PairContext->state=10;
+  break;
  case 4:
-   if((u8)Call_0802E520()) {
-     Call_0802A2C0(0,0,0,0);
-     PairContext[4]=1;
-   }
-   break;
+  if((u8)Call_0802E520()) {
+   Call_0802A2C0(0,0,0,0);
+   PairContext->state=1;
+  }
+  break;
  case 10: {
-   u32 pressed=InputState[1];
-   u32 repeated=InputState[2];
-   if(pressed&3) {
-     if(pressed&1) Call_08141540(100);
-     else Call_08141570(1,105);
-     Call_0802E070();
-     PairContext[4]=4;
-     break;
-   }
-   if(pressed&4) {
-     u32 pair;
-     u8 *record;
-     struct WorkRam *pair_base=&WorkRam;
-     context=PairContext;
-     pair=(int)*(s16 *)(context+12)*2;
-     pair_base=(struct WorkRam *)((u8 *)pair_base+0x3c34);
-     pair+=(u32)pair_base;
-     pair=*(u16 *)pair;
-     if(pair==0) goto invalid_pair;
-     record=EligibilityRecords+pair*16;
-     if(context[15]==0 || record[1]!=0) goto accept_pair;
-invalid_pair:
-     Call_08141570(1,107);
-     goto movement;
-accept_pair:
-     Call_080A9478(2);
-     PairContext[4]=17;
-     Call_08017FE8(PairContext+0x1248);
-     break;
-   }
-movement:
+  u32 pressed=InputState.pressed;
+  u32 repeated=InputState.repeated;
 
-   if(repeated&48) {
-     u32 position;
-     register u16 *field __asm__("r1");
-     u8 *toggle_context;
-     PairContext[15]^=1;
-     toggle_context=PairContext;
-     if(toggle_context[15]==0) {
-       position=(*(u16 *)toggle_context-1)*8+2;
-       field=(u16 *)(toggle_context+0x124c);
-     } else {
-       position=(*(u16 *)toggle_context+11)*8+6;
-       field=(u16 *)(toggle_context+0x124c);
-     }
-     *field=position;
-     Call_08141540(109);
-   }
-   if(PairContext[8]>1) {
-     if(repeated&128) {
-       Call_080023D0(InputState);
-       Call_08141540(109);
-       context=PairContext;
-       if(*(s16 *)(context+12)<context[8]-1) *(u16 *)(context+12)+=1;
-       else *(u16 *)(context+12)=0;
-     } else {
-      repeated &= 64;
-      if(repeated) {
-       u32 selected;
-       u32 new_selected;
-       u8 *down_context;
-       Call_080023D0(InputState);
-       Call_08141540(109);
-       down_context=PairContext;
-       selected=*(u16 *)(down_context+12);
-       if(*(s16 *)(down_context+12)>0) new_selected=selected-1;
-       else new_selected=down_context[8]-1;
-       *(u16 *)(down_context+12)=new_selected;
-      }
-     }
-   }
-   Call_0802F35C(1);
+  if(pressed&3) {
+   if(pressed&1) Call_08141540(100);
+   else Call_08141570(1,105);
+   Call_0802E070();
+   PairContext->state=4;
    break;
+  }
+  if(pressed&4) {
+   u16 pair=WorkRam.pairs[PairContext->selected];
+
+   if(pair==0) goto invalid;
+   {
+    struct EligibilityRecord *record=&EligibilityRecords[pair];
+
+    if(PairContext->second_page && !record->blocked) {
+invalid:
+     Call_08141570(1,107);
+    } else {
+     Call_080A9478(2);
+     PairContext->state=17;
+     Call_08017FE8(PairContext->cursor);
+     break;
+    }
+   }
+  }
+  if(repeated&48) {
+   PairContext->second_page^=1;
+   if(!PairContext->second_page) PairContext->cursor_x=(PairContext->column-1)*8+2;
+   else PairContext->cursor_x=(PairContext->column+11)*8+6;
+   Call_08141540(109);
+  }
+  if(PairContext->count>1) {
+   if(repeated&128) {
+    Call_080023D0(&InputState);
+    Call_08141540(109);
+    if(PairContext->selected<PairContext->count-1) PairContext->selected++;
+    else PairContext->selected=0;
+   } else if(repeated&64) {
+    Call_080023D0(&InputState);
+    Call_08141540(109);
+    if(PairContext->selected>0) PairContext->selected--;
+    else PairContext->selected=PairContext->count-1;
+   }
+  }
+  Call_0802F35C(1);
+  break;
  }
  case 17: {
-   u32 record;
-   u32 entry;
-   register u32 base_value __asm__("r3");
-   register u32 sum __asm__("r0");
-   struct WorkRam *pair_base=&WorkRam;
-   context=PairContext;
-   entry=(int)*(s16 *)(context+12)*2;
-   pair_base=(struct WorkRam *)((u8 *)pair_base+0x3c34);
-   entry+=(u32)pair_base;
-   base_value=1208;
-   __asm__("" : "+r"(entry), "+r"(pair_base), "+r"(base_value));
-   sum=base_value;
-   __asm__("" : "+r"(sum), "+r"(entry));
-   entry=*(u16 *)entry;
-   sum+=entry;
-   record=(u16)sum;
-   if(context[15]!=0) record=(u16)(record+262);
-   Call_08019A8C(context+0x844,record,ResourceBankA,ResourceBankB);
-   Call_08013404(ADDRESS_0802F255,ADDRESS_0802F269);
-   PairContext[4]=18;
-   Call_08017FE8(PairContext+0x1248);
-   break;
+  u16 record=WorkRam.pairs[PairContext->selected]+1208;
+
+  if(PairContext->second_page) record+=262;
+  Call_08019A8C(PairContext->graphics,record,ResourceBankA,ResourceBankB);
+  Call_08013404(ADDRESS_0802F255,ADDRESS_0802F269);
+  PairContext->state=18;
+  Call_08017FE8(PairContext->cursor);
+  break;
  }
- case 18: {
-   u8 **cell=&PairContext;
-   context=*cell;
-   if(*(s16 *)(context+0x124e)+*(s16 *)(context+0x1252)>63)
-     Call_08017FE8(context+0x1248);
-   if((u16)Call_08011860()) {
-     Call_080A9478(0);
-     (*cell)[4]=10;
-   }
-   break;
- }
+ case 18:
+  if(PairContext->field_124e+PairContext->field_1252>63) Call_08017FE8(PairContext->cursor);
+  if((u16)Call_08011860()) {
+   Call_080A9478(0);
+   PairContext->state=10;
+  }
+  break;
  }
  return 0;
 }

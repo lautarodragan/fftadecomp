@@ -1,142 +1,381 @@
 #define ADDRESS_02002FC4 0x02002fc4
 
 typedef unsigned char u8;typedef signed char s8;typedef signed short s16;typedef unsigned short u16;typedef unsigned int u32;
-extern u8 **Context __asm__("Context");extern u8 Task[] __asm__("Task"),TaskGraphics[] __asm__("TaskGraphics"),TaskData[] __asm__("TaskData"),Callbacks[] __asm__("Callbacks");extern u8 *Preview[] __asm__("Preview");extern u8 MissionDefinitions[] __asm__("MissionDefinitions"),MessageState[] __asm__("MessageState");extern u8 PoolStorage[] __asm__("PoolStorage");extern void *Pool __asm__("Pool"),*StateBuffer __asm__("StateBuffer"),*Offered __asm__("Offered");extern u32 StateSize __asm__("StateSize");extern u8 Next __asm__("Next"),Following __asm__("Following");
+
+struct MissionRecord { u8 unknown_0[4]; u16 mission:9; u16 unknown_4_9:7; } __attribute__((packed));
+struct MissionSelection { u16 mission:10; u16 unknown_0_10:6; } __attribute__((packed));
+struct MissionRecords { u8 unknown_000[0x21e]; struct MissionRecord entries[1]; } __attribute__((packed));
+struct MenuData {
+ u16 flag_0:1;
+ u16 flag_1:1;
+ u16 unknown_000_2:5;
+ u16 field_000_7:2;
+ u16 unknown_001_1:7;
+ u8 unknown_002[28];
+ u16 selected;
+ u16 mission;
+ u16 second_mission;
+ struct MissionSelection *selections[16];
+ u8 field_100;
+ u8 field_101;
+ u8 unknown_066[38];
+ u8 field_140;
+ u8 field_141;
+ u8 unknown_08e:5;
+ u8 field_142_5:1;
+ u8 unknown_08e_6:2;
+ u8 unknown_08f[21];
+ u16 field_164;
+ u8 unknown_0a6[3];
+ u8 mode;
+ u8 selection;
+ u8 unknown_0ab;
+ u8 continuation;
+ u8 previous_mode;
+};
+struct MenuContext {
+ struct MissionRecords *records;
+ struct MenuData *data;
+ u8 unknown_008[120];
+ u8 field_128;
+ u8 exit_code;
+ u8 unknown_082[2];
+ u8 field_132;
+ u8 unknown_085[25];
+ u16 timer;
+};
+struct MissionDefinition { u8 unknown_00[18]; u16 kind; u8 unknown_14[45]; u16 flags; u8 unknown_43[3]; } __attribute__((packed));
+extern void *StateBuffer __asm__("StateBuffer");
+extern struct MenuContext *Context __asm__("Context");extern u8 Task[] __asm__("Task"),TaskGraphics[] __asm__("TaskGraphics"),TaskData[] __asm__("TaskData"),Callbacks[] __asm__("Callbacks");extern u8 *Preview[] __asm__("Preview");extern u8 MissionDefinitions[] __asm__("MissionDefinitions"),MessageState[] __asm__("MessageState");extern u8 PoolStorage[] __asm__("PoolStorage");extern void *Pool __asm__("Pool"),*Offered __asm__("Offered");extern u32 StateSize __asm__("StateSize");extern u8 Next __asm__("Next"),Following __asm__("Following");
 void Reset(void) __asm__("RetailCall_08031060");void Initialize(void) __asm__("RetailCall_08030e50");void Setup(void) __asm__("RetailCall_08031348");void SetupMode(u32) __asm__("RetailCall_08030088");void CreateTask(void*,void*,void*,u32) __asm__("RetailCall_08006a7c");void FinishSetup(void) __asm__("RetailCall_08031698");void Restore(void) __asm__("RetailCall_08031714");void SetupMission(void) __asm__("RetailCall_080312a8");void SetupAlternate(void) __asm__("RetailCall_080312cc");void Register(void*,u32,void(*)(u32,u8*)) __asm__("RetailCall_08006adc");void CallbackA(u32,u8*) __asm__("Callback_0803155c"),CallbackB(u32,u8*) __asm__("Callback_0808b288"),CallbackC(u32,u8*) __asm__("Callback_0803197c");void InitMission(void) __asm__("RetailCall_08034e34");void *FindMission(u16) __asm__("RetailCall_080d2de0");void CommitMission(void*,u16) __asm__("RetailCall_080d1e70");u32 Flag(u32) __asm__("RetailCall_080c95a8");u32 SelectContinuation(u32,u32) __asm__("RetailCall_08036034");void ModeReset(void) __asm__("RetailCall_08141708");void ContinueMission(void) __asm__("RetailCall_08030168");void SetScene(u32) __asm__("RetailCall_08009afc");void SetTransition(u32) __asm__("RetailCall_080038e8");void SetFlag(u32,u32) __asm__("RetailCall_080c9574");void PreviewStop(void*,u32) __asm__("RetailCall_0804c834");void SetMode(u32) __asm__("RetailCall_08141748");void Cleanup(void) __asm__("RetailCall_080316d0");void Destroy(void*) __asm__("RetailCall_08006b5c");void Release(void) __asm__("RetailCall_08031264");void *PoolInit(void*,u32) __asm__("RetailCall_080070c8");void *Allocate(void*,u32) __asm__("RetailCall_08007138");void SetTransitionPair(u32,u32) __asm__("RetailCall_08003900");void ConfigureBuffer(void*,u32) __asm__("RetailCall_08137b20");void SelectScene(u32) __asm__("RetailCall_080038c8");void DestroyChild(void*,u32) __asm__("RetailCall_080069f4");void Animate(u32,u8) __asm__("RetailCall_0804bddc");void PoolFree(void*) __asm__("RetailCall_0800718c");
-#define DATA Context[1]
-#define BYTE(o) DATA[o]
-#define HALF(o) (*(u16*)(DATA+(o)))
-#define OWNER(o) (((u8*)Context)[o])
-#define CLEAR_PREVIEW() PreviewStop(Preview[1],64);Cleanup();Destroy(Task);Release()
-#define POOL_SETUP(copy,alloc) Pool=PoolInit(PoolStorage,copy);StateBuffer=Allocate(Pool,alloc);StateSize=alloc
-#define TRANSITION2() {u32 transition=2;__asm__("" : "+r"(transition));SetTransition(transition);}
-#define SCENE_EXIT(id) SetFlag(69,0);PreviewStop(Preview[1],64);SetMode(3);Cleanup();Destroy(Task);Release();SetScene(id);TRANSITION2();goto exit_scene
-#define MAIN_SETUP() Reset();Initialize();Setup();SetupMode(1);FinishSetup();CreateTask(Task,TaskGraphics,TaskData,5);Register(Callbacks,0,CallbackA);Register(Callbacks,1,CallbackB)
-/* Mission mode names remain tentative; physical widths and the ordered
- * commit/continuation decisions are taken directly from the original. */
-void CoreGlobal36_00030200(u32 unused,u8 *incoming_state)
+#define DATA (Context->data)
+#define DEFINITION(id) ((struct MissionDefinition *)(MissionDefinitions+(id)*70))
+
+static inline const struct MissionRecord *GetMissionRecord(const u8 *records,const struct MenuData *data)
 {
- u8 *state=incoming_state;
- u32 scene_selector;u8 *exit_owner;u32 exit_value;
- switch(*state){
+ records+=data->selection*6;
+ records+=0x21e;
+ return (const struct MissionRecord *)records;
+}
+
+static inline void AllocateState(void **state_buffer,u32 size)
+{
+ *state_buffer=Allocate(Pool,size);
+ StateSize=size;
+}
+
+static inline void AllocateConfiguredState(void **state_buffer,u32 size)
+{
+ *state_buffer=Allocate(Pool,size);
+ ConfigureBuffer(*state_buffer,1);
+ StateSize=size;
+}
+
+void CoreGlobal36_00030200(u32 unused,u8 *state)
+{
+ switch(*state) {
  case 1:
-  Reset();Initialize();Setup();SetupMode(1);CreateTask(Task,TaskGraphics,TaskData,5);FinishSetup();OWNER(132)=0;(*(s8*)(DATA+142))&=~32;BYTE(140)=0;goto register_initial_callbacks;
+  Reset();
+  Initialize();
+  Setup();
+  SetupMode(1);
+  CreateTask(Task,TaskGraphics,TaskData,5);
+  FinishSetup();
+  Context->field_132=0;
+  DATA->field_142_5=0;
+  DATA->field_140=0;
+  Register(Callbacks,0,CallbackA);
+  Register(Callbacks,1,CallbackB);
+  *state=2;
+  break;
  case 0:
-  Reset();Initialize();Setup();SetupMode(0);CreateTask(Task,TaskGraphics,TaskData,5);FinishSetup();
-  {
-   u8 *parent_flag=(u8*)Context+132;
-   register u32 half_zero __asm__("r2");
-   u32 byte_zero;
-   u8 *volatile *owner;
-   u16 *half_out;
-   /* Native forms the first real target before defining this zero. */
-   half_zero=0;
-   *parent_flag=half_zero;
-   owner=Context;
-   half_out=(u16*)(owner[1]+164);
-   byte_zero=0;
-   *half_out=half_zero;
-   owner[1][169]=byte_zero;
-   owner=Context;
-   /* The original halfword-zero stream remains live to this third store. */
-   *(u16*)(owner[1]+32)=half_zero;
-   owner[1][100]=byte_zero;
-   BYTE(101)=byte_zero;
-   BYTE(142)|=32;
-   BYTE(140)=3;
-   MessageState[20]=128;
-   MessageState[21]=byte_zero;
+  Reset();
+  Initialize();
+  Setup();
+  SetupMode(0);
+  CreateTask(Task,TaskGraphics,TaskData,5);
+  FinishSetup();
+  Context->field_132=0;
+  DATA->field_164=0;
+  DATA->mode=0;
+  DATA->mission=0;
+  DATA->field_100=0;
+  DATA->field_101=0;
+  DATA->field_142_5=1;
+  DATA->field_140=3;
+  MessageState[20]=128;
+  MessageState[21]=0;
+  Register(Callbacks,0,CallbackA);
+  Register(Callbacks,1,CallbackB);
+  *state=2;
+  break;
+ case 2:
+  Restore();
+  DATA->field_141=0;
+  DATA->flag_0=0;
+  Context->field_128=0;
+  Context->field_132=0;
+  *state=15;
+  break;
+ case 12:
+  Restore();
+  DATA->flag_0=0;
+  Context->field_128=0;
+  Context->field_132=56;
+  *state=15;
+  break;
+ case 3:
+  Reset();
+  SetupMission();
+  Initialize();
+  Setup();
+  SetupMode(1);
+  FinishSetup();
+  CreateTask(Task,TaskGraphics,TaskData,5);
+  Register(Callbacks,0,CallbackA);
+  Register(Callbacks,1,CallbackB);
+  DATA->field_000_7=0;
+  DATA->field_142_5=0;
+  DATA->flag_1=0;
+  if(DATA->mode==0) {
+   InitMission();
+   *state=2;
+   break;
   }
-  goto register_initial_callbacks;
- case 2:Restore();BYTE(141)=0;(*(s8*)DATA)&=~1;OWNER(128)=0;OWNER(132)=0;*state=15;break;
- case 12:Restore();(*(s8*)DATA)&=~1;OWNER(128)=0;OWNER(132)=56;*state=15;break;
- case 3:{
-  u8 mode;
-  Reset();SetupMission();Initialize();Setup();SetupMode(1);FinishSetup();CreateTask(Task,TaskGraphics,TaskData,5);Register(Callbacks,0,CallbackA);Register(Callbacks,1,CallbackB);
-  {u8 *volatile *owner=Context;(*(s16*)owner[1])&=~384;(*(s8*)(owner[1]+142))&=~32;}(*(s8*)DATA)&=~2;{u8 *entry_data=DATA;mode=entry_data[169];
-  if(!mode){InitMission();*state=2;break;}
-  if(mode==1){
-   u8 *definition;u8 *committed_data;CommitMission(FindMission(*(u16*)(entry_data+32)),1);committed_data=DATA;definition=MissionDefinitions+*(u16*)(committed_data+32)*70;
-   {u32 low=definition[18];u32 high=definition[19];high<<=8;high|=low;if(high==1664){committed_data[142]|=32;BYTE(140)=Flag(128);}}
-   {u32 continuation=SelectContinuation(0,1);u8 *continuation_out=DATA+172;{u32 half_zero=0;*continuation_out=continuation;{u8 *volatile *owner=Context;u16 *half_out=(u16*)(owner[1]+164);{u32 byte_zero=0;*half_out=half_zero;owner[1][169]=byte_zero;}}}}*state=2;break;
-  }
+  if(DATA->mode==1) {
+   CommitMission(FindMission(DATA->mission),1);
+   if(DEFINITION(DATA->mission)->kind==1664) {
+    DATA->field_142_5=1;
+    DATA->field_140=Flag(128);
+   }
+   DATA->continuation=SelectContinuation(0,1);
+   DATA->field_164=0;
+   DATA->mode=0;
+   *state=2;
+   break;
   }
   ModeReset();
-  {u8 *selected_data=DATA;
-  if(selected_data[169]!=3&&*(u16*)(selected_data+30)){
-   u8 *selected=({ u32 index_offset=(u32)*(u16*)(selected_data+30)*4; ({ u8 *slot_base=selected_data+36; *(u8**)(slot_base+index_offset); }); });u32 low=selected[0];u32 high=selected[1];u8 *definition;u32 definition_flags;{u32 mask=3;high&=mask;}high<<=8;high|=low;definition=MissionDefinitions+high*70;
-   {
-     u32 flags_low=definition[65];
-     u32 flags_high=definition[66];
-     /* The actual high byte owns the destructive shift and OR. */
-     flags_high<<=8;
-     flags_high|=flags_low;
-     definition_flags=flags_high;
-    }
-   {register u32 mask_source __asm__("r2")=2048;register u32 mask_operand __asm__("r1");
-    __asm__("" : "+r"(mask_source));mask_operand=mask_source;__asm__("" : "+r"(mask_operand));
-    if(definition_flags&mask_operand){*state=2;break;}}
+  if(DATA->mode!=3 && DATA->selected) {
+   struct MissionSelection *selected=DATA->selections[DATA->selected];
+
+   if(DEFINITION(selected->mission)->flags&2048) {
+    *state=2;
+    break;
+   }
   }
-  }
-  {u8 *volatile *owner=Context;u8 *mode_data;u8 *mode_address;s16 mode_value;u32 mode_local;
-  mode_data=owner[1];mode_address=mode_data+169;mode_value=*mode_address;mode_local=mode_value;
-  if(mode_local==2){mode_address+=4;*mode_address=mode_value;*state=mode_local;}
-  else if(mode_local==4){u8 *record_root=owner[0];u8 *record;record=record_root+mode_data[170]*6+0x21e;{u32 low=record[4];u32 high=record[5];{u32 bitmask=1;high&=bitmask;}high<<=8;high|=low;*(u16*)(mode_data+32)=high;}{u8 *target=owner[1];u32 invalid;invalid=65535;*(u16*)(target+34)=invalid;}{u8 *selected_pair=owner[1];u32 snapshot;snapshot=selected_pair[169];selected_pair[173]=snapshot;}*state=2;}
-  else if(mode_local==5){u8 *record_root=owner[0];u8 *record;u8 *record_prefix;
-   register u32 field_bias __asm__("r2");
-   record_prefix=record_root+mode_data[170]*6;
-   /* This actual prefix is formed before the mode-5 field-bias definition. */
-   __asm__("" : "+r"(record_prefix));
-   field_bias=0x21e;
-   __asm__("" : "+r"(field_bias));
-   record=record_prefix+field_bias;{u32 low=record[4];u32 high=record[5];{u32 bitmask=1;high&=bitmask;}high<<=8;high|=low;*(u16*)(mode_data+32)=high;}{u8 *target=owner[1];u32 invalid;invalid=65535;*(u16*)(target+34)=invalid;}{u8 *selected_pair=owner[1];u32 snapshot;snapshot=selected_pair[169];selected_pair[173]=snapshot;}*state=2;}
-  else if(mode_local==3){BYTE(172)=SelectContinuation(1,3);{u8 *pair=DATA;u32 mode_snapshot;mode_snapshot=pair[169];pair[173]=mode_snapshot;}ContinueMission();*state=2;}
+  if(DATA->mode==2) {
+   DATA->previous_mode=DATA->mode;
+   *state=2;
+  } else if(DATA->mode==4) {
+   DATA->mission=GetMissionRecord((u8*)Context->records,DATA)->mission;
+   DATA->second_mission=65535;
+   DATA->previous_mode=DATA->mode;
+   *state=2;
+  } else if(DATA->mode==5) {
+   DATA->mission=GetMissionRecord((u8*)Context->records,DATA)->mission;
+   DATA->second_mission=65535;
+   DATA->previous_mode=DATA->mode;
+   *state=2;
+  } else if(DATA->mode==3) {
+   DATA->continuation=SelectContinuation(1,3);
+   DATA->previous_mode=DATA->mode;
+   ContinueMission();
+   *state=2;
   }
   break;
- }
- case 6:Reset();SetupAlternate();Initialize();Setup();SetupMode(1);FinishSetup();CreateTask(Task,TaskGraphics,TaskData,5);Register(Callbacks,0,CallbackA);Register(Callbacks,1,CallbackB);*state=12;break;
- case 5:case 8:case 9:Reset();SetupAlternate();Initialize();Setup();SetupMode(1);FinishSetup();CreateTask(Task,TaskGraphics,TaskData,5);register_initial_callbacks:Register(Callbacks,0,CallbackA);Register(Callbacks,1,CallbackB);*state=2;break;
- case 10:SetScene(172);TRANSITION2();goto exit_scene;
- case 15:Register(Task,0,CallbackC);exit_owner=(u8*)Context+129;exit_value=11;goto write_exit;
- case 16:SCENE_EXIT(164);
- case 17:SCENE_EXIT(166);
- case 18:SCENE_EXIT(163);
- case 19:SCENE_EXIT(165);
- case 20:SCENE_EXIT(162);
- case 21:SetFlag(69,0);CLEAR_PREVIEW();SetTransition(8);goto exit_scene;
+ case 6:
+  Reset();
+  SetupAlternate();
+  Initialize();
+  Setup();
+  SetupMode(1);
+  FinishSetup();
+  CreateTask(Task,TaskGraphics,TaskData,5);
+  Register(Callbacks,0,CallbackA);
+  Register(Callbacks,1,CallbackB);
+  *state=12;
+  break;
+ case 5:
+ case 8:
+ case 9:
+  Reset();
+  SetupAlternate();
+  Initialize();
+  Setup();
+  SetupMode(1);
+  FinishSetup();
+  CreateTask(Task,TaskGraphics,TaskData,5);
+  Register(Callbacks,0,CallbackA);
+  Register(Callbacks,1,CallbackB);
+  *state=2;
+  break;
+ case 10:
+  SetScene(172);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 15:
+  Register(Task,0,CallbackC);
+  Context->exit_code=11;
+  *state=11;
+  break;
+ case 16:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetScene(164);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 17:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetScene(166);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 18:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetScene(163);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 19:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetScene(165);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 20:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetScene(162);
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 21:
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetTransition(8);
+  Context->exit_code=253;
+  *state=253;
+  break;
  case 23:
-  CLEAR_PREVIEW();Reset();Release();Reset();Release();Pool=PoolInit(PoolStorage,50752);{void **output=&StateBuffer;*output=Allocate(Pool,50688);}StateSize=50688;Offered=(void*)ADDRESS_02002FC4;SetTransitionPair(10,1);goto exit_scene;
+  PreviewStop(Preview[1],64);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  Reset();
+  Release();
+  Reset();
+  Release();
+  Pool=PoolInit(PoolStorage,50752);
+  AllocateState(&StateBuffer,50688);
+  Offered=(void*)ADDRESS_02002FC4;
+  SetTransitionPair(10,1);
+  Context->exit_code=253;
+  *state=253;
+  break;
  case 22:
-  SetMode(3);CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,50752);{void **output=&StateBuffer;*output=Allocate(Pool,50688);}StateSize=50688;SetTransition(3);goto exit_scene;
+  SetMode(3);
+  PreviewStop(Preview[1],64);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  Pool=PoolInit(PoolStorage,50752);
+  AllocateState(&StateBuffer,50688);
+  SetTransition(3);
+  Context->exit_code=253;
+  *state=253;
+  break;
  case 24:
-  SetFlag(69,0);PreviewStop(Preview[1],64);SetMode(3);Cleanup();Destroy(Task);Release();SetTransition(2);goto exit_scene;
+  SetFlag(69,0);
+  PreviewStop(Preview[1],64);
+  SetMode(3);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  SetTransition(2);
+  Context->exit_code=253;
+  *state=253;
+  break;
  case 25:
-  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{void **output=&StateBuffer;u32 size=8928;*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=6;goto select_scene;
+  PreviewStop(Preview[1],64);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  Pool=PoolInit(PoolStorage,8992);
+  AllocateConfiguredState(&StateBuffer,8928);
+  SelectScene(6);
+  Context->exit_code=253;
+  *state=253;
+  break;
  case 26:
-  CLEAR_PREVIEW();Pool=PoolInit(PoolStorage,8992);{void **output=&StateBuffer;u32 size=8928;*output=Allocate(Pool,size);ConfigureBuffer(*output,1);StateSize=size;}scene_selector=7;
-  select_scene:SelectScene(scene_selector);
-  exit_scene:exit_owner=(u8*)Context+129;exit_value=253;write_exit:*exit_owner=exit_value;*state=exit_value;break;
- case 11:DestroyChild(Task,5);*state=OWNER(129);break;
- case 13:{
-  u16 *timer=(u16*)((u8*)Context+158);
-  u32 working=(u32)*timer-1;
-  u32 observed=working;
-  /* Original preserves the full result before STRH. Comparison narrows its
-   * own value; the actual callback consumes LOW8 of this surviving copy. */
-  __asm__("" : "+r"(observed) : "r"(working));
-  *timer=working;
-  if(!(u16)working)goto timer_done;
-  Animate(8,observed);break;
- }
- case 14:{
-  u16 *timer=(u16*)((u8*)Context+158);
-  u32 working=(u32)*timer+1;
-  register u32 observed __asm__("r2")=working;
-  *timer=working;
-  if((u16)working==8){timer_done:*state=Next;Next=Following;}
-  else Animate(8,observed);break;
- }
- case 254:Cleanup();Destroy(Task);Release();PoolFree(Pool);break;
-case 4: case 7: case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 59: case 60: case 61: case 62: case 63: case 64: case 65: case 66: case 67: case 68: case 69: case 70: case 71: case 72: case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 86: case 87: case 88: case 89: case 90: case 91: case 92: case 93: case 94: case 95: case 96: case 97: case 98: case 99: case 100: case 101: case 102: case 103: case 104: case 105: case 106: case 107: case 108: case 109: case 110: case 111: case 112: case 113: case 114: case 115: case 116: case 117: case 118: case 119: case 120: case 121: case 122: case 123: case 124: case 125: case 126: case 127: case 128: case 129: case 130: case 131: case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: case 142: case 143: case 144: case 145: case 146: case 147: case 148: case 149: case 150: case 151: case 152: case 153: case 154: case 155: case 156: case 157: case 158: case 159: case 160: case 161: case 162: case 163: case 164: case 165: case 166: case 167: case 168: case 169: case 170: case 171: case 172: case 173: case 174: case 175: case 176: case 177: case 178: case 179: case 180: case 181: case 182: case 183: case 184: case 185: case 186: case 187: case 188: case 189: case 190: case 191: case 192: case 193: case 194: case 195: case 196: case 197: case 198: case 199: case 200: case 201: case 202: case 203: case 204: case 205: case 206: case 207: case 208: case 209: case 210: case 211: case 212: case 213: case 214: case 215: case 216: case 217: case 218: case 219: case 220: case 221: case 222: case 223: case 224: case 225: case 226: case 227: case 228: case 229: case 230: case 231: case 232: case 233: case 234: case 235: case 236: case 237: case 238: case 239: case 240: case 241: case 242: case 243: case 244: case 245: case 246: case 247: case 248: case 249: case 250: case 251: case 252: case 253:break;
+  PreviewStop(Preview[1],64);
+  Cleanup();
+  Destroy(Task);
+  Release();
+  Pool=PoolInit(PoolStorage,8992);
+  AllocateConfiguredState(&StateBuffer,8928);
+  SelectScene(7);
+  Context->exit_code=253;
+  *state=253;
+  break;
+ case 11:
+  DestroyChild(Task,5);
+  *state=Context->exit_code;
+  break;
+ case 13:
+  if(--Context->timer==0) {
+   *state=Next;
+   Next=Following;
+  } else {
+   Animate(8,Context->timer);
+  }
+  break;
+ case 14:
+  if(++Context->timer==8) {
+   *state=Next;
+   Next=Following;
+  } else {
+   Animate(8,Context->timer);
+  }
+  break;
+ case 254:
+  Cleanup();
+  Destroy(Task);
+  Release();
+  PoolFree(Pool);
+  break;
  }
 }
