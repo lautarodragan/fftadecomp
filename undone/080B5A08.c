@@ -2,24 +2,17 @@
  * Range: [0x080B5A08, 0x080B7C2C), 8740 bytes
  * Status: unverified (mixed (0 asm statements, 12 pins/constraints); measured
  *   2027-01-01)
- * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
- *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
+ * Score: 3112 instructions off (8832 bytes generated; branch_target 96,
+ *   inserted_or_deleted 2586, opcode 154, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 194 instructions off by SCORE (per-case diff 9), 4 bytes
- *   short; the SCORE is mostly branch targets after case 6, which is 4 bytes
- *   short: the original caller sign-extends the facing before
- *   BuildCoordinateList (`ldrb; lsls #24; asrs #24` on the path that rereads
- *   the node's direction, nothing at the join), which no valid caller form
- *   reproduces with the callee's u8 parameter. The callee
- *   (src/battle/080b4a1c.c, CollectBattleRangeTiles) only reads
- *   `(s8)direction`; declared `s8 direction` it compiles to identical bytes,
- *   as do its seven callers that declare u8 (all pass 0;
- *   src/battle/080bfdb0.c already declares s8), and with that prototype this
- *   candidate is 7 off (cases -1: 3, 26: 4). Left: the fade loop's green mask
- *   (the original copies the mask into the and's output, the candidate the
- *   colour: regmove copies the and's first, non-dying operand) and case 26's
- *   table literal (loaded after the multiply in the original, with the action
- *   copied into r1 first)
+ * Blocker: plain C, 7 instructions off by SCORE (per-case diff 7), the
+ *   original's 8740 bytes; only cases -1 (3) and 26 (4) differ. Fade loop:
+ *   the original copies the green mask into the and's output (`movs r3, #248;
+ *   lsls r3, #2; adds r0, r3, #0; ands r0, r1`), the candidate copies the
+ *   colour (regmove copies the and's first, non-dying operand); case 26: the
+ *   table literal loads after the multiply in the original, with the action
+ *   copied into r1 first and the multiply in r0 (forms that load it after the
+ *   multiply put the multiply in r1)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -311,7 +304,10 @@
  *   action locals (8-17 with the s8 prototype; the literal after the multiply
  *   comes with the multiply in r1 instead of the copied action); the green
  *   mask as `green_mask & color`, const/u32/s32, at other scopes, `(u16)`
- *   casts, a u16/u32 temporary, `(color >> 5) & 0x1f` (47-363)
+ *   casts, a u16/u32 temporary, `(color >> 5) & 0x1f` (47-363);
+ *   BuildCoordinateList declared with the s8 direction its callee now defines
+ *   (src/battle/080b4a1c.c and all its callers changed to s8 in a
+ *   byte-neutral commit), the facing passed directly: 194 -> 7 (case 6 exact)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -435,7 +431,7 @@ void InitializeDirection(struct BattleNode *, s32, s32, s32, s32);
 s32 PollDirection(u32, u32);
 void BeginBattleTransition(void);
 u8 QueryMemberList(struct BattleNode *, struct BattleNode *, struct BattleNode **, u8);
-u32 BuildCoordinateList(struct ActionRequest *, u8, u8, struct GridPoint *);
+u32 BuildCoordinateList(struct ActionRequest *, s8, u8, struct GridPoint *);
 u8 PendingEffect(void *, void *, u16, u16);
 void BuildExchangeList(void *, struct BattleNode *, struct ExchangeList *, struct GridPoint *, s32, u16, u16, u8, u8);
 void StepListColors(struct ExchangeList *, u32);
