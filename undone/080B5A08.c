@@ -5,13 +5,17 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 1088 instructions off by SCORE (per-case diff 717), 176
+ * Blocker: plain C, 1061 instructions off by SCORE (per-case diff 690), 156
  *   bytes short (cases 2, 9, 10 and 17 cross-jump more than the original):
- *   what is left is mostly global register allocation (the original keeps
- *   &program_index in r9 and the continuation-stack base in sl across cases
- *   6/9/10, and case 9's kind in r6 with its mode_bit copy in r7, where the
- *   candidate spills them or uses r9), and the jump2 cross-jumping that
- *   follows from it
+ *   what is left is mostly global register allocation. agbcc_diag shows the
+ *   chain: the gcse pseudo for &program_index (refs 24, live length 534) is
+ *   allocated just before case 10's FindPendingTarget source node (refs 3,
+ *   length 17) and takes r7; in the original the node takes r7 first,
+ *   &program_index r9 and the continuation-stack base sl (LA_LEN on the node
+ *   to 16, or on &program_index to 560, or LA_REFS 23, gives 1061 -> 926 with
+ *   the rest of this lane); case 9's mode_bit then needs a priority above
+ *   kind 1's &action pseudo to take r7 (LA_REFS 4 on it: a further -46). No
+ *   plain-C form for either yet
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -84,7 +88,17 @@
  *   the first store) 1120 (per-case 751 -> 747); case 3 through a local frame
  *   pointer with PushState on it (exact, 1095); case 5's slot offset 6 as a
  *   local (loop.c hoists it into r6) and its palette copy through the
- *   copy-cell pointer 1088
+ *   copy-cell pointer 1088; 2027-01-01 (lane 55): case 9 kind 1's saved_mode
+ *   written as an if/else with a store per arm (the original's two strb; the
+ *   ?: form let cse prove busy == 0 along the path and substitute mode_bit
+ *   for the later `flags & 1` constant) 1085; case 10's point scan takes
+ *   &point_count into a local pointer before the target reads (the original
+ *   computes the address first and loads it after the points base) 1061.
+ *   Neutral or worse: a u8 mode_bit, u8 busy, do/while(0) around kind 1's
+ *   marker clear or busy return (cse1 follows the kind tree jump into kind 1
+ *   either way), FindPendingTarget with the source node first, with
+ *   action/equipment read at the call, or with the node as a parameter
+ *   (709-845 per-case)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
