@@ -1,8 +1,11 @@
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-typedef signed int s32;
-struct Actor {u8 pad0[8];u16 x,height,z;u8 pad14[17];s8 direction;u8 pad32[16];u32 flags;u8 pad52[32];void *primary;};
+/* CoreRegion_000B264C, 0x080B264C (2,258 bytes). Plain C.
+ *
+ * One step of a hit effect over a particle pool; same record and helpers as
+ * src/engine/080af230.c. State 3 writes each jittered coordinate as one
+ * expression: both Random calls are expanded first, then the remainders. The
+ * waiting states share one countdown tail through `countdown_snapshot`. */
+#include "abi/upstream/shubshub/pin-f6df61ff/control_flags.h"
+struct Actor {u8 pad0[8];s16 x,height,z;u8 pad14[17];s8 direction;u8 pad32[16];u32 flags;u8 pad52[32];void *primary;};
 struct Particle {s32 target_x,target_y,x,y,angle,remaining,threshold;void *sprite;u16 scale_x,scale_y,attribute;u8 mode,flags;};
 struct Vertical {s32 velocity,current,target;};
 struct Action {
@@ -12,49 +15,45 @@ struct Action {
     u16 feedback_x,feedback_y,feedback_z;u8 feedback_mode,pad263[43];s8 dx,dz;u8 pad308[2];s16 target_x,target_z;u8 pad314[2];u16 state;
 };
 typedef void (*HandleRoutine)(void*,u32,u32,u32,u32,u32);
-extern volatile u8 DisplayShadowBytesView[] __asm__("Import_080B264C_DisplayShadowBytes");
 extern void *ClearCallbackTarget __asm__("gDmaRamInitRoutineAddress");
 extern HandleRoutine const gHandleRoutine;
 extern void AdvanceStep(struct Particle*);
 extern u32 Random(void);
-extern s32 SignedRemainder(s32,s32);
-extern void Draw(void*,s32,s32,u32,s32,s32,u32,s32,u32,s32,s32,u32,s32);
+extern void Draw(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
 extern void Project(s16,s16,s16,s16*,s16*);
-extern void Emit(void*,s16,s16,s16,u32,u32);
-extern void Cue(u32);
+extern void Emit(void*,s16,s16,s16,u8,u8);
+extern void Cue(u16);
 extern void Animate(struct Actor*,u16,s8,u16);
-extern void ChangeFlags(struct Actor*,u16,u16);
-extern u32 PollTask(void*);
+extern void ChangeFlags(struct Actor*,u32,u32);
+extern u8 PollTask(void*);
 extern void PublishCoordinates(void*,void*);
 extern void DirectionStep(s8,s8*,s8*);
 extern void *Allocate(u32);
 extern void Free(void*);
 extern void Clear(void*,u32,void*);
-extern s32 MoveActor(void*,s32);
+extern u8 MoveActor(void*,s32);
 extern s32 PendingCode(struct Actor*);
 extern u32 PollHandles(struct Actor*);
 extern struct Particle *AdmitParticle(struct Particle*,s32,s32,s32,s32);
 extern struct Particle *AdmitDirectedParticle(struct Particle*,s32,s32,s32,s32,s32);
-extern s32 CellPolicy(struct Actor*,s32,s32);
-#define RANDOM_MOD(n) SignedRemainder((s16)Random(),(n))
-#define SHADOW ((volatile u8*)DisplayShadowBytesView)
+extern s32 CellPolicy(struct Actor*,s8,s8);
+#define RANDOM_MOD(n) ((s16)Random()%(n))
+#define DISPLAY g_control_flags_03000940
 #define CLEAR_CALLBACK (ClearCallbackTarget)
 int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,void *sink)
 {
     int pending=0;
-    u8 *flags;
-    u32 countdown_snapshot;
+    u16 countdown_snapshot;
     if(action->pool!=0) {
         u16 capacity=action->capacity;
         struct Particle *particle=action->pool;
-        s8 *cooldown=&action->cooldown;
         if(pending<capacity) {
             int remaining=capacity;
             do {
             if(particle->remaining==0)particle->sprite=0;
             else if(particle->sprite!=0) {
                 int x,y,target_x,target_y,dx,dy;
-                register int alpha asm("r5");
+                int alpha;
                 u32 scale_x;
                 AdvanceStep(particle);
                 x=particle->x>>8;y=particle->y>>8;
@@ -65,10 +64,8 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                     dx=target_x-x;if(dx<0)dx=-dx;
                     dy=target_y-y;if(dy<0)dy=-dy;
                     {
-                        register int distance asm("r1")=dx;
-                        register int shifted asm("r0")=dy;
-                        asm volatile("add %0, %0, %1\n\tlsl %1, %0, #8\n\tasr %0, %1, #1"
-                                     : "+l"(distance), "+l"(shifted) : : "cc");
+                        int distance=dx+dy;
+                        distance=(distance<<8)>>1;
                         if(distance<=particle->threshold)particle->remaining=0;
                     }
                 }
@@ -79,98 +76,61 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                     if((u16)scale_x<=127)particle->scale_x=128;
                     if(particle->scale_y<=255)particle->scale_y=256;
                     alpha=particle->angle;alpha=-alpha;if(alpha>255)alpha-=255;
-                    Draw(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,({register u32 angle_arg asm("r1");asm volatile("lsl %0, %1, #24\n\tlsr %0, %0, #16" : "=l"(angle_arg) : "l"(alpha) : "cc");angle_arg;}),1);
+                    Draw(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,((u32)alpha<<24)>>16,1);
                 }
             }
         next_particle:
             remaining--;particle++;
             }while(remaining!=0);
         }
-        if(*cooldown>0){(*cooldown)--;pending=1;}
+        if(action->cooldown>0){action->cooldown--;pending=1;}
         else {
             s16 projected_x,projected_y;
             struct Particle *scan_particle;
-            int index;
-            goto scan_particles;
-        hit_particle:
-            action->effect_x=other->x+RANDOM_MOD(17);
-            action->effect_height=other->height+RANDOM_MOD(17)+16;
-            action->effect_z=other->z+RANDOM_MOD(17);
-            action->effect_a=(u8)pending;action->effect_b=(u8)pending;
-            Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
-            *cooldown=8;Cue(action->hit_sound);action->flags|=16;
-            Animate(other,5,other->direction,0);ChangeFlags(other,0,32768);
-            goto pool_done;
-        scan_particles:
+            s16 index;
             Project(other->x,other->height,other->z,&projected_x,&projected_y);
             projected_y-=8;
             scan_particle=action->pool;
-            index=0;
-            if(index<action->capacity)do {
+            for(index=0;index<action->capacity;index++,scan_particle++) {
                 if(scan_particle->sprite) {
-                    int dx;
-                    register int dy asm("r0");
-                    s32 scaled_x;
-                    u32 shifted_y;
-                    u32 projected_y_high;
-                    int hit_pending;
-                    scaled_x=(s32)((u32)scan_particle->x<<8);
-                    shifted_y=(u32)scan_particle->y<<8;
-                    projected_y_high=shifted_y>>16;
-                    hit_pending=1;
-                    pending=hit_pending;
-                    dx=(scaled_x>>16)-({
-                        register int x_address asm("r0")=(int)&projected_x;
-                        register int zero_offset asm("r2")=0;
-                        asm volatile("ldrsh %0, [%0, %2]" : "+l"(x_address) : "m"(*(const s16*)x_address), "l"(zero_offset));
-                        x_address;
-                    });
-                    if(dx<0)dx=-dx;
-                    dy=(s32)(projected_y_high<<16);
-                    dy=dy>>16;
-                    dy=dy-projected_y;
-                    if(dy<0)dy=-dy;
-                    if(dx+dy<=15)goto hit_particle;
+                    s16 px,py;
+                    int dx,dy;
+                    px=scan_particle->x>>8;
+                    py=scan_particle->y>>8;
+                    pending=1;
+                    dx=px-projected_x;if(dx<0)dx=-dx;
+                    dy=py-projected_y;if(dy<0)dy=-dy;
+                    if(dx+dy<=15) {
+                        action->effect_x=other->x+RANDOM_MOD(17);
+                        action->effect_height=other->height+RANDOM_MOD(17)+16;
+                        action->effect_z=other->z+RANDOM_MOD(17);
+                        action->effect_a=(u8)pending;action->effect_b=(u8)pending;
+                        Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
+                        action->cooldown=8;Cue(action->hit_sound);action->flags|=16;
+                        Animate(other,5,other->direction,0);ChangeFlags(other,0,32768);
+                        goto pool_done;
+                    }
                 }
-                {
-                    u32 shifted_index=(u32)index<<16;
-                    u32 increment=0x10000;
-                    shifted_index+=increment;
-                    scan_particle++;
-                    index=shifted_index>>16;
-                }
-            }while((s16)index<action->capacity);
+            }
         }
     }
   pool_done:
-    {
-        u8 *flags_base=&action->flags;
-        register u32 flags_byte asm("r1");
-        u32 flags_mask;
-        flags_byte=*flags_base;
-        flags_mask=flags_byte&16;
-        flags=flags_base;
-        if(flags_mask && (u8)PollTask(task)) {
+    if((action->flags&16) && PollTask(task)) {
         action->feedback_x=2;action->feedback_y=2;action->feedback_z=2;action->feedback_mode=6;
-            PublishCoordinates(task,&action->feedback_x);*flags&=239;
-        }
+        PublishCoordinates(task,&action->feedback_x);
+        action->flags&=~16;
     }
     switch(action->state) {
     case 0: {
         int height;
-        {
-            u32 old_flags=*flags;
-            u32 flag_bit=2;
-            flag_bit|=old_flags;
-            *flags=flag_bit;
-        }
+        action->flags|=2;
         action->actor->flags&=~1;
         DirectionStep(action->direction,&action->dx,&action->dz);
         action->actor->x=((((s16)other->x>>5)-action->dx)<<5)+16;
         action->actor->z=((((s16)other->z>>5)-action->dz)<<5)+16;
         action->target_x=((((s16)other->x>>5)-action->dx*4)<<5)+16;
         action->target_z=((((s16)other->z>>5)-action->dz*4)<<5)+16;
-        action->dx=({s32 signed_dx=action->dx;-signed_dx;});action->dz=({s32 signed_dz=action->dz;-signed_dz;});
+        action->dx*=-1;action->dz*=-1;
         action->target=(s16)other->height<<8;
         height=((s16)other->height-48)<<8;
         action->height=height;action->velocity=2304;action->actor->height=height>>8;
@@ -191,22 +151,8 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         else {
             Animate(action->actor,4,action->direction,0);
             gHandleRoutine(action->actor->primary,1,0,0,0,0);
-            action->state=2;*flags&=253;
-            {
-                volatile u8 *shadow_base=SHADOW;
-                volatile u8 *shadow_cursor;
-                shadow_cursor=shadow_base+74;
-                (void)*shadow_cursor;*shadow_cursor=64;
-                shadow_cursor++;
-                (void)*shadow_cursor;*shadow_cursor=63;
-                shadow_cursor++;
-                (void)*shadow_cursor;*shadow_cursor=16;
-                {
-                    volatile u8 *shadow_last=shadow_base+77;
-                    (void)*shadow_last;
-                    *shadow_last=0;
-                }
-            }
+            action->state=2;action->flags&=~2;
+            DISPLAY.bldcnt_lo=64;DISPLAY.bldcnt_hi=63;DISPLAY.bldalpha_lo=16;DISPLAY.bldalpha_hi=0;
             action->effect_x=action->actor->x;action->effect_height=action->actor->height;action->effect_z=action->actor->z;
             action->effect_a=7;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,0);
@@ -215,30 +161,15 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     }
     case 2: {
-        volatile u8 *shadow_base=SHADOW;
-        volatile u8 *shadow_cursor;
-        shadow_cursor=shadow_base+77;
-        if(*shadow_cursor<=15) {
-            u32 next=*shadow_cursor+1;
-            (void)*shadow_cursor;*shadow_cursor=next;
-        } else if(({register int offset asm("r2");register int signed_count asm("r0");countdown_snapshot=action->countdown;offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0)goto decrement_countdown;
+        if(DISPLAY.bldalpha_hi<=15)DISPLAY.bldalpha_hi++;
+        else if((s16)(countdown_snapshot=action->countdown)>0)goto decrement_countdown;
         else {
             Animate(action->actor,3,action->direction,0);Cue(224);Cue(242);
             gHandleRoutine(action->actor->primary,0,0,0,0,0);
             action->countdown=64;
-            {
-                volatile u8 *shadow_76=shadow_base+76;
-                (void)*shadow_76;
-                *shadow_76=12;
-            }
-            (void)*shadow_cursor;*shadow_cursor=6;
+            DISPLAY.bldalpha_lo=12;DISPLAY.bldalpha_hi=6;
             action->state=3;
-            {
-                u32 old_flags=*flags;
-                u32 flag_bit=16;
-                flag_bit|=old_flags;
-                *flags=flag_bit;
-            }
+            action->flags|=16;
             action->hit_sound=137;action->cooldown=0;
         }
         break;
@@ -248,16 +179,11 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         u32 bits=actor->flags^1;
         actor->flags=bits;
         if((s16)action->countdown>0) {
-            register u32 first asm("r4");
-            register u32 second asm("r5");
             int x,y,z;
             action->countdown--;
-            first=Random();second=Random();x=(s16)action->actor->x;
-            x+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);x-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);
-            first=Random();second=Random();y=(s16)action->actor->height;
-            y+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);y-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);y+=16;
-            first=Random();second=Random();z=(s16)action->actor->z;
-            z+=(s16)SignedRemainder(({first=(s16)first;(s32)first;}),17);z-=(s16)SignedRemainder(({second=(s16)second;(s32)second;}),17);
+            x=action->actor->x+RANDOM_MOD(17)-RANDOM_MOD(17);
+            y=action->actor->height+RANDOM_MOD(17)-RANDOM_MOD(17)+16;
+            z=action->actor->z+RANDOM_MOD(17)-RANDOM_MOD(17);
             AdmitParticle(action->pool,action->capacity,x,y,z);
         } else {
             actor->flags=bits&~1;action->countdown=32;Cue(243);action->state=4;
@@ -265,10 +191,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     }
     case 4:
-        /* The second real H34 observation needs a low-register displacement.
-         * Pass that actual constant to reload instead of defining a fixed R5
-         * local before it: the emitted LDRSH still performs the same read. */
-        if(({register int signed_count asm("r0");countdown_snapshot=action->countdown;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(34));signed_count;})>0)goto decrement_countdown;
+        if((s16)(countdown_snapshot=action->countdown)>0)goto decrement_countdown;
         Animate(action->actor,7,action->direction,0);action->state=5;
         break;
     case 5:
@@ -286,30 +209,12 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     case 7:
         if(pending==0) {
-            if(({register int offset asm("r3");register int signed_count asm("r0");countdown_snapshot=action->countdown;offset=34;asm volatile("ldrsh %0, [%2, %3]" : "=l"(signed_count) : "m"(action->countdown), "l"(action), "l"(offset));signed_count;})>0) {
+            if((s16)(countdown_snapshot=action->countdown)>0) {
             decrement_countdown:
-                {
-                    u32 decremented=countdown_snapshot-1;
-                    action->countdown=decremented;
-                }
+                action->countdown=countdown_snapshot-1;
                 return 1;
             }
-            {
-                /* The real low read base is a compiler-visible copy of the
-                 * ordinary caller object, not an opaque ASM-returned pointer.
-                 * Each MEM operand names precisely the halfword read here;
-                 * it is not a second instruction or a blanket memory effect. */
-                register struct Actor *read_parent asm("r4")=other;
-                register u32 coordinate asm("r0");
-                asm("ldrh %0, [%1, #8]" : "=l"(coordinate)
-                    : "l"(read_parent), "m"(other->x));
-                action->effect_x=coordinate;
-                asm("ldrh %0, [%1, #10]" : "=l"(coordinate)
-                    : "l"(read_parent), "m"(other->height));
-                action->effect_height=coordinate+80;
-                coordinate=read_parent->z;
-                action->effect_z=coordinate;
-            }
+            action->effect_x=other->x;action->effect_height=other->height+80;action->effect_z=other->z;
             action->effect_a=4;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
             action->hit_sound=224;Cue(221);
@@ -320,7 +225,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
     case 9:
         if(pending==0) {
             Free(action->pool);action->pool=0;
-            action->target=CellPolicy(other,(s32)(other->x<<19)>>24,(s32)(other->z<<19)>>24)<<12;
+            action->target=CellPolicy(other,other->x>>5,other->z>>5)<<12;
             action->height=(s16)other->height<<8;action->velocity=-1024;action->state=8;
         }
         break;
@@ -333,16 +238,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         other->height=action->height>>8;
         if(falling==0) {
             Animate(other,5,other->direction,0);
-            {
-                volatile u8 *shadow_base=SHADOW;
-                volatile u8 *shadow_74;
-                shadow_74=shadow_base+74;
-                (void)*shadow_74;
-                *shadow_74=0;
-                shadow_base+=75;
-                (void)*shadow_base;
-                *shadow_base=0;
-            }
+            DISPLAY.bldcnt_lo=0;DISPLAY.bldcnt_hi=0;
             action->effect_x=other->x;action->effect_height=other->height;action->effect_z=other->z;
             action->effect_a=2;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,falling);

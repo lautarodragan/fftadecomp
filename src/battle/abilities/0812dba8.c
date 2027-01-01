@@ -1,3 +1,9 @@
+/* ComputeAbilityTargetRuleValue, 0x0812DBA8 (1,300 bytes). Plain C.
+ *
+ * Case 26 returns from its own `value > 99` test instead of sharing case 12's
+ * statement. loop.c moves both that return and case 30's `return 0` in front
+ * of the loop, next to each other, and that adjacency is what keeps the early
+ * `movs r0, #0; b` copy the original has (patterns.md, lane 73). */
 #include "abi/project/headers-7e3b65c166b768eb-raw/interfaces.h"
 
 /* Three effect slots are tested in order. A rule callback result terminates
@@ -12,8 +18,6 @@ s32 ComputeAbilityTargetRuleValue(BattleUnit *actor, BattleUnit *target,
     EffectDescriptor *descriptor;
     s32 value;
     u32 effect;
-    u8 *target_x_address, *target_y_address;
-    s32 target_x_snapshot;
 
     if (RetailCall_0812f0d8(actor, actor_equipment) == 0)
         actor_equipment[0] = 0;
@@ -85,8 +89,6 @@ s32 ComputeAbilityTargetRuleValue(BattleUnit *actor, BattleUnit *target,
                 return 0;
         case 12:
             value = RetailCall_0812c8dc(actor, target, 2, 0);
-halve_below_hundred:
-            /* ASR, including negative odd results; not truncating division. */
             if (value <= 99)
                 value >>= 1;
             return value;
@@ -102,19 +104,11 @@ halve_below_hundred:
                 (s8)actor->y, (s8)target->x, (s8)target->y,
                 (s8)target->height, effect);
         case 30:
-            target_x_address = &target->x;
-            target_x_snapshot = (s8)*target_x_address;
-            target_y_address = &target->y;
-            if (!(RetailCall_0812f0e4(target, target_x_snapshot,
-                                     (s8)*target_y_address) << 24)) {
-                s32 case_zero = 0;
-                /* Original failure return has its own 2-byte clear before the shared return. */
-                __asm__("mov %0, #0" : "+l"(case_zero) : : "cc");
-                return case_zero;
-            }
+            if (!(u8)RetailCall_0812f0e4(target, (s8)target->x, (s8)target->y))
+                return 0;
             effect = descriptor->effect;
             return RetailCall_0812d1dc(actor, target, (s8)actor->x,
-                (s8)actor->y, (s8)*target_x_address, (s8)*target_y_address,
+                (s8)actor->y, (s8)target->x, (s8)target->y,
                 (s8)target->height, effect);
         case 22: return RetailCall_0812d358(actor, target, descriptor->effect);
         case 23: return RetailCall_0812d2f0(actor, target, descriptor->effect);
@@ -123,7 +117,8 @@ halve_below_hundred:
             value = RetailCall_0812d1dc(actor, target, (s8)actor->x,
                 (s8)actor->y, (s8)target->x, (s8)target->y,
                 (s8)target->height, effect);
-            goto halve_below_hundred;
+            if (value > 99) return value;
+            return value >> 1;
         case 27: return RetailCall_0812d7fc(actor, target, 1, 0);
         case 28: return RetailCall_0812d660(actor, target, 1, 0);
         case 29: return RetailCall_0812db5c(actor, target, descriptor->effect);

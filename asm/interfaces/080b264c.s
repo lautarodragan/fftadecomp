@@ -26,8 +26,6 @@
 .thumb_set Emit, 0x080e2c01
 .global Free
 .thumb_set Free, 0x08022855
-.global Import_080B264C_DisplayShadowBytes
-.set Import_080B264C_DisplayShadowBytes, 0x03000940
 .global MoveActor
 .thumb_set MoveActor, 0x080a9e6d
 .global PendingCode
@@ -42,8 +40,6 @@
 .thumb_set PublishCoordinates, 0x080e2849
 .global Random
 .thumb_set Random, 0x08002805
-.global SignedRemainder
-.thumb_set SignedRemainder, 0x08142951
 .global gDmaRamInitRoutineAddress
 .set gDmaRamInitRoutineAddress, 0x0836d4b8
 .global gHandleRoutine

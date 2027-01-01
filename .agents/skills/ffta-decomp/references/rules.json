@@ -368,6 +368,22 @@
       ],
       "document": "patterns.md",
       "heading": "Known-zero stack arguments, spanning zero masks, arm shapes and fold (lane 59)"
+    },
+    {
+      "id": "asmislands",
+      "keywords": [
+        "moved return block",
+        "return 0 before the loop",
+        "two calls before the load",
+        "preexpand_calls",
+        "copy scratch registers",
+        "evicted parameter",
+        "out-parameter address",
+        "related symbol base",
+        "inline assembly removal"
+      ],
+      "document": "patterns.md",
+      "heading": "Replacing instruction-bearing asm: moved return blocks, expanded calls, copy scratch registers (lane 73)"
     }
   ]
 }

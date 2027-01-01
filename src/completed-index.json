@@ -21862,9 +21862,9 @@
       "entry": "0x0805CA7C",
       "rom_offset": 379516,
       "original_bytes": 1156,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/graphics/motion/0805ca7c.c",
-      "source_sha256": "200ae1be0e75875b345dbe7a56e6e0a91d23d37d7c869656af734a7a56d964f2",
+      "source_sha256": "9741dd1a54c9dde7c78472f2a7c2fcae9a65566cb1e8f48e4269c17a11318a00",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -32077,9 +32077,9 @@
       "entry": "0x080A40A0",
       "rom_offset": 671904,
       "original_bytes": 468,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/battle/outcomes/080a40a0.c",
-      "source_sha256": "2cd52e52d5cb10752763f4723b29405eded9b7b2648490ed567dac8fb0984f78",
+      "source_sha256": "e53b4d45cfc4f8304bcb0d587d8190afad7bdb23e3b5bb879856dcee9d4a4680",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -33401,9 +33401,9 @@
       "entry": "0x080B264C",
       "rom_offset": 730700,
       "original_bytes": 2258,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/battle/080b264c.c",
-      "source_sha256": "3dc2df0e509a0abf7735d4a6375b90e3dbf2758e537def0865febfb73f6a4f2f"
+      "source_sha256": "85175e44398f4532fa18bbac6d06775acc7cef259a937e3305c6e1fcd65d7b78"
     },
     {
       "name": "BattleCallbackProducer_000B2F20",
@@ -45282,9 +45282,9 @@
       "entry": "0x080E1A38",
       "rom_offset": 924216,
       "original_bytes": 900,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/battle/actions/080e1a38.c",
-      "source_sha256": "ce7bfcff78b709148990bd2ca1ffcf2069abd48df61c132d805c41d36d53e9e1",
+      "source_sha256": "313b1b2fe860a36e30cadf34cfb4260385a2095c68538e85c4d713b25bbf14fe",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -47022,9 +47022,9 @@
       "entry": "0x080F21E8",
       "rom_offset": 991720,
       "original_bytes": 612,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/battle/080f21e8.c",
-      "source_sha256": "141acaa5efbbe8ad5fa9302bdc54d2fac919801890f2b439a127cba72c41bc6d"
+      "source_sha256": "41b1a5ca0e8b44a060bafed0894095eaf5827b6125962380b36e2556a2a154f3"
     },
     {
       "name": "RemainingBand43_000F244C",
@@ -47874,9 +47874,9 @@
       "entry": "0x080FCF68",
       "rom_offset": 1036136,
       "original_bytes": 1008,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/unknown/080fcf68.c",
-      "source_sha256": "69e5e2493a8d8b5c0bc6bd72af70d5550ddd5816a0f8e3e6846cb2b17d2eccd8",
+      "source_sha256": "69068d40e388040952c13f240f3230b6281527dcef5742e7ed1acb27d8880380",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -50768,9 +50768,9 @@
       "entry": "0x0811CDCC",
       "rom_offset": 1166796,
       "original_bytes": 976,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/story/scene/0811cdcc.c",
-      "source_sha256": "6b38ecb94db934d45e32e735e0976e2cfd6db33ed366dc17a357301b69d28fb2",
+      "source_sha256": "55ab2db84a050a50b096213a5e7a2c8747a5390e4fab010100a08c61894d60da",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -54742,9 +54742,9 @@
       "entry": "0x0812DBA8",
       "rom_offset": 1235880,
       "original_bytes": 1300,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/battle/abilities/0812dba8.c",
-      "source_sha256": "afb8db5caafa3c17d3186cf6d400e566000035634c32bf6c174e988b102fd6a7",
+      "source_sha256": "8b51a8fc7484a9067db7e5c998d30dd173c477a5b57b2ac0067f0c0b012ef8f0",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -68032,7 +68032,7 @@
     },
     {
       "path": "asm/interfaces/080a40a0.s",
-      "sha256": "437722b8cb3004f0b2ae6f5d86eae171dfdfc0fc30540e26fc6a2800c3d65043"
+      "sha256": "79ef8ea25af9a6d06e4d2d3a75098d90c4b32458686621f982945d4cce096470"
     },
     {
       "path": "asm/interfaces/080a433c.s",
@@ -68336,7 +68336,7 @@
     },
     {
       "path": "asm/interfaces/080b264c.s",
-      "sha256": "9033a16350812b771817eb576e2cdaaf962209040d640fb9d5e037808e12b236"
+      "sha256": "df0ad53c340a819ab2fd985da0b68ccbd0206dfacd2d75b37bce8c8c33856b13"
     },
     {
       "path": "asm/interfaces/080b2f20.s",
@@ -75648,7 +75648,7 @@
     },
     {
       "path": "src/battle/080b264c.c",
-      "sha256": "3dc2df0e509a0abf7735d4a6375b90e3dbf2758e537def0865febfb73f6a4f2f"
+      "sha256": "85175e44398f4532fa18bbac6d06775acc7cef259a937e3305c6e1fcd65d7b78"
     },
     {
       "path": "src/battle/080b3150.c",
@@ -75840,7 +75840,7 @@
     },
     {
       "path": "src/battle/080f21e8.c",
-      "sha256": "141acaa5efbbe8ad5fa9302bdc54d2fac919801890f2b439a127cba72c41bc6d"
+      "sha256": "41b1a5ca0e8b44a060bafed0894095eaf5827b6125962380b36e2556a2a154f3"
     },
     {
       "path": "src/battle/080fdb98.c",
@@ -76116,7 +76116,7 @@
     },
     {
       "path": "src/battle/abilities/0812dba8.c",
-      "sha256": "afb8db5caafa3c17d3186cf6d400e566000035634c32bf6c174e988b102fd6a7"
+      "sha256": "8b51a8fc7484a9067db7e5c998d30dd173c477a5b57b2ac0067f0c0b012ef8f0"
     },
     {
       "path": "src/battle/abilities/081343c8.c",
@@ -76300,7 +76300,7 @@
     },
     {
       "path": "src/battle/actions/080e1a38.c",
-      "sha256": "ce7bfcff78b709148990bd2ca1ffcf2069abd48df61c132d805c41d36d53e9e1"
+      "sha256": "313b1b2fe860a36e30cadf34cfb4260385a2095c68538e85c4d713b25bbf14fe"
     },
     {
       "path": "src/battle/actions/080ed044.c",
@@ -76840,7 +76840,7 @@
     },
     {
       "path": "src/battle/outcomes/080a40a0.c",
-      "sha256": "2cd52e52d5cb10752763f4723b29405eded9b7b2648490ed567dac8fb0984f78"
+      "sha256": "e53b4d45cfc4f8304bcb0d587d8190afad7bdb23e3b5bb879856dcee9d4a4680"
     },
     {
       "path": "src/battle/position-search/080b48cc.c",
@@ -77996,7 +77996,7 @@
     },
     {
       "path": "src/graphics/motion/0805ca7c.c",
-      "sha256": "200ae1be0e75875b345dbe7a56e6e0a91d23d37d7c869656af734a7a56d964f2"
+      "sha256": "9741dd1a54c9dde7c78472f2a7c2fcae9a65566cb1e8f48e4269c17a11318a00"
     },
     {
       "path": "src/graphics/object-tree/draw_sprite_tree.c",
@@ -80200,7 +80200,7 @@
     },
     {
       "path": "src/story/scene/0811cdcc.c",
-      "sha256": "6b38ecb94db934d45e32e735e0976e2cfd6db33ed366dc17a357301b69d28fb2"
+      "sha256": "55ab2db84a050a50b096213a5e7a2c8747a5390e4fab010100a08c61894d60da"
     },
     {
       "path": "src/story/scene/08124df0.c",
@@ -93136,7 +93136,7 @@
     },
     {
       "path": "src/unknown/080fcf68.c",
-      "sha256": "69e5e2493a8d8b5c0bc6bd72af70d5550ddd5816a0f8e3e6846cb2b17d2eccd8"
+      "sha256": "69068d40e388040952c13f240f3230b6281527dcef5742e7ed1acb27d8880380"
     },
     {
       "path": "src/unknown/080fd358.c",

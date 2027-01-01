@@ -50418,7 +50418,7 @@
     },
     {
       "name": "SceneTaskDependency_0005CA7C",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 379516,
       "size": 1156,
       "compiler_flags": [
@@ -50429,8 +50429,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0805ca7c.s",
-      "instructions_bytes": 1020,
-      "inline_assembly_bytes": 4,
       "component": "graphics",
       "functions": [
         {
@@ -74773,7 +74771,7 @@
     },
     {
       "name": "CoreFrontier_000A40A0",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 671904,
       "size": 468,
       "compiler_flags": [
@@ -74784,8 +74782,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080a40a0.s",
-      "instructions_bytes": 456,
-      "inline_assembly_bytes": 18,
       "component": "battle",
       "functions": [
         {
@@ -78027,7 +78023,6 @@
         "-mthumb-interwork"
       ],
       "component": "battle",
-      "dispatch_table_bytes": 40,
       "external_symbols": true,
       "functions": [
         {
@@ -78036,13 +78031,9 @@
           "size": 2258
         }
       ],
-      "inline_assembly_bytes": 22,
-      "instructions_bytes": 2180,
-      "kind": "mixed",
-      "literal_bytes": 76,
+      "kind": "c",
       "name": "CoreRegion_000B264C",
       "offset": 730700,
-      "padding_bytes": 6,
       "size": 2258,
       "source": "src/battle/080b264c.c",
       "external_symbol_supplement": "asm/interfaces/080b264c.s",
@@ -107111,7 +107102,7 @@
     },
     {
       "name": "RemainingBand43_000E1A38",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 924216,
       "size": 900,
       "compiler_flags": [
@@ -107122,8 +107113,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080e1a38.s",
-      "instructions_bytes": 772,
-      "inline_assembly_bytes": 40,
       "component": "battle",
       "functions": [
         {
@@ -111334,7 +111323,7 @@
     },
     {
       "name": "RemainingBand43_000F21E8",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 991720,
       "size": 612,
       "compiler_flags": [
@@ -111344,8 +111333,6 @@
       "source": "src/battle/080f21e8.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080f21e8.s",
-      "instructions_bytes": 556,
-      "inline_assembly_bytes": 20,
       "component": "battle",
       "functions": [
         {
@@ -113362,7 +113349,7 @@
     },
     {
       "name": "OriginalActionCallback_000FCF68",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 1036136,
       "size": 1008,
       "compiler_flags": [
@@ -113373,8 +113360,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080fcf68.s",
-      "instructions_bytes": 936,
-      "inline_assembly_bytes": 26,
       "component": "system",
       "functions": [
         {
@@ -119989,7 +119974,7 @@
     },
     {
       "name": "OriginalSceneDefinitionQuestion_0011CDCC",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 1166796,
       "size": 976,
       "compiler_flags": [
@@ -120000,8 +119985,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0811cdcc.s",
-      "instructions_bytes": 920,
-      "inline_assembly_bytes": 26,
       "component": "story",
       "functions": [
         {
@@ -130069,7 +130052,7 @@
     },
     {
       "name": "CoreRegion_0012DBA8",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 1235880,
       "size": 1300,
       "compiler_flags": [
@@ -130080,8 +130063,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0812dba8.s",
-      "instructions_bytes": 804,
-      "inline_assembly_bytes": 2,
       "component": "battle",
       "functions": [
         {
