@@ -35,7 +35,7 @@ module spans.
 | Kind | Bytes | Items | C feasible? |
 | --- | ---: | --- | --- |
 | Lost-header C (`does_not_compile`: the December 7 headers are gone) | 30,228 → 0 | none left; 0x08046A4C, 0x080A23B8 and 0x0809B88C compile again (see below) | 0x080B8414 was rewritten from the disassembly (lane 28) and is exact in plain C since lane 35 (docs/near-miss-triage.md). |
-| No real candidate (retained file is another function) | 11,224 | 0x0808D624 (6,224: a 13-state task step), 0x080A5B98 (5,000: retained source is a 24-byte trampoline) | Yes: fresh reconstruction from the disassembly. |
+| No real candidate (retained file is another function) | 11,224 → 6,224 | 0x0808D624 (6,224: a 13-state task step); 0x080A5B98 (5,000) was reconstructed from the disassembly in lane 44 and is a measured WIP candidate (19 off, plain C, original size) | Yes: fresh reconstruction from the disassembly. |
 | Pinned / inline-asm draft that does not link | 8,740 | 0x080B5A08 (12 pins; five callees unbound) | Yes: needs bindings, then a plain-C rewrite. |
 | Original library assembly, built and verified | 2,548 | crt0 (404), m4a SoundMain (948), MPlayMain (684), ply_note (512) | No: hand-written SDK assembly (the m4a routines are ARM/Thumb asm in the SDK itself). Already exact; reported in its own category. |
 | ARM-mode routine with no undone entry | 252 | 0x080050C8 (ARM, after 0x08005088) | Not with Thumb agbcc; would need ARM-mode agbcc evidence (`-marm`) or stays original assembly. Its neighbour 0x08005088 (64, ARM) is listed as WIP but has the same blocker. |
