@@ -42,3 +42,18 @@ original does set is a reconstruction error, not an original bug.
 - **Evidence:** 0x080D8014 loads 255 into r3, 0x080D8026 takes `sp + 4`, and
   0x080D802A..0x080D802E read `[sp + 4 + r3]` with no range check.
 - **Likely intended code:** compare with a separate best count that starts at 0.
+
+## 0x080C50EC: the primary group's centre read when it was not computed
+
+- **Source:** `src/battle/080c50ec.c`, `ChooseBattlePositionFromGroupCentroids`.
+- **What happens:** the function averages the positions of two groups, leaving
+  out the actor itself. If the secondary group has nobody else it returns at
+  once. The same result for the primary group is ignored, and
+  `primary_x`/`primary_y` are then read for every tile.
+- **When it shows:** the primary group has no member besides the actor. The
+  tile distances are then measured from whatever was left in those two stack
+  bytes. Whether any caller passes such a group is not established.
+- **Evidence:** the bytes are `sp + 2` and `sp + 3`. The original stores to them
+  only through the two addresses formed for the average, on the path where the
+  group has another member, and loads both unconditionally in the tile loop.
+- **Likely intended code:** the same early return as for the secondary group.

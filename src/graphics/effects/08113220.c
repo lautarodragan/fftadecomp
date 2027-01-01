@@ -4,8 +4,6 @@ typedef struct Event {u16 phase;} Event;
 typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} Ramp;
 typedef struct Row {u8 redirected,pad1[3];void *sprite;u8 kind,pad9;s16 dx,dy;u8 steps_x,steps_y;Ramp x,y;} Row;
 typedef struct Work {s16 tick;u8 opaque2[4],created,pad7;Row rows[16];Ramp window_ramp;void *background,*sequence,*sequence2,*window,*extra;} Work;
-/* A sliding address view, not a new owned stack or work object. */
-typedef struct RowAddressView {u8 prefix[8];Row row;} RowAddressView;
 typedef struct Cue {u8 time,kind;s16 x,y;s8 dx,dy;u8 steps_x,steps_y;u16 opaque10;} Cue;
 void RetailCall_0814186c(const void*,void*,u32);void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);
 void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);void *RetailCall_080d4704(const void*,void*);void *RetailCall_080d4774(void*);
@@ -30,6 +28,10 @@ extern const u8 EffectSecondSequenceBytes[] asm("data_0894BDC8");
 #define CUES EffectCues
 typedef char RowMustBe40[(sizeof(Row)==40)?1:-1];
 typedef char WorkMustBe680[(sizeof(Work)==680)?1:-1];
+static inline u32 Direction(s32 dx,s32 dy) { return (u16)RetailCall_08141860((s16)dx,(s16)dy)>>8; }
+/* The sign extension of the u16 delta stays a step of its own. */
+static inline s32 Advance(s16 delta,s32 value) { return delta+value; }
+
 s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
 {
     u16 zero;
@@ -49,56 +51,26 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
         break;
     case 257: {
         u8 created;
-        u32 next_tick;
         RetailCall_081130b8(work->rows,16);
         created=work->created;
         if(created<=15) {
-            const Cue *cue=({
-                const Cue *base=CUES;
-                u32 byte_offset;
-                /* Native table base is loaded before the actual 12-byte index scale. */
-                byte_offset=(u32)created*sizeof(Cue);
-                (const Cue*)(byte_offset+(u32)base);
-            });
+            const Cue *cues=CUES;
+            const Cue *cue=&cues[created];
             if(cue->time<=work->tick) {
-                /* Independent phase-257 offset survives two ramps and the constructor, ending at handle storage. */
-                u32 row_offset;
-                RowAddressView *view;
-                u8 *ramp_cursor;
-                void *sprite;
-                void **slot;
-                row_offset=(u32)created*sizeof(Row);
-                /* Native retains the byte offset after row OUT calls die. */
-                view=(RowAddressView*)((u8*)work+row_offset);
-                view->row.kind=cue->kind;
-                view->row.dx=cue->dx;
-                view->row.dy=cue->dy;
-                view->row.steps_x=cue->steps_x;
-                view->row.steps_y=cue->steps_y;
-                ramp_cursor=({
-                    u32 byte_offset=row_offset+8;
-                    /* This offset is distinct from the retained row stride value. */
-                    (u8*)(byte_offset+(u32)work);
-                });
-                /* Native OUT cursor has a different lifetime from the field prefix. */
-                RetailCall_080e0608((Ramp*)(ramp_cursor+16),cue->x,(s16)((u16)cue->x+cue->dx),cue->steps_x);
-                ramp_cursor+=28;
-                RetailCall_080e0608((Ramp*)ramp_cursor,cue->y,(s16)((u16)cue->y+cue->dy),cue->steps_y);
-                sprite=RetailCall_080d5cc0(EffectSpriteDescriptorBytes,view->row.kind,cue->x,cue->y,648,9,1,0);
-                slot=({
-                    void **base=(void**)((u8*)work+12);
-                    /* The handle base is formed after construction, before adding the saved offset. */
-                    (void**)((u8*)base+row_offset);
-                });
-                *slot=sprite;
-                RetailCall_0801121c(sprite,-1);
-                RetailCall_08011058(*slot,-1);
+                work->rows[created].kind=cue->kind;
+                work->rows[created].dx=cue->dx;
+                work->rows[created].dy=cue->dy;
+                work->rows[created].steps_x=cue->steps_x;
+                work->rows[created].steps_y=cue->steps_y;
+                RetailCall_080e0608(&work->rows[created].x,cue->x,(s16)(cue->x+cue->dx),cue->steps_x);
+                RetailCall_080e0608(&work->rows[created].y,cue->y,(s16)(cue->y+cue->dy),cue->steps_y);
+                work->rows[created].sprite=RetailCall_080d5cc0(EffectSpriteDescriptorBytes,work->rows[created].kind,cue->x,cue->y,648,9,1,0);
+                RetailCall_0801121c(work->rows[created].sprite,-1);
+                RetailCall_08011058(work->rows[created].sprite,-1);
                 work->created++;
             }
         }
-        next_tick=(u16)work->tick+1;
-        work->tick=next_tick;
-        if((s16)next_tick<=159) break;
+        if(++work->tick<=159) break;
         work->window=RetailCall_080dab84(0,0,0,parent);
         g_control_flags_03000940.win0h_hi=0;
         g_control_flags_03000940.win0h_lo=0;
@@ -114,133 +86,50 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
         break;
     }
     case 258: {
-        /* D01: empty and bounds are SI spill pseudos; reload allocates ascending pseudo IDs.
-           The native frame puts empty at SP24 and bounds at SP28. */
         u8 empty;
         u8 index;
         u8 *bounds;
-        void **sprite_base;
         RetailCall_081130b8(work->rows,16);
         if((u8)RetailCall_080e0690(&work->window_ramp)==0) {
             RetailCall_080e064c(&work->window_ramp);
             RetailCall_080dac40(work->window,120,80,work->window_ramp.value);
         } else {
-            u32 clear_mask=RetailCall_080035a8(2);
+            u32 mask=RetailCall_080035a8(2);
             u32 display=CONTROL;
-            u32 keep_mask;
-            display &= ~clear_mask;
-            keep_mask=0xdfff;
-            /* Native defines the final mask after the actual display BIC value. */
-            CONTROL=display&keep_mask;
+            display&=~mask;
+            display&=0xdfff;
+            CONTROL=display;
         }
         bounds=RetailCall_080dabb4(work->window);
-        index=0;
-        empty=0;
-        sprite_base=&work->rows[0].sprite;
-        do {
-            /* D01 allocation maps this evolving native R6 word to R7 and field-prefix to R6.
-               Bind only this actual initialized phase-258 word through its two ramp consumers. */
-            register u32 row_offset asm("r6")=({
-                register u32 five_index asm("r0")=(u32)index*5;
-                /* The initialized R0 scale has one immediate real R6 consumer and no intervening effects. */
-                five_index<<3;
-            });
-            void **slot;
-            /* This actual initialized R6 word is consumed by the slot, then mutated into the OUT cursor.
-               The pre-C20 generic pseudo boundary no longer defines its carrier or lifetime. */
-            slot=(void**)((u8*)sprite_base+row_offset);
-            if(*slot==0) {
+        for(index=0,empty=0;index<=15;index++) {
+            if(work->rows[index].sprite==0) {
                 empty++;
-            } else {
-                RowAddressView *view=(RowAddressView*)((u8*)work+row_offset);
-                if(view->row.redirected==0) {
-                    s32 x,y asm("r1");
-                    register u32 scaled_y asm("r0");
-                    register u8 *edge asm("r2");
-                    x=(s16)view->row.x.value;
-                    y=(s16)view->row.y.value;
-                    scaled_y=(u32)y*2;
-                    /* Native snapshots and their actual scaled index coexist before the bounds-base load. */
-                    edge=(u8*)(scaled_y+(u32)bounds);
-                    if(x>=edge[1]) {
-                        register u32 upper_bound asm("r0");
-                        /* Mixed 2B: upper_bound = edge[0]. This defines the real output by an actual load. */
-                        asm("ldrb %0, [%1]" : "=l"(upper_bound) : "l"(edge), "m"(*edge));
-                        if(x<(s32)upper_bound) {
-                        u32 angle=({
-                            s32 relative_x=x-120;
-                            y-=80;
-                            /* Both native full-word differences exist before either signed projection. */
-                            /* Native R2 still holds the actual edge base throughout this preparation. */
-                            (u16)RetailCall_08141860((s16)relative_x,(s16)y)>>8;
-                        });
-                        register u32 dx asm("r5")=RetailCall_08007a60(angle);
-                        register u32 dy asm("r4");
-                        s32 shifted_x;
-                        /* Native captures each complete helper return before LOW16 normalization. */
-                        asm("" : "+r"(dx));
-                        dx=(u16)dx;
-                        dy=RetailCall_08007a4c(angle);
-                        asm("" : "+r"(dy));
-                        dy=(u16)dy;
-                        view->row.dx=dx;
-                        view->row.dy=dy;
-                        view->row.steps_x=1;
-                        view->row.steps_y=1;
-                        RetailCall_08011014(*slot,view->row.kind+3);
-                        shifted_x=view->row.x.value<<6;
-                        view->row.x.value=shifted_x;
-                        view->row.y.value<<=6;
-                        /* The same C working word now expresses both native additions. */
-                        row_offset+=8;
-                        row_offset+=(u32)work;
-                        /* This initialized cursor coexists with the actual signed target at the joint boundary below. */
-                        {
-                            Ramp *out=(Ramp*)(row_offset+16);
-                            s32 start=(s16)view->row.x.value;
-                            /* The native return word itself becomes the signed target carrier. */
-                            dx=(s16)dx;
-                            dx+=shifted_x;
-                            dx=(s16)dx;
-                            RetailCall_080e0608(out,start,(s32)dx,1);
-                        }
-                        row_offset+=28;
-                        /* Keep the updated cursor and signed Y target together at their real shared consumer boundary. */
-                        {
-                            /* Native keeps the actual cursor until the final call argument formation. */
-                            s32 start=(s16)view->row.y.value;
-                            dy=(s16)dy;
-                            {
-                                u32 current_y=view->row.y.value;
-                                /* Native reload at 13576 has its own actual R2 interval, after DY conversion. */
-                                dy+=current_y;
-                            }
-                            dy=(s16)dy;
-                            RetailCall_080e0608((Ramp*)row_offset,start,(s32)dy,1);
-                        }
-                        {
-                            register u32 redirected asm("r3")=1;
-                            /* Mixed 2B: view->row.redirected = 1, exact single-byte memory output. */
-                            asm volatile("strb %1, [%2, #8]" : "=m"(view->row.redirected)
-                                         : "l"(redirected), "l"(view));
-                        }
-                        }
-                    }
+            } else if(work->rows[index].redirected==0) {
+                s32 x=(s16)work->rows[index].x.value;
+                s32 y=(s16)work->rows[index].y.value;
+                /* Right and left window edge of scanline y. volatile keeps both
+                 * loads ahead of their compares (combine would fold them in). */
+                volatile u8 *edge=(volatile u8*)((u32)y*2+(u32)bounds);
+                if(x>=edge[1]&&x<edge[0]) {
+                    u32 angle=Direction(x-120,y-80);
+                    s32 shifted_x;
+                    u16 dx=RetailCall_08007a60(angle);
+                    u16 dy=RetailCall_08007a4c(angle);
+                    work->rows[index].dx=dx;
+                    work->rows[index].dy=dy;
+                    work->rows[index].steps_x=1;
+                    work->rows[index].steps_y=1;
+                    RetailCall_08011014(work->rows[index].sprite,work->rows[index].kind+3);
+                    shifted_x=work->rows[index].x.value<<6;
+                    work->rows[index].x.value=shifted_x;
+                    work->rows[index].y.value<<=6;
+                    RetailCall_080e0608(&work->rows[index].x,(s16)work->rows[index].x.value,(s16)Advance(dx,shifted_x),1);
+                    RetailCall_080e0608(&work->rows[index].y,(s16)work->rows[index].y.value,(s16)Advance(dy,work->rows[index].y.value),1);
+                    work->rows[index].redirected=1;
                 }
             }
-            index++;
-        } while(index<=15);
-        {
-            register u32 empty_count asm("r4")=empty;
-            /* Separate actual post-loop reload from the loop's byte-width spill updates. */
-            asm("" : "+r"(empty_count));
-            if(empty_count>15) {
-                Event *active_event=event;
-                /* Native phase-258 increment has its own R1 reload/write, outside the R2 tail join. */
-                asm("" : "+r"(active_event));
-                active_event->phase++;
-            }
         }
+        if(empty>15) event->phase++;
         break;
     }
     case 259:
@@ -252,13 +141,7 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
         if(work->sequence2!=0) break;
         work->window=RetailCall_080d9b64(work->window);
         if(work->window!=0) break;
-        {
-            u32 completed_phase=2;
-            register Event *final_event asm("r2")=event;
-            /* Native joins phase-256 writeback using these two actual final-store values. */
-            asm("" : "+r"(completed_phase), "+r"(final_event));
-            final_event->phase=completed_phase;
-        }
+        event->phase=2;
         break;
     }
     return 0;

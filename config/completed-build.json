@@ -35008,7 +35008,7 @@
     },
     {
       "name": "TaskConstructor45_0002CBD4",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 183252,
       "size": 728,
       "compiler_flags": [
@@ -35019,8 +35019,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0802cbd4.s",
-      "instructions_bytes": 660,
-      "inline_assembly_bytes": 18,
       "component": "menus",
       "functions": [
         {
@@ -40489,7 +40487,7 @@
     },
     {
       "name": "CoreRegion_0003C21C",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 246300,
       "size": 2042,
       "compiler_flags": [
@@ -40499,8 +40497,6 @@
       "source": "src/menus/content/0803c21c.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0803c21c.s",
-      "instructions_bytes": 1624,
-      "inline_assembly_bytes": 134,
       "component": "menus",
       "trailing_alignment_bytes": 2,
       "functions": [
@@ -62274,7 +62270,7 @@
     },
     {
       "name": "CoreScene34_00083C08",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 539656,
       "size": 936,
       "compiler_flags": [
@@ -62285,8 +62281,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08083c08.s",
-      "instructions_bytes": 830,
-      "inline_assembly_bytes": 62,
       "component": "system",
       "functions": [
         {
@@ -62849,7 +62843,7 @@
           "size": 3628
         }
       ],
-      "kind": "mixed",
+      "kind": "c",
       "name": "CoreRegistration33_00085AA8",
       "offset": 547496,
       "size": 3628,
@@ -62858,11 +62852,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "inline_assembly_bytes": 162,
       "component": "jobs",
-      "instructions_bytes": 2956,
-      "literal_bytes": 648,
-      "padding_bytes": 30,
       "match_policy": "exact",
       "external_symbol_supplement": "asm/interfaces/08085aa8.s",
       "binary_sha256": "1dbe7a232dbbd70549f1d3647f18904a281aadb45335d0c4bc68742a235915ff"
@@ -63258,7 +63248,7 @@
     },
     {
       "name": "CoreRegion_00087FB8",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 556984,
       "size": 2300,
       "compiler_flags": [
@@ -63269,8 +63259,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08087fb8.s",
-      "instructions_bytes": 1856,
-      "inline_assembly_bytes": 6,
       "component": "menus",
       "functions": [
         {
@@ -65421,7 +65409,7 @@
     },
     {
       "name": "Source52_0008D0C4",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 577732,
       "size": 1168,
       "compiler_flags": [
@@ -65432,8 +65420,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0808d0c4.s",
-      "instructions_bytes": 1044,
-      "inline_assembly_bytes": 16,
       "component": "items",
       "functions": [
         {
@@ -83143,7 +83129,7 @@
     },
     {
       "name": "CoreRegion30_000C1EB4",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 794292,
       "size": 1120,
       "compiler_flags": [
@@ -83153,8 +83139,6 @@
       "source": "src/unknown/080c1eb4.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080c1eb4.s",
-      "instructions_bytes": 1070,
-      "inline_assembly_bytes": 66,
       "component": "system",
       "functions": [
         {
@@ -83584,7 +83568,7 @@
     },
     {
       "name": "CoreRegion30_000C50EC",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 807148,
       "size": 564,
       "compiler_flags": [
@@ -83595,8 +83579,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080c50ec.s",
-      "instructions_bytes": 564,
-      "inline_assembly_bytes": 12,
       "component": "battle",
       "functions": [
         {
@@ -117718,7 +117700,7 @@
     },
     {
       "name": "RemainingBand43_00113220",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 1126944,
       "size": 1002,
       "compiler_flags": [
@@ -117729,8 +117711,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08113220.s",
-      "instructions_bytes": 956,
-      "inline_assembly_bytes": 4,
       "component": "graphics",
       "trailing_alignment_bytes": 2,
       "functions": [
@@ -138332,7 +138312,7 @@
     },
     {
       "name": "CoreFrontier_001343C8",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 1262536,
       "size": 1606,
       "compiler_flags": [
@@ -138343,8 +138323,6 @@
       "origin": "collaborative_native_reconstruction",
       "external_symbols": false,
       "external_symbol_supplement": "asm/interfaces/081343c8.s",
-      "instructions_bytes": 1418,
-      "inline_assembly_bytes": 4,
       "component": "battle",
       "trailing_alignment_bytes": 2,
       "functions": [
@@ -148937,13 +148915,10 @@
           "size": 44
         }
       ],
-      "instructions_bytes": 44,
       "kind": "c",
-      "literal_bytes": 0,
       "match_policy": "exact",
       "name": "SetBattleGridCellFlag",
       "offset": 1347988,
-      "padding_bytes": 0,
       "size": 44,
       "source": "src/unknown/08149194.c",
       "binary_sha256": "6fe4865867b535f34d90b43904e6d7bad64a5df282ad3577f41f1b418f2d9bed"

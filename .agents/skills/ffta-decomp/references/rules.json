@@ -384,6 +384,22 @@
       ],
       "document": "patterns.md",
       "heading": "Replacing instruction-bearing asm: moved return blocks, expanded calls, copy scratch registers (lane 73)"
+    },
+    {
+      "id": "asmislands2",
+      "keywords": [
+        "redundant mask",
+        "truncation order",
+        "rematerialized stack address",
+        "regs_someone_prefers",
+        "second loop pass",
+        "volatile compare operand",
+        "zero argument before stack argument",
+        "ldrb instead of ldrsb",
+        "hoisted function pointer cell"
+      ],
+      "document": "patterns.md",
+      "heading": "Replacing instruction-bearing asm: rematerialized addresses, register preferences, loop-pass timing (lane 74)"
     }
   ]
 }

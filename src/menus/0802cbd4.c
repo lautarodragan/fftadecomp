@@ -38,20 +38,15 @@ extern void DecodeUnitPalette(void *,u8);
 void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
 {
  u16 *map=panel->map;
- struct {u16 first,second;} metrics;
- u8 *first_glyphs; /* Same actual field in both mutually exclusive arms. */
+ u16 metrics[2]; /* array: both halves stay in memory, at sp+12 and sp+14 */
+ u8 *first_glyphs; /* one variable for both arms, as the original's r5 shows */
+ void **copy_slot;
  if((u8)HasAlternatePanel(panel->unit)) {
   u32 palette;
-  u32 tile_mask;
-  u16 *entry;
   int count;
-  struct Unit *unit;
-  u16 *second_output;
-  u8 *second_glyphs;
-  void **copy_slot;
   ResetAlternatePanel(panel);
-  /* The original retains the slot address before palette callbacks,
-   * but reads the slot contents after each callback. */
+  /* The slot address is kept across the palette callbacks; its contents
+   * are read after each of them. */
   copy_slot=&gCopyMethod;
   CopyData(gPanelPalette,GetPalette(10),32,*copy_slot);
   CopyData(gPanelPalette+88,GetSubpalette(23)+24,2,*copy_slot);
@@ -59,65 +54,21 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   map=panel->map+51;
   CopyData(map,data_083BD948,136,*copy_slot);
   palette=13;
-  /* Native R4 retains the bank through the property call and tile loop. */
   switch(ReadPanelUnitProperty(panel->unit,1)) {case 20:palette=14;break;case 22:palette=15;break;}
-  unit=panel->unit;
-  second_output=({
-   register u16 *actual_address __asm__("r0");
-   /* Owned native CC7A/CC7C address producer. This computes a pointer,
-    * never an OUT value. Full proof requires 16B frame and metrics SP12/14. */
-   __asm__("mov %0, #14\n\tadd %0, sp" : "=l"(actual_address)
-       : : "cc");
-   actual_address;
-  });
-  /* Preserve the actual second OUT address across both glyph calls. */
-  second_glyphs=({
-   register u32 address __asm__("r1")=1448;
-   /* The original first forms a byte offset, then adds the panel base
-    * destructively in that same short R1 interval. */
-   __asm__("" : "+r"(address));
-   address += (u32)panel;
-   (u8 *)address;
-  });
-  tile_mask=0xfff;
-  /* Native mask and bank are prepared before the tile iterator. */
-  palette <<= 12;
-  entry=map+34;
-  count=5;
-  do {
-   u32 loaded=*entry;
-   u32 updated=tile_mask;
-   /* The original keeps the loaded halfword separate from the working mask. */
-   __asm__("" : "+r"(updated) : "r"(loaded));
-   updated &= loaded;
-   updated += palette;
-   *entry=updated;
-   entry++;
-   count--;
-  }while(count>=0);
-  /* Native CCA4..CCA8 computes the real first glyph field, offset1320. */
-  __asm__("mov r2, #165\n\tlsl r2, r2, #3\n\tadd %0, %1, r2"
-      : "=l"(first_glyphs) : "l"(panel) : "r2", "cc");
-  GetPanelMetrics(panel,unit,&metrics.first,second_output);
-  BuildMetricGlyphs(first_glyphs,metrics.first,416);
-  BuildMetricGlyphs(second_glyphs,({
-   u16 *address=second_output;
-   /* Native's short address borrow after the first glyph call. This is
-    * tested independently of the rejected first-glyph R2/R5 producer. */
-   *address;
-  }),608);
+  {
+   struct Unit *unit=panel->unit;
+   u16 *second_output=&metrics[1];
+   u8 *second_glyphs=panel->second_glyphs;
+   for(count=0;count<6;count++) map[34+count]=(map[34+count]&0xfff)+(palette<<12);
+   first_glyphs=panel->first_glyphs;
+   GetPanelMetrics(panel,unit,&metrics[0],second_output);
+   BuildMetricGlyphs(first_glyphs,metrics[0],416);
+   BuildMetricGlyphs(second_glyphs,*second_output,608);
+  }
  } else {
   struct Unit *unit;
   u16 *second_output;
-  void **copy_slot;
-  CopyToVram(GetTransferContext(),({
-   register u8 *base __asm__("r1")=gPanelStorage;
-   register u32 offset __asm__("r2");
-   /* Actual CCDC..CCE2 base load, then unchanged byte offset and ADD. */
-   offset=0xbdc;
-   __asm__("add %0, %0, %1" : "+l"(base) : "l"(offset) : "cc");
-   base;
-  }),(void *)0x06009740,32);
+  CopyToVram(GetTransferContext(),gPanelStorage+0xbdc,(void *)0x06009740,32);
   copy_slot=&gCopyMethod;
   CopyData(gPanelPalette+88,GetPalette(12)+24,2,*copy_slot);
   CopyData(map,data_083BD78C,238,*copy_slot);
@@ -128,25 +79,18 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   DrawPanelSmallValue(map,panel->unit->value214,77,1);
   DrawPanelSmallValue(map,panel->unit->level,87,0);
   DrawPanelSmallValue(map,panel->unit->experience,91,0);
-  /* Native CD74..CD78 computes the same real field using dead R4 scratch. */
-  __asm__("mov r4, #165\n\tlsl r4, r4, #3\n\tadd %0, %1, r4"
-      : "=l"(first_glyphs) : "l"(panel) : "r4", "cc");
+  first_glyphs=panel->first_glyphs;
   unit=panel->unit;
-  second_output=&metrics.second;
-  /* Preserve the actual second OUT address across both glyph calls. */
-  __asm__("" : "+r"(second_output) : "r"(unit));
-  GetPanelMetrics(panel,unit,&metrics.first,second_output);
-  BuildMetricGlyphs(first_glyphs,metrics.first,416);
+  second_output=&metrics[1];
+  GetPanelMetrics(panel,unit,&metrics[0],second_output);
+  BuildMetricGlyphs(first_glyphs,metrics[0],416);
   BuildMetricGlyphs(panel->second_glyphs,*second_output,608);
   AddUnitDecoration(map,panel->unit);
   if(panel->flags&2)AddPanelDecoration(map);
  }
  CopyPanelMap(GetTransferContext(),panel->map,gPanelAssets.map+panel->y*64,17,7,34,64);
  if(flags&1) {
-  u16 bytes;
-  struct Unit *unit;
-  void *palette;
-  bytes=GetUnitGraphicsBytes(panel->unit);
+  u16 bytes=GetUnitGraphicsBytes(panel->unit);
   if((u16)Remainder(bytes,6)==0) {panel->part_bytes=Quotient(bytes,6);panel->parts=6;}
   else {panel->part_bytes=bytes>>2;panel->parts=4;}
   panel->index=0;
@@ -154,8 +98,6 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   panel->vram=(void *)0x06014800;
   panel->overlay=GetUnitOverlay(panel->unit);
   DecodeUnitGraphics(gPanelStorage+0xf9c,panel->unit);
-  palette=gPanelStorage+0x1f9c;
-  unit=panel->unit;
-  DecodeUnitPalette(palette,GetUnitPaletteId(unit,(u8)HasStatusBit15(unit)==0));
+  DecodeUnitPalette(gPanelStorage+0x1f9c,GetUnitPaletteId(panel->unit,(u8)HasStatusBit15(panel->unit)==0));
  }
 }

@@ -85,74 +85,25 @@ u32 Source52_0008D0C4(u16 category, const u8 *unused)
             pairs[i].captured = i | 0x8000;
     }
     func_08087D98(pairs, 0, count - 1, 0);
-    i = 0;
-    if (i < count) {
-        InventoryRecord *primary_base = data_02001940;
-        u16 *slot_cursor;
-        register u32 slot_address asm("r3");
-        InventoryRecord *overflow_base;
-        u32 captured_mask;
-        /* Original D4EE..D4F2 defines slotsSP1024 here in R3. The short
-         * producer ends before ordinary cursor use; no virtual-SP input or
-         * array-address memory constraint is involved in this address value. */
-        __asm__("mov %0, #128\n\t"
-                "lsl %0, %0, #3\n\t"
-                "add %0, sp"
-                : "=l"(slot_address) : : "cc");
-        slot_cursor = (u16 *)slot_address;
-        overflow_base = data_02001940 + 361;
-        /* All three original address values exist before mask initialization. */
-        __asm__("" : "+r"(primary_base), "+r"(slot_cursor));
-        captured_mask = 0x7fff;
-        /* Original D4FA..FC defines this real invariant after the loop pretest. */
-        __asm__("" : "+r"(captured_mask));
-        do {
-        s32 pair_offset = i * sizeof(InventorySortPair);
-        s32 *captured_base;
-        s32 *captured_slot;
-        u32 captured;
-        InventoryRecord *destination;
-        register u32 captured_address asm("r1");
-        /* Original D4FE..D504 forms the scaled ordinal and actual field
-         * base in this iteration, then consumes their one derived slot. */
-        __asm__("" : "+r"(pair_offset));
-        /* Pinned native layout: itemsSP0/1024B, slotsSP1024/512B,
-         * pairsSP1536, captured fieldSP1540. This owns only actual ADD SP. */
-        captured_address = sizeof(items) + sizeof(slots) + sizeof(s32);
-        __asm__("add %0, sp" : "+l"(captured_address));
-        captured_base = (s32 *)captured_address;
-        captured_slot = (s32 *)((u8 *)captured_base + pair_offset);
-        /* One original field address feeds both memory observations. */
-        __asm__("ldrh %0, [%1]" : "=l"(captured)
-                : "l"(captured_slot), "m"(*(const u16 *)captured_slot));
-        /* The original indexes slots by the output ordinal, not the sorted
-         * captured ordinal. Keep that association and the overflow-local slot. */
-        if (*(s16 *)captured_slot >= 0) {
-            register u32 slot_offset asm("r1");
-            /* Original D510..514 reads this ordinal only after the branch. */
-            __asm__("ldrh %0, [%1]" : "=l"(slot_offset)
-                : "l"(slot_cursor), "m"(*slot_cursor));
-            slot_offset *= sizeof(InventoryRecord);
-            __asm__("" : "+r"(slot_offset));
-            /* Original D514 destructively adds the real primary base to
-             * the shifted ordinal in R1; its NZCV result is not consumed. */
-            __asm__("add %0, %0, %1" : "+l"(slot_offset)
-                    : "l"(primary_base) : "cc");
-            destination = (InventoryRecord *)slot_offset;
+    /* Records captured from the 14 overflow slots carry bit 15. The slot list is
+     * indexed by the output position, as in the original. */
+    for (i = 0; i < count; i++) {
+        u16 captured = pairs[i].captured;
+        if ((s16)captured >= 0) {
+            InventoryRecord *destination = &data_02001940[slots[i]];
+            *destination = items[captured];
         } else {
-            register u32 slot_offset asm("r1");
-            /* Original D528..52C performs the same actual ordinal read. */
-            __asm__("ldrh %0, [%1]" : "=l"(slot_offset)
-                : "l"(slot_cursor), "m"(*slot_cursor));
-            slot_offset *= sizeof(InventoryRecord);
-            __asm__("" : "+r"(slot_offset));
-            destination = (InventoryRecord *)((u8 *)overflow_base + slot_offset);
-            captured &= captured_mask;
+            /* Byte offset first, then base and mask, each one instruction away
+             * from its use: loop.c's first pass then leaves both in the loop
+             * and its second pass hoists them after the slot cursor, the
+             * original's preheader order. */
+            u32 offset = slots[i] * sizeof(InventoryRecord);
+            InventoryRecord *overflow = data_02001940 + 361;
+            u32 index_mask = 0x7fff;
+            InventoryRecord *destination = (InventoryRecord *)((u8 *)overflow + offset);
+            captured &= index_mask;
+            *destination = items[captured];
         }
-        *destination = items[captured];
-        ++slot_cursor;
-        ++i;
-        } while (i < count);
     }
     return count;
 }

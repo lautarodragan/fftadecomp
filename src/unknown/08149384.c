@@ -2,20 +2,18 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-/* Grid cells are seven bytes in 16-column row-major order. */
-u32 GetBattleCoordinateOccupant(void *grid, u32 x, u32 y)
+/* Cells are seven bytes in 16-column row-major order. The helper takes plain
+ * words and masks both coordinates itself; the masks are redundant after the
+ * u8 parameters, and the combiner folds them into the two final shifts
+ * (x << 24, y << 24, y >> 20, x >> 24), the order of the original. */
+static inline u8 *BattleGridCell(u8 *grid, u32 x, u32 y)
 {
-    u8 *cell = (u8 *)grid;
+    return grid + ((y & 0xff) * 16 + (x & 0xff)) * 7;
+}
 
-    /* Match the retail x/y truncation order; compiler scheduling otherwise
-     * changes five instruction bytes despite identical cell selection. */
-    __asm__ __volatile__("lsl %0, %0, #24\n\t"
-                         "lsl %1, %1, #24\n\t"
-                         "lsr %1, %1, #20\n\t"
-                         "lsr %0, %0, #24"
-                         : "+r"(x), "+r"(y));
-    cell += (y + x) * 7;
-    if ((cell[2] & 128) != 0)
+u32 GetBattleCoordinateOccupant(u8 *grid, u8 x, u8 y)
+{
+    if ((BattleGridCell(grid, x, y)[2] & 128) != 0)
         return 1;
     return 0;
 }

@@ -2,19 +2,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-/* Tactical grid cells are seven bytes in 16-column row-major order. */
-u8 GetBattleCoordinateValue(void *grid, u32 x, u32 y)
+/* Cells are seven bytes in 16-column row-major order. The helper takes plain
+ * words and masks both coordinates itself; the masks are redundant after the
+ * u8 parameters, and the combiner folds them into the two final shifts
+ * (x << 24, y << 24, y >> 20, x >> 24), the order of the original. */
+static inline u8 *BattleGridCell(u8 *grid, u32 x, u32 y)
 {
-    u8 *cell = (u8 *)grid;
+    return grid + ((y & 0xff) * 16 + (x & 0xff)) * 7;
+}
 
-    /* The ABI passes both coordinates in full registers. Preserve the retail
-     * order of their 8-bit truncation; agbcc otherwise schedules x twice
-     * before touching y and changes five instruction bytes. */
-    __asm__ __volatile__("lsl %0, %0, #24\n\t"
-                         "lsl %1, %1, #24\n\t"
-                         "lsr %1, %1, #20\n\t"
-                         "lsr %0, %0, #24"
-                         : "+r"(x), "+r"(y));
-    cell += (y + x) * 7;
-    return cell[4];
+u8 GetBattleCoordinateValue(u8 *grid, u8 x, u8 y)
+{
+    return BattleGridCell(grid, x, y)[4];
 }

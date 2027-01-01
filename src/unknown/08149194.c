@@ -1,26 +1,28 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-/* Set or clear observed attribute bit 6 in a seven-byte, 16-column grid cell. */
-void SetBattleGridCellFlag(u8 *grid, u32 x, u32 y, int enabled)
+/* Cells are seven bytes in 16-column row-major order. The helper takes plain
+ * words and masks both coordinates itself; the masks are redundant after the
+ * u8 parameters, and the combiner folds them into the two final shifts
+ * (x << 24, y << 24, y >> 20, x >> 24), the order of the original. */
+static inline u8 *BattleGridCell(u8 *grid, u32 x, u32 y)
 {
-    u8 *cell;
+    return grid + ((y & 0xff) * 16 + (x & 0xff)) * 7;
+}
 
-    /* Preserve the retail truncation order for the two ABI-width arguments. */
-    __asm__ __volatile__("lsl %0, %0, #24\n\t"
-                         "lsl %1, %1, #24\n\t"
-                         "lsr %1, %1, #20\n\t"
-                         "lsr %0, %0, #24"
-                         : "+r"(x), "+r"(y));
-    cell = grid + (y + x) * 7;
-    if (enabled) {
-        cell[1] |= 0x40;
-    } else {
-        /* The pinned compiler otherwise assigns the old byte to r0 and
-         * reverses the retail mask calculation's register allocation. */
-        register u8 attributes __asm__("r1") = cell[1];
-        u32 clear_mask = 0x41;
-        clear_mask = -clear_mask;
-        cell[1] = attributes & clear_mask;
-    }
+typedef struct {
+    u8 unknown_0 : 6;
+    u8 marked : 1;
+    u8 unknown_7 : 1;
+} GridCellFlags;
+
+/* Set or clear observed attribute bit 6 in a seven-byte, 16-column grid cell. */
+void SetBattleGridCellFlag(u8 *grid, u8 x, u8 y, int enabled)
+{
+    GridCellFlags *flags = (GridCellFlags *)(BattleGridCell(grid, x, y) + 1);
+
+    if (enabled)
+        flags->marked = 1;
+    else
+        flags->marked = 0;
 }

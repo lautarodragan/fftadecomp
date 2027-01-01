@@ -7,16 +7,16 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5418,
-      "bytes": 1281930
+      "modules": 5431,
+      "bytes": 1297126
     },
     "constrained": {
       "modules": 125,
       "bytes": 45240
     },
     "inline_asm": {
-      "modules": 60,
-      "bytes": 22222
+      "modules": 47,
+      "bytes": 7026
     },
     "assembly": {
       "modules": 4,
@@ -165,15 +165,7 @@
     "src/audio/music-player/08144a78.c",
     "src/audio/music-player/08144a8c.c",
     "src/audio/music-player/08144dd8.c",
-    "src/battle/080c50ec.c",
-    "src/battle/abilities/081343c8.c",
-    "src/graphics/effects/08113220.c",
-    "src/inventory/0808d0c4.c",
-    "src/jobs/08085aa8.c",
     "src/libraries/m4a/m4a.c",
-    "src/menus/0802cbd4.c",
-    "src/menus/08087fb8.c",
-    "src/menus/content/0803c21c.c",
     "src/platform/bios/08141860.c",
     "src/platform/bios/08141864.c",
     "src/platform/bios/08141868.c",
@@ -192,11 +184,6 @@
     "src/runtime/08142ab0.c",
     "src/runtime/08142b28.c",
     "src/system/bios/08141884.c",
-    "src/unknown/08083c08.c",
-    "src/unknown/080c1eb4.c",
-    "src/unknown/081449a8.c",
-    "src/unknown/08149194.c",
-    "src/unknown/08149384.c",
-    "src/unknown/081493ac.c"
+    "src/unknown/081449a8.c"
   ]
 }
