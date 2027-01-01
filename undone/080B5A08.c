@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 820 instructions off by SCORE (per-case diff 514), 48
+ * Blocker: plain C, 780 instructions off by SCORE (per-case diff 489), 48
  *   bytes short (cases 6, 9 and 10): what is left is mostly global register
  *   allocation. agbcc_diag shows the chain (measured at 1061): the gcse
  *   pseudo for &program_index (refs 24, live length 534) is allocated just
@@ -126,7 +126,11 @@
  *   survives; with the u32 local, an s32 helper or `!cond`, jump1/jump2
  *   thread the 0 arm past the test, the cc0 `set reg const; jump; tst reg`
  *   case of jump.c that needs the same reg rtx) 917 -> 820 (per-case 522 ->
- *   514, case 14 exact; s8/s16/u16 helpers give the same)
+ *   514, case 14 exact; s8/s16/u16 helpers give the same); case 20's x read
+ *   into an s32 local (the original loads it with ldrsh and again with ldrh
+ *   for the x >> 5 argument; an s16 local shares one ldrh) 820 -> 780
+ *   (per-case 514 -> 489; case 20 exact, cases 23-25 exact from the
+ *   realignment)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
