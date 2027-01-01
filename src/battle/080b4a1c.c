@@ -4,6 +4,8 @@
  * Original SHA-256: c275247edaf2b931e9df32b0d6fb430eb060211fb2fc72f06933721bbdf8f975
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Adaptation: the direction parameter is s8 (the body reads it only as
+ *   (s8)direction; every caller declaration agrees; bytes unchanged).
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -57,8 +59,8 @@ static inline s8 normalize_direction(int direction)
 }
 
 /* 0x080B4A1C: target [0x080B4A1C, 0x080B4C8E), 626 bytes. */
-int CollectBattleRangeTiles(RangeRequest *request, u8 direction, u8 mode, u32 *output) __asm__("func_080B4A1C");
-int CollectBattleRangeTiles(RangeRequest *request, u8 direction, u8 mode, u32 *output)
+int CollectBattleRangeTiles(RangeRequest *request, s8 direction, u8 mode, u32 *output) __asm__("func_080B4A1C");
+int CollectBattleRangeTiles(RangeRequest *request, s8 direction, u8 mode, u32 *output)
 {
     int shape;
     u32 count;

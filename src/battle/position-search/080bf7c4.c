@@ -132,7 +132,7 @@ extern s32 func_080BDF9C(PositionSearch *search);
 extern s32 func_0812F0D8(const void *unit, u16 *entries);
 extern u8 func_0812EED0(void *unit, u16 item);
 extern u8 func_0812EE98(void *unit, u16 item);
-extern s32 func_080B4A1C(RangeRequest *request, u8 direction, u8 mode, u32 *output);
+extern s32 func_080B4A1C(RangeRequest *request, s8 direction, u8 mode, u32 *output);
 extern void func_080BDA30(Position *positions, s32 count, s8 x, s8 y);
 extern void func_080A84E8(void *selection, BattleUnit *actor, BattleUnit *target,
                           s8 x, s8 y, s8 range, u32 flags);

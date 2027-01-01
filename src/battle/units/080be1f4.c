@@ -2,6 +2,8 @@
  * aac1e1343862fc1cfc96148120ca2c6e1336334b, src/080BE1F4.c
  * Git blob 7443d30e1237471656fc83962291083964e0c8be.
  * Original operations retained; evidence-backed local names preserve the same export.
+ * Adaptation: 0x080B4A1C declared with its s8 direction parameter, as
+ *   defined in src/battle/080b4a1c.c (bytes unchanged).
  */
 #include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, src/080BE1F4.c; original notices retained, no additional license grant. */
 
@@ -72,7 +74,7 @@ struct GridActionTile {
 
 extern u8 BattleActionTargetIsEligible(struct GridActionUnitView *first,
                         struct GridActionUnitView *second, u16 ability_id) __asm__("func_080C48A4");
-extern int CollectBattleRangeTiles(GridActionRangeRequest *request, u8 direction, u8 mode,
+extern int CollectBattleRangeTiles(GridActionRangeRequest *request, s8 direction, u8 mode,
                          struct GridActionTile *output) __asm__("func_080B4A1C");
 extern s32 ContainsBattlePoint(const struct GridActionTile *positions, s32 count,
                          s8 x, s8 y) __asm__("func_080B7EA0");

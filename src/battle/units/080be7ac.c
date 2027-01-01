@@ -1,3 +1,5 @@
+/* Adaptation: 0x080B4A1C declared with its s8 direction parameter, as defined
+ * in src/battle/080b4a1c.c (bytes unchanged). */
 #include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/080BE7AC/080BE7AC.c; original notices retained, no additional license grant. */
 
 /* Complete [0x080BE7AC, 0x080BE8E0): 308 bytes, 154 instructions.
@@ -52,7 +54,7 @@ typedef struct {
 
 extern BufferCopier data_0836D4BC[];
 extern s32 CollectBattleUnitEquipmentItems(const void *object, u16 *entries) __asm__("func_0812F0D8");
-extern int CollectBattleRangeTiles(RangeRequest *request, u8 direction, u8 mode,
+extern int CollectBattleRangeTiles(RangeRequest *request, s8 direction, u8 mode,
                          Tile080BE7AC *output) __asm__("func_080B4A1C");
 extern s32 CountAcceptedBattleTileTargets(Actor080BE7AC *actor, s8 x, s8 y, s8 target_x,
                          s8 target_y, Tile080BE7AC *tiles) __asm__("func_080BE5F4");

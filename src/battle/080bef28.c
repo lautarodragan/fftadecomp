@@ -1,3 +1,5 @@
+/* Adaptation: 0x080B4A1C declared with its s8 direction parameter, as defined
+ * in src/battle/080b4a1c.c (bytes unchanged). */
 #include "abi/upstream/shubshub/headers-abf21d825bd8/battle_position_search.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080BEF28.c; SHA256 9c3e746b6bd32187080186cba24269f969aa3f886f2e6dc3141626600d541dad; original notices retained. */
 
 typedef struct {
@@ -59,7 +61,7 @@ typedef struct {
 
 extern s32 CollectRankedBattleTileCandidates(PositionSearch *search, s8 x, s8 y, Position *tiles, RankedPosition *ranked) __asm__("func_080BE7AC");
 extern s32 CollectBattleUnitEquipmentItems(const void *object, u16 *entries) __asm__("func_0812F0D8");
-extern s32 CollectBattleRangeTiles(RangeRequest *request, u8 direction, u8 mode, u32 *output) __asm__("func_080B4A1C");
+extern s32 CollectBattleRangeTiles(RangeRequest *request, s8 direction, u8 mode, u32 *output) __asm__("func_080B4A1C");
 extern s32 func_080B7EA0(const Position *positions, s32 count, s8 x, s8 y);
 extern u32 func_080BE074(PositionSearch *search, s8 x, s8 y, s8 end_x, s8 end_y);
 extern void func_080BDA30(Position *positions, s32 count, s8 x, s8 y);

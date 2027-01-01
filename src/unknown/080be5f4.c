@@ -4,6 +4,10 @@
  * Original SHA-256: 18898ae6c49933a31c23b3edbb3690abc0c3b9d42b8d0bddb4f4990b3bb69ac6
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Adaptation: 0x080B4A1C declared with its s8 direction parameter, as
+ *   defined in src/battle/080b4a1c.c (bytes unchanged).
+ * Adaptation: 0x080B4A1C declared with its s8 direction parameter, as
+ *   defined in src/battle/080b4a1c.c (bytes unchanged).
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -70,7 +74,7 @@ struct Position080BE5F4 {
 };
 
 extern s32 func_0812F0D8(const void *object, u16 *entries);
-extern int func_080B4A1C(RangeRequest *request, u8 direction, u8 mode,
+extern int func_080B4A1C(RangeRequest *request, s8 direction, u8 mode,
                          struct Position080BE5F4 *output);
 extern s16 func_080BDECC(struct Unit080BE5F4 *source,
                         struct Unit080BE5F4 *target,

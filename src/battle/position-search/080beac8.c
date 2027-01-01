@@ -60,7 +60,7 @@ extern s32 func_080BE1F4(PositionSearch *search, void *work, Group *group,
                          u8 x, u8 y, u16 equipment_id, u8 other_side,
                          Position *positions);
 extern s32 func_080BE3B8(PositionSearch *search, s8 x, s8 y);
-extern s32 func_080B4A1C(RangeRequest *request, u8 direction, u8 mode, u32 *output);
+extern s32 func_080B4A1C(RangeRequest *request, s8 direction, u8 mode, u32 *output);
 extern s32 func_080BE8E0(PositionSearch *search, s8 x, s8 y, s8 target_x,
                          s8 target_y, u8 *best_x, u8 *best_y, Position *positions,
                          s32 count, Position *tiles);

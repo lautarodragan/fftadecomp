@@ -78455,7 +78455,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/battle/080b4a1c.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080B4A1C.c",
@@ -81753,7 +81753,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/battle/units/080be1f4.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
       "upstream_source": "src/080BE1F4.c",
@@ -81828,7 +81828,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/unknown/080be5f4.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080BE5F4.c",
@@ -81854,7 +81854,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/battle/units/080be7ac.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
       "upstream_source": "Parked/080BE7AC/080BE7AC.c",
@@ -81880,7 +81880,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/unknown/080be8e0.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080BE8E0.c",
@@ -81956,7 +81956,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/battle/080bef28.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
       "upstream_source": "src/080BEF28.c",
