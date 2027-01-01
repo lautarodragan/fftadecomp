@@ -14,55 +14,56 @@ extern const u8 gOpeningSequence[],gChildEntry[];
 typedef char WorkSize[sizeof(struct SequenceWork)==20?1:-1];
 typedef char ChildSize[sizeof(struct ChildEvent)==28?1:-1];
 s32 AdvanceAuthoredPairedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000F0594");
-s32 AdvanceAuthoredPairedTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+static inline u32 IsTaskActive(TaskNode *task)
 {
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- u32 phase;
+ if(task) return 1;
+ return 0;
+}
+
+s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
+{
  struct ChildEvent child;
- phase=event->phase;
- switch((s32)phase) {
+
+ switch(event->phase) {
  case 0: {
-  void *owner;
-  u16 variant;u32 count;
-  variant=event->variant;work->variant=variant;
-  owner=event->owner;work->owner=owner;
-  count=3;if((u8)variant!=0)count=0;
-  /* The phase snapshot is the actual initialized zero fifth outgoing word. */
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
+  u8 count;
+
+  work->variant=event->variant;
+  work->owner=event->owner;
+  count=3;
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequence,count,1,0,parent);
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  u32 count;
-  work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  count=CountDefinitionTargets(work->owner,0);work->count=count;
-  if((u8)count==0)event->phase=2;
-  else {work->delay=1;++event->phase;}
+ case 1:
+  FinishDefinitionSequence();
   break;
- }
+ case 256:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  work->count=CountDefinitionTargets(work->owner,0);
+  if(work->count==0) event->phase=2;
+  else {
+   work->delay=1;
+   ++event->phase;
+  }
+  break;
  case 257: {
-  TaskNode **children=work->children;
-  register u32 working __asm__("r4");
-  u32 pointer_snapshot,ordinal,shifted_ordinal;TaskNode *created;
-  PollDefinitionTaskArray(children,2);
-  if(--work->delay!=0)break;
-  pointer_snapshot=(u32)work->children[0];working=0U-pointer_snapshot;
-working|=pointer_snapshot;working>>=31;
+  u32 slot;
+
+  PollDefinitionTaskArray(work->children,2);
+  if(--work->delay!=0) break;
+  slot=IsTaskActive(work->children[0]);
   child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->owner,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,44,&child,parent);
-  /* Actual surviving slot becomes the full destination after construction. */
-  working<<=2;working=(u32)((u8 *)children+working);*(TaskNode **)working=created;
+  work->children[slot]=CreateDefinitionTask(gChildEntry,44,&child,parent);
   work->delay=40;
-  ordinal=work->ordinal+1;work->ordinal=ordinal;
-  shifted_ordinal=ordinal<<24;
-  if((shifted_ordinal>>24)==work->count)++event->phase;
+  work->ordinal++;
+  if(work->ordinal==work->count) ++event->phase;
   break;
  }
  case 258:
-  if((u8)PollDefinitionTaskArray(work->children,2)!=0)event->phase=2;
+  if((u8)PollDefinitionTaskArray(work->children,2)!=0) event->phase=2;
   break;
  }
  return 0;

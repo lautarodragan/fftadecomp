@@ -1,4 +1,6 @@
-typedef unsigned char u8;typedef unsigned short u16;typedef signed int s32;typedef unsigned int u32;typedef struct TaskNode TaskNode;
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
+typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
 struct CoordinateCurve {union {u32 word;u16 halves[2];} initial;u8 unknown04[40];};
 struct SequenceWork {u16 timer;u8 variant,unknown03;TaskNode *child,*auxiliary,*palettes[3],*control;struct CoordinateCurve first_curve,second_curve;void *owner;TaskNode *opening,*followup,*stage,*fade;};
@@ -32,155 +34,107 @@ extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
 extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
-extern u8 DisplayBytesView[] __asm__("Import_080EB740_DisplayBytes");
 extern const u8 gOpeningSequence[],gResource[],gPaletteSet[],gStageSequence[],gChildEntry[],gAuxiliarySequence[];
 typedef char WorkSize[sizeof(struct SequenceWork)==136?1:-1];
 typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
 s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EB740");
-s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- s32 phase;
  u8 child_event[28];
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- switch(phase){
- case 0:{
-  u16 captured_variant=event->variant;
-  void *owner;
-  u32 variant;
-  work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;
-  if(variant!=0)break;
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,5,4,(const void *)variant,parent);break;
- }
- case 1:FinishDefinitionSequence();break;
- case 256:
-  if(work->variant!=0){
-   work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-   event->phase=262;
-  }else{work->fade=CreateDefinitionFadeTask(1,30,parent);++event->phase;}
+
+ switch(event->phase) {
+ case 0:
+  work->variant=event->variant;
+  work->owner=event->owner;
+  if(work->variant!=0) break;
+  work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequence,5,4,0,parent);
   break;
- case 257:{
-  TaskNode **objects;
-  TaskNode *cleared;
-  struct CoordinateCurve *first;
-  struct CoordinateCurve *second;
-  register u32 second_definition __asm__("r2");
-  TaskNode **stage_cell;
-  TaskNode *control;
-  const void *palette_source;
-  u8 index;
-  u32 duration;
-  volatile u8 *shadow;
-  u32 mask;
-  u32 zero;
-  register u32 previous __asm__("r1");
-  register u32 high_mask __asm__("r2");
-  register u32 combined __asm__("r0");
-  TaskNode *shape_control;
-  u32 first_value;
-  u32 second_word;
-  work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  objects=&work->fade;
-  cleared=PollDefinitionFadeTask(*objects);
-  *objects=cleared;if(cleared!=0)break;
-  PlaceDefinitionResource(gResource,0,2,0,(s32)cleared,(u32)cleared);
-  /* Capture the real first call argument before evolving the fade-cell address. */
-  palette_source=gPaletteSet;
-  /* Native evolves the already captured fade-cell address into the palette base. */
-  objects=(TaskNode **)((u8 *)objects-120);__asm__("" : "+r"(objects));
-  CreateDefinitionPaletteSet(palette_source,objects,3,parent);
-  index=0;
-  first=&work->first_curve;
-  second_definition=72;__asm__("" : "+r"(second_definition));
-  second_definition+=(u32)work;
-  second=(struct CoordinateCurve *)second_definition;
-  stage_cell=&work->stage;
-  do{
-   u32 palette_address = (u32)objects+((u32)index*4);
-   /* The shifted ordinal is a real word before the base is added.  Keep
-    * that definition separate so combine cannot retain index*4 inside PLUS. */
-   /* The complete cell address is consumed by the following C load. */
-   SetDefinitionPaletteMode(*(TaskNode **)palette_address,1);
-   index=(u8)(index+1);
-  }while(index<=2);
-  control=CreateDefinitionObjectTask(0,0,0,parent);work->control=control;
-  ReadDefinitionObjectDataWord(control);
-  duration=89;
-  InitializeCoordinateCurve(first,0,0,120,duration);
-  InitializeCoordinateCurve(second,0,0,80,duration);
-  shape_control=work->control;first_value=work->first_curve.initial.halves[0];second_word=work->second_curve.initial.word;
-  UpdateDefinitionObjectShape(shape_control,120,80,first_value,(u16)second_word);
-  /* Exact observed shadow reads and ordered byte writes; no blanket volatile work state. */
-  shadow=(volatile u8 *)DisplayBytesView;
-  (void)shadow[66];zero=0;
-  mask=63;__asm__("" : "+r"(mask));shadow[66]=63;
-  mask&=~ReadDisplayLowMaskByte(2);(void)shadow[68];shadow[68]=mask;
-  (void)shadow[59];shadow[59]=zero;(void)shadow[58];shadow[58]=zero;
-  (void)shadow[63];shadow[63]=zero;(void)shadow[62];shadow[62]=255;
-  previous=*(volatile u16 *)shadow;
-  high_mask=0x2000;__asm__("" : "+r"(high_mask));
-  combined=high_mask;*(volatile u16 *)shadow=combined|previous;
-  {
-   TaskNode *created_stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
-   register TaskNode **stage_write __asm__("r2")=stage_cell;
-   __asm__("" : "+r"(stage_write));
-   *stage_write=created_stage;
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256:
+  if(work->variant!=0) {
+   work->opening=PollDefinitionEffectTask(work->opening);
+   if(work->opening!=0) break;
+   event->phase=262;
+  } else {
+   work->fade=CreateDefinitionFadeTask(1,30,parent);
+   ++event->phase;
   }
-  ++event->phase;break;
+  break;
+ case 257: {
+  u8 index;
+
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  work->fade=PollDefinitionFadeTask(work->fade);
+  if(work->fade!=0) break;
+  PlaceDefinitionResource(gResource,0,2,0,0,0);
+  CreateDefinitionPaletteSet(gPaletteSet,work->palettes,3,parent);
+  for(index=0;index<3;index++) SetDefinitionPaletteMode(work->palettes[index],1);
+  work->control=CreateDefinitionObjectTask(0,0,0,parent);
+  ReadDefinitionObjectDataWord(work->control);
+  InitializeCoordinateCurve(&work->first_curve,0,0,120,89);
+  InitializeCoordinateCurve(&work->second_curve,0,0,80,89);
+  UpdateDefinitionObjectShape(work->control,120,80,work->first_curve.initial.halves[0],(u16)work->second_curve.initial.word);
+  SHADOW.winin_lo=63;
+  SHADOW.winout_lo=63&~ReadDisplayLowMaskByte(2);
+  SHADOW.win0h_hi=0;
+  SHADOW.win0h_lo=0;
+  SHADOW.win0v_hi=0;
+  SHADOW.win0v_lo=255;
+  SHADOW.display|=0x2000;
+  work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
+  ++event->phase;
+  break;
  }
- case 258:{
-  struct CoordinateCurve *first=&work->first_curve;
-  register struct CoordinateCurve *second __asm__("r5");
-  TaskNode *shape_control;
-  u32 first_value;
-  u32 second_word;
-  AdvanceCoordinateCurve(first);
-  second=&work->second_curve;
-  AdvanceCoordinateCurve(second);
-  shape_control=work->control;first_value=work->first_curve.initial.halves[0];second_word=work->second_curve.initial.word;
-  UpdateDefinitionObjectShape(shape_control,120,80,first_value,(u16)second_word);
+ case 258:
+  AdvanceCoordinateCurve(&work->first_curve);
+  AdvanceCoordinateCurve(&work->second_curve);
+  UpdateDefinitionObjectShape(work->control,120,80,work->first_curve.initial.halves[0],(u16)work->second_curve.initial.word);
   CommitDefinitionObjectUpdate(work->control);
-  if(IsCoordinateCurveComplete(first)==0)break;
-  if(IsCoordinateCurveComplete(second)==0)break;
+  if(IsCoordinateCurveComplete(&work->first_curve)==0) break;
+  if(IsCoordinateCurveComplete(&work->second_curve)==0) break;
   work->child=CreateDefinitionTask(gChildEntry,1228,child_event,parent);
-  work->timer=250;++event->phase;break;
- }
+  work->timer=250;
+  ++event->phase;
+  break;
  case 259:
-  if(--work->timer!=0)break;
+  if(--work->timer!=0) break;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
-  work->timer=30;++event->phase;break;
- case 260:{
-  u32 working;
-  u32 remaining;
-  u32 previous;
-  u32 mask;u16 *shadow;
-  TaskNode *child;
-  working=work->timer-1;
-  work->timer=working;remaining=(u16)working;
-  if(remaining!=0)break;
-  child=work->child;
-  if(child!=0&&IsTaskStateTwo(child)!=0){RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)remaining;}
+  work->timer=30;
+  ++event->phase;
+  break;
+ case 260:
+  if(--work->timer!=0) break;
+  if(work->child!=0 && IsTaskStateTwo(work->child)!=0) {
+   RemoveCurrentGroupTask(work->child);
+   work->child=0;
+  }
   RemoveDefinitionPaletteSet(work->palettes,3);
   BeginDefinitionControlRelease(work->control);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)DisplayBytesView;
-  previous=*shadow;previous&=~mask;previous&=0xdfff;*shadow=previous;
+  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=0xdfff;
   work->fade=CreateDefinitionFadeTask(0,30,parent);
-  ClearRelatedRecordFlags(work->owner);++event->phase;break;
- }
+  ClearRelatedRecordFlags(work->owner);
+  ++event->phase;
+  break;
  case 261:
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  work->fade=PollDefinitionFadeTask(work->fade);if(work->fade!=0)break;
+  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
+  if(work->auxiliary!=0) break;
+  work->fade=PollDefinitionFadeTask(work->fade);
+  if(work->fade!=0) break;
   RemoveDefinitionControlTask(work->control);
-  if((u8)CountDefinitionTargets(work->owner,0)==0)event->phase=2;else ++event->phase;
+  if((u8)CountDefinitionTargets(work->owner,0)==0) event->phase=2;
+  else ++event->phase;
   break;
  case 262:
-  work->followup=CreateActionEffectChild(work->owner,4,parent);++event->phase;break;
+  work->followup=CreateActionEffectChild(work->owner,4,parent);
+  ++event->phase;
+  break;
  case 263:
-  work->followup=PollAndReleaseActionEffectChild(work->followup);if(work->followup==0)event->phase=2;
+  work->followup=PollAndReleaseActionEffectChild(work->followup);
+  if(work->followup==0) event->phase=2;
   break;
  }
  return 0;

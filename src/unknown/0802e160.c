@@ -19,60 +19,36 @@ extern void InitializePairMarker(void);
 
 /* Each pair has two separately rendered labels. Helpers may replace the live
  * context/count; only the selected primary ID survives those calls. */
+static inline void DrawPairLabel(u8 *destination, u32 label_id)
+{
+    if (label_id != 0)
+        RenderPairLabel(PairContext + 16, destination, LookupPairLabel(label_id), 0, 1);
+    else
+        RenderPairLabel(PairContext + 16, destination, FallbackText, 0, 1);
+}
+
 void CoreFrontier_0002E160(void)
 {
-    int row = 0;
-    u8 *destination;
-    register u32 label_id __asm__("r4");
-    const u8 *text;
-    struct DmaRequest *request;
+    int row;
 
-    if (row < PairContext[8]) {
-        do {
-            label_id = 2 * row;
-            destination = WorkTiles + 704 * row;
-            ClearBytesCell(destination, 704);
-            label_id = PairBank.pair_bytes[label_id];
-            if (label_id != 0) {
-                text = LookupPairLabel(label_id);
-                RenderPairLabel(PairContext + 16, destination, text, 0, 1);
-            } else {
-                void *text_context = PairContext + 16;
-                text = FallbackText;
-                RenderPairLabel(text_context, destination, text, 0, 1);
-            }
-            BuildPairTileRow(PairContext + 0x49c + 104 * row,
-                             0, 0, 11, 1, 26, (u16)(22 * row + 270), 7);
+    for (row = 0; row < PairContext[8]; row++) {
+        u8 *destination = WorkTiles + 704 * row;
+        u32 label_id;
 
-            destination = WorkTiles + 704 * (row + PairContext[8]);
-            ClearBytesCell(destination, 704);
-            {
-                const u8 *definition_base;
-                register u32 definition_offset __asm__("r0") = label_id * 16;
-                /* Original forms the table base separately, then reads lane 1. */
-                definition_base = (const u8 *)Definitions;
-                label_id = definition_base[definition_offset + 1];
-            }
-            if (label_id != 0) {
-                text = LookupPairLabel(label_id);
-                RenderPairLabel(PairContext + 16, destination, text, 0, 1);
-            } else {
-                void *text_context = PairContext + 16;
-                text = FallbackText;
-                RenderPairLabel(text_context, destination, text, 0, 1);
-            }
-            {
-                u32 row_address = 104u * row + (u32)PairContext;
-                BuildPairTileRow((void *)(row_address + 0x4b4),
-                                 0, 0, 11, 1, 26,
-                                 (u16)(22 * (row + PairContext[8]) + 270), 8);
-            }
-            ++row;
-        } while (row < PairContext[8]);
+        ClearBytesCell(destination, 704);
+        label_id = PairBank.pair_bytes[2 * row];
+        DrawPairLabel(destination, label_id);
+        BuildPairTileRow(PairContext + 0x49c + 104 * row,
+                         0, 0, 11, 1, 26, 22 * row + 270, 7);
+        destination = WorkTiles + 704 * (row + PairContext[8]);
+        ClearBytesCell(destination, 704);
+        label_id = (Definitions + label_id)->secondary;
+        DrawPairLabel(destination, label_id);
+        BuildPairTileRow((u8 *)(104 * row + (u32)PairContext) + 0x4b4,
+                         0, 0, 11, 1, 26, 22 * (row + PairContext[8]) + 270, 8);
     }
-    request = TakePairRequest();
-    QueuePairTiles(request, (u32)WorkTiles, TransferBank[4] + 8640,
-                   (u16)(PairContext[8] * 352));
+    QueuePairTiles(TakePairRequest(), (u32)WorkTiles, TransferBank[4] + 8640,
+                   PairContext[8] * 352);
     PairContext[14] = 0;
     InitializePairMarker();
 }

@@ -38,8 +38,8 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
     const void *sources[4];
     struct PackedTriplet origin, target;
     void *registry;
-    const void **source_cursor;
-    int angle, selected, count, index;
+    int angle, selected, index;
+
     origin.x=0;
     origin.y=0;
     origin.z=0;
@@ -51,69 +51,17 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
     selected=SelectTransferRange(registry,1,16);
     root->range=selected;
     root->handle=GetTransferHandle(root->owner);
-    SetTransferHandleRange(root->handle,(u16)selected,16);
-    {
-        struct BattleNode *node=root->actor;
-        int x, shifted_z, z;
-        x=node->x;
-        /* The original snapshots x before deriving the shifted z operand. */
-        asm("" : : "r" (x));
-        shifted_z=(s16)(node->z+48);
-        z=node->z;
-        sources[2]=GetDirectionalTransfer(x,shifted_z,x,z);
-    }
-    {
-        struct BattleNode *node=root->actor;
-        int x, shifted_z, z;
-        x=node->x;
-        /* The original snapshots x before deriving the shifted z operand. */
-        asm("" : : "r" (x));
-        shifted_z=(s16)(node->z-48);
-        z=node->z;
-        sources[0]=GetDirectionalTransfer(x,shifted_z,x,z);
-    }
-    {
-        struct BattleNode *node=root->actor;
-        int shifted_x=(s16)(node->x-48);
-        int z=node->z;
-        int x=node->x;
-        sources[3]=GetDirectionalTransfer(shifted_x,z,x,z);
-    }
-    {
-        struct BattleNode *node=root->actor;
-        int shifted_x=(s16)(node->x+48);
-        int z=node->z;
-        int x=node->x;
-        sources[1]=GetDirectionalTransfer(shifted_x,z,x,z);
-    }
-    {
-        u8 *allocation;
-        u8 **store_cell;
-        u8 **buffer_cell;
-        allocation=AllocateTransferBuffer(512);
-        /* The original full address first serves the allocation store in R1.
-         * Only after that store and zero-index definition does its copy become
-         * the saved cell used for per-frame post-call reloads. */
-        store_cell=&root->owned_buffer;
-        *store_cell=allocation;
-        index=0;
-        buffer_cell=store_cell;
-        asm("" : "+l"(index), "+l"(buffer_cell));
-        source_cursor=sources;
-        do {
-            ExtractTransferFrame(*source_cursor++,*buffer_cell+128*index,(u16)angle,1);
-            ++index;
-        } while(index<4);
-    }
+    SetTransferHandleRange(root->handle,selected,16);
+    sources[2]=GetDirectionalTransfer(root->actor->x,root->actor->z+48,root->actor->x,root->actor->z);
+    sources[0]=GetDirectionalTransfer(root->actor->x,root->actor->z-48,root->actor->x,root->actor->z);
+    sources[3]=GetDirectionalTransfer(root->actor->x-48,root->actor->z,root->actor->x,root->actor->z);
+    sources[1]=GetDirectionalTransfer(root->actor->x+48,root->actor->z,root->actor->x,root->actor->z);
+    root->owned_buffer=AllocateTransferBuffer(512);
+    for(index=0;index<4;index++)
+        ExtractTransferFrame(sources[index],root->owned_buffer+128*index,angle,1);
     QueueActorTransfer((u8 *)root+0x1560,root->owned_buffer,
                        (void *)(0x06010000+((u32)root->range<<5)),128);
-    count=CollectTransferTargets(*(void **)((u8 *)root->context+128),root->targets);
-    root->target_count=count;
-    index=0;
-    if(index<count) {
-        do {
-            root->saved_handle_words[index]=GetTargetHandleWord(root->targets[index]->handle);
-            ++index;
-        } while(index<root->target_count);
-    }
+    root->target_count=CollectTransferTargets(*(void **)((u8 *)root->context+128),root->targets);
+    for(index=0;index<root->target_count;index++)
+        root->saved_handle_words[index]=GetTargetHandleWord(root->targets[index]->handle);
 }

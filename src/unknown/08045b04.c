@@ -1,8 +1,23 @@
 #include "ffta/unsigned_types.h"
 extern u8 *gNativeDetailContext;
-extern u8 gNativeMenuGraphics[];
-extern u8 gNativeMenuDisplay[];
-extern const u8 gNativeCaptionResources[];
+struct NativeMenuGraphics {
+    u8 unknown_00[24];
+    u8 *planes;
+};
+extern struct NativeMenuGraphics gNativeMenuGraphics;
+struct NativeMenuDisplay {
+    u8 unknown_000[480];
+    u16 *frame;
+    u8 unknown_484[12];
+    u8 columns;
+    u8 rows;
+};
+extern struct NativeMenuDisplay gNativeMenuDisplay;
+struct NativeCaptionResources {
+    const u8 *entries[43];
+    const u8 *caption;
+};
+extern const struct NativeCaptionResources gNativeCaptionResources;
 extern u8 *ConfigureNativeMenuWindow(u32,u32,void*,void*,void*,void*,void*,void*,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void SnapshotNativeWindowRectangle(u32);
 extern void DrawNativeTextFrame(u16*,u32,u32,u32,u32,u32,u32,u32);
@@ -12,49 +27,32 @@ extern void CopyNativeHalfwords(const void*,void*,u32);
 extern u32 ProcessNativeEncodedText(void*,u32,const u8*,u32,u32);
 
 void InitializeNativeDetailCaptionPanel(void) __asm__("CoreRegion_00045B04");
+static inline u32 FillControl(u32 halfwords)
+{
+    return halfwords | 0x01000000;
+}
+
+static inline void ClearNativeTiles(void *destination,u32 halfwords)
+{
+    u16 zero;
+    void *target;
+    u16 *source = &zero;
+
+    *source = 0;
+    target = destination;
+    CopyNativeHalfwords(&zero, target, FillControl(halfwords));
+}
+
 void InitializeNativeDetailCaptionPanel(void)
 {
-    register u8 *context asm("r0");
-    void *resource;
-    void *header;
-    u8 *graphics;
-    u8 *planes;
-    u8 *display;
-    u16 *output;
-    u32 columns;
-    u32 rows;
-    u32 text_origin;
-    u16 zero;
-    u16 *zero_target;
-    void *text_context;
-    const u8 *caption_root;
-    const u8 *caption;
-    context = gNativeDetailContext;
-    resource = *(void **)(context+148);
-    header = *(void **)(context+144);
-    graphics = gNativeMenuGraphics;
-    /* Original full graphics object precedes its W24 load. */
-    planes = *(u8 **)(graphics+24);
-    ConfigureNativeMenuWindow(6,12,resource,header,
-        planes,planes+120,planes+240,planes+360,
+    ConfigureNativeMenuWindow(6,12,*(void **)(gNativeDetailContext+148),*(void **)(gNativeDetailContext+144),
+        gNativeMenuGraphics.planes,gNativeMenuGraphics.planes +120,gNativeMenuGraphics.planes+240,gNativeMenuGraphics.planes+360,
         7,7,15,4,7,7,15,4,15,4);
     SnapshotNativeWindowRectangle(6);
-    display = gNativeMenuDisplay;
-    output = *(u16 **)(display+480);
-    columns = display[496];
-    rows = display[497];
-    DrawNativeTextFrame(output,columns,rows,0x800,columns,13,3,11);
+    DrawNativeTextFrame(gNativeMenuDisplay.frame,gNativeMenuDisplay.columns,gNativeMenuDisplay.rows,
+        0x800,gNativeMenuDisplay.columns,13,3,11);
     WriteNativeTilePairs(6,NativeLayerCell(6,1,1,1),0x24f,13,0xb000);
-    zero_target = &zero;
-    /* Actual store target is formed before the zero; call uses &zero afresh. */
-    *zero_target = 0;
-    CopyNativeHalfwords(&zero,(void *)0x0600c9e0,0x010001e0);
-    /* Fresh context after the opaque writer/fill helpers. */
-    context = gNativeDetailContext;
-    text_context = context+0xc4c;
-    text_origin = 0x0600ca20;
-    caption_root = gNativeCaptionResources;
-    /* Original ROM root precedes the separate +172 pointer-field load. */
-    caption = *(const u8 * const *)(caption_root+172);
-    ProcessNativeEncodedText(text_context,text_origin,caption,5,1);
+    ClearNativeTiles((void *)0x0600c9e0,0x1e0);
+    ProcessNativeEncodedText(gNativeDetailContext+0xc4c,0x0600ca20,
+        gNativeCaptionResources.caption,5,1);
 }

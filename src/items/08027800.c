@@ -20,10 +20,12 @@ extern u8 InspectEquipmentMode0(const void *unit, u16 item_id, u8 slot);
 
 /* Declaration-only linkage to the existing exact Thumb helper. */
 
-
-
-/* Build the eligible equipment choices and preserve caller-initialized flags. */
 void BuildEligibleEquipmentChoices(struct ItemListContext *) asm("Source52_00027800");
+static inline u8 VisibleCount(s32 choice_count)
+{
+    return (u8)choice_count;
+}
+
 void BuildEligibleEquipmentChoices(struct ItemListContext *context)
 {
     u8 empty_slot = 0;
@@ -58,12 +60,10 @@ void BuildEligibleEquipmentChoices(struct ItemListContext *context)
         }
     }
     {
-        s32 visible_count = choice_count;
-        asm("" : "+r" (visible_count));
+        s32 visible_count = VisibleCount(choice_count);
         list->count = choice_count;
         if (list->count <= 5) {
-            list->visible_count = visible_count;
-            /* Preserve the original zero-count predecessor lookup. */
+            list->visible_count = choice_count = visible_count;
             list->layout = gSmallListLayouts[list->count - 1];
         }
     }

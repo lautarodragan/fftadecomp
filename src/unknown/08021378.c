@@ -17,7 +17,6 @@ u32 ScanRecordRange(struct TreeNode *node, struct RangeScan *scan)
     u32 result;
     CopyRangeNodeWords(node, &words.record, &words.key);
     record = words.record;
-    /* Preserve the first samples separately from later explicit reads. */
     first_limit = *(volatile u16 *)&scan->limit;
     record_order = record->order;
     if (first_limit <= record_order) {
@@ -47,10 +46,10 @@ mark:
     goto finished;
 advance_cursor:
     {
-        register struct Record *advance __asm__("r1") = *(struct Record *volatile *)&words.record;
+        struct Record *advance = *(struct Record *volatile *)&words.record;
         extent = advance->extent;
         order = advance->order;
-        scan->cursor = extent + order;
+        scan->cursor = advance->extent + order;
     }
 keep_going:
     result = 1;

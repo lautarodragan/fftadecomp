@@ -11,6 +11,8 @@ extern void TickCurve(Curve *) __asm__("TickCurve");
 extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
 extern void DestroyObject(void *) __asm__("DestroyObject");
+extern const u16 data_08504D8C[];
+
 u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
 {
     switch(*event) {
@@ -19,21 +21,21 @@ u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
         break;
     case 1:
         break;
-    case 256: {
-        u16 remaining=--work->counter;
-        if(!remaining) {
+    case 256:
+        if(--work->counter==0) {
             InitCurve(&work->curve,136,172,7);
-            work->object=CreateObject((const void *)ADDRESS_08504D8C,3,120,(s16)work->curve.value,779,8,remaining,remaining);
+            work->object=CreateObject(data_08504D8C,3,120,(s16)work->curve.value,779,8,0,0);
             ++*event;
         }
         break;
-    }
     case 257: {
         u32 phase=work->counter&3;
-        u16 y=work->curve.value;
-        if(phase==1) y=((u32)y<<16)+0x00020000U>>16;
-        else if(phase==3) y=((u32)y<<16)+0xFFFE0000U>>16;
-        SetPosition(work->object,({u32 x=120; __asm__("" : "+r" (x)); x;}),(s16)y,0);
+        s16 y=work->curve.value;
+        s16 x=120;
+
+        if(phase==1) y+=2;
+        else if(phase==3) y-=2;
+        SetPosition(work->object,x,y,0);
         TickCurve(&work->curve);
         if(work->counter<=7) ++work->counter;
         else {

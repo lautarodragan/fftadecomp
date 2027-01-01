@@ -12,3 +12,7 @@
 .thumb_set Position, 0x080dd749
 .global Predicate
 .thumb_set Predicate, 0x080dd581
+.global data_0839C410
+.set data_0839C410, 0x0839c410
+.global data_0839C428
+.set data_0839C428, 0x0839c428

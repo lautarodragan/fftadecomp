@@ -1,7 +1,6 @@
-#define ADDRESS_03000940 0x03000940
+#include "abi/upstream/shubshub/control_flags.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
+#define SHADOW g_control_flags_03000940
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *actor;u8 unknown08[12];short definition;u16 variant;u8 unknown18[4];};
 struct ChildEvent {u16 phase,unknown02;void *record;u8 unknown08[12];u16 ordinal,unwritten22;u8 unknown18[4];};
@@ -24,93 +23,62 @@ extern u32 ReadDisplayHighMaskWord(u8);
 
 
 s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E6590");
-s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+static inline u32 IsTaskActive(TaskNode *task)
+{
+ if(task) return 1;
+ return 0;
+}
+
+s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct ChildEvent child;
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- u32 phase;
- phase=event->phase;
- switch((s32)phase) {
+
+ switch(event->phase) {
  case 0: {
-  u16 variant;void *actor;u8 count;
-  variant=event->variant;work->variant=(u8)variant;
-  actor=event->actor;work->actor=actor;
+  u8 count;
+
+  work->variant=event->variant;
+  work->actor=event->actor;
   count=6;
-  if((u8)variant!=0)count=0;
-  work->opening=CreateDefinitionEffectTask(actor,gOpeningSequence,count,1,(const void *)phase,parent);
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->actor,gOpeningSequence,count,1,0,parent);
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  TaskNode *opening;u32 count,pair;volatile u8 *display;
-  u32 returned_mask;
-  u32 first_working;
-  register u32 stored_mask __asm__("r0");
-  u32 all;
-  opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
-  if(opening!=0)break;
-  count=CountDefinitionTargets(work->actor,0);work->count=count;
-  if((u8)count==0){event->phase=2;break;}
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  work->count=CountDefinitionTargets(work->actor,0);
+  if(work->count==0) {event->phase=2;break;}
   work->delay=1;
-  returned_mask=ReadDisplayLowMaskWord(3);
-  display=(volatile u8 *)ADDRESS_03000940;all=63;
-  first_working=all&~returned_mask;
-  stored_mask=first_working;
-  /* These three byte reads occur in the original before their stores.
-   * Only these shadow accesses are observable; the task payload is ordinary RAM. */
-  (void)display[66];display[66]=stored_mask;
-  pair=ReadDisplayLowMaskWord(2);
-  pair|=ReadDisplayLowMaskWord(3);
-  stored_mask=all&~pair;
-  (void)display[67];display[67]=stored_mask;
-  returned_mask=ReadDisplayLowMaskWord(2);
-  all&=~returned_mask;
-  (void)display[68];display[68]=all;
-  ++event->phase;break;
- }
+  SHADOW.winin_lo=63&~ReadDisplayLowMaskWord(3);
+  SHADOW.winin_hi=63&~(ReadDisplayLowMaskWord(2)|ReadDisplayLowMaskWord(3));
+  SHADOW.winout_lo=63&~ReadDisplayLowMaskWord(2);
+  ++event->phase;
+  break;
  case 257: {
-  register TaskNode **children __asm__("r6")=work->children;
-  u32 slot,pointer_snapshot,raw_ordinal;u8 ordinal;
-  TaskNode *created;u32 slot_offset;
-  register u32 slot_address __asm__("r4");
-  PollDefinitionTaskArray(children,2);
-  if(--work->delay!=0)break;
-  /* Snapshot the actual full pointer before the opaque lookup/spawn.
-   * The original derives a 0/1 slot with NEG/OR/unsigned bit31. */
-  pointer_snapshot=(u32)work->children[0];
-  slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
+  u32 slot;
+
+  PollDefinitionTaskArray(work->children,2);
+  if(--work->delay!=0) break;
+  slot=IsTaskActive(work->children[0]);
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   child.ordinal=work->ordinal;
-  created=CreateDefinitionTask(gChildEntry,64,&child,parent);
-  slot_offset=slot<<2;
-  slot_address=(u32)children+slot_offset;
-  *(TaskNode **)slot_address=created;
+  work->children[slot]=CreateDefinitionTask(gChildEntry,64,&child,parent);
   work->delay=68;
-  raw_ordinal=work->ordinal+1;
-  work->ordinal=raw_ordinal;
-  /* Actual LOW8 working value compared with fresh stored count. */
-  ordinal=(u8)raw_ordinal;
-  if(ordinal==work->count)++event->phase;
+  work->ordinal++;
+  if(work->ordinal==work->count) ++event->phase;
   break;
  }
- case 258: {
-  u32 mask;volatile u16 *display;
-  register u32 previous __asm__("r1");
-  register u32 filter __asm__("r0");
-  if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
-  mask=ReadDisplayHighMaskWord(2);
-  display=(volatile u16 *)ADDRESS_03000940;
-  previous=*display;
-  previous&=~mask;*display=previous;
-  mask=ReadDisplayHighMaskWord(3);
-  previous=*display;
-  previous&=~mask;
-  filter=0x9fff;
-  *display=previous&filter;
-  event->phase=2;break;
- }
+ case 258:
+  if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
+  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~ReadDisplayHighMaskWord(3);
+  SHADOW.display&=0x9fff;
+  event->phase=2;
+  break;
  }
  return 0;
 }

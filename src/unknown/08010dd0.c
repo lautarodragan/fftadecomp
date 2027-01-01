@@ -1,7 +1,3 @@
-/* Advance each original sprite slot, unlink stopped entries, then update cells.
- * The unlink context operand preserves the actual post-callback pointer phase;
- * it emits no instructions. Selectors and later flags read the array entry.
- */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -25,42 +21,46 @@ struct SpriteRuntime {
     struct SpriteEntry *entries;
 };
 extern struct SpriteRuntime data_02009170;
-
-#define SPRITE_RUNTIME (*(struct SpriteRuntime *)(&data_02009170))
 extern u32 RetailCall_08010afc(struct SpriteEntry *);
 extern void RetailCall_08010d2c(struct SpriteEntry *);
+
+static inline void UnlinkSpriteEntry(void *pointer)
+{
+    struct SpriteEntry *entry = pointer;
+    struct SpriteEntry **head = 0;
+    struct SpriteEntry *previous;
+    struct SpriteEntry *next;
+
+    switch (entry->list) {
+    case 0: head = &data_02009170.list0; break;
+    case 1: head = &data_02009170.list1; break;
+    case 2: head = &data_02009170.list2; break;
+    case 3: head = &data_02009170.list3; break;
+    }
+    previous = entry->previous;
+    next = entry->next;
+    if (previous)
+        previous->next = next;
+    else
+        *head = next;
+    if (next)
+        next->previous = previous;
+    entry->active = 0;
+}
+
 void CoreFrontier_00010DD0(void)
 {
-    struct SpriteEntry *entry = SPRITE_RUNTIME.entries;
-    int remaining = SPRITE_RUNTIME.count;
+    struct SpriteEntry *entry = data_02009170.entries;
+    int remaining = data_02009170.count;
+
     do {
-        if (entry->active) {
-            if (RetailCall_08010afc(entry) == 0) {
-                register struct SpriteEntry *unlinked asm("r3") = entry;
-                struct SpriteEntry **head;
-                struct SpriteEntry *previous;
-                struct SpriteEntry *next;
-                head = 0;
-                switch (entry->list) {
-                case 0: head = &SPRITE_RUNTIME.list0; break;
-                case 1: head = &SPRITE_RUNTIME.list1; break;
-                case 2: head = &SPRITE_RUNTIME.list2; break;
-                case 3: head = &SPRITE_RUNTIME.list3; break;
-                }
-                previous = unlinked->previous;
-                next = unlinked->next;
-                if (previous)
-                    previous->next = next;
-                else
-                    *head = next;
-                if (next)
-                    next->previous = previous;
-                unlinked->active = 0;
-            }
+        do { if (entry->active) {
+            if (RetailCall_08010afc(entry) == 0)
+                UnlinkSpriteEntry(entry);
             if ((entry->flags & 6) == 0)
                 RetailCall_08010d2c(entry);
         }
-        ++entry;
+        ++entry; } while (0);
         --remaining;
     } while (remaining > 0);
 }

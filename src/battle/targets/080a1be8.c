@@ -42,35 +42,28 @@ s32 StepBattleDirectionChoice(
 s32 StepBattleDirectionChoice(
     DirectionChoice *choice, u32 input)
 {
-    unsigned pressed = (u16)input;
+    u16 pressed = input;
     s16 screen_x, screen_y;
-    s32 old_direction, next_direction;
-    unsigned first_mask;
+    s32 next_direction, old_direction;
+    u32 first_mask;
     int index;
-    int countdown;
-    void *node;
 
-    ProjectDirectionCoordinates((s16)choice->x,
-        (s16)choice->height, (s16)choice->y,
-        &screen_x, &screen_y);
-    screen_x = (s16)(screen_x - 4);
-    screen_y = (s16)(screen_y - 8);
+    ProjectDirectionCoordinates(choice->x, choice->height, choice->y, &screen_x, &screen_y);
+    screen_x -= 4;
+    screen_y -= 8;
     if (choice->draw_enabled != 0) {
         for (index = 0; index < 4; ++index) {
-            const void *list = DirectionIndicatorLists[index];
-            DrawDirectionIndicator(list, screen_x, screen_y, 0,
+            DrawDirectionIndicator(DirectionIndicatorLists[index], screen_x, screen_y, 0,
                 0, 0, 0, 0, index == (s8)choice->direction ? (s8)choice->animation_offset : 0, 0, 0);
         }
     }
     next_direction = (s8)choice->direction;
     first_mask = pressed & DIRECTION_CHOICE_DOWN;
-    /* This first directional condition precedes the preserved old snapshot. */
     old_direction = next_direction;
     if (first_mask) next_direction = 0;
     if (pressed & DIRECTION_CHOICE_LEFT) next_direction = 1;
     if (pressed & DIRECTION_CHOICE_UP) next_direction = 2;
     if (pressed & DIRECTION_CHOICE_RIGHT) next_direction = 3;
-
     /* Confirmation precedes both cancellation and a pending direction write.
      * The final direction load is after the observable helper calls. */
     if (pressed & DIRECTION_CHOICE_CONFIRM) {
@@ -79,9 +72,8 @@ s32 StepBattleDirectionChoice(
         return (s8)choice->direction;
     }
     if (pressed & DIRECTION_CHOICE_CANCEL) {
-        node = choice->node;
-        if (node != 0) {
-            ApplyDirectionToNode(node, 0, (s8)choice->initial_direction, 0);
+        if (choice->node != 0) {
+            ApplyDirectionToNode(choice->node, 0, (s8)choice->initial_direction, 0);
             choice->direction = choice->initial_direction;
         }
         PlayDirectionSound(104);
@@ -90,32 +82,19 @@ s32 StepBattleDirectionChoice(
     }
     if (next_direction != old_direction) {
         PlayDirectionSound(109);
-        choice->direction = (u8)next_direction;
-        node = choice->node;
-        if (node != 0)
-            ApplyDirectionToNode(node, 0, (s8)choice->direction, 0);
+        choice->direction = next_direction;
+        if (choice->node != 0)
+            ApplyDirectionToNode(choice->node, 0, (s8)choice->direction, 0);
     }
-    countdown = choice->countdown - 1;
-    choice->countdown = countdown;
-    if ((s8)countdown < 0) {
-        unsigned step = choice->animation_step;
-        int offset;
-        register unsigned previous_offset asm ("r7");
-        /* Current step is the actual fullword input of the reversal. */
-        asm ("" : "+r" (step));
-        previous_offset = choice->animation_offset;
-        offset = step + previous_offset;
-        choice->animation_offset = offset;
-        if ((s8)step > 0) {
-            if ((s8)offset > 3) {
-                unsigned reversal;
+    choice->countdown--;
+    if ((s8)choice->countdown < 0) {
+        choice->animation_offset += choice->animation_step;
+        if ((s8)choice->animation_step > 0) {
+            if ((s8)choice->animation_offset > 3) {
                 choice->animation_offset = 2;
-                reversal = step | 255;
-                /* Fullword reversal is the actual byte-store source. */
-                asm ("" : "+r" (reversal));
-                choice->animation_step = reversal;
+                choice->animation_step = -1;
             }
-        } else if ((s8)offset < 0) {
+        } else if ((s8)choice->animation_offset < 0) {
             choice->animation_offset = 0;
             choice->animation_step = 1;
         }

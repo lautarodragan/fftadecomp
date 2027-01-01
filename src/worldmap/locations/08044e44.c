@@ -8,39 +8,24 @@ void CoreRegion_00044E44(u8 slot)
 {
     u8 neighbors[4];
     u8 filtered[4];
-    TrackedLocation *state;
+    TrackedLocation *state = (TrackedLocation *)(gLocationContext + 0x7b8 + 52 * slot);
     PersistentLocation *persistent;
-    PolicyWord initial_flags;
-    u16 mode_source;
-    u32 mode;
-    register u8 chosen asm("r0");
     u8 count;
 
-    state = (TrackedLocation *)(gLocationContext + 0x7b8 + 52 * slot);
-    if (gSaveData[0x2fbb] & 1)
-        goto none;
-    persistent = (PersistentLocation *)(gSaveData + 0x2e2e + 6 * slot);
-    mode_source = state->flags.raw;
-    mode = ((u32)mode_source << 22) >> 28;
-    initial_flags.raw = mode_source;
-    switch (mode) {
-    case 3: {
-        u8 random_index;
-        count = EnumerateLocationNeighbors(state->current_location, neighbors);
-        if (count == 0)
+    if (gSaveData[0x2fbb] & 1) 
             goto none;
-        random_index = UnsignedRemainder((u8)NextRandom15(), count);
-        chosen = neighbors[random_index];
-        /* Retain the actual selected byte at this predecessor's definition;
-         * it feeds the real shared next_location store. No emitted code. */
-        asm("" : "+r"(chosen));
-        goto selected;
-    }
+    persistent = (PersistentLocation *)(gSaveData + 0x2e2e + 6 * slot);
+    switch (state->flags.bits.mode) {
+    case 3:
+        count = EnumerateLocationNeighbors(state->current_location, neighbors);
+        if (count == 0) goto none;
+        state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+        state->position_state = 0;
+        break;
     case 1:
         state->route_count = FindLocationRoute(state->current_location,
                                  gLocationContext[0x7bc], state->route_bytes);
-        if (state->route_count == 0)
-            goto none;
+        if (state->route_count == 0) goto none;
         state->next_location = state->route_bytes[1];
         state->position_state = 0;
         break;
@@ -55,8 +40,7 @@ void CoreRegion_00044E44(u8 slot)
                 state->position_state = 255;
             }
         } else {
-            initial_flags.bits.mode = 0;
-            state->flags.raw = initial_flags.raw;
+            state->flags.bits.mode = 0;
             persistent->first.bits.mode = 0;
             persistent->second.bits.mode = 0;
             state->position_state = 255;
@@ -73,52 +57,39 @@ void CoreRegion_00044E44(u8 slot)
                 state->position_state = 255;
             }
         } else {
-            u8 random_index;
-            initial_flags.bits.mode = 3;
-            state->flags.raw = initial_flags.raw;
+            state->flags.bits.mode = 3;
             persistent->first.bits.mode = 3;
             persistent->second.bits.mode = 0;
             count = EnumerateLocationNeighbors(state->current_location, neighbors);
-            if (count == 0)
-                goto none;
-            random_index = UnsignedRemainder((u8)NextRandom15(), count);
-            chosen = neighbors[random_index];
-            goto selected;
+            if (count == 0) 
+            goto none;
+            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+            state->position_state = 0;
         }
         break;
     case 5: {
         u8 associated;
+        u32 random_value;
+        u8 *cursor;
         u8 filtered_count;
         u8 index;
-        u8 random_index;
-        u32 random_value;
-        u8 *filtered_cursor;
+
         count = EnumerateLocationNeighbors(state->current_location, neighbors);
-        if (count == 0)
-            goto none;
+        if (count == 0) goto none;
         associated = ResolveAssociatedLocation(persistent->association.bits.index);
         if (associated == state->current_location) {
-            u8 direct_index;
-            u32 selected_neighbor;
-            direct_index = UnsignedRemainder((u8)NextRandom15(), count);
-            /* The LDRB defines a full word; STRB later consumes its low byte.
-             * Keep this real source value at its predecessor boundary. */
-            selected_neighbor = neighbors[direct_index];
-            asm("" : "+r"(selected_neighbor));
-            chosen = selected_neighbor;
-            goto selected;
+            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+            state->position_state = 0;
+            return;
         }
         index = 0;
         filtered_count = index;
         for (; index < count; index++) {
-            u8 *neighbor_pointer;
-            u8 neighbor;
-            u8 loop_associated;
-            neighbor_pointer = &neighbors[index];
-            neighbor = *neighbor_pointer;
-            loop_associated = ResolveAssociatedLocation(persistent->association.bits.index);
-            if ((u8)AreLocationsAdjacent(neighbor, loop_associated)) {
-                filtered[filtered_count] = *neighbor_pointer;
+            u8 neighbor = neighbors[index];
+            u8 current = ResolveAssociatedLocation(persistent->association.bits.index);
+
+            if ((u8)AreLocationsAdjacent(neighbor, current)) {
+                filtered[filtered_count] = neighbors[index];
                 filtered_count++;
             }
         }
@@ -126,23 +97,16 @@ void CoreRegion_00044E44(u8 slot)
             goto choose_filtered;
 none:
         state->position_state = 255;
-        goto done;
+        return;
 choose_filtered:
         random_value = NextRandom15();
-        filtered_cursor = filtered;
-        /* Actual cursor definition follows random generation and precedes
-         * remainder; it survives that call, then advances to the chosen byte. */
-        random_index = UnsignedRemainder((u8)random_value, filtered_count);
-        filtered_cursor += random_index;
-        chosen = *filtered_cursor;
-        goto selected;
+        cursor = filtered;
+        cursor += (u8)UnsignedRemainder((u8)random_value, filtered_count);
+        state->next_location = *cursor;
+        state->position_state = 0;
+        break;
     }
     case 0:
         goto none;
     }
-done:
-    return;
-selected:
-    state->next_location = chosen;
-    state->position_state = 0;
 }

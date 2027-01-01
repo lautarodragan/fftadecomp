@@ -1,6 +1,5 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *actor;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
 struct ChildEvent {u32 unknown00;void *record;u8 unknown08[12];u16 selector,ordinal;u8 unknown18[4];};
@@ -25,135 +24,97 @@ extern void *GetDefinitionTargetRecord(void *,u8);
 extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
 extern u32 PollDefinitionRecord(void *);
 extern u32 ReadDisplayHighMaskWord(u8);
-extern u8 DisplayBytesView[] __asm__("Import_080E87C0_DisplayBytes");
 extern const u8 gOpeningCounts[],gModelResource[],gMotionSequence[],gSpawnDelays[],gChildEntry[];
 extern const void *const gOpeningSequences[];
 s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E87C0");
-s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+static inline u32 IsTaskActive(TaskNode *task)
 {
- register TaskNode *parent __asm__("r8")=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- s32 phase;
+ if(task) return 1;
+ return 0;
+}
+
+s32 AdvanceAuthoredSpecialRecordTargetSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
+{
  struct ChildEvent child;
- /* Capture every incoming value before the phase uses the old R1 home. */
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- switch(phase) {
+
+ switch(event->phase) {
  case 0: {
-  u32 raw_definition;
-  s32 signed_definition;
-  u32 mode,variant,selector,address;
-  u8 count;void *actor;
-  const u8 *counts_base;
-  const void *sequence;
-  raw_definition=(u16)event->definition;
-  /* The original unsigned snapshot precedes a distinct signed memory read. */
-  signed_definition=event->definition;
-  if(signed_definition!=233) {
-   u32 selector_working=raw_definition;
-   /* This native working copy dies at the byte store, before ABI setup. */
-   selector_working-=30;
-   work->selector=selector_working;work->special=phase;mode=1;
+  u32 mode;
+  u8 count;
+
+  if(event->definition!=233) {
+   work->selector=event->definition-30;
+   work->special=0;
+   mode=1;
   } else {
-   work->selector=phase;work->special=1;mode=0;
+   work->selector=0;
+   work->special=1;
+   mode=0;
   }
-  variant=event->variant;work->variant=variant;
-  actor=event->actor;work->actor=actor;
-  counts_base=gOpeningCounts;
-  selector=work->selector;address=selector+(u32)counts_base;
-  count=*(const u8 *)address;
-  if((u8)variant!=0)count=0;
-  sequence=gOpeningSequences[selector];
-  work->opening=CreateDefinitionEffectTask(actor,sequence,count,mode,0,parent);
+  work->variant=event->variant;
+  work->actor=event->actor;
+  count=gOpeningCounts[work->selector];
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->actor,gOpeningSequences[work->selector],count,mode,0,parent);
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  TaskNode *opening;
-  u32 zero_word,mask,value;
-  u8 *display,*byte68,*byte69;
-  opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
-  if(opening!=0)break;
-  zero_word=(u32)opening;
-  PlaceDefinitionResource(gModelResource,1,3,0,(s32)zero_word,zero_word);
-  mask=ReadDisplayLowMaskWord(3);
-  display=(u8 *)DisplayBytesView;
-  value=63;
-  value&=~mask;
-  byte68=display+68;
-  (void)*(volatile u8 *)byte68;*byte68=value;
-  byte69=display+69;
-  (void)*(volatile u8 *)byte69;*byte69=63;
-  {
-   u32 shadow=*(u16 *)display;
-   register u32 enable_mask __asm__("r2");
-   register u32 working __asm__("r0");
-   enable_mask=0x8000;
-   __asm__("" : "+r"(enable_mask));
-   working=enable_mask;
-   /* E88C4 retires the actual R2 mask after its copy to working/R0.
-    * Express that original full-word definition in C.  The input-only
-    * annotation observes this initialized physical value; it neither
-    * creates a value nor invents a callee argument or memory consumer. */
-   enable_mask=0;
-   __asm__("" : : "r"(enable_mask));
-   working|=shadow;*(u16 *)display=working;
-  }
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  PlaceDefinitionResource(gModelResource,1,3,0,0,0);
+  SHADOW.winout_lo=63&~ReadDisplayLowMaskWord(3);
+  SHADOW.winout_hi=63;
+  SHADOW.display|=0x8000;
   if(work->special!=0) {
-   u32 rejected=(u8)TestDefinitionActor(work->actor);
-   if(rejected!=0){event->phase=2;break;}
-   /* The actual captured LOW8 zero is the full eighth outgoing word. */
-   work->motion=CreateRecordMotion(work->actor,&work->record,0x8007,2,&work->ready,gMotionSequence,5,rejected,parent);
+   if((u8)TestDefinitionActor(work->actor)!=0) {event->phase=2;break;}
+   work->motion=CreateRecordMotion(work->actor,&work->record,0x8007,2,&work->ready,gMotionSequence,5,0,parent);
    ++event->phase;
   } else event->phase=259;
   break;
- }
  case 257:
-  if(work->ready==0)break;
-  QueryRecordBoundary(work->actor);work->ordinal=4;++event->phase;
-  break;
- case 258:
-  if(work->ordinal!=0 && --work->ordinal!=0)break;
-  if((u8)QueryDefinitionReadiness()!=0)break;
+  if(work->ready==0) break;
+  QueryRecordBoundary(work->actor);
+  work->ordinal=4;
   ++event->phase;
   break;
- case 259: {
-  u32 count=CountDefinitionTargets(work->actor,0);work->count=count;
-  if((u8)count==0)event->phase=2;
-  else {work->delay=1;++event->phase;}
+ case 258:
+  if(work->ordinal!=0 && --work->ordinal!=0) break;
+  if((u8)QueryDefinitionReadiness()!=0) break;
+  ++event->phase;
   break;
- }
+ case 259:
+  work->count=CountDefinitionTargets(work->actor,0);
+  if(work->count==0) event->phase=2;
+  else {
+   work->delay=1;
+   ++event->phase;
+  }
+  break;
  case 260: {
-  TaskNode **children=work->children;
-  u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  u32 offset;
-  TaskNode *created;
-  PollDefinitionTaskArray(children,2);
-  if(--work->delay!=0)break;
-  pointer_snapshot=(u32)work->children[0];
-  slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
-  child.selector=work->selector;child.ordinal=work->ordinal;
+  u32 slot;
+
+  PollDefinitionTaskArray(work->children,2);
+  if(--work->delay!=0) break;
+  slot=IsTaskActive(work->children[0]);
+  child.selector=work->selector;
+  child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,52,&child,parent);
-  offset=slot<<2;
-  *(TaskNode **)((u8 *)children+offset)=created;
+  work->children[slot]=CreateDefinitionTask(gChildEntry,52,&child,parent);
   work->delay=gSpawnDelays[work->selector];
-  raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
-  shifted_ordinal=raw_ordinal<<24;
-  ordinal=shifted_ordinal>>24;
-  if(ordinal==work->count)++event->phase;
+  work->ordinal++;
+  if(work->ordinal==work->count) ++event->phase;
   break;
  }
- case 261: {
-  u32 mask;u16 *display,value;
-  if(work->special!=0 && (u8)PollDefinitionRecord(work->record)==0)break;
-  if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
-  mask=ReadDisplayHighMaskWord(3);display=(u16 *)DisplayBytesView;
-  value=*display;value&=~mask;value&=0x7fff;*display=value;
+ case 261:
+  if(work->special!=0 && (u8)PollDefinitionRecord(work->record)==0) break;
+  if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
+  SHADOW.display&=~ReadDisplayHighMaskWord(3);
+  SHADOW.display&=0x7fff;
   event->phase=2;
   break;
- }
  }
  return 0;
 }

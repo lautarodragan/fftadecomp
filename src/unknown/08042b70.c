@@ -10,14 +10,13 @@ void BindMenuRowContent(u32 identifier,u32 row,void *buffer,u8 *definition,void 
  u16 content_id=identifier;
  u16 row_index=row;
  u8 content_kind=kind;
- void *scratch=gTextScratch;
- register void *caption asm("r4");
- if(content_kind==0) LoadMenuIconKind0(scratch,content_id);
- else if(content_kind==1) LoadMenuIconKind1(scratch,(u8)content_id);
- CopyTiles(scratch,buffer,64);
- caption=*(void **)(*(u8 **)(definition+24)+20*row_index+8);
+ void *work_buffer=gTextScratch;
+ if(content_kind==0) LoadMenuIconKind0(work_buffer,content_id);
+ else if(content_kind==1) LoadMenuIconKind1(work_buffer,(u8)content_id);
+ CopyTiles(work_buffer,buffer,64);
+ work_buffer=*(void **)(*(u8 **)(definition+24)+20*row_index+8);
  if(enabled!=0)
-  DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,caption,0,1);
+  DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,work_buffer,0,1);
  else
-  DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,caption,1,1);
+  DrawText(gSceneContext+0xc4c,(u8 *)buffer+128,work_buffer,1,1);
 }

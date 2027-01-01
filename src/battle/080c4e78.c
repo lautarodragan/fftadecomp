@@ -46,164 +46,66 @@ s32 ChooseBattlePositionAwayFromUnitCluster(struct DistantPositionChoice *)
     __asm__("CoreRegion30_000C4E78");
 s32 ChooseBattlePositionAwayFromUnitCluster(struct DistantPositionChoice *choice)
 {
-    /* NativeSP0..51 is thirteen32-bit recordaddressslots. The collector
-     * has no bound argument; originalcaller capacity remains a precondition. */
     struct PositionChoiceActor *actor_records[13];
-    s32 i,candidate_rejected;
-    /* Original spill sequence follows these real scalar lifetimes: Y, center
-     * pair, center_distance, radius, best_center_distance, actor actor_count, candidate actor_count. */
-    u16 y,cluster_center_x,cluster_center_y,center_distance,search_radius,best_center_distance;
-    s32 actor_count,candidate_count;
-    u32 x;
-    s32 radius_random_value;
+    s16 x,y,cluster_center_x,cluster_center_y,center_distance,search_radius,best_center_distance;
+    s32 i,actor_count,candidate_count;
     struct PositionCandidate *candidates;
+
     actor_count=CollectBattleUnitRecordAddresses(choice->actor->scene,actor_records);
     x=0;
-    {
-        s32 initial_y=0;
-        y=initial_y;
-        /* The same real initialized word is published as Y before serving
-         * the entry comparison; its short working phase ends at that test. */
-        if(initial_y<actor_count) {
-            struct PositionChoiceActor **actor_cursor=actor_records;
-            register s32 remaining asm("r4");
-            remaining=actor_count;
-            do {
-                s32 has_flag12=UnitFlagHalfwordHasBit12((*actor_cursor)->unit);
-                if((u8)has_flag12) {
-                    struct PositionChoiceActor *actor=*actor_cursor;
-                    choice->x=actor->unit->x;
-                    choice->y=actor->unit->y;
-                    choice->direction=actor->unit->direction;
-                } else {
-                    struct PositionChoiceUnit *unit=(*actor_cursor)->unit;
-                    x=(u16)(x+unit->x);
-                    {
-                        u32 y_field=unit->y;
-                        u32 prior_y=y;
-                        /* Native reloads the old sum after observing the byte;
-                         * retain that real independent working-value phase. */
-                        y=y_field+prior_y;
-                    }
-                }
-                actor_cursor++;
-                remaining--;
-            } while(remaining!=0);
+    y=0;
+    for(i=0;i<actor_count;i++) {
+        if((u8)UnitFlagHalfwordHasBit12(actor_records[i]->unit)) {
+            choice->x=actor_records[i]->unit->x;
+            choice->y=actor_records[i]->unit->y;
+            choice->direction=actor_records[i]->unit->direction;
+        } else {
+            x+=actor_records[i]->unit->x;
+            y+=actor_records[i]->unit->y;
         }
     }
     if(actor_count>1) {
         candidate_count=0;
         candidates=AllocateGlobalPoolBytes(1024);
-        cluster_center_x=(s16)x/(actor_count-1);
-        cluster_center_y=(s16)y/(actor_count-1);
+        cluster_center_x=x/(actor_count-1);
+        cluster_center_y=y/(actor_count-1);
         search_radius=ReadMovementValue(choice->actor->unit)/10;
-        radius_random_value=(s16)NextRandom15();
-        {
-            s32 signed_limit=(s16)search_radius;
-            /* Retail retains the signed radius through division and modulo,
-             * then narrows only the final subtraction back to LOW16. */
-            search_radius=signed_limit-radius_random_value%((s16)(signed_limit/3)+1);
-        }
+        search_radius-=(s16)NextRandom15()%((s16)(search_radius/3)+1);
         best_center_distance=0;
-        for(y=0;(s16)y<=BATTLE_POSITION_GRID_MAX;) {
-            register s32 yWord asm("r8");
-            x=0;
-            yWord=(s32)((u32)y<<16);
-            /* Retail enters with the defined X=0, then tests at the backedge. */
-            do {
-                s32 available;
-                register s32 xWord asm("r6");
-                available=CanActorStopAtBattleTile(choice->actor,(s8)x,(s8)y);
-                xWord=(s32)((u32)x<<16);
-                /* Native defines this real X word after the availability call
-                 * and uses it through center_distance scans and the backedge. */
-                if(available) {
-                    s32 distance_word;
-                    s32 limit_word;
-                    s32 signed_distance;
-                    distance_word=(s32)((u32)(__builtin_abs((xWord>>16)-(s16)cluster_center_x)
-                            +__builtin_abs((yWord>>16)-(s16)cluster_center_y))<<16);
-                    center_distance=(u32)distance_word>>16;
-                    limit_word=(s32)((u32)search_radius<<16);
-                    signed_distance=distance_word>>16;
-                    /* The original signed center_distance is observed before the
-                     * highword radius predicate and the lower-bound test. */
-                    if(distance_word<=limit_word) {
-                        s32 best_working_word=(s32)((u32)best_center_distance<<16);
-                        s32 signed_best=best_working_word>>16;
-                        s32 bestWord;
-                        /* Original derives the signed low comparand before
-                         * retaining the same full word across the unit scan. */
-                        bestWord=best_working_word;
-                        if(signed_distance>=signed_best) {
-                        candidate_rejected=0;
-                        for(i=0;i<actor_count;i++) {
-                            s32 has_flag12=UnitFlagHalfwordHasBit12(actor_records[i]->unit);
-                            /* These initialized coordinate words are the real
-                             * preserved operands at this callback's consumers;
-                             * do not keep separate signed projection caches. */
-                            asm("" : "+r" (xWord), "+r" (yWord));
-                            if(!(u8)has_flag12
-                               && __builtin_abs(actor_records[i]->unit->x-(xWord>>16))
-                                 +__builtin_abs(actor_records[i]->unit->y-(yWord>>16))<=BATTLE_CLUSTER_CLEARANCE) {
-                                goto next_grid_x;
-                            }
+        for(y=0;y<=BATTLE_POSITION_GRID_MAX;y++) {
+            for(x=0;x<=BATTLE_POSITION_GRID_MAX;x++) {
+                if(!CanActorStopAtBattleTile(choice->actor,(s8)x,(s8)y)) continue;
+                center_distance=__builtin_abs(x-cluster_center_x)+__builtin_abs(y-cluster_center_y);
+                if(center_distance<=search_radius && center_distance>=best_center_distance) {
+                    s32 rejected=0;
+
+                    for(i=0;i<actor_count;i++) {
+                        if(!(u8)UnitFlagHalfwordHasBit12(actor_records[i]->unit)
+                           && __builtin_abs(actor_records[i]->unit->x-x)
+                             +__builtin_abs(actor_records[i]->unit->y-y)<=BATTLE_CLUSTER_CLEARANCE) {
+                            rejected=1;
+                            break;
                         }
-                        /* Native rejected scans branch directly to the next
-                         * grid coordinate. This initialized completion flag
-                         * is observed only after all actor callbacks. */
-                        if(!candidate_rejected) {
-                            s32 tie_distance_word=(s32)((u32)center_distance<<16);
-                            /* This postscan working word survives the two point
-                             * stores and is then narrowed into the new best_center_distance. */
-                            if(tie_distance_word>bestWord)
-                                candidate_count=0;
-                            candidates[candidate_count].x=x;
-                            candidates[candidate_count].y=y;
-                            best_center_distance=(u32)tie_distance_word>>16;
-                            candidate_count++;
-                        }
-                                            }
+                    }
+                    if(!rejected) {
+                        if(center_distance>best_center_distance)
+                            candidate_count=0;
+                        candidates[candidate_count].x=x;
+                        candidates[candidate_count].y=y;
+                        best_center_distance=center_distance;
+                        candidate_count++;
                     }
                 }
-next_grid_x:
-                /* The same signed16 working word feeds all consumers and
-                 * the next-coordinate update, as in the native loop. */
-                {
-                    register s32 next_x_word asm("r0")=xWord+0x10000;
-                    x=(u32)next_x_word>>16;
-                }
-            } while((s16)x<=BATTLE_POSITION_GRID_MAX);
-            {
-                s32 next_y_word=yWord+0x10000;
-                /* Same original next-word phase as X, now for the row. */
-                y=(u32)next_y_word>>16;
             }
         }
         if(candidate_count) {
-            s16 selected_candidate;
-            selected_candidate=(s16)NextRandom15()%candidate_count;
-            {
-                u32 selected_x=candidates[selected_candidate].x;
-                u32 selected_y;
-                struct DistantPositionChoice *destination=choice;
-                destination->x=selected_x;
-                selected_y=candidates[selected_candidate].y;
-                destination->y=selected_y;
-                /* Original consumes the two observed bytes, not fresh reads
-                 * through the destination after publishing the pair. */
-                {
-                    s32 direction_x=(s8)(cluster_center_x-selected_x);
-                    choice->direction=ChooseBattleDisplacementDirection((s8)direction_x,
-                                                      (s8)(cluster_center_y-selected_y));
-                }
-            }
-            {
-                {
-                    u32 updated_flags=choice->flags|2;
-                    choice->flags=updated_flags;
-                }
-            }
+            s16 selected=(s16)NextRandom15()%candidate_count;
+
+            choice->x=candidates[selected].x;
+            choice->y=candidates[selected].y;
+            choice->direction=ChooseBattleDisplacementDirection(cluster_center_x-choice->x,
+                                                                cluster_center_y-choice->y);
+            choice->flags|=2;
         }
         ReleaseGlobalPoolAllocation(candidates);
     }

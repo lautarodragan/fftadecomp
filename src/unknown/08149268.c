@@ -1,23 +1,28 @@
 typedef unsigned char u8;
 
-/* Leave an inactive object untouched. Otherwise retain its high state bit
- * and clear the two observed transient bytes beside it. Volatile preserves
- * the retail routine's second state-byte read before the masked write.
- */
-void ClearActiveBattleObjectTransientState(volatile u8 *object)
-{
-    if (object[0x980] & 0x7f) {
-        int state;
-        int high_bit_mask;
+struct TransientState {
+    u8 transient : 7;
+    u8 persistent : 1;
+} __attribute__((packed));
+struct BattleObjectTransient {
+    u8 unknown_000[0x980];
+    struct TransientState state;
+    u8 unknown_981[3];
+    u8 transient_984;
+    u8 transient_985;
+};
 
-        /* Keep the retail address recomputation and second state read. */
-        __asm__ volatile("" : "+r" (object));
-        state = object[0x980];
-        /* Evaluate the signed mask after loading the observed state byte. */
-        high_bit_mask = -128;
-        high_bit_mask &= state;
-        object[0x980] = high_bit_mask;
-        object[0x984] = 0;
-        object[0x985] = 0;
-    }
+static inline void ClearTransientState(void *pointer)
+{
+    struct BattleObjectTransient *object = pointer;
+
+    object->state.transient = 0;
+    object->transient_984 = 0;
+    object->transient_985 = 0;
+}
+
+void ClearActiveBattleObjectTransientState(struct BattleObjectTransient *object)
+{
+    if (object->state.transient != 0)
+        ClearTransientState(object);
 }

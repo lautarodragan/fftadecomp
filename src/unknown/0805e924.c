@@ -1,8 +1,17 @@
 typedef unsigned char u8;
 typedef unsigned long u32;
-struct ChoiceTableView { u8 observed_prefix[0x1248]; void *entries[0]; };
-extern u8 *gMenuSelectionContext;
-
+struct ChoiceContext {
+    u8 unknown_0000[0x1199];
+    u8 field_1199;
+    u8 field_119a;
+    u8 unknown_119b;
+    u8 active;
+    u8 unknown_119d[13];
+    u8 first_row;
+    u8 unknown_11ab[0x9d];
+    void *entries[0];
+};
+extern struct ChoiceContext *gMenuSelectionContext;
 extern void ResetPanel(unsigned,unsigned,unsigned,unsigned);
 extern void SetupChoice(unsigned,unsigned);
 extern void ShowChoice(unsigned);
@@ -12,29 +21,34 @@ extern unsigned QueryChoice(unsigned);
 extern void ApplyChoice(void *);
 extern void FinishChoice(void);
 
-void StepMenuChoice(void) {
- if (gMenuSelectionContext[0x119c] == 0) {
+static inline void *GetChoiceEntry(unsigned index)
+{
+ return gMenuSelectionContext->entries[index];
+}
+
+void StepMenuChoice(void)
+{
+ do { if (gMenuSelectionContext->active == 0) {
   ResetPanel(0,0,30,10);
   SetupChoice(5,2);
   ShowChoice(5);
-  SetChoiceRows(gMenuSelectionContext+0x1248,gMenuSelectionContext[0x11aa]+2);
-  gMenuSelectionContext[0x119c]=1;
-  gMenuSelectionContext[0x119a]=9;
-  gMenuSelectionContext[0x1199]=1;
+  SetChoiceRows(gMenuSelectionContext->entries,gMenuSelectionContext->first_row+2);
+  gMenuSelectionContext->active=1;
+  gMenuSelectionContext->field_119a=9;
+  gMenuSelectionContext->field_1199=1;
  } else {
-  unsigned choice;
+  u8 choice;
+
   StepChoice(5,0);
-  choice=(u8)QueryChoice(5);
+  choice=QueryChoice(5);
   if (choice != 2) {
-   unsigned index=gMenuSelectionContext[0x11aa]+choice;
-   void *value;
-   __asm__("" : "+r"(index));
-   value=((struct ChoiceTableView *)gMenuSelectionContext)->entries[index];
-   if(value) ApplyChoice(value);
+   void *value=GetChoiceEntry(gMenuSelectionContext->first_row+choice);
+
+   if (value) ApplyChoice(value);
   }
-  gMenuSelectionContext[0x119c]=0;
-  gMenuSelectionContext[0x119a]=10;
-  gMenuSelectionContext[0x1199]=1;
+  gMenuSelectionContext->active=0;
+  gMenuSelectionContext->field_119a=10;
+  gMenuSelectionContext->field_1199=1;
   FinishChoice();
- }
+ } } while (0);
 }

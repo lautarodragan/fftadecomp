@@ -26,17 +26,14 @@ u16 *AppendUtf16String(u16 *destination, const u16 *source)
 #elif defined(STRING_COMPARE_UTF16)
 int CompareUtf16Strings(const u16 *left, const u16 *right)
 {
-    /* Keep both cursors in their incoming registers across loop iterations.
-     * The retail loop loads code units into r2/r3 without copying r0 first. */
-    register const u16 *left_cursor __asm__("r0") = left;
-    register const u16 *right_cursor __asm__("r1") = right;
     for (;;) {
-        u16 left_character = *left_cursor;
-        u16 right_character = *right_cursor;
+        u16 unused_character = *left;
+        u16 left_character = *left;
+        u16 right_character = *right;
         if (left_character > right_character) return 1;
-        ++right_cursor;
+        right++;
         if (left_character < right_character) return -1;
-        ++left_cursor;
+        left++;
         if (left_character == 0) return 0;
     }
 }
@@ -57,9 +54,6 @@ unsigned int Utf16StringLength(const u16 *text)
 #elif defined(STRING_SWAP_BYTE_PAIRS)
 void CopySwappedBytePairs(const u8 *source, u8 *destination, u16 byte_count)
 {
-    /* Retail counts down from the signed half-length to a 16-bit -1
-     * sentinel. Keep the write between the two source advances: source and
-     * destination may overlap. */
     signed short pair_index = (signed short)(((signed short)byte_count >> 1) - 1);
     if (pair_index != -1) {
         do {

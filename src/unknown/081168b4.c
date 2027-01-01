@@ -1,6 +1,7 @@
-#define ADDRESS_03000940 0x03000940
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct TaskNode TaskNode;typedef void (*TaskCallback)(TaskNode *,void *,void *);
+typedef struct TaskNode TaskNode;typedef void (*TaskCallback)(TaskNode *,void *,void *);
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
 struct PartialEvent {u8 untouched[28];};
 struct SequenceWork {u16 timer;u8 ordinal,count,variant;u8 untouched05[7];TaskNode *child;u32 untouched16;void *record;TaskNode *auxiliary,*palette,*opening;void *owner;TaskNode *motions[4],*stage;};
@@ -31,95 +32,79 @@ extern void AdvanceUninitializedPartialChild(TaskNode *,void *,void *);
 typedef char WorkSize[sizeof(struct SequenceWork)==60?1:-1];
 typedef char PartialEventSize[sizeof(struct PartialEvent)==28?1:-1];
 s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_001168B4");
-s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
  struct PartialEvent partial;
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- u32 phase;
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- switch((s32)phase){
- case 0:{
-  u16 variant=event->variant;
-  void *owner;
-  u32 nonzero;
-  u32 ordinal;
-  u32 advanced;
+
+ switch(event->phase) {
+ case 0: {
   u32 count;
-  work->variant=variant;owner=event->owner;work->owner=owner;
-  count=4;if((u8)variant!=0)count=0;
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,7,(const void *)phase,parent);
-  nonzero=ReadDefinitionTargetRowCount(work->owner);work->count=nonzero;
-  nonzero<<=24;
-  ordinal=0;
-  if(nonzero!=0){
-   do{
-    RefreshActorCurrentDirection(GetSelectedDefinitionRecord(work->owner,ordinal));
-    advanced=ordinal+1;ordinal=(u8)advanced;
-   }while(ordinal<work->count);
-  }
+  u8 ordinal;
+
+  work->variant=event->variant;
+  work->owner=event->owner;
+  count=4;
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequence,count,7,0,parent);
+  work->count=ReadDefinitionTargetRowCount(work->owner);
+  for(ordinal=0;ordinal<work->count;ordinal++)
+   RefreshActorCurrentDirection(GetSelectedDefinitionRecord(work->owner,ordinal));
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256:{
-  TaskNode *opening;
-  opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
-  if(opening!=0)break;
-  ConfigureDefinitionRecordResource(gResourceRecord,0,2,0,(u32)opening,(u32)opening);
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  ConfigureDefinitionRecordResource(gResourceRecord,0,2,0,0,0);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,2,4,0,parent);
-  work->timer=60;++event->phase;break;
- }
- case 257:
-  if(--work->timer!=0)break;
-  /* All fields of this original partial event remain unwritten. */
-  work->child=CreateTaskInCurrentGroup(AdvanceUninitializedPartialChild,364,&partial,parent);
-  ++event->phase;break;
- case 258:{
-  u32 mask;u16 *shadow;
-  u32 previous;
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;*shadow=previous&~mask;
-  work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
-  work->child=PollAndReleaseDefinitionChild(work->child);if(work->child!=0)break;
-  work->timer=1;++event->phase;break;
- }
- case 259:{
-  void *record;
-  if(--work->timer!=0)break;
-  record=GetDefinitionTargetRecord(work->owner,work->ordinal);work->record=record;
-  ApplyDefinitionCoordinateRectangle(ReadOptionalDefinitionObjectCell(record));
+  work->timer=60;
   ++event->phase;
-  /* The original continues into readiness and motion creation in the same call. */
- }
- case 260:{
-  TaskNode **children;
-  register u32 ordinal __asm__("r2");
-  u32 odd;
+  break;
+ case 257:
+  if(--work->timer!=0) break;
+  work->child=CreateTaskInCurrentGroup(AdvanceUninitializedPartialChild,364,&partial,parent);
+  ++event->phase;
+  break;
+ case 258:
+  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
+  if(work->auxiliary!=0) break;
+  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  work->palette=PollDefinitionPalette(work->palette);
+  if(work->palette!=0) break;
+  work->child=PollAndReleaseDefinitionChild(work->child);
+  if(work->child!=0) break;
+  work->timer=1;
+  ++event->phase;
+  break;
+ case 259:
+  if(--work->timer!=0) break;
+  work->record=GetDefinitionTargetRecord(work->owner,work->ordinal);
+  ApplyDefinitionCoordinateRectangle(ReadOptionalDefinitionObjectCell(work->record));
+  ++event->phase;
+ case 260: {
   u32 flags;
-  u32 next;
-  TaskNode *created;
-  if((u8)ReadDefinitionReadiness()!=0)break;
-  children=work->motions;
-  PollAndReleaseChildArray(children,4);
-  ordinal=work->ordinal;
-  odd=ordinal&1;__asm__("" : : "r"(odd));
-  flags=2;__asm__("" : "+r"(flags));if(odd!=0)flags=4;
-  created=CreateDefinitionMotionTask(work->record,gMotionRow,(u8)(12-(ordinal&6)),10,({ flags|=8;__asm__("" : "+r"(flags));flags; }),parent,10);
-  /* The constructor can mutate the payload: select the destination from a fresh ordinal. */
-  children[work->ordinal&3]=created;
-  next=work->ordinal+1;__asm__("" : "+r"(next));work->ordinal=next;
-  next=(u8)next;__asm__("" : "+r"(next));
-  if(next==work->count)++event->phase;
-  else{work->timer=40;event->phase=259;}
+  u32 odd;
+
+  if((u8)ReadDefinitionReadiness()!=0) break;
+  PollAndReleaseChildArray(work->motions,4);
+  odd=work->ordinal&1;
+  flags=2;
+  if(odd) flags=4;
+  work->motions[work->ordinal&3]=CreateDefinitionMotionTask(work->record,gMotionRow,12-(work->ordinal&6),10,flags|8,parent,10);
+  work->ordinal++;
+  if(work->ordinal==work->count) ++event->phase;
+  else {
+   work->timer=40;
+   event->phase=259;
+  }
   break;
  }
  case 261:
-  if((u8)PollAndReleaseChildArray(work->motions,4)!=0)event->phase=2;
+  if((u8)PollAndReleaseChildArray(work->motions,4)!=0) event->phase=2;
   break;
  }
  return 0;

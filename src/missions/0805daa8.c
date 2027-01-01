@@ -30,21 +30,16 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 return;
             }
         } else if (pressed&1) {
-            register u8 *state_target __asm__("r0");
-            u32 state_value;
             if (MissionHasRuleBit4(gMissionContext->mission)) {
                 ShowChoiceDialogue(gMissionContext->dialog,3);
                 gMissionContext->continuation=13;
-                state_target = &gMissionContext->state;
+                gMissionContext->state=2;
             } else {
                 PlayChoiceSound(100);
                 CloseMessage();
-                gMissionContext->continuation = 0;
-                state_target = &gMissionContext->state;
+                gMissionContext->continuation=0;
+                gMissionContext->state=2;
             }
-            /* Original state2 is defined at this shared store, after both addresses. */
-            state_value = 2;
-            *state_target = state_value;
             gMissionContext->transient=0;
             return;
         }

@@ -1,6 +1,7 @@
-#define ADDRESS_03000940 0x03000940
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;typedef signed int s32;typedef struct TaskNode TaskNode;
+typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
 struct SequenceWork {u16 timer;u8 variant,unknown03;s16 x,y;void *projection;TaskNode *auxiliary,*palette,*first_object,*second_object,*opening;void *owner;TaskNode *motion,*stage;};
 extern TaskNode * CreateDefinitionEffectTask(void *,const void *,u32,u32,const void *,TaskNode *);
@@ -28,94 +29,67 @@ extern const u8 gOpeningSequence[],gMotionRow[],gResourceRecord[],gAuxiliarySequ
 
 typedef char WorkSize[sizeof(struct SequenceWork)==44?1:-1];
 s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EEB50");
-s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- register struct SequenceWork *work __asm__("r6")=input_work;
- u32 phase;
- phase=input_event->phase;
- switch((s32)phase){
- case 0:{
-  u16 variant=event->variant;
-  register void *owner __asm__("r4");
+ switch(event->phase) {
+ case 0: {
   u32 count;
-  work->variant=variant;owner=event->owner;work->owner=owner;
-  count=3;if((u8)variant!=0)count=0;
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,count,1,(const void *)phase,parent);
+
+  work->variant=event->variant;
+  work->owner=event->owner;
+  count=3;
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequence,count,1,0,parent);
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256:{
-  register TaskNode *opening __asm__("r9");
-  TaskNode *returned;
-  void *record,*projection;
-  u8 *shadow;
-  u32 low_mask;
-  u32 window_mask;
-  returned=PollDefinitionEffectTask(work->opening);opening=returned;
-  work->opening=returned;if(returned!=0)break;
-  if((u8)CheckDefinitionOwnerReadiness(work->owner,0)==0){event->phase=2;break;}
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256: {
+  void *record;
+
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  if((u8)CheckDefinitionOwnerReadiness(work->owner,0)==0) {event->phase=2;break;}
   record=GetDefinitionTargetRecord(work->owner,0);
-  projection=ProjectActorWithDefaultTransition(record,(u16 *)&work->x,(u16 *)&work->y,0);work->projection=projection;
-  if((u8)ReadProjectedRecordFlag15(projection)!=0)work->y=(u16)work->y-8;
+  work->projection=ProjectActorWithDefaultTransition(record,(u16 *)&work->x,(u16 *)&work->y,0);
+  if((u8)ReadProjectedRecordFlag15(work->projection)!=0) work->y-=8;
   work->motion=CreateDefinitionMotionTask(record,gMotionRow,12,60,10,parent,60);
-  ConfigureDefinitionRecordResource(gResourceRecord,0,2,work->x,160,(u32)opening);
+  ConfigureDefinitionRecordResource(gResourceRecord,0,2,work->x,160,0);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
   work->first_object=CreateDefinitionObjectTask(0,0,0,parent);
   SetDefinitionObjectTaskPosition(work->first_object,work->x,work->y,32);
-  shadow=(u8 *)ADDRESS_03000940;
-  /* Preserve each original observed shadow-byte read, including overwritten values. */
-  (void)*(volatile u8 *)(shadow+66);
-  window_mask=63;__asm__("" : "+r"(window_mask));shadow[66]=63;
-  low_mask=ReadDisplayLowMaskWord(2);window_mask&=~low_mask;
-  (void)*(volatile u8 *)(shadow+68);shadow[68]=window_mask;
-  (void)*(volatile u8 *)(shadow+59);shadow[59]=(u32)opening;
-  (void)*(volatile u8 *)(shadow+58);shadow[58]=(u32)opening;
-  (void)*(volatile u8 *)(shadow+63);shadow[63]=(u32)opening;
-  (void)*(volatile u8 *)(shadow+62);shadow[62]=255;
-  {
-   u32 observed=*(u16 *)shadow;
-   register u32 literal_mask __asm__("r3")=0x2000;
-   u16 combined=literal_mask;
-   __asm__("" : "+r"(combined) : "r"(observed), "r"(literal_mask));
-   combined|=observed;
-   *(u16 *)shadow=combined;
-  }
+  SHADOW.winin_lo=63;
+  SHADOW.winout_lo=63&~ReadDisplayLowMaskWord(2);
+  SHADOW.win0h_hi=0;
+  SHADOW.win0h_lo=0;
+  SHADOW.win0v_hi=0;
+  SHADOW.win0v_lo=255;
+  SHADOW.display|=0x2000;
   work->second_object=CreateDefinitionOverlayTask(2,0,1,1,gObjectSequence,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
   work->timer=72;
-  {struct SequenceEvent *advance_event=event;
-   __asm__("" : "+r"(advance_event));++advance_event->phase;}
+  ++event->phase;
   break;
  }
  case 257:
-  if(--work->timer==0){
-   register struct SequenceEvent *timer_event __asm__("r2")=event;
-++timer_event->phase;
-  }
+  if(--work->timer==0) ++event->phase;
   break;
- case 258:{
-  u32 mask;u16 *shadow;
-  u32 previous;
-  u32 filter;
-  work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;
-  previous&=~mask;
-  filter=0xdfff;*shadow=previous&filter;
-  work->motion=PollAndReleaseDefinitionMotion(work->motion);if(work->motion!=0)break;
-  work->first_object=PollDefinitionObjectTask(work->first_object);if(work->first_object!=0)break;
+ case 258:
+  work->palette=PollDefinitionPalette(work->palette);
+  if(work->palette!=0) break;
+  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
+  if(work->auxiliary!=0) break;
+  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=0xdfff;
+  work->motion=PollAndReleaseDefinitionMotion(work->motion);
+  if(work->motion!=0) break;
+  work->first_object=PollDefinitionObjectTask(work->first_object);
+  if(work->first_object!=0) break;
   work->second_object=PollDefinitionObjectTask(work->second_object);
-  if(work->second_object==0){
-   u32 finished_phase=2;
-   struct SequenceEvent *finished_event=event;
-   finished_event->phase=finished_phase;
-  }
+  if(work->second_object==0) event->phase=2;
   break;
- }
  }
  return 0;
 }

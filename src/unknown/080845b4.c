@@ -14,11 +14,8 @@ extern void *PreserveMenuScrollObject(void*,u32);
 extern u32 QueryClampedSelectionIndex(u8*,u32);
 extern void DispatchGuardedRowAttribute(u8*,u32,u32);
 extern void SetSelectionRowPosition(u8*,u32);
-/* These bindings preserve all caller-established registers. Actual17884
- * consumes only context/key;84A98 consumes ordinal/LOW16delta. */
 extern void ApplySceneKeyWithCallerTag(void*,u32,u32);
 extern void HandleSelectionByOrdinal(u32,u32,void*);
-
 
 void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode) __asm__("CoreScene34_000845B4");
 void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)
@@ -32,10 +29,8 @@ void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)
     s32 signed_amount;
     u8 *fresh_root;
     u8 *selection_before_query;
-    u8 **root_cell = &gOwnerSelectionRoot;
-    /* Retain the defined real symbol address at its original phase only.
-     * Input-only keeps its constant identity; no fixed-register lifetime. */
-    asm("" : : "r"(root_cell));
+    u8 **root_symbol = &gOwnerSelectionRoot;
+    u8 **root_cell = root_symbol;
     ordinal_bytes=ordinal*204;
     common_offset=ordinal_bytes+0x2c88;
     PreserveMenuScrollObject(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->scroll,saved_parameter);

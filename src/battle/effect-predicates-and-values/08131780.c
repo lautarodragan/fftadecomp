@@ -6,17 +6,21 @@ u32 ReadEffectCurrentLessTenth(volatile EffectRuleContext *context)
 
     if ((u8)EffectTargetGateCDA4C(context->target)) return 0;
 
-    target = context->target;
-    if (EffectHalf(target, 24) <= 1) return 1;
+    if (EffectHalf(target = context->target, 24) <= 1) return 1;
 
     {
-        /* Retail loads this zero-extended value across the divide helper in r4. */
-        register u32 current __asm__("r4");
+        u32 value;
+        u16 current;
         u16 tenth;
 
         current = EffectHalf(target, 24);
-        tenth = (u16)EffectUnsignedQuotient(current, 10);
+
+        do {
+            u32 quotient = EffectUnsignedQuotient(current, 10);
+            tenth = quotient;
+        } while (0);
+        current = value = current;
         if (tenth == 0) tenth = 1;
-        return current - tenth;
+        return value - tenth;
     }
 }

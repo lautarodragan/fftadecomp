@@ -26,100 +26,86 @@ extern const u8 gOpeningCounts[],gMotionSequence[],gSpawnDelays[],gChildEntry[];
 extern const void *const gOpeningSequences[];
 
 s32 AdvanceAuthoredSpecialTargetRecordSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E8384");
-s32 AdvanceAuthoredSpecialTargetRecordSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+static inline u32 IsTaskActive(TaskNode *task)
 {
- register TaskNode *parent __asm__("r8")=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- s32 phase;
+ if(task) return 1;
+ return 0;
+}
+
+s32 AdvanceAuthoredSpecialTargetRecordSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
+{
  struct ChildEvent child;
- /* Capture every incoming value before the phase uses the old R1 home. */
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- switch(phase) {
+
+ switch(event->phase) {
  case 0: {
-  u32 raw_definition;
-  s32 signed_definition;
-  u32 mode,variant,selector,address;
-  u8 count;void *actor;
-  const u8 *counts_base;
-  const void *sequence;
-  raw_definition=(u16)event->definition;
-  /* The original unsigned snapshot precedes a distinct signed memory read. */
-  signed_definition=event->definition;
-  if(signed_definition!=232) {
-   u32 selector_working=raw_definition;
-   /* This native working copy dies at the byte store, before ABI setup. */
-   selector_working-=27;
-   work->selector=selector_working;work->special=phase;mode=1;
+  u32 mode;
+  u8 count;
+
+  if(event->definition!=232) {
+   work->selector=event->definition-27;
+   work->special=0;
+   mode=1;
   } else {
-   work->selector=phase;work->special=1;mode=0;
+   work->selector=0;
+   work->special=1;
+   mode=0;
   }
-  variant=event->variant;work->variant=variant;
-  actor=event->actor;work->actor=actor;
-  counts_base=gOpeningCounts;
-  selector=work->selector;address=selector+(u32)counts_base;
-  count=*(const u8 *)address;
-  if((u8)variant!=0)count=0;
-  sequence=gOpeningSequences[selector];
-  /* This full pointer is an ordinary second ABI argument. No extra
-   * observer is needed at the already explicit load/call boundary. */
-  work->opening=CreateDefinitionEffectTask(actor,sequence,count,mode,0,parent);
+  work->variant=event->variant;
+  work->actor=event->actor;
+  count=gOpeningCounts[work->selector];
+  if(work->variant!=0) count=0;
+  work->opening=CreateDefinitionEffectTask(work->actor,gOpeningSequences[work->selector],count,mode,0,parent);
   break;
  }
- case 1:FinishDefinitionSequence();break;
- case 256: {
-  TaskNode *opening;
-  opening=PollDefinitionEffectTask(work->opening);work->opening=opening;
-  if(opening!=0)break;
+ case 1:
+  FinishDefinitionSequence();
+  break;
+ case 256:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
   if(work->special!=0) {
-   u32 rejected=(u8)TestDefinitionActor(work->actor);
-   if(rejected!=0){event->phase=2;break;}
-   /* The actual captured LOW8 zero supplies the full eighth motion word. */
-   work->motion=CreateRecordMotion(work->actor,&work->record,0x8007,2,&work->ready,gMotionSequence,5,rejected,parent);
+   if((u8)TestDefinitionActor(work->actor)!=0) {event->phase=2;break;}
+   work->motion=CreateRecordMotion(work->actor,&work->record,0x8007,2,&work->ready,gMotionSequence,5,0,parent);
    ++event->phase;
   } else event->phase=259;
   break;
- }
  case 257:
-  if(work->ready==0)break;
-  QueryRecordBoundary(work->actor);work->ordinal=4;++event->phase;
-  break;
- case 258:
-  if(work->ordinal!=0 && --work->ordinal!=0)break;
-  if((u8)QueryDefinitionReadiness()!=0)break;
+  if(work->ready==0) break;
+  QueryRecordBoundary(work->actor);
+  work->ordinal=4;
   ++event->phase;
   break;
- case 259: {
-  u32 count=CountDefinitionTargets(work->actor,0);work->count=count;
-  if((u8)count==0)event->phase=2;
-  else {work->delay=1;++event->phase;}
+ case 258:
+  if(work->ordinal!=0 && --work->ordinal!=0) break;
+  if((u8)QueryDefinitionReadiness()!=0) break;
+  ++event->phase;
   break;
- }
+ case 259:
+  work->count=CountDefinitionTargets(work->actor,0);
+  if(work->count==0) event->phase=2;
+  else {
+   work->delay=1;
+   ++event->phase;
+  }
+  break;
  case 260: {
-  TaskNode **children=work->children;
-  u32 pointer_snapshot,slot,raw_ordinal,shifted_ordinal,ordinal;
-  u32 offset;
-  TaskNode *created;
-  PollDefinitionTaskArray(children,2);
-  if(--work->delay!=0)break;
-  pointer_snapshot=(u32)work->children[0];
-  slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
-  child.selector=work->selector;child.ordinal=work->ordinal;
+  u32 slot;
+
+  PollDefinitionTaskArray(work->children,2);
+  if(--work->delay!=0) break;
+  slot=IsTaskActive(work->children[0]);
+  child.selector=work->selector;
+  child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,52,&child,parent);
-  offset=slot<<2;
-  *(TaskNode **)((u8 *)children+offset)=created;
+  work->children[slot]=CreateDefinitionTask(gChildEntry,52,&child,parent);
   work->delay=gSpawnDelays[work->selector];
-  raw_ordinal=work->ordinal+1;work->ordinal=raw_ordinal;
-  shifted_ordinal=raw_ordinal<<24;
-  ordinal=shifted_ordinal>>24;
-  if(ordinal==work->count)++event->phase;
+  work->ordinal++;
+  if(work->ordinal==work->count) ++event->phase;
   break;
  }
  case 261:
-  if(work->special!=0 && (u8)PollDefinitionRecord(work->record)==0)break;
-  if((u8)PollDefinitionTaskArray(work->children,2)==0)break;
+  if(work->special!=0 && (u8)PollDefinitionRecord(work->record)==0) break;
+  if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
   event->phase=2;
   break;
  }

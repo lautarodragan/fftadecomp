@@ -15,18 +15,17 @@ void InitializeNativeFixedPanelWindow(void)
     u8 *context=NativeWindowContext;
     u32 context_148=*(u32 *)(context+148);
     u32 context_144=*(u32 *)(context+144);
-    u8 *buffer_state;
+    volatile u16 *frame_output;
     u8 *layout_state;
-    register volatile u16 *frame_output asm("r0");
+    u16 rows;
     u16 *zero_address;
     void *fill_destination;
     u8 *buffer;
     u32 columns;
-    u32 rows;
     u16 zero;
     u16 *tiles;
-    buffer_state=NativeWindowBufferState;
-    buffer=*(u8 **)(buffer_state+20);
+    buffer=NativeWindowBufferState;
+    buffer=*(u8 **)(buffer+20);
     ConfigureNativeWindowRecord(5,12,context_148,context_144,
         buffer,buffer+120,0,0,9,9,12,5,9,9,12,5,12,5);
     layout_state=NativeWindowLayouts;
@@ -34,8 +33,7 @@ void InitializeNativeFixedPanelWindow(void)
     columns=layout_state[420];
     rows=layout_state[421];
     RenderNativeFixedPanelFrame(frame_output,columns,rows,192,columns,5,12);
-    frame_output=*(volatile u16 **)(layout_state+404);
-    FillNativeFixedPanelRows(frame_output,12,5,192,12,1,12);
+    FillNativeFixedPanelRows(*(volatile u16 **)(layout_state+404),12,5,192,12,1,12);
     zero_address=&zero;
     *zero_address=0;
     fill_destination=(void *)0x0600afe0;

@@ -161,21 +161,12 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
         break;
     }
     case 4: {
-        s32 x, y;
         u32 moving;
-        register const s8 *component __asm__("r2");
 
-        /* Original 080AAD30/080AAD46 defines this short address in R2;
-         * R0 is the signed result.  Equal base/result registers make the
-         * pinned Thumb backend emit LDRB/LSL/ASR instead of MOV0/LDRSB. */
-        component = &action->step_x;
-        x = *component;
-        if (x != 0)
-            action->actor->x += x * 4;
-        component = &action->step_y;
-        y = *component;
-        if (y != 0)
-            action->actor->y += y * 4;
+        if (action->step_x != 0)
+            action->actor->x += action->step_x * 4;
+        if (action->step_y != 0)
+            action->actor->y += action->step_y * 4;
         moving = step_vertical(&action->motion);
         action->actor->height = (s16)(action->motion.height >> 8);
         if (moving != 0)

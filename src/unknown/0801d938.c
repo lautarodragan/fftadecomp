@@ -1,4 +1,3 @@
-#define ADDRESS_02008168 0x02008168
 #define ADDRESS_0836D4B8 0x0836D4B8
 
 #include "ffta/unsigned_types.h"
@@ -6,21 +5,28 @@ typedef void (*BufferCallback)(void *, u32);
 extern void CpuFastSet(const u32 *, void *, u32);
 extern void CallBufferCallback(void *, u32, BufferCallback);
 
+extern BufferCallback data_0836D4B8[];
+extern u8 data_02008168[];
+static inline void ** DestinationCell(u8 * state)
+{
+    return (void **)(state + 16);
+}
+
+static inline u16 * FillCell(u8 * state)
+{
+    return (u16 *)(state + 8);
+}
+
 void CoreFrontier_0001D938(void)
 {
     BufferCallback *callback_cell;
-    u8 *state = (u8 *)ADDRESS_02008168;
-    u32 fill = *(u16 *)(state + 8);
-    CpuFastSet(&fill, *(void **)(state + 16), 0x01001000);
+    u8 *state = data_02008168;
+    u32 flags;
+    u32 fill = *FillCell(state);
+    CpuFastSet(&fill, *DestinationCell(state), 0x01001000);
     callback_cell = (BufferCallback *)ADDRESS_0836D4B8;
-    /* Preserve native callback-address lifetime before constructing arguments. */
     CallBufferCallback(state + 40, 512, *callback_cell);
     state -= 552;
-    {
-        u32 previous = *(u16 *)(state + 44);
-        u32 mask = 2;
-        /* Defined values retain native halfword/mask register lifetimes. */
-        __asm__("" : "+r"(previous), "+r"(mask));
-        *(u16 *)(state + 44) = mask | previous;
-    }
+    flags = *(u16 *)(state + 44) | 2;
+    *(u16 *)(state + 44) = flags;
 }

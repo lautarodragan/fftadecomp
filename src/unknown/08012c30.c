@@ -16,8 +16,9 @@ void PopNativeDialogueTextLevel(void)
     u8 **root_address=&NativeDialogueRoot;
     u8 *state=*root_address;
     u8 *depth_slot=state+42;
-    u32 raw_depth=*depth_slot;
-    register u32 depth asm("r4")=raw_depth;
+    u16 stored_depth = *depth_slot;
+    u32 raw_depth=stored_depth;
+    u32 depth=raw_depth;
     u32 continuation;
     s32 row;
     if (depth==0) {
@@ -35,21 +36,20 @@ void PopNativeDialogueTextLevel(void)
         const u8 *source=state+780;
         raw_depth--;
         depth=0;
-        *depth_slot=raw_depth;
+        *(state+42)=raw_depth;
         continuation=FindNativeCountedControl(source,(u8)raw_depth);
     }
     state=*root_address;
     WORD(state,776)=continuation;
     WORD(state,772)=WORD(state,768);
-    state[64]=depth;
+    state[64]=0;
     {
     u8 *reset_state=*root_address;
-    {
-        register u32 reset_flag asm("r0")=0x1000;
+        s32 t3;
+        s32 reset_flag=0x1000;
         HALF(reset_state,22)=reset_flag;
-        reset_flag=0x8000;
-        HALF(reset_state,24)=reset_flag;
-    }
+        t3 = 0x8000;
+        HALF(reset_state,24)=reset_flag = t3;
     if ((u8)UsesNativeExtendedProfile(reset_state[10])) {
         u8 *extended_state=*root_address;
         InitNativeTextContextFields(extended_state+112,(const void *)WORD(extended_state,772),extended_state[26],1);

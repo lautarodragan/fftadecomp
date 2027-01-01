@@ -36,74 +36,40 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
         ClearChoiceViewport(0, 0, 30, 20);
         break;
     case 256:
-        {
-            void *dialog = AllocateChoiceWork(984);
-            u32 message;
-            work->dialog = dialog;
-            InitializeDialogContext(dialog, choice_text_bank, &dialog_resource,
-                                    (u32)&dialog_auxiliary, 448);
-            message = work->message;
-            if (message == 25 || message == 27 || message == 28) {
-                /* Each original call consumes a fresh callback-visible message byte. */
-                OpenChoiceDialog(-1, 10, work->message, 20, 0, 0);
-            } else {
-                __asm__("" : : : "memory");
-                OpenChoiceDialog(-1, 10, work->message, 0, 0, 0);
-            }
-            event->phase = 260;
-        }
+        work->dialog = AllocateChoiceWork(984);
+        InitializeDialogContext(work->dialog, choice_text_bank, &dialog_resource,
+                                (u32)&dialog_auxiliary, 448);
+        if (work->message == 25 || work->message == 27 || work->message == 28)
+            OpenChoiceDialog(-1, 10, work->message, 20, 0, 0);
+        else
+            OpenChoiceDialog(-1, 10, work->message, 0, 0, 0);
+        event->phase = 260;
         break;
     case 260:
         if ((u16)PollChoiceDialog()) {
-            u32 flags = work->flags;
-            if (flags & 64) {
-                u32 cleared_flags = 0xFFBF;
-                /* Actual full-word mask is the destructive AND working value. */
-                cleared_flags &= flags;
-                work->flags = cleared_flags;
+            if (work->flags & 64) {
+                work->flags &= 0xFFBF;
                 event->phase = 259;
             } else {
-                u32 message = work->message;
-                u32 working_message;
-                if ((u8)(message - 16) <= 1)
-                    goto common_definition;
-                /* Only the failed narrow-range path defines this full-word stage. */
-                working_message = message;
-                __asm__("" : "+r"(working_message));
-                if (working_message == 13)
-                    goto common_definition;
-                if (working_message == 14) {
-common_definition:
+                if (work->message == 16 || work->message == 17 || work->message == 13 || work->message == 14)
                     RequestDefinitionRoute(1, 8);
-                } else {
-                    if (working_message == 25)
-                        RequestFixedDefinition(112);
-                    else if (working_message == 27)
-                        RequestFixedDefinition(100);
-                    else if (working_message == 28)
-                        RequestDefinitionRoute(1, 107);
-                }
+                else if (work->message == 25)
+                    RequestFixedDefinition(112);
+                else if (work->message == 27)
+                    RequestFixedDefinition(100);
+                else if (work->message == 28)
+                    RequestDefinitionRoute(1, 107);
                 event->phase = 262;
             }
         }
         break;
     case 262:
-        {
-            u32 flags = work->flags;
-            if (flags & 128) {
-                u32 cleared_flags = 0xFF7F;
-                /* Actual full-word mask is the destructive AND working value. */
-                cleared_flags &= flags;
-                work->flags = cleared_flags;
-                event->phase = 3;
-            } else {
-                u32 resume_requested = 64;
-                resume_requested &= flags;
-                if (resume_requested) {
-                    SetDialogFlag1();
-                    event->phase = 260;
-                }
-            }
+        if (work->flags & 128) {
+            work->flags &= 0xFF7F;
+            event->phase = 3;
+        } else if (work->flags & 64) {
+            SetDialogFlag1();
+            event->phase = 260;
         }
         break;
     case 259:

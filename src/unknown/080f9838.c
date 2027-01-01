@@ -15,11 +15,11 @@ u32 RemainingBand43_000F9838(void *parent,Event *event,Work *work)
  switch(event->phase) {
  case 0: {void *record;work->mode=event->mode;record=event->record;work->record=record;work->result=Position(record,&work->x,&work->y,0);break;}
  case 1:break;
- case 256:{u32 flags,discarded;
+ case 256:{u32 flags;
  if((u8)Predicate(work->record)) work->child=CreateChild(work->x,work->y,0,1,1,&work->output,(void*)ADDRESS_0839C518,parent);
  flags=(work->mode&1)?4:2;
  work->other=CreateOther(work->record,(void*)ADDRESS_0839C530,12,0,flags|8,parent,0);
- discarded=work->mode&1;__asm__ volatile("" : "+r"(discarded));
+ flags=(work->mode&1)?4:2; /* recomputed by the original, never used */
  ++event->phase;break;}
  case 257:
  work->child=PollChild(work->child);if(work->child)break;

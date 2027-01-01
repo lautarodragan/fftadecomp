@@ -1,6 +1,7 @@
-#define ADDRESS_03000940 0x03000940
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 
-typedef unsigned char u8;typedef unsigned short u16;typedef signed int s32;typedef unsigned int u32;typedef struct TaskNode TaskNode;
+typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
 struct SequenceWork {TaskNode *child;u8 variant,unknown05[3];u16 timer,unknown0a;void *owner;TaskNode *positioned;u8 output[32];TaskNode *auxiliary,*palette,*control,*opening,*followup,*stage,*fade;};
 extern TaskNode * CreateDefinitionEffectTask(void *,const void *,u8,u32,const void *,TaskNode *);
@@ -31,83 +32,82 @@ extern const u8 gOpeningSequence[],gResource[],gPositionSequence[],gAuxiliarySeq
 
 typedef char WorkSize[sizeof(struct SequenceWork)==80?1:-1];
 s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EA4A0");
-s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *input_parent,struct SequenceEvent *input_event,struct SequenceWork *input_work)
+s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent *event,struct SequenceWork *work)
 {
- TaskNode *parent=input_parent;
- struct SequenceEvent *event=input_event;
- struct SequenceWork *work=input_work;
- s32 phase;
  u8 child_event[28];
- __asm__("" : "+r"(parent), "+r"(event), "+r"(work));
- phase=event->phase;
- switch(phase) {
- case 0: {
-  u16 captured_variant=event->variant;
-  void *owner;
-  u32 variant;
-  work->variant=captured_variant;owner=event->owner;work->owner=owner;
-  variant=(u8)captured_variant;
-  if(variant!=0)break;
-  work->opening=CreateDefinitionEffectTask(owner,gOpeningSequence,4,4,(const void *)variant,parent);
+
+ switch(event->phase) {
+ case 0:
+  work->variant=event->variant;
+  work->owner=event->owner;
+  if(work->variant!=0) break;
+  work->opening=CreateDefinitionEffectTask(work->owner,gOpeningSequence,4,4,0,parent);
   break;
- }
- case 1:FinishDefinitionSequence();break;
+ case 1:
+  FinishDefinitionSequence();
+  break;
  case 256:
-  /* Both variant branches follow their actual native handle policy, even
-     though phase0 left opening untouched in the nonzero-variant arm. */
-  if(work->variant!=0){
-   work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
+  if(work->variant!=0) {
+   work->opening=PollDefinitionEffectTask(work->opening);
+   if(work->opening!=0) break;
    event->phase=260;
-  }else{work->fade=CreateDefinitionFadeTask(1,30,parent);++event->phase;}
+  } else {
+   work->fade=CreateDefinitionFadeTask(1,30,parent);
+   ++event->phase;
+  }
   break;
- case 257: {
-  TaskNode *cleared;
-  TaskNode *control;
-  work->opening=PollDefinitionEffectTask(work->opening);if(work->opening!=0)break;
-  cleared=PollDefinitionFadeTask(work->fade);
-  work->fade=cleared;if(cleared!=0)break;
-  /* The actual full NULL result supplies the fifth and sixth stack words. */
-  PlaceDefinitionResource(gResource,0,2,0,(s32)cleared,(u32)cleared);
+ case 257:
+  work->opening=PollDefinitionEffectTask(work->opening);
+  if(work->opening!=0) break;
+  work->fade=PollDefinitionFadeTask(work->fade);
+  if(work->fade!=0) break;
+  PlaceDefinitionResource(gResource,0,2,0,0,0);
   work->positioned=CreatePositionedDefinitionTask(0,0,0,0,8,work->output,gPositionSequence,parent);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);
-  control=CreateDefinitionControlTask(1,2,0,gControlSequence,parent);work->control=control;
-  SetDefinitionControlPair(control,0,4,155);
+  work->control=CreateDefinitionControlTask(1,2,0,gControlSequence,parent);
+  SetDefinitionControlPair(work->control,0,4,155);
   SetDefinitionControlPair(work->control,1,64,111);
-  /* Native passes this independent event storage without initializing it. */
   work->child=CreateDefinitionTask(gChildEntry,8,child_event,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,10,4,0,parent);
-  work->timer=301;++event->phase;
+  work->timer=301;
+  ++event->phase;
   break;
- }
  case 258: {
-  u32 ready=1,mask;u16 *shadow;
-  u32 previous;
-  u32 clear_zero;
-  if(work->timer!=0 && --work->timer==0){
+  u32 ready=1;
+
+  if(work->timer!=0 && --work->timer==0) {
    work->fade=CreateDefinitionFadeTask(0,30,parent);
    ClearRelatedRecordFlags(work->owner);
   }
-  work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);if(work->positioned!=0)ready=0;
-  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)ready=0;
-  work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)ready=0;
-  if(ready==0)break;
+  work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);
+  if(work->positioned!=0) ready=0;
+  work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
+  if(work->auxiliary!=0) ready=0;
+  work->palette=PollDefinitionPalette(work->palette);
+  if(work->palette!=0) ready=0;
+  if(ready==0) break;
   BeginDefinitionControlRelease(work->control);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
-  previous=*shadow;previous&=~mask;
-  clear_zero=0;*shadow=previous;
-  RemoveCurrentGroupTask(work->child);work->child=(TaskNode *)clear_zero;
-  ++event->phase;break;
+  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  RemoveCurrentGroupTask(work->child);
+  work->child=0;
+  ++event->phase;
+  break;
  }
  case 259:
-  work->fade=PollDefinitionFadeTask(work->fade);if(work->fade!=0)break;
+  work->fade=PollDefinitionFadeTask(work->fade);
+  if(work->fade!=0) break;
   RemoveDefinitionControlTask(work->control);
-  if((u8)CountDefinitionTargets(work->owner,0)==0)event->phase=2;else ++event->phase;
+  if((u8)CountDefinitionTargets(work->owner,0)==0) event->phase=2;
+  else ++event->phase;
   break;
  case 260:
-  work->followup=CreateActionEffectChild(work->owner,0,parent);++event->phase;break;
+  work->followup=CreateActionEffectChild(work->owner,0,parent);
+  ++event->phase;
+  break;
  case 261:
-  work->followup=PollAndReleaseActionEffectChild(work->followup);if(work->followup==0)event->phase=2;
+  work->followup=PollAndReleaseActionEffectChild(work->followup);
+  if(work->followup==0) event->phase=2;
   break;
  }
  return 0;

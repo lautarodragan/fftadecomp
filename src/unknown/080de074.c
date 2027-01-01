@@ -5,7 +5,7 @@ struct Event {u16 state;u8 unused2[2];struct Request *request;u8 unused8[20];};
 extern struct Task *CreateTask(const void*,u32,struct Event*,struct Task*);
 extern const u8 gActorRequestEntry[];
 struct Task *CreateActorRequest(void*,u8,u16,u16,struct Task*) __asm__("RemainingBand43_000DE074");
-struct Task *CreateActorRequest(void *actor,u8 mode,u16 value,u16 delay,struct Task *parent)
+static inline struct Task* CreateActorRequestBody(void * actor, u8 mode, u16 value, u16 delay, struct Task * parent)
 {
     struct Startup {struct Request request;struct Event event;} startup;
     startup.request.actor=actor;
@@ -19,8 +19,11 @@ struct Task *CreateActorRequest(void *actor,u8 mode,u16 value,u16 delay,struct T
         const void *callback=gActorRequestEntry;
         u32 payload_size=12;
         struct Event *event=&startup.event;
-        /* Preserve the observed ordering of these three real call inputs. */
-        __asm__("" : "+r"(callback),"+r"(payload_size),"+r"(event));
         return CreateTask(callback,payload_size,event,parent);
     }
+}
+
+struct Task *CreateActorRequest(void *actor,u8 mode,u16 value,u16 delay,struct Task *parent)
+{
+    return CreateActorRequestBody(actor, mode, value, delay, parent);
 }

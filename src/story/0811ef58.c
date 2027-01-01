@@ -36,19 +36,13 @@ extern void EndScene(void) __asm__("EndScene");
 extern u32 PlaneDisable(int) __asm__("PlaneDisable");
 u32 RemainingBand43_0011EF58(void *parent,Event *event,Work *w)
 {
- u32 flags=w->flags;
- u32 pause;
- u32 tested;
- pause=0x8000;
- tested=pause;
- __asm__("" : "+r"(tested));
- if(tested & flags) return 0;
+ if(w->flags & 0x8000) return 0;
  switch(event->phase){
  case 1:break;
  case 0:w->prelude=BeginPrelude((void*)ADDRESS_083A7394,3,parent);break;
  case 256:
   w->prelude=PollPrelude(w->prelude);
-  if(!w->prelude){u32 prior=w->flags;u32 enabled=1;enabled|=prior;enabled|=pause;w->flags=enabled;++event->phase;}break;
+  if(!w->prelude){w->flags|=1;w->flags|=0x8000;++event->phase;}break;
  case 257:
   Setup(1,3,0,171,15);SetupBg(1,0);
   w->raster=StartRaster(1,(void*)ADDRESS_088F3A38,757,6);

@@ -1,5 +1,5 @@
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 struct Task;
 struct DefinitionEvent {
     u16 state, unknown02;
@@ -28,7 +28,7 @@ extern struct Task *PollDefinitionStartup(struct Task *);
 extern u32 GetDefinitionTargetCount(void *, u16);
 extern struct Task *CreateDefinitionAuxiliary(const void *, struct Task *);
 /* This caller consumes the callee-zero-extended full R0 without a caller cast. */
-extern u32 GetDefinitionDisplayMask(u8);
+extern u16 GetDefinitionDisplayMask(u8);
 extern u32 PollDefinitionTaskArray(struct Task **, u16);
 extern void *GetDefinitionTargetRecord(void *, u8);
 extern struct Task *CreateDefinitionChild(DefinitionCallback, u16,
@@ -36,20 +36,26 @@ extern struct Task *CreateDefinitionChild(DefinitionCallback, u16,
 extern u32 AdvanceDefinitionEffect(struct Task *, struct DefinitionEvent *, void *);
 extern struct Task *PollDefinitionAuxiliary(struct Task *);
 extern const u8 gDefinitionStartupSequence[], gDefinitionAuxiliarySequence[];
-extern u16 gDefinitionDisplayShadow;
+
+static inline u32 IsTaskActive(struct Task *task)
+{
+    if(task) return 1;
+    return 0;
+}
 
 u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *event,
                                     struct DefinitionTargets *targets)
 {
     struct DefinitionEvent child;
-    u16 state = event->state;
-    switch (state) {
+
+    switch (event->state) {
     case 0: {
         u32 count;
         u32 mode;
+
         targets->parameter = event->parameter;
         targets->record = event->record;
-        targets->variant = state;
+        targets->variant = 0;
         if ((s16)event->definition == 101)
             targets->variant = 1;
         else if ((s16)event->definition == 265)
@@ -57,7 +63,6 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
         count = 5;
         if (targets->parameter != 0)
             count = 0;
-        /* Actual unmodified 0-or-5 count is live here before mode selection. */
         mode = 1;
         if (targets->variant == 2)
             mode = 7;
@@ -68,71 +73,49 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
     case 1:
         ClearDefinitionDisplay();
         break;
-    case 256: {
-        u32 count, mask;
+    case 256:
         targets->startup = PollDefinitionStartup(targets->startup);
         if (targets->startup != 0)
             break;
-        count = GetDefinitionTargetCount(targets->record, 0);
-        targets->target_count = count;
+        targets->target_count = GetDefinitionTargetCount(targets->record, 0);
         if (targets->variant == 2)
-            targets->target_count = count - 1;
+            targets->target_count--;
         if (targets->target_count == 0) {
             event->state = 2;
             break;
         }
         targets->auxiliary = CreateDefinitionAuxiliary(gDefinitionAuxiliarySequence, task);
-        mask = GetDefinitionDisplayMask(2);
-        {
-            u32 combined_shadow = gDefinitionDisplayShadow | mask;
-            register u32 index_zero __asm__("r3") = 0;
-            /* Native E4126..412A defines this real zero after computing the
-             * combined shadow, rather than keeping an earlier NULL alive. */
-            gDefinitionDisplayShadow = combined_shadow;
-            targets->delay = 1;
-            targets->target_index = index_zero;
-        }
+        SHADOW.display |= GetDefinitionDisplayMask(2);
+        targets->delay = 1;
+        targets->target_index = 0;
         ++event->state;
         break;
-    }
     case 257: {
-        struct Task **children = targets->children;
-        u32 slot, occupied;
-        PollDefinitionTaskArray(children, 2);
-        --targets->delay;
-        if (targets->delay != 0)
+        u32 slot;
+
+        PollDefinitionTaskArray(targets->children, 2);
+        if (--targets->delay != 0)
             break;
-        /* The native slot choice precedes all child-construction helpers. */
-        occupied = (u32)targets->children[0];
-        slot = ((0u - occupied) | occupied) >> 31;
+        slot = IsTaskActive(targets->children[0]);
         child.definition = targets->target_index;
         child.parameter = targets->variant;
         child.record = GetDefinitionTargetRecord(targets->record, targets->target_index);
-        /* The real creator overwrites child.state; other unused bytes stay unspecified. */
-        {
-            struct Task *created = CreateDefinitionChild(AdvanceDefinitionEffect, 48, &child, task);
-            u32 byte_offset = slot * sizeof(*children);
-            struct Task **destination = (struct Task **)((u8 *)children + byte_offset);
-            *destination = created;
-        }
+        targets->children[slot] = CreateDefinitionChild(AdvanceDefinitionEffect, 48, &child, task);
         targets->delay = 54;
         ++targets->target_index;
         if (targets->target_index == targets->target_count)
             ++event->state;
         break;
     }
-    case 258: {
-        u32 mask;
+    case 258:
         targets->auxiliary = PollDefinitionAuxiliary(targets->auxiliary);
         if (targets->auxiliary != 0)
             break;
         if ((u8)PollDefinitionTaskArray(targets->children, 2) == 0)
             break;
-        mask = GetDefinitionDisplayMask(2);
-        gDefinitionDisplayShadow &= ~mask;
+        SHADOW.display &= ~GetDefinitionDisplayMask(2);
         event->state = 2;
         break;
-    }
     }
     return 0;
 }

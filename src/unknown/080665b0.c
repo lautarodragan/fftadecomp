@@ -11,6 +11,6 @@ void RemainingCore48_000665B0(u8 *panel){
  switch(panel[8]) {case 1:case 2:refresh_default();break;case 3:break;case 5:case 6:refresh_a();break;case 4:if(payload(W(panel,16))[9]&1)refresh_b();else refresh_a();break;}
  W(panel,0)[10]=row[16];
  if(H(row,10)+H(row,14)<=64)row_visible(row,0);else row_visible(row,1);
- if(child){if(H(child,8)<=224 && H(child,10)<=64)child[16]&=251;{register unsigned flags __asm__("r1")=child[16];{unsigned result=64|flags;child[16]=result;}}}
- if(panel[8]==4){u8 *p=payload(W(panel,16));register unsigned flags __asm__("r2")=p[9];{unsigned result=8|flags;p[9]=result;}}
+ if(child){if(H(child,8)<=224 && H(child,10)<=64)child[16]&=251;{unsigned result=64|child[16];child[16]=result;}}
+ if(panel[8]==4){u8 *p=payload(W(panel,16));unsigned result=8|p[9];p[9]=result;}
 }

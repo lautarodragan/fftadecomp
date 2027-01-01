@@ -11,23 +11,22 @@ extern void WriteNativeDualPanelTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall
 void InitializeNativeDualResourcePanels(void) asm("CoreScene34_000735E0");
 void InitializeNativeDualResourcePanels(void)
 {
-    u8 **initial_root_cell;
     u8 **root_cell;
+    u16 *tiles;
     u8 **second_root_cell;
-    register u8 *initial_workspace asm("r1");
-    register u8 *workspace asm("r8");
-    register u8 *second_workspace asm("r1");
+    u8 *initial_workspace;
+    u8 *workspace;
+    u8 *second_workspace;
     u8 *context;
     u32 context_24;
     u32 context_20;
     u8 *buffer;
     u8 *layout_state;
-    u16 *tiles;
     u16 zero;
     u16 *zero_address;
-    initial_root_cell=&NativeDualPanelContext;
+    u32 second_context_20;
+    u8 **initial_root_cell=&NativeDualPanelContext;
     root_cell=initial_root_cell;
-    asm("" : "+r"(root_cell));
     context=*initial_root_cell;
     context_24=*(u32 *)(context+24);
     context_20=*(u32 *)(context+20);
@@ -50,10 +49,10 @@ void InitializeNativeDualResourcePanels(void)
     second_root_cell=root_cell;
     context=*second_root_cell;
     context_24=*(u32 *)(context+24);
-    context_20=*(u32 *)(context+20);
+    second_context_20=*(u32 *)(context+20);
     second_workspace=workspace;
     buffer=*(u8 **)(second_workspace+16);
-    ConfigureNativeDualPanel(4,12,context_24,context_20,
+    ConfigureNativeDualPanel(4,12,context_24,second_context_20,
         buffer,buffer+60,0,0,0,0,30,1,0,0,30,1,30,1);
     layout_state[356]=0;
     layout_state[357]=0;

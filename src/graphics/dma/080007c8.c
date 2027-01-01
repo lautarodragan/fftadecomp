@@ -37,11 +37,8 @@ void ProcessDmaQueue(void)
 
             /* A cartridge-address source or destination requires DMA 3. */
             loaded_source = request->source;
-            /* Keep the retail load and live source copy distinct for agbcc. */
-            __asm__ volatile ("" : "+r" (loaded_source));
             cartridge_limit = DMA_NON_CARTRIDGE_ADDRESS_LIMIT;
-            source = loaded_source;
-            if (source > cartridge_limit ||
+            if ((source = loaded_source) > cartridge_limit ||
                 request->destination > cartridge_limit) {
                 channel = 3;
             } else {

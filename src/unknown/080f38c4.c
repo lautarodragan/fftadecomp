@@ -113,21 +113,16 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
     case 257: {
         u8 busy;
         void *cell;
-        const void *sequence;
         busy=IsVariantActionBusy();
         if(busy!=0) break;
         cell=GetVariantTargetCell(work->record,0);
         work->target=ProjectVariantCell(cell,&work->x,&work->y,0);
         StartVariantPositionCue((const void *)ADDRESS_088F46F0,0,2,work->x,
                                  (s16)((u16)work->y-4),busy);
-        if(work->mode<=1) {
-            sequence=VariantSequenceNear;
-            /* Original branch defines this complete first-argument pointer. */
-            __asm__("" : "+r"(sequence));
-        } else {
-            sequence=VariantSequenceFar;
-        }
-        work->sequence=CreateVariantSequence(sequence,task);
+        if(work->mode<=1)
+            work->sequence=CreateVariantSequence(VariantSequenceNear,task);
+        else
+            work->sequence=CreateVariantSequence(VariantSequenceFar,task);
         work->auxiliary=CreateVariantAuxiliary((const void *)ADDRESS_0894D69C,task);
         work->projected=CreateVariantProjected(work->x,work->y,0,1,4,
                                                work->resources,(const void *)ADDRESS_0839AC58,task);

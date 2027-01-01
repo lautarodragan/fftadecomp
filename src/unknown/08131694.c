@@ -13,30 +13,14 @@ s32 ScaleTwoStageEffectAmount(EffectContext *context)
     s32 ratio, amount;
     if (context->flags & 16)
         return context->previous->amount;
-    {
-        /* Normalize the actual helper return in its R0 working carrier. */
-        register s32 normalized __asm__("r0") =
-            (s16)Remainder((s16)RandomWord(), 257);
-        __asm__("" : "+r" (normalized));
-        ratio = normalized;
-    }
-    ratio += 128;
+    ratio = (s16)Remainder((s16)RandomWord(), 257) + 128;
     amount = context->actor->amount;
     if (context->flags & 16)
         return amount;
-    {
-        /* Copy before the destructive modulo32 multiply, then signed shift. */
-        u32 product = (u32)amount;
-        product *= (u32)ratio;
-        amount = (s32)product >> 8;
-    }
+    amount = amount * ratio >> 8;
     if (amount < -999)
         amount = -999;
     if (amount > 999)
         amount = 999;
-    {
-        u32 product = (u32)ratio;
-        product *= (u32)amount;
-        return (s32)product >> 8;
-    }
+    return ratio * amount >> 8;
 }

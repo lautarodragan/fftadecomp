@@ -10,7 +10,7 @@ void CoreRegion_00050A8C(u8 *panel,u8 direction,u8 row,u8 wrap) {
  u8 *scroll=panel+124;
  u8 *list=panel+72;
  identity(scroll,direction);
- if (!wrap) { unsigned selected=row; __asm__("" : "+r"(selected)); set_cursor(cursor,selected); }
+ if (!wrap) { unsigned selected=row; set_cursor(cursor, (u8)selected); }
  else { prepare_row(panel,(s8)row); move_list(list,direction,1); }
  refresh_row(panel,cursor[17],0);
 }
