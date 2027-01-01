@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 685 instructions off by SCORE (per-case diff 338), 36
+ * Blocker: plain C, 702 instructions off by SCORE (per-case diff 340), 40
  *   bytes short (cases 6, 9 and 10 are 4, 8 and 30 bytes short; case 10's
  *   bytes are the original's extra `mov rX, r9` loads): what is left is one
  *   global register allocation order. The gcse pseudo for &program_index
@@ -177,7 +177,13 @@
  *   function-scope `direction` is then unused), matching_coordinate's node
  *   folded into record->second, the list-selection scan as do/while in an if
  *   or a for loop (685); worse: that scan as a goto loop (701), case 8's mode
- *   byte as a u8 local, a --remaining do/while or an inline helper (704-710)
+ *   byte as a u8 local, a --remaining do/while or an inline helper (704-710);
+ *   BuildCoordinateList back to its u8 prototype (the s8 declaration of 758
+ *   -> 744 did not match the callee's definition, an incompatible call): the
+ *   facing passed through an s8 local (or `(u8)(s8)facing`) 702,
+ *   `(s8)facing`, `(s32)(s8)facing`, a static inline wrapper with an s32 or
+ *   s8 parameter 707; the original's sign extension before the call is not
+ *   reproduced with the u8 prototype (685 -> 702, per-case 338 -> 340)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
