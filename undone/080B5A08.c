@@ -310,7 +310,13 @@
  *   &data_0855187C[record->action]` with `definition->request` tested and
  *   passed (the table base loads after the multiply and the action is copied
  *   first, as in the original) 7 -> 3 (case 26 exact); a request_code local
- *   from the same pointer, `table + action` forms and byte offsets (7-14)
+ *   from the same pointer, `table + action` forms and byte offsets (7-14);
+ *   green mask, all at 3 or worse: a mask local at bank scope (u16/u32/s32, =
+ *   0x3e0 or full << 5) in either operand order, blue's mask as `green_mask
+ *   << 5`, the mask local inside the inner loop or set in a do/while (0),
+ *   `(u16)(mask & color)` and u16 temporaries (the mask-first forms load the
+ *   constant straight into the and's output, `movs r0, #248; lsls r0, #2;
+ *   ands r0, r1`, where the original builds it in r3 and copies it; 3-47)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
