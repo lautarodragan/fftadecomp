@@ -150,7 +150,20 @@
  *   addresses (loop.c hoists it after both here); an index loop through
  *   `first[i]` or `action->cleared[i]` keeps its counter (loop.c does not
  *   reduce the `i * 2` giv, "not worth while", so the biv is not eliminated:
- *   6), `for`/`while` pointer loops add an entry test (+4 bytes)
+ *   6), `for`/`while` pointer loops add an entry test (+4 bytes); case 3's
+ *   spawn z else arm as `{ s32 sum = actor_z + world_z; world_z = sum; }`:
+ *   with world_z as the target of `actor_z + world_z`, expand_binop swaps the
+ *   commutative operands so that the target comes first (`adds r0, r0, r1`);
+ *   a separate target keeps the original's `adds r0, r1, r0` 3 -> 2 (the
+ *   ternary, `world_z += actor_z`, a cast or `+ 0` on the operand: 3); left
+ *   (2): case 5's hoisted zero, which the original materializes between the
+ *   first-element and start addresses: that order is B1's `u16 *first =
+ *   action->cleared; for (i = 2; i >= 0; i--) first[i] = 0;` with the counter
+ *   eliminated (first set before the loop, loop.c's hoisted zero, then the
+ *   reduced giv's start, compared against first itself), but loop.c does not
+ *   reduce the `i * 2` giv here ("not worth while, 0 vs 7": benefit 2 minus
+ *   add_cost), so all_reduced fails and the counter stays (5 with first[i], 8
+ *   with a predecrement, 9 with a byte offset)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
