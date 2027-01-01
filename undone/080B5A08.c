@@ -5,22 +5,21 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 91 instructions off by SCORE (per-case diff 14), the
- *   original's 8740 bytes; cases -1 (3 off: the fade loop's green mask and),
- *   6 (3), 9 (4) and 26 (4) differ, the other 29 cases are exact. Fade loop:
- *   the original copies the green mask into the and's output (`adds r0, r3,
- *   #0; ands r0, r1`), the candidate copies the colour first (regmove copies
- *   the and's first, non-dying operand); case 6: the capture's `out` store
- *   (the original addresses it from sp) and the facing's sign extension
- *   before BuildCoordinateList (the original caller sign-extends; with the
- *   callee's u8 parameter no valid caller form does: the original prototype
- *   was evidently s8 or int, which would need the callee and its other
- *   callers changed); case 9: the transition start `x * 32 + 16` (the
- *   original shifts the packed word by 5 directly, the candidate zero-extends
- *   the halfword first); case 26: the table literal loads after the multiply
- *   in the original (with the action copied into r1 first). The remaining
- *   SCORE is mostly reload-register choices that follow from these (reload
- *   orders its registers by use counts over the whole function)
+ * Blocker: plain C, 194 instructions off by SCORE (per-case diff 9), 4 bytes
+ *   short; the SCORE is mostly branch targets after case 6, which is 4 bytes
+ *   short: the original caller sign-extends the facing before
+ *   BuildCoordinateList (`ldrb; lsls #24; asrs #24` on the path that rereads
+ *   the node's direction, nothing at the join), which no valid caller form
+ *   reproduces with the callee's u8 parameter. The callee
+ *   (src/battle/080b4a1c.c, CollectBattleRangeTiles) only reads
+ *   `(s8)direction`; declared `s8 direction` it compiles to identical bytes,
+ *   as do its seven callers that declare u8 (all pass 0;
+ *   src/battle/080bfdb0.c already declares s8), and with that prototype this
+ *   candidate is 7 off (cases -1: 3, 26: 4). Left: the fade loop's green mask
+ *   (the original copies the mask into the and's output, the candidate the
+ *   colour: regmove copies the and's first, non-dying operand) and case 26's
+ *   table literal (loaded after the multiply in the original, with the action
+ *   copied into r1 first)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -296,7 +295,23 @@
  *   the reload-register ripple in cases 31 and the prologue tail is gone);
  *   `green_mask & color`, const or u32/s32 masks, the mask at function or
  *   bank-loop scope (91-135), the colour as u32/s32 with (u16) casts
- *   (105-131), `green >>= 5` on the and's destination (296)
+ *   (105-131), `green >>= 5` on the and's destination (296); case 9's
+ *   transition start as `(s16)((selection.x << 5) + 16)` (convert.c narrows
+ *   through a constant left shift but not through `* 32`, so the packed word
+ *   is shifted without the halfword's zero extension, as in the original; `*
+ *   32` in every cast form keeps it) and case 6's capture `out` stored
+ *   through the scratch object by the caller (`str r4, [sp, #28]` as in the
+ *   original; through the capture pointer it is r7-relative): per-case 14 ->
+ *   9 but SCORE 91 -> 194, because case 9 is now the original's size while
+ *   case 6 stays 4 bytes short and every later branch target shifts.
+ *   Diagnostic: BuildCoordinateList declared with s8 gives 7 (the callee and
+ *   its u8-declaring callers compile to identical bytes with s8; not changed
+ *   here, they are other modules). Case 26: the table entry as an inline
+ *   helper, a pointer local, `table + action`, byte offsets, u16/u32/s32
+ *   action locals (8-17 with the s8 prototype; the literal after the multiply
+ *   comes with the multiply in r1 instead of the copied action); the green
+ *   mask as `green_mask & color`, const/u32/s32, at other scopes, `(u16)`
+ *   casts, a u16/u32 temporary, `(color >> 5) & 0x1f` (47-363)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
