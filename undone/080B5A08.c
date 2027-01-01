@@ -5,16 +5,13 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 385 instructions off by SCORE (per-case diff 111), 4
- *   bytes short; cases 6 (3 off), 8 (5), 9 (~56), 26 (4) and the
- *   prologue/fade loop (38) differ, case 10 is exact. Case 9: the
- *   packed-point publication after the point scan (the original keeps the
- *   cursor base in r0), matching_coordinate's list scan (the original
- *   re-reads result_x/result_y as bytes inside the loop and keeps a zero in
- *   r2), and the transition start `x * 32 + 16` (the original shifts by 5
- *   directly, the candidate truncates to 16 bits first); case 8 keeps `2 <<
- *   24` unfolded in the original; case 26's table literal loads in a
- *   different order; the fade loop's registers differ
+ * Blocker: plain C, 314 instructions off by SCORE (per-case diff 54), 4 bytes
+ *   long; cases 6 (3 off), 8 (5), 9 (4), 26 (4) and the prologue/fade loop
+ *   (38) differ, case 10 is exact. Case 9: the transition start `x * 32 + 16`
+ *   (the original shifts the packed word by 5 directly, the candidate
+ *   zero-extends the halfword first); case 8 keeps `2 << 24` unfolded in the
+ *   original; case 26's table literal loads in a different order; the fade
+ *   loop's registers differ
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -222,7 +219,20 @@
  *   then compares it first) 436 -> 431 (`node->direction != direction` 432, a
  *   plain `direction != record->primary->direction` 435); kinds 2/3 with the
  *   `!(flags & 2)` arm (second = saved, push 15) first (the original's
- *   fallthrough) 431 -> 385 (per-case 145 -> 111)
+ *   fallthrough) 431 -> 385 (per-case 145 -> 111); case 9's result-cell
+ *   publications (kinds 0 and 2/3 and the no-list arm) through a PublishCell
+ *   macro whose do/while wraps StorePackedPoint (the stores one loop deeper:
+ *   local allocation then ties the cursor base with its +38 as the original's
+ *   `adds r0, #38`) 385 -> 369; matching_coordinate's list scan as `for (;;)
+ *   { if (selected >= count) { selected = 0; break; } ...; if (match) break;
+ *   selected++; }` (with a while loop loop.c hoists the result_x/result_y
+ *   addresses, which the original rereads each pass; the break form also
+ *   duplicates the exit store at the entry test as the original) 369 -> 314
+ *   (per-case 101 -> 54; case 9 4 off). Neutral or worse: the scan as a goto
+ *   loop inside the entry test (358), the for (;;) with `goto
+ *   transition_to_selection` exits (428), the while loop with a do/while (0)
+ *   inside (369); the transition start as `(s16)((s16)x * 32 + 16)`,
+ *   `(s32)x`, an s16/u16 local, or the +16 at the call (314-319)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
