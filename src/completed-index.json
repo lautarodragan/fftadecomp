@@ -24885,6 +24885,16 @@
       "source_sha256": "054babf3fe6dde168446a1065fe2ab6034a2e93e0423a164d7918a1eb6202044"
     },
     {
+      "name": "SceneNestedState_0006D664",
+      "entry": "0x0806D664",
+      "rom_offset": 448100,
+      "original_bytes": 2700,
+      "kind": "c",
+      "source": "src/unknown/0806d664.c",
+      "source_sha256": "42915047675d7975545a6df2973c984d10c354f0e1b4f0d424f19aa9b3f48276",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreRegion_0006E0F0",
       "entry": "0x0806E0F0",
       "rom_offset": 450800,
@@ -66571,6 +66581,10 @@
       "sha256": "75db8071152143b1ad38fb1022666ecd69d9479d9e3524393cc4abaad3672bd5"
     },
     {
+      "path": "asm/interfaces/0806d664.s",
+      "sha256": "da10b6928fbb28af713631dd1a6c14910fa8068171e237c17a4c03f9142cd2a9"
+    },
+    {
       "path": "asm/interfaces/0806e0f0.s",
       "sha256": "38249a31df9f0335e4d9e9353a6d03156ef816fb3f9cb0dbeecbdd583530b9f5"
     },
@@ -86737,6 +86751,10 @@
     {
       "path": "src/unknown/0806d590.c",
       "sha256": "77d4f5862f0685d7ee6aad4152fbebab837ff4ccbaebfe87b1325bd18f424e8c"
+    },
+    {
+      "path": "src/unknown/0806d664.c",
+      "sha256": "42915047675d7975545a6df2973c984d10c354f0e1b4f0d424f19aa9b3f48276"
     },
     {
       "path": "src/unknown/0806e170.c",

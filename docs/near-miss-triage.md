@@ -1143,3 +1143,32 @@ against 870 pinned). 0x080B351C: 674 -> 635 (pinned 386; size-independent
 1058 against 412). For 0x080B351C the pinned registers (clear_mask r1, the
 record cell r8) carry most of the match; the next step there is the cell
 pointer pattern of step 1.
+
+## Lane 39 (2027-01-01)
+
+0x0806D664 is exact in plain C (src/unknown/0806d664.c; the pinned primary
+and the nopin alternative are gone from `undone/`). From lane 38's 17:
+
+1. Case 21's constant copy (`ldr r1, =0x2AF; adds r4, r1, #0; ldrb r2,
+   [r5, #1]; adds r4, r4, r2`): the label index is an `u16`,
+   `label_index = 0x2af + rule->text_suffix`. The sum is then built from an
+   HImode constant register (`movhi`) and a paradoxical SImode subreg of the
+   QImode suffix load; combine does not fold the HImode constant into the
+   add, and reload loads the constant, copies it into the destination and
+   reloads the byte. 17 -> 6. Neutral (17): u16 or s16 locals with `+=`, an
+   u16 inline helper, an u16 base parameter, a base assigned before the loop
+   (with or without Zero), the suffix variable reused for the base.
+2. Case 121's x read: a plain `controller->item_window.x`. Its 0x16A0
+   constant is a reload of its own; with the offset pseudo dead after
+   RenderWindowStep the round-robin reaches r4 (r2 and r3 are live), and
+   reload_cse's move2add turns `ldr r4, =0x16A0` into `adds r4, #16`
+   because r4 still holds 0x1690. That is the original's code and the three
+   extra rotation steps lane 38 measured with RL_SKIP. 6 -> 1.
+3. The last difference was not a layout shift: case 20's CreateLayerBuffers
+   takes controller + 0xB54 (a literal the original has, 0x00000B54), not
+   primary_image (0x1508, which case 21 uploads). Every earlier candidate,
+   the pinned one included, had this wrong field. 1 -> exact.
+
+Lesson: when the only difference left is "a jump table or pool word", read
+the two words (`cmp -l` of o.bin and t.bin in the quick_match work
+directory) before treating it as a consequence of code size.

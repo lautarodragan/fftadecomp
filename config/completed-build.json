@@ -57946,6 +57946,29 @@
       "binary_sha256": "67963bee282fc6304fd6d0c6ecfc34682d2e9256a322d5f5950186f26bf5c082"
     },
     {
+      "name": "SceneNestedState_0006D664",
+      "kind": "c",
+      "offset": 448100,
+      "size": 2700,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/unknown/0806d664.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0806d664.s",
+      "functions": [
+        {
+          "name": "SceneNestedState_0006D664",
+          "offset": 448100,
+          "size": 2700
+        }
+      ],
+      "binary_sha256": "e0a1d1b653cc2fc394d1a4b20a614a91065a819b3697eae53746f394b4357f08"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"

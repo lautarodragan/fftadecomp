@@ -19433,6 +19433,15 @@
       "previous_source_sha256": "054babf3fe6dde168446a1065fe2ab6034a2e93e0423a164d7918a1eb6202044"
     },
     {
+      "name": "SceneNestedState_0006D664",
+      "entry": "0x0806D664",
+      "source": "src/unknown/0806d664.c",
+      "domain": "unknown",
+      "basis": "ownership_not_established",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegion_0006E0F0",
       "entry": "0x0806E0F0",
       "source": "src/items/0806e0f0.c",
