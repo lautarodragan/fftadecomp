@@ -5,15 +5,12 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 446 instructions off by SCORE (per-case diff 149), 4
- *   bytes short; cases 6 (3 off), 8 (5), 9 (99), 26 (4) and the prologue/fade
- *   loop (38) differ, case 10 is exact. In case 9 kind 1 the original's two
- *   mask tests compute the and into the mask register (`ands r6, r0` on kind,
- *   `ands r7, r0` on mode_bit; regmove ties the result to the dying mask,
- *   which needs the flags operand not to be a plain dying REG), the candidate
- *   into the flags register; case 8 keeps `2 << 24` unfolded in the original;
- *   case 26's table literal loads in a different order; the fade loop's
- *   registers differ
+ * Blocker: plain C, 442 instructions off by SCORE (per-case diff 145), 4
+ *   bytes short; cases 6 (3 off), 8 (5), 9 (95), 26 (4) and the prologue/fade
+ *   loop (38) differ, case 10 is exact. Case 8 keeps `2 << 24` unfolded in
+ *   the original; case 26's table literal loads in a different order; the
+ *   fade loop's registers differ; case 9's remaining differences are in kinds
+ *   0 and 2/3 (the points scan and the packed-point stack slots)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -199,7 +196,21 @@
  *   `mode_bit = kind` in one or two loops (497-528: kind and mode_bit
  *   coalesce), `kind &= flags` / `mode_bit &= flags` (497, coalesced), the
  *   operands swapped (446, cse canonicalizes), kind/mode_bit as u8/u16
- *   (446-447)
+ *   (446-447); the kind 1 mask tests as `record->flags & (u16)kind` /
+ *   `(u16)mode_bit`: the cast keeps the flags load a HImode subreg, which
+ *   regmove skips as operand 1, so it ties the and's result to the dying mask
+ *   (the original's `ands r6, r0` / `ands r7, r0`; cse canonicalizes `kind &
+ *   flags` back to flags first) 446 -> 444 (the mode_bit one then needs its
+ *   and, test and jump in the same loop: a LOOP_END note between the and and
+ *   the test stops regmove's forward scan); the mode_bit test as `do { if
+ *   (!(flags & (u16)mode_bit)) goto no_mode; } while (0);` with the stores
+ *   after the loop (nested loops weight mode_bit to 10, above kind; the
+ *   stores inside the loop weight busy and the saved_mode address: 473-515),
+ *   and the kind test as `do { if (flags & (u16)kind) PushState(28); } while
+ *   (0);` (the flags address pseudo's extra weighted ref keeps it ahead of
+ *   mode_bit, r5) 444 -> 442 (per-case 147 -> 145, both ands as in the
+ *   original); a u16 local for the flags (combine folds it into a
+ *   zero_extend, REG operand: 444)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
