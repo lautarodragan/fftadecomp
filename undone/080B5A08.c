@@ -5,14 +5,12 @@
  * Score: 3112 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2586, opcode 154, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 7 instructions off by SCORE (per-case diff 7), the
- *   original's 8740 bytes; only cases -1 (3) and 26 (4) differ. Fade loop:
- *   the original copies the green mask into the and's output (`movs r3, #248;
- *   lsls r3, #2; adds r0, r3, #0; ands r0, r1`), the candidate copies the
- *   colour (regmove copies the and's first, non-dying operand); case 26: the
- *   table literal loads after the multiply in the original, with the action
- *   copied into r1 first and the multiply in r0 (forms that load it after the
- *   multiply put the multiply in r1)
+ * Blocker: plain C, 3 instructions off by SCORE (per-case diff 3), the
+ *   original's 8740 bytes; only the fade loop's green mask and differs: the
+ *   original copies the mask into the and's output (`movs r3, #248; lsls r3,
+ *   #2; adds r0, r3, #0; ands r0, r1`), the candidate copies the colour
+ *   (`adds r0, r1, #0; movs r3, #248; lsls r3, #2; ands r0, r3`; regmove
+ *   copies the and's first, non-dying operand)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -307,7 +305,12 @@
  *   casts, a u16/u32 temporary, `(color >> 5) & 0x1f` (47-363);
  *   BuildCoordinateList declared with the s8 direction its callee now defines
  *   (src/battle/080b4a1c.c and all its callers changed to s8 in a
- *   byte-neutral commit), the facing passed directly: 194 -> 7 (case 6 exact)
+ *   byte-neutral commit), the facing passed directly: 194 -> 7 (case 6
+ *   exact); case 26 through `const struct ActionDefinition *definition =
+ *   &data_0855187C[record->action]` with `definition->request` tested and
+ *   passed (the table base loads after the multiply and the action is copied
+ *   first, as in the original) 7 -> 3 (case 26 exact); a request_code local
+ *   from the same pointer, `table + action` forms and byte offsets (7-14)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
