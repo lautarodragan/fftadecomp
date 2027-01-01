@@ -3,12 +3,12 @@
  "about": "Code pointers stored inside the retail resources: ROM offsets and function names only. tools/build_shiftable.py rewrites them when the code moves. Every other place whose bytes equal a function entry is listed under coincidences with the reason it is left alone.",
  "tables": [
   {
-   "id": "compiler constant objects",
+   "id": "interrupt handlers",
    "label": "0x14942c",
    "consumers": [
     "src/engine/startup/08000254.c"
    ],
-   "evidence": "Start-up callback list (stride 4) followed by agbcc's read-only copies of literal constants (see compiler_data_policy). Neighbours are RAM variables and the two bounds of the IWRAM interrupt handler. Only the list start is referenced; the copies are patched because they are genuine compiler-emitted pointers, not because anything reads them.",
+   "evidence": "Interrupt handler table, 14 words, copied to RAM at start-up: the VBlank handler, a handler in IWRAM, eleven copies of the empty handler and one null.",
    "pointers": {
     "0x14942c": "func_080027FC",
     "0x149434": "func_080004B0",
@@ -21,7 +21,15 @@
     "0x149450": "func_080027FC",
     "0x149454": "func_080027FC",
     "0x149458": "func_080027FC",
-    "0x14945c": "func_080027FC",
+    "0x14945c": "func_080027FC"
+   }
+  },
+  {
+   "id": "compiler constant objects",
+   "label": "0x1494c8",
+   "consumers": [],
+   "evidence": "agbcc's read-only copy of a literal (see compiler_data_policy in the manifest), between copies of RAM and ROM addresses. Nothing refers to it.",
+   "pointers": {
     "0x1494c8": "func_08003660"
    }
   },

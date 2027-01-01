@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import threading
 
 import build_rom
 
@@ -45,46 +46,54 @@ class ObjectBuilder:
             if path.is_file():
                 self.compilers[name] = sha(path.read_bytes())
         includes = b"".join(p.read_bytes() for p in sorted((ROOT / "include").rglob("*.inc")))
-        self.headers = sha(b"".join(
-            str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0"
-            for top in ("include", "src") for p in sorted((ROOT / top).rglob("*"))
-            if p.is_file() and (top == "include" or p.suffix == ".h")))
+        self.file_hashes = {}
         self.common = CACHE_SCHEMA + sha(tools[0]).encode() + sha(includes).encode()
         self.hits = self.misses = 0
 
     def build(self, module):
         """Return the object bytes or raise. Never reads the ROM.
 
-        A first key over the source, every header and the flags skips even the
-        preprocessor. It is not used for a source that includes another .c file."""
+        Each module remembers the files its last compilation read. While none of
+        them changed, the stored object is used without running the preprocessor."""
         source = ROOT / module["source"]
         profile = module.get("compiler", "agbcc") if module["kind"] != "assembly" else "assembly"
-        raw = source.read_bytes()
-        quick = self.cache / (sha(b"\0".join([
-            self.common, self.headers.encode(), self.compilers.get(profile, profile).encode(),
+        note = self.cache / (sha(b"\0".join([
+            self.common, self.compilers.get(profile, profile).encode(),
             json.dumps([module["source"], module.get("compiler_flags"),
-                        module.get("compiler_data_policy")], sort_keys=True).encode(), raw])) + ".key")
-        if quick.is_file():
-            entry = self.cache / quick.read_text()
-            if entry.is_file():
+                        module.get("compiler_data_policy")], sort_keys=True).encode()])) + ".deps")
+        if note.is_file():
+            row = json.loads(note.read_text())
+            entry = self.cache / (row["object"] + ".o")
+            if entry.is_file() and all(self.file_hash(p) == h for p, h in row["inputs"]):
                 self.hits += 1
                 return entry.read_bytes()
-        key, data = self._build(module, source)
-        if not re.search(rb'#\s*include\s*"[^"]*\.c"', raw):
-            quick.write_text(key + ".o")
+        key, data, inputs = self._build(module, source)
+        text = json.dumps({"object": key, "inputs": [[str(p), self.file_hash(str(p))] for p in inputs]})
+        temporary = note.with_suffix(f".{os.getpid()}.{threading.get_ident()}")
+        temporary.write_text(text)
+        os.replace(temporary, note)
         return data
+
+    def file_hash(self, path):
+        if path not in self.file_hashes:
+            p = Path(path)
+            self.file_hashes[path] = sha(p.read_bytes()) if p.is_file() else None
+        return self.file_hashes[path]
 
     def _build(self, module, source):
         with tempfile.TemporaryDirectory(prefix="obj-", dir=self.cache) as tmp:
             tmp = Path(tmp)
             flags = module.get("compiler_flags", ["-O0", "-mthumb-interwork"])
             policy = module.get("compiler_data_policy")
+            inputs = [source]
             if module["kind"] == "assembly":
                 build_rom.validate_original_assembly(module, source)
                 text, tool = source.read_bytes(), "assembly"
             else:
                 build_rom.run([*build_rom.c_preprocessor_command(module, source),
-                               "-o", str(tmp / "m.i")])
+                               "-MD", "-MF", str(tmp / "m.d"), "-o", str(tmp / "m.i")])
+                rule = (tmp / "m.d").read_text().replace("\\\n", " ").split(":", 1)[1]
+                inputs = [Path(p).resolve() for p in rule.split()]
                 profile = module.get("compiler", "agbcc")
                 if profile not in self.compilers:
                     raise SystemExit("Compiler missing; run python3 tools/bootstrap.py first")
@@ -94,7 +103,7 @@ class ObjectBuilder:
             entry = self.cache / (key + ".o")
             if entry.is_file():
                 self.hits += 1
-                return key, entry.read_bytes()
+                return key, entry.read_bytes(), inputs
             self.misses += 1
             assembly = source
             if module["kind"] != "assembly":
@@ -115,7 +124,7 @@ class ObjectBuilder:
             build_rom.run([self.assembler, "-mcpu=arm7tdmi", "-mthumb-interwork", *include,
                            str(assembly), "-o", str(tmp / "m.o")])
             os.replace(tmp / "m.o", entry)
-            return key, entry.read_bytes()
+            return key, entry.read_bytes(), inputs
 
     def build_all(self, modules, jobs):
         with ThreadPoolExecutor(max_workers=jobs) as pool:
