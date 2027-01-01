@@ -1206,3 +1206,19 @@ ARM routine and the two without a candidate):
   `cmp #13; bge` in the state dispatch says the original was a switch.
 - 0x0807C28C, 0x080AF230, 0x080B351C, 0x08134B88: nothing only on one side
   (only use-count differences).
+
+0x080B351C's plain-C alternative (undone/080B351C.nopin.c): 635 -> 491
+instructions off, now the original's size (3,248 bytes); size-independent
+diff 371 -> 289. The extra saved register (r8-sl against r8-r9) was the
+record-count address context + 0x1536, which cse and loop.c kept in r7
+across the state 1, 2, 11 and 12 loops (GR_LOG: all low registers in
+conflict for the callback cell). The loop-end count read as
+`*(u16 *)(context + (0x1536 | Zero(index)))` is reloaded at each test as in
+the original and the prologue matches. Then the 0x08021DE4 clear-mask
+argument as `Zero(index)` (the zero was shared with the callback's stack
+zeros), the state-2 fade counter in its own variable, a goto into the
+state-4 finish block (the original does not repeat the test) and s8
+coordinates. Left: the state 2/11/12 loops allocate the active cell before
+the stack zero (2 refs / 31 insns against 3 / 58), so the cell takes r7 where
+the original has zero r7, cell r8, callback r9; the reload rotation after
+the bitfield stores at 0x03000940.
