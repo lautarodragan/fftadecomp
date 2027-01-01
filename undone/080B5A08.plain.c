@@ -5,19 +5,20 @@
  *   inserted_or_deleted 174, opcode 75, register 192, register_and_slot 1,
  *   stack_slot 12)
  * Blocker: plain C, 685 instructions off by SCORE (per-case diff 338), 36
- *   bytes short (cases 6, 9 and 10 are 4, 8 and 30 bytes short; case 10
- *   mostly from the extra `mov rX, r9` of the original): what is left is
- *   mostly global register allocation. The gcse pseudo for &program_index
- *   (refs 24, live length 528; it spans cases 6, 9 and 10) has priority
- *   4*24/528 = 0.182 and is allocated before case 10's FindPendingTarget
+ *   bytes short (cases 6, 9 and 10 are 4, 8 and 30 bytes short; case 10's
+ *   bytes are the original's extra `mov rX, r9` loads): what is left is one
+ *   global register allocation order. The gcse pseudo for &program_index
+ *   (refs 24, live length 534; it spans cases 6, 9 and 10) has priority
+ *   4*24/534 = 0.180 and is allocated before case 10's FindPendingTarget
  *   source node (refs 3, length 17: 0.176), so it takes r7; in the original
  *   the node takes r7 first, &program_index r9 and the continuation-stack
- *   base sl. LA_REFS 23 or LA_LEN 560 on it, or LA_LEN 16 on the node, gives
- *   584 (agbcc_diag). The original's cases 6, 9 and 10 are longer: if that
- *   extra code is in the pseudo's live range before reload, its live length
- *   reaches the 545 that flips the order. Case 9's mode_bit then needs a
- *   priority above kind 1's &action pseudo to take r7 (LA_REFS 4 on it: a
- *   further -46 at 1061)
+ *   base sl. With LA_LEN 546+ on the pseudo (agbcc_diag, diagnosis only) the
+ *   candidate gives 428, cases 6 and 10 exact and case 9 at 145 off (case 9's
+ *   kind then needs r7 over the &action pseudo, see lane 55). The node's
+ *   range holds gcse's two address copies (&action, &equipment), as the
+ *   original's spill stores after FindActor show, and the case 6/9/10
+ *   accesses are the same in number, so no source difference for the 12 insns
+ *   of live length (or the one ref) is known yet
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -171,7 +172,11 @@
  *   function-scope `node` kept one callee-saved pseudo across the calls where
  *   the original uses short-lived r1/r2) and the turn direction narrowed at
  *   the compare after the node reload 704 -> 685 (per-case 383 -> 338; case 6
- *   42 -> 21)
+ *   42 -> 21); neutral: case 9's turn direction as a block-local (the
+ *   function-scope `direction` is then unused), matching_coordinate's node
+ *   folded into record->second, the list-selection scan as do/while in an if
+ *   or a for loop (685); worse: that scan as a goto loop (701), case 8's mode
+ *   byte as a u8 local, a --remaining do/while or an inline helper (704-710)
  * WIP-STATUS-END */
 /* 0x080B5A08 AdvanceActionDecision: the battle command/target decision
  * state machine. RECORD->flow.selector picks the step; PushState saves the
