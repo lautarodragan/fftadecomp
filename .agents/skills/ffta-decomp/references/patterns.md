@@ -812,6 +812,22 @@ Lever from 0x08134B88 (plain C 26 -> exact; src/battle/abilities/08134b88.c).
 | A store to a u16 field followed by a re-read of the node pointer in the original (`ldr r0, [r1, #4]` again) | Store through the structure member (its alias set includes the pointer members), not `*(u16 *)(p + off)` | |
 | Renaming a variable in only part of a case leaves the rest reading the function-scope one, unset on that path | Run `agbcc -O2 -Wuninitialized` on the preprocessed candidate after every split; it flags the read | Warnings for values read only on a path that sets them (state 35's value) are false positives; check the paths |
 
+## Symbol bases, kept zeros and byte-word order (lane 61, 0x08046A4C)
+
+Levers from 0x08046A4C (case_diff 206 -> 94; undone/08046A4C.c and its index entry).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A table base loaded before the index arithmetic (`ldr r1, =0x085567F0; ldrh r0, [r0]; lsls; adds r0, r1`) where the candidate loads it after, in a reload register, and the reload rotation runs one step off from there | Is the base a named table? Index a declared symbol (`gContentPointers_085567F0[id]`, `&gAmountRecords10[i]` with the struct type other files use): a symbol address gets its own pseudo (local-alloc register, no rotation step); an integer constant is a reload. State 31 44 -> 0, state 35 (with the rest) 33 -> 0 | The reverse also happens: state 29's `ITEMS[value]` symbol is loaded before the shift where the original's integer constant comes after (the integer form fixes it but shifts the rotation there); compare the load position first |
+| A VRAM constant copied into the argument register from r7 at each call (`ldr r7, =0x0600cfe0; ... adds r1, r7, #0`) while the candidate loads it straight into r1 | A local set right before each call (`vram = 0x0600c9e0` before the fill, `vram = 0x0600cfe0` before the second render) | Two locals, `vram += 0x600`, the set inside the call's argument: worse |
+| A zero stored after three calls sits in r5 from before them (`movs r5, #0` among the stores before the first call) | Keep it in a u8 variable set before the calls and store the variable (state 30: the learner then takes r6 as in the original) | |
+| A global priority tie between two saved-address copies and a flags-address copy (GR_LOG: 2*5/140 against 3/48 and 3/58) | Put each of the two stores in its own one-trip `do { } while (0)` (their refs count twice): the addresses outrank the flags copy | Wrapping the flags clear or the counter read instead: worse |
+| A word assembled from two bytes with the OR tied to the shifted high byte (`ldrb r1, [#18]; ldrb r0, [#19]; lsls r0, #8; orrs r0, r1`) | Byte locals read low first, combined high first: `u32 lo = p[18], hi = p[19]; ((hi << 8) \| lo)` | Inline `(p[19] << 8) \| p[18]` swaps the loads; `p[18] \| (p[19] << 8)` ties the OR to the low byte |
+| A doubled count taken from the register just stored (`lsls r0, r1, #1; strh r0, [r2]`) where the candidate re-reads the halfword for `*= 2` | Write the adjustment from the stored value in the same arm (`REWARD_COUNT = count + 2` / `count * 2`) | |
+| A node pointer re-read after a halfword clear through it (`ldr r0, [r2, #4]` again) | Clear the field through its structure member; a `*(u16 *)(node + 32)` store lets cse keep the pointer | With a function-scope context variable the same change swapped the context/node registers elsewhere (block-local context there) |
+| A selector and its context pseudo in swapped registers at the entry (context r4, selector r5 in the original) | A separate selector variable set in a one-trip loop: its doubled refs order it after the context | A plain separate selector takes r2 and breaks the dispatch rotation |
+| Stack-slot order of spilled pseudos in one state changes (100/104 swapped) after an unrelated edit elsewhere | gcse's hash table size follows the insn count; any one-insn change can reorder the spill slots. Compare the slot order itself before counting such an edit as worse | |
+
 ## One-trip loops for priority ties, reversed up-counting loops and 16-bit narrowing (lane 58)
 
 Levers from 0x080B5A08 (plain C 702 -> 7 with a callee prototype fix still
