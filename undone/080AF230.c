@@ -54,7 +54,18 @@
  *   slot is the frame's last as in the original's sp+116) 328 -> 326; the
  *   direction step as `direction += data_08394579[(s16)action->countdown]`
  *   (an s32 direction; `action->direction + table[...]` in one expression, a
- *   table pointer local or an s8 direction are worse) 296 -> 284, case 1 exact
+ *   table pointer local or an s8 direction are worse) 296 -> 284, case 1
+ *   exact; the `flags` pointer local and its per-site pointer blocks replaced
+ *   by plain `action->flags |= k` / `&= ~k` statements, the pool's feedback
+ *   test written as in 0x080AFF70 (`if ((action->flags & 16) &&
+ *   PollTask(task))`, PollTask declared returning u8 as there) and case 6's
+ *   test as `(action->flags & 12) == 0`: gcse's &action->flags pseudo takes
+ *   sl from the start as in the original's `mov sl, r2`, 284 -> 260 (per-case
+ *   229 -> 207; cases 6 and 7 exact); Draw with its real prototype (u8 modes,
+ *   s16 scales, u16 angle, as in src/unknown/080d3024.c) is worse in case 3
+ *   (191 -> 202), the first Draw's resource as data_08394560 keeps the
+ *   original's `adds r0, r5, #0` before the shared tail (no cross-jump of the
+ *   literal load) but is neutral
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
