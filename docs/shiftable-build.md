@@ -180,6 +180,12 @@ fight, the first fight in Ivalice, the Herb Picking mission), story scenes
 between them, pub, shop, world map, unit, equipment, ability and job menus, save,
 load after a reset, and suspending and resuming a battle.
 
+Two more runs covered 99,210 frames each, from start-up to the first fight in
+Ivalice. A ROM moved by a constant was again identical in picture and sound. In a
+ROM with a really grown function (the text callback dispatcher, calling a new
+added function that calls a retail one) the sound was identical and a single frame
+differed, as expected when one frame has more work to do.
+
 **Not exercised: more than half of the code.** 2,781 of 5,893 functions ran, and
 203 of the 1,020 resource pointers were read. In particular most battle abilities
 and effects (7 of 340 standard task definitions, 16 of 200 battle effect
