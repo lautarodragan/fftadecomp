@@ -85,8 +85,12 @@ a wrapper only; lane 28's fresh plain-C reconstruction (4 off) moved its
 
 ## Note on the official number
 
-The official count includes 67 `kind: mixed` modules (35,454 B); 64 of them
-(35,362 B) contain instruction-bearing inline asm (the rest only register
-pins or empty barriers). Under the current "plain C only" rule for new
-selections these were grandfathered in; rewriting them in plain C does not
-change the number but is the remaining quality debt.
+The official count includes C that still carries scaffolding: register pins,
+empty asm barriers, or inline asm instructions. Converting it to plain C does
+not change the number but is the remaining quality debt. The current split is in
+README.md ("Published source progress") and, per source, in
+[data/source-purity.json](../data/source-purity.json); regenerate both with
+`python3 tools/source_purity.py` after changing a selected source. 43 of the
+inline-asm modules (BIOS SWI wrappers, libgcc routines and sound-driver handlers
+with a private call ABI; `assembly_ratio_exception` in the build manifest) have
+no C form.
