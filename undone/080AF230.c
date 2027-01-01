@@ -91,7 +91,18 @@
  *   96). Worse: the spawn loop written naturally with ternaries and
  *   AdmitParticle's s16 prototype of src/unknown/080a96b0.c (337: narrowed
  *   ldrh arithmetic and extensions the original does not have), `world_x =
- *   actor_component; if (...) world_x -= d; else world_x += d;` (135)
+ *   actor_component; if (...) world_x -= d; else world_x += d;` (135); case
+ *   3's spawn height delta as `height_delta = step - 32` and the z product as
+ *   `step * z_direction` (both then use loop.c's hoisted step, r9, as in the
+ *   original; the two-statement forms got an unmerged constant 32) 117 -> 149
+ *   by SCORE (per-case 112 -> 100, 4 bytes short: the loop's `adds r5, r0,
+ *   #0` is missing), and the spawn counter as an s16 `i` (`i = 0; do { ... if
+ *   (i != 0) ... i++; } while (i <= 1);`, no explicit `ordinal << 16` value:
+ *   gcc tests and increments it through one `i << 16`, the original's `lsls
+ *   r0, r3, #16; adds r5, r0, #0`) 149 -> 93, 3392 bytes (per-case 100 -> 91;
+ *   case 3 75 off: the stack slots of the cooldown address (sp+88 instead of
+ *   sp+116) and the post-loop &dz / step - 32 / &dx, and the post-loop
+ *   Project operand order); a u16 counter with (s16) tests is worse (214)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
