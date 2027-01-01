@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 1128 instructions off by SCORE (per-case diff 759), 172
+ * Blocker: plain C, 1088 instructions off by SCORE (per-case diff 717), 176
  *   bytes short (cases 2, 9, 10 and 17 cross-jump more than the original):
  *   what is left is mostly global register allocation (the original keeps
  *   &program_index in r9 and the continuation-stack base in sl across cases
@@ -77,7 +77,14 @@
  *   take the callee-saved registers the original gives &program_index, the
  *   stack base and kind). Worse: record->second re-read after the helper
  *   (1420); neutral: the member-count loops and case 18's pair result as
- *   locals
+ *   locals; matching_coordinate's list scan entry and case 6's kind copied
+ *   into a second block-local after the kind 4 test (the original's `adds r5,
+ *   r1, #0` at the join) 1119; case 6's capture setup as an inline helper
+ *   taking action, equipment and source (the original loads all three before
+ *   the first store) 1120 (per-case 751 -> 747); case 3 through a local frame
+ *   pointer with PushState on it (exact, 1095); case 5's slot offset 6 as a
+ *   local (loop.c hoists it into r6) and its palette copy through the
+ *   copy-cell pointer 1088
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
