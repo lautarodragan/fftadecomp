@@ -1268,3 +1268,35 @@ In the order they mattered:
   the 396 after the context argument (`adds r0, r6, #0; movs r1, #198;
   lsls r1, #1`), where a literal is precomputed into a pseudo tied to r1
   before it.
+
+## Lane 42 (2027-01-01)
+
+0x08082AEC, plain-C alternative (undone/08082AEC.nopin.c): 553 -> 58
+instructions off, now at the original size (2,744 bytes).
+
+- The dispatch is a real `switch`. The original's balanced tree is gcc's case
+  tree for sixteen labels: 0..13, 99 and two break-only labels, 12 and 255.
+  stmt.c `expand_end_case` emits a jump table unless `range > 10 * count`
+  (14 labels over range 99 give a table, +368 bytes); 255 makes the range
+  255 > 160. `balance_case_nodes` then splits at 7, 3, 1, 5, 11, 9 and, with
+  12 present, at 13 for {12, 13, 99, 255}, which gives the original's
+  `cmp #13; bge` to the 99 test and a direct default jump for 12. 553 -> 552
+  with every body unchanged (the goto tree had only one compare wrong).
+- One variable per assignment for `root` (20 sets), `index` (4), the stride
+  copies inside states 3 and 4 and state 6's row pointer: 552 -> 292.
+- State 2's panel address before the container (the container read as
+  `root + 0x2cd0 + stride` through a base variable), the 0x43A/0x43B copies
+  in states 10 and 11 through a local (the original reads the source first):
+  -> 281.
+- State 10's two zero stores (byte 0x1D04, halfword 0xC0C) from one `u32`
+  value assigned in the first store: the original's single zero register, and
+  r5 joins the reload set, so the reload rotation of every earlier state
+  follows: -> 98. Phase stores as `*((u8 *)root + stride + 0x2cba)`: -> 91.
+  State 3's 0x08081960 and 0x08017B50 arguments in member form: 58, 2,744
+  bytes.
+
+Left (register-normalized, 7 lines): state 4's COPY_ORDERED allocation
+(original output r6, words r4, order r5, word address r3; the candidate has
+state 1's order), the `owner * 204` phase stores of states 99, 1 and 0
+(root and the 204 constant swap r0/r1), state 3's second selection argument
+(see patterns.md lane 42) and a handful of reload registers after them.
