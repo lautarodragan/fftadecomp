@@ -21,7 +21,11 @@
  *   as record->effect_b; the case 3 spawn loop's distance as `step` itself
  *   (the original keeps step = 32 in its stack slot; a separate s32 distance,
  *   priority 0.147, took sl before `flags`) 352 -> 328, `flags` in sl, cases
- *   0 and 4 exact; the frame is still 124 bytes
+ *   0 and 4 exact; the frame is still 124 bytes; left: the frame's extra slot
+ *   is case 1's PendingCode result (sp+72), which cse substitutes for the
+ *   second Emit's constant 0 argument because the `== 0` test makes it known
+ *   zero (the original stores a fresh 0); Emit's last argument as
+ *   record->effect_b or a u32 local zero did not change it
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;

@@ -182,7 +182,11 @@
  *   facing passed through an s8 local (or `(u8)(s8)facing`) 702,
  *   `(s8)facing`, `(s32)(s8)facing`, a static inline wrapper with an s32 or
  *   s8 parameter 707; the original's sign extension before the call is not
- *   reproduced with the u8 prototype (685 -> 702, per-case 338 -> 340)
+ *   reproduced with the u8 prototype (685 -> 702, per-case 338 -> 340);
+ *   GR_WATCH on the &program_index pseudo (6201), normal against LA_LEN 560:
+ *   identical hard-register conflict sets before allocation and no earlier
+ *   rival in r7 in either run, so the order is decided by priority alone (no
+ *   conflict lever)
  * WIP-STATUS-END */
 /* 0x080B5A08 AdvanceActionDecision: the battle command/target decision
  * state machine. RECORD->flow.selector picks the step; PushState saves the
