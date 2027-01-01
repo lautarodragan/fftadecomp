@@ -72,7 +72,13 @@
  *   (265), `u32 off = 0x1d0c`/`0x1134` locals on this version (238/239:
  *   0x1134 joins the function-wide 0x1134 pseudo in ip, 0x1d0c stays an
  *   unallocated equiv constant), block-local ID per loop (212, -56 bytes),
- *   dropping the early mode 5 scene read (298)
+ *   dropping the early mode 5 scene read (298); mode 0 preheader (the
+ *   original copies the root first, `mov r3, r9`, and sets the zero flags
+ *   last into r9): zero set last (226, then r9 is still busy with the hoisted
+ *   copy), zero after the definition pointer (212), an explicit root copy
+ *   first (`scene_root`, `&gAbilityScene` or hidden with a folded `first &
+ *   ~0xFF`) (249: global alloc gives the copy r9 by copy preference), in-loop
+ *   constant zero (234), the for loop without the manual entry test (713)
  * WIP-STATUS-END */
 /* 0x0807C28C: plain-C candidate (lane 56 starting point, lane 62 rewrite).
  * No asm, no register pins. Levers, all plain C with the same effect:
