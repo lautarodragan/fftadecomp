@@ -6,11 +6,7 @@ u32 ReadEffectFlagRateSlot5(struct EffectRateContext *context)
     __asm__("EffectAuxiliary_001310B4");
 u32 ReadEffectFlagRateSlot5(struct EffectRateContext *context)
 {
-    register u32 rate __asm__("r0");
-    if (context->flags & 1)
-        rate = 100;
-    else
-        rate = 0;
-    /* Both paths define the physical return carrier before the shared join. */
-    return rate;
+    if (!(context->flags & 1))
+        return 0;
+    return 100;
 }

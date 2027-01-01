@@ -6,15 +6,12 @@ extern u8 *gNativePanelState;
 extern NativeRecordControlPrefix gNativeRecordControl;
 extern void SetNativeRecordBytePair(void *,u8,u8,u8);
 
+struct NativePane { u8 flag_0 : 1; u8 unknown_0_1 : 7; };
+
 void HideNativePanelOptionalWidgets(u8 *pane) __asm__("CoreGlobal36_00088F5C");
 void HideNativePanelOptionalWidgets(u8 *pane)
 {
-    u32 flags = pane[0];
-    u32 clear_mask = ~1u;
-    /* Original full-word -2 mask and byte input meet before the byte store.
-       Both operands are initialized; no fixed register, clobber or instruction. */
-    asm("" : "+r"(clear_mask) : "r"(flags));
-    pane[0] = (u8)(clear_mask & flags);
+    ((struct NativePane *)pane)->flag_0 = 0;
     if (gNativePanelState[0x569] != 0) {
         void *pool = gNativeRecordControl.record_pool;
         u8 slot = pane[0x10d];

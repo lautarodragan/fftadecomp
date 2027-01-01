@@ -29,49 +29,27 @@ extern u32 ReadDisplayedSpeed(const u8 *) __asm__("ReadUnitEquipmentValue14");
 #define PREVIEW_PREVIOUS_MAGIC_RESISTANCE_OFFSET 0x1cfe
 #define PREVIEW_PREVIOUS_SPEED_OFFSET 0x1d00
 
-/* Each row is a distinct original call sequence. Only the unsigned value is
- * printed; its signed LOW16 projection is used for the comparison attribute. */
-#define ROW_VALUES \
-    register u32 shifted __asm__("r0"); \
-    s32 previous; \
-    s32 comparison; \
-    u32 value; \
-    u32 attributes; \
-    register u32 output_value __asm__("r3"); \
-    u16 *destination
-
-#define READ_ROW(GETTER, OFFSET) \
-    shifted = (u32)GETTER(unit) << 16; \
-    previous = *(s16 *)(gPreviewContext + (OFFSET)); \
-    value = shifted >> 16; \
-    comparison = (s32)shifted >> 16; \
-    attributes = 0xa000; \
-    if (previous <= comparison) { \
-        attributes = 0xd000; \
-        if (previous < comparison) \
+/* Grey when the value is unchanged, 0x8000 when it rose, 0xA000 when it fell. */
+#define DRAW_ROW(getter, offset, screen, x, y, base, digits, stride) \
+    do { \
+        s16 value = getter(unit); \
+        s16 previous = *(s16 *)(gPreviewContext + (offset)); \
+        u32 attributes; \
+        \
+        if (previous > value) \
+            attributes = 0xa000; \
+        else if (previous < value) \
             attributes = 0x8000; \
-    }
+        else \
+            attributes = 0xd000; \
+        RenderPreviewNumber(GetPreviewTilePosition(screen, 1, x, y), stride, base, (u16)value, \
+                            digits, 0, attributes); \
+    } while (0)
 
-#define GLOBAL_STRIDE_ROW(GETTER, OFFSET, X, Y, BASE, DIGITS) do { \
-    ROW_VALUES; \
-    u8 *renderer; \
-    u32 output_stride; \
-    READ_ROW(GETTER, OFFSET); \
-    destination = GetPreviewTilePosition(3, 1, X, Y); \
-    renderer = gTileRenderers; \
-    output_stride = renderer[268]; \
-    output_value = value; \
-    RenderPreviewNumber(destination, output_stride, BASE, output_value, \
-                        DIGITS, 0, attributes); \
-} while (0)
-
-#define FIXED_STRIDE_ROW(GETTER, OFFSET, X, Y, BASE, DIGITS) do { \
-    ROW_VALUES; \
-    READ_ROW(GETTER, OFFSET); \
-    destination = GetPreviewTilePosition(0, 1, X, Y); \
-    output_value = value; \
-    RenderPreviewNumber(destination, 32, BASE, output_value, DIGITS, 0, attributes); \
-} while (0)
+#define GLOBAL_STRIDE_ROW(getter, offset, x, y, base, digits) \
+    DRAW_ROW(getter, offset, 3, x, y, base, digits, gTileRenderers[268])
+#define FIXED_STRIDE_ROW(getter, offset, x, y, base, digits) \
+    DRAW_ROW(getter, offset, 0, x, y, base, digits, 32)
 
 void RenderEquipmentPreviewStats(u8 *) __asm__("CoreScene34_0007614C");
 

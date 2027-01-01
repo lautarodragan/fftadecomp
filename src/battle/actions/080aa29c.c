@@ -288,4 +288,3 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
     }
     return 1;
 }
-

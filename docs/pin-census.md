@@ -1,5 +1,12 @@
 # Register pins and asm barriers: census
 
+<!-- rewritten-note -->
+The tables below are the 2026-12-30 census. Since then most of the pinned
+sources were rewritten as plain C (patterns.md, "Pinned sources back to plain
+C"): 118 modules (44,242 bytes) still carry a pin or an empty barrier.
+`python3 tools/source_purity.py --list constrained` lists them.
+<!-- /rewritten-note -->
+
 Generated with `tools/minimize_pins.py` on 2026-12-30, then
 updated after `tools/rewrite_pins.py` (below). Per-source counts are
 in [data/pin-census.json](../data/pin-census.json); WIP candidates carry

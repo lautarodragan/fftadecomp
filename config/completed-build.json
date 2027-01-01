@@ -6756,7 +6756,8 @@
       "padding_bytes": 2,
       "size": 20,
       "source": "src/unknown/08007a4c.c",
-      "binary_sha256": "a3061421a198238073e66a8241975b55ea2ebc4c83d64c14437abc16d96d79c4"
+      "binary_sha256": "a3061421a198238073e66a8241975b55ea2ebc4c83d64c14437abc16d96d79c4",
+      "external_symbol_supplement": "asm/interfaces/08007a4c.s"
     },
     {
       "compiler_flags": [
@@ -6781,7 +6782,8 @@
       "padding_bytes": 0,
       "size": 20,
       "source": "src/unknown/08007a60.c",
-      "binary_sha256": "b5bb895bca98839354ac2ac9c3f9ccc0b82fb32d94047523d081ea694d3b1c6b"
+      "binary_sha256": "b5bb895bca98839354ac2ac9c3f9ccc0b82fb32d94047523d081ea694d3b1c6b",
+      "external_symbol_supplement": "asm/interfaces/08007a60.s"
     },
     {
       "compiler_flags": [

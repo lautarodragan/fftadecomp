@@ -8,7 +8,7 @@
   "retained_original_bytes": 15425276,
   "compiler_starts": 5607,
   "module_cache_hits": 0,
-  "elapsed_seconds": 304.34073958599765,
+  "elapsed_seconds": 149.18291385300108,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -21,8 +21,8 @@
   "source_module_count": 5607,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "edaf2287eee62cf095a7c06c7a3c780a8ff86c1b3a77647322878f1a01613d92",
-    "config/completed-build.json": "2261e9a2d61d149e0916bc7c0e2b3731d2a47274c9be48a5853b3a8245c4e0e1",
+    "src/completed-index.json": "b567061565da456530b83d3065c94566579587f228ee4cd748f583c4f03e6ade",
+    "config/completed-build.json": "b53578fc6d65db93b289e079de0311b0acab590a3b4c0e1c27e1c7a259479b3c",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
     "tools/verify_completed_rom.py": "24ce6181dd7d0f47e8cf5f73f6aa3989aad84ba0e27b21d2afa692d95730565e",
@@ -40,15 +40,15 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "a1d6e25fa2ce45b58012b3628ae054ff326e7cb7",
+    "agbcc_revision": "68058cbd7a5ea75c03e06a220e479727f3b090fd",
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "a1d6e25fa2ce45b58012b3628ae054ff326e7cb7",
+    "commit": "68058cbd7a5ea75c03e06a220e479727f3b090fd",
     "path": "data/completed-build-validation.json",
-    "sha256": "b9faef0dbb8632b7fe90b1a99cdb1323b2b5102cd80b9db740593d5854ff39a8",
+    "sha256": "1a6d292e8aacadb53754d056a1ae17a77c86bdd55a8fcb3dd835017ff0562551",
     "source_module_count": 5607,
     "compiled_original_bytes": 1351940
   }

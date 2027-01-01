@@ -121,4 +121,3 @@ increment_second:
     }
     return EQUIPMENT_COMBINATION_ACCEPTED;
 }
-
