@@ -698,3 +698,13 @@ Diagnosis: `AGBCC_QTY_DUMP` (rank, phys per quantity of the block) showed
 the id quantity ranked after three call-crossing quantities with r4-r6 taken
 and no quantity ever given r7; `LA_GLOBAL` on the left column's pseudo then
 reproduced the original allocation of the block.
+
+## Reload-rotation probes and an address taken before a call (lane 51)
+
+Observations from 0x08046A4C, per-state diff 544 -> 542 (undone/).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| The original loads a global pointer's address before a call (`ldr r4, =gContext; bl count; ldr r1, [r4]`), the candidate loads it after the call | Take the address into a local before the call and read through it after (`context_ref = &CURRENT_CONTEXT; value = count(); context = *context_ref;`): the local gets r4 across the call and the load moves in front of it | In the original that load is a reload of the function-wide spilled address pseudo (one more step of the reload rotation); the local's load is a plain move and takes no rotation step, so the states after it stay one register behind |
+| Whole runs of reload registers differ by one step between two points in the function (every `ldr rX, [sp, #72]` / `ldr rX, =0x987` pair one register later in the original) | Where does the rotation fall behind? agbcc_diag `RL_LOG=1` lists every reload (`ARR insn <uid> ... -> rN`); `RL_SKIP=<uid>:<n>` advances the rotation after that reload. Scan every reload uid with n = 1..3 (about 1100 compiles for this function, 4 in parallel: 5 minutes) and combine the best greedily: it tells how much the rotation is worth and where the original has an extra reload (here 16 at most for one shift, 69 for four). Map a uid to its address with `-dp` and an `as -aln` listing of the `.s` (the diag compiler's `@ 0x...` comments do not count jump-table alignment) | A shift only says an extra reload (or an extra busy register) exists in the original between two points; the source form still has to produce a reload there, and a non-reload load (a local in a call-saved register) does not count |
+| A loop test re-reads a global in the original (`ldrh r7, [r4]; cmp r0, r7` at the bottom), the candidate hoists the load out of the loop | loop.c moves a load past a conditional exit only when it can also prove it executed: in a while loop converted by jump (exit test duplicated), the test follows a LOOP_VTOP note that resets maybe_never, so the test's load is hoisted; in a do-while after an explicit first test there is no VTOP and the load stays (but cse may then fold the first iteration's increment from the known index) | Volatile reads, operand order, `for (;;)` with breaks and goto loops all changed the layout or the first test |

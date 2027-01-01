@@ -1644,3 +1644,24 @@ From lane 49's 258 (8 bytes long):
 
 Tools: scratchpad L52 (q.sh, qd.sh with the L38 diagnostic agbcc that has
 RA_FORCE/RL_SKIP plus GR_LOG/LA_*, cd.py per-case diff).
+
+## Lane 51 (2027-01-01)
+
+0x08046A4C (undone, plain C): per-state diff 544 -> 542, SCORE 1142 -> 1140,
+12,720 of 12,756 bytes. Rules in patterns.md (lane 51).
+
+- State 48: the context pointer's address taken into a local before the
+  IP03_CountUnitSlots call (the original's `ldr r4` before the call): 26 -> 24.
+- Reload rotation: an RL_SKIP scan over every reload of the function (diagnostic
+  agbcc) finds single one-step shifts worth up to 16 and four together worth 69
+  (542 -> 473): after state 86's last reload before state 48 (the original's
+  r4 load before the count call is a reload there, one step that the
+  candidate lacks), in state 29 and in state 13. Lane 50's state-1 context
+  problem is the same mechanism: with state 1 on its own context variable,
+  states 48, 49 and 56 improve exactly as with the one-step shift, but state
+  1's save-base pseudo takes r6 (the original r5) and the case arms' reloads
+  rotate one step early (173).
+- State 1's loop: the original re-reads RECORD_ID at the bottom of the loop.
+  loop.c hoists it in the candidate because the converted while loop's test
+  follows LOOP_VTOP; a do-while after an explicit first test keeps the load
+  in the loop but cse then folds the first increment. Not solved.
