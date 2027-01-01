@@ -79,7 +79,18 @@
  *   copy), zero after the definition pointer (212), an explicit root copy
  *   first (`scene_root`, `&gAbilityScene` or hidden with a folded `first &
  *   ~0xFF`) (249: global alloc gives the copy r9 by copy preference), in-loop
- *   constant zero (234), the for loop without the manual entry test (713)
+ *   constant zero (234), the for loop without the manual entry test (713);
+ *   lane 65 (helpers and folded zeros for modes 2/3): a `static inline`
+ *   row-fill helper taking row, definitions, root, ID and count (ID as
+ *   `enum_base[index]` argument: 212; ID variable: 211, identical), the
+ *   helper taking the definition pointer (211, identical), separate inline
+ *   availability/row_ids helpers (211, identical), a helper reading
+ *   gAbilityScene itself (267); folded-zero copies `ability + (ability &
+ *   ~0xFF)` for the row_ids store or the availability index, `count +
+ *   (ability & ~0xFF)`, a 0x1d0c offset with the folded zero (all 211,
+ *   identical: cse folds the AND of the zero-extended byte before flow), a
+ *   scene copy `(u32)*scene_root + (ability & ~0xFF)` at the row top (288) or
+ *   an ids base with do/while(0) use (286)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
