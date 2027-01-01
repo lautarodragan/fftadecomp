@@ -19,9 +19,9 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | Address | Size | Source | Status | Score | Form | Last change |
 | --- | ---: | --- | --- | ---: | --- | --- |
 | 0x08005088 | 64 | undone/08005088.c | unverified | 50 | plain C | 2027-01-01 |
-| 0x08046A4C | 12,756 | undone/08046A4C.c | unverified | 499 (was 505) | plain C | 2027-01-01 |
+| 0x08046A4C | 12,756 | undone/08046A4C.c | unverified | 499 | plain C | 2027-01-01 |
 | 0x0807C28C | 1,372 | undone/0807C28C.c | unverified | 318 | mixed (8 asm statements, 16 pins/constraints) | 2027-01-01 |
 | 0x0807C28C | 1,372 | undone/0807C28C.nopin.c | unverified | 366 | mixed (8 asm statements, 0 pins/constraints) | 2027-01-01 |
-| 0x0807C28C | 1,372 | undone/0807C28C.plain.c | unverified | 226 | plain C | 2027-01-01 |
+| 0x0807C28C | 1,372 | undone/0807C28C.plain.c | unverified | 211 (was 226) | plain C | 2027-01-01 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.plain.c | unverified | 3 | plain C | 2027-01-01 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | unverified | 3112 | mixed (0 asm statements, 12 pins/constraints) | 2027-01-01 |

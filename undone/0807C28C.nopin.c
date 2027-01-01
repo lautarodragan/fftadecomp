@@ -5,9 +5,11 @@
  * Score: 366 instructions off (1320 bytes generated; branch_target 19,
  *   inserted_or_deleted 215, opcode 44, register 88)
  * Blocker: the primary has instruction-bearing inline asm and register-pinned
- *   locals; the plain rewrite undone/0807C28C.plain.c is 226 off and 56 bytes
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 211 off and 68 bytes
  *   short: the original spills the enumerated ability ID of modes 2/3/5 (slot
- *   0x524) during reload, forms the pre-loop clear as list + 560 then #12,
+ *   0x524) during reload (with the two *gAbilityScene loads of each loop body
+ *   reloaded from their REG_EQUIV memory, which puts the 0x1d0c/0x1134
+ *   constant load first), forms the pre-loop clear as list + 560 then #12,
  *   and keeps mode 0's zero flags in r9 with the hoisted symbol copy first in
  *   the preheader
  * Tried: pins stripped, a plain rewrite 2026-12-30 (lane 13,
@@ -48,7 +50,30 @@
  *   improves through allocation ripple; the same read in modes 2/3 too: 265).
  *   Not better: function-scope definitions array (313-319), function-scope
  *   enum_base (431), enum_unit/enum_out (unchanged), block-local
- *   index/count/row per mode (244/251/363)
+ *   index/count/row per mode (244/251/363); lane 62 (last round): a local
+ *   variable for the 0x1d0c availability offset (228: hoisted into ip, spills
+ *   the ID array base instead), a local copy of the row pointer (226,
+ *   identical), `ability + count - count` (226, identical), a `u32 id` copy
+ *   of the ID (226, identical), the list + 560 clear through `AbilityRow *r =
+ *   &list->rows[0]`, `&list->rows[count]` or `list->rows + count` (all 337);
+ *   lane 65: a block-local definition pointer in each of the three
+ *   enumeration loops again (now with the enum_out/enum_base copies) ties the
+ *   ID*8 temporary to it (`lsls rX, id, #3; add rX, sl` as in the original)
+ *   and keeps the count r5 / ID r3: 226 -> 213; mode 5 zero flags as
+ *   `(u16)count >> 16` too: 211. Diagnosis (lane 65, reload-kick diagnostic
+ *   agbcc, RA_KICK with a pseudo list): kicking the ID and the four
+ *   *gAbilityScene pseudos of modes 2/3 during reload reproduces the
+ *   original's constant-first order (`ldr r1, =0x1d0c; mov r0, r9; ldr r0,
+ *   [r0]`) and the 0x524-style ID slot (173); so the original has no free low
+ *   register at one of the loop-body reloads (cost order at the scene load:
+ *   free regs, then the ID when it is block-local, r5 when it is
+ *   function-scope). Not better: u8 copy of the ID for the row_ids store or
+ *   the availability index (merged, identical), re-reading enum_base[index]
+ *   for the row_ids store (270), the row_ids address computed at the loop top
+ *   (265), `u32 off = 0x1d0c`/`0x1134` locals on this version (238/239:
+ *   0x1134 joins the function-wide 0x1134 pseudo in ip, 0x1d0c stays an
+ *   unallocated equiv constant), block-local ID per loop (212, -56 bytes),
+ *   dropping the early mode 5 scene read (298)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
