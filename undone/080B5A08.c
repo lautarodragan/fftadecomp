@@ -5,16 +5,17 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 1052 instructions off by SCORE (per-case diff 681), 160
- *   bytes short (cases 2, 9, 10 and 17 cross-jump more than the original):
- *   what is left is mostly global register allocation. agbcc_diag shows the
- *   chain: the gcse pseudo for &program_index (refs 24, live length 534) is
- *   allocated just before case 10's FindPendingTarget source node (refs 3,
- *   length 17) and takes r7; in the original the node takes r7 first,
- *   &program_index r9 and the continuation-stack base sl (LA_LEN on the node
- *   to 16, or on &program_index to 560, or LA_REFS 23, gives 926 from 1061);
- *   case 9's mode_bit then needs a priority above kind 1's &action pseudo to
- *   take r7 (LA_REFS 4 on it: a further -46). No plain-C form for either yet
+ * Blocker: plain C, 929 instructions off by SCORE (per-case diff 558), 108
+ *   bytes short (cases 9, 10 and 17 cross-jump more than the original): what
+ *   is left is mostly global register allocation. agbcc_diag shows the chain
+ *   (measured at 1061): the gcse pseudo for &program_index (refs 24, live
+ *   length 534) is allocated just before case 10's FindPendingTarget source
+ *   node (refs 3, length 17) and takes r7; in the original the node takes r7
+ *   first, &program_index r9 and the continuation-stack base sl (LA_LEN on
+ *   the node to 16, or on &program_index to 560, or LA_REFS 23, gives 926
+ *   from 1061); case 9's mode_bit then needs a priority above kind 1's
+ *   &action pseudo to take r7 (LA_REFS 4 on it: a further -46). No plain-C
+ *   form for either yet
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -99,7 +100,17 @@
  *   mode_bit, u8 busy, do/while(0) around kind 1's marker clear or busy
  *   return (cse1 follows the kind tree jump into kind 1 either way),
  *   FindPendingTarget with the source node first, with action/equipment read
- *   at the call, or with the node as a parameter (709-845 per-case)
+ *   at the call, or with the node as a parameter (709-845 per-case);
+ *   2027-01-01 (lane 56): every `return 0` of the function body as `goto
+ *   done` to one `return 0` after the switch (the original's return jumps
+ *   land on the shared `movs r0, #0`, and jump2's first cross-jump of each
+ *   return is then not the fallthrough `r0 = 0` match: with a return per site
+ *   every jump first merges its `r0 = 0` into the fallthrough and is
+ *   re-examined against the new label's chain, so the first push-30/13 block
+ *   in stream order, case 0's, absorbs cases 2 and 9's; with the gotos they
+ *   all cross-jump into case 9 kind 1's three-insn tail as in the original; a
+ *   CJ_LOG diagnostic in do_cross_jump showed the order) 1052 -> 929
+ *   (per-case 681 -> 558; no single site is better as a return)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
