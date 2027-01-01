@@ -1,0 +1,70 @@
+.syntax unified
+.thumb
+.global gContentPointers_085567F0
+.set gContentPointers_085567F0, 0x85567f0
+.global gProgressionAbilityGroups_08520080
+.set gProgressionAbilityGroups_08520080, 0x8520080
+.global gProgressionAuxiliaryFlag_0201F4F7
+.set gProgressionAuxiliaryFlag_0201F4F7, 0x201f4f7
+.global gProgressionCandidateCount_0201F4FE
+.set gProgressionCandidateCount_0201F4FE, 0x201f4fe
+.global gProgressionCandidateList_0201F518
+.set gProgressionCandidateList_0201F518, 0x201f518
+.global gProgressionChosenIndex_0201F4FC
+.set gProgressionChosenIndex_0201F4FC, 0x201f4fc
+.global gProgressionContext_03002810
+.set gProgressionContext_03002810, 0x3002810
+.global gProgressionCurrentDefinition_0201F508
+.set gProgressionCurrentDefinition_0201F508, 0x201f508
+.global gProgressionCurrentRecord_0201F50C
+.set gProgressionCurrentRecord_0201F50C, 0x201f50c
+.global gProgressionDefinitions_0855AE4C
+.set gProgressionDefinitions_0855AE4C, 0x855ae4c
+.global gProgressionDisplayReady_0201F4F4
+.set gProgressionDisplayReady_0201F4F4, 0x201f4f4
+.global gProgressionEntryNodeMode_0201F4F5
+.set gProgressionEntryNodeMode_0201F4F5, 0x201f4f5
+.global gProgressionFlags_0201F504
+.set gProgressionFlags_0201F504, 0x201f504
+.global gProgressionIndicatorPhase_0201F4F8
+.set gProgressionIndicatorPhase_0201F4F8, 0x201f4f8
+.global gProgressionItems_0851D180
+.set gProgressionItems_0851D180, 0x851d180
+.global gProgressionKeys_03000000
+.set gProgressionKeys_03000000, 0x3000000
+.global gProgressionMissionRecords_08564670
+.set gProgressionMissionRecords_08564670, 0x8564670
+.global gProgressionNextState_0201F4F0
+.set gProgressionNextState_0201F4F0, 0x201f4f0
+.global gProgressionPanels_030009E0
+.set gProgressionPanels_030009E0, 0x30009e0
+.global gProgressionPreviousPanel_0201F4F6
+.set gProgressionPreviousPanel_0201F4F6, 0x201f4f6
+.global gProgressionRecordId_0201F4FA
+.set gProgressionRecordId_0201F4FA, 0x201f4fa
+.global gProgressionRecordProperty_0201F4F9
+.set gProgressionRecordProperty_0201F4F9, 0x201f4f9
+.global gProgressionReturnState_0201F4F1
+.set gProgressionReturnState_0201F4F1, 0x201f4f1
+.global gProgressionRewardAmount_0201F510
+.set gProgressionRewardAmount_0201F510, 0x201f510
+.global gProgressionRewardCount_0201F514
+.set gProgressionRewardCount_0201F514, 0x201f514
+.global gProgressionRewardRates_08391B60
+.set gProgressionRewardRates_08391B60, 0x8391b60
+.global gProgressionSave_02000000
+.set gProgressionSave_02000000, 0x2000000
+.global gProgressionSelectionFlags_0201F500
+.set gProgressionSelectionFlags_0201F500, 0x201f500
+.global gProgressionSelectionMode_0201F4F3
+.set gProgressionSelectionMode_0201F4F3, 0x201f4f3
+.global gProgressionServiceEnabled_0201F4F2
+.set gProgressionServiceEnabled_0201F4F2, 0x201f4f2
+.global gProgressionText_02003CB0
+.set gProgressionText_02003CB0, 0x2003cb0
+.global gProgressionTexts_085668B0
+.set gProgressionTexts_085668B0, 0x85668b0
+.global gProgressionThresholds_0201F530
+.set gProgressionThresholds_0201F530, 0x201f530
+.global gProgressionWaitCounter_0201F502
+.set gProgressionWaitCounter_0201F502, 0x201f502

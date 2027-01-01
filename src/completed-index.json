@@ -18726,6 +18726,16 @@
       "source_sha256": "293b2fa2b00e7ebca1da897ceddcda6b6d48e3f17b261d15ee3141412e05d4f7"
     },
     {
+      "name": "CoreRegion_00046A4C",
+      "entry": "0x08046A4C",
+      "rom_offset": 289356,
+      "original_bytes": 12756,
+      "kind": "c",
+      "source": "src/missions/08046a4c.c",
+      "source_sha256": "0405b99141bc73bd457b9af25c388f5db138ee1236b310e762ae1b57549e7c18",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "ParityUpstream_08049C20",
       "entry": "0x08049C20",
       "rom_offset": 302112,
@@ -65299,6 +65309,10 @@
       "sha256": "1270b2b59fcf7b15bfa72d15d005bb830e05011a69092e125eb4392cae056db1"
     },
     {
+      "path": "asm/interfaces/08046a4c.s",
+      "sha256": "d8cf026ddd3e5a5ec87b7d9e3ae6cd7fd932b141430eea1c163c9338a1f6fd0e"
+    },
+    {
       "path": "asm/interfaces/08049fb4.s",
       "sha256": "287925e5a8778bafd5c4bec2399def88a58c8cc43d175f1c556fd91cbdeab24f"
     },
@@ -74815,6 +74829,10 @@
       "sha256": "f00210123c61dca9277f128837ba80498d6a8410fad310cb31eecfc1e08b2d8e"
     },
     {
+      "path": "include/items/interfaces/08046a4c_bindings.h",
+      "sha256": "62e993fd17fc9bb277afa0115d4232a409985aac1631bb6ac2624832a63f3338"
+    },
+    {
       "path": "include/items/interfaces/08051048_bindings.h",
       "sha256": "47eb81bf5c9afeee4007b1152b66fae6729f43d3e1011c409ab7f3d3dc621421"
     },
@@ -79217,6 +79235,10 @@
     {
       "path": "src/missions/08044158.c",
       "sha256": "1a6af1dcb316d15876f793c0b5f0d911919bb4bd689215d4e34151f08908db4b"
+    },
+    {
+      "path": "src/missions/08046a4c.c",
+      "sha256": "0405b99141bc73bd457b9af25c388f5db138ee1236b310e762ae1b57549e7c18"
     },
     {
       "path": "src/missions/08049ed0.c",

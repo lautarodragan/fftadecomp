@@ -14474,6 +14474,15 @@
       "previous_source_sha256": "293b2fa2b00e7ebca1da897ceddcda6b6d48e3f17b261d15ee3141412e05d4f7"
     },
     {
+      "name": "CoreRegion_00046A4C",
+      "entry": "0x08046A4C",
+      "source": "src/missions/08046a4c.c",
+      "domain": "missions",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "ParityUpstream_08049C20",
       "entry": "0x08049C20",
       "source": "src/vendor/shubshub/08049c20.c",
