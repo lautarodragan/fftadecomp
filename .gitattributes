@@ -1,0 +1,2 @@
+# Context lines of a patch end in the whitespace of the original file.
+*.patch -whitespace
