@@ -112,7 +112,24 @@
  *   32) - step` at the tree level (the original computes step - 32 once into
  *   a gcse pseudo, sp+80, and subtracts it in both calls): a `rise` local
  *   assigned before the calls (69), `(s16)(step - 32)` (50, no change), an
- *   inline `Rise(step)` helper (s32: 93, s16: 62) do not reproduce it
+ *   inline `Rise(step)` helper (s32: 93, s16: 62) do not reproduce it; case
+ *   3's final height arguments as `action->actor->height - (s32)(s16)(step -
+ *   32)`: split_tree only strips mode-preserving conversions, so fold no
+ *   longer reassociates `height - (step - 32)` into `(height + 32) - step`;
+ *   cse1 then shares the one step - 32 value between both Project calls as
+ *   the original does (at the natural gcse hash size the spill slots of
+ *   gcse's cooldown/effect/&x/&y pseudos were still in another order: SCORE
+ *   50, 19 with GCSE_HSIZE 603-609/631-637/661-667/693-701/731-737, a
+ *   diagnostic only); `(u16)(step - 32)` 52, a `rise` local assigned inside
+ *   the first call's argument (right code, rise numbered first: 55); the
+ *   pool's hit scan with the particle position in s16 locals (`px =
+ *   scan_particle->x >> 8; py = scan_particle->y >> 8; pending = 1;` then the
+ *   two abs differences) instead of the shifted u32 pieces: the original's
+ *   register order in the dy difference, and with the changed insn count
+ *   gcse's hash order now gives the original's slots: 50 -> 12 (per-case 50
+ *   -> 12; cases -1, 0, 1, 2, 4, 6, 7 exact; left: case 3's first spawn x/dz
+ *   product registers (r1/r2 swapped) and case 5's two address computations
+ *   in the other order)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
