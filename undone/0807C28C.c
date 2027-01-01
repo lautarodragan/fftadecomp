@@ -140,7 +140,40 @@
  *   reads (323: no REG_EQUIV across the row stores, stored to a slot), the
  *   mode 5 scene copy used for row_ids instead of availability (225),
  *   LA_GLOBAL on the scene-chain pseudos (unchanged), function-scope
- *   availability pointers (211/213)
+ *   availability pointers (211/213); lane 69 (fresh structural rewrites of
+ *   modes 2/3/5, modes 0/1 as in the current file): `list->rows[count].field`
+ *   with `ids[i]` and a for loop (616, +196 B: loop.c does not combine the
+ *   per-field givs, so the +560 stays in every address), a row pointer with
+ *   `&definitions[id]` (383/362, -32 B), a function-scope `rows = list->rows`
+ *   with a per-iteration `&rows[count]` (314, 0 B) or `rows[count].field`
+ *   (294, exactly 1,372 B by coincidence: m0 +8, m2 +8, m5 -16; the zero
+ *   flags and the 516 frame constant are hoisted; with the `(u16)count >> 16`
+ *   zero or reordered flags stores it goes back to -64 B, 303/309); on the
+ *   current file: a for loop instead of the manual entry test (314; cse turns
+ *   the rotated entry test `i < n` into `count < n` as in the original, but
+ *   the copies then sit before the test), the same with `enum_out[index]` and
+ *   the row init before the loop (402) or `row = &list->rows[count]` in the
+ *   loop (513), one shared tail after the if chain (237); a switch or a
+ *   shared enumeration loop is ruled out by the asm (linear compare chain,
+ *   three loops with three arrays, separate tails); 300 random declaration
+ *   orders of the 13 function-scope locals (never below 211); `count +=
+ *   (u16)X >> 16` after each of the three loops for 15 X
+ *   (available_count/index/selected 211 unchanged, enum_base 222 -36 B,
+ *   others 256-593) or inside the loop (217-290); block-local ID with
+ *   Zero(id) after the loop (584: the ID becomes a global pseudo and takes
+ *   r5). Mode 5's preheader follows from the u8 `choice` it stores (sl until
+ *   the call): the definitions pointer cannot take sl and spills, the hoisted
+ *   zero then takes sl. Frame-slot diagnosis (lane 69, agbcc_diag): ours has
+ *   0x514 = caller-save area of r2 (mode 1 cursor), 0x518 = caller-save area
+ *   of r3 (mode 0 root copy), 0x51c = the mode 0 cursor (pseudo 118,
+ *   global-allocated r2, kicked); the original has one more unreferenced slot
+ *   before the cursor. RA_FORCE of mode 1's zero flags (pseudo 255) into r1
+ *   adds an unused r1 save area and moves the cursor to 0x520 (196; 191 with
+ *   RA_KICK of one mode-5 pseudo) but puts the unused slot at 0x514 instead
+ *   of 0x51c, so the original's unused slot is more likely a save area
+ *   allocated in a later reload iteration (a call-crossing pseudo, e.g. a
+ *   zero-flags pseudo, retried into r0/r1 after a kick) than a third save
+ *   area in global allocation
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
