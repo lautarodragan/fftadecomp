@@ -5,16 +5,19 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 780 instructions off by SCORE (per-case diff 489), 48
- *   bytes short (cases 6, 9 and 10): what is left is mostly global register
- *   allocation. agbcc_diag shows the chain (measured at 1061): the gcse
- *   pseudo for &program_index (refs 24, live length 534) is allocated just
- *   before case 10's FindPendingTarget source node (refs 3, length 17) and
- *   takes r7; in the original the node takes r7 first, &program_index r9 and
- *   the continuation-stack base sl (LA_LEN on the node to 16, or on
- *   &program_index to 560, or LA_REFS 23, gives 926 from 1061); case 9's
- *   mode_bit then needs a priority above kind 1's &action pseudo to take r7
- *   (LA_REFS 4 on it: a further -46). No plain-C form for either yet
+ * Blocker: plain C, 774 instructions off by SCORE (per-case diff 483), 52
+ *   bytes short (cases 6, 9 and 10 are 16, 4 and 34 bytes short): what is
+ *   left is mostly global register allocation. The gcse pseudo for
+ *   &program_index (refs 24, live length 528; it spans cases 6, 9 and 10) has
+ *   priority 4*24/528 = 0.182 and is allocated before case 10's
+ *   FindPendingTarget source node (refs 3, length 17: 0.176), so it takes r7;
+ *   in the original the node takes r7 first, &program_index r9 and the
+ *   continuation-stack base sl. LA_REFS 23 or LA_LEN 560 on it, or LA_LEN 16
+ *   on the node, gives 584 (agbcc_diag). The original's cases 6, 9 and 10 are
+ *   longer: if that extra code is in the pseudo's live range before reload,
+ *   its live length reaches the 545 that flips the order. Case 9's mode_bit
+ *   then needs a priority above kind 1's &action pseudo to take r7 (LA_REFS 4
+ *   on it: a further -46 at 1061)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -130,7 +133,12 @@
  *   into an s32 local (the original loads it with ldrsh and again with ldrh
  *   for the x >> 5 argument; an s16 local shares one ldrh) 820 -> 780
  *   (per-case 514 -> 489; case 20 exact, cases 23-25 exact from the
- *   realignment)
+ *   realignment); case 10 kind 1's facing as an s32 (the original loads it
+ *   with ldrsb and compares it as a word) 780 -> 774 (per-case 489 -> 483).
+ *   Worse or neutral: case 26's action-table entry through a pointer, `action
+ *   + table`, a u32/s32 action local (784: the table literal then loads after
+ *   the multiply as in the original, but the registers differ), the fade
+ *   loop's bank increment moved to the pointer setup (956)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
