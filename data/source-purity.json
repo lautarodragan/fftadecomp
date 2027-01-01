@@ -7,16 +7,16 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5232,
-      "bytes": 1222392
+      "modules": 5234,
+      "bytes": 1227048
     },
     "constrained": {
       "modules": 309,
       "bytes": 100122
     },
     "inline_asm": {
-      "modules": 62,
-      "bytes": 26878
+      "modules": 60,
+      "bytes": 22222
     },
     "assembly": {
       "modules": 4,
@@ -346,7 +346,6 @@
     "src/audio/music-player/08144dd8.c",
     "src/battle/080c50ec.c",
     "src/battle/abilities/081343c8.c",
-    "src/graphics/display/080d7b08.c",
     "src/graphics/effects/08113220.c",
     "src/inventory/0808d0c4.c",
     "src/jobs/08085aa8.c",
@@ -372,7 +371,6 @@
     "src/runtime/08142ab0.c",
     "src/runtime/08142b28.c",
     "src/system/bios/08141884.c",
-    "src/unknown/0807c7e8.c",
     "src/unknown/08083c08.c",
     "src/unknown/080c1eb4.c",
     "src/unknown/081449a8.c",

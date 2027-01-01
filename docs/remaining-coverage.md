@@ -94,3 +94,14 @@ README.md ("Published source progress") and, per source, in
 inline-asm modules (BIOS SWI wrappers, libgcc routines and sound-driver handlers
 with a private call ABI; `assembly_ratio_exception` in the build manifest) have
 no C form.
+
+Two more have none, without that manifest field (lane 73):
+
+- `src/libraries/m4a/m4a.c` (5,454 B, M4aSoundDriverC) is C except for
+  `MusicPlayerJumpTableCopy` at 0x08145510 (4 bytes), whose body in the SDK
+  source is `asm("swi 0x2A")`. agbcc has no other way to emit a BIOS call. The
+  module stays whole because the SDK object is one translation unit.
+- `src/audio/08145048.c` (26 B) is `clear_modM` of the SDK's hand-written
+  `m4a_1.s`. Its callers in the same assembly pass the track in r1 and keep r0
+  across the call, and it is a leaf with a branch that returns with a bare
+  `bx lr`; the pinned agbcc saves lr in every such leaf.

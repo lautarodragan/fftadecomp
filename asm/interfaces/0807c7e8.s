@@ -42,8 +42,6 @@
 .set gChoiceNextState, 0x0200f233
 .global gChoiceRuntimeSlot
 .set gChoiceRuntimeSlot, 0x0200f234
-.global gChoiceVram
-.set gChoiceVram, 0x0600c560
 .global gUnitChoiceContext
 .set gUnitChoiceContext, 0x03002818
 .global gUnitChoiceRuntime

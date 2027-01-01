@@ -26277,9 +26277,9 @@
       "entry": "0x0807C7E8",
       "rom_offset": 509928,
       "original_bytes": 2648,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/unknown/0807c7e8.c",
-      "source_sha256": "d6336d2afefed540165abf186a2ce7b9a377899c34e025717d7a933844ffcadd"
+      "source_sha256": "f4628735e639c12527041b95f436c517b1fe53ebe1cef223c46cfee46193de70"
     },
     {
       "name": "CoreScene34_0007D240",
@@ -41737,9 +41737,9 @@
       "entry": "0x080D7B08",
       "rom_offset": 883464,
       "original_bytes": 2008,
-      "kind": "mixed",
+      "kind": "c",
       "source": "src/graphics/display/080d7b08.c",
-      "source_sha256": "42c7904fec817096f2ef08c4095c226cc678770b63120900ff2553485441f2d8"
+      "source_sha256": "a832d0d616bb7d73a111700670d9df2e0f91935e24dc96decb82d253a70735d0"
     },
     {
       "name": "RemainingBand43_000D82E0",
@@ -67004,7 +67004,7 @@
     },
     {
       "path": "asm/interfaces/0807c7e8.s",
-      "sha256": "8a617de9b6bc94697e47b92cda74239ce2ddf0e7f7548a1e9ed74704210e8212"
+      "sha256": "495f62efc7579ca3cd8ddbaa633ed90ac643e7e1da0a3d2a8da2d49e23469afb"
     },
     {
       "path": "asm/interfaces/0807d240.s",
@@ -77876,7 +77876,7 @@
     },
     {
       "path": "src/graphics/display/080d7b08.c",
-      "sha256": "42c7904fec817096f2ef08c4095c226cc678770b63120900ff2553485441f2d8"
+      "sha256": "a832d0d616bb7d73a111700670d9df2e0f91935e24dc96decb82d253a70735d0"
     },
     {
       "path": "src/graphics/display/080d963c.c",
@@ -87264,7 +87264,7 @@
     },
     {
       "path": "src/unknown/0807c7e8.c",
-      "sha256": "d6336d2afefed540165abf186a2ce7b9a377899c34e025717d7a933844ffcadd"
+      "sha256": "f4628735e639c12527041b95f436c517b1fe53ebe1cef223c46cfee46193de70"
     },
     {
       "path": "src/unknown/0807d240.c",

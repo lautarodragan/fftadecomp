@@ -61149,7 +61149,7 @@
     },
     {
       "name": "CoreScene34_0007C7E8",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 509928,
       "size": 2648,
       "compiler_flags": [
@@ -61159,8 +61159,6 @@
       "source": "src/unknown/0807c7e8.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0807c7e8.s",
-      "instructions_bytes": 2096,
-      "inline_assembly_bytes": 188,
       "component": "system",
       "functions": [
         {
@@ -98869,7 +98867,7 @@
     },
     {
       "name": "RemainingBand43_000D7B08",
-      "kind": "mixed",
+      "kind": "c",
       "offset": 883464,
       "size": 2008,
       "compiler_flags": [
@@ -98879,8 +98877,6 @@
       "source": "src/graphics/display/080d7b08.c",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/080d7b08.s",
-      "instructions_bytes": 1804,
-      "inline_assembly_bytes": 134,
       "component": "graphics",
       "functions": [
         {

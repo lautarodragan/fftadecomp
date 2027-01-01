@@ -27,3 +27,18 @@ original does set is a reconstruction error, not an original bug.
 - **Likely intended code:** `preferred = -1;` before the call. It adds one
   store (`str r7, [sp, #52]`), so the function stops matching (4 instructions
   off as measured by `tools/quick_match.py`).
+
+## 0x080D7B08, phase 0x102: `palette_counts[255]` read past a 17-byte array
+
+- **Source:** `src/graphics/display/080d7b08.c`, `RenderMapTile` (inlined).
+- **What happens:** for a 4bpp tile the code looks for the palette used by most
+  pixels. The best candidate starts at 255 ("none") and the first comparison is
+  `palette_counts[0] > palette_counts[255]`, 238 bytes past the end of the
+  array (`sp + 4 + 255`, in the caller's frames).
+- **When it shows:** palette 0 to 15 wins only if its count is greater than
+  that unrelated byte, until a first candidate is found. A tile can therefore
+  keep the value 255, which the caller treats as an empty tile and replaces by
+  the fill tile.
+- **Evidence:** 0x080D8014 loads 255 into r3, 0x080D8026 takes `sp + 4`, and
+  0x080D802A..0x080D802E read `[sp + 4 + r3]` with no range check.
+- **Likely intended code:** compare with a separate best count that starts at 0.
