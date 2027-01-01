@@ -141,7 +141,16 @@
  *   `adds r0, r0, r1` for every spelling tried: `actor_z + world_z`, `world_z
  *   += actor_z`, `world_z + actor_z`; a second variable for the product or
  *   two-insn arms are much worse) and case 5's biv elimination; s16/s8
- *   counters (+8 bytes), while/for spellings with a predecrement (same 11)
+ *   counters (+8 bytes), while/for spellings with a predecrement (same 11);
+ *   case 5's clear as a pointer loop again, with `u16 *first =
+ *   action->cleared;` taken before `clear = &action->cleared[2]` and the loop
+ *   test `(s32)clear >= (s32)first` (the original's bge and address order) 6
+ *   -> 3; left: the else arm of case 3's spawn z (`adds r0, r1, r0`) and case
+ *   5's `movs r2, #0`, which the original materializes between the two
+ *   addresses (loop.c hoists it after both here); an index loop through
+ *   `first[i]` or `action->cleared[i]` keeps its counter (loop.c does not
+ *   reduce the `i * 2` giv, "not worth while", so the biv is not eliminated:
+ *   6), `for`/`while` pointer loops add an entry test (+4 bytes)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
