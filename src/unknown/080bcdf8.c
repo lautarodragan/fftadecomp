@@ -26,15 +26,17 @@ extern void UpdateIndicatorModeTwo(struct IndicatorContext *, u32);
 
 void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
     __asm__("Source52_000BCDF8");
-void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
+static inline void AdvanceBattleIndicatorModeBody(struct IndicatorContext *input)
 {
-    struct IndicatorContext *context = input;
-    u8 *mode_address;
-    s32 entry_mode;
     u32 all_inactive;
+    u8 *mode_address;
+    struct IndicatorContext *context = input;
+    s32 entry_mode;
     /* Keep the native context and current-mode address across real updates. */
-    mode_address = (u8 *)context + 456;
-    entry_mode = *mode_address;
+    do {
+        mode_address = (u8 *)context + 456;
+        entry_mode = *mode_address;
+    } while (0);
     /* Retain the initialized signed dispatch value and explicit default arm. */
     switch (entry_mode) {
     case 0: {
@@ -54,8 +56,8 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         return;
     }
     case 1: {
+        u8 *requested_address;
         u32 maintain_mode;
-        register u8 *requested_address __asm__("r6");
         struct IndicatorNode *node;
         u32 mode_after;
         u32 requested_after;
@@ -84,9 +86,9 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
     }
     case 2: {
         u32 maintain_mode;
-        register u8 *requested_address __asm__("r6");
+        u8 *requested_address;
+        u8 mode_after;
         struct IndicatorNode *node;
-        u32 mode_after;
         u32 requested_after;
         maintain_mode = 0;
         requested_address = (u8 *)context + 458;
@@ -114,18 +116,24 @@ void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
         return;
     }
     if (all_inactive != 0) {
-        u8 *requested_address = (u8 *)context + 458;
         u32 saved_requested_mode;
+        u8 *requested_address = (u8 *)context + 458;
         /* These callee-saved values survive the real full-context clear. */
         saved_requested_mode = *requested_address;
         {
-            ClearIndicatorBytes clear_bytes =
-                *(ClearIndicatorBytes *)ADDRESS_0836D4B8;
-            register struct IndicatorContext *clear_context __asm__("r0");
+            struct IndicatorContext *clear_context;
+            ClearIndicatorBytes callback = *(ClearIndicatorBytes *)ADDRESS_0836D4B8;
+            ClearIndicatorBytes clear_bytes = callback;
             /* Preserve native callback, context, then size argument formation. */
             clear_context = context;
             clear_bytes(clear_context, 536);
         }
         *requested_address = (u8)saved_requested_mode;
     }
+}
+
+void AdvanceBattleIndicatorMode(struct IndicatorContext *input)
+{
+    struct IndicatorContext *argument = input;
+    AdvanceBattleIndicatorModeBody(argument);
 }

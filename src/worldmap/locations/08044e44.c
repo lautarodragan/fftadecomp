@@ -12,7 +12,7 @@ void CoreRegion_00044E44(u8 slot)
     PersistentLocation *persistent;
     u8 count;
 
-    if (gSaveData[0x2fbb] & 1) 
+    if (gSaveData[0x2fbb] & 1)
             goto none;
     persistent = (PersistentLocation *)(gSaveData + 0x2e2e + 6 * slot);
     switch (state->flags.bits.mode) {
@@ -61,7 +61,7 @@ void CoreRegion_00044E44(u8 slot)
             persistent->first.bits.mode = 3;
             persistent->second.bits.mode = 0;
             count = EnumerateLocationNeighbors(state->current_location, neighbors);
-            if (count == 0) 
+            if (count == 0)
             goto none;
             state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
             state->position_state = 0;

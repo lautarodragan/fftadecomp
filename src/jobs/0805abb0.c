@@ -36,7 +36,7 @@ void RefreshMappedJobList(void)
     row = controls->row;
     keys = gMenuKeyShadow;
 
-    if (keys & 64) {
+    if (gMenuKeyShadow & 64) {
         u32 selected;
         u32 record_offset;
         u32 record_base;
@@ -67,9 +67,8 @@ void RefreshMappedJobList(void)
     }
 
     {
-    u32 active_keys = (u32)keys & 128;
+    u32 active_keys = (u32)gMenuKeyShadow & 128;
     /* This fullword predicate is the original R0 result, separate from keys. */
-    __asm__("" : "+r"(active_keys));
     if (active_keys) {
         u32 selected;
         u32 record_offset;

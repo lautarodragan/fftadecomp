@@ -12,25 +12,22 @@ extern void DrawEquipmentSelectionMarker(void*,u32,u32,u32,u32,u32,u32,const voi
 void RenderEquipmentRowSelection(u32) __asm__("CoreScene34_00076420");
 void RenderEquipmentRowSelection(u32 selected_row)
 {
- u32 original_selection;
  u8 *volatile *owner_slot;
- register u32 header_selection __asm__("r6");
+ u32 header_selection;
  u32 header_tag;
- register u32 loop_selection __asm__("r6");
  int index;
  /* Ordinary cross-call root: allocator must account for its callee-saved home. */
  const u8 *surface_root;
  u32 zero;
- original_selection=selected_row;
  owner_slot=&gEquipmentMenuOwner;
  if((*owner_slot)[0x44d]==4)
   return;
  if((u8)ReadEquipmentDisplayProperty(51)!=6) {
-  header_selection=original_selection;
+  header_selection=selected_row;
  } else {
   u8 *mapping=*owner_slot;
   mapping+=0x9ba;
-  mapping+=original_selection;
+  mapping+=selected_row;
   header_selection=*mapping;
  }
  header_tag=0xd0bf;
@@ -43,7 +40,7 @@ void RenderEquipmentRowSelection(u32 selected_row)
   FillPreviewHeader(header_tilemap,2,header_selection+1,0xf000);
  }
  /* Mapping affects only the header, not the original full-row comparison. */
- loop_selection=original_selection;
+ header_selection=selected_row;
  index=0;
  if(index>=(int)gEquipmentMenuOwner[0x95c])
   return;
@@ -51,7 +48,7 @@ void RenderEquipmentRowSelection(u32 selected_row)
  surface_root=gEquipmentSurfaceRoot;
  zero=0;
  do {
-  if((u32)index!=loop_selection) {
+  if((u32)index!=header_selection) {
    u16 *row_tilemap;
    row_tilemap=ResolvePreviewTilemap(0,1,index+2,19);
    *row_tilemap=0xd0be;

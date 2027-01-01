@@ -61,12 +61,11 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
     u32 count;
 
     {
-        register u32 normalized_count __asm__("r6") = count_arg;
+        u32 normalized_count = count_arg;
         /* Original R2->R6 normalization is the entry producer. Hand its
          * initialized value to the ordinary working count before helpers;
          * the compiler retains the later count/product lifetimes. */
-        __asm__("" : : "r"(normalized_count));
-        count = normalized_count;
+        count_arg = normalized_count;
     }
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 0, 0);
@@ -93,8 +92,8 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
         TextRoutine_08015110(TEXT_CONTEXT, (const void *)destination,
                             BATTLE_WORDS.amount_unit, 0, 1);
     }
-    if (count > 0) {
-        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count), 4);
+    if (count_arg > 0) {
+        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count_arg), 4);
         for (index = 0; index < 5; ++index) {
             if (glyphs[index] == 0x1881)
                 glyphs[index] = 0x7340;
@@ -102,7 +101,7 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
                 break;
         }
     } else {
-        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count), 4);
+        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count_arg), 4);
         for (index = 0; index < 3; ++index) {
             if (glyphs[index] == 0x1881)
                 glyphs[index] = 0x7340;

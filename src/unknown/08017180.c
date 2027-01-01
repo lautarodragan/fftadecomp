@@ -22,6 +22,11 @@ extern void ClearNativeWindowRows(void *,u32,u32,u32,u32) asm("RetailCall_08016A
 extern void RenderNativeWindowRectangle(void *,void *,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08016268");
 extern void WriteNativeWindowDescriptors(NativeWindowSurface *,u32,u32) asm("RetailCall_08016E88");
 u32 RefreshNativeWindowFrame(NativeWindowSurface *) asm("SceneTaskDependency_00017180");
+static inline u32 WindowCellOffset(u32 x, u8 row, u32 stride)
+{
+    return GetNativeWindowCellOffset(x, row, stride);
+}
+
 u32 RefreshNativeWindowFrame(NativeWindowSurface *surface)
 {
     u8 origin_y;
@@ -39,23 +44,19 @@ u32 RefreshNativeWindowFrame(NativeWindowSurface *surface)
     height = surface->current_height;
     {
         u32 origin_x = surface->origin_x;
-        u32 row_argument = origin_y;
-        __asm__("" : "+r"(row_argument));
-        cell_offset = GetNativeWindowCellOffset(origin_x, row_argument, surface->stride);
+        cell_offset = origin_y;
+        cell_offset = WindowCellOffset(origin_x, cell_offset, surface->stride);
     }
     if (surface->alignment_mode & 1)
         cell_offset += (surface->width - width) >> 1;
     else if (surface->alignment_mode & 2)
         cell_offset += surface->width - width;
-    update_flags = surface->update_flags;
-    clear_mask = update_flags & 4;
+    update_flags = surface->update_flags & 4;
     offset_bytes = cell_offset * 2;
-    if (clear_mask && width > 2 && height > 2) {
-        u32 style_mask = 8;
-        __asm__("" : "+r"(style_mask));
-        if (style_mask & surface->update_flags) {
-            u32 clear_offset = (u16)GetNativeWindowCellOffset(
-                0, (u8)(origin_y - 1), surface->stride) * 2;
+    if (update_flags && width > 2 && height > 2) {
+        if (surface->update_flags & 8) {
+            u32 clear_offset = 2 * (u16)GetNativeWindowCellOffset(
+                0, (u8)(origin_y - 1), surface->stride);
             ClearNativeWindowRows((u8 *)surface->first_buffer + clear_offset,
                 30, (u8)(surface->target_height + 2), 0, surface->stride);
             ClearNativeWindowRows((u8 *)surface->second_buffer + clear_offset,
@@ -66,12 +67,12 @@ u32 RefreshNativeWindowFrame(NativeWindowSurface *surface)
         }
     }
     if (surface->second_buffer) {
-        RenderNativeWindowRectangle((u8 *)surface->first_buffer + offset_bytes,
-            (u8 *)surface->second_buffer + offset_bytes, (u8)width, (u8)height,
+        RenderNativeWindowRectangle((u8 *)surface->first_buffer + cell_offset * 2,
+            (u8 *)surface->second_buffer + cell_offset * 2, (u8)width, (u8)height,
             surface->layout_flags, surface->stride, surface->first_tile,
             surface->second_tile, surface->palette);
     } else {
-        RenderNativeWindowRectangle((u8 *)surface->first_buffer + offset_bytes,
+        RenderNativeWindowRectangle((u8 *)surface->first_buffer + cell_offset * 2,
             0, (u8)width, (u8)height,
             surface->layout_flags, surface->stride, surface->first_tile,
             surface->second_tile, surface->palette);

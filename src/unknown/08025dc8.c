@@ -43,6 +43,11 @@ typedef char StatePrimaryOffset[(OFFSET_OF(struct SelectionState, primary) == 88
 typedef char StateOptionsOffset[(OFFSET_OF(struct SelectionState, options) == 128) ? 1 : -1];
 typedef char StateChoicesOffset[(OFFSET_OF(struct SelectionState, choices) == 148) ? 1 : -1];
 
+static inline void BindController(void *controller, u32 callback, u32 argument)
+{
+    BindManagedControllerCallbacks(controller, callback, argument);
+}
+
 void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
 {
     struct SelectionList *list;
@@ -106,8 +111,7 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
     {
         /* Native captures the controller argument before the callback address. */
         void *controller_argument = controller;
-        asm("" : "+r" (controller_argument));
-        BindManagedControllerCallbacks(controller_argument, ADDRESS_08017E81, callback);
+        BindController(controller_argument, ADDRESS_08017E81, callback);
     }
     SetManagedWidgetRow(primary, (u8)saved->row);
     if ((options->flags & 1) != 0)

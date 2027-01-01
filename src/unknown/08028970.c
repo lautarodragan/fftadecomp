@@ -50,13 +50,11 @@ u32 TaskConstructor45_00028970(u8 *input_request)
  pressed &= 1;
  if(pressed) {
    u32 queried=Call_08017B68(request+56,*(s8 *)(row_control+17));
-   u8 *context=ContextCell;
+   u8 *context;
    u16 index;
    u16 mode;
    u32 loaded_mode;
-   { u8 *initial_context=context;
-     __asm__("" : "+r"(initial_context));
-     *(u16 *)initial_context=queried+1; }
+   *(u16 *)ContextCell=queried+1;
    index=queried;
    if((u8)Call_080287C4(request)) {
 reject:

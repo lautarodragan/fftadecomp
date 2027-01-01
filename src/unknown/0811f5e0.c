@@ -6,7 +6,8 @@
 #define ADDRESS_0894D018 0x0894D018
 #define ADDRESS_0894DEDC 0x0894DEDC
 
-#include "ffta/types.h"
+#include "abi/upstream/shubshub/control_flags.h"
+#define SHADOW g_control_flags_03000940
 typedef struct SceneTransformDefinition {
     s16 first_start, first_end, second_start, second_end, angle_start, angle_end;
     u16 duration, opaque14;
@@ -35,17 +36,7 @@ typedef struct SecondStageWork {
     void *prelude;
     u8 opaque40[4];
 } SecondStageWork;
-typedef struct SceneDisplay {
-    u16 flags;
-    u8 opaque02[56];
-    volatile u8 lane58, lane59, lane60, lane61;
-    u8 lane62;
-    volatile u8 lane63;
-    volatile s8 lane64;
-    volatile u8 lane65, lane66, lane67, lane68;
-} SceneDisplay;
 typedef s32 (*SceneCallback)(void *,SceneEvent *,void *);
-extern SceneDisplay AuthoredStageDisplay;
 extern const s16 SecondStageScales[];
 extern const SceneTransformRow SecondStageTimeline[];
 extern void *StartPrelude(const void *,u32,void *) asm("RetailCall_080d7a70");
@@ -54,7 +45,7 @@ extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
 extern void StartStageResource(const void *,u32,u32,s32,s32,u32) asm("RetailCall_080d73ac");
 extern void ApplyStageResource(const void *,u32,s32,s32,s32,s32,u32) asm("RetailCall_080d6e30");
 extern void SetStageLayer(u32) asm("RetailCall_08003620");
-extern u32 GetStageLayerMask(u32) asm("RetailCall_080035a8");
+extern u16 GetStageLayerMask(u32) asm("RetailCall_080035a8");
 extern void *StartStageBackground(const void *,void *) asm("RetailCall_080d3e9c");
 extern void *PollStageBackground(void *) asm("RetailCall_080d3f08");
 extern void *CreateStageSprite(const void *,u32,s32,s32,u32,u32,u32,u32) asm("RetailCall_080d5cc0");
@@ -69,30 +60,18 @@ extern s32 PairedTransformChild(void *,SceneEvent *,void *) asm("StageChild_0811
 extern void *PollStageSprite(void *) asm("RetailCall_08011484");
 extern void *PollStageSequence(void *) asm("RetailCall_080d4774");
 extern void *PollStageWindow(void *) asm("RetailCall_080d9b64");
-/* Preserve only observed fresh reads; ordinary stores have no old-field read. */
-#define READ_TICK() (*(const volatile u16 *)&work->tick)
-#define READ_ORDINAL() (*(const volatile u8 *)&work->ordinal)
 s32 AdvanceAuthoredSecondStage(void *,SceneEvent *,SecondStageWork *) asm("RemainingBand43_0011F5E0");
-s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageWork *work_in)
+s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *work)
 {
-    void *parent = parent_in;
-    SceneEvent *event = event_in;
-    SecondStageWork *work = work_in;
-    u32 entry_flags;
-    u32 pause_mask;
-    u32 paused;
-    u16 zero_half;
-    asm("" : "+r"(parent), "+r"(event), "+r"(work));
-    entry_flags = work->flags;
-    pause_mask = 0x8000;
-    pause_mask &= entry_flags;
-    paused = (u16)pause_mask;
-    if (paused) return 0;
+    u16 zero;
+    const s16 *scale;
+
+    if (work->flags & 0x8000) return 0;
     switch (event->state) {
     case 0:
         work->prelude = StartPrelude((const void *)ADDRESS_083A73F8,6,parent);
-        zero_half = paused;
-        CpuSet(&zero_half,(void *)ADDRESS_03003940,0x01000010);
+        zero = 0;
+        CpuSet(&zero,(void *)ADDRESS_03003940,0x01000010);
         break;
     case 1:
         break;
@@ -104,37 +83,19 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         }
         break;
     case 257:
-    {
-        const void *resource = (const void *)ADDRESS_088F66E0;
-        u32 layer_mask;
-        const s16 *scale;
-        StartStageResource(resource,0,2,120,80,paused);
+        StartStageResource((const void *)ADDRESS_088F66E0,0,2,120,80,0);
         scale = SecondStageScales;
-        ApplyStageResource(resource,2,120,80,*scale,
-            ({ const s16 *next_scale = scale;
-               *next_scale; }),paused);
+        ApplyStageResource((const void *)ADDRESS_088F66E0,2,120,80,*scale,*scale,0);
         SetStageLayer(1);
-        layer_mask = GetStageLayerMask(2);
-        {
-            u32 flags_word = AuthoredStageDisplay.flags;
-            flags_word |= layer_mask;
-            AuthoredStageDisplay.flags = flags_word;
-        }
+        SHADOW.display |= GetStageLayerMask(2);
         work->background = StartStageBackground((const void *)ADDRESS_0894DEDC,parent);
         event->state++;
         break;
-    }
     case 258:
-    {
-        u32 next_tick;
-        if (READ_TICK() <= 19) {
+        if (work->tick <= 19)
             ApplyStageResource((const void *)ADDRESS_088F66E0,2,120,80,
-                SecondStageScales[READ_TICK()],
-                SecondStageScales[READ_TICK()],paused);
-        }
-        next_tick = READ_TICK() + 1;
-        work->tick = next_tick;
-        if ((u16)next_tick > 19) {
+                SecondStageScales[work->tick],SecondStageScales[work->tick],0);
+        if (++work->tick > 19) {
             work->background = PollStageBackground(work->background);
             if (!work->background) {
                 work->tick = 20;
@@ -142,79 +103,46 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
             }
         }
         break;
-    }
     case 259:
-    {
-        u32 next_tick = READ_TICK() - 1;
-        register u32 zero_source asm("r3") = 0;
-        register u32 display_zero asm("r8");
-        u32 first_zero;
-        register u32 lane_zero asm("r2");
-        volatile u8 *byte_lane;
-        volatile u8 *lane60_address;
-        u32 layer_mask;
-        asm("" : "+r"(zero_source));
-        display_zero = zero_source;
-        work->tick = (u16)next_tick;
-        if (next_tick << 16) break;
-        layer_mask = GetStageLayerMask(2);
-        AuthoredStageDisplay.flags &= ~layer_mask;
+        if (--work->tick != 0) break;
+        SHADOW.display &= ~GetStageLayerMask(2);
         SetStageLayer(0);
-        work->sprite = CreateStageSprite((const void *)ADDRESS_085088B4,0,120,80,664,8,paused,paused);
-        AuthoredStageDisplay.lane66 = 31;
-        AuthoredStageDisplay.lane67 = 63;
-        AuthoredStageDisplay.lane68 = 31;
-        /* One observed old-byte read, then one byte write at each site.
-         * The first and repeated zero copies have distinct native consumers. */
-        byte_lane = (volatile u8 *)&AuthoredStageDisplay + 59;
-        (void)*byte_lane;
-        first_zero = display_zero;
-        *byte_lane = first_zero;
-        byte_lane = (volatile u8 *)&AuthoredStageDisplay + 58;
-        (void)*byte_lane;
-        lane_zero = display_zero;
-        *byte_lane = lane_zero;
-        byte_lane = (volatile u8 *)&AuthoredStageDisplay + 63;
-        (void)*byte_lane;
-        *byte_lane = lane_zero;
-        AuthoredStageDisplay.lane62 = 255;
-        byte_lane = (volatile u8 *)&AuthoredStageDisplay + 61;
-        (void)*byte_lane;
-        *byte_lane = lane_zero;
-        /* R0 starts again at the real shadow base for this separate access. */
-        lane60_address = (volatile u8 *)&AuthoredStageDisplay;
-        lane60_address += 60;
-        (void)*lane60_address;
-        *lane60_address = lane_zero;
-        byte_lane = (volatile u8 *)&AuthoredStageDisplay + 65;
-        (void)*byte_lane;
-        *byte_lane = lane_zero;
-        AuthoredStageDisplay.lane64 = -1;
-        AuthoredStageDisplay.flags |= 0x6000;
+        work->sprite = CreateStageSprite((const void *)ADDRESS_085088B4,0,120,80,664,8,0,0);
+        SHADOW.winin_lo = 31;
+        SHADOW.winin_hi = 63;
+        SHADOW.winout_lo = 31;
+        SHADOW.win0h_hi = 0;
+        SHADOW.win0h_lo = 0;
+        SHADOW.win0v_hi = 0;
+        SHADOW.win0v_lo = 255;
+        SHADOW.win1h_hi = 0;
+        SHADOW.win1h_lo = 0;
+        SHADOW.win1v_hi = 0;
+        SHADOW.win1v_lo = 255;
+        SHADOW.display |= 0x6000;
         work->windows[0] = CreateStageWindow(1,0,0,parent);
         work->windows[1] = CreateStageWindow(0,0,0,parent);
         SetStageWindowMode(work->windows[0],1);
         SetStageWindowMode(work->windows[1],1);
-        ConfigureStageResourceA((const void *)ADDRESS_088F68CC,1,3,0,paused,paused);
-        ConfigureStageResourceB((const void *)ADDRESS_088F68CC,1,3,0,paused,paused,1);
+        ConfigureStageResourceA((const void *)ADDRESS_088F68CC,1,3,0,0,0);
+        ConfigureStageResourceB((const void *)ADDRESS_088F68CC,1,3,0,0,0,1);
         work->sequence = StartStageSequence((const void *)ADDRESS_0894D018,parent);
         event->state++;
         break;
-    }
-    case 260:
-    {
+    case 260: {
         SceneEvent child_event;
-        if (READ_TICK() == SecondStageTimeline[READ_ORDINAL()].tick) {
+
+        if (work->tick == SecondStageTimeline[work->ordinal].tick) {
             if (work->child) StopSceneChild(work->child);
-            child_event.mode = SecondStageTimeline[READ_ORDINAL()].mode;
-            child_event.skip_background = paused;
-            child_event.definition = &SecondStageTimeline[READ_ORDINAL()].definition;
+            child_event.mode = SecondStageTimeline[work->ordinal].mode;
+            child_event.skip_background = 0;
+            child_event.definition = &SecondStageTimeline[work->ordinal].definition;
             child_event.objects = &work->windows[0];
             work->child = CreateSceneChild(PairedTransformChild,60,&child_event,parent);
-            work->ordinal = (u8)(READ_ORDINAL()+1);
+            work->ordinal++;
         }
-        work->tick = (u16)(READ_TICK()+1);
-        if (READ_ORDINAL() > 6) {
+        work->tick++;
+        if (work->ordinal > 6) {
             work->sprite = PollStageSprite(work->sprite);
             if (!work->sprite) {
                 work->tick = 12;
@@ -224,23 +152,15 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         break;
     }
     case 261:
-    {
-        u32 next_tick = READ_TICK();
-        if (next_tick) {
-            next_tick--;
-            work->tick = (u16)next_tick;
-            if (next_tick << 16) break;
-            {
-                u32 completion_mask = 2;
-                asm("" : "+r"(completion_mask));
-                work->flags = completion_mask | entry_flags;
-            }
+        if (work->tick != 0) {
+            if (--work->tick != 0) break;
+            work->flags |= 2;
         }
         if (work->child) {
             StopSceneChild(work->child);
-            work->child = (void *)paused;
+            work->child = 0;
         }
-        AuthoredStageDisplay.flags &= 0x9FFF;
+        SHADOW.display &= 0x9FFF;
         work->sequence = PollStageSequence(work->sequence);
         if (work->sequence) break;
         work->windows[0] = PollStageWindow(work->windows[0]);
@@ -249,7 +169,6 @@ s32 AdvanceAuthoredSecondStage(void *parent_in,SceneEvent *event_in,SecondStageW
         if (work->windows[1]) break;
         event->state = 2;
         break;
-    }
     }
     return 0;
 }

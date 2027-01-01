@@ -54,8 +54,7 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
             s32 rawCosine;
             u32 spawn_limit;
             rawCosine=Cosine((u8)(phases[i]-2*(u8)work->timer));
-            __asm__("" : "+r" (rawCosine) : "r" (&positions.value[i]));
-            x=((s16)rawCosine>>2)+(u16)positions.value[i].x;
+            x=(u16)positions.value[i].x + ((s16)rawCosine>>2);
             sy=((s16)Sine((u8)(phases[i]-2*(u8)work->timer))>>2)+(u16)positions.value[i].y;
             sx=(s16)x;
             SetPosition(work->orbiters[i],sx,sy,0);
