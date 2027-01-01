@@ -160,6 +160,31 @@ class Linking(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<I", image, 0x1000)[0], link.TRAP)
         self.assertEqual(link.stale_references(image, program, placement, set()), [])
 
+    def test_added_module_is_called_by_name(self):
+        rom = self.retail()
+        caller = link.Module("Caller", 0x1000, 32,
+                             assemble(CALLER.replace("callee", "extra"), self.tmp, "c"),
+                             {"functions": [{"name": "caller", "offset": 0x1000}]}, edited=True)
+        callee = link.Module("Callee", 0x1020, 4, assemble(CALLEE % "", self.tmp, "b"),
+                             {"functions": [{"name": "callee", "offset": 0x1020}]})
+        extra = link.Module("Extra", None, 0, assemble(
+            (CALLEE % "").replace("callee", "extra"), self.tmp, "x"))
+        program = link.Program([caller, callee, extra], lambda m, name: None)
+        placement = link.moved_layout(program)
+        image, _ = self.image(program, placement, rom)
+        at = placement["Caller"] - link.ROM_BASE + 0x10
+        self.assertEqual(struct.unpack_from("<2I", image, at),
+                         (placement["Extra"] | 1, placement["Callee"] | 1))
+        with self.assertRaises(link.LinkError):
+            link.retail_layout(program)
+
+    def test_new_ram_variable_is_refused(self):
+        program = self.program()
+        program.by_name["Callee"].obj = assemble(
+            CALLEE % "" + "\n.data\n.word 1\n", self.tmp, "d")
+        with self.assertRaises(link.LinkError):
+            program.resolve()
+
     def test_stale_pointer_is_reported(self):
         rom = self.retail()
         program = self.program(reference=rom)

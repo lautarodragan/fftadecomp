@@ -70,9 +70,16 @@ quietly running an old copy of the function.
 **Is the free space really free?** `0xA3991C`-`0xFE0000` is 5,924,580 bytes of
 `0xFF` in the retail ROM. The only reference to it in the code is its first
 address, the end bound of the IWRAM overlay in `src/unknown/0808f74c.c`. No table
-that holds pointers has one into it. An instrumented emulator recorded no read
-from it in the whole test run below. Words elsewhere that would fall in the range
+that holds pointers has one into it. Words elsewhere that would fall in the range
 if read as pointers sit in sample, graphics and coordinate data.
+
+The original game did read one word of it in the test run below: `0x0BADF408`, a
+mirror of ROM offset `0xADF408`. `ReadDecodedGameImage`
+(`src/saves/save-image-policy/0813b480.c`) converts the unit indexes of a save
+image before it looks at whether the image was valid, so an invalid image gives a
+garbage index into the unit pointer table. The address depends on the save data
+and can be anywhere in the cartridge. The moved ROM reads another value there. The
+run went on identically, presumably because such an image is then rejected.
 
 ## How references are resolved
 
@@ -142,3 +149,40 @@ as the existing ones.
   put the new data in an added module and change the code that refers to it.
 - A modified ROM has other timing. Behaviour that depends on exact cycles can
   differ for that reason alone.
+
+## What was tested
+
+**Static.** `--layout retail` links the same objects with the same script and
+gives the retail ROM, SHA-256 `43fc8204...edc19`. That proves every reference was
+redirected to the right place, as long as it is a reference the build knows about.
+The checker then looks for the unknown ones: literals and `mov`/`lsl` constants in
+the old code range, PC-relative accesses that leave their module, and function
+entries at any alignment in the resources. It finds none outside the reviewed
+list. The source has no other way of building a code address: the only use of the
+number `0x08000000` as a base is the jump to the cartridge header.
+
+**Running.** A private test program runs the retail ROM and the moved one side by
+side on mGBA 0.10.5 with the same inputs. It compares the picture of every frame,
+all sound samples, and periodically all RAM, video memory and save data, where a
+difference is accepted only if it is a code address that maps to its new one. The
+moved ROM had random gaps of up to 400 bytes between functions
+(`--random-padding 2 --max-padding 400`). mGBA's prefetch model was changed to not
+depend on how close two functions are, so that timing is comparable.
+
+Result: about 827,000 frames (3.8 hours of play) with no difference in picture,
+sound or save data, and no undefined instruction. The remaining RAM differences
+are leftovers: half-overwritten code addresses in unused stack and buffer bytes,
+and copies of the trap pattern. Three copies into IWRAM (interrupt handler,
+sound mixer, serial routines) use a fixed size and take some bytes of the following function along; those are never run.
+
+Exercised: start-up, intro, title, new game, name entry, three battles (snowball
+fight, the first fight in Ivalice, the Herb Picking mission), story scenes
+between them, pub, shop, world map, unit, equipment, ability and job menus, save,
+load after a reset, and suspending and resuming a battle.
+
+**Not exercised: more than half of the code.** 2,781 of 5,893 functions ran, and
+203 of the 1,020 resource pointers were read. In particular most battle abilities
+and effects (7 of 340 standard task definitions, 16 of 200 battle effect
+callbacks), the menu state handlers at `0x393918`, link play, and the game after
+the first mission were not reached. For those the evidence is static only. Nothing
+was tested on a real console.
