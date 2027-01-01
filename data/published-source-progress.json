@@ -16,7 +16,7 @@
   "denominator_id": "aaf0bd7152b68ce5dcbfd9baca121891b14148a70d63a9060d59526aaf77efed",
   "inputs": {
     "src/completed-index.json": "30b7b4170ef5c5301544c0229235f4978f011d3afd19d79ba3cdffdd3b00645b",
-    "data/completed-build-validation.json": "f9cb434008a79fa926fd0a012a4c26bb5337ac1433c7f2f481ddc24ee2dd5f51",
+    "data/completed-build-validation.json": "e1987c0d5540f2687e46d7e40bfd7860b2425d0e237266b9c35e0eaf31044bdd",
     "data/original-code-catalogue.json": "c85b70cdc69a362755245d72b6f5f375ea8b2f9ad4d3643227a0b23ab468c795"
   }
 }

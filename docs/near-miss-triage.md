@@ -1,7 +1,7 @@
 # Near-miss triage (2026-12-29)
 
 Snapshot of every known original code byte that the completed selection does
-not yet build, taken at `bc772f45` (published 93.49% C, 93.68% with original
+not yet build, taken at `e662655c` (published 93.49% C, 93.68% with original
 assembly): **84,972 bytes in 60 ranges**. Ranges come from
 `data/original-code-catalogue.json` (catalogue plus verified extensions) minus
 the selected modules, the same computation as `tools/update_source_progress.py`.
@@ -480,7 +480,7 @@ Also in this lane:
 - No-switch identity of the current diagnostic compiler (build/toolchain/agbcc_diag
   with GR_LOG/GR_WATCH/LA_GLOBAL, sha256 7e583214...): installed as
   `toolchain/agbcc` in a `--build-dir` (old_agbcc unchanged),
-  `build_completed.py --jobs 2` compiled all 5,588 modules of a103dce8
+  `build_completed.py --jobs 2` compiled all 5,588 modules of 765a6e1b
   (5,584 with it) with zero cache hits, `whole_image_identical`, and `cmp`
   against the retail ROM passed.
 - The eight `*Body` rows of data/functions.csv (and data/functions.json) at
@@ -1560,7 +1560,7 @@ block substitution helper; perm.py).
 0x08046A4C (undone, plain C): per-state diff 558 -> 544, SCORE 1155 -> 1142,
 12,720 of 12,756 bytes. Rules in patterns.md (lane 50).
 
-Correction: commit 3662e45c reported 524. That version dropped state 1's
+Correction: commit feddfd0c reported 524. That version dropped state 1's
 `context = CURRENT_CONTEXT;`, but state 1 reads `context` twice more after
 its switch, so on that path the function-scope variable was read without a
 set. The compiler took it as live from the function entry, which changed its

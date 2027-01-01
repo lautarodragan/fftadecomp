@@ -46,7 +46,7 @@
   },
   "build_jobs": 4,
   "prior_complete_validation": {
-    "commit": "09207c8bfe1fbafc8a77c01c4b8c0325b501490c",
+    "commit": "effe305f1db3a064796768c44e9b531bac46fbad",
     "path": "data/completed-build-validation.json",
     "sha256": "04b4afae694c395a506f4dcb7ab409e4068e0a1332ae7408bd48d1d519bc9c48",
     "source_module_count": 5606,

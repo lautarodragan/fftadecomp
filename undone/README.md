@@ -42,7 +42,7 @@ Rules:
 
 Entries with status note `snapshot_nonexact` are December 3 reconstruction
 snapshot modules that did not reproduce their complete original range in the
-integrated build. `snapshot_source` names their path at commit `278238bc`.
+integrated build. `snapshot_source` names their path at commit `57ef0579`.
 Their ranges stay in the known-code denominator (`verified_code_extensions`
 in `data/original-code-catalogue.json`).
 

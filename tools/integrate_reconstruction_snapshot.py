@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-time migration: fold the December 3 reconstruction snapshot into the completed build.
 
-Inputs (as committed at 278238b): reconstruction/source-index.json, its promoted
+Inputs (as committed at 57ef057): reconstruction/source-index.json, its promoted
 sources/headers, and its symbol maps/supplements under reconstruction/asm and
 reconstruction/config. The published release pair (config/completed-build.json,
 src/completed-index.json and src/ at --published-ref) is the fallback source of
@@ -448,7 +448,7 @@ def main():
     r = sub.add_parser('metadata')
     r.add_argument('--input', required=True, type=Path)
     r.add_argument('--build-report', required=True, type=Path)
-    r.add_argument('--published-ref', default='278238bc')
+    r.add_argument('--published-ref', default='57ef0579')
     r.add_argument('--verified-date', required=True)
     r.add_argument('--jobs', type=int, default=2)
     r.add_argument('--cmp-passed', action='store_true')
@@ -456,7 +456,7 @@ def main():
     q.add_argument('--input', required=True, type=Path, help='private retail US ROM')
     q.add_argument('--work-dir', required=True, type=Path)
     q.add_argument('--report', required=True, type=Path)
-    q.add_argument('--published-ref', default='278238bc')
+    q.add_argument('--published-ref', default='57ef0579')
     q.add_argument('--jobs', type=int, default=2, choices=(1, 2, 3, 4))
     q.add_argument('--only', help='comma-separated hex addresses (diagnostics; does not write the manifest)')
     args = p.parse_args()

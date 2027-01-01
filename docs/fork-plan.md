@@ -79,7 +79,7 @@ Denominators:
 maps, but no build manifest. Its sources were refactored (they use
 `func_XXXXXXXX`/`data_XXXXXXXX`/named externs and `reconstruction/include`), so
 the existing manifest entries do not link against them as they are.
-`tools/probe_reconstruction_snapshot.py` (removed after Phase 0; `git show 278238bc:tools/probe_reconstruction_snapshot.py`)
+`tools/probe_reconstruction_snapshot.py` (removed after Phase 0; `git show 57ef0579:tools/probe_reconstruction_snapshot.py`)
 derives a manifest entry for every module (it reuses the published entry where
 the offset and size match, and otherwise uses the pinned profile). It binds
 every unresolved symbol with non-emitting `.set`/`.thumb_set` supplements, then
@@ -102,7 +102,7 @@ Phase 0 is done. The snapshot was promoted (`reconstruction/src` -> `src/`,
 `reconstruction/include` -> `include/`, per-module bindings regenerated as
 `asm/interfaces/<address>.s`) by
 [`tools/integrate_reconstruction_snapshot.py`](../tools/integrate_reconstruction_snapshot.py),
-which replaces the probe (`git show 278238bc:tools/probe_reconstruction_snapshot.py`).
+which replaces the probe (`git show 57ef0579:tools/probe_reconstruction_snapshot.py`).
 
 | Integrated build (`build_completed.py --jobs 2`, 4-core box shared with 2 agents) | |
 | --- | ---: |
@@ -373,7 +373,7 @@ python3 tools/build_completed.py --input "$ROM" --output "$OUT/rebuilt.gba" \
   --report "$OUT/build-report.json" --jobs 4
 ```
 
-The Phase 0 integration itself ran from `278238bc` (it reads the snapshot tree
+The Phase 0 integration itself ran from `57ef0579` (it reads the snapshot tree
 removed afterwards):
 
 ```sh

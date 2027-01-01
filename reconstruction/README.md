@@ -5,12 +5,12 @@ live in [`src/`](../src/README.md), [`include/`](../include/) and
 [`asm/interfaces/`](../asm/interfaces/); the integrated build selects 5,441 modules
 from them (see [completed-build-validation](../data/completed-build-validation.json)).
 `reconstruction/src`, `include`, `asm` and `config` were removed after promotion and
-remain available at commit `278238bc`. The indexes below are kept as the snapshot's
+remain available at commit `57ef0579`. The indexes below are kept as the snapshot's
 provenance; their `source` paths refer to that commit. Snapshot modules that are not
 exact in the integrated build are in [`undone/index.json`](../undone/index.json)
 with status `snapshot_nonexact`. The migration is reproducible with
 [`tools/integrate_reconstruction_snapshot.py`](../tools/integrate_reconstruction_snapshot.py)
-from `278238bc`.
+from `57ef0579`.
 
 This snapshot contains 5,475 accepted modules across 5,284 C files. Each module's complete output range matched the US retail ROM. Pure C accounts for 5,371 modules and 1,139,330 original bytes. Mixed C/ASM accounts for 104 modules and 60,938 original bytes. The totals include recognized vendor code and attributed upstream imports.
 
