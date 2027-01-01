@@ -5,12 +5,13 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 1699 instructions off by SCORE (per-case diff 1283), 68
- *   bytes short: what is left is mostly global register allocation (the
- *   original keeps &program_index in r9 and the continuation-stack base in sl
- *   across cases 6/9/10, where the candidate spills them), the case 9 kind
- *   variable's copy (r6/r7), and jump2 cross-jumping that follows from it
- *   (case 0's and case 2's push tails, case 17/18)
+ * Blocker: plain C, 1190 instructions off by SCORE (per-case diff 817), 164
+ *   bytes short (cases 2, 9, 10 and 17 cross-jump more than the original):
+ *   what is left is mostly global register allocation (the original keeps
+ *   &program_index in r9 and the continuation-stack base in sl across cases
+ *   6/9/10, and case 9's kind in r6 with its mode_bit copy in r7, where the
+ *   candidate spills them or uses r9), and the jump2 cross-jumping that
+ *   follows from it
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -53,7 +54,24 @@
  *   (16-color rows; tools/pool_diff.py showed the original's base + 288/480
  *   immediates) 1699. Worse: PushState as a record-pointer macro (3174), a
  *   case-scope list pointer in case 9 (1714), the draft's kind/mode_bit masks
- *   in case 9 kind 1 (1725)
+ *   in case 9 kind 1 (1725); 2027-01-01 (lane 54): the highlight loops of
+ *   cases 6 and 9 as one inline helper on the list pointer with a u32 state
+ *   passed as (u16) (the original hoists 9 << 16 out of the loop and shifts
+ *   it back at the call) 1541; the palette copies through a local palette
+ *   pointer and copy-cell pointer (base + 288/480 from one literal, cell
+ *   address first) 1526; the fade loop with its 31 constant as a local, `full
+ *   & color`, the factor read inside the first product and the inner counter
+ *   in the function-scope coordinate_x (spilled to sp+48 as in the original)
+ *   1497; case 0's automatic branch jumping to the confirm sound tail 1497;
+ *   the FindActor + PendingEffect pair as an inline helper with u8 x/y
+ *   parameters (the original computes the two field addresses first and loads
+ *   them at the use) and an if/else result 1423; case 9 kind 1's mask tests
+ *   through kind/mode_bit (cse turns the first into `ands r6, r0`) 1433 but
+ *   the BuildExchangeList source pointer as a block-local at every call 1297;
+ *   block-locals for kind 1's first list node, the facing node and case 10's
+ *   selected node 1246; case 4's leader as a block-local and case 10's
+ *   allowed node through the helper 1190. Worse: record->second re-read after
+ *   the helper (1420)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
