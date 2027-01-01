@@ -3,12 +3,12 @@
  * Status: unverified (plain C; measured 2027-01-01)
  * Score: 258 instructions off (6232 bytes generated; branch_target 121,
  *   inserted_or_deleted 76, opcode 15, register 46)
- * Blocker: 258 off, 8 bytes short; frame (160), compare tree and every state
- *   but 4, 5, 12, 19 and 20 exact; state 19 (80) allocates its id/text/left
- *   locals differently (id in a high register, text in r7); state 4 (36): the
- *   slot-bank arms load the 0x02000000 base before the 968 index in the
- *   original (register and order differences around the swap); states 5/12/20
- *   (9 together) are register or shared-zero details
+ * Blocker: 258 off, 8 bytes long (6,232 generated); frame (160), compare tree
+ *   and every state but 4, 5, 12, 19 and 20 exact; state 19 (80) allocates
+ *   its id/text/left locals differently (id in a high register, text in r7);
+ *   state 4 (36): the slot-bank arms load the 0x02000000 base before the 968
+ *   index in the original (register and order differences around the swap);
+ *   states 5/12/20 (9 together) are register or shared-zero details
  * Tried: lane 47 (2027-01-01): first draft from the disassembly (case bodies
  *   in layout order 0,2,3,1,5,4,19,20,8,9,10,23,24,12,26,11,13,16,25;
  *   struct-offset static asserts); `case 255: break;` for the compare tree
