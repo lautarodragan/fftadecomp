@@ -5,7 +5,7 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 1190 instructions off by SCORE (per-case diff 817), 164
+ * Blocker: plain C, 1128 instructions off by SCORE (per-case diff 759), 172
  *   bytes short (cases 2, 9, 10 and 17 cross-jump more than the original):
  *   what is left is mostly global register allocation (the original keeps
  *   &program_index in r9 and the continuation-stack base in sl across cases
@@ -70,8 +70,14 @@
  *   the BuildExchangeList source pointer as a block-local at every call 1297;
  *   block-locals for kind 1's first list node, the facing node and case 10's
  *   selected node 1246; case 4's leader as a block-local and case 10's
- *   allowed node through the helper 1190. Worse: record->second re-read after
- *   the helper (1420)
+ *   allowed node through the helper 1190. kind 0's transition start and
+ *   height, the point scans of cases 9 and 10 (total/index) and case 10's
+ *   back-out actor as block-locals 1128 (one variable per set: the
+ *   function-scope index/count/result/coordinate_x pseudos are long-lived and
+ *   take the callee-saved registers the original gives &program_index, the
+ *   stack base and kind). Worse: record->second re-read after the helper
+ *   (1420); neutral: the member-count loops and case 18's pair result as
+ *   locals
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
