@@ -89,7 +89,18 @@
  *   (ability & ~0xFF)`, a 0x1d0c offset with the folded zero (all 211,
  *   identical: cse folds the AND of the zero-extended byte before flow), a
  *   scene copy `(u32)*scene_root + (ability & ~0xFF)` at the row top (288) or
- *   an ids base with do/while(0) use (286)
+ *   an ids base with do/while(0) use (286); folded zero from the u8
+ *   enumeration count (`available_count & ~0xFF`, not folded by cse) as an ID
+ *   copy for the row_ids store (224: loop.c hoists the AND into ip and the
+ *   copy is merged; the ID array base is spilled instead), for the
+ *   availability index (324), the row_ids index (267), the scene pointer
+ *   (264) or the zero flags (288); the mode 5 row-fill helper (311 without
+ *   its early scene read, 211 identical with it). Live values at the original
+ *   scene load (mode 2, 0x342): r2 definition pointer, r4 row, r5 count, r6
+ *   index, r7 emitted count, ip ID base, sl definitions, r8 list, r9 root, ID
+ *   spilled: the same set as ours minus the ID register, so no
+ *   strength-reduced cursor or end pointer is missing; the trigger is a
+ *   reload need, not an extra live value
  * WIP-STATUS-END */
 /* 0x0807C28C: plain-C candidate (lane 56 starting point, lane 62 rewrite).
  * No asm, no register pins. Levers, all plain C with the same effect:
