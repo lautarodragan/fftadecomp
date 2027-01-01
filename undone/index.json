@@ -75,10 +75,10 @@
       "original_bytes": 3392,
       "module": "CoreRegion_000AF230",
       "source": "undone/080AF230.c",
-      "source_sha256": "331c946c63abf9fd6630a1055260df3753e3e8e9f639688f674668c3089c9d67",
+      "source_sha256": "dcef1f0e51d51314c4e333269a3ee91fea32e12ec5d9114ca8acf62aaf95ca40",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (100 asm statements)",
-      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes",
+      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane 56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no statement expressions; full 3392 bytes): 385 with the statement expressions, 364 without",
       "scaffolding": {
         "pins": 28,
         "barriers": 16,
@@ -130,7 +130,17 @@
           "z_product"
         ],
         "measured_by": "tools/minimize_pins.py, 2026-12-30: each listed pin/barrier is needed (removing it alone makes the score worse); instruction-bearing asm is not touched by the tool"
-      }
+      },
+      "alternatives": [
+        {
+          "source": "undone/080AF230.plain.c",
+          "note": "plain-C starting point (lane 56): pins, barriers, the ldrsh asm and GNU statement expressions removed from the pinned transliteration; symbol bindings in undone/bindings/080AF230.s",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/080AF230.s"
+          ]
+        }
+      ]
     },
     {
       "address": "0x080B5A08",
