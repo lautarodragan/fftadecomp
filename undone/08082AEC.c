@@ -33,7 +33,19 @@
  *   (the next difference is in the reload rotation, not the source order).
  *   `cmp r2, #13; bge` in the original's dispatch against `cmp r2, #12; bgt`
  *   says the dispatch was a switch (tools/pool_diff.py; `< 13` in any
- *   spelling is canonicalized to `<= 12`)
+ *   spelling is canonicalized to `<= 12`); 2027-01-01 (lane 42): the dispatch
+ *   is a real switch with two extra break-only labels, 12 and 255: 16 labels
+ *   over range 255 > 10 * 16 make expand_end_case emit a balanced tree (with
+ *   14 labels, range 99 <= 140, it is a table, +368 bytes), and the 12 label
+ *   makes 13 the pivot of {12, 13, 99, 255} as in the original (without it
+ *   101; without 255 a table). Then one variable per set for root (20 sets),
+ *   index (4), stride inside states 4 and 3 and state 6's owner_snapshot
+ *   (lane 41's block-local rule): 552 -> 292; state 2's panel address before
+ *   the container, read as root + 0x2cd0 + stride; the 0x43a/0x43b copies
+ *   through a local (source read first); state 10's two zero stores from one
+ *   `cleared` value, which also brings r5 into the reload set: 285 -> 98;
+ *   phase stores as `*((u8 *)root + stride + 0x2cba)`; the state 3 selection
+ *   arguments in member form: 58 off at the original size (2,744 bytes)
  * WIP-STATUS-END */
 /* Same-target retained reconstruction by worker2 and worker4, continued by worker8.
  * Prior source and compile provenance are retained in local evidence.
