@@ -224,7 +224,12 @@
  *   original needs a pseudo conflicting with it in ip as well as sl, or an ip
  *   conflict from elsewhere; a value live across mode 0's loop only through
  *   flow (e.g. a shared tail after the mode chain, 237 as source) is the
- *   remaining candidate
+ *   remaining candidate; lane 70 (last): one shared `list->count = count;
+ *   return selected;` after the mode chain on the 208 file (234: list moves
+ *   to r9, the 0x1d0c temporary is retried into r8, top and mode 1 worse); a
+ *   local `AbilityScene **unit_root = &gAbilityScene` at the top of mode 0's
+ *   loop body for the unit[6] read, with or without the zero set there
+ *   (245-247: the local stays a separate pointer, modes 0/1 misalign)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
