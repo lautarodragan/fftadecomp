@@ -1340,3 +1340,37 @@ not transfer wholesale. Splitting every set of `context` (17 sets), `index`,
 inside their case) kept greedily gives 1810 (three splits: the context copies
 in states 13 and 0, state 31's named unit; score 3238 -> 3227, same size).
 State 0's two row pointers reach 1801 but the function loses 4 bytes.
+
+## Lane 45 (2027-01-01)
+
+0x08046A4C (undone, plain C): per-state diff 1810 -> 1313 (casediff, default
+counted once), score 3227 -> 1863, 12,700 of 12,756 bytes. Rules in
+patterns.md (lane 45). In the order they mattered:
+
+- set_state in both arms of states 8 and 10. The original keeps one store
+  tail per arm and jump2 shares only the last two insns (1810 -> 1728).
+  State 54's counter as a post-increment (-> 1722).
+- State 9's roster scan on a block s32 counter, then another greedy round
+  of one-variable-per-set splits (states 0, 5, 13, 30, 31, 35, 40): the
+  spill set gains r7, as the original's {r0-r5, r7} has it (-> 1667).
+- State 40's early exits as two tests with a store each, state 85 with one
+  store per outer branch, state 27's NEXT_STATE as an if/else (-> 1521).
+  The RETURN_STATE re-read of states 78/81 through a volatile access
+  (-> 1510).
+- The random pick straight into CHOSEN_INDEX in states 3, 4, 5 and the 15/16
+  macro (-> 1441). RECORD_PROPERTY through a block local in states 3, 5
+  and 9, RECORD_ID written out in 3 and 5, and state 9's record as its own
+  variable (-> 1381); states 2 to 17 then follow the original's reload
+  rotation.
+- State 48's first two state stores through its context local (-> 1330).
+- State 1's six clears as one chained assignment (-> 1313).
+
+Left: state 86 (425; the mission id sits in r1 where the original has r0,
+and the volatile-reloaded flag in r8 where it has r6), 29 (114), 20 (92),
+31 (76) and 13 (76). In 13 the context is in r1 where the original has r2,
+so its constant 1 is in r5 and the tail cross-jumps into another state's
+tail instead of state 30's. State 0 starts the rotation one step off: the
+original rematerializes the zero around the stop-sound call, the candidate
+keeps it in r5. States 31-35 and 78-255 are one step off too. Tool:
+scratchpad L45/rot.py lists the slot-parameter reload registers per state,
+for the original and the candidate side by side.
