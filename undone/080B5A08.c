@@ -5,9 +5,12 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
- *   rewrite is needed before it can be selected; it links now but is 92 bytes
- *   long and far from the original (3113)
+ * Blocker: plain C, 1699 instructions off by SCORE (per-case diff 1283), 68
+ *   bytes short: what is left is mostly global register allocation (the
+ *   original keeps &program_index in r9 and the continuation-stack base in sl
+ *   across cases 6/9/10, where the candidate spills them), the case 9 kind
+ *   variable's copy (r6/r7), and jump2 cross-jumping that follows from it
+ *   (case 0's and case 2's push tails, case 17/18)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -26,7 +29,31 @@
  *   3113. Left for the pool tools: global addresses the candidate folds into
  *   literals (0x0200F3BC, 0x03003A64, ...) where the original adds an
  *   immediate to a base (0x0200F390, 0x03003A60); halfword cursor reads (ldrh
- *   #40/#44 then truncation) the candidate reads as bytes
+ *   #40/#44 then truncation) the candidate reads as bytes; 2027-01-01 (lane
+ *   53): fresh plain-C reconstruction (undone/080B5A08.plain.c, no asm, no
+ *   pins; the pinned transliteration is kept as an alternative): pins
+ *   stripped 3301; prologue wait-count test in the original's order; cursor
+ *   publication at 0x0200F390 as one structure (u16 cell fields; byte readers
+ *   through CURSOR_TILE_X/Y, +40 anchored readers through CURSOR_CELL) and
+ *   the 0x02010050 marker block as a structure (255 / -1 stores) 3119; case 9
+ *   kind 1 rewritten, its cursor-scratch clear and the facing tail written
+ *   inline (the original keeps them in case 9, not at the function end) 3112;
+ *   pop/buzzer tails inline or at the label the original keeps (pop inside
+ *   case 6's negative-index test) 2988; PushState on the frame pointer as a
+ *   macro (an inline helper on the record pointer loses the just-stored
+ *   selector; on the frame pointer it materializes NEXT early) 2070; case 10
+ *   as a switch with kinds 2/3 first jumping to confirm/cancel tails after
+ *   kind 1, kind 1's PollDirection as a switch (-1, -2, default) 1818;
+ *   program/program_index written as plain record accesses (gcse makes one
+ *   function-wide pseudo for each, as the original's shared sp+156 slot
+ *   shows; explicit variables spill differently) 1774; case 0 with a return
+ *   per branch (its first branch cross-jumps into case 9's tail as in the
+ *   original) 1708; case 2 as a switch on the result 1705; the action table
+ *   at 0x0855187C and the palette buffer at 0x03003A60 as declared arrays
+ *   (16-color rows; tools/pool_diff.py showed the original's base + 288/480
+ *   immediates) 1699. Worse: PushState as a record-pointer macro (3174), a
+ *   case-scope list pointer in case 9 (1714), the draft's kind/mode_bit masks
+ *   in case 9 kind 1 (1725)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
