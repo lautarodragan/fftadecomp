@@ -75,12 +75,11 @@
       "original_bytes": 6224,
       "module": "Registered39_0008D624",
       "source": "undone/0808D624.c",
-      "source_sha256": "fc89dd6799b7538938147046619d7e8c6325bb9b8da1b47a54073a894abeb05c",
+      "source_sha256": "d0d0025812149684e212dc14e1f6a66375b7ce89bb81f4ca05d341946d7a9df7",
       "status": "unmatched_candidate",
-      "note": "The retained source is not this function: it defines func_0808CBDC, which src/inventory/0808cbdc.c already covers exactly. 0x0808D624 (6,224 B) has no real candidate: a task step taking (index, &state) with an if-tree over about 13 states (frame 0xA0, state pointer spilled to sp+0x88).",
-      "blocker": "no real candidate: the retained source defines func_0808CBDC (already exact elsewhere); needs a fresh reconstruction",
-      "tried": "none",
-      "no_candidate": true
+      "note": "Fresh reconstruction (lane 47) from the disassembly; replaces the retained source, which defined func_0808CBDC (already exact in src/inventory/0808cbdc.c). The record at root + 0x2C88 is CoreScene34_00082AEC's owner selection record.",
+      "blocker": "first draft: 1637 off, 196 bytes short at the original size; the switch compare tree is exact (a break-only `case 255` keeps gcc off the jump table); frame 172 against 160 (block-local stack slots), state 0's loop registers, SET_CURSOR tails cross-jumped to a block before state 0, state 26 merged into state 25's tail",
+      "tried": "lane 47 (2027-01-01): first draft from the disassembly (case bodies in layout order 0,2,3,1,5,4,19,20,8,9,10,23,24,12,26,11,13,16,25; struct-offset static asserts); `case 255: break;` for the compare tree (1795 -> 1637)"
     },
     {
       "address": "0x080AF230",
