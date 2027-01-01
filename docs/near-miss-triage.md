@@ -1332,3 +1332,11 @@ Diagnosis: agbcc_diag `GR_LOG` for the copy's allocation order; the RTL
 dumps (`-dr`, cse2, combine, lreg) for where the 0x2D00 register came from;
 the lane 38 scratch agbcc (`RL_LOG`, `RL_SKIP=1618:2`) for the rotation.
 Rules in patterns.md (lane 43).
+
+0x08046A4C (Target 2, started): lane 42's one-variable-per-set rule does
+not transfer wholesale. Splitting every set of `context` (17 sets), `index`,
+`value` or `record` is worse (per-state diff 1852, 1824, 1888, 1961 against
+1821); a renamer that splits one set at a time (only sets whose uses stay
+inside their case) kept greedily gives 1810 (three splits: the context copies
+in states 13 and 0, state 31's named unit; score 3238 -> 3227, same size).
+State 0's two row pointers reach 1801 but the function loses 4 bytes.
