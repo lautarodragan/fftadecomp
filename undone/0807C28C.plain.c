@@ -212,7 +212,18 @@
  *   as a loop-generated set: `zero_row_flags = 0` at the loop body top (215:
  *   loop.c hoists it, but as a movable it is emitted before the symbol copy,
  *   still sl), set right before the flags store (230), `(u16)count >> 16` or
- *   `(u16)index >> 16` (222)
+ *   `(u16)index >> 16` (222); lane 70 (retry conflicts): the 0x1d0c
+ *   temporary's global conflicts are list (r8), selected (stack),
+ *   row/index/count (r4/r6/r7), the definition pointer (r5), the zero flags
+ *   (sl), the availability scene (r1), the root copy (r3) and the cursor
+ *   (r2); no pseudo live across mode 0's loop sits in ip, and none of the
+ *   function's pseudos has a LO_REGS-or-none class (its alternate class
+ *   includes r8-r12). Diagnosis: with the zero forced into r9 and `selected`
+ *   forced into sl (RA_PIN 120:9,24:10) the retry takes ip instead, so the
+ *   original needs a pseudo conflicting with it in ip as well as sl, or an ip
+ *   conflict from elsewhere; a value live across mode 0's loop only through
+ *   flow (e.g. a shared tail after the mode chain, 237 as source) is the
+ *   remaining candidate
  * WIP-STATUS-END */
 /* 0x0807C28C: plain-C candidate (lane 56 starting point, lane 62 rewrite).
  * No asm, no register pins. Levers, all plain C with the same effect:
