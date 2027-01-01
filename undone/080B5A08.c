@@ -5,12 +5,16 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 442 instructions off by SCORE (per-case diff 145), 4
- *   bytes short; cases 6 (3 off), 8 (5), 9 (95), 26 (4) and the prologue/fade
- *   loop (38) differ, case 10 is exact. Case 8 keeps `2 << 24` unfolded in
- *   the original; case 26's table literal loads in a different order; the
- *   fade loop's registers differ; case 9's remaining differences are in kinds
- *   0 and 2/3 (the points scan and the packed-point stack slots)
+ * Blocker: plain C, 385 instructions off by SCORE (per-case diff 111), 4
+ *   bytes short; cases 6 (3 off), 8 (5), 9 (~56), 26 (4) and the
+ *   prologue/fade loop (38) differ, case 10 is exact. Case 9: the
+ *   packed-point publication after the point scan (the original keeps the
+ *   cursor base in r0), matching_coordinate's list scan (the original
+ *   re-reads result_x/result_y as bytes inside the loop and keeps a zero in
+ *   r2), and the transition start `x * 32 + 16` (the original shifts by 5
+ *   directly, the candidate truncates to 16 bits first); case 8 keeps `2 <<
+ *   24` unfolded in the original; case 26's table literal loads in a
+ *   different order; the fade loop's registers differ
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -210,7 +214,15 @@
  *   (0);` (the flags address pseudo's extra weighted ref keeps it ahead of
  *   mode_bit, r5) 444 -> 442 (per-case 147 -> 145, both ands as in the
  *   original); a u16 local for the flags (combine folds it into a
- *   zero_extend, REG operand: 444)
+ *   zero_extend, REG operand: 444); kind 0's marker CallClear through a local
+ *   pointer to the clear-function cell (the original loads the cell before
+ *   the marker base) 442 -> 436; kind 1's facing tail through a block-local
+ *   node read before `direction = (s8)facing` and compared as `direction !=
+ *   node->direction` (the original loads the node, then narrows the facing,
+ *   then compares it first) 436 -> 431 (`node->direction != direction` 432, a
+ *   plain `direction != record->primary->direction` 435); kinds 2/3 with the
+ *   `!(flags & 2)` arm (second = saved, push 15) first (the original's
+ *   fallthrough) 431 -> 385 (per-case 145 -> 111)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
