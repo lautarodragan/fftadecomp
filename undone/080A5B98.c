@@ -3,11 +3,15 @@
  * Status: unverified (plain C; measured 2027-01-01)
  * Score: 19 instructions off (5000 bytes generated; branch_target 1,
  *   inserted_or_deleted 1, register 17)
- * Blocker: compiles and links at the original size; left: reload registers in
- *   phase 8's entry scan and the constant-first ior of phases 20 and 24
- *   (`flags |= 8/0x10` after the same bit was tested), the prologue's &flags
- *   / result pair swapped (r5/r6) and three reload registers before the
- *   dispatch
+ * Blocker: 19 off at the original size (4,998 code bytes plus the 0000 pad),
+ *   no constant/call/field difference (pool_diff). Left: the reload rotation
+ *   is one step behind from the prologue's 0x100 test on (the original has
+ *   one more reload, taking r1, between the 0x40 loop's second count test and
+ *   the ldrsh of sequence->unknown_06; RL_SKIP with the L34 scratch agbcc
+ *   confirms it), which also shifts phase 8's scan registers; phases 20 and
+ *   24 OR the flags with the constant as the tied operand (cse's regno order
+ *   puts the test's constant after the flags load). See
+ *   docs/near-miss-triage.md, lane 44
  * Tried: lane 44 (2027-01-01): first draft 1101 off; goto loop instead of
  *   for(;;) (loop.c had moved a returning if-block out of the loop), later
  *   back to for(;;) once every returning block starts at a case label;

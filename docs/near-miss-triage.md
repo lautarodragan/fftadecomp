@@ -1374,3 +1374,47 @@ original rematerializes the zero around the stop-sound call, the candidate
 keeps it in r5. States 31-35 and 78-255 are one step off too. Tool:
 scratchpad L45/rot.py lists the slot-parameter reload registers per state,
 for the original and the candidate side by side.
+
+## Lane 44 (2027-01-01)
+
+0x080A5B98 (BattleCallbackProducer_000A5B98, 5,000 bytes) had no candidate:
+the retained file was a 24-byte trampoline. A fresh reconstruction from the
+disassembly (undone/080A5B98.c, plain C) compiles at the original size and
+is 19 instructions off (first draft 1101). Rules in patterns.md (lane 44).
+In the order they mattered:
+
+- The kind dispatch of phase 10 as a switch with the default first and a
+  goto to the common part, the per-mode phase stores with both pushes in
+  each arm, the kind tail as a case-range switch (1101 -> ~950).
+- PUSH over a {phase, depth} struct (depth addressed as phase + 2, so the
+  depth store does not force a phase reload) and the pushed phase through a
+  promoted u16 local after the slot address (-> 716).
+- The 0x33C4 selection struct is 0x38 bytes, not 0x36: every offset after
+  it was 4 off (-> 580). Phase 35 as if/else with the increment arm last
+  (-> 504).
+- `for (;;)` again once every returning block starts at a case label, count
+  loops as inline helpers (-> 475), PUSH as a `{ }` block with the slot
+  store in an inline helper: the folded stack base is one gcse expression
+  and lands in r9 exactly as in the original (-> 129).
+- Phase 30's kind switch default first, the action result at +0xC, the
+  s8 helper result widened once, a mover copy in phase 11, phase 19's own
+  variable (-> 19).
+
+Left (pool_diff: no constant, call, field or immediate differences):
+
+- Reload rotation, one step: with the L34 scratch agbcc, `RL_SKIP=8856`
+  (one extra step after the prologue loop's first count test) makes
+  everything after the prologue loop's second test match, so the original
+  has one more reload, taking r1 while r0 is busy, between that test
+  (insn 527) and the ldrsh of `sequence->unknown_06` (insn 775). The asm in
+  that range is already identical; the only spots where r1 could be a
+  reload register are the flags loads before `flags |= 8` and
+  `flags &= ~0x40` (REG_EQUIV replacement needs the load and the use in
+  different blocks). `u32`/`s32` locals for the 0x40 clear move the
+  rotation by two, not one.
+- Phases 20 and 24: `flags |= 8` / `|= 0x10` right after testing the same
+  bit. The original ORs with the constant as the tied operand
+  (`adds r0, r3, #0; orrs r0, r1`); cse orders the two registers by regno
+  and the test's constant pseudo is created after the flags load. A u16
+  variable for the bit gives the right ior but then the test's AND shares
+  it (`adds r0, r3, #0` instead of `movs r0, #8`).
