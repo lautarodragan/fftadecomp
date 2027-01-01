@@ -32,7 +32,7 @@
       "status": "unmatched_candidate",
       "note": "Calls: 0x080CD0EC (EnumerateEquipmentAbilities), gAbilityScene = 0x03002818. A plain-C rewrite without asm is 84 bytes short: the original re-reads gAbilityScene after every store and spills most cursors (frame 0x52C); the asm-constrained candidate is 48 bytes short.",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected; the plain rewrite is 84 bytes short (the original re-reads gAbilityScene after every store and spills most cursors)",
-      "tried": "pins stripped, a plain rewrite 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: best 358 (pseudo 118)",
+      "tried": "pins stripped, a plain rewrite 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned and nopin); prio on the nopin version: best 358 (pseudo 118); 2027-01-01 (lane 56): plain-C starting point undone/0807C28C.plain.c (the nopin file with its eight asm statements as plain C): 410, 1288 of 1372 bytes",
       "quick_match_args": [
         "--sup",
         "undone/bindings/0807C28C.s"
@@ -52,6 +52,14 @@
             "pinned": [],
             "barrier_operands": []
           }
+        },
+        {
+          "source": "undone/0807C28C.plain.c",
+          "note": "plain-C starting point (lane 56): the nopin file's eight asm statements written as plain C",
+          "quick_match_args": [
+            "--sup",
+            "undone/bindings/0807C28C.s"
+          ]
         }
       ],
       "scaffolding": {
@@ -78,7 +86,7 @@
       "source_sha256": "fa01d0c7690ad5646bc75fdf80427baf936b52ede70b4716e51dd7d4e64d0b71",
       "status": "unmatched_candidate",
       "blocker": "instruction-bearing inline asm / register-pinned locals: a plain-C rewrite is needed before it can be selected (100 asm statements)",
-      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane 56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no statement expressions; full 3392 bytes): 385 with the statement expressions, 364 without; plain: `flags` (pseudo 27: 18 refs, 34 calls, length 671, priority 0.107) finds every register r0-r10 taken when global-alloc reaches it, so it lives in sp+68 (frame 124 instead of 120); case 3's countdown store through a u16 pointer (the u16 member store is expanded as an and/ior merge whose constant-0 mask cse reuses for the Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument as record->effect_b; the case 3 spawn loop's distance as `step` itself (the original keeps step = 32 in its stack slot; a separate s32 distance, priority 0.147, took sl before `flags`) 352 -> 328, `flags` in sl, cases 0 and 4 exact; the frame is still 124 bytes; left: the frame's extra slot is case 1's PendingCode result (sp+72), which cse substitutes for the second Emit's constant 0 argument because the `== 0` test makes it known zero (the original stores a fresh 0); Emit's last argument as record->effect_b or a u32 local zero did not change it",
+      "tried": "pins stripped: 291-426 instructions off 2026-12-30 (lane 13, tools/diag_scan.py with the diagnostic agbcc): gcse: 170 at the natural size and three others, 187 at the remaining 440 sizes; 2027-01-01 (lane 56): plain-C starting point undone/080AF230.plain.c (no asm, no pins, no statement expressions; full 3392 bytes): 385 with the statement expressions, 364 without; plain: `flags` (pseudo 27: 18 refs, 34 calls, length 671, priority 0.107) finds every register r0-r10 taken when global-alloc reaches it, so it lives in sp+68 (frame 124 instead of 120); case 3's countdown store through a u16 pointer (the u16 member store is expanded as an and/ior merge whose constant-0 mask cse reuses for the Draw zeros) 364 -> 352. Neutral: `!PendingCode()`, Emit's last argument as record->effect_b; the case 3 spawn loop's distance as `step` itself (the original keeps step = 32 in its stack slot; a separate s32 distance, priority 0.147, took sl before `flags`) 352 -> 328, `flags` in sl, cases 0 and 4 exact; the frame is still 124 bytes; left: the frame's extra slot is case 1's PendingCode result (sp+72), which cse substitutes for the second Emit's constant 0 argument because the `== 0` test makes it known zero (the original stores a fresh 0); Emit's last argument as record->effect_b or a u32 local zero did not change it; case 1's effect height through an s32 local for the remainder (per-case 291 -> 282, but SCORE 328 -> 356 and 4 bytes short: not kept); `NoPendingCode` u8/s32 helpers (+12 bytes, 382), a goto past the body, a u8 cast on the test, an s32 local for the dz read, four spellings of the direction-table read (no change: the table read's ldrb+shift comes from the address sharing r0 with the result)",
       "scaffolding": {
         "pins": 28,
         "barriers": 16,
