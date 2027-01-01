@@ -1468,8 +1468,8 @@ RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
 
 ## Lane 48 (2027-01-01)
 
-0x08046A4C (undone, plain C): per-state diff 668 -> 579, SCORE 1296 -> 1218,
-12,732 of 12,756 bytes. Rules in patterns.md (lane 48).
+0x08046A4C (undone, plain C): per-state diff 668 -> 558, SCORE 1296 -> 1155,
+12,736 of 12,756 bytes. Rules in patterns.md (lane 48).
 
 - State 29's learned count is a `u8` and the row index post-increments it
   (`abilities[learned_count++] = ability_index`). The original computes
@@ -1492,6 +1492,15 @@ RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
   mode store go through it, so the node is read again after them (-> 579).
   Routing the +166 store through it too changes the reload set, and state
   1 goes to 174 (706 overall).
+- State 0 clears the row byte through an s8 lvalue (`*(s8 *)phase_row &=
+  ~0x18`). That is a QImode AND with the original's -25 (`movs #25;
+  negs`). The bitfield form lane 34 tried regressed states 0 and 1; this
+  one also gains in state 1 (-> 575).
+- State 86 builds its scene halfword from u32 byte locals as `(hi << 8) |
+  lo`, which gives the original's orrs into the shifted register (-> 571).
+  Its mission index takes the low part shifted where it is read (`u32 lo
+  = definition[2] >> 6, hi = definition[3]; f(((hi & 15U) << 2) | lo)`),
+  in both arms (-> 558).
 
 What is left, per state:
 - State 29 (85): the frame is still 108 bytes where the original has 112.
@@ -1526,6 +1535,13 @@ What is left, per state:
   and is allocated first. Even with RA_FORCE on all three, the state is
   still 20 off and state 36 no longer cross-jumps its tail (647; 651
   forced).
+- State 86 (37): in the mode-7 branch the original keeps the
+  CURRENT_CONTEXT address in r5 across the auxiliary-record call. The
+  candidate does not allocate that pseudo and loads the address from the
+  pool again after the call.
+- State 0 (32): the zero for DISPLAY_READY and 0x7b4. A function-scope u32
+  zero gets r7 from global alloc; a block-local u8 or u32 set before the
+  test is merged by cse (575 either way).
 - State 13 (34): the original materializes 0x7b8 with `movs; lsls`,
   because r7 holds the context address there. The candidate derives 0x7b8
   from the 0x7b4 it has in r7, which follows from the entry rotation.
