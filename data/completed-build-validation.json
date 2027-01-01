@@ -8,7 +8,7 @@
   "retained_original_bytes": 15426648,
   "compiler_starts": 5606,
   "module_cache_hits": 0,
-  "elapsed_seconds": 132.52209361799942,
+  "elapsed_seconds": 127.05553466499987,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -21,7 +21,7 @@
   "source_module_count": 5606,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "f214d946197eff0acc754648cc4e1da49b73882f53f41f120928f8c6beb7f2f5",
+    "src/completed-index.json": "30b7b4170ef5c5301544c0229235f4978f011d3afd19d79ba3cdffdd3b00645b",
     "config/completed-build.json": "8e6ec45025077dabc6a87149ea4f525782586643a7f0e6ea7b93de777bbb3ac0",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
@@ -40,16 +40,16 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "23419be174049612e890d455e12860278b1aa813",
+    "agbcc_revision": "da598c1d918402c42c0c0d7128ba14567f3175e9",
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
-  "build_jobs": 2,
+  "build_jobs": 4,
   "prior_complete_validation": {
-    "commit": "23419be174049612e890d455e12860278b1aa813",
+    "commit": "09207c8bfe1fbafc8a77c01c4b8c0325b501490c",
     "path": "data/completed-build-validation.json",
-    "sha256": "8310b8aff5ebde6e846f9e91fbb579150f81b5d3988b15c3cd2fb65043de170b",
-    "source_module_count": 5605,
-    "compiled_original_bytes": 1337812
+    "sha256": "04b4afae694c395a506f4dcb7ab409e4068e0a1332ae7408bd48d1d519bc9c48",
+    "source_module_count": 5606,
+    "compiled_original_bytes": 1350568
   }
 }

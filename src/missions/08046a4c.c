@@ -21,10 +21,10 @@
  *   (plain or through its integer address the state is 12/20 bytes longer);
  * - state 5 reads `preferred` after IP03_BuildCandidateList(&preferred, ...)
  *   without initialising it, as the original does (the callee, 0x08045CF8,
- *   writes it only when a unit carries the 0x400 flag; state 14's copy is
- *   preset to -1 as in the original). Its address is taken, so this is an
+ *   writes it only when a unit carries the 0x400 flag; state 3, the
+ *   only other caller, presets it to -1). Its address is taken, so this is an
  *   indeterminate int read, not undefined behaviour, and it is the original's
- *   own behaviour;
+ *   own behaviour (docs/original-bugs.md);
  * - (lane 68) state 29's learned mark is a two-byte packed struct (an HImode
  *   pseudo) and the retained bit is ANDed in SImode, so reload_cse_regs keeps
  *   the AND's own movs r0, #128; the reward sum carries a trailing + 0 so it
@@ -600,9 +600,8 @@ struct ProgressionNodeRow {
 };
 
 /* One ordinary public entry owns every shared-frame state and exit. */
-/* State 5 reads its preferred index without initialising it, as the original
- * (the retail code loads it from the frame without initialising it, the
- * value the earlier draft captured from entry SP-92 with an asm entry). */
+/* ORIGINAL BUG, kept on purpose: state 5 may read `preferred` before anything
+ * has written it (see the comment at case 5 and docs/original-bugs.md). */
 void AdvanceProgressionController(u32 slot)
 {
     /* One variable per set (lanes 43 and 45, kept one at a time by the
@@ -872,7 +871,13 @@ initialize_selection:
     }
     case 5: {
         u8 *context;
-        /* The original never initialises preferred on this path. */
+        /* ORIGINAL BUG, kept on purpose. `preferred` is not initialised here,
+         * while state 3 presets the same argument to -1. The callee
+         * (0x08045CF8) writes it only when an eligible unit has flag 0x400,
+         * so without one the test below reads whatever the stack held: a
+         * leftover >= 0 becomes CHOSEN_INDEX, a negative one falls through to
+         * the random pick. The fix would be `preferred = -1;`, but it adds a
+         * store the retail code does not have. See docs/original-bugs.md. */
         s32 preferred;
         s32 last;
         const u8 *record5;

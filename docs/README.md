@@ -15,6 +15,7 @@ remain as links to those topics. You do not need to read every document.
 | Explicit downstream build extensions | [Extensions](optional-build-extensions.md) |
 | Claim a function / submit a PR | [Contributing](../CONTRIBUTING.md) |
 | What the remaining non-exact code is | [Remaining coverage](remaining-coverage.md), [WIP status](wip-status.md) |
+| Bugs of the original game kept on purpose | [Original bugs](original-bugs.md) |
 | Addresses, ranges and current publication | [Catalogue](../data/functions.csv), [source index](../src/completed-index.json) |
 | Platform references and licenses | [Resources](gba-asm-to-c-resources.md), [reference pins](../vendor/README.md) |
 
