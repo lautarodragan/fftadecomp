@@ -1465,3 +1465,52 @@ What is left:
 Tools: scratchpad L46 (m.sh and dm.sh, the diagnostic compiler with
 environment switches; nd.sh, a register-normalized diff per state; gw.sh,
 RTL dumps and GR_LOG; greedy.sh/drive.sh; rot.py).
+
+## Lane 48 (2027-01-01)
+
+0x08046A4C (undone, plain C): per-state diff 668 -> 595, SCORE 1296 -> 1234,
+12,728 of 12,756 bytes. Rules in patterns.md (lane 48).
+
+- State 29's learned count is a `u8` and the row index post-increments it
+  (`abilities[learned_count++] = ability_index`). The original computes
+  `(u8)(n + 1)` and stores it before the row address; the explicit
+  `n = (u8)(n + 1)` after the store came after it (668 -> 639).
+- State 31 reads the text-buffer base into a local after the count test
+  (`text = gProgressionText_02003CB0[0]`) and passes `text + 0x100` for the
+  name buffer. `gProgressionText_02003CB0[1]` was its own literal. The base
+  now lives in a register as in the original. States 27, 28 and 33 are
+  exact again, because the literal pool moved back into place (-> 601).
+- State 1's 0xffff store goes through ProgressionRosterNode, so the node is
+  read again after it, as in the original (-> 595).
+
+What is left, per state:
+- State 29 (85): the frame is still 108 bytes where the original has 112.
+  The original spills ability_index at sp+100, as well as ability_group
+  (+88) and ability_count (+92). Its ability body has one more live value:
+  threshold stays in r5, a copy of it in r1 serves the two compares, and
+  the 128 constant is in r9. With the progress/retained split (the loaded
+  progress keeps the retained bit and the new value is its own variable),
+  `RA_FORCE=<ability_index>:-1` gives 643 and the original's frame. On its
+  own the split gives 929, because ability_group then gets sl and the slots
+  shift. No plain-C form produced the threshold copy. Tried: a re-read
+  through the row pointer, a `u8` threshold, and a block-local copy, which
+  cse folds away.
+- Entry: GR_LOG shows pseudo 39 as the function-scope `state`. It covers
+  both the deferred selector and the dispatch (6 refs over 15 insns), so it
+  is allocated before the entry context (pseudo 60, 3 refs over 9) and takes
+  r4. A block-local selector, `switch (SLOT_STATE(slot))` or a separate
+  dispatch variable each splits it. The context then gets r4, but the
+  selector moves to r2 and state 13 gets worse (664).
+- State 31 (58): a second variable for base + 256 gives the original's
+  shape (both set right after the test), but in r8/r9 where the original
+  has r6/r8, and the entry pointer is in r6 where the original has r7 (646
+  overall). Declaration order makes no difference.
+- State 32 (35): `if (++CURRENT_CONTEXT[133] > 24) NEXT_STATE = 27; else
+  NEXT_STATE = 30;` gives the original's shape (35 -> 6). The first
+  constant reload then takes r0 where the original has r5, and 27/28/33
+  move (601).
+- State 0's spilled zero: as before.
+- A greedy one-variable-per-set round on 601 found nothing.
+
+Tools: scratchpad L48 (copies of the lane 46 scripts; v29.py, a state 29
+block substitution helper; perm.py).
