@@ -5,13 +5,15 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 492 instructions off by SCORE (per-case diff 195), 4
- *   bytes short; cases 6 (3 off), 8 (5), 9 (145), 26 (4) and the
- *   prologue/fade loop (38) differ, case 10 is exact. Case 9's main
- *   difference: its kind needs r7 where the candidate spills it (sp+76) and
- *   gives r7 to the &action pseudo (see lane 55); case 8 keeps `2 << 24`
- *   unfolded in the original; case 26's table literal loads in a different
- *   order; the fade loop's registers differ
+ * Blocker: plain C, 446 instructions off by SCORE (per-case diff 149), 4
+ *   bytes short; cases 6 (3 off), 8 (5), 9 (99), 26 (4) and the prologue/fade
+ *   loop (38) differ, case 10 is exact. In case 9 kind 1 the original's two
+ *   mask tests compute the and into the mask register (`ands r6, r0` on kind,
+ *   `ands r7, r0` on mode_bit; regmove ties the result to the dying mask,
+ *   which needs the flags operand not to be a plain dying REG), the candidate
+ *   into the flags register; case 8 keeps `2 << 24` unfolded in the original;
+ *   case 26's table literal loads in a different order; the fade loop's
+ *   registers differ
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -188,7 +190,16 @@
  *   with the do/while only in case 10's call (a separate helper) or around
  *   the whole case 10 call (948: every pseudo in the loop is reweighted). A
  *   block-local `s8 *index_ref = &record->program_index` in case 10 (700: the
- *   user pseudo has refs 19 over 382 insns and still outranks the node)
+ *   user pseudo has refs 19 over 382 insns and still outranks the node); case
+ *   9 kind 1's `flags & mode_bit` computed into a local inside two nested
+ *   do/while (0) loops (mode_bit's weighted refs 2 -> 4, priority 2*4/123 =
+ *   0.065 above the &equipment/&action/&point_count pseudos' 3/47..3/49, so
+ *   it takes r7 and &action r9, &point_count spilled, as in the original) 492
+ *   -> 446 (per-case 195 -> 178 -> 149); one loop (492, refs 3), the set
+ *   `mode_bit = kind` in one or two loops (497-528: kind and mode_bit
+ *   coalesce), `kind &= flags` / `mode_bit &= flags` (497, coalesced), the
+ *   operands swapped (446, cse canonicalizes), kind/mode_bit as u8/u16
+ *   (446-447)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
