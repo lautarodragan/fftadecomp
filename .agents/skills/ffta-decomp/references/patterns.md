@@ -681,13 +681,18 @@ undone/) from a first draft 1637 off to 258.
 
 ## Local-alloc versus global pseudos and reduced loop counters (lane 52)
 
-Levers that took 0x0808D624's state 19 from 80 off (8 bytes long) to exact.
+Levers that took 0x0808D624 from 258 off (8 bytes long) to exact.
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
 | --- | --- | --- |
 | A value computed once in a straight-line block lands in r7 while call-crossing block-locals fill r4-r6 and r8-r10 (the candidate puts it in r5 and pushes another local into r8) | local-alloc never hands out r7 here (no quantity of the function gets phys 7), so an r7 value is a global pseudo. Check with agbcc_diag `LA_GLOBAL=<pseudo>` (88 from 258 with the size fixed); then give the variable a second use in another block: one local for the left column and the following loop's counter (82) | Reusing the function-scope `i` instead changes every other state that uses `i` (757) |
 | Inner-loop preheader interleaves `x = 1` with the reduced givs (`row * 2`, pointer and `index << 19` inits) and the counter's `6` comes last; the counter counts down to 0 | Is the counter an up-counter that only feeds an address (`for (column = 0; column <= 6; column++)` with `column * 4 + 1`)? gcc reverses it and strength-reduces x; a hand-written `x += 4` with an `n` down-counter puts both inits first (78 -> 59) | |
 | `cmp r0, #0; beq 1f; movs r0, #1; 1: strh r0, [p]` for a flag copy, where `f() ? 1 : 0` or `!= 0` gives `negs; lsrs #31` | `if (f()) a[n] = 1; else a[n] = 0;` (both stores cross-jumped into one strh, and the pointer/induction registers follow the original) | The same if/else before the loop change gave 201 |
+| A swap temporary in r4 while the slot index (defined before the branch, used in both arms) keeps r3, inside two cross-jumped arms | A temporary local to each inline copy is local-allocated before the global slot and takes r3; one caller variable for both arms (a block macro taking `t`) is global and is allocated after the slot (`RA_FORCE` slot:3, t:4 confirmed exact first) | The block macro folds a constant offset into the base (`base + 0x1ee4 + ia` becomes `(ia + 0x1ee4) + base`): put the offset in a local first |
+| Each arm loads the bank base before the indexed field and scales the index before `base + offset` (`ldr base; ldr =0x968; ldrh; lsls #2; ldr =offset`) | Read the base first and scale the index into its own local: `u8 *base = ...; u32 ia = root->idx * 4; u32 *pa = (u32 *)(base + offset + ia);` (34 -> 3) | `ia` folded into the pointer expression: 34 |
+| A fill-from-zero call whose stored zero is a call-saved register reused later for another zero store (`movs r5, #0; strh r5, [sp+134]` ... `strb r5, [r0]`) | The pokeemerald CpuFill16 shape: a block-local `volatile u16 zero = 0;` right before the call (or `*&zero = 0`); a plain u16 local is stored from its own SImode constant pseudo | At the top of the case (not a block) it gave 50; state 19's zero of the same function stays a plain local |
+| A loop counter of one state in r4 where the function-scope `i` gives r5 | A block-local counter for that loop (`s32 row;` inside the if) | |
+| `ldrb r0, [r1]; movs r2, #1; orrs r0, r2` where `p->f[0] \|= 1` gives `movs r0, #1; orrs r0, r2` | `*p->f \|= 1` (the array element form expands differently) | |
 
 Diagnosis: `AGBCC_QTY_DUMP` (rank, phys per quantity of the block) showed
 the id quantity ranked after three call-crossing quantities with r4-r6 taken

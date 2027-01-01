@@ -65453,6 +65453,32 @@
       "binary_sha256": "8b7d8a39034bc23cab3124badf2f419857359ee739584f037e4b39e3358dd0a7"
     },
     {
+      "name": "Registered39_0008D624",
+      "kind": "c",
+      "offset": 579108,
+      "size": 6224,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/items/0808d624.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/0808d624.s",
+      "external_exclude_symbols": [
+        "Registered39_0008D624"
+      ],
+      "functions": [
+        {
+          "name": "Registered39_0008D624",
+          "offset": 579108,
+          "size": 6224
+        }
+      ],
+      "binary_sha256": "d13fbb048159738f286c63cf642e6b43812c6c48f955d3ea2fd6786d0b6e8436"
+    },
+    {
       "name": "UpstreamEntry_08EE74",
       "kind": "c",
       "offset": 585332,

@@ -22016,6 +22016,15 @@
       "previous_source_sha256": "d91092c9f21771f15eb1e1f8522531eb344a4882f8d6a45e316c9c547e2d7423"
     },
     {
+      "name": "Registered39_0008D624",
+      "entry": "0x0808D624",
+      "source": "src/items/0808d624.c",
+      "domain": "items",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "UpstreamEntry_08EE74",
       "entry": "0x0808EE74",
       "source": "src/unknown/0808ee74.c",

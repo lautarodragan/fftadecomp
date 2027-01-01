@@ -1625,3 +1625,22 @@ not the module's, `trailing_alignment_bytes: 2`). From lane 44's 19:
   (`if (!(battle->flags & 8)) { battle->flags |= 8; ... } else POP();`):
   combine then builds the OR with the test's constant as the copied operand
   (4 -> exact). Rules in patterns.md (lane 47).
+
+## Lane 52 (2027-01-01)
+
+0x0808D624 (Registered39_0008D624, a 19-state task step over the owner
+records) is exact in plain C (src/items/0808d624.c, 6,224 bytes, no pad).
+From lane 49's 258 (8 bytes long):
+
+| Step | Score | What |
+| --- | ---: | --- |
+| state 19 left column | 88 (diag) / 82 | agbcc_diag `AGBCC_QTY_DUMP` showed the state's id quantity ranked after three call-crossing quantities with r4-r6 taken, and no quantity of the function ever gets r7 from local-alloc; `LA_GLOBAL` on the left column's pseudo gave 88 and the original's size. So the left column is a global pseudo in the original (r7): one local for the left column and the following mark loop's counter (82). The function-scope `i` instead: 757 |
+| state 19 mark store | 78 | a u8 result with `if (r) r = 1` (the `? 1 : 0` and `!= 0` forms give `negs; lsrs #31`) |
+| state 19 grid | 59 | the inner loop counts columns up with `column * 4 + 1` as the x argument; gcc reverses the counter and strength-reduces x, so the preheader holds the reduced inits in the original's order (`x = 1` between the givs, the counter's 6 last) |
+| state 19 mark store | 46 | `if (f(n + 2, id)) marks[n] = 1; else marks[n] = 0;` (state 19 exact) |
+| states 20, 12, 5 | 34 | state 20's zero as a block-local `volatile u16 zero = 0` (the stored zero is then the r5 zero reused by the later `unknown_24 = 0`; `*&zero = 0` also works); state 12's loop counter a block-local `row` instead of the function-scope `i`; state 5's flag write as `*root->unknown_45c \|= 1` (the `[0]` form swaps the OR's registers) |
+| state 4 swap order | 3 | the bank base read inside the helper before the 0x968 index, the index scaled into its own local (`u32 ia = index * 4`) before the `base + offset + ia` sum |
+| state 4 swap temporary | exact | `RA_FORCE` of the slot to r3 and both temporaries to r4 gave exact, so in the original the temporary is allocated after the (global) slot: one caller variable for both arms through a `SWAP_WORDS(offset, a, b, t)` block macro, with the offset in a local so it is not folded into the base |
+
+Tools: scratchpad L52 (q.sh, qd.sh with the L38 diagnostic agbcc that has
+RA_FORCE/RL_SKIP plus GR_LOG/LA_*, cd.py per-case diff).

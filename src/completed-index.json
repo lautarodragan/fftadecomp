@@ -28346,6 +28346,16 @@
       "source_sha256": "d91092c9f21771f15eb1e1f8522531eb344a4882f8d6a45e316c9c547e2d7423"
     },
     {
+      "name": "Registered39_0008D624",
+      "entry": "0x0808D624",
+      "rom_offset": 579108,
+      "original_bytes": 6224,
+      "kind": "c",
+      "source": "src/items/0808d624.c",
+      "source_sha256": "67c3b015ecbeb2da5aeca5ad99c1e3e3c1a2ecb126714c03c69b27d4088c3d0d",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "UpstreamEntry_08EE74",
       "entry": "0x0808EE74",
       "rom_offset": 585332,
@@ -67239,6 +67249,10 @@
       "sha256": "b86431748fed90fbf8c0f8a33fe6282e8adaf285a6a4aa627612d52b90f573fc"
     },
     {
+      "path": "asm/interfaces/0808d624.s",
+      "sha256": "3f44cbb3ef686ea358b8e25bde30870b725982a2458c664f827bce64bced9e0b"
+    },
+    {
       "path": "asm/interfaces/0808ee74.s",
       "sha256": "2632449917468345b53eea87ff6f3c9f02c3e7aded1eac196c244ed43f22977e"
     },
@@ -78265,6 +78279,10 @@
     {
       "path": "src/items/0808d5bc.c",
       "sha256": "d91092c9f21771f15eb1e1f8522531eb344a4882f8d6a45e316c9c547e2d7423"
+    },
+    {
+      "path": "src/items/0808d624.c",
+      "sha256": "67c3b015ecbeb2da5aeca5ad99c1e3e3c1a2ecb126714c03c69b27d4088c3d0d"
     },
     {
       "path": "src/items/080a5580.c",
