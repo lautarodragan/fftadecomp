@@ -5,13 +5,15 @@
  * Score: 318 instructions off (1324 bytes generated; branch_target 13,
  *   inserted_or_deleted 212, opcode 38, register 55)
  * Blocker: the primary has instruction-bearing inline asm and register-pinned
- *   locals; the plain rewrite undone/0807C28C.plain.c is 208 off and 68 bytes
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 195 off and 68 bytes
  *   short: the original spills the enumerated ability ID of modes 2/3/5 (slot
  *   0x524) during reload (with the two *gAbilityScene loads of each loop body
  *   reloaded from their REG_EQUIV memory, which puts the 0x1d0c/0x1134
- *   constant load first), forms the pre-loop clear as list + 560 then #12,
- *   and keeps mode 0's zero flags in r9 with the hoisted symbol copy first in
- *   the preheader
+ *   constant load first), forms the pre-loop clear as list + 560 then #12;
+ *   mode 0's preheader and zero flags (r9) now match, but its
+ *   availability-address temporary (scene + 0x1d0c) is still retried into sl
+ *   where the original's retry fails (sl and ip busy), so mode 0's cursor
+ *   slot is 0x51c instead of 0x520
  * Tried: pins stripped, a plain rewrite 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned
  *   and nopin); prio on the nopin version: best 358 (pseudo 118); 2027-01-01
@@ -229,7 +231,28 @@
  *   to r9, the 0x1d0c temporary is retried into r8, top and mode 1 worse); a
  *   local `AbilityScene **unit_root = &gAbilityScene` at the top of mode 0's
  *   loop body for the unit[6] read, with or without the zero set there
- *   (245-247: the local stays a separate pointer, modes 0/1 misalign)
+ *   (245-247: the local stays a separate pointer, modes 0/1 misalign); lane
+ *   71: mode 0 with per-iteration `&definitions[index]`, `&rows[count]`
+ *   (function-scope `rows = list->rows`, also stored to list->items) and `u16
+ *   *slot = &range_scratch.emitted_ids[count]` declarations: the first loop
+ *   pass strength-reduces all three (the slot pointer's longer lifetime makes
+ *   the cursor giv worth reducing in pass 1: 60 -> 120 vs 70 insns), so the
+ *   preheader is root copy, `lsls r0, r6, #3; adds r5, r0, r1`, row from
+ *   0x50c, cursor, as in the original, and the 0x1d0c load becomes `ldr r2,
+ *   =0x1d0c; ldr r0, [r2, r1]`; the zero flags set at the top of the emitting
+ *   block with the ID stored through a nested block with a local (`{ u32
+ *   emitted_id = index; *slot = emitted_id; }`): the two block notes give the
+ *   zero a loop lifetime of 5 luids, so pass 1 does not hoist it (13 * 5 = 65
+ *   < 70) and pass 2 does (65 >= 62): it is emitted after the
+ *   strength-reduced inits and takes r9 as in the original: 208 -> 195 (mode
+ *   0 34 -> 19). Same without the nested block (zero lifetime 3, never
+ *   hoisted: 221-225), the zero before the availability test (hoisted in pass
+ *   1: 206), in the `&&` (not movable: 248), a `u16` local (lifetime 7,
+ *   hoisted in pass 1: 195 identical) or a nested block for the zero set
+ *   itself (221); `&list->rows[count]` (251) or a per-iteration
+ *   `&rows[count]` with the cursor as emitted_ids[count] (213-216: the cursor
+ *   giv then is not worth reducing in either pass); a do/while(0) around mode
+ *   0's preheader and loop (644: loop depth)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
