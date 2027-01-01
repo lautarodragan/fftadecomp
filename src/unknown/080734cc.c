@@ -1,7 +1,31 @@
 #include "ffta/unsigned_types.h"
 extern u8 *NativePanelSceneContext;
-extern u8 NativePanelBufferState[];
-extern u8 NativePanelLayouts[];
+struct NativePanelBuffers {
+    u8 unknown_00[12];
+    u8 *buffer;
+};
+extern struct NativePanelBuffers NativePanelBufferState;
+struct NativePanelLayouts {
+    u8 unknown_000[229];
+    u8 field_229;
+    u8 unknown_230[12];
+    u16 tile_base;
+    u8 unknown_244[8];
+    u16 *fill;
+    u16 *frame;
+    u8 unknown_260[8];
+    u8 columns;
+    u8 rows;
+    u8 unknown_270[10];
+    u8 mode;
+    u8 row_count;
+    u8 unknown_282[18];
+    u8 field_300;
+    u8 field_301;
+    u8 field_302;
+    u8 field_303;
+};
+extern struct NativePanelLayouts NativePanelLayouts;
 extern u8 NativePanelResourceScratch[];
 extern void *ConfigureNativePanelRecord(u32,u8,u32,u32,u8 *,u8 *,u8 *,u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
 extern void RenderNativePanelFrame(volatile u16 *,u32,u32,u32,u32,u32,u32) asm("RetailCall_08016344");
@@ -10,56 +34,32 @@ extern u16 *ResolveNativePanelTilemap(u32,u32,u32,u32) asm("RetailCall_0808b8e4"
 extern u32 LoadNativePanelResource(void *,u32,u32) asm("RetailCall_08018524");
 extern void WriteNativePanelTileSequence(u32,u16 *,u32,u32) asm("RetailCall_08035678");
 void InitializeNativeResourcePanel(void) asm("CoreScene34_000734CC");
+static inline void DrawNativePanelResource(u32 flags,u16 *tiles,u8 *scratch)
+{
+    WriteNativePanelTileSequence(flags,tiles,LoadNativePanelResource(scratch,62,3),1);
+    /* Dead store: makes flags a variable, so its constant is loaded before the calls. */
+    flags = 0;
+}
+
 void InitializeNativeResourcePanel(void)
 {
     u8 *scratch=NativePanelResourceScratch;
-    u8 *context;
-    u32 context_24;
-    u32 context_20;
-    u8 *buffer_state;
-    u8 *buffer;
-    u8 *layout_state;
-    register volatile u16 *frame_output asm("r0");
-    u32 tile_flags;
-    u32 columns;
-    u32 rows;
-    u16 *tiles;
-    u32 resource;
-    u16 *tile_base_address;
-    u8 *first_enabled_address;
-    register u32 cleared_flag asm("r1");
-    u32 row_enabled;
-    u32 panel_tile_base;
-    context=NativePanelSceneContext;
-    context_24=*(u32 *)(context+24);
-    context_20=*(u32 *)(context+20);
-    buffer_state=NativePanelBufferState;
-    buffer=*(u8 **)(buffer_state+12);
+    u32 context_24=*(u32 *)(NativePanelSceneContext+24);
+    u32 context_20=*(u32 *)(NativePanelSceneContext+20);
+    u8 *buffer=NativePanelBufferState.buffer;
+
     ConfigureNativePanelRecord(3,12,context_24,context_20,
         buffer,buffer+144,0,0,11,3,8,9,11,3,8,9,8,9);
-    layout_state=NativePanelLayouts;
-    layout_state[280]=11;
-    layout_state[281]=3;
-    tile_base_address=(u16 *)(layout_state+242);
-    cleared_flag=0;
-    panel_tile_base=375;
-    *tile_base_address=panel_tile_base;
-    layout_state[229]=cleared_flag;
-    first_enabled_address=layout_state+300;
-    row_enabled=1;
-    *first_enabled_address=row_enabled;
-    layout_state[301]=row_enabled;
-    layout_state[302]=6;
-    layout_state[303]=6;
-    frame_output=*(volatile u16 **)(layout_state+256);
-    columns=layout_state[268];
-    rows=layout_state[269];
-    RenderNativePanelFrame(frame_output,columns,rows,192,columns,5,12);
-    frame_output=*(volatile u16 **)(layout_state+252);
-    asm("" : "+r"(frame_output));
-    FillNativePanelRows(frame_output,8,9,192,8,row_enabled,12);
-    tile_flags=0xc03e;
-    tiles=ResolveNativePanelTilemap(3,1,1,1);
-    resource=LoadNativePanelResource(scratch,62,3);
-    WriteNativePanelTileSequence(tile_flags,tiles,resource,1);
+    NativePanelLayouts.mode=11;
+    NativePanelLayouts.row_count=3;
+    NativePanelLayouts.tile_base=375;
+    NativePanelLayouts.field_229=0;
+    NativePanelLayouts.field_300=1;
+    NativePanelLayouts.field_301=1;
+    NativePanelLayouts.field_302=6;
+    NativePanelLayouts.field_303=6;
+    RenderNativePanelFrame(NativePanelLayouts.frame,NativePanelLayouts.columns,NativePanelLayouts.rows,
+        192,NativePanelLayouts.columns,5,12);
+    FillNativePanelRows(NativePanelLayouts.fill,8,9,192,8,1,12);
+    DrawNativePanelResource(0xc03e,ResolveNativePanelTilemap(3,1,1,1),scratch);
 }

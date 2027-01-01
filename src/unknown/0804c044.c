@@ -76,11 +76,20 @@ extern const u8 gMarkerBank_083919C6[];
 extern const u8 gMarkerBank_083919CE[];
 extern u32 MarkerUnsignedModulo(u32,u32) asm("__umodsi3");
 extern void SetRestoreRecordCoordinates(RestoreDisplayRecord *,u32,u32,u32) asm("RetailCall_0804c788");
+static inline const u8 *FrameList(const RestoreDisplayRecord *record)
+{
+    u32 offset = record->frames[record->frame_index].resource_index * 4;
+    const u8 *bank = record->resource_bank;
+
+    return bank + *(const u32 *)(bank + offset);
+}
+
 void CoreRegion_0004C044(u32 unused, const u8 *task)
 {
     RestoreDisplayRecord *record = NativeRestoreDisplayRegistry.records;
     u16 ordinal = 0;
     u16 single_sprite[4];
+    const u8 *list;
     MarkerState *marker;
     u8 *phase;
     s32 swing;
@@ -92,45 +101,20 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
             case 0:
             case 1:
             {
-                u32 resource = record->frames[record->frame_index].resource_index;
-                u32 resource_offset = resource * 4;
-                const u8 *bank;
-                const u8 *list;
-                u32 tick, frame_index;
-                RestoreFrame *duration_frame;
-                RestoreFrame *duration_frames;
-                s32 loop_frame_index;
-                /* Original scales the actual table-byte offset before bank. */
-                bank = record->resource_bank;
-                list = bank + *(const u32 *)(bank + resource_offset);
+                list = FrameList(record);
+
                 if (record->format == 1)
                     AppendRestoreBank48(list,record->x,record->y,0,
                         0,0,0,0,record->tile_offset,record->priority,0);
                 else
                     AppendRestoreActiveBank(list,record->x,record->y,0,
                         0,0,0,0,record->tile_offset,record->priority,record->palette);
-                tick = record->tick + 1;
-                record->tick = tick;
-                /* Actual low-byte truncation starts before frame metadata. */
-                tick = tick << 24;
-                frame_index = record->frame_index;
-                /* Original retains a distinct full-word copy for modulo mode. */
-                /* Native loads this real frames base into R2 before scaling the
-                 * index; it dies when the duration-row address is formed,
-                 * before the separate R2 modulo snapshot is initialized. */
-                duration_frames = record->frames;
-                duration_frame = (RestoreFrame *)(4 * frame_index + (u32)duration_frames);
-                /* The native low-byte value is complete before R2 becomes
-                 * the independent modulo snapshot. */
-                tick >>= 24;
-                loop_frame_index = frame_index;
-                asm("" : "+r"(loop_frame_index));
-                if (tick >= duration_frame->duration) {
+                if (++record->tick >= record->frames[record->frame_index].duration) {
                     record->tick = 0;
                     if (record->mode_counter == 1)
-                        record->frame_index = RestoreSignedModulo(loop_frame_index+1,record->frame_count);
-                    else if ((s32)(frame_index+1) < record->frame_count)
-                        record->frame_index = frame_index+1;
+                        record->frame_index = RestoreSignedModulo(record->frame_index+1,record->frame_count);
+                    else if (record->frame_index+1 < record->frame_count)
+                        record->frame_index++;
                 }
                 break;
             }
@@ -152,19 +136,7 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 break;
             case 6:
             {
-                u32 resource = record->frames[record->frame_index].resource_index;
-                u32 resource_offset = resource * 4;
-                const u8 *bank;
-                u32 list_offset;
-                register const u8 *list asm("r4");
-                bank = record->resource_bank;
-                /* The loaded relative offset is an actual R0 value before
-                 * the independent R6 list-address producer. */
-                list_offset = *(const u32 *)(bank + resource_offset);
-                list = bank + list_offset;
-                /* Original0813B814 keeps the computed list in R6 until
-                 * its actual R0 argument copy after all seven stack stores. */
-                asm("" : "+r"(list) : "r"(bank), "r"(list_offset));
+                list = FrameList(record);
                 AppendRestoreActiveBank(list,record->x,record->y,0,
                     0,0,0,0,record->tile_offset,record->priority,0);
                 break;

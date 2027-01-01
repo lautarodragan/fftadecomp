@@ -9,14 +9,13 @@ void InitializeNativeShopChoiceTemplate(u16 *tilemap)
     u32 row = 0;
     u16 *destination = tilemap + 3;
     do {
-        register u32 shifted_offset __asm__("r0") = row * 14;
-        register u32 row_offset __asm__("r4");
+        u32 shifted_offset = row * 14;
+        u32 row_offset;
         u16 column;
         shifted_offset <<= 16;
         /* The actual wrapping shift result is consumed before normalization. */
         row_offset = shifted_offset >> 16;
         column = 0;
-        row++;
         do {
             if (column < 11) {
                 *(u16 *)((u32)destination + ((u32)(column + row_offset) << 1)) = source[source_index] + 192;
@@ -26,6 +25,7 @@ void InitializeNativeShopChoiceTemplate(u16 *tilemap)
             }
             column++;
         } while (column < 14);
+        row++;
         row = (u16)row;
     } while (row < 3);
 }

@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5403,
-      "bytes": 1266906
+      "modules": 5408,
+      "bytes": 1269654
     },
     "constrained": {
-      "modules": 140,
-      "bytes": 60264
+      "modules": 135,
+      "bytes": 57516
     },
     "inline_asm": {
       "modules": 60,
@@ -65,7 +65,6 @@
     "src/menus/items/0802b164.c",
     "src/menus/rows/0803ff9c.c",
     "src/menus/rows/08040b70.c",
-    "src/menus/save/0813b6a4.c",
     "src/menus/units/update_unit_preview_choice_menu.c",
     "src/missions/08119d74.c",
     "src/missions/0812260c.c",
@@ -93,7 +92,6 @@
     "src/unknown/080273dc.c",
     "src/unknown/080280f4.c",
     "src/unknown/0802c270.c",
-    "src/unknown/0802c398.c",
     "src/unknown/0802c8c4.c",
     "src/unknown/0802d0b0.c",
     "src/unknown/0802fc74.c",
@@ -104,7 +102,6 @@
     "src/unknown/08038524.c",
     "src/unknown/08038b58.c",
     "src/unknown/08044d90.c",
-    "src/unknown/0804c044.c",
     "src/unknown/0804f28c.c",
     "src/unknown/0804f948.c",
     "src/unknown/080503e4.c",
@@ -114,9 +111,7 @@
     "src/unknown/08066c98.c",
     "src/unknown/0806d590.c",
     "src/unknown/0806e960.c",
-    "src/unknown/0806f2e0.c",
     "src/unknown/080725b8.c",
-    "src/unknown/080734cc.c",
     "src/unknown/08074908.c",
     "src/unknown/08074dc4.c",
     "src/unknown/0807dc24.c",
