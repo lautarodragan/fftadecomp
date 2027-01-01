@@ -26444,6 +26444,15 @@
       "previous_source_sha256": "f0f479e9fe496b7066de94e1e4c68ad630e2db46b28bb9fa2a827f39d1cba9e2"
     },
     {
+      "name": "CoreRegion30_000B5A08",
+      "entry": "0x080B5A08",
+      "source": "src/battle/080b5a08.c",
+      "domain": "battle",
+      "basis": "caller_and_sibling_evidence",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_000B7C2C",
       "entry": "0x080B7C2C",
       "source": "src/unknown/080b7c2c.c",

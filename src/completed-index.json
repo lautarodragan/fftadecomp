@@ -33716,6 +33716,16 @@
       "source_sha256": "f0f479e9fe496b7066de94e1e4c68ad630e2db46b28bb9fa2a827f39d1cba9e2"
     },
     {
+      "name": "CoreRegion30_000B5A08",
+      "entry": "0x080B5A08",
+      "rom_offset": 743944,
+      "original_bytes": 8740,
+      "kind": "c",
+      "source": "src/battle/080b5a08.c",
+      "source_sha256": "ec19b12313de4d770d19d726baf6d2bf879a31be437f61ec8a8ffa17b930b53f",
+      "origin": "collaborative_native_reconstruction"
+    },
+    {
       "name": "CoreFrontier_000B7C2C",
       "entry": "0x080B7C2C",
       "rom_offset": 752684,
@@ -68369,6 +68379,10 @@
       "sha256": "7420d7616f8eb69248f6866ac0f3084f04e0c7924d4c05dd9961bf8591d857a9"
     },
     {
+      "path": "asm/interfaces/080b5a08.s",
+      "sha256": "d44f19ddb154cb0c477cc2b22223f250712cb735202bd6e72bfa57a330d1e3fd"
+    },
+    {
       "path": "asm/interfaces/080b7c2c.s",
       "sha256": "def0efa72246008406f8a8cae027e4ce8fbb70adea0a10a99d18b1a0bb0e5873"
     },
@@ -75643,6 +75657,10 @@
     {
       "path": "src/battle/080b55cc.c",
       "sha256": "44697816c9457f9f80f6400ba99e37ec318a74bd85317543bf5a6df32010daba"
+    },
+    {
+      "path": "src/battle/080b5a08.c",
+      "sha256": "ec19b12313de4d770d19d726baf6d2bf879a31be437f61ec8a8ffa17b930b53f"
     },
     {
       "path": "src/battle/080b8100.c",

@@ -78743,6 +78743,29 @@
       "binary_sha256": "18b45aa1550ff17a4f30edf602abd75eca6b23c80e8b01107eec5e3dcd66c376"
     },
     {
+      "name": "CoreRegion30_000B5A08",
+      "kind": "c",
+      "offset": 743944,
+      "size": 8740,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/battle/080b5a08.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080b5a08.s",
+      "functions": [
+        {
+          "name": "AdvanceActionDecision",
+          "offset": 743944,
+          "size": 8740
+        }
+      ],
+      "binary_sha256": "4a17a73277e4c9e35d9ecf6adc779e66d7587c997ed075a0a211d4f615c15073"
+    },
+    {
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"

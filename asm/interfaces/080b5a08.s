@@ -100,3 +100,5 @@
 .thumb_set PollDirection, 0x80a82c1
 .global QueryCursorUnitFlags
 .thumb_set QueryCursorUnitFlags, 0x809de01
+.global data_0200F390
+.set data_0200F390, 0x0200F390
