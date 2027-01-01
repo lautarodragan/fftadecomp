@@ -39,9 +39,9 @@
 .global IsSharedSelectorThree
 .thumb_set IsSharedSelectorThree, 0x801d8b9
 .global PendingEffect
-.thumb_set PendingEffect, 0x8024abd
-.global PlayService
-.thumb_set PlayService, 0x802d72d
+.thumb_set PendingEffect, 0x80b4c91
+.global PlaySound
+.thumb_set PlaySound, 0x8141541
 .global PollCoordinateTransition
 .thumb_set PollCoordinateTransition, 0x8096f7d
 .global PreparePairTasks
@@ -59,7 +59,7 @@
 .global ReadUnitTaskState
 .thumb_set ReadUnitTaskState, 0x802b881
 .global RefreshCursorActor
-.thumb_set RefreshCursorActor, 0x802d705
+.thumb_set RefreshCursorActor, 0x80b5881
 .global RefreshNodeStatus
 .thumb_set RefreshNodeStatus, 0x809a305
 .global RequestFlaggedAction

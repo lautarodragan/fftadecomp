@@ -525,3 +525,21 @@ went to the wrong pseudo.
 | A constant loaded and copied before the operand it is added to (`ldr r1, =0x2AF; adds r4, r1, #0; ldrb r2, [r5, #1]; adds r4, r4, r2`), where the candidate loads the byte into the destination and adds the constant (`ldrb r4; ldr r1; adds r4, r4, r1`); 0x0806D664 case 21 | Is the sum an `u16` (`u16 index = 0x2af + p->suffix;`)? The sum is then an HImode constant register plus a paradoxical subreg of the byte load; combine does not fold the HImode constant into the SImode add and reload produces the copy | `u16`/`s16` with `+=` in two statements, an u16 helper or parameter, and a u32 base assigned before the loop all give the candidate's form |
 | A field offset advanced in place from a register that held a neighbouring offset (`adds r4, #16` where r4 held 0x1690 and the field is at 0x16A0), with the reload registers after it in the original's rotation | Write the field read plainly (`c->window.x`) and let the earlier offset die: the new constant is a reload, the rotation gives it the dead register, and reload_cse's move2add rewrites `ldr r4, =0x16A0` as `adds r4, #16` because r4 still holds 0x1690. Deriving the offset in C (`offset += 16`, a helper with `offset + 16`) gives the same add but no reload, so the rotation is behind | Needs the old offset in a hard register whose constant value reload_cse knows (set from a constant, not live past the read) |
 | The last difference is one pool or jump-table word | Compare the words (`cmp -l` on the quick_match work directory's o.bin and t.bin). In 0x0806D664 it was a real wrong field (controller + 0xB54 for CreateLayerBuffers, not primary_image at 0x1508) that several lanes had read as a layout shift | |
+
+## Constant, callee and field sweep (lane 40)
+
+`tools/pool_diff.py WORK ADDR` (after `tools/quick_match.py ... --work WORK`)
+compares what the two sides refer to, independently of size and registers:
+the set of constants (pool words and values derived from them in
+straight-line code, frame offsets left out), external `bl` targets, the
+(opcode, offset) of non-sp memory accesses and movs/cmp immediates. A value
+only one side has is either a semantic bug or a source-form lever; read it
+before the instruction diff. `--counts` adds values used a different number
+of times (cse, reload, cross-jumping; rarely a bug).
+
+| Original operation / observed case | Useful source question | Counterexample / limit |
+| --- | --- | --- |
+| A callee the original calls that the candidate never calls, and a candidate callee called more often than in the original (0x080B5A08: 0x080B4C90 x4, 0x080B5880 x2, 0x08141540 x6 missing; 0x08024ABC, 0x0802D704, 0x0802D72C over by the same counts) | Are two binding names set to one address? Three local names in undone/bindings/080B5A08.s were bound to their neighbours' addresses; matching the candidate's per-symbol call counts (`grep -c 'bl\tNAME' t.s`) to the missing targets' counts and reading the call site's arguments fixed all three | Counts that differ by one with no target missing are usually a cross-jumped or duplicated block |
+| The original materializes each arm's constant (`movs r1, #51` ... `#75`) where the candidate adds once after the chain (`movs r0, #48` ... then `adds r0, #3`); 0x08046A4C unit_message_base | Return the sum in each arm of the inline (`return (u8)(48 + suffix);`): after integration the constant folds per arm | |
+| `movs r0, #33; negs r0, r0; ands` (AND with -33) on a byte where the candidate has `movs r0, #223; ands` | Clear the bit through a bitfield (`flags->bit5 = 0`) or an `s8` lvalue: the AND is then done in QImode, whose constant -33 is canonical; `x &= (u8)~0x20U` and `x &= ~0x20` on an u8 are an SImode AND with 0xDF | On 0x08046A4C's row byte the bitfield form is right but moves the reload rotation (worse by 6) |
+| `cmp r2, #13; bge` in a decision tree where the candidate has `cmp r2, #12; bgt` (0x08082AEC's state dispatch written as gotos) | The original dispatch was a `switch`: expand_case emits `LT 13` directly, a C comparison `< 13` is canonicalized to `<= 12` whatever its spelling (`!(s >= 13)`, `13 > s`, a cast) | |

@@ -101,6 +101,10 @@ Reusable diagnostics in `tools/` (none of them edits the selection):
 - `tools/source_variants.py --rom ROM BASE.c ADDR SIZE VARIANTS.py`: scores a
   list of textual variants (`VARIANTS = [(name, [(old, new), ...])]`).
 - `tools/find_opcode_siblings.py --rom ROM ADDR SIZE`: sibling finder.
+- `tools/pool_diff.py WORK ADDR [--counts]` (after quick_match with
+  `--work WORK`): constants, external callees, small field offsets and
+  immediates that only one side has, independent of size and registers
+  (lane 40; a wrong binding or field shows up here first).
 
 Details of what was used in this lane:
 
@@ -1172,3 +1176,33 @@ and the nopin alternative are gone from `undone/`). From lane 38's 17:
 Lesson: when the only difference left is "a jump table or pool word", read
 the two words (`cmp -l` of o.bin and t.bin in the quick_match work
 directory) before treating it as a consequence of code size.
+
+## Lane 40 (2027-01-01)
+
+Pool / callee / field sweep over every remaining candidate with the new
+`tools/pool_diff.py` (tests/test_pool_diff.py). It reads the quick_match
+work directory and reports, as sets, the constants (pool words plus values
+derived from them in straight-line code, frame offsets left out), external
+call targets, (opcode, offset) of non-sp memory accesses and movs/cmp
+immediates that only one side has.
+
+Results (all candidates and alternatives in undone/index.json except the
+ARM routine and the two without a candidate):
+
+- 0x080B5A08: three wrong callee bindings (real bugs). PendingEffect was
+  bound to 0x08024ABC (SetCursorMode's address), RefreshCursorActor to
+  0x0802D704 (CloseUnitTask's) and PlayService to 0x0802D72C
+  (GetUnitTask's). The original calls 0x080B4C90 (HasPendingBattleEffect)
+  four times after FindActor, 0x080B5880 (context, x, y) twice, and
+  0x08141540 (PlaySound, argument 104) six times; the candidate's call
+  counts per name matched those exactly. Rebound (PlayService renamed
+  PlaySound): 3118 -> 3113. The remaining constant differences are
+  addressing forms (the candidate folds `base + k` into one literal, the
+  original adds the immediate to the base), not fields.
+- 0x08046A4C: no wrong field; two source forms the immediates exposed
+  (per-arm sums in unit_message_base, bitfield clears of the node flag
+  bits): per-state diff 1877 -> 1821.
+- 0x08082AEC: no wrong value; `cmp #12; bgt` against the original's
+  `cmp #13; bge` in the state dispatch says the original was a switch.
+- 0x0807C28C, 0x080AF230, 0x080B351C, 0x08134B88: nothing only on one side
+  (only use-count differences).
