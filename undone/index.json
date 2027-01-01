@@ -302,7 +302,7 @@
       "alternatives": [
         {
           "source": "undone/08134B88.plain.c",
-          "note": "plain-C rewrite (lane 60, 2027-01-01): natural loops, a switch for the rule priority and two inline helpers; no asm or pins. Left: global allocation puts the row pointer in r8 (the original r9: its priority 5021 just beats the pass-3 amount copy's 5000; forcing them gives 196), reload-register rotation in the candidate fills, the pass-3 row loop's exit test copy, the pass-1 AND constant that cse2 replaces with the compared rule type, and the GCSE slot order of the i+1 copies",
+          "note": "plain-C rewrite (lane 60, 2027-01-01): natural loops, a switch for the rule priority and inline helpers; no asm or pins. 1,616 bytes, 143 off. The pass-3 row pointer as a block-local variable (216 -> 143) gives pass 3 the original's r8/r9/sl. Left: passes 1-2 put the row in r8, the states PRE copy in r9 and the gRuleState base in sl (original r9, sl, r8). With one row variable for all three passes every high register matches if the row's global priority (46 refs, length 458: 5021) drops below the pass-3 amount copy's 5000 (LA_LEN=40:470 or LA_REFS=40:45 on that form); the original's row loop in pass 3 also has no entry copy of its exit test (a goto or const-call test reproduces that layout but lengthens both pseudos). Also open: reload-register rotation in the candidate fills, the pass-1 AND constant cse2 replaces with the compared rule type, and the GCSE slot order of the i+1 copies.",
           "quick_match_args": [
             "--sup",
             "undone/bindings/08134B88.s"
