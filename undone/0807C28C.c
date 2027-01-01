@@ -5,10 +5,11 @@
  * Score: 318 instructions off (1324 bytes generated; branch_target 13,
  *   inserted_or_deleted 212, opcode 38, register 55)
  * Blocker: the primary has instruction-bearing inline asm and register-pinned
- *   locals; the plain rewrite undone/0807C28C.plain.c is 302 off and 56 bytes
- *   short: the original spills the enumerated ability ID of modes 2/3/5
- *   (0x524) and keeps their count in r5, and forms the pre-loop clear as list
- *   + 560 then #12
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 231 off and 52 bytes
+ *   short: the original spills the enumerated ability ID of modes 2/3/5 (slot
+ *   0x524) during reload, forms the pre-loop clear as list + 560 then #12,
+ *   and keeps mode 0's zero flags in r9 with the hoisted symbol copy first in
+ *   the preheader
  * Tried: pins stripped, a plain rewrite 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned
  *   and nopin); prio on the nopin version: best 358 (pseudo 118); 2027-01-01
@@ -35,7 +36,14 @@
  *   the count r3 where the original spills the ID (0x524) and keeps the count
  *   in r5, so reload uses r5 as a spill register and the reload registers of
  *   the header stores differ; mode 0/1 tails are not cross-jumped with mode
- *   3's
+ *   3's; lane 62 (later): one function-scope definition pointer shared by
+ *   modes 2/3/5 (a global pseudo that takes r2) and the enum_out/enum_base
+ *   copies in modes 3 and 5 as in mode 2 give the count r5 and the ID r3 as
+ *   in the original: 302 -> 231, the header stores exact; still open: the
+ *   original then spills the ID (slot 0x524, shared by the three loops:
+ *   reload kicked it out of r3) and reloads the scene value after the 0x1d0c
+ *   constant, where the candidate keeps the ID in r3 (LA_LEN/LA_REFS on the
+ *   ID: 412, not it)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
