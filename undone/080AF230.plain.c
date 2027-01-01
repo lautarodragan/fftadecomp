@@ -24,7 +24,19 @@
  *   is case 1's PendingCode result (sp+72), which cse substitutes for the
  *   second Emit's constant 0 argument because the `== 0` test makes it known
  *   zero (the original stores a fresh 0); Emit's last argument as
- *   record->effect_b or a u32 local zero did not change it
+ *   record->effect_b or a u32 local zero did not change it; case 1's effect
+ *   height through an s32 local for the remainder (per-case 291 -> 282, but
+ *   SCORE 328 -> 356 and 4 bytes short: not kept); `NoPendingCode` u8/s32
+ *   helpers (+12 bytes, 382), a goto past the body, a u8 cast on the test, an
+ *   s32 local for the dz read, four spellings of the direction-table read (no
+ *   change: the table read's ldrb+shift comes from the address sharing r0
+ *   with the result); diagnostic (not kept): with the PendingCode `== 0` test
+ *   removed, the second Emit's zero comes from another zero pseudo (r8)
+ *   instead of the spilled call result, so cse always takes some register
+ *   known to be 0 there; the original's fresh `movs r0, #0` is consistent
+ *   with that register being the countdown store's REG_EQUIV-0 mask pseudo
+ *   left without a hard register and rematerialized by reload, which needs
+ *   the call result to stay out of the constant's class
  * WIP-STATUS-END */
 /* 0x080AF230: plain-C starting point (lane 56), derived mechanically from
  * the pinned transliteration undone/080AF230.c: register pins and empty asm
