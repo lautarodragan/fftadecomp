@@ -65,7 +65,19 @@
  *   s16 scales, u16 angle, as in src/unknown/080d3024.c) is worse in case 3
  *   (191 -> 202), the first Draw's resource as data_08394560 keeps the
  *   original's `adds r0, r5, #0` before the shared tail (no cross-jump of the
- *   literal load) but is neutral
+ *   literal load) but is neutral; case 3's countdown increment back to a
+ *   plain member store (`action->countdown = incremented`): with the
+ *   now-plain Draw calls the merge's zero mask that cse reuses for the first
+ *   Draw's zero arguments spans blocks, gets no register and reload
+ *   rematerializes the zeros with inheritance (the original's `movs r3, #0`
+ *   for three stores and `movs r6, #0` for two), and Draw declared as in
+ *   src/unknown/080d3024.c (u8 modes, s16 scales, u16 angle, u8 double size)
+ *   with data_08394560 and the `RANDOM_MOD(257) + 128` scales passed directly
+ *   (the first Draw's resource load after the second remainder and its `adds
+ *   r0, r5, #0` before the shared tail): 260 -> 172, 3392 bytes (per-case 207
+ *   -> 150; case 3 134 off); with s16 scale locals the conversion extends
+ *   again at the call (293), the old s32/u32 prototype gives the same 268 as
+ *   the u8 one before the countdown change
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
