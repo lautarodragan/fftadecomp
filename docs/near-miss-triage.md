@@ -1552,48 +1552,58 @@ block substitution helper; perm.py).
 
 ## Lane 50 (2027-01-01)
 
-0x08046A4C (undone, plain C): per-state diff 558 -> 524, SCORE 1155 -> 1115,
-12,720 of 12,756 bytes, frame now the original's 112 bytes. Rules in
-patterns.md (lane 50).
+0x08046A4C (undone, plain C): per-state diff 558 -> 544, SCORE 1155 -> 1142,
+12,720 of 12,756 bytes. Rules in patterns.md (lane 50).
 
-- State 29's two compares go through `u8 limit = (u8)threshold`, which
-  gives the original's threshold copy (`adds r1, r5, #0`). The loaded
-  progress keeps the retained bit (`retained_flag = progress & 128U`) and
-  the new count is its own variable (`gained`). The learned row is
-  addressed through CURRENT_CONTEXT directly. State 29: 85 -> 52.
-- That change moves the function-scope `context` pseudo from r6 to r4: its
-  state 29 set no longer overlaps the pseudos in r4/r5 (with the set gone,
-  GR_LOG `conf` 0x3f -> 0x0f), so states 1, 13, 19, 48 and 53 moved (715). State 1's node read straight from
-  CURRENT_CONTEXT (no context set there) brings the rest back: 538.
-- Greedy one-variable-per-set round: state 85's record-id context as its own
-  variable (530). Nothing else in the other shared variables.
+Correction: commit 3662e45c reported 524. That version dropped state 1's
+`context = CURRENT_CONTEXT;`, but state 1 reads `context` twice more after
+its switch, so on that path the function-scope variable was read without a
+set. The compiler took it as live from the function entry, which changed its
+conflicts everywhere. That is not valid C for this function and is reverted
+here. Check every later read of a variable before dropping one of its sets.
+
 - State 86, mode 7: the pending-record clear repeated in each arm of the
   live/auxiliary if/else, as in modes 6 and 4/5. The do/while macro after
   the join ended cse's block there, so the address pseudo died in the arms
   and the clear loaded it from the pool again. Now it stays in r5 across
   the call as in the original (37 -> 15), and state 53 keeps its length
-  (16 -> 2): 524.
+  (16 -> 2): 552.
+- Greedy one-variable-per-set round: state 85's record-id context as its own
+  variable: 544. Nothing else in the other shared variables.
 
-Tried without gain: `(u8)(progress & 128U)`, a u8 retained_flag or gained,
-`progress &= 128U; retained_flag = (u8)progress` (546), a `mark = 128U`
+State 29 (85), measured but not kept: the two compares through `u8 limit =
+(u8)threshold` give the original's threshold copy (`adds r1, r5, #0`). With
+the retained bit kept in the loaded progress (`retained_flag = progress &
+128U`), the new count as its own variable (`gained`) and the learned row
+through CURRENT_CONTEXT directly, state 29 goes to 52 and the frame to the
+original's 112 bytes. But the function-scope `context` pseudo then moves from
+r6 to r4: its state 29 set no longer overlaps the pseudos in r4/r5 (GR_LOG
+`conf` 0x3f -> 0x0f). States 1, 13, 19, 48 and 53 move with it: 649 on top of
+544 (685 with the context set kept in the learned branch). On the 558
+version, RA_FORCE of the context and two state 1 gcse pseudos (412, 422) to
+their old registers with the new state 29 gives 533, and forcing the other
+moved pseudos too gives 528: the form is worth about 30 once the context
+register stays. In that form the original spills ability_index (+100) and
+keeps ability_entry in sl, the counter address in r7, the unit in r8 and the
+128 constant in r9; the candidate ranks ability_index (20 refs over 49
+insns) above ability_entry (22 over 140). RA_FORCE with the original's four
+gives 45 for the state. The rest is reload: the original's ability_index
+load goes through r6 (inherited by the later uses up to the row store,
+across the call), the forced candidate's through r0, and the original loads
+128 again for the AND (`movs r0, #128` after `mov r9, r0`).
+
+Setting the function-scope context at the entry (state 1 then reads the
+entry value) gives 546 but score 1384; a fresh variable or a CURRENT_CONTEXT
+re-read in state 1 gives 618.
+
+Tried without gain in state 29: `(u8)(progress & 128U)`, a u8 retained_flag
+or gained, `progress &= 128U; retained_flag = (u8)progress`, a `mark = 128U`
 variable, do/while(0) around the counter accesses (identical), `128U |
 Zero(progress)` on the AND or the OR (state 1 to 181, rotation), the
-function-scope ability_index in state 29 (752); state 48 with a block-local
-context or node, or the count call inside the store (524-532).
-
-What is left in state 29 (52): the original spills ability_index (+100) and
-keeps ability_entry in sl, the counter address in r7, the unit in r8 and the
-128 constant in r9. The candidate ranks ability_index (20 refs over 49
-insns) above ability_entry (22 over 140) and spills ability_entry. RA_FORCE
-with the original's four gives 45 for the state (532). The rest is reload:
-the original's ability_index load goes through r6 (inherited by the later
-uses up to the row store, across the call), the forced candidate's through r0.
-The original also loads 128 again for the AND (`movs r0, #128` after `mov
-r9, r0`), where the forced candidate reuses r0.
-
-State 48 (26): the original loads the context address into r4 before the
-IP03_CountUnitSlots call and the context into r1. The candidate loads both
-after the call and the function-scope context is in r7.
+function-scope ability_index. State 48 (the original loads the context
+address into r4 before the IP03_CountUnitSlots call and the context into r1):
+a block-local context or node, or the call inside the store, no gain. State
+31's `name_text = text + 0x100` variable: 572.
 
 Tools: scratchpad L50 (the L48 scripts re-pointed; run.sh/gen.py apply
 replacements and score; cmpst.sh compares per-state diffs; rtl.sh writes
