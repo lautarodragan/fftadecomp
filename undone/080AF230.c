@@ -77,7 +77,21 @@
  *   r0, r5, #0` before the shared tail): 260 -> 172, 3392 bytes (per-case 207
  *   -> 150; case 3 134 off); with s16 scale locals the conversion extends
  *   again at the call (293), the old s32/u32 prototype gives the same 268 as
- *   the u8 one before the countdown change
+ *   the u8 one before the countdown change; Actor x/height/z as s16 (as in
+ *   0x080AFF70; the casts become no-ops) with case 6's cell test as
+ *   `CellPolicy(other, other->x >> 5, other->z >> 5)` on an s8 prototype
+ *   (same code, 172); in case 3's spawn loop world_x set and then adjusted in
+ *   each arm (`world_x = actor_component; world_x -= delta;`: with one insn
+ *   per arm jump.c turns the if/else into `x = b; if (...) x = a`, the
+ *   original keeps both arms and the `adds r2, r4, #0` at the call) and the
+ *   effect height's delta as `height_delta = step - 32` (two statements leave
+ *   the sign extension in another cse block, unmerged with loop.c's hoisted
+ *   r9; `actor->height - (step - 32)` in one expression is reassociated to
+ *   `(height + 32) - step`) 172 -> 117 (per-case 150 -> 112, case 3 134 ->
+ *   96). Worse: the spawn loop written naturally with ternaries and
+ *   AdmitParticle's s16 prototype of src/unknown/080a96b0.c (337: narrowed
+ *   ldrh arithmetic and extensions the original does not have), `world_x =
+ *   actor_component; if (...) world_x -= d; else world_x += d;` (135)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
