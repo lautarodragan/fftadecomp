@@ -25,7 +25,7 @@ known-code denominator only; 0 bytes of WIP ranges lie outside it
 | 0x0807C28C | 1,372 | undone/0807C28C.plain.c | unverified | 410 | plain C | 2027-01-01 |
 | 0x080AF230 | 3,392 | undone/080AF230.c | unverified | 170 | mixed (25 asm statements, 46 pins/constraints) | 2027-01-01 |
 | 0x080AF230 | 3,392 | undone/080AF230.plain.c | unverified | 172 (was 260) | plain C | 2027-01-01 |
-| 0x080B5A08 | 8,740 | undone/080B5A08.plain.c | unverified | 314 | plain C | 2027-01-01 |
+| 0x080B5A08 | 8,740 | undone/080B5A08.plain.c | unverified | 313 | plain C | 2027-01-01 |
 | 0x080B5A08 | 8,740 | undone/080B5A08.c | unverified | 3113 | mixed (0 asm statements, 12 pins/constraints) | 2027-01-01 |
 | 0x08134B88 | 1,616 | undone/08134B88.c | equivalent_not_matching | 30 | mixed (19 asm statements, 188 pins/constraints) | 2027-01-01 |
 | 0x08134B88 | 1,616 | undone/08134B88.plain.c | unverified | 216 | plain C | 2027-01-01 |

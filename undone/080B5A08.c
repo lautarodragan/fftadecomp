@@ -5,13 +5,20 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 314 instructions off by SCORE (per-case diff 54), 4 bytes
- *   long; cases 6 (3 off), 8 (5), 9 (4), 26 (4) and the prologue/fade loop
- *   (38) differ, case 10 is exact. Case 9: the transition start `x * 32 + 16`
- *   (the original shifts the packed word by 5 directly, the candidate
- *   zero-extends the halfword first); case 8 keeps `2 << 24` unfolded in the
- *   original; case 26's table literal loads in a different order; the fade
- *   loop's registers differ
+ * Blocker: plain C, 313 instructions off by SCORE (per-case diff 53), 4 bytes
+ *   long; cases 6 (3 off), 8 (3), 9 (4), 26 (4) and the prologue/fade loop
+ *   (38) differ, case 10 is exact. Case 6: the capture's `out` store (the
+ *   original addresses it from sp, the candidate from the capture pointer)
+ *   and the facing's sign extension before BuildCoordinateList (the original
+ *   caller sign-extends; with the callee's u8 parameter no valid caller form
+ *   does: the original prototype was evidently s8 or int, which would need
+ *   the callee and its other callers changed); case 8: the count's register
+ *   (the original materializes the mode constant before the loop copy of the
+ *   count); case 9: the transition start `x * 32 + 16` (the original shifts
+ *   the packed word by 5 directly, the candidate zero-extends the halfword
+ *   first); case 26: the table literal loads after the multiply in the
+ *   original (with the action copied into r1 first); the fade loop's
+ *   registers differ
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -232,7 +239,17 @@
  *   loop inside the entry test (358), the for (;;) with `goto
  *   transition_to_selection` exits (428), the while loop with a do/while (0)
  *   inside (369); the transition start as `(s16)((s16)x * 32 + 16)`,
- *   `(s32)x`, an s16/u16 local, or the +16 at the call (314-319)
+ *   `(s32)x`, an s16/u16 local, or the +16 at the call (314-319); case 8's
+ *   mode as an s32 local set to 2 before the readiness test and passed to the
+ *   u8 parameter in the loop (cse1 does not know it in the loop body, loop.c
+ *   hoists the conversion's `<< 24` and cse2 leaves it unfolded: the
+ *   original's `movs r0, #2; lsls r6, r0, #24`) 314 -> 313 (per-case 54 ->
+ *   53); the same set after the test (313), as u8 (320), the count copy moved
+ *   or the loop as a for (315-428); case 26's table entry as
+ *   `(&table[action])->request`, `table + action`, `action + table`, a
+ *   pointer local, or a u16/u32/s32 action local (313-331: the literal then
+ *   loads after the multiply, but the multiply goes into r1 where the
+ *   original copies the action to r1 and multiplies into r0)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
