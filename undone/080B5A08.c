@@ -5,20 +5,23 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 313 instructions off by SCORE (per-case diff 53), 4 bytes
- *   long; cases 6 (3 off), 8 (3), 9 (4), 26 (4) and the prologue/fade loop
- *   (38) differ, case 10 is exact. Case 6: the capture's `out` store (the
- *   original addresses it from sp, the candidate from the capture pointer)
- *   and the facing's sign extension before BuildCoordinateList (the original
- *   caller sign-extends; with the callee's u8 parameter no valid caller form
- *   does: the original prototype was evidently s8 or int, which would need
- *   the callee and its other callers changed); case 8: the count's register
- *   (the original materializes the mode constant before the loop copy of the
+ * Blocker: plain C, 136 instructions off by SCORE (per-case diff 58), the
+ *   original's 8740 bytes; cases 6 (3 off), 8 (4), 9 (4), 26 (4) and the
+ *   prologue/fade loop (43) differ, the other 28 cases are exact. Fade loop:
+ *   the original inserts gcse's `bank + 1` right after `bank << 5` and builds
+ *   the two stepping pointers as separate giv inits (palette + off + 196, off
+ *   + palette + 4), the candidate computes the row pointer first (a
+ *   byte-offset address form puts bank + 1 right but its inits differ); case
+ *   6: the capture's `out` store (the original addresses it from sp) and the
+ *   facing's sign extension before BuildCoordinateList (the original caller
+ *   sign-extends; with the callee's u8 parameter no valid caller form does:
+ *   the original prototype was evidently s8 or int, which would need the
+ *   callee and its other callers changed); case 8: the count's register (the
+ *   original materializes the mode constant before the loop copy of the
  *   count); case 9: the transition start `x * 32 + 16` (the original shifts
  *   the packed word by 5 directly, the candidate zero-extends the halfword
  *   first); case 26: the table literal loads after the multiply in the
- *   original (with the action copied into r1 first); the fade loop's
- *   registers differ
+ *   original (with the action copied into r1 first)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -249,7 +252,21 @@
  *   `(&table[action])->request`, `table + action`, `action + table`, a
  *   pointer local, or a u16/u32/s32 action local (313-331: the literal then
  *   loads after the multiply, but the multiply goes into r1 where the
- *   original copies the action to r1 and multiplies into r0)
+ *   original copies the action to r1 and multiplies into r0); the fade loop
+ *   over a per-bank row pointer `u16 (*rows)[16] = &palette[bank]` with an
+ *   up-counting cell index, `rows[0][cell + 2]` in and `rows[6][cell + 2]`
+ *   out (loop.c reverses the counter to 13..0 and strength-reduces both
+ *   addresses into stepping pointers, as the original; the size is now the
+ *   original's 8740, which realigns every later case) 313 -> 136 (per-case 53
+ *   -> 58: the fade loop's giv inits still differ); `palette[bank][cell + 2]`
+ *   without the row pointer (528: the invariant palette + bank * 32 add stays
+ *   in the loop, not movable with the calls' threshold, so no giv), flattened
+ *   `palette[0][bank * 16 + cell + 2]` forms (317), byte-offset `(u8
+ *   *)palette + cell * 2 + bank * 32 + 4` in every association (308: bank + 1
+ *   lands right after bank << 5 as in the original, but the out init adds 196
+ *   before the row offset and reloads the palette literal), the row pointer
+ *   declared inside the inner loop (529); a row-local increment of bank
+ *   (527-563)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
