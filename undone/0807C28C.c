@@ -101,7 +101,12 @@
  *   index, r7 emitted count, ip ID base, sl definitions, r8 list, r9 root, ID
  *   spilled: the same set as ours minus the ID register, so no
  *   strength-reduced cursor or end pointer is missing; the trigger is a
- *   reload need, not an extra live value
+ *   reload need, not an extra live value; SPILL_LOG on the current file
+ *   (function-scope ID, r3): the only insns that take r3 as a reload register
+ *   are 178, 1570 and 1885/1889, all outside the loops with r3 free (it is
+ *   the first free call-used register), and no insn in the function lacks a
+ *   free low register, so nothing kicks the ID; one variable for the raw
+ *   choice byte and the ID (raw_choice == ability) is byte-identical (211)
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
