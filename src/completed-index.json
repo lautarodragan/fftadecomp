@@ -33055,8 +33055,8 @@
       "original_bytes": 316,
       "kind": "c",
       "source": "src/unknown/080a96b0.c",
-      "source_sha256": "a76096c6720b7c6a2341801bbb23d0f4223ee61ec8095e8355bd4b9d3e36c5ad",
-      "origin": "upstream_import",
+      "source_sha256": "41475863bc5acaf8d9f9908da3b98d5556b623f0f523acecf63b73adeb1e164b",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080A96B0.c",
@@ -33309,6 +33309,16 @@
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
       "upstream_source": "src/080AE7D8.c",
       "upstream_source_sha256": "322be51183376cbfb6984d7e3b377f1e0db6fc30e84ea49e02747c448767a693"
+    },
+    {
+      "name": "CoreRegion_000AF230",
+      "entry": "0x080AF230",
+      "rom_offset": 717360,
+      "original_bytes": 3392,
+      "kind": "c",
+      "source": "src/engine/080af230.c",
+      "source_sha256": "4a1f1192bd8bf1fcd51712e569e6315fd0c1c98c2de8bfb2af8cd0a8384219bb",
+      "origin": "collaborative_native_reconstruction"
     },
     {
       "name": "CoreRegion_000AFF70",
@@ -68257,6 +68267,10 @@
       "sha256": "23cdda41ca423b22e4f38b29a9aca0595a32566678621b5b9d76f286f8c3457a"
     },
     {
+      "path": "asm/interfaces/080af230.s",
+      "sha256": "c158523617d44ab11a27931be526b7606f95aee02b94476933aa1b92890c05a9"
+    },
+    {
       "path": "asm/interfaces/080aff70.s",
       "sha256": "dc13c8c416ec1243f3117c9e507d5a8a564c677be3958cadaedcabc093339f7d"
     },
@@ -77131,6 +77145,10 @@
     {
       "path": "src/engine/080ae7d8.c",
       "sha256": "9aecdcab9e9c4e14b425ef8bab9ed9b1379d01f9bcab445ef828847475e24e66"
+    },
+    {
+      "path": "src/engine/080af230.c",
+      "sha256": "4a1f1192bd8bf1fcd51712e569e6315fd0c1c98c2de8bfb2af8cd0a8384219bb"
     },
     {
       "path": "src/engine/080aff70.c",
@@ -89102,7 +89120,7 @@
     },
     {
       "path": "src/unknown/080a96b0.c",
-      "sha256": "a76096c6720b7c6a2341801bbb23d0f4223ee61ec8095e8355bd4b9d3e36c5ad"
+      "sha256": "41475863bc5acaf8d9f9908da3b98d5556b623f0f523acecf63b73adeb1e164b"
     },
     {
       "path": "src/unknown/080a9a48.c",

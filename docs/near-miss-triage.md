@@ -43,7 +43,7 @@ ranges are already covered by selected modules. They were removed.
 | 0x0807A094 | 1,592 | 549 | 34 / 0 / 35 / 11 / 469 | plain C, 209 (sibling 0x080799C0's per-arm count and shared row cursor; register allocation only, 36 bytes short) |
 | 0x08082AEC | 2,744 | 595 | 260 / 0 / 16 / 29 / 290 | mixed; unchanged |
 | 0x080AD66C | 4,460 | 208 | 95 / 56 / 23 / 4 / 22 | mixed (13 instruction-bearing asm statements); 156 after minimize_pins (6 of 46 pins/barriers left) |
-| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | mixed (100); 170 and full size after minimize_pins (44 of 212 left) |
+| 0x080AF230 | 3,392 | 201 | 75 / 32 / 42 / 9 / 40 | **exact** in plain C (lanes 56 and 59; src/engine/080af230.c) |
 | 0x080B351C | 3,248 | 477 | 93 / 0 / 79 / 73 / 232 | pinned; 386 after minimize_pins (8 of 34 left) |
 | 0x080EBB58 | 2,944 | 0 | — | exact with recovered bindings, but mixed (150 instruction-bearing asm statements) |
 | 0x08134B88 | 1,616 | 30 | 25 / 4 / 0 / 0 / 0 | mixed (129); unchanged |
@@ -1670,3 +1670,24 @@ RA_FORCE/RL_SKIP plus GR_LOG/LA_*, cd.py per-case diff).
   loop.c hoists it in the candidate because the converted while loop's test
   follows LOOP_VTOP; a do-while after an explicit first test keeps the load
   in the loop but cse then folds the first increment. Not solved.
+
+## Lane 59 (2027-01-01)
+
+0x080AF230 (CoreRegion_000AF230, a particle-pool hit effect step of the
+0x080AFF70 family) is exact in plain C (src/engine/080af230.c, 3,392 bytes,
+no pad). From lane 56's plain-C starting point at 328 off (frame 124):
+
+| Step | Score | What |
+| --- | ---: | --- |
+| state 1 Emit zero | 284 | the extra frame slot was cse's known-zero register for Emit's stack argument (PendingCode's result through the `== 0` test, else the countdown merge's zero mask; `LA_GLOBAL` on the mask reproduced the original's `movs #0`): PendingCode's result in `code`, reused for the random height term, and Emit passed the just-stored effect_a/effect_b on its u8 prototype (cse2 folds the read with no zero register left); cooldown through the record; `direction += data_08394579[(s16)countdown]` |
+| phase flags | 260 | plain `action->flags` operations, the feedback test as in 0x080AFF70 (gcse's &flags pseudo takes sl) |
+| state 3 zeros and Draw | 172 | the countdown increment as a plain member store (its zero mask spans blocks, is left without a register and reload rematerializes the first Draw's zeros); Draw with its definition's prototype, data_08394560 and the scale expressions passed directly |
+| spawn loop | 117 / 93 / 50 | two statements per world-x arm (no `x = b; if (c) x = a` rewrite), `step - 32` in one statement, the z product `step * z_direction`, an s16 counter with `if (i != 0)` tests, action->dz/dx read directly in the final Project calls |
+| final heights, hit scan | 12 | `height - (s32)(s16)(step - 32)` (fold no longer reassociates it) and the hit scan's position in s16 locals; with the changed insn count gcse's hash order numbers its address pseudos as the original (spill slots) |
+| spawn z, state 5 | 6 / 3 / 2 | the actor's z in its own block-local, the else arm added into `sum` (expand_binop puts a target operand first), state 5's clear through `first`/`clear` pointers with signed address compares |
+| state 5 zero | exact | the stored zero in a local set between the two addresses (the original's order is that of a counter loop.c eliminated; here the `i * 2` giv is not reduced) |
+
+AdmitParticle (0x080A96B0) is declared with s32 coordinates: the original
+caller passes them unextended. Its upstream definition declared s16; it is
+byte-identical with s32, which is now its declaration too (local adaptation
+of src/unknown/080a96b0.c). Rules in patterns.md (lane 59).

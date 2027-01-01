@@ -15,6 +15,10 @@
 // velocity and timing words from func_08002804 draws.  The entry, the
 // flag byte at +0x27 of the array base and the random edge choice follow
 // the immediate offsets; the field names are local views.
+//
+// Local adaptation: x, y and z are s32 (upstream: s16).  The body compiles to
+// the same bytes either way, and the caller 0x080AF230 (src/engine/080af230.c)
+// passes them as unextended words, which only an int prototype reproduces.
 
 typedef struct {
     s32 velocity_x;
@@ -49,7 +53,7 @@ static inline Entry080A96B0 *find_free_entry(Entry080A96B0 *entries,
 }
 
 Entry080A96B0 *func_080A96B0(Entry080A96B0 *entries, s32 count,
-                             s16 x, s16 y, s16 z)
+                             s32 x, s32 y, s32 z)
 {
     s16 screen_x;
     s16 screen_y;

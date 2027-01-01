@@ -26138,6 +26138,15 @@
       "previous_source_sha256": "9aecdcab9e9c4e14b425ef8bab9ed9b1379d01f9bcab445ef828847475e24e66"
     },
     {
+      "name": "CoreRegion_000AF230",
+      "entry": "0x080AF230",
+      "source": "src/engine/080af230.c",
+      "domain": "engine",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreRegion_000AFF70",
       "entry": "0x080AFF70",
       "source": "src/engine/080aff70.c",

@@ -9,7 +9,7 @@
   "new_import_original_bytes": 0,
   "total_attributed_import_functions": 2582,
   "total_attributed_import_original_bytes": 813276,
-  "published_completed_original_bytes": 1324064,
+  "published_completed_original_bytes": 1327456,
   "not_credited_candidates": 0,
   "whole_image_verified": true,
   "entries": [
@@ -23947,14 +23947,15 @@
       "original_bytes": 316,
       "kind": "c",
       "source": "src/unknown/080a96b0.c",
-      "source_sha256": "a76096c6720b7c6a2341801bbb23d0f4223ee61ec8095e8355bd4b9d3e36c5ad",
-      "origin": "upstream_import",
+      "source_sha256": "41475863bc5acaf8d9f9908da3b98d5556b623f0f523acecf63b73adeb1e164b",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080A96B0.c",
       "upstream_source_sha256": "8d49ed2b584724c28a7eb9b58cd0dac1acd4a7759be405438f44d7509eecd371",
       "validation": "whole_range_and_final_image_verified",
-      "binary_sha256": "7bf067799c7e9c409ce83230e6472cbb805612857a966ac9d4b4d18f3f86a14d"
+      "binary_sha256": "7bf067799c7e9c409ce83230e6472cbb805612857a966ac9d4b4d18f3f86a14d",
+      "local_adaptation": "source_header_documented"
     },
     {
       "name": "BattleRuntimeCallback_000A9940",
@@ -42508,7 +42509,7 @@
       "binary_sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "published_completed_modules": 5602,
+  "published_completed_modules": 5603,
   "whole_image_sha256": "43fc8204c6dceee58828aebc7af0c72eb807e99f35ad641c8bb0a4fa8b6edc19",
   "validation_report": "completed-build-validation.json",
   "publication_note": "December 3 reconstruction snapshot folded into the master selection; attributed upstream imports are counted from the integrated source index. No new upstream fetch.",
@@ -42519,6 +42520,6 @@
   },
   "latest_import_scope": "Latest previously published pinned upstream increment; no upstream fetch/import in this structural change.",
   "source_layout_validation_commit": "316355dad2f53dbee6752dbf560d828a130918a8",
-  "adapted_import_functions": 240,
-  "adapted_import_original_bytes": 112150
+  "adapted_import_functions": 241,
+  "adapted_import_original_bytes": 112466
 }

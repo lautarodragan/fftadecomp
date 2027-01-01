@@ -48,3 +48,7 @@
 .thumb_set ItemReaction, 0x080a7ec5
 .global ClearSecondaryHandles
 .thumb_set ClearSecondaryHandles, 0x0809a09d
+.global data_08394560
+.set data_08394560, 0x08394560
+.global data_08394579
+.set data_08394579, 0x08394579

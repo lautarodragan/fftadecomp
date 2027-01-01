@@ -77307,7 +77307,7 @@
         "-mthumb-interwork"
       ],
       "source": "src/unknown/080a96b0.c",
-      "origin": "upstream_import",
+      "origin": "upstream_import_with_local_adaptation",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
       "upstream_source": "src/080A96B0.c",
@@ -77842,6 +77842,32 @@
         }
       ],
       "binary_sha256": "b75d1178378a93f2c3c19e9ed9fe5b2c1d570bd5e1d26cb88c85830ad79fc3d2"
+    },
+    {
+      "name": "CoreRegion_000AF230",
+      "kind": "c",
+      "offset": 717360,
+      "size": 3392,
+      "compiler_flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "source": "src/engine/080af230.c",
+      "origin": "collaborative_native_reconstruction",
+      "match_policy": "exact",
+      "external_symbols": true,
+      "external_symbol_supplement": "asm/interfaces/080af230.s",
+      "external_exclude_symbols": [
+        "CoreRegion_000AF230"
+      ],
+      "functions": [
+        {
+          "name": "CoreRegion_000AF230",
+          "offset": 717360,
+          "size": 3392
+        }
+      ],
+      "binary_sha256": "59aa53e4c8f25c786361111ca98b06e512a0758bdeec0e0c785f5a237bf1b4d1"
     },
     {
       "name": "CoreRegion_000AFF70",

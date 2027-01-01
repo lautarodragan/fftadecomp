@@ -2,21 +2,21 @@
   "schema": "published-source-progress-v1",
   "verified_date": "2027-01-01",
   "scope": "Known original function envelopes, including internal literals/alignment; resources excluded. Published verified source spans extend this historical catalogue when outside it. Not whole-game content completion.",
-  "published_original_bytes": 1321516,
+  "published_original_bytes": 1324908,
   "original_assembly_bytes": 2548,
   "original_assembly_modules": 4,
-  "built_original_bytes": 1324064,
+  "built_original_bytes": 1327456,
   "known_original_code_bytes": 1352316,
-  "percent": 97.72242582355011,
-  "percent_including_original_assembly": 97.91084332360188,
-  "modules": 5602,
+  "percent": 97.97325477181369,
+  "percent_including_original_assembly": 98.16167227186546,
+  "modules": 5603,
   "historical_catalogue_bytes": 1170050,
   "verified_source_extension_bytes": 182266,
   "upstream_import_original_bytes": 813276,
   "denominator_id": "aaf0bd7152b68ce5dcbfd9baca121891b14148a70d63a9060d59526aaf77efed",
   "inputs": {
-    "src/completed-index.json": "7d408b27abeacdbddb8f8ef4947889a821c984c810c2eab76187b156c819907e",
-    "data/completed-build-validation.json": "445b4cace99fe80e44043f4f5c4e1d5889d33eb6e4d827046c0f3afc3bff7dbd",
+    "src/completed-index.json": "4755855c8a47625005efd928fdea7cb1376bffd7b478a7866af68fe9ca387c19",
+    "data/completed-build-validation.json": "6904d3f0aff7dc675ef5aaba66383d1ab44b6d9f919af7844a04de9aa30b20d1",
     "data/original-code-catalogue.json": "c85b70cdc69a362755245d72b6f5f375ea8b2f9ad4d3643227a0b23ab468c795"
   }
 }

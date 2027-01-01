@@ -762,8 +762,7 @@ counts the differences per case.
 
 ## Known-zero stack arguments, spanning zero masks, arm shapes and fold (lane 59)
 
-Levers from 0x080AF230 (undone/080AF230.plain.c, plain C: 328 -> 2 by SCORE;
-every case but case 5 exact).
+Levers from 0x080AF230 (plain C, 328 -> exact; src/engine/080af230.c).
 
 | Original operation / observed case | Useful source question | Counterexample / limit |
 | --- | --- | --- |
@@ -774,7 +773,7 @@ every case but case 5 exact).
 | `adds r0, r1, r0` where the candidate has `adds r0, r0, r1` for `x = a + x` | expand_binop swaps commutative operands when the target is the second one; add into another variable (`sum = a + x; x = sum;`) | `x += a`, a ternary, `+ 0` or a cast on the operand keep the swap |
 | Spill slots of expand temps in another order than the candidate's user variables (`&dz`, `step - 32`, `&dx`) | Pseudo numbers follow declaration and expansion order: read the fields directly (gcse/expand temps in the arguments) instead of pointer locals declared at the top; reordering declarations moves user variables | |
 | gcse address pseudos (effect fields, `&x`/`&y`, `&cooldown`) spilled in another order, everything else equal | gcse numbers its pseudos in hash-bucket order, which depends on the table size (insn count / 2). `GCSE_HSIZE` scans (agbcc_diag, diagnosis only) show which sizes give the original order; a real source change that moves the insn count into that range fixed it here | |
-| An index loop whose counter the original eliminated (`first` address, hoisted zero, then the start pointer, compared against `first`) | The candidate keeps the counter for a u16 array: loop.c does not reduce the `i * 2` giv ("not worth while, 0 vs 7"), so all_reduced fails. A pointer loop with `(s32)` address casts gives the original's bge but puts the hoisted zero after the start pointer | Open (0x080AF230 case 5, 2 insns) |
+| A clear loop with the first address, then the zero, then the start pointer before `strh; subs #2; cmp; bge` (the order of a counter loop.c eliminated) | An index loop keeps its counter for a u16 array (loop.c does not reduce the `i * 2` giv, "not worth while, 0 vs 7", so all_reduced fails). Use a pointer loop with the stored zero in a local set between the two addresses: `u16 *first = a->cleared; u16 zero = 0; u16 *clear = &a->cleared[2]; do { *clear = zero; clear--; } while ((s32)clear >= (s32)first);` (0x080AF230 case 5: exact) | With `*clear = 0` loop.c hoists the zero after the start pointer; without the casts the compare is unsigned (bcs) |
 
 ## Loop-combined constant loads, shared type/status locals and PRE copy slots (lane 60)
 
