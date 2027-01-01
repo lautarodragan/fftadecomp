@@ -105,6 +105,11 @@ Reusable diagnostics in `tools/` (none of them edits the selection):
   `--work WORK`): constants, external callees, small field offsets and
   immediates that only one side has, independent of size and registers
   (lane 40; a wrong binding or field shows up here first).
+- `tools/case_diff.py WORK ADDR [--show CASE] [--table N]` (after quick_match
+  with `--work WORK`): a jump-table function split into the dispatch code and
+  one block per case on each side, with a per-case difference count and a
+  side-by-side view (lane 55; one case's size change no longer shifts the
+  comparison of the others).
 
 Details of what was used in this lane:
 
