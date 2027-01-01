@@ -630,14 +630,27 @@
  *   operand order, (s32)/(u32)/(u8) casts, a block-local message, message +=
  *   roll or a sum local: 17-25, the locals +4 bytes); state 86's volatile
  *   SELECTION_FLAGS re-read through its integer address or plain: +12/+20
- *   bytes (kept volatile).
+ *   bytes (kept volatile). ; lane 66 (6): reward_category as a plain u8 (its
+ *   address goes to IP03_ResolveThresholdReward, which fills it; volatile was
+ *   not needed): no change, 17. Remaining volatiles measured plain: fill 17
+ *   -> 1132 (52 bytes short), tile_fill 17 -> 62 (states 31, 37 +3 each),
+ *   state 86's SELECTION_FLAGS re-read +12/+20 bytes; listed in the header as
+ *   still to be removed or justified. State 29's AND constant: the original
+ *   has no label, call or other write of r0 between the two movs r0, #128
+ *   (checked in the original's disassembly), so reload_cse's knowledge is not
+ *   reset there; the cause is in the RTL (the constants' modes or which insn
+ *   sets r0), not the CFG.
  * WIP-STATUS-END */
 #include "items/interfaces/08046a4c_bindings.h"
 
 /* Disclosed levers (WIP): states that share text are expanded per state by
  * macros taking the state as a constant; block-scope temporaries where the
- * original keeps a value in a fresh register; three volatile locals (frame
- * slot order); one volatile reload of SELECTION_FLAGS in state 86; in
+ * original keeps a value in a fresh register; volatiles still to be
+ * removed or justified before promotion: fill (plain: SCORE 17 -> 1132, 52
+ * bytes short, states 1/12/13/29/48/86 change), tile_fill (plain: 17 -> 62,
+ * states 31 and 37 +3 each) and state 86's SELECTION_FLAGS re-read (plain or
+ * through its integer address: +12/+20 bytes); reward_category is a plain
+ * local (its address is passed to the callee that fills it); in
  * states 78 and 81 NEXT_STATE is stored through its integer address
  * (NEXT_STATE_AT_ADDRESS; the store may alias RETURN_STATE, so the original's
  * re-read of RETURN_STATE follows it with no volatile), state 78 keeps the
@@ -1214,13 +1227,13 @@ void AdvanceProgressionController(u32 slot)
     u8 *learner_context;
     u32 collection_index;
     u8 *record_context;
-    /* The three volatile locals get their frame slots when declared, ahead
-     * of the per-state locals, as the original frame shows (fill at sp+28,
-     * the outcome at sp+32, tile_fill at sp+40, reward_category at sp+42). */
+    /* The addressed locals get their frame slots when declared, ahead of
+     * the per-state locals, as the original frame shows (fill at sp+28, the
+     * outcome at sp+32, tile_fill at sp+40, reward_category at sp+42). */
     volatile u16 fill;
     u16 outcome[4];
     volatile u16 tile_fill;
-    volatile u8 reward_category;
+    u8 reward_category;
     u8 *blink_context;
     u8 *row_context;
     const u8 *named_unit;
