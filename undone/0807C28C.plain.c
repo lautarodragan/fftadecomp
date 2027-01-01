@@ -203,7 +203,16 @@
  *   instruction uses them; which values held them is open (ip has no
  *   caller-save mode, so a call-crossing pseudo cannot take it via
  *   caller-saves). The cursor kick itself comes from the r3 root-copy save
- *   address reload (r2)
+ *   address reload (r2); lane 70 (follow-up, 208 base): the sl/ip occupants
+ *   are not values of the later modes: one function-scope definitions pointer
+ *   for all modes (311) or for modes 2/3/5 only (313) is worse, and the
+ *   original loads the definitions table and the ID array base inside modes
+ *   2/3/5, after the compare chain; mode 0 returns through the tail shared
+ *   with mode 3 (`str r7, [r8]`), which uses neither sl nor ip. Mode 0 zero
+ *   as a loop-generated set: `zero_row_flags = 0` at the loop body top (215:
+ *   loop.c hoists it, but as a movable it is emitted before the symbol copy,
+ *   still sl), set right before the flags store (230), `(u16)count >> 16` or
+ *   `(u16)index >> 16` (222)
  * WIP-STATUS-END */
 /* 0x0807C28C: plain-C candidate (lane 56 starting point, lane 62 rewrite).
  * No asm, no register pins. Levers, all plain C with the same effect:
