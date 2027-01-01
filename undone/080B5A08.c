@@ -5,19 +5,19 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 758 instructions off by SCORE (per-case diff 475), 52
- *   bytes short (cases 6, 9 and 10 are 16, 4 and 34 bytes short): what is
- *   left is mostly global register allocation. The gcse pseudo for
- *   &program_index (refs 24, live length 528; it spans cases 6, 9 and 10) has
- *   priority 4*24/528 = 0.182 and is allocated before case 10's
- *   FindPendingTarget source node (refs 3, length 17: 0.176), so it takes r7;
- *   in the original the node takes r7 first, &program_index r9 and the
- *   continuation-stack base sl. LA_REFS 23 or LA_LEN 560 on it, or LA_LEN 16
- *   on the node, gives 584 (agbcc_diag). The original's cases 6, 9 and 10 are
- *   longer: if that extra code is in the pseudo's live range before reload,
- *   its live length reaches the 545 that flips the order. Case 9's mode_bit
- *   then needs a priority above kind 1's &action pseudo to take r7 (LA_REFS 4
- *   on it: a further -46 at 1061)
+ * Blocker: plain C, 744 instructions off by SCORE (per-case diff 459), 40
+ *   bytes short (cases 6, 9 and 10 are 4, 4 and 34 bytes short): what is left
+ *   is mostly global register allocation. The gcse pseudo for &program_index
+ *   (refs 24, live length 528; it spans cases 6, 9 and 10) has priority
+ *   4*24/528 = 0.182 and is allocated before case 10's FindPendingTarget
+ *   source node (refs 3, length 17: 0.176), so it takes r7; in the original
+ *   the node takes r7 first, &program_index r9 and the continuation-stack
+ *   base sl. LA_REFS 23 or LA_LEN 560 on it, or LA_LEN 16 on the node, gives
+ *   584 (agbcc_diag). The original's cases 6, 9 and 10 are longer: if that
+ *   extra code is in the pseudo's live range before reload, its live length
+ *   reaches the 545 that flips the order. Case 9's mode_bit then needs a
+ *   priority above kind 1's &action pseudo to take r7 (LA_REFS 4 on it: a
+ *   further -46 at 1061)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -144,7 +144,12 @@
  *   (the original computes record + 274 once, after the three loads, and
  *   keeps it in r4 across VisitContext) 774 -> 758 (per-case 483 -> 475).
  *   Worse: BuildExchangeList reading capture.out back (793), CollectPoints
- *   returning the pointer (789)
+ *   returning the pointer (789); case 6's step facing as a u8 local passed as
+ *   (s8) (the original loads the node's direction with ldrb and tests the
+ *   DirectionFromDelta byte as signed), BuildCoordinateList declared with an
+ *   s8 direction (the original caller sign-extends the argument; the matched
+ *   callee reads it only as (s8)direction), the next selector as an if/else
+ *   with a store per arm 758 -> 744 (per-case 475 -> 459)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
