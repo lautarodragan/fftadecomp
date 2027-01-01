@@ -25166,6 +25166,15 @@
       "previous_source_sha256": "b82c3df8a537850221947acdeb470d6068a0003f5774fabc0e352f6ab522b722"
     },
     {
+      "name": "BattleCallbackProducer_000A5B98",
+      "entry": "0x080A5B98",
+      "source": "src/unknown/080a5b98.c",
+      "domain": "unknown",
+      "basis": "lane_reconstruction_layout",
+      "previous_source": null,
+      "previous_source_sha256": null
+    },
+    {
       "name": "CoreFrontier_000A6F20",
       "entry": "0x080A6F20",
       "source": "src/battle/080a6f20.c",

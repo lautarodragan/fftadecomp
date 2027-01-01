@@ -1514,3 +1514,20 @@ What is left, per state:
 
 Tools: scratchpad L48 (copies of the lane 46 scripts; v29.py, a state 29
 block substitution helper; perm.py).
+
+## Lane 47 (2027-01-01)
+
+0x080A5B98 (BattleCallbackProducer_000A5B98) is exact in plain C
+(src/unknown/080a5b98.c, 4,998 code bytes; the range's trailing `0000` pad is
+not the module's, `trailing_alignment_bytes: 2`). From lane 44's 19:
+
+- The prologue's 0x100 test clears the flag in each arm
+  (`if (sequence->unknown_06 == 0) clear; else if (!func_080A5A7C(...)) clear;`).
+  The "missing reload" was not a reload: in the original the first arm reuses
+  the flags value still in r1, so r1 is live over the ldrsh of
+  `sequence->unknown_06` and its offset reload takes r2. That one change fixes
+  the branch target and every later rotation difference (19 -> 4).
+- Phases 20 and 24 set their bit inside the negated test
+  (`if (!(battle->flags & 8)) { battle->flags |= 8; ... } else POP();`):
+  combine then builds the OR with the test's constant as the copied operand
+  (4 -> exact). Rules in patterns.md (lane 47).
