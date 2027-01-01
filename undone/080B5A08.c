@@ -5,17 +5,16 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 925 instructions off by SCORE (per-case diff 532), 52
- *   bytes short (cases 6, 9 and 10 are 16, 4 and 30 bytes short): what is
- *   left is mostly global register allocation. agbcc_diag shows the chain
- *   (measured at 1061): the gcse pseudo for &program_index (refs 24, live
- *   length 534) is allocated just before case 10's FindPendingTarget source
- *   node (refs 3, length 17) and takes r7; in the original the node takes r7
- *   first, &program_index r9 and the continuation-stack base sl (LA_LEN on
- *   the node to 16, or on &program_index to 560, or LA_REFS 23, gives 926
- *   from 1061); case 9's mode_bit then needs a priority above kind 1's
- *   &action pseudo to take r7 (LA_REFS 4 on it: a further -46). No plain-C
- *   form for either yet
+ * Blocker: plain C, 820 instructions off by SCORE (per-case diff 514), 48
+ *   bytes short (cases 6, 9 and 10): what is left is mostly global register
+ *   allocation. agbcc_diag shows the chain (measured at 1061): the gcse
+ *   pseudo for &program_index (refs 24, live length 534) is allocated just
+ *   before case 10's FindPendingTarget source node (refs 3, length 17) and
+ *   takes r7; in the original the node takes r7 first, &program_index r9 and
+ *   the continuation-stack base sl (LA_LEN on the node to 16, or on
+ *   &program_index to 560, or LA_REFS 23, gives 926 from 1061); case 9's
+ *   mode_bit then needs a priority above kind 1's &action pseudo to take r7
+ *   (LA_REFS 4 on it: a further -46). No plain-C form for either yet
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -119,7 +118,15 @@
  *   -> 532, 108 -> 52 bytes short; cases 2 and 17 exact), and case 18 back to
  *   record->first/second (its member variable is no longer needed, same
  *   bytes). Neutral or mixed: the buzzer tail written out at its four sites
- *   (922, per-case 533), the confirm-sound tail written out (925/532)
+ *   (922, per-case 533), the confirm-sound tail written out (925/532); cases
+ *   28/29 as `wait = 32; if (flag && mode == 2) wait = 8;` (the original
+ *   loads the long value first) 925 -> 917 (per-case 532 -> 522, both exact);
+ *   case 14's readiness test as a u8 inline helper with `return 0` / `return
+ *   1` (the original's `movs r0, #0; b; movs r0, #1; cmp r0, #0` join
+ *   survives; with the u32 local, an s32 helper or `!cond`, jump1/jump2
+ *   thread the 0 arm past the test, the cc0 `set reg const; jump; tst reg`
+ *   case of jump.c that needs the same reg rtx) 917 -> 820 (per-case 522 ->
+ *   514, case 14 exact; s8/s16/u16 helpers give the same)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
