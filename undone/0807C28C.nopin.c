@@ -4,10 +4,11 @@
  *   2027-01-01)
  * Score: 366 instructions off (1320 bytes generated; branch_target 19,
  *   inserted_or_deleted 215, opcode 44, register 88)
- * Blocker: instruction-bearing inline asm / register-pinned locals: a plain-C
- *   rewrite is needed before it can be selected; the plain rewrite is 84
- *   bytes short (the original re-reads gAbilityScene after every store and
- *   spills most cursors)
+ * Blocker: the primary has instruction-bearing inline asm and register-pinned
+ *   locals; the plain rewrite undone/0807C28C.plain.c is 302 off and 56 bytes
+ *   short: the original spills the enumerated ability ID of modes 2/3/5
+ *   (0x524) and keeps their count in r5, and forms the pre-loop clear as list
+ *   + 560 then #12
  * Tried: pins stripped, a plain rewrite 2026-12-30 (lane 13,
  *   tools/diag_scan.py with the diagnostic agbcc): gcse: unchanged (pinned
  *   and nopin); prio on the nopin version: best 358 (pseudo 118); 2027-01-01
@@ -19,7 +20,22 @@
  *   extra re-reads of the original are not an alias-set effect of the row
  *   stores; the first differences are the list + 560 row base, which the
  *   original spills to the stack and rebuilds with `movs #140; lsls #2; add
- *   r8` after calls where the candidate keeps it in sl
+ *   r8` after calls where the candidate keeps it in sl; 2027-01-01 (lane 62):
+ *   plain rewrite undone/0807C28C.plain.c 410 -> 302 (1316 of 1372 bytes):
+ *   the pre-loop clear as `list->rows[count].value = count` stops cse1
+ *   sharing the list + 560 pseudo (the row base is then spilled to 0x50c as
+ *   in the original; the clear is still formed as list + 572, not the
+ *   original's list + 560 then #12); `u8 choice` beside the u32 raw byte
+ *   gives list r8, &gAbilityScene r9, choice sl as in the original (priority
+ *   order list 0.186 > root 0.142 > choice 0.092 > row base 0.080);
+ *   gAbilityScene->unit[6] in the mode 0 loop lets loop.c hoist the symbol
+ *   (`mov r3, r9`, caller-saved around the call, emitted cursor spilled as in
+ *   the original); `(u16)count >> 16` zero flags keep modes 2/3's zero in the
+ *   loop. Remaining: modes 2/3/5 give the enumerated ID a register (r2) and
+ *   the count r3 where the original spills the ID (0x524) and keeps the count
+ *   in r5, so reload uses r5 as a spill register and the reload registers of
+ *   the header stores differ; mode 0/1 tails are not cross-jumped with mode
+ *   3's
  * WIP-STATUS-END */
 #ifndef ABILITY_SELECTION_ROWS_INTERFACES_H
 #define ABILITY_SELECTION_ROWS_INTERFACES_H
