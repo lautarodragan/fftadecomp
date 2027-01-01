@@ -129,7 +129,19 @@
  *   gcse's hash order now gives the original's slots: 50 -> 12 (per-case 50
  *   -> 12; cases -1, 0, 1, 2, 4, 6, 7 exact; left: case 3's first spawn x/dz
  *   product registers (r1/r2 swapped) and case 5's two address computations
- *   in the other order)
+ *   in the other order); case 3's spawn z reads the actor's z into a
+ *   block-local `actor_z` instead of reusing `actor_component` (the x read),
+ *   which gives the original's registers for the x / dz product (r2 / r1) 12
+ *   -> 6 together with case 5's clear as `for (i = 2; i >= 0; i--)
+ *   action->cleared[i] = 0;` (12 -> 11 alone; the original's loop is this one
+ *   with the biv eliminated: loop.c reduces the address giv but not the `i *
+ *   2` giv, "not worth while, 0 vs 8", so all_reduced fails and the counter
+ *   stays; the pointer loop computed the start pointer before the bound);
+ *   left (6): case 3's spawn z else arm `adds r0, r1, r0` (the candidate's
+ *   `adds r0, r0, r1` for every spelling tried: `actor_z + world_z`, `world_z
+ *   += actor_z`, `world_z + actor_z`; a second variable for the product or
+ *   two-insn arms are much worse) and case 5's biv elimination; s16/s8
+ *   counters (+8 bytes), while/for spellings with a predecrement (same 11)
  * WIP-STATUS-END */
 typedef unsigned char u8;typedef signed char s8;
 typedef unsigned short u16;typedef signed short s16;
