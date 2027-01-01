@@ -75,11 +75,11 @@
       "original_bytes": 6224,
       "module": "Registered39_0008D624",
       "source": "undone/0808D624.c",
-      "source_sha256": "d0d0025812149684e212dc14e1f6a66375b7ce89bb81f4ca05d341946d7a9df7",
+      "source_sha256": "a806c7191bcd4b8f101bd4402c79247d08c9b576c0ee4af8c77d0ffd2e0e1eee",
       "status": "unmatched_candidate",
       "note": "Fresh reconstruction (lane 47) from the disassembly; replaces the retained source, which defined func_0808CBDC (already exact in src/inventory/0808cbdc.c). The record at root + 0x2C88 is CoreScene34_00082AEC's owner selection record.",
-      "blocker": "first draft: 1637 off, 196 bytes short at the original size; the switch compare tree is exact (a break-only `case 255` keeps gcc off the jump table); frame 172 against 160 (block-local stack slots), state 0's loop registers, SET_CURSOR tails cross-jumped to a block before state 0, state 26 merged into state 25's tail",
-      "tried": "lane 47 (2027-01-01): first draft from the disassembly (case bodies in layout order 0,2,3,1,5,4,19,20,8,9,10,23,24,12,26,11,13,16,25; struct-offset static asserts); `case 255: break;` for the compare tree (1795 -> 1637)"
+      "blocker": "909 off, 36 bytes short; frame (160), compare tree and states 0, 25, 26 exact; state 4 (274) keeps row/field address forms and its own timer-- tail; the per-state `*state = K` tails are cross-jumped to different copies than the original's (the state pointer's reload register decides which tails are identical)",
+      "tried": "lane 47 (2027-01-01): first draft from the disassembly (case bodies in layout order 0,2,3,1,5,4,19,20,8,9,10,23,24,12,26,11,13,16,25; struct-offset static asserts); `case 255: break;` for the compare tree (1795 -> 1637); lane 49 (2027-01-01): Row20 is 20 bytes, not 24 (1637 -> 1619 with the state 12 zero as an inline fill16 frame at sp+28); separate result locals for states 1 and 4 (1609); first/count set just before state 0's loop (1574); the slot swap as an inline helper called in each arm of the owner test, frame 160 (1344); SET_CURSOR as a plain block instead of do/while(0), state 0 exact (925); s8 unknown_95e for the -13 mask, data_0200F299 as the window index (909)"
     },
     {
       "address": "0x080AF230",
