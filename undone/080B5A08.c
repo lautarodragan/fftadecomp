@@ -5,9 +5,9 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 131 instructions off by SCORE (per-case diff 54), the
- *   original's 8740 bytes; cases 6 (3 off), 8 (4), 9 (4), 26 (4) and the
- *   prologue/fade loop (39) differ, the other 28 cases are exact. Fade loop:
+ * Blocker: plain C, 127 instructions off by SCORE (per-case diff 50), the
+ *   original's 8740 bytes; cases 6 (3 off), 9 (4), 26 (4) and the
+ *   prologue/fade loop (39) differ, the other 29 cases are exact. Fade loop:
  *   the original inserts gcse's `bank + 1` right after `bank << 5` and builds
  *   the source pointer as a giv init off + palette + 4 (the candidate keeps
  *   the +4 as a load displacement of the row pointer, so bank + 1 is inserted
@@ -17,12 +17,10 @@
  *   BuildCoordinateList (the original caller sign-extends; with the callee's
  *   u8 parameter no valid caller form does: the original prototype was
  *   evidently s8 or int, which would need the callee and its other callers
- *   changed); case 8: the count's register (the original materializes the
- *   mode constant before the loop copy of the count); case 9: the transition
- *   start `x * 32 + 16` (the original shifts the packed word by 5 directly,
- *   the candidate zero-extends the halfword first); case 26: the table
- *   literal loads after the multiply in the original (with the action copied
- *   into r1 first)
+ *   changed); case 9: the transition start `x * 32 + 16` (the original shifts
+ *   the packed word by 5 directly, the candidate zero-extends the halfword
+ *   first); case 26: the table literal loads after the multiply in the
+ *   original (with the action copied into r1 first)
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -274,7 +272,12 @@
  *   source pointer, an in-loop address pointer) by out forms: 131-580, none
  *   keeps the original's +4 in the source pointer init; the colour masks in
  *   every operand order, as u32/s32 colour, `(color >> 5) & 31`, `/ 32`
- *   (131-403)
+ *   (131-403); case 8's point loop as `for (i = 0; i < point_count; i++,
+ *   point++)` (loop.c reverses the counter into the original's down-counting
+ *   copy of the count, made after the hoisted mode shift; the increments in
+ *   the for clause give the original's decrement-then-advance order) 131 ->
+ *   127 (per-case 54 -> 50, case 8 exact); with `point++` in the body 129, a
+ *   for/while over the copied count 229-231, `point[i]` 180
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
