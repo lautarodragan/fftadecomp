@@ -1,0 +1,76 @@
+# For mods/anarchy, against retail. Needs the save "world" that save-and-load
+# writes. Shows the law windows before and in the battle, then breaks the law.
+different-games
+read-save world
+run 600 -
+press 1 S
+run 200 -
+press 1 S
+run 120 -
+press 1 A
+run 120 -
+press 1 A
+run 120 -
+press 1 A
+run 600 -
+run 24 v
+run 12 <
+run 20 -
+press 1 A
+run 200 -
+# The law follows the day. Column 18 of the day table is "Fight".
+poke 02001f6b 12
+press 1 A
+run 300 -
+press 4 A
+run 300 -
+press 11 A
+run 60 -
+press 1 S
+run 200 -
+press 1 A
+run 200 -
+press 1 A
+run 500 -
+save placed
+press 1 s
+run 90 -
+picture laws-before-battle
+press 1 s
+run 60 -
+load placed
+press 1 S
+run 60 -
+press 1 A
+run 1220 -
+press 2 B
+run 40 -
+press 1 S
+run 60 -
+press 2 v
+press 1 A
+run 90 -
+picture laws-in-battle
+press 4 B
+run 90 -
+# ACTION, Fight, the ally next to the unit, "Do it".
+press 1 A
+run 60 -
+press 1 v
+press 1 A
+run 60 -
+press 1 A
+run 60 -
+press 1 >
+run 20 -
+press 1 A
+run 60 -
+press 1 A
+run 60 -
+press 1 A
+run 620 -
+picture law-broken
+run 40 -
+picture law-broken-2
+run 40 -
+picture law-broken-3

@@ -1,0 +1,49 @@
+diff --git a/src/missions/0802da00.c b/src/missions/0802da00.c
+--- a/src/missions/0802da00.c
++++ b/src/missions/0802da00.c
+@@ -88,17 +88,17 @@
+         return;
+     }
+ 
+-    selection->entries[0] = row[column++];
++    selection->entries[0] = 0;
+     selection->count++;
+     if (GetGameFlag(SELECTION_SECOND_ENTRY_GAME_FLAG)) {
+         column = column < 20 ? column : 0;
+-        selection->entries[1] = row[column++];
++        selection->entries[1] = 0;
+         selection->count++;
+     }
+     if (GetGameFlag(SELECTION_THIRD_ENTRY_GAME_FLAG)) {
+         column = column < 20 ? column : 0;
+-        selection->entries[2] = row[column];
++        selection->entries[2] = 0;
+         selection->count++;
+     }
+-    selection->total = selection->count + 1;
++    selection->total = 4;
+ }
+diff --git a/src/unknown/0802fb64.c b/src/unknown/0802fb64.c
+--- a/src/unknown/0802fb64.c
++++ b/src/unknown/0802fb64.c
+@@ -12,7 +12,7 @@
+     if ((u8)CheckCurrentContentMode(1))
+         return 0;
+     open = 0;
+-    if (ContentState.field_3c32 > 1)
++    if (ContentState.field_3c32 > 0)
+         open = 1;
+     return open;
+ }
+diff --git a/src/unknown/0802fb94.c b/src/unknown/0802fb94.c
+--- a/src/unknown/0802fb94.c
++++ b/src/unknown/0802fb94.c
+@@ -35,7 +35,7 @@
+     ClearPairContextCell(allocation, 4696);
+     before_count = BattlePairContextCell;
+     count_base = BattlePairWorkRam;
+-    before_count->row_limit = count_base[0x3c32] - 1;
++    before_count->row_limit = count_base[0x3c32];
+     after_count = BattlePairContextCell;
+     after_count->x = 3;
+     after_count->y = 7 - after_count->row_limit;

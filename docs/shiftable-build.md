@@ -9,6 +9,9 @@ original addresses and still come from your own ROM.
 
 It is an additional build. The exact build stays the reference and is unchanged.
 
+To make a mod, start with [Making a mod](modding.md); it uses this build and keeps
+your checkout clean. This page is about the build itself.
+
 ## Build a modified ROM
 
 Prerequisites are those of the exact build (pinned agbcc, clang,
@@ -161,8 +164,8 @@ entries at any alignment in the resources. It finds none outside the reviewed
 list. The source has no other way of building a code address: the only use of the
 number `0x08000000` as a base is the jump to the cartridge header.
 
-**Running.** A private test program runs the retail ROM and the moved one side by
-side on mGBA 0.10.5 with the same inputs. It compares the picture of every frame,
+**Running.** [A comparison tool](../tools/emulator/README.md) runs the retail ROM and
+the moved one side by side on mGBA 0.10.5 with the same inputs. It compares the picture of every frame,
 all sound samples, and periodically all RAM, video memory and save data, where a
 difference is accepted only if it is a code address that maps to its new one. The
 moved ROM had random gaps of up to 400 bytes between functions

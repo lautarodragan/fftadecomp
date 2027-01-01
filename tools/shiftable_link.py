@@ -358,6 +358,10 @@ class Program:
 def retail_layout(program):
     if any(m.offset is None for m in program.modules):
         raise LinkError("added modules need the moved layout")
+    for m, following in zip(program.retail, program.retail[1:]):
+        if m.edited and m.offset + span(m) > following.offset:
+            raise LinkError(f"{m.name} no longer fits at its original address; "
+                            "use the moved layout")
     return {m.name: ROM_BASE + m.offset for m in program.modules}
 
 

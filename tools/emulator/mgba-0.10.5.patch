@@ -1,0 +1,114 @@
+Changes to mGBA 0.10.5 (commit 26b7884bc25a5933960f3cdcd98bac1ae14d42e2) for
+tools/emulator. mGBA is Copyright (c) Jeffrey Pfau and distributed under
+the Mozilla Public License 2.0; this patch to its files is under the same licence:
+https://mozilla.org/MPL/2.0/
+
+diff --git a/src/arm/arm.c b/src/arm/arm.c
+index 37dfe72..71149e5 100644
+--- a/src/arm/arm.c
++++ b/src/arm/arm.c
+@@ -197,10 +197,19 @@ static const uint16_t conditionLut[16] = {
+ 	0x0000 // NV
+ };
+ 
++extern uint8_t* romAccessMap;
++
++static inline void _recordRomExecution(uint32_t address) {
++	if (romAccessMap && address >= 0x08000000 && address < 0x0E000000) {
++		romAccessMap[address & 0xFFFFFF] |= 2;
++	}
++}
++
+ static inline void ARMStep(struct ARMCore* cpu) {
+ 	uint32_t opcode = cpu->prefetch[0];
+ 	cpu->prefetch[0] = cpu->prefetch[1];
+ 	cpu->gprs[ARM_PC] += WORD_SIZE_ARM;
++	_recordRomExecution(cpu->gprs[ARM_PC] - 2 * WORD_SIZE_ARM);
+ 	LOAD_32(cpu->prefetch[1], cpu->gprs[ARM_PC] & cpu->memory.activeMask, cpu->memory.activeRegion);
+ 
+ 	unsigned condition = opcode >> 28;
+@@ -220,6 +229,7 @@ static inline void ThumbStep(struct ARMCore* cpu) {
+ 	uint32_t opcode = cpu->prefetch[0];
+ 	cpu->prefetch[0] = cpu->prefetch[1];
+ 	cpu->gprs[ARM_PC] += WORD_SIZE_THUMB;
++	_recordRomExecution(cpu->gprs[ARM_PC] - 2 * WORD_SIZE_THUMB);
+ 	LOAD_16(cpu->prefetch[1], cpu->gprs[ARM_PC] & cpu->memory.activeMask, cpu->memory.activeRegion);
+ 	ThumbInstruction instruction = _thumbTable[opcode >> 6];
+ 	instruction(cpu, opcode);
+diff --git a/src/gba/gba.c b/src/gba/gba.c
+index 26c2058..ca06b4f 100644
+--- a/src/gba/gba.c
++++ b/src/gba/gba.c
+@@ -807,7 +807,13 @@ void GBAHitStub(struct ARMCore* cpu, uint32_t opcode) {
+ 	mLOG(GBA, ERROR, "Stub opcode: %08x", opcode);
+ }
+ 
++unsigned illegalOpcodeCount;
++uint32_t illegalOpcodePc;
++
+ void GBAIllegal(struct ARMCore* cpu, uint32_t opcode) {
++	if (!illegalOpcodeCount++) {
++		illegalOpcodePc = _ARMPCAddress(cpu);
++	}
+ 	struct GBA* gba = (struct GBA*) cpu->master;
+ 	if (cpu->executionMode == MODE_THUMB && (opcode & 0xFFC0) == 0xE800) {
+ 		mLOG(GBA, INFO, "Hit Wii U VC opcode: %08x", opcode);
+diff --git a/src/gba/memory.c b/src/gba/memory.c
+index 5bb5182..8cfe99d 100644
+--- a/src/gba/memory.c
++++ b/src/gba/memory.c
+@@ -407,7 +407,21 @@ static void GBASetActiveRegion(struct ARMCore* cpu, uint32_t address) {
+ 
+ #define LOAD_OAM LOAD_32(value, address & (SIZE_OAM - 4), gba->video.oam.raw);
+ 
++uint8_t* romAccessMap;
++
++// Record which cartridge bytes are read (bit 0). Instruction fetches are
++// recorded in arm.c (bit 1).
++static inline void _recordRomRead(uint32_t address, unsigned bytes) {
++	if (romAccessMap) {
++		unsigned i;
++		for (i = 0; i < bytes; ++i) {
++			romAccessMap[((address & -bytes) + i) & (SIZE_CART0 / 2 - 1)] |= 1;
++		}
++	}
++}
++
+ #define LOAD_CART \
++	_recordRomRead(address, 4); \
+ 	wait += waitstatesRegion[address >> BASE_OFFSET]; \
+ 	if ((address & (SIZE_CART0 - 1)) < memory->romSize) { \
+ 		LOAD_32(value, address & (SIZE_CART0 - 4), memory->rom); \
+@@ -573,6 +587,7 @@ uint32_t GBALoad16(struct ARMCore* cpu, uint32_t address, int* cycleCounter) {
+ 	case REGION_CART1:
+ 	case REGION_CART1_EX:
+ 	case REGION_CART2:
++		_recordRomRead(address, 2);
+ 		wait = memory->waitstatesNonseq16[address >> BASE_OFFSET];
+ 		if ((address & (SIZE_CART0 - 1)) < memory->romSize) {
+ 			LOAD_16(value, address & (SIZE_CART0 - 2), memory->rom);
+@@ -689,6 +704,7 @@ uint32_t GBALoad8(struct ARMCore* cpu, uint32_t address, int* cycleCounter) {
+ 	case REGION_CART1_EX:
+ 	case REGION_CART2:
+ 	case REGION_CART2_EX:
++		_recordRomRead(address, 1);
+ 		wait = memory->waitstatesNonseq16[address >> BASE_OFFSET];
+ 		if ((address & (SIZE_CART0 - 1)) < memory->romSize) {
+ 			value = ((uint8_t*) memory->rom)[address & (SIZE_CART0 - 1)];
+@@ -1744,13 +1760,10 @@ int32_t GBAMemoryStall(struct ARMCore* cpu, int32_t wait) {
+ 
+ 	int32_t previousLoads = 0;
+ 
+-	// Don't prefetch too much if we're overlapping with a previous prefetch
+-	uint32_t dist = (memory->lastPrefetchedPc - cpu->gprs[ARM_PC]);
++	// The overlap with a previous prefetch is left out on purpose: it depends on
++	// how close two functions are in the cartridge, so two builds with the same
++	// instructions at different addresses would take different times.
+ 	int32_t maxLoads = 8;
+-	if (dist < 16) {
+-		previousLoads = dist >> 1;
+-		maxLoads -= previousLoads;
+-	}
+ 
+ 	int32_t s = cpu->memory.activeSeqCycles16;
+ 	int32_t n2s = cpu->memory.activeNonseqCycles16 - cpu->memory.activeSeqCycles16 + 1;

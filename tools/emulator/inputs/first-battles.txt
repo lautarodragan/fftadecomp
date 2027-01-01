@@ -1,0 +1,21 @@
+# After new-game. Random input: the snowball fight, the scenes after it, and
+# the arrival in Ivalice.
+load new-game
+every 60
+fuzz 1 250 AAAAAAB^v<>^v<>
+picture f1
+fuzz 2 250 AAAAAAB^v<>^v<>
+picture f2
+fuzz 3 250 AAAAAAB^v<>^v<>
+picture f3
+fuzz 4 250 AAAAAAB^v<>^v<>
+picture f4
+fuzz 5 250 AAAAAAB^v<>^v<>
+picture f5
+fuzz 6 250 AAAAAAB^v<>^v<>
+picture f6
+fuzz 7 250 AAAAAAB^v<>^v<>
+picture f7
+fuzz 8 250 AAAAAAB^v<>^v<>
+picture f8
+save first-battles

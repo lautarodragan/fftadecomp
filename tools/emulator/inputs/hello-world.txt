@@ -1,0 +1,28 @@
+# For mods/hello-world: new game up to the first dialogue.
+different-games
+run 600 -
+run 5 A
+run 300 -
+run 5 S
+run 300 -
+run 10 S
+run 120 -
+run 10 A
+run 120 -
+run 10 A
+run 200 -
+run 10 A
+run 200 -
+run 10 A
+run 200 -
+run 10 A
+run 380 -
+press 1 A
+run 100 -
+press 1 A
+run 150 -
+picture first-page
+press 1 A
+run 120 -
+picture second-page
+press 4 A

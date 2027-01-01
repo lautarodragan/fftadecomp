@@ -11,6 +11,8 @@ remain as links to those topics. You do not need to read every document.
 | Decode ARMv4T / Thumb operations | [ISA lookup](gba-asm-to-c-idioms.md) |
 | Recreate original ASM privately | [Extraction](extract-asm.md) |
 | Build completed sources and check one final ROM | [Build guide](build-completed-sources.md) |
+| Make or build a mod | [Modding](modding.md) |
+| Compare two ROMs in an emulator | [Comparison tool](../tools/emulator/README.md) |
 | Build a modified ROM: edit or grow functions | [Movable-code build](shiftable-build.md) |
 | Verify an external submission | [Import guide](../.agents/skills/ffta-decomp/references/contribution-imports.md) |
 | Explicit downstream build extensions | [Extensions](optional-build-extensions.md) |

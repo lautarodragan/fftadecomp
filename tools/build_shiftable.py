@@ -87,8 +87,11 @@ def main():
                    help="insert seeded random gaps between functions (test build)")
     p.add_argument("--max-padding", type=int, default=64)
     p.add_argument("--add", type=Path, help="JSON list of added modules: name, source")
+    p.add_argument("--build-dir", type=Path, help="toolchain and object cache (default: build/)")
     p.add_argument("--jobs", type=int, default=2, choices=(1, 2, 3, 4))
     args = p.parse_args()
+    if args.build_dir:
+        build_rom.BUILD_ROOT = args.build_dir.resolve()
     for path in (args.output, args.report, args.elf, args.address_map):
         if path and path.resolve().is_relative_to(ROOT):
             p.error("outputs contain retail data and must be outside the checkout")
@@ -178,4 +181,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except link.LinkError as error:
+        raise SystemExit(f"build failed: {error}")
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(f"build failed: {Path(error.cmd[0]).name} reported the errors above")

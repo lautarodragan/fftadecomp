@@ -1,0 +1,75 @@
+# After ivalice. Save on the world map, start again, load the save.
+load ivalice
+run 60 -
+press 4 B
+run 60 -
+picture z1
+press 1 S
+run 60 -
+picture z2
+press 1 ^
+run 20 -
+picture z3
+press 1 A
+run 90 -
+picture z4
+press 1 A
+run 90 -
+picture z5
+press 1 A
+run 200 -
+picture z6
+press 1 A
+run 200 -
+picture z7
+press 1 A
+run 60 -
+press 1 <
+press 1 A
+run 300 -
+picture z1
+press 1 A
+run 100 -
+picture z2
+reset
+run 600 -
+press 1 S
+run 200 -
+press 1 S
+run 120 -
+press 1 v
+run 20 -
+picture z3
+press 1 A
+run 120 -
+picture z4
+press 1 A
+run 120 -
+picture z5
+press 1 A
+run 300 -
+picture z6
+press 2 A
+run 300 -
+picture z7
+reset
+run 600 -
+press 1 S
+run 200 -
+press 1 S
+run 120 -
+picture z3
+press 1 A
+run 120 -
+picture z4
+press 1 A
+run 120 -
+picture z5
+press 1 A
+run 300 -
+picture z6
+press 2 A
+run 500 -
+picture z7
+write-save world
+save save-and-load

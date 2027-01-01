@@ -63,6 +63,11 @@ class Bindings(unittest.TestCase):
         with self.assertRaises(ValueError):
             objects.parse_bindings(".set A, 1\n.set A, 2\n")
 
+    def test_cache_inputs_are_relative_to_the_tree(self):
+        # A mod builds from a copy of the tree and shares the cache: an absolute
+        # path would make it check the unmodified file and reuse the old object.
+        self.assertEqual(objects.relative(ROOT / "src/a.c"), "src/a.c")
+
     def test_every_published_interface_is_understood(self):
         directive = (".set", ".thumb_set", ".equ")
         for path in [ROOT / "asm/external_thumb_symbols.s", *(ROOT / "asm/interfaces").glob("*.s")]:

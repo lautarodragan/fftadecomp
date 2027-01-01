@@ -1,0 +1,42 @@
+# Needs the save "world" that save-and-load writes. Load it, travel to the
+# Giza Plains, place two more units and begin the battle.
+read-save world
+run 600 -
+press 1 S
+run 200 -
+press 1 S
+run 120 -
+press 1 A
+run 120 -
+press 1 A
+run 120 -
+press 1 A
+run 600 -
+run 24 v
+run 12 <
+run 20 -
+press 1 A
+run 200 -
+# The law follows the day. Uncomment to get "Fight" (column 18 of the day table).
+#poke 02001f6b 12
+press 1 A
+run 300 -
+press 4 A
+run 300 -
+press 11 A
+run 60 -
+press 1 S
+run 200 -
+press 1 A
+run 200 -
+press 1 A
+run 500 -
+save herb-picking-placed
+press 1 S
+run 60 -
+press 1 A
+run 1220 -
+save herb-picking
+fuzz 301 250 AAAAAAB^v<>^v<>^v<>S
+fuzz 302 250 AAAAAAB^v<>^v<>^v<>S
+picture herb-picking

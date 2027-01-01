@@ -1,0 +1,64 @@
+# After first-battles. Random input: the first fight in Ivalice, pub, shop and
+# unit menus, then the world map.
+load first-battles
+every 60
+fuzz 21 300 AAAAAAB^v<>^v<>S
+picture g21
+fuzz 22 300 AAAAAAB^v<>^v<>S
+picture g22
+fuzz 23 300 AAAAAAB^v<>^v<>S
+picture g23
+fuzz 24 300 AAAAAAB^v<>^v<>S
+picture g24
+fuzz 25 300 AAAAAAB^v<>^v<>S
+picture g25
+fuzz 26 300 AAAAAAB^v<>^v<>S
+picture g26
+fuzz 27 300 AAAAAAB^v<>^v<>S
+picture g27
+fuzz 28 300 AAAAAAB^v<>^v<>S
+picture g28
+fuzz 29 300 AAAAAAB^v<>^v<>S
+picture g29
+fuzz 30 300 AAAAAAB^v<>^v<>S
+picture g30
+fuzz 31 300 AAAAAAB^v<>^v<>S
+picture g31
+fuzz 32 300 AAAAAAB^v<>^v<>S
+picture g32
+fuzz 33 300 AAAAAAB^v<>^v<>S
+picture g33
+fuzz 34 300 AAAAAAB^v<>^v<>S
+picture g34
+fuzz 35 300 AAAAAAB^v<>^v<>S
+picture g35
+fuzz 36 300 AAAAAAB^v<>^v<>S
+picture g36
+every 60
+run 600 -
+picture z0
+fuzz 41 150 BBBBBBBA^v<>AAs
+picture h41
+fuzz 42 150 BBBBBBBA^v<>AAs
+picture h42
+fuzz 43 150 BBBBBBBA^v<>AAs
+picture h43
+fuzz 44 150 BBBBBBBA^v<>AAs
+picture h44
+fuzz 45 150 BBBBBBBA^v<>AAs
+picture h45
+fuzz 46 150 BBBBBBBA^v<>AAs
+picture h46
+fuzz 47 150 BBBBBBBA^v<>AAs
+picture h47
+fuzz 48 150 BBBBBBBA^v<>AAs
+picture h48
+fuzz 49 150 BBBBBBBA^v<>AAs
+picture h49
+fuzz 50 150 BBBBBBBA^v<>AAs
+picture h50
+fuzz 51 150 BBBBBBBA^v<>AAs
+picture h51
+fuzz 52 150 BBBBBBBA^v<>AAs
+picture h52
+save ivalice

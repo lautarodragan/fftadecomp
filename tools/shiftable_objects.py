@@ -24,6 +24,13 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def relative(path):
+    """Relative to the tree when inside it, so that a copy of the tree (a mod)
+    shares the cache and is checked against its own files."""
+    path = Path(path)
+    return str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
+
+
 def load_config():
     config = json.loads((ROOT / "config/completed-build.json").read_text())
     config["modules"].sort(key=lambda m: m["offset"])
@@ -60,7 +67,7 @@ class ObjectBuilder:
         note = self.cache / (sha(b"\0".join([
             self.common, self.compilers.get(profile, profile).encode(),
             json.dumps([module["source"], module.get("compiler_flags"),
-                        module.get("compiler_data_policy")], sort_keys=True).encode()])) + ".deps")
+                        module.get("compiler_data_policy")], sort_keys=True).encode()])) + ".inputs")
         if note.is_file():
             row = json.loads(note.read_text())
             entry = self.cache / (row["object"] + ".o")
@@ -68,7 +75,7 @@ class ObjectBuilder:
                 self.hits += 1
                 return entry.read_bytes()
         key, data, inputs = self._build(module, source)
-        text = json.dumps({"object": key, "inputs": [[str(p), self.file_hash(str(p))] for p in inputs]})
+        text = json.dumps({"object": key, "inputs": [[p, self.file_hash(p)] for p in map(relative, inputs)]})
         temporary = note.with_suffix(f".{os.getpid()}.{threading.get_ident()}")
         temporary.write_text(text)
         os.replace(temporary, note)
@@ -76,7 +83,7 @@ class ObjectBuilder:
 
     def file_hash(self, path):
         if path not in self.file_hashes:
-            p = Path(path)
+            p = ROOT / path
             self.file_hashes[path] = sha(p.read_bytes()) if p.is_file() else None
         return self.file_hashes[path]
 
