@@ -5,21 +5,13 @@
  * Score: 3113 instructions off (8832 bytes generated; branch_target 96,
  *   inserted_or_deleted 2588, opcode 153, register 238, register_and_slot 14,
  *   stack_slot 24)
- * Blocker: plain C, 702 instructions off by SCORE (per-case diff 340), 40
- *   bytes short (cases 6, 9 and 10 are 4, 8 and 30 bytes short; case 10's
- *   bytes are the original's extra `mov rX, r9` loads): what is left is one
- *   global register allocation order. The gcse pseudo for &program_index
- *   (refs 24, live length 534; it spans cases 6, 9 and 10) has priority
- *   4*24/534 = 0.180 and is allocated before case 10's FindPendingTarget
- *   source node (refs 3, length 17: 0.176), so it takes r7; in the original
- *   the node takes r7 first, &program_index r9 and the continuation-stack
- *   base sl. With LA_LEN 546+ on the pseudo (agbcc_diag, diagnosis only) the
- *   candidate gives 428, cases 6 and 10 exact and case 9 at 145 off (case 9's
- *   kind then needs r7 over the &action pseudo, see lane 55). The node's
- *   range holds gcse's two address copies (&action, &equipment), as the
- *   original's spill stores after FindActor show, and the case 6/9/10
- *   accesses are the same in number, so no source difference for the 12 insns
- *   of live length (or the one ref) is known yet
+ * Blocker: plain C, 492 instructions off by SCORE (per-case diff 195), 4
+ *   bytes short; cases 6 (3 off), 8 (5), 9 (145), 26 (4) and the
+ *   prologue/fade loop (38) differ, case 10 is exact. Case 9's main
+ *   difference: its kind needs r7 where the candidate spills it (sp+76) and
+ *   gives r7 to the &action pseudo (see lane 55); case 8 keeps `2 << 24`
+ *   unfolded in the original; case 26's table literal loads in a different
+ *   order; the fade loop's registers differ
  * Tried: 2026-12-31 (lane 37): the five unbound callees bound from the
  *   original's call sites (undone/bindings/080B5A08.s): AdvanceListSelection
  *   0x080B50F0, PendingArea 0x080B5920 (HasPendingEffectInTargetArea),
@@ -187,7 +179,16 @@
  *   GR_WATCH on the &program_index pseudo (6201), normal against LA_LEN 560:
  *   identical hard-register conflict sets before allocation and no earlier
  *   rival in r7 in either run, so the order is decided by priority alone (no
- *   conflict lever)
+ *   conflict lever); 2027-01-01 (lane 58): FindPendingTarget reads its source
+ *   node inside `do { source = record->primary; } while (0);` (loop depth
+ *   doubles the node's weighted refs, 3 -> 4 in case 10, so its priority
+ *   2*4/17 beats the &program_index pseudo's 4*24/536 and it takes r7, as in
+ *   the original, with &program_index in r9 and the stack base in sl) 702 ->
+ *   492 (per-case 340 -> 195; case 10 exact, case 6 23 -> 3); the same result
+ *   with the do/while only in case 10's call (a separate helper) or around
+ *   the whole case 10 call (948: every pseudo in the loop is reweighted). A
+ *   block-local `s8 *index_ref = &record->program_index` in case 10 (700: the
+ *   user pseudo has refs 19 over 382 insns and still outranks the node)
  * WIP-STATUS-END */
 typedef unsigned char u8;
 typedef signed char s8;
