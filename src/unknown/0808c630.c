@@ -44,7 +44,8 @@ typedef struct {
 typedef struct { u8 *rows[3]; } TileRows;
 
 extern InventoryPanel *data_03002818;
-extern u8 data_02003CB0[];
+/* The shared decode buffer, by address: both calls load it again. */
+#define ICON_BUFFER ((u8 *)0x02003CB0)
 extern u8 data_0600E1A0[];
 extern const TileRows data_081499C4;
 extern const TileRows data_081499D0;
@@ -73,6 +74,16 @@ extern void func_0808A604(u32 object, u32 animation);
 
 /* Original [0x0808C630, 0x0808C9C4), 916 bytes, 367 reachable instructions.
  * Draws item and ability names, animated job icons and ability-point costs. */
+static inline void DecodeIcon(void *const buffer, const u32 graphic)
+{
+    func_080CB9E0(buffer, graphic);
+}
+
+static inline void CopyIcon(const void *const buffer, void *const destination)
+{
+    func_0814186C(buffer, destination, 0x80);
+}
+
 void func_0808C630(u32 item)
 {
     GrantedAbilities list;
@@ -116,16 +127,8 @@ void func_0808C630(u32 item)
                     data_03002818->counts[i] = used;
                 data_03002818->destinations[i] = icons.rows[i];
                 graphic = list.entries[i].sources[0];
-                {
-                    void *buffer = data_02003CB0;
-                    __asm__("" : "+r"(buffer));
-                    func_080CB9E0(buffer, graphic);
-                }
-                {
-                    void *destination = icons.rows[i];
-                    const void *buffer = data_02003CB0;
-                    func_0814186C(buffer, destination, 0x80);
-                }
+                DecodeIcon(ICON_BUFFER, graphic);
+                CopyIcon(ICON_BUFFER, icons.rows[i]);
                 palette = func_080CBA14(list.entries[i].sources[0]);
                 func_0808B80C(6, func_0808B8E4(6, 1, 1, i * 4 + 7),
                               0x365 + i * 8, 4, palette << 12);

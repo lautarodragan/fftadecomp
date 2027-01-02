@@ -28298,7 +28298,7 @@
       "original_bytes": 916,
       "kind": "c",
       "source": "src/unknown/0808c630.c",
-      "source_sha256": "70c789189798c98e9e77bcbfec6555929310b1d204f1c9c2f5b9866c75f40ceb"
+      "source_sha256": "cdbdcd6df13517d104128aff59410afb54d685db13ff32e7462e6b77ff3359e6"
     },
     {
       "name": "CoreGlobal36_0008C9C4",
@@ -42513,7 +42513,7 @@
       "original_bytes": 276,
       "kind": "c",
       "source": "src/graphics/display/080d9f60.c",
-      "source_sha256": "c6f8b3501201d3e0b3030e66f6110aa716eb123498cf1bc221f39006acf6a494"
+      "source_sha256": "9e4d96f1bf85974ba58fc43f9b7f3dfb85175b14b2b5ad16ebb7d6fb90504ab1"
     },
     {
       "name": "RemainingBand43_000DA074",
@@ -54887,7 +54887,7 @@
       "original_bytes": 866,
       "kind": "c",
       "source": "src/battle/reaction-eligibility/0812e6e0.c",
-      "source_sha256": "7d3107f2ecbf14f7db9e54a662bbc3483de57a47f320c7b9c2c8346f24e6db58",
+      "source_sha256": "1a21faa2d8cebce99dff58d33839a17c2702380b7ee6812d1275fa558ea4e8d2",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -76900,7 +76900,7 @@
     },
     {
       "path": "src/battle/reaction-eligibility/0812e6e0.c",
-      "sha256": "7d3107f2ecbf14f7db9e54a662bbc3483de57a47f320c7b9c2c8346f24e6db58"
+      "sha256": "1a21faa2d8cebce99dff58d33839a17c2702380b7ee6812d1275fa558ea4e8d2"
     },
     {
       "path": "src/battle/reaction-eligibility/0812ea44.c",
@@ -77920,7 +77920,7 @@
     },
     {
       "path": "src/graphics/display/080d9f60.c",
-      "sha256": "c6f8b3501201d3e0b3030e66f6110aa716eb123498cf1bc221f39006acf6a494"
+      "sha256": "9e4d96f1bf85974ba58fc43f9b7f3dfb85175b14b2b5ad16ebb7d6fb90504ab1"
     },
     {
       "path": "src/graphics/display/080ed308.c",
@@ -87848,7 +87848,7 @@
     },
     {
       "path": "src/unknown/0808c630.c",
-      "sha256": "70c789189798c98e9e77bcbfec6555929310b1d204f1c9c2f5b9866c75f40ceb"
+      "sha256": "cdbdcd6df13517d104128aff59410afb54d685db13ff32e7462e6b77ff3359e6"
     },
     {
       "path": "src/unknown/0808c9c4.c",

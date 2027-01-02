@@ -18,200 +18,156 @@ s32 EvaluateBattleTargetGeometry(void *,u8,u8,u8,u8,u16,u8) __asm__("ReactionPol
 u32 ReadUnitField(void *,u32) __asm__("RetailCall_080c7ea4");
 
 
+#define UNIT_X(unit) (((u8 *)(unit))[246])
+#define UNIT_Y(unit) (((u8 *)(unit))[247])
+
+/* The two held items of a unit, stored at items. */
+static inline void ReadHeldItems(void *unit, u16 *items)
+{
+ GetEquipmentItemsForUnit(unit, items);
+}
+
 u32 CanApplyBattleReaction(void *actor, void *target, u16 action, u16 reaction)
 {
- /* These adjacent four-byte OUT objects preserve the original frame domain.
-  * More than two qualifying items per collector is not proved safe. */
- EquipmentOutputs equipment;
- u32 accepted_value;
- u32 blocked_value;
+ u16 actor_items[2];
+ u16 target_items[2];
+
  if (actor == target)
-  goto rejected;
- __asm__("" : "+r" (actor));
- GetEquipmentItemsForUnit(actor, equipment.actor);
- {
-  void *equipment_unit = target;
-  __asm__("" : "+r" (equipment_unit));
-  GetEquipmentItemsForUnit(equipment_unit, equipment.target);
- }
+  return 0;
+ ReadHeldItems(actor, actor_items);
+ ReadHeldItems(target, target_items);
  if (action == 0x109)
-  goto rejected;
+  return 0;
  switch (reaction) {
  case 1:
  case 2:
  case 3:
-  if ((u8)IsUnitStateEABit5Set(target) != 0 && reaction == 2)
-   goto rejected;
-  if ((u8)IsUnitStateE8Bit7Set(target) != 0 && reaction == 3)
-   goto rejected;
-  if ((u8)UnitStateE8HasBit1(target) != 0 && reaction == 1)
-   goto rejected;
+  if ((u8)IsUnitStateEABit5Set(target) && reaction == 2)
+   break;
+  if ((u8)IsUnitStateE8Bit7Set(target) && reaction == 3)
+   break;
+  if ((u8)UnitStateE8HasBit1(target) && reaction == 1)
+   break;
   if (action != 0 && GetAbilityProperty(action, 17) != 0)
-   goto rejected;
-  if ((u8)TestActionSimulationFeasible(actor, target, action) == 0)
-   goto rejected;
-  if (action == 0x120)
-   goto accepted;
-  if (EvaluateBattleActionEffectValue(actor, target, action, equipment.actor[0], 0, 2) <= 0)
-   goto rejected;
-  goto accepted;
- case 4:
-  {
-   u32 actor_status_bit15;
-   u32 target_status_bit15;
-   if (action == 0)
-    goto rejected;
-   actor_status_bit15 = UnitField27HasBit15(actor);
-   target_status_bit15 = UnitField27HasBit15(target);
-   if ((u8)actor_status_bit15 == (u8)target_status_bit15)
-    goto rejected;
-   accepted_value = GetAbilityProperty(action, 27);
-   goto nonzero_result;
-  }
+   break;
+  if (!(u8)TestActionSimulationFeasible(actor, target, action))
+   break;
+  if (action == 0x120 || EvaluateBattleActionEffectValue(actor, target, action, actor_items[0], 0, 2) > 0)
+   return 1;
+  break;
+ case 4: {
+  u32 actor_status;
+  u32 target_status;
+
+  if (action == 0)
+   break;
+  actor_status = UnitField27HasBit15(actor);
+  target_status = UnitField27HasBit15(target);
+  if ((u8)actor_status == (u8)target_status)
+   break;
+  if (GetAbilityProperty(action, 27) == 0)
+   break;
+  return 1;
+ }
  case 5:
   if (action != 0)
-   goto rejected;
-accepted:
+   break;
   return 1;
- case 6:
-  {
-   u8 category;
-  if (equipment.actor[0] == 0)
-   goto rejected;
-  category = (u8)GetItemProperty(equipment.actor[0], 3);
-  if ((u8)(category - 13) > 1)
-   goto rejected;
+ case 6: {
+  u8 category;
+
+  if (actor_items[0] == 0)
+   return 0;
+  category = GetItemProperty(actor_items[0], 3);
+  if (category != 13 && category != 14)
+   return 0;
   if (action == 0)
-   goto accepted;
+   return 1;
   if (GetAbilityProperty(action, 3) == 0)
-   goto rejected;
-  blocked_value = GetAbilityProperty(action, 17);
-  if (blocked_value == 0) {
-   __asm__ __volatile__(".L_reaction_case6_accept:");
-   goto accepted;
-  }
-  goto rejected;
-  }
+   return 0;
+  if (GetAbilityProperty(action, 17) != 0)
+   return 0;
+  return 1;
+ }
  case 7:
   if (action != 0)
-   goto rejected;
-  {
-   u32 target_x, target_y, actor_x;
-   target_x = ((u8 *)target)[246];
-   target_y = ((u8 *)target)[247];
-   actor_x = ((u8 *)actor)[246];
-   __asm__ __volatile__("" : : "r" (actor_x));
-   accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
-                                 ((u8 *)actor)[247],
-                                 ({ u16 *target_items = equipment.target;
-                                    __asm__("" : "+l" (target_items));
-                                    target_items[0]; }), 1);
-  }
-  goto nonzero_result;
+   break;
+  if (EvaluateBattleTargetGeometry(target, UNIT_X(target), UNIT_Y(target), UNIT_X(actor), UNIT_Y(actor), target_items[0], 1) == 0)
+   break;
+  return 1;
  case 8:
  case 10:
   if (action != 0) {
    if (GetAbilityProperty(action, 29) == 0)
-    goto rejected;
+    break;
    if (GetAbilityProperty(action, 17) != 0)
-    goto rejected;
+    break;
   }
   if (actor == target)
-   goto rejected;
-  {
-   u32 target_x, target_y, actor_x;
-   target_x = ((u8 *)target)[246];
-   target_y = ((u8 *)target)[247];
-   actor_x = ((u8 *)actor)[246];
-   __asm__ __volatile__("" : : "r" (actor_x));
-   accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
-                                 ((u8 *)actor)[247],
-                                 ({ u16 *target_items = equipment.target;
-                                    __asm__("" : "+l" (target_items));
-                                    target_items[0]; }), 1);
-   __asm__("" : "+r" (accepted_value));
-  }
-  goto nonzero_result;
+   break;
+  if (EvaluateBattleTargetGeometry(target, UNIT_X(target), UNIT_Y(target), UNIT_X(actor), UNIT_Y(actor), target_items[0], 1) == 0)
+   break;
+  return 1;
  case 9:
   if (action != 0)
-   goto rejected;
-  if (GetItemProperty(equipment.actor[0], 3) - 13 > 1)
-   goto rejected;
-  {
-   u32 target_x, target_y, actor_x;
-   target_x = ((u8 *)target)[246];
-   target_y = ((u8 *)target)[247];
-   actor_x = ((u8 *)actor)[246];
-   __asm__ __volatile__("" : : "r" (actor_x));
-   accepted_value = EvaluateBattleTargetGeometry(target, target_x, target_y, actor_x,
-                                 ((u8 *)actor)[247], equipment.actor[0], 1);
-   __asm__("" : "+r" (accepted_value));
-  }
-  goto nonzero_result;
+   break;
+  if (GetItemProperty(actor_items[0], 3) - 13 > 1)
+   break;
+  if (EvaluateBattleTargetGeometry(target, UNIT_X(target), UNIT_Y(target), UNIT_X(actor), UNIT_Y(actor), actor_items[0], 1) == 0)
+   break;
+  return 1;
  case 11:
   if (action == 0)
-   goto rejected;
+   break;
   if (GetAbilityProperty(action, 17) != 0)
-   goto rejected;
-  accepted_value = GetAbilityProperty(action, 26);
-  goto nonzero_result;
+   break;
+  if (GetAbilityProperty(action, 26) == 0)
+   break;
+  return 1;
  case 12:
   if (action != 0) {
    if (GetAbilityProperty(action, 29) == 0)
-    goto rejected;
+    break;
    if (GetAbilityProperty(action, 17) != 0)
-    goto rejected;
+    break;
   }
-  if ((u8)TestActionSimulationFeasible(actor, target, action) == 0)
-   goto rejected;
-  if (EvaluateBattleActionEffectValue(actor, target, action, equipment.actor[0], 0, 2) <= 0)
-   goto rejected;
-  blocked_value = IsUnitStateE8Bit2Set(target) << 24;
-  goto zero_result;
+  if (!(u8)TestActionSimulationFeasible(actor, target, action))
+   break;
+  if (EvaluateBattleActionEffectValue(actor, target, action, actor_items[0], 0, 2) <= 0)
+   break;
+  if ((u8)IsUnitStateE8Bit2Set(target))
+   break;
+  return 1;
  case 13:
   if (ReadUnitField(target, 21) == 0)
-   goto rejected;
-  if (EvaluateBattleActionEffectValue(actor, target, action, equipment.actor[0], 0, 2) <= 0)
-   goto rejected;
+   break;
+  if (EvaluateBattleActionEffectValue(actor, target, action, actor_items[0], 0, 2) <= 0)
+   break;
   if (action == 0)
-   goto accepted;
+   return 1;
   if (GetAbilityProperty(action, 17) != 0)
-   goto rejected;
-  if ((u8)TestActionSimulationFeasible(actor, target, action) == 0)
-   goto rejected;
-  goto accepted;
-nonzero_result:
-  if (accepted_value == 0)
-   goto rejected;
-  goto accepted;
+   break;
+  if (!(u8)TestActionSimulationFeasible(actor, target, action))
+   break;
+  return 1;
  case 14:
-  {
-   u32 rejected_state = (u8)IsUnitStateE8Bit3Set(target);
-   if (rejected_state != 0)
-    goto rejected;
-   if ((u8)TestActionSimulationFeasible(actor, target, action) == 0)
-    goto rejected;
-   if (EvaluateBattleActionEffectValue(actor, target, action, equipment.actor[0], rejected_state, 2) <= 0)
-    goto rejected;
-   if (action == 0)
-    goto accepted;
-   if (GetAbilityProperty(action, 17) != 0)
-    goto rejected;
-   goto accepted;
-  }
+  if ((u8)IsUnitStateE8Bit3Set(target))
+   break;
+  if (!(u8)TestActionSimulationFeasible(actor, target, action))
+   break;
+  if (EvaluateBattleActionEffectValue(actor, target, action, actor_items[0], 0, 2) <= 0)
+   break;
+  if (action != 0 && GetAbilityProperty(action, 17) != 0)
+   break;
+  return 1;
  case 15:
   if (action == 0)
-   goto rejected;
+   break;
   if (GetAbilityProperty(action, 28) == 0)
-   goto rejected;
-  blocked_value = GetAbilityProperty(action, 17);
-zero_result:
-  if (blocked_value != 0)
-   goto rejected;
-  goto accepted;
- default:
-  goto rejected;
+   break;
+  if (GetAbilityProperty(action, 17) != 0)
+   break;
+  return 1;
  }
-rejected:
  return 0;
 }
