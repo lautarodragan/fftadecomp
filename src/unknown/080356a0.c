@@ -29,8 +29,8 @@ struct Options080356A0 {
 };
 
 extern struct State080356A0 *g_state_03002810;
-extern void func_08017D18(u8 *, u32);
-extern void func_08017E28(u8 *);
+extern void SetListCursorFlags(u8 *, u32);
+extern void UpdateScrollArrowFlags(u8 *);
 
 /* Target: [0x080356A0, 0x08035720), 128 bytes, 54 instructions. */
 u8 func_080356A0(s32 index, u8 requested)
@@ -38,22 +38,22 @@ u8 func_080356A0(s32 index, u8 requested)
     u8 previous = g_state_03002810->records[index].current;
     s32 mode = requested;
 
-    func_08017D18(g_state_03002810->records[index].first, mode);
+    SetListCursorFlags(g_state_03002810->records[index].first, mode);
     switch (mode) {
     case 0:
     case 1:
-        func_08017D18(g_state_03002810->records[index].second, 0);
+        SetListCursorFlags(g_state_03002810->records[index].second, 0);
         break;
     case 3:
     {
         u32 option;
         u32 address;
         struct Options080356A0 *options;
-        func_08017E28(g_state_03002810->records[index].second);
+        UpdateScrollArrowFlags(g_state_03002810->records[index].second);
         address = index * sizeof(struct Record080356A0) + (u32)g_state_03002810;
         options = (struct Options080356A0 *)(address + 0xa00);
         option = options->option;
-        func_08017D18(g_state_03002810->records[index].second,
+        SetListCursorFlags(g_state_03002810->records[index].second,
                      option);
         break;
     }

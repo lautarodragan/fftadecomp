@@ -10,11 +10,11 @@ extern const u8 NativeMenuDescriptorTemplate[];
 extern NativeLayerWorkspace NativeMenuLayer;
 extern u32 DecodeNativeMenuAsset(void *,const void *) asm("RetailCall_0800543c");
 extern void CopyNativeMenuHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
-extern u16 NormalizeNativeMenuDescriptor(void *) asm("RetailCall_08013b50");
+extern u16 SizeWindowForText(void *);
 extern void *AllocateNativeMenuBlock(u32) asm("RetailCall_08005b28");
-extern void InitializeNativeMenuWindow(void *,u8,u8,u8,u8,u16,u16,u16,u8) asm("RetailCall_08017490");
-extern void BindNativeMenuWindowBuffers(void *,void *) asm("RetailCall_08016bd8");
-extern void ClearNativeMenuWindowText(void *,u16) asm("RetailCall_08013a88");
+extern void InitializeWindowOnDefaultLayers(void *,u8,u8,u8,u8,u16,u16,u16,u8);
+extern void SaveWindowBackground(void *,void *);
+extern void ClearTextTiles(void *,u16);
 void InitializeNativeDescriptorMenu(u8 *) asm("RemainingCore48_00066C98");
 void InitializeNativeDescriptorMenu(u8 *context)
 {
@@ -26,12 +26,12 @@ void InitializeNativeDescriptorMenu(u8 *context)
     asset += 5888;
     CopyNativeMenuHalfwords(asset,NativeMenuLayer.buffer+18912,32);
     NativeDescriptorCopy(descriptor,NativeMenuDescriptorTemplate,16);
-    NormalizeNativeMenuDescriptor(descriptor);
+    SizeWindowForText(descriptor);
     *(void **)(context+188)=AllocateNativeMenuBlock(468);
-    InitializeNativeMenuWindow(window,descriptor[0],descriptor[1],descriptor[2],descriptor[3],
+    InitializeWindowOnDefaultLayers(window,descriptor[0],descriptor[1],descriptor[2],descriptor[3],
         *(u16 *)(descriptor+6),13,3,11);
-    BindNativeMenuWindowBuffers(window,context+192);
-    ClearNativeMenuWindowText(NativeMenuLayer.buffer+
+    SaveWindowBackground(window,context+192);
+    ClearTextTiles(NativeMenuLayer.buffer+
         (((u32)*(u16 *)(descriptor+14)+256)<<5),104);
     {
         struct MenuHead *head=(struct MenuHead *)context;

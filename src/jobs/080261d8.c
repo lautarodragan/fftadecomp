@@ -7,7 +7,7 @@ extern u32 Call_080c9540(u32);
 extern u32 Call_08025fdc(u32);
 extern u32 Call_08025f8c(u32);
 extern u32 Call_080c95a8(u32);
-extern u32 Call_080161bc(const void *);
+extern u32 GetTextWidthInTiles(const void *);
 extern u32 Call_080260e0(void *, u16 *);
 extern u32 Call_080c8240(void *);
 extern u32 Call_080cd4c0(void *);
@@ -47,7 +47,7 @@ extern const struct PropertyRow gPropertyBytes_08527244[];
 #define SCENE gContextSlot_0200F438
 #define UPDATE_MAXIMUM(number) \
     { \
-        u32 width = (u16)Call_080161bc(gItemWords_085567F0[ \
+        u32 width = (u16)GetTextWidthInTiles(gItemWords_085567F0[ \
             ((const struct PropertyRow *)(4 * (number) + (u32)gPropertyBytes_08527244))->name]); \
         if (width > maximum) \
             maximum = width; \

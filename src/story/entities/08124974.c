@@ -14,7 +14,7 @@
 #include "ffta/types.h"
 
 /* 0x08017514 - 18 bytes - MATCH */
-void func_08017514(u8 *p, u8 a, u8 b, u8 c, u8 d);
+void SetRectangle(u8 *p, u8 a, u8 b, u8 c, u8 d);
 
 /* 0x080112D4 - 20 bytes - MATCH
  * The three fields are at +0x32, +0x34, +0x36.  What lives in front of them is
@@ -26,7 +26,7 @@ typedef struct {
     s16 x, y, z;
 } Vec3;
 
-void func_080112D4(Vec3 *src, s16 *a, s16 *b, s16 *c);
+void GetSpriteScale(Vec3 *src, s16 *a, s16 *b, s16 *c);
 
 /* 0x08006ADC - 26 bytes - MATCH
  * The two pointers are at +8 and +0xC, so eight bytes precede them; again the
@@ -51,7 +51,7 @@ typedef struct {
     u16 fields[3];
 } Struct08011040;
 
-u8 func_08011040(Struct08011040 *source, u16 *first, u16 *second, u16 *third);
+u8 GetSpritePosition(Struct08011040 *source, u16 *first, u16 *second, u16 *third);
 
 typedef struct {
     u32 first;
@@ -60,8 +60,8 @@ typedef struct {
     u16 flags;
 } Struct08017AC4;
 
-void func_08017AC4(Struct08017AC4 *state, u32 first, u32 second);
-void func_0801E68C(u32 *first, u32 *second, u32 *third);
+void SetListRowPaletteCallback(Struct08017AC4 *state, u32 first, u32 second);
+void GetMapVram(u32 *first, u32 *second, u32 *third);
 
 /* 0x080DBD5C - a s16 triple at +8; same shape as the +0x1e one, different
  * struct, so its own type rather than a shared one. */
@@ -184,7 +184,7 @@ typedef struct {
 } CoordinateList;
 
 CoordinateList *func_08121C58(u8 selector);
-u8 func_0801CC18(u8 x, u8 y);
+u8 GetCellHeight(u8 x, u8 y);
 
 void func_08124974(u8 start_x, u8 start_y, u8 end_x, u8 end_y, u8 selector)
 {
@@ -200,7 +200,7 @@ void func_08124974(u8 start_x, u8 start_y, u8 end_x, u8 end_y, u8 selector)
                 list->count++;
                 entry->x = start_x;
                 entry->y = coordinate;
-                entry->mapValue = func_0801CC18(entry->x, entry->y);
+                entry->mapValue = GetCellHeight(entry->x, entry->y);
                 entry->unknown_03 = 0;
             }
         } else {
@@ -209,7 +209,7 @@ void func_08124974(u8 start_x, u8 start_y, u8 end_x, u8 end_y, u8 selector)
                 list->count++;
                 entry->x = start_x;
                 entry->y = coordinate;
-                entry->mapValue = func_0801CC18(entry->x, entry->y);
+                entry->mapValue = GetCellHeight(entry->x, entry->y);
                 entry->unknown_03 = 0;
             }
         }
@@ -220,7 +220,7 @@ void func_08124974(u8 start_x, u8 start_y, u8 end_x, u8 end_y, u8 selector)
                 list->count++;
                 entry->x = coordinate;
                 entry->y = start_y;
-                entry->mapValue = func_0801CC18(entry->x, entry->y);
+                entry->mapValue = GetCellHeight(entry->x, entry->y);
                 entry->unknown_03 = 0;
             }
         } else {
@@ -229,7 +229,7 @@ void func_08124974(u8 start_x, u8 start_y, u8 end_x, u8 end_y, u8 selector)
                 list->count++;
                 entry->x = coordinate;
                 entry->y = start_y;
-                entry->mapValue = func_0801CC18(entry->x, entry->y);
+                entry->mapValue = GetCellHeight(entry->x, entry->y);
                 entry->unknown_03 = 0;
             }
         }

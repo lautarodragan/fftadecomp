@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global Activate
-.thumb_set Activate, 0x08011199
 .global Aux
 .thumb_set Aux, 0x080dfd8d
 .global Blend

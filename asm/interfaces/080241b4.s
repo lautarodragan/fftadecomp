@@ -2,42 +2,30 @@
 .thumb
 .global ApplyNode
 .thumb_set ApplyNode, 0x0809836d
-.global BeginEnter
-.thumb_set BeginEnter, 0x0801db3d
-.global BeginExit
-.thumb_set BeginExit, 0x0801ae35
-.global CallbackA
-.thumb_set CallbackA, 0x0801a519
+.global StartBackdrop
+.thumb_set StartBackdrop, 0x0801db3d
+.global CloseMap
+.thumb_set CloseMap, 0x0801ae35
+.global UpdateMap
+.thumb_set UpdateMap, 0x0801a519
 .global CallbackB
 .thumb_set CallbackB, 0x0802321d
 .global ChoiceMask
 .thumb_set ChoiceMask, 0x080035a9
-.global ClearAssets
-.thumb_set ClearAssets, 0x0801db3d
 .global CpuSet
 .thumb_set CpuSet, 0x0814186d
 .global FindNode
 .thumb_set FindNode, 0x08099561
 .global FinishAssets
 .thumb_set FinishAssets, 0x08022e59
-.global FinishExit
-.thumb_set FinishExit, 0x0801db79
 .global GetActor
 .thumb_set GetActor, 0x08096d7d
-.global GetChoices
-.thumb_set GetChoices, 0x0801e611
-.global InitializeScene
-.thumb_set InitializeScene, 0x0801a101
+.global SelectMap
+.thumb_set SelectMap, 0x0801a101
 .global PollAssets
 .thumb_set PollAssets, 0x08022045
-.global PollEnter
-.thumb_set PollEnter, 0x0801ae11
-.global PollExit
-.thumb_set PollExit, 0x0801ae49
-.global PollPrimary
-.thumb_set PollPrimary, 0x0801e649
-.global PollSecondary
-.thumb_set PollSecondary, 0x0801e659
+.global IsMapClosed
+.thumb_set IsMapClosed, 0x0801ae49
 .global PollTransition
 .thumb_set PollTransition, 0x08022d49
 .global PollTransitionOut

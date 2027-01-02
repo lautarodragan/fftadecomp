@@ -52,14 +52,14 @@ extern u8 data_0600B400[];
 extern u16 gLawCards[];
 extern u32 CountLawCards(void);
 extern void func_0814186C(const void *, void *, u32);
-extern void func_08016210(void *, const void *, u16, u16);
+extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
 extern void func_08053E4C(MenuList *, void *, u16, u8, u8);
 extern void func_08053DE8(MenuList *, const u16 *);
 extern u8 func_080543CC(MenuList *, u8);
 extern void func_080543DC(MenuCursor *, u8);
-extern void func_08015D58(void *, MenuCallback, MenuCallback);
-extern void func_08017E80(void *);
-extern void func_08017F04(void *);
+extern void InitializeMenuCursors(void *, MenuCallback, MenuCallback);
+extern void DrawListCursor(void *);
+extern void DrawScrollArrows(void *);
 extern void func_080534F4(void);
 
 /* Complete owner: 0x08053348..0x080534F4, 428 bytes. */
@@ -83,7 +83,7 @@ void func_08053348(u16 position, u16 row)
     state = data_0200F428;
     window = state->window;
     resource = (u8 *)state + 0xD64;
-    func_08016210(window, resource,
+    InitializeMenuListForWindow(window, resource,
                   (s32)((u32)data_0600B400 - (u32)data_030008B0.tiles) / 32,
                   state->count);
     list->position = position;
@@ -99,9 +99,9 @@ void func_08053348(u16 position, u16 row)
     func_08053DE8(list, gLawCards);
     data_0200F428->selected = func_080543CC(&data_0200F428->list, row);
     if (data_0200F428->count <= 4)
-        func_08015D58(data_0200F428->window, func_08017E80, 0);
+        InitializeMenuCursors(data_0200F428->window, DrawListCursor, 0);
     else
-        func_08015D58(data_0200F428->window, func_08017E80, func_08017F04);
+        InitializeMenuCursors(data_0200F428->window, DrawListCursor, DrawScrollArrows);
     func_080543DC(&data_0200F428->cursor, row);
     func_080534F4();
 }

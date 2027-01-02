@@ -44,7 +44,7 @@ extern void func_080E0608(InterpolationState *state, s16 start, s16 end,
 extern void func_080E064C(InterpolationState *state);
 extern u8 func_080E0690(InterpolationState *state);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
-extern void func_08011428(void *object);
+extern void RemoveSprite(void *object);
 
 void func_081130B8(Record081130B8 *records, u8 count)
 {
@@ -82,17 +82,17 @@ void func_081130B8(Record081130B8 *records, u8 count)
                         records[index].y.current + records[index].delta_y,
                         records[index].duration_y);
             }
-            func_08011040(records[index].object, &x, &y, &z);
+            GetSpritePosition(records[index].object, &x, &y, &z);
             /* Two culling rules with one removal in the ROM: the block at
              * 0x081131FA is entered from the left/bottom tests (0x081131E2,
              * 0x081131EA) and from the right/top-in-mode test (0x081131F8),
              * and addresses the record through r4 from 0x081131C4 on every
              * entry. */
             if ((s16)x < -8 || (s16)y > 167) {
-                func_08011428(records[index].object);
+                RemoveSprite(records[index].object);
                 records[index].object = 0;
             } else if (((s16)x > 247 || (s16)y < -8) && records[index].mode) {
-                func_08011428(records[index].object);
+                RemoveSprite(records[index].object);
                 records[index].object = 0;
             }
         }

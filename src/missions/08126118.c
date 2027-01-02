@@ -82,12 +82,12 @@ extern u8 data_06008000[];
 extern void func_08000B20(RequestNode08126118 *entry, u16 first, void *second, u16 count);
 extern void func_08000B68(RequestNode08126118 *entry, u32 first, void *second, u16 count);
 extern void func_08006BE0(TableSlot08126118 *table, u8 index);
-extern void func_0801174C(void *, u32, u32, void *, void *, u32, u32,
+extern void StartDialog(void *, u32, u32, void *, void *, u32, u32,
                           u32, u32, u32);
-extern u16 func_08011860(void);
-extern void func_0801339C(u16 value);
-extern void func_0801DB78(void);
-extern void func_0801E458(u8, u8, u8, s16, s16, void *, void *);
+extern u16 UpdateDialog(void);
+extern void SetDialogConfirmKeys(u16 value);
+extern void StopBackdrop(void);
+extern void SetUpBackground(u8, u8, u8, s16, s16, void *, void *);
 extern void func_0802292C(u32 value);
 extern void func_080231C0(void);
 extern void *func_08121B64(u32 size);
@@ -113,7 +113,7 @@ s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
         state->owner = task->owner;
         state->first = task->first;
         state->second = task->second;
-        func_0801DB78();
+        StopBackdrop();
         func_081452F4();
         func_08148540();
         func_0802292C(2);
@@ -142,8 +142,8 @@ s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
         func_08006BE0(&data_03002710, 7);
         data_030027E0.index = 0;
         func_08006BE0(&data_030027E0, 0);
-        func_0801E458(2, 0, 0, 0, 0, data_06008000, data_06005800);
-        func_0801E458(3, 0, 0, 0, 0, data_06008000, data_06005000);
+        SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
+        SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
         task->phase = 0x101;
         break;
     case 0x101:
@@ -152,13 +152,13 @@ s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
         break;
     case 0x102:
         state->window = func_08121B64(0xA04);
-        func_0801174C(state->window, 1, 0x24, &data_030008B0, &data_03000990,
+        StartDialog(state->window, 1, 0x24, &data_030008B0, &data_03000990,
                       2, 2, 0x18, 4, 0x3a0);
-        func_0801339C(2);
+        SetDialogConfirmKeys(2);
         task->phase = 0x103;
         break;
     case 0x103:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_08145798();
             func_081452F4();
             state->timer = 0x40;

@@ -1,9 +1,9 @@
 typedef unsigned char u8;
-extern void ApplyMenuContent(unsigned,unsigned);
-extern void SetMenuContentClass(unsigned);
+extern void ChangeDialogText(unsigned,unsigned);
+extern void SetDialogConfirmKeys(unsigned);
 
 void ApplyClassifiedMenuContent(u8 content) {
- ApplyMenuContent(4,content);
+ ChangeDialogText(4,content);
  switch(content) {
  case 64:
  case 67:
@@ -13,7 +13,7 @@ void ApplyClassifiedMenuContent(u8 content) {
  case 83:
  case 85:
  case 86:
-  SetMenuContentClass(2);break;
+  SetDialogConfirmKeys(2);break;
  case 65:
  case 66:
  case 69:

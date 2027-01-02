@@ -20,7 +20,7 @@ extern void *GetContentConsumerContext(void) __asm__("func_08096D7C");
 extern s32 CollectBattleUnitRecordAddresses(void *context, BattleUnitRecordEntry **entries) __asm__("func_08099CDC");
 extern u8 UnitField27HasBit15(void *unit) __asm__("func_080C8240");
 extern u8 LoadUnitRecordSlot(void *unit, u8 mode) __asm__("func_080CB65C");
-extern void RefreshScenePaletteSelection(void) __asm__("func_0801AECC");
+extern void ReloadMapPalette(void);
 
 void ReloadBattleUnitRecordSlotsAndPalette(void) __asm__("func_08023130");
 void ReloadBattleUnitRecordSlotsAndPalette(void)
@@ -36,5 +36,5 @@ void ReloadBattleUnitRecordSlotsAndPalette(void)
 
         LoadUnitRecordSlot(unit, UnitField27HasBit15(unit) == 0);
     }
-    RefreshScenePaletteSelection();
+    ReloadMapPalette();
 }

@@ -5,11 +5,11 @@ typedef struct {u8 prefix[17];s8 index;} IndexView;
 extern u16 gInput[] asm("Input");
 extern u8 *gOwner asm("Owner");
 extern void AcknowledgeInput(void *) asm("RetailCall_080023d0");
-extern u32 GetSelection(void *,int) asm("RetailCall_08017b68");
-extern u32 GetEnd(void *) asm("RetailCall_08017be8");
-extern u32 GetCount(void *) asm("RetailCall_08017b50");
-extern void SetRowStyle(void *,int,u32) asm("RetailCall_08017af4");
-extern u32 CanWrap(void *,u32) asm("RetailCall_08017a90");
+extern u32 GetListIndex(void *,int);
+extern u32 GetLastListIndex(void *);
+extern u32 CountVisibleListRows(void *);
+extern void SetListRowPalette(void *,int,u32);
+extern u32 CanScrollList(void *,u32);
 extern void FastStep(void *,u32) asm("RetailCall_0805f774");
 extern void Step(void *,u32,int,u32) asm("RetailCall_0805f708");
 extern void Sound(u32) asm("RetailCall_08141540");
@@ -26,15 +26,15 @@ u32 UpdateRepeatSelection(u8 *object) {
   AcknowledgeInput(gInput);
   if(held&512) {FastStep(object,128);return 1;}
   index=view->index;
-  current=GetSelection(data,index);
-  if(current<(s16)GetEnd(data))SetRowStyle(data,index,255);
+  current=GetListIndex(data,index);
+  if(current<(s16)GetLastListIndex(data))SetListRowPalette(data,index,255);
   next=(s8)(index+1);
-  if(next<(u16)GetCount(data)) {
+  if(next<(u16)CountVisibleListRows(data)) {
    if((s8)object[1]>1)Sound(109);
    Step(object,128,next,0);
    return 1;
   }
-  if((u8)CanWrap(data,128)) {
+  if((u8)CanScrollList(data,128)) {
    Sound(109);Step(object,128,next,1);gOwner[22]=5;return 2;
   }
  } else if(repeat&64) {
@@ -43,14 +43,14 @@ u32 UpdateRepeatSelection(u8 *object) {
   AcknowledgeInput(gInput);
   if(held&512) {FastStep(object,64);return 1;}
   index=view->index;
-  if((u16)GetSelection(data,index))SetRowStyle(data,index,255);
+  if((u16)GetListIndex(data,index))SetListRowPalette(data,index,255);
   next=(s8)(index-1);
   if(next>=0) {
    if((s8)object[1]>1)Sound(109);
    Step(object,64,next,0);
    return 1;
   }
-  if((u8)CanWrap(data,64)) {
+  if((u8)CanScrollList(data,64)) {
    Sound(109);Step(object,64,next,1);gOwner[22]=5;return 2;
   }
  }

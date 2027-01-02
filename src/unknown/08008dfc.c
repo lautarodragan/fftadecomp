@@ -22,18 +22,18 @@ typedef struct {
     Control08008DFC control;
 } State08008DFC;
 
-u8 func_08017180(Control08008DFC *control);
-u16 func_080161A0(u8 column, u8 row, u8 stride);
+u8 UpdateWindow(Control08008DFC *control);
+u16 GetTilemapIndex(u8 column, u8 row, u8 stride);
 
 u16 func_08008DFC(u32 context)
 {
     Control08008DFC *control = &(*(State08008DFC **)ADDRESS_02009188)->control;
-    u8 complete = func_08017180(control);
+    u8 complete = UpdateWindow(control);
 
     if (complete) {
         s32 count = control->width - 2;
         u16 *destination = control->tiles +
-            func_080161A0(control->column + 1, control->row + 14, 32);
+            GetTilemapIndex(control->column + 1, control->row + 14, 32);
         s32 index;
 
         for (index = 0; index < count; index++)

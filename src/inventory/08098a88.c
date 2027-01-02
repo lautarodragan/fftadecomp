@@ -25,11 +25,11 @@ static inline s32 can_stop(Actor *actor, s8 x, s8 y, u8 range)
 }
 
 extern u32 func_08149368(const void *grid);
-extern u8 func_0801D8B8(void);
-extern void func_0801D938(void);
+extern u8 IsRangeOverlayReady(void);
+extern void ClearRangeOverlay(void);
 extern s32 func_080CA3EC(const void *unit);
-extern void func_0801D624(u8 x, u8 y, u8 mode);
-extern void func_0801D918(void);
+extern void MarkRangeCell(u8 x, u8 y, u8 mode);
+extern void RequestRangeRedraw(void);
 
 /* 0x08099FB0 derives the range from the unit before checking the tile. */
 static inline s32 reachable(Actor *actor, s8 x, s8 y)
@@ -42,13 +42,13 @@ s32 func_08098A88(Actor *actor)
 {
     s32 x, y;
 
-    if (!func_08149368(actor->grid) || !func_0801D8B8())
+    if (!func_08149368(actor->grid) || !IsRangeOverlayReady())
         return 0;
     switch (actor->phase) {
     case 0:
         /* The setup arm reads display readiness again at 0x08098AB6. */
-        if (func_0801D8B8()) {
-            func_0801D938();
+        if (IsRangeOverlayReady()) {
+            ClearRangeOverlay();
             actor->phase = 1;
             return 0;
         }
@@ -58,12 +58,12 @@ s32 func_08098A88(Actor *actor)
             for (x = 0; x < 16; x++) {
                 if (reachable(actor, x, y)
                     && !object_at(actor->scene, x, y))
-                    func_0801D624(x, y, 1);
+                    MarkRangeCell(x, y, 1);
             }
         }
         actor->phase = 2;
         actor->range = (u32)func_080CA3EC(actor->unit) / 10;
-        func_0801D918();
+        RequestRangeRedraw();
         return 0;
     }
     return 1;

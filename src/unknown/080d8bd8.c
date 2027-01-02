@@ -8,10 +8,10 @@ struct RecordGridPosition {
     s8 row;
 };
 extern const struct RecordGridPosition *GetRecordPositionReference(const void *record);
-extern u8 ReadMapCellPrimaryByte(u8 column, u8 row);
-extern void ProjectMapCellCoordinates(s16 column, s16 height, s16 row,
+extern u8 GetCellHeight(u8 column, u8 row);
+extern void CellToWorld(s16 column, s16 height, s16 row,
                                      s16 *out_x, s16 *out_height, s16 *out_y);
-extern void ProjectBattlePoint(s16 x, s16 height, s16 y,
+extern void WorldToMap(s16 x, s16 height, s16 y,
                               u16 *out_x, u16 *out_y, u16 *out_depth);
 
 
@@ -36,9 +36,9 @@ void ProjectRecordMapPosition(const void *record, u16 *out_x,
     position = GetRecordPositionReference(record);
     *column = position->column;
     *row = position->row;
-    height = ReadMapCellPrimaryByte((u8)*column, (u8)*row);
-    ProjectMapCellCoordinates(*column, height, *row,
+    height = GetCellHeight((u8)*column, (u8)*row);
+    CellToWorld(*column, height, *row,
                               &world_position[0], world_height, world_y);
-    ProjectBattlePoint(world_position[0], *world_height, *world_y,
+    WorldToMap(world_position[0], *world_height, *world_y,
                        out_x, out_y, out_depth);
 }

@@ -35,7 +35,7 @@ typedef struct {
     DrawState second_arrow;
 } SelectionDisplay;
 
-extern void func_08017FE8(const DrawState *state);
+extern void DrawCursorSprite(const DrawState *state);
 
 /* Complete [0x0804F8A4, 0x0804F938): 148 bytes, including literal pools. */
 void func_0804F8A4(SelectionDisplay *display)
@@ -43,7 +43,7 @@ void func_0804F8A4(SelectionDisplay *display)
     if (display->active) {
         display->marker.x = display->selection->column * 32 + 16;
         display->marker.y = display->selection->row * 32 + 68;
-        func_08017FE8(&display->marker);
+        DrawCursorSprite(&display->marker);
         display->first_arrow.timer++;
         if (display->first_arrow.timer > 5) {
             display->first_arrow.timer = 0;
@@ -54,7 +54,7 @@ void func_0804F8A4(SelectionDisplay *display)
             if (display->second_arrow.offset_x <= -3)
                 display->second_arrow.offset_x = 0;
         }
-        func_08017FE8(&display->first_arrow);
-        func_08017FE8(&display->second_arrow);
+        DrawCursorSprite(&display->first_arrow);
+        DrawCursorSprite(&display->second_arrow);
     }
 }

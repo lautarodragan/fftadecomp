@@ -95,17 +95,17 @@ extern Root08081FB0 *data_03002818;
 extern Resource08081FB0 data_030009E0[];
 extern u8 data_0600C520[];
 extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_08017424(State08017424 *state, u32 value_00, u32 value_04,
+extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
-extern void func_08016C90(State08017424 *state, u8 mode);
+extern void OpenWindow(State08017424 *state, u8 mode);
 extern void func_08081BEC(s32 index);
 extern u8 func_08081DEC(s32 index);
-extern void func_08017E28(void *settings);
-extern void func_08017508(State08017424 *window, u8 appearance);
-extern void func_08017D18(void *control, u8 flags);
-extern u8 func_08017180(State08017424 *window);
+extern void UpdateScrollArrowFlags(void *settings);
+extern void CloseWindow(State08017424 *window, u8 appearance);
+extern void SetListCursorFlags(void *control, u8 flags);
+extern u8 UpdateWindow(State08017424 *window);
 extern void func_080812E8(u32 context, void *control, s32 enabled);
 
 /* The SDK's CpuFastFill (pret include/gba/macro.h), as src/0801A15C.c
@@ -132,11 +132,11 @@ static inline void inlined_080853A0(u32 index, State08017424 *state,
         descriptor.y = y;
     }
     enabled = 1;
-    func_08017424(state, data_03002818->records[index].field_14,
+    InitializeWindow(state, data_03002818->records[index].field_14,
                  data_03002818->records[index].field_2C,
                  descriptor.x, descriptor.y, descriptor.width, descriptor.height,
                  descriptor.flags, data_030009E0[selection].field_28, 5, enabled, 12);
-    func_08016C90(state, descriptor.mode);
+    OpenWindow(state, descriptor.mode);
 }
 
 /* An inlined copy of func_0808537C (src/0808537C.c). */
@@ -188,18 +188,18 @@ u8 func_08081FB0(s32 index)
         data_03002818->records[index].phase = func_08081DEC(index);
         break;
     case 7:
-        func_08017E28(data_03002818->records[index].menu.settings);
+        UpdateScrollArrowFlags(data_03002818->records[index].menu.settings);
         data_03002818->records[index].phase = 6;
         break;
     case 8:
         data_03002818->records[index].selection = 0xFF;
-        func_08017508(&data_03002818->records[index].menu.window, 0x10);
-        func_08017D18(data_03002818->records[index].menu.cursor, 0);
-        func_08017D18(data_03002818->records[index].menu.settings, 0);
+        CloseWindow(&data_03002818->records[index].menu.window, 0x10);
+        SetListCursorFlags(data_03002818->records[index].menu.cursor, 0);
+        SetListCursorFlags(data_03002818->records[index].menu.settings, 0);
         data_03002818->records[index].field_3A = 0;
         data_03002818->records[index].phase = 9;
     case 9:
-        if (func_08017180(&data_03002818->records[index].menu.window))
+        if (UpdateWindow(&data_03002818->records[index].menu.window))
             data_03002818->records[index].phase = 0xFF;
         break;
     case 0xFF:

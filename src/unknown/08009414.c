@@ -30,9 +30,9 @@ extern State08009414 *data_02009188;
 extern BufferInitializer const g_callbacks_0836D4B8[];
 extern const u8 g_table_084E8FD4[];
 
-extern u16 func_08013E9C(u8 *destination, const u8 *table, u8 *workspace,
+extern u16 LoadText(u8 *destination, const u8 *table, u8 *workspace,
                        u16 index, u8 *status, u8 *mode);
-extern void func_080154D8(void *renderer, void *destination,
+extern void DrawTextBlock(void *renderer, void *destination,
                          const u8 *descriptor, u8 width,
                          u8 first, u8 second, u32 style,
                          const void *source, u16 flags);
@@ -49,8 +49,8 @@ void func_08009414(u8 index)
     g_callbacks_0836D4B8[0]((*current)->work, 0xB00);
     descriptor = (*current)->descriptor;
     scratch = (*current)->scratch;
-    func_08013E9C(descriptor, g_table_084E8FD4, scratch, index, 0, 0);
-    func_080154D8((*current)->renderer, (*current)->work, descriptor, 22,
+    LoadText(descriptor, g_table_084E8FD4, scratch, index, 0, 0);
+    DrawTextBlock((*current)->renderer, (*current)->work, descriptor, 22,
                    0, 0, 0, 0, 0);
     func_0814186C((*current)->work, destination, 0x580);
 }

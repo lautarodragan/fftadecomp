@@ -79,21 +79,21 @@ extern void func_08000B20(void *, u16, u32, u16);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void func_08003620(u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_08011100(void *, u8);
-extern void func_080110F8(void *, u8);
-extern void func_080112E8(void *, u8);
-extern void func_080112CC(void *, s16, s16, u16);
+extern void SetSpriteObjectMode(void *, u8);
+extern void SetSpriteAffine(void *, u8);
+extern void SetSpriteDoubleSize(void *, u8);
+extern void SetSpriteScale(void *, s16, s16, u16);
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern u16 func_080035D0(u8);
 extern void *func_080D3EC0(const void *, u16, void *);
-extern void func_0801DB3C(void);
+extern void StartBackdrop(void);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D4704(const void *, void *);
 extern void func_080D47DC(void *, u16);
 extern void func_080E064C(struct InterpolationState *);
 extern void func_080107D4(void *, s16, s16, u8);
 extern u8 func_080E0690(struct InterpolationState *);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern u16 func_080035A8(u8);
 extern void *func_080D4774(void *);
 extern void *func_080D3F08(void *);
@@ -132,10 +132,10 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
 
             object->object = func_080D5CC0(data_08501DB0, index,
                 definition->start_x, definition->start_y, 0x2F0, 6, 0, 0);
-            func_08011100(object->object, 2);
-            func_080110F8(object->object, 1);
-            func_080112E8(object->object, 1);
-            func_080112CC(object->object, 0x100, 0x100, 0);
+            SetSpriteObjectMode(object->object, 2);
+            SetSpriteAffine(object->object, 1);
+            SetSpriteDoubleSize(object->object, 1);
+            SetSpriteScale(object->object, 0x100, 0x100, 0);
             func_080E0608(&object->x_motion, definition->start_x,
                 definition->end_x, 60);
             func_080E0608(&object->y_motion, definition->start_y,
@@ -147,7 +147,7 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
 
             object->object = func_080D5CC0(data_08501E68, definition->kind,
                 definition->start_x, definition->start_y, 0x2D4, 6, 0, 0);
-            func_08011100(object->object, 2);
+            SetSpriteObjectMode(object->object, 2);
             func_080E0608(&object->x_motion, definition->start_x,
                 definition->end_x, 60);
             func_080E0608(&object->y_motion, definition->start_y,
@@ -157,7 +157,7 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
         g_control_flags_03000940.winout_hi = 0x3F & ~func_080035D0(2);
         g_control_flags_03000940.display |= 0x8000;
         payload->resource_task = func_080D3EC0(data_0894D9D0, 40, task);
-        func_0801DB3C();
+        StartBackdrop();
         payload->record_task = func_080DFD8C(data_083A2F10, 1, 4, 0, task);
         payload->effect_task = func_080D4704(data_0894AA18, task);
         func_080D47DC(payload->effect_task, 6);
@@ -176,7 +176,7 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
          * pass, the one that unlinks the objects (0x081107A4), reads entry
          * 60: the next table's entry 0 (0x0100) or, for object 7's y
          * scale, 0x000A at 0x083A3D20, the first halfword of
-         * data_083A3D20.  func_080112CC only stores it (0x08110792) and
+         * data_083A3D20.  SetSpriteScale only stores it (0x08110792) and
          * the object is unlinked later in the same pass, so nothing is
          * drawn from it.  docs/bugs/081104DC/ has the case. */
         payload->counter++;
@@ -205,12 +205,12 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
             if (definition->y_scale != 0)
                 y_scale = definition->y_scale[payload->counter];
             rotation = object->rotation;
-            func_080112CC(object->object, x_scale, y_scale, rotation);
+            SetSpriteScale(object->object, x_scale, y_scale, rotation);
 #ifdef BUGFIX
         check_end:
 #endif
             if (func_080E0690(&object->x_motion)) {
-                func_08011428(object->object);
+                RemoveSprite(object->object);
                 object->object = 0;
             } else {
                 finished = 0;
@@ -226,7 +226,7 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
             func_080107D4(object->object, object->x_motion.current,
                 object->y_motion.current, 0);
             if (func_080E0690(&object->x_motion)) {
-                func_08011428(object->object);
+                RemoveSprite(object->object);
                 object->object = 0;
             } else {
                 finished = 0;

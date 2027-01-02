@@ -31,14 +31,14 @@ typedef struct {
 } State08085518;
 
 extern State08085518 *data_03002818;
-extern u16 func_08017B68(Menu08085518 *menu, u32 row);
+extern u16 GetListIndex(Menu08085518 *menu, u32 row);
 
 /* Complete target [0x08085518, 0x08085558): 64 bytes, 27 instructions.
  */
 u16 func_08085518(u32 index, s8 row)
 {
     Object08085518 *object = data_03002818->slots[index].object;
-    u16 selected = func_08017B68(&data_03002818->slots[index].menu, row);
+    u16 selected = GetListIndex(&data_03002818->slots[index].menu, row);
 
     return object->entries[selected].field_04;
 }

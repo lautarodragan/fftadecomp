@@ -5,7 +5,7 @@ struct ScenePositionRecord { u8 prefix[8]; s16 x, height, y; };
 extern void *AllocateCurrentGamePool(u32 bytes);
 extern void FreeCurrentGamePool(void *allocation);
 extern u32 CollectSceneGroupObjects(u8 selector, struct ScenePositionRecord **objects, void *context);
-extern void ProjectBattlePoint(s16 x, s16 height, s16 y, u16 *, u16 *, u16 *);
+extern void WorldToMap(s16 x, s16 height, s16 y, u16 *, u16 *, u16 *);
 extern s32 SignedDivide(s32 numerator, s32 denominator);
 extern u32 RequestFixedPositionTransition(s32 x, s32 y);
 
@@ -28,7 +28,7 @@ static inline void AverageProjectedSceneGroup(u8 selector, void *context,
         s16 *y = &projected_y;
         s16 *depth = &projected_depth;
         object = objects[index];
-        ProjectBattlePoint(object->x, object->height, object->y,
+        WorldToMap(object->x, object->height, object->y,
                            (u16 *)x, (u16 *)y, (u16 *)depth);
         sum_x += projected_x;
         sum_y += *y;

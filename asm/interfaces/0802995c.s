@@ -20,13 +20,9 @@
 .thumb_set InitializePreviewPool, 0x080070c9
 .global ReadPreviewSelectorValue
 .thumb_set ReadPreviewSelectorValue, 0x08021055
-.global RefreshPreviewWindowFrame
-.thumb_set RefreshPreviewWindowFrame, 0x08017181
 .global RemovePreviewRecord
 .thumb_set RemovePreviewRecord, 0x08021bd5
 .global SetPreviewSequenceCursor
 .thumb_set SetPreviewSequenceCursor, 0x08021e29
-.global SetPreviewWindowMode
-.thumb_set SetPreviewWindowMode, 0x08017509
 .global UpdatePreviewFlags
 .thumb_set UpdatePreviewFlags, 0x08021df9

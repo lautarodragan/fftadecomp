@@ -61,7 +61,7 @@ typedef struct {
 } DisplayState;
 
 extern DisplayState *data_03002818;
-extern SharedState g_state_020020D0;
+extern SharedState gTextContext;
 extern Window data_030009E0[];
 extern u16 data_03000000[];
 extern u8 data_02003CB0[];
@@ -75,13 +75,13 @@ extern u8 data_0200F28F;
 
 extern void func_08141540(u16 sound);
 extern void func_08141520(u16 sound);
-extern void func_0801174C(void *window, u8 x, u8 y, void *first,
+extern void StartDialog(void *window, u8 x, u8 y, void *first,
                           void *second, s32 index, u32 flags,
                           u32 width, u32 height, u32 tile);
-extern void func_08013210(Character *character, u32 flags, u32 tile);
-extern u16 func_08011860(void);
-extern void func_08013364(void);
-extern s8 func_08013380(void);
+extern void SetDialogUnitPortraitAt(Character *character, u32 flags, u32 tile);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
 extern u8 func_080C8194(const void *object, u8 category);
 extern u32 func_08002804(void);
 extern void func_080C9574(u16 bitIndex, u16 enabled);
@@ -90,22 +90,22 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void func_08072130(int selection, u8 *availability);
 extern void func_08087B30(u8 index);
 extern void func_08076420(s32 selected);
-extern void func_08011C60(void);
+extern void DrawDialogPortrait(void);
 
 /* An inlined copy of func_08087000 (src/08087000.c), the function that
    follows this one in the ROM and that nothing calls or points to.  Here the
-   character records at 0x02000080 are addressed from g_state_020020D0, as
+   character records at 0x02000080 are addressed from gTextContext, as
    src/080CEA80.c does: every copy forms the base as r8 + 0xFFFFDFB0 with
-   r8 = &g_state_020020D0 (0x08086A80, 0x08086AF8, 0x08086B62, 0x08086BC6,
+   r8 = &gTextContext (0x08086A80, 0x08086AF8, 0x08086B62, 0x08086BC6,
    0x08086C2A, 0x08086C9A, 0x08086D1C). */
 static inline void show_character(u8 x, u8 y, u16 selection)
 {
     Character *character =
-        (Character *)((u8 *)&g_state_020020D0 - 0x2050) + selection;
+        (Character *)((u8 *)&gTextContext - 0x2050) + selection;
 
-    func_0801174C(data_03002818->window, x, y,
+    StartDialog(data_03002818->window, x, y,
                   data_03000990, data_030008B0, -1, 0, 22, 6, 0x157);
-    func_08013210(character, 0, 0x4300);
+    SetDialogUnitPortraitAt(character, 0, 0x4300);
 }
 
 void func_080868D4(void *unused, u8 *state)
@@ -129,18 +129,18 @@ void func_080868D4(void *unused, u8 *state)
         buffer = data_02003CB0;
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->mode = 3;
-        func_0801174C(buffer, 1, 0x13, data_03000990, data_03000E80,
+        StartDialog(buffer, 1, 0x13, data_03000990, data_03000E80,
                       2, 7, 24, 4, 0x3a0);
         *state = 0xd;
         break;
     case 0xd:
-        if (func_08011860() != 0) {
-            if (func_08013380() == 0) {
-                func_08013364();
+        if (UpdateDialog() != 0) {
+            if (GetDialogChoice() == 0) {
+                ContinueDialog();
                 data_0200F28E = 0x10;
                 *state = 0x13;
             } else {
-                func_08013364();
+                ContinueDialog();
                 data_03002818->mode = data_03002818->saved_mode;
                 data_0200F28E = 0xfd;
                 *state = 0x13;
@@ -148,7 +148,7 @@ void func_080868D4(void *unused, u8 *state)
         }
         break;
     case 0x10:
-        g_state_020020D0.record = data_03002818->record;
+        gTextContext.record = data_03002818->record;
         data_03002818->timer = 0;
         data_03002818->active = 1;
         if (func_080C8194(data_03002818->record, 0x5e)) {
@@ -185,18 +185,18 @@ void func_080868D4(void *unused, u8 *state)
             *state = 0x12;
         }
         data_03002818->timer++;
-        func_08011860();
+        UpdateDialog();
         break;
     case 0x12:
         if ((data_03000000[1] & 1) || data_03002818->timer > 70) {
             func_08141520(0x71);
-            func_08013364();
+            ContinueDialog();
             data_03002818->mode = data_03002818->saved_mode;
             data_03002818->counter = 0;
             data_03002818->mode = data_03002818->saved_mode;
             *state = 6;
         }
-        func_08011860();
+        UpdateDialog();
         data_03002818->timer++;
         break;
     case 6:
@@ -237,13 +237,13 @@ void func_080868D4(void *unused, u8 *state)
             *source = 0;
             func_0814186C(source, data_03002818->record, 0x01000084);
         }
-        func_08072130(g_state_020020D0.unknown_14,
+        func_08072130(gTextContext.unknown_14,
                       data_03002818->availability);
         data_03002818->unknown_438 = 200;
         *state = 0xfe;
         break;
     case 0x13:
-        if (func_08011860() != 0)
+        if (UpdateDialog() != 0)
             *state = data_0200F28E;
         break;
     case 0xb:
@@ -265,5 +265,5 @@ void func_080868D4(void *unused, u8 *state)
         break;
     }
     if (data_03002818->active)
-        func_08011C60();
+        DrawDialogPortrait();
 }

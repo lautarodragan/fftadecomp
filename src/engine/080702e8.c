@@ -21,10 +21,10 @@ extern MenuState *data_0200F428;
 extern const ItemRecord g_table_0851D180[];
 extern const u8 *const g_table_08526680[];
 
-extern void func_08013A88(void *destination, u16 count);
+extern void ClearTextTiles(void *destination, u16 count);
 extern void func_080CB980(void *destination, u32 id);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u16 func_08015110(void *context, void *destination, const u8 *text,
+extern u16 DrawTextLine(void *context, void *destination, const u8 *text,
                          u8 style, u8 spacing);
 extern u8 func_080CB99C(u16 id);
 
@@ -37,10 +37,10 @@ void func_080702E8(TileMap *map, u8 *graphics, u16 id, u8 x, u8 y)
     u16 first_tile;
     u16 i;
 
-    func_08013A88(graphics, 26);
+    ClearTextTiles(graphics, 26);
     func_080CB980(icon, id);
     func_0814186C(icon, graphics, 0x40);
-    func_08015110(data_0200F428->text_context, graphics + sizeof(icon),
+    DrawTextLine(data_0200F428->text_context, graphics + sizeof(icon),
                   g_table_08526680[g_table_0851D180[id].name], 0, 1);
 
     offset = y * map->stride + x;

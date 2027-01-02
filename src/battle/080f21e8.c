@@ -14,7 +14,7 @@ u32 RemainingBand43_000F21E8(void *,Event *,Work *);
 void RetailCall_080d49fc(u32,u32,u32,s32,s32);void *RetailCall_080d4b64(u32,const void *,u32,u32);void RetailCall_0800bda4(void *,u32);void RetailCall_0800bc90(u32,u32,u32);
 u32 RetailCall_080035a8(u32);void *RetailCall_080d3e9c(const void *,void *);void RetailCall_080d3f84(void *,u32,u32);void *RetailCall_080d4704(const void *,void *);
 void *RetailCall_080d979c(u32,u32,u32,const void *,void *);void RetailCall_080d987c(void *,s32,s32);void *RetailCall_080dfd8c(const void *,u32,u32,u32,void *);
-void *RetailCall_080d5cc0(const void *,u32,s32,s32,u32,u32,u32,u32);void RetailCall_08011428(void *);void RetailCall_080111a8(void *,u32);void RetailCall_08011040(void *,u16 *,u16 *,u16 *);void RetailCall_080107d4(void *,s32,s32,s32);
+void *RetailCall_080d5cc0(const void *,u32,s32,s32,u32,u32,u32,u32);void RemoveSprite(void *);void SetSpriteFlicker(void *,u32);void RetailCall_08011040(void *,u16 *,u16 *,u16 *) __asm__("GetSpritePosition");void RetailCall_080107d4(void *,s32,s32,s32);
 void *RetailCall_080d3f08(void *);void *RetailCall_080d4774(void *);void RetailCall_080d4d14(void *,u32);void *RetailCall_080d9b64(void *);
 
 u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
@@ -77,11 +77,11 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
                     work->records[i].life=remaining;
                     narrow_remaining=(u8)remaining;
                     if(!narrow_remaining) {
-                        RetailCall_08011428(work->records[i].handle);
+                        RemoveSprite(work->records[i].handle);
                         work->records[i].handle=(void*)narrow_remaining;
                     } else {
                         u32 timer;
-                        if(narrow_remaining==6)RetailCall_080111a8(work->records[i].handle,1);
+                        if(narrow_remaining==6)SetSpriteFlicker(work->records[i].handle,1);
                         timer=work->records[i].timer-1;
                         work->records[i].timer=timer;
                         if(!(u8)timer) {

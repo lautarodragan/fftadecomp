@@ -8,8 +8,8 @@ struct PositionEffectEvent {u32 unknown0;s16 *point;u32 unknown8,unknown12,unkno
 extern unsigned TriggerImmediateRecordEffect(void *,u16);
 extern unsigned RecordHasEffectFlag(void *,u16);
 extern struct GridRecord *GetEffectRecordIdentity(void *);
-extern unsigned ReadGridHeight(u8,u8);
-extern void ConvertEffectGridToWorld(s16,u8,s16,s16 *,s16 *,s16 *);
+extern unsigned GetCellHeight(u8,u8);
+extern void CellToWorld(s16,u8,s16,s16 *,s16 *,s16 *);
 extern void *CreateDelayedEffectTask(void *,u16,const struct PositionEffectEvent *,void *);
 extern unsigned ReadEffectTargetRowCount(void *);
 static inline void ReadEffectGridPosition(void *record,s16 *x,s16 *y) {
@@ -28,7 +28,7 @@ unsigned TriggerRecordPositionEffect(void *record,u16 mask,u16 delay,void *paren
  ReadEffectGridPosition(record,&grid_x,&grid_y);
  {
  s16 world[3];
- ConvertEffectGridToWorld(grid_x,ReadGridHeight(grid_x,grid_y),grid_y,&world[0],&world[1],&world[2]);
+ CellToWorld(grid_x,GetCellHeight(grid_x,grid_y),grid_y,&world[0],&world[1],&world[2]);
  event.point=world;
  event.delay=delay;
  event.mask=mask;

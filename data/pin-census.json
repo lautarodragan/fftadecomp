@@ -292,7 +292,7 @@
    "barriers": 6
   },
   {
-   "source": "src/unknown/08016e88.c",
+   "source": "src/windows/draw_window_labels.c",
    "remaining": 2,
    "pins": 2,
    "barriers": 0

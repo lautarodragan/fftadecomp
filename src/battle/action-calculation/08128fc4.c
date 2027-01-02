@@ -75,9 +75,9 @@ extern const u16 gUnitEventVariant2ItemChoices[] __asm__("data_083A8274");
 extern const u16 gUnitEventVariant3ItemChoices[] __asm__("data_083A827E");
 
 extern u32 NextRandom15(void) __asm__("func_08002804");
-extern u16 WriteUnsignedNumberText(u8 *buffer, u32 value) __asm__("func_08018ABC");
-extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source) __asm__("func_08018C24");
-extern u16 WriteNumericWidthPrefix(u8 *destination, s8 width) __asm__("func_08018CB8");
+extern u16 WriteNumber(u8 *buffer, u32 value);
+extern u16 CopyText(u8 *destination, const u8 *source);
+extern u16 WriteTextSpace(u8 *destination, s8 width);
 extern s32 ReadUnitField(const void *unit, u32 selector) __asm__("func_080C7EA4");
 extern u8 ReadSaveByte(u16 byte_index) __asm__("func_080C95A8");
 extern void WriteSaveByte(u16 byte_index, u32 value) __asm__("func_080C95C0");
@@ -175,15 +175,15 @@ u16 CarryOutSentence(UnitEventContext *state)
     case UNIT_EVENT_REDUCE_UNIT_VALUE: {
         u8 stat = (s16)NextRandom15() % 7;
 
-        line += CopyEncodedTextToBuffer(line, gUnitEventMessagePointers[stat + 0x2D5]);
-        line += WriteNumericWidthPrefix(line, 5);
+        line += CopyText(line, gUnitEventMessagePointers[stat + 0x2D5]);
+        line += WriteTextSpace(line, 5);
         *line++ = 0x81;
         *line++ = 0x0E;
-        WriteUnsignedNumberText(line, ReduceUnitStat(state, stat));
+        WriteNumber(line, ReduceUnitStat(state, stat));
         break;
     }
     case UNIT_EVENT_CONSUME_UNIT_TEMPLATE:
-        CopyEncodedTextToBuffer(line, LoseCapturedMonster(severity));
+        CopyText(line, LoseCapturedMonster(severity));
         break;
     case UNIT_EVENT_REMOVE_INVENTORY_ITEM: {
         const u16 *items;
@@ -215,7 +215,7 @@ u16 CarryOutSentence(UnitEventContext *state)
             SubtractInventoryQuantity(item, 99);
             result = item | UNIT_EVENT_ITEM_ICON_TAG;
         }
-        CopyEncodedTextToBuffer(line, text);
+        CopyText(line, text);
         break;
     }
     case UNIT_EVENT_REMOVE_PENDING_RECORDS:
@@ -225,7 +225,7 @@ u16 CarryOutSentence(UnitEventContext *state)
             LoseRandomLawCards(gUnitEventPendingRemovalCounts[severity]);
             text = gUnitEventMessagePointers[severity + 0x2E2];
         }
-        CopyEncodedTextToBuffer(line, text);
+        CopyText(line, text);
         break;
     case UNIT_EVENT_REDUCE_ABILITY_PROGRESS: {
         u8 ability = PickAbilityWithProgress(unit);
@@ -261,7 +261,7 @@ u16 CarryOutSentence(UnitEventContext *state)
             }
             SyncPairedAbilityState(unit, ability);
         }
-        CopyEncodedTextToBuffer(line, text);
+        CopyText(line, text);
         break;
     }
     case UNIT_EVENT_REMOVE_EQUIPMENT: {
@@ -289,7 +289,7 @@ u16 CarryOutSentence(UnitEventContext *state)
         }
         if (n != 0)
             RemoveEquipmentForUnitEvent(unit, picked);
-        CopyEncodedTextToBuffer(line, text);
+        CopyText(line, text);
         break;
     }
     case UNIT_EVENT_RAISE_SAVE_BYTE12: {
@@ -312,7 +312,7 @@ u16 CarryOutSentence(UnitEventContext *state)
             text = gUnitEventMessagePointers[735];
         if (ReadSaveByte(12) < save_value)
             WriteSaveByte(12, save_value);
-        CopyEncodedTextToBuffer(line, text);
+        CopyText(line, text);
         break;
     }
     case UNIT_EVENT_REMOVE_GIL: {
@@ -321,8 +321,8 @@ u16 CarryOutSentence(UnitEventContext *state)
         if (gUnitEventCurrency.gil <= amount)
             amount = gUnitEventCurrency.gil;
         gUnitEventCurrency.gil -= amount;
-        line += WriteUnsignedNumberText(line, amount);
-        CopyEncodedTextToBuffer(line, gUnitEventMessagePointers[732]);
+        line += WriteNumber(line, amount);
+        CopyText(line, gUnitEventMessagePointers[732]);
         result = UNIT_EVENT_GIL_ICON_TAG;
         break;
     }

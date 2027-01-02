@@ -49,23 +49,23 @@ typedef struct {
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern SpritePool0801093C data_02009170;
+extern SpritePool0801093C gSpritePool;
 extern BufferCopier const data_0836D4BC[];
 extern const Sprite0801093C data_08149828;
 /* src/0801075C.c declares index as u16; this caller's `movs #1; negs` for -1
  * is what an s16 parameter produces (a u16 prototype loads 0xFFFF from the
  * pool), and the callee itself narrows index both ways. */
 extern u16 func_0801075C(Sprite0801093C *sprite, s16 index, u16 format);
-extern void func_08010D2C(Sprite0801093C *sprite);
+extern void SelectSpriteFrame(Sprite0801093C *sprite);
 extern void func_080105C4(Sprite0801093C *sprite);
 
 static inline Sprite0801093C *find_free_slot(void)
 {
     s32 i;
 
-    for (i = 0; i < data_02009170.count; i++) {
-        if (data_02009170.slots[i].active == 0)
-            return &data_02009170.slots[i];
+    for (i = 0; i < gSpritePool.count; i++) {
+        if (gSpritePool.slots[i].active == 0)
+            return &gSpritePool.slots[i];
     }
     return 0;
 }
@@ -118,7 +118,7 @@ Sprite0801093C *func_0801093C(u8 list, const void *data, u32 arg2, u16 frame,
     }
     sprite->flags = flags;
     if (!(flags & 6))
-        func_08010D2C(sprite);
+        SelectSpriteFrame(sprite);
     func_080105C4(sprite);
     return sprite;
 }

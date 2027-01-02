@@ -7,13 +7,13 @@
  */
 #include "abi/upstream/shubshub/control_flags.h"
 
-extern u8 func_0801D880(void);
+extern u8 IsRangeOverlayOpen(void);
 extern u8 g_state_02000000[];
 
 /* Complete body 0x08022B24..0x08022BA2: 126 bytes including middle pools. */
 void func_08022B24(void)
 {
-    if (func_0801D880()) {
+    if (IsRangeOverlayOpen()) {
         g_control_flags_03000940.bldcnt_lo = 0x43;
         g_control_flags_03000940.bldcnt_hi = 0x3F;
     } else {

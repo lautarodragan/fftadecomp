@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 typedef signed int s32;
-extern void ProjectRecord(s32,s32,s32,s16*,s16*) __asm__("ProjectRecord");
+extern void WorldToScreen(s32,s32,s32,s16*,s16*);
 extern void SubmitRecord(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32) __asm__("SubmitRecord");
 extern void SubmitAffineRecord(void*,s32,s32,u32,u32,u32,s32,u32,s32,u32,u32,u32,u32) __asm__("SubmitAffineRecord");
 extern void UpdateRecord(void*) __asm__("UpdateRecord");
@@ -19,7 +19,7 @@ void UpdateBattleRecordViews(struct RecordRoot *root)
         if (record->flags & 1) {
             for (view = 0; view <= 1; view++) {
                 if ((record->flags & 4) && record->objects[view].object != 0) {
-                    ProjectRecord(record->objects[view].x, record->objects[view].height, record->objects[view].y, &record->objects[view].screen_x, &record->objects[view].screen_y);
+                    WorldToScreen(record->objects[view].x, record->objects[view].height, record->objects[view].y, &record->objects[view].screen_x, &record->objects[view].screen_y);
                     if (!(record->objects[view].flags & 1))
                         SubmitRecord(record->objects[view].object, record->objects[view].screen_x, record->objects[view].screen_y, 0, 0, 0, 0, 0, 0, 0, 0);
                     else

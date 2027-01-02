@@ -68,7 +68,7 @@ extern void *func_08005BFC(void *);
 extern u32 func_08005BB0(const void *);
 extern void func_08005B58(void *);
 extern void *func_081443FC(void *, const void *, u32);
-extern u16 func_08017B68(Cursor080651FC *, u32);
+extern u16 GetListIndex(Cursor080651FC *, u32);
 extern void *func_08022840(u32);
 extern void func_08022854(u8 *);
 extern void func_0814186C(const void *, void *, u32);
@@ -179,7 +179,7 @@ u32 func_080651FC(void *task, Event080651FC *event, Context080651FC *context)
         break;
     case 0x10E:
         func_081443FC(context->saved->control_flags, g_control_flags_03000940, 0x50);
-        data_030027F4 = context->saved->entries[func_08017B68(&context->cursor, context->position)];
+        data_030027F4 = context->saved->entries[GetListIndex(&context->cursor, context->position)];
         data_030027D4 = 0;
         context->saved->backup_first = func_08022840(0x6C00);
         context->saved->backup_second = func_08022840(0x1000);

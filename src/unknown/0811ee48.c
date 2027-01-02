@@ -54,12 +54,12 @@ extern const u8 data_085087D8[];
 extern const Motion0811EE48 data_083A7668[];
 
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_08011058(void *, s16);
-extern void func_08011138(void *, u8);
+extern void SetSpriteOrder(void *, s16);
+extern void SetSpriteOamPriority(void *, u8);
 extern void func_080E0608(Interpolation0811EE48 *, s16, s16, s16);
 extern void func_080E064C(Interpolation0811EE48 *);
 extern void func_080107D4(void *, s16, s16, u8);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 
 u32 func_0811EE48(void *task, Descriptor0811EE48 *descriptor,
                   Payload0811EE48 *payload)
@@ -77,8 +77,8 @@ u32 func_0811EE48(void *task, Descriptor0811EE48 *descriptor,
         x = descriptor->x + data_083A75E8[payload->index];
         y = descriptor->y + data_083A7628[payload->index];
         payload->object = func_080D5CC0(data_085087D8, 2, x, y, 972, 6, 0, 0);
-        func_08011058(payload->object, -1);
-        func_08011138(payload->object, 1);
+        SetSpriteOrder(payload->object, -1);
+        SetSpriteOamPriority(payload->object, 1);
         func_080E0608(&payload->x_motion, x,
                       x + data_083A7668[payload->motion].x,
                       data_083A7668[payload->motion].duration);
@@ -93,7 +93,7 @@ u32 func_0811EE48(void *task, Descriptor0811EE48 *descriptor,
         func_080E064C(&payload->y_motion);
         func_080107D4(payload->object, payload->x_motion.current,
                       payload->y_motion.current, 0);
-        payload->object = func_08011484(payload->object);
+        payload->object = RemoveSpriteIfFinished(payload->object);
         if (payload->object == 0)
             descriptor->phase = 2;
         break;

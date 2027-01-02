@@ -12,10 +12,10 @@ typedef struct {
     void *transfer;
 } TransferState;
 
-extern TransferState g_state_02007F40;
+extern TransferState gMapView;
 
 /* 08020490..080204B0: 32 bytes. */
 u8 func_08020490(void)
 {
-    return g_state_02007F40.transfer == 0;
+    return gMapView.transfer == 0;
 }

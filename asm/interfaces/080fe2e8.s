@@ -6,8 +6,6 @@
 .thumb_set ApplySourceStage, 0x080d8859
 .global ApplySourceTargetStage
 .thumb_set ApplySourceTargetStage, 0x080fdee9
-.global ConfigureDriverActor
-.thumb_set ConfigureDriverActor, 0x0801115d
 .global CountSequenceTargets
 .thumb_set CountSequenceTargets, 0x080dd495
 .global CreateInitialSequence

@@ -10,10 +10,10 @@ extern GraphicsState data_030008B0;
 extern u8 data_0600C000[];
 extern u16 func_080CC7F8(MenuEntry *output, u8 selector);
 extern void func_0814186C(const void *, void *, u32);
-extern void func_08016210(void *, const void *, u16, u16);
-extern void func_08015D58(void *, MenuCallback, MenuCallback);
-extern void func_08017E80(void *);
-extern void func_08017FB0(MenuControls *controls, u8 row);
+extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
+extern void InitializeMenuCursors(void *, MenuCallback, MenuCallback);
+extern void DrawListCursor(void *);
+extern void SetListCursorRow(MenuControls *controls, u8 row);
 extern void func_0805C02C(void *window);
 extern void func_0805C09C(void);
 extern void func_0802B108(MenuList *);
@@ -34,7 +34,7 @@ void func_0805BE68(u8 position, u8 row)
     fill = 0;
     func_0814186C(&fill, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
-    func_08016210(data_0200F428->window, data_0200F428->content,
+    InitializeMenuListForWindow(data_0200F428->window, data_0200F428->content,
                   (data_0600C000 - data_030008B0.tiles) / 32,
                   data_0200F428->count);
     list->position = position;
@@ -42,8 +42,8 @@ void func_0805BE68(u8 position, u8 row)
     for (i = 0, item = list->position; i < count; i++, item++)
         func_0805C220(list, data_0200F428->entries[item].identifier,
                       data_0200F428->entries[item].quantity, i, 0);
-    func_08015D58(data_0200F428->window, func_08017E80, 0);
-    func_08017FB0(&data_0200F428->controls, row);
+    InitializeMenuCursors(data_0200F428->window, DrawListCursor, 0);
+    SetListCursorRow(&data_0200F428->controls, row);
     func_0805C02C(data_0200F428->window);
     func_0805C09C();
     func_0802B108(list);

@@ -2,25 +2,25 @@
 #include "ffta/unsigned_types.h"
 struct EntryData { u8 prefix; u8 selector; u8 gap[4]; u16 id; };
 struct EntryContext { struct EntryData *data; u8 rest[100]; u8 first[20]; u8 second[20]; };
-extern u16 PrepareEntry(struct EntryContext *context);
-extern void ApplyEntrySelector(u8 *first, u8 selector);
-extern void RefreshEntry(u8 *second);
+extern u16 UpdateDialog(struct EntryContext *context);
+extern void SetListCursorFlags(u8 *first, u8 selector);
+extern void UpdateScrollArrowFlags(u8 *second);
 extern void SetGameFlag(u32 id, u8 value);
 
 static inline void EnableEntry(u8 *entry)
 {
     if (entry) {
         entry[16] &= 191;
-        RefreshEntry(entry);
+        UpdateScrollArrowFlags(entry);
     }
 }
 u32 AdvanceSceneEntryAndSpecialFlag(struct EntryContext *context)
 {
     u8 *first = context->first;
     u8 *second = context->second;
-    if (!PrepareEntry(context))
+    if (!UpdateDialog(context))
         return 0;
-    ApplyEntrySelector(first, context->data->selector);
+    SetListCursorFlags(first, context->data->selector);
     EnableEntry(second);
     if (context->data->id == 0x479)
         SetGameFlag(0x581, 1);

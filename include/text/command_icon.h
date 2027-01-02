@@ -15,6 +15,6 @@ typedef struct {
     u16 *tilemap;
 } TextIconSurfaceView;
 
-void RenderTextCommandIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
-                   u8 x, u8 y, u16 base, u16 flags) __asm__("func_08016070");
+void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
+                   u8 x, u8 y, u16 base, u16 flags);
 #endif

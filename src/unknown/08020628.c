@@ -17,13 +17,13 @@ typedef struct {
     u16 selected;
 } ResourceSelection08020628;
 
-extern const u8 data_08569104[];
-extern ResourceSelection08020628 data_02007F10;
+extern const u8 gMapResources[];
+extern ResourceSelection08020628 gMapGrid;
 
 u8 func_08020628(void)
 {
-    const u8 *base = data_08569104;
-    ResourceSelection08020628 *selection = &data_02007F10;
+    const u8 *base = gMapResources;
+    ResourceSelection08020628 *selection = &gMapGrid;
     const ResourceRecord08020628 *record =
         &((const ResourceRecord08020628 *)base)[selection->selected];
 

@@ -75,7 +75,7 @@ extern TaskState080ECD8C *func_08005BFC(void *task);
 extern void func_08005B58(void *task);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
-extern void func_0801E5E0(s16 x, s16 y);
+extern void SetCamera(s16 x, s16 y);
 extern void func_080DFE28(u8, u16);
 extern void func_080EDB80(void *resource);
 extern u8 func_080D8858(void *, u16);
@@ -175,7 +175,7 @@ u32 OriginalActionCallback_000ECD8C(void *owner, Event080ECD8C *event, State080E
         s->task_10 = 0;
         func_08005B58(s->task_14);
         s->task_14 = 0;
-        func_0801E5E0(s->x, s->y);
+        SetCamera(s->x, s->y);
         s->object_2C = func_080DFD68(0, 30, owner);
         func_080DFE28(1, 32);
         func_080EDB80(s->resource);

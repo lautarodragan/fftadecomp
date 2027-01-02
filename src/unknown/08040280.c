@@ -42,8 +42,8 @@ typedef void (*Callback08040280)(void);
 
 extern struct State08040280 *g_state_03002810;
 extern struct Unit08040280 data_030009E0[];
-extern void func_08016210(u8 *, const void *, u32, u32);
-extern u32 func_08017B50(u8 *);
+extern void InitializeMenuListForWindow(u8 *, const void *, u32, u32);
+extern u32 CountVisibleListRows(u8 *);
 extern void func_0803FF9C(s32, s16, u8 *);
 extern void func_08040264(u32, u8 *);
 extern void func_08037F74(u8 *, Callback08040280, Callback08040280, u32, u32);
@@ -60,11 +60,11 @@ void func_08040280(s32 index)
     struct Info08040280 *info;
     u8 option;
 
-    func_08016210(g_state_03002810->records[index].first,
+    InitializeMenuListForWindow(g_state_03002810->records[index].first,
                  g_state_03002810->records[index].text,
                  data_030009E0[id].value,
                  g_state_03002810->records[index].info->value.halves[0]);
-    count = (u16)func_08017B50(g_state_03002810->records[index].second);
+    count = (u16)CountVisibleListRows(g_state_03002810->records[index].second);
     for (i = 0; i < count; i++)
         func_0803FF9C(index, i, g_state_03002810->records[index].second);
     func_08040264(id, g_state_03002810->records[index].second);

@@ -3,9 +3,9 @@
  * ROM (unreferenced code). */
 typedef unsigned char u8;
 
-extern u8 data_020020D0[];
+extern u8 gTextContext[];
 
 void func_0802D750(void)
 {
-    data_020020D0[0xB5] ^= 1;
+    gTextContext[0xB5] ^= 1;
 }

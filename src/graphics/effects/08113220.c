@@ -10,7 +10,7 @@ void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);vo
 void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*);void RetailCall_081130b8(Row*,u32);
 void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
 void *RetailCall_080d5cc0(const void*,u32,s32,s32,u16,u8,u8,u8);
-void RetailCall_0801121c(void*,s32);void RetailCall_08011058(void*,s32);void RetailCall_08011014(void*,u32);
+void SetSpriteRepeatCount(void*,s32);void SetSpriteOrder(void*,s32);void SetSpriteAnimation(void*,u32);
 void *RetailCall_080dab84(u32,u32,u32,void*);void RetailCall_080d9ba8(void*,u32);void *RetailCall_080d9b64(void*);
 void RetailCall_080dac40(void*,u32,u32,u32);u8 *RetailCall_080dabb4(void*);
 u32 RetailCall_080035a8(u32);u32 RetailCall_080035d0(u32);
@@ -65,8 +65,8 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
                 RetailCall_080e0608(&work->rows[created].x,cue->x,(s16)(cue->x+cue->dx),cue->steps_x);
                 RetailCall_080e0608(&work->rows[created].y,cue->y,(s16)(cue->y+cue->dy),cue->steps_y);
                 work->rows[created].sprite=RetailCall_080d5cc0(EffectSpriteDescriptorBytes,work->rows[created].kind,cue->x,cue->y,648,9,1,0);
-                RetailCall_0801121c(work->rows[created].sprite,-1);
-                RetailCall_08011058(work->rows[created].sprite,-1);
+                SetSpriteRepeatCount(work->rows[created].sprite,-1);
+                SetSpriteOrder(work->rows[created].sprite,-1);
                 work->created++;
             }
         }
@@ -119,7 +119,7 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
                     work->rows[index].dy=dy;
                     work->rows[index].steps_x=1;
                     work->rows[index].steps_y=1;
-                    RetailCall_08011014(work->rows[index].sprite,work->rows[index].kind+3);
+                    SetSpriteAnimation(work->rows[index].sprite,work->rows[index].kind+3);
                     shifted_x=work->rows[index].x.value<<6;
                     work->rows[index].x.value=shifted_x;
                     work->rows[index].y.value<<=6;

@@ -41,7 +41,7 @@ typedef struct {
 } SceneSelectionCurrencyState;
 
 extern SceneSelectionFollowupState *gSceneSelectionFollowupState __asm__("data_0200F450");
-extern SceneSelectionTransferPair gSceneSelectionTransferPair __asm__("g_state_020020D0");
+extern SceneSelectionTransferPair gTextContext;
 extern SceneSelectionCurrencyState gSceneSelectionCurrencyState __asm__("g_state_02000000");
 extern void ApplyCategorizedSelectionChange(s32 value) __asm__("func_08061E70");
 extern void ClearCategorySelection(u8 marker) __asm__("func_08066120");
@@ -49,11 +49,11 @@ extern void ClearCategorySelection(u8 marker) __asm__("func_08066120");
 void QueueSceneSelectionExchangeFollowup(void) __asm__("func_08063660");
 void QueueSceneSelectionExchangeFollowup(void)
 {
-    gSceneSelectionTransferPair.first = gSceneSelectionFollowupState->record;
+    gTextContext.first = gSceneSelectionFollowupState->record;
     if (gSceneSelectionFollowupState->selection != -1 && gSceneSelectionFollowupState->previous != -1) {
         SceneSelectionFollowupState *state;
 
-        gSceneSelectionTransferPair.second = gSceneSelectionFollowupState->previous;
+        gTextContext.second = gSceneSelectionFollowupState->previous;
         ApplyCategorizedSelectionChange(0);
         gSceneSelectionFollowupState->callback = ApplyCategorizedSelectionChange;
         ClearCategorySelection(gSceneSelectionFollowupState->marker);

@@ -55,7 +55,7 @@ extern const u8 *const g_table_08526680[];
 extern const u8 *const g_table_085567F0[];
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern u16 func_08015110(void *state, void *destination, const u8 *text, u8 style, u8 reset);
+extern u16 DrawTextLine(void *state, void *destination, const u8 *text, u8 style, u8 reset);
 extern u8 func_080C8D14(u16 item, GrantedAbilities *out);
 extern void func_080CB9E0(void *destination, u32 graphic);
 extern u32 func_080CBA14(u8 index);
@@ -111,13 +111,13 @@ void func_0808C630(u32 item)
         u16 tail_fill;
         const u8 *name = g_table_08526680[g_table_0851D180[item].name];
         u8 *dest = data_0600E1A0;
-        func_08015110(data_03002818->text, dest, name, 1, 1);
+        DrawTextLine(data_03002818->text, dest, name, 1, 1);
         if (g_table_0851D180[item].category != 27) {
             count = func_080C8D14(item, &list);
             for (i = 0; i < count; i++) {
                 u8 graphic;
                 name = g_table_085567F0[list.entries[i].id];
-                func_08015110(data_03002818->text, names.rows[i], name, 1, 1);
+                DrawTextLine(data_03002818->text, names.rows[i], name, 1, 1);
                 for (j = used = 0; j < list.entries[i].kind; j++) {
                     data_03002818->frames[i][j] = list.entries[i].sources[j];
                     if (list.entries[i].sources[j] != 0)

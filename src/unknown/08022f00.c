@@ -24,8 +24,8 @@ typedef void (*PaletteCallback)(u16 *, u32);
 extern void RetailCall_080076f4(struct TransitionState *);
 extern u32 RetailCall_08007894(const struct TransitionState *);
 extern s32 RetailCall_08007a60(u32);
-extern void RetailCall_0801db3c(void);
-extern void RetailCall_0801db78(void);
+extern void StartBackdrop(void);
+extern void StopBackdrop(void);
 extern void RetailCall_08022e58(void);
 
 extern struct TransitionState data_0200F3D4;
@@ -63,7 +63,7 @@ u32 CoreGlobal36_00022F00(u8 mode)
         struct PaletteRuntime *owner = (struct PaletteRuntime *)((u8 *)curve - 68);
 
         if (--owner->mode_counter == 255)
-            RetailCall_0801db3c();
+            StartBackdrop();
         if (RetailCall_08007894(curve) != 0) {
             RetailCall_08022e58();
             return 1;
@@ -74,7 +74,7 @@ u32 CoreGlobal36_00022F00(u8 mode)
         struct PaletteRuntime *owner = (struct PaletteRuntime *)((u8 *)curve - 68);
 
         if (--owner->mode_counter == 255)
-            RetailCall_0801db78();
+            StopBackdrop();
         if (RetailCall_08007894(curve) != 0) {
             g_callbacks_0836D4B8[0](data_03003860, 1024);
             return 1;

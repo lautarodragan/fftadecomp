@@ -49,7 +49,7 @@ extern void func_080D39D4(void);
 extern void *func_080D3AF8(void);
 extern void func_08000B68(void *entry, u32 first, void *second, u16 count);
 extern void func_08000B20(void *entry, u16 first, void *second, u16 count);
-extern u16 func_0801AE00(void);
+extern u16 GetMapNumber(void);
 extern void func_08141868(const void *source, void *destination, u32 control);
 
 /* An inlined predicate: the ROM computes the result as a value, 1 or 0
@@ -59,7 +59,7 @@ extern void func_08141868(const void *source, void *destination, u32 control);
  * and the function is 494 bytes off; with a flag set in the switch, 99. */
 static inline u8 is_wide_mode(void)
 {
-    switch (func_0801AE00()) {
+    switch (GetMapNumber()) {
     case 4:
     case 0x3F:
         return 1;

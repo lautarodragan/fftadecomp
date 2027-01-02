@@ -10,9 +10,9 @@ extern const u8 PackedRecordBank[];
 extern const u8 *const RecordTextWords[];
 extern const u8 *RecordPaletteSource_080CBABC(u32);
 extern u8 *AllocateRecordBuffer_08005B28(u32);
-extern u32 DecodePackedRecord_08013E9C(u8 *, const u8 *, u8 *, u32, u8 *, u8 *);
+extern u32 LoadText(u8 *, const u8 *, u8 *, u32, u8 *, u8 *);
 extern u32 GetRecordProperty_080CCD50(u16, u8);
-extern u16 CopyRecordText_08018C24(u8 *, const u8 *);
+extern u16 CopyText(u8 *, const u8 *);
 void Source52_000273DC(struct RecordState *state)
 {
     struct RecordHeader *header = &state->header;
@@ -24,7 +24,7 @@ void Source52_000273DC(struct RecordState *state)
         u8 *allocation = AllocateRecordBuffer_08005B28(256);
 
         state->allocation = allocation;
-        DecodePackedRecord_08013E9C(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x3fff, 0, 0);
+        LoadText(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x3fff, 0, 0);
         header->length = 24;
         header->kind = 2;
         *state->resolved = RecordRootCell->code & 0x3fff;
@@ -33,13 +33,13 @@ void Source52_000273DC(struct RecordState *state)
         u8 *allocation = AllocateRecordBuffer_08005B28(256);
 
         state->allocation = allocation;
-        DecodePackedRecord_08013E9C(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x7fff, 0, 0);
+        LoadText(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x7fff, 0, 0);
         header->length = 24;
         header->kind = 2;
         *state->resolved = RecordRootCell->code & 0x7fff;
     } else {
         state->allocation = AllocateRecordBuffer_08005B28(64);
         *state->resolved = GetRecordProperty_080CCD50(RecordRootCell->code, 0);
-        CopyRecordText_08018C24(state->allocation, RecordTextWords[*state->resolved]);
+        CopyText(state->allocation, RecordTextWords[*state->resolved]);
     }
 }

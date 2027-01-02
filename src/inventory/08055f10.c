@@ -16,7 +16,7 @@
  * records, the list and its controls are the ByteStore, ButtonAction,
  * MenuList and MenuControls of include/item_quantity_menu.h, the list cut
  * to the members read here; its palette byte at +0x1F is the one
- * func_08017618 reads (src/08017618.c).  The header is not included because
+ * PlaceListTiles reads (src/08017618.c).  The header is not included because
  * it declares data_0200F428 with the item screen's layout, and this screen's
  * context is laid out differently. */
 typedef struct {
@@ -147,9 +147,9 @@ extern void func_0802A1FC(Window *window, u8 a, u8 b, u8 c, u8 d, u16 value,
                           u8 selection);
 extern void func_0802B368(Window *window, u8 *destination, u8 first,
                           u8 second);
-extern u8 func_08017180(Window *window);
-extern void func_0802A290(Window *window, u8 appearance);
-extern void func_08016234(Window *window);
+extern u8 UpdateWindow(Window *window);
+extern void CloseMenu(Window *window, u8 appearance);
+extern void UpdateMenuCursors(Window *window);
 extern void func_080570D8(u8 position, u8 direction);
 extern void func_0805463C(const ByteStore *store);
 extern void UpdatePrisonMenu(u8 index, u8 *state);
@@ -169,18 +169,18 @@ extern void func_080581AC(Window *window, void (*changed)(void), void *context,
                           u8 visible_count, const ButtonAction *actions,
                           u8 action_count);
 extern void func_080583FC(MenuControls *arrows, MenuControls *controls);
-extern void func_08017424(Window *window, u16 *first, u16 *second, u8 x, u8 y,
+extern void InitializeWindow(Window *window, u16 *first, u16 *second, u8 x, u8 y,
                           u8 width, u8 height, u16 value14, u8 value16,
                           u16 value18, u16 value1A, u8 value17);
-extern void func_08016C90(Window *window, u8 mode);
+extern void OpenWindow(Window *window, u8 mode);
 extern void GetPardonTerms(Unit *unit, u32 *out_value, u8 *out_rank);
 extern void func_0802ACA0(u16 *destination, u16 tile, u8 palette, u16 count);
-extern void func_08016210(Window *window, const void *content, u16 first,
+extern void InitializeMenuListForWindow(Window *window, const void *content, u16 first,
                           u16 second);
 extern void func_0805843C(MenuList *list, u8 *detail, u32 value, u8 rank,
                           u8 compact);
-extern void func_08017AD8(MenuList *list);
-extern s8 func_08013380(void);
+extern void RedrawList(MenuList *list);
+extern s8 GetDialogChoice(void);
 extern void func_080CCBFC(void);
 extern void StartPardon(Unit *unit, u8 mode);
 extern void func_08029F18(u32 offset, void *window, u16 *buffer, u16 x, u16 y);
@@ -249,7 +249,7 @@ void UpdatePardonScreen(u8 index, u8 *state)
     case 21:
         /* 0x080564DC: the row is loaded before the list address is formed
          * (0x080564E2), as in the twin's `row` reads. */
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             func_080570D8(0, 0);
             data_0200F428->actions[0].buttons = 2;
             data_0200F428->actions[0].callback = func_0805463C;
@@ -361,15 +361,15 @@ void UpdatePardonScreen(u8 index, u8 *state)
         if (data_0200F428->count > 3)
             func_080583FC(&data_0200F428->window.arrows,
                           &data_0200F428->window.controls);
-        func_08016234(&data_0200F428->window);
+        UpdateMenuCursors(&data_0200F428->window);
         break;
     case 40:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         *state = 180;
         data_0200F428->next = 41;
         break;
     case 41:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = 255;
         break;
     case 255:
@@ -386,21 +386,21 @@ void UpdatePardonScreen(u8 index, u8 *state)
             width = 22;
             x = 4;
         }
-        func_08017424(&data_0200F428->window, data_030008B0.map,
+        InitializeWindow(&data_0200F428->window, data_030008B0.map,
                       data_03000990.map, x, 9, width, 6, 0x800, 0x20, 0xD, 3,
                       0xB);
-        func_08016C90(&data_0200F428->window, 1);
+        OpenWindow(&data_0200F428->window, 1);
         func_0802A370(1, 9, 27, 6);
         *state = 121;
         break;
     case 121:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             GetPardonTerms(&g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]],
                           &data_0200F428->cost, &data_0200F428->rank);
             func_0802ACA0(&data_03000990.map[data_0200F428->window.y * 32
                                              + data_0200F428->window.x + 1],
                           0x340, 0xB, 4);
-            func_08016210(&data_0200F428->window, data_0200F428->content,
+            InitializeMenuListForWindow(&data_0200F428->window, data_0200F428->content,
                           (data_0600C000 - data_030008B0.tiles) / 32, 2);
             data_0200F428->window.list.palette = 11;
             if (g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]].kind == 2
@@ -410,7 +410,7 @@ void UpdatePardonScreen(u8 index, u8 *state)
                 compact = 0;
             func_0805843C(&data_0200F428->window.list, data_0200F428->detail,
                           data_0200F428->cost, data_0200F428->rank, compact);
-            func_08017AD8(&data_0200F428->window.list);
+            RedrawList(&data_0200F428->window.list);
             *state = 122;
         }
         break;
@@ -429,7 +429,7 @@ void UpdatePardonScreen(u8 index, u8 *state)
     case 123:
         if (func_0802B548(data_0200F428->message) != 5)
             break;
-        if (func_08013380() == 0) {
+        if (GetDialogChoice() == 0) {
             /* 0x08056B7C branches to the shortfall block at 0x08056C50,
              * placed after the payment. */
             if (g_state_02000000.money >= data_0200F428->cost) {
@@ -452,20 +452,20 @@ void UpdatePardonScreen(u8 index, u8 *state)
                 func_0802B554(data_0200F428->message, 0x63);
                 *state = 124;
             }
-        } else if (func_08013380() == 1) {
+        } else if (GetDialogChoice() == 1) {
             func_0802B53C(data_0200F428->message, 4);
             func_0802B554(data_0200F428->message, 0x67);
             *state = 124;
-        } else if (func_08013380() == -1) {
+        } else if (GetDialogChoice() == -1) {
             func_0802B53C(data_0200F428->message, 4);
             func_0802B53C(data_0200F428->message, 6);
             *state = 124;
         }
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         break;
     case 124:
         if (func_0802B548(data_0200F428->message) == 0
-            && func_08017180(&data_0200F428->window)) {
+            && UpdateWindow(&data_0200F428->window)) {
             func_0802A370(0, 0, 0, 0);
             func_0802A1FC(&data_0200F428->window, 3, 2, 0xE, 0x11, 0xC0, 1);
             func_0802B368(&data_0200F428->window, data_0200F428->text, 10, 0);
@@ -510,25 +510,25 @@ void UpdatePardonScreen(u8 index, u8 *state)
             *state = data_0200F428->next;
         break;
     case 200:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         *state = 201;
         break;
     case 201:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = data_0200F428->next;
         break;
     case 220:
         data_0200F428->resume = data_0200F428->next;
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         *state = 180;
         data_0200F428->next = 221;
         break;
     case 221:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = data_0200F428->resume;
         break;
     case 240:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             func_0802A370(0, 0, 0, 0);
             *state = 254;
         }

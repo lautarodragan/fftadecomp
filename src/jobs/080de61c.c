@@ -45,9 +45,9 @@ extern void func_080DF640(void *, u8);
 extern u8 func_080C8384(const void *);
 extern u8 func_080D39B0(void);
 extern u32 func_080D5E80(const void *, u16, s16, s16, s16, u16, u8);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern void *func_080DBA5C(void *);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 
 static inline u8 special_kind(u16 value)
 {
@@ -114,7 +114,7 @@ u32 func_080DE61C(void *task, Descriptor *descriptor, Payload *payload)
             func_080DBD5C((Struct080DBD5C *)payload->actor, &x, &y, &z);
             payload->object = (void *)func_080D5E80(data_08500EC0, 0,
                                                        x, y, z, 0x24C, 2);
-            func_08011058(payload->object, -1);
+            SetSpriteOrder(payload->object, -1);
         }
         descriptor->phase++;
         break;
@@ -128,7 +128,7 @@ u32 func_080DE61C(void *task, Descriptor *descriptor, Payload *payload)
         payload->task = func_080DBA5C(payload->task);
         if (payload->task)
             break;
-        payload->object = func_08011484(payload->object);
+        payload->object = RemoveSpriteIfFinished(payload->object);
         if (!payload->object)
             descriptor->phase = 2;
         break;

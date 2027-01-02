@@ -22,8 +22,8 @@ typedef struct {
     u16 sound;
 } State08128B4C;
 
-extern void func_0801360C(void *text, s32 character);
-extern void func_08013728(void *text, s16 amount);
+extern void DrawGlyph(void *text, s32 character);
+extern void MoveTextPen(void *text, s16 amount);
 extern void func_08141570(s32 player_id, u16 song_id);
 
 u32 StepSentenceTitle(State08128B4C *state)
@@ -43,7 +43,7 @@ u32 StepSentenceTitle(State08128B4C *state)
         return 1;
 
     if (c & 0x80) {
-        func_0801360C(state->text, (u16)((c << 8) | p[1]) & 0x7FFF);
+        DrawGlyph(state->text, (u16)((c << 8) | p[1]) & 0x7FFF);
         state->script += 2;
         func_08141570(1, state->sound++ + 0x1DD);
         if (state->sound > 2)
@@ -51,7 +51,7 @@ u32 StepSentenceTitle(State08128B4C *state)
     } else if (c == 0x40) {
         switch (p[1]) {
         case 0x73:
-            func_08013728(state->text, 6);
+            MoveTextPen(state->text, 6);
             state->script += 2;
             break;
         case 0x3C:
@@ -60,7 +60,7 @@ u32 StepSentenceTitle(State08128B4C *state)
 
             if (state->script[1] == 0x3C)
                 amount = -amount;
-            func_08013728(state->text, amount);
+            MoveTextPen(state->text, amount);
             state->script += 3;
             break;
         }

@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global ClearLegResourceFlag
-.thumb_set ClearLegResourceFlag, 0x08011199
 .global CreateLegAuxiliary
 .thumb_set CreateLegAuxiliary, 0x080dfd8d
 .global CreateLegResource
@@ -14,22 +12,10 @@
 .thumb_set IsTransitionComplete, 0x080d6479
 .global IsTransitionReady
 .thumb_set IsTransitionReady, 0x080d63c9
-.global PollLegResource
-.thumb_set PollLegResource, 0x08011485
 .global PollTransition
 .thumb_set PollTransition, 0x080d6531
-.global RemoveLegResource
-.thumb_set RemoveLegResource, 0x08011429
 .global RequestTransitionAdvance
 .thumb_set RequestTransitionAdvance, 0x080d5c21
-.global SetLegAnimation
-.thumb_set SetLegAnimation, 0x08011015
-.global SetLegHidden
-.thumb_set SetLegHidden, 0x0801115d
-.global SetLegOption
-.thumb_set SetLegOption, 0x08011119
-.global SetLegSecondaryOption
-.thumb_set SetLegSecondaryOption, 0x08011121
 .global gLegAnimations
 .set gLegAnimations, 0x0839f294
 .global gLegAuxiliarySequence

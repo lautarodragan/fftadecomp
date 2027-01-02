@@ -43,7 +43,7 @@ extern void InitializeDirectionChoiceObjectBody(volatile DirectionChoiceObject *
     direction_s32 direction);
 extern direction_s32 AdvanceDirectionChoiceObjectBody(
     volatile DirectionChoiceObject *choice, direction_u32 input);
-extern void DirectionProjectCoordinates(direction_s32 x, direction_s32 height,
+extern void WorldToScreen(direction_s32 x, direction_s32 height,
     direction_s32 y, direction_s16 *screen_x, direction_s16 *screen_y);
 extern void IP03_DrawIndicator(const void *list, direction_s32 x,
     direction_s32 y, direction_u32 attributes, direction_u32 attribute_12,

@@ -55,7 +55,7 @@ extern const u8 *const g_table_08526680[];
 
 extern void func_08141540(u16 song);
 extern void func_0803DACC(u32 mode);
-extern u16 func_08015110(void *drawing, const void *source,
+extern u16 DrawTextLine(void *drawing, const void *source,
     const u8 *text, u8 palette, u8 reset);
 extern int func_0808A604(u32 window, u16 operation);
 
@@ -76,9 +76,9 @@ void func_0803D820(u32 index)
         case 0:
             func_08141540(0x65);
             func_0803DACC(2);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                 data_06009960, data_085668B0[0x4C], 0, 1);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                 data_06009F60,
                 g_table_08526680[(g_state_03002810->detail->unknown_8C & 0x7F) + 0x2CD],
                 0, 1);
@@ -88,7 +88,7 @@ void func_0803D820(u32 index)
         case 1:
             func_08141540(0x6A);
             func_0803DACC(1);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                 data_06009960, data_085668B0[0x4D], 0, 1);
             func_0808A604(4, 2);
             g_state_03002810->slots[index].phase = 2;

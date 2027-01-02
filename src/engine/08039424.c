@@ -164,10 +164,10 @@ extern u32 func_0808A604(u32 renderer, u16 command);
 extern u32 func_0803938C(u32 index, Style08039424 *styles, u32 arg2,
                          u32 flags);
 extern void func_08003398(void);
-extern void func_08019AE4(void *context, u16 value, void *first, void *second,
+extern void OpenHelpDialogAtRow(void *context, u16 value, void *first, void *second,
                           u16 field);
-extern void func_08013428(s16 value);
-extern u16 func_08011860(void);
+extern void SetDialogCursorTile(s16 value);
+extern u16 UpdateDialog(void);
 extern void func_08031714(void);
 extern void func_080358B0(u32 enabled);
 
@@ -372,16 +372,16 @@ void UpdateLawListScreen(u32 index)
         else
             tile = g_state_03002810->records[(g_state_03002810->first + g_state_03002810->selection) % 20].second_tile;
         if (g_state_03002810->selection < 4)
-            func_08019AE4(data_02003CB0, tile, data_03000990, data_030008B0, 12);
+            OpenHelpDialogAtRow(data_02003CB0, tile, data_03000990, data_030008B0, 12);
         else
-            func_08019AE4(data_02003CB0, tile, data_03000990, data_030008B0, 4);
-        func_08013428(-0x120);
+            OpenHelpDialogAtRow(data_02003CB0, tile, data_03000990, data_030008B0, 4);
+        SetDialogCursorTile(-0x120);
         g_state_03002810->slots[index].state = 4;
         func_0808A604(4, 2);
         break;
     }
     case 4:
-        if (func_08011860())
+        if (UpdateDialog())
             g_state_03002810->slots[index].state = 1;
         break;
     case 5: /* empty: the compare tree tests 5 and exits (0x08039472-0x08039476) */

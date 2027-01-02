@@ -2,8 +2,6 @@
 .thumb
 .global ConfigureNativeMenuWindow
 .thumb_set ConfigureNativeMenuWindow, 0x0808a269
-.global DrawNativeTextFrame
-.thumb_set DrawNativeTextFrame, 0x08016801
 .global NativeLayerCell
 .thumb_set NativeLayerCell, 0x0808b8e5
 .global SnapshotNativeWindowRectangle

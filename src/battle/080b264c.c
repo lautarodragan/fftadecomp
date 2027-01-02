@@ -20,7 +20,7 @@ extern HandleRoutine const gHandleRoutine;
 extern void AdvanceStep(struct Particle*);
 extern u32 Random(void);
 extern void Draw(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
-extern void Project(s16,s16,s16,s16*,s16*);
+extern void WorldToScreen(s16,s16,s16,s16*,s16*);
 extern void Emit(void*,s16,s16,s16,u8,u8);
 extern void Cue(u16);
 extern void Animate(struct Actor*,u16,s8,u16);
@@ -88,7 +88,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             s16 projected_x,projected_y;
             struct Particle *scan_particle;
             s16 index;
-            Project(other->x,other->height,other->z,&projected_x,&projected_y);
+            WorldToScreen(other->x,other->height,other->z,&projected_x,&projected_y);
             projected_y-=8;
             scan_particle=action->pool;
             for(index=0;index<action->capacity;index++,scan_particle++) {

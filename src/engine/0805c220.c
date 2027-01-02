@@ -20,9 +20,9 @@ extern const ItemDefinition g_table_0851D180[];
 extern const u8 *const g_table_08526680[];
 extern void func_080CB980(void *output, u32 item);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u16 func_08015110(void *text_state, void *tiles, const u8 *string, u8 style, u8 spacing);
-extern u16 func_080161BC(const u8 *string);
-extern void func_08013A88(void *destination, u16 tiles);
+extern u16 DrawTextLine(void *text_state, void *tiles, const u8 *string, u8 style, u8 spacing);
+extern u16 GetTextWidthInTiles(const u8 *string);
+extern void ClearTextTiles(void *destination, u16 tiles);
 extern void func_0802979C(void *text_state, void *tiles, u32 number, u32 digits, u32 style);
 extern u8 func_080CB99C(u16 item);
 
@@ -30,10 +30,10 @@ static inline void render_name(void *context, u8 *tiles, u16 item, u8 style)
 {
     u16 name_tiles;
 
-    func_08015110(context, tiles + 128,
+    DrawTextLine(context, tiles + 128,
                   g_table_08526680[g_table_0851D180[item].name], style, 1);
-    name_tiles = func_080161BC(g_table_08526680[g_table_0851D180[item].name]) + 2;
-    func_08013A88(tiles + name_tiles * 64, (14 - name_tiles) * 2);
+    name_tiles = GetTextWidthInTiles(g_table_08526680[g_table_0851D180[item].name]) + 2;
+    ClearTextTiles(tiles + name_tiles * 64, (14 - name_tiles) * 2);
 }
 
 /* Complete [0x0805C220, 0x0805C340), 288 bytes and 124 instructions.
@@ -47,7 +47,7 @@ void func_0805C220(MenuList *list, u16 item, u8 quantity, u32 row_arg, u32 style
     u8 *tiles;
 
     func_080CB980(icon, item);
-    selection = func_08017B68(list, row);
+    selection = GetListIndex(list, row);
     offset = selection % (list->columns + 1) * list->rows * 2;
     tiles = data_030008B0.tiles + (list->first_tile + offset) * 32;
     func_0814186C(icon, tiles, 64);

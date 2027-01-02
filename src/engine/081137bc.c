@@ -27,7 +27,7 @@ extern const Entry081137BC data_083A36F8[];
 extern const u8 data_08505EDC[];
 
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern u8 func_080D5F24(void **, u16);
 extern void func_080107D4(void *, s16, s16, s16);
 
@@ -40,7 +40,7 @@ extern void func_080107D4(void *, s16, s16, s16);
         (payload)->objects[n] = func_080D5CC0(data_08505EDC,                \
             data_083A36F8[n].id, data_083A36F8[n].x, data_083A36F8[n].y,    \
             0x280, 6, 0, 0);                                                \
-        func_08011058((payload)->objects[n], 1);                            \
+        SetSpriteOrder((payload)->objects[n], 1);                            \
         (payload)->count++;                                                 \
     } while (0)
 
@@ -61,7 +61,7 @@ static inline void MoveObjectsDown081137BC(void **objects, u16 frame,
         return;
     for (i = 0; i < count; i++) {
         if (objects[i] != 0) {
-            func_08011040((Struct08011040 *)objects[i], &x, &y, &z);
+            GetSpritePosition((Struct08011040 *)objects[i], &x, &y, &z);
             func_080107D4(objects[i], x, y + 1, 0);
         }
     }

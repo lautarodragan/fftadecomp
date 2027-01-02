@@ -7,8 +7,8 @@
  */
 #include "abi/upstream/shubshub/ffta.h"
 
-extern void func_0801E6F0(s16 *x, s16 *y);
-extern void func_0801BB94(s16 x, s16 y, int mode, int effect, int option);
+extern void GetCamera(s16 *x, s16 *y);
+extern void MoveCameraEased(s16 x, s16 y, int mode, int effect, int option);
 
 /* Complete target: [0x080D8604, 0x080D8708), 260 bytes. */
 int func_080D8604(s16 *bounds, s16 *area, u8 adjust, s16 *alternate)
@@ -26,7 +26,7 @@ int func_080D8604(s16 *bounds, s16 *area, u8 adjust, s16 *alternate)
     else if (area[3] < bounds[3])
         contained = 0;
     if (!contained && adjust) {
-        func_0801E6F0(&x, &y);
+        GetCamera(&x, &y);
         reference = area;
         if (alternate)
             reference = alternate;
@@ -38,7 +38,7 @@ int func_080D8604(s16 *bounds, s16 *area, u8 adjust, s16 *alternate)
             y -= reference[1] - bounds[1];
         else if (reference[3] < bounds[3])
             y += bounds[3] - reference[3];
-        func_0801BB94(x, y, 4, 0x10, 4);
+        MoveCameraEased(x, y, 4, 0x10, 4);
     }
     return contained;
 }

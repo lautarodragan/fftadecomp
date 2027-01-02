@@ -34,7 +34,7 @@ extern u32 GetAbilityProperty(u16, u8);
 extern u32 IsSelectedContextActive(const void *);
 extern u32 MeasureDefinitionValue(const void *, u8);
 extern u32 SelectedContextCondition(const void *);
-extern u32 MetricFromContent(const void *);
+extern u32 GetTextWidthInTiles(const void *);
 extern u32 SelectedContextFlag(const void *);
 extern u32 TestDefinitionClass(void);
 extern u32 TestDefinitionValue(const void *, u8);

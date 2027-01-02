@@ -3,7 +3,7 @@
 struct Unit {u8 gap[4];u8 active;u8 gap2[2];u8 job;u8 tail[256];};
 extern struct Unit gUnits[];
 extern u32 gClearRoutine;
-extern u8 gContext[];
+extern u8 gTextContext[];
 extern void ClearTrampoline(void *,int,u32);
 extern int ReadProperty(u16,int);
 extern void FillUnitIndices(u8,u8 *);
@@ -22,7 +22,7 @@ u8 CollectPropertyEligibleUnitPointers(u16 property_id, struct Unit **output, u8
     struct Unit *unit;
     ClearTrampoline(output,92,gClearRoutine);
     group = ReadProperty(property_id,48);
-    FillUnitIndices(gContext[20],indices);
+    FillUnitIndices(gTextContext[20],indices);
     count = 0;
     index = 0;
     do {

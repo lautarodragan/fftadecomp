@@ -13,13 +13,13 @@ struct State080205F8 {
     u8 busy;
 };
 
-extern struct State080205F8 g_state_02007F40;
+extern struct State080205F8 gMapView;
 
 u8 func_080205F8(void)
 {
     u8 ready = 0;
 
-    if (g_state_02007F40.busy == 0)
+    if (gMapView.busy == 0)
         ready = 1;
     return ready;
 }

@@ -63,7 +63,7 @@ extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *, void *);
@@ -82,7 +82,7 @@ extern void func_080DABB4(void *);
 extern u8 func_080DFDF4(void *);
 extern void func_080DAC40(void *, s16, s16, u16);
 extern void func_080D9B98(void *);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void *func_080D4D2C(void *, u8);
@@ -126,7 +126,7 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
             break;
         }
         state->sprite = func_080D5CC0(data_084FA398, 0, 0xE8, -16, 0x3BF, 6, 1, 0);
-        func_08011058(state->sprite, 1);
+        SetSpriteOrder(state->sprite, 1);
         state->effect = func_080D6098(0x78, 0x60, 0, 1, 1, state->unknown_38,
                                       data_08399C04, task);
         func_080D7220(data_088F5404, 1, 3, 0xE8, -12, 0);
@@ -175,7 +175,7 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
         command->phase++;
         break;
     case 0x103:
-        state->sprite = func_08011484(state->sprite);
+        state->sprite = RemoveSpriteIfFinished(state->sprite);
         if (state->sprite != 0)
             break;
         func_080D49FC(1, 3, 0, 0x78, 0x60);

@@ -32,7 +32,7 @@ u8 UpdateEligibleDefinitionSelection(void)
                 const struct ContentRule *selected;
                 struct DefinitionChoiceContext *context = gDefinitionChoiceContext;
                 context->selected_rule = selected = context->rules[selected_index];
-                OpenDefinitionDialog(context, 8, (u16)(selected->definition_code - 1),
+                StartDialog(context, 8, (u16)(selected->definition_code - 1),
                     gDefinitionDisplay, gDefinitionSecondaryDisplay, 2, phase, 24, 16, 448);
                 gDefinitionChoiceContext->phase = 2;
                 break;
@@ -41,7 +41,7 @@ u8 UpdateEligibleDefinitionSelection(void)
         }
         break;
     case 2:
-        if ((u16)PollDefinitionDialog() != 0) {
+        if ((u16)UpdateDialog() != 0) {
             UnlockDefinitionProgressFlag((const u8 *)gDefinitionChoiceContext->selected_rule);
             gDefinitionChoiceContext->phase = 0;
         }

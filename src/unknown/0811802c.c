@@ -57,7 +57,7 @@ extern u16 data_03003920[];
 
 extern u32 func_081179B4(void *task, void *descriptor, void *payload);
 extern u32 func_08117B9C(void *task, void *descriptor, void *payload);
-extern void func_0801E6F0(u16 *x, u16 *y);
+extern void GetCamera(u16 *x, u16 *y);
 extern void *func_080E03F8(void *, const void *, u8, u8, void *, void *);
 extern u8 func_080DD494(void *);
 extern void *func_080DD4B4(void *, u8);
@@ -98,7 +98,7 @@ u32 OriginalActionCallback_0011802C(void *task, Descriptor *descriptor, Payload 
         if ((u8)flag != 0)
             mode = 0;
         second = &pos[1];
-        func_0801E6F0(pos, second);
+        GetCamera(pos, second);
         point.x = pos[0];
         point.y = *second - 0x20;
         payload->task_34 = func_080E03F8(payload->owner, data_083A5144, mode, 6, &point, task);

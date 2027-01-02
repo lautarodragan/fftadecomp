@@ -68,12 +68,12 @@ void *func_0808A268(s32 index, u8 kind, const void *first,
     u8 x, u8 y, u8 first_width, u8 first_height, u8 second_width,
     u8 second_height);
 void func_0814186C(const void *source, void *destination, u32 control);
-void func_08016800(void *destination, u8 width, u8 height, u16 flags,
+void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
                    u8 stride, u16 tile, u16 palette, u8 mode);
 u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count,
                    u16 flags);
-void func_08015110(void *context, void *destination, const void *text,
+void DrawTextLine(void *context, void *destination, const void *text,
                    u32 style, u32 spacing);
 void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 
@@ -93,7 +93,7 @@ void func_08138B4C(Entry08138B4C *entry)
     data_030009E0[7].tile = 617;
     zero = 0;
     func_0814186C(&zero, data_0600CD20, 0x01000680);
-    func_08016800(data_030009E0[7].first_plane,
+    DrawNoticeWindow(data_030009E0[7].first_plane,
                   data_030009E0[7].stride, data_030009E0[7].height,
                   0x800, data_030009E0[7].stride, 13, 3, 11);
     func_0808B7C0(7, func_0808B8E4(7, 1, 1, 2), 617, 13, 0xb000);
@@ -103,16 +103,16 @@ void func_08138B4C(Entry08138B4C *entry)
                              ? g_table_08565F14[entry->message.text]
                              : g_table_0855A64C[entry->message.text];
 
-        func_08015110(context, data_0600CD20, text, 5, 1);
+        DrawTextLine(context, data_0600CD20, text, 5, 1);
     } else if (entry->message.kind == 0) {
-        func_08015110(context, data_0600CD20,
+        DrawTextLine(context, data_0600CD20,
                       (const void *)entry->message.text,
                       5, 1);
     } else {
         clear = 0;
         func_0814186C(&clear, buffer, 0x01000020);
         func_0814186C(&entry->message, buffer, 16);
-        func_08015110(context, data_0600CD20, buffer, 5, 1);
+        DrawTextLine(context, data_0600CD20, buffer, 5, 1);
     }
 
     if (entry->alternate) {

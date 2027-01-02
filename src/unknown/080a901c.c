@@ -28,7 +28,7 @@ typedef struct {
 
 extern const u8 data_08418FCC[];
 extern u8 data_06013600[], data_06013700[];
-extern u8 func_0801CC18(u8, u8);
+extern u8 GetCellHeight(u8, u8);
 extern s32 func_081426B8(s32, s32);
 extern void func_08000A98(TransferRecord *, const void *, void *, u16);
 extern void func_08000B20(TransferRecord *, u16, void *, u16);
@@ -43,7 +43,7 @@ void func_080A901C(DisplayState *state, s8 column, s8 row)
         return;
 
     if (state->selection != column || state->previous_selection != row) {
-        u8 value = func_0801CC18(column, row);
+        u8 value = GetCellHeight(column, row);
         if (value != state->index) {
             s32 tens = func_081426B8(value, 10);
             s32 ones = value - tens * 10;

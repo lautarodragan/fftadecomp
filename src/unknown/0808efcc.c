@@ -35,7 +35,7 @@ typedef char GraphicsAt344[((u32)&((struct Sprite *)0)->graphics == 344) ? 1 : -
 typedef char DirtyAt360[((u32)&((struct Sprite *)0)->dirty == 360) ? 1 : -1];
 typedef s32 (*PositionCallback)(const void *, s16, s16, u8, u8);
 typedef void (*DrawCallback)(void *, struct Sprite *);
-extern void RetailCall_0801c984(s16, s16, s16, s16 *, s16 *);
+extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 extern void *RetailCall_08021d9c(const void *tree);
 extern void RetailCall_08021d48(const void *node, s16 *, s16 *);
 extern const void *RetailCall_08021da8(const void *node, u8 *, u8 *);
@@ -59,7 +59,7 @@ void CoreFrontier_0008EFCC(struct Sprite *incoming, u32 x_word, u32 y_word, u32 
  y = (s16)y_word;
  z = (s16)z_word;
  sprite = initial_context;
- RetailCall_0801c984(x, y, z, &sprite->screen_x, &sprite->screen_y);
+ WorldToScreen(x, y, z, &sprite->screen_x, &sprite->screen_y);
  offset_x = 0;
  offset_y = 0;
  if (sprite->tree != 0) {

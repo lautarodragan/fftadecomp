@@ -40,7 +40,7 @@ typedef struct {
 
 extern u16 data_03003860;
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_0801DB78(void);
+extern void StopBackdrop(void);
 extern void *func_080D3AF8(void);
 extern void func_08000A98(void *record, const void *source, void *destination,
                           u32 count);
@@ -51,7 +51,7 @@ extern void func_080034B8(u16 control, u8 layer);
 extern void func_08141864(const AffineSource *source,
                           AffineTransform *destination, u32 count);
 extern void func_080032F8(const AffineTransform *transform, u8 layer);
-extern void func_0801E610(u8 *first, u8 *second);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
 extern u16 func_080035D0(u8);
 
 int func_081102F4(void *unused, Event *event, Work *work)
@@ -71,7 +71,7 @@ int func_081102F4(void *unused, Event *event, Work *work)
     case 1:
         break;
     case 0x100:
-        func_0801DB78();
+        StopBackdrop();
         data_03003860 = 0;
         func_08000A98(func_080D3AF8(), (void *)0x06005000, work, 0x100);
         event->state++;
@@ -112,7 +112,7 @@ int func_081102F4(void *unused, Event *event, Work *work)
         func_080032F8(&transform, 2);
         g_control_flags_03000940.bldcnt_lo = 0x84;
         g_control_flags_03000940.bldy_lo = 0x10;
-        func_0801E610(&first, &second);
+        GetMapBackgrounds(&first, &second);
         g_control_flags_03000940.winin_lo =
             0x3F & ~(func_080035D0(first) | func_080035D0(second));
         g_control_flags_03000940.winout_lo = 0x10;

@@ -64,12 +64,12 @@ extern void *func_08005B6C(Callback08104AEC callback, u16 payload_size,
 extern void *func_080DD47C(void *);
 extern s8 func_080DBC88(void *);
 extern void func_080DBD78(void *, s16 *, s16 *, s16 *);
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
-extern u8 func_0801CC18(u8 column, u8 row);
-extern void func_0801CA78(s16, s16, s16, s16 *, s16 *, s16 *);
-extern void func_0801C918(s16, s16, s16, s16 *, s16 *, s16 *);
-extern u16 func_0801BB0C(s16 x, s16 y, u16 duration);
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
+extern void CellToWorld(s16, s16, s16, s16 *, s16 *, s16 *);
+extern void WorldToMap(s16, s16, s16, s16 *, s16 *, s16 *);
+extern u16 MoveCameraInFrames(s16 x, s16 y, u16 duration);
 extern void *func_080E03F8(void *, const void *, u8, u8, void *, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -109,23 +109,23 @@ u32 func_08104AEC(void *task, Command08104AEC *command, State08104AEC *state)
         state->row = z;
         if (state->direction == 0 || state->direction == 2) {
             state->direction = 0;
-            for (z = 0; z < 16 && !func_0801CC7C(x, z); z++)
+            for (z = 0; z < 16 && !IsMapCell(x, z); z++)
                 ;
-            for (world_z = z; world_z < 16 && (func_0801CD08(x, world_z) & 8);
+            for (world_z = z; world_z < 16 && (GetCellFlags(x, world_z) & 8);
                  world_z++)
                 ;
-            y = func_0801CC18(x, world_z);
+            y = GetCellHeight(x, world_z);
         } else {
             state->direction = 1;
-            for (x = 0; x < 16 && !func_0801CC7C(x, z); x++)
+            for (x = 0; x < 16 && !IsMapCell(x, z); x++)
                 ;
-            for (world_x = x; world_x < 16 && (func_0801CD08(world_x, z) & 8);
+            for (world_x = x; world_x < 16 && (GetCellFlags(world_x, z) & 8);
                  world_x++)
                 ;
-            y = func_0801CC18(world_x, z);
+            y = GetCellHeight(world_x, z);
         }
-        func_0801CA78(x, y, z, &world_x, &world_y, &world_z);
-        func_0801C918(world_x, world_y, world_z, &x, &y, &z);
+        CellToWorld(x, y, z, &world_x, &world_y, &world_z);
+        WorldToMap(world_x, world_y, world_z, &x, &y, &z);
         point.x = x - 0x78;
         point.y = y - 0x60;
         state->setup_task = func_080E03F8(state->value, data_0839F720, mode, 6,
@@ -171,25 +171,25 @@ u32 func_08104AEC(void *task, Command08104AEC *command, State08104AEC *state)
         x = state->column;
         z = state->row;
         if (state->direction == 0) {
-            for (z = 15; z >= 0 && !func_0801CC7C(x, z); z--)
+            for (z = 15; z >= 0 && !IsMapCell(x, z); z--)
                 ;
             for (world_z = 15;
-                 world_z >= 0 && (func_0801CD08(x, world_z) & 9); world_z--)
+                 world_z >= 0 && (GetCellFlags(x, world_z) & 9); world_z--)
                 ;
-            y = func_0801CC18(x, world_z);
+            y = GetCellHeight(x, world_z);
         } else {
-            for (x = 15; x >= 0 && !func_0801CC7C(x, z); x--)
+            for (x = 15; x >= 0 && !IsMapCell(x, z); x--)
                 ;
             for (world_x = 15;
-                 world_x >= 0 && (func_0801CD08(world_x, z) & 9); world_x--)
+                 world_x >= 0 && (GetCellFlags(world_x, z) & 9); world_x--)
                 ;
-            y = func_0801CC18(world_x, z);
+            y = GetCellHeight(world_x, z);
         }
-        func_0801CA78(x, y, z, &world_x, &world_y, &world_z);
-        func_0801C918(world_x, world_y, world_z, &x, &y, &z);
+        CellToWorld(x, y, z, &world_x, &world_y, &world_z);
+        WorldToMap(world_x, world_y, world_z, &x, &y, &z);
         x -= 0x78;
         y -= 0x60;
-        func_0801BB0C(x, y, 200);
+        MoveCameraInFrames(x, y, 200);
         for (i = 0; i < 5; i++) {
             descriptor.index = i;
             descriptor.direction = state->direction;

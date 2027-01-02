@@ -33,9 +33,9 @@ struct State {
 };
 
 extern struct State *data_03002818;
-extern u16 func_08017B50(struct Menu *menu);
-extern u8 func_08017A90(struct Menu *menu, int flag);
-extern void func_08017FB0(struct Selector *selector, u8 selection);
+extern u16 CountVisibleListRows(struct Menu *menu);
+extern u8 CanScrollList(struct Menu *menu, int flag);
+extern void SetListCursorRow(struct Selector *selector, u8 selection);
 
 static inline s8 selector_selection(struct Selector *selector)
 {
@@ -44,7 +44,7 @@ static inline s8 selector_selection(struct Selector *selector)
 
 static inline void advance_menu(struct Menu *menu)
 {
-    if (func_08017A90(menu, 0x80))
+    if (CanScrollList(menu, 0x80))
         menu->position++;
 }
 
@@ -56,9 +56,9 @@ void func_0808286C(int index, u16 count)
         struct State **state = &data_03002818;
         s8 next = selector_selection(&(*state)->entries[index].selector) + 1;
 
-        if (next < func_08017B50(&(*state)->entries[index].menu)) {
-            func_08017FB0(&(*state)->entries[index].selector, next);
-        } else if (func_08017A90(&(*state)->entries[index].menu, 0x80)) {
+        if (next < CountVisibleListRows(&(*state)->entries[index].menu)) {
+            SetListCursorRow(&(*state)->entries[index].selector, next);
+        } else if (CanScrollList(&(*state)->entries[index].menu, 0x80)) {
             advance_menu(&(*state)->entries[index].menu);
         }
     }

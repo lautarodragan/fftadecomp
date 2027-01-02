@@ -34,7 +34,7 @@ typedef struct {
 extern void func_0806FFF8(void *, void *, u8, u8, u8, u8);
 extern void func_0802AC14(void *, void *, u8, u8, u8);
 extern void func_0802A370(u8, u8, u8, u8);
-extern void func_08016800(u16 *, u8, u8, u16, u8, u32, u32, u32);
+extern void DrawNoticeWindow(u16 *, u8, u8, u16, u8, u32, u32, u32);
 
 /* Complete [0x0806FE1C, 0x0806FFAC): 400 bytes, 193 instructions. */
 u8 func_0806FE1C(State0806FE1C *state, u8 direction)
@@ -95,7 +95,7 @@ u8 func_0806FE1C(State0806FE1C *state, u8 direction)
     if (width + (s8)state->position > 30)
         width = (s8)width + 30 - (width + state->position);
     func_0802A370(state->position, state->y, width, state->height);
-    func_08016800(state->tiles + (u16)((state->y << 5) + (s8)state->position),
+    DrawNoticeWindow(state->tiles + (u16)((state->y << 5) + (s8)state->position),
                  width, state->height, 0x800, state->style, 13, 3, 11);
     return done;
 }

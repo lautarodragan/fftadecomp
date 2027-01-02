@@ -70,7 +70,7 @@ typedef struct {
 
 extern State08008954 *data_02009188;
 extern Game08008954 g_state_02000000;
-extern Control08008954 g_state_020020D0;
+extern Control08008954 gTextContext;
 extern const u8 g_table_0851BA4E[];
 
 void func_08008D50(void);
@@ -84,18 +84,18 @@ void func_08009728(void);
 u8 func_080098F4(u16 (*callback)(u32), u32 context);
 void func_08009920(u8 mode);
 u8 func_080099A4(u32 handle);
-void func_0801174C(void *window, u32 kind, u8 index, void *first,
+void StartDialog(void *window, u32 kind, u8 index, void *first,
                    void *second, u32 x, u32 y, u32 width, u32 height,
                    u32 tile);
-u16 func_08011860(void);
-s8 func_08013380(void);
-void func_0801339C(u16 value);
-void func_08013404(u32 first, u32 second);
-void func_08013428(s16 value);
-void func_08016234(void *window);
-void func_08017508(void *window, u8 value);
-void func_08017D18(Panel08008954 *panel, u8 flags);
-void func_08017E28(Panel08008954 *panel);
+u16 UpdateDialog(void);
+s8 GetDialogChoice(void);
+void SetDialogConfirmKeys(u16 value);
+void SetDialogCallbacks(u32 first, u32 second);
+void SetDialogCursorTile(s16 value);
+void UpdateMenuCursors(void *window);
+void CloseWindow(void *window, u8 value);
+void SetListCursorFlags(Panel08008954 *panel, u8 flags);
+void UpdateScrollArrowFlags(Panel08008954 *panel);
 void *func_081443FC(void *destination, const void *source, u32 bytes);
 
 /* The state stack, as func_0804CBB4 spells it: PUSH_STATE saves the current
@@ -141,7 +141,7 @@ u8 func_08008954(void)
     case 4: {
         u8 selection = func_08009140(data_02009188);
 
-        func_08016234(data_02009188->window);
+        UpdateMenuCursors(data_02009188->window);
         switch (selection) {
         case 0:
             break;
@@ -181,14 +181,14 @@ u8 func_08008954(void)
         Game08008954 *game = &g_state_02000000;
 
         func_08009920(game->options.speed);
-        func_08017508(data_02009188->window, descriptor->mode);
+        CloseWindow(data_02009188->window, descriptor->mode);
         data_02009188->handle = func_080098F4(func_08008E78, 0);
         data_02009188->state = 3;
         break;
     }
     case 5:
-        func_08017E28(&data_02009188->menu);
-        func_08016234(data_02009188->window);
+        UpdateScrollArrowFlags(&data_02009188->menu);
+        UpdateMenuCursors(data_02009188->window);
         POP_STATE();
         break;
     case 3:
@@ -201,32 +201,32 @@ u8 func_08008954(void)
         Panel08008954 *panel = &data_02009188->panel;
         Panel08008954 *menu = &data_02009188->menu;
 
-        func_0801174C(data_02009188->dialog, 1, data_02009188->command,
+        StartDialog(data_02009188->dialog, 1, data_02009188->command,
                       data_02009188->first, data_02009188->second,
                       2, 2, 24, 4, 0x3A0);
-        func_0801339C(2);
-        func_08013404((u32)func_080096E0, (u32)func_08009728);
-        func_08013428(g_state_020020D0.depth);
+        SetDialogConfirmKeys(2);
+        SetDialogCallbacks((u32)func_080096E0, (u32)func_08009728);
+        SetDialogCursorTile(gTextContext.depth);
         if (panel->extent + panel->limit <= 63)
-            func_08017D18(panel, 0);
+            SetListCursorFlags(panel, 0);
         else
-            func_08017D18(panel, 1);
+            SetListCursorFlags(panel, 1);
         show_menu(menu);
-        func_08016234(data_02009188->window);
+        UpdateMenuCursors(data_02009188->window);
         POP_STATE();
         break;
     }
     case 8:
-        if (func_08011860()) {
-            s16 result = func_08013380();
+        if (UpdateDialog()) {
+            s16 result = GetDialogChoice();
 
             hide_menu(&data_02009188->menu);
             if (result < 0) {
-                func_08017D18(&data_02009188->panel, 7);
+                SetListCursorFlags(&data_02009188->panel, 7);
                 data_02009188->depth = 0;
                 data_02009188->state = 4;
             } else if (result > 0) {
-                func_08017D18(&data_02009188->panel, 7);
+                SetListCursorFlags(&data_02009188->panel, 7);
                 POP_STATE();
                 data_02009188->depth = 0;
             } else {
@@ -234,7 +234,7 @@ u8 func_08008954(void)
                 POP_STATE();
             }
         }
-        func_08016234(data_02009188->window);
+        UpdateMenuCursors(data_02009188->window);
         break;
     case 9: {
         Game08008954 *game;
@@ -243,8 +243,8 @@ u8 func_08008954(void)
         game = &g_state_02000000;
         func_081443FC(&game->options, data_02009188->settings, 4);
         func_08009920(game->options.speed);
-        func_08017D18(&data_02009188->panel, 7);
-        func_08016234(data_02009188->window);
+        SetListCursorFlags(&data_02009188->panel, 7);
+        UpdateMenuCursors(data_02009188->window);
         data_02009188->depth = 0;
         data_02009188->state = 6;
         break;
@@ -254,7 +254,7 @@ u8 func_08008954(void)
 
         func_081443FC(&game->options, data_02009188->settings, 4);
         func_08009920(game->options.speed);
-        func_08016234(data_02009188->window);
+        UpdateMenuCursors(data_02009188->window);
         data_02009188->depth = 0;
         data_02009188->state = 6;
         break;

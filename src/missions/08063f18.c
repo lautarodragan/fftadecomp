@@ -6,7 +6,7 @@ union ControllerState {
  struct {u16 current;u16 depth;u16 stack[1];} navigation;
  struct {u8 unknown00[78];u16 message;u8 unknown50;u8 pending;u8 unknown52[10];void *selected;u8 unknown60[4];u16 signature;u16 value;} dispatch;
 };
-extern struct TransactionRecord transaction;
+extern struct TransactionRecord gTextContext;
 extern union ControllerState *controller;
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 
@@ -15,7 +15,7 @@ void ScheduleSelectedObjectContinuation(void)
     union ControllerState *state;
     {
         union ControllerState *selection_state=controller;
-        selection_state->dispatch.selected=transaction.selected;
+        selection_state->dispatch.selected=gTextContext.selected;
         selection_state->dispatch.pending=16;
     }
     state=controller;

@@ -14,10 +14,6 @@
 .set NativeHeadingSeparator, 0x083917fa
 .global NativeHeadingTextBank
 .set NativeHeadingTextBank, 0x085668b0
-.global RetailCall_08015110
-.thumb_set RetailCall_08015110, 0x08015111
-.global RetailCall_080161bc
-.thumb_set RetailCall_080161bc, 0x080161bd
 .global RetailCall_08038d80
 .thumb_set RetailCall_08038d80, 0x08038d81
 .global RetailCall_0808b92c

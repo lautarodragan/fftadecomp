@@ -30,7 +30,7 @@ typedef struct MenuState {
 } MenuState;
 
 extern MenuState g_state_0200F390;
-extern void func_08017FE8(const DrawState *state);
+extern void DrawCursorSprite(const DrawState *state);
 
 /* 08023E88..08023F00: 120 bytes, 54 instructions, including literal pools. */
 void func_08023E88(void)
@@ -45,7 +45,7 @@ void func_08023E88(void)
             if (--state->indicators[1].offset_x <= -3)
                 state->indicators[1].offset_x = 0;
         }
-        func_08017FE8(&state->indicators[0]);
-        func_08017FE8(&state->indicators[1]);
+        DrawCursorSprite(&state->indicators[0]);
+        DrawCursorSprite(&state->indicators[1]);
     }
 }

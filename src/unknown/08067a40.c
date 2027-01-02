@@ -32,7 +32,7 @@ extern s8 func_08067D6C(SelectionState *, u16);
 extern void func_08067E9C(SelectionState *, u8);
 extern void func_08141540(s32);
 extern void func_080023D0(void *);
-extern void func_08017FB0(Selector *, u8);
+extern void SetListCursorRow(Selector *, u8);
 extern void func_08067E48(SelectionState *, u8, s32);
 extern void func_08066C28(SelectionState *);
 
@@ -57,7 +57,7 @@ s32 func_08067A40(SelectionState *state, u16 input, u16 buttons, u16 modifiers)
         ++current;
         if (current >= state->count)
             current = 0;
-        func_08017FB0(selector, current);
+        SetListCursorRow(selector, current);
         changed = 1;
     } else if (buttons & 0x40) {
         if ((modifiers & 0x200) && state->kind != 1 && state->kind != 2)
@@ -74,7 +74,7 @@ s32 func_08067A40(SelectionState *state, u16 input, u16 buttons, u16 modifiers)
         changed = 1;
     }
     if (changed) {
-        func_08017FB0(selector, current);
+        SetListCursorRow(selector, current);
         func_08067E48(state, current, 0);
         if (state->callback)
             func_08066C28(state);

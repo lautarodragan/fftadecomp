@@ -36,8 +36,8 @@ extern void func_08022874(void);
 extern void func_0802292C(u32 value);
 extern void func_08022A04(u32 value);
 extern void func_08022C44(u8 timer);
-extern void func_0801E2A4(void);
-extern void func_0801B878(void);
+extern void ShowMapLayers(void);
+extern void RequestMapRedraw(void);
 
 /* 08024670..08024758: 232 bytes, 80 instructions, including literal pools. */
 void func_08024670(u8 reset)
@@ -77,6 +77,6 @@ void func_08024670(u8 reset)
     display = g_control_flags_03000940 | 0xF00;
     display |= 0x1040;
     g_control_flags_03000940 = display;
-    func_0801E2A4();
-    func_0801B878();
+    ShowMapLayers();
+    RequestMapRedraw();
 }

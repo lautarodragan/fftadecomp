@@ -13,14 +13,14 @@ extern u8 gMissionRuntime[];
 extern void ResetMissionMenuInput(void);
 extern void ConfigureMissionMenuRuntime(void *,u32,u32,u32,u32,u32);
 extern void InitializeMissionMenu(struct MissionMenuView *,u32);
-extern u32 WaitMissionMenuPanel(void);
+extern u32 UpdateDialog(void);
 extern u32 PollMissionMenuOperation(void);
 extern void OpenMissionMenu(u32);
 extern u32 ReadMissionSelectionStatus(void);
 extern void BeginMissionOperation(u32,u32);
 extern u32 InitializeMissionOperation(int);
 extern u32 ReadMissionSelectedIndex(void);
-extern void CloseMissionMenu(void);
+extern void ContinueDialog(void);
 extern void SetMissionMenuMessage(u32);
 
 #endif

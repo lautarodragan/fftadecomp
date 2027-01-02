@@ -52,13 +52,13 @@ typedef struct {
 
 extern State082254 *data_03002818;
 extern void func_08017FBC(void *settings, u32 direction);
-extern u16 func_08017B68(Menu082254 *menu, u32 row);
+extern u16 GetListIndex(Menu082254 *menu, u32 row);
 extern void func_080876F4(u32 first, u16 second, u32 third);
 extern void func_0808C630(u16 value);
 extern void func_08080F68(Menu082254 *menu, s32 row, u32 x, u32 y);
-extern void func_08017FB0(Cursor082254 *cursor, u8 row);
+extern void SetListCursorRow(Cursor082254 *cursor, u8 row);
 extern void func_080814B4(u32 index, s32 row, Menu082254 *menu);
-extern void func_08017884(Menu082254 *menu, u32 direction, u32 mode);
+extern void ScrollList(Menu082254 *menu, u32 direction, u32 mode);
 
 /* Complete [0x08082254, 0x080823B0): 348 bytes, 149 instructions. */
 void func_08082254(u32 index, u8 direction, u8 row, u8 refresh)
@@ -70,21 +70,21 @@ void func_08082254(u32 index, u8 direction, u8 row, u8 refresh)
     {
     s8 requested = row;
 
-    selected = func_08017B68(&data_03002818->slots[index].menu, requested);
+    selected = GetListIndex(&data_03002818->slots[index].menu, requested);
     if (data_03002818->field_044D == 2)
         func_080876F4(2, object->entries[selected].field_04, 1);
     if (data_03002818->field_0C20 != 0)
         func_0808C630(object->entries[selected].field_04);
     if (refresh == 0) {
         func_08080F68(&data_03002818->slots[index].menu, requested, 11, 17);
-        func_08017FB0(&data_03002818->slots[index].cursor, (u8)requested);
+        SetListCursorRow(&data_03002818->slots[index].cursor, (u8)requested);
         data_03002818->slots[index].selection =
-            func_08017B68((Menu082254 *)(index * sizeof(Slot082254) + (u32)data_03002818 + 0x2D00), requested);
+            GetListIndex((Menu082254 *)(index * sizeof(Slot082254) + (u32)data_03002818 + 0x2D00), requested);
     } else {
         func_080814B4(index, requested, &data_03002818->slots[index].menu);
         data_03002818->slots[index].selection =
-            func_08017B68((Menu082254 *)(index * sizeof(Slot082254) + (u32)data_03002818 + 0x2D00), requested);
-        func_08017884(&data_03002818->slots[index].menu, direction, 1);
+            GetListIndex((Menu082254 *)(index * sizeof(Slot082254) + (u32)data_03002818 + 0x2D00), requested);
+        ScrollList(&data_03002818->slots[index].menu, direction, 1);
         func_08080F68(&data_03002818->slots[index].menu,
                       data_03002818->slots[index].cursor.row, 11, 17);
     }

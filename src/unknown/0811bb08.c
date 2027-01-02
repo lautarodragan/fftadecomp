@@ -36,7 +36,7 @@ extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
 extern void *PollTransition(void*) asm("RetailCall_080D7ABC");
-extern u32 ConvertSceneCoordinates(s16,s16,s16*,s16*) asm("RetailCall_0801C960");
+extern u32 MapToScreen(s16,s16,s16*,s16*);
 extern u32 LoadSceneResource(const void*,u32,u32,s16,s16,u32,u32) asm("RetailCall_080D72C8");
 extern u32 SetSceneObjectPosition(u32,u32,u32,s16,s16) asm("RetailCall_080D49FC");
 extern void *CreateSceneObject(u32,const void*,u32,u32) asm("RetailCall_080D4B64");
@@ -90,7 +90,7 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         transition=PollTransition(work->transition);
         work->transition=transition;
         if(transition) break;
-        ConvertSceneCoordinates(coordinates.values[work->variant].x,coordinates.values[work->variant].y,&work->x,&work->y);
+        MapToScreen(coordinates.values[work->variant].x,coordinates.values[work->variant].y,&work->x,&work->y);
         if(!work->variant)
             LoadSceneResource((void*)ADDRESS_088F65D4,0,2,work->x,work->y,(u32)transition,1);
         else

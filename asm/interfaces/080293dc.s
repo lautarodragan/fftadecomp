@@ -18,5 +18,3 @@
 .thumb_set MoveActionChoice_080292A0, 0x080292a1
 .global SoundActionStage_08141540
 .thumb_set SoundActionStage_08141540, 0x08141541
-.global UpdateActionWidget_08017C68
-.thumb_set UpdateActionWidget_08017C68, 0x08017c69

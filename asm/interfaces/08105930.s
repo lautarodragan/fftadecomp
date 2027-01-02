@@ -50,8 +50,8 @@
 .thumb_set PollInitialSequence, 0x080e05dd
 .global PollPositionedDefinition
 .thumb_set PollPositionedDefinition, 0x080d6135
-.global PollSpriteDefinition
-.thumb_set PollSpriteDefinition, 0x08011485
+.global RemoveSpriteIfFinished
+.thumb_set RemoveSpriteIfFinished, 0x08011485
 .global PositionedData
 .set PositionedData, 0x0839fcc8
 .global QueryDefinitionReadiness

@@ -24,19 +24,19 @@ extern void *PollChild(void *) __asm__("RetailCall_080e051c");
 extern void *PollClosing(void *) __asm__("RetailCall_08115b40");
 extern void *Fade(u32, u32, void *) __asm__("RetailCall_080dfd68");
 extern void *CreateSetup(void *, const void *, u32, u32, u32, void *) __asm__("RetailCall_080e03f8");
-extern void GetCoordinates(s16 *, s16 *) __asm__("RetailCall_0801e6f0");
+extern void GetCamera(s16 *, s16 *);
 extern void SetupPhaseOne(void) __asm__("RetailCall_080d38b4");
 extern void *Allocate(u32) __asm__("RetailCall_0800a654");
 extern void Free(void *) __asm__("RetailCall_0800a668");
 extern void CopyHalfwords(const void *, void *, u32) __asm__("RetailCall_0814186c");
 extern const void *PaletteAddress(void) __asm__("RetailCall_080d3904");
-extern void RestoreDisplay(void) __asm__("RetailCall_0801e2a4");
-extern void GetDisplayBytes(u8 *, u8 *) __asm__("RetailCall_0801e610");
+extern void ShowMapLayers(void);
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern u16 DisplayMask(u32) __asm__("RetailCall_080035a8");
-extern void SetCoordinates(s32, s32) __asm__("RetailCall_0801e5e0");
-extern void RefreshDisplay(void) __asm__("RetailCall_0801b878");
+extern void SetCamera(s32, s32);
+extern void RequestMapRedraw(void);
 extern void FinishActor(void *) __asm__("RetailCall_08115acc");
-extern void FinishDisplay(void) __asm__("RetailCall_0801db3c");
+extern void StartBackdrop(void);
 extern void *CreateClosing(void *, u32, void *) __asm__("RetailCall_08115ae4");
 extern const u8 SetupResource[] __asm__("RetailSetupResource");
 extern u16 PaletteShadow[95] __asm__("RetailPaletteShadow");
@@ -45,7 +45,7 @@ static inline void EnableDisplayLayers(void)
 {
     u8 first, second;
 
-    GetDisplayBytes(&first, &second);
+    GetMapBackgrounds(&first, &second);
     SHADOW.display |= DisplayMask(first);
     SHADOW.display |= DisplayMask(second);
 }
@@ -64,7 +64,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         if (work->variant != 0)
             count = 0;
         work->setup = CreateSetup(work->actor, SetupResource, count, 7, 0, task);
-        GetCoordinates(&work->x, &work->y);
+        GetCamera(&work->x, &work->y);
         break;
     }
     case 1:
@@ -148,14 +148,14 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
     case 264:
         if (--work->delay != 0)
             break;
-        RestoreDisplay();
+        ShowMapLayers();
         EnableDisplayLayers();
-        SetCoordinates(work->x, work->y);
-        RefreshDisplay();
+        SetCamera(work->x, work->y);
+        RequestMapRedraw();
         CopyHalfwords(work->palette_backup, PaletteShadow, 95);
         Free(work->palette_backup);
         FinishActor(work->actor);
-        FinishDisplay();
+        StartBackdrop();
         work->fade = Fade(0, 30, task);
         ++event->phase;
         break;

@@ -49,7 +49,7 @@ extern u32 ReadSourceProperty(void *,u32);
 extern u32 ReadNestedUnitIndex(void *);
 extern u32 ReadUnitField(u32,u32);
 extern void *CreateSpriteDefinition(const void *,u32,s32,s32,u32,u32,u32,u32);
-extern void *PollSpriteDefinition(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern void SetDefinitionMode(u32,u32);
 extern u32 QueryDefinitionReadiness(void);
 extern TaskNode *CreateOppositePhaseTask(SequenceCallback,u32,ActorEvent *,TaskNode *);

@@ -20,8 +20,8 @@ extern const u8 data_08395C7C[];
 
 extern void *func_080D7A70(const void *records, u8 count, void *parent);
 extern void *func_080D7ABC(void *child);
-extern void func_08011058(void *object, s16 value);
-extern void *func_08011484(void *object);
+extern void SetSpriteOrder(void *object, s16 value);
+extern void *RemoveSpriteIfFinished(void *object);
 
 u32 func_080E28C4(void *task, Command080E28C4 *command, State080E28C4 *state)
 {
@@ -49,8 +49,8 @@ u32 func_080E28C4(void *task, Command080E28C4 *command, State080E28C4 *state)
         completed = 0;
         for (index = 0; index < 8; index++) {
             if (state->objects[index] != 0) {
-                func_08011058(state->objects[index], -state->values[index]);
-                state->objects[index] = func_08011484(state->objects[index]);
+                SetSpriteOrder(state->objects[index], -state->values[index]);
+                state->objects[index] = RemoveSpriteIfFinished(state->objects[index]);
                 if (state->objects[index] != 0)
                     all_done = 0;
                 else

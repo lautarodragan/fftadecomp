@@ -5,7 +5,7 @@ struct MarkerCursor {u8 observed0[17];s8 selected;};
 struct MarkerContext {u8 observed_prefix[0x14c0];struct MarkerPanel panel;struct MarkerCursor cursor;};
 extern struct MarkerContext *gMarkerContext;
 extern void DrawMenuRowMarker(void *,int,unsigned,unsigned,unsigned);
-extern unsigned QueryMenuRowCount(void *);
+extern unsigned CountVisibleListRows(void *);
 
 void RefreshVariableMenuRowMarkers(void) {
  struct MarkerPanel *panel=&gMarkerContext->panel;
@@ -15,7 +15,7 @@ void RefreshVariableMenuRowMarkers(void) {
  unsigned count;
  selected=cursor->selected;
  for(;;) {
-  count=(unsigned short)QueryMenuRowCount(panel);
+  count=(unsigned short)CountVisibleListRows(panel);
   if(i>=count) break;
   if(i==selected) DrawMenuRowMarker(panel,i,11,2,(u8)(panel->height-2));
   else DrawMenuRowMarker(panel,(s8)i,255,2,(u8)(panel->height-2));

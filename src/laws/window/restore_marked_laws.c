@@ -28,11 +28,11 @@ extern ListState *gLawWindow;
 extern Background data_03000990;
 extern Background data_030008B0;
 extern const u8 data_083C4B44[];
-extern u16 func_080161A0(u8 x, u8 y, u8 width);
+extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern ExtendedRequestNode *NextLawWindowTransfer(void);
 extern void func_08000BAC(ExtendedRequestNode *entry, u32 first, u32 second,
     u16 count, u16 field_10, u16 field_12, u16 field_14);
-extern void func_080157A8(u16 *tilemap, u8 column, u8 row, u8 width,
+extern void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
     u8 height, u8 stride, u16 tile, u8 palette);
 extern void SetLawRowIcon(u32 index, u8 selected);
 
@@ -47,17 +47,17 @@ void RestoreMarkedLaws(void)
         if ((gLawWindow->selected >> i) & 1) {
             item = (u16 *)data_083C4B44;
             destination = data_03000990.map +
-                func_080161A0(gLawWindow->x,
+                GetTilemapIndex(gLawWindow->x,
                     gLawWindow->y + 2 + i * 2, 32);
             func_08000BAC(NextLawWindowTransfer(), (u32)item,
                 (u32)destination, 12, 2, 52, 64);
             item = (u16 *)((u8 *)gLawWindow + 0x49C + i * 0x68);
             destination = data_030008B0.map +
-                func_080161A0(gLawWindow->x + 1,
+                GetTilemapIndex(gLawWindow->x + 1,
                     gLawWindow->y + 2 + i * 2, 32);
-            func_080157A8(item, 0, 0, 11, 1, 26,
+            PlaceTextTiles(item, 0, 0, 11, 1, 26,
                 0x10E + i * 22, 7);
-            func_080157A8(item + 12, 0, 0, 11, 1, 26,
+            PlaceTextTiles(item + 12, 0, 0, 11, 1, 26,
                 0x10E + (i + gLawWindow->tile_offset) * 22, 8);
             func_08000BAC(NextLawWindowTransfer(), (u32)item,
                 (u32)destination, 12, 2, 52, 64);

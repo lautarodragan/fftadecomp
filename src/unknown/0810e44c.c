@@ -81,7 +81,7 @@ extern void func_080107D4(void *, s16, s16, u8);
 extern void *func_080D3F08(void *);
 extern u8 func_080E0690(struct InterpolationState *);
 extern u32 func_080035A8(u8);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void *func_080D4704(const void *, void *);
@@ -143,7 +143,7 @@ u32 func_0810E44C(void *task, struct Descriptor *descriptor, struct Payload *pay
             u32 mask = func_080035A8(3);
             g_control_flags_03000940 &= ~mask;
         }
-        func_08011428(payload->object);
+        RemoveSprite(payload->object);
         payload->object = 0;
         func_080D49FC(0, 2, 0, payload->x, payload->y);
         payload->sprite = func_080D4B64(0, data_088EF6CC, 876, 7);

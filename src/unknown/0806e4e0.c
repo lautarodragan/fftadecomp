@@ -16,19 +16,19 @@ typedef struct {
     u8 settings[1];
 } Object0806E4E0;
 
-extern s16 func_08017B68(void *list, s32 row);
+extern s16 GetListIndex(void *list, s32 row);
 extern void func_08017FBC(void *settings, u32 option);
-extern void func_08017E28(void *settings);
+extern void UpdateScrollArrowFlags(void *settings);
 
 /* 0x0806E4E0..0x0806E526: 70 bytes, 32 instructions. */
 void func_0806E4E0(Object0806E4E0 *object)
 {
     s32 row = object->row;
-    s16 count = func_08017B68(object->list, (s8)row);
+    s16 count = GetListIndex(object->list, (s8)row);
     s16 i;
 
     for (i = 0; i < count; i++) {
         func_08017FBC(object->settings, 0x80);
-        func_08017E28(object->settings);
+        UpdateScrollArrowFlags(object->settings);
     }
 }

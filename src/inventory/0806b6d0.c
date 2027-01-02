@@ -21,7 +21,7 @@ typedef struct {
     u16 *map;
 } GraphicsState;
 
-/* g_state_020020D0 as src/0805ADA4.c types it: the word at +8 is the
+/* gTextContext as src/0805ADA4.c types it: the word at +8 is the
  * number the next message prints (a count there, the price here; named
  * amount as in src/08063314.c). */
 typedef struct {
@@ -145,7 +145,7 @@ extern MenuContext *data_0200F428;
 extern MenuInput data_03000000;
 extern GraphicsState data_030008B0;
 extern GraphicsState data_03000990;
-extern MessageArguments g_state_020020D0;
+extern MessageArguments gTextContext;
 extern const ItemInfo g_table_0851D180[];
 extern const u8 *const g_table_08526680[];
 
@@ -184,18 +184,18 @@ extern void func_0802A1FC(Window *window, u8 a, u8 b, u8 c, u8 d, u16 value,
                           u8 selection);
 extern void func_0802B368(Window *window, u8 *destination, u8 first,
                           u8 second);
-extern u8 func_08017180(Window *window);
+extern u8 UpdateWindow(Window *window);
 extern void func_08070120(Window *window, u16 first, u16 second);
-extern void func_0802A290(Window *window, u8 appearance);
+extern void CloseMenu(Window *window, u8 appearance);
 extern void func_0806E48C(Window *window);
-extern void func_08016234(Window *window);
+extern void UpdateMenuCursors(Window *window);
 extern void func_08029F7C(Window *window, u8 flags, MenuCallback scroll,
                           void *argument, ButtonAction *actions,
                           u8 action_count);
-extern void func_08017D18(MenuControls *controls, u8 flags);
-extern void func_08017FB0(MenuControls *controls, u8 row);
+extern void SetListCursorFlags(MenuControls *controls, u8 flags);
+extern void SetListCursorRow(MenuControls *controls, u8 row);
 extern void func_08017FBC(MenuControls *controls, u32 direction);
-extern u16 func_08017B68(MenuList *list, s8 row);
+extern u16 GetListIndex(MenuList *list, s8 row);
 extern void func_0806EC20(Menu *menu, const void *resource, u8 x, u8 y,
                           u8 field_08, u8 field_09);
 extern void func_0806EC60(Menu *menu);
@@ -211,27 +211,27 @@ extern void func_0806EB08(void);
 extern void func_080023D0(MenuInput *input);
 extern void func_08141540(u16 sound);
 extern s32 func_080CA7A4(u16 entry, u8 selector);
-extern void func_08019A8C(void *context, u16 value, void *first,
+extern void OpenHelpDialog(void *context, u16 value, void *first,
                           void *second);
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern void func_08006ADC(Table *runner, u8 index, u32 value);
-extern s8 func_08013380(void);
+extern s8 GetDialogChoice(void);
 extern Item *func_080CB210(u32 identifier, s32 *count);
 extern u16 func_080CC86C(u16 identifier);
 extern void func_0806EBF8(u32 amount);
 extern void func_08029F18(u32 offset, GraphicsState *window, u16 *buffer,
                           u16 x, u16 y);
-extern u16 func_08011860(void);
+extern u16 UpdateDialog(void);
 extern u8 func_080CBD34(u16 id);
-extern void func_0801174C(void *context, u32 kind, u8 index, void *first,
+extern void StartDialog(void *context, u32 kind, u8 index, void *first,
                           void *second, u32 x, u32 y, u32 width, u32 height,
                           u32 tile);
-extern void func_0801339C(u16 value);
+extern void SetDialogConfirmKeys(u16 value);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern u8 func_080CB5A8(u8 unit, u16 item);
 extern void func_080701BC(GraphicsState *map, void *graphics, u32 graphic,
                           u8 keep_palette, u8 x, u8 y);
-extern u16 func_080161BC(const u8 *text);
+extern u16 GetTextWidthInTiles(const u8 *text);
 extern void func_080702E8(GraphicsState *map, u8 *graphics, u16 id, u8 x,
                           u8 y);
 extern void func_0806D2B4(void *argument);
@@ -306,7 +306,7 @@ void func_0806B6D0(u8 index, u8 *state)
         *state = 0x15;
         break;
     case 0x15:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             data_0200F428->unknown_4BF9 = 1;
             func_08070120(&data_0200F428->window, 0x340, 0x346);
             *state = 0x16;
@@ -366,13 +366,13 @@ void func_0806B6D0(u8 index, u8 *state)
             moved = 0;
             if (data_0200F428->count <= 4
                 && CURSOR_ROW(&data_0200F428->window.controls) != 0) {
-                func_08017FB0(&data_0200F428->window.controls, 0);
+                SetListCursorRow(&data_0200F428->window.controls, 0);
                 func_08017FBC(&data_0200F428->window.controls, 0x40);
                 func_0806E528();
                 func_08141540(0x6D);
             } else if (data_0200F428->window.list.position == 0
                        && CURSOR_ROW(&data_0200F428->window.controls) != 0) {
-                func_08017FB0(&data_0200F428->window.controls, 0);
+                SetListCursorRow(&data_0200F428->window.controls, 0);
                 func_08017FBC(&data_0200F428->window.controls, 0x40);
                 func_0806E528();
                 func_08141540(0x6D);
@@ -393,7 +393,7 @@ void func_0806B6D0(u8 index, u8 *state)
             }
             selection = CURSOR_ROW(&data_0200F428->window.controls);
             data_0200F428->selection =
-                func_08017B68(&data_0200F428->window.list, selection);
+                GetListIndex(&data_0200F428->window.list, selection);
             data_0200F428->item =
                 data_0200F428->items[data_0200F428->selection].item;
             func_0806F0D8(data_0200F428->left_panel, data_0200F428->item);
@@ -408,7 +408,7 @@ void func_0806B6D0(u8 index, u8 *state)
             if (data_0200F428->count <= 4
                 && CURSOR_ROW(&data_0200F428->window.controls)
                        != data_0200F428->count - 1) {
-                func_08017FB0(&data_0200F428->window.controls,
+                SetListCursorRow(&data_0200F428->window.controls,
                               data_0200F428->count - 1);
                 func_08017FBC(&data_0200F428->window.controls, 0x80);
                 func_0806E528();
@@ -416,7 +416,7 @@ void func_0806B6D0(u8 index, u8 *state)
             } else if (data_0200F428->window.list.position
                            == data_0200F428->count - 4
                        && CURSOR_ROW(&data_0200F428->window.controls) != 3) {
-                func_08017FB0(&data_0200F428->window.controls, 3);
+                SetListCursorRow(&data_0200F428->window.controls, 3);
                 func_08017FBC(&data_0200F428->window.controls, 0x80);
                 func_0806E528();
                 func_08141540(0x6D);
@@ -437,7 +437,7 @@ void func_0806B6D0(u8 index, u8 *state)
             }
             selection = CURSOR_ROW(&data_0200F428->window.controls);
             data_0200F428->selection =
-                func_08017B68(&data_0200F428->window.list, selection);
+                GetListIndex(&data_0200F428->window.list, selection);
             data_0200F428->item =
                 data_0200F428->items[data_0200F428->selection].item;
             func_0806F0D8(data_0200F428->left_panel, data_0200F428->item);
@@ -454,7 +454,7 @@ void func_0806B6D0(u8 index, u8 *state)
             } else {
                 data_0200F428->restore_context = 0;
             }
-            func_08019A8C(data_0200F428,
+            OpenHelpDialog(data_0200F428,
                           func_080CA7A4(data_0200F428->item, 1),
                           &data_030008B0, &data_03000990);
             data_0200F428->resume = 0x17;
@@ -472,7 +472,7 @@ void func_0806B6D0(u8 index, u8 *state)
              * row: the entry is narrowed into the register the compares
              * and the store use (0x0806C3E4, 0x0806C402, 0x0806C40E). */
             selection = CURSOR_ROW(&data_0200F428->window.controls);
-            selection = func_08017B68(&data_0200F428->window.list, selection);
+            selection = GetListIndex(&data_0200F428->window.list, selection);
             if (data_0200F428->items[selection].item == data_0200F428->item
                 && data_0200F428->selection == selection)
                 break;
@@ -489,7 +489,7 @@ void func_0806B6D0(u8 index, u8 *state)
         }
         break;
     case 0x28:
-        func_08017D18(&data_0200F428->window.arrows, 0);
+        SetListCursorFlags(&data_0200F428->window.arrows, 0);
         data_0200F428->unknown_4C03 = 0;
         data_0200F428->unknown_4BF9 = 0;
         *state = 0xDC;
@@ -507,7 +507,7 @@ void func_0806B6D0(u8 index, u8 *state)
             *state = 0x2B;
         break;
     case 0x2B:
-        func_08017D18(&data_0200F428->window.arrows, 0);
+        SetListCursorFlags(&data_0200F428->window.arrows, 0);
         if (data_03000000.pressed & 1) {
             func_08141540(0x64);
             func_0802AB4C(data_0200F428->dialog, 2);
@@ -522,7 +522,7 @@ void func_0806B6D0(u8 index, u8 *state)
         }
         break;
     case 0x3C:
-        func_08017D18(&data_0200F428->window.arrows, 0);
+        SetListCursorFlags(&data_0200F428->window.arrows, 0);
         func_0806F7B8(data_0200F428->context,
                       ((u8 *)0x0600B000 - data_030008B0.tiles) / 32,
                       data_0200F428->panel, &data_030008B0, &data_03000990,
@@ -555,13 +555,13 @@ void func_0806B6D0(u8 index, u8 *state)
         }
         break;
     case 0x51:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         func_0806EFF0(&data_0200F428->menu);
         data_0200F428->unknown_4BF9 = 0;
         *state = 0x52;
         break;
     case 0x52:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = 0xFF;
         break;
     case 0xFF:
@@ -569,16 +569,16 @@ void func_0806B6D0(u8 index, u8 *state)
         data_0200F428->unknown_1490 = 1;
         break;
     case 0x64:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         data_0200F428->unknown_4BF9 = 0;
         *state = 0x65;
         break;
     case 0x65:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             data_0200F428->amount =
                 g_table_0851D180[data_0200F428->item].unknown_06
                 * func_0802AB5C(data_0200F428->dialog);
-            g_state_020020D0.amount = data_0200F428->amount;
+            gTextContext.amount = data_0200F428->amount;
             func_0802B53C(data_0200F428->message, 1);
             func_0802B554(data_0200F428->message,
                           data_0200F428->message_base + 3);
@@ -590,7 +590,7 @@ void func_0806B6D0(u8 index, u8 *state)
         break;
     case 0x66:
         if (func_0802B548(data_0200F428->message) == 5) {
-            if (func_08013380() == 0) {
+            if (GetDialogChoice() == 0) {
                 items = func_080CB210(data_0200F428->item, 0);
                 items[func_080CC86C(data_0200F428->item)].quantity -=
                     func_0802AB5C(data_0200F428->dialog);
@@ -601,13 +601,13 @@ void func_0806B6D0(u8 index, u8 *state)
                               data_0200F428->message_base + 6);
                 func_0802AB4C(data_0200F428->dialog, 4);
                 *state = 0x67;
-            } else if (func_08013380() == 1) {
+            } else if (GetDialogChoice() == 1) {
                 func_0802B53C(data_0200F428->message, 4);
                 func_0802B554(data_0200F428->message,
                               data_0200F428->message_base + 11);
                 func_0802AB4C(data_0200F428->dialog, 4);
                 *state = 0x68;
-            } else if (func_08013380() == -1) {
+            } else if (GetDialogChoice() == -1) {
                 func_0802B53C(data_0200F428->message, 6);
                 *state = 0x6A;
             }
@@ -648,24 +648,24 @@ void func_0806B6D0(u8 index, u8 *state)
         }
         break;
     case 0x6B:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             func_08070120(&data_0200F428->window, 0x340, 0x346);
             func_0806E384(func_0806EFE4(&data_0200F428->menu),
                           data_0200F428->values[func_0806EFE4(&data_0200F428->menu)],
                           data_0200F428->choices[func_0806EFE4(&data_0200F428->menu)]);
             func_0806EE98(&data_0200F428->menu);
-            func_08017D18(&data_0200F428->window.arrows, 0);
+            SetListCursorFlags(&data_0200F428->window.arrows, 0);
             *state = 0x2A;
             func_0802AB4C(data_0200F428->dialog, 1);
         }
         break;
     case 0x78:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         data_0200F428->unknown_4BF9 = 0;
         *state = 0x79;
         break;
     case 0x79:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             *state = 0xDC;
             data_0200F428->next = 0x7A;
         }
@@ -680,7 +680,7 @@ void func_0806B6D0(u8 index, u8 *state)
             *state = 0x14;
         break;
     case 0x8C:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_0200F428->refresh_window = 1;
             if (data_0200F428->restore_context)
                 func_0806FE18(data_0200F428->context, 1);
@@ -700,22 +700,22 @@ void func_0806B6D0(u8 index, u8 *state)
         } else {
             data_0200F428->restore_context = 0;
         }
-        func_0801174C(data_0200F428, 1, 0x28, &data_030008B0, &data_03000990,
+        StartDialog(data_0200F428, 1, 0x28, &data_030008B0, &data_03000990,
                       2, 2, 24, 4, 0x360);
-        func_0801339C(2);
+        SetDialogConfirmKeys(2);
         data_0200F428->resume = 0x17;
         func_0802A2C0(2, 2, 26, 6);
-        func_0801339C(4);
+        SetDialogConfirmKeys(4);
         *state = 0xB5;
         break;
     case 0xB5:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_0200F428->refresh_window = 1;
             if (data_0200F428->restore_context)
                 func_0806FE18(data_0200F428->context, 1);
             REG_DISPCNT &= ~0x2000;
             func_0802A2C0(0, 0, 0, 0);
-            if (g_state_020020D0.unknown_B6)
+            if (gTextContext.unknown_B6)
                 *state = 0xA0;
             else
                 *state = data_0200F428->resume;
@@ -768,7 +768,7 @@ void func_0806B6D0(u8 index, u8 *state)
                 unit++;
             }
         }
-        width = func_080161BC(
+        width = GetTextWidthInTiles(
                     g_table_08526680[g_table_0851D180[data_0200F428->item].name])
                 + 2;
         func_080702E8(&data_030008B0, (u8 *)0x0600AC00, data_0200F428->item,
@@ -836,7 +836,7 @@ void func_0806B6D0(u8 index, u8 *state)
     }
 
     if (data_0200F428->refresh_window)
-        func_08016234(&data_0200F428->window);
+        UpdateMenuCursors(&data_0200F428->window);
     func_0806F0DC(data_0200F428->left_panel);
     func_0806F3C8(data_0200F428->right_panel);
     func_0806EB08();

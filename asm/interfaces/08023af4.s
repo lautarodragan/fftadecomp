@@ -30,24 +30,16 @@
 .thumb_set GetConsumerContext, 0x08096d7d
 .global GetSelectionPalette
 .thumb_set GetSelectionPalette, 0x080cba85
-.global InitializeDialog
-.thumb_set InitializeDialog, 0x0801174d
-.global MissionHead
-.set MissionHead, 0x020020d0
 .global MissionMenu
 .set MissionMenu, 0x0200f390
 .global PaletteDestination
 .set PaletteDestination, 0x030039f8
-.global PollDialog
-.thumb_set PollDialog, 0x08011861
 .global PollMissionChoice
 .thumb_set PollMissionChoice, 0x08023dbd
 .global ReadSaveByte
 .thumb_set ReadSaveByte, 0x080c95a9
 .global ReleasePoolAllocation
 .thumb_set ReleasePoolAllocation, 0x08022855
-.global SetPairCursor
-.thumb_set SetPairCursor, 0x08017fa9
 .global SetRegistryFlagFromZero
 .thumb_set SetRegistryFlagFromZero, 0x0809a261
 .global TextLayer

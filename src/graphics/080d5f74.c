@@ -7,7 +7,7 @@
  */
 #include "ffta/types.h"
 
-extern void UnlinkObjectAnimationEntry(void *object) __asm__("func_08011428");
+extern void RemoveSprite(void *object);
 
 /* Complete [0x080D5F74, 0x080D5FA4): 48 bytes, 23 instructions. */
 void UnlinkAndClearObjectAnimationSlots(void **objects, u16 count)
@@ -19,7 +19,7 @@ void UnlinkAndClearObjectAnimationSlots(void **objects, u16 count)
 
     for (index = 0; index < count; index++) {
         if (objects[index] != 0) {
-            UnlinkObjectAnimationEntry(objects[index]);
+            RemoveSprite(objects[index]);
             objects[index] = 0;
         }
     }

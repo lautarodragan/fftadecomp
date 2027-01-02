@@ -47,27 +47,27 @@ struct BattleMovementSnapshot {
     u8 unknown_1c[12];
 };
 typedef char BattleMovementSnapshotMustBe40Bytes[sizeof(struct BattleMovementSnapshot)==40?1:-1];
-extern u8 ReadDefinitionReadiness(void);
-extern u8 ReadMapCellPrimaryByte(u8, u8);
-extern void ProjectBattlePoint(s16, s16, s16, u16 *, u16 *, u16 *);
-extern void GetRelativeBattleCoordinates(s16, s16, u16 *, u16 *);
-extern u32 StartBattleCameraMovement(s16, s16);
+extern u8 IsCameraMoving(void);
+extern u8 GetCellHeight(u8, u8);
+extern void WorldToMap(s16, s16, s16, u16 *, u16 *, u16 *);
+extern void MapToScreen(s16, s16, u16 *, u16 *);
+extern u32 MoveCamera(s16, s16);
 extern void DrawBattleMovementView(struct BattleMovementSnapshot *);
 void SnapshotBattleMovementCoordinates(struct BattleMovementSnapshot *record)
 {
     s16 projected_x;
     s16 projected_y;
     s16 projected_depth;
-    if (ReadDefinitionReadiness() == 0) {
+    if (IsCameraMoving() == 0) {
         projected_x = (record->position.x.parts.value << 5) + 16;
         projected_depth = (record->position.y.parts.value << 5) + 16;
-        projected_y = ReadMapCellPrimaryByte((u8)record->position.x.parts.value,
+        projected_y = GetCellHeight((u8)record->position.x.parts.value,
                                            (u8)record->position.y.parts.value) << 4;
-        ProjectBattlePoint(projected_x, projected_y, projected_depth,
+        WorldToMap(projected_x, projected_y, projected_depth,
                           (u16 *)&projected_x, (u16 *)&projected_y, (u16 *)&projected_depth);
-        GetRelativeBattleCoordinates(projected_x, projected_y,
+        MapToScreen(projected_x, projected_y,
                                      (u16 *)&projected_x, (u16 *)&projected_y);
-        StartBattleCameraMovement((s16)((u16)projected_x - 120),
+        MoveCamera((s16)((u16)projected_x - 120),
                                  (s16)((u16)projected_y - 96));
         record->previous = record->position;
         if (record->mode == 4)

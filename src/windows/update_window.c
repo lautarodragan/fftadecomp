@@ -1,0 +1,86 @@
+/* 0x08017180 UpdateWindow */
+#include "ffta/unsigned_types.h"
+typedef signed short s16;
+typedef signed int s32;
+typedef struct NativeWindowSurface {
+    u16 *first_buffer;
+    u16 *second_buffer;
+    u8 opaque08[8];
+    u8 origin_x, origin_y, width, height;
+    u16 layout_flags;
+    u8 stride, palette;
+    u16 first_tile, second_tile;
+    u8 update_flags;
+    u8 opaque29[2];
+    u8 alignment_mode;
+    u16 current_width, current_height;
+    s16 target_width, target_height;
+} NativeWindowSurface;
+extern void EraseWindow(NativeWindowSurface *);
+extern void StepWindowSize(NativeWindowSurface *);
+extern u32 GetTilemapIndex(u32,u32,u32);
+extern void ClearTilemapRectangle(void *,u32,u32,u32,u32);
+extern void DrawWindow(void *,void *,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawWindowLabels(NativeWindowSurface *,u32,u32);
+u32 UpdateWindow(NativeWindowSurface *);
+static inline u32 WindowCellOffset(u32 x, u8 row, u32 stride)
+{
+    return GetTilemapIndex(x, row, stride);
+}
+
+u32 UpdateWindow(NativeWindowSurface *surface)
+{
+    u8 origin_y;
+    u16 width, height;
+    u16 cell_offset;
+    u32 offset_bytes;
+    u32 ready;
+    u8 update_flags;
+    u32 clear_mask;
+    if (!(surface->update_flags & 4))
+        EraseWindow(surface);
+    StepWindowSize(surface);
+    origin_y = surface->origin_y;
+    width = surface->current_width;
+    height = surface->current_height;
+    {
+        u32 origin_x = surface->origin_x;
+        cell_offset = origin_y;
+        cell_offset = WindowCellOffset(origin_x, cell_offset, surface->stride);
+    }
+    if (surface->alignment_mode & 1)
+        cell_offset += (surface->width - width) >> 1;
+    else if (surface->alignment_mode & 2)
+        cell_offset += surface->width - width;
+    update_flags = surface->update_flags & 4;
+    offset_bytes = cell_offset * 2;
+    if (update_flags && width > 2 && height > 2) {
+        if (surface->update_flags & 8) {
+            u32 clear_offset = 2 * (u16)GetTilemapIndex(
+                0, (u8)(origin_y - 1), surface->stride);
+            ClearTilemapRectangle((u8 *)surface->first_buffer + clear_offset,
+                30, (u8)(surface->target_height + 2), 0, surface->stride);
+            ClearTilemapRectangle((u8 *)surface->second_buffer + clear_offset,
+                30, (u8)(surface->target_height + 2), 0, surface->stride);
+        } else {
+            ClearTilemapRectangle((u8 *)surface->first_buffer + offset_bytes,
+                (u8)width, (u8)height, 0, surface->stride);
+        }
+    }
+    if (surface->second_buffer) {
+        DrawWindow((u8 *)surface->first_buffer + cell_offset * 2,
+            (u8 *)surface->second_buffer + cell_offset * 2, (u8)width, (u8)height,
+            surface->layout_flags, surface->stride, surface->first_tile,
+            surface->second_tile, surface->palette);
+    } else {
+        DrawWindow((u8 *)surface->first_buffer + cell_offset * 2,
+            0, (u8)width, (u8)height,
+            surface->layout_flags, surface->stride, surface->first_tile,
+            surface->second_tile, surface->palette);
+    }
+    DrawWindowLabels(surface, cell_offset, (u8)width);
+    ready = 0;
+    if (width == surface->target_width && height == surface->target_height)
+        ready = 1;
+    return ready;
+}

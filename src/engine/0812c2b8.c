@@ -37,12 +37,12 @@ extern u8 data_02003CB0[];
 extern void func_08121B78(u8 *object);
 extern void *func_081443FC(void *destination, const void *source, u32 size);
 extern void *func_08121B64(u32 size);
-extern void func_0801DB78(void);
-extern void func_0801174C(void *resource, u32 first, u32 second,
+extern void StopBackdrop(void);
+extern void StartDialog(void *resource, u32 first, u32 second,
                           void *tiles, void *palette, u32 width, u32 height,
                           u32 count, u32 mode, u32 value);
-extern void func_0801339C(u16 value);
-extern u16 func_08011860(void);
+extern void SetDialogConfirmKeys(u16 value);
+extern u16 UpdateDialog(void);
 extern void func_08145798(void);
 extern void func_081452F4(void);
 extern void func_080033C8(u16 count);
@@ -51,8 +51,8 @@ extern void func_0812C170(void);
 extern u32 func_0813B0D4(u8 mode, void *data);
 extern void func_081457FC(void);
 extern void func_08141540(u16 song_id);
-extern void func_08013364(void);
-extern void func_08011B30(u8 kind, u16 entry);
+extern void ContinueDialog(void);
+extern void ChangeDialogText(u8 kind, u16 entry);
 extern void func_080231C0(void);
 
 /* Complete [0x0812C2B8, 0x0812C4E4): 556 bytes, 229 instructions. */
@@ -79,19 +79,19 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
         break;
     }
     case 0x100:
-        func_0801DB78();
+        StopBackdrop();
         if (g_state_02000000.scene == 0x93) {
             runtime->counter = 60;
             command->state = 0x106;
             break;
         }
-        func_0801174C(runtime->resource, 1, 31, data_030008B0,
+        StartDialog(runtime->resource, 1, 31, data_030008B0,
                       data_03000990, 2, 2, 24, 4, 0x3A0);
-        func_0801339C(2);
+        SetDialogConfirmKeys(2);
         command->state = 0x101;
         break;
     case 0x101:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         runtime->index = g_state_02000000.index;
         if (runtime->index == 0) {
@@ -137,12 +137,12 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
     case 0x103:
         func_081457FC();
         func_08141540(0x70);
-        func_08013364();
-        func_08011B30(1, runtime->message);
+        ContinueDialog();
+        ChangeDialogText(1, runtime->message);
         command->state = 0x102;
         break;
     case 0x102:
-        if (func_08011860() != 0) {
+        if (UpdateDialog() != 0) {
             runtime->counter = 60;
             command->state = 0x106;
         }

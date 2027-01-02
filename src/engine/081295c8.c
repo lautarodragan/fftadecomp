@@ -93,7 +93,7 @@ extern void *func_08121B64(u32 size);
 extern void func_08121B78(void *allocation);
 extern void *func_08121B8C(TaskCallback callback, u16 payload_size,
                           void *request, void *parent);
-extern void func_0801E458(u8 layer, u8 format, u8 mode, s16 x, s16 y,
+extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
 extern const void *func_080CBABC(u32 index);
 extern const void *func_080CBA84(u32 index);
@@ -113,8 +113,8 @@ extern void func_08000B68(Transfer *request, u32 fill,
 extern void func_08000BAC(Transfer *request, const void *source,
                          void *destination, u16 width, u16 height,
                          u16 source_stride, u16 destination_stride);
-extern void func_08013528(void *renderer, const void *source);
-extern u16 func_08018C24(u8 *destination, const u8 *source);
+extern void PlaceTextPen(void *renderer, const void *source);
+extern u16 CopyText(u8 *destination, const u8 *source);
 extern void *func_08005BFC(void *task);
 extern u8 func_08021C5C(void *instance);
 extern void *func_08021618(void *resource, void *instance, u32 x, u32 y,
@@ -170,8 +170,8 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
             g_control_flags_03000940.bldcnt_hi = 0;
         g_control_flags_03000940.bldalpha_lo =
             g_control_flags_03000940.bldalpha_hi = 0;
-        func_0801E458(2, 0, 0, 0, 0, data_06008000, data_06005800);
-        func_0801E458(3, 0, 1, 0, 0, data_06008000, data_06005000);
+        SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
+        SetUpBackground(3, 0, 1, 0, 0, data_06008000, data_06005000);
         state->context = request->object;
         state->next_transfer = 0;
         state->delay = 0;
@@ -263,10 +263,10 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x107:
-        func_08013528(state->text, data_030008B0.tiles + 0x3300);
+        PlaceTextPen(state->text, data_030008B0.tiles + 0x3300);
         state->line[0] = 0x8C;
         state->line[1] = 0x65;
-        func_08018C24(&state->line[2],
+        CopyText(&state->line[2],
                      g_table_085567F0[state->key->unknown_0C + 0x2CC]);
         state->script = state->line;
         state->sound = 0;
@@ -340,8 +340,8 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x102:
-        func_0801E458(2, 0, 0, 0, 0, data_06008000, data_06005800);
-        func_0801E458(3, 0, 0, 0, 0, data_06008000, data_06005000);
+        SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
+        SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
         func_08121B78(state->blank);
         state->blank = 0;
         func_08121B78(state->tilemap);

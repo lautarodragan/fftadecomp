@@ -28,7 +28,7 @@ extern Panel0802EC24 *gLawWindow;
 extern BufferCopier data_0836D4BC[];
 extern BufferInitializer g_callbacks_0836D4B8[];
 extern const u8 *func_080CB4E0(u32 identifier);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
                           u32 mode, u32 reset);
 extern void ArrangeAddedLawNameTiles(u8 *destination, const u8 *source);
 extern TransferRecord *NextLawWindowTransfer(void);
@@ -45,7 +45,7 @@ void LoadAddedLawName(u8 identifier)
     Panel0802EC24 *panel;
 
     g_callbacks_0836D4B8[0](text, 0x300);
-    func_08015110((u8 *)gLawWindow + 0x10, text,
+    DrawTextLine((u8 *)gLawWindow + 0x10, text,
                   func_080CB4E0(identifier), 0, 1);
     ArrangeAddedLawNameTiles(tiles, text);
     func_08000ADC(NextLawWindowTransfer(), tiles, (void *)0x06015C80, 0xC0);

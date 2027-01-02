@@ -35,15 +35,15 @@ extern const u8 data_0839A4DC[];
 extern const u8 data_0839A4E4[];
 extern const u8 data_0839A4E8[];
 
-extern u16 func_08011010(const void *);
-extern u16 func_08011030(const void *);
-extern u8 func_08011040(Struct08011040 *, u16 *, u16 *, u16 *);
+extern u16 GetCurrentSpriteAnimation(const void *);
+extern u16 GetSpriteStep(const void *);
+extern u8 GetSpritePosition(Struct08011040 *, u16 *, u16 *, u16 *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
-extern void func_080111A8(void *, u8);
-extern void func_08011204(void *);
-extern void func_08011034(void *, u16);
-extern void func_08011058(void *, s16);
-extern void func_0801115C(void *, u8);
+extern void SetSpriteFlicker(void *, u8);
+extern void ToggleSpriteBlinkPhase(void *);
+extern void SetSpriteStep(void *, u16);
+extern void SetSpriteOrder(void *, s16);
+extern void SetSpriteVisible(void *, u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D5F74(void **, u16);
 
@@ -60,22 +60,22 @@ u32 func_080F0D58(void *task, SpriteCommand *command, SpritePayload *payload)
         u8 value;
         u8 index;
 
-        func_08011010(payload->owner->sprite);
-        value = func_08011030(payload->owner->sprite);
-        func_08011040(payload->owner->sprite, &x, &y, &z);
+        GetCurrentSpriteAnimation(payload->owner->sprite);
+        value = GetSpriteStep(payload->owner->sprite);
+        GetSpritePosition(payload->owner->sprite, &x, &y, &z);
         for (index = 0; index < 4; index++) {
             payload->children[index] = func_080D5CC0(
                 data_0839A3C0[payload->index], 1, (s16)x,
                 data_0839A4EC[index], 0x280, 6, 0, 0);
-            func_080111A8(payload->children[index], 1);
+            SetSpriteFlicker(payload->children[index], 1);
             if (index & 1)
-                func_08011204(payload->children[index]);
-            func_08011034(payload->children[index], value);
-            func_08011058(payload->children[index], data_0839A4EC[index]);
+                ToggleSpriteBlinkPhase(payload->children[index]);
+            SetSpriteStep(payload->children[index], value);
+            SetSpriteOrder(payload->children[index], data_0839A4EC[index]);
             if (index != 0)
-                func_0801115C(payload->children[index], 0);
+                SetSpriteVisible(payload->children[index], 0);
         }
-        func_0801115C(payload->owner->sprite, 0);
+        SetSpriteVisible(payload->owner->sprite, 0);
         payload->script = func_080DFD8C(data_0839A4DC, 1, 4, 0, task);
         command->phase++;
         break;
@@ -87,7 +87,7 @@ u32 func_080F0D58(void *task, SpriteCommand *command, SpritePayload *payload)
             if (payload->timer < data_0839A4E4[index] ||
                 payload->timer >= data_0839A4E8[index])
                 visible = 0;
-            func_0801115C(payload->children[index], visible);
+            SetSpriteVisible(payload->children[index], visible);
         }
         payload->timer++;
         if (payload->timer >= data_0839A4E8[3])

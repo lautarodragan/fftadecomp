@@ -74,7 +74,7 @@ typedef char SelectorOffset[(FIELD_OFFSET(MissionData, scene_selector) == 0x1f69
 typedef char CategoryOffset[(FIELD_OFFSET(MissionData, categories) == 0x21b4) ? 1 : -1];
 typedef char CategoryStride[(sizeof(MissionCategoryRecord) == 2) ? 1 : -1];
 extern MissionData gMissionDataBase;
-extern MissionMessageContext gMissionMessage;
+extern MissionMessageContext gTextContext;
 extern void (*gMissionClearEntry)(void *, u32);
 /* Caller passes complete registers; the existing callee consumes low16/low8. */
 extern u32 GetMissionProperty(u32 mission_id, u32 selector);
@@ -173,22 +173,22 @@ u32 PrepareMissionEligibilityContinuation(void)
                         gMissionController->next_state = 87;
                         return result;
                     }
-                    gMissionMessage.missing_item = first_item;
+                    gTextContext.missing_item = first_item;
                     gMissionController->next_state = 73;
                     return result;
                 }
                 if (second_record == 0) {
-                    gMissionMessage.missing_item = second_item;
+                    gTextContext.missing_item = second_item;
                     gMissionController->next_state = 73;
                     return result;
                 }
             } else if (first_record == 0) {
-                gMissionMessage.missing_item = first_item;
+                gTextContext.missing_item = first_item;
                 gMissionController->next_state = 72;
                 return result;
             }
         } else if (second_item != 0 && second_record == 0) {
-            gMissionMessage.missing_item = second_item;
+            gTextContext.missing_item = second_item;
             gMissionController->next_state = 72;
             return result;
         }

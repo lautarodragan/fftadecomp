@@ -68,7 +68,7 @@ typedef struct {
     ((Selection0806D428 *)((u8 *)(state) + 0x14e0))
 
 extern State0806D428 *data_0200F428;
-extern u16 func_08017B68(Panel0806D428 *, s8);
+extern u16 GetListIndex(Panel0806D428 *, s8);
 extern u8 func_0806EFE4(Menu0806D428 *);
 extern void func_08141540(u16);
 extern u8 func_0806FE14(void *);
@@ -78,7 +78,7 @@ void func_0806D428(Command0806D428 *command)
     u32 next;
     s8 panel_selection = selection_panel(data_0200F428)->selection;
 
-    data_0200F428->selection = func_08017B68(&data_0200F428->panel, panel_selection);
+    data_0200F428->selection = GetListIndex(&data_0200F428->panel, panel_selection);
     data_0200F428->item = data_0200F428->items[data_0200F428->selection].item;
     data_0200F428->values[func_0806EFE4(&data_0200F428->menu)] =
         data_0200F428->panel.item;

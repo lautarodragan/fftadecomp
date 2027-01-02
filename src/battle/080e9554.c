@@ -56,7 +56,7 @@ extern void QueueDmaCopy16(void *record, const void *source,
                           void *destination, u16 count) __asm__("func_08000A98");
 extern void QueryRecordPositionBoundary(void *definition_record) __asm__("func_080D8CD4");
 extern void ClearManagedEffectDisplayLayers(void) __asm__("func_080D38B4");
-extern u8 ReadDefinitionRuntimeReadiness(void) __asm__("func_0801BDB0");
+extern u8 IsCameraMoving(void);
 extern void *GetDefinitionTargetRecord(void *definition_record, u8 index) __asm__("func_080DD4A4");
 extern void *ProjectActorAndApplyValue(void *source, s16 *x, s16 *y, s16 *z, s16 offset) __asm__("func_080DD760");
 extern void ProjectDefinitionRecordPosition(void *owner_object, s16 *x, s16 *y) __asm__("func_080DBDC8");
@@ -129,7 +129,7 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
         ClearManagedEffectDisplayLayers();
         break;
     case PRESERVED_EFFECT_CREATE_CHILDREN:
-        if (ReadDefinitionRuntimeReadiness() != 0)
+        if (IsCameraMoving() != 0)
             break;
         if (payload->uses_direct_actor == 0) {
             void *source = GetDefinitionTargetRecord(payload->definition_record, 0);

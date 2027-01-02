@@ -23,7 +23,7 @@ typedef struct {
     TileNode entries[13];
 } TileList;
 
-extern u8 ReadBattleGridCellPayload(u8 x, u8 y) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 x, u8 y);
 
 static inline TileNode *find_free_node(TileList *list)
 {
@@ -49,7 +49,7 @@ void AppendBattleTileNode(TileList *list_arg, u32 x_arg, u32 y_arg)
     node->active = 1;
     node->x = x;
     node->y = y;
-    node->map_value = ReadBattleGridCellPayload(x, y);
+    node->map_value = GetCellHeight(x, y);
     if (list->head == 0) {
         list->head = node;
     } else {

@@ -9,7 +9,7 @@
 
 extern u16 data_02015970;
 extern void func_08029544(u32 operation);
-extern u16 func_08011860(void);
+extern u16 UpdateDialog(void);
 extern void func_0802966C(void);
 
 u8 func_080C77C0(void)
@@ -20,7 +20,7 @@ u8 func_080C77C0(void)
         data_02015970 = 1;
         break;
     case 1:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_0802966C();
             data_02015970 = 2;
         }

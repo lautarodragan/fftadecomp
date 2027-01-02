@@ -25,8 +25,8 @@ extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode *PollDefinitionPalette(TaskNode *);
 extern void ReleasePositionedDefinitionTask(TaskNode *);
 extern void RemoveCurrentGroupTask(TaskNode *);
-extern u32 ReadDefinitionObjectSortKey(void *) __asm__("ReadDefinitionObjectOrderState");
-extern void SetDefinitionObjectSortKey(void *,s16);
+extern u32 GetSpriteOrder(void *);
+extern void SetSpriteOrder(void *,s16);
 extern void ReleaseDefinitionPalette(TaskNode *);
 extern TaskNode *PollAndReleasePositionedDefinitionTask(TaskNode *);
 extern TaskNode *PollAndReleaseDefinitionMotion(TaskNode *);
@@ -158,7 +158,7 @@ s32 StepPaletteMotionAndAffineEffect(TaskNode *parent,struct PaletteMotionEvent 
   if(work->record_flag7!=0)work->extra_positioned_task=CreatePositionedDefinitionTask(work->x,work->y,0,1,1,&work->extra_positioned_object,gExtraSequence,parent);
   ++event->phase;break;
  case PALETTE_MOTION_POLL_COMPLETION:
-  if((u16)ReadDefinitionObjectSortKey(work->extra_positioned_object)==0)SetDefinitionObjectSortKey(work->extra_positioned_object,-1);
+  if((u16)GetSpriteOrder(work->extra_positioned_object)==0)SetSpriteOrder(work->extra_positioned_object,-1);
   if(work->persistent_palette_task!=0){ReleaseDefinitionPalette(work->persistent_palette_task);work->persistent_palette_task=0;}
   work->positioned_task=PollAndReleasePositionedDefinitionTask(work->positioned_task);if(work->positioned_task!=0)break;
   work->extra_positioned_task=PollAndReleasePositionedDefinitionTask(work->extra_positioned_task);if(work->extra_positioned_task!=0)break;

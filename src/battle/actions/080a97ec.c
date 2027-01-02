@@ -8,7 +8,7 @@ struct VisualTrajectoryRecord {
     u16 field32,field34;
     u8 unknown36[3],active;
 };
-extern void ProjectVisualTrajectory(int,int,int,s16 *,s16 *);
+extern void WorldToScreen(int,int,int,s16 *,s16 *);
 extern u32 NextVisualTrajectoryRandom(void);
 extern int VisualTrajectoryRemainder(int,int);
 extern const u8 VisualTrajectoryDescriptor[];
@@ -23,7 +23,7 @@ struct VisualTrajectoryRecord *InitializeVisualTrajectoryRecord(
     struct VisualTrajectoryRecord *cursor,*record;
     int index;
 
-    ProjectVisualTrajectory(x,y,z,&projected_x,&projected_y);
+    WorldToScreen(x,y,z,&projected_x,&projected_y);
     cursor=records;
     index=0;
     while(index<count) {

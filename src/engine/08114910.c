@@ -51,21 +51,21 @@ extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern void func_080E064C(struct InterpolationState *);
 extern u8 func_080E0690(struct InterpolationState *);
 extern void func_080107D4(void *, s16, s16, s16);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D9B18(u32, void *, void *);
 extern void func_080D9BA8(void *, u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
-extern void func_08011198(void *);
+extern void HideSpriteWhenFinished(void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern void func_08011058(void *, s16);
-extern void func_080110F8(void *, u8);
-extern void func_080112E8(void *, u8);
-extern void func_080112CC(void *, s16, s16, u16);
+extern void SetSpriteOrder(void *, s16);
+extern void SetSpriteAffine(void *, u8);
+extern void SetSpriteDoubleSize(void *, u8);
+extern void SetSpriteScale(void *, s16, s16, u16);
 extern void *func_080D3904(void);
-extern void func_0801DCB8(const u16 *);
+extern void SetBackdropColors(const u16 *);
 extern u16 func_080035A8(u8);
 extern void *func_080D9B64(void *);
 
@@ -119,7 +119,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
     case 0x100: {
         u16 x, y, z;
 
-        func_08011040(*payload->first, &x, &y, &z);
+        GetSpritePosition(*payload->first, &x, &y, &z);
         func_080E0608(&payload->first_x, x, x + 112, 20);
         func_080E0608(&payload->first_y, y, y + 56, 20);
         func_080E0608(&payload->second_x, 240, 352, 20);
@@ -147,9 +147,9 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
             void *gradient_task;
 
             g_control_flags_03000940.display &= 0xdfff;
-            func_08011428(*payload->first);
+            RemoveSprite(*payload->first);
             *payload->first = 0;
-            func_08011428(*payload->second);
+            RemoveSprite(*payload->second);
             *payload->second = 0;
             func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
             data_03003860[0x71] = 0x65c9;
@@ -174,7 +174,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
     case 0x103:
         payload->object = func_080D5CC0(data_08505FA4, 2, 120, 80, 0x388, 9,
                                         0, 0);
-        func_08011198(payload->object);
+        HideSpriteWhenFinished(payload->object);
         payload->record_child = func_080DFD8C(data_083A3970, 1, 4, 0, task);
         payload->counter = 50;
         descriptor->phase++;
@@ -184,9 +184,9 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
             break;
         payload->scaled_object = func_080D5CC0(data_08505FA4, 3, 120, 80,
                                                0x388, 9, 0, 0);
-        func_08011058(payload->scaled_object, -1);
-        func_080110F8(payload->scaled_object, 1);
-        func_080112E8(payload->scaled_object, 1);
+        SetSpriteOrder(payload->scaled_object, -1);
+        SetSpriteAffine(payload->scaled_object, 1);
+        SetSpriteDoubleSize(payload->scaled_object, 1);
         func_080E0608(&payload->spin, 0, 128, 20);
         descriptor->phase++;
         break;
@@ -196,7 +196,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
         /* BUG: the counter is stepped (0x08114CEC-0x08114CF2) before it
          * indexes the 20-entry table (0x08114CF8-0x08114D00), so the 20th
          * and last call reads index 20: 0x00BF at 0x083A39CE, the first
-         * halfword of the script data_083A39CE.  func_080112CC only stores
+         * halfword of the script data_083A39CE.  SetSpriteScale only stores
          * it, and the object is unlinked later in the same call
          * (0x08114D1E), so nothing is drawn from it.  Entry 0 (0x0100) is
          * the scale the object already has from the creation template
@@ -205,13 +205,13 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
 #ifdef BUGFIX
         if (payload->counter < 20)
 #endif
-        func_080112CC(payload->scaled_object, data_083A39A6[payload->counter],
+        SetSpriteScale(payload->scaled_object, data_083A39A6[payload->counter],
                       data_083A39A6[payload->counter],
                       payload->spin.current << 8);
         if (payload->counter > 19) {
-            func_08011428(payload->object);
+            RemoveSprite(payload->object);
             payload->object = 0;
-            func_08011428(payload->scaled_object);
+            RemoveSprite(payload->scaled_object);
             payload->scaled_object = 0;
             payload->counter = 10;
             descriptor->phase++;
@@ -220,7 +220,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
     case 0x106:
         if (payload->counter && --payload->counter)
             break;
-        func_0801DCB8((const u16 *)func_080D3904() + 96);
+        SetBackdropColors((const u16 *)func_080D3904() + 96);
         payload->script = func_080D3E9C(data_083A399C, task);
         descriptor->phase++;
         break;

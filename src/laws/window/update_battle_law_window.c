@@ -84,19 +84,19 @@ extern void DrawAddedLawName(void);
 extern void ShowMarkedLawsRemoved(void);
 extern void RestoreMarkedLaws(void);
 extern void DrawAddedLawRecommendation(void);
-extern void func_0801174C(void *context, u8 kind, u16 selection,
+extern void StartDialog(void *context, u8 kind, u16 selection,
                           Map0802F560 *first, Map0802F560 *second, u32 field5,
                           s32 field6, u32 width, u32 height, u32 tile);
-extern void func_0801339C(u16 value);
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
+extern void SetDialogConfirmKeys(u16 value);
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
 extern void UseLawCard(void);
 extern void func_08141540(u16 sound);
 extern void func_08141570(s32 player, u16 sound);
 extern void StartLawWindowClosing(void);
 extern void func_080023D0(void *input);
 extern void DrawLawWindowCursor(u8 update);
-extern void func_08019A8C(void *state, u16 recommended, Map0802F560 *first,
+extern void OpenHelpDialog(void *state, u16 recommended, Map0802F560 *first,
                           Map0802F560 *second);
 extern void DrawLawRowIcons(void);
 
@@ -221,16 +221,16 @@ s16 UpdateBattleLawWindow(void)
         break;
     case 15:
         g_control_flags_03000940.win0v_hi = 0x50;
-        func_0801174C(gLawWindow->text_state, 1, 8, &data_030008B0,
+        StartDialog(gLawWindow->text_state, 1, 8, &data_030008B0,
                       &data_03000990, 2, 2, 0x18, 4, 0x3A0);
-        func_0801339C(2);
+        SetDialogConfirmKeys(2);
         gLawWindow->state = 0x10;
         DrawAddedLawName();
         break;
     case 16:
         DrawAddedLawName();
-        if (func_08011860()) {
-            if (!func_08013380()) {
+        if (UpdateDialog()) {
+            if (!GetDialogChoice()) {
                 gLawWindow->state = 2;
             } else {
                 /* Both arms store width_step (0x0802F8A2, 0x0802F8BA) and
@@ -332,14 +332,14 @@ s16 UpdateBattleLawWindow(void)
         g_control_flags_03000940.win0h_hi = (g_control_flags_03000940.win0v_hi = 0);
         g_control_flags_03000940.win0h_lo = (g_control_flags_03000940.win0v_lo = 0);
         g_control_flags_03000940.display &= 0xDFFF;
-        func_08019A8C(gLawWindow->text_state, recommended, &data_030008B0,
+        OpenHelpDialog(gLawWindow->text_state, recommended, &data_030008B0,
                       &data_03000990);
         DrawLawWindowCursor(0);
         gLawWindow->state = 0x12;
         break;
     case 0x12:
         DrawLawWindowCursor(0);
-        if (func_08011860())
+        if (UpdateDialog())
             gLawWindow->state = 5;
         break;
     }

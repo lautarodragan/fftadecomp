@@ -50,8 +50,8 @@ extern MenuContext *data_0200F438;
 
 const ItemInfo *func_080CD480(u8 kind, u8 item);
 u32 func_080258C4(void *inventory, u8 kind);
-void func_080142DC(u8 *text, u32 value, u32 digits);
-void func_08015110(void *context, s32 position, const u8 *text, u32 mode, u32 style);
+void WriteZeroPaddedNumber(u8 *text, u32 value, u32 digits);
+void DrawTextLine(void *context, s32 position, const u8 *text, u32 mode, u32 style);
 u32 func_080CB388(u8 item);
 u32 func_080CB2B4(u16 item);
 
@@ -75,13 +75,13 @@ void func_080258F8(ItemPanel *panel, void *context, s32 position, u16 index)
                 digits = 2;
             }
         }
-        func_080142DC(data_0200F438->text, value, digits);
+        WriteZeroPaddedNumber(data_0200F438->text, value, digits);
         available_columns = layout->width - 2;
         position += (available_columns - digits) * 64;
         if (panel->enabled[index] != 0) {
-            func_08015110(context, position, data_0200F438->text, 0, 1);
+            DrawTextLine(context, position, data_0200F438->text, 0, 1);
         } else {
-            func_08015110(context, position, data_0200F438->text, 1, 1);
+            DrawTextLine(context, position, data_0200F438->text, 1, 1);
         }
     } else if (panel->kind == 0 && item != 15) {
         value = func_080CB2B4((u16)func_080CB388(item));
@@ -89,13 +89,13 @@ void func_080258F8(ItemPanel *panel, void *context, s32 position, u16 index)
         if (value > 9) {
             digits = 2;
         }
-        func_080142DC(data_0200F438->text, value, digits);
+        WriteZeroPaddedNumber(data_0200F438->text, value, digits);
         available_columns = layout->width - 2;
         position += (available_columns - digits) * 64;
         if (panel->enabled[index] == 0) {
-            func_08015110(context, position, data_0200F438->text, 1, 1);
+            DrawTextLine(context, position, data_0200F438->text, 1, 1);
         } else {
-            func_08015110(context, position, data_0200F438->text, 0, 1);
+            DrawTextLine(context, position, data_0200F438->text, 0, 1);
         }
     }
 }

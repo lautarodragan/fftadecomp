@@ -3,9 +3,9 @@
 extern s32 abs(s32 value);
 
 extern int func_0809D79C(s8 x, s8 y);
-extern u8 IsBattleGridCellPopulated(u8 column, u8 row) __asm__("func_0801CC7C");
-extern u8 ReadBattleGridCellHighByte(u8 column, u8 row) __asm__("func_0801CD08");
-extern u8 ReadBattleGridCellPayload(u8 column, u8 row) __asm__("func_0801CC18");
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 extern u32 GetAbilityProperty(u16 index, u8 selector) __asm__("func_080CCD50");
 extern u32 func_0809FEF0(void *unit, s8 source_x, s8 source_y, s8 target_x,
                          s8 target_y, u16 entry, u8 alternate);
@@ -19,8 +19,8 @@ extern u16 func_080B7C50(void *object, u16 first, u16 second, u8 mode);
  * text reproduces both functions. */
 #define HEIGHT_DIFFERENCE(out, from_x, from_y, to_x, to_y)             \
     do {                                                               \
-        (out) = ReadBattleGridCellPayload((from_x), (from_y));                     \
-        (out) = abs((out) - ReadBattleGridCellPayload((to_x), (to_y)));            \
+        (out) = GetCellHeight((from_x), (from_y));                     \
+        (out) = abs((out) - GetCellHeight((to_x), (to_y)));            \
     } while (0)
 
 /* Complete [0x080A0014, 0x080A0252): 574 bytes, 272 instructions, one
@@ -40,9 +40,9 @@ s32 CheckBattleActionTileRules(void *context, u8 from_x, u8 from_y,
         return 0;
     if (func_0809D79C(from_x, from_y) <= 0)
         return 0;
-    if (!IsBattleGridCellPopulated(to_x, to_y))
+    if (!IsMapCell(to_x, to_y))
         return 0;
-    terrain = ReadBattleGridCellHighByte(to_x, to_y);
+    terrain = GetCellFlags(to_x, to_y);
     if (terrain & 1)
         return 0;
     if (terrain & 8)

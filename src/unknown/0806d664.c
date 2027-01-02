@@ -15,7 +15,7 @@
  * - Case 121: every controller access goes through one cell pointer
  *   (`u32 *cell = &gRewardControllerAddress`, kept in r9); the item_window
  *   offset is `0x1690 | Zero(*cell)` so cse keeps it in r4 across
- *   RenderWindowStep; y is read through the variable that held its offset;
+ *   UpdateWindow; y is read through the variable that held its offset;
  *   x is a plain field read, whose 0x16A0 constant reload takes r4 and which
  *   reload's move2add turns into `adds r4, #16`; the category block reads the
  *   definition base, then the save base, then the controller.
@@ -128,41 +128,41 @@ extern void SetDialogMessage(struct Dialog*,u8);
 extern u32 CompactRewardItems(void);
 extern void SetupWindow(struct Window*,u8,u8,u8,u8,u16,u8);
 extern void CreateLayerBuffers(struct Window*,void*,u8,u8);
-extern u32 RenderWindowStep(struct Window*);
-extern void UploadWindow(struct Window*,void*,u16,u16);
+extern u32 UpdateWindow(struct Window*);
+extern void InitializeMenuListForWindow(struct Window*,void*,u16,u16);
 extern void ResetRewardRows(struct MenuList*);
 extern u32 GetInventoryItemClass(u16);
 extern void AppendRewardRow(struct MenuList*,u8,const u8*,u32,u16,u8);
-extern void SetupWindowCallbacks(struct Window*,MenuHook,MenuHook);
-extern void DrawWindowCursor(void*);
+extern void InitializeMenuCursors(struct Window*,MenuHook,MenuHook);
+extern void DrawListCursor(void*);
 extern void ColorRewardRow(struct MenuList*,s8,u8,u8,u8);
 extern void CopyRewardRows(struct MenuList*);
 extern void CancelRewardInput(void*);
 extern void ConfirmRewardInput(void*);
-extern void SelectDialogContext(struct RewardController*);
-extern void StartItemHelp(struct RewardController*,u16,struct LayerDescriptor*,struct LayerDescriptor*);
+extern void SetCurrentDialog(struct RewardController*);
+extern void OpenHelpDialog(struct RewardController*,u16,struct LayerDescriptor*,struct LayerDescriptor*);
 extern void ConfigureSceneWindow(u8,u8,u8,u8);
 extern void ProcessWindowInput(struct Window*,u8,MenuHook,void*,struct InputHook*,u8);
-extern void RefreshWindow(struct Window*);
-extern void CloseWindow(struct Window*,u8);
-extern s32 ReadConfirmation(void);
+extern void UpdateMenuCursors(struct Window*);
+extern void CloseMenu(struct Window*,u8);
+extern s32 GetDialogChoice(void);
 extern void DisplayMoney(s32,struct LayerDescriptor*,void*,u16,u16);
 extern void InitializeWindow(struct Window*,void*,void*,u8,u8,u8,u8,u16,u8,u16,u16,u8);
 extern void OpenWindow(struct Window*,u8);
 extern void FillTiles(u16*,u16,u8,u16);
-extern u16 DecodeItemFont(void*,const u8*,void*,u16,u8*,u8*);
-extern void ClearTiles(void*,u16);
-extern void PrepareTextSubwindow(struct MenuList*);
-extern void DrawTextTiles(void*,void*,const u8*,u8,u8,u8,u8);
+extern u16 LoadText(void*,const u8*,void*,u16,u8*,u8*);
+extern void ClearTextTiles(void*,u16);
+extern void RedrawList(struct MenuList*);
+extern void DrawText(void*,void*,const u8*,u8,u8,u8,u8);
 extern s32 AddInventoryItem(u16,u8);
-extern s32 AdvanceDialog(void);
+extern s32 UpdateDialog(void);
 extern void AttachTaskCallback(struct TaskGroup*,u8,TaskCallback);
 extern void ResumeInventoryMenu(u8,u8*);
 
 /* Always 0: the upper half of a u16. Neither cse nor the tree folder sees
  * that (only combine does, through nonzero_bits), so `X | Zero(v)` is a
  * value cse cannot rewrite as a constant: case 121 keeps the item_window
- * offset 0x1690 in r4 across RenderWindowStep and advances it with
+ * offset 0x1690 in r4 across UpdateWindow and advances it with
  * `adds r4, #16` (lane 38). */
 static inline u32 Zero(s32 value)
 {
@@ -217,14 +217,14 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         }
         break;
     case 21:
-        if ((u8)RenderWindowStep(&CONTROLLER->primary_window)) {
+        if ((u8)UpdateWindow(&CONTROLLER->primary_window)) {
             struct Window *window = &CONTROLLER->primary_window;
             void *image = CONTROLLER->primary_image;
             u16 first_tile = (s32)(gItemVram - gPrimaryLayer.tile_data) / 32;
             u8 row;
             const struct ItemDefinition *definitions;
             const u16 *reward_items;
-            UploadWindow(window, image, first_tile, (u8)CountRandomItemSlots());
+            InitializeMenuListForWindow(window, image, first_tile, (u8)CountRandomItemSlots());
             ResetRewardRows(&CONTROLLER->primary_window.list);
             row = 0;
             definitions = gItemDefinitions;
@@ -267,13 +267,13 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         }
         break;
     case 22:
-        SetupWindowCallbacks(({
+        InitializeMenuCursors(({
             struct RewardController *root = CONTROLLER;
             u32 window_offset =
                 (u32)&((struct RewardController *)0)->primary_window;
             
             (struct Window *)((u8 *)root + window_offset);
-        }), DrawWindowCursor, 0);
+        }), DrawListCursor, 0);
         ColorRewardRow(&CONTROLLER->primary_window.list, 0, 11, 2,
             (u8)(CONTROLLER->primary_window.list.columns - 2));
         {
@@ -302,8 +302,8 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         break;
     case 23:
         if (gInput.pressed & 4) {
-            SelectDialogContext(CONTROLLER);
-            StartItemHelp(CONTROLLER,
+            SetCurrentDialog(CONTROLLER);
+            OpenHelpDialog(CONTROLLER,
                 0x613 + gItemDefinitions[gRewardSave.reward_items[CONTROLLER->selected_reward]].category,
                 &gPrimaryLayer, &gSecondaryLayer);
             ConfigureSceneWindow(2, 2, 26, 6);
@@ -328,14 +328,14 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
                 CONTROLLER->selected_reward = selected;
             }
         }
-        RefreshWindow(&CONTROLLER->primary_window);
+        UpdateMenuCursors(&CONTROLLER->primary_window);
         break;
     case 60:
-        CloseWindow(&CONTROLLER->primary_window, 1);
+        CloseMenu(&CONTROLLER->primary_window, 1);
         PUBLISH_NEXT_STATE(61);
         break;
     case 61:
-        if ((u8)RenderWindowStep(&CONTROLLER->primary_window))
+        if ((u8)UpdateWindow(&CONTROLLER->primary_window))
             PUBLISH_NEXT_STATE(CONTROLLER->continuation);
         break;
     case 80:
@@ -374,17 +374,17 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
     }
     case 101:
         if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5) {
-            if (!(u8)ReadConfirmation()) {
+            if (!(u8)GetDialogChoice()) {
                 gRewardSave.money -= CONTROLLER->price;
                 DisplayMoney(0, &gPrimaryLayer, 0, 20, 17);
                 SetDialogState(&CONTROLLER->dialog, 4);
                 SetDialogMessage(&CONTROLLER->dialog, (u8)(CONTROLLER->message_base + 6));
                 PUBLISH_NEXT_STATE(102);
             } else {
-                if ((s8)ReadConfirmation() == 1) {
+                if ((s8)GetDialogChoice() == 1) {
                     SetDialogState(&CONTROLLER->dialog, 4);
                     SetDialogMessage(&CONTROLLER->dialog, (u8)(CONTROLLER->message_base + 11));
-                } else if ((s8)ReadConfirmation() == -1) {
+                } else if ((s8)GetDialogChoice() == -1) {
                     SetDialogState(&CONTROLLER->dialog, 6);
                 }
                 PUBLISH_NEXT_STATE(103);
@@ -417,20 +417,20 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         u32 *cell = &gRewardControllerAddress;
 #define ROOT ((struct RewardController *)*cell)
         u32 offset = (u32)&((struct RewardController *)0)->item_window | Zero(*cell);
-        if ((u8)RenderWindowStep((struct Window *)((u8 *)ROOT + offset))) {
+        if ((u8)UpdateWindow((struct Window *)((u8 *)ROOT + offset))) {
             struct LayerDescriptor *fill_layer = &gSecondaryLayer;
             u8 *item_vram;
             u32 tile_byte_offset;
             {
                 struct RewardController *controller = ROOT;
                 /* The y offset goes through the variable that then holds y, so
-                 * cse does not keep 0x16A1 for DrawTextTiles' y read. */
+                 * cse does not keep 0x16A1 for DrawText' y read. */
                 u32 fill_y = (u32)&((struct RewardController *)0)->item_window.y;
                 fill_y = *((u8 *)controller + fill_y);
                 tile_byte_offset = (fill_y * 32 + controller->item_window.x) * 2 + 2;
             }
             FillTiles((u16 *)((u8 *)fill_layer->map + tile_byte_offset), 844, 11, 4);
-            UploadWindow(&ROOT->item_window, ROOT->item_image,
+            InitializeMenuListForWindow(&ROOT->item_window, ROOT->item_image,
                 ({ u8 *layer_tiles = gPrimaryLayer.tile_data;
                    item_vram = gItemVram;
                    (s32)(item_vram - layer_tiles) / 32; }), 2);
@@ -446,12 +446,12 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
                     parameters->item = reward_save->reward_items[controller->selected_reward];
                 }
             }
-            DecodeItemFont(font_tiles, gItemFontArchive, decompression_scratch, 1, 0, 0);
-            ClearTiles(item_vram, ROOT->item_window.list.columns * 4);
-            PrepareTextSubwindow(&ROOT->item_window.list);
+            LoadText(font_tiles, gItemFontArchive, decompression_scratch, 1, 0, 0);
+            ClearTextTiles(item_vram, ROOT->item_window.list.columns * 4);
+            RedrawList(&ROOT->item_window.list);
             {
                 struct RewardController *controller = ROOT;
-                DrawTextTiles(controller->text_state, item_vram, font_tiles,
+                DrawText(controller->text_state, item_vram, font_tiles,
                     controller->item_window.list.columns, controller->item_window.x,
                     controller->item_window.y, 0);
             }
@@ -467,12 +467,12 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         if (((gInput.pressed & 1) && CONTROLLER->timer > 59) || (gInput.pressed & 2)) {
             AddInventoryItem(gRewardSave.reward_items[CONTROLLER->selected_reward], 1);
             gRewardSave.reward_items[CONTROLLER->selected_reward] = 0;
-            CloseWindow(&CONTROLLER->item_window, 1);
+            CloseMenu(&CONTROLLER->item_window, 1);
             PUBLISH_NEXT_STATE(123);
         }
         break;
     case 123:
-        if ((u8)RenderWindowStep(&CONTROLLER->item_window)) {
+        if ((u8)UpdateWindow(&CONTROLLER->item_window)) {
             if ((u8)CountRandomItemSlots()) {
                 SetDialogState(&CONTROLLER->dialog, 6);
                 PUBLISH_NEXT_STATE(103);
@@ -484,7 +484,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         }
         break;
     case 140:
-        if ((u16)AdvanceDialog()) {
+        if ((u16)UpdateDialog()) {
             PUBLISH_NEXT_STATE(CONTROLLER->dialog_return);
             DISPLAY_CONTROL &= 0xdfff;
             ConfigureSceneWindow(0, 0, 0, 0);

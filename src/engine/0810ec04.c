@@ -48,17 +48,17 @@ extern void func_0814186C(const void *, void *, u32);
 extern void func_08148318(const u16 *, u16 *, u16, u8);
 extern void func_08148274(const u16 *, u16 *, u16, u16, u8, u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
-extern void func_08011058(void *, s16);
-extern void func_08011118(void *, u8);
-extern void func_08011100(void *, u8);
+extern void SetSpriteOrder(void *, s16);
+extern void SetSpriteFlipX(void *, u8);
+extern void SetSpriteObjectMode(void *, u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080D3F84(void *, u8, u8);
 extern void *func_080D3F08(void *);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 /* Signed coordinates, as most callers declare it: the ROM passes the ldrsh
  * value unextended.  The merged definition's u16 view is 280 bytes off. */
 extern void func_080107D4(void *, s16, s16, u8);
-extern void func_0801DCB8(const u16 *);
+extern void SetBackdropColors(const u16 *);
 extern u16 func_080035A8(u8);
 
 u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
@@ -96,15 +96,15 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
         func_08148274(data_03003A60[7], data_03003A60[7], 16, 0x65C9, 16, 14);
         payload->upper = func_080D5CC0(data_08504BE4, 0, 0x78, 0, 0x32C, 7, 1, 0);
         payload->lower = func_080D5CC0(data_08504BE4, 0, 0x80, 0, 0x32C, 9, 1, 0);
-        func_08011058(payload->upper, -1);
-        func_08011118(payload->lower, 1);
-        func_08011100(payload->lower, 1);
+        SetSpriteOrder(payload->upper, -1);
+        SetSpriteFlipX(payload->lower, 1);
+        SetSpriteObjectMode(payload->lower, 1);
         payload->script_task = func_080D3E9C(data_0894D690, task);
         func_080D3F84(payload->script_task, 0, 0xFF);
         func_080E0608(&payload->upper_motion, 0, 0x120, 0x6C);
         func_080E0608(&payload->lower_motion, 0, 0x120, 0x8A);
         func_080E0608(&payload->scroll, 0xC0, 0x20, 0x50);
-        func_0801DCB8(payload->backdrop);
+        SetBackdropColors(payload->backdrop);
         descriptor->phase++;
         break;
     case 0x101: {
@@ -124,7 +124,7 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
             g_control_flags_03000940.display &= ~func_080035A8(3);
         if (++payload->counter > 0x27) {
             func_080E064C(&payload->scroll);
-            func_0801DCB8(&payload->gradient[payload->scroll.current]);
+            SetBackdropColors(&payload->gradient[payload->scroll.current]);
             if (func_080E0690(&payload->scroll) && done)
                 descriptor->phase++;
         }
@@ -134,9 +134,9 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
         payload->script_task = func_080D3F08(payload->script_task);
         if (payload->script_task)
             break;
-        func_08011428(payload->upper);
+        RemoveSprite(payload->upper);
         payload->upper = 0;
-        func_08011428(payload->lower);
+        RemoveSprite(payload->lower);
         payload->lower = 0;
         *payload->status = 1;
         descriptor->phase++;
@@ -149,7 +149,7 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
         break;
     case 0x104:
         func_080E064C(&payload->scroll);
-        func_0801DCB8(&payload->gradient[payload->scroll.current]);
+        SetBackdropColors(&payload->gradient[payload->scroll.current]);
         if (func_080E0690(&payload->scroll))
             descriptor->phase++;
         break;

@@ -16,5 +16,3 @@
 .set gInputState, 0x03000000
 .global gUnitTaskContext
 .set gUnitTaskContext, 0x0200f440
-.global data_020020D0
-.set data_020020D0, 0x020020d0

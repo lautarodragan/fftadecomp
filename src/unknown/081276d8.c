@@ -55,7 +55,7 @@ typedef struct {
 
 extern void func_080076F4(TransitionState *state);
 extern u32 func_08127C94(State081276D8 *state);
-extern u8 func_0801CC18(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 extern void func_0809A570(void *object, u32 clear, u32 set);
 extern u32 func_0809A53C(Object081276D8 *object);
 extern u32 func_08127380(State081276D8 *state);
@@ -87,7 +87,7 @@ u16 func_081276D8(State081276D8 *state)
 
     if ((u8)func_08127C94(state)) {
 
-        state->object->height = func_0801CC18((u8)(state->object->x >> 5),
+        state->object->height = GetCellHeight((u8)(state->object->x >> 5),
                                               (u8)(state->object->y >> 5)) << 4;
         func_0809A570(state->object, 0, 0x100);
         state->animation = func_0809A53C(state->object);
@@ -102,7 +102,7 @@ u16 func_081276D8(State081276D8 *state)
     first_complete = func_08007894(&state->first.transition);
     second_complete = func_08007894(&state->second.transition);
     if (first_complete && second_complete) {
-        state->object->height = func_0801CC18((u8)(state->object->x >> 5),
+        state->object->height = GetCellHeight((u8)(state->object->x >> 5),
                                               (u8)(state->object->y >> 5)) << 4;
         func_0809A570(state->object, 0, 0x100);
         state->completion->complete = 1;

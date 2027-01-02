@@ -11,7 +11,7 @@ extern void Model(const void*,int,int,int,int,int) __asm__("Import_0810A134_Mode
 extern void *Blend(const void*,void*) __asm__("Import_0810A134_Blend");
 extern void *Aux(const void*,int,int,int,void*) __asm__("Import_0810A134_Aux");
 extern void *Sprite(const void*,int,int,int,int,int,int,void*) __asm__("Import_0810A134_Sprite");
-extern void Position(void*,u16*,u16*,u16*) __asm__("Import_0810A134_Position");
+extern void GetSpritePosition(void*,u16*,u16*,u16*);
 extern void Move(void*,int,int,int) __asm__("Import_0810A134_Move");
 extern u32 PollAll(void**,int) __asm__("Import_0810A134_PollAll");
 extern void *PollBlend(void*) __asm__("Import_0810A134_PollBlend");
@@ -33,7 +33,7 @@ u32 RemainingBand43_0010A134(void *parent,Event *event,Work *work)
  }}
  if(--work->cadence) {u16 x,y,z;
  i=0;do {void **slot=&handles[i];
- if(*slot) {Position(*slot,&x,&y,&z);++y;Move(*slot,(s16)x,(s16)y,(s16)z);}
+ if(*slot) {GetSpritePosition(*slot,&x,&y,&z);++y;Move(*slot,(s16)x,(s16)y,(s16)z);}
  ++i;}while(i<=14);
  }else work->cadence=3;
  ++work->frame;

@@ -31,7 +31,7 @@ extern MapState0802E3E0 data_03000990;
 extern u16 data_083C4B44[];
 extern u16 data_083C4B10[];
 
-u16 func_080161A0(u8 x, u8 y, u8 stride);
+u16 GetTilemapIndex(u8 x, u8 y, u8 stride);
 void *NextLawWindowTransfer(void);
 void func_08000BAC(void *request, u32 source, u32 destination,
                    u16 count, u16 rows, u16 source_stride, u16 destination_stride);
@@ -45,13 +45,13 @@ u8 StepLawWindowOpening(void)
     u32 destination;
 
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x,
+        GetTilemapIndex(gLawWindow->x,
                        (u8)(gLawWindow->cursor * 2 + base_y), 0x20) * 2;
     func_08000BAC(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
 
     source = (u32)gLawWindow->rows[gLawWindow->cursor];
     destination = data_030008B0.map +
-        func_080161A0((u8)(gLawWindow->x + 1),
+        GetTilemapIndex((u8)(gLawWindow->x + 1),
                        (u8)(gLawWindow->cursor * 2 + base_y), 0x20) * 2;
     func_08000BAC(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
 
@@ -60,7 +60,7 @@ u8 StepLawWindowOpening(void)
     if (++gLawWindow->cursor == gLawWindow->total) {
         source = (u32)data_083C4B10;
         destination = data_03000990.map +
-            func_080161A0(gLawWindow->x,
+            GetTilemapIndex(gLawWindow->x,
                            (u8)(gLawWindow->final_row * 2 + base_y), 0x20) * 2;
         func_08000A98(NextLawWindowTransfer(), (const void *)source, (void *)destination, 0x1a);
         return 1;

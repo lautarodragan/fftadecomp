@@ -27,7 +27,7 @@ extern u8 data_06006000[];
 extern u8 data_06008000[];
 extern u8 data_06005800[];
 extern u8 data_06005000[];
-extern void func_0801E458(u8 layer, u8 format, u8 mode, s16 x, s16 y,
+extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
 
 /* 08022874..0802292C: 184 bytes, 69 instructions, including literal pools. */
@@ -49,8 +49,8 @@ void func_08022874(void)
     data_03000E80.tiles = (u8 *)0x06000000;
     data_03000E80.destination = data_06006000;
 
-    func_0801E458(2, 0, 0, 0, 0, data_06008000, data_06005800);
-    func_0801E458(3, 0, 0, 0, 0, data_06008000, data_06005000);
+    SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
+    SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
 
     data_030008B0.control = &data_03000942[2];
     data_030008B0.horizontal_offset = &data_03000942[8];

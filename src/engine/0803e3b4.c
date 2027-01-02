@@ -103,7 +103,7 @@ typedef struct {
     u16 pressed;
 } KeyState;
 
-/* As src/0805ADA4.c types g_state_020020D0. */
+/* As src/0805ADA4.c types gTextContext. */
 typedef struct {
     u8 unknown_00[8];
     u32 amount;
@@ -119,7 +119,7 @@ typedef struct {
 
 extern MenuContext *g_state_03002810;
 extern GameState g_state_02000000;
-extern MessageArguments g_state_020020D0;
+extern MessageArguments gTextContext;
 extern KeyState data_03000000;
 extern Renderer data_030009E0[];
 extern u8 data_0201F498;
@@ -130,10 +130,10 @@ extern const u16 *const data_085668B0[];
 
 /* u16, where src/08011860.c returns u32: all four tests narrow the result
  * (lsls #16 at 0x0803EE34, 0x0803F424, 0x0803F480 and 0x0803F498). */
-extern u16 func_08011860(void);
-extern void func_08011B30(u8 kind, u16 entry);
-extern void func_08011C60(void);
-extern void func_08013364(void);
+extern u16 UpdateDialog(void);
+extern void ChangeDialogText(u8 kind, u16 entry);
+extern void DrawDialogPortrait(void);
+extern void ContinueDialog(void);
 extern void func_08031708(u8 value);
 extern void func_080354AC(u8 x, u8 y, u16 selection);
 extern void func_080359E4(s32 index, u8 value);
@@ -173,10 +173,10 @@ void func_0803E3B4(u32 index)
         func_08141570(1, 0xA6);
         if (row->item != 0) {
             if (row->item == 0x8000) {
-                g_state_020020D0.amount = row->count * 200;
+                gTextContext.amount = row->count * 200;
             } else {
-                g_state_020020D0.item = row->item;
-                g_state_020020D0.amount = row->count;
+                gTextContext.item = row->item;
+                gTextContext.amount = row->count;
             }
         }
         data_0201F499 = 1;
@@ -191,11 +191,11 @@ void func_0803E3B4(u32 index)
             break;
         func_08141540(0x64);
         if (g_state_03002810->slots[1].choice == 0) {
-            func_08013364();
+            ContinueDialog();
             data_0201F498 = 10;
             g_state_03002810->slots[index].state = 2;
         } else if (g_state_03002810->slots[1].choice == 1) {
-            func_08013364();
+            ContinueDialog();
             data_0201F498 = 11;
             g_state_03002810->slots[index].state = 2;
         }
@@ -211,7 +211,7 @@ void func_0803E3B4(u32 index)
         u16 id;
         u8 count;
         if (row->item == 0) {
-            func_08013364();
+            ContinueDialog();
             data_0201F498 = 0x14;
             g_state_03002810->slots[index].state = 2;
         } else if (row->item > 0x7FFF) {
@@ -221,7 +221,7 @@ void func_0803E3B4(u32 index)
                 data_0201F498 = 0x17;
                 g_state_03002810->slots[index].state = 0x17;
             } else {
-                func_08013364();
+                ContinueDialog();
                 data_0201F498 = 0x11;
                 g_state_03002810->slots[index].state = 2;
             }
@@ -245,7 +245,7 @@ void func_0803E3B4(u32 index)
                     count = 1;
                 RemoveLawCards(id, count);
                 func_08031708(0x77);
-                func_08013364();
+                ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(id, row->count, data_085668B0[47], 2);
                 func_08141540(0x65);
@@ -254,7 +254,7 @@ void func_0803E3B4(u32 index)
                 data_0201F498 = 0x14;
                 g_state_03002810->slots[index].state = 2;
             } else {
-                func_08013364();
+                ContinueDialog();
                 data_0201F498 = 0x11;
                 g_state_03002810->slots[index].state = 2;
             }
@@ -281,7 +281,7 @@ void func_0803E3B4(u32 index)
                     count = 1;
                 func_080385A8(id, count);
                 func_08031708(0x77);
-                func_08013364();
+                ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(id, row->count, data_085668B0[47], 1);
                 func_08141540(0x65);
@@ -290,7 +290,7 @@ void func_0803E3B4(u32 index)
                 data_0201F498 = 0x14;
                 g_state_03002810->slots[index].state = 2;
             } else {
-                func_08013364();
+                ContinueDialog();
                 data_0201F498 = 0x11;
                 g_state_03002810->slots[index].state = 2;
             }
@@ -299,7 +299,7 @@ void func_0803E3B4(u32 index)
             if (count >= row->count) {
                 func_080CA9E8(row->item, row->count);
                 func_08031708(0x77);
-                func_08013364();
+                ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(row->item, row->count, data_085668B0[47], 0);
                 func_08141540(0x65);
@@ -308,7 +308,7 @@ void func_0803E3B4(u32 index)
                 data_0201F498 = 0x14;
                 g_state_03002810->slots[index].state = 2;
             } else {
-                func_08013364();
+                ContinueDialog();
                 data_0201F498 = 0x11;
                 g_state_03002810->slots[index].state = 2;
             }
@@ -368,7 +368,7 @@ void func_0803E3B4(u32 index)
         break;
     }
     case 24:
-        if (func_08011860())
+        if (UpdateDialog())
             g_state_03002810->slots[index].state = 0xC;
         break;
     case 26: {
@@ -481,7 +481,7 @@ void func_0803E3B4(u32 index)
             func_08141540(0x69);
             data_030009E0[5].enabled = 1;
             func_0808A604(5, 12);
-            func_08013364();
+            ContinueDialog();
             data_030009E0[2].mode = 6;
             data_0201F498 = 0x10;
             g_state_03002810->slots[index].state = 0xE;
@@ -493,8 +493,8 @@ void func_0803E3B4(u32 index)
     case 13:
         if (data_03000000.pressed & 1) {
             func_08141540(0x64);
-            func_08013364();
-            func_08011B30(4, 0x50);
+            ContinueDialog();
+            ChangeDialogText(4, 0x50);
             data_0201F498 = 0xFD;
             g_state_03002810->slots[index].state = 2;
         }
@@ -560,7 +560,7 @@ void func_0803E3B4(u32 index)
         break;
     }
     case 14:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_080359E4(1, 0x11);
             g_state_03002810->slots[index].state = 0xF;
         }
@@ -570,11 +570,11 @@ void func_0803E3B4(u32 index)
             g_state_03002810->slots[index].state = data_0201F498;
         break;
     case 2:
-        if (func_08011860())
+        if (UpdateDialog())
             g_state_03002810->slots[index].state = data_0201F498;
         break;
     case 4:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             if (g_state_03002810->timer == 0 || (data_03000000.pressed & 1)) {
                 if (data_03000000.pressed & 1)
                     func_08141540(0x69);
@@ -605,12 +605,12 @@ void func_0803E3B4(u32 index)
         break;
     case 29:
         g_state_03002810->slots[index].choice = 1;
-        func_08013364();
+        ContinueDialog();
         data_0201F498 = 0xFD;
         g_state_03002810->slots[index].state = 2;
         break;
     case 31:
-        func_08013364();
+        ContinueDialog();
         data_0201F498 = 0xFD;
         g_state_03002810->slots[index].state = 2;
         break;
@@ -625,5 +625,5 @@ void func_0803E3B4(u32 index)
         break;
     }
     if (data_0201F499)
-        func_08011C60();
+        DrawDialogPortrait();
 }

@@ -36,8 +36,8 @@ typedef struct {
 extern GraphicsState data_030008B0;
 extern const u8 *const data_083937F8[];
 
-void func_08013A88(void *destination, u16 count);
-void func_08015110(void *context, void *destination, const void *source,
+void ClearTextTiles(void *destination, u16 count);
+void DrawTextLine(void *context, void *destination, const void *source,
                    u32 mode, u32 enabled);
 void func_0802979C(void *context, void *destination, u8 layer,
                    u32 first, u32 second);
@@ -53,14 +53,14 @@ void func_08053C74(Menu *menu, void *context, u8 first_layer,
 
     if (rebuild) {
         tiles = data_030008B0.tiles + menu->tilemap.tile * 32;
-        func_08013A88(tiles, menu->tilemap.count * 2);
-        func_08015110(context, tiles, data_083937F8[2], 5, 1);
+        ClearTextTiles(tiles, menu->tilemap.count * 2);
+        DrawTextLine(context, tiles, data_083937F8[2], 5, 1);
         func_0802979C(context, tiles + 0x1C0, first_layer, 2, 5);
 
         tiles = data_030008B0.tiles +
                 (menu->tilemap.count * 2 + menu->tilemap.tile) * 32;
-        func_08013A88(tiles, menu->tilemap.count * 2);
-        func_08015110(context, tiles, data_083937F8[3], 5, 1);
+        ClearTextTiles(tiles, menu->tilemap.count * 2);
+        DrawTextLine(context, tiles, data_083937F8[3], 5, 1);
         func_0802979C(context, tiles + 0x1C0, second_layer, 2, 5);
 
         func_0802AB64(&menu->tilemap, 0, menu->tilemap.tile, menu->width,

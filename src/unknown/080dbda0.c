@@ -7,7 +7,7 @@ struct NestedPositionView {
     s16 height;
     s16 y;
 };
-extern void ProjectBattlePoint(s16 x, s16 height, s16 y,
+extern void WorldToMap(s16 x, s16 height, s16 y,
                               u16 *out_x, u16 *out_y, u16 *out_depth);
 
 void ProjectNestedRecordPosition(const struct NestedPositionView *record,
@@ -20,5 +20,5 @@ void ProjectNestedRecordPosition(const struct NestedPositionView *record,
     int x = record->x;
     int height = record->height;
     int y = record->y;
-    ProjectBattlePoint(x, height, y, out_x, out_y, out_depth);
+    WorldToMap(x, height, y, out_x, out_y, out_depth);
 }

@@ -94,7 +94,7 @@ extern void func_080DBDA0(void *, s16 *, s16 *, s16 *);
 extern u32 func_0810D728(void *task, void *request, void *payload);
 extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
-extern u16 func_0801BB0C(s16, s16, u16);
+extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void *func_080D6134(void *);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern s8 func_080DD5A8(void *);
@@ -208,7 +208,7 @@ u32 func_0810DA58(void *task, Descriptor0810DA58 *descriptor,
             for (j = 0; j < 3; j++)
                 payload->states[j] = 2;
         }
-        func_0801BB0C(payload->second[0] - 0x78, payload->second[1] - 0x60,
+        MoveCameraInFrames(payload->second[0] - 0x78, payload->second[1] - 0x60,
             0x28);
         descriptor->phase++;
         break;

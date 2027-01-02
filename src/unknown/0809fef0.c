@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0809FEF0.c; SHA256 2bea25b20519bf491ec7d4678e5c28898eb00dba80b880a81d04250e3ccd29fb; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
 extern u8 func_0812EE98(void *unit, u16 entry);
 extern s32 func_0812E1A8(void *unit, u8 x, u8 y, u8 other_x, u8 other_y,
                          u16 entry, u8 mode);
@@ -22,9 +22,9 @@ u32 func_0809FEF0(void *unit, s8 source_x, s8 source_y, s8 target_x,
     s32 dx;
     s32 dy;
 
-    if (!func_0801CC7C(target_x, target_y))
+    if (!IsMapCell(target_x, target_y))
         return 0;
-    flags = func_0801CD08(target_x, target_y);
+    flags = GetCellFlags(target_x, target_y);
     if (flags & 1)
         return 0;
     if (flags & 8)

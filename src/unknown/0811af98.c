@@ -63,16 +63,16 @@ extern void *func_080D7ABC(void *);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4704(const void *, void *);
-extern void func_0801C960(s16, s16, s16 *, s16 *);
+extern void MapToScreen(s16, s16, s16 *, s16 *);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_08011100(void *, u8);
+extern void SetSpriteObjectMode(void *, u8);
 extern u16 func_080035D0(u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D3F08(void *);
-extern void func_0801B798(const Rectangle0811AF98 *, u8);
-extern void func_0801B878(void);
-extern void *func_08011484(void *);
+extern void ClearMapRectangle(const Rectangle0811AF98 *, u8);
+extern void RequestMapRedraw(void);
+extern void *RemoveSpriteIfFinished(void *);
 extern void *func_080D4774(void *);
 extern void *func_080D6134(void *);
 extern u32 func_080035A8(u8);
@@ -96,7 +96,7 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
         func_080D7220(data_088F46CC, 0, 2, 0, 0, 0);
         payload->timeline = func_080D3E9C(data_083A6988, task);
         payload->first_overlay = func_080D4704(data_0894C744, task);
-        func_0801C960(data_083A69A4[payload->index].x,
+        MapToScreen(data_083A69A4[payload->index].x,
                       data_083A69A4[payload->index].y,
                       &payload->x, &payload->y);
         payload->window = func_080D6098(payload->x, payload->y, 0, 1, 8,
@@ -106,7 +106,7 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
                                         data_083A69B4[payload->index],
                                         payload->x, payload->y, 0x34C,
                                         0, 0, 0);
-        func_08011100(payload->sprite, 2);
+        SetSpriteObjectMode(payload->sprite, 2);
         g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
         g_control_flags_03000940.winout_hi = 0x3F;
         g_control_flags_03000940.display |= 0x8000;
@@ -117,8 +117,8 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
         payload->timeline = func_080D3F08(payload->timeline);
         if (payload->timeline != 0)
             break;
-        func_0801B798(&data_083A69B8[payload->index], 0);
-        func_0801B878();
+        ClearMapRectangle(&data_083A69B8[payload->index], 0);
+        RequestMapRedraw();
         payload->timeline = func_080D3E9C(data_083A6992, task);
         payload->second_overlay = func_080D4704(data_08949F18, task);
         descriptor->phase++;
@@ -127,7 +127,7 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
         payload->timeline = func_080D3F08(payload->timeline);
         if (payload->timeline != 0)
             break;
-        payload->sprite = func_08011484(payload->sprite);
+        payload->sprite = RemoveSpriteIfFinished(payload->sprite);
         if (payload->sprite != 0)
             break;
         payload->first_overlay = func_080D4774(payload->first_overlay);

@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global Active
-.thumb_set Active, 0x80110f9
 .global ActorMode
 .thumb_set ActorMode, 0x80de10d
 .global Attach
@@ -16,16 +14,12 @@
 .thumb_set CreateModels, 0x81021e9
 .global Destination
 .thumb_set Destination, 0x80d8b7d
-.global Destroy
-.thumb_set Destroy, 0x8011429
 .global DestroyChildren
 .thumb_set DestroyChildren, 0x80d5f75
 .global Divide
 .thumb_set Divide, 0x8141871
 .global Done
 .thumb_set Done, 0x80e0691
-.global Flag
-.thumb_set Flag, 0x80112a5
 .global InitTween
 .thumb_set InitTween, 0x80e0609
 .global InitialBindings
@@ -44,8 +38,6 @@
 .thumb_set PollIntro, 0x80e05dd
 .global Position
 .thumb_set Position, 0x80107d5
-.global ReadPosition
-.thumb_set ReadPosition, 0x8011041
 .global RecordMode
 .thumb_set RecordMode, 0x80d8859
 .global RecordPart
@@ -64,14 +56,10 @@
 .thumb_set Stop, 0x80d5c21
 .global Tick
 .thumb_set Tick, 0x80d6531
-.global Transform
-.thumb_set Transform, 0x80112cd
 .global UpdateModels
 .thumb_set UpdateModels, 0x81022ad
 .global UpdateRecord
 .thumb_set UpdateRecord, 0x80dc0bd
-.global Visible
-.thumb_set Visible, 0x801115d
 .global data_0839EF98
 .set data_0839EF98, 0x839ef98
 .global data_0839EFB0

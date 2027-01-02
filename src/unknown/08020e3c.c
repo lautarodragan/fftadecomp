@@ -53,7 +53,7 @@ typedef struct {
 
 extern AnimationState *g_state_0200F1D4;
 extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern u16 *func_0801AD1C(u8);
+extern u16 *GetMapTilemap(u8);
 
 static inline AnimationSlot *find_free_slot(void)
 {
@@ -80,7 +80,7 @@ AnimationSlot *func_08020E3C(const AnimationResource *resource,
     }
     slot->frame = 0;
     slot->flags = 0xFF;
-    base = func_0801AD1C(layer);
+    base = GetMapTilemap(layer);
     slot->size = (resource->width << 1) * resource->height;
     slot->start_tick = g_state_0200F1D4->tick;
     slot->elapsed = 0;

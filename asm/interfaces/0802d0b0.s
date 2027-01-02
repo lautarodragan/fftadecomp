@@ -2,8 +2,6 @@
 .thumb
 .global ClearPrimaryContents
 .thumb_set ClearPrimaryContents, 0x0802cead
-.global ConfigureLayer
-.thumb_set ConfigureLayer, 0x0801e459
 .global DrawPrimaryContents
 .thumb_set DrawPrimaryContents, 0x0802d05d
 .global PreparePrimaryContents

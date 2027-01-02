@@ -47,8 +47,8 @@ extern const u8 data_0839A6EC[];
 extern const u8 data_0839A898[];
 
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_080110F8(void *object, u8 enabled);
-extern void func_080112E8(void *object, u8 enabled);
+extern void SetSpriteAffine(void *object, u8 enabled);
+extern void SetSpriteDoubleSize(void *object, u8 enabled);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *data, void *parent);
 extern void *func_080D4704(const void *data, void *parent);
@@ -83,8 +83,8 @@ u32 func_080F1F1C(void *owner, Event080F1F1C *event, State080F1F1C *s)
 
         for (i = 0; i < 6; i++) {
             s->orbs[i] = func_080D5CC0(data_084FAB20, 0, 120, 32, 0x3F4, 8, 0, 0);
-            func_080110F8(s->orbs[i], 1);
-            func_080112E8(s->orbs[i], 1);
+            SetSpriteAffine(s->orbs[i], 1);
+            SetSpriteDoubleSize(s->orbs[i], 1);
         }
         func_080D7220(data_088F5BA4, 0, 2, 0, 0, 0);
         s->image = func_080D3E9C(data_0894DB28, owner);

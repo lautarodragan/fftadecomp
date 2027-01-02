@@ -38,8 +38,8 @@ extern void func_080E064C(InterpolationState *state);
 extern u8 func_080E0690(InterpolationState *state);
 extern void *func_080D5CC0(const void *header, u16 index, s16 x, s16 y,
                            s16 height, u8 mode, u8 palette, u8 relative);
-extern void func_080110F8(void *object, u8 value);
-extern void func_080112E8(void *object, u8 value);
+extern void SetSpriteAffine(void *object, u8 value);
+extern void SetSpriteDoubleSize(void *object, u8 value);
 extern void *func_080DFD8C(const void *events, u8 count, u16 flags,
                            u16 delay, void *parent);
 extern void func_080D5F74(void **objects, u16 count);
@@ -47,7 +47,7 @@ extern s16 func_08007A60(u8 angle);
 extern s32 func_08007A4C(u8 angle);
 extern s32 func_08141870(s32 numerator, s32 denominator);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
-extern void func_080112CC(void *object, s16 x, s16 y, s16 z);
+extern void SetSpriteScale(void *object, s16 x, s16 y, s16 z);
 
 u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
 {
@@ -80,10 +80,10 @@ u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
         for (n = 0; n < 6; n++) {
             state->upper[n] = func_080D5CC0(data_084FAB20, 0, 0x100, 0xB0, 0x3FB, 7, 0, 0);
             state->lower[n] = func_080D5CC0(data_084FAB20, 0, 0x100, 0xB0, 0x3FB, 7, 0, 0);
-            func_080110F8(state->upper[n], 1);
-            func_080110F8(state->lower[n], 1);
-            func_080112E8(state->upper[n], 1);
-            func_080112E8(state->lower[n], 1);
+            SetSpriteAffine(state->upper[n], 1);
+            SetSpriteAffine(state->lower[n], 1);
+            SetSpriteDoubleSize(state->upper[n], 1);
+            SetSpriteDoubleSize(state->lower[n], 1);
         }
         state->effect = func_080DFD8C(data_08396FA4, 1, 4, 0, task);
         break;
@@ -151,10 +151,10 @@ u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
                 func_080107D4(state->lower[i], x2[i], 0xB0, 0);
                 func_080107D4(state->lower[j], x2[j], 0xB0, 0);
             }
-            func_080112CC(state->upper[i], scale, scale, 0);
-            func_080112CC(state->upper[j], scale, scale, 0);
-            func_080112CC(state->lower[i], scale, scale, 0);
-            func_080112CC(state->lower[j], scale, scale, 0);
+            SetSpriteScale(state->upper[i], scale, scale, 0);
+            SetSpriteScale(state->upper[j], scale, scale, 0);
+            SetSpriteScale(state->lower[i], scale, scale, 0);
+            SetSpriteScale(state->lower[j], scale, scale, 0);
         }
         func_080E064C(&state->radius);
         func_080E064C(&state->angle);

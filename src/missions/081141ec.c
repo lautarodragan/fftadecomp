@@ -35,7 +35,7 @@ struct Payload {
 extern const u8 gPairedSlideFirstObjectResource[] __asm__("data_08506970");
 extern const u8 gPairedSlideSecondObjectResource[] __asm__("data_085070E4");
 extern void *CreateDefinitionResourceObject(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
-extern void SetDefinitionObjectSortKey(void *, s16) __asm__("func_08011058");
+extern void SetSpriteOrder(void *, s16);
 extern void InitializeDefinitionRamp(struct InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
 extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080E064C");
 extern u8 IsDefinitionRampComplete(struct InterpolationState *) __asm__("func_080E0690");
@@ -60,7 +60,7 @@ u32 StepPairedDefinitionObjectHorizontalSlide(void *task, struct Descriptor *des
     case PAIRED_OBJECT_SLIDE_INITIALIZE:
         *payload->first = CreateDefinitionResourceObject(gPairedSlideFirstObjectResource, 0, 352, 160, 930, 6, 1, 0);
         *payload->second = CreateDefinitionResourceObject(gPairedSlideSecondObjectResource, 0, 352, 160, 650, 6, 1, 0);
-        SetDefinitionObjectSortKey(*payload->second, -1);
+        SetSpriteOrder(*payload->second, -1);
         InitializeDefinitionRamp(&payload->first_x_motion, 360, 240, 40);
         InitializeDefinitionRamp(&payload->second_x_motion, 352, 240, 40);
         g_control_flags_03000940.win0h_hi = 0;

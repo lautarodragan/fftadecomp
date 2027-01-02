@@ -39,8 +39,8 @@ typedef void (*MenuCallback)(void);
 
 extern MenuContext *g_state_03002810;
 extern RenderObject data_030009E0[];
-extern void func_08016210(u8 *panel, const void *resource, u16 height, u16 count);
-extern u32 func_08017B50(u8 *list);
+extern void InitializeMenuListForWindow(u8 *panel, const void *resource, u16 height, u16 count);
+extern u32 CountVisibleListRows(u8 *list);
 extern void func_08040B70(s32 slot, s16 item, u8 *list);
 extern void func_08040E14(u16 object_id, u8 *list);
 extern void func_08037F74(u8 *panel, MenuCallback primary, MenuCallback secondary,
@@ -57,11 +57,11 @@ void func_08040E30(s32 slot)
     s32 item;
     u8 option;
 
-    func_08016210(g_state_03002810->records[slot].panel,
+    InitializeMenuListForWindow(g_state_03002810->records[slot].panel,
                   g_state_03002810->records[slot].resource,
                   data_030009E0[object_id].height,
                   g_state_03002810->records[slot].data->count);
-    count = func_08017B50(g_state_03002810->records[slot].list);
+    count = CountVisibleListRows(g_state_03002810->records[slot].list);
     for (item = 0; item < count; item++)
         func_08040B70(slot, item, g_state_03002810->records[slot].list);
     func_08040E14(object_id, g_state_03002810->records[slot].list);

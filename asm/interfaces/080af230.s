@@ -8,8 +8,6 @@
 .thumb_set SignedRemainder, 0x08142951
 .global Draw
 .thumb_set Draw, 0x080018a1
-.global Project
-.thumb_set Project, 0x0801c985
 .global Emit
 .thumb_set Emit, 0x080e2c01
 .global Cue

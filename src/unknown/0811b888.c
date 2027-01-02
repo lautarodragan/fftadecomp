@@ -56,7 +56,7 @@ extern void *func_080D9B64(void *);
 extern void func_080E0608(Motion *, s16, s16, s16);
 extern void func_080E064C(Motion *);
 extern void func_080DAC80(void *, s16, s16, u16, u16);
-extern void func_0801C960(s16, s16, s16 *, s16 *);
+extern void MapToScreen(s16, s16, s16 *, s16 *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u16 func_080035D0(u8);
 extern u32 func_080035A8(u8);
@@ -101,7 +101,7 @@ u32 func_0811B888(void *owner, Event *event, State *s)
         func_080E0608(&s->second, 0, 0x78, 0x20);
         s->timer = 8;
         func_080E0608(&s->third, 0, 5, 0x20);
-        func_0801C960(0xd0, 0x108, &s->x, &s->y);
+        MapToScreen(0xd0, 0x108, &s->x, &s->y);
         s->record_task = func_080DFD8C(data_083A6B1C, 1, 4, 0, owner);
         event->phase++;
         break;

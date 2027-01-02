@@ -34,7 +34,7 @@ extern u32 func_080D5F24(void **slots, u16 count);
 extern s16 func_080D5FA4(void **slots, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
                           s16 value, u8 first, u8 second, u8 third);
-extern void func_08011058(void *object, s16 value);
+extern void SetSpriteOrder(void *object, s16 value);
 extern const Event080ECCDC g_table_0839918C[];
 
 u32 func_080ECCDC(void *task, Descriptor080ECCDC *descriptor,
@@ -63,7 +63,7 @@ u32 func_080ECCDC(void *task, Descriptor080ECCDC *descriptor,
                                      event->kind, event->x, event->y,
                                      0x3B8, 7, 0, 0);
                 payload->slots[(s16)slot] = object;
-                func_08011058(object, -payload->created);
+                SetSpriteOrder(object, -payload->created);
                 payload->created++;
                 break;
             }

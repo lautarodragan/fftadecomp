@@ -6,12 +6,12 @@ struct State {struct Root *root;u16 flags;u16 current;u8 index;u8 continuation;u
 struct Event {u16 state;u8 gap[18];u16 argument;};
 struct View {void *selected;u8 gap[12];u8 mode;u8 kind;};
 extern struct Root *gRoot;
-extern struct View gView;
+extern struct View gTextContext;
 extern void * AllocateTaskBytes(u32);
 extern void FreeTaskBytes(void *);
-extern u32 PollDialog(void);
-extern int ReadDialogResult(void);
-extern void SetDialogFrame(void *);
+extern u32 UpdateDialog(void);
+extern int GetDialogChoice(void);
+extern void SetCurrentDialog(void *);
 extern void OpenDialog(void *,u8);
 extern u8 ProcessInput(struct State *);
 extern void AdvanceContinuation(struct State *);
@@ -36,16 +36,16 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
     case 0:
         state->index = event->argument;
         state->root = gRoot;
-        gView.selected = state->root->selected;
-        gView.mode = 0;
-        gView.kind = 3;
+        gTextContext.selected = state->root->selected;
+        gTextContext.mode = 0;
+        gTextContext.kind = 3;
         break;
     case 256:
         state->frame = AllocateTaskBytes(0x794);
         PrepareState(state);
         goto active;
     case 260:
-        if ((u16)PollDialog()) {
+        if ((u16)UpdateDialog()) {
             if (state->flags & 64) {
                 state->continuation = 0;
                 event->state = 259;
@@ -80,9 +80,9 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
         event->state = 266;
         break;
     case 266:
-        if ((u16)PollDialog()) {
-            result = ReadDialogResult();
-            SetDialogFrame(state->frame);
+        if ((u16)UpdateDialog()) {
+            result = GetDialogChoice();
+            SetCurrentDialog(state->frame);
             FreeTaskBytes(state->dialog);
             state->dialog = 0;
             if ((s8)result < 0) {

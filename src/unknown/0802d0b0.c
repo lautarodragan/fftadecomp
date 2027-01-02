@@ -35,7 +35,7 @@ extern struct LayerBindings gLayer2;
 extern struct LayerBindings gLayer3;
 extern struct DisplayShadow gDisplayShadow;
 extern MemoryCopy gMemoryCopy;
-extern void ConfigureLayer(u32, u32, u32, u32, u32, void *, void *);
+extern void SetUpBackground(u32, u32, u32, u32, u32, void *, void *);
 extern void PreparePrimaryContents(struct PrimaryUnitPayload *, u8);
 extern void UpdatePrimaryContents(struct PrimaryUnitPayload *, u8);
 extern void ClearPrimaryContents(struct PrimaryUnitPayload *);
@@ -64,8 +64,8 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
             gUnitTaskContext->primary = 0;
         break;
     case 0:
-        ConfigureLayer(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
-        ConfigureLayer(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
+        SetUpBackground(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
+        SetUpBackground(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
         gDisplayShadow.control |= 0xc00;
         payload->status = 1;
         payload->unit = request->unit;
@@ -177,8 +177,8 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         payload->secondary_x = -136;
         payload->height = 152;
         payload->field36 = 0;
-        ConfigureLayer(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
-        ConfigureLayer(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
+        SetUpBackground(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
+        SetUpBackground(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
         gDisplayShadow.control |= 0xc00;
         SetLayerOrigins(payload);
         payload->status = 1;

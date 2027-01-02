@@ -32,10 +32,10 @@ typedef struct {
     void *second_destination;
 } TilemapWork;
 
-extern void func_0801E6F0(s16 *x, s16 *y);
-extern void func_0801E0DC(s16 x, s16 y);
-extern void func_0801E610(u8 *first, u8 *second);
-extern void func_0801B630(int x, int y, int layer,
+extern void GetCamera(s16 *x, s16 *y);
+extern void PlaceCamera(s16 x, s16 y);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
+extern void DrawMapTilemapAt(int x, int y, int layer,
                           u16 *first, u16 *second);
 extern int func_080D3AF8(void);
 extern void func_08000A98(int channel, const void *source,
@@ -62,14 +62,14 @@ int func_080D8384(void *unused, TilemapEvent *event, TilemapWork *work)
         work->palette = event->palette;
         work->first_destination = event->first_destination;
         work->second_destination = event->second_destination;
-        func_0801E6F0(&work->x, &work->y);
-        func_0801E0DC(work->x, work->y);
-        func_0801E610(&work->first, &work->second);
+        GetCamera(&work->x, &work->y);
+        PlaceCamera(work->x, work->y);
+        GetMapBackgrounds(&work->first, &work->second);
         work->aligned_x = (work->x & ~7) - 8;
         work->aligned_y = (work->y & ~7) - 0x30;
         break;
     case 0x100:
-        func_0801B630(work->aligned_x >> 3, work->aligned_y >> 3,
+        DrawMapTilemapAt(work->aligned_x >> 3, work->aligned_y >> 3,
                        0, &work->tiles[0][0], 0);
         if (work->mode == 1)
             apply_palette(work);
@@ -78,7 +78,7 @@ int func_080D8384(void *unused, TilemapEvent *event, TilemapWork *work)
         event->state++;
         break;
     case 0x101:
-        func_0801B630(work->aligned_x >> 3, work->aligned_y >> 3,
+        DrawMapTilemapAt(work->aligned_x >> 3, work->aligned_y >> 3,
                        0, 0, &work->tiles[0][0]);
         if (work->mode == 1)
             apply_palette(work);

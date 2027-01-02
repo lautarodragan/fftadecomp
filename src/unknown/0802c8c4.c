@@ -25,7 +25,7 @@ extern void RetailCall_0802c830(void *, s16);
 extern void *RetailCall_08022840(u32);
 extern void RetailCall_08022854(void *);
 extern u32 RetailCall_080c7ea4(const void *, u8);
-extern u32 RetailCall_08015110(void *, u32, const u8 *, u32, u32);
+extern u32 DrawTextLine(void *, u32, const u8 *, u32, u32);
 extern void RetailCall_0802baf8(void *, const void *);
 extern struct DmaRequest *RetailCall_0802ba08(void);
 extern void RetailCall_08000adc(struct DmaRequest *, u32, u32, u16);
@@ -64,7 +64,7 @@ void TaskConstructor45_0002C8C4(struct UnitDisplayTask *state)
             RetailCall_0814186c(source, temporary, 0x01000180);
         }
 
-        RetailCall_08015110(*(u8 **)ADDRESS_0200F440 + 972, (u32)temporary,
+        DrawTextLine(*(u8 **)ADDRESS_0200F440 + 972, (u32)temporary,
             (const u8 *)RetailCall_080c7ea4(state->unit, 0), 0, 1);
         RetailCall_0802baf8(state->graphics, temporary);
         RetailCall_08022854(temporary);

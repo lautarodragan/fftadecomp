@@ -98,8 +98,8 @@ extern void func_08075620(s32 mode, Unit0807F7B4 *unit, s32 redraw,
                           s32 numbered);
 extern void func_0808A604(u32 object, u32 command);
 extern void func_08141540(u16 song_id);
-extern void func_08019A8C(void *data, u16 index, void *first, void *second);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *data, u16 index, void *first, void *second);
+extern u16 UpdateDialog(void);
 extern void func_08088DF0(Menu0807F7B4 *object,
                           const MenuEntry0807F7B4 *entries, s32 count,
                           s32 graphic, u32 palette, u32 visible, u32 enabled,
@@ -190,11 +190,11 @@ void func_0807F7B4(void *unused, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        func_08019A8C(data_02003CB0, value, data_03000990, data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, data_03000990, data_03000E80);
         *state = 22;
         break;
     case 22:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->marker_y -= 128;
             data_03002818->field_42b = 10;
             data_03002818->mode = data_03002818->saved_mode;
@@ -257,7 +257,7 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                func_08019A8C(data_02003CB0, text, data_03000990,
+                OpenHelpDialog(data_02003CB0, text, data_03000990,
                               data_03000E80);
                 data_0200F246 = *state;
                 *state = 28;
@@ -273,7 +273,7 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                func_08019A8C(data_02003CB0, text, data_03000990,
+                OpenHelpDialog(data_02003CB0, text, data_03000990,
                               data_03000E80);
                 data_0200F246 = *state;
                 *state = 28;
@@ -331,7 +331,7 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                func_08019A8C(data_02003CB0, text, data_03000990,
+                OpenHelpDialog(data_02003CB0, text, data_03000990,
                               data_03000E80);
                 data_0200F246 = *state;
                 *state = 28;
@@ -343,7 +343,7 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                func_08019A8C(data_02003CB0, text, data_03000990,
+                OpenHelpDialog(data_02003CB0, text, data_03000990,
                               data_03000E80);
                 data_0200F246 = *state;
                 *state = 28;
@@ -366,7 +366,7 @@ void func_0807F7B4(void *unused, u8 *state)
         break;
     }
     case 28:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->field_42b = 10;
             data_03002818->timer = 15;
             data_03002818->marker_y += 128;

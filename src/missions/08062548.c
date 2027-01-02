@@ -24,7 +24,7 @@ typedef char choice_offset_check[((unsigned long)&((ChoiceFlowContext *)0)->choi
 typedef char previous_offset_check[((unsigned long)&((ChoiceFlowContext *)0)->previous_choice == 234) ? 1 : -1];
 typedef char record_offset_check[((unsigned long)&((ChoiceFlowContext *)0)->associated_record == 2184) ? 1 : -1];
 extern ChoiceFlowContext * volatile gChoiceFlowContext;
-extern void * volatile gContentState;
+extern void * volatile gTextContext;
 extern u8 PollChoiceFlowInput(void *input);
 extern void RequestFlowMode(u16 mode);
 extern void *SelectFlowContentRecord(void);
@@ -71,7 +71,7 @@ void AdvanceChoiceFlowContinuation(void)
         gChoiceFlowContext->selector = 47;
     } else {
         record = SelectFlowContentRecord();
-        gContentState = record;
+        gTextContext = record;
         committing = gChoiceFlowContext;
         committing->associated_record = record;
         committing->selector = 7;

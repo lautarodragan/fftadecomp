@@ -39,9 +39,9 @@ extern const u8 data_088F5F08[];
 extern u8 data_03003920[];
 
 extern u32 func_081137BC(void *task, void *descriptor, void *payload);
-extern void func_08011138(void *handle, u32 value);
-extern void func_08011100(void *handle, u32 value);
-extern void func_08011428(void *handle);
+extern void SetSpriteOamPriority(void *handle, u32 value);
+extern void SetSpriteObjectMode(void *handle, u32 value);
+extern void RemoveSprite(void *handle);
 extern void *func_080D3E9C(const void *resource, void *parent);
 extern void func_080D3F84(void *effect, u32 a, u32 b);
 extern void *func_080D3F08(void *effect);
@@ -54,7 +54,7 @@ extern u16 func_080035A8(u8 index);
 extern u8 func_080035D0(u8 index);
 extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
                          void *descriptor, void *parent);
-extern void func_0801CAE0(Bounds08113918 *out);
+extern void GetMapPixelBounds(Bounds08113918 *out);
 extern s32 func_08141870(s32 numerator, s32 denominator);
 extern u32 func_0800C148(void *object);
 extern void func_0800C224(void *object);
@@ -89,10 +89,10 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
     case 1:
         break;
     case 0x100:
-        func_08011138(*payload->handle, 0);
+        SetSpriteOamPriority(*payload->handle, 0);
         payload->effect = func_080D3E9C(data_0894DC0C, task);
         func_080D3F84(payload->effect, 0, 0xFF);
-        func_08011100(*payload->handle, 1);
+        SetSpriteObjectMode(*payload->handle, 1);
         payload->window = func_080DFD8C(data_083A37D8, 1, 4, 0, task);
         payload->timer = 40;
         descriptor->phase++;
@@ -115,7 +115,7 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
             g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(1);
             g_control_flags_03000940.display |= 0x2000;
             payload->child = func_08005B6C((TaskCallback)func_081137BC, 0x5C, desc, task);
-            func_0801CAE0(&bounds);
+            GetMapPixelBounds(&bounds);
             func_08141870((s16)((bounds.width >> 1) + bounds.unknown_00[0]), 3);
             payload->limit = ((s16)func_08141870(bounds.height >> 1, 3) + 0x30 >> 3) + 1;
             if (payload->limit > 0x11)
@@ -173,7 +173,7 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
                 payload->child = func_080E051C(payload->child);
                 if (payload->child == 0) {
                     func_0800C1C8(1);
-                    func_08011428(*payload->handle);
+                    RemoveSprite(*payload->handle);
                     *payload->handle = 0;
                     g_control_flags_03000940.display &= ~func_080035A8(1);
                     g_control_flags_03000940.display &= ~func_080035A8(3);

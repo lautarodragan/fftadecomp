@@ -22,9 +22,9 @@ typedef struct {
     TileMap0805005C map;
 } MenuState0805005C;
 
-void func_080157A8(u16 *tilemap, u8 column, u8 row, u8 width,
+void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
                    u8 height, u8 stride, u16 tile, u8 palette);
-u16 func_080161A0(u8 x, u8 y, u8 mode);
+u16 GetTilemapIndex(u8 x, u8 y, u8 mode);
 
 void func_0805005C(MenuState0805005C *state)
 {
@@ -32,8 +32,8 @@ void func_0805005C(MenuState0805005C *state)
     u16 *tiles;
     u16 saved;
 
-    func_080157A8(map->tiles, 6, 0, 14, 1, map->mode, map->tile, 12);
-    tiles = map->tiles + func_080161A0(6, 0, map->mode);
+    PlaceTextTiles(map->tiles, 6, 0, 14, 1, map->mode, map->tile, 12);
+    tiles = map->tiles + GetTilemapIndex(6, 0, map->mode);
     saved = tiles[1];
     tiles[1] = tiles[map->stride];
     tiles[map->stride] = saved;

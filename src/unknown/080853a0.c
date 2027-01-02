@@ -71,11 +71,11 @@ typedef struct {
 
 extern Root080853A0 *data_03002818;
 extern Resource080853A0 data_030009E0[];
-extern void func_08017424(State08017424 *state, u32 value_00, u32 value_04,
+extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
-extern void func_08016C90(State08017424 *state, u8 mode);
+extern void OpenWindow(State08017424 *state, u8 mode);
 
 /* Complete target [0x080853A0, 0x08085450): 176 bytes, 75 instructions. */
 void func_080853A0(u32 index, State08017424 *state,
@@ -90,9 +90,9 @@ void func_080853A0(u32 index, State08017424 *state,
         descriptor.y = y;
     }
     enabled = 1;
-    func_08017424(state, data_03002818->records[index].field_14,
+    InitializeWindow(state, data_03002818->records[index].field_14,
                  data_03002818->records[index].field_2C,
                  descriptor.x, descriptor.y, descriptor.width, descriptor.height,
                  descriptor.flags, data_030009E0[selection].field_28, 5, enabled, 12);
-    func_08016C90(state, descriptor.mode);
+    OpenWindow(state, descriptor.mode);
 }

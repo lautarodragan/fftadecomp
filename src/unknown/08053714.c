@@ -7,21 +7,21 @@ struct NativeShopWindowPrefix {
     u8 opaque48[3]; u8 marker4b;
 };
 extern struct NativeWindowLayerPrefix gNativeWindowLayerA,gNativeWindowLayerB;
-extern void ConfigureNativeManagedWindow(struct NativeShopWindowPrefix*,u32,u32,u8,u8,u8,u8,u16,u8,u16,u16,u8);
-extern void SetNativeManagedWindowData(struct NativeShopWindowPrefix*,void*,u16,u16);
+extern void InitializeWindow(struct NativeShopWindowPrefix*,u32,u32,u8,u8,u8,u8,u16,u8,u16,u16,u8);
+extern void InitializeMenuListForWindow(struct NativeShopWindowPrefix*,void*,u16,u16);
 extern void BiosCpuSet(const void*,void*,u32);
-extern void AdvanceNativeManagedWindow(struct NativeShopWindowPrefix*,u32);
+extern void OpenWindow(struct NativeShopWindowPrefix*,u32);
 
 void InitializeItemSelectionTextWindow9x4(struct NativeShopWindowPrefix*,void*,u16,u8,u8) __asm__("SceneTaskDependency_00053714");
 void InitializeItemSelectionTextWindow9x4(struct NativeShopWindowPrefix *window,void *content,
                                    u16 first_value,u8 x,u8 y)
 {
     u16 zero;
-    ConfigureNativeManagedWindow(window,gNativeWindowLayerA.buffer,gNativeWindowLayerB.buffer,
+    InitializeWindow(window,gNativeWindowLayerA.buffer,gNativeWindowLayerB.buffer,
                                   x,y,9,4,2048,32,13,3,11);
-    SetNativeManagedWindowData(window,content,first_value,2);
+    InitializeMenuListForWindow(window,content,first_value,2);
     window->marker4b=11;
     zero=0;
     BiosCpuSet(&zero,window->tile_buffer,0x01000000u | ((u32)window->columns*window->rows));
-    AdvanceNativeManagedWindow(window,1);
+    OpenWindow(window,1);
 }

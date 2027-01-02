@@ -25,8 +25,8 @@ typedef struct {
     u8 count;
 } Resource;
 
-extern const u8 data_08569104[];
-extern ResourceSelection data_02007F10;
+extern const u8 gMapResources[];
+extern ResourceSelection gMapGrid;
 
 static inline u8 has_resource(const ResourceRecord *record)
 {
@@ -35,8 +35,8 @@ static inline u8 has_resource(const ResourceRecord *record)
 
 u8 func_0802006C(void)
 {
-    const u8 *base = data_08569104;
-    ResourceSelection *selection = &data_02007F10;
+    const u8 *base = gMapResources;
+    ResourceSelection *selection = &gMapGrid;
     const ResourceRecord *record =
         &((const ResourceRecord *)base)[selection->selected];
 

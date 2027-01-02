@@ -4,7 +4,7 @@ extern u8 gNativeMenuGraphics[];
 extern u8 gNativeMenuDisplay[];
 extern u8 *ConfigureNativeMenuWindow(u32,u32,void*,void*,void*,void*,void*,void*,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void SnapshotNativeWindowRectangle(u32);
-extern void DrawNativeTextFrame(u16*,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawNoticeWindow(u16*,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *NativeLayerCell(u32,u32,u32,u32);
 /* Raw R2 interface: selected 8B7C0 immediately truncates R2 to LOW16,
  * before any observable use; this caller preserves its full working word. */
@@ -57,7 +57,7 @@ void InitializeNativeMenuPanelWindow(void)
     output = *(u16 **)(display+480);
     columns = display[496];
     rows = display[497];
-    DrawNativeTextFrame(output,columns,rows,0x800,columns,13,3,frame_lines);
+    DrawNoticeWindow(output,columns,rows,0x800,columns,13,3,frame_lines);
     destination = NativeLayerCell(6,1,1,1);
     WriteNativeTilePairs(6,destination,first_tile,11,0xb000);
     destination = NativeLayerCell(6,1,1,5);

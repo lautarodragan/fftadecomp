@@ -22,7 +22,7 @@ extern void *Script(const void*,void*) __asm__("Script");
 extern void ConfigureScript(void*,int) __asm__("ConfigureScript");
 extern void *Aux(const void*,int,int,int,void*) __asm__("Aux");
 extern void *Sprite(const void*,int,int,int,int,int,int,void*) __asm__("Sprite");
-extern void Activate(void*) __asm__("Activate");
+extern void HideSpriteWhenFinished(void*);
 extern u32 PollAll(void**,int) __asm__("PollAll");
 extern void *PollBlend(void*) __asm__("PollBlend");
 extern void *PollScript(void*) __asm__("PollScript");
@@ -47,7 +47,7 @@ u32 RemainingBand43_000F2680(void *parent,Event *event,Work *work)
  do {void **slot=&handles[i];void *old=*slot;
  if(old)count=(u8)(count+1);
  else {const Spawn *base=SpawnTable;const Spawn *spawn;spawn=(const Spawn *)((u32)(i*8)+(u32)base);
- if(work->time==spawn->time) {void *created=Sprite((void*)ADDRESS_0850341C,spawn->kind,spawn->x,spawn->y,967,7,1,old);*slot=created;Activate(created);}}
+ if(work->time==spawn->time) {void *created=Sprite((void*)ADDRESS_0850341C,spawn->kind,spawn->x,spawn->y,967,7,1,old);*slot=created;HideSpriteWhenFinished(created);}}
  ++i;}while(i<=9);
  if(count>9)++event->phase;break;}
  case 258:

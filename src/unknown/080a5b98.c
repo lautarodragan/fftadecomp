@@ -221,7 +221,7 @@ extern s32 func_080A1A14(Action080A5B98 *action);
 extern void func_080A5580(Sequence080A5B98 *sequence);
 extern void func_0809A68C(void *actor, u32 value);
 extern void func_0809836C(void *actor, u8 animation, s8 value, u16 target);
-extern s8 func_0801CC18(u8 x, u8 y);
+extern s8 GetCellHeight(u8 x, u8 y);
 extern void func_0809A570(void *actor, u32 first, u32 second);
 extern void func_0809A09C(void *actor);
 extern s32 func_080A9448(void);
@@ -612,7 +612,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
                 } else {
                     Actor080A5B98 *mover = actor;
                     s32 height = (s8)(mover->height >> 4);
-                    s32 rise = func_0801CC18(sequence->x, sequence->y) - height;
+                    s32 rise = GetCellHeight(sequence->x, sequence->y) - height;
                     s32 distance = rise;
                     u8 animation;
 

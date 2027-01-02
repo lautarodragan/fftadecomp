@@ -55,12 +55,12 @@ typedef void (*Callback0808389C)(void);
 
 extern State0808389C *data_03002818;
 extern RenderObject0808389C data_030009E0[];
-extern void func_08016210(u8 *panel, const void *resource, u16 height, u16 count);
-extern u16 func_08017B50(List0808389C *list);
+extern void InitializeMenuListForWindow(u8 *panel, const void *resource, u16 height, u16 count);
+extern u16 CountVisibleListRows(List0808389C *list);
 extern void func_08083A00(s32 index, s16 row, List0808389C *list);
 extern void func_08085558(List0808389C *list, u16 offset);
-extern void func_08017C28(u8 *cursor, List0808389C *list, Callback0808389C callback, u32 mode);
-extern void func_08017DB4(u8 *settings, List0808389C *list, Callback0808389C callback, u32 mode);
+extern void InitializeListCursor(u8 *cursor, List0808389C *list, Callback0808389C callback, u32 mode);
+extern void InitializeScrollArrows(u8 *settings, List0808389C *list, Callback0808389C callback, u32 mode);
 extern void func_08081078(void);
 extern void func_0808118C(void);
 
@@ -90,8 +90,8 @@ static inline void attach_menu(Menu0808389C *menu, Callback0808389C select,
 {
     List0808389C *list = &menu->list;
 
-    func_08017C28(menu->cursor, list, select, 0);
-    func_08017DB4(menu->settings, list, change, 13);
+    InitializeListCursor(menu->cursor, list, select, 0);
+    InitializeScrollArrows(menu->settings, list, change, 13);
 }
 
 u16 func_0808389C(s32 index, u32 refresh)
@@ -101,11 +101,11 @@ u16 func_0808389C(s32 index, u32 refresh)
     s32 row;
 
     if (!refresh)
-        func_08016210(data_03002818->slots[index].menu.panel,
+        InitializeMenuListForWindow(data_03002818->slots[index].menu.panel,
                       data_03002818->slots[index].resource,
                       data_030009E0[object_id].height,
                       *data_03002818->slots[index].count);
-    count = func_08017B50(&data_03002818->slots[index].menu.list);
+    count = CountVisibleListRows(&data_03002818->slots[index].menu.list);
     for (row = 0; row < count; row++)
         func_08083A00(index, row, &data_03002818->slots[index].menu.list);
     fill_tiles(&data_03002818->slots[index].menu.list);

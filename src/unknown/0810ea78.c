@@ -27,10 +27,10 @@ extern u16 data_03003860[];
 extern u8 data_0600CC00[];
 extern u8 data_06007000[];
 extern u8 data_06007800[];
-extern void func_0801E6F0(s16 *first, s16 *second);
-extern void func_0801E610(u8 *first, u8 *second);
-extern u16 func_0801BA20(s16 x, s16 y, u16 speed);
-extern u8 func_0801BDB0(void);
+extern void GetCamera(s16 *first, s16 *second);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
+extern u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed);
+extern u8 IsCameraMoving(void);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u32 func_080035A8(u8);
 extern void func_080DBED4(int, int, int, int);
@@ -55,17 +55,17 @@ int func_0810EA78(void *owner, Event *event, State *s)
     case 1:
         break;
     case 0x100:
-        func_0801E6F0(&first, &second);
+        GetCamera(&first, &second);
         y = -0xC0;
         second = y;
-        func_0801BA20(first, y, 8);
+        MoveCameraAtSpeed(first, y, 8);
         s->record_child = func_080DFD8C(data_083A2E00, 1, 4, 0, owner);
         event->phase++;
         break;
     case 0x101:
-        busy = func_0801BDB0();
+        busy = IsCameraMoving();
         if (busy == 0) {
-            func_0801E610(&a, &b);
+            GetMapBackgrounds(&a, &b);
             g_control_flags_03000940.display &= ~func_080035A8(a);
             g_control_flags_03000940.display &= ~func_080035A8(b);
             func_080DBED4(0, 0, 0, 0);

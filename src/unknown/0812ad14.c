@@ -13,7 +13,7 @@ typedef struct {
 
 extern void (*g_callbacks_0836D4B8[])(void *, u32);
 extern const u8 data_084C3D50[];
-extern u16 func_08013E9C(u8 *destination, const u8 *table, u8 *workspace,
+extern u16 LoadText(u8 *destination, const u8 *table, u8 *workspace,
                          u16 index, u8 *status, u8 *mode);
 
 /* Complete [0x0812AD14, 0x0812ADDC): 200 bytes, 93 instructions. */
@@ -26,7 +26,7 @@ void func_0812AD14(TextState *state, u8 page)
 
     g_callbacks_0836D4B8[0](cells, sizeof(TextPage));
     g_callbacks_0836D4B8[0](state->text, 0x100);
-    func_08013E9C(state->text, data_084C3D50, state->workspace, page, 0, 0);
+    LoadText(state->text, data_084C3D50, state->workspace, page, 0, 0);
     column = 0;
     position = 0;
     line = 0;

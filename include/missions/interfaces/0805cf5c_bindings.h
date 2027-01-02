@@ -25,7 +25,7 @@ extern void (*gMissionClear)(void *,u32);
 extern void *AllocateMissionContext(u32);
 extern void FreeMissionContext(void *);
 extern void ConfigureMissionRuntime(void *,u32,u32,u32,u32,u32);
-extern void InitializeMissionLabel(struct MissionLabel *,const void *,u16,u16);
+extern void SetCursorSprite(struct MissionLabel *,const void *,u16,u16);
 extern void SetupMissionContext(struct MissionSelectionContext *);
 extern u32 StepMissionSelection(void);
 extern u32 StepMissionDetails(void);
@@ -35,7 +35,7 @@ extern u32 PollMissionContinuation(void);
 extern u32 StepMissionCommit(void);
 extern void DispatchMissionContinuation(u32);
 extern void CommitMissionContinuation(void);
-extern void TickMissionInterface(void);
+extern void DrawDialogPortrait(void);
 typedef char MissionContextSize[sizeof(struct MissionSelectionContext)==0x14b4?1:-1];
 typedef char MissionTitleOffset[((u32)&((struct MissionSelectionContext *)0)->title==0x147c)?1:-1];
 

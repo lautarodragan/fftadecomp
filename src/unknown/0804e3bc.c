@@ -17,7 +17,7 @@ typedef struct {
 } MenuState0804E3BC;
 
 void *func_08005BFC(void *task);
-void func_08017E28(MenuState0804E3BC *state);
+void UpdateScrollArrowFlags(MenuState0804E3BC *state);
 
 void func_0804E3BC(void *task, u8 enabled)
 {
@@ -27,7 +27,7 @@ void func_0804E3BC(void *task, u8 enabled)
     if (enabled) {
         if (state != 0) {
             state->flags &= 0xBF;
-            func_08017E28(state);
+            UpdateScrollArrowFlags(state);
         }
     } else {
         if (state != 0) {

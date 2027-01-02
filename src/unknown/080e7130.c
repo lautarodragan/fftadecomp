@@ -6,7 +6,7 @@ typedef struct {u8 mode,unused1;s16 x,y,z;void *record,*actor,*first,*second;Tas
 extern const u8 ModelDefinition[],EffectSequences[][20],ScriptSequence[];
 extern void *project(void *,s16 *,s16 *,s16 *);
 extern void *model(const void *,unsigned,int,int,int,unsigned,unsigned);
-extern void depth(void *,int);
+extern void SetSpriteOrder(void *,int);
 extern unsigned record_flag(void *,unsigned);
 extern int record_value(void *);
 extern Task *optional(void *,unsigned,Task *);
@@ -31,8 +31,8 @@ u32 RemainingBand43_000E7130(Task *task,Event *event,Work *work)
 
   work->first=model(ModelDefinition,4,work->x,work->y,work->z,0x34d,7);
   work->second=model(ModelDefinition,5,work->x,work->y,work->z,0x34d,7);
-  depth(work->first,-1);
-  depth(work->second,1);
+  SetSpriteOrder(work->first,-1);
+  SetSpriteOrder(work->second,1);
   selected=0;
   if((u8)record_flag(work->record,0)) {
    work->optional=optional(work->actor,20,task);

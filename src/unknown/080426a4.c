@@ -28,12 +28,12 @@ typedef struct {
 
 extern State080426A4 *g_state_03002810;
 extern void func_08017FBC(void *, u32);
-extern u16 func_08017B68(void *, u32);
-extern void func_08017AF4(void *, u32, u32);
-extern void func_08017FB0(Cursor080426A4 *, u8);
+extern u16 GetListIndex(void *, u32);
+extern void SetListRowPalette(void *, u32, u32);
+extern void SetListCursorRow(Cursor080426A4 *, u8);
 extern void func_08037DF0(u32, s32);
 extern void func_08042D4C(u32, s16, void *);
-extern void func_08017884(void *, u32, u32);
+extern void ScrollList(void *, u32, u32);
 
 /* 0x080426A4..0x08042774: 208 bytes, 88 instructions. */
 void func_080426A4(u32 index, u8 option, u8 row, u8 refresh)
@@ -42,16 +42,16 @@ void func_080426A4(u32 index, u8 option, u8 row, u8 refresh)
 
     func_08017FBC(g_state_03002810->slots[index].settings, option);
     selected = row;
-    func_08017B68(g_state_03002810->slots[index].list, selected);
+    GetListIndex(g_state_03002810->slots[index].list, selected);
     if (!refresh) {
-        func_08017AF4(g_state_03002810->slots[index].list, selected, 11);
-        func_08017FB0(&g_state_03002810->slots[index].cursor, (u8)selected);
+        SetListRowPalette(g_state_03002810->slots[index].list, selected, 11);
+        SetListCursorRow(&g_state_03002810->slots[index].cursor, (u8)selected);
         func_08037DF0(index, selected);
     } else {
         func_08042D4C(index, selected, g_state_03002810->slots[index].list);
         func_08037DF0(index, selected);
-        func_08017884(g_state_03002810->slots[index].list, option, 1);
-        func_08017AF4(g_state_03002810->slots[index].list,
+        ScrollList(g_state_03002810->slots[index].list, option, 1);
+        SetListRowPalette(g_state_03002810->slots[index].list,
                       (s8)g_state_03002810->slots[index].cursor.row, 11);
     }
 }

@@ -2,14 +2,6 @@
 .thumb
 .global Call_080023D0
 .thumb_set Call_080023D0, 0x080023d1
-.global Call_08011860
-.thumb_set Call_08011860, 0x08011861
-.global Call_08013404
-.thumb_set Call_08013404, 0x08013405
-.global Call_08017FE8
-.thumb_set Call_08017FE8, 0x08017fe9
-.global Call_08019A8C
-.thumb_set Call_08019A8C, 0x08019a8d
 .global Call_0802A2C0
 .thumb_set Call_0802A2C0, 0x0802a2c1
 .global DrawLawWindowText

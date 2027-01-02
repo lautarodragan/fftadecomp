@@ -52,9 +52,9 @@ typedef struct {
 
 extern InputState data_03000000;
 extern MenuState *data_03002818;
-extern u16 func_08017B68(MenuList *list, u32 row);
-extern u16 func_08017B50(MenuList *list);
-extern u8 func_08017A90(MenuList *list, u16 direction);
+extern u16 GetListIndex(MenuList *list, u32 row);
+extern u16 CountVisibleListRows(MenuList *list);
+extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void func_08141540(u16 song_id);
 extern void func_08081D28(u32 index, u8 option, s8 row, u8 refresh);
 
@@ -65,7 +65,7 @@ extern void func_08081D28(u32 index, u8 option, s8 row, u8 refresh);
 s32 func_08081DEC(u32 index)
 {
     if (data_03000000.pressed == 4) {
-        s8 selected = func_08017B68(&data_03002818->records[index].list, RECORD_CURSOR(index)->row);
+        s8 selected = GetListIndex(&data_03002818->records[index].list, RECORD_CURSOR(index)->row);
 
         if ((data_03002818->records[index].value =
              data_03002818->records[index].primary->entries[selected].value) != 0)
@@ -75,7 +75,7 @@ s32 func_08081DEC(u32 index)
     if (data_03000000.pressed == 1) {
         EntryTable *table = data_03002818->records[index].secondary;
         s8 row = RECORD_CURSOR(index)->row;
-        u16 selected = func_08017B68(&data_03002818->records[index].list, row);
+        u16 selected = GetListIndex(&data_03002818->records[index].list, row);
 
         if (!(table->entries[selected].flags & 1)) {
             data_03002818->records[index].selected_id = table->entries[selected].id;
@@ -88,9 +88,9 @@ s32 func_08081DEC(u32 index)
     if (data_03000000.repeated == 0x80) {
         s8 row = RECORD_CURSOR(index)->row + 1;
 
-        if (row < func_08017B50(&data_03002818->records[index].list)) {
+        if (row < CountVisibleListRows(&data_03002818->records[index].list)) {
             func_08081D28(index, 0x80, row, 0);
-        } else if (func_08017A90(&data_03002818->records[index].list, 0x80)) {
+        } else if (CanScrollList(&data_03002818->records[index].list, 0x80)) {
             func_08081D28(index, 0x80, row, 1);
             return 7;
         }
@@ -98,7 +98,7 @@ s32 func_08081DEC(u32 index)
         s8 row = RECORD_CURSOR(index)->row - 1;
 
         if (row < 0) {
-            if (func_08017A90(&data_03002818->records[index].list, 0x40)) {
+            if (CanScrollList(&data_03002818->records[index].list, 0x40)) {
                 func_08081D28(index, 0x40, row, 1);
                 return 7;
             }

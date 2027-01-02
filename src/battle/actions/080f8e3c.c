@@ -61,14 +61,14 @@ extern void *func_080DDF68(void *, void **, u16, u8, u8 *, const void *, u16, u1
 extern void func_080DBDC8(void *, s16 *, s16 *);
 extern s8 func_080DBC88(void *);
 extern void *func_080D5CC0(const void *, u8, s16, s16, u16, u8, u8, u8);
-extern void func_08011118(void *, u8);
+extern void SetSpriteFlipX(void *, u8);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern u8 func_080DE1F0(void *);
 extern void *func_080D4774(void *);
 extern void *func_080DBA5C(void *);
@@ -116,7 +116,7 @@ u32 func_080F8E3C(void *task, Descriptor080F8E3C *descriptor,
         payload->sprite_child = func_080D5CC0(data_0839C388[payload->index],
             first[slot], payload->x, payload->y,
             data_0839C394[payload->index], 6, 0, 1);
-        func_08011118(payload->sprite_child, second[slot]);
+        SetSpriteFlipX(payload->sprite_child, second[slot]);
         payload->animation_child = func_080D4724(
             data_0839C360[payload->index], task, 0x1E);
         payload->record_child = func_080DFD8C(data_0839C3A0[payload->index],
@@ -141,7 +141,7 @@ u32 func_080F8E3C(void *task, Descriptor080F8E3C *descriptor,
         descriptor->phase++;
         break;
     case 0x102:
-        payload->sprite_child = func_08011484(payload->sprite_child);
+        payload->sprite_child = RemoveSpriteIfFinished(payload->sprite_child);
         if (payload->sprite_child != 0)
             break;
         if (func_080DE1F0(payload->object) == 0)

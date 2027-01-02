@@ -51,21 +51,21 @@ typedef struct {
 } Graphics0804FBB0;
 
 extern Graphics0804FBB0 data_030008B0;
-extern void *g_state_020020D0;
+extern void *gTextContext;
 extern u8 data_084C3798[];
 extern u8 *func_08005B28(u32);
 extern void func_08005B40(void *);
-extern void func_08013E9C(void *, void *, void *, u32, u32, u32);
-extern void func_08016210(void *, void *, u16, u16);
-extern u16 func_08017B50(Menu0804FBB0 *);
-extern void func_08013A88(void *, u16);
-extern void func_08017AD8(Menu0804FBB0 *);
-extern void func_080154D8(void *, void *, void *, u8, u8, u8, u32,
+extern void LoadText(void *, void *, void *, u32, u32, u32);
+extern void InitializeMenuListForWindow(void *, void *, u16, u16);
+extern u16 CountVisibleListRows(Menu0804FBB0 *);
+extern void ClearTextTiles(void *, u16);
+extern void RedrawList(Menu0804FBB0 *);
+extern void DrawTextBlock(void *, void *, void *, u8, u8, u8, u32,
                          Graphics0804FBB0 *, u16);
 extern u8 func_080CECF4(void);
 extern u16 func_080CE8A8(void);
 extern u16 func_080CED2C(void);
-extern u16 func_080161A0(u32, u32, u32);
+extern u16 GetTilemapIndex(u32, u32, u32);
 extern void func_080C9574(u32, u32);
 
 void func_0804FBB0(State0804FBB0 *state)
@@ -82,20 +82,20 @@ void func_0804FBB0(State0804FBB0 *state)
         depth = 4;
     else {
         depth = 8;
-        g_state_020020D0 = state->source->resource;
+        gTextContext = state->source->resource;
     }
-    func_08013E9C(buffer, data_084C3798, work, depth, 0, 0);
-    func_08016210(panel, state->resource, settings->tile + 0x140,
+    LoadText(buffer, data_084C3798, work, depth, 0, 0);
+    InitializeMenuListForWindow(panel, state->resource, settings->tile + 0x140,
                   settings->count);
-    func_08013A88(destination, menu->row_height * func_08017B50(menu) * 2);
-    func_08017AD8(menu);
-    func_080154D8(state->source->data, destination, buffer, settings->rows - 2,
+    ClearTextTiles(destination, menu->row_height * CountVisibleListRows(menu) * 2);
+    RedrawList(menu);
+    DrawTextBlock(state->source->data, destination, buffer, settings->rows - 2,
                   settings->width, settings->height, 0, &data_030008B0,
                   settings->palette);
     if (state->mode == 2) {
         if (func_080CECF4() == 30) {
             u16 tile = 0xe0a7;
-            u16 *map = menu->tiles + func_080161A0(11, 2, 32);
+            u16 *map = menu->tiles + GetTilemapIndex(11, 2, 32);
             map[0] = tile++;
             map[32] = tile++;
             map[1] = tile++;
@@ -103,7 +103,7 @@ void func_0804FBB0(State0804FBB0 *state)
         }
         if (func_080CE8A8() == func_080CED2C()) {
             u16 tile = 0xe0a1;
-            u16 *map = menu->tiles + func_080161A0(10, 4, 32);
+            u16 *map = menu->tiles + GetTilemapIndex(10, 4, 32);
             map[0] = tile++;
             map[32] = tile++;
             map[1] = tile++;

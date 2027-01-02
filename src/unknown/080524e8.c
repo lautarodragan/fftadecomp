@@ -41,13 +41,13 @@ typedef struct {
 
 extern ValueState g_state_02000000;
 extern void func_08017FBC(void *cursor, u32 direction);
-extern u16 func_08017B68(MenuList *list, s8 row);
+extern u16 GetListIndex(MenuList *list, s8 row);
 extern void func_0802B07C(MenuList *list, u16 direction);
 extern void func_08054314(MenuList *list, u8 *buffer, u8 row, u8 value, u32 mode);
 extern void func_08053674(MenuList *list, u8 row, u8 selected, u8 value);
 extern void func_08052790(void);
 extern void func_0802B108(MenuList *list);
-extern void func_08017E28(void *cursor);
+extern void UpdateScrollArrowFlags(void *cursor);
 
 /* Complete target: [0x080524E8, 0x0805262C), 324 bytes. */
 void func_080524E8(void)
@@ -60,24 +60,24 @@ void func_080524E8(void)
     if (up) {
         row--;
         func_08017FBC(data_0200F428->cursor, 0x40);
-        selected = func_08017B68(&data_0200F428->list, (s8)row);
+        selected = GetListIndex(&data_0200F428->list, (s8)row);
         func_0802B07C(&data_0200F428->list, 0x40);
         func_08054314(&data_0200F428->list, data_0200F428->buffer,
                       0, g_state_02000000.values[selected], 0);
         func_08053674(&data_0200F428->list, 0, selected, g_state_02000000.values[selected]);
         func_08052790();
         func_0802B108(&data_0200F428->list);
-        func_08017E28(data_0200F428->cursor);
+        UpdateScrollArrowFlags(data_0200F428->cursor);
     } else if (data_03000000.held & 0x80) {
         row++;
         func_08017FBC(data_0200F428->cursor, 0x80);
-        selected = func_08017B68(&data_0200F428->list, (s8)row);
+        selected = GetListIndex(&data_0200F428->list, (s8)row);
         func_0802B07C(&data_0200F428->list, 0x80);
         func_08054314(&data_0200F428->list, data_0200F428->buffer,
                       6, g_state_02000000.values[selected], 0);
         func_08053674(&data_0200F428->list, 6, selected, g_state_02000000.values[selected]);
         func_08052790();
         func_0802B108(&data_0200F428->list);
-        func_08017E28(data_0200F428->cursor);
+        UpdateScrollArrowFlags(data_0200F428->cursor);
     }
 }

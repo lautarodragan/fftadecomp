@@ -58,10 +58,10 @@ extern u32 func_08050CE8(struct State0804ED6C *state, void *entries);
 extern u32 func_080504BC(struct State0804ED6C *state);
 /* u16 at its definition, but this caller does not re-narrow the result
    (no lsls/lsrs #16 before func_08005B28), so its view is a full word. */
-extern u32 func_08013B50(Layout0804ED6C *);
-extern void func_08017490(void *, u8, u8, u8, u8, u16, u16, u16, u8);
-extern void func_08013B7C(const Layout0804ED6C *, void *, const void *);
-extern void func_08016C90(void *, u8);
+extern u32 SizeWindowForText(Layout0804ED6C *);
+extern void InitializeWindowOnDefaultLayers(void *, u8, u8, u8, u8, u16, u16, u16, u8);
+extern void SetUpWindowLabels(const Layout0804ED6C *, void *, const void *);
+extern void OpenWindow(void *, u8);
 extern u8 func_0804F938(struct State0804ED6C *);
 extern u8 func_080098F4(u8 (*)(struct State0804ED6C *), struct State0804ED6C *);
 
@@ -125,10 +125,10 @@ void func_0804ED6C(State0804ED6C *state)
 
     func_080504BC(state);
     window = state->window;
-    state->row = func_08005B28(func_08013B50(layout));
-    func_08017490(window, layout->x, layout->y, layout->width, layout->height,
+    state->row = func_08005B28(SizeWindowForText(layout));
+    InitializeWindowOnDefaultLayers(window, layout->x, layout->y, layout->width, layout->height,
                   layout->flags, 5, 1, 12);
-    func_08013B7C(layout, window, state->table->blocks);
-    func_08016C90(window, layout->appearance);
+    SetUpWindowLabels(layout, window, state->table->blocks);
+    OpenWindow(window, layout->appearance);
     state->handle = func_080098F4(func_0804F938, state);
 }

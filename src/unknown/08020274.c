@@ -38,23 +38,23 @@ typedef struct {
     u8 mode;
 } MapState;
 
-extern const ResourceRecord data_08569104[];
-extern ResourceState data_02007F10;
-extern MapState g_state_02007F40;
+extern const ResourceRecord gMapResources[];
+extern ResourceState gMapGrid;
+extern MapState gMapView;
 extern void *data_020080AC;
 extern u8 data_02003CB0[];
 
-void func_0801F548(const void *data, u32 index);
-void func_0801F62C(const void *data, u32 index);
-void *func_0801ED24(void *resource, u32 configuration, u8 mode,
+void ApplyTilemapPatch(const void *data, u32 index);
+void ApplyFrontCellPatch(const void *data, u32 index);
+void *WriteTilemapRuns(void *resource, u32 configuration, u8 mode,
                    u32 x, u32 y, u32 flags, u32 unknown, u32 buffer_size);
-void func_0801EFB0(void);
+void WriteFrontCellRuns(void);
 void func_08141890(const void *source, void *destination);
-void func_0801F098(const void *source, const void *boundary);
+void WriteTerrainRuns(const void *source, const void *boundary);
 
 static inline u8 resource_finished(void)
 {
-    return g_state_02007F40.pending_resource == 0;
+    return gMapView.pending_resource == 0;
 }
 
 static inline int transfer_finished(void)
@@ -88,23 +88,23 @@ static inline void apply_layer(const u32 *layers, u16 layer_index)
         } else {
             source += 4;
         }
-        func_0801F098(source, boundary);
+        WriteTerrainRuns(source, boundary);
     }
 }
 
 /* Complete target: [0x08020274, 0x0802046A), 502 bytes. */
 void func_08020274(u8 count)
 {
-    const u8 *resource_base = (const u8 *)data_08569104;
-    const ResourceRecord *record = &data_08569104[data_02007F10.resource_index];
+    const u8 *resource_base = (const u8 *)gMapResources;
+    const ResourceRecord *record = &gMapResources[gMapGrid.resource_index];
     const LayerData *data = (const LayerData *)(resource_base + record->layer_data_offset);
     const u8 *graphics;
     const u8 *palettes;
     const u32 *layers;
     u8 layer;
 
-    data_02007F10.layer = count;
-    data_02007F10.entry = data->indices[data_02007F10.layer];
+    gMapGrid.layer = count;
+    gMapGrid.entry = data->indices[gMapGrid.layer];
     graphics = (const u8 *)data + data->graphics_offset;
     palettes = (const u8 *)data + data->palette_offset;
     layers = (const u32 *)((const u8 *)data + data->layers_offset);
@@ -121,19 +121,19 @@ void func_08020274(u8 count)
         }
         first = data->indices[layer] - data->indices[0];
         for (entry = 0; entry < entries; entry++) {
-            func_0801F548(graphics, first + entry);
+            ApplyTilemapPatch(graphics, first + entry);
             while (resource_finished() == 0) {
-                g_state_02007F40.pending_resource =
-                    func_0801ED24(g_state_02007F40.pending_resource,
-                                  g_state_02007F40.configuration,
-                                  g_state_02007F40.mode,
+                gMapView.pending_resource =
+                    WriteTilemapRuns(gMapView.pending_resource,
+                                  gMapView.configuration,
+                                  gMapView.mode,
                                   0, 0, 0, 0, 0x800);
             }
         }
 
-        func_0801F62C(palettes, layer);
+        ApplyFrontCellPatch(palettes, layer);
         while (transfer_finished() == 0) {
-            func_0801EFB0();
+            WriteFrontCellRuns();
         }
 
         apply_layer(layers, layer);

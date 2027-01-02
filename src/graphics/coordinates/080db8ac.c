@@ -24,12 +24,10 @@ typedef struct {
     s16 world_y;
 } PositionState;
 
-extern void ProjectPositionToScreen(s16 x, s16 y, s16 z, s16 *screen_x,
-                          s16 *screen_y)
-    __asm__("func_0801C984");
-extern void ProjectPositionWithDepth(s16 x, s16 y, s16 z, s16 *first,
-                          s16 *second, s16 *third)
-    __asm__("func_0801C918");
+extern void WorldToScreen(s16 x, s16 y, s16 z, s16 *screen_x,
+                          s16 *screen_y);
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *first,
+                          s16 *second, s16 *third);
 extern u8 TestProjectedRectangleBounds(const s16 *rectangle, const void *bounds,
                        s32 first, s32 second)
     __asm__("func_080D8604");
@@ -47,7 +45,7 @@ static inline s16 *ProjectPositionAndKeepYOutput(
 {
     s16 *saved_y = (s16 *)projected_cursor;
     projected_cursor += sizeof(*saved_y);
-    ProjectPositionWithDepth(state->world_x, state->height, state->world_y,
+    WorldToMap(state->world_x, state->height, state->world_y,
                  (s16 *)projected_x, saved_y, (s16 *)projected_cursor);
     return saved_y;
 }
@@ -69,7 +67,7 @@ u8 RequestPositionRecenterIfOutsideBounds(const PositionState *state)
     /* Native DB8B2..DB8B8 defines these three actual call-crossing
      * quantities before coordinate extraction. Arrays retain real layout. */
 
-    ProjectPositionToScreen(state->world_x, state->height, state->world_y, &screen[0], screen_y_out);
+    WorldToScreen(state->world_x, state->height, state->world_y, &screen[0], screen_y_out);
     rectangle_out[0] = screen[0] - POSITION_BOUNDS_HALF_WIDTH;
     rectangle_out[2] = screen[0] + POSITION_BOUNDS_HALF_WIDTH;
     rectangle_out[1] = *screen_y_out - POSITION_BOUNDS_TOP_EXTENT;

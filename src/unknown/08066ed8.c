@@ -18,19 +18,19 @@ struct MenuModeRecord { u16 count; s8 row; u8 unknown_03; };
 #define POINTER(p, offset) (*(void **)((u8 *)(p) + (offset)))
 extern const u8 AlternateCursorLeft[], AlternateCursorRight[];
 extern const u8 ModeThreeHandler[], ModeFourHandler[], ModeFiveHandler[], ModeSixHandler[];
-extern const u8 SelectionPrimaryCallback[], SelectionMoreCallback[];
-extern void SetCursorDescriptor(void *, const void *, s16, s16);
-extern void SetControllerData(void *, void *, u16, u16);
-extern void SetSelectionCallbackContext(void *, void *, void *);
-extern u32 QueryVisibleRows(u8 *);
-extern void ApplySelectionFields(void *);
-extern void SetRowAttribute(u8 *, u32, u32);
+extern const u8 DrawListCursor[], DrawScrollArrows[];
+extern void SetCursorSprite(void *, const void *, s16, s16);
+extern void InitializeMenuListForWindow(void *, void *, u16, u16);
+extern void SetListRowPaletteCallback(void *, void *, void *);
+extern u32 CountVisibleListRows(u8 *);
+extern void RedrawList(void *);
+extern void SetListRowPalette(u8 *, u32, u32);
 extern void DrawMenuRow(u8 *, s16);
 extern void MarkMenuRow(u8 *, u8, u8);
-extern void BindControllerCallbacks(void *, void *, void *);
-extern void SetSelectionRow(u8 *, u32);
-extern void UpdateControllerWidgets(u8 *);
-extern void RestoreSelectionFlags(void *, u8);
+extern void InitializeMenuCursors(void *, void *, void *);
+extern void SetListCursorRow(u8 *, u32);
+extern void UpdateMenuCursors(u8 *);
+extern void SetListCursorFlags(void *, u8);
 void InitializeMenuPanelRows(struct MenuPanel *)
     __asm__("RemainingCore48_00066ED8");
 void InitializeMenuPanelRows(struct MenuPanel *panel)
@@ -60,8 +60,8 @@ void InitializeMenuPanelRows(struct MenuPanel *panel)
         alternate_offset += 0xa24;
         record = (struct MenuModeRecord *)(definition_root + alternate_offset);
         panel->cursor_initialized = 1;
-        SetCursorDescriptor(((u8 *)panel) + 188, AlternateCursorLeft, 196, 8);
-        SetCursorDescriptor(((u8 *)panel) + 204, AlternateCursorRight, 12, 8);
+        SetCursorSprite(((u8 *)panel) + 188, AlternateCursorLeft, 196, 8);
+        SetCursorSprite(((u8 *)panel) + 204, AlternateCursorRight, 12, 8);
     }
     buffer = POINTER(panel, 156);
     item_count = HALF(descriptor, 14);
@@ -79,7 +79,7 @@ has_rows:
 no_rows:
     text_extent = 448;
 set_text_extent:
-    SetControllerData(text, buffer, text_extent, HALF(descriptor, 4));
+    InitializeMenuListForWindow(text, buffer, text_extent, HALF(descriptor, 4));
     switch (panel->mode) {
     case 3:
         callback = (void *)ModeThreeHandler;
@@ -90,16 +90,16 @@ set_text_extent:
     case 5:
         callback = (void *)ModeFiveHandler;
 register_common:
-        SetSelectionCallbackContext(list, callback, panel);
+        SetListRowPaletteCallback(list, callback, panel);
         break;
     case 6:
-        SetSelectionCallbackContext(list, (void *)ModeSixHandler, panel);
+        SetListRowPaletteCallback(list, (void *)ModeSixHandler, panel);
         break;
     default:
         break;
     }
     HALF(list, 26) = record->count;
-    initial_count = (int)QueryVisibleRows(list);
+    initial_count = (int)CountVisibleListRows(list);
     panel->row_count = (u8)initial_count;
     row = 0;
     if (row < initial_count) {
@@ -108,8 +108,8 @@ register_common:
             row++;
         } while (row < panel->row_count);
     }
-    ApplySelectionFields(list);
-    SetRowAttribute(list, (s8)record->row, 11);
+    RedrawList(list);
+    SetListRowPalette(list, (s8)record->row, 11);
     if (panel->mode == 5) {
         row = 0;
         if (row < panel->row_count) {
@@ -120,12 +120,12 @@ register_common:
         }
     }
     if (BYTE(list, 22) < HALF(descriptor, 4))
-        more_callback = (void *)SelectionMoreCallback;
+        more_callback = (void *)DrawScrollArrows;
     else
         panel->flags |= 16;
-    BindControllerCallbacks(text, (void *)SelectionPrimaryCallback, more_callback);
-    SetSelectionRow(selection, (u8)record->row);
-    UpdateControllerWidgets(text);
+    InitializeMenuCursors(text, (void *)DrawListCursor, more_callback);
+    SetListCursorRow(selection, (u8)record->row);
+    UpdateMenuCursors(text);
     if (BYTE(panel, 4) & 1)
-        RestoreSelectionFlags(((u8 *)panel) + 112, 1);
+        SetListCursorFlags(((u8 *)panel) + 112, 1);
 }

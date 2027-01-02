@@ -20,9 +20,9 @@ extern void init1(void *);
 extern void init2(void *);
 extern void clear(void *);
 extern void init3(void *);
-extern unsigned cell(unsigned, unsigned, unsigned);
+extern unsigned GetTilemapIndex(unsigned, unsigned, unsigned);
 extern void digits(void *, unsigned);
-extern void widget(void *, void *, unsigned, int);
+extern void SetCursorSprite(void *, void *, unsigned, int);
 
 void CoreRegion_000503E4(struct StagePanel *panel)
 {
@@ -37,13 +37,13 @@ void CoreRegion_000503E4(struct StagePanel *panel)
     tile = surface->tilemap + 21;
     for (i = 0; i <= 2; i++)
         tile[i] = 0xC085 + i;
-    tile = surface->tilemap + (u16)cell(20, 1, 32);
+    tile = surface->tilemap + (u16)GetTilemapIndex(20, 1, 32);
     digits(tile, panel->root->chapter + 1);
     tile += 2;
     *tile++ = 0xC088;
     digits(tile, panel->root->total);
-    widget(&panel->cursor, (void *)0x0851BA52, panel->root->cursor_x * 32 + 16, (s16)(panel->root->cursor_y * 32 + 68));
-    widget(&panel->right_arrow, (void *)0x083937BE, 212, 24);
-    widget(&panel->left_arrow, (void *)0x083937C6, 28, 24);
+    SetCursorSprite(&panel->cursor, (void *)0x0851BA52, panel->root->cursor_x * 32 + 16, (s16)(panel->root->cursor_y * 32 + 68));
+    SetCursorSprite(&panel->right_arrow, (void *)0x083937BE, 212, 24);
+    SetCursorSprite(&panel->left_arrow, (void *)0x083937C6, 28, 24);
     panel->ready = 1;
 }

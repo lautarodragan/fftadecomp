@@ -44,11 +44,11 @@ typedef struct {
 } ChoiceState;
 
 extern MenuData *data_0201F548;
-extern ChoiceState g_state_020020D0;
+extern ChoiceState gTextContext;
 extern void *func_08005B28(u32 size);
 extern void func_08005B40(void *allocation);
 extern void func_08050E94(MenuState *state);
-extern u16 func_08011860(void);
+extern u16 UpdateDialog(void);
 extern u8 func_0804F3B4(MenuState *state);
 extern void func_0804F470(MenuState *state);
 
@@ -65,15 +65,15 @@ u32 func_0804E5CC(void *context, MenuEvent *event, MenuState *state)
     case 0:
         state->slot = event->slot;
         state->data = data_0201F548;
-        if (g_state_020020D0.mode == 3) {
-            g_state_020020D0.resource = 0;
-            g_state_020020D0.identifier = state->data->resource.identifier;
-            g_state_020020D0.selection = 0;
-            g_state_020020D0.count = 1;
+        if (gTextContext.mode == 3) {
+            gTextContext.resource = 0;
+            gTextContext.identifier = state->data->resource.identifier;
+            gTextContext.selection = 0;
+            gTextContext.count = 1;
         } else {
-            g_state_020020D0.resource = state->data->resource.pointer;
-            g_state_020020D0.selection = 0;
-            g_state_020020D0.count = 4;
+            gTextContext.resource = state->data->resource.pointer;
+            gTextContext.selection = 0;
+            gTextContext.count = 4;
         }
         break;
     case 0x100:
@@ -82,7 +82,7 @@ u32 func_0804E5CC(void *context, MenuEvent *event, MenuState *state)
         event->code = 0x103;
         break;
     case 0x103:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             if (state->flags & 0x40) {
                 state->active = 0;
                 event->code = 0x102;

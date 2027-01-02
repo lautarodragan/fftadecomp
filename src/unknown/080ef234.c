@@ -9,7 +9,7 @@ extern void *Coordinates(void*,s16*,s16*,s16*) __asm__("Coordinates");
 extern u32 CoordPredicate(void*) __asm__("CoordPredicate");
 extern void *Create(const void*,u32,int,int,int,u32,u32) __asm__("Create");
 extern void SetFlag(void*,u32) __asm__("SetFlag");
-extern void SetValue(void*,u32) __asm__("SetValue");
+extern void SetSpriteOrder(void*,u32);
 extern void *CreateChild(void*,const void*,int,int,int,void*,int) __asm__("CreateChild");
 extern void *Aux(const void*,int,int,int,void*) __asm__("Aux");
 extern u32 PollGroup(void**,u32) __asm__("PollGroup");
@@ -30,7 +30,7 @@ u32 RemainingBand43_000EF234(void *parent,Event *event,Work *work)
  work->timer=10;++event->phase;break;}
  case 257:
  if(--work->timer)break;
- work->second=Create((void*)ADDRESS_084FA3B0,1,work->x,work->y,work->z,1020,6);SetValue(work->second,1);++event->phase;break;
+ work->second=Create((void*)ADDRESS_084FA3B0,1,work->x,work->y,work->z,1020,6);SetSpriteOrder(work->second,1);++event->phase;break;
  case 258:
  if(!(u8)PollGroup(&work->first,2))break;
  work->third=PollChild(work->third);if(work->third)break;event->phase=2;break;

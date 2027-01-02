@@ -10,7 +10,7 @@ extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
 extern void TickCurve(Curve *) __asm__("TickCurve");
 extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
-extern void DestroyObject(void *) __asm__("DestroyObject");
+extern void RemoveSprite(void *);
 extern const u16 data_08504D8C[];
 
 u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
@@ -39,7 +39,7 @@ u32 RemainingBand43_00111C7C(void *unused,u16 *event,ChildWork *work)
         TickCurve(&work->curve);
         if(work->counter<=7) ++work->counter;
         else {
-            DestroyObject(work->object);
+            RemoveSprite(work->object);
             work->object=0;
             *event=2;
         }

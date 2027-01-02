@@ -61,7 +61,7 @@ extern const u8 data_083993B4[];
 extern void *func_080D9914(u8 first, u8 second, void *parent);
 extern void func_080D9BA8(void *task, u8 value);
 extern void *func_080D9A24(u8 first, u8 second, u8 count, const void *entries, void *parent);
-extern void func_0801E610(u8 *first, u8 *second);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
 extern u16 func_080035F8(u8 layer);
 extern u16 func_080035A8(u8 layer);
 extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
@@ -77,7 +77,7 @@ static inline void set_blend_targets(void)
     u8 first;
     u8 second;
 
-    func_0801E610(&first, &second);
+    GetMapBackgrounds(&first, &second);
     g_control_flags_03000940.bldcnt_lo = 0x40 | func_080035F8(2);
     g_control_flags_03000940.bldcnt_hi =
         func_080035F8(first) | func_080035F8(second) | 0x30;

@@ -18,7 +18,7 @@ typedef struct {
     s16 z;
 } PositionState;
 
-extern void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x,
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x,
                          s16 *screen_y, s16 *depth);
 typedef struct Group Group;
 extern u32 func_080DD4B4(Group *group, u8 index);
@@ -34,6 +34,6 @@ u8 func_080DC058(Group *group, u8 index)
     state = (const PositionState *)func_080DD4B4(group, index);
     screen_y = &projected[1];
     depth = &projected[2];
-    func_0801C918(state->x, state->y, state->z, &projected[0], screen_y, depth);
+    WorldToMap(state->x, state->y, state->z, &projected[0], screen_y, depth);
     return func_080D8B28((s16)(projected[0] - 120), (s16)(*screen_y - 96));
 }

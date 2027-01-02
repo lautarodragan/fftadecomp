@@ -51,9 +51,9 @@ extern Resource080423D4 data_030009E0[];
 extern void func_08085450(u32, void *, void *, int);
 extern void func_08041224(u32, void *, void *, u8, u8);
 extern void func_08042030(u32);
-extern void func_08017AF4(void *, s8, int);
+extern void SetListRowPalette(void *, s8, int);
 extern u32 func_080415EC(u32);
-extern void func_08017E28(void *);
+extern void UpdateScrollArrowFlags(void *);
 extern void func_08037FB0(u32);
 extern u8 func_08038014(u32);
 extern void func_0808537C(u16, void *, int);
@@ -74,14 +74,14 @@ u8 func_080423D4(u32 index)
     case 2:
         func_08042030(index);
         g_state_03002810->entries[index].phase = 3;
-        func_08017AF4(g_state_03002810->entries[index].menu,
+        SetListRowPalette(g_state_03002810->entries[index].menu,
                      ((Controls080423D4 *)g_state_03002810->entries[index].controls)->cursor, 0x0b);
         break;
     case 3:
         g_state_03002810->entries[index].phase = func_080415EC(index);
         break;
     case 4:
-        func_08017E28(g_state_03002810->entries[index].record);
+        UpdateScrollArrowFlags(g_state_03002810->entries[index].record);
         g_state_03002810->entries[index].phase = 3;
         break;
     case 5:

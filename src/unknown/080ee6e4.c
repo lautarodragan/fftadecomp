@@ -22,8 +22,8 @@ extern void ConfigureDefinitionResourceCoordinates(u8,u8,u16,s16,s16);
 extern void * CreateDefinitionResource(u8,const void *,u16,u8);
 extern void * PollAndReleaseDefinitionResource(void *,u8);
 extern void * CreateDefinitionObject(const void *,u16,s32,s32,s32,u16,u8);
-extern void SetDefinitionObjectSortKey(void *,s16);
-extern void * PollAndReleaseDefinitionObject(void *);
+extern void SetSpriteOrder(void *,s16);
+extern void * RemoveSpriteIfFinished(void *);
 extern void CopyDefinitionRecordCoordinates(const void *,u16 *,u16 *,u16 *);
 extern u32 ReadDisplayHighMaskWord(u8);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
@@ -89,7 +89,7 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   if(--work->timer!=0)break;
   CopyDefinitionRecordCoordinates(work->projection,&out_x,&out_y,&out_z);
   created=CreateDefinitionObject(gObjectResource,1,(s16)out_x,(s16)out_y,(s16)out_z,972,7);work->object=created;
-  SetDefinitionObjectSortKey(created,1);
+  SetSpriteOrder(created,1);
   ++event->phase;break;
  }
  case 260:{
@@ -101,7 +101,7 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;*shadow=previous&~mask;
   work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);if(work->positioned!=0)break;
-  work->object=PollAndReleaseDefinitionObject(work->object);if(work->object!=0)break;
+  work->object=RemoveSpriteIfFinished(work->object);if(work->object!=0)break;
   work->sequence=PollAndReleaseDefinitionMotion(work->sequence);if(work->sequence==0)event->phase=2;
   break;
  }

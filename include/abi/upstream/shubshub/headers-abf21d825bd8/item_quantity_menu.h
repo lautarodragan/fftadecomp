@@ -90,7 +90,7 @@ typedef struct {
 } ItemQuantityMenu;
 
 extern ItemQuantityMenu *data_0200F428;
-u16 func_08017B68(MenuList *, s8);
+u16 GetListIndex(MenuList *, s8);
 void func_0805C220(MenuList *, u16, u8, u32, u32);
 void func_0805C340(MenuList *, u8, u8, u8);
 

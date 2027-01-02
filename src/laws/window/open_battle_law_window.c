@@ -4,7 +4,7 @@
 
 extern void (*const ClearPairContextCell)(void *destination, u32 size);
 extern void *AllocatePairContext_08022840(u32 size);
-extern void SetPairCursorDescriptor_08017FA8(LawWindowSprite *sprite, const void *image, s16 x, s16 y);
+extern void SetCursorSprite(LawWindowSprite *sprite, const void *image, s16 x, s16 y);
 extern void RequestPairService_08141540(u32 sound);
 extern void LoadLawWindowGraphics(u32 before_battle);
 extern const u8 PairAssetA[], PairAssetB[], PairAssetC[];
@@ -49,7 +49,7 @@ void OpenBattleLawWindow(u32 allocation_bytes)
         int cursor_x = (pointed->x - 1) * 8 + 2;
         int cursor_y = pointed->y + 2;
 
-        SetPairCursorDescriptor_08017FA8(&pointed->cursor, PairAssetC,
+        SetCursorSprite(&pointed->cursor, PairAssetC,
             (s16)cursor_x, (s16)(cursor_y * 8));
     }
     ResetPairWidget_080255FC(SceneState[3]);

@@ -63,9 +63,9 @@ extern u8 func_080DF8B0(void *object);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void *func_080D5FD8(u16 id, u8 layer, s16 x, s16 y, u16 width,
                            u32 tiles, u8 bank, void *parent);
-extern void func_0801115C(void *object, u8 enabled);
-extern void func_080111A8(void *object, u8 enabled);
-extern void func_08011428(void *object);
+extern void SetSpriteVisible(void *object, u8 enabled);
+extern void SetSpriteFlicker(void *object, u8 enabled);
+extern void RemoveSprite(void *object);
 extern void func_080DE10C(void *object, u16 value);
 extern void *func_080DE4B0(void *object, u8 *ready, u8 mode, s8 event,
                            s8 repeat_count, u8 delay, u16 initial_delay,
@@ -144,7 +144,7 @@ u32 func_080E174C(void *task, Descriptor080E174C *descriptor, Work080E174C *work
                                                 0x3D8, 7, 0, 0);
             break;
         }
-        func_0801115C(work->sprite_object, 0);
+        SetSpriteVisible(work->sprite_object, 0);
         func_080DE10C(work->object, 0x3C);
         work->fade_out = func_080DE4B0(work->object, &work->ready, mode, -1, 0,
                                        0x35, 0, task);
@@ -153,7 +153,7 @@ u32 func_080E174C(void *task, Descriptor080E174C *descriptor, Work080E174C *work
     case 0x102:
         if (work->ready == 0)
             break;
-        func_0801115C(work->sprite_object, 1);
+        SetSpriteVisible(work->sprite_object, 1);
         work->effect = func_080DFD8C(data_08395B8C, 1, 4, 0, task);
         work->countdown = 0x1E;
         descriptor->phase++;
@@ -167,13 +167,13 @@ u32 func_080E174C(void *task, Descriptor080E174C *descriptor, Work080E174C *work
                                         data_08395A4C[work->selector], task);
         work->effect = func_080DFD8C(data_08395ADC[work->selector], 1, 4,
                                      0, task);
-        func_080111A8(work->sprite_object, 1);
+        SetSpriteFlicker(work->sprite_object, 1);
         work->countdown = 6;
         descriptor->phase++;
         break;
     case 0x104:
         if (work->countdown != 0 && --work->countdown == 0) {
-            func_08011428(work->sprite_object);
+            RemoveSprite(work->sprite_object);
             work->sprite_object = 0;
         }
         work->animation = func_080D6134(work->animation);

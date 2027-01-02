@@ -64,7 +64,7 @@ typedef struct {
 } Global08061804;
 
 extern CommandState *data_0200F450;
-extern Cache08061804 g_state_020020D0;
+extern Cache08061804 gTextContext;
 extern Control08061804 g_state_0200F390;
 extern Global08061804 g_state_02000000;
 extern void (*data_08393918[])(void);
@@ -74,7 +74,7 @@ extern u8 func_08064E54(void);
 extern void func_080CE93C(u8 reset);
 extern u8 func_08064DB4(void);
 extern void func_08066028(void *context);
-extern void func_08011C60(void);
+extern void DrawDialogPortrait(void);
 extern void func_08065028(u32 value);
 
 /* The run-list push of src/080633F8.c and src/080629DC.c. */
@@ -100,10 +100,10 @@ u8 func_08061804(void)
 
         state->flags &= ~0x10;
         g_state_0200F390.flags &= ~0x100;
-        state->entry = &g_state_020020D0.entries[g_state_020020D0.selected];
-        g_state_020020D0.current = state->entry;
-        if (g_state_020020D0.flags & 1) {
-            u16 item = g_state_020020D0.item;
+        state->entry = &gTextContext.entries[gTextContext.selected];
+        gTextContext.current = state->entry;
+        if (gTextContext.flags & 1) {
+            u16 item = gTextContext.item;
 
             func_080C9574(item + 0x2FF, 1);
             data_0200F450->entry->flags |= 1 << (item - 0x16D);
@@ -114,7 +114,7 @@ u8 func_08061804(void)
                 data_0200F450->current = 0x33;
                 if (data_0200F450->entry->count_16 < 99)
                     data_0200F450->entry->count_16++;
-            } else if ((s8)(g_state_020020D0.value_1bce - g_state_020020D0.value_1bcf) >= 0) {
+            } else if ((s8)(gTextContext.value_1bce - gTextContext.value_1bcf) >= 0) {
                 data_0200F450->message = 0xB3;
                 queue_command(data_0200F450, 9);
                 queue_command(data_0200F450, 0x34);
@@ -153,7 +153,7 @@ u8 func_08061804(void)
         data_0200F450->current = 0;
         return 2;
     case 9:
-        g_state_020020D0.field_0c = func_08064DB4();
+        gTextContext.field_0c = func_08064DB4();
         data_0200F450->marker = 0xB;
         data_0200F450->timer = 0x90;
         data_0200F450->entries[data_0200F450->count++] = data_0200F450->current;
@@ -182,7 +182,7 @@ u8 func_08061804(void)
         break;
     }
     if (data_0200F450->flags & 2)
-        func_08011C60();
+        DrawDialogPortrait();
     func_08065028(0);
     return 0;
 }

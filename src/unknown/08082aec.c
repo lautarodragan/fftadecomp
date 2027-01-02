@@ -93,24 +93,24 @@ extern struct OwnerRoot82AEC *data_03002818;
 extern void func_080812E8(u32,void*,u32);
 extern void func_080818A0(u32,void*,struct PointerContainer*,u32,u32);
 extern void func_08082924(u32,u32);
-extern u32 func_08017B68(struct Selection32*,s32);
-extern u16 func_08017B50(struct Selection32*);
+extern u32 GetListIndex(struct Selection32*,s32);
+extern u16 CountVisibleListRows(struct Selection32*);
 extern void func_080876F4(u32,u32,u32);
 extern void func_0808C630(u32);
 extern void func_08080F68(struct Selection32*,s32,u32,u32);
-extern void func_08016210(void*,void*,u32,u32);
-extern void func_08017C28(void*,struct Selection32*,void*,u32);
-extern void func_08017DB4(void*,struct Selection32*,void*,u32);
+extern void InitializeMenuListForWindow(void*,void*,u32,u32);
+extern void InitializeListCursor(void*,struct Selection32*,void*,u32);
+extern void InitializeScrollArrows(void*,struct Selection32*,void*,u32);
 extern void func_0808286C(u32,u32);
 extern void func_08081960(struct Selection32*);
 extern void func_080814B4(u32,s32,struct Selection32*);
 extern s32 func_08142950(s32,s32);
-extern void func_08017E28(void*);
+extern void UpdateScrollArrowFlags(void*);
 extern u32 func_080823B0(u32);
 extern void func_080817F8(u32);
-extern u32 func_08017180(void*);
-extern void func_08019A8C(void*,u32,void*,void*);
-extern u32 func_08011860(void);
+extern u32 UpdateWindow(void*);
+extern void OpenHelpDialog(void*,u32,void*,void*);
+extern u32 UpdateDialog(void);
 extern void func_08141868(const void*,void*,u32);
 extern void func_0814186C(const void*,void*,u32);
 
@@ -193,7 +193,7 @@ static inline void clear_selection_rows(struct Selection32 *selection)
  * remains in the canonical source. Only local type/field/interface names adapted. */
 static inline void copy_visible_selection_rows(struct Selection32 *state, u16 index)
 {
-    u16 rows = func_08017B50(state) * 2;
+    u16 rows = CountVisibleListRows(state) * 2;
     int width = state->width;
     u16 *destination = state->draw_buffer;
     u32 remaining = rows;
@@ -228,8 +228,8 @@ typedef void (*MenuCallback)();
 static inline void attach_real_menu(struct Menu116 *menu, MenuCallback select, MenuCallback change)
 {
     struct Selection32 *list=&menu->selection;
-    func_08017C28(&menu->secondary,list,(void *)select,0);
-    func_08017DB4(menu->scroll,list,(void *)change,13);
+    InitializeListCursor(&menu->secondary,list,(void *)select,0);
+    InitializeScrollArrows(menu->scroll,list,(void *)change,13);
 }
 
 u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
@@ -376,7 +376,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         }
         clear_selection_rows(&((struct OwnerRoot82AEC *)data_03002818)->records[owner].menu.selection);
         func_08082924(owner,1);
-        index_1=(u16)func_08017B68(&data_03002818->records[owner].menu.selection,
+        index_1=(u16)GetListIndex(&data_03002818->records[owner].menu.selection,
                                      (s8)CURSOR(data_03002818)->row);
         {
             struct OwnerRoot82AEC *details_root=data_03002818;
@@ -401,7 +401,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         {
             struct OwnerRoot82AEC **repaint_cell=&data_03002818;
         stride_4=owner*204;
-        count=(u16)func_08017B50(SELECTION(stride_4+(u32)(*repaint_cell)));
+        count=(u16)CountVisibleListRows(SELECTION(stride_4+(u32)(*repaint_cell)));
         row=0;
         if(row<(s32)count) {
             /* Native82FF0 mutates the actual working offset; recomputed below. */
@@ -423,7 +423,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         goto poll_then_six;
     case 3:
         if(((struct OwnerRoot82AEC *)entry_root)->records[owner].half40!=0) {
-            func_08016210(((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.panel,
+            InitializeMenuListForWindow(((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.panel,
                 ((struct OwnerRoot82AEC *)entry_root)->records[owner].panel_data,
                 data_030009E0[((struct OwnerRoot82AEC *)entry_root)->records[owner].slot].height,
                 HALF(((struct OwnerRoot82AEC *)entry_root)->records[owner].container,0));
@@ -454,7 +454,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
             }
             {
                 u8 *record_8=(u8 *)(stride_6+(u32)root_8)+0x2c88;
-                count=(u16)func_08017B50((struct Selection32 *)(record_8+0x78));
+                count=(u16)CountVisibleListRows((struct Selection32 *)(record_8+0x78));
             }
             row=0;
             if(row<(s32)count) {
@@ -491,7 +491,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
             root_10=(*refresh_cell);
             selection=&((struct OwnerSelectionRecord204*)
                 (((u8 *)root_10)+refresh_offset))->menu.selection;
-            index_2=(u16)func_08017B68(selection,(s8)((struct OwnerCursor20*)
+            index_2=(u16)GetListIndex(selection,(s8)((struct OwnerCursor20*)
                 ((u8 *)(stride_8+(u32)root_10)+0x2d20))->row);
             root_11=(*refresh_cell);
             {
@@ -507,7 +507,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         } else {
             func_08082924(owner,0);
             root_12=data_03002818;
-            index_3=(u16)func_08017B68(&((struct OwnerRoot82AEC *)root_12)->records[owner].menu.selection,
+            index_3=(u16)GetListIndex(&((struct OwnerRoot82AEC *)root_12)->records[owner].menu.selection,
                                          (s8)CURSOR(root_12)->row);
             root_13=data_03002818;
             {
@@ -542,7 +542,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         }
         break;
     case 7:
-        func_08017E28(entry_root->records[owner].menu.scroll);
+        UpdateScrollArrowFlags(entry_root->records[owner].menu.scroll);
         owner_snapshot=(u8 *)*root_cell;
     poll_then_six:
         owner_snapshot+=stride;
@@ -553,7 +553,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         *((u8 *)*root_cell+stride+0x2cba)=6;
         break;
     case 5:
-        index_4=(u16)func_08017B68(&((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.selection,
+        index_4=(u16)GetListIndex(&((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.selection,
                                      (s8)CURSOR(entry_root)->row);
         root_15=data_03002818;
         {
@@ -583,7 +583,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
             (struct PollObject116 *)&((struct OwnerRoot82AEC *)entry_root)->records[owner].menu,1);
         break;
     case 9:
-        if((u8)func_08017180(((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.panel)!=0)
+        if((u8)UpdateWindow(((struct OwnerRoot82AEC *)entry_root)->records[owner].menu.panel)!=0)
             *((u8 *)data_03002818+stride+0x2cba)=255;
         break;
     case 10:
@@ -599,12 +599,12 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         HALF(root_18,0xc0c)=cleared;
         ((u8 *)root_18)[0x43a]=3;
         }
-        func_08019A8C(data_02003CB0,
+        OpenHelpDialog(data_02003CB0,
             HALF(((u8 *)data_03002818)+stride,0x2cc0),data_03000990,data_03000E80);
         *((u8 *)data_03002818+stride+0x2cba)=11;
         break;
     case 11:
-        if((u16)func_08011860()!=0) {
+        if((u16)UpdateDialog()!=0) {
             ((u8 *)data_03002818)[0x42b]=10;
             root_19=data_03002818;
             {

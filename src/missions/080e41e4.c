@@ -103,7 +103,7 @@ extern void *func_080D3F08(void *);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 /* Observed signed coordinate view; the defining helper uses their low halves. */
 extern u32 func_080D5E80(const struct Resource080D5E80 *, u16, s16, s16, s16, u16, u8);
-extern void func_08011058(struct Struct08011058 *, s16);
+extern void SetSpriteOrder(struct Struct08011058 *, s16);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080D4774(void *);
 extern void func_080D4D14(void *, u8);
@@ -210,8 +210,8 @@ u32 func_080E41E4(void *task, Descriptor *descriptor, Payload *payload)
                 2, x, y, z, 0x39F, 6);
             payload->objects[1] = (void *)func_080D5E80(&data_084F6130,
                 3, x, y, z, 0x39F, 6);
-            func_08011058((struct Struct08011058 *)payload->objects[0], -1);
-            func_08011058((struct Struct08011058 *)payload->objects[1], 1);
+            SetSpriteOrder((struct Struct08011058 *)payload->objects[0], -1);
+            SetSpriteOrder((struct Struct08011058 *)payload->objects[1], 1);
         }
         payload->timed_child = func_080D4724(data_0894ABA0, task,
             data_08396A9A[payload->kind]);

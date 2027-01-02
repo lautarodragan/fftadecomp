@@ -17,7 +17,7 @@ typedef struct {
     s16 rectangle[4];
 } ProjectedBounds080DBF90;
 
-extern void func_0801C984(s16, s16, s16, s16 *, s16 *);
+extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 extern u8 func_080D8604(s16 *, const s16 *, u8, const s16 *);
 
 // Complete [0x080DBF90, 0x080DBFFA): 106 bytes.
@@ -30,7 +30,7 @@ u8 func_080DBF90(const Position080DBF90 *position, const s16 *area, u8 mode,
     s16 *rectangle = projected.rectangle;
     s16 *y = &projected.y;
 
-    func_0801C984(position->x, position->y, position->z,
+    WorldToScreen(position->x, position->y, position->z,
                    &projected.x, y);
     rectangle[0] = projected.x - 16;
     rectangle[2] = projected.x + 16;

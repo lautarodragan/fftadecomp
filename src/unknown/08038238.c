@@ -31,7 +31,7 @@ typedef struct {
 
 extern WindowGeometry data_030009E0[];
 extern const u8 data_083919EE[];
-extern u16 func_08017FC4(const CursorState *state);
+extern u16 GetDownArrowY(const CursorState *state);
 extern void func_08001F34(const void *sprite, s32 x, s32 y, u8 variant,
                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                          u32 value, u8 palette, const void *transform);
@@ -52,7 +52,7 @@ void func_08038238(s32 window, void *context)
                      0, 0, 0, 0, 0, 0, geometry->palette, 0);
     }
     if (state->flags & 8) {
-        s32 y = func_08017FC4(state);
+        s32 y = GetDownArrowY(state);
 
         y += (geometry->y + geometry->height - 1) * 8;
         y += (state->frame >> 3) & 1;

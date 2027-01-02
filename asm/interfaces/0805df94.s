@@ -18,5 +18,3 @@
 .set gMissionController, 0x0200f448
 .global gMissionDataBase
 .set gMissionDataBase, 0x02000000
-.global gMissionMessage
-.set gMissionMessage, 0x020020d0

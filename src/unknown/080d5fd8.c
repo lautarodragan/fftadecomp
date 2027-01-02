@@ -9,7 +9,7 @@ extern u32 QueryPaletteIndex(u16) __asm__("RetailQueryPaletteIndex");
 extern void CopyHalfwords(const void*,void*,u32) __asm__("RetailCopyHalfwords");
 extern u32 TransferIndexedDefinition(struct Task*,struct InitEvent*,void*) __asm__("RetailTransferIndexedDefinition");
 extern struct Task *CreateTask(u32(*)(struct Task*,struct InitEvent*,void*),u16,struct InitEvent*,struct Task*) __asm__("RetailCreateTask");
-extern struct DefinitionObject *CreateKindTwoDefinition(const void*,const void*,u16,u8,s16,s16,s16,s16,s16,u16) __asm__("RetailCreateKindTwoDefinition");
+extern struct DefinitionObject *CreateAnimatedSprite(const void*,const void*,u16,u8,s16,s16,s16,s16,s16,u16);
 extern u8 gPaletteData[];
 extern const u8 gIndexedDefinition[];
 
@@ -22,5 +22,5 @@ struct DefinitionObject *CreateIndexedDefinition(u16 id,u8 mode,u16 x,u16 y,u16 
     init.id=id;
     init.destination=destination;
     CreateTask(TransferIndexedDefinition,136,&init,parent);
-    return CreateKindTwoDefinition(gIndexedDefinition,0,0,mode,(s16)x,(s16)y,(s16)z,(s32)(((u32)destination+0xf9ff0000u)<<11)>>16,palette,6);
+    return CreateAnimatedSprite(gIndexedDefinition,0,0,mode,(s16)x,(s16)y,(s16)z,(s32)(((u32)destination+0xf9ff0000u)<<11)>>16,palette,6);
 }

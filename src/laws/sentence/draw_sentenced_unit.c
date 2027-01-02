@@ -37,11 +37,11 @@ typedef struct {
 
 extern Destination08128968 data_030008B0;
 extern const u8 *const g_table_08526680[];
-extern void func_080157A8(u16 *tilemap, u8 column, u8 row, u8 width,
+extern void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
     u8 height, u8 stride, u16 tile, u8 palette);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
     u32 style, u32 spacing);
-extern void func_0801539C(void *context, void *tiles, const void *text,
+extern void DrawTextCentered(void *context, void *tiles, const void *text,
     u32 style, u32 count);
 extern s32 func_080C7EA4(const void *unit, u32 selector);
 extern u32 func_080C92F0(void *unit, u32 selector);
@@ -64,16 +64,16 @@ void DrawSentencedUnit(State08128968 *state)
     cell[0x14] = palette | 0x17D;
 
     cell = tilemap;
-    func_080157A8(cell, 4, 2, 12, 1, 19, 0x180, 11);
-    func_08015110(state->text, data_030008B0.destination + 0x3000,
+    PlaceTextTiles(cell, 4, 2, 12, 1, 19, 0x180, 11);
+    DrawTextLine(state->text, data_030008B0.destination + 0x3000,
         g_table_08526680[state->key->job + 0x271], 0, 1);
-    func_080157A8(cell, 4, 5, 12, 1, 19, 0x198, 10);
-    func_080157A8(cell, 4, 7, 14, 1, 19, 0x1B0, 12);
-    func_080157A8(cell, 2, 11, 12, 1, 19, 0x1CC, 12);
-    func_0801539C(state->text, data_030008B0.destination + 0x3980,
+    PlaceTextTiles(cell, 4, 5, 12, 1, 19, 0x198, 10);
+    PlaceTextTiles(cell, 4, 7, 14, 1, 19, 0x1B0, 12);
+    PlaceTextTiles(cell, 2, 11, 12, 1, 19, 0x1CC, 12);
+    DrawTextCentered(state->text, data_030008B0.destination + 0x3980,
         (const void *)func_080C7EA4(unit, 0), 0, 12);
-    func_080157A8(cell, 2, 13, 12, 1, 19, 0x1E4, 12);
-    func_0801539C(state->text, data_030008B0.destination + 0x3C80,
+    PlaceTextTiles(cell, 2, 13, 12, 1, 19, 0x1E4, 12);
+    DrawTextCentered(state->text, data_030008B0.destination + 0x3C80,
         g_table_08526680[func_080C92F0(unit, 0)], 0, 12);
 
     cell = tilemap + 0x12B;

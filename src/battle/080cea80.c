@@ -18,7 +18,7 @@ typedef struct {
     u8 record_indices[3];
 } SelectionState;
 
-extern SelectionState g_state_020020D0;
+extern SelectionState gTextContext;
 typedef struct {
     u8 unknown_00[0x438];
     u16 count;
@@ -41,10 +41,10 @@ void func_080CEA80(u8 flag)
         u8 *record;
         u16 count;
 
-        g_state_020020D0.primary_random = random_value;
+        gTextContext.primary_random = random_value;
         if (func_08002804() & 1)
             func_080C9574(0x5A5, 1);
-        record = (u8 *)((u32)&g_state_020020D0 - 0x2050);
+        record = (u8 *)((u32)&gTextContext - 0x2050);
         count = g_table_0854CD7C.count;
         if (count != 0) {
             s32 remaining = count;
@@ -56,7 +56,7 @@ void func_080CEA80(u8 flag)
             } while (remaining != 0);
         }
     } else {
-        g_state_020020D0.secondary_random = random_value;
+        gTextContext.secondary_random = random_value;
         if (func_08002804() & 1)
             func_080C9574(0x5A6, 1);
     }

@@ -7,11 +7,11 @@ extern struct PanelDescriptor gPanelTemplates[];
 extern u8 gPanelDimensions[];
 extern u8 *gPanelRoot;
 extern void InvokeDescriptorCopy(void *,const void *,unsigned,CopyFunction);
-extern unsigned QueryPanelStorage(void *);
+extern unsigned SizeWindowForText(void *);
 extern void *AllocatePanelStorage(unsigned);
-extern void CreateDescriptorPanel(void *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
-extern void PopulateDescriptorPanel(void *,void *,void *);
-extern void SetDescriptorPanelMode(void *,unsigned);
+extern void InitializeWindowOnDefaultLayers(void *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+extern void SetUpWindowLabels(void *,void *,void *);
+extern void OpenWindow(void *,unsigned);
 extern unsigned RegisterDescriptorCallback(void (*)(void),void *);
 extern void DescriptorPanelCallback(void);
 
@@ -48,9 +48,9 @@ void InitializeMenuPanelDescriptor(u8 *context) {
  }
  case 5:break;
  }
- *(void **)(context+148)=AllocatePanelStorage((u16)QueryPanelStorage(descriptor));
- CreateDescriptorPanel(context+16,descriptor->a,descriptor->b,descriptor->c,descriptor->capacity,descriptor->value6,5,1,12);
- PopulateDescriptorPanel(descriptor,context+16,gPanelRoot+984);
- SetDescriptorPanelMode(context+16,descriptor->value8);
+ *(void **)(context+148)=AllocatePanelStorage((u16)SizeWindowForText(descriptor));
+ InitializeWindowOnDefaultLayers(context+16,descriptor->a,descriptor->b,descriptor->c,descriptor->capacity,descriptor->value6,5,1,12);
+ SetUpWindowLabels(descriptor,context+16,gPanelRoot+984);
+ OpenWindow(context+16,descriptor->value8);
  context[7]=RegisterDescriptorCallback(DescriptorPanelCallback,context);
 }

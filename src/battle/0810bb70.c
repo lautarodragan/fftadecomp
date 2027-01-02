@@ -63,11 +63,11 @@ extern u16 func_08141860(s16 horizontal, s16 vertical);
 extern u16 func_08141898(u32 value);
 extern void *func_080D5DD4(const void *header, u16 index, s16 x, s16 y,
                            u16 height, u8 mode, u8 palette);
-extern void func_0801121C(void *object, s16 value);
-extern void func_0801115C(void *object, u8 enabled);
-extern void func_080111A8(void *object, u8 enabled);
-extern void func_08011198(void *object);
-extern void func_08011428(void *object);
+extern void SetSpriteRepeatCount(void *object, s16 value);
+extern void SetSpriteVisible(void *object, u8 enabled);
+extern void SetSpriteFlicker(void *object, u8 enabled);
+extern void HideSpriteWhenFinished(void *object);
+extern void RemoveSprite(void *object);
 extern void *func_080D6334(void *object_reference, const Point *start,
                            const Point *end, u16 value_0C, u16 value_0E,
                            u16 count, const s16 *x_values,
@@ -114,8 +114,8 @@ u32 func_0810BB70(void *task, ChildDescriptor *descriptor, ChildState *state)
         state->direction = func_08141860(dx, dy) >> 12;
         state->object = func_080D5DD4(data_084FBE7C, 2, state->start.x,
                                       state->start.y, 0x3DF, 8, 0);
-        func_0801121C(state->object, -1);
-        func_0801115C(state->object, 0);
+        SetSpriteRepeatCount(state->object, -1);
+        SetSpriteVisible(state->object, 0);
         descriptor->phase++;
         break;
     case 0x101:
@@ -147,7 +147,7 @@ u32 func_0810BB70(void *task, ChildDescriptor *descriptor, ChildState *state)
     case 0x103:
         if (*state->status == 2) {
             if (--state->delay == 0) {
-                func_0801115C(state->object, 1);
+                SetSpriteVisible(state->object, 1);
                 func_080D5C20(state->motion);
                 state->timer = 0;
                 descriptor->phase++;
@@ -157,11 +157,11 @@ u32 func_0810BB70(void *task, ChildDescriptor *descriptor, ChildState *state)
     case 0x104:
         if (state->trail_count <= 2
             && state->timer == data_083A22E0[state->trail_count]) {
-            func_08011040((Struct08011040 *)state->object, &x, &y, &z);
+            GetSpritePosition((Struct08011040 *)state->object, &x, &y, &z);
             state->trails[state->trail_count] =
                 func_080D5DD4(data_084FBA40, 3, x, y, 0x352, 8, 0);
-            func_080111A8(state->trails[state->trail_count], 1);
-            func_08011198(state->trails[state->trail_count]);
+            SetSpriteFlicker(state->trails[state->trail_count], 1);
+            HideSpriteWhenFinished(state->trails[state->trail_count]);
             state->trail_count++;
         }
         state->timer++;
@@ -174,7 +174,7 @@ u32 func_0810BB70(void *task, ChildDescriptor *descriptor, ChildState *state)
         state->motion = func_080D6530(state->motion);
         if (state->motion == 0) {
             if (func_080D5F24(state->trails, 3)) {
-                func_08011428(state->object);
+                RemoveSprite(state->object);
                 state->object = 0;
                 *state->status = 4;
                 descriptor->phase = 2;

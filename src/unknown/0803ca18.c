@@ -87,7 +87,7 @@ typedef struct {
 
 extern Context *g_state_03002810;
 extern ResourceData g_state_02000000;
-extern Selection g_state_020020D0;
+extern Selection gTextContext;
 extern KeyState data_03000000;
 extern DisplayState data_030009E0;
 extern u8 data_03000990[];
@@ -105,12 +105,12 @@ extern void func_0803131C(void);
 extern void func_080312F0(void);
 extern void func_0800543C(void *destination, const void *source);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_0801174C(void *window, s32 id, u8 selection, void *first,
+extern void StartDialog(void *window, s32 id, u8 selection, void *first,
                           void *second, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-extern u16 func_08011860(void);
+extern u16 UpdateDialog(void);
 extern void func_08141540(s32 sound);
-extern void func_08013364(void);
-extern void func_08011B30(s32 id, u8 selection);
+extern void ContinueDialog(void);
+extern void ChangeDialogText(s32 id, u8 selection);
 extern void func_08001F34(const void *image, s32 x, s32 y, s32 a3, s32 a4,
                           s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
 
@@ -130,12 +130,12 @@ void func_0803CA18(s32 index)
             g_state_02000000.resource =
                 func_080D2DE0(g_state_02000000.records[g_state_03002810->fields.selected_record].id);
         } else {
-            g_state_020020D0.resource =
+            gTextContext.resource =
                 g_state_03002810->fields.resources->slots[g_state_03002810->fields.selected_slot];
         }
-        g_state_020020D0.selection = 0;
-        g_state_020020D0.field_11 = 4;
-        g_state_020020D0.field_12 = 2;
+        gTextContext.selection = 0;
+        gTextContext.field_11 = 4;
+        gTextContext.field_12 = 2;
         func_0803131C();
         g_state_03002810->fields.field_674 = 0;
         func_0800543C(buffer, data_083AF504);
@@ -151,12 +151,12 @@ void func_0803CA18(s32 index)
         break;
         }
     case 1:
-        func_0801174C(g_state_03002810->fields.window, 9, g_state_020020D0.selection,
+        StartDialog(g_state_03002810->fields.window, 9, gTextContext.selection,
                       data_03000990, data_030008B0, 2, 1, 24, 16, 203);
         g_state_03002810->tasks.entries[index].state = 2;
         break;
     case 2:
-        if (func_08011860() != 0) {
+        if (UpdateDialog() != 0) {
             data_0201F489 = 1;
             {
             Context *context = g_state_03002810;
@@ -175,12 +175,12 @@ void func_0803CA18(s32 index)
 
             if (previous != 0) {
                 func_08141540(0x6D);
-                if (g_state_020020D0.selection == 0)
-                    g_state_020020D0.selection = 3;
+                if (gTextContext.selection == 0)
+                    gTextContext.selection = 3;
                 else
-                    g_state_020020D0.selection--;
-                func_08013364();
-                func_08011B30(9, g_state_020020D0.selection);
+                    gTextContext.selection--;
+                ContinueDialog();
+                ChangeDialogText(9, gTextContext.selection);
                 {
             Context *context = g_state_03002810;
             s32 offset = index * 0xCC;
@@ -191,12 +191,12 @@ void func_0803CA18(s32 index)
                 goto update_state;
             } else if (keys & 0x10) {
                 func_08141540(0x6D);
-                if (g_state_020020D0.selection == 3)
-                    g_state_020020D0.selection = 0;
+                if (gTextContext.selection == 3)
+                    gTextContext.selection = 0;
                 else
-                    g_state_020020D0.selection++;
-                func_08013364();
-                func_08011B30(9, g_state_020020D0.selection);
+                    gTextContext.selection++;
+                ContinueDialog();
+                ChangeDialogText(9, gTextContext.selection);
                 {
             Context *context = g_state_03002810;
             s32 offset = index * 0xCC;
@@ -213,7 +213,7 @@ void func_0803CA18(s32 index)
                     func_08141540(0x64);
                 else
                     func_08141540(0x68);
-                func_08013364();
+                ContinueDialog();
                 data_0201F489 = 0;
                 {
             Context *context = g_state_03002810;
@@ -231,7 +231,7 @@ void func_0803CA18(s32 index)
             g_state_03002810->tasks.entries[index].state = data_0201F488;
         break;
     case 0xFD:
-        if (func_08011860() != 0) {
+        if (UpdateDialog() != 0) {
             func_08141540(0x69);
             {
             Context *context = g_state_03002810;

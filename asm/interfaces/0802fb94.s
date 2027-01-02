@@ -14,7 +14,5 @@
 .set PairAssetC, 0x0839176a
 .global RequestPairService_08141540
 .thumb_set RequestPairService_08141540, 0x08141541
-.global SetPairCursorDescriptor_08017FA8
-.thumb_set SetPairCursorDescriptor_08017FA8, 0x08017fa9
 .global LoadLawWindowGraphics
 .thumb_set LoadLawWindowGraphics, 0x0802f27d

@@ -10,12 +10,6 @@
 .thumb_set RetailCall_0800bd7c, 0x0800bd7d
 .global RetailCall_0800bdf8
 .thumb_set RetailCall_0800bdf8, 0x0800bdf9
-.global RetailCall_080110f8
-.thumb_set RetailCall_080110f8, 0x080110f9
-.global RetailCall_080112cc
-.thumb_set RetailCall_080112cc, 0x080112cd
-.global RetailCall_08011428
-.thumb_set RetailCall_08011428, 0x08011429
 .global RetailCall_080d3af8
 .thumb_set RetailCall_080d3af8, 0x080d3af9
 .global RetailCall_080d3e9c

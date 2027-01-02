@@ -40,7 +40,7 @@ extern void GetDirectionActorCoordinates(void *,s16 *,s16 *,s16 *);
 /* Caller supplies full SIGN8 carriers; helper consumes their low bytes. */
 extern u32 ChooseDirectionFromByteDifference(int,int);
 extern void *CreateDirectionProjection(const void *,u8,s16,s16,u32,u32,u32,u32);
-extern void ConfigureDirectionProjection(void *,u8);
+extern void SetSpriteFlipX(void *,u8);
 extern TaskNode *CreateDirectionAuxiliary(void *,u32,u32,TaskNode *);
 extern TaskNode *CreateDirectionSequence(const void *,TaskNode *);
 extern TaskNode *CreateDirectionStage(const void *,u8,u16,u16,TaskNode *);
@@ -48,7 +48,7 @@ extern TaskNode *PollDirectionAuxiliary(TaskNode *);
 extern TaskNode *CreateDirectionSecondary(void *,const void *,u32,u32,u32,TaskNode *,u32);
 extern u32 IsDirectionActorFinished(void *);
 extern TaskNode *PollDirectionSequence(TaskNode *);
-extern void *PollDirectionProjection(void *);
+extern void *RemoveSpriteIfFinished(void *);
 
 u32 OriginalActionCallback_000FB0B4(TaskNode *,struct DirectionEvent *,struct DirectionWork *)
     ;
@@ -118,7 +118,7 @@ u32 OriginalActionCallback_000FB0B4(TaskNode *task,struct DirectionEvent *event,
              (s8)(*(u8 *)&record1-*(u8 *)&actor2));
         work->projected=CreateDirectionProjection((const void *)data_08502560,
              *(u8 *)((u32)choices+(u32)direction),work->x,work->y,993,6,queued,1);
-        ConfigureDirectionProjection(work->projected,*(u8 *)((u32)option_base+(u32)direction));
+        SetSpriteFlipX(work->projected,*(u8 *)((u32)option_base+(u32)direction));
         work->auxiliary=CreateDirectionAuxiliary(work->target,11,0,task);
         if(work->auxiliary!=0) {
             work->sequence=CreateDirectionSequence((const void *)data_0894848C,task);
@@ -141,7 +141,7 @@ u32 OriginalActionCallback_000FB0B4(TaskNode *task,struct DirectionEvent *event,
         if((u8)IsDirectionActorFinished(work->actor)==0) break;
         work->sequence=PollDirectionSequence(work->sequence);
         if(work->sequence!=0) break;
-        work->projected=PollDirectionProjection(work->projected);
+        work->projected=RemoveSpriteIfFinished(work->projected);
         if(work->projected!=0) break;
         work->auxiliary=PollDirectionAuxiliary(work->auxiliary);
         if(work->auxiliary==0) event->phase=2;

@@ -50,8 +50,6 @@
 .thumb_set PollResourceArray, 0x080d5f25
 .global ProjectTargetActor
 .thumb_set ProjectTargetActor, 0x080dd749
-.global ReadCurrentBytePair
-.thumb_set ReadCurrentBytePair, 0x0801e611
 .global ReadHighDisplayMask
 .thumb_set ReadHighDisplayMask, 0x080035a9
 .global ReadLowDisplayMask

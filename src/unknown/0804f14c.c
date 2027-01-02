@@ -41,11 +41,11 @@ typedef struct {
 } State0804F14C;
 
 extern Input0804F14C data_03000000;
-extern s16 func_08017B68(void *, s8);
+extern s16 GetListIndex(void *, s8);
 extern u16 func_0804EFD0(State0804F14C *, s16);
 extern void func_08141570(int, int);
 extern void func_08141540(int);
-extern void func_08017D18(Controls0804F14C *, int);
+extern void SetListCursorFlags(Controls0804F14C *, int);
 extern u8 func_0805093C(State0804F14C *, u16, u16);
 extern void func_08050844(State0804F14C *, u16, u16);
 
@@ -58,7 +58,7 @@ u8 func_0804F14C(State0804F14C *state)
 
     if (pressed & 4) {
         state->selection->remaining = func_0804EFD0(
-            state, func_08017B68(state->menu, state->controls.cursor));
+            state, GetListIndex(state->menu, state->controls.cursor));
         if (state->selection->remaining) {
             state->selection->remaining--;
             state->result = 0xfffc;
@@ -68,12 +68,12 @@ u8 func_0804F14C(State0804F14C *state)
     if (pressed & 2) {
         func_08141570(1, 0x69);
         if (controls->flags & 1)
-            func_08017D18(controls, 1);
+            SetListCursorFlags(controls, 1);
         state->result = 0xffff;
         return 1;
     }
     if (pressed & 1) {
-        s16 index = func_08017B68(state->menu, controls->cursor);
+        s16 index = GetListIndex(state->menu, controls->cursor);
         if (!state->enabled[index]) {
             func_08141570(1, 0x6b);
             return 0;
@@ -83,11 +83,11 @@ u8 func_0804F14C(State0804F14C *state)
         if (controls->flags & 1) {
             if (state->mode != 1) {
                 if (controls->first + controls->second <= 0x3f)
-                    func_08017D18(controls, 0);
+                    SetListCursorFlags(controls, 0);
                 else
-                    func_08017D18(controls, 1);
+                    SetListCursorFlags(controls, 1);
             } else
-                func_08017D18(controls, 1);
+                SetListCursorFlags(controls, 1);
         }
         return 1;
     }

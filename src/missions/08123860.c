@@ -2,7 +2,7 @@
 u32 ClearSceneStoryUnitState(void *scene, const u8 *command) __asm__("Scene51_00123860");
 u32 ClearSceneStoryUnitState(void *scene, const u8 *command)
 {
-    struct StoryCleanupState *cleanup = &gStoryCleanup;
+    struct StoryCleanupState *cleanup = &gTextContext;
     cleanup->cleanup_flag = 0;
     ClearStoryUnitFlags();
     CommitStoryUnitPropertyFlags();

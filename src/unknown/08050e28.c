@@ -7,9 +7,9 @@
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
-void func_08016234(void *object);
+void UpdateMenuCursors(void *object);
 
 void func_08050E28(void *state)
 {
-    func_08016234((u8 *)state + 0x1C);
+    UpdateMenuCursors((u8 *)state + 0x1C);
 }

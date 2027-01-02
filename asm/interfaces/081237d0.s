@@ -8,5 +8,5 @@
 .thumb_set ReadCurrentContentIndex, 0x0800a019
 .global ReadSaveByte
 .thumb_set ReadSaveByte, 0x080c95a9
-.global gScenePopulationContext
-.set gScenePopulationContext, 0x020020d0
+.global gTextContext
+.set gTextContext, 0x020020d0

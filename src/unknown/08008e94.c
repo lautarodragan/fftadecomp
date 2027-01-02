@@ -49,20 +49,20 @@ typedef void (*Callback)(void *);
 
 extern State *data_02009188;
 
-extern void func_08015C90(void *object, const void *content, u8 width,
+extern void InitializeMenuList(void *object, const void *content, u8 width,
                           u8 height, u16 first, u16 second);
-extern u16 func_08017B50(List *list);
+extern u16 CountVisibleListRows(List *list);
 extern void func_08008F94(s16 index);
-extern void func_08017AD8(List *list);
-extern void func_08017AF4(List *list, u8 row, u8 value);
-extern void func_08015D58(void *window, Callback first, Callback second);
-extern void func_08017E80(void *);
-extern void func_08017F04(void *);
-extern void func_08017FB0(void *cursor, u8 row);
+extern void RedrawList(List *list);
+extern void SetListRowPalette(List *list, u8 row, u8 value);
+extern void InitializeMenuCursors(void *window, Callback first, Callback second);
+extern void DrawListCursor(void *);
+extern void DrawScrollArrows(void *);
+extern void SetListCursorRow(void *cursor, u8 row);
 extern void func_08009414(u8 index);
-extern void func_080157A8(u16 *tilemap, u8 column, u8 row, u8 width,
+extern void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
                           u8 height, u8 stride, u16 tile, u8 palette);
-extern void func_08016234(void *window);
+extern void UpdateMenuCursors(void *window);
 
 void func_08008E94(void)
 {
@@ -72,20 +72,20 @@ void func_08008E94(void)
     u8 *cursor = data_02009188->cursor;
     s32 index;
 
-    func_08015C90(window, data_02009188->text, window->width,
+    InitializeMenuList(window, data_02009188->text, window->width,
                   window->height - 5,
                   data_02009188->row + descriptor->tile,
                   descriptor->setting);
     list->selection = 0;
-    data_02009188->count = func_08017B50(list);
+    data_02009188->count = CountVisibleListRows(list);
     for (index = 0; index < data_02009188->count; index++)
         func_08008F94(index);
-    func_08017AD8(list);
-    func_08017AF4(list, 0, 11);
-    func_08015D58(window, func_08017E80, func_08017F04);
-    func_08017FB0(cursor, 0);
+    RedrawList(list);
+    SetListRowPalette(list, 0, 11);
+    InitializeMenuCursors(window, DrawListCursor, DrawScrollArrows);
+    SetListCursorRow(cursor, 0);
     func_08009414(0);
-    func_080157A8(data_02009188->display->tiles, 4, 15, 22, 2, 32,
+    PlaceTextTiles(data_02009188->display->tiles, 4, 15, 22, 2, 32,
                   0x134 + data_02009188->row, 12);
-    func_08016234(window);
+    UpdateMenuCursors(window);
 }

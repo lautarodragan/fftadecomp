@@ -180,14 +180,14 @@ extern void func_08037C84(u32 slot, void *resource, u32 renderer, u32 column,
                          u32 row, u8 mode, u32 kind, u32 enabled);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B950(u16 *destination, u16 tile, u16 width);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void func_08141540(u16 song_id);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
                          u16 count, u16 flags);
@@ -258,21 +258,21 @@ void func_0803AE80(u32 index)
          * (0x0803B072-0x0803B088), so it is a local, as src/0803D290.c
          * writes the same draw. */
         text = g_table_08526680[g_state_03002810->window->name + 0x2CD];
-        func_08015110(g_state_03002810->text_state, data_060099E0, text, 0, 1);
+        DrawTextLine(g_state_03002810->text_state, data_060099E0, text, 0, 1);
         func_0808B7C0(4, func_0808B8E4(4, 1, 1, 2), 0xCB, 16, 0xC000);
         func_08037C84(index, g_state_03002810->slots[index].source,
                       4, 0, 0, 0, 0, 0);
         func_0808B950(func_0808B8E4(4, 1, 0, 4), 0xC050,
                       data_030009E0[4].width);
-        func_08016344(data_030009E0[4].second_plane,
+        DrawWindowBorder(data_030009E0[4].second_plane,
             data_030009E0[4].width, data_030009E0[4].height,
             0xC0, data_030009E0[4].width, 5, 12);
-        func_08016560(data_030009E0[4].first_plane, 22, 14, 0xC0, 22, 1, 12);
+        FillWindow(data_030009E0[4].first_plane, 22, 14, 0xC0, 22, 1, 12);
         func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
-                      func_08018524(buffer, 0x3E, 3), 1);
+                      LoadWindowLabelTiles(buffer, 0x3E, 3), 1);
         if (data_0201F47F) {
             func_08035678(0xC044, func_0808B8E4(4, 1, 17, 1),
-                          func_08018524(buffer, 0x44, 0x15), 1);
+                          LoadWindowLabelTiles(buffer, 0x44, 0x15), 1);
         }
         g_state_03002810->slots[index].state = 4;
         break;
@@ -285,7 +285,7 @@ void func_0803AE80(u32 index)
         func_0814186C(&clear, data_06009960, 0x01001400);
         icon_slot = 0;
         text = g_table_08526680[g_state_03002810->window->name + 0x2CD];
-        func_08015110(g_state_03002810->text_state, data_060099E0, text, 0, 1);
+        DrawTextLine(g_state_03002810->text_state, data_060099E0, text, 0, 1);
         func_0808B858(4, func_0808B8E4(4, 1, 1, 2), 0, 0x14);
         func_0808B7C0(4, func_0808B8E4(4, 1, 1, 2), 0xCB, 16, 0xC000);
         func_08042148(index);

@@ -26,7 +26,7 @@ extern u8 *EntityHelper_08121CB4(u32);
 extern u8 *EntityHelper_08121C58(u32);
 extern u8 *EntityHelper_08121B64(u32);
 extern void EntityHelper_08121B78(void *);
-extern u32 EntityHelper_0801CC18(u32,u32);
+extern u32 GetCellHeight(u32,u32);
 extern void (*const gClearMemory)(void *,u32);
 extern void (*gCopyRecordMemory)(void *,const void *,u32);
 void UpdateSceneEntityActions_081247B4(u32);

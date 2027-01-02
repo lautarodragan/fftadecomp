@@ -28,9 +28,9 @@ extern void *GetDirectionTarget(void *,u8);
 extern void *ProjectDirectionTarget(void *,s16 *,s16 *,u8);
 extern u32 CompareProjectedDirection(void *,void *);
 extern TaskNode *CreateDirectionResource(const void *,u8,int,int,u16,u8,u32,u32);
-extern void SetDirectionResourceVariant(void *,u8);
+extern void SetSpriteFlipX(void *,u8);
 extern TaskNode *CreateDirectionStage(const void *,u8,u16,u16,TaskNode *);
-extern TaskNode *PollDirectionResource(TaskNode *);
+extern TaskNode *RemoveSpriteIfFinished(TaskNode *);
 extern u32 TestDirectionTargetBit7(void *);
 extern TaskNode *CreateDirectionPositioned(int,int,int,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateDirectionFollowup(void *,const void *,u32,u32,u32,TaskNode *,u32);
@@ -85,16 +85,16 @@ u32 AdvanceDirectionalActorResourceSequence(TaskNode *task,struct DirectionEvent
         work->primary_resource=CreateDirectionResource(DirectionPrimaryResource,
             *(const u8 *)((u32)images+(u32)work->direction),work->x,work->y,917,7,0,0);
         work->secondary_resource=CreateDirectionResource(DirectionSecondaryResource,6,work->x,work->y,947,6,0,0);
-        SetDirectionResourceVariant(work->primary_resource,
+        SetSpriteFlipX(work->primary_resource,
             *(const u8 *)((u32)variant_base+(u32)work->direction));
-        if(work->direction>1) SetDirectionResourceVariant(work->secondary_resource,1);
+        if(work->direction>1) SetSpriteFlipX(work->secondary_resource,1);
         work->stage=CreateDirectionStage(DirectionInitialStage,1,4,0,task);
         event->phase++;
         break;
     }
     case 258: {
         TaskNode *completed;
-        completed=PollDirectionResource(work->primary_resource);
+        completed=RemoveSpriteIfFinished(work->primary_resource);
         work->primary_resource=completed;
         if(completed!=0) break;
         if((u8)TestDirectionTargetBit7(work->target)!=0) {
@@ -107,7 +107,7 @@ u32 AdvanceDirectionalActorResourceSequence(TaskNode *task,struct DirectionEvent
         break;
     }
     case 259:
-        work->secondary_resource=PollDirectionResource(work->secondary_resource);
+        work->secondary_resource=RemoveSpriteIfFinished(work->secondary_resource);
         if(work->secondary_resource!=0) break;
         work->positioned=PollDirectionPositioned(work->positioned);
         if(work->positioned!=0) break;

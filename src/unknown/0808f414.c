@@ -66,9 +66,9 @@ extern const void *func_08021D9C(const u32 *value);
 extern void func_08021D48(const void *context, s16 *x, s16 *y);
 /* The five halfwords are passed sign-extended (0x0808F4E0-0x0808F4F4), so this
  * caller saw signed parameters; src/0801EC78.c has u16. */
-extern void func_0801EC78(s16 first, s16 second, s16 third, s16 fourth, s16 fifth,
+extern void GetSpritePriorities(s16 first, s16 second, s16 third, s16 fourth, s16 fifth,
                           void *list, u8 *results, u8 first_option, u8 second_option);
-extern void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
                           s16 *depth);
 extern s32 (*data_08394020)(void *shape, s32 x, s32 y, u8 first_option,
                            u8 second_option, Bounds0808F414 *parts);
@@ -103,11 +103,11 @@ void func_0808F414(Node0808F414 *node, Node0808F414 **head)
 
                     if (node->source != 0)
                         func_08021D48(func_08021D9C(node->source), &offset_x, &offset_y);
-                    func_0801EC78(node->x, node->y, node->z, offset_x, offset_y,
+                    GetSpritePriorities(node->x, node->y, node->z, offset_x, offset_y,
                                   node->shape, node->results, node->option_14,
                                   node->option_15);
                     node->flags |= 3;
-                    func_0801C918(node->x, node->y, node->z, &screen_x, &screen_y, &depth);
+                    WorldToMap(node->x, node->y, node->z, &screen_x, &screen_y, &depth);
                     node->part_count = data_08394020(node->shape, screen_x + offset_x,
                                                      screen_y + offset_y, node->option_14,
                                                      node->option_15, node->parts);

@@ -54,8 +54,8 @@ extern void func_080D8B7C(void *actor, s16 *x, s16 *y, s16 *z);
 extern void *func_080D5E80(const void *header, u16 index, s16 x, s16 y, s16 z,
                            u16 tile, u8 palette);
 extern void func_08010884(void *object, u8 hidden);
-extern void func_0801115C(void *object, u8 visible);
-extern void func_0801121C(void *object, s16 flag);
+extern void SetSpriteVisible(void *object, u8 visible);
+extern void SetSpriteRepeatCount(void *object, s16 flag);
 extern u16 func_08141898(u32 value);
 extern s32 func_08141870(s32 numerator, s32 denominator);
 extern void *func_080D6238(void *scene, const Position *from, const Position *to,
@@ -72,7 +72,7 @@ extern void *func_080DFD8C(const void *events, u8 count, u16 flags, u16 delay,
 extern void *func_080DD4B4(void *actor, u8 index);
 extern void func_080DC0BC(void *object, u8 mode);
 extern u8 func_080D8858(void *actor, u16 flags);
-extern void func_08011428(void *object);
+extern void RemoveSprite(void *object);
 
 /* Inlined twice here, by create and launch (the table copies at 0x08107E7C
  * and 0x08107F88), and twice in the twin func_081074D8.  Its int parameters
@@ -100,8 +100,8 @@ static inline void *create(u16 facing, u16 mode, const Position *base)
     object = func_080D5E80(data_08507114, 0, position.x, position.y,
                            position.z, 0x3F7, 9);
     func_08010884(object, 1);
-    func_0801115C(object, 0);
-    func_0801121C(object, -1);
+    SetSpriteVisible(object, 0);
+    SetSpriteRepeatCount(object, -1);
     return object;
 }
 
@@ -196,7 +196,7 @@ u32 func_08107DA8(void *task, Event *event, State *state)
         break;
     case 0x102:
         if (*state->status == 2) {
-            func_0801115C(state->object, 1);
+            SetSpriteVisible(state->object, 1);
             func_080D5C20(state->motion);
             state->sequence = func_080DFD8C(data_083A0ED4, 1, 4, 0, task);
             func_080DC0BC(func_080DD4B4(state->actor, 0), 0);
@@ -213,7 +213,7 @@ u32 func_08107DA8(void *task, Event *event, State *state)
     case 0x104:
         state->motion = func_080D6530(state->motion);
         if (state->motion == 0) {
-            func_08011428(state->object);
+            RemoveSprite(state->object);
             state->object = 0;
             *state->status = 4;
             event->phase = 2;

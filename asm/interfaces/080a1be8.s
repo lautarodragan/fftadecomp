@@ -10,5 +10,3 @@
 .thumb_set DrawDirectionIndicator, 0x08001f35
 .global PlayDirectionSound
 .thumb_set PlayDirectionSound, 0x08141541
-.global ProjectDirectionCoordinates
-.thumb_set ProjectDirectionCoordinates, 0x0801c985

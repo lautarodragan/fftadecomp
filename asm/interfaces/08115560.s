@@ -2,8 +2,8 @@
 .thumb
 .global data_083A3848
 .set data_083A3848, 0x083a3848
-.global func_0801E2A4
-.thumb_set func_0801E2A4, 0x0801e2a5
+.global ShowMapLayers
+.thumb_set ShowMapLayers, 0x0801e2a5
 .global func_08113FEC
 .thumb_set func_08113FEC, 0x08113fed
 .global func_081141EC

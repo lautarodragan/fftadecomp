@@ -24,7 +24,7 @@ typedef struct {
     u8 flags;
 } Entry080A9A48;
 
-extern void func_0801C984(s16 first, s16 second, s16 third,
+extern void WorldToScreen(s16 first, s16 second, s16 third,
                          s16 *first_output, s16 *second_output);
 
 /* The actual root reads signed object coordinates at 8/10/12 and three
@@ -44,7 +44,7 @@ void func_080A9A48(Entry080A9A48 *entry)
     if (!(entry->flags & 2))
         return;
 
-    func_0801C984(entry->object->x, entry->object->y, entry->object->z,
+    WorldToScreen(entry->object->x, entry->object->y, entry->object->z,
                   &first_output, &second_output);
     for (i = 0; i < 3; i++) {
         if (entry->counters[i] > 6)

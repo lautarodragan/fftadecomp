@@ -38,11 +38,11 @@ extern u8 data_03000000;
 extern NavigationControl *data_0200F438;
 extern void func_080023D0(void *state);
 extern void func_080284A0(NavigationState *state, u16 direction);
-extern u16 func_08017B68(NavigationUnit *unit, u32 row);
-extern s16 func_08017BE8(NavigationUnit *unit);
-extern void func_08017AF4(NavigationUnit *unit, u32 row, u32 value);
-extern u16 func_08017B50(NavigationUnit *unit);
-extern u8 func_08017A90(NavigationUnit *unit, u16 direction);
+extern u16 GetListIndex(NavigationUnit *unit, u32 row);
+extern s16 GetLastListIndex(NavigationUnit *unit);
+extern void SetListRowPalette(NavigationUnit *unit, u32 row, u32 value);
+extern u16 CountVisibleListRows(NavigationUnit *unit);
+extern u8 CanScrollList(NavigationUnit *unit, u16 direction);
 extern void func_08141540(u32 sound);
 extern void func_08028434(NavigationState *state, u16 direction, s32 row, u32 wrap);
 
@@ -60,20 +60,20 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
         else
         {
             s8 row = cursor->row;
-            u16 value = func_08017B68(unit, row);
+            u16 value = GetListIndex(unit, row);
 
-            if (value < func_08017BE8(unit))
-                func_08017AF4(unit, row, 0xFF);
+            if (value < GetLastListIndex(unit))
+                SetListRowPalette(unit, row, 0xFF);
             row++;
-            if (row < func_08017B50(unit))
+            if (row < CountVisibleListRows(unit))
             {
                 if (state->kind > 1)
                     func_08141540(0x6D);
                 func_08028434(state, 0x80, row, 0);
                 if (data_0200F438->mode == 2)
-                    data_0200F438->selected = state->entries[func_08017B68(unit, row)];
+                    data_0200F438->selected = state->entries[GetListIndex(unit, row)];
             }
-            else if (func_08017A90(unit, 0x80))
+            else if (CanScrollList(unit, 0x80))
             {
                 func_08141540(0x6D);
                 func_08028434(state, 0x80, row, 1);
@@ -91,8 +91,8 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
         {
             s8 row = cursor->row;
 
-            if (func_08017B68(unit, row))
-                func_08017AF4(unit, row, 0xFF);
+            if (GetListIndex(unit, row))
+                SetListRowPalette(unit, row, 0xFF);
             row--;
             if (row >= 0)
             {
@@ -100,9 +100,9 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
                     func_08141540(0x6D);
                 func_08028434(state, 0x40, row, 0);
                 if (data_0200F438->mode == 2)
-                    data_0200F438->selected = state->entries[func_08017B68(unit, row)];
+                    data_0200F438->selected = state->entries[GetListIndex(unit, row)];
             }
-            else if (func_08017A90(unit, 0x40))
+            else if (CanScrollList(unit, 0x40))
             {
                 func_08141540(0x6D);
                 func_08028434(state, 0x40, row, 1);

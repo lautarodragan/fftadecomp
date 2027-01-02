@@ -1028,11 +1028,11 @@ initialize_selection:
         PROGRESSION_STATE_11_12_17_20(11)
     case 58:
         if (IT01_CommitPending()) {
-            IT01_ClearText();
+            ContinueDialog();
             NEXT_STATE = 48;
             set_state(slot, 83);
         } else {
-            IT01_ClearText();
+            ContinueDialog();
             NEXT_STATE = 64;
             set_state(slot, 83);
         }
@@ -1083,7 +1083,7 @@ initialize_selection:
     case 17:
         PROGRESSION_STATE_11_12_17_20(17)
     case 18:
-        if ((u16)IT01_PollText() != 0) {
+        if ((u16)UpdateDialog() != 0) {
             /* Both arms store 48. jump2 merges them after flow has run, so
              * the original keeps the dead (u8)(mode - 4) computation. */
             if ((u8)(node_from(CURRENT_CONTEXT)[169] - 4) <= 1)
@@ -1249,7 +1249,7 @@ initialize_selection:
             goto shared_exit;
         }
         IP03_StopSound(16);
-        IP03_InitializeResultText(*(void **)(CURRENT_CONTEXT + 0xc08),
+        StartDialog(*(void **)(CURRENT_CONTEXT + 0xc08),
             1, 20, (void *)PROGRESSION_ADDRESS_03000990, (void *)PROGRESSION_ADDRESS_030008B0,
             2, 1, 24, 4, 203);
         CURRENT_CONTEXT[157] = 0;
@@ -1267,11 +1267,11 @@ initialize_selection:
         set_state(slot, 40);
         goto shared_exit;
     case 53:
-        IT01_PollText();
+        UpdateDialog();
         if (((gProgressionKeys_03000000.pressed & 1) &&
              CURRENT_CONTEXT[157] > 30) || CURRENT_CONTEXT[157] > 90) {
             CURRENT_CONTEXT[157] = 0;
-            IT01_ClearText();
+            ContinueDialog();
             NEXT_STATE = RETURN_STATE;
             set_state(slot, RETURN_STATE);
         } else
@@ -1280,7 +1280,7 @@ initialize_selection:
     case 54:
         /* A post-increment: the original re-extends the old byte
          * (lsls/lsrs #24) before the compare. */
-        IT01_PollText();
+        UpdateDialog();
         if (CURRENT_CONTEXT[157]++ > 15)
             set_state(slot, NEXT_STATE);
         goto shared_exit;
@@ -1386,7 +1386,7 @@ initialize_selection:
         if (position == -1) {
             for (word = 0; word < 16; ++word)
                 *(u32 *)unit_byte(4U * word, node_from(CURRENT_CONTEXT) + 36) = 0;
-            IT01_ClearText();
+            ContinueDialog();
             ((struct ProgressionRosterNode *)node_from(CURRENT_CONTEXT))->mode = ENTRY_NODE_MODE;
             record_context = CURRENT_CONTEXT;
             ((struct ProgressionRosterNode *)node_from(record_context))->record_id = 0;
@@ -1405,7 +1405,7 @@ initialize_selection:
         } else {
             if (position == 0)
                 node_from(CURRENT_CONTEXT)[172] = 1;
-            IT01_ClearText();
+            ContinueDialog();
             context = CURRENT_CONTEXT;
             ((struct ProgressionRosterNode *)node_from(context))->record_id = cleared;
             if (node_from(context)[140] != 0) {
@@ -1420,7 +1420,7 @@ initialize_selection:
         goto shared_exit;
     }
     case 21:
-        if ((u16)IT01_PollText() != 0) {
+        if ((u16)UpdateDialog() != 0) {
             INDICATOR_PHASE = 0;
             PREVIOUS_PANEL = 5;
             PANELS[PREVIOUS_PANEL].request = 2;
@@ -1610,12 +1610,12 @@ initialize_selection:
         vram = (u8 *)0x0600c9e0;
         tile_fill = 0;
         IT02_CpuSet((u16 *)&tile_fill, vram, 0x01000700);
-        IT01_RenderText(CURRENT_CONTEXT + 0xc4c, vram,
+        DrawTextLine(CURRENT_CONTEXT + 0xc4c, vram,
                          name_text, 5, 1);
         IP03_FormatTwoStrings(text, ability_name,
                               (const u8 *)PROGRESSION_ADDRESS_083917FD);
         vram = (u8 *)0x0600cfe0;
-        IT01_RenderText(CURRENT_CONTEXT + 0xc4c, vram,
+        DrawTextLine(CURRENT_CONTEXT + 0xc4c, vram,
                          text, 5, 1);
         WAIT_COUNTER = 120;
         NEXT_STATE = 31;
@@ -1775,7 +1775,7 @@ advance_message_unit:
         goto shared_exit;
     }
     case 83:
-        if ((u16)IT01_PollText() != 0)
+        if ((u16)UpdateDialog() != 0)
             set_state(slot, NEXT_STATE);
         goto shared_exit;
     case 87:
@@ -1846,7 +1846,7 @@ advance_message_unit:
 
 shared_exit:
     if (SERVICE_ENABLED != 0)
-        IT01_ServiceText();
+        DrawDialogPortrait();
     /* A u32 copy used as its low byte: the original tests the byte shifted
      * up (lsls #24) and draws from that shifted value (lsrs #28). */
     phase = INDICATOR_PHASE;

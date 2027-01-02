@@ -194,7 +194,7 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
             break;
         for (i = 0; i < 3; i++) {
             if (payload->children[i] != 0) {
-                func_08011040(payload->children[i], &x, &y, &z);
+                GetSpritePosition(payload->children[i], &x, &y, &z);
                 func_080E0608(&payload->motion[i], y, y - 8, 4);
             }
         }
@@ -212,7 +212,7 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
         for (i = 0; i < 3; i++) {
             if (payload->children[i] != 0) {
                 func_080E064C(&payload->motion[i]);
-                func_08011040(payload->children[i], &x, &y, &z);
+                GetSpritePosition(payload->children[i], &x, &y, &z);
                 func_080107D4(payload->children[i], x,
                               payload->motion[i].current, 0);
             }
@@ -223,7 +223,7 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
             break;
         for (i = 0; i < 3; i++) {
             if (payload->children[i] != 0) {
-                func_08011040(payload->children[i], &x, &y, &z);
+                GetSpritePosition(payload->children[i], &x, &y, &z);
                 func_080E0608(&payload->motion[i], y, y + 40, 20);
             }
         }
@@ -240,7 +240,7 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
         for (i = 0; i < 3; i++) {
             if (payload->children[i] != 0) {
                 func_080E064C(&payload->motion[i]);
-                func_08011040(payload->children[i], &x, &y, &z);
+                GetSpritePosition(payload->children[i], &x, &y, &z);
                 func_080107D4(payload->children[i], x,
                               payload->motion[i].current, 0);
             }

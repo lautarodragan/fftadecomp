@@ -1,11 +1,5 @@
 .syntax unified
 .thumb
-.global ConfigureNativeWindowTransition
-.thumb_set ConfigureNativeWindowTransition, 0x08016c91
-.global InitializeNativeWindowFields
-.thumb_set InitializeNativeWindowFields, 0x08017425
-.global RestoreNativeWindowRequestFlags
-.thumb_set RestoreNativeWindowRequestFlags, 0x08017d19
 .global gNativeShopWindowRenderA
 .set gNativeShopWindowRenderA, 0x030008b0
 .global gNativeShopWindowRenderB

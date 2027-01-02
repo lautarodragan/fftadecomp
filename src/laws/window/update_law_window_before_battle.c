@@ -47,10 +47,10 @@ extern void Call_080023D0(void *);
 extern void DrawLawWindowCursor(u32);
 extern u8 *Call_080CBA84(u32);
 extern void Call_08142250(void *,const void *,u32,u32);
-extern void Call_08019A8C(void *,u32,void *,void *);
-extern void Call_08013404(u32,u32);
-extern void Call_08017FE8(void *);
-extern u32 Call_08011860(void);
+extern void OpenHelpDialog(void *,u32,void *,void *);
+extern void SetDialogCallbacks(u32,u32);
+extern void DrawCursorSprite(void *);
+extern u32 UpdateDialog(void);
 
 u32 UpdateLawWindowBeforeBattle(void)
 {
@@ -98,7 +98,7 @@ invalid:
     } else {
      Call_080A9478(2);
      gLawWindow->state=17;
-     Call_08017FE8(gLawWindow->cursor);
+     DrawCursorSprite(gLawWindow->cursor);
      break;
     }
    }
@@ -129,15 +129,15 @@ invalid:
   u16 record=WorkRam.laws[gLawWindow->row]+1208;
 
   if(gLawWindow->second_page) record+=262;
-  Call_08019A8C(gLawWindow->graphics,record,ResourceBankA,ResourceBankB);
-  Call_08013404(ADDRESS_0802F255,ADDRESS_0802F269);
+  OpenHelpDialog(gLawWindow->graphics,record,ResourceBankA,ResourceBankB);
+  SetDialogCallbacks(ADDRESS_0802F255,ADDRESS_0802F269);
   gLawWindow->state=18;
-  Call_08017FE8(gLawWindow->cursor);
+  DrawCursorSprite(gLawWindow->cursor);
   break;
  }
  case 18:
-  if(gLawWindow->field_124e+gLawWindow->field_1252>63) Call_08017FE8(gLawWindow->cursor);
-  if((u16)Call_08011860()) {
+  if(gLawWindow->field_124e+gLawWindow->field_1252>63) DrawCursorSprite(gLawWindow->cursor);
+  if((u16)UpdateDialog()) {
    Call_080A9478(0);
    gLawWindow->state=10;
   }

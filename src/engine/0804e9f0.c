@@ -41,12 +41,12 @@ extern void func_0804E014(u8 enabled);
 extern void *func_0804CA58(u32 bytes);
 extern void func_0804CA6C(void *block);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08013A88(void *destination, u16 count);
+extern void ClearTextTiles(void *destination, u16 count);
 extern void func_0803172C(u8 index, u8 *phase);
 extern void func_0804EBD0(void);
 extern void func_0804EC74(void);
 extern u8 func_080099A4(u32 handle);
-extern void func_08017380(void *region, u16 tile, u8 palette);
+extern void PlaceWindowTextTiles(void *region, u16 tile, u8 palette);
 extern u8 func_08036350(u8 value);
 
 void func_0804E9F0(void *unused, u8 *state)
@@ -81,7 +81,7 @@ void func_0804E9F0(void *unused, u8 *state)
                 *p = 0;
                 func_0814186C(p, data_03003860 + 0x100, 0x01000100);
             }
-            func_08013A88(data_03000990.tiles + 0x2800, 0x2c);
+            ClearTextTiles(data_03000990.tiles + 0x2800, 0x2c);
             g_control_flags_03000940.bldcnt_lo = (g_control_flags_03000940.bldcnt_hi = 0);
             g_control_flags_03000940.bldalpha_lo = (g_control_flags_03000940.bldalpha_hi = 0);
             *state = 3;
@@ -99,7 +99,7 @@ void func_0804E9F0(void *unused, u8 *state)
         break;
     case 5:
         if (func_080099A4(data_0201F54C->handle)) {
-            func_08017380(data_0201F54C->region, 0x140, 12);
+            PlaceWindowTextTiles(data_0201F54C->region, 0x140, 12);
             *state = 6;
         }
         break;

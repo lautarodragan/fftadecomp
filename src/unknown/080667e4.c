@@ -67,12 +67,12 @@ typedef struct {
 } InputState;
 
 extern InputState data_03000000;
-extern u16 func_08017B68(MenuCursor *cursor, s8 position);
+extern u16 GetListIndex(MenuCursor *cursor, s8 position);
 extern u16 func_08066718(MenuContext *context, s16 selection);
 extern WidgetState *func_08005BFC(void *widget);
 extern void func_08141570(u32 channel, u32 sound);
 extern void func_08141540(u32 sound);
-extern void func_08017D18(MenuPanel *panel, u32 mode);
+extern void SetListCursorFlags(MenuPanel *panel, u32 mode);
 extern u32 func_08067B80(MenuContext *context, u16 pressed, u16 repeated, u16 held);
 extern u32 func_08067A40(MenuContext *context, u16 pressed, u16 repeated, u16 held);
 
@@ -87,7 +87,7 @@ u8 func_080667E4(MenuContext *context)
 
     if (pressed & 4) {
         context->saved->count = func_08066718(context,
-            (s16)func_08017B68(&context->cursor, context->panel.position));
+            (s16)GetListIndex(&context->cursor, context->panel.position));
         if (context->saved->count) {
             --context->saved->count;
             context->result = 0xFFFA;
@@ -110,11 +110,11 @@ u8 func_080667E4(MenuContext *context)
         func_08141570(1, 0x69);
         context->confirmed = 0;
         if (panel->flags & 1)
-            func_08017D18(panel, 1);
+            SetListCursorFlags(panel, 1);
         context->result = 0xFFFF;
         return 1;
     } else if (pressed & 1) {
-        u16 selection = func_08017B68(&context->cursor, panel->position);
+        u16 selection = GetListIndex(&context->cursor, panel->position);
         s16 index;
 
         if (context->mode == 4) {
@@ -134,9 +134,9 @@ u8 func_080667E4(MenuContext *context)
         context->result = index + 1;
         if (panel->flags & 1) {
             if (panel->first + panel->second <= 0x3F)
-                func_08017D18(panel, 0);
+                SetListCursorFlags(panel, 0);
             else
-                func_08017D18(panel, 1);
+                SetListCursorFlags(panel, 1);
         }
         return 1;
     } else if (context->widget && (pressed & 0x100)) {

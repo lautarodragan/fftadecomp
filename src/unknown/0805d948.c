@@ -34,8 +34,8 @@ typedef struct {
 } Context0805D948;
 
 extern State0805D948 *data_0200F448;
-extern Context0805D948 g_state_020020D0;
-extern void func_08017FE8(const DrawState0805D948 *state);
+extern Context0805D948 gTextContext;
+extern void DrawCursorSprite(const DrawState0805D948 *state);
 extern s32 func_080D2E78(const void *identifier);
 extern void func_0805D91C(void);
 
@@ -50,9 +50,9 @@ void func_0805D948(void)
             if (--data_0200F448->second.offset_x <= -3)
                 data_0200F448->second.offset_x = 0;
         }
-        func_08017FE8(&data_0200F448->first);
-        func_08017FE8(&data_0200F448->second);
-        if (g_state_020020D0.mode == 1 &&
+        DrawCursorSprite(&data_0200F448->first);
+        DrawCursorSprite(&data_0200F448->second);
+        if (gTextContext.mode == 1 &&
             func_080D2E78(data_0200F448->identifier) != 0)
             func_0805D91C();
     } else {

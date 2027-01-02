@@ -69,16 +69,16 @@ extern void *func_080E05DC(void *);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern void func_0801E6F0(u16 *, u16 *);
-extern u16 func_0801BB0C(s16, s16, u16);
+extern void GetCamera(u16 *, u16 *);
+extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void *func_080D3F08(void *);
-extern u8 func_0801BDB0(void);
+extern u8 IsCameraMoving(void);
 extern u32 func_080DD4B4(void *, u8);
 extern void func_080DE268(u32);
 extern void *func_080D9A24(u8, u8, u8, const void *, void *);
 extern void func_080D9BA8(void *, int);
 extern void func_080DBDEC(u8, void **, s16 *, s16 *, s16 *);
-extern u16 func_0801BD68(s16, s16, s16, s16, u16);
+extern u16 MoveCameraFromInFrames(s16, s16, s16, s16, u16);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern void *func_080D9B08(void *);
@@ -124,8 +124,8 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
             u16 x;
             u16 y;
 
-            func_0801E6F0(&x, &y);
-            func_0801BB0C((s16)x, y - 0xa0, 0x3c);
+            GetCamera(&x, &y);
+            MoveCameraInFrames((s16)x, y - 0xa0, 0x3c);
         }
         descriptor->phase++;
         break;
@@ -133,7 +133,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
         payload->effect = func_080D3F08(payload->effect);
         if (payload->effect != 0)
             break;
-        if (func_0801BDB0() != 0)
+        if (IsCameraMoving() != 0)
             break;
         payload->timer = 0x14;
         descriptor->phase++;
@@ -156,7 +156,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
             func_080DBDEC(0, 0, &x, &y, &z);
             x -= 0x78;
             y -= 0x50;
-            func_0801BD68(x, y + 0x50 - 0xf0, x, y, 0x3c);
+            MoveCameraFromInFrames(x, y + 0x50 - 0xf0, x, y, 0x3c);
             func_080E0608(&payload->transition, 0, 0xa0, 0x3c);
         }
         descriptor->phase++;

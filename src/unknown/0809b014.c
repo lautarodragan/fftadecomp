@@ -23,7 +23,7 @@ typedef struct {
 extern u8 func_080C8240(void *data);
 extern MapEntry *func_08099644(void *field, s8 x, s8 y);
 extern s32 ReadPathUnitMoveScaled10(const void *object) __asm__("func_080CA3EC");
-extern u8 func_0801CD08(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
 extern u32 func_08142AB0(u32 value, u32 divisor);
 
 s32 func_0809B014(Actor *actor, const PathPoint *points, s32 count,
@@ -65,7 +65,7 @@ s32 func_0809B014(Actor *actor, const PathPoint *points, s32 count,
         if (difference < lower)
             return 1;
         previous = value;
-        flags = func_0801CD08(points->x, points->y);
+        flags = GetCellFlags(points->x, points->y);
         if (flags & 2)
             return 1;
     }

@@ -16,8 +16,8 @@ extern void IP03_ApplyMissionProgress(u32 index);
 extern void MR04_UpdateRecordOutcome(void *record, u8 outcome);
 extern int IT01_QueuePending(u16 id, u8 category, u16 quantity);
 extern u32 PickRandomLawCard(void);
-extern u16 WriteHalfwordTextWithMode(void *output, u32 value, u32 width);
-extern u32 TextRoutine_08015110(void *context, const void *destination,
+extern u16 WriteZeroPaddedNumber(void *output, u32 value, u32 width);
+extern u32 DrawTextLine(void *context, const void *destination,
                               const u8 *text, u32 control, u32 mode);
 extern u32 MR04_PanelTileAddress(u32 panel, u32 base, u32 x, u32 y);
 extern void MR04_DrawRewardRow(u32 panel, u32 base, u32 x, u32 y,
@@ -69,10 +69,10 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
     }
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 0, 0);
-        TextRoutine_08015110(TEXT_CONTEXT, (const void *)destination,
+        DrawTextLine(TEXT_CONTEXT, (const void *)destination,
                             SYSTEM_WORDS.amount_label, 0, 1);
     }
-    WriteHalfwordTextWithMode((u8 *)glyphs, (u16)amount, 5);
+    WriteZeroPaddedNumber((u8 *)glyphs, (u16)amount, 5);
     if (amount != 0) {
         for (index = 0; index < 5; ++index) {
             if (glyphs[index] == 0x1881)
@@ -89,11 +89,11 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
     MR04_DrawRewardRow(5, PANEL_TILES, 0, 2, 392, glyphs, 0, 0, 0);
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 7, 2);
-        TextRoutine_08015110(TEXT_CONTEXT, (const void *)destination,
+        DrawTextLine(TEXT_CONTEXT, (const void *)destination,
                             BATTLE_WORDS.amount_unit, 0, 1);
     }
     if (count_arg > 0) {
-        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count_arg), 4);
+        WriteZeroPaddedNumber((u8 *)glyphs, (u16)(10 * count_arg), 4);
         for (index = 0; index < 5; ++index) {
             if (glyphs[index] == 0x1881)
                 glyphs[index] = 0x7340;
@@ -101,7 +101,7 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
                 break;
         }
     } else {
-        WriteHalfwordTextWithMode((u8 *)glyphs, (u16)(10 * count_arg), 4);
+        WriteZeroPaddedNumber((u8 *)glyphs, (u16)(10 * count_arg), 4);
         for (index = 0; index < 3; ++index) {
             if (glyphs[index] == 0x1881)
                 glyphs[index] = 0x7340;
@@ -125,12 +125,12 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
     MR04_FillRewardArea(5, 0xd000, 1, 6, 2, 2);
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 2, 4);
-        TextRoutine_08015110(TEXT_CONTEXT, (const void *)destination,
+        DrawTextLine(TEXT_CONTEXT, (const void *)destination,
                             (const u8 *)glyphs, 0, 1);
     }
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 6, 4);
-        TextRoutine_08015110(TEXT_CONTEXT, (const void *)destination,
+        DrawTextLine(TEXT_CONTEXT, (const void *)destination,
                             SYSTEM_WORDS.count_label, 0, 1);
     }
 

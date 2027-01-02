@@ -71,7 +71,7 @@ extern const u8 data_0841BE70[];
 extern const u8 data_0841D050[];
 extern const EffectGraphic data_083943FC[];
 extern u8 data_06010000[];
-extern void func_0801C918(s16 x, s16 height, s16 z, s16 *screen_x,
+extern void WorldToMap(s16 x, s16 height, s16 z, s16 *screen_x,
                           s16 *screen_y, s16 *depth);
 extern void func_08000ADC(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
@@ -174,7 +174,7 @@ void func_080A8BC4(void *list, EffectSlot *slot, s16 value, s16 x, s16 height,
     }
     slot->remaining = 0;
     slot->index = 0;
-    func_0801C918(slot->x, slot->height, slot->z, &slot->screen_x,
+    WorldToMap(slot->x, slot->height, slot->z, &slot->screen_x,
                   &slot->screen_y, &slot->depth);
     slot->depth = slot->x + slot->height + slot->z;
 }

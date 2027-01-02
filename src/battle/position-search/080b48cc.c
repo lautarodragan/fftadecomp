@@ -13,7 +13,7 @@ extern void WriteBattleDirectionStep(s8 direction, s8 *dx, s8 *dy) __asm__("func
 extern s32 IsAbilityTargetWithinGeometry(void *unit, u8 source_x, u8 source_y,
                         u8 target_x, u8 target_y, u16 action, u16 parameter,
                         u8 flags) __asm__("func_080A0254");
-extern u8 ReadMapCellPrimaryByte(u8 x, u8 y) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 x, u8 y);
 
 /* Each successive row in front of the origin is two tiles wider. */
 s32 CollectForwardWideningBattleTiles(void *unit, s8 x, s8 y, s8 direction, s8 extent,
@@ -46,7 +46,7 @@ s32 CollectForwardWideningBattleTiles(void *unit, s8 x, s8 y, s8 direction, s8 e
             if (IsAbilityTargetWithinGeometry(unit, x, y, tile_x, tile_y, action, parameter, 0)) {
                 output->x = tile_x;
                 output->y = tile_y;
-                output->height = ReadMapCellPrimaryByte(tile_x, tile_y);
+                output->height = GetCellHeight(tile_x, tile_y);
                 output++;
                 count++;
             }

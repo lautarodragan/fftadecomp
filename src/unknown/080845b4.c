@@ -11,10 +11,10 @@ struct OwnerSelectionRecord204 {
 typedef char CheckStride[(sizeof(struct OwnerSelectionRecord204)==204)?1:-1];
 extern u8 *gOwnerSelectionRoot;
 extern void *PreserveMenuScrollObject(void*,u32);
-extern u32 QueryClampedSelectionIndex(u8*,u32);
-extern void DispatchGuardedRowAttribute(u8*,u32,u32);
-extern void SetSelectionRowPosition(u8*,u32);
-extern void ApplySceneKeyWithCallerTag(void*,u32,u32);
+extern u32 GetListIndex(u8*,u32);
+extern void SetListRowPalette(u8*,u32,u32);
+extern void SetListCursorRow(u8*,u32);
+extern void ScrollList(void*,u32,u32);
 extern void HandleSelectionByOrdinal(u32,u32,void*);
 
 void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode) __asm__("CoreScene34_000845B4");
@@ -39,22 +39,22 @@ void ApplyOwnerSelectionDelta(u32 ordinal,u32 parameter,u32 amount,u32 mode)
     selection_before_query=((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection;
     amount_high=low_amount<<24;
     signed_amount=(s32)amount_high>>24;
-    QueryClampedSelectionIndex(selection_before_query,signed_amount);
+    GetListIndex(selection_before_query,signed_amount);
     if(narrow_mode==0) {
-        DispatchGuardedRowAttribute(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,signed_amount,11);
-        SetSelectionRowPosition(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->secondary,amount_high>>24);
+        SetListRowPalette(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,signed_amount,11);
+        SetListCursorRow(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->secondary,amount_high>>24);
         {
-            u32 selected = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
+            u32 selected = GetListIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
             gOwnerSelectionRoot[ordinal_bytes+0x2cbe]=selected;
         }
     } else {
         HandleSelectionByOrdinal(ordinal,signed_amount,((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection);
         {
-            u32 selected = QueryClampedSelectionIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
+            u32 selected = GetListIndex(gOwnerSelectionRoot+ordinal_bytes+0x2d00,signed_amount);
             gOwnerSelectionRoot[ordinal_bytes+0x2cbe]=selected;
         }
-        ApplySceneKeyWithCallerTag(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,saved_parameter,1);
+        ScrollList(((struct OwnerSelectionRecord204*)(gOwnerSelectionRoot+common_offset))->selection,saved_parameter,1);
         fresh_root=gOwnerSelectionRoot;
-        DispatchGuardedRowAttribute(((struct OwnerSelectionRecord204*)(fresh_root+common_offset))->selection,*(s8*)(fresh_root+ordinal_bytes+0x2d31),11);
+        SetListRowPalette(((struct OwnerSelectionRecord204*)(fresh_root+common_offset))->selection,*(s8*)(fresh_root+ordinal_bytes+0x2d31),11);
     }
 }

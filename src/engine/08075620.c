@@ -74,7 +74,7 @@ extern u8 data_0600B1E0[];
 extern s32 func_080C7EA4(const void *unit, u32 selector);
 extern u32 func_080C92F0(void *unit, u32 selector);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 style, u32 spacing);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_08035A68(u16 *destination, u16 count, u32 value, u16 base);
@@ -124,14 +124,14 @@ void func_08075620(s32 mode, Unit08075620 *unit, s32 redraw, s32 numbered)
         text = (const void *)func_080C7EA4(unit, 0);
         blank_name = 0;
         func_0814186C(&blank_name, data_0600AEE0, 0x01000180);
-        func_08015110(data_03002818->text, data_0600AEE0, text, 0, 1);
+        DrawTextLine(data_03002818->text, data_0600AEE0, text, 0, 1);
     }
     if (redraw != 1) {
         value = func_080C92F0(unit, 0);
         text = g_table_08526680[value];
         blank_job = 0;
         func_0814186C(&blank_job, data_0600B1E0, 0x01000180);
-        func_08015110(data_03002818->text, data_0600B1E0, text, 0, 1);
+        DrawTextLine(data_03002818->text, data_0600B1E0, text, 0, 1);
     }
 
     value = unit->hp;

@@ -55,7 +55,7 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u32 func_080DD73C(const struct FlagRecord *);
 /* Conditional low-halfword coordinate view, also used by matched F2FFC. */
 extern u32 func_080D5E80(const struct Resource080D5E80 *, u16, s16, s16, s16, u16, u8);
-extern void func_08011058(struct Struct08011058 *, s16);
+extern void SetSpriteOrder(struct Struct08011058 *, s16);
 extern void func_080DF8CC(void *);
 extern u8 func_080D5F24(struct EffectObject **, u16);
 extern void *func_080D6134(void *);
@@ -114,8 +114,8 @@ u32 func_08106F38(void *task, Descriptor *descriptor, Payload *payload)
                 x, y, z, 0x36E, 6);
             payload->objects[1] = (void *)func_080D5E80(&data_084F6130, 1,
                 x, y, z, 0x36E, 6);
-            func_08011058((struct Struct08011058 *)payload->objects[0], -1);
-            func_08011058((struct Struct08011058 *)payload->objects[1], 1);
+            SetSpriteOrder((struct Struct08011058 *)payload->objects[0], -1);
+            SetSpriteOrder((struct Struct08011058 *)payload->objects[1], 1);
         }
         payload->counter = 10;
         descriptor->phase++;

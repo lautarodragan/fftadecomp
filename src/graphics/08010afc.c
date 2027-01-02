@@ -2,12 +2,12 @@
 
 /* Complete [0x08010AFC, 0x08010D2C): 560 bytes, 269 instructions. */
 /* Advance a sprite's blink and step timers by one tick.  Returns 0 only when
- * the sprite has just stopped with flag 0x200 set: func_08010DD0, the one
+ * the sprite has just stopped with flag 0x200 set: UpdateSprites, the one
  * caller, unlinks the sprite on 0. */
 
-/* Flag 0x20 is the hidden phase of a blink: func_08011690 skips a sprite that
- * has it set together with 8 or 0x10.  func_080111CC sets blink_on and
- * blink_off with flag 0x10; func_0801121C sets repeats with flag 0x800. */
+/* Flag 0x20 is the hidden phase of a blink: NextVisibleSprite skips a sprite that
+ * has it set together with 8 or 0x10.  SetSpriteBlink sets blink_on and
+ * blink_off with flag 0x10; SetSpriteRepeatCount sets repeats with flag 0x800. */
 typedef struct ObjectAnimationTimerView {
     u8 active;
     u8 blink_on;

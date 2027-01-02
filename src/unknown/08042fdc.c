@@ -25,7 +25,7 @@ typedef struct {
 } State08042FDC;
 
 extern State08042FDC *g_state_03002810;
-extern u32 func_08017B50(List08042FDC *);
+extern u32 CountVisibleListRows(List08042FDC *);
 extern void func_08042D4C(s32, s16, List08042FDC *);
 extern void func_08037DF0(s32, s16);
 extern void func_08042E48(List08042FDC *, u16);
@@ -34,7 +34,7 @@ extern void func_08042E48(List08042FDC *, u16);
 u16 func_08042FDC(s32 index)
 {
     State08042FDC *state = g_state_03002810;
-    s32 count = (u16)func_08017B50(&state->records[index].list);
+    s32 count = (u16)CountVisibleListRows(&state->records[index].list);
     s32 row;
 
     for (row = 0; row < count; row++) {

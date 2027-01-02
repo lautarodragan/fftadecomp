@@ -55,7 +55,7 @@ extern u32 func_08003A74(u32 packed);
 extern u32 func_08003A80(u32 packed);
 extern void func_080034B8(u16 control, u8 layer);
 extern u16 func_080035A8(u8 layer);
-extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
+extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
 extern void func_080DC224(void *, s16, s16, s16 *, s16 *);
 extern void func_08003508(s16, u8);
 extern void func_08003558(s16, u8);
@@ -95,7 +95,7 @@ int func_0811C2E8(void *owner, Command0811C2E8 *command, State0811C2E8 *state)
             break;
         func_080034B8(func_08003A74(0x06005000) | func_08003A80(0x06008000), 3);
         g_control_flags_03000940.display |= func_080035A8(3);
-        func_0801C960(data_083A6C18[state->index].x,
+        MapToScreen(data_083A6C18[state->index].x,
             data_083A6C18[state->index].y, &x, &y);
         func_080DC224(state->object, x, y, &x, &y);
         y += 8;

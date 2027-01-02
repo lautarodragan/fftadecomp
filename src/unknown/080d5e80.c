@@ -13,7 +13,7 @@ struct Resource080D5E80 {
     u8 data[0];
 } __attribute__((packed));
 
-extern u32 func_08011348(const void *entries, const void *data, u16 index,
+extern u32 CreateAnimatedSprite(const void *entries, const void *data, u16 index,
                         u8 layer, s16 x, s16 y, s16 width, s16 height,
                         u8 mode, u16 attributes);
 
@@ -30,7 +30,7 @@ u32 func_080D5E80(const struct Resource080D5E80 *header,
         attributes |= 0x2000;
     if (header->flags & 8)
         attributes |= 0x4000;
-    return func_08011348(entries, data, index, 2,
+    return CreateAnimatedSprite(entries, data, index, 2,
                          (s16)x, (s16)y, (s16)width, (s16)height,
                          mode, attributes);
 }

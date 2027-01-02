@@ -2,14 +2,14 @@
 struct InputSnapshot { u16 held, pressed, repeated; };
 struct Dialog { u8 state, flags; };
 struct MissionMenu { u8 unknown_00[92]; struct Dialog *dialog; };
-struct MissionChoice { u8 unknown_00[16]; u8 selected, count; };
+struct gTextContext { u8 unknown_00[16]; u8 selected, count; };
 extern struct InputSnapshot KeyState;
 extern struct MissionMenu MissionMenu;
-extern struct MissionChoice MissionChoice;
+extern struct gTextContext gTextContext;
 extern void RequestDefinitionRoute(int, int);
 extern void RequestFixedDefinition(u32);
-extern void ResetDialogTextState(void);
-extern void RenderDialogRecord(u32, u32);
+extern void ContinueDialog(void);
+extern void ChangeDialogText(u32, u32);
 u32 HandleMissionChoiceInput(void) __asm__("CoreFrontier_00023DBC");
 /* Every branch has its own return: the compiler then keeps the two equal
  * dialog updates apart. */
@@ -21,36 +21,36 @@ u32 HandleMissionChoiceInput(void)
 
     if (pressed&2) {
         RequestDefinitionRoute(1,105);
-        ResetDialogTextState();
+        ContinueDialog();
         dialog->state=0;
         dialog->flags|=1;
         return 1;
     } else if (pressed&1) {
         RequestFixedDefinition(100);
-        ResetDialogTextState();
+        ContinueDialog();
         dialog->state=0;
         dialog->flags|=1;
         return 1;
     } else {
         if (pressed&16) {
-            if (MissionChoice.count==1) return 0;
+            if (gTextContext.count==1) return 0;
             changed=1;
-            if (MissionChoice.selected<MissionChoice.count-1)
-                MissionChoice.selected++;
+            if (gTextContext.selected<gTextContext.count-1)
+                gTextContext.selected++;
             else
-                MissionChoice.selected=0;
+                gTextContext.selected=0;
         } else if (pressed&32) {
-            if (MissionChoice.count==1) return 0;
+            if (gTextContext.count==1) return 0;
             changed=1;
-            if (MissionChoice.selected!=0)
-                MissionChoice.selected--;
+            if (gTextContext.selected!=0)
+                gTextContext.selected--;
             else
-                MissionChoice.selected=MissionChoice.count-1;
+                gTextContext.selected=gTextContext.count-1;
         }
         if (changed) {
             RequestFixedDefinition(109);
-            ResetDialogTextState();
-            RenderDialogRecord(9,MissionChoice.selected);
+            ContinueDialog();
+            ChangeDialogText(9,gTextContext.selected);
             return 1;
         }
     }

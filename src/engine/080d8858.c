@@ -9,8 +9,8 @@ typedef struct {
 extern u8 func_080DD698(void *object, u16 mask);
 extern u8 func_080DD494(void *object);
 extern TilePosition *func_080A880C(void *object);
-extern u8 func_0801CC18(u8 column, u8 row);
-extern void func_0801CA78(s16 column, s16 height, s16 row,
+extern u8 GetCellHeight(u8 column, u8 row);
+extern void CellToWorld(s16 column, s16 height, s16 row,
                          s16 *world_x, s16 *world_y, s16 *world_z);
 extern void func_080A92E4(u16 mode, s16 x, s16 height, s16 y, s32 effect);
 extern void func_08141570(s32 mode, u16 sound);
@@ -27,9 +27,9 @@ static inline void get_coordinates(void *object, s16 *x, s16 *y)
 static inline void emit_tile_effect(u8 column, u8 row)
 {
     s16 x, height, y;
-    u8 tile_height = func_0801CC18(column, row);
+    u8 tile_height = GetCellHeight(column, row);
 
-    func_0801CA78(column, tile_height, row, &x, &height, &y);
+    CellToWorld(column, tile_height, row, &x, &height, &y);
     func_080A92E4(0, x, height, y, 0x15);
 }
 

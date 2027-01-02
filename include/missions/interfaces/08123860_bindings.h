@@ -6,7 +6,7 @@ struct StoryCleanupState {
     /* Role tentative; native opcode clears this byte before unit cleanup. */
     u8 cleanup_flag;
 };
-extern struct StoryCleanupState gStoryCleanup;
+extern struct StoryCleanupState gTextContext;
 extern void ClearStoryUnitFlags(void);
 extern void CommitStoryUnitPropertyFlags(void);
 extern void CommitOccupiedUnitCountFlag(void);

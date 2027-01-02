@@ -46,7 +46,7 @@ typedef void (*CacheBufferCopier)(void *destination, const void *source,
                                     u32 bytes);
 
 extern TextCacheOwner *gTextCacheOwner __asm__("data_0200F450");
-extern KeyedTextCache gKeyedTextCache __asm__("g_state_020020D0");
+extern KeyedTextCache gTextContext;
 extern CacheBufferInitializer gTextCacheClearCallbacks[] __asm__("g_callbacks_0836D4B8");
 extern CacheBufferCopier gTextCacheCopyMemory __asm__("data_0836D4BC");
 extern s32 CompareNullTerminatedText(const u8 *first, const u8 *second) __asm__("func_08061BFC");
@@ -58,30 +58,30 @@ TextCacheEntry *AcquireKeyedTextCacheEntry(void)
 {
     TextCacheRequest *request = &gTextCacheOwner->request;
     int selected = 0;
-    TextCacheEntry *entry = gKeyedTextCache.entries;
+    TextCacheEntry *entry = gTextContext.entries;
     TextCacheEntry *oldest;
     int i;
     int minimum_age;
 
     for (i = 0; i < 16; ++i, ++entry) {
         if (entry->status &&
-            request->key.first == gKeyedTextCache.keys[i].first &&
-            request->key.second == gKeyedTextCache.keys[i].second &&
+            request->key.first == gTextContext.keys[i].first &&
+            request->key.second == gTextContext.keys[i].second &&
             CompareNullTerminatedText(request->text, entry->text) == 0) {
             entry->status = request->status;
             entry->age = 0xFF;
-            gKeyedTextCache.selected = i;
+            gTextContext.selected = i;
             RenormalizeTextCacheAges();
             return entry;
         }
     }
 
-    entry = gKeyedTextCache.entries;
+    entry = gTextContext.entries;
     oldest = 0;
     for (i = 0, minimum_age = 0xFF; i < 16; ++i, ++entry) {
         if (!entry->status) {
-            gKeyedTextCache.selected = i;
-            gKeyedTextCache.keys[i] = request->key;
+            gTextContext.selected = i;
+            gTextContext.keys[i] = request->key;
             gTextCacheCopyMemory(entry, request->text, 0x14);
             entry->status = request->status;
             entry->age = 0xFF;
@@ -97,8 +97,8 @@ TextCacheEntry *AcquireKeyedTextCacheEntry(void)
     }
 
     gTextCacheClearCallbacks[0](oldest, sizeof(*oldest));
-    gKeyedTextCache.keys[selected] = request->key;
-    gKeyedTextCache.selected = selected;
+    gTextContext.keys[selected] = request->key;
+    gTextContext.selected = selected;
     gTextCacheCopyMemory(oldest, request->text, 0x14);
     oldest->status = request->status;
     oldest->age = 0xFF;

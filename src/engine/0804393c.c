@@ -81,9 +81,9 @@ extern TileWindow0804393C *func_0808A268(u32 index, u8 mode,
     u8 stride, u8 rows);
 extern void func_08037C84(u32 index, void *panel, u32 renderer, u32 x,
                          u32 y, u32 row, u8 value, u32 enabled);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u32 func_0808A604(u32 renderer, u16 command);
@@ -92,7 +92,7 @@ extern void func_08141540(u16 song_id);
 extern void func_08141748(u16 fade);
 extern void func_08035844(u32 mode);
 extern void func_08043ECC(void *panel, u32 count);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 
 /* Statement macros, the agbcc-era do { } while (0) form of a multi-statement
@@ -147,13 +147,13 @@ void func_0804393C(u32 index)
         func_08043ECC(g_state_03002810->slots[index].source, 8);
         func_08037C84(index, g_state_03002810->slots[index].source,
                       5, 0, 0, 0, 0x83, 1);
-        func_08016344(data_030009E0[5].second_plane,
+        DrawWindowBorder(data_030009E0[5].second_plane,
             data_030009E0[5].width, data_030009E0[5].height,
             0xc0, data_030009E0[5].width, 5, 12);
-        func_08016560(data_030009E0[5].first_plane, width, height, 0xc0,
+        FillWindow(data_030009E0[5].first_plane, width, height, 0xc0,
                       width, 1, 12);
         func_08035678(0xc03e, func_0808B8E4(5, 1, 1, 1),
-                      func_08018524(data_02003CB0, 0x3e, 3), 1);
+                      LoadWindowLabelTiles(data_02003CB0, 0x3e, 3), 1);
         data_030009E0[5].status = 2;
         func_0808A604(5, 11);
         data_0201F4E5 = 1;

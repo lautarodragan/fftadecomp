@@ -57,7 +57,7 @@ extern u32 Random(void);
 extern s32 SignedRemainder(s32,s32);
 extern void Draw(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
 extern const u8 data_08394560[];
-extern void Project(s16,s16,s16,s16*,s16*);
+extern void WorldToScreen(s16,s16,s16,s16*,s16*);
 extern void Emit(void*,s16,s16,s16,u8,u8);
 extern void Cue(u16);
 extern const s8 data_08394579[];
@@ -135,7 +135,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             Animate(other,5,other->direction,0);ChangeFlags(other,0,32768);
             goto pool_done;
         scan_particles:
-            Project(other->x,other->height,other->z,&projected_x,&projected_y);
+            WorldToScreen(other->x,other->height,other->z,&projected_x,&projected_y);
             projected_y-=8;
             scan_particle=action->pool;
             index=0;
@@ -294,7 +294,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
         if(timer<=31) {
             if(timer>15) {
                 s16 x,y;
-                Project(action->actor->x,action->actor->height+64,action->actor->z,&x,&y);
+                WorldToScreen(action->actor->x,action->actor->height+64,action->actor->z,&x,&y);
                 Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
             }
         } else if(timer==32)Animate(action->actor,4,action->actor->direction,0);
@@ -304,7 +304,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             if(step>32) {
                 s16 i;
                 step=32;action->countdown=0;action->state=4;
-                Project(other->x,other->height+24,other->z,&x,&y);
+                WorldToScreen(other->x,other->height+24,other->z,&x,&y);
                 i=0;
                 do {
                     struct Particle *particle;
@@ -371,10 +371,10 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
                 action->hit_sound=282;Cue(123);
                 action->flags|=16;
             }
-            Project(action->actor->x+action->dz*step,action->actor->height-(s32)(s16)(step-32),
+            WorldToScreen(action->actor->x+action->dz*step,action->actor->height-(s32)(s16)(step-32),
                     action->actor->z+action->dx*step,&x,&y);
             Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
-            Project(action->actor->x-action->dz*step,action->actor->height-(s32)(s16)(step-32),
+            WorldToScreen(action->actor->x-action->dz*step,action->actor->height-(s32)(s16)(step-32),
                     action->actor->z-action->dx*step,&x,&y);
             Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
         }
@@ -386,7 +386,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             s16 x,y;
             u32 index;
             struct Particle *particle;
-            Project(other->x,other->height,other->z,&x,&y);y-=8;
+            WorldToScreen(other->x,other->height,other->z,&x,&y);y-=8;
             particle=action->pool;
             index=0;
             if((s32)index<action->capacity)do {

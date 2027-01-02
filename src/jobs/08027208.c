@@ -53,7 +53,7 @@ extern void BuildUnitAbilityRows(struct AbilitySelectionContext *,struct Ability
 extern u32 ReadUnitField(const void *,u8);
 extern u32 GetContentConsumerContext(void);
 extern void *FindLowestEligibleUnitRecord(u32,const void *);
-extern u8 AdjustAbilityListWidth(u8,u16);
+extern u8 GetWindowWidthForText(u8,u16);
 
 /* Symbol-only bindings to the original implementations; no instruction body. */
 
@@ -107,7 +107,7 @@ mapped_category_ready:
     }
     layout->count = descriptor.count;
     layout->width = descriptor.base_width + descriptor.item_width;
-    width = AdjustAbilityListWidth(layout->width,layout->flags);
+    width = GetWindowWidthForText(layout->width,layout->flags);
     if (layout->count <= 6) compact = 1;
     layout->origin = 30-width;
     context->spacing = width-(compact+12);

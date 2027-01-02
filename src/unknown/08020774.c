@@ -7,9 +7,9 @@
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
-extern void func_0801EFB0(void);
+extern void WriteFrontCellRuns(void);
 
 void func_08020774(void)
 {
-    func_0801EFB0();
+    WriteFrontCellRuns();
 }

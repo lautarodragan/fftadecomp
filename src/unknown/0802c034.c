@@ -8,7 +8,7 @@ extern void *AllocateNativeUnitLabel(u32) asm("RetailCall_08022840");
 extern void ReleaseNativeUnitLabel(void *) asm("RetailCall_08022854");
 extern void CopyNativeUnitLabelHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
 extern u32 ReadNativeUnitLabelField(const void *,u8) asm("RetailCall_080c7ea4");
-extern u32 RenderNativeUnitLabel(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern void ArrangeNativeUnitLabelTiles(u8 *,const u8 *) asm("RetailCall_0802baf8");
 extern struct NativeCopyRequest *TakeNativeUnitLabelRequest(void) asm("RetailCall_0802ba08");
 extern void QueueNativeUnitLabelCopy(struct NativeCopyRequest *,u32,u32,u16) asm("RetailCall_08000adc");
@@ -31,7 +31,7 @@ void UpdateNativeUnitAbilityLabel(u8 *descriptor)
     } else {
         text=(const u8 *)ReadNativeUnitLabelField(*(void **)(descriptor+12),0);
     }
-    RenderNativeUnitLabel(NativeUnitTaskContext+972,(u32)scratch,text,0,1);
+    DrawTextLine(NativeUnitTaskContext+972,(u32)scratch,text,0,1);
     output=descriptor+40;
     ArrangeNativeUnitLabelTiles(output,scratch);
     ReleaseNativeUnitLabel(scratch);

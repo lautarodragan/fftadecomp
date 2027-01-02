@@ -40,8 +40,6 @@
 .thumb_set ReleaseResources179, 0x080d5f75
 .global SetProjectedFlag179
 .thumb_set SetProjectedFlag179, 0x080d6195
-.global SetResourcePhase179
-.thumb_set SetResourcePhase179, 0x0801115d
 .global StartProjected179
 .thumb_set StartProjected179, 0x080d6181
 .global TestTarget179

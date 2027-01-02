@@ -9,7 +9,7 @@ struct SelectionState {
     u8 controller[116];
     struct SelectionInput input;
 };
-extern u32 PollManagedSelectionInput(void *);
+extern u32 UpdateWindow(void *);
 extern void UpdateManagedSelectionState(struct SelectionState *, u8);
 extern struct TaskNode *GetManagedUnitTaskHandle(u32);
 extern void QueueManagedUnitTaskTransition(struct TaskNode *, u8, u8);
@@ -21,7 +21,7 @@ u32 DeliverManagedSelectionPendingCommand(struct SelectionState *state)
     u32 completed;
 
     input = (struct SelectionInput *)((u8 *)state + 128);
-    completed = (u8)PollManagedSelectionInput(state->controller);
+    completed = (u8)UpdateWindow(state->controller);
     if (completed != 0) {
         UpdateManagedSelectionState(state, 1);
         return 1;

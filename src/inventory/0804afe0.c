@@ -86,19 +86,19 @@ extern const u16 data_0852A212[];
 extern void func_08035720(void);
 extern void func_08031708(u32 display);
 extern void func_08031714(void);
-extern void func_0801174C(void *window, u32 layer, u32 page, void *a3, void *a4,
+extern void StartDialog(void *window, u32 layer, u32 page, void *a3, void *a4,
                          u32 a5, u32 a6, u32 a7, u32 a8, u32 a9);
-extern u16 func_08011860(void);
-extern void func_08013364(void);
-extern u8 func_08013380(void);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern u8 GetDialogChoice(void);
 extern void func_08141540(u32 sound);
 extern u8 func_08038734(void);
 extern void func_0804A6B0(u32 count, u32 mode);
 extern void func_0808A604(u32 unit, u32 animation);
 extern void func_0804ADC8(u32 mode, MenuPosition *positions, u32 a2, u32 a3);
 extern void func_080359E4(u32 index, u32 mode);
-extern void func_08019A8C(void *buffer, u16 text, void *a2, void *a3);
-extern void func_08013428(s32 offset);
+extern void OpenHelpDialog(void *buffer, u16 text, void *a2, void *a3);
+extern void SetDialogCursorTile(s32 offset);
 extern u16 func_08038524(u16 id, u16 value);
 extern u16 ReplaceLawCardAt(u16 id, u16 value);
 extern void func_0804AD44(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
@@ -116,15 +116,15 @@ void func_0804AFE0(s32 index)
         func_08035720();
         func_08031708(0x46);
         g_state_03002810->requestFlags[index] = 0;
-        func_0801174C(g_state_03002810->region.tail.window, 1, 7,
+        StartDialog(g_state_03002810->region.tail.window, 1, 7,
                      data_03000990, data_030008B0, 2, 2, 24, 4, 203);
         g_state_03002810->region.slots[index].stage = 2;
         break;
     case 2:
-        func_08011860();
+        UpdateDialog();
         if (data_03000000.pressed & 1)
         {
-            func_08013364();
+            ContinueDialog();
             data_0201F536 = 3;
             g_state_03002810->region.slots[index].stage = 7;
         }
@@ -216,8 +216,8 @@ void func_0804AFE0(s32 index)
                     func_08031708(0x3F);
                     g_state_03002810->region.tail.flags |= 0x10;
                     text = g_state_03002810->choices[g_state_03002810->region.tail.cursor].id + 0x439;
-                    func_08019A8C(data_02003CB0, text, data_03000990, data_030008B0);
-                    func_08013428(-288);
+                    OpenHelpDialog(data_02003CB0, text, data_03000990, data_030008B0);
+                    SetDialogCursorTile(-288);
                     g_state_03002810->region.slots[index].stage = 17;
                 }
                 else
@@ -227,8 +227,8 @@ void func_0804AFE0(s32 index)
                     g_state_03002810->savedDisplay = data_030027A4;
                     func_08031708(0x3F);
                     g_state_03002810->region.tail.flags |= 0x10;
-                    func_08019A8C(data_02003CB0, text, data_03000990, data_030008B0);
-                    func_08013428(-288);
+                    OpenHelpDialog(data_02003CB0, text, data_03000990, data_030008B0);
+                    SetDialogCursorTile(-288);
                     g_state_03002810->region.slots[index].stage = 17;
                 }
             }
@@ -255,7 +255,7 @@ void func_0804AFE0(s32 index)
         g_state_03002810->region.slots[index].stage = 4;
         break;
     case 17:
-        if (func_08011860())
+        if (UpdateDialog())
         {
             func_08031708(g_state_03002810->savedDisplay);
             g_state_03002810->delay = 10;
@@ -284,7 +284,7 @@ void func_0804AFE0(s32 index)
     case 7:
     {
         u8 *result = &data_0201F538;
-        if ((*result = func_08011860()) != 0)
+        if ((*result = UpdateDialog()) != 0)
             g_state_03002810->region.slots[index].stage = data_0201F536;
         break;
     }
@@ -295,21 +295,21 @@ void func_0804AFE0(s32 index)
     case 11:
         func_08031708(0x40);
         g_state_03002810->requestFlags[index] = 0;
-        func_0801174C(g_state_03002810->region.tail.window, 1, 8,
+        StartDialog(g_state_03002810->region.tail.window, 1, 8,
                      data_03000990, data_030008B0, 2, 1, 24, 4, 203);
-        func_08013428(-288);
+        SetDialogCursorTile(-288);
         func_0804AD44(27, 36, 67, 36, 0, 243);
         g_state_03002810->timer = 0;
         g_state_03002810->region.slots[index].stage = 14;
         break;
     case 14:
-        func_08011860();
+        UpdateDialog();
         if (g_state_03002810->timer++ > 2)
             g_state_03002810->region.slots[index].stage = 12;
         break;
     case 12:
     {
-        func_08011860();
+        UpdateDialog();
         func_0804AA20(data_0201F539);
         data_0201F537 = 5;
         data_030009E0[data_0201F537].mode = 2;
@@ -318,13 +318,13 @@ void func_0804AFE0(s32 index)
         break;
     }
     case 15:
-        if (func_08011860())
+        if (UpdateDialog())
         {
-                if (!func_08013380())
+                if (!GetDialogChoice())
                 data_0201F536 = 16;
             else
                 data_0201F536 = 3;
-            func_08013364();
+            ContinueDialog();
             data_0201F537 = 5;
             data_030009E0[data_0201F537].mode = 1;
             func_0808A604(5, 5);
@@ -332,7 +332,7 @@ void func_0804AFE0(s32 index)
         }
         break;
     case 16:
-        func_08011860();
+        UpdateDialog();
         if (data_030009E0[data_0201F537].active == 0)
         {
             SortLawCards(data_02003CB0);

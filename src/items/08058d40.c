@@ -1,7 +1,7 @@
 #include "ffta/types.h"
 extern void C2B590(void *,u32);
 
-extern void C17D18(void *,u8);
+extern void SetListCursorFlags(void *,u8);
 
 extern void C5C520(void);
 
@@ -31,33 +31,33 @@ extern void C2A1FC(void *,u32,u32,u32,u32,u32,u32);
 
 extern void C2B368(void *,void *,u32,u32);
 
-extern u32 C17180(void *);
+extern u32 UpdateWindow(void *);
 
-extern void C16210(void *,void *,u16,u16);
+extern void InitializeMenuListForWindow(void *,void *,u16,u16);
 
 extern void C5C3D4(const u8 *,void *,s32,u32);
 
-extern u32 C17B50(void *);
+extern u32 CountVisibleListRows(void *);
 
-extern void C17AD8(void *);
+extern void RedrawList(void *);
 
-extern void C15D58(void *,u32,u32);
+extern void InitializeMenuCursors(void *,u32,u32);
 
-extern void C17AF4(void *,u32,u32);
+extern void SetListRowPalette(void *,u32,u32);
 
-extern void C19AE4(void *,u32,void *,void *,u32);
+extern void OpenHelpDialogAtRow(void *,u32,void *,void *,u32);
 
-extern void *C13390(void *);
+extern void *SetCurrentDialog(void *);
 
-extern u32 C13434(void);
+extern u32 SaveFullRowsBehindDialog(void);
 
 extern void C29F7C(void *,u32,u32,u32,void *,u32);
 
-extern void C16234(void *);
+extern void UpdateMenuCursors(void *);
 
-extern void C2A290(void *,u32);
+extern void CloseMenu(void *,u32);
 
-extern u32 C11860(void);
+extern u32 UpdateDialog(void);
 
 extern void C6ADC(void *,u32,u32);
 
@@ -95,7 +95,7 @@ extern const u16 gChoiceOrder[];
 
 struct Payload;
 struct SelectionPhaseWidget;
-extern void DrawManagedSelectionPhase(struct SelectionPhaseWidget *widget);
+extern void DrawListCursor(struct SelectionPhaseWidget *widget);
 extern void CoreClosure31_000592D0(struct Payload *payload);
 extern void SelectCollectionContinuation(u8 *flow_state);
 extern void func_08059454(u8 index, u8 *state);
@@ -114,10 +114,10 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
     case 0: {
         u8 status;
         C2B590(ROOT+0x1414,1);
-        C17D18(ROOT+0xd40,0);
-        C17D18(ROOT+0xd54,0);
-        C17D18(ROOT+0xf3c,0);
-        C17D18(ROOT+0xf50,0);
+        SetListCursorFlags(ROOT+0xd40,0);
+        SetListCursorFlags(ROOT+0xd54,0);
+        SetListCursorFlags(ROOT+0xf3c,0);
+        SetListCursorFlags(ROOT+0xf50,0);
         C5C520();
         C2A4B4(0,0,240,160);
         C2B59C(ROOT+0x1414,0);
@@ -164,20 +164,20 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
         u8 *setup_base;
         struct ScenePublicationView *publish_base;
         u16 row;
-        if (!(u8)C17180(ROOT+0xcf4)) break;
+        if (!(u8)UpdateWindow(ROOT+0xcf4)) break;
         setup_base=ROOT;
-        C16210(setup_base+0xcf4,setup_base+0xd68,
+        InitializeMenuListForWindow(setup_base+0xcf4,setup_base+0xd68,
                 (u16)((s32)(0x0600c000-FONTBASE)/32),2);
         row=0;
-        while (row<(u16)C17B50(ROOT+0xd20)) {
+        while (row<(u16)CountVisibleListRows(ROOT+0xd20)) {
             C5C3D4(gSceneNames[row+36],
                     ROOT+0xd20,(s16)row,0);
             row++;
         }
-        C17AD8(ROOT+0xd20);
-        C15D58(ROOT+0xcf4,(u32)DrawManagedSelectionPhase,0);
-        C17D18(ROOT+0xd40,3);
-        C17AF4(ROOT+0xd20,0,11);
+        RedrawList(ROOT+0xd20);
+        InitializeMenuCursors(ROOT+0xcf4,(u32)DrawListCursor,0);
+        SetListCursorFlags(ROOT+0xd40,3);
+        SetListRowPalette(ROOT+0xd20,0,11);
         publish_base=(struct ScenePublicationView *)ROOT;
         publish_base->kind=2;
         publish_base->callback0=(u32)CoreClosure31_000592D0;
@@ -198,16 +198,16 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
             const u16 *order=gChoiceOrder;
             const struct SelectionRecordAt17 *selection=(const struct SelectionRecordAt17 *)(base+0xd40);
             u16 selected=order[selection->selection];
-            C19AE4(base,commands[selected],
+            OpenHelpDialogAtRow(base,commands[selected],
                     &gFontWorkspace,gSceneGraphicBytes_03000990,2);
-            C13390(ROOT);
-            C13434();
+            SetCurrentDialog(ROOT);
+            SaveFullRowsBehindDialog();
             *state=60;
             B(ROOT,0xcd5)=4;
         } else {
             u8 *idle_base=ROOT;
             C29F7C(idle_base+0xcf4,128,0,0,idle_base+0x2c4c,2);
-            C16234(ROOT+0xcf4);
+            UpdateMenuCursors(ROOT+0xcf4);
         }
         break;
     }
@@ -215,18 +215,18 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
         if (!(u8)C2B548(ROOT+0x1414)) *state=255;
         break;
     case 20:
-        C2A290(ROOT+0xcf4,0);
+        CloseMenu(ROOT+0xcf4,0);
         *state=21;
         break;
     case 21:
-        if ((u8)C17180(ROOT+0xcf4)) *state=254;
+        if ((u8)UpdateWindow(ROOT+0xcf4)) *state=254;
         break;
     case 40:
-        C2A290(ROOT+0xcf4,0);
+        CloseMenu(ROOT+0xcf4,0);
         *state=41;
         break;
     case 41:
-        if ((u8)C17180(ROOT+0xcf4)) {
+        if ((u8)UpdateWindow(ROOT+0xcf4)) {
             C2B53C(ROOT+0x1414,4);
             C2B554(ROOT+0x1414,151);
             *state=42;
@@ -236,8 +236,8 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
         if (!(u8)C2B548(ROOT+0x1414)) *state=255;
         break;
     case 60:
-        if ((u16)C11860()) {
-            C13390(ROOT+0x1414);
+        if ((u16)UpdateDialog()) {
+            SetCurrentDialog(ROOT+0x1414);
             *state=B(ROOT,0xcd5);
         }
         break;

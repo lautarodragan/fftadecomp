@@ -32,17 +32,17 @@ typedef struct {
     Struct08011040 *created_object;
 } Payload;
 
-extern u8 ReadDefinitionResourceCoordinates(Struct08011040 *, u16 *, u16 *, u16 *) __asm__("func_08011040");
+extern u8 GetSpritePosition(Struct08011040 *, u16 *, u16 *, u16 *);
 extern const struct Resource080D5CC0 gStaggeredRemovalObjectResource __asm__("data_08504C6C");
 /* Conditional coordinate ABI: the actual entries discard the upper 16 bits. */
 extern u32 CreateDefinitionResourceObject(const struct Resource080D5CC0 *, u16, s16, s16,
                         u16, u8, u8, u8) __asm__("func_080D5CC0");
-extern void SetDefinitionObjectSortKey(struct Struct08011058 *, s16) __asm__("func_08011058");
+extern void SetSpriteOrder(struct Struct08011058 *, s16);
 extern void InitializeDefinitionRamp(InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
 extern void AdvanceDefinitionRamp(InterpolationState *) __asm__("func_080E064C");
 extern u8 IsDefinitionRampComplete(InterpolationState *) __asm__("func_080E0690");
 extern void SetDefinitionResourceCoordinates(void *, u16, s16, u16) __asm__("func_080107D4");
-extern void UnlinkDefinitionObjectListNode(struct ListNode *) __asm__("func_08011428");
+extern void RemoveSprite(struct ListNode *);
 
 enum StaggeredRemovalPhase {
     STAGGERED_REMOVAL_CAPTURE_OWNER = 0,
@@ -67,10 +67,10 @@ u32 StepStaggeredDefinitionObjectRemoval(void *task, Descriptor *descriptor, Pay
         u16 x, y, z;
         u8 index;
 
-        ReadDefinitionResourceCoordinates(*payload->owner, &x, &y, &z);
+        GetSpritePosition(*payload->owner, &x, &y, &z);
         payload->created_object = (Struct08011040 *)CreateDefinitionResourceObject(
             &gStaggeredRemovalObjectResource, 0, (s16)x, (s16)y, 0x38F, 6, 1, 0);
-        SetDefinitionObjectSortKey((struct Struct08011058 *)payload->created_object, 1);
+        SetSpriteOrder((struct Struct08011058 *)payload->created_object, 1);
         InitializeDefinitionRamp(&motion, (s16)y, -64, 7);
         index = 0;
         payload->positions[index] = motion.current;
@@ -102,9 +102,9 @@ u32 StepStaggeredDefinitionObjectRemoval(void *task, Descriptor *descriptor, Pay
             SetDefinitionResourceCoordinates(payload->created_object, 120, payload->positions[index], 0);
         if (payload->owner_position_index > 7 && payload->even_position_index > 7 &&
             payload->odd_position_index > 7) {
-            UnlinkDefinitionObjectListNode((struct ListNode *)*payload->owner);
+            RemoveSprite((struct ListNode *)*payload->owner);
             *payload->owner = 0;
-            UnlinkDefinitionObjectListNode((struct ListNode *)payload->created_object);
+            RemoveSprite((struct ListNode *)payload->created_object);
             payload->created_object = 0;
             descriptor->phase = STAGGERED_REMOVAL_COMPLETE;
         }

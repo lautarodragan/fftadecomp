@@ -9,9 +9,9 @@ extern void *CopyBytes(void *,const void *,unsigned);
 extern void ReadCoordinates(void *,s16 *,s16 *);
 extern void ProjectActor(void *,s16 *,s16 *,s16 *);
 extern Node *CreateEffect(const void *,unsigned,int,int,unsigned,unsigned,unsigned,unsigned);
-extern void SetEffectDirection(Node *,unsigned);
+extern void SetSpriteFlipX(Node *,unsigned);
 extern Node *CreatePending(void *,u16,u16,void *);
-extern Node *PollEffect(Node *);
+extern Node *RemoveSpriteIfFinished(Node *);
 extern Node *PollPending(Node *);
 extern const u8 DirectionModes[4],DirectionFrames[4],EffectAsset[];
 unsigned ProcessPendingDirectionEffect(void *parent,Event *event,Work *work)
@@ -40,13 +40,13 @@ unsigned ProcessPendingDirectionEffect(void *parent,Event *event,Work *work)
             } else if(x>px) work->direction=1;
             else work->direction=3;
             work->effect=CreateEffect(EffectAsset,modes[work->direction],work->x,work->y,955,6,1,1);
-            SetEffectDirection(work->effect,frames[work->direction]);
+            SetSpriteFlipX(work->effect,frames[work->direction]);
             work->pending=CreatePending(work->record,2,0,parent);
             event->state++;
         }
         break;
     case 257:
-        work->effect=PollEffect(work->effect);
+        work->effect=RemoveSpriteIfFinished(work->effect);
         if(work->effect==0) {
             work->pending=PollPending(work->pending);
             if(work->pending==0) event->state=2;

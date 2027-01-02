@@ -13,16 +13,16 @@ struct MenuPanel {
     u8 text_control[76];
     u8 child[20];
 };
-extern void SetPanelTextValue(void *,u32);
-extern void ConfigurePanelChild(void *,u32);
+extern void CloseWindow(void *,u32);
+extern void SetListCursorFlags(void *,u32);
 extern u32 RegisterPanelCallback(u32,void *);
 
 void ResetMenuPanelOperation(struct MenuPanel *panel)
     asm("RemainingCore48_000687D8");
 void ResetMenuPanelOperation(struct MenuPanel *panel)
 {
-    SetPanelTextValue(panel->text_control,panel->text_value);
-    ConfigurePanelChild(panel->child,0);
+    CloseWindow(panel->text_control,panel->text_value);
+    SetListCursorFlags(panel->child,0);
     panel->pending=0;
     panel->callback_id=RegisterPanelCallback(ADDRESS_08066E09,panel);
 }

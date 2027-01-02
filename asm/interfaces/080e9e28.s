@@ -36,8 +36,6 @@
 .thumb_set PollDefinitionPalette, 0x080d4775
 .global ProjectDefinitionRecordPosition
 .thumb_set ProjectDefinitionRecordPosition, 0x080dbdc9
-.global ReadDefinitionObjectOrderState
-.thumb_set ReadDefinitionObjectOrderState, 0x080110cd
 .global ReadOptionalDefinitionObjectCell
 .thumb_set ReadOptionalDefinitionObjectCell, 0x080dd4c5
 .global ReleaseDefinitionPalette
@@ -46,8 +44,6 @@
 .thumb_set ReleasePositionedDefinitionTask, 0x080d6129
 .global RemoveCurrentGroupTask
 .thumb_set RemoveCurrentGroupTask, 0x08005b59
-.global SetDefinitionObjectSortKey
-.thumb_set SetDefinitionObjectSortKey, 0x08011059
 .global SetDefinitionPaletteOption
 .thumb_set SetDefinitionPaletteOption, 0x080d47a1
 .global TestEquipmentRecordFlag7

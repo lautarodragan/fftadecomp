@@ -25,9 +25,9 @@ typedef struct {
     s32 y : 16;
 } ActorSpriteMapCoordinatesView;
 
-extern u8 HasMapCellAtByteCoordinates(u8 column, u8 row) __asm__("func_0801CC7C");
-extern u8 ReadMapCellHighByteNarrowCoordinatesView(u8 column, u8 row) __asm__("func_0801CD08");
-extern u8 ReadMapCellHeightByte(u8 column, u8 row) __asm__("func_0801CC18");
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 extern u16 ReadUnitPrimarySpriteAndSlotView(void *object, u8 *output) __asm__("func_08022238");
 extern u16 ReadUnitAlternativeSpriteAndSlotView(void *object, u8 *output) __asm__("func_08022268");
 
@@ -57,11 +57,11 @@ static inline u8 ShouldUseTileHeightAlternativeSprite(ActorSpriteSelectionView *
         return 0;
     if (position.x < 0 || position.y < 0 || position.x > ACTOR_TILE_COORDINATE_MAX || position.y > ACTOR_TILE_COORDINATE_MAX)
         return 0;
-    if (!HasMapCellAtByteCoordinates((u16)position.x, (u16)position.y))
+    if (!IsMapCell((u16)position.x, (u16)position.y))
         return 0;
-    if (!(ReadMapCellHighByteNarrowCoordinatesView((u16)position.x, (u16)position.y) & ALTERNATE_SPRITE_MAP_HIGH_BYTE_FLAG))
+    if (!(GetCellFlags((u16)position.x, (u16)position.y) & ALTERNATE_SPRITE_MAP_HIGH_BYTE_FLAG))
         return 0;
-    if ((s8)ReadMapCellHeightByte((u16)position.x, (u16)position.y) <= position.height)
+    if ((s8)GetCellHeight((u16)position.x, (u16)position.y) <= position.height)
         return 0;
     return 1;
 }

@@ -2,8 +2,6 @@
 .thumb
 .global Assets
 .set Assets, 0x085567f0
-.global Callback_08017e80
-.thumb_set Callback_08017e80, 0x08017e81
 .global Callback_08051084
 .thumb_set Callback_08051084, 0x08051085
 .global Callback_08051d50
@@ -24,34 +22,10 @@
 .thumb_set RetailCall_08006adc, 0x08006add
 .global RetailCall_08006b5c
 .thumb_set RetailCall_08006b5c, 0x08006b5d
-.global RetailCall_08013390
-.thumb_set RetailCall_08013390, 0x08013391
-.global RetailCall_08013434
-.thumb_set RetailCall_08013434, 0x08013435
-.global RetailCall_08015d58
-.thumb_set RetailCall_08015d58, 0x08015d59
-.global RetailCall_08016210
-.thumb_set RetailCall_08016210, 0x08016211
-.global RetailCall_08016234
-.thumb_set RetailCall_08016234, 0x08016235
-.global RetailCall_08017180
-.thumb_set RetailCall_08017180, 0x08017181
-.global RetailCall_08017ad8
-.thumb_set RetailCall_08017ad8, 0x08017ad9
-.global RetailCall_08017af4
-.thumb_set RetailCall_08017af4, 0x08017af5
-.global RetailCall_08017b50
-.thumb_set RetailCall_08017b50, 0x08017b51
-.global RetailCall_08017d18
-.thumb_set RetailCall_08017d18, 0x08017d19
-.global RetailCall_08019ae4
-.thumb_set RetailCall_08019ae4, 0x08019ae5
 .global RetailCall_08029f7c
 .thumb_set RetailCall_08029f7c, 0x08029f7d
 .global RetailCall_0802a1fc
 .thumb_set RetailCall_0802a1fc, 0x0802a1fd
-.global RetailCall_0802a290
-.thumb_set RetailCall_0802a290, 0x0802a291
 .global RetailCall_0802a2c0
 .thumb_set RetailCall_0802a2c0, 0x0802a2c1
 .global RetailCall_0802a370

@@ -112,7 +112,7 @@ void *RetailCall_08022840(u32);
 void RetailCall_08022854(void *);
 struct Particle *RetailCall_080a97ec(struct Particle *, int, int, int, int, int);
 struct Particle *RetailCall_080a96b0(struct Particle *, int, int, int, int);
-void RetailCall_0801c984(s16, s16, s16, s16 *, s16 *);
+void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 void RetailCall_080018a0(void *, s32, s32, u8, int, int, int, int, int, s16, s16, u16, int);
 void RetailCall_08007ad0(struct Particle *);
 int RetailCall_08099c1c(struct Actor *, int, int);
@@ -539,7 +539,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
             created->scale_y = 256;
             motion->subphase++;
         }
-        RetailCall_0801c984(motion->actor->x - (motion->dx << 5), motion->actor->height + 24,
+        WorldToScreen(motion->actor->x - (motion->dx << 5), motion->actor->height + 24,
             motion->actor->z - (motion->dz << 5), &source_x, &source_y);
         {
             int scale_x = (s16)(RandomMod(257) + 128);
@@ -559,7 +559,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
             if ((s16)motion->wait <= 15) {
                 motion->wait++;
             } else {
-                RetailCall_0801c984(other->x, other->height, other->z, &target_x, &target_y);
+                WorldToScreen(other->x, other->height, other->z, &target_x, &target_y);
                 target_y -= 8;
                 particle = RetailCall_080a96b0(motion->pool, motion->capacity,
                     (s16)motion->actor->x - (motion->dx << 5), (s16)motion->actor->height + 24,
@@ -588,7 +588,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
         s16 aim_x, aim_y;
         struct Particle *particle;
 
-        RetailCall_0801c984(other->x, other->height, other->z, &aim_x, &aim_y);
+        WorldToScreen(other->x, other->height, other->z, &aim_x, &aim_y);
         aim_y -= 8;
         particle = motion->pool;
         for (i = 0; i < motion->capacity; i++, particle++) {

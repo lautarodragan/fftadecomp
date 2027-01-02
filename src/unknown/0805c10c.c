@@ -53,12 +53,12 @@ typedef struct {
 extern MenuState *data_0200F428;
 extern u16 data_03000000;
 extern void func_08017FBC(void *, u32);
-extern u16 func_08017B68(MenuList *, u32);
+extern u16 GetListIndex(MenuList *, u32);
 extern void func_0802B07C(MenuList *, u16);
 extern void func_0805C220(MenuList *, u16, u8, u32, u32);
 extern void func_0805C09C(void);
 extern void func_0802B108(MenuList *);
-extern void func_08017E28(MenuCursor *);
+extern void UpdateScrollArrowFlags(MenuCursor *);
 
 /* Complete target [0x0805C10C, 0x0805C220): 276 bytes, 111 instructions. */
 void func_0805C10C(void)
@@ -71,24 +71,24 @@ void func_0805C10C(void)
     if (up) {
         row--;
         func_08017FBC(&data_0200F428->cursor, 0x40);
-        selected = func_08017B68(&data_0200F428->list, (s8)row);
+        selected = GetListIndex(&data_0200F428->list, (s8)row);
         func_0802B07C(&data_0200F428->list, 0x40);
         func_0805C220(&data_0200F428->list,
                       data_0200F428->entries[selected].value,
                       data_0200F428->entries[selected].field_02, 0, 0);
         func_0805C09C();
         func_0802B108(&data_0200F428->list);
-        func_08017E28(&data_0200F428->cursor);
+        UpdateScrollArrowFlags(&data_0200F428->cursor);
     } else if (data_03000000 & 0x80) {
         row++;
         func_08017FBC(&data_0200F428->cursor, 0x80);
-        selected = func_08017B68(&data_0200F428->list, (s8)row);
+        selected = GetListIndex(&data_0200F428->list, (s8)row);
         func_0802B07C(&data_0200F428->list, 0x80);
         func_0805C220(&data_0200F428->list,
                       data_0200F428->entries[selected].value,
                       data_0200F428->entries[selected].field_02, 3, 0);
         func_0805C09C();
         func_0802B108(&data_0200F428->list);
-        func_08017E28(&data_0200F428->cursor);
+        UpdateScrollArrowFlags(&data_0200F428->cursor);
     }
 }

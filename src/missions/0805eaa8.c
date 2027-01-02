@@ -19,15 +19,15 @@ typedef struct { u8 unknown0[16]; u8 mode16, mode17; } MissionContext;
 typedef struct { u8 unknown0[0x219e]; u16 last_mission; } MissionSave;
 typedef struct {u16 held, pressed;} KeyState;
 extern MissionRoot *mission_root;
-extern MissionContext mission_context;
+extern MissionContext gTextContext;
 extern MissionSave mission_save;
 extern KeyState keys;
 extern u8 mission_display[];
 typedef char root_size_check[sizeof(MissionRoot)==0x1458 ? 1 : -1];
-extern u16 PollMessage(void);
-extern void CloseMessage(void);
-extern s8 GetConfirmation(void);
-extern void SetMessageRoot(MissionRoot *);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
+extern void SetCurrentDialog(MissionRoot *);
 extern void DrawMissionPane(void *, int, void *, s16, s16, u8);
 extern void ResetPane(u8, u8, u8, u8);
 extern void RememberMission(u16);
@@ -72,11 +72,11 @@ u32 AdvanceMissionSelectionPanel(void)
         if (PollPanel()) mission_root->state = mission_root->continuation;
         break;
     case 2:
-        if (PollMessage()) mission_root->state = mission_root->continuation;
+        if (UpdateDialog()) mission_root->state = mission_root->continuation;
         UpdateSelection();
         break;
     case 3: {
-        u16 finished = PollMessage();
+        u16 finished = UpdateDialog();
         PollPanel();
         if (finished) mission_root->state = mission_root->continuation;
         break;
@@ -87,7 +87,7 @@ u32 AdvanceMissionSelectionPanel(void)
         mission_root->state = 2;
         break;
     case 19:
-        ShowContextMessage(mission_root, mission_context.mode16);
+        ShowContextMessage(mission_root, gTextContext.mode16);
         mission_root->continuation = mission_root->second_continuation;
         mission_root->state = 2;
         break;
@@ -117,7 +117,7 @@ u32 AdvanceMissionSelectionPanel(void)
         AdvanceMissionChoice();
         break;
     case 20:
-        CloseMessage();
+        ContinueDialog();
         if (mission_root->unit) mission_root->unit->mission_id = 0;
         ShowMessage(76);
         mission_root->continuation = 7;
@@ -144,24 +144,24 @@ u32 AdvanceMissionSelectionPanel(void)
         PollPanel();
         break;
     case 12:
-        CloseMessage();
-        if (mission_context.mode17 == 4) ShowMessage(86);
+        ContinueDialog();
+        if (gTextContext.mode17 == 4) ShowMessage(86);
         mission_root->second_continuation = 5;
         mission_root->continuation = 19;
         mission_root->state = 2;
         break;
     case 13: {
-        u8 choice = GetConfirmation();
-        SetMessageRoot(mission_root);
+        u8 choice = GetDialogChoice();
+        SetCurrentDialog(mission_root);
         if ((s8)choice < 0) mission_root->state = 5;
         else if ((s8)choice > 0) {
-            CloseMessage();
+            ContinueDialog();
             mission_root->message = 85;
             mission_root->second_continuation = 15;
             mission_root->continuation = 18;
             mission_root->state = 2;
         } else {
-            CloseMessage();
+            ContinueDialog();
             mission_root->continuation = 14;
             mission_root->state = 2;
         }
@@ -187,7 +187,7 @@ u32 AdvanceMissionSelectionPanel(void)
         AdvanceMissionCommit();
         break;
     case 15:
-        CloseMessage();
+        ContinueDialog();
         mission_root->field11a1 = 0;
         mission_root->field11a0 = 1;
         mission_root->continuation = 0;

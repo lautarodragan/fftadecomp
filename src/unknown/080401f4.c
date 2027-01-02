@@ -24,13 +24,13 @@ typedef struct {
 } CopyState;
 
 /* Conditional ordinary ABI views from complete root and helper entries. */
-extern u16 func_08017B50(CopyState *state);
+extern u16 CountVisibleListRows(CopyState *state);
 extern s32 func_08142950(s32 dividend, s32 divisor);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
 void func_080401F4(CopyState *state, u16 index)
 {
-    u16 rows = func_08017B50(state) * 2;
+    u16 rows = CountVisibleListRows(state) * 2;
     s32 width = state->width;
     u16 *destination = state->destination;
     s32 count = rows;

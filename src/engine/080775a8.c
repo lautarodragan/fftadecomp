@@ -141,15 +141,15 @@ extern void func_0808A604(u8 index, u8 command);
 extern void func_08076420(s32 selected);
 extern void func_08075620(s32 mode, Unit080775A8 *unit, s32 redraw, s32 numbered);
 extern u8 func_080CB54C(Unit080775A8 *unit, u8 enabled);
-extern void func_0801174C(void *object, u8 kind, u16 selector,
+extern void StartDialog(void *object, u8 kind, u16 selector,
                           void *primary, void *secondary, u32 field0e,
                           s32 field0f, u32 field1a, u32 field11, u32 offset);
-extern void func_08013364(void);
-extern u16 func_08011860(void);
+extern void ContinueDialog(void);
+extern u16 UpdateDialog(void);
 extern void func_0808A1EC(Menu080775A8 *menu);
 extern void func_08073254(void);
 extern void func_08089CE4(Menu080775A8 *menu);
-extern void func_08019A8C(void *context, u16 value, void *first, void *second);
+extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
 extern void func_0808C354(void);
 extern void func_0808C630(u16 item);
 extern void func_080CAF78(Unit080775A8 *unit, u16 entry, u8 slot);
@@ -253,7 +253,7 @@ void func_080775A8(void *unused, u8 *state)
         data_03002818->field_43B = data_03002818->field_43A;
         data_03002818->field_43A = 3;
         data_03002818->timer = 0;
-        func_0801174C(buffer, 1, 0x22, data_03000990, data_03000E80,
+        StartDialog(buffer, 1, 0x22, data_03000990, data_03000E80,
                       2, 2, 0x18, 4, 0x3A0);
         *state = 0xD;
         break;
@@ -262,7 +262,7 @@ void func_080775A8(void *unused, u8 *state)
         if (data_03002818->timer++ > 0x46) {
             s32 count;
 
-            func_08013364();
+            ContinueDialog();
             data_03002818->field_43A = data_03002818->field_43B;
             count = 0;
             for (i = 0; i < 24; i++) {
@@ -277,7 +277,7 @@ void func_080775A8(void *unused, u8 *state)
             data_0200F22C = 0xE;
             *state = 0x2F;
         }
-        func_08011860();
+        UpdateDialog();
         break;
     case 0xE:
         if (data_03002818->field_44C == 0)
@@ -297,12 +297,12 @@ void func_080775A8(void *unused, u8 *state)
         *state = 0x23;
         break;
     case 0x2F:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         *state = data_0200F22C;
         break;
     case 0xA:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->timer = 0x14;
         data_03002818->field_43A = data_03002818->field_43B;
@@ -350,7 +350,7 @@ void func_080775A8(void *unused, u8 *state)
             data_03002818->field_43B = data_03002818->field_43A;
             data_03002818->counter = 0;
             data_03002818->field_43A = 3;
-            func_08019A8C(data_02003CB0, g_table_0851D180[item].name,
+            OpenHelpDialog(data_02003CB0, g_table_0851D180[item].name,
                           data_03000990, data_03000E80);
             *state = 0xA;
             break;
@@ -474,7 +474,7 @@ void func_080775A8(void *unused, u8 *state)
                 data_03002818->field_43B = data_03002818->field_43A;
                 data_03002818->counter = 0;
                 data_03002818->field_43A = 3;
-                func_08019A8C(data_02003CB0, g_table_0851D180[item].name,
+                OpenHelpDialog(data_02003CB0, g_table_0851D180[item].name,
                               data_03000990, data_03000E80);
                 *state = 8;
             }
@@ -482,7 +482,7 @@ void func_080775A8(void *unused, u8 *state)
         func_0808CACC();
         break;
     case 8:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->timer = 0x14;
         data_03002818->field_43A = data_03002818->field_43B;

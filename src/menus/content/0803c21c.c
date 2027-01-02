@@ -112,22 +112,22 @@ struct TileWindow;
 extern struct TileWindow *ConfigureTransition(u32,u8,u16 *,u16 *,u16 *,u16 *,
                                              u16 *,u16 *,u8,u8,u8,u8,u8,u8,
                                              u8,u8,u8,u8);
-extern void RenderTextLayout(volatile u16 *,u32,u32,u32,u32,u32,u32);
-extern void FillTextRows(volatile u16 *,u32,u32,u32,u32,u32,u32);
+extern void DrawWindowBorder(volatile u16 *,u32,u32,u32,u32,u32,u32);
+extern void FillWindow(volatile u16 *,u32,u32,u32,u32,u32,u32);
 extern void CpuSet(const void *,void *,u32);
 extern u16 *GridPointer(u32,u32,u32,u32);
-extern u32 ReadTitleValue(const void *,u32,u32);
+extern u32 LoadWindowLabelTiles(const void *,u32,u32);
 extern void DrawTitleValue(u32,u16 *,u32,u32);
 extern void ClearRows(u32,u16 *,u16,u16);
 extern void FillRows(u32,u16 *,u16,u16,u16);
 extern void DrawBanner(void *,u16 *,u32,const u8 *,u16,u32);
 extern u32 CollectPreviewEntries(u32,u8 *,u8 *);
-extern u16 ProcessText(void *,void *,const u8 *,u8,u8);
+extern u16 DrawTextLine(void *,void *,const u8 *,u8,u8);
 extern void DrawPreview(s32,s32,u8,u8);
 extern u32 RequestTransition(u32,u16);
-extern void InitializeDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
-extern void ConfigureDialogChild(u32);
-extern u16 PollDialog(void);
+extern void StartDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
+extern void SetDialogBackKeys(u32);
+extern u16 UpdateDialog(void);
 extern void ClearDisplayRecord(void *,u32);
 
 /* State byte of the slot's 204-byte row. */
@@ -145,7 +145,7 @@ extern void ClearDisplayRecord(void *,u32);
         const struct PreviewDefinition *previews = gPreviewDefinitions; \
         const struct PreviewDefinition *preview = &previews[preview_ids[index]]; \
         text = gPreviewTexts[preview->text]; \
-        ProcessText(gPanelWorkspace->text_context, (void *)(tiles), text, preview->text >> 8, 1); \
+        DrawTextLine(gPanelWorkspace->text_context, (void *)(tiles), text, preview->text >> 8, 1); \
         DrawPreview(x, y, gPreviewDefinitions[preview_ids[index]].sprite, index); \
     }
 
@@ -185,9 +185,9 @@ void CoreRegion_0003C21C(u32 slot)
         gTransitionBank.inner_height = 7;
         zero = 0;
         CpuSet((const void *)&zero,(void *)0x06009960,0x01001900);
-        RenderTextLayout(gTransitionBank.layout,gTransitionBank.width,gTransitionBank.height,192,gTransitionBank.width,5,12);
-        FillTextRows(gTransitionBank.rows,22,14,192,22,1,10);
-        DrawTitleValue(0xc044, GridPointer(5,1,1,1), ReadTitleValue(gSaveImage,68,22), 1);
+        DrawWindowBorder(gTransitionBank.layout,gTransitionBank.width,gTransitionBank.height,192,gTransitionBank.width,5,12);
+        FillWindow(gTransitionBank.rows,22,14,192,22,1,10);
+        DrawTitleValue(0xc044, GridPointer(5,1,1,1), LoadWindowLabelTiles(gSaveImage,68,22), 1);
         text_flags = 0;
         variant = gPanelWorkspace->variant;
         text = gContentTexts[gPanelWorkspace->owner->content+717];
@@ -276,15 +276,15 @@ void CoreRegion_0003C21C(u32 slot)
             if (preview_count > 3)
                 DRAW_PREVIEW(3, 0x0600a6a0, 128, 88)
             text = gDefaultTexts[1];
-            ProcessText(gPanelWorkspace->text_context,(void *)0x0600a860,text,0,1);
+            DrawTextLine(gPanelWorkspace->text_context,(void *)0x0600a860,text,0,1);
             gTransitionBank.mode = 3;
             RequestTransition(5,2);
             SET_STATE(3)
             return;
         }
         DrawBanner((void *)0x06009960,GridPointer(5,1,1,2),selector,text,text_flags|203,22);
-        InitializeDialog(gPanelWorkspace->dialogue,gContentCategory,gContentIdentifier,data_03000990,data_030008B0,4,5,20,8,243);
-        ConfigureDialogChild(2);
+        StartDialog(gPanelWorkspace->dialogue,gContentCategory,gContentIdentifier,data_03000990,data_030008B0,4,5,20,8,243);
+        SetDialogBackKeys(2);
         SET_STATE(1)
         return;
     case 1:
@@ -294,7 +294,7 @@ void CoreRegion_0003C21C(u32 slot)
         SET_STATE(4)
         return;
     case 2:
-        if (PollDialog() != 0) {
+        if (UpdateDialog() != 0) {
             if (gInput.repeated & 1)
                 RequestService(105);
             SET_STATE(253)

@@ -15,7 +15,7 @@ typedef struct {
 } DisplayState;
 
 extern DisplayState data_030008B0;
-extern void func_08016A98(u16 *destination, u8 width, u8 height,
+extern void ClearTilemapRectangle(u16 *destination, u8 width, u8 height,
                            u16 value, u16 stride);
 
 void func_0806144C(u8 enabled)
@@ -24,9 +24,9 @@ void func_0806144C(u8 enabled)
 
     if (enabled) {
         destination = data_030008B0.tilemap + 0x58;
-        func_08016A98(destination, 3, 2, 0, 32);
+        ClearTilemapRectangle(destination, 3, 2, 0, 32);
     } else {
         destination = data_030008B0.tilemap + 0x153;
-        func_08016A98(destination, 5, 2, 0, 32);
+        ClearTilemapRectangle(destination, 5, 2, 0, 32);
     }
 }

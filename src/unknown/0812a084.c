@@ -36,7 +36,7 @@ extern void UpdateEditor(struct SaveNameContext *);
 extern void *GetEditorPage(struct SaveNameContext *);
 extern void CopyEditorPage(void *,void *,u32);
 extern void CopyEditorTiles(void *,void *,void *,u32);
-extern void ConfigureDisplay(void *,u32,u32,u32,u32,u32,u32,u32);
+extern void PlaceTextTiles(void *,u32,u32,u32,u32,u32,u32,u32);
 extern u32 PollEditorOpen(struct SaveNameContext *);
 extern void UpdateEditorInput(struct SaveNameContext *);
 extern void UpdateEditorSelection(struct SaveNameContext *);
@@ -47,7 +47,7 @@ extern void DrawEditorConfirmation(struct SaveNameContext *);
 extern u32 PollEditorClose(struct SaveNameContext *);
 extern void RestoreNameResource(u32);
 extern void RestoreDisplay(void);
-extern void ConfigureBackground(u32,u32,u32,u32,u32,void *,void *);
+extern void SetUpBackground(u32,u32,u32,u32,u32,void *,void *);
 u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameContext *context)
 {
     context->tick_flag=0;
@@ -106,7 +106,7 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         UpdateEditor(context);
         CopyEditorPage(GetEditorPage(context),(void *)0x06016300,(u8)context->page);
         CopyEditorTiles(GetEditorPage(context),context->buffer_large,(void *)0x0600a280,(u8)context->page);
-        ConfigureDisplay(DisplayA.data,2,4,21,6,32,276,11);
+        PlaceTextTiles(DisplayA.data,2,4,21,6,32,276,11);
         event->state=259;
         break;
     case 259:
@@ -144,8 +144,8 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         fill_b=0;
         BiosCpuSet(&fill_b,DisplayB.data,0x01000400);
         RestoreDisplay();
-        ConfigureBackground(2,1,0,0,0,(void *)0x06008000,(void *)0x0600e000);
-        ConfigureBackground(3,1,1,0,0,(void *)0x06008000,(void *)0x06005000);
+        SetUpBackground(2,1,0,0,0,(void *)0x06008000,(void *)0x0600e000);
+        SetUpBackground(3,1,1,0,0,(void *)0x06008000,(void *)0x06005000);
         context->caller[6]=1;
         event->state=3;
         break;

@@ -15,10 +15,10 @@ typedef struct {
 } Record080D8C58;
 
 extern void *func_080A880C(void *record);
-extern u8 func_0801CC18(u8 column, u8 row);
-extern void func_0801CA78(s16 first, s16 second, s16 third,
+extern u8 GetCellHeight(u8 column, u8 row);
+extern void CellToWorld(s16 first, s16 second, s16 third,
                          s16 *firstOutput, s16 *secondOutput, s16 *thirdOutput);
-extern void func_0801C984(s16 first, s16 second, s16 third,
+extern void WorldToScreen(s16 first, s16 second, s16 third,
                          s16 *firstOutput, s16 *secondOutput);
 
 /* 0x080D8C58..0x080D8CD2. */
@@ -35,7 +35,7 @@ void func_080D8C58(void *input, s16 *firstOutput, s16 *secondOutput)
 
     *column = record->coordinate_A;
     *row = record->coordinate_B;
-    value = func_0801CC18(*column, *row);
-    func_0801CA78(*column, value, *row, &intermediate[0], middle, last);
-    func_0801C984(intermediate[0], *middle, *last, firstOutput, secondOutput);
+    value = GetCellHeight(*column, *row);
+    CellToWorld(*column, value, *row, &intermediate[0], middle, last);
+    WorldToScreen(intermediate[0], *middle, *last, firstOutput, secondOutput);
 }

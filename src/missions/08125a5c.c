@@ -71,20 +71,20 @@ extern u8 data_06005000[];
 extern u8 data_06005800[];
 extern u8 data_06008000[];
 
-extern void func_0801E458(u8, u8, u8, s16, s16, void *, void *);
+extern void SetUpBackground(u8, u8, u8, s16, s16, void *, void *);
 extern u8 ReadGameFlag(u16 flag) __asm__("func_080C9540");
 extern void WriteGameFlag(u16 flag, u16 enabled) __asm__("func_080C9574");
 extern void *AllocateSceneTaskBytes(u32 size) __asm__("func_08121B64");
 extern void ReleaseSceneTaskAllocation(void *object) __asm__("func_08121B78");
 extern SceneDialogUnitView *ResolveSceneCommandActor(u8 unit_selector) __asm__("func_08125578");
 extern u8 ClassifyFlaggedUnitRule(void *object) __asm__("func_08125994");
-extern void InitializeManagedDialogObject(void *window, u8 id, u8 record_base_byte, void *first,
+extern void StartDialog(void *window, u8 id, u8 record_base_byte, void *first,
                           void *second, s32 x, s32 y, u32 width, u32 height,
-                          u32 tile) __asm__("func_0801174C");
-extern void SetActiveTextReferenceAndMode(void *object, u8 alternate) __asm__("func_080132B8");
-extern void SetMenuLayoutRequest(u8 first, u8 second, u8 enabled, u32 tile) __asm__("func_08013108");
-extern u16 StepManagedDialogWindow(void) __asm__("func_08011860");
-extern void DrawActiveNativeTextAttachment(void) __asm__("func_08011C60");
+                          u32 tile);
+extern void SetDialogUnitPortrait(void *object, u8 alternate);
+extern void SetDialogPortrait(u8 first, u8 second, u8 enabled, u32 tile);
+extern u16 UpdateDialog(void);
+extern void DrawDialogPortrait(void);
 
 /* With both packed_offsets at -3 or beyond, the object's facing picks the corner
  * (the switch at 0x08125BCE-0x08125C16). */
@@ -131,8 +131,8 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
         g_control_flags_03000940.bldcnt_hi = 0;
         g_control_flags_03000940.bldalpha_lo = 0;
         g_control_flags_03000940.bldalpha_hi = 0;
-        func_0801E458(2, 0, 0, 0, 0, data_06008000, data_06005800);
-        func_0801E458(3, 0, 0, 0, 0, data_06008000, data_06005000);
+        SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
+        SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
         if (ReadGameFlag(SCENE_DIALOG_SAVED_FIELD_FLAG)) {
             state->saved_field_2fc0_3 = g_state_02000000.unknown_2FC0_3;
             g_state_02000000.unknown_2FC0_3 = 0;
@@ -157,14 +157,14 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
         if (object) {
             record_base_byte += ClassifyFlaggedUnitRule(object);
             AdjustDialogOffsetsForUnitFacing(object, &x, &y);
-            InitializeManagedDialogObject(state->window, 3, record_base_byte, data_030008B0,
+            StartDialog(state->window, 3, record_base_byte, data_030008B0,
                           data_03000990, x, y, 0, 6, 0x240);
-            SetActiveTextReferenceAndMode(object, x == -2);
+            SetDialogUnitPortrait(object, x == -2);
         } else {
-            InitializeManagedDialogObject(state->window, 3, record_base_byte, data_030008B0,
+            StartDialog(state->window, 3, record_base_byte, data_030008B0,
                           data_03000990, x, y, 0, 6, 0x240);
             if (unit_selector < 2 || unit_selector > 0x80) {
-                SetActiveTextReferenceAndMode(0, x == -2);
+                SetDialogUnitPortrait(0, x == -2);
             } else {
                 const u8 *entry = g_table_085273D8[unit_selector];
                 u8 second;
@@ -173,14 +173,14 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
                 first = entry[0xB];
                 second = entry[0xC];
 
-                SetMenuLayoutRequest(first, second, x == -2, 0x4800);
+                SetDialogPortrait(first, second, x == -2, 0x4800);
             }
         }
         task->phase = SCENE_DIALOG_STEP_WINDOW;
         break;
     }
     case SCENE_DIALOG_STEP_WINDOW:
-        if (StepManagedDialogWindow()) {
+        if (UpdateDialog()) {
             if (ReadGameFlag(SCENE_DIALOG_SAVED_FIELD_FLAG)) {
                 g_state_02000000.unknown_2FC0_3 = state->saved_field_2fc0_3;
                 WriteGameFlag(SCENE_DIALOG_SAVED_FIELD_FLAG, 0);
@@ -189,7 +189,7 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
             state->timer = SCENE_DIALOG_RELEASE_TICKS;
             task->phase = SCENE_DIALOG_WAIT_RELEASE_DELAY;
         }
-        DrawActiveNativeTextAttachment();
+        DrawDialogPortrait();
         break;
     case SCENE_DIALOG_WAIT_RELEASE_DELAY:
         if (state->timer) {

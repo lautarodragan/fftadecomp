@@ -48,12 +48,12 @@ extern void *func_080D62CC(void **beam, Point080E6B10 *from,
                            u32 flags, void *parent);
 extern void *func_080D5DD4(const void *descriptor, u32 mode, s16 x, s16 y,
                            u32 id, u32 priority, u32 flags);
-extern void func_0801121C(void *object, s16 value);
+extern void SetSpriteRepeatCount(void *object, s16 value);
 extern void *func_080D4704(const void *descriptor, void *parent);
-extern u16 func_0801BB0C(s16 x, s16 y, u16 duration);
+extern u16 MoveCameraInFrames(s16 x, s16 y, u16 duration);
 extern void func_080D5C20(void *path);
 extern void *func_080D6530(void *path);
-extern void func_08011428(void *object);
+extern void RemoveSprite(void *object);
 extern u8 func_080D5F24(void **objects, u16 count);
 extern void *func_080D4774(void *overlay);
 extern void *func_081443FC(void *destination, const void *source, u32 bytes);
@@ -89,13 +89,13 @@ u32 RemainingBand43_000E6B10(void *parent, Command080E6B10 *command,
             break;
         work->beam = func_080D5DD4(data_084FBA40, 2, work->xs[0], work->ys[0],
                                    0x3E2, 6, 0);
-        func_0801121C(work->beam, 1);
+        SetSpriteRepeatCount(work->beam, 1);
         if (work->variant == 0)
             work->overlay = func_080D4704(data_08949764, parent);
         else
             work->overlay = func_080D4704(data_0894A384, parent);
         func_080DBDA0(work->target, &x, &y, &z);
-        func_0801BB0C(x - 0x78, y - 0x60, 0x3C);
+        MoveCameraInFrames(x - 0x78, y - 0x60, 0x3C);
         func_080D5C20(work->path);
         work->step = 0;
         command->state++;
@@ -115,7 +115,7 @@ u32 RemainingBand43_000E6B10(void *parent, Command080E6B10 *command,
         work->step++;
         work->path = func_080D6530(work->path);
         if (work->path == 0) {
-            func_08011428(work->beam);
+            RemoveSprite(work->beam);
             work->beam = 0;
             command->state++;
         }

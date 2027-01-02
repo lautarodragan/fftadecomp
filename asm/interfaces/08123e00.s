@@ -42,8 +42,6 @@
 .thumb_set WriteSceneSaveByte, 0x080c95c1
 .global gSceneClearRoutine
 .set gSceneClearRoutine, 0x0836d4b8
-.global gSceneContent
-.set gSceneContent, 0x020020d0
 .global gSceneObjectCell
 .set gSceneObjectCell, 0x0200f3ac
 .global gSceneRuntime

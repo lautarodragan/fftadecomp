@@ -40,9 +40,9 @@ typedef void (*MenuCallback)(void);
 
 extern u8 data_030008B0[];
 extern u8 data_03000990[];
-extern void func_08019A8C(const void *images, u16 count, void *a, void *b);
-extern void func_08013404(MenuCallback first, MenuCallback second);
-extern void func_08017D18(CursorState *cursor, u32 mode);
+extern void OpenHelpDialog(const void *images, u16 count, void *a, void *b);
+extern void SetDialogCallbacks(MenuCallback first, MenuCallback second);
+extern void SetListCursorFlags(CursorState *cursor, u32 mode);
 extern void func_08050D50(void);
 extern void func_08050DA0(void);
 
@@ -61,20 +61,20 @@ void func_0804F060(MenuState *state)
     CursorState *upper = &state->upper;
     CursorState *lower = &state->lower;
 
-    func_08019A8C(state->panel->image_data, state->panel->image_count,
+    OpenHelpDialog(state->panel->image_data, state->panel->image_count,
                   data_030008B0, data_03000990);
     switch (state->mode) {
     case 1:
     case 4:
     case 5:
-        func_08013404(func_08050D50, func_08050DA0);
+        SetDialogCallbacks(func_08050D50, func_08050DA0);
         break;
     }
     state->panel->palette = upper->flags;
     if (upper->y + upper->height <= 64) {
-        func_08017D18(upper, 0);
+        SetListCursorFlags(upper, 0);
     } else {
-        func_08017D18(upper, 1);
+        SetListCursorFlags(upper, 1);
     }
     prepare_cursor(lower);
 }

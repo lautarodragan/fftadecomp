@@ -8,8 +8,6 @@
 .set ScriptSequence, 0x083977dc
 .global create
 .thumb_set create, 0x080dcfe5
-.global depth
-.thumb_set depth, 0x08011059
 .global finish_models
 .thumb_set finish_models, 0x080d5f25
 .global model

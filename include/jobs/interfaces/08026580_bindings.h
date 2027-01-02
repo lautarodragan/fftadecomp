@@ -6,6 +6,6 @@ extern void CollectStageBytes(u16, u8 *);
 extern u32 GetJobProperty(u8, u8, u8);
 extern u32 SelectedPredicateOne(const void *);
 extern u32 SelectedPredicateTwo(const void *);
-extern u32 ContentMetric(const void *);
+extern u32 GetTextWidthInTiles(const void *);
 
 #endif

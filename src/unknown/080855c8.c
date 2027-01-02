@@ -72,9 +72,9 @@ typedef struct {
 
 extern Menu080855C8 *data_03002818;
 extern Renderer080855C8 data_030009E0[];
-extern void func_08017424(State08017424 *, u32, u32, u8, u8, u8, u8,
+extern void InitializeWindow(State08017424 *, u32, u32, u8, u8, u8, u8,
                           u16, u8, u16, u16, u8);
-extern void func_08016C90(State08017424 *, u8);
+extern void OpenWindow(State08017424 *, u8);
 
 void func_080855C8(u32 index, State08017424 *output,
                   const Input080855C8 *input, u8 first, u8 second)
@@ -88,10 +88,10 @@ void func_080855C8(u32 index, State08017424 *output,
         descriptor.second = second;
     }
     enabled = 1;
-    func_08017424(output, data_03002818->slots[index].first,
+    InitializeWindow(output, data_03002818->slots[index].first,
                   data_03002818->slots[index].second,
                   descriptor.first, descriptor.second, descriptor.width,
                   descriptor.height, descriptor.flags,
                   data_030009E0[renderer].stride, 5, enabled, 12);
-    func_08016C90(output, descriptor.appearance);
+    OpenWindow(output, descriptor.appearance);
 }

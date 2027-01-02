@@ -16,11 +16,11 @@ extern struct DisplayState display_state;
 extern u16 GetSelectedFlagMilestoneCount(void);
 extern void *AllocateBytes(u32 size);
 extern u8 GetGameFlag(u16 flag);
-extern u16 NormalizeMenuDescriptor(struct MenuDescriptor *);
-extern u16 GetTileOffset(u8 x,u8 y,u8 stride);
-extern void InitializeWindow(struct WindowState *,u8,u8,u8,u8,u16,u16,u16,u8);
-extern void ApplyWindowEdges(struct MenuDescriptor *,struct WindowState *,void *);
-extern void AnimateWindow(struct WindowState *,u8);
+extern u16 SizeWindowForText(struct MenuDescriptor *);
+extern u16 GetTilemapIndex(u8 x,u8 y,u8 stride);
+extern void InitializeWindowOnDefaultLayers(struct WindowState *,u8,u8,u8,u8,u16,u16,u16,u8);
+extern void SetUpWindowLabels(struct MenuDescriptor *,struct WindowState *,void *);
+extern void OpenWindow(struct WindowState *,u8);
 extern u32 RegisterMenuTask(void (*)(void *),void *);
 extern void MilestoneMenuCallback(void *);
 typedef char DescriptorLayout[sizeof(struct MenuDescriptor)==16?1:-1];
@@ -46,7 +46,7 @@ void InitializeMilestoneMenuWindow(struct MilestoneMenu *menu)
         if (*id == 26 && GetGameFlag(54)) continue;
         if (!GetGameFlag((u16)(*id + 767))) menu->enabled[index] = 0;
     }
-    NormalizeMenuDescriptor(descriptor);
+    SizeWindowForText(descriptor);
     list->x = descriptor->x;
     list->y = descriptor->y + 2;
     width = descriptor->width;
@@ -58,9 +58,9 @@ void InitializeMilestoneMenuWindow(struct MilestoneMenu *menu)
     menu->tiles = AllocateBytes(tile_bytes);
     clear_bytes((u8 *)menu->tiles,tile_bytes);
     list->buffer = menu->tiles;
-    list->display = display_state.tiles + GetTileOffset(list->x,list->y,32);
-    InitializeWindow(window,descriptor->x,descriptor->y,descriptor->width,descriptor->height,descriptor->format,5,1,12);
-    ApplyWindowEdges(descriptor,window,menu->parent->window_content);
-    AnimateWindow(window,descriptor->animation);
+    list->display = display_state.tiles + GetTilemapIndex(list->x,list->y,32);
+    InitializeWindowOnDefaultLayers(window,descriptor->x,descriptor->y,descriptor->width,descriptor->height,descriptor->format,5,1,12);
+    SetUpWindowLabels(descriptor,window,menu->parent->window_content);
+    OpenWindow(window,descriptor->animation);
     menu->task = RegisterMenuTask(MilestoneMenuCallback,menu);
 }

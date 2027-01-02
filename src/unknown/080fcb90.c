@@ -64,7 +64,7 @@ extern TaskNode *CreateActorLayer(void *,void *,void *,u8,TaskNode *);
 extern void LoadLayerResource(const void *,u8,u8,s16,s32,u32,u8);
 extern TaskNode *CreateDefinitionObject(u8,u8,u8,TaskNode *);
 extern void InitializeRamp(struct SequenceRamp *,u16,u16,u16);
-extern void ReadCurrentBytePair(u8 *,u8 *);
+extern void GetMapBackgrounds(u8 *,u8 *);
 extern u32 ReadLowDisplayMask(u8);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern u32 IsRampComplete(const struct SequenceRamp *);
@@ -148,7 +148,7 @@ s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEv
         LoadLayerResource(layer_resource,0,2,0,zero,zero,1);
         work->object=CreateDefinitionObject(0,0,0,parent);
         InitializeRamp(&work->ramp,0,24,32);
-        ReadCurrentBytePair(&first,&second);
+        GetMapBackgrounds(&first,&second);
         shadow=&gDisplayShadow;
         shadow->byte59=zero;
         shadow->byte58=zero;

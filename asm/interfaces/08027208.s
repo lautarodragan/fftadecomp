@@ -1,7 +1,7 @@
 .syntax unified
 .thumb
-.global AdjustAbilityListWidth
-.thumb_set AdjustAbilityListWidth, 0x08013aad
+.global GetWindowWidthForText
+.thumb_set GetWindowWidthForText, 0x08013aad
 .global BuildInventoryAbilityRows
 .thumb_set BuildInventoryAbilityRows, 0x08026b91
 .global BuildMappedAbilityRows

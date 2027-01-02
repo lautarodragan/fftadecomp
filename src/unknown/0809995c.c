@@ -26,9 +26,9 @@ typedef struct {
     s32 y : 16;
 } Position0809995C;
 
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
-extern u8 func_0801CC18(u8 column, u8 row);
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 
 /* Complete [0x0809995C, 0x08099A0C): 176 bytes, 80 instructions. */
 u8 func_0809995C(Context0809995C *context)
@@ -42,11 +42,11 @@ u8 func_0809995C(Context0809995C *context)
         return 0;
     if (position.x < 0 || position.y < 0 || position.x > 15 || position.y > 15)
         return 0;
-    if (!func_0801CC7C((u16)position.x, (u16)position.y))
+    if (!IsMapCell((u16)position.x, (u16)position.y))
         return 0;
-    if (!(func_0801CD08((u16)position.x, (u16)position.y) & 2))
+    if (!(GetCellFlags((u16)position.x, (u16)position.y) & 2))
         return 0;
-    if ((s8)func_0801CC18((u16)position.x, (u16)position.y) <= position.height)
+    if ((s8)GetCellHeight((u16)position.x, (u16)position.y) <= position.height)
         return 0;
     return 1;
 }

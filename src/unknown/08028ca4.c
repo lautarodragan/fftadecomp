@@ -32,10 +32,10 @@ struct SelectionWorkspace {
 };
 struct BattleModeRecord;
 extern void RestoreManagedBattleRecordMode(struct BattleModeRecord *, u8);
-extern void BuildManagedSelectionText(void *, u16, void *, void *);
+extern void OpenHelpDialog(void *, u16, void *, void *);
 /* Hook addresses are forwarded/stored here; their invocation ABI is opaque. */
-extern void RegisterManagedSelectionHooks(u32, u32);
-extern void RestoreManagedWidgetMode(struct ManagedWidget *, u8);
+extern void SetDialogCallbacks(u32, u32);
+extern void SetListCursorFlags(struct ManagedWidget *, u8);
 extern void WriteManagedEffectByte(u8);
 #define CURRENT_SELECTION (*(struct SelectionWorkspace **)ADDRESS_0200F438)
 
@@ -58,27 +58,27 @@ void PrepareManagedSelectionTransition(void *state)
     current = CURRENT_SELECTION;
     buffer = (void *)ADDRESS_02003CB0;
     current->text_buffer = buffer;
-    BuildManagedSelectionText(buffer, current->choice, (void *)ADDRESS_030008B0,
+    OpenHelpDialog(buffer, current->choice, (void *)ADDRESS_030008B0,
                               (void *)ADDRESS_03000990);
     mode = CURRENT_SELECTION->mode;
     switch (mode) {
     case 3:
-        RegisterManagedSelectionHooks(ADDRESS_08028BBD, ADDRESS_08028BDD);
+        SetDialogCallbacks(ADDRESS_08028BBD, ADDRESS_08028BDD);
         break;
     case 13:
     case 14:
     case 15:
-        RegisterManagedSelectionHooks(ADDRESS_08028C35, ADDRESS_08028C85);
+        SetDialogCallbacks(ADDRESS_08028C35, ADDRESS_08028C85);
         break;
     default:
-        RegisterManagedSelectionHooks(ADDRESS_08028B95, ADDRESS_08028BA9);
+        SetDialogCallbacks(ADDRESS_08028B95, ADDRESS_08028BA9);
         break;
     }
     CURRENT_SELECTION->saved_primary_mode = primary->flags;
     if (primary->y + primary->height <= 64)
-        RestoreManagedWidgetMode(primary, 0);
+        SetListCursorFlags(primary, 0);
     else
-        RestoreManagedWidgetMode(primary, 1);
+        SetListCursorFlags(primary, 1);
     if (secondary != 0) {
         if (secondary->x <= 224 && secondary->y <= 64)
             secondary->flags &= 251;

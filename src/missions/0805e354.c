@@ -6,9 +6,9 @@ u8 CoreFrontier_0005E354(void)
     switch (ReadPanelOutcome()) {
     case 1:
     case 2:
-        if (gGameContext.count==4) {
-            gGameContext.cursor=0;
-            gGameContext.count=3;
+        if (gTextContext.count==4) {
+            gTextContext.cursor=0;
+            gTextContext.count=3;
         }
         ClosePanel(5,1);
         SetSlotDisplay(0);
@@ -38,7 +38,7 @@ u8 CoreFrontier_0005E354(void)
                 state_byte=&gMissionContext->state;
                 goto state_one;
             case 0:
-                CloseMessage();
+                ContinueDialog();
                 ShowMessage(80);
                 gMissionContext->stage=1;
                 gMissionContext->continuation=10;
@@ -47,7 +47,7 @@ u8 CoreFrontier_0005E354(void)
                 goto store_state;
             case 1:
                 if (gKeys.pressed&3) {
-                    CloseMessage();
+                    ContinueDialog();
                     ShowMessage((u8)ResolveProgressChoiceCode(0));
                     gMissionContext->stage=2;
                     gMissionContext->continuation=10;
@@ -62,13 +62,13 @@ u8 CoreFrontier_0005E354(void)
         if (signed_index<=1) {
             gMissionContext->slot=index;
             SetParticipantSlot(gMissionContext->slot);
-            CloseMessage();
+            ContinueDialog();
             gMissionContext->continuation=11;
             state_byte=&gMissionContext->state;
             state_value=3;
         } else {
-            gGameContext.cursor=3;
-            gGameContext.count=4;
+            gTextContext.cursor=3;
+            gTextContext.count=4;
             ClosePanel(5,1);
             gMissionContext->continuation=12;
             state_byte=&gMissionContext->state;

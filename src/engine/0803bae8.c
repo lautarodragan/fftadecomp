@@ -120,15 +120,15 @@ extern void func_08037C84(u32 slot, void *resource, u32 renderer, u32 column,
                          u32 row, u8 mode, u32 kind, u32 enabled);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B950(u16 *destination, u16 tile, u16 width);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void func_0803D290(void);
 extern void func_08141540(u16 song_id);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
                          u16 count, u16 flags);
@@ -192,22 +192,22 @@ void func_0803BAE8(u32 index)
                       4, 0, 0, 0, 0, 0);
         func_0808B950(func_0808B8E4(4, 1, 0, 4), 0xC050,
                       data_030009E0[4].width);
-        func_08016344(data_030009E0[4].second_plane,
+        DrawWindowBorder(data_030009E0[4].second_plane,
             data_030009E0[4].width, data_030009E0[4].height,
             0xC0, data_030009E0[4].width, 5, 12);
-        func_08016560(data_030009E0[4].first_plane, 22, 14, 0xC0, 22, 1, 10);
+        FillWindow(data_030009E0[4].first_plane, 22, 14, 0xC0, 22, 1, 10);
         func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
-                      func_08018524(buffer, 0x3E, 0x12), 1);
+                      LoadWindowLabelTiles(buffer, 0x3E, 0x12), 1);
         if (data_0201F482) {
             func_08035678(0xC044, func_0808B8E4(4, 1, 17, 1),
-                          func_08018524(buffer, 0x44, 0x15), 1);
+                          LoadWindowLabelTiles(buffer, 0x44, 0x15), 1);
         }
         func_0803D290();
         if (found) {
             g_state_03002810->slots[index].state = 5;
         } else {
             func_08141540(0x65);
-            func_08015110(g_state_03002810->text_state, data_06009DE0,
+            DrawTextLine(g_state_03002810->text_state, data_06009DE0,
                           data_085668B0[39], 0, 1);
             func_0808B7C0(4, func_0808B8E4(4, 1, 1, 5), 0xEB, 16, 0xC000);
             /* The renderer is addressed through the index just stored:
@@ -243,11 +243,11 @@ void func_0803BAE8(u32 index)
         func_0803D290();
         func_08042148(index);
         func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
-                      func_08018524(buffer, 0x3E, 0x12), 1);
+                      LoadWindowLabelTiles(buffer, 0x3E, 0x12), 1);
         func_080372FC(0x26, 0x30, g_state_03002810->window->name, 0);
         if (data_0201F482) {
             func_08035678(0xC044, func_0808B8E4(4, 1, 17, 1),
-                          func_08018524(buffer, 0x44, 0x15), 1);
+                          LoadWindowLabelTiles(buffer, 0x44, 0x15), 1);
         }
         func_0808A604(4, 2);
         g_state_03002810->slots[index].state = 3;

@@ -17,13 +17,13 @@ struct MarkerCycleState {
  struct MarkerRecord second;
 };
 typedef char MarkerStride[(sizeof(struct MarkerRecord)==16)?1:-1];
-extern u8 gSelectionContext[];
-extern void DrawPositionedMarker(const struct MarkerRecord *record);
+extern u8 gTextContext[];
+extern void DrawCursorSprite(const struct MarkerRecord *record);
 /* Only the first marker's trailing halfword is the observed frame counter.
  * The same offset in the second marker remains uninterpreted. */
 void CoreRegion_0004F470(struct MarkerCycleState *state)
 {
- if(state->enabled && gSelectionContext[18]!=3) {
+ if(state->enabled && gTextContext[18]!=3) {
   int tick=state->first.trailing_state+1;
   state->first.trailing_state=tick;
   if((s16)tick>5) {
@@ -36,7 +36,7 @@ void CoreRegion_0004F470(struct MarkerCycleState *state)
    state->second.offset_x=offset;
    if((s16)offset<=-3) state->second.offset_x=0;
   }
-  DrawPositionedMarker(&state->first);
-  DrawPositionedMarker(&state->second);
+  DrawCursorSprite(&state->first);
+  DrawCursorSprite(&state->second);
  }
 }

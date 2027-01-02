@@ -46,7 +46,7 @@ typedef struct {
 
 extern void func_080076F4(MovementAxis *);
 extern u32 func_08007894(const void *);
-extern u8 func_0801CC18(u8, u8);
+extern u8 GetCellHeight(u8, u8);
 extern int func_08127380(MovementState *);
 extern void func_081277C8(MovementState *, s32 height);
 extern void func_0809A530(void *, u32);
@@ -91,7 +91,7 @@ u32 func_08127594(MovementState *state)
         state->tile_x = 0;
     if (state->tile_y < 0)
         state->tile_y = 0;
-    state->tile_height = func_0801CC18(state->tile_x, state->tile_y);
+    state->tile_height = GetCellHeight(state->tile_x, state->tile_y);
     height = state->tile_height * 16;
     if (state->entity->height == height) {
         if (update_facing(state))
@@ -104,7 +104,7 @@ u32 func_08127594(MovementState *state)
     done_x = func_08007894(&state->x);
     done_y = func_08007894(&state->y);
     if (done_x && done_y) {
-        state->entity->height = func_0801CC18(state->entity->x >> 5,
+        state->entity->height = GetCellHeight(state->entity->x >> 5,
                                            state->entity->y >> 5) * 16;
         func_0809A570(state->entity, 0, 0x100);
         state->owner->finished = 1;

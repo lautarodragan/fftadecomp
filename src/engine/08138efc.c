@@ -116,15 +116,15 @@ extern void func_08088DF0(Menu08138EFC *object,
                           u32 mode, u32 variant, u32 style, u32 option);
 extern u16 func_08088FEC(Menu08138EFC *object, u16 input);
 extern void func_08138DA4(Menu08138EFC *object, u32 mode);
-extern void func_0801174C(void *context, u8 kind, u16 selection,
+extern void StartDialog(void *context, u8 kind, u16 selection,
                           void *first, void *second, u32 field5, s32 field6,
                           u32 width, u32 height, u32 tile);
 extern u32 func_0813B0D4(u8 mode, void *data);
 extern void func_0813BC7C(u8 group);
 extern void func_08141570(s32 player_id, u16 song_id);
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
-extern void func_08013364(void);
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 extern void func_0813BB04(u8 mode, void *context);
 extern void func_0813839C(u8 steps, u8 phase);
 extern int func_08137C48(void);
@@ -324,17 +324,17 @@ void func_08138EFC(u8 index, u8 *state)
 
             if (data_030027D8->menu.cursor == 0) {
                 if (data_030027D8->has_slot0 && data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x25, data_03000990,
+                    StartDialog(buffer, 1, 0x25, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else if (data_030027D8->has_slot0
                            && !data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x20, data_03000990,
+                    StartDialog(buffer, 1, 0x20, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else if (!data_030027D8->has_slot0
                            && data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x25, data_03000990,
+                    StartDialog(buffer, 1, 0x25, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else {
@@ -351,17 +351,17 @@ void func_08138EFC(u8 index, u8 *state)
                 }
             } else {
                 if (data_030027D8->has_slot1 && data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x25, data_03000990,
+                    StartDialog(buffer, 1, 0x25, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else if (data_030027D8->has_slot1
                            && !data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x20, data_03000990,
+                    StartDialog(buffer, 1, 0x20, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else if (!data_030027D8->has_slot1
                            && data_030027D8->has_slot2) {
-                    func_0801174C(buffer, 1, 0x25, data_03000990,
+                    StartDialog(buffer, 1, 0x25, data_03000990,
                                   data_03000E80, 3, 2, 0x17, 4, 0x3A0);
                     *state = 17;
                 } else {
@@ -411,11 +411,11 @@ void func_08138EFC(u8 index, u8 *state)
          * lsrs #16 at 0x08139A0C-0x08139A10. */
         u16 choice;
 
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
-        choice = func_08013380();
+        choice = GetDialogChoice();
         if (choice == 0) {
-            func_08013364();
+            ContinueDialog();
             data_03000ED0.enabled = 0;
             func_0813BB04(data_030027D8->menu.cursor, &g_state_02000000);
             g_state_02000000.save_slot = data_030027D8->menu.cursor + 1;
@@ -427,7 +427,7 @@ void func_08138EFC(u8 index, u8 *state)
             data_0201C3CC = 9;
             *state = 14;
         } else {
-            func_08013364();
+            ContinueDialog();
             data_0201C3CC = 8;
             *state = 13;
         }
@@ -450,11 +450,11 @@ void func_08138EFC(u8 index, u8 *state)
             *state = data_0201C3CC;
         break;
     case 13:
-        if (func_08011860())
+        if (UpdateDialog())
             *state = data_0201C3CC;
         break;
     case 14:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         *state = 15;
         /* fallthrough */

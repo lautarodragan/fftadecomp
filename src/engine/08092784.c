@@ -170,11 +170,11 @@ extern u32 *func_08002830(void);
 extern void func_08004C40(void), func_08005028(void), func_08009FD0(void);
 extern void func_08009AFC(u16);
 extern u8 func_08009FBC(void);
-extern u16 func_0800A018(void), func_0800A024(void), func_08011860(void);
+extern u16 func_0800A018(void), func_0800A024(void), UpdateDialog(void);
 extern u32 func_0800A5C8(u32);
-extern s8 func_08013380(void);
-extern u8 func_0801CC18(u8,u8), func_0801CC7C(u8,u8), func_0801D8B8(void);
-extern void func_0801D624(u8,u8,u8),func_0801D918(void),func_0801D938(void);
+extern s8 GetDialogChoice(void);
+extern u8 GetCellHeight(u8,u8), IsMapCell(u8,u8), IsRangeOverlayReady(void);
+extern void MarkRangeCell(u8,u8,u8),RequestRangeRedraw(void),ClearRangeOverlay(void);
 extern void *func_08021854(void *,u32);
 extern u32 func_0802192C(void *,u32);
 extern void func_0802200C(void *);
@@ -704,28 +704,28 @@ u32 func_08092784(void *object, u16 first, u16 second)
         break;
     case 98:
         func_08141540(100);
-        func_0801D624(s->target_x, s->target_y, 2);
-        func_0801D918();
+        MarkRangeCell(s->target_x, s->target_y, 2);
+        RequestRangeRedraw();
         s->phase.current = 99;
         SAVE_STATE(); s->phase.current = 96;
-        MoveCamera(s->target_x * 32 + 16, func_0801CC18(s->target_x, s->target_y) << 4,
+        MoveCamera(s->target_x * 32 + 16, GetCellHeight(s->target_x, s->target_y) << 4,
                    s->target_y * 32 + 16);
         SAVE_STATE(); s->phase.current = 22;
         break;
     case 99: {
         s32 x, y;
 
-        if (!func_0801D8B8())
+        if (!IsRangeOverlayReady())
             break;
         for (y = 0; y < 16; y++)
             for (x = 0; x < 16; x++)
-                if (func_0801CC7C(x, y)) {
+                if (IsMapCell(x, y)) {
                     if (x == s->target_x && y == s->target_y)
-                        func_0801D624(x, y, 2);
+                        MarkRangeCell(x, y, 2);
                     else
-                        func_0801D624(x, y, 0);
+                        MarkRangeCell(x, y, 0);
                 }
-        func_0801D918();
+        RequestRangeRedraw();
         POP_STATE();
         break;
     }
@@ -1382,10 +1382,10 @@ u32 func_08092784(void *object, u16 first, u16 second)
         s->phase.current = 125;
         break;
     case 125:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         POP_STATE();
-        if (!func_08013380()) {
+        if (!GetDialogChoice()) {
             s->phase.current = 126;
             if (func_080C95A8(13)) {
                 SAVE_STATE(); s->phase.current = 52;
@@ -1518,7 +1518,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 88:
         if (second & 2)
             break;
-        MoveCamera(CURSOR_TILE->x * 32 + 16, func_0801CC18(CURSOR_TILE->x, CURSOR_TILE->y) << 4,
+        MoveCamera(CURSOR_TILE->x * 32 + 16, GetCellHeight(CURSOR_TILE->x, CURSOR_TILE->y) << 4,
                    CURSOR_TILE->y * 32 + 16);
         s->phase.current = 22;
         break;
@@ -2198,7 +2198,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         POP_STATE();
         break;
     case 79:
-        func_0801D938();
+        ClearRangeOverlay();
         s->phase.current = 80;
         break;
     case 80:

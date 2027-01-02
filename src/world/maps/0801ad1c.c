@@ -1,9 +1,11 @@
+/* 0x0801AD1C GetMapTilemap */
+/* 0x0801AD38 GetFrontCells */
 typedef unsigned char u8;
 typedef unsigned int u32;
 #define ADDRESS_020091A0 0x020091a0
 #define ADDRESS_0200D1A0 0x0200d1a0
 
-u8 *SelectMapArrangementBuffer(u32 bank)
+u8 *GetMapTilemap(u32 bank)
 {
     /* The retail selector tests the low byte, including for wider callers. */
     u8 selected_bank = (u8)bank;
@@ -13,7 +15,7 @@ u8 *SelectMapArrangementBuffer(u32 bank)
     return buffer;
 }
 
-u8 *SelectMapClippingBuffer(u32 bank)
+u8 *GetFrontCells(u32 bank)
 {
     u8 selected_bank = (u8)bank;
     u8 *buffer = (u8 *)ADDRESS_0200D1A0;

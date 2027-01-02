@@ -26,17 +26,17 @@ typedef struct {
 
 extern Resource08029864 data_030008B0;
 extern Resource08029864 data_03000990;
-extern void func_08017424(void *, u32, u32, u8, u8, u8, u8,
+extern void InitializeWindow(void *, u32, u32, u8, u8, u8, u8,
                           u16, u8, u16, u16, u8);
-extern void func_08016C90(void *, u8);
+extern void OpenWindow(void *, u8);
 
 /* Complete [0x08029864, 0x0802995C): 248 bytes, 111 instructions. */
 void func_08029864(State08029864 *state, u8 a, u8 b, u8 c,
                    u8 d, u8 e, u8 f, u8 g, u8 h, u8 i)
 {
-    func_08017424(state, data_030008B0.value, data_03000990.value,
+    InitializeWindow(state, data_030008B0.value, data_03000990.value,
                    a, b, 6, c, 0x800, 0x20, 13, 3, 11);
-    func_08016C90(state, 1);
+    OpenWindow(state, 1);
     state->value_108b = c;
     state->value_1085 = e;
     state->value_1086 = f;

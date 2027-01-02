@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
-extern void Call_08017AF4(u8 *, int, u32);
-extern void Call_08017FB0(u8 *, u32);
+extern void SetListRowPalette(u8 *, int, u32);
+extern void SetListCursorRow(u8 *, u32);
 extern void Call_080023D0(u8 *);
 extern void Call_08141540(u32);
 
@@ -17,7 +17,7 @@ u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
     if (keys & 128) {
         u8 *target = request + 56;
         row = *(s8 *)(row_control + 17);
-        Call_08017AF4(target, row, 255);
+        SetListRowPalette(target, row, 255);
         if (*(s8 *)(request + 9) > 1) Call_08141540(109);
         Call_080023D0(InputState);
         row = (u8)(row + 1);
@@ -26,7 +26,7 @@ u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
     } else if (keys & 64) {
         u8 *target = request + 56;
         row = *(s8 *)(row_control + 17);
-        Call_08017AF4(target, row, 255);
+        SetListRowPalette(target, row, 255);
         if (*(s8 *)(request + 9) > 1) Call_08141540(109);
         Call_080023D0(InputState);
         row = (u8)(row - 1);
@@ -39,11 +39,11 @@ u32 TaskConstructor45_00028708(u8 *input_request, u32 input_keys)
     if (changed) {
 apply:
         row = (u32)row << 24;
-        Call_08017FB0(row_control, (u32)row >> 24);
+        SetListCursorRow(row_control, (u32)row >> 24);
         {
             u8 *target = request + 56;
             row >>= 24;
-            Call_08017AF4(target, row, 11);
+            SetListRowPalette(target, row, 11);
         }
     }
     return 0;

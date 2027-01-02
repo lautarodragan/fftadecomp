@@ -20,14 +20,14 @@ typedef struct {
 
 extern const s8 *const data_08395544[];
 extern const u8 data_08395548[];
-extern u8 func_0801CC18(u8 x, u8 y);
-extern u8 func_0801CD7C(s16 x, s16 y);
-extern u8 func_0801CC7C(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
+extern u8 IsInsideGrid(s16 x, s16 y);
+extern u8 IsMapCell(u8 x, u8 y);
 
 u8 func_080D8708(u8 origin_x, u8 origin_y, CandidatePosition *output,
                  u8 pattern, u8 max_difference, u16 flags)
 {
-    u8 origin_height = func_0801CC18(origin_x, origin_y);
+    u8 origin_height = GetCellHeight(origin_x, origin_y);
     u8 count = 0;
     u8 i;
 
@@ -39,15 +39,15 @@ u8 func_080D8708(u8 origin_x, u8 origin_y, CandidatePosition *output,
         u16 y = origin_y + offset[1];
         u16 height;
 
-        if (!func_0801CD7C((s16)x, (s16)y)) {
+        if (!IsInsideGrid((s16)x, (s16)y)) {
             valid = 0;
         } else {
-            if (!func_0801CC7C((u8)x, (u8)y))
+            if (!IsMapCell((u8)x, (u8)y))
                 valid = 0;
             if (valid) {
                 s16 difference;
 
-                height = func_0801CC18((u8)x, (u8)y);
+                height = GetCellHeight((u8)x, (u8)y);
                 difference = origin_height - height;
                 if (difference < 0)
                     difference = -difference;

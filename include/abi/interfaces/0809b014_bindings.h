@@ -39,7 +39,7 @@ extern route_s32 RetailCall_08099c1c(void *node, route_s32 x, route_s32 y);
 extern route_u32 RetailCall_080c8240(void *unit);
 extern route_u32 RetailCall_080ca3ec(void *unit);
 extern route_u32 RetailCall_08142ab0(route_u32 numerator, route_u32 denominator);
-extern route_u32 RetailCall_0801cd08(route_u32 x, route_u32 y);
+extern route_u32 GetCellFlags(route_u32 x, route_u32 y);
 extern void RetailCall_08099840(void *context, RouteNodeVisitor visitor, struct RoutePendingQuery *query);
 extern route_u32 RetailCall_080cdadc(void *unit);
 extern route_u32 RetailCall_080cdb24(void *unit);

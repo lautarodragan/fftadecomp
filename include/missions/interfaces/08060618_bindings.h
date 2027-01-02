@@ -10,7 +10,7 @@ struct Surface {u8 prefix[16];void *buffer_a,*buffer_b;};
 extern struct Root *gRoot;extern struct Surface gSurface;extern void *gPending,*gOwner;extern u8 gSceneState,gDisplay[];extern void C_Callback(void*,u8*);
 extern void C_Initialize(struct Object*),C_Prepare(struct Object*),C_Consume(struct Object*),C_BeginScript(struct Object*),C_InitText(void*,u8),C_Effect(void*,u8),C_CloseMessage(void*),C_StopScript(void*),C_SetValue(struct Object*,s16),C_SetSelector(void*,s8),C_Transition(u8,u8),C_CpuSet(const void*,void*,u32),C_Free(void*),C_UpdateText(void*);
 extern u8 C_Ready(struct Object*),C_Poll(struct Object*),C_Choose(struct Object*),C_PollMessage(struct Object*),C_Random(void),C_Spawn(void(*)(void*,u8*),struct Object*);
-extern void *C_ScriptContext(void*),*C_Allocate(u32),*C_Copy(void*,const void*,u32);extern u32 C_ScriptReady(void*);extern u16 C_Index(void*,s8);
+extern void *C_ScriptContext(void*),*C_Allocate(u32),*C_Copy(void*,const void*,u32);extern u32 C_ScriptReady(void*);extern u16 GetListIndex(void*,s8);
 
 #define OFFSET(t,m) ((u32)&((t*)0)->m)
 typedef char object_script_offset[(OFFSET(struct Object,script)==12)?1:-1];

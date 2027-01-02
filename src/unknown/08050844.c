@@ -4,7 +4,7 @@ extern void ResetInputState(void *);
 extern void PageMenu(void *,u32);
 extern void ClearSelection(void *,u32);
 extern void PlaySound(u32);
-extern void SetCursor(void *,u32);
+extern void SetListCursorRow(void *,u32);
 extern void UpdateSelectionStyle(void *,u32,u32);
 typedef signed char s8;
 
@@ -22,7 +22,7 @@ void HandleWrappedMenuInput(u8 *menu,u16 direction,u16 modifier)
   if(menu[10]>1)PlaySound(109);
   selected++;
   if(selected>=menu[10])selected=0;
-  SetCursor(cursor,(u8)selected);
+  SetListCursorRow(cursor,(u8)selected);
   update=1;
  }else if(direction&64){
   ResetInputState(gInputState);
@@ -35,7 +35,7 @@ void HandleWrappedMenuInput(u8 *menu,u16 direction,u16 modifier)
   update=1;
  }
  if(update!=0){
-  SetCursor(cursor,(u8)selected);
+  SetListCursorRow(cursor,(u8)selected);
   UpdateSelectionStyle(menu,(u8)selected,0);
  }
 }

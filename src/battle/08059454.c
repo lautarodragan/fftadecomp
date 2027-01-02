@@ -148,34 +148,34 @@ extern u8 g_control_flags_03000940[];
 
 extern void func_080592D0(void *store);
 extern void func_0805AD30(void *state);
-extern void func_08017E80(void *object);
-extern void func_08017F04(void *object);
+extern void DrawListCursor(void *object);
+extern void DrawScrollArrows(void *object);
 extern void func_0805ABB0(void);
 extern void func_08058D40(u8 index, u8 *state);
 extern void func_0805ADA4(u8 index, u8 *state);
 
 extern void func_08006ADC(Table *tasks, u8 index, u32 callback);
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
-extern void func_08013390(void *object);
-extern void func_08013434(void);
-extern void func_08015D58(void *window, void (*draw)(void *),
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void SetCurrentDialog(void *object);
+extern void SaveFullRowsBehindDialog(void);
+extern void InitializeMenuCursors(void *window, void (*draw)(void *),
                           void (*cursor)(void *));
-extern void func_08016210(void *window, const void *content, u16 first,
+extern void InitializeMenuListForWindow(void *window, const void *content, u16 first,
                           u16 second);
-extern void func_08016234(void *window);
-extern u8 func_08017180(void *window);
-extern void func_08017AD8(MenuList *list);
-extern void func_08017AF4(MenuList *list, s8 row, u8 value);
-extern u16 func_08017B50(MenuList *list);
-extern u16 func_08017B68(MenuList *list, s8 row);
-extern void func_08017D18(MenuControls *controls, u8 mask);
-extern void func_08017E28(void *cursor);
-extern void func_08017FB0(MenuControls *controls, u8 row);
+extern void UpdateMenuCursors(void *window);
+extern u8 UpdateWindow(void *window);
+extern void RedrawList(MenuList *list);
+extern void SetListRowPalette(MenuList *list, s8 row, u8 value);
+extern u16 CountVisibleListRows(MenuList *list);
+extern u16 GetListIndex(MenuList *list, s8 row);
+extern void SetListCursorFlags(MenuControls *controls, u8 mask);
+extern void UpdateScrollArrowFlags(void *cursor);
+extern void SetListCursorRow(MenuControls *controls, u8 row);
 extern void func_08017FBC(MenuControls *controls, u32 direction);
-extern void func_08019A8C(void *context, u16 value, void *first,
+extern void OpenHelpDialog(void *context, u16 value, void *first,
                           void *second);
-extern void func_08019AE4(void *context, u16 value, void *first,
+extern void OpenHelpDialogAtRow(void *context, u16 value, void *first,
                           void *second, u8 mode);
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
@@ -187,7 +187,7 @@ extern void func_08029F7C(void *menu, u8 flags, MenuCallback scroll,
                           u8 action_count);
 extern void func_0802A1FC(void *window, u8 a, u8 b, u8 c, u8 d, u16 value,
                           u8 selection);
-extern void func_0802A290(void *window, u8 appearance);
+extern void CloseMenu(void *window, u8 appearance);
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern void func_0802A370(u8 x, u8 y, u8 width, u8 height);
 extern void func_0802B108(MenuList *list);
@@ -242,7 +242,7 @@ extern void *func_081443FC(void *destination, const void *source,
     {                                                                       \
         (list)->position = data_0200F428->saved_scroll;                     \
         item = data_0200F428->saved_scroll;                                 \
-        for (i = 0; i < func_08017B50(list); i++) {                         \
+        for (i = 0; i < CountVisibleListRows(list); i++) {                         \
             if (g_state_02000000.templates[item].name)                      \
                 func_0805C3D4(func_080CCB68(item), list, i, 0);     \
             else if (g_state_02000000.templates[item].unknown_04)           \
@@ -295,16 +295,16 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x15:
     case 0x16:
-        if (func_08017180(data_0200F428->window)) {
+        if (UpdateWindow(data_0200F428->window)) {
             func_0802B460(&data_030008B0, 0x18, 1);
-            func_08016210(data_0200F428->window, data_0200F428->content,
+            InitializeMenuListForWindow(data_0200F428->window, data_0200F428->content,
                           (data_0600C000 - data_030008B0.tiles) / 32, 0x14);
             DRAW_UNIT_LIST(&data_0200F428->list);
-            func_08017AD8(&data_0200F428->list);
-            func_08015D58(data_0200F428->window, func_08017E80, func_08017F04);
-            func_08017FB0(&data_0200F428->controls,
+            RedrawList(&data_0200F428->list);
+            InitializeMenuCursors(data_0200F428->window, DrawListCursor, DrawScrollArrows);
+            SetListCursorRow(&data_0200F428->controls,
                           data_0200F428->saved_selection);
-            func_08017AF4(&data_0200F428->list,
+            SetListRowPalette(&data_0200F428->list,
                           CURSOR_ROW(&data_0200F428->controls), 11);
             func_0805C4BC(g_state_02000000.templates[data_0200F428->unit].level, 1);
             *state = 0x64;
@@ -323,7 +323,7 @@ void func_08059454(u8 index, u8 *state)
              * src/0805AB34.c and src/0805AAA8.c read them. */
             MenuControls *controls = &data_0200F428->controls;
 
-            data_0200F428->unit = func_08017B68(&data_0200F428->list, controls->row);
+            data_0200F428->unit = GetListIndex(&data_0200F428->list, controls->row);
         }
         func_080593E0(data_0200F428->unit);
         *state = 0x18;
@@ -340,11 +340,11 @@ void func_08059454(u8 index, u8 *state)
             func_0805AB34(state);
         } else if (data_03000000.pressed & 4) {
             func_0802A2C0(2, 2, 0x1A, 6);
-            func_08013390(data_0200F428);
+            SetCurrentDialog(data_0200F428);
             if (g_state_02000000.templates[data_0200F428->unit].name == 0)
-                func_08019A8C(data_0200F428, 0x25, &data_030008B0, &data_03000990);
+                OpenHelpDialog(data_0200F428, 0x25, &data_030008B0, &data_03000990);
             else
-                func_08019A8C(data_0200F428,
+                OpenHelpDialog(data_0200F428,
                               func_080C8570(func_080CCAD8(data_0200F428->unit),
                                             func_080CCAD8(data_0200F428->unit), 0)
                                   + 0x247,
@@ -357,10 +357,10 @@ void func_08059454(u8 index, u8 *state)
                    && (data_03000000.repeated & 0x40)) {
             if (data_0200F428->saved_scroll == 0) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 0) {
-                    func_08017AF4(&data_0200F428->list,
+                    SetListRowPalette(&data_0200F428->list,
                                   CURSOR_ROW(&data_0200F428->controls), 0xFF);
-                    func_08017AF4(&data_0200F428->list, 0, 11);
-                    func_08017FB0(&data_0200F428->controls, 0);
+                    SetListRowPalette(&data_0200F428->list, 0, 11);
+                    SetListCursorRow(&data_0200F428->controls, 0);
                     func_08017FBC(&data_0200F428->controls, 0x40);
                     func_08141540(0x6D);
                     func_0805AAA8();
@@ -382,8 +382,8 @@ void func_08059454(u8 index, u8 *state)
                                                   * (data_0200F428->list.columns << 2)) >> 1));
                 func_0802B108(&data_0200F428->list);
                 DRAW_UNIT_LIST(&data_0200F428->list);
-                func_08017AD8(&data_0200F428->list);
-                func_08017AF4(&data_0200F428->list,
+                RedrawList(&data_0200F428->list);
+                SetListRowPalette(&data_0200F428->list,
                               CURSOR_ROW(&data_0200F428->controls), 11);
                 func_0805AAA8();
                 func_08141540(0x6D);
@@ -392,10 +392,10 @@ void func_08059454(u8 index, u8 *state)
                    && (data_03000000.repeated & 0x80)) {
             if (data_0200F428->saved_scroll == 13) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 6) {
-                    func_08017AF4(&data_0200F428->list,
+                    SetListRowPalette(&data_0200F428->list,
                                   CURSOR_ROW(&data_0200F428->controls), 0xFF);
-                    func_08017AF4(&data_0200F428->list, 6, 11);
-                    func_08017FB0(&data_0200F428->controls, 6);
+                    SetListRowPalette(&data_0200F428->list, 6, 11);
+                    SetListCursorRow(&data_0200F428->controls, 6);
                     func_08017FBC(&data_0200F428->controls, 0x80);
                     func_08141540(0x6D);
                     func_0805AAA8();
@@ -413,14 +413,14 @@ void func_08059454(u8 index, u8 *state)
                                                   * (data_0200F428->list.columns << 2)) >> 1));
                 func_0802B108(&data_0200F428->list);
                 DRAW_UNIT_LIST(&data_0200F428->list);
-                func_08017AD8(&data_0200F428->list);
-                func_08017AF4(&data_0200F428->list,
+                RedrawList(&data_0200F428->list);
+                SetListRowPalette(&data_0200F428->list,
                               CURSOR_ROW(&data_0200F428->controls), 11);
                 func_0805AAA8();
                 func_08141540(0x6D);
             }
         } else {
-            func_08017D18(&data_0200F428->controls, 3);
+            SetListCursorFlags(&data_0200F428->controls, 3);
             func_08029F7C(data_0200F428->window, 0x80,
                           (MenuCallback)func_0805ABB0, 0,
                           data_0200F428->actions, 1);
@@ -432,7 +432,7 @@ void func_08059454(u8 index, u8 *state)
                  * case 64). */
                 MenuControls *controls = &data_0200F428->controls;
 
-                item = func_08017B68(&data_0200F428->list, controls->row);
+                item = GetListIndex(&data_0200F428->list, controls->row);
             }
             if (data_0200F428->unit != item) {
                 func_080593E0(item);
@@ -449,29 +449,29 @@ void func_08059454(u8 index, u8 *state)
                 }
             }
         }
-        func_08017E28(data_0200F428->cursor);
-        func_08016234(data_0200F428->window);
+        UpdateScrollArrowFlags(data_0200F428->cursor);
+        UpdateMenuCursors(data_0200F428->window);
         break;
     case 0x28:
         data_0200F428->saved_next = data_0200F428->next;
-        func_0802A290(data_0200F428->window, 1);
+        CloseMenu(data_0200F428->window, 1);
         *state = 0x78;
         data_0200F428->next = 0x29;
         break;
     case 0x29:
-        if (func_08017180(data_0200F428->window)) {
+        if (UpdateWindow(data_0200F428->window)) {
             func_0802B2E8(&data_030008B0, 0x18, 1, 3, 2);
             func_0802A370(0, 0, 0, 0);
             *state = data_0200F428->saved_next;
         }
         break;
     case 0x2C:
-        func_0802A290(data_0200F428->window, 1);
+        CloseMenu(data_0200F428->window, 1);
         *state = 0x78;
         data_0200F428->next = 0x2D;
         break;
     case 0x2D:
-        if (func_08017180(data_0200F428->window)) {
+        if (UpdateWindow(data_0200F428->window)) {
             func_0802B2E8(&data_030008B0, 0x18, 1, 3, 2);
             func_0802B59C(data_0200F428->message, 0);
             func_0802B53C(data_0200F428->message, 1);
@@ -504,18 +504,18 @@ void func_08059454(u8 index, u8 *state)
         *state = 0x3F;
         break;
     case 0x3F:
-        if (func_08017180(data_0200F428->options_window)) {
-            func_08016210(data_0200F428->options_window,
+        if (UpdateWindow(data_0200F428->options_window)) {
+            InitializeMenuListForWindow(data_0200F428->options_window,
                           data_0200F428->options_content,
                           (data_0600D800 - data_030008B0.tiles) / 32, 2);
             /* The row counter is item again (r6, 0x0805A3A4). */
-            for (item = 0; item < func_08017B50(&data_0200F428->options_list); item++)
+            for (item = 0; item < CountVisibleListRows(&data_0200F428->options_list); item++)
                 func_0805C3D4(g_table_085567F0[item + 39],
                               &data_0200F428->options_list, item, 0);
-            func_08017AD8(&data_0200F428->options_list);
-            func_08015D58(data_0200F428->options_window, func_08017E80, 0);
-            func_08017D18(&data_0200F428->options_controls, 3);
-            func_08017AF4(&data_0200F428->options_list, 0, 11);
+            RedrawList(&data_0200F428->options_list);
+            InitializeMenuCursors(data_0200F428->options_window, DrawListCursor, 0);
+            SetListCursorFlags(&data_0200F428->options_controls, 3);
+            SetListRowPalette(&data_0200F428->options_list, 0, 11);
             data_0200F428->actions[0].buttons = 2;
             data_0200F428->actions[0].callback = func_080592D0;
             data_0200F428->actions[0].argument = &data_0200F428->store;
@@ -530,34 +530,34 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x40:
         if (data_03000000.pressed & 4) {
-            func_08019AE4(data_0200F428,
+            OpenHelpDialogAtRow(data_0200F428,
                           data_0852A13E[data_0839382C[CURSOR_ROW(&data_0200F428->options_controls)]],
                           &data_030008B0, &data_03000990, 2);
-            func_08013390(data_0200F428);
-            func_08013434();
+            SetCurrentDialog(data_0200F428);
+            SaveFullRowsBehindDialog();
             data_0200F428->resume = 0x40;
             *state = 0xC8;
         } else {
             func_08029F7C(data_0200F428->options_window, 0x80, 0, 0,
                           data_0200F428->actions, 2);
         }
-        func_08016234(data_0200F428->options_window);
+        UpdateMenuCursors(data_0200F428->options_window);
         break;
     case 0x41:
-        func_0802A290(data_0200F428->options_window, 0);
+        CloseMenu(data_0200F428->options_window, 0);
         *state = 0x42;
         break;
     case 0x42:
-        if (func_08017180(data_0200F428->options_window))
+        if (UpdateWindow(data_0200F428->options_window))
             *state = data_0200F428->next;
         break;
     case 0x43:
-        func_0802A290(data_0200F428->options_window, 0);
+        CloseMenu(data_0200F428->options_window, 0);
         func_0802B53C(data_0200F428->message, 6);
         *state = 0x44;
         break;
     case 0x44:
-        if (func_08017180(data_0200F428->options_window)
+        if (UpdateWindow(data_0200F428->options_window)
             && func_0802B548(data_0200F428->message) == 0)
             *state = data_0200F428->next;
         break;
@@ -593,7 +593,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x52:
         if (func_0802B548(data_0200F428->message) == 5) {
-            if (func_08013380() == 0) {
+            if (GetDialogChoice() == 0) {
                 func_0802B53C(data_0200F428->message, 4);
                 func_0802B554(data_0200F428->message, 0x96);
                 func_080CC510(data_0200F428->unit);
@@ -652,16 +652,16 @@ void func_08059454(u8 index, u8 *state)
             *state = data_0200F428->next;
         break;
     case 0xB4:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             REG_DISPCNT &= ~0x2000;
             func_0802A2C0(0, 0, 0, 0);
-            func_08013390(data_0200F428->message);
+            SetCurrentDialog(data_0200F428->message);
             *state = data_0200F428->resume;
         }
         break;
     case 0xC8:
-        if (func_08011860()) {
-            func_08013390(data_0200F428->message);
+        if (UpdateDialog()) {
+            SetCurrentDialog(data_0200F428->message);
             *state = data_0200F428->resume;
         }
         break;

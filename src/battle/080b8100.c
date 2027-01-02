@@ -45,7 +45,7 @@ typedef struct {
 
 typedef void (*RosterMenuBufferInitializer)(void *destination, u32 size);
 extern RosterMenuBufferInitializer const gRosterMenuClearCallbacks[] __asm__("g_callbacks_0836D4B8");
-extern RosterMenuSortState gRosterMenuSortState __asm__("g_state_020020D0");
+extern RosterMenuSortState gTextContext;
 extern RosterMenuUnitView gRosterMenuUnits[] __asm__("g_state_02000080");
 extern const u8 gRosterMenuDisplayResource0[] __asm__("data_08391670");
 extern const u8 gRosterMenuDisplayResource1[] __asm__("data_0839167E");
@@ -91,7 +91,7 @@ RosterUnitSelectionMenu *CreateRosterUnitSelectionMenu(void *parent, RosterMenuU
     }
     menu->count = accepted;
     order = AllocateGlobalPoolBytes(ROSTER_MENU_UNIT_CAPACITY);
-    BuildRosterUnitOrder(gRosterMenuSortState.selection, order);
+    BuildRosterUnitOrder(gTextContext.selection, order);
     prefix = 0;
     for (i = 0; i < ROSTER_MENU_UNIT_CAPACITY && order[i] != 0xff; i++) {
         for (j = prefix; j < menu->count; j++) {

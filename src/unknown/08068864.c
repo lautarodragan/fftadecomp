@@ -24,14 +24,14 @@ typedef struct {
     Label08068864 second_label;
 } Object08068864;
 
-extern void func_08016234(void *);
+extern void UpdateMenuCursors(void *);
 extern void func_08068548(Object08068864 *);
-extern void func_08017FE8(Label08068864 *);
+extern void DrawCursorSprite(Label08068864 *);
 
 /* 0x08068864..0x080688D0: 108 bytes, 50 instructions. */
 void func_08068864(Object08068864 *object)
 {
-    func_08016234(object->renderer);
+    UpdateMenuCursors(object->renderer);
     if (object->active) {
         func_08068548(object);
         if (++object->first_label.ticks > 5) {
@@ -41,7 +41,7 @@ void func_08068864(Object08068864 *object)
             if (--object->second_label.frame <= -3)
                 object->second_label.frame = 0;
         }
-        func_08017FE8(&object->first_label);
-        func_08017FE8(&object->second_label);
+        DrawCursorSprite(&object->first_label);
+        DrawCursorSprite(&object->second_label);
     }
 }

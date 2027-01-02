@@ -15,7 +15,7 @@ struct LiveSelection { u32 selected_word; u8 unknown_04[12]; u8 option_a; u8 opt
 typedef char TableOffset[(unsigned)&((struct SelectionFrame *)0)->selection_words==0x11ac?1:-1];
 typedef char ChosenOffset[(unsigned)&((struct SelectionFrame *)0)->selected_word==0x1450?1:-1];
 extern u32 gSelectionFrameAddress;
-extern struct LiveSelection gLiveSelection;
+extern struct LiveSelection gTextContext;
 extern u8 gSelectionPanel[];
 extern u32 ReadSelectionKind(void);
 extern s16 ReadSelectionIndex(void);
@@ -37,10 +37,10 @@ int ApplySceneSelectionOptions(u8 option_a, u8 option_b, u8 option_c)
         u32 *destination = &frame->selected_word;
         u32 selected = frame->selection_words[index];
         *destination = selected;
-        gLiveSelection.selected_word = selected;
-        gLiveSelection.option_a = option_a;
-        gLiveSelection.option_b = option_b;
-        gLiveSelection.option_c = option_c;
+        gTextContext.selected_word = selected;
+        gTextContext.option_a = option_a;
+        gTextContext.option_b = option_b;
+        gTextContext.option_c = option_c;
         UpdateSelectionPanel(gSelectionPanel, 0, 0, 20, 17, 0);
         ((struct SelectionFrame *)*reference)->action = 5;
         ((struct SelectionFrame *)*reference)->state = 19;

@@ -48,7 +48,7 @@ extern void *CreateDefinitionRecordTask(void *object, u8 *result, u8 mode, s8 ev
 extern void *CreateDefinitionResourceObject(const void *, int, int, int, int, int, int, int) __asm__("func_080D5CC0");
 extern void RequestRecordCoordinateCommand(void *, u8) __asm__("func_080DD2C8");
 extern void *CreateDefinitionStageTask(const void *, u8, u16, u16, void *) __asm__("func_080DFD8C");
-extern void *PollAndReleaseDefinitionObject(void *) __asm__("func_08011484");
+extern void *RemoveSpriteIfFinished(void *);
 extern void *ReleaseTaskIfStateTwo(void *) __asm__("func_080DBA5C");
 extern void ApplyRecordActorActionOverride(void *, s8) __asm__("func_080DDDA0");
 
@@ -124,7 +124,7 @@ u32 StepTemporaryFacingMarkerEffect(void *task, Descriptor080DF14C *descriptor, 
         }
         break;
     case FACING_MARKER_WAIT_OBJECTS:
-        payload->marker = PollAndReleaseDefinitionObject(payload->marker);
+        payload->marker = RemoveSpriteIfFinished(payload->marker);
         if (payload->marker != 0)
             break;
         payload->child = ReleaseTaskIfStateTwo(payload->child);

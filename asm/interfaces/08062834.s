@@ -10,5 +10,3 @@
 .thumb_set StoreSelectedValue, 0x0806603d
 .global controller
 .set controller, 0x0200f450
-.global transaction
-.set transaction, 0x020020d0

@@ -27,7 +27,7 @@ typedef struct __attribute__((packed, aligned(4))) {
 } GridState;
 
 extern GridState *data_03002818;
-extern u8 g_state_020020D0[];
+extern u8 gTextContext[];
 extern void func_08072130(int selection, u8 *availability);
 extern void func_08071378(void);
 extern void func_080725B8(int selection);
@@ -54,7 +54,7 @@ void func_08072B74(int preserve_selection)
     }
 
     if (preserve_selection == 0) {
-        func_08072130(g_state_020020D0[0x14], data_03002818->availability);
+        func_08072130(gTextContext[0x14], data_03002818->availability);
         func_08071378();
         func_080725B8(0);
     }

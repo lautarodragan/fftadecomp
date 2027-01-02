@@ -74,7 +74,7 @@ extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
  * by the saved entries; they do not assert historical nominal declarations. */
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
 extern u32 func_080035A8(u8);
 extern void func_08003620(u8);
@@ -146,7 +146,7 @@ u32 func_08109EC0(void *task, Descriptor08109EC0 *descriptor,
         descriptor->phase++;
         break;
     case 0x102:
-        payload->graphic_task = func_08011484(payload->graphic_task);
+        payload->graphic_task = RemoveSpriteIfFinished(payload->graphic_task);
         if (payload->graphic_task != 0)
             break;
         func_080D73AC(data_088F5AFC, 0, 2, payload->x,

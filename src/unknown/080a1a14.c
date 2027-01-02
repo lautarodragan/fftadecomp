@@ -48,8 +48,8 @@ extern void func_0809836C(Object080A1A14 *object, u16 action, s8 direction,
                           u16 option);
 extern s32 func_08099C34(Object080A1A14 *object);
 extern void func_08141520(u16 sound);
-extern void func_0801E6F0(s16 *x, s16 *y);
-extern void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
+extern void GetCamera(s16 *x, s16 *y);
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
                           s16 *screen_z);
 
 /* An inlined copy of func_080A83A4 (src/080A83A4.c). */
@@ -112,8 +112,8 @@ u32 func_080A1A14(State080A1A14 *state)
             break;
         func_08141520(0x80);
         position = &state->position;
-        func_0801E6F0(&camera.x, &camera.y);
-        func_0801C918(position->x, position->y, position->z,
+        GetCamera(&camera.x, &camera.y);
+        WorldToMap(position->x, position->y, position->z,
                       &screen.x, &screen.y, &screen.z);
         left = camera.x + 0x18;
         right = camera.x + 0xD8;

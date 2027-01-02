@@ -71,10 +71,10 @@ typedef struct {
 
 extern MenuInput data_03000000;
 extern MenuState *g_state_03002810;
-extern u16 func_08017B68(MenuList *list, u32 row);
-extern u16 func_08017B50(MenuList *list);
-extern void func_08017AF4(MenuList *list, u32 row, u32 value);
-extern u8 func_08017A90(MenuList *list, u16 direction);
+extern u16 GetListIndex(MenuList *list, u32 row);
+extern u16 CountVisibleListRows(MenuList *list);
+extern void SetListRowPalette(MenuList *list, u32 row, u32 value);
+extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void func_08037FB0(u32 index);
 extern void func_08085374(void);
 extern void func_08141540(u32 sound);
@@ -89,7 +89,7 @@ u32 func_080415EC(u32 index)
     {
         MenuData *choices = g_state_03002810->slots[index].choices;
         MenuCursor *cursor = (MenuCursor *)(index * sizeof(MenuSlot) + (u32)g_state_03002810 + 0x9EC);
-        u16 row = func_08017B68(&g_state_03002810->slots[index].list, (s8)cursor->row);
+        u16 row = GetListIndex(&g_state_03002810->slots[index].list, (s8)cursor->row);
 
         if (choices->items[row].flags)
         {
@@ -123,16 +123,16 @@ u32 func_080415EC(u32 index)
         oldRow = ((MenuCursor *)(index * sizeof(MenuSlot) +
             (u8 *)g_state_03002810 + 0x9EC))->row;
         row = oldRow + 1;
-        if (row < func_08017B50(&g_state_03002810->slots[index].list))
+        if (row < CountVisibleListRows(&g_state_03002810->slots[index].list))
         {
             func_08141540(0x6D);
-            func_08017AF4(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
+            SetListRowPalette(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
             func_080412D0(index, 0x80, row, 0);
         }
-        else if (func_08017A90(&g_state_03002810->slots[index].list, 0x80))
+        else if (CanScrollList(&g_state_03002810->slots[index].list, 0x80))
         {
             func_08141540(0x6D);
-            func_08017AF4(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
+            SetListRowPalette(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
             func_080412D0(index, 0x80, row, 1);
             return 4;
         }
@@ -149,10 +149,10 @@ u32 func_080415EC(u32 index)
             (u8 *)g_state_03002810 + 0x9EC))->row;
         if (row < 0)
         {
-            if (func_08017A90(&g_state_03002810->slots[index].list, 0x40))
+            if (CanScrollList(&g_state_03002810->slots[index].list, 0x40))
             {
                 func_08141540(0x6D);
-                func_08017AF4(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
+                SetListRowPalette(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
                 func_080412D0(index, 0x40, row, 1);
                 return 4;
             }
@@ -160,7 +160,7 @@ u32 func_080415EC(u32 index)
         else
         {
             func_08141540(0x6D);
-            func_08017AF4(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
+            SetListRowPalette(&g_state_03002810->slots[index].list, (s8)oldRow, 12);
             func_080412D0(index, 0x40, row, 0);
         }
     }

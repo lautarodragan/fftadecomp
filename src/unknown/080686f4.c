@@ -30,9 +30,9 @@ typedef struct {
     u16 entries[1];
 } MenuContext080686F4;
 
-extern u16 func_08017B9C(void *list, s8 row);
-extern u16 func_08017B68(void *list, s8 row);
-extern s16 func_08017BE8(void *list);
+extern u16 GetListRowTile(void *list, s8 row);
+extern u16 GetListIndex(void *list, s8 row);
+extern s16 GetLastListIndex(void *list);
 
 void func_080686F4(MenuContext080686F4 *context)
 {
@@ -46,7 +46,7 @@ void func_080686F4(MenuContext080686F4 *context)
     u16 position;
 
     do {
-        tile = func_08017B9C(list, row);
+        tile = GetListRowTile(list, row);
         tile += 0x1C;
         for (column = 0; column < 6; column++, tile += 2) {
             position = (row * 2 + 1) * stride + column;
@@ -58,7 +58,7 @@ void func_080686F4(MenuContext080686F4 *context)
                 context->entries[position + stride] = tile + 0xC001;
             }
         }
-        if (func_08017B68(list, row) == func_08017BE8(list))
+        if (GetListIndex(list, row) == GetLastListIndex(list))
             break;
     } while (++row < 4);
 }

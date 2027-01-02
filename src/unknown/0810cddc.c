@@ -89,9 +89,9 @@ extern void *func_080D4704(const void *data, void *context);
 extern void *func_080D4774(void *text);
 extern void *func_080D5CC0(const void *header, u16 index, s16 x, s16 y,
                            s16 height, u8 mode, u8 palette, u8 relative);
-extern void *func_08011484(void *panel);
-extern void func_08011428(void *panel);
-extern void func_0801121C(void *panel, s16 value);
+extern void *RemoveSpriteIfFinished(void *panel);
+extern void RemoveSprite(void *panel);
+extern void SetSpriteRepeatCount(void *panel, s16 value);
 extern void *func_080DFD8C(const void *events, u8 count, u16 flags,
                            u16 delay, void *parent);
 extern u8 func_080DD3C4(void **members);
@@ -101,8 +101,8 @@ extern u8 func_080DC014(const void *state);
 extern u8 func_080D8B4C(void);
 extern void func_080DBDA0(const void *position, s16 *first_output,
                           s16 *second_output, s16 *third_output);
-extern u16 func_0801BA20(s16 x, s16 y, u16 speed);
-extern u8 func_0801BDB0(void);
+extern u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed);
+extern u8 IsCameraMoving(void);
 extern void func_080D45D0(const void *rows, u8 index, u8 bank,
                           u8 first_row, u8 count);
 
@@ -160,12 +160,12 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         if (state->layer != 0)
             break;
         g_control_flags_03000940.display &= ~func_080035A8(2);
-        state->panel = func_08011484(state->panel);
+        state->panel = RemoveSpriteIfFinished(state->panel);
         if (state->panel != 0)
             break;
         state->panel = func_080D5CC0(data_085086D4, 1, 0x78, 0x60, 0x3BF, 6,
                                      1, 0);
-        func_0801121C(state->panel, -1);
+        SetSpriteRepeatCount(state->panel, -1);
         state->count = func_080DD3C4(state->members);
         for (i = 0; i < state->count; i++) {
             if (func_080C8280(func_080DD478(state->members[i]))
@@ -221,13 +221,13 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         if (state->timer != 0)
             break;
         func_080DBDA0(state->related, &x, &y, &z);
-        func_0801BA20(x - 0x78, y - 0x60, 2);
+        MoveCameraAtSpeed(x - 0x78, y - 0x60, 2);
         state->timer = 30;
         command->state++;
         break;
     }
     case 0x105:
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             break;
         if (state->timer != 0) {
             state->timer--;
@@ -242,20 +242,20 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         s16 z;
 
         func_080DBDA0(state->target, &x, &y, &z);
-        func_0801BA20(x - 0x78, y - 0x60, 0x10);
+        MoveCameraAtSpeed(x - 0x78, y - 0x60, 0x10);
         state->timer = 20;
         command->state++;
         break;
     }
     case 0x107:
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             break;
         if (state->timer != 0) {
             state->timer--;
             if (state->timer != 0)
                 break;
         }
-        func_08011428(state->panel);
+        RemoveSprite(state->panel);
         func_080D45D0(data_088EB938, 7, 0, 0, 1);
         func_080D49FC(0, 2, 0, 0x78, 0x40);
         state->layer = func_080D4B64(0, data_088F2D18, 0x3DF, 7);
@@ -280,7 +280,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         if (state->layer != 0)
             break;
         g_control_flags_03000940.display &= ~func_080035A8(2);
-        state->panel = func_08011484(state->panel);
+        state->panel = RemoveSpriteIfFinished(state->panel);
         if (state->panel != 0)
             break;
         state->text = func_080D4704(data_0894848C, context);

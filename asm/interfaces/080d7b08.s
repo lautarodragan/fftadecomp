@@ -14,16 +14,10 @@
 .thumb_set RetailCall_0800a654, 0x0800a655
 .global RetailCall_0800a668
 .thumb_set RetailCall_0800a668, 0x0800a669
-.global RetailCall_0801ad1c
-.thumb_set RetailCall_0801ad1c, 0x0801ad1d
-.global RetailCall_0801e648
-.thumb_set RetailCall_0801e648, 0x0801e649
-.global RetailCall_0801e658
-.thumb_set RetailCall_0801e658, 0x0801e659
-.global RetailCall_0801e6a8
-.thumb_set RetailCall_0801e6a8, 0x0801e6a9
-.global RetailCall_0801e6e4
-.thumb_set RetailCall_0801e6e4, 0x0801e6e5
+.global GetMapTileVram
+.thumb_set GetMapTileVram, 0x0801e6a9
+.global GetEmptyMapTile
+.thumb_set GetEmptyMapTile, 0x0801e6e5
 .global RetailCall_080d3af8
 .thumb_set RetailCall_080d3af8, 0x080d3af9
 .global RetailCall_08141868

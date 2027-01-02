@@ -4,7 +4,7 @@
 
 extern u8 *TransferBankB[];
 extern const u8 MarkerData[];
-extern u32 Call_080161A0(u32 x, u32 y, u32 width);
+extern u32 GetTilemapIndex(u32 x, u32 y, u32 width);
 extern void Call_08000BAC(void *request, u32 source, u32 destination, u16 width, u16 height,
                           u16 source_stride, u16 destination_stride);
 
@@ -17,7 +17,7 @@ void StartLawWindowOpening(void)
     gLawWindow->rows_to_slide = gLawWindow->rows;
     gLawWindow->slide_row = 0;
     request = NextLawWindowTransfer();
-    offset = Call_080161A0((u8)gLawWindow->x, (u8)gLawWindow->y, 32);
+    offset = GetTilemapIndex((u8)gLawWindow->x, (u8)gLawWindow->y, 32);
     destination = (u32)TransferBankB[5] + (u16)offset * 2;
     Call_08000BAC(request, (u32)MarkerData, destination, 26, 2, 52, 64);
 }

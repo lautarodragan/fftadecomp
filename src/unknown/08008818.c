@@ -23,7 +23,7 @@ typedef void (*BufferInitializer)(void *destination, u32 size);
 
 extern State *data_02009188;
 extern BufferInitializer const g_callbacks_0836D4B8[];
-extern Control g_state_020020D0;
+extern Control gTextContext;
 extern void *func_081443FC(void *destination, const void *source, u32 bytes);
 
 void func_08008818(State *state, void *first, void *second, u16 row,
@@ -34,7 +34,7 @@ void func_08008818(State *state, void *first, void *second, u16 row,
     data_02009188->first = first;
     data_02009188->second = second;
     data_02009188->row = row;
-    g_state_020020D0.depth = depth;
-    func_081443FC(data_02009188->settings, g_state_020020D0.settings, 4);
+    gTextContext.depth = depth;
+    func_081443FC(data_02009188->settings, gTextContext.settings, 4);
     data_02009188->phase = 0;
 }

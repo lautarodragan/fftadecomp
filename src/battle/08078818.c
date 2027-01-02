@@ -135,13 +135,13 @@ extern void func_0808A1EC(Menu08078818 *object);
 extern void func_0808A604(u32 object, u32 command);
 extern void func_08076420(s32 selected);
 extern u8 func_080CB54C(Unit08078818 *unit, u8 enabled);
-extern void func_0801174C(void *context, u8 kind, u16 selection, void *first,
+extern void StartDialog(void *context, u8 kind, u16 selection, void *first,
                           void *second, u16, u16, u8, u8, u16);
-extern void func_08013364(void);
-extern u16 func_08011860(void);
+extern void ContinueDialog(void);
+extern u16 UpdateDialog(void);
 extern void func_08075620(s32 mode, Unit08078818 *unit, s32 redraw, s32 numbered);
 extern void func_08073254(void);
-extern void func_08019A8C(void *buffer, u16 text, void *first, void *second);
+extern void OpenHelpDialog(void *buffer, u16 text, void *first, void *second);
 extern u8 func_080C9078(const void *data);
 extern void func_08072C78(u16 keys, int fast);
 extern void func_0804C788(u8 *base, u16 index, u8 lo, u8 hi);
@@ -224,14 +224,14 @@ void func_08078818(u8 slot, u8 *state)
         data_03002818->unknown_043b = data_03002818->unknown_043a;
         data_03002818->unknown_043a = 3;
         data_03002818->timer = 0;
-        func_0801174C(buffer, 1, 0x22, data_03000990, data_03000E80,
+        StartDialog(buffer, 1, 0x22, data_03000990, data_03000E80,
                       2, 2, 0x18, 4, 0x3a0);
         *state = 0x13;
         break;
     }
     case 0x13:
         if (data_03002818->timer++ > 70) {
-            func_08013364();
+            ContinueDialog();
             data_03002818->unknown_043a = data_03002818->unknown_043b;
             count = 0;
             for (i = 0; i < 24; i++) {
@@ -246,10 +246,10 @@ void func_08078818(u8 slot, u8 *state)
             data_0200F22E = 0x14;
             *state = 0x2f;
         }
-        func_08011860();
+        UpdateDialog();
         break;
     case 0x2f:
-        if (func_08011860())
+        if (UpdateDialog())
             *state = data_0200F22E;
         break;
     case 0x14:
@@ -285,7 +285,7 @@ void func_08078818(u8 slot, u8 *state)
             *state = 0x22;
         break;
     case 0x15:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->timer = 0x14;
         data_03002818->unknown_043a = data_03002818->unknown_043b;
@@ -347,7 +347,7 @@ void func_08078818(u8 slot, u8 *state)
             data_03002818->unknown_043b = data_03002818->unknown_043a;
             data_03002818->counter = 0;
             data_03002818->unknown_043a = 3;
-            func_08019A8C(data_02003CB0, text, data_03000990, data_03000E80);
+            OpenHelpDialog(data_02003CB0, text, data_03000990, data_03000E80);
             *state = 0x15;
         } else if (data_03000000.pressed & 1) {
             if (data_03002818->unknown_1d09 & 0x1c) {

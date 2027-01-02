@@ -55,10 +55,10 @@ extern void *func_081443FC(void *destination, const void *source, u32 size);
 extern void *func_080D5FD8(u16 id, u8 layer, s16 x, s16 y, s16 width,
                            u32 tiles, u8 bank, void *parent);
 extern void func_08010884(void *object, u8 enabled);
-extern void func_0801115C(void *object, u8 enabled);
-extern void func_080111A8(void *object, u8 enabled);
-extern void **func_08010FEC(void *object);
-extern void *func_08011348(void *entries, const void *data, u16 index,
+extern void SetSpriteVisible(void *object, u8 enabled);
+extern void SetSpriteFlicker(void *object, u8 enabled);
+extern void **GetSpriteAttributes(void *object);
+extern void *CreateAnimatedSprite(void *entries, const void *data, u16 index,
                            u8 layer, s16 x, s16 y, s16 width, u16 tile,
                            u8 mode, u16 attributes);
 extern u32 func_08141898(u32 value);
@@ -71,7 +71,7 @@ extern u8 func_080D63C8(void *motion);
 extern void func_080D659C(void *motion, void **part, u16 value);
 extern u8 func_080D6478(void *motion);
 extern void func_080D6524(void *motion);
-extern void func_08011428(void *object);
+extern void RemoveSprite(void *object);
 extern void func_080D5F74(void **objects, u16 count);
 
 u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
@@ -101,14 +101,14 @@ u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
         payload->sprite = func_080D5FD8(payload->palette, 2, payload->from.x,
             payload->from.y, payload->from.z, 0x06017BA0, 8, task);
         func_08010884(payload->sprite, 1);
-        func_0801115C(payload->sprite, 0);
-        entries = func_08010FEC(payload->sprite);
+        SetSpriteVisible(payload->sprite, 0);
+        entries = GetSpriteAttributes(payload->sprite);
         for (i = 0; i < 4; i++) {
-            payload->parts[i] = func_08011348(*entries, 0, 0, 2,
+            payload->parts[i] = CreateAnimatedSprite(*entries, 0, 0, 2,
                 payload->from.x, payload->from.y, payload->from.z, 0x3DD,
                 8, 0x86);
-            func_0801115C(payload->parts[i], 0);
-            func_080111A8(payload->parts[i], 1);
+            SetSpriteVisible(payload->parts[i], 0);
+            SetSpriteFlicker(payload->parts[i], 1);
         }
         descriptor->phase++;
         break;
@@ -156,7 +156,7 @@ u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
             break;
         func_080D6524(payload->motion);
         payload->motion = 0;
-        func_08011428(payload->sprite);
+        RemoveSprite(payload->sprite);
         payload->sprite = 0;
         func_080D5F74(payload->parts, 4);
         descriptor->phase = 2;

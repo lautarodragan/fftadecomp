@@ -60,8 +60,8 @@ extern void ProjectRecordCoordinates(void *,u16 *,u16 *,u16 *);
 extern void *CreateRecordDefinition(void *,u8,s16,s16,s16,u8);
 extern void AttachRecordDefinition(void *,void *,u8);
 extern void SetDefinitionLinked(void *,u8);
-extern void SetDefinitionHidden(void *,u8);
-extern void SetDefinitionFlag8(void *,u8);
+extern void SetSpriteVisible(void *,u8);
+extern void SetSpriteFlicker(void *,u8);
 extern s32 ReadActorSignedDirection(void *);
 extern void ApplyDefinitionRecordCurrentValue(void *,u16);
 extern u32 BiosSquareRoot(u32);
@@ -86,16 +86,16 @@ extern TaskNode *CreateActorMotion(void *,void **,u16,u8,u8 *,const void *,
 extern u32 QueryRecordPositionBoundary(void *);
 extern void SetDefinitionResourceCoordinates(void *,s16,s16,s16);
 extern u32 IsDefinitionEffectReady(void);
-extern u32 ReadResourceCoordinates(void *,s16 *,s16 *,s16 *);
+extern u32 GetSpritePosition(void *,s16 *,s16 *,s16 *);
 extern void *CreateDefinitionResource(const void *,u16,s16,s16,s16,u16,u8);
 extern u16 ReadContinuationRecordField18(void *);
 extern void CopyCountedPaletteGroupsToShadow(const u8 *,u32,u32,u32,u32);
-extern u32 GetDefinitionOption(void *);
-extern u32 GetDefinitionAlternateOption(void *);
-extern void SetDefinitionObjectOption(void *,u8);
-extern void SetDefinitionAlternateOption(void *,u8);
-extern void SetDefinitionObjectSortKey(void *,s16);
-extern void RemoveDefinitionResource(void *);
+extern u32 GetSpriteFlipX(void *);
+extern u32 GetSpriteFlipY(void *);
+extern void SetSpriteFlipX(void *,u8);
+extern void SetSpriteFlipY(void *,u8);
+extern void SetSpriteOrder(void *,s16);
+extern void RemoveSprite(void *);
 extern void SelectActorFlag256(void *,u8);
 extern void ReleaseActorMotion(TaskNode *);
 extern TaskNode *CreateActorContinuation(void *,u8,u8 *,const void *,u32,u16,
@@ -144,14 +144,14 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
             (s16)payload->first_point[0],(s16)payload->first_point[1],
             (s16)payload->first_point[2],255);
         SetDefinitionLinked(payload->primary,1);
-        SetDefinitionHidden(payload->primary,0);
+        SetSpriteVisible(payload->primary,0);
         for (index = 0; index <= 2; index++) {
             payload->copies[index] = CreateRecordDefinition(payload->actor,2,
                 (s16)payload->first_point[0],(s16)payload->first_point[1],
                 (s16)payload->first_point[2],255);
             SetDefinitionLinked(payload->copies[index],1);
-            SetDefinitionHidden(payload->copies[index],0);
-            SetDefinitionFlag8(payload->copies[index],1);
+            SetSpriteVisible(payload->copies[index],0);
+            SetSpriteFlicker(payload->copies[index],1);
         }
         payload->saved_direction = ReadActorSignedDirection(payload->actor);
         ApplyDefinitionRecordCurrentValue(payload->actor,160);
@@ -206,7 +206,7 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
                 &payload->copies[index],gAbilityPointDelays[index]);
         }
         FinishDefinitionTransition(payload->point_motion);
-        SetDefinitionHidden(payload->primary,1);
+        SetSpriteVisible(payload->primary,1);
         SetDefinitionRecordFlag(payload->actor,0);
         payload->stage_task = CreateDefinitionStageTask(gAbilityStageSequence,
                                                         1,4,0,task);
@@ -242,7 +242,7 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
             payload->motion_values,0,1,task);
         SetDefinitionResourceCoordinates(payload->primary,(s16)second_target.x,
             (s16)second_target.y,(s16)second_target.z);
-        SetDefinitionHidden(payload->primary,0);
+        SetSpriteVisible(payload->primary,0);
         payload->delay = 30;
         event->state++;
         break;
@@ -267,8 +267,8 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
                 &payload->copies[index],gAbilityLandingDelays[index]);
         }
         FinishDefinitionTransition(payload->point_motion);
-        SetDefinitionHidden(payload->primary,1);
-        ReadResourceCoordinates(payload->primary,&initial_x,&initial_y,&initial_z);
+        SetSpriteVisible(payload->primary,1);
+        GetSpritePosition(payload->primary,&initial_x,&initial_y,&initial_z);
         if (payload->mode == 0) {
             const void *definition = gAbilityDefaultEffectDefinitions;
             payload->effects[0] = CreateDefinitionResource(definition,0,initial_x,
@@ -287,22 +287,22 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         }
         SetDefinitionLinked(payload->effects[0],1);
         SetDefinitionLinked(payload->effects[1],1);
-        if ((u8)GetDefinitionOption(payload->primary) != 0) {
-            SetDefinitionObjectOption(payload->effects[0],1);
-            SetDefinitionObjectOption(payload->effects[1],1);
+        if ((u8)GetSpriteFlipX(payload->primary) != 0) {
+            SetSpriteFlipX(payload->effects[0],1);
+            SetSpriteFlipX(payload->effects[1],1);
         }
-        if ((u8)GetDefinitionAlternateOption(payload->primary) != 0) {
-            SetDefinitionAlternateOption(payload->effects[0],1);
-            SetDefinitionAlternateOption(payload->effects[1],1);
+        if ((u8)GetSpriteFlipY(payload->primary) != 0) {
+            SetSpriteFlipY(payload->effects[0],1);
+            SetSpriteFlipY(payload->effects[1],1);
         }
-        SetDefinitionObjectSortKey(payload->effects[0],-1);
-        SetDefinitionObjectSortKey(payload->effects[1],-2);
+        SetSpriteOrder(payload->effects[0],-1);
+        SetSpriteOrder(payload->effects[1],-2);
         event->state++;
         break;
     }
     case 261: {
         TaskNode *pending;
-        ReadResourceCoordinates(payload->primary,&current_x,&current_y,&current_z);
+        GetSpritePosition(payload->primary,&current_x,&current_y,&current_z);
         if (*payload->completion == 0 &&
             (u8)IsDefinitionTransitionAtEnd(payload->point_motion) != 0)
             *payload->completion = 1;
@@ -314,8 +314,8 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         payload->point_motion = pending;
         if (pending != 0)
             break;
-        RemoveDefinitionResource(payload->effects[0]);
-        RemoveDefinitionResource(payload->effects[1]);
+        RemoveSprite(payload->effects[0]);
+        RemoveSprite(payload->effects[1]);
         payload->effects[0] = pending;
         payload->effects[1] = pending;
         SelectActorFlag256(payload->actor,0);
@@ -333,7 +333,7 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         for (index = 0; index <= 2; index++)
             AttachRecordDefinition(payload->actor,payload->copies[index],255);
         FinishDefinitionTransition(payload->object_motion);
-        SetDefinitionHidden(payload->primary,1);
+        SetSpriteVisible(payload->primary,1);
         event->state++;
         break;
     }
@@ -345,7 +345,7 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         payload->object_motion = pending;
         if (pending != 0)
             break;
-        RemoveDefinitionResource(payload->primary);
+        RemoveSprite(payload->primary);
         payload->primary = pending;
         ReleaseDefinitionResourceArray(payload->copies,3);
         SelectActorFlag256(payload->actor,0);

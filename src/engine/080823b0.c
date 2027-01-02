@@ -69,10 +69,10 @@ typedef struct {
 
 extern InputState data_03000000;
 extern MenuState *data_03002818;
-extern u16 func_08017B68(MenuList *list, u32 row);
-extern u16 func_08017B50(MenuList *list);
-extern u8 func_08017A90(MenuList *list, u16 direction);
-extern void func_08017E28(void *control);
+extern u16 GetListIndex(MenuList *list, u32 row);
+extern u16 CountVisibleListRows(MenuList *list);
+extern u8 CanScrollList(MenuList *list, u16 direction);
+extern void UpdateScrollArrowFlags(void *control);
 extern void func_08080F68(MenuList *list, s8 row, u8 palette, u8 count);
 extern void func_08082254(u32 index, u8 direction, s8 row, u8 refresh);
 extern void func_08141540(u16 song_id);
@@ -87,7 +87,7 @@ s32 func_080823B0(u32 index)
         return 6;
     }
     if (data_03000000.pressed == 4) {
-        u16 selected = func_08017B68(&data_03002818->records[index].list,
+        u16 selected = GetListIndex(&data_03002818->records[index].list,
                                      (s8)(&data_03002818->records[index].cursor)->row);
         /* The ROM stores the entry's value (strh at 0x0808242E) and tests
            the same register (cmp r0 at 0x08082430); the assignment inside
@@ -107,7 +107,7 @@ s32 func_080823B0(u32 index)
     } else if (data_03000000.pressed == 1) {
         EntryTable *table = data_03002818->records[index].secondary;
         s8 row = (&data_03002818->records[index].cursor)->row;
-        u16 selected = func_08017B68(&data_03002818->records[index].list, row);
+        u16 selected = GetListIndex(&data_03002818->records[index].list, row);
 
         if (!(table->entries[selected].flags & 1)) {
             data_03002818->records[index].selected_id = table->entries[selected].selected_id;
@@ -153,7 +153,7 @@ s32 func_080823B0(u32 index)
                         data_03002818->records[index].list.offset =
                             offset + page - (offset + span - count);
                     func_08141540(0x6D);
-                    func_08017E28(data_03002818->records[index].settings);
+                    UpdateScrollArrowFlags(data_03002818->records[index].settings);
                     return 4;
                 } else {
                     if (page > count)
@@ -164,11 +164,11 @@ s32 func_080823B0(u32 index)
             }
         }
 
-        if ((s8)next < func_08017B50(&data_03002818->records[index].list)) {
+        if ((s8)next < CountVisibleListRows(&data_03002818->records[index].list)) {
             func_08141540(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x80, (s8)next, 0);
-        } else if (func_08017A90(&data_03002818->records[index].list, 0x80)) {
+        } else if (CanScrollList(&data_03002818->records[index].list, 0x80)) {
             func_08141540(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x80, (s8)next, 1);
@@ -200,7 +200,7 @@ s32 func_080823B0(u32 index)
                 else
                     data_03002818->records[index].list.offset = 0;
                 func_08141540(0x6D);
-                func_08017E28(data_03002818->records[index].settings);
+                UpdateScrollArrowFlags(data_03002818->records[index].settings);
                 return 4;
             }
         }
@@ -209,7 +209,7 @@ s32 func_080823B0(u32 index)
             func_08141540(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x40, (s8)next, 0);
-        } else if (func_08017A90(&data_03002818->records[index].list, 0x40)) {
+        } else if (CanScrollList(&data_03002818->records[index].list, 0x40)) {
             func_08141540(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x40, (s8)next, 1);
@@ -226,7 +226,7 @@ s32 func_080823B0(u32 index)
     } else {
         EntryTable *table = data_03002818->records[index].secondary;
         s8 row = (&data_03002818->records[index].cursor)->row;
-        u16 selected = func_08017B68(&data_03002818->records[index].list, row);
+        u16 selected = GetListIndex(&data_03002818->records[index].list, row);
 
         if (!(table->entries[selected].flags & 1))
             data_03002818->records[index].selected_id = table->entries[selected].selected_id;

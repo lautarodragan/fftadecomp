@@ -13,9 +13,9 @@ extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
 extern void TickCurve(Curve *) __asm__("TickCurve");
 extern u32 CurveDone(Curve *) __asm__("CurveDone");
 extern void *Create(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("Create");
-extern void SetFlag(void *,u32) __asm__("SetFlag");
-extern void SetDepth(void *,s32) __asm__("SetDepth");
-extern void SetValue(void *,u32) __asm__("SetValue");
+extern void SetSpriteFlipX(void *,u32);
+extern void SetSpriteRepeatCount(void *,s32);
+extern void SetSpriteOrder(void *,u32);
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
 extern void Release(void **,u32) __asm__("Release");
 u32 RemainingBand43_0010493C(void *ignored,Event *event,Work *work)
@@ -31,9 +31,9 @@ u32 RemainingBand43_0010493C(void *ignored,Event *event,Work *work)
   InitCurve(&work->y,Starts[work->side*5+work->ordinal].y,Ends[work->side*5+work->ordinal].y,90);
   work->first=Create((void *)ADDRESS_08506E80,0,(s16)work->x.value,(s16)work->y.value,928,6,remaining,remaining);
   work->second=Create((void *)ADDRESS_08506E80,1,(s16)work->x.value,(s16)work->y.value,928,6,remaining,remaining);
-  if(work->side){SetFlag(work->first,1);SetFlag(work->second,1);}
-  SetDepth(work->first,-1);SetDepth(work->second,-1);
-  SetValue(work->first,Values[work->ordinal]);SetValue(work->second,Values[work->ordinal]);
+  if(work->side){SetSpriteFlipX(work->first,1);SetSpriteFlipX(work->second,1);}
+  SetSpriteRepeatCount(work->first,-1);SetSpriteRepeatCount(work->second,-1);
+  SetSpriteOrder(work->first,Values[work->ordinal]);SetSpriteOrder(work->second,Values[work->ordinal]);
   ++event->phase;break;
  }
  case 257:

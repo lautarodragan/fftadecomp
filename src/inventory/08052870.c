@@ -125,7 +125,7 @@ extern void func_08053AA0(InfoWindow *window, u8 *buffer, u16 tile,
 extern void func_08053BE0(TotalWindow *window, u8 *buffer, u16 tile,
                           u8 x, u8 y);
 extern void func_0802A424(u8 x, u8 y, u8 width, u8 height);
-extern u8 func_08017180(void *window);
+extern u8 UpdateWindow(void *window);
 extern void func_080539B4(InfoWindow *window, u8 *text_state, u16 item);
 extern u8 GetLawCardTradeValue(u16 item);
 extern void func_08053B34(InfoWindow *window, u8 *text_state, u8 quantity);
@@ -142,8 +142,8 @@ extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, const void *transform);
 extern void func_080530A0(u8 *state);
-extern void func_08013390(void *window);
-extern void func_08019A8C(void *window, u16 value, GraphicsState *graphics,
+extern void SetCurrentDialog(void *window);
+extern void OpenHelpDialog(void *window, u16 value, GraphicsState *graphics,
                           u8 *scratch);
 extern void func_080543DC(MenuControls *controls, u8 row);
 extern void func_08141540(u16 sound);
@@ -155,15 +155,15 @@ extern void func_08053FE0(MenuWindow *window, void (*scroll)(void *),
                           void *scroll_context, u8 row_count,
                           DeferredAction *bindings, u8 binding_count);
 extern void func_080541B0(ScrollArrows *arrows, MenuControls *controls);
-extern void func_08016234(void *window);
-extern s8 func_08013380(void);
+extern void UpdateMenuCursors(void *window);
+extern s8 GetDialogChoice(void);
 extern void func_08141570(s32 player, u16 sound);
 extern void func_08051048(void);
 extern void CompactLawCards(void);
 extern void AddLawCard(u16 item);
 extern void CompactCardTraderStock(void);
-extern void func_0802A290(void *window, u8 close);
-extern u16 func_08011860(void);
+extern void CloseMenu(void *window, u8 close);
+extern u16 UpdateDialog(void);
 extern void UpdateCardTradeStart_Maybe(u8 index, u8 *state);
 
 void UpdateCardTradeScreen(u8 index, u8 *state)
@@ -202,10 +202,10 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         *state = 21;
         break;
     case 21:
-        if (func_08017180(&data_0200F428->menu) &&
-            func_08017180(&data_0200F428->item) &&
-            func_08017180(&data_0200F428->quantity) &&
-            func_08017180(&data_0200F428->totals)) {
+        if (UpdateWindow(&data_0200F428->menu) &&
+            UpdateWindow(&data_0200F428->item) &&
+            UpdateWindow(&data_0200F428->quantity) &&
+            UpdateWindow(&data_0200F428->totals)) {
             func_080539B4(&data_0200F428->item, data_0200F428->text_state,
                           g_state_02000000.item_types[data_0200F428->item_index]);
             func_08053B34(&data_0200F428->quantity,
@@ -233,8 +233,8 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         if (data_03000000.pressed & 1) {
             func_080530A0(state);
         } else if (data_03000000.pressed & 4) {
-            func_08013390(data_0200F428);
-            func_08019A8C(data_0200F428,
+            SetCurrentDialog(data_0200F428);
+            OpenHelpDialog(data_0200F428,
                           data_0852A212[g_state_02000000.entries[data_0200F428->active_index]],
                           &data_030008B0, data_03000990);
             func_0802A424(2, 8, 15, 12);
@@ -330,7 +330,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         if (data_0200F428->item_count > 4)
             func_080541B0(&data_0200F428->menu.arrows,
                           data_0200F428->menu.controls);
-        func_08016234(&data_0200F428->menu);
+        UpdateMenuCursors(&data_0200F428->menu);
         break;
     case 100:
         *state = 200;
@@ -343,7 +343,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         break;
     case 102:
         if (func_0802B548(data_0200F428->message) == 5) {
-            if (func_08013380() == 0) {
+            if (GetDialogChoice() == 0) {
                 func_08141570(1, 0x88);
                 func_08051048();
                 CompactLawCards();
@@ -354,10 +354,10 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
                 func_0802B554(data_0200F428->message, 0x72);
                 *state = 104;
             } else {
-                if (func_08013380() == 1) {
+                if (GetDialogChoice() == 1) {
                     func_0802B53C(data_0200F428->message, 4);
                     func_0802B554(data_0200F428->message, 0x74);
-                } else if (func_08013380() == -1) {
+                } else if (GetDialogChoice() == -1) {
                     func_0802B53C(data_0200F428->message, 6);
                 }
                 *state = 103;
@@ -374,21 +374,21 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
             *state = 255;
         break;
     case 200:
-        func_0802A290(&data_0200F428->menu, 1);
-        func_0802A290(&data_0200F428->item, 1);
-        func_0802A290(&data_0200F428->quantity, 1);
-        func_0802A290(&data_0200F428->totals, 1);
+        CloseMenu(&data_0200F428->menu, 1);
+        CloseMenu(&data_0200F428->item, 1);
+        CloseMenu(&data_0200F428->quantity, 1);
+        CloseMenu(&data_0200F428->totals, 1);
         *state = 201;
         break;
     case 201:
-        if (func_08017180(&data_0200F428->menu) &&
-            func_08017180(&data_0200F428->item) &&
-            func_08017180(&data_0200F428->quantity) &&
-            func_08017180(&data_0200F428->totals))
+        if (UpdateWindow(&data_0200F428->menu) &&
+            UpdateWindow(&data_0200F428->item) &&
+            UpdateWindow(&data_0200F428->quantity) &&
+            UpdateWindow(&data_0200F428->totals))
             *state = data_0200F428->selection;
         break;
     case 220:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_0802A424(2, 6, 15, 15);
             *state = data_0200F428->saved_state;
         }

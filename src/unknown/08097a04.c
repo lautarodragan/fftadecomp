@@ -73,9 +73,9 @@ extern void func_08021C84(void *object, u16 first, s32 second);
 extern void func_08021D40(void *object, s16 x, s16 y);
 extern void func_08021E64(void *object, u8 value);
 extern u16 func_08021DE0(const void *object);
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
-extern u8 func_0801CC18(u8 column, u8 row);
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 extern void func_0809A304(Object08097A04 *object);
 extern void func_0809836C(void *object, u16 action, s8 value, u16 option);
 extern void func_0809A530(Object08097A04 *object, u32 value);
@@ -96,11 +96,11 @@ static inline u8 inlined_0809995C(Object08097A04 *context)
         return 0;
     if (position.x < 0 || position.y < 0 || position.x > 15 || position.y > 15)
         return 0;
-    if (!func_0801CC7C((u16)position.x, (u16)position.y))
+    if (!IsMapCell((u16)position.x, (u16)position.y))
         return 0;
-    if (!(func_0801CD08((u16)position.x, (u16)position.y) & 2))
+    if (!(GetCellFlags((u16)position.x, (u16)position.y) & 2))
         return 0;
-    if ((s8)func_0801CC18((u16)position.x, (u16)position.y) <= position.height)
+    if ((s8)GetCellHeight((u16)position.x, (u16)position.y) <= position.height)
         return 0;
     return 1;
 }
@@ -117,7 +117,7 @@ static inline void start_slot(AnimationSlot08097A04 *slot, s8 column, s8 row)
     slot->flags |= 1;
     slot->x = column * 32 + 16;
     slot->z = row * 32 + 16;
-    slot->y = func_0801CC18(column, row) * 16;
+    slot->y = GetCellHeight(column, row) * 16;
     slot->frame = 0;
 }
 

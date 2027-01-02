@@ -32,11 +32,11 @@ typedef struct {
 
 extern Resource0802A5CC data_030008B0;
 extern Resource0802A5CC data_03000990;
-extern void func_08017424(void *, u32, u32, u8, u8, u8, u8,
+extern void InitializeWindow(void *, u32, u32, u8, u8, u8, u8,
                          u16, u8, u16, u16, u8);
-extern void func_08016210(void *, const void *, u16, u16);
+extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
 extern void func_0814186C(const void *, void *, u32);
-extern void func_08016C90(void *, u8);
+extern void OpenWindow(void *, u8);
 extern void func_0802A370(u8, u8, u8, u8);
 
 void func_0802A5CC(State0802A5CC *state, u32 value, u16 index,
@@ -50,12 +50,12 @@ void func_0802A5CC(State0802A5CC *state, u32 value, u16 index,
     state->mode = mode;
     state->value_74 = value;
     state->value_7E = field;
-    func_08017424(state, data_030008B0.value_14, data_03000990.value_14,
+    InitializeWindow(state, data_030008B0.value_14, data_03000990.value_14,
                   x, y, 5, 2, 0x800, 0x20, 13, 3, 11);
-    func_08016210(state, state->content, index, 2);
+    InitializeMenuListForWindow(state, state->content, index, 2);
     fill = 0;
     func_0814186C(&fill, state->buffer, 0x100000A);
-    func_08016C90(state, 1);
+    OpenWindow(state, 1);
     func_0802A370(x, y, 5, 2);
     state->field_80 = 0;
 }

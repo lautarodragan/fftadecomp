@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern u8 *gMenuContext;
 struct SelectionControlView;
-extern void SetSelectionControlMode(struct SelectionControlView *control,u32 mode);
+extern void CloseWindow(struct SelectionControlView *control,u32 mode);
 extern void ConfigureSelectionMode(u32 ordinal,u8 mode);
 
 
@@ -11,7 +11,7 @@ void BeginPanelClose(u32 ordinal)
 {
     u8 **cell = &gMenuContext;
     u32 offset = ordinal * 204;
-    SetSelectionControlMode((struct SelectionControlView *)
+    CloseWindow((struct SelectionControlView *)
                             (offset + (u32)*cell + 0x9a0), 16);
     ConfigureSelectionMode(ordinal, 0);
     (*cell + offset)[0x98e] = 0;

@@ -73,9 +73,9 @@ extern u8 ReadPairEffectPositionFlag15ByteView(void *) __asm__("func_080DD73C");
 extern void RequestPairEffectCameraAdjustmentVoidView(void *) __asm__("func_080DB838");
 extern void *CreatePairObjectPointerResultView(const struct VariantPairObjectResourceView *, u16, s16, s16,
                            s16, u16, u8) __asm__("func_080D5E80");
-extern void SetPairObjectOptionByte(void *, u8) __asm__("func_08011118");
+extern void SetSpriteFlipX(void *, u8);
 extern void SetPairObjectDetachedVoidView(void *, u8) __asm__("func_08010884");
-extern void SetPairObjectSortKeyNarrowView(void *, s8) __asm__("func_08011058");
+extern void SetSpriteOrder(void *, s8);
 extern void *CreatePairPaletteTaskVoidParentView(const void *, void *) __asm__("func_080D4704");
 extern void *PollAndReleasePairPaletteTask(void *) __asm__("func_080D4774");
 extern void *CreatePairStageTaskVoidParentView(const void *, u8, u16, u16, void *) __asm__("func_080DFD8C");
@@ -128,11 +128,11 @@ u32 RunVariantObjectPairEffectTask(void *task, VariantPairEffectDescriptorView *
                 continue;
             payload->objects[i] = CreatePairObjectPointerResultView(&PairObjectDefinitionResource, first[i][payload->side],
                 payload->x, payload->y, payload->z, PAIR_EFFECT_OBJECT_PARAMETER, PAIR_EFFECT_OBJECT_MODE);
-            SetPairObjectOptionByte(payload->objects[i], option_values[payload->side]);
+            SetSpriteFlipX(payload->objects[i], option_values[payload->side]);
             if (second[i][payload->side] == 0)
                 SetPairObjectDetachedVoidView(payload->objects[i], 1);
             else
-                SetPairObjectSortKeyNarrowView(payload->objects[i], second[i][payload->side]);
+                SetSpriteOrder(payload->objects[i], second[i][payload->side]);
         }
         if (payload->variant == 0)
             payload->resource = CreatePairPaletteTaskVoidParentView(PairPaletteSequence0, task);

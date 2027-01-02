@@ -8,9 +8,9 @@
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x08020484..0x0802048E: 10 bytes / 4 instructions. */
-extern void func_0801F438(void *object);
+extern void LoadTerrain(void *object);
 
 void func_08020484(void *object)
 {
-    func_0801F438(object);
+    LoadTerrain(object);
 }

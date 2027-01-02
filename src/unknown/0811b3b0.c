@@ -29,17 +29,17 @@ extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *PollTransition(void*) asm("RetailCall_080D7ABC");
 extern void *StartLayerResource(u32,u32,void*,void*,void*) asm("RetailCall_080D8A58");
 extern void *PollLayerResource(void*) asm("RetailCall_080D8AEC");
-extern u32 ReadSceneLayer(u32,struct SceneLayerState*) asm("RetailCall_0801E1B8");
+extern u32 GetMapLayer(u32,struct SceneLayerState*);
 extern u32 ReadSceneCoordinates(s16*,s16*) asm("RetailCall_080D8A98");
 extern u32 ApplySceneLayer(u32,u32,u32,s16,s16,u32,u32) asm("RetailCall_080D74E0");
 extern u32 LayerControlMask(u32) asm("RetailCall_080035A8");
 extern u32 LayerWindowMask(u32) asm("RetailCall_080035D0");
 extern void *StartSceneMotion(s16,s16,u32,u32,u32,void*,const void*,void*) asm("RetailCall_080D6098");
-extern u32 ReadScenePaletteIndices(u8*,u8*) asm("RetailCall_0801E6D4");
+extern u32 GetMapPaletteRange(u8*,u8*);
 extern u32 HasScenePalette(void) asm("RetailCall_080D39F0");
 extern void *GetScenePalette(void) asm("RetailCall_080D3904");
 extern u32 TransferScenePalette(const void*,void*,u32) asm("RetailCall_0814186C");
-extern u32 FillScenePalette(u32,void*) asm("RetailCall_0801A42C");
+extern u32 CopyMapPalette(u32,void*);
 extern void *StartOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
 extern void *CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
 extern void *PollSceneMotion(void*) asm("RetailCall_080D6134");
@@ -69,8 +69,8 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         u8 *palette;
         work->resource=PollLayerResource(work->resource);
         if(work->resource) break;
-        ReadSceneLayer(0,&work->first);
-        ReadSceneLayer(1,&work->second);
+        GetMapLayer(0,&work->first);
+        GetMapLayer(1,&work->second);
         ReadSceneCoordinates(&x,&y);
         ApplySceneLayer(work->second.layer,0,work->second.parameter,x,y,0x06000000,0x06005800);
         ApplySceneLayer(work->first.layer,0,work->first.parameter,x,y,0x06000000,0x06005000);
@@ -107,12 +107,12 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         gSceneDisplay.control|=0x8000;
         work->motion=StartSceneMotion(120,0,0,1,5,work->motion_state,(void*)ADDRESS_083A6A24,owner);
         saved_palette=gScenePalette[0];
-        ReadScenePaletteIndices(&palette_index,&other_palette_index);
+        GetMapPaletteRange(&palette_index,&other_palette_index);
         palette=(u8*)gScenePalette+palette_index*32;
         if((u8)HasScenePalette())
             TransferScenePalette(GetScenePalette(),palette,96);
         else
-            FillScenePalette(0xFFFFFFFF,palette);
+            CopyMapPalette(0xFFFFFFFF,palette);
         gScenePalette[0]=saved_palette;
         SetSequenceResource((void*)ADDRESS_088EB4A4,6,0,0,1);
         work->overlay=StartOverlay((void*)ADDRESS_083A6A9C,1,4,0,owner);

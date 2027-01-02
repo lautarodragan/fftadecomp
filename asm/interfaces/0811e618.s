@@ -4,8 +4,6 @@
 .thumb_set CopyBytes, 0x081443fd
 .global CreateSceneObject
 .thumb_set CreateSceneObject, 0x080d5cc1
-.global EnableDefinitionResourceFlagEight
-.thumb_set EnableDefinitionResourceFlagEight, 0x08011199
 .global GetActorActionOutput
 .thumb_set GetActorActionOutput, 0x080dd351
 .global PollAndReleaseDefinitionWorkset

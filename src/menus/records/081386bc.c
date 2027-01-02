@@ -26,11 +26,11 @@ extern u8 *data_030027D8;
 extern const u8 *const data_085668B0[];
 
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
                           u8 mode, u8 reset);
 /* As src/08025B54.c declares it: the callee narrows r1 with lsls/lsrs #16
  * (0x080142E6). */
-extern void func_080142DC(void *destination, u16 value, u32 digits);
+extern void WriteZeroPaddedNumber(void *destination, u16 value, u32 digits);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(u32 index, u16 *destination, u16 tile, u16 count,
                           u16 flags);
@@ -54,20 +54,20 @@ void Remaining38_001386BC(u32 index, Record081386BC *record, u8 *tiles, u32 pres
         /* Every string pointer is loaded before the text context
          * (0x081386F2, 0x08138766, 0x081387FA, 0x08138816, 0x08138A04). */
         text = record->unknown_1a;
-        func_08015110(data_030027D8 + 0xF9C, tiles, text, mode, 1);
+        DrawTextLine(data_030027D8 + 0xF9C, tiles, text, mode, 1);
 
         value = record->unknown_30_high;
         if (value > 9) {
             offset = 0;
-            func_080142DC(buffer, value, 2);
+            WriteZeroPaddedNumber(buffer, value, 2);
         } else {
             offset = 1;
-            func_080142DC(buffer, value, 1);
+            WriteZeroPaddedNumber(buffer, value, 1);
         }
-        func_08015110(data_030027D8 + 0xF9C, tiles + (offset + 17) * 64,
+        DrawTextLine(data_030027D8 + 0xF9C, tiles + (offset + 17) * 64,
                       buffer, mode, 1);
         text = data_085668B0[56];
-        func_08015110(data_030027D8 + 0xF9C, tiles + 19 * 64, text, mode, 1);
+        DrawTextLine(data_030027D8 + 0xF9C, tiles + 19 * 64, text, mode, 1);
 
         if (record->unknown_30_high <= 9)
             one_digit = 1;
@@ -76,31 +76,31 @@ void Remaining38_001386BC(u32 index, Record081386BC *record, u8 *tiles, u32 pres
         value = record->unknown_30_low;
         if (value > 99) {
             offset = 0;
-            func_080142DC(buffer, value, 3);
+            WriteZeroPaddedNumber(buffer, value, 3);
         } else if (value > 9) {
             offset = 1;
-            func_080142DC(buffer, value, 2);
+            WriteZeroPaddedNumber(buffer, value, 2);
         } else {
             offset = 2;
-            func_080142DC(buffer, value, 1);
+            WriteZeroPaddedNumber(buffer, value, 1);
         }
-        func_08015110(data_030027D8 + 0xF9C,
+        DrawTextLine(data_030027D8 + 0xF9C,
                       tiles + (offset + 11 + one_digit) * 64, buffer, mode, 1);
         text = data_085668B0[55];
-        func_08015110(data_030027D8 + 0xF9C, tiles + (one_digit + 14) * 64,
+        DrawTextLine(data_030027D8 + 0xF9C, tiles + (one_digit + 14) * 64,
                       text, mode, 1);
         text = record->unknown_52;
-        func_08015110(data_030027D8 + 0xF9C, tiles + 22 * 64, text, mode, 1);
+        DrawTextLine(data_030027D8 + 0xF9C, tiles + 22 * 64, text, mode, 1);
 
         if (!(record->flags & 2)) {
             value = record->unknown_76;
             if (value > 99)
-                func_080142DC(buffer, value, 3);
+                WriteZeroPaddedNumber(buffer, value, 3);
             else if (value > 9)
-                func_080142DC(buffer, value, 2);
+                WriteZeroPaddedNumber(buffer, value, 2);
             else
-                func_080142DC(buffer, value, 1);
-            func_08015110(data_030027D8 + 0xF9C, tiles + 33 * 64, buffer,
+                WriteZeroPaddedNumber(buffer, value, 1);
+            DrawTextLine(data_030027D8 + 0xF9C, tiles + 33 * 64, buffer,
                           mode, 1);
         } else {
             func_0808B7C0(index, func_0808B8E4(index, 1, 8, 11), 0x1A5, 3,
@@ -128,6 +128,6 @@ void Remaining38_001386BC(u32 index, Record081386BC *record, u8 *tiles, u32 pres
             *func_0808B8E4(index, 1, 5, 2) = 0xD090;
     } else {
         text = data_085668B0[57];
-        func_08015110(data_030027D8 + 0xF9C, tiles, text, empty_mode, 1);
+        DrawTextLine(data_030027D8 + 0xF9C, tiles, text, empty_mode, 1);
     }
 }

@@ -37,14 +37,14 @@ typedef struct {
 
 extern MenuState *data_0201F54C;
 extern GraphicsState data_03000990;
-extern ResourceState g_state_020020D0;
+extern ResourceState gTextContext;
 extern const u8 data_084C3798[];
-extern void func_08013A88(void *tiles, u16 count);
+extern void ClearTextTiles(void *tiles, u16 count);
 extern u8 *func_0804CA58(u32 bytes);
 extern void func_0804CA6C(void *buffer);
-extern u16 func_08013E9C(u8 *buffer, const u8 *table, u8 *workspace,
+extern u16 LoadText(u8 *buffer, const u8 *table, u8 *workspace,
                          u32 index, u32 first, u32 second);
-extern void func_0801539C(void *context, void *tiles, const void *text,
+extern void DrawTextCentered(void *context, void *tiles, const void *text,
                          u32 style, u32 count);
 
 /* Complete target: [0x0804EC74, 0x0804ED44), 208 bytes. */
@@ -61,20 +61,20 @@ void func_0804EC74(void)
 
         data_0201F54C->previous = data_0201F54C->selected;
         if (data_0201F54C->selected <= 0) {
-            func_08013A88(destination, 44);
+            ClearTextTiles(destination, 44);
         } else {
-            entry = &g_state_020020D0.entries[data_0201F54C->selected];
+            entry = &gTextContext.entries[data_0201F54C->selected];
             format = 5;
 
             if ((entry->flags & 3) == 3) {
                 format = entry->detail ? 7 : 6;
-                g_state_020020D0.resource = g_state_020020D0.work;
+                gTextContext.resource = gTextContext.work;
             }
             buffer = func_0804CA58(0x200);
             workspace = buffer + 0x100;
-            func_08013E9C(buffer, data_084C3798, workspace, format, 0, 0);
-            func_08013A88(destination, 44);
-            func_0801539C(data_0201F54C->text, destination, buffer, 0, 22);
+            LoadText(buffer, data_084C3798, workspace, format, 0, 0);
+            ClearTextTiles(destination, 44);
+            DrawTextCentered(data_0201F54C->text, destination, buffer, 0, 22);
             func_0804CA6C(buffer);
         }
     }

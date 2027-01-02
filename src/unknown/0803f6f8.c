@@ -96,9 +96,9 @@ extern TileWindow0803F6F8 *func_0808A268(u32 index, u8 mode,
     u8 stride, u8 rows);
 extern void func_08037C84(u32 index, void *panel, u32 renderer, u32 x,
                          u32 y, u32 row, u8 value, u32 enabled);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B950(u16 *destination, u16 tile, u16 width);
@@ -106,7 +106,7 @@ extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
                          u16 count, u16 flags);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void func_080CB9B0(void *object, u32 value);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 extern u32 func_0808A604(u32 renderer, u16 command);
 extern u32 func_08040388(u32 index, u16 mask);
@@ -150,10 +150,10 @@ void func_0803F6F8(u32 index)
             data_030009E0[6].field_4B = 6;
             func_08037C84(index, g_state_03002810->slots[index].source,
                           6, 0, 3, 0, 0x83, 1);
-            func_08016344(data_030009E0[6].second_plane,
+            DrawWindowBorder(data_030009E0[6].second_plane,
                 data_030009E0[6].width, data_030009E0[6].height,
                 0xC0, data_030009E0[6].width, 5, 12);
-            func_08016560(data_030009E0[6].first_plane, 16, 10, 0xC0, 16, 1, 12);
+            FillWindow(data_030009E0[6].first_plane, 16, 10, 0xC0, 16, 1, 12);
             func_0808B950(func_0808B8E4(6, 1, 0, 4), 0xC050,
                           data_030009E0[6].width);
             func_0808B7C0(6, func_0808B8E4(6, 1, 1, 2), 0x1BF, 14, 0xC000);
@@ -172,7 +172,7 @@ void func_0803F6F8(u32 index)
             /* The ROM loads the name (0x0803F920) before the text state
              * (0x0803F92A). */
             name = g_table_08565F14[record->name_index];
-            func_08015110(g_state_03002810->text_state, data_0600B860,
+            DrawTextLine(g_state_03002810->text_state, data_0600B860,
                           name, 0, 1);
             data_030009E0[6].status = 1;
             func_0808A604(6, 11);

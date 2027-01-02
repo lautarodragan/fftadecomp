@@ -9,7 +9,7 @@ typedef struct Event {u16 phase,unknown2;void **sprite_cell;u32 unknown8[5];} Ev
 typedef struct Work {u16 timer;u8 unknown2[6];void **sprite_cell;void *first_sprite,*first_palette,*second_palette,*stage;} Work;
 void *RetailCall_080d5cc0(const void*,u16,u16,u16,u16,u8,u8,u8);
 void *RetailCall_080dfd8c(const void*,u8,u16,u16,void*);
-void *RetailCall_08011484(void*);
+void *RemoveSpriteIfFinished(void*);
 void *RetailCall_080d4704(const void*,void*);
 void *RetailCall_080d4724(const void*,void*,u16);
 void *RetailCall_080d4774(void*);
@@ -34,7 +34,7 @@ s32 RemainingBand43_00112F80(void *parent,Event *event,Work *work)
         break;
     }
     case 257:
-        work->first_sprite=RetailCall_08011484(work->first_sprite);
+        work->first_sprite=RemoveSpriteIfFinished(work->first_sprite);
         if(work->first_sprite!=0) break;
         work->timer=10;
         event->phase++;

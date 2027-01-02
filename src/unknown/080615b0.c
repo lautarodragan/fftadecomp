@@ -3,10 +3,10 @@
 
 typedef unsigned int u32;
 
-extern void SetSceneCallbacks(u32 first, u32 second);
+extern void SetDialogCallbacks(u32 first, u32 second);
 
 
 void CoreRegion30_000615B0(void)
 {
-    SetSceneCallbacks(ADDRESS_08061189, ADDRESS_0806119D);
+    SetDialogCallbacks(ADDRESS_08061189, ADDRESS_0806119D);
 }

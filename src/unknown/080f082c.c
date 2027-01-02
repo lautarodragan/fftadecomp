@@ -49,21 +49,21 @@ extern void *func_080E05DC(void *object);
 extern void *func_080F1184(u8 kind, void **panel, void *parent);
 extern void *func_080F1210(void *task);
 extern void *func_080F1DEC(u8 kind, void *object, void *parent);
-extern void func_08011138(void *panel, u8 value);
+extern void SetSpriteOamPriority(void *panel, u8 value);
 extern u16 func_08005BAC(const void *object);
-extern void func_0801121C(void *panel, s16 value);
-extern void func_08011014(void *panel, u8 value);
+extern void SetSpriteRepeatCount(void *panel, s16 value);
+extern void SetSpriteAnimation(void *panel, u8 value);
 extern void *func_080D6098(s16 x, s16 y, int layer, int enabled,
                            int mode, void *state, const void *descriptor,
                            void *parent);
 extern void *func_080DFD8C(const void *descriptor, int first, int second,
                            int third, void *parent);
 extern void func_080D620C(void *object, s16 value);
-extern u8 func_08010FF0(void *panel);
+extern u8 IsSpriteFinished(void *panel);
 extern void *func_080D6134(void *task);
 extern void *func_080F2E40(u8 kind, void *object, void *parent);
 extern void *func_080F11A8(u8 kind, void **panel, void *parent);
-extern void func_08011428(void *panel);
+extern void RemoveSprite(void *panel);
 extern void *func_080DD47C(void *object);
 extern void func_080DE390(void *object);
 extern u8 func_080D8858(void *object, int mode);
@@ -73,7 +73,7 @@ static inline void toggle_panel(SequenceWork *work)
 {
     u8 toggle = work->toggle;
 
-    func_08011138(work->panel, toggle);
+    SetSpriteOamPriority(work->panel, toggle);
     work->toggle = !toggle;
 }
 
@@ -124,8 +124,8 @@ int func_080F082C(void *parent, SequenceEvent *event, SequenceWork *work)
             if (func_08005BAC(work->animation) != 0x104)
                 break;
         }
-        func_0801121C(work->panel, 0);
-        func_08011014(work->panel, 1);
+        SetSpriteRepeatCount(work->panel, 0);
+        SetSpriteAnimation(work->panel, 1);
         if (work->kind == 6) {
             work->effect = func_080D6098(0x78, 0x38, 0, 1, 1,
                                           &work->effect_state,
@@ -144,7 +144,7 @@ int func_080F082C(void *parent, SequenceEvent *event, SequenceWork *work)
         work->animation = func_080F1210(work->animation);
         if (work->animation)
             break;
-        if (!func_08010FF0(work->panel))
+        if (!IsSpriteFinished(work->panel))
             break;
         work->effect = func_080D6134(work->effect);
         if (work->effect)
@@ -163,7 +163,7 @@ int func_080F082C(void *parent, SequenceEvent *event, SequenceWork *work)
     case 0x105:
         work->cleanup = func_080F1210(work->cleanup);
         if (!work->cleanup) {
-            func_08011428(work->panel);
+            RemoveSprite(work->panel);
             work->panel = 0;
             func_080DE390(func_080DD47C(work->object));
             if (func_080D8858(work->object, 0)) {

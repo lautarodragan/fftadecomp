@@ -55,16 +55,16 @@ extern void *func_0808A268(s32 index, u32 mode, u16 *first_resource,
     u32 height, s32 source_x, s32 source_y, u32 source_width,
     u32 source_height, u32 stride, u32 rows);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08016344(u16 *destination, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *destination, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *destination, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *destination, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
     u16 count, u16 flags);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
-extern u16 func_08015110(void *context, void *destination,
+extern u16 DrawTextLine(void *context, void *destination,
     const u8 *text, u8 mode, u8 reset);
 
 void func_080454A8(void)
@@ -82,10 +82,10 @@ void func_080454A8(void)
     func_0814186C(&second_zero, data_030009E0[4].second_plane, 0x01000134);
     first_zero = 0;
     func_0814186C(&first_zero, data_030009E0[4].first_plane, 0x01000134);
-    func_08016344(data_030009E0[4].second_plane,
+    DrawWindowBorder(data_030009E0[4].second_plane,
         data_030009E0[4].width, data_030009E0[4].height - 4,
         0xc0, data_030009E0[4].width, 5, 12);
-    func_08016560(data_030009E0[4].first_plane,
+    FillWindow(data_030009E0[4].first_plane,
         28, 7, 0xc0, 28, 1, 12);
     data_030009E0[4].attributes = 0xcb;
     data_030009E0[4].content_width = 26;
@@ -94,11 +94,11 @@ void func_080454A8(void)
         func_0808B7C0(4, func_0808B8E4(4, 1, 1, row + 2),
             0xcb + row * 26, 26, 0xc000);
     func_08035678(0xc03e, func_0808B8E4(4, 1, 1, 1),
-        func_08018524(data_02003CB0, 0x3e, 23), 1);
+        LoadWindowLabelTiles(data_02003CB0, 0x3e, 23), 1);
     graphics_zero = 0;
     func_0814186C(&graphics_zero, data_06009960, 0x01000d00);
-    func_08015110(g_state_03002810->text_context,
+    DrawTextLine(g_state_03002810->text_context,
         data_06009960, data_085668B0.first, 0, 1);
-    func_08015110(g_state_03002810->text_context,
+    DrawTextLine(g_state_03002810->text_context,
         data_06009FE0, data_085668B0.second, 0, 1);
 }

@@ -63,7 +63,7 @@ extern const void *g_table_085567F0[];
 extern u8 func_080CD560(const void *object, u8 index);
 extern u32 func_080CCD50(u16 index, u8 selector);
 extern u8 func_080CDB3C(const Unit *unit);
-extern u16 func_080161BC(const u8 *text);
+extern u16 GetTextWidthInTiles(const u8 *text);
 
 /* Complete target: [0x08026F9C, 0x080270CC), 304 bytes, 138 instructions. */
 void func_08026F9C(MenuContext *context, MenuList *list)
@@ -118,7 +118,7 @@ void func_08026F9C(MenuContext *context, MenuList *list)
                 break;
             }
             count++;
-            width = func_080161BC(g_table_085567F0[resource->name]);
+            width = GetTextWidthInTiles(g_table_085567F0[resource->name]);
             if (width > list->width)
                 list->width = width;
         }

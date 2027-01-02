@@ -135,9 +135,9 @@ extern void func_0802A1FC(Window *window, u8 a, u8 b, u8 c, u8 d, u16 value,
                           u8 selection);
 extern void func_0802B368(Window *window, u8 *destination, u8 first,
                           u8 second);
-extern u8 func_08017180(Window *window);
-extern void func_0802A290(Window *window, u8 appearance);
-extern void func_08016234(Window *window);
+extern u8 UpdateWindow(Window *window);
+extern void CloseMenu(Window *window, u8 appearance);
+extern void UpdateMenuCursors(Window *window);
 extern void func_08055C38(u8 position, u8 direction);
 extern void func_0805463C(const Update *update);
 extern void UpdatePrisonMenu(u8 index, u8 *state);
@@ -157,7 +157,7 @@ extern void func_080581AC(Window *window, void (*changed)(void), void *context,
 extern void func_080583FC(Controls *arrows, Controls *cursor);
 extern u32 GetBailPrice(Unit *unit);
 extern void ReleaseFromPrison(Unit *unit);
-extern s8 func_08013380(void);
+extern s8 GetDialogChoice(void);
 extern void func_08029F18(u32 offset, void *window, u16 *buffer, u16 x, u16 y);
 extern void *func_081443FC(void *destination, const void *source, u32 size);
 extern void *func_08022840(u32 size);
@@ -215,7 +215,7 @@ void UpdateBailScreen(u8 index, u8 *state)
         }
         break;
     case 21:
-        if (func_08017180(&data_0200F428->window)) {
+        if (UpdateWindow(&data_0200F428->window)) {
             func_08055C38(0, 0);
             data_0200F428->actions[0].buttons = 2;
             data_0200F428->actions[0].callback = func_0805463C;
@@ -315,15 +315,15 @@ void UpdateBailScreen(u8 index, u8 *state)
         if (data_0200F428->count > 3)
             func_080583FC(&data_0200F428->window.arrows,
                           &data_0200F428->window.cursor);
-        func_08016234(&data_0200F428->window);
+        UpdateMenuCursors(&data_0200F428->window);
         break;
     case 40:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         *state = 180;
         data_0200F428->next = 41;
         break;
     case 41:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = 255;
         break;
     case 255:
@@ -347,7 +347,7 @@ void UpdateBailScreen(u8 index, u8 *state)
         if (func_0802B548(data_0200F428->message) != 5)
             break;
         func_0802B53C(data_0200F428->message, 4);
-        if (func_08013380() == 0) {
+        if (GetDialogChoice() == 0) {
             if (g_state_02000000.money < data_0200F428->cost) {
                 func_0802B554(data_0200F428->message, 0x5F);
                 *state = 103;
@@ -361,10 +361,10 @@ void UpdateBailScreen(u8 index, u8 *state)
             data_0200F428->count = ListBailCandidates();
             func_0802B554(data_0200F428->message, 0x60);
             *state = 104;
-        } else if (func_08013380() == 1) {
+        } else if (GetDialogChoice() == 1) {
             func_0802B554(data_0200F428->message, 0x67);
             *state = 103;
-        } else if (func_08013380() == -1) {
+        } else if (GetDialogChoice() == -1) {
             func_0802B53C(data_0200F428->message, 6);
             *state = 103;
         }
@@ -433,11 +433,11 @@ void UpdateBailScreen(u8 index, u8 *state)
             *state = data_0200F428->next;
         break;
     case 200:
-        func_0802A290(&data_0200F428->window, 1);
+        CloseMenu(&data_0200F428->window, 1);
         *state = 201;
         break;
     case 201:
-        if (func_08017180(&data_0200F428->window))
+        if (UpdateWindow(&data_0200F428->window))
             *state = data_0200F428->next;
         break;
     case 220:

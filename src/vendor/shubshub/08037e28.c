@@ -36,7 +36,7 @@ typedef struct {
 
 extern State08037E28 *g_state_03002810;
 extern Window08037E28 data_030009E0[];
-extern u16 func_08017B68(ClampState08017B68 *state, u32 index);
+extern u16 GetListIndex(ClampState08017B68 *state, u32 index);
 
 void func_08037E28(s32 slot, u16 selection)
 {
@@ -45,11 +45,11 @@ void func_08037E28(s32 slot, u16 selection)
     s32 column;
 
     g_state_03002810->records[slot].field_36 =
-        func_08017B68(&g_state_03002810->records[slot].list,
+        GetListIndex(&g_state_03002810->records[slot].list,
                      (s8)selection);
     window = g_state_03002810->records[slot].object_id;
     /* lsls r6, r6, #1 at 0x08037E7A doubles the stride before the remainder
-     * call, the (field_15 << 1) of func_08017B9C (src/08017B9C.c). */
+     * call, the (field_15 << 1) of GetListRowTile (src/08017B9C.c). */
     values = data_030009E0[window].second_plane
         + (data_030009E0[window].plane_stride << 1)
         * (data_030009E0[window].field_49

@@ -68,8 +68,8 @@ extern State080835A4 *data_03002818;
 extern RenderObject080835A4 data_030009E0[];
 extern s32 func_08142950(s32 numerator, s32 denominator);
 extern void func_08141868(const void *source, void *destination, u32 control);
-extern u16 func_08017B68(List080835A4 *list, u32 row);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern u16 GetListIndex(List080835A4 *list, u32 row);
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
                          u32 mode, u32 reset);
 extern void func_08089834(u16 *output, u16 style, u16 number, u16 digits,
                           u16 leading_zeroes, u16 tile_base);
@@ -118,12 +118,12 @@ void func_080835A4(s32 index, u16 row, List080835A4 *list)
     zero = 0;
     func_08141868(&zero, vram, (width << 4) | 0x01000000);
 
-    entry_index = func_08017B68(&data_03002818->slots[index].list, (s8)row);
+    entry_index = GetListIndex(&data_03002818->slots[index].list, (s8)row);
     text = table->texts[table->entries[entry_index].text_id];
     flags = table->entries[entry_index].flags;
     limit = table->entries[entry_index].limit;
     value = table->entries[entry_index].flags & 0x7f;
-    func_08015110(data_03002818->text, vram, text, ((flags >> 7) ^ 1) & 1, 1);
+    DrawTextLine(data_03002818->text, vram, text, ((flags >> 7) ^ 1) & 1, 1);
 
     dst = &list->tiles[list->stride * 2 * (entry_index % 6) + 11];
     if (flags != 0xff) {

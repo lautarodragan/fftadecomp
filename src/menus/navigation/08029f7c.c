@@ -33,10 +33,10 @@ typedef struct {
 
 extern MenuInput data_03000000;
 extern void func_080023D0(void *state);
-extern u16 func_08017B50(MenuList *list);
-extern u8 func_08017A90(MenuList *list, u16 direction);
-extern void func_08017AF4(MenuList *list, u32 row, u32 value);
-extern void func_08017FB0(MenuCursor *cursor, u8 row);
+extern u16 CountVisibleListRows(MenuList *list);
+extern u8 CanScrollList(MenuList *list, u16 direction);
+extern void SetListRowPalette(MenuList *list, u32 row, u32 value);
+extern void SetListCursorRow(MenuCursor *cursor, u8 row);
 extern void func_08017FBC(void *settings, u32 direction);
 extern void func_08141540(u32 sound);
 
@@ -47,7 +47,7 @@ extern void func_08141540(u32 sound);
  * cursor walks the visible rows and the callback runs when the list itself
  * scrolls at either end; without one the cursor wraps or (flags bit 0)
  * clamps.  With flags bit 0x80 the old row is recoloured with the list's own
- * palette (0xFF) and the new one with palette 11 (func_08017AF4), then every
+ * palette (0xFF) and the new one with palette 11 (SetListRowPalette), then every
  * button action whose buttons were pressed is run.
  */
 void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
@@ -58,7 +58,7 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
     s8 next = 0;
     s8 previous = 0;
     u32 changed = 0;
-    u8 count = func_08017B50(&menu->list);
+    u8 count = CountVisibleListRows(&menu->list);
     u8 i;
 
     if (scroll) {
@@ -66,12 +66,12 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
             func_080023D0(&data_03000000);
             next = previous = menu->cursor.row;
             next++;
-            if (next < func_08017B50(&menu->list)) {
+            if (next < CountVisibleListRows(&menu->list)) {
                 changed = 1;
                 func_08141540(0x6D);
-                func_08017FB0(&menu->cursor, next);
+                SetListCursorRow(&menu->cursor, next);
                 func_08017FBC(menu->settings, 0x80);
-            } else if (func_08017A90(&menu->list, 0x80)) {
+            } else if (CanScrollList(&menu->list, 0x80)) {
                 next = menu->cursor.row;
                 previous = next - 1;
                 changed = 1;
@@ -86,9 +86,9 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
             if (next >= 0) {
                 changed = 1;
                 func_08141540(0x6D);
-                func_08017FB0(&menu->cursor, next);
+                SetListCursorRow(&menu->cursor, next);
                 func_08017FBC(menu->settings, 0x40);
-            } else if (func_08017A90(&menu->list, 0x40)) {
+            } else if (CanScrollList(&menu->list, 0x40)) {
                 next = menu->cursor.row;
                 previous = next + 1;
                 changed = 1;
@@ -112,7 +112,7 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
             }
             if (next != previous) {
                 func_08141540(0x6D);
-                func_08017FB0(&menu->cursor, next);
+                SetListCursorRow(&menu->cursor, next);
             }
         } else if (data_03000000.repeat & 0x40) {
             func_080023D0(&data_03000000);
@@ -129,13 +129,13 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
             }
             if (next != previous) {
                 func_08141540(0x6D);
-                func_08017FB0(&menu->cursor, next);
+                SetListCursorRow(&menu->cursor, next);
             }
         }
     }
     if (changed && (flags & 0x80)) {
-        func_08017AF4(&menu->list, previous, 0xFF);
-        func_08017AF4(&menu->list, next, 11);
+        SetListRowPalette(&menu->list, previous, 0xFF);
+        SetListRowPalette(&menu->list, next, 11);
     }
     for (i = 0; i < action_count; i++) {
         if (data_03000000.pressed & actions[i].buttons)

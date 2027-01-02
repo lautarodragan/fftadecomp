@@ -54,8 +54,8 @@ extern void *CreateTask(u32 (*)(void *, Descriptor080EBAA0 *, Payload080EBAA0 *)
                         u16, ChildPayload *, void *);
 extern u32 TaskFinished(void *);
 extern void SetCoordinates(void *, s32, s32, u32);
-extern void MoveCamera(s32, s32, u32);
-extern void ReadCamera(u16 *, u16 *);
+extern void MoveCameraInFrames(s32, s32, u32);
+extern void GetCamera(u16 *, u16 *);
 extern void Cleanup(void);
 extern void *CreateSequence(const void *, void *);
 extern void *PollSequence(void *);
@@ -266,8 +266,8 @@ u32 GraphicsObjectCallback48RetailAsm(void *parent, Event *event, Work *w)
         if (w->sequence == 0) {
             u16 *cameraY = &camera[1];
 
-            ReadCamera(&camera[0], cameraY);
-            MoveCamera((s16)camera[0], (s16)(*cameraY + 160), 80);
+            GetCamera(&camera[0], cameraY);
+            MoveCameraInFrames((s16)camera[0], (s16)(*cameraY + 160), 80);
             event->phase++;
         }
         break;
@@ -285,7 +285,7 @@ u32 GraphicsObjectCallback48RetailAsm(void *parent, Event *event, Work *w)
         if (--w->delay == 0) {
             childEvent.record = w->record;
             w->child = CreateTask(func_080EBAA0, 20, &childEvent, parent);
-            ReadCamera(&unusedCamera[0], &unusedCamera[1]);
+            GetCamera(&unusedCamera[0], &unusedCamera[1]);
             w->extra = CreateExtra(data_08399088, 3, 4, 0, parent);
             event->phase++;
         }

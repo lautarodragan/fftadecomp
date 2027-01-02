@@ -8,8 +8,8 @@ void AdvanceMissionInteractionChoice(u8 mode)
     u8 first_count;
     struct GameContext *options;
     gMissionContext->transient=1;
-    first_count = gGameContext.count;
-    options = &gGameContext;
+    first_count = gTextContext.count;
+    options = &gTextContext;
     /* Separate the initial count read from the real navigation-cache definition. */
     if (first_count==4) {
         if (mode==0) {
@@ -21,7 +21,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 return;
             } else if (pressed&2) {
                 PlayChoiceSoundGroup(1,105);
-                CloseMessage();
+                ContinueDialog();
                 gMissionContext->transient=0;
                 gMissionContext->message=ResolveProgressChoiceCode(1);
                 gMissionContext->second_continuation=9;
@@ -36,7 +36,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 gMissionContext->state=2;
             } else {
                 PlayChoiceSound(100);
-                CloseMessage();
+                ContinueDialog();
                 gMissionContext->continuation=0;
                 gMissionContext->state=2;
             }
@@ -48,13 +48,13 @@ void AdvanceMissionInteractionChoice(u8 mode)
         PlayChoiceSoundGroup(1,105);
         gMissionContext->selection_flag=0;
         gMissionContext->control=1;
-        CloseMessage();
+        ContinueDialog();
         gMissionContext->transient=0;
         gMissionContext->continuation=0;
         gMissionContext->state=2;
     } else if (pressed&1) {
         PlayChoiceSound(100);
-        CloseMessage();
+        ContinueDialog();
         gMissionContext->transient=0;
         gMissionContext->continuation=6;
         gMissionContext->state=2;
@@ -71,8 +71,8 @@ void AdvanceMissionInteractionChoice(u8 mode)
     }
     if (changed) {
         PlayChoiceSound(109);
-        CloseMessage();
-        SetMessageChoice(9,gGameContext.cursor);
+        ContinueDialog();
+        ChangeDialogText(9,gTextContext.cursor);
         gMissionContext->continuation=5;
         gMissionContext->state=2;
     }

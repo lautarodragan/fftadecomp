@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct UnitRecord { u8 bytes[264]; };
 extern struct UnitRecord gUnitPoolB[];
-extern const u8 gUnitSelectionState[];
+extern const u8 gTextContext[];
 extern void ReadUnitIndices(u8 selector, u8 *indices);
 extern u32 ReadUnitField(const void *unit, u8 selector);
 
@@ -14,7 +14,7 @@ int CollectPolicyEligibleUnitPointers(struct UnitRecord **output)
     int count;
     int index;
     struct UnitRecord **cursor;
-    ReadUnitIndices(gUnitSelectionState[20], indices);
+    ReadUnitIndices(gTextContext[20], indices);
     count = 0;
     index = 0;
     cursor = output;

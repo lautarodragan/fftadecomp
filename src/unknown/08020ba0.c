@@ -9,7 +9,7 @@
  * width halfwords with 16-bit DMA3, the destination advancing 128 bytes a
  * row; the row count is dimensions[1], or the BIOS quotient of the amount and
  * the row size when the amount was cut short.  When a kind 1 slot reaches its
- * size, func_080207F4 gets its window if func_0801B888 returns 0 and
+ * size, func_080207F4 gets its window if IsMapRedrawRequested returns 0 and
  * func_08020780 accepts the window.
  */
 typedef struct {
@@ -52,7 +52,7 @@ extern AnimationState *g_state_0200F1D4;
 extern DmaRegisters08020BA0 data_040000D4;
 extern s32 func_08141870(s32 numerator, s32 denominator);
 extern s32 func_08141874(s32 numerator, s32 denominator);
-extern u8 func_0801B888(void);
+extern u8 IsMapRedrawRequested(void);
 extern u8 func_08020780(const MapWindow *window);
 extern void func_080207F4(MapWindow *window);
 
@@ -137,7 +137,7 @@ u16 func_08020BA0(u8 kind)
         case 1:
             copy_rows(slot->current_source, slot->current_destination, width, (u8)rows);
             if (slot->elapsed + amount == slot->size &&
-                !func_0801B888() && func_08020780(&slot->window))
+                !IsMapRedrawRequested() && func_08020780(&slot->window))
                 func_080207F4(&slot->window);
             break;
         }

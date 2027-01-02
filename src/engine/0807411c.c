@@ -90,7 +90,7 @@ extern const u16 data_0894FFC4[];
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void func_0808A604(u32 object, u32 command);
 extern s32 func_080C7EA4(const void *object, u32 selector);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
     u32 mode, u32 reset);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_08035A68(u16 *dst, u16 count, u32 value, u16 base);
@@ -183,7 +183,7 @@ void func_0807411C(u8 index, u8 *phase)
 
             *fill = 0;
             func_0814186C(fill, data_0600AEE0, 0x01000180);
-            func_08015110(data_03002818->text, data_0600AEE0, name, 0, 1);
+            DrawTextLine(data_03002818->text, data_0600AEE0, name, 0, 1);
 
             value = g_state_02000000.units[shown].current_first;
             func_08035A68(func_0808B8E4(2, 1, 8, 2), 3, value, value ? 0xF000 : 0xA000);

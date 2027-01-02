@@ -36,7 +36,7 @@ typedef struct {
 
 extern s32 SampleBattleMotionStep(BattleMotionPathCursor *path, void *arg, s32 step,
                          BattleMotionPosition *out) __asm__("func_080A0D04");
-extern u8 ReadMapCellPrimaryByte(u8 x, u8 y) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 x, u8 y);
 extern BattleMotionActorView *FindBattleActorAtUnitCoordinates(void *context, s8 x, s8 y) __asm__("func_08099644");
 extern u8 BattleUnitPassesTurnStateGate(BattleMotionUnitView *unit) __asm__("func_0812E470");
 extern u8 UnitField27HasBit12(BattleMotionUnitView *unit) __asm__("func_080C8298");
@@ -79,7 +79,7 @@ s32 TraceBattleMotionUntilContact(BattleMotionPathCursor *path, BattleMotionActo
         tile.y = pos.y >> 5;
         if (tile.x != last.x || tile.y != last.y) {
             last = tile;
-            last.height = ReadMapCellPrimaryByte(last.x, last.y);
+            last.height = GetCellHeight(last.x, last.y);
             floor = last.height << 4;
             actor = FindBattleActorAtUnitCoordinates(self->context, last.x, last.y);
             if (actor != 0 && (!BattleUnitPassesTurnStateGate(actor->unit)

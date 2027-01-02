@@ -10,5 +10,3 @@
 .set NativeDefaultRowScratch, 0x02004270
 .global RetailCall_08000adc
 .thumb_set RetailCall_08000adc, 0x08000add
-.global RetailCall_08015110
-.thumb_set RetailCall_08015110, 0x08015111

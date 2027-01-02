@@ -317,11 +317,11 @@ extern void func_08141570(s32 player_id, u16 song_id);
 extern void func_08141748(u16 interval);
 extern void func_08031708(u8 value);
 extern void func_08031714(void);
-extern void func_08019A8C(void *context, u16 value, void *first, void *second);
+extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
 extern void func_080358B0(u32 enabled);
-extern void func_0801174C(void *window, u8 kind, u16 selection, void *first, void *second,
+extern void StartDialog(void *window, u8 kind, u16 selection, void *first, void *second,
                           u16 a5, u16 a6, u8 a7, u8 a8, u16 a9);
-extern void func_08013428(s16 value);
+extern void SetDialogCursorTile(s16 value);
 extern void func_08008818(void *state, void *first, void *second, u16 row, s32 setting);
 extern u8 func_08008880(void);
 extern void func_080314C8(u32 update);
@@ -344,17 +344,17 @@ extern void func_080D2EB4(ActionEntry *entry, u16 enabled);
 extern u32 func_08030044(u32 index, u32 value_03, u8 value_01);
 extern void func_08038B2C(void);
 extern void func_08038B00(void);
-extern u16 func_08011860(void);
-extern void func_08013364(void);
-extern s8 func_08013380(void);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
 extern void func_080C9574(u16 bit_index, u16 enabled);
 extern u8 func_080C9540(u16 bit_index);
 extern u32 func_08035A20(u8 index);
 extern u32 func_08035A44(u8 index);
 extern u8 func_08036330(u8 selector);
 extern void func_0800A040(const ItemClass *record);
-extern void func_0801339C(u16 value);
-extern void func_08013404(void (*first)(void), void (*second)(void));
+extern void SetDialogConfirmKeys(u16 value);
+extern void SetDialogCallbacks(void (*first)(void), void (*second)(void));
 extern void func_080318D0(void);
 extern void func_080318DC(void);
 extern void func_0804BDDC(u8 period, u8 phase);
@@ -686,7 +686,7 @@ void func_0803197C(void *unused, u8 *state)
                 func_08035844(0);
                 g_state_03002810->field_4b5 = data_030027A4;
                 func_08031708(0x3F);
-                func_08019A8C(data_02003CB0, data_0839191C[g_state_03002810->panel->field_1b],
+                OpenHelpDialog(data_02003CB0, data_0839191C[g_state_03002810->panel->field_1b],
                               data_03000990, data_030008B0);
                 *state = 0x3E;
             }
@@ -724,8 +724,8 @@ void func_0803197C(void *unused, u8 *state)
             g_state_03002810->panel->flag_8f_0 = 0;
             g_state_03002810->panel->state.bits.pending = 0;
             func_08031708(0x80);
-            func_0801174C(data_02003CB0, 1, 0x23, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
-            func_08013428(-0x120);
+            StartDialog(data_02003CB0, 1, 0x23, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
+            SetDialogCursorTile(-0x120);
             *state = 0x45;
         } else {
             func_08008818(g_state_03002810->field_c08, data_03000990, data_030008B0, 0xC1, -0x120);
@@ -1083,14 +1083,14 @@ void func_0803197C(void *unused, u8 *state)
         g_state_03002810->panel->flag_8f_0 = 0;
         g_state_03002810->panel->state.bits.pending = 0;
         func_08031708(0x80);
-        func_0801174C(data_02003CB0, 1, 0x29, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
-        func_08013428(-0x120);
+        StartDialog(data_02003CB0, 1, 0x29, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
+        SetDialogCursorTile(-0x120);
         *state = 0x16;
         break;
     case 22:
-        if (func_08011860() != 0) {
-            func_08013364();
-            if (func_08013380() == 0) {
+        if (UpdateDialog() != 0) {
+            ContinueDialog();
+            if (GetDialogChoice() == 0) {
                 *state = 0x17;
             } else {
                 func_08031714();
@@ -1542,7 +1542,7 @@ void func_0803197C(void *unused, u8 *state)
         *state = 0x3F;
         break;
     case 63:
-        if (func_08011860() != 0) {
+        if (UpdateDialog() != 0) {
             g_state_03002810->panel->flags.bits.highlight = 1;
             g_state_03002810->panel->flags.bits.visible = 1;
             func_080358B0(1);
@@ -1556,10 +1556,10 @@ void func_0803197C(void *unused, u8 *state)
         if (index == 0) {
             func_08035844(0);
             g_state_03002810->panel->flags.bits.highlight = 0;
-            func_0801174C(data_03002740[12], 2, 3, data_03000990, data_030008B0, 2, 2, 24, 0, 0x130);
-            func_0801339C(2);
-            func_08013428(-0x120);
-            func_08013404(func_080318D0, func_080318DC);
+            StartDialog(data_03002740[12], 2, 3, data_03000990, data_030008B0, 2, 2, 24, 0, 0x130);
+            SetDialogConfirmKeys(2);
+            SetDialogCursorTile(-0x120);
+            SetDialogCallbacks(func_080318D0, func_080318DC);
             *state = 0x42;
         } else {
             g_state_03002810->panel->flags.bits.visible = 1;
@@ -1567,7 +1567,7 @@ void func_0803197C(void *unused, u8 *state)
         }
         break;
     case 66:
-        if (func_08011860() != 0)
+        if (UpdateDialog() != 0)
             *state = 0x43;
         if (data_03000000[1] & 3)
             func_08038B58();
@@ -1649,9 +1649,9 @@ void func_0803197C(void *unused, u8 *state)
             *state = data_0201F460;
         break;
     case 69:
-        if (func_08011860() != 0) {
-            func_08013364();
-            if (func_08013380() == 0) {
+        if (UpdateDialog() != 0) {
+            ContinueDialog();
+            if (GetDialogChoice() == 0) {
                 *state = 0x46;
             } else {
                 func_08031714();

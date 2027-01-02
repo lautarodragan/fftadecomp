@@ -1,6 +1,2 @@
 .syntax unified
 .thumb
-.global BindControlBranchResource_08016E4C
-.thumb_set BindControlBranchResource_08016E4C, 0x08016e4d
-.global SetControlBranchResourceTags_08016E1C
-.thumb_set SetControlBranchResourceTags_08016E1C, 0x08016e1d

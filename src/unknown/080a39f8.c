@@ -34,7 +34,7 @@ extern void RetailCall_080a3778(u32 record_block, u32 lookup_context,
                                 u32 flag);
 extern void RetailCall_080a3848(u32 record_block, u32 lookup_context,
                                 u32 flag);
-extern u32 RetailCall_0801cc18(u32 coordinate_x, u32 coordinate_y);
+extern u32 GetCellHeight(u32 coordinate_x, u32 coordinate_y);
 extern u32 RetailCall_08099644(u32 lookup_context, s32 coordinate_x,
                                s32 coordinate_y);
 extern void (* volatile gCopyRecordMemory)(void *destination,
@@ -201,12 +201,12 @@ u32 ResolveActionTargets(TargetRecord *record,
                 source_point.height = (RetailCall_08099c1c((u32)source, source_x, source_y) << 4) + 24;
                 target_point.x = target->unit->x * 32 + 16;
                 target_point.y = target->unit->y * 32 + 16;
-                target_point.height = ((u8)RetailCall_0801cc18(target->unit->x, target->unit->y) << 4) + 24;
+                target_point.height = ((u8)GetCellHeight(target->unit->x, target->unit->y) << 4) + 24;
                 target = (UnitContext *)RetailCall_080a05c4((u32)source,
                     &source_point, &target_point, (u32)output);
             } else {
                 record->point_x = target->unit->x * 32 + 16;
-                record->point_height = ((u8)RetailCall_0801cc18(target->unit->x, target->unit->y) << 4) + 16;
+                record->point_height = ((u8)GetCellHeight(target->unit->x, target->unit->y) << 4) + 16;
                 record->point_y = target->unit->y * 32 + 16;
             }
             if (target)

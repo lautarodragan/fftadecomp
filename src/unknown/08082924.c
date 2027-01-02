@@ -51,14 +51,14 @@ typedef void (*Callback08082924)();
 
 extern State08082924 *data_03002818;
 extern RenderObject08082924 data_030009E0[];
-extern void func_08016210(void *object, const void *content, u16 first, u16 second);
+extern void InitializeMenuListForWindow(void *object, const void *content, u16 first, u16 second);
 extern void func_08081960(List08082924 *list);
-extern u16 func_08017B50(List08082924 *list);
+extern u16 CountVisibleListRows(List08082924 *list);
 extern void func_080814B4(u32 slot, s16 row, List08082924 *list);
 extern s32 func_08142950(s32 first, s32 second);
 extern void func_0814186C(const void *source, void *destination, u32 count);
-extern void func_08017C28(u8 *cursor, List08082924 *list, Callback08082924 callback, u8 flags);
-extern void func_08017DB4(u8 *settings, List08082924 *list, Callback08082924 callback, u8 flags);
+extern void InitializeListCursor(u8 *cursor, List08082924 *list, Callback08082924 callback, u8 flags);
+extern void InitializeScrollArrows(u8 *settings, List08082924 *list, Callback08082924 callback, u8 flags);
 extern void func_08081078(u32 index, void *geometry);
 extern void func_0808118C(u32 index, void *context);
 extern void func_08085378(void);
@@ -66,7 +66,7 @@ extern void func_08085378(void);
 /* An inlined copy of func_08085558 (src/08085558.c). */
 static inline void inlined_08085558(List08082924 *state, u16 index)
 {
-    u16 rows = func_08017B50(state) * 2;
+    u16 rows = CountVisibleListRows(state) * 2;
     int width = state->unknown_15;
     u16 *destination = state->unknown_08;
     u32 remaining = rows;
@@ -86,8 +86,8 @@ static inline void attach_menu(Menu08082924 *menu, Callback08082924 select,
 {
     List08082924 *list = &menu->list;
 
-    func_08017C28(menu->cursor, list, select, 0);
-    func_08017DB4(menu->settings, list, change, 13);
+    InitializeListCursor(menu->cursor, list, select, 0);
+    InitializeScrollArrows(menu->settings, list, change, 13);
 }
 
 void func_08082924(s32 index, u32 refresh)
@@ -97,7 +97,7 @@ void func_08082924(s32 index, u32 refresh)
     s32 row;
 
     if (!refresh) {
-        func_08016210(data_03002818->slots[index].menu.panel,
+        InitializeMenuListForWindow(data_03002818->slots[index].menu.panel,
                       data_03002818->slots[index].resource,
                       data_030009E0[object_id].height,
                       *data_03002818->slots[index].count);
@@ -105,7 +105,7 @@ void func_08082924(s32 index, u32 refresh)
     }
 
     data_03002818->slots[index].menu.list.unknown_10 |= 2;
-    count = func_08017B50(&data_03002818->slots[index].menu.list);
+    count = CountVisibleListRows(&data_03002818->slots[index].menu.list);
     for (row = 0; row < count; row++)
         func_080814B4(index, row, &data_03002818->slots[index].menu.list);
 

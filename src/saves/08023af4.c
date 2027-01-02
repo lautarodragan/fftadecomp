@@ -1,5 +1,5 @@
 #include "ffta/unsigned_types.h"
-struct MissionHead {
+struct gTextContext {
     void *mission_object;
     void *data;
     u8 unknown_08[4];
@@ -12,7 +12,7 @@ struct MissionHead {
 };
 struct GameImage {
     u8 unknown_0000[0x20d0];
-    struct MissionHead head;
+    struct gTextContext head;
     u8 unknown_20e4[0x2184-0x20e4];
     u8 mission_context;
     u8 unknown_2185[0x2fc4-0x2185];
@@ -36,7 +36,7 @@ struct ContextRule {
 };
 extern struct MissionMenu MissionMenu;
 extern struct GameImage GameState;
-extern struct MissionHead MissionHead;
+extern struct gTextContext gTextContext;
 extern const struct ContextRule ContextRules[];
 extern void (*const ClearBytes)(void *,u32);
 extern void (*const CopyBytes)(void *,const void *,u32);
@@ -51,9 +51,9 @@ extern void *FindUnitPoolRecordById(u16);
 extern void BeginMissionModal(u32);
 extern void *AllocatePoolBytes(u32);
 extern void ReleasePoolAllocation(void *);
-extern void InitializeDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
-extern void SetPairCursor(void *,const void *,short,short);
-extern u32 PollDialog(void);
+extern void StartDialog(void *,u8,u32,void *,void *,u16,u16,u8,u8,u16);
+extern void SetCursorSprite(void *,const void *,short,short);
+extern u32 UpdateDialog(void);
 extern u32 PollMissionChoice(void);
 extern void DrawMissionIndicators(void);
 extern void FinishMissionModal(void);
@@ -73,7 +73,7 @@ u32 SceneRegisteredRoot_00023AF4(void)
         break;
     case 1: {
         const struct ContextRule *rule;
-        struct MissionHead *head;
+        struct gTextContext *head;
         u16 automatic;
 
         if (!(u8)TransitionReady()) break;
@@ -81,7 +81,7 @@ u32 SceneRegisteredRoot_00023AF4(void)
         rule=&ContextRules[GameState.context];
         automatic=rule->flags & 8;
         if (automatic) {
-            struct MissionHead *head=&GameState.head;
+            struct gTextContext *head=&GameState.head;
             head->mission_object=0;
             GameState.mission_context=GameState.context;
             head->mode=1;
@@ -89,7 +89,7 @@ u32 SceneRegisteredRoot_00023AF4(void)
         } else {
             if (GameState.pending_mission) {
                 if (ReadSaveByte(13)==1) {
-                    struct MissionHead *head=&GameState.head;
+                    struct gTextContext *head=&GameState.head;
                     head->mission_id=GameState.pending_mission;
                     head->mode=4;
                     head->mission_object=0;
@@ -97,7 +97,7 @@ u32 SceneRegisteredRoot_00023AF4(void)
                 } else {
                     void *mission=FindLiveMissionRecord(GameState.pending_mission);
 
-                    struct MissionHead *head=&GameState.head;
+                    struct gTextContext *head=&GameState.head;
                     head->mission_object=mission;
                     head->mode=5;
                     head->mission_id=0;
@@ -106,22 +106,22 @@ u32 SceneRegisteredRoot_00023AF4(void)
                 if (GameState.context==8) {
                     void *unit=FindUnitPoolRecordById(10);
 
-                    struct MissionHead *head=&GameState.head;
+                    struct gTextContext *head=&GameState.head;
                     head->data=unit;
                 } else {
-                    struct MissionHead *head=&GameState.head;
+                    struct gTextContext *head=&GameState.head;
                     head->data=GameState.units;
                 }
             } else {
-                struct MissionHead *head=&GameState.head;
+                struct gTextContext *head=&GameState.head;
                 head->mission_object=0;
                 GameState.mission_context=GameState.context;
                 head->mode=1;
                 head->data=GameState.units;
             }
         }
-        MissionHead.record=0;
-        MissionHead.action=4;
+        gTextContext.record=0;
+        gTextContext.action=4;
         BeginMissionModal(1);
         MissionMenu.phase=2;
         break;
@@ -131,21 +131,21 @@ u32 SceneRegisteredRoot_00023AF4(void)
 
         MissionMenu.dialog=dialog;
         ClearBytes(dialog,1976);
-        InitializeDialog(dialog+4,9,MissionHead.record,TileLayer,TextLayer,
+        StartDialog(dialog+4,9,gTextContext.record,TileLayer,TextLayer,
                          2,1,24,16,224);
-        SetPairCursor(dialog+1944,ChoiceCursorFirst,216,14);
-        SetPairCursor(dialog+1960,ChoiceCursorSecond,24,14);
+        SetCursorSprite(dialog+1944,ChoiceCursorFirst,216,14);
+        SetCursorSprite(dialog+1960,ChoiceCursorSecond,24,14);
         MissionMenu.phase=3;
         break;
     }
     case 3: {
         u8 *dialog=MissionMenu.dialog;
 
-        if ((u16)PollDialog()) {
+        if ((u16)UpdateDialog()) {
             if (dialog[1]&1) {
                 MissionMenu.phase=5;
             } else {
-                if (MissionHead.mode>1) dialog[0]=1;
+                if (gTextContext.mode>1) dialog[0]=1;
                 MissionMenu.phase=4;
             }
         }
@@ -157,11 +157,11 @@ u32 SceneRegisteredRoot_00023AF4(void)
         DrawMissionIndicators();
         break;
     case 5:
-        MissionHead.mission_object=0;
-        MissionHead.mission_id=0;
-        *((u8 *)&MissionHead+180)=0;
-        MissionHead.mode=0;
-        MissionHead.data=0;
+        gTextContext.mission_object=0;
+        gTextContext.mission_id=0;
+        *((u8 *)&gTextContext+180)=0;
+        gTextContext.mode=0;
+        gTextContext.data=0;
         ReleasePoolAllocation(MissionMenu.dialog);
         MissionMenu.dialog=0;
         FinishMissionModal();

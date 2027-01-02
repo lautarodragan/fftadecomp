@@ -10,8 +10,6 @@
 .thumb_set DispatchMissionContinuation, 0x08009afd
 .global FreeMissionContext
 .thumb_set FreeMissionContext, 0x08022855
-.global InitializeMissionLabel
-.thumb_set InitializeMissionLabel, 0x08017fa9
 .global PollMissionContinuation
 .thumb_set PollMissionContinuation, 0x0805f2a9
 .global SetupMissionContext
@@ -26,8 +24,6 @@
 .thumb_set StepMissionSelection, 0x0805d535
 .global StepMissionTransaction
 .thumb_set StepMissionTransaction, 0x0805eaa9
-.global TickMissionInterface
-.thumb_set TickMissionInterface, 0x08011c61
 .global gMissionClear
 .set gMissionClear, 0x0836d4b8
 .global gMissionSave

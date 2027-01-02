@@ -3,9 +3,9 @@ typedef signed char s8;
 typedef unsigned int u32;
 extern u8 *gMenuContext;
 extern void ResetSelectionPlaceholder(void *,u32);
-extern void SetSelection(void *,u32);
-extern int ResolveMenuSelection(void *,int);
-extern void ApplyPanelDirection(void *,u32,u32);
+extern void SetListCursorRow(void *,u32);
+extern int GetListIndex(void *,int);
+extern void ScrollList(void *,u32,u32);
 extern void SetMenuRowStyle(void *,int,u32,u32);
 extern void RefreshSlotContent(u32,int,void *);
 void UpdateSlotMenuSelection(u32 slot,u32 direction,u32 selection,u32 refresh)
@@ -24,12 +24,12 @@ void UpdateSlotMenuSelection(u32 slot,u32 direction,u32 selection,u32 refresh)
   shifted_selection=(u32)next_selection<<24;
   signed_selection=(int)shifted_selection>>24;
   SetMenuRowStyle(row_panel,signed_selection,11,11);
-  SetSelection(*cell+block+152,shifted_selection>>24);
-  *(u8 *)((u32)*cell+stride+0x2cbe)=ResolveMenuSelection(*cell+stride+0x2d00,signed_selection);
+  SetListCursorRow(*cell+block+152,shifted_selection>>24);
+  *(u8 *)((u32)*cell+stride+0x2cbe)=GetListIndex(*cell+stride+0x2d00,signed_selection);
  } else {
   RefreshSlotContent(slot,(s8)next_selection,*cell+block+120);
-  *(u8 *)((u32)*cell+stride+0x2cbe)=ResolveMenuSelection(*cell+stride+0x2d00,(s8)next_selection);
-  ApplyPanelDirection(*cell+block+120,input_direction,1);
+  *(u8 *)((u32)*cell+stride+0x2cbe)=GetListIndex(*cell+stride+0x2d00,(s8)next_selection);
+  ScrollList(*cell+block+120,input_direction,1);
   SetMenuRowStyle(*cell+block+120,(s8)(*cell)[stride+0x2d31],11,11);
  }
 }

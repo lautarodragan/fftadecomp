@@ -31,7 +31,7 @@ extern u32 IP03_FormatFourStrings(); /* 0x08038D40 */
 extern u32 IP03_FormatThreeStrings(); /* 0x08038D10 */
 extern u32 IP03_FormatTwoStrings(); /* 0x08038CF0 */
 extern const u8 *IP03_GetUnitName(); /* 0x080C7EA4 */
-extern u32 IP03_InitializeResultText(); /* 0x0801174C */
+extern u32 StartDialog(); /* 0x0801174C */
 extern u32 IP03_PrepareSelectionDisplay(); /* 0x080454A8 */
 extern u32 IP03_RandomWord(); /* 0x08002804 */
 extern u32 IP03_ReadProgressionField(); /* 0x080C95A8 */
@@ -63,12 +63,12 @@ extern u32 IP03_TestUnitCondition(); /* 0x080C8194 */
 extern u32 IP03_UnsignedRemainder(); /* 0x08142B28 */
 extern u32 IT01_ChangePanel(); /* 0x0808A604 */
 extern u32 IT01_ClearPendingRows(); /* 0x08038820 */
-extern u32 IT01_ClearText(); /* 0x08013364 */
+extern u32 ContinueDialog(); /* 0x08013364 */
 extern u32 IT01_CommitPending(); /* 0x0803890C */
 extern u32 IT01_PlaySound(); /* 0x08141540 */
-extern u32 IT01_PollText(); /* 0x08011860 */
-extern u32 IT01_RenderText(); /* 0x08015110 */
-extern u32 IT01_ServiceText(); /* 0x08011C60 */
+extern u32 UpdateDialog(); /* 0x08011860 */
+extern u32 DrawTextLine(); /* 0x08015110 */
+extern u32 DrawDialogPortrait(); /* 0x08011C60 */
 extern u32 IT01_SetSlotMode(); /* 0x080359E4 */
 extern u32 IT01_WaitForVBlank(); /* 0x08003398 */
 extern u32 IT02_CpuSet(); /* 0x0814186C */

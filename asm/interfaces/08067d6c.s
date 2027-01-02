@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global last
-.thumb_set last, 0x08017be9
 .global notify
 .thumb_set notify, 0x08066c29
 .global refresh_a

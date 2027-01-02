@@ -27,12 +27,12 @@ extern State *gEquipmentMenuOwner;
 extern TileRenderer gEquipmentDisplay[];
 extern const struct ItemTextRow gItemTextRows[];
 extern const u8 *const gItemNames[];
-extern void ClearPreviewArea(u16 *destination, u8 width, u8 height,
+extern void DrawWindowBorder(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern void FillPreviewArea(u16 *destination, u8 width, u8 height,
+extern void FillWindow(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
 extern u16 *ResolvePreviewTilemap(u32 index, u32 plane, s32 x, s32 y);
-extern u32 DecodePreviewResource(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void TransferPreviewResource(u16 value, u16 *destination, u32 count, u16 step);
 extern u32 ReadItemPreviewVariant(u16 item);
 extern void DecodeItemPreview(void *buffer, u16 item);
@@ -47,12 +47,12 @@ void CoreScene34_00074908(const ItemRecord *record)
     s32 i;
 
     gEquipmentMenuOwner->ready = 2;
-    ClearPreviewArea(gEquipmentDisplay[4].second_plane,
+    DrawWindowBorder(gEquipmentDisplay[4].second_plane,
         gEquipmentDisplay[4].stride, gEquipmentDisplay[4].height,
         0xC0, gEquipmentDisplay[4].stride, 5, 12);
-    FillPreviewArea(gEquipmentDisplay[4].first_plane, 14, 13, 0xC0, 14, 1, 12);
+    FillWindow(gEquipmentDisplay[4].first_plane, 14, 13, 0xC0, 14, 1, 12);
     TransferPreviewResource(0xC03E, ResolvePreviewTilemap(4, 1, 1, 1),
-        DecodePreviewResource(buffer, 0x3E, 28), 1);
+        LoadWindowLabelTiles(buffer, 0x3E, 28), 1);
 
     for (i = 0; i <= 4; i++) {
         u32 item = record->items[i];

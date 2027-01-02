@@ -31,19 +31,19 @@ typedef char EndOffset60[(u32)&((struct LegPayload*)0)->end_x==60?1:-1];
 extern u32 GetDeltaAngle(s16,s16);
 /* Full register arguments at these sites; the retained creator consumes LOW16/8. */
 extern void *CreateLegResource(const void*,u32,s32,s32,u32,u32,u32);
-extern void SetLegOption(void*,u8);
-extern void SetLegSecondaryOption(void*,u8);
-extern void SetLegHidden(void*,u8);
-extern void SetLegAnimation(void*,u32);
-extern void ClearLegResourceFlag(void*);
+extern void SetSpriteFlipX(void*,u8);
+extern void SetSpriteFlipY(void*,u8);
+extern void SetSpriteVisible(void*,u8);
+extern void SetSpriteAnimation(void*,u32);
+extern void HideSpriteWhenFinished(void*);
 extern struct Task *CreatePointTransition(void*,const struct Point3*,const struct Point3*,u32,void*,void*,void*,u16,struct Task*);
 extern u32 IsTransitionReady(struct Task*);
 extern u32 IsTransitionComplete(struct Task*);
 extern u32 RequestTransitionAdvance(struct Task*);
 extern struct Task *PollTransition(struct Task*);
 extern struct Task *CreateLegAuxiliary(const void*,u8,u16,u16,struct Task*);
-extern void *PollLegResource(void*);
-extern void RemoveLegResource(void*);
+extern void *RemoveSpriteIfFinished(void*);
+extern void RemoveSprite(void*);
 extern const u8 gLegPrimaryDefinition[],gLegSecondaryDefinition[],gLegAuxiliarySequence[];
 extern const u8 gLegOptions[],gLegSecondaryOptions[],gLegAnimations[];
 
@@ -74,9 +74,9 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
         leg->direction=(u16)angle>>12;
         leg->primary=CreateLegResource(gLegPrimaryDefinition,0,(s16)leg->start_x,
                                       (s16)leg->start_y,915,6,0);
-        SetLegOption(leg->primary,gLegOptions[leg->direction]);
-        SetLegSecondaryOption(leg->primary,gLegSecondaryOptions[leg->direction]);
-        SetLegHidden(leg->primary,0);
+        SetSpriteFlipX(leg->primary,gLegOptions[leg->direction]);
+        SetSpriteFlipY(leg->primary,gLegSecondaryOptions[leg->direction]);
+        SetSpriteVisible(leg->primary,0);
         ++event->state;
         break;
     }
@@ -105,8 +105,8 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
     case 259:
         if(*leg->status!=2)
             break;
-        SetLegHidden(leg->primary,1);
-        SetLegAnimation(leg->primary,gLegAnimations[leg->direction]);
+        SetSpriteVisible(leg->primary,1);
+        SetSpriteAnimation(leg->primary,gLegAnimations[leg->direction]);
         RequestTransitionAdvance(leg->transition);
         ++event->state;
         break;
@@ -115,7 +115,7 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
         u8 ordinal;
         if((u8)IsTransitionComplete(leg->transition)==0)
             break;
-        SetLegAnimation(leg->primary,gLegAnimations[leg->direction]+5);
+        SetSpriteAnimation(leg->primary,gLegAnimations[leg->direction]+5);
         ordinal=leg->ordinal;
         parity=ordinal&1;
         flags=8;
@@ -134,8 +134,8 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
         --leg->delay;
         if(leg->delay!=0)
             break;
-        SetLegAnimation(leg->primary,0);
-        ClearLegResourceFlag(leg->primary);
+        SetSpriteAnimation(leg->primary,0);
+        HideSpriteWhenFinished(leg->primary);
         *leg->status=3;
         leg->delay=2;
         ++event->state;
@@ -149,10 +149,10 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
         leg->transition=PollTransition(leg->transition);
         if(leg->transition!=0)
             break;
-        leg->secondary=PollLegResource(leg->secondary);
+        leg->secondary=RemoveSpriteIfFinished(leg->secondary);
         if(leg->secondary!=0)
             break;
-        RemoveLegResource(leg->primary);
+        RemoveSprite(leg->primary);
         leg->primary=0;
         *leg->status=4;
         event->state=2;

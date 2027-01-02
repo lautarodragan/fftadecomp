@@ -46,7 +46,7 @@ struct MenuContext {
 };
 struct MissionDefinition { u8 unknown_00[18]; u16 kind; u8 unknown_14[45]; u16 flags; u8 unknown_43[3]; } __attribute__((packed));
 extern void *StateBuffer __asm__("StateBuffer");
-extern struct MenuContext *Context __asm__("Context");extern u8 Task[] __asm__("Task"),TaskGraphics[] __asm__("TaskGraphics"),TaskData[] __asm__("TaskData"),Callbacks[] __asm__("Callbacks");extern u8 *Preview[] __asm__("Preview");extern u8 MissionDefinitions[] __asm__("MissionDefinitions"),MessageState[] __asm__("MessageState");extern u8 PoolStorage[] __asm__("PoolStorage");extern void *Pool __asm__("Pool"),*Offered __asm__("Offered");extern u32 StateSize __asm__("StateSize");extern u8 Next __asm__("Next"),Following __asm__("Following");
+extern struct MenuContext *Context __asm__("Context");extern u8 Task[] __asm__("Task"),TaskGraphics[] __asm__("TaskGraphics"),TaskData[] __asm__("TaskData"),Callbacks[] __asm__("Callbacks");extern u8 *Preview[] __asm__("Preview");extern u8 MissionDefinitions[] __asm__("MissionDefinitions"),gTextContext[];extern u8 PoolStorage[] __asm__("PoolStorage");extern void *Pool __asm__("Pool"),*Offered __asm__("Offered");extern u32 StateSize __asm__("StateSize");extern u8 Next __asm__("Next"),Following __asm__("Following");
 void Reset(void) __asm__("RetailCall_08031060");void Initialize(void) __asm__("RetailCall_08030e50");void Setup(void) __asm__("RetailCall_08031348");void SetupMode(u32) __asm__("RetailCall_08030088");void CreateTask(void*,void*,void*,u32) __asm__("RetailCall_08006a7c");void FinishSetup(void) __asm__("RetailCall_08031698");void Restore(void) __asm__("RetailCall_08031714");void SetupMission(void) __asm__("RetailCall_080312a8");void SetupAlternate(void) __asm__("RetailCall_080312cc");void Register(void*,u32,void(*)(u32,u8*)) __asm__("RetailCall_08006adc");void CallbackA(u32,u8*) __asm__("Callback_0803155c"),CallbackB(u32,u8*) __asm__("Callback_0808b288"),CallbackC(u32,u8*) __asm__("Callback_0803197c");void InitMission(void) __asm__("RetailCall_08034e34");void *FindMission(u16) __asm__("RetailCall_080d2de0");void CommitMission(void*,u16) __asm__("RetailCall_080d1e70");u32 Flag(u32) __asm__("RetailCall_080c95a8");u32 SelectContinuation(u32,u32) __asm__("RetailCall_08036034");void ModeReset(void) __asm__("RetailCall_08141708");void ContinueMission(void) __asm__("RetailCall_08030168");void SetScene(u32) __asm__("RetailCall_08009afc");void SetTransition(u32) __asm__("RetailCall_080038e8");void SetFlag(u32,u32) __asm__("RetailCall_080c9574");void PreviewStop(void*,u32) __asm__("RetailCall_0804c834");void SetMode(u32) __asm__("RetailCall_08141748");void Cleanup(void) __asm__("RetailCall_080316d0");void Destroy(void*) __asm__("RetailCall_08006b5c");void Release(void) __asm__("RetailCall_08031264");void *PoolInit(void*,u32) __asm__("RetailCall_080070c8");void *Allocate(void*,u32) __asm__("RetailCall_08007138");void SetTransitionPair(u32,u32) __asm__("RetailCall_08003900");void ConfigureBuffer(void*,u32) __asm__("RetailCall_08137b20");void SelectScene(u32) __asm__("RetailCall_080038c8");void DestroyChild(void*,u32) __asm__("RetailCall_080069f4");void Animate(u32,u8) __asm__("RetailCall_0804bddc");void PoolFree(void*) __asm__("RetailCall_0800718c");
 #define DATA (Context->data)
 #define DEFINITION(id) ((struct MissionDefinition *)(MissionDefinitions+(id)*70))
@@ -103,8 +103,8 @@ void CoreGlobal36_00030200(u32 unused,u8 *state)
   DATA->field_101=0;
   DATA->field_142_5=1;
   DATA->field_140=3;
-  MessageState[20]=128;
-  MessageState[21]=0;
+  gTextContext[20]=128;
+  gTextContext[21]=0;
   Register(Callbacks,0,CallbackA);
   Register(Callbacks,1,CallbackB);
   *state=2;

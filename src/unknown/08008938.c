@@ -7,14 +7,14 @@ struct SavedOptionsCloseFields {
     u16 field176;
 };
 struct SavedOptionsContext;
-extern struct SavedOptionsCloseFields gSavedOptionsCloseFields;
+extern struct SavedOptionsCloseFields gTextContext;
 extern struct SavedOptionsContext *gSavedOptionsContext;
 
 
 
 void ClearSavedOptionsContext(void)
 {
-    struct SavedOptionsCloseFields *section = &gSavedOptionsCloseFields;
+    struct SavedOptionsCloseFields *section = &gTextContext;
     section->field174 = 0;
     section->field176 = 0;
     gSavedOptionsContext = 0;

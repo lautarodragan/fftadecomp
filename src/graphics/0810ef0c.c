@@ -125,7 +125,7 @@ extern u8 data_06007000[];
 extern u32 func_0810EC04(void *task, void *request, void *payload);
 extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
-extern void func_0801CAE0(s16 *out);
+extern void GetMapPixelBounds(s16 *out);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
@@ -158,7 +158,7 @@ extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *)
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4774(void *);
 extern void *func_080D6134(void *);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 
 /* Steps the BG2 layer of data_088F5D1C one pixel left and down whenever the
  * delay runs out.  The ROM repeats this block in phases 0x109-0x10C
@@ -201,7 +201,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
     switch (request->phase) {
     case 0:
         s->argument = request->argument;
-        func_0801CAE0(bounds.values);
+        GetMapPixelBounds(bounds.values);
         s->x = (bounds.rect.left + (bounds.rect.width >> 1)) >> 2;
         s->y = (bounds.rect.top + (bounds.rect.height >> 1)) >> 2;
         break;
@@ -438,7 +438,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
 
         scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
         if (s->x_phase < 5) {
-            func_08011040(s->sprite, &x, &y, &z);
+            GetSpritePosition(s->sprite, &x, &y, &z);
             x += offsets.v[s->x_phase];
             y -= offsets.v[s->x_phase];
             func_080107D4(s->sprite, x, y, 0);
@@ -501,7 +501,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         s->windows[1] = func_080D9B64(s->windows[1]);
         if (s->windows[1] != 0)
             break;
-        func_08011428(s->sprite);
+        RemoveSprite(s->sprite);
         s->sprite = 0;
         func_0814186C(s->palette, data_03003862, 0x5F);
         request->phase = 2;

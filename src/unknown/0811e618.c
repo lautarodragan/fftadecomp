@@ -46,7 +46,7 @@ extern void RestoreSceneStage(void);
 extern void ReadActorCoordinates(void *unit, s16 *x, s16 *y);
 extern void *CreateSceneObject(const void *resource, u16 kind, s16 x, s16 y,
                            s16 depth, u8 a6, u8 a7, u8 a8);
-extern void EnableDefinitionResourceFlagEight(void *object);
+extern void HideSpriteWhenFinished(void *object);
 extern void *StartSceneOverlay(const void *, u8, u16, u16, void *);
 extern void RestoreActorMotionPresentation(void *unit);
 extern u8 PollAndReleaseDefinitionWorkset(void **objects, u16 count);
@@ -89,7 +89,7 @@ u32 OriginalSceneDefinitionQuestion_0011E618(void *parent, Task0811E618 *task, S
                 ReadActorCoordinates(state->units[i], &x, &y);
                 state->effects[i] = CreateSceneObject(gActorEffect, 0, x, y,
                                                   0x3B1, 6, 0, 0);
-                EnableDefinitionResourceFlagEight(state->effects[i]);
+                HideSpriteWhenFinished(state->effects[i]);
                 count = (i & 1) ? 0x10 : 8;
                 state->flash = StartSceneOverlay(gOverlay, 1, count | 4, 0,
                                              parent);

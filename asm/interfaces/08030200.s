@@ -12,8 +12,6 @@
 .set Context, 0x03002810
 .global Following
 .set Following, 0x0200f389
-.global MessageState
-.set MessageState, 0x020020d0
 .global MissionDefinitions
 .set MissionDefinitions, 0x0855ae4c
 .global Next

@@ -50,7 +50,7 @@ void Source52_00026580(struct JobListMenu *menu)
             menu->enabled[cursor] = 0;
         bank = gContentPointers_085567F0;
         job = menu->jobs[cursor];
-        metric = ContentMetric(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
+        metric = GetTextWidthInTiles(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
         if (metric > maximum)
             maximum = metric;
         cursor++;
@@ -64,7 +64,7 @@ void Source52_00026580(struct JobListMenu *menu)
             menu->enabled[cursor] = 0;
         bank = gContentPointers_085567F0;
         job = menu->jobs[cursor];
-        metric = ContentMetric(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
+        metric = GetTextWidthInTiles(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
         if (metric > maximum)
             maximum = metric;
         cursor++;
@@ -78,7 +78,7 @@ void Source52_00026580(struct JobListMenu *menu)
             menu->enabled[cursor] = 0;
         bank = gContentPointers_085567F0;
         job = menu->jobs[cursor];
-        metric = ContentMetric(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
+        metric = GetTextWidthInTiles(bank[((const struct JobContent *)(4 * job + (u32)gContentBytes_08527244))->content]);
         if (metric > maximum)
             maximum = metric;
     }

@@ -61,8 +61,8 @@ typedef struct {
 
 s32 func_080096B0(const void *first, const void *second, s32 size);
 void func_08141570(s32 player_id, u16 song_id);
-u16 func_08017B68(ClampState08017B68 *state, u32 index);
-u16 func_08017B9C(ClampState08017B9C *state, u32 index);
+u16 GetListIndex(ClampState08017B68 *state, u32 index);
+u16 GetListRowTile(ClampState08017B9C *state, u32 index);
 u8 func_080094BC(u8 index, u8 query);
 u8 func_08009030(u8 index, u8 *destination);
 void func_08008F94(s8 index);
@@ -94,9 +94,9 @@ u8 func_08009140(void)
         return 4;
     }
     if (pressed & 1) {
-        selected = func_08017B68((ClampState08017B68 *)control, panel->selection);
+        selected = GetListIndex((ClampState08017B68 *)control, panel->selection);
         destination = (*current)->display->rows[
-            func_08017B9C(control, panel->selection)];
+            GetListRowTile(control, panel->selection)];
         entry = &(*current)->entries[(s16)selected];
         if (entry->enabled == 0) {
             func_08141570(1, 0x6b);

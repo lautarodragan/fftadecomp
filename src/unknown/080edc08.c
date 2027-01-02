@@ -52,7 +52,7 @@ extern u32 func_080EEF30(void *);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, s16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D5E80(const void *, u16, s16, s16, s16, s16, u8);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern u32 func_080D5F24(void **, u16);
 extern void *func_080DBA5C(void *);
 extern const u8 g_event_parameters_08399418[];
@@ -125,8 +125,8 @@ u32 func_080EDC08(void *task, Descriptor080EDC08 *descriptor,
                 payload->objects[i + 3] = func_080D5E80((const void *)data_084FC254,
                     1, payload->x, (s16)(payload->y + g_offsets_0839941B[i]),
                     payload->z, 0x3A9, 7);
-                func_08011058(payload->objects[i], -1);
-                func_08011058(payload->objects[i + 3], 1);
+                SetSpriteOrder(payload->objects[i], -1);
+                SetSpriteOrder(payload->objects[i + 3], 1);
                 payload->created++;
                 if (payload->created == 3)
                     descriptor->phase++;

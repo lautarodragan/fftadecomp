@@ -14,7 +14,7 @@
 .thumb_set func_080034B8, 0x080034b9
 .global func_080035D0
 .thumb_set func_080035D0, 0x080035d1
-.global func_0801E144
-.thumb_set func_0801E144, 0x0801e145
+.global PlaceCameraWithMargins
+.thumb_set PlaceCameraWithMargins, 0x0801e145
 .global memcpy
 .thumb_set memcpy, 0x081443fd

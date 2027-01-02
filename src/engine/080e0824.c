@@ -64,10 +64,10 @@ extern void func_080076A0(LineState *state);
 extern u32 func_08007880(const void *state);
 extern u32 func_081485D4(void *effect);
 extern void func_08148498(void *effect);
-extern void func_0801DD00(u16 *count, s16 *x, s16 *y, u16 **source);
-extern void func_0801DD34(u16 count, s16 x, s16 y, u16 *palette);
+extern void GetBackdropRange(u16 *count, s16 *x, s16 *y, u16 **source);
+extern void SetBackdropRange(u16 count, s16 x, s16 y, u16 *palette);
 extern u16 func_08147830(u16 color, u16 reference, u8 amount, u8 mode);
-extern void func_0801DA10(void);
+extern void ScrollBackdrop(void);
 extern void func_080D3A14(void);
 
 u32 func_080E0824(void *task, Command080E0824 *command, State080E0824 *state)
@@ -138,13 +138,13 @@ u32 func_080E0824(void *task, Command080E0824 *command, State080E0824 *state)
             u16 *source;
             u16 i;
 
-            func_0801DD00(&count, &x, &y, &source);
+            GetBackdropRange(&count, &x, &y, &source);
             func_0814186C(source, state->palette, count);
             for (i = 0; i < count; i++)
                 state->palette[i] = func_08147830(state->palette[i],
                     state->color, state->first, state->second);
-            func_0801DD34(count, x, y, state->palette);
-            func_0801DA10();
+            SetBackdropRange(count, x, y, state->palette);
+            ScrollBackdrop();
             g_control_flags_03000940.bldcnt_lo = 0;
             g_control_flags_03000940.display &= ~func_080035A8(2);
         }

@@ -10,12 +10,6 @@
 .set BurstResourceData, 0x084f6bc8
 .global CheckSourceStage
 .thumb_set CheckSourceStage, 0x080d8859
-.global CommitResource
-.thumb_set CommitResource, 0x08011199
-.global ConfigureResourceOptionA
-.thumb_set ConfigureResourceOptionA, 0x08011059
-.global ConfigureResourceOptionB
-.thumb_set ConfigureResourceOptionB, 0x08011119
 .global CopyBytes
 .thumb_set CopyBytes, 0x081443fd
 .global CreateActorReadySequence
@@ -44,8 +38,6 @@
 .set PaletteSequenceData, 0x089492dc
 .global PollAndReleaseDefinitionWorkset
 .thumb_set PollAndReleaseDefinitionWorkset, 0x080d5f25
-.global PollFinalResource
-.thumb_set PollFinalResource, 0x08011485
 .global PollInitialSequence
 .thumb_set PollInitialSequence, 0x080e05dd
 .global PollPaletteSequence
@@ -68,8 +60,6 @@
 .thumb_set ReadSourceUnavailable, 0x080d3b55
 .global ReadySequenceData
 .set ReadySequenceData, 0x0839d464
-.global RemoveDefinitionResource
-.thumb_set RemoveDefinitionResource, 0x08011429
 .global SecondarySequenceData
 .set SecondarySequenceData, 0x0839d468
 .global SetResourceCoordinates

@@ -19,7 +19,7 @@ typedef struct {
 
 extern const s16 g_object_083955A0[];
 extern const s16 g_object_083955A8[];
-extern void func_0801C984(s16, s16, s16, s16 *, s16 *);
+extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 extern u8 func_080D8604(s16 *, const s16 *, u8, const s16 *);
 
 /* Complete [0x080DB838, 0x080DB8AC): 116 bytes.
@@ -35,7 +35,7 @@ u8 func_080DB838(const Position080DB838 *position)
     s16 *y = &projected.y;
     u8 status, outside;
 
-    func_0801C984(position->x, position->y, position->z,
+    WorldToScreen(position->x, position->y, position->z,
                    &projected.x, y);
     rectangle[0] = projected.x - 16;
     rectangle[2] = projected.x + 16;

@@ -35,7 +35,7 @@ extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_08
 extern void AdvanceRamp(struct SceneRamp*) asm("RetailCall_080E064C");
 extern void ApplySceneWindow(void*,u32,u32,u16) asm("RetailCall_080DAC40");
 extern u8 RampDone(struct SceneRamp*) asm("RetailCall_080E0690");
-extern void ReadSceneWindowLayers(u8*,u8*) asm("RetailCall_0801E610");
+extern void GetMapBackgrounds(u8*,u8*);
 extern u32 LayerWindowMask(u32) asm("RetailCall_080035D0");
 extern void PrepareSceneWindowEnd(void*) asm("RetailCall_080DADFC");
 extern void CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
@@ -114,7 +114,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         AdvanceRamp(&work->ramp);
         ApplySceneWindow(work->window,120,56,work->ramp.value);
         if(!RampDone(&work->ramp)) break;
-        ReadSceneWindowLayers(&layer_a,&layer_b);
+        GetMapBackgrounds(&layer_a,&layer_b);
         {
             u32 mask_a=LayerWindowMask(2);
             u32 mask_b=LayerWindowMask(3);

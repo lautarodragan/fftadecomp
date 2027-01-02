@@ -87,11 +87,11 @@ extern const u16 data_08391C78[];
 extern const u8 *const data_085668B0[];
 
 extern void func_08003398(void);
-extern void func_08011B30(u8 kind, u16 entry);
-extern u16 func_08011860(void);
-extern void func_08011C60(void);
-extern void func_08013364(void);
-extern u16 func_08015110(void *context, void *tiles, const u8 *text,
+extern void ChangeDialogText(u8 kind, u16 entry);
+extern u16 UpdateDialog(void);
+extern void DrawDialogPortrait(void);
+extern void ContinueDialog(void);
+extern u16 DrawTextLine(void *context, void *tiles, const u8 *text,
                          u8 mode, u8 reset);
 extern void func_08031708(u8 value);
 extern void func_08031714(void);
@@ -130,7 +130,7 @@ void func_0803A07C(s32 index)
         g_state_03002810->slots[index].state = 1;
         break;
     case 1:
-        if (func_08011860())
+        if (UpdateDialog())
             g_state_03002810->slots[index].state = data_0201F468;
         break;
     case 4:
@@ -146,7 +146,7 @@ void func_0803A07C(s32 index)
             func_08003398();
             /* The VRAM address is a plain number, as in src/08038ECC.c:
              * named data_0600AFE0, it loads into r2, not r3 (0x0803A0FA). */
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                           (u16 *)0x0600AFE0 + data_0201F46A, data_085668B0[78], 0, 1);
         }
         if (data_0201F46A < 0x40)
@@ -222,8 +222,8 @@ void func_0803A07C(s32 index)
             if (CURRENT_GROUP.flags & 4) {
                 data_0201F474++;
                 data_0201F46A = 0;
-                func_08013364();
-                func_08011B30(10, 1);
+                ContinueDialog();
+                ChangeDialogText(10, 1);
                 data_030009E0.status = 1;
                 func_0808A604(5, 12);
                 data_0201F468 = 7;
@@ -254,8 +254,8 @@ void func_0803A07C(s32 index)
         g_state_03002810->slots[index].state = 13;
         break;
     case 13:
-        func_08013364();
-        func_08011B30(10, 2);
+        ContinueDialog();
+        ChangeDialogText(10, 2);
         func_0808A604(5, 1);
         data_0201F468 = 0xFD;
         g_state_03002810->slots[index].state = 1;
@@ -268,7 +268,7 @@ void func_0803A07C(s32 index)
         break;
     case 0xFD:
         if (data_03000000.pressed & 1) {
-            func_08013364();
+            ContinueDialog();
             if (data_0201F478) {
                 data_030009E0.flags_9A.mode = 6;
                 data_030009E0.flags_E6.mode = 6;
@@ -297,5 +297,5 @@ void func_0803A07C(s32 index)
         g_state_03002810->active[index] = 0;
         break;
     }
-    func_08011C60();
+    DrawDialogPortrait();
 }

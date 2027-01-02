@@ -35,10 +35,10 @@ extern Global0804E6EC g_state_02000000;
 extern void *func_08005B28(u32);
 extern void func_08005B40(void *);
 extern u8 func_0804F4D4(u8 *buffer);
-extern void func_080185C8(void *, void *, void *, void *, u32);
-extern void func_08018624(s32, u32, u32, u32, u32, u32);
-extern u16 func_08018790(void);
-extern void func_08018AA8(void);
+extern void InitializeCaption(void *, void *, void *, void *, u32);
+extern void ShowCaption(s32, u32, u32, u32, u32, u32);
+extern u16 UpdateCaption(void);
+extern void CloseCaption(void);
 extern void func_0804D91C(u32, u32, u32, u32);
 
 /* 0x0804E6EC..0x0804E858: 364 bytes, 141 instructions. */
@@ -68,16 +68,16 @@ u32 func_0804E6EC(void *owner, Command0804E6EC *command, void *data)
             state->large_buffer = func_08005B28(0x3d8);
             state->small_buffer = func_08005B28(0x80);
             selection = func_0804F4D4(state->small_buffer);
-            func_080185C8(state->large_buffer, state->small_buffer,
+            InitializeCaption(state->large_buffer, state->small_buffer,
                           data_030008B0, data_03000990, code);
-            func_08018624(-1, 1, 0xffff, selection,
+            ShowCaption(-1, 1, 0xffff, selection,
                           g_state_02000000.option, 0);
             func_0804D91C(0, 1, 30, 2);
             command->code = 0x103;
         }
         break;
     case 0x103:
-        if (func_08018790()) {
+        if (UpdateCaption()) {
             if (state->flags & 0x40) {
                 state->flags &= 0xffbf;
                 command->code = 0x102;
@@ -91,7 +91,7 @@ u32 func_0804E6EC(void *owner, Command0804E6EC *command, void *data)
             state->flags &= 0xff7f;
             command->code = 3;
         } else if (state->flags & 0x40) {
-            func_08018AA8();
+            CloseCaption();
             func_0804D91C(0, 0, 0, 0);
             command->code = 0x103;
         }

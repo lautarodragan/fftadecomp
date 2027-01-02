@@ -2,8 +2,6 @@
 .thumb
 .global BeginMissionOperation
 .thumb_set BeginMissionOperation, 0x0805f4d9
-.global CloseMissionMenu
-.thumb_set CloseMissionMenu, 0x08013365
 .global ConfigureMissionMenuRuntime
 .thumb_set ConfigureMissionMenuRuntime, 0x08029e49
 .global InitializeMissionMenu
@@ -22,8 +20,6 @@
 .thumb_set ResetMissionMenuInput, 0x08022b25
 .global SetMissionMenuMessage
 .thumb_set SetMissionMenuMessage, 0x080610f9
-.global WaitMissionMenuPanel
-.thumb_set WaitMissionMenuPanel, 0x08011861
 .global gMissionKeys
 .set gMissionKeys, 0x03000000
 .global gMissionMenu

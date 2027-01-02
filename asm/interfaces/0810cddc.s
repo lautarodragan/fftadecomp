@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CameraBusy
-.thumb_set CameraBusy, 0x0801bdb1
 .global Cleanup
 .thumb_set Cleanup, 0x080d38b5
 .global CollectRecords
@@ -34,8 +32,6 @@
 .thumb_set GetPosition, 0x080dbda1
 .global LoadAsset
 .thumb_set LoadAsset, 0x080d45d1
-.global MoveCamera
-.thumb_set MoveCamera, 0x0801ba21
 .global Open
 .thumb_set Open, 0x080e03f9
 .global PollBlend
@@ -44,8 +40,6 @@
 .thumb_set PollChild, 0x080e051d
 .global PollMask
 .thumb_set PollMask, 0x080d4d2d
-.global PollObject
-.thumb_set PollObject, 0x08011485
 .global PollOpening
 .thumb_set PollOpening, 0x080e05dd
 .global PollPalette
@@ -58,10 +52,6 @@
 .thumb_set ResetActorRecord, 0x080dd305
 .global SelectRecord
 .thumb_set SelectRecord, 0x080dc015
-.global SetObjectDepth
-.thumb_set SetObjectDepth, 0x0801121d
-.global StopObject
-.thumb_set StopObject, 0x08011429
 .global UnitField19IsZero
 .thumb_set UnitField19IsZero, 0x080c8281
 .global data_083A26AC

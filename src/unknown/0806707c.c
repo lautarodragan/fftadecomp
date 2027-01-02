@@ -29,7 +29,7 @@ typedef struct {
     const void *resource;
 } Menu;
 
-extern void func_08016210(void *renderer, const void *resource, u32 count, u32 rows);
+extern void InitializeMenuListForWindow(void *renderer, const void *resource, u32 count, u32 rows);
 extern void func_080670B4(Menu *menu);
 
 /* Complete target: [0x0806707C, 0x080670B4), 56 bytes, 26 instructions. */
@@ -39,7 +39,7 @@ void func_0806707C(Menu *menu)
     Rect *rect = &menu->rect;
     MenuList *list = &menu->list;
 
-    func_08016210(renderer, menu->resource, (u16)(rect->count + 0x100), rect->rows);
+    InitializeMenuListForWindow(renderer, menu->resource, (u16)(rect->count + 0x100), rect->rows);
     func_080670B4(menu);
     list->selection = 0;
 }

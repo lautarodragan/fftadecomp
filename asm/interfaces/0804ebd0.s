@@ -1,11 +1,5 @@
 .syntax unified
 .thumb
-.global AdvanceOverlayWindow
-.thumb_set AdvanceOverlayWindow, 0x08016c91
-.global BindOverlayDescriptor
-.thumb_set BindOverlayDescriptor, 0x08013b7d
-.global ConfigureOverlayWindow
-.thumb_set ConfigureOverlayWindow, 0x08017425
 .global OverlayByteCopy
 .set OverlayByteCopy, 0x0836d4bc
 .global OverlayLayerA
@@ -20,5 +14,3 @@
 .thumb_set ReadOverlayWindowReadiness, 0x0804ed45
 .global RegisterOverlayCallback
 .thumb_set RegisterOverlayCallback, 0x080098f5
-.global UpdateOverlayDescriptor
-.thumb_set UpdateOverlayDescriptor, 0x08013b51

@@ -20,7 +20,5 @@
 .set gCopyRoutine, 0x0836d4bc
 .global gCopyScratch
 .set gCopyScratch, 0x030039f8
-.global gGame
-.set gGame, 0x020020d0
 .global gScene
 .set gScene, 0x0200f390

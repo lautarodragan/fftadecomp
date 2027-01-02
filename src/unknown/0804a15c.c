@@ -48,13 +48,13 @@ void *func_0808A268(s32 index, u8 kind, void *first, void *second,
                     u8 x, u8 y, u8 width, u8 height,
                     u32 x2, u32 y2, u32 width2, u32 height2,
                     u8 row_width, u8 row_height);
-void func_08016344(u16 *destination, u8 width, u8 height, u16 flags,
+void DrawWindowBorder(u16 *destination, u8 width, u8 height, u16 flags,
                     u8 stride, u16 tile, u8 palette);
-void func_08016560(u16 *destination, u8 width, u8 height, u16 flags,
+void FillWindow(u16 *destination, u8 width, u8 height, u16 flags,
                     u8 stride, u16 tile, u8 palette);
 u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count, u16 flags);
-u32 func_08018524(u8 *buffer, u16 tile, u8 resource);
+u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 resource);
 void func_08035678(u16 tile, u16 *destination, u32 count, u16 step);
 
 void func_0804A15C(s32 first_row, s32 rows)
@@ -78,14 +78,14 @@ void func_0804A15C(s32 first_row, s32 rows)
     data_030009E0[4].status = 203;
     data_030009E0[4].field_2C = 26;
     data_030009E0[4].field_2D = 6;
-    func_08016344(data_030009E0[4].second_plane,
+    DrawWindowBorder(data_030009E0[4].second_plane,
                     data_030009E0[4].width, (u8)(rows * 2 + 3),
                     0xC0, data_030009E0[4].width, 5, 12);
-    func_08016560(data_030009E0[4].first_plane,
+    FillWindow(data_030009E0[4].first_plane,
                     28, (u8)(rows * 2 + 3), 0xC0, 28, 1, 12);
     tile = 0xC03E;
     destination = func_0808B8E4(4, 1, 1, 1);
-    count = func_08018524(data_02003CB0, 0x3E, 0x17);
+    count = LoadWindowLabelTiles(data_02003CB0, 0x3E, 0x17);
     func_08035678(tile, destination, count, 1);
     for (row = 0; row < rows * 2; row += 2) {
         func_0808B7C0(4, func_0808B8E4(4, 1, 1, row + 2),

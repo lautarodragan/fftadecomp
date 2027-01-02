@@ -14,7 +14,7 @@ typedef char SceneMessageOffset[(unsigned)&((struct SceneTransactionFrame *)0)->
 typedef char SceneFlagsOffset[(unsigned)&((struct SceneTransactionFrame *)0)->flags==84?1:-1];
 typedef char TransactionValueOffset[(unsigned)&((struct SceneTransactionRoot *)0)->transaction_value==8?1:-1];
 extern struct SceneTransactionFrame *gSceneFrame;
-extern struct SceneTransactionRoot gSceneTransaction;
+extern struct SceneTransactionRoot gTextContext;
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \
@@ -28,7 +28,7 @@ void StageSceneTransactionValue(void)
     u32 continuation;
     u32 queue_offset;
     u8 *queue;
-    gSceneTransaction.transaction_value = 5000;
+    gTextContext.transaction_value = 5000;
     frame = gSceneFrame;
     frame->flags = (frame->flags | 3) & ~4;
     frame->message = 194;

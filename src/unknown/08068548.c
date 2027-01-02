@@ -2,7 +2,7 @@
 typedef signed char s8;
 typedef signed int s32;
 extern const s8 gSelectedRecordStatTable[];
-extern u32 ResolveSelectedRecordOrdinal(void*,s32);
+extern u32 GetListIndex(void*,s32);
 extern const u8 *ResolveSelectedRecordControl(u32);
 extern void DrawSelectedRecordStat(u32,u32,u32,u32);
 
@@ -17,7 +17,7 @@ void RenderSelectedRecordSignedStats(u8 *panel)
  const s8 *stats;
  cursor=panel+80;
  row_address=panel+129;
- ordinal=ResolveSelectedRecordOrdinal(cursor,(s8)*row_address);
+ ordinal=GetListIndex(cursor,(s8)*row_address);
  {
   u32 selected_offset=(u32)(u16)ordinal<<2;
   list_root+=0x424;

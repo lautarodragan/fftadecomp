@@ -23,9 +23,9 @@ extern u8 g_state_02000000[];
 
 extern void func_0802966C(void);
 extern void func_08029544(u32 operation);
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
-extern void func_08013364(void);
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 extern u32 func_0813B0D4(u8 selector, void *buffer);
 
 static inline void push_option(OptionState *state, u16 option)
@@ -64,7 +64,7 @@ u8 func_080BD1EC(OptionState *state)
         break;
     case 7:
         state->flag = func_0813B0D4(2, g_state_02000000);
-        func_08013364();
+        ContinueDialog();
         pop_option(state);
         break;
     case 1:
@@ -72,11 +72,11 @@ u8 func_080BD1EC(OptionState *state)
         state->selection = 2;
         break;
     case 2:
-        if (func_08011860())
+        if (UpdateDialog())
             pop_option(state);
         break;
     case 5:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_0802966C();
             pop_option(state);
         }
@@ -87,7 +87,7 @@ u8 func_080BD1EC(OptionState *state)
         state->selection = 1;
         break;
     case 4:
-        if (func_08013380()) {
+        if (GetDialogChoice()) {
             state->selection = 0;
             state->result = 1;
         } else {
@@ -100,7 +100,7 @@ u8 func_080BD1EC(OptionState *state)
         pop_option(state);
         break;
     case 9:
-        if (func_08013380() == 0)
+        if (GetDialogChoice() == 0)
             state->result = 3;
         else
             state->result = 2;

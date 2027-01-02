@@ -60,7 +60,7 @@ extern const u8 data_0894BF40[];
 extern u16 data_03003860[];
 extern u8 data_06005800[];
 
-extern void func_080112A4(void *, u8);
+extern void SetSpritePaused(void *, u8);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void **, const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080DAB84(u8, u8, u8, void *);
@@ -104,7 +104,7 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
     case 0:
         payload->first = descriptor->first;
         payload->second = descriptor->second;
-        func_080112A4(*payload->first, 1);
+        SetSpritePaused(*payload->first, 1);
         break;
     case 1:
         break;
@@ -186,7 +186,7 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
         if (payload->counter < 5) {
             u16 x, y, z;
 
-            func_08011040(*payload->first, &x, &y, &z);
+            GetSpritePosition(*payload->first, &x, &y, &z);
             x += x_offsets[payload->counter];
             y += y_offsets[payload->counter];
             func_080107D4(*payload->first, x, y, z);

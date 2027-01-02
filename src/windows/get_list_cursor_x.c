@@ -1,0 +1,21 @@
+/* 0x08017BF4 GetListCursorX */
+#include "ffta/unsigned_types.h"
+typedef struct SelectionExtentRequest {
+    void *unknown;
+    u8 *data;
+    u8 unknown8[8];
+    u8 flags;
+} SelectionExtentRequest;
+u16 GetListCursorX(SelectionExtentRequest *request);
+u16 GetListCursorX(SelectionExtentRequest *request)
+{
+    u8 *data = request->data;
+    u8 extra;
+    if (!data)
+        return 0;
+    if (request->flags & 8)
+        extra = data[21] + 1;
+    else
+        extra = 0;
+    return (u16)(((u32)request->data[19] + extra - 3) * 8);
+}

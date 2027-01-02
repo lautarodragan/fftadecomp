@@ -41,7 +41,7 @@ extern void func_080D5F74(void **slots, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
                          s16 depth, u8 a6, u8 a7, u8 a8);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
-extern void func_08011058(void *object, s16 order);
+extern void SetSpriteOrder(void *object, s16 order);
 
 u32 func_080EC6D8(void *task, Descriptor080EC6D8 *descriptor,
                   Payload080EC6D8 *payload)
@@ -74,7 +74,7 @@ u32 func_080EC6D8(void *task, Descriptor080EC6D8 *descriptor,
                     g_events_083990EC[index].kind,
                     g_events_083990EC[index].x, g_events_083990EC[index].y,
                     0x3CC, 6, 0, 0);
-                func_08011058(payload->slots[index], g_events_083990EC[index].order);
+                SetSpriteOrder(payload->slots[index], g_events_083990EC[index].order);
             }
         }
         payload->counter++;

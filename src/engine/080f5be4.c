@@ -67,7 +67,7 @@ extern void func_080DBDC8(void *, s16 *, s16 *);
 extern void func_080DE10C(void *, u16);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D9A24(u8, u8, u8, const void *, void *);
-extern void func_0801E610(u8 *, u8 *);
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern u16 func_080035F8(u8);
 extern u16 func_080035A8(u8);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
@@ -132,7 +132,7 @@ u32 func_080F5BE4(void *task, Descriptor080F5BE4 *descriptor,
             break;
         func_080D7220(data_088F5A54, 0, 2, state->x, state->y, 0);
         state->scanline_task = func_080D9A24(0, 16, 0, 0, task);
-        func_0801E610(&first, &second);
+        GetMapBackgrounds(&first, &second);
         g_control_flags_03000940.bldcnt_lo = func_080035F8(2) | 0x40;
         g_control_flags_03000940.bldcnt_hi =
             func_080035F8(first) | func_080035F8(second) | 0x30;

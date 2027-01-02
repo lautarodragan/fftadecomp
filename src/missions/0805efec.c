@@ -38,7 +38,7 @@ typedef struct {
 } Input;
 
 extern MenuState *data_0200F448;
-extern ResourceSelection g_state_020020D0;
+extern ResourceSelection gTextContext;
 extern Input data_03000000;
 extern u8 data_030008B0[];
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
@@ -47,16 +47,16 @@ extern void func_08029E48(void *graphics, void *source, const u16 *scratch,
 extern void func_0805F44C(u8 id);
 extern void func_0805F540(void *const *entries, s32 count);
 extern s16 QueryMenuPanelStatus(void) __asm__("func_0805F4AC");
-extern u16 PollDialogCompletion(void) __asm__("func_08011860");
+extern u16 UpdateDialog(void);
 extern void InitializeKindHeader(void *context, u8 entry) __asm__("func_08061028");
 extern void InitializeBank9MenuRecord(void *context, u8 index) __asm__("func_08061518");
 extern u8 func_0805DA10(u8 selection, u8 count, u8 mode);
 extern u8 func_0805D4EC(void);
 extern void AdvanceMissionInteractionChoice(u8 option) __asm__("func_0805DAA8");
 extern void func_0805D948(void);
-extern s8 ReadSignedSaveByte19(void) __asm__("func_08013380");
-extern void func_08013390(void *state);
-extern void CloseMessage(void) __asm__("func_08013364");
+extern s8 GetDialogChoice(void);
+extern void SetCurrentDialog(void *state);
+extern void ContinueDialog(void);
 extern void RemoveMissionOperationResult(u16 mission_id) __asm__("func_0805D13C");
 extern void RetainOrRemoveMissionRecord(MissionRecordIdView *record) __asm__("func_080D0ED4");
 extern void func_08060DEC(u8 index, u8 value);
@@ -95,7 +95,7 @@ u32 StepMissionConfirmation(void)
             data_0200F448->state = data_0200F448->next;
         break;
     case MISSION_CONFIRM_WAIT_DIALOG:
-        if (PollDialogCompletion())
+        if (UpdateDialog())
             data_0200F448->state = data_0200F448->next;
         func_0805D948();
         break;
@@ -105,7 +105,7 @@ u32 StepMissionConfirmation(void)
         data_0200F448->state = MISSION_CONFIRM_WAIT_DIALOG;
         break;
     case MISSION_CONFIRM_SHOW_BANK9_MESSAGE:
-        InitializeBank9MenuRecord(data_0200F448, g_state_020020D0.selection);
+        InitializeBank9MenuRecord(data_0200F448, gTextContext.selection);
         data_0200F448->next = data_0200F448->resume;
         data_0200F448->state = MISSION_CONFIRM_WAIT_DIALOG;
         break;
@@ -118,18 +118,18 @@ u32 StepMissionConfirmation(void)
         func_0805D948();
         break;
     case MISSION_CONFIRM_READ_REPLY:
-        result = ReadSignedSaveByte19();
-        func_08013390(data_0200F448);
+        result = GetDialogChoice();
+        SetCurrentDialog(data_0200F448);
         if (result < 0) {
             data_0200F448->state = MISSION_CONFIRM_PROCESS_INPUT;
             break;
         }
         if (result > 0) {
-            CloseMessage();
+            ContinueDialog();
             data_0200F448->next = MISSION_CONFIRM_INITIALIZE;
             data_0200F448->state = MISSION_CONFIRM_WAIT_DIALOG;
         } else {
-            CloseMessage();
+            ContinueDialog();
             data_0200F448->next = MISSION_CONFIRM_APPLY_RECORD;
             data_0200F448->state = MISSION_CONFIRM_WAIT_DIALOG;
         }

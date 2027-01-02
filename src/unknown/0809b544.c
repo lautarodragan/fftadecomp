@@ -40,10 +40,10 @@ typedef struct {
     s16 y;
 } Position0809B544;
 
-extern u8 func_0801CC7C(u8 x, u8 y);
+extern u8 IsMapCell(u8 x, u8 y);
 extern s32 func_08149384(void *map, u8 x, u8 y);
 extern s32 func_081493AC(void *map, u8 x, u8 y);
-extern u8 func_0801CC18(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 
 static inline void set_direction(s32 direction, s8 *dx, s8 *dy)
 {
@@ -96,7 +96,7 @@ u8 func_0809B544(void *state, u32 unused, u16 keys)
     destination.y = (movement->actor->y >> 5) + dy;
     if (destination.x < 0 || destination.y < 0)
         return 0;
-    if (!func_0801CC7C((u16)destination.x, (u16)destination.y))
+    if (!IsMapCell((u16)destination.x, (u16)destination.y))
         return 0;
     if (movement->actor->flags & 0x10) {
         if (!func_08149384(movement->actor->map,
@@ -107,7 +107,7 @@ u8 func_0809B544(void *state, u32 unused, u16 keys)
             > movement->actor->height_limit)
             return 0;
     }
-    destination.height = func_0801CC18((u16)destination.x, (u16)destination.y);
+    destination.height = GetCellHeight((u16)destination.x, (u16)destination.y);
     movement->points[0].x = movement->actor->x >> 5;
     movement->points[0].height = movement->actor->height >> 4;
     movement->points[0].y = movement->actor->y >> 5;

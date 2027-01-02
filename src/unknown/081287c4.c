@@ -24,14 +24,14 @@ typedef struct {
 } Payload;
 typedef char CheckPayloadSize[(sizeof(Payload) == 52) ? 1 : -1];
 typedef char CheckMotionSize[(sizeof(Motion) == 36) ? 1 : -1];
-extern void RetailCall_0801e6f0(s16 *x, s16 *y);
+extern void GetCamera(s16 *x, s16 *y);
 extern u32 RetailCall_08128708(Motion *motion);
 extern u16 RetailCall_08141860(s16 horizontal, s16 vertical);
 static inline void ReadMotionPosition(Motion *motion)
 {
  s16 x, y;
 
- RetailCall_0801e6f0(&x, &y);
+ GetCamera(&x, &y);
  motion->current_x = x << 8;
  motion->current_y = y << 8;
 }

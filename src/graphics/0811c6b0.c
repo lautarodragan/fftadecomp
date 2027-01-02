@@ -40,18 +40,18 @@ typedef struct EightObjectOrbitDescriptor {
 extern const u8 OrbitObjectPackedResource[] __asm__("data_08507EE8");
 
 extern void *CreateOrbitObjectFromPackedResourceCallerView(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
-extern void SetObjectAnimationRepeatCount(void *, s16) __asm__("func_0801121C");
+extern void SetSpriteRepeatCount(void *, s16);
 extern void InitializeOrbitRadiusRamp(OrbitRadiusRampView *, s16, s16, s16) __asm__("func_080E0608");
 extern void AdvanceOrbitRadiusRamp(OrbitRadiusRampView *) __asm__("func_080E064C");
 extern u8 IsOrbitRadiusRampComplete(OrbitRadiusRampView *) __asm__("func_080E0690");
 extern void UpdateEightObjectOrbitPositions(OrbitObjectView *, u8) __asm__("func_0811C644");
-extern u16 RequestCoordinateTransitionCallerView(s16, s16, u16) __asm__("func_0801BB0C");
+extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void ProjectTargetRecordPosition(void *, s16 *, s16 *) __asm__("func_080DBDC8");
 extern void ComputeTargetBackgroundScroll(void *, s16, s16, s16 *, s16 *) __asm__("func_080DC224");
 extern void SetBackgroundHorizontalOffset(s16, u8) __asm__("func_08003508");
 extern void SetBackgroundVerticalOffset(s16, u8) __asm__("func_08003558");
-extern u8 ReadCoordinateTransitionActive(void) __asm__("func_0801BDB0");
-extern void ReleaseDefinitionObject(void *) __asm__("func_08011428");
+extern u8 IsCameraMoving(void);
+extern void RemoveSprite(void *);
 
 /* Expand the ring, wait for the coordinate transition while following the
  * target on BG3, then contract and release its eight objects. The ramp and
@@ -77,7 +77,7 @@ int RunEightObjectOrbitEffectTask(void *owner, EightObjectOrbitDescriptor *comma
             for (i = 0; i < 8; i++) {
                 void *sprite = CreateOrbitObjectFromPackedResourceCallerView(OrbitObjectPackedResource, 0, 120, 64, 0x3e0, 6, 0, 0);
                 state->orbits[i].object = sprite;
-                SetObjectAnimationRepeatCount(sprite, -1);
+                SetSpriteRepeatCount(sprite, -1);
                 state->orbits[i].angle = angle;
                 angle += 0x20;
             }
@@ -89,7 +89,7 @@ int RunEightObjectOrbitEffectTask(void *owner, EightObjectOrbitDescriptor *comma
         AdvanceOrbitRadiusRamp(&state->radius_ramp);
         UpdateEightObjectOrbitPositions(state->orbits, state->radius_ramp.current);
         if (IsOrbitRadiusRampComplete(&state->radius_ramp)) {
-            RequestCoordinateTransitionCallerView(56, 208, 40);
+            MoveCameraInFrames(56, 208, 40);
             command->phase++;
         }
         break;
@@ -99,7 +99,7 @@ int RunEightObjectOrbitEffectTask(void *owner, EightObjectOrbitDescriptor *comma
         ComputeTargetBackgroundScroll(state->object, x, y, &x, &y);
         SetBackgroundHorizontalOffset(x, 3);
         SetBackgroundVerticalOffset(y, 3);
-        if (!ReadCoordinateTransitionActive()) {
+        if (!IsCameraMoving()) {
             InitializeOrbitRadiusRamp(&state->radius_ramp, 64, 0, 44);
             command->phase++;
         }
@@ -110,7 +110,7 @@ int RunEightObjectOrbitEffectTask(void *owner, EightObjectOrbitDescriptor *comma
         if (IsOrbitRadiusRampComplete(&state->radius_ramp)) {
             u8 i;
             for (i = 0; i < 8; i++) {
-                ReleaseDefinitionObject(state->orbits[i].object);
+                RemoveSprite(state->orbits[i].object);
                 state->orbits[i].object = 0;
             }
             command->phase = 2;

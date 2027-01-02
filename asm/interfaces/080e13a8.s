@@ -18,8 +18,6 @@
 .thumb_set CreatePositionedDefinitionResource, 0x080d5e81
 .global CreatePositionedDefinitionTaskAtPoint
 .thumb_set CreatePositionedDefinitionTaskAtPoint, 0x080d6099
-.global PollAndReleaseDefinitionObject
-.thumb_set PollAndReleaseDefinitionObject, 0x08011485
 .global PollAndReleasePositionedDefinitionTask
 .thumb_set PollAndReleasePositionedDefinitionTask, 0x080d6135
 .global ProjectDefinitionRecordPosition
@@ -28,10 +26,6 @@
 .thumb_set ReadActorSignedDirection, 0x080dbc89
 .global RestoreActorMotionPresentation
 .thumb_set RestoreActorMotionPresentation, 0x080de391
-.global SetDefinitionObjectOption
-.thumb_set SetDefinitionObjectOption, 0x08011119
-.global SetDefinitionObjectSortKey
-.thumb_set SetDefinitionObjectSortKey, 0x08011059
 .global gDefinitionDirectionOptions
 .set gDefinitionDirectionOptions, 0x08149c10
 .global gDefinitionDirectionOrder

@@ -2,10 +2,6 @@
 .thumb
 .global Call_0800A5EC
 .thumb_set Call_0800A5EC, 0x0800a5ed
-.global Call_08011860
-.thumb_set Call_08011860, 0x08011861
-.global Call_08013364
-.thumb_set Call_08013364, 0x08013365
 .global ClearMissionTaskState_0802A2C0
 .thumb_set ClearMissionTaskState_0802A2C0, 0x0802a2c1
 .global ConfigureMissionRuntime

@@ -46,7 +46,7 @@ extern Input data_03000000;
 extern u8 data_03003862[];
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
-extern void func_0801E2A4(void);
+extern void ShowMapLayers(void);
 extern u32 func_08003A74(u32 packed);
 extern u32 func_08003A80(u32 packed);
 extern void func_080034B8(u16 control, u8 layer);
@@ -55,10 +55,10 @@ extern void func_08003558(s16 coordinate, u8 layer);
 extern u16 func_080035A8(u8 index);
 extern u16 func_080035D0(u8);
 extern void func_08003620(u8);
-extern u8 func_0801BDB0(void);
-extern void func_0801E6F0(u16 *x, u16 *y);
-extern u16 func_0801BA20(s16 x, s16 y, u16 speed);
-extern void func_0801CAE0(s16 *out);
+extern u8 IsCameraMoving(void);
+extern void GetCamera(u16 *x, u16 *y);
+extern u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed);
+extern void GetMapPixelBounds(s16 *out);
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
                            u8, u8, u8, u8, void *);
 extern void *func_080D8AEC(void *);
@@ -69,12 +69,12 @@ extern void *func_080DAE44(void *);
 /* Shared text with src/08112AEC.c and src/08113FEC.c. */
 static inline void get_map_bounds(MapBounds *bounds)
 {
-    func_0801CAE0(bounds->values);
+    GetMapPixelBounds(bounds->values);
 }
 
 /* The map height, or 0x137 when it is 0x138 or more.  Nothing reads the
  * result.  Both ROM functions keep only the compare's operand loads after
- * func_0801CAE0: movs r2, #0x9c; lsls r2, r2, #1; ldrh r1, [r0, #0xa] at
+ * GetMapPixelBounds: movs r2, #0x9c; lsls r2, r2, #1; ldrh r1, [r0, #0xa] at
  * 0x0812096E-0x08120972 (081208C8) and 0x08111122-0x08111126 (08110FE0).
  * Neither compares r1 with r2, branches on them or decrements r2: the else
  * arm leaves no instruction, and both registers are written again before
@@ -121,10 +121,10 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
             request->phase = 0x106;
             break;
         }
-        func_0801E6F0(&x, &y);
+        GetCamera(&x, &y);
         state->x = x;
         state->y = y;
-        func_0801BA20(x, -160, 4);
+        MoveCameraAtSpeed(x, -160, 4);
         get_map_size(&state->size);
         state->fade = func_080D89D0(0, 0, 0, 0x10, 0x240, 0x1B8, (void *)0x0600C800,
                                     (void *)0x06005800, 0x3FF, 0, 0, 0x40, 0x40, parent);
@@ -132,7 +132,7 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
         break;
     case 0x101:
         ready = 1;
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             ready = 0;
         state->fade = func_080D8AEC(state->fade);
         if (state->fade)
@@ -158,14 +158,14 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
         request->phase++;
         break;
     case 0x104:
-        func_0801BA20(state->x, state->y, 4);
+        MoveCameraAtSpeed(state->x, state->y, 4);
         func_0814186C(state->saved, data_03003862, 0x5F);
-        func_0801E2A4();
+        ShowMapLayers();
         g_control_flags_03000940.display &= 0xDFFF;
         request->phase++;
         break;
     case 0x105:
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             break;
         state->first = func_080D9B64(state->first);
         if (state->first)

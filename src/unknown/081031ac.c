@@ -47,11 +47,11 @@ extern u16 func_08141860(s16 horizontal, s16 vertical);
 extern u32 func_08141898(u32 value);
 extern void *func_080D5DD4(const void *header, int index, int x, int y,
                            int height, int mode, int palette);
-extern void func_0801121C(void *object, int value);
-extern void func_0801115C(void *object, u8 visible);
-extern void func_080111A8(void *object, int value);
-extern void func_08011198(void *object);
-extern void func_08011428(void *object);
+extern void SetSpriteRepeatCount(void *object, int value);
+extern void SetSpriteVisible(void *object, u8 visible);
+extern void SetSpriteFlicker(void *object, int value);
+extern void HideSpriteWhenFinished(void *object);
+extern void RemoveSprite(void *object);
 extern void *func_080D6334(void *object, s16 *start, s16 *end, u16 a, u16 b,
                            u16 count, s16 *x_values, s16 *y_values, u16 c,
                            u8 option_01, u8 option_00, void *parent);
@@ -90,8 +90,8 @@ int func_081031AC(void *owner, Descriptor *d, State *s)
         dy = s->to.y - s->from.y;
         s->direction = func_08141860(dx, dy) >> 12;
         s->sprite = func_080D5DD4(data_08502A10, 0xd, s->from.x, s->from.y, 0x393, 6, 0);
-        func_0801121C(s->sprite, -1);
-        func_0801115C(s->sprite, 0);
+        SetSpriteRepeatCount(s->sprite, -1);
+        SetSpriteVisible(s->sprite, 0);
         d->phase++;
         break;
     case 0x101:
@@ -121,7 +121,7 @@ int func_081031AC(void *owner, Descriptor *d, State *s)
     case 0x103:
         if (*s->status == 2) {
             if (--s->delay == 0) {
-                func_0801115C(s->sprite, 1);
+                SetSpriteVisible(s->sprite, 1);
                 func_080D5C20(s->task);
                 s->timer = 0;
                 d->phase++;
@@ -130,11 +130,11 @@ int func_081031AC(void *owner, Descriptor *d, State *s)
         break;
     case 0x104:
         if (s->count <= 3 && s->timer == data_0839F28C[s->count]) {
-            func_08011040(s->sprite, (u16 *)&px, (u16 *)&py, (u16 *)&pz);
+            GetSpritePosition(s->sprite, (u16 *)&px, (u16 *)&py, (u16 *)&pz);
             s->effects[s->count] = func_080D5DD4(data_08502A10, 0xd, px, py,
                                                  0x393, 6, 0);
-            func_080111A8(s->effects[s->count], 1);
-            func_08011198(s->effects[s->count]);
+            SetSpriteFlicker(s->effects[s->count], 1);
+            HideSpriteWhenFinished(s->effects[s->count]);
             s->count++;
         }
         s->timer++;
@@ -149,7 +149,7 @@ int func_081031AC(void *owner, Descriptor *d, State *s)
         s->task = func_080D6530(s->task);
         if (s->task == 0) {
             if (func_080D5F24(s->effects, 4)) {
-                func_08011428(s->sprite);
+                RemoveSprite(s->sprite);
                 s->sprite = 0;
                 *s->status = 4;
                 d->phase = 2;

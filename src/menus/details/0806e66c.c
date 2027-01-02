@@ -11,12 +11,12 @@ typedef char record_detail_offset[(u32)&((struct RecordDefinition*)0)->detail==6
 extern struct RecordDefinition gRecords[];
 extern const void *gNames[];
 extern void DecodeIcon(void *,u32);
-extern u32 ResolveRow(void *,int);
+extern u32 GetListIndex(void *,int);
 extern int SignedRemainder(int,int);
 extern void CopyTiles(const void *,void *,u32);
-extern void DrawText(void *,void *,const void *,u32,u32);
-extern u32 TextWidth(const void *);
-extern void ClearTiles(void *,u32);
+extern void DrawTextLine(void *,void *,const void *,u32,u32);
+extern u32 GetTextWidthInTiles(const void *);
+extern void ClearTextTiles(void *,u32);
 extern void DrawNumber(void *,void *,u32,u32,u32);
 extern u32 RecordPalette(u32);
 extern u32 RecordProperty(u32,u32);
@@ -36,18 +36,18 @@ void RenderRecordDetailRow(u8 *panel,u16 record_id,u8 value_a,u8 value_b,u8 mode
  u8 *buffer;
 
  DecodeIcon(icon,record_id);
- selected=ResolveRow(panel,(s8)row);
+ selected=GetListIndex(panel,(s8)row);
  tile=SignedRemainder(selected,panel[22]+1)*panel[21]*2;
  buffer=DISPLAY_BUFFERS->pixels+32*(tile+*(u16 *)(panel+28));
  CopyTiles(icon,buffer,64);
- DrawText(TEXT_CONTEXT,buffer+128,gNames[gRecords[record_id].name],style,1);
- used=TextWidth(gNames[gRecords[record_id].name])+2;
- ClearTiles(buffer+64*used,(u16)(2*(13-used)));
- ClearTiles(buffer+832,4);
+ DrawTextLine(TEXT_CONTEXT,buffer+128,gNames[gRecords[record_id].name],style,1);
+ used=GetTextWidthInTiles(gNames[gRecords[record_id].name])+2;
+ ClearTextTiles(buffer+64*used,(u16)(2*(13-used)));
+ ClearTextTiles(buffer+832,4);
  if (RecordProperty(record_id,3)!=30)
   DrawNumber(TEXT_CONTEXT,buffer+832,value_a,2,style);
  else
-  DrawText(TEXT_CONTEXT,buffer+832,gSpecialLabel,style,1);
+  DrawTextLine(TEXT_CONTEXT,buffer+832,gSpecialLabel,style,1);
  DrawNumber(TEXT_CONTEXT,buffer+1024,value_b,2,style);
  switch (mode) {
  case 0:

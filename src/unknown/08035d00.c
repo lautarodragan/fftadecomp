@@ -11,7 +11,7 @@ extern s32 SignedRemainder(s32,s32) asm("RetailCall_08142950");
 extern void CopyCounterFrame(const void *,void *,u32,u32) asm("RetailCall_08005318");
 extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
 extern void EncodeCounter(u32,u16) asm("RetailCall_08035cac");
-extern u32 RenderNativeStream(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern void NotifyCounterMode(u32,u32) asm("RetailCall_0808a604");
 /* An address inside the scratch buffer. The offset is this function's own
  * constant: written in place, 256 would share a register with the copy size. */
@@ -33,7 +33,7 @@ void UpdateNativeCounterGlyphTiles(u32 mode)
                      variants[SignedRemainder(NativeCounterState.variant-1,6)] >> 1,12);
     CpuSet(scratch,(void *)0x06010BC0,256);
     EncodeCounter((u32)scratch,NativeCounterState.count);
-    RenderNativeStream((void *)((u32)NativeCounterFontOwner+0xC4C),(u32)glyph_tiles,scratch,0,1);
+    DrawTextLine((void *)((u32)NativeCounterFontOwner+0xC4C),(u32)glyph_tiles,scratch,0,1);
     if (NativeCounterState.count <= 9) {
         zero = 0;
         CpuSet(&zero,glyph_tiles,0x05000010);

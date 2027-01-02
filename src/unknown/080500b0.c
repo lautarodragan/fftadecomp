@@ -9,16 +9,16 @@ struct TextContext {struct TextRoot *root;u8 observed4[68];struct TextPanel pane
 struct TextState {unsigned word0;u8 observed4[8];u16 id;u16 selection;};
 struct TextChannel {u8 observed0[16];u8 *buffer;};
 struct TextDefaults {u8 observed0[152];void *name;};
-extern struct TextState gTextState;
+extern struct TextState gTextContext;
 extern struct TextChannel gTextChannel;
 extern const u16 TextIds[];
 extern const struct TextDefaults TextDefaults;
 extern unsigned QueryTextSelection(void *);
-extern void ClearTextDestination(void *,unsigned);
+extern void ClearTextTiles(void *,unsigned);
 extern void *AllocateText(unsigned);
-extern void ComposeFixedText(void *,void *,void *,unsigned,unsigned,unsigned);
-extern void CopyTextName(void *,void *);
-extern void RenderText(void *,void *,void *,unsigned,unsigned);
+extern void LoadText(void *,void *,void *,unsigned,unsigned,unsigned);
+extern void CopyText(void *,void *);
+extern void DrawTextLine(void *,void *,void *,unsigned,unsigned);
 extern void ReleaseText(void *);
 extern void DrawTextNumber(void *,unsigned,unsigned,unsigned);
 extern void DrawPanelNumber(void *,unsigned,unsigned,unsigned,unsigned);
@@ -35,22 +35,22 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
  void *transfer;
  unsigned tail_offset;
  u8 *tail;
- gTextState.selection=selected;
- gTextState.word0=0;
- gTextState.id=TextIds[selected-1];
+ gTextContext.selection=selected;
+ gTextContext.word0=0;
+ gTextContext.id=TextIds[selected-1];
  destination=gTextChannel.buffer+32*panel->tile;
- ClearTextDestination(destination,28);
+ ClearTextTiles(destination,28);
  buffer=AllocateText(512);
  if(ctx->choices[selected-1]) {
   tail_offset=256;
   tail=buffer+tail_offset;
-  ComposeFixedText(buffer,(void *)ADDRESS_084C3798,tail,9,0,0);
+  LoadText(buffer,(void *)ADDRESS_084C3798,tail,9,0,0);
  }
  else {
   buffer[0]=64;buffer[1]=103;buffer[2]=0;
-  CopyTextName(buffer+3,TextDefaults.name);
+  CopyText(buffer+3,TextDefaults.name);
  }
- RenderText(ctx->root+1,destination,buffer,0,1);
+ DrawTextLine(ctx->root+1,destination,buffer,0,1);
  ReleaseText(buffer);
  DrawTextNumber(ctx,6,0,selected);
  DrawPanelNumber(panel,2,1,selected,0);

@@ -18,8 +18,6 @@
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
 .global CreateProjectedDefinitionEffect
 .thumb_set CreateProjectedDefinitionEffect, 0x080d6099
-.global DestroyDefinitionResource
-.thumb_set DestroyDefinitionResource, 0x08011429
 .global PollAndReleaseDefinitionMotion
 .thumb_set PollAndReleaseDefinitionMotion, 0x080dba5d
 .global PollAndReleaseProjectedEffect
@@ -30,10 +28,6 @@
 .thumb_set ReadDefinitionRecordDirection, 0x080dbc89
 .global ReadDefinitionRecordFlag20
 .thumb_set ReadDefinitionRecordFlag20, 0x080df8b1
-.global SetDefinitionResourceFlag8
-.thumb_set SetDefinitionResourceFlag8, 0x080111a9
-.global SetDefinitionResourceHidden
-.thumb_set SetDefinitionResourceHidden, 0x0801115d
 .global gDefinitionEffectCounts
 .set gDefinitionEffectCounts, 0x08395aa8
 .global gDefinitionEffectObjects

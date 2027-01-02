@@ -12,5 +12,3 @@
 .set gEwramTextState, 0x02000000
 .global gFixedTextPointers
 .set gFixedTextPointers, 0x0836d678
-.global gMissionTextContext
-.set gMissionTextContext, 0x020020d0

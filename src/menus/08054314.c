@@ -21,10 +21,10 @@ struct MenuContent {
 extern const struct MenuContent MenuContentArchive;
 enum { OFFSET_OF_CATEGORIES = 0x9c4 };
 extern void LoadItemIconGraphic(u16 *output, u16 entry_index);
-extern u32 QuerySelectionIndex(struct MenuTileRows *, int row);
+extern u32 GetListIndex(struct MenuTileRows *, int row);
 extern int SignedModulo(int value, int divisor);
-extern void ClearTileUnits(u8 *output, u16 count);
-extern void ProcessText(void *context, u8 *destination, const u8 *text,
+extern void ClearTextTiles(u8 *output, u16 count);
+extern void DrawTextLine(void *context, u8 *destination, const u8 *text,
                         u8 glyph, u32 mode);
 /* The archive is addressed by byte offset: its base first, then the scaled
  * category and the start of the category list. */
@@ -54,12 +54,12 @@ void RenderMenuCategoryText(struct MenuTileRows *rows, void *text_context,
         LoadItemIconGraphic(icon_pixels, 394);
     else
         LoadItemIconGraphic(icon_pixels, 393);
-    row = QuerySelectionIndex(rows, (s8)requested_row);
+    row = GetListIndex(rows, (s8)requested_row);
     tile = SignedModulo(row, rows->last_row + 1) * rows->width * 2;
     row_tiles = MenuTileLayer.tiles + (rows->first_tile + tile) * 32;
     text_tiles = row_tiles + 128;
-    ClearTileUnits(text_tiles, (u16)((rows->width - 2) * 2));
+    ClearTextTiles(text_tiles, (u16)((rows->width - 2) * 2));
     BiosCpuSet(icon_pixels, row_tiles, 64);
     text_id = category > 85 ? category - 85 : category;
-    ProcessText(text_context, text_tiles, CategoryText(text_id), glyph, 1);
+    DrawTextLine(text_context, text_tiles, CategoryText(text_id), glyph, 1);
 }

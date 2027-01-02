@@ -41,8 +41,8 @@ extern const ObjectEntry data_083A796C[][4];
 extern const u8 data_08509094[];
 extern const u8 data_0850939C[];
 extern void *func_080D5CC0(const void *, u32, s16, s16, u32, u32, u32, u32);
-extern void func_08011100(void *, u32);
-extern void *func_08011484(void *);
+extern void SetSpriteObjectMode(void *, u32);
+extern void *RemoveSpriteIfFinished(void *);
 
 u32 func_08120398(void *object, ObjectScript *script, ObjectPayload *payload)
 {
@@ -66,11 +66,11 @@ u32 func_08120398(void *object, ObjectScript *script, ObjectPayload *payload)
             entry->x + 64, entry->y, 397, 6, 1, 0);
         payload->effect = func_080D5CC0(data_0850939C, entry->second_id + 1,
             entry->x + 64, entry->y, 310, 6, 1, 0);
-        func_08011100(payload->effect, 2);
+        SetSpriteObjectMode(payload->effect, 2);
         script->state++;
         break;
     case 0x101:
-        payload->effect = func_08011484(payload->effect);
+        payload->effect = RemoveSpriteIfFinished(payload->effect);
         if (payload->effect == 0)
             script->state++;
         break;

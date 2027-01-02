@@ -18,13 +18,13 @@ typedef struct {
 } ScriptContext;
 
 ScriptObject *func_081255C8(u8 selector);
-u8 func_0801CC18(u8 x, u8 y);
-void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x,
+u8 GetCellHeight(u8 x, u8 y);
+void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x,
                   s16 *screen_y, s16 *depth);
-u16 func_0801BA20(s16 x, s16 y, u16 value);
+u16 MoveCameraAtSpeed(s16 x, s16 y, u16 value);
 /* The ROM sign-extends both coordinates for this call
  * (0x0812287C-0x08122882); src/0801BB0C.c takes them as s16. */
-u16 func_0801BB0C(s16 x, s16 y, u16 value);
+u16 MoveCameraInFrames(s16 x, s16 y, u16 value);
 void func_08128898(ScriptContext *context, u16 x, u16 y, u8 value);
 extern const u8 g_table_083A8190[];
 
@@ -44,19 +44,19 @@ u32 func_081227F8(ScriptContext *context, const u8 *script)
 
     x = object->data[0xF6] * 32 + 16;
     z = object->data[0xF7] * 32 + 16;
-    y = func_0801CC18(object->data[0xF6], object->data[0xF7]) * 16;
-    func_0801C918(x, y, z, &x, &y, &z);
+    y = GetCellHeight(object->data[0xF6], object->data[0xF7]) * 16;
+    WorldToMap(x, y, z, &x, &y, &z);
     screen_x = x - 120;
     screen_y = y - 100;
     switch (script[2]) {
     case 1:
-        context->countdown = func_0801BB0C(screen_x, screen_y, script[3]);
+        context->countdown = MoveCameraInFrames(screen_x, screen_y, script[3]);
         break;
     case 2:
-        context->countdown = func_0801BA20(screen_x, screen_y, script[3]);
+        context->countdown = MoveCameraAtSpeed(screen_x, screen_y, script[3]);
         break;
     case 0:
-        context->countdown = func_0801BA20(screen_x, screen_y,
+        context->countdown = MoveCameraAtSpeed(screen_x, screen_y,
                                        g_table_083A8190[script[3] - 1]);
         break;
     case 3:

@@ -25,7 +25,7 @@ struct EquipmentInfoDisplay {
 extern struct EquipmentInfoDisplay gEquipmentInfoDisplay;
 extern void ConfigureEquipmentInfoGroup(u32,u32,u32,u32,void*,void*,void*,void*,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void SelectEquipmentInfoGroup(u32);
-extern void ConfigureEquipmentInfoSurface(void*,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawNoticeWindow(void*,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *ResolveEquipmentInfoTilemap(u32,u32,u32,u32);
 extern void DrawEquipmentInfoText(u32,u16*,u32,u32,u32);
 extern void DrawEquipmentInfoNumber(u32,u16*,u32,u32,u32);
@@ -46,7 +46,7 @@ void PrepareEquipmentItemInformation(void)
  gEquipmentInfoDisplay.field_211=1;
  gEquipmentInfoDisplay.field_212=11;
  gEquipmentInfoDisplay.field_213=8;
- ConfigureEquipmentInfoSurface(gEquipmentInfoDisplay.surface,gEquipmentInfoDisplay.x,
+ DrawNoticeWindow(gEquipmentInfoDisplay.surface,gEquipmentInfoDisplay.x,
       gEquipmentInfoDisplay.y,0x800,gEquipmentInfoDisplay.x,13,3,11);
  DrawEquipmentInfoText(6,ResolveEquipmentInfoTilemap(6,1,1,1),0x30d,11,0xb000);
  DrawEquipmentInfoText(6,ResolveEquipmentInfoTilemap(6,1,1,5),0x323,11,0xb000);

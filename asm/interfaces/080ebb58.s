@@ -34,8 +34,6 @@
 .thumb_set LayerMask, 0x80035a9
 .global LoadGraphic
 .thumb_set LoadGraphic, 0x80d73ad
-.global MoveCamera
-.thumb_set MoveCamera, 0x801bb0d
 .global PollFinal
 .thumb_set PollFinal, 0x80edbdd
 .global PollInitial
@@ -46,8 +44,6 @@
 .thumb_set PollTimer, 0x80dfed9
 .global ReadActorPosition
 .thumb_set ReadActorPosition, 0x80dbded
-.global ReadCamera
-.thumb_set ReadCamera, 0x801e6f1
 .global RecordActor
 .thumb_set RecordActor, 0x80dd47d
 .global RecordAllowsFinal

@@ -65,19 +65,19 @@ extern const u8 data_088F5D28[];
 extern const u8 data_0894DBC0[];
 extern const u8 data_08504C6C[];
 extern u8 data_0600CC00[], data_06007000[], data_06007800[];
-extern void func_0801E6F0(u16 *, u16 *);
-extern u16 func_0801BA20(s16, s16, u16);
+extern void GetCamera(u16 *, u16 *);
+extern u16 MoveCameraAtSpeed(s16, s16, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u8 func_0801BDB0(void);
+extern u8 IsCameraMoving(void);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void func_0800BC90(u8, u8, u8);
 extern void func_0800BD24(u8, u8);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void *func_080D3E9C(const void *, void *);
 extern u16 func_080035A8(u8);
-extern void func_0801E610(u8 *, u8 *);
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern void func_080DBED4(u8, u8, void *, void *);
-extern void func_0801CAE0(s16 *);
+extern void GetMapPixelBounds(s16 *);
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
                            u8, u8, u8, u8, void *);
 extern void func_080D8B18(u32, u32);
@@ -90,7 +90,7 @@ extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void *func_080D3AF8(void);
 extern void func_08000B20(void *, u16, u32, u16);
-extern u8 *func_0801DC5C(void);
+extern u8 *GetBackdropColors(void);
 extern void func_0814186C(const void *, void *, u32);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
@@ -103,7 +103,7 @@ static inline void *create_map_task(void *task)
 {
     MapBounds bounds;
 
-    func_0801CAE0(bounds.values);
+    GetMapPixelBounds(bounds.values);
     return func_080D89D0(4, 4, 0, 0, 0x260, 0x11D,
         data_0600CC00, data_06007000, 0x3FF,
         bounds.rect.left >> 3, bounds.rect.top >> 3,
@@ -124,15 +124,15 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         payload->y_out = descriptor->target->y_out;
         break;
     case 0x100:
-        func_0801E6F0(&x, &y);
+        GetCamera(&x, &y);
         pan_y = -192;
         y = pan_y;
-        func_0801BA20((s16)x, pan_y, 8);
+        MoveCameraAtSpeed((s16)x, pan_y, 8);
         payload->sound_task = func_080DFD8C(data_083A33AC, 1, 4, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             break;
         func_080D49FC(1, 3, 0, 0, 0);
         func_0800BC90(1, 0, 3);
@@ -143,7 +143,7 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         descriptor->phase++;
         break;
     case 0x102:
-        func_0801E610(&first_layer, &second_layer);
+        GetMapBackgrounds(&first_layer, &second_layer);
         g_control_flags_03000940.display &= ~func_080035A8(first_layer);
         g_control_flags_03000940.display &= ~func_080035A8(second_layer);
         func_080DBED4(0, 0, 0, 0);
@@ -175,7 +175,7 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         descriptor->phase++;
         break;
     case 0x105: {
-        u16 *palette = (u16 *)func_0801DC5C();
+        u16 *palette = (u16 *)GetBackdropColors();
         InterpolationState red, green, blue;
         u16 fill, color;
         u16 *fill_source;

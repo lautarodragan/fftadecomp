@@ -47,7 +47,7 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern u8 func_080DD73C(void *);
 extern void *func_080D5E80(const void *, u16, s16, s16, s16, s16, u8);
-extern void func_08011058(void *, s32);
+extern void SetSpriteOrder(void *, s32);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080DD580(void *);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
@@ -91,8 +91,8 @@ u32 func_0811A488(void *task, Descriptor0811A488 *descriptor,
             payload->x, payload->y, payload->z, 900, 7);
         payload->effects[1] = func_080D5E80(data_084F6130, 9,
             payload->x, payload->y, payload->z, 900, 7);
-        func_08011058(payload->effects[0], -1);
-        func_08011058(payload->effects[1], 1);
+        SetSpriteOrder(payload->effects[0], -1);
+        SetSpriteOrder(payload->effects[1], 1);
         payload->record_task = func_080DFD8C(data_083A6688, 1, 4, 0, task);
         payload->delay = 30;
         descriptor->phase++;
@@ -105,7 +105,7 @@ u32 func_0811A488(void *task, Descriptor0811A488 *descriptor,
         if (func_080DD580(payload->object)) {
             payload->effects[2] = func_080D5E80(data_084FE8B0, 0,
                 payload->x, payload->y, payload->z, 996, 6);
-            func_08011058(payload->effects[2], -2);
+            SetSpriteOrder(payload->effects[2], -2);
             payload->record_task = func_080DFD8C(data_083A6690,
                 1, 4, 0, task);
         }

@@ -49,12 +49,12 @@ typedef struct {
 
 extern MenuContext *data_03002818;
 extern RenderObject data_030009E0[];
-extern void func_08016210(MenuWindow *, const void *, u16, u16);
-extern u16 func_08017B50(TextRegion *);
+extern void InitializeMenuListForWindow(MenuWindow *, const void *, u16, u16);
+extern u16 CountVisibleListRows(TextRegion *);
 extern void func_080819F0(s32, s16, TextRegion *);
 extern void func_08081B24(u16, TextRegion *);
-extern void func_08017C28(MenuList *, TextRegion *, void (*)(MenuList *), u8);
-extern void func_08017DB4(MenuCursor *, TextRegion *, void (*)(MenuCursor *), u8);
+extern void InitializeListCursor(MenuList *, TextRegion *, void (*)(MenuList *), u8);
+extern void InitializeScrollArrows(MenuCursor *, TextRegion *, void (*)(MenuCursor *), u8);
 extern void func_08081078(MenuList *);
 extern void func_0808118C(MenuCursor *);
 extern void func_08085378(MenuList *);
@@ -66,8 +66,8 @@ static inline void configure_window(MenuWindow *window,
 {
     TextRegion *region = &window->region;
 
-    func_08017C28(&window->list, region, primary, flags);
-    func_08017DB4(&window->cursor, region, secondary, mode);
+    InitializeListCursor(&window->list, region, primary, flags);
+    InitializeScrollArrows(&window->cursor, region, secondary, mode);
 }
 
 /* Initialize a window's rows and callbacks; complete target 316 bytes. */
@@ -77,11 +77,11 @@ void func_08081BEC(s32 slot)
     u16 count;
     s32 row;
 
-    func_08016210(&data_03002818->records[slot].window,
+    InitializeMenuListForWindow(&data_03002818->records[slot].window,
                   data_03002818->records[slot].resource,
                   data_030009E0[object_id].height,
                   *data_03002818->records[slot].count);
-    count = func_08017B50(&data_03002818->records[slot].window.region);
+    count = CountVisibleListRows(&data_03002818->records[slot].window.region);
     for (row = 0; row < count; row++)
         func_080819F0(slot, row, &data_03002818->records[slot].window.region);
     func_08081B24(object_id, &data_03002818->records[slot].window.region);

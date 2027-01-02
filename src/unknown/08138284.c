@@ -54,7 +54,7 @@ void *func_0808A268(s32 index, u8 priority, u32 resource0, u32 resource1,
                    u8 columns, u8 rows);
 u16 *func_0808B8E4(s32 index, u32 selector, u32 x, u32 y);
 void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count, u16 flags);
-void func_08016800(u16 *destination, u8 width, u8 height, u32 unknown_word3,
+void DrawNoticeWindow(u16 *destination, u8 width, u8 height, u32 unknown_word3,
                    u8 stride, u16 tile, u16 fill, u8 palette);
 void func_0814186C(const void *source, void *destination, u32 control);
 
@@ -73,7 +73,7 @@ void func_08138284(void)
     zero = 0;
     func_0814186C(&zero, data_0600BAE0, 0x01000320);
     func_0808B7C0(3, func_0808B8E4(3, 1, 1, 1), 0x1D7, 25, 0xB000);
-    func_08016800((u16 *)data_030009E0[3].buffer_18,
+    DrawNoticeWindow((u16 *)data_030009E0[3].buffer_18,
                  data_030009E0[3].columns, data_030009E0[3].rows, 0x800,
                  data_030009E0[3].columns, 13, 3, 11);
 }

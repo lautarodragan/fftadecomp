@@ -35,9 +35,9 @@ u32 IsAbilityTargetWithinGeometry(const void *unit,u8 source_x,u8 source_y,u8 ta
 
     if (ReadValidatedGridHeight((s8)target_x,(s8)target_y)<=0) return 0;
     if (ReadValidatedGridHeight((s8)source_x,(s8)source_y)<=0) return 0;
-    value=IsGridCellPopulated(target_x,target_y);
+    value=IsMapCell(target_x,target_y);
     if (!value) return 0;
-    cell_flags=ReadGridFlags(target_x,target_y);
+    cell_flags=GetCellFlags(target_x,target_y);
     if (cell_flags&1) return 0;
     if (cell_flags&8) return 0;
     if (ability) {
@@ -51,8 +51,8 @@ u32 IsAbilityTargetWithinGeometry(const void *unit,u8 source_x,u8 source_y,u8 ta
     if (height_limit!=0) {
         int difference;
 
-        value=ReadGridHeight(source_x,source_y);
-        difference=value-(u8)ReadGridHeight(target_x,target_y);
+        value=GetCellHeight(source_x,source_y);
+        difference=value-(u8)GetCellHeight(target_x,target_y);
         if (difference<0) difference=-difference;
         if (difference>height_limit) return 0;
     }

@@ -86,9 +86,9 @@ extern void func_08000ADC(TransferRecord *entry, const void *source,
 extern void func_08000A98(TransferRecord *entry, const void *source,
                           void *destination, u16 count);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_080110F8(void *object, u8 enabled);
-extern void func_080112CC(void *object, s16 x, s16 y, u16 value);
-extern void func_08011428(void *object);
+extern void SetSpriteAffine(void *object, u8 enabled);
+extern void SetSpriteScale(void *object, s16 x, s16 y, u16 value);
+extern void RemoveSprite(void *object);
 extern void func_080D4D14(void *sprite, u8 mode);
 
 u32 func_0811F95C(void *task, Script0811F95C *script, Payload0811F95C *payload)
@@ -197,12 +197,12 @@ u32 func_0811F95C(void *task, Script0811F95C *script, Payload0811F95C *payload)
         func_080D3F84(payload->fade, 2, 0x3F);
         payload->object = func_080D5CC0(data_0850903C, payload->index, 0x78, 0x50,
                                         0x37F, 7, 0, 0);
-        func_080110F8(payload->object, 1);
+        SetSpriteAffine(payload->object, 1);
         script->state++;
         break;
     case 0x105:
         if (payload->counter < 0x54) {
-            func_080112CC(payload->object, data_083A77E0[payload->counter],
+            SetSpriteScale(payload->object, data_083A77E0[payload->counter],
                           data_083A77E0[payload->counter], 0);
             payload->counter++;
         }
@@ -222,7 +222,7 @@ u32 func_0811F95C(void *task, Script0811F95C *script, Payload0811F95C *payload)
         if (payload->tasks[3] != 0)
             break;
         g_control_flags_03000940.display &= ~func_080035A8(1);
-        func_08011428(payload->object);
+        RemoveSprite(payload->object);
         payload->object = 0;
         if (payload->sprite != 0) {
             func_080D4D14(payload->sprite, 0);

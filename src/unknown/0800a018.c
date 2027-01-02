@@ -4,9 +4,9 @@ struct CurrentContentState {
     u8 unknown_0000[160];
     u16 current_index;
 };
-extern struct CurrentContentState gCurrentContentState;
+extern struct CurrentContentState gTextContext;
 
 u16 ReadCurrentContentIndex(void)
 {
-    return gCurrentContentState.current_index;
+    return gTextContext.current_index;
 }

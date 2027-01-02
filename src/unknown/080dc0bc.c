@@ -16,7 +16,7 @@ typedef struct {
 
 extern u8 func_080DB838(const PositionState *state);
 extern u8 func_080DB8AC(const PositionState *state);
-extern void func_0801C918(s16 x, s16 y, s16 z, s16 *screen_x,
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x,
                          s16 *screen_y, s16 *depth);
 extern int func_080D8B28(s16 x, s16 y);
 
@@ -34,7 +34,7 @@ u8 func_080DC0BC(const PositionState *state, u8 mode)
         s16 *screen_y = &projected[1];
         s16 *depth = &projected[2];
 
-        func_0801C918(state->x, state->y, state->z, &projected[0], screen_y, depth);
+        WorldToMap(state->x, state->y, state->z, &projected[0], screen_y, depth);
         result = func_080D8B28((s16)(projected[0] - 120), (s16)(*screen_y - 96));
         break;
     }

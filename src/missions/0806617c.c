@@ -73,10 +73,10 @@ extern u32 func_08067FFC(Entry0806617C **);
 extern void func_08068660(Context0806617C *);
 extern u8 func_080C8310(Entry0806617C *);
 extern u8 func_080C82D8(Entry0806617C *);
-extern u32 func_08013B50(Layout0806617C *);
-extern void func_08017490(void *, u8, u8, u8, u8, u16, u16, u16, u8);
-extern void func_08013B7C(const Layout0806617C *, void *, const void *);
-extern void func_08016C90(void *, u8);
+extern u32 SizeWindowForText(Layout0806617C *);
+extern void InitializeWindowOnDefaultLayers(void *, u8, u8, u8, u8, u16, u16, u16, u8);
+extern void SetUpWindowLabels(const Layout0806617C *, void *, const void *);
+extern void OpenWindow(void *, u8);
 extern u8 func_08066DDC(Context0806617C *);
 extern u8 func_080098F4(u8 (*)(Context0806617C *), Context0806617C *);
 
@@ -179,11 +179,11 @@ void func_0806617C(Context0806617C *context)
     }
 
     window = context->window;
-    context->tiles = func_08005B28(func_08013B50(layout));
-    func_08017490(window, layout->x, layout->y, layout->width, layout->height,
+    context->tiles = func_08005B28(SizeWindowForText(layout));
+    InitializeWindowOnDefaultLayers(window, layout->x, layout->y, layout->width, layout->height,
                  layout->flags, 5, 1, 12);
-    func_08013B7C(layout, window, context->table->blocks);
-    func_08016C90(window, layout->appearance);
+    SetUpWindowLabels(layout, window, context->table->blocks);
+    OpenWindow(window, layout->appearance);
     context->flags = 0;
     context->handle = func_080098F4(func_08066DDC, context);
 }

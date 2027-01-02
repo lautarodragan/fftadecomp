@@ -15,17 +15,17 @@ struct MenuCursor {u8 observed[44];};
 struct MenuRecord {u16 value;u8 selected;u8 unknown3;};
 struct MenuRoot {u8 prefix[0x53c];struct MenuRecord records[0];};
 struct MenuContext {struct MenuRoot *root;u16 flags;u8 unknown6[2];u8 mode;u8 unknown9;u8 count;u8 unknown11;struct MenuDescriptor descriptor;struct MenuPanel panel;struct MenuList list;struct MenuCursor cursor;void *handle;};
-extern void InitializePolicyPanel(void *,void *,unsigned,unsigned);
-extern void SetPolicyCallback(void *,void *,void *);
-extern unsigned QueryPolicyRows(void *);
+extern void InitializeMenuListForWindow(void *,void *,unsigned,unsigned);
+extern void SetListRowPaletteCallback(void *,void *,void *);
+extern unsigned CountVisibleListRows(void *);
 extern void PopulatePolicyRow(void *,int);
-extern void RefreshPolicyList(void *);
-extern void MarkPolicyRow(void *,int,unsigned);
+extern void RedrawList(void *);
+extern void SetListRowPalette(void *,int,unsigned);
 extern void AdjustPolicyRow(void *,unsigned,unsigned);
-extern void SetPolicyContinuation(void *,void *,void *);
-extern void SetPolicyCursor(void *,unsigned);
-extern void TickPolicyPanel(void *);
-extern void ShowPolicyCursor(void *,unsigned);
+extern void InitializeMenuCursors(void *,void *,void *);
+extern void SetListCursorRow(void *,unsigned);
+extern void UpdateMenuCursors(void *);
+extern void SetListCursorFlags(void *,unsigned);
 extern void InitializePolicyAlternate(void *);
 extern void InitializePolicyModeEight(void *);
 
@@ -49,28 +49,28 @@ void InitializeMenuRowPolicy(struct MenuContext *ctx)
   cursor=&ctx->cursor;
   continuation=0;
   record=&ctx->root->records[ctx->mode];
-  InitializePolicyPanel(panel,ctx->handle,(u16)(320+descriptor->tile),descriptor->count);
+  InitializeMenuListForWindow(panel,ctx->handle,(u16)(320+descriptor->tile),descriptor->count);
   mode=ctx->mode;
   shown=cursor;
   switch(mode) {
-   case 3:SetPolicyCallback(list,(void *)ADDRESS_0804FAE5,ctx);break;
-   case 4:SetPolicyCallback(list,(void *)ADDRESS_0804FB39,ctx);break;
-   case 5:SetPolicyCallback(list,(void *)ADDRESS_0804FB85,ctx);break;
+   case 3:SetListRowPaletteCallback(list,(void *)ADDRESS_0804FAE5,ctx);break;
+   case 4:SetListRowPaletteCallback(list,(void *)ADDRESS_0804FB39,ctx);break;
+   case 5:SetListRowPaletteCallback(list,(void *)ADDRESS_0804FB85,ctx);break;
   }
   list->value=record->value;
-  ctx->count=QueryPolicyRows(list);
+  ctx->count=CountVisibleListRows(list);
   for(i=0;i<ctx->count;i++) PopulatePolicyRow(ctx,(s16)i);
-  RefreshPolicyList(list);
-  MarkPolicyRow(list,(s8)record->selected,11);
+  RedrawList(list);
+  SetListRowPalette(list,(s8)record->selected,11);
   if(ctx->mode==4) {
    for(i=0;i<ctx->count;i++) AdjustPolicyRow(ctx,(u8)i,1);
   }
   if(list->visible<descriptor->count) continuation=(void *)ADDRESS_08017F05;
   else ctx->flags|=16;
-  SetPolicyContinuation(panel,(void *)ADDRESS_08017E81,continuation);
-  SetPolicyCursor(cursor,record->selected);
-  TickPolicyPanel(panel);
-  if((u8)ctx->flags&1) ShowPolicyCursor(shown,1);
+  InitializeMenuCursors(panel,(void *)ADDRESS_08017E81,continuation);
+  SetListCursorRow(cursor,record->selected);
+  UpdateMenuCursors(panel);
+  if((u8)ctx->flags&1) SetListCursorFlags(shown,1);
   break;
  case 2:case 7:InitializePolicyAlternate(ctx);break;
  case 8:InitializePolicyModeEight(ctx);break;

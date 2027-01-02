@@ -27,7 +27,7 @@ typedef struct {
 
 typedef u32 (*TaskCallback08025688)(void *, TaskDescriptor08025688 *, void *);
 extern MenuState08025688 *data_0200F438;
-extern TextArguments08025688 g_state_020020D0;
+extern TextArguments08025688 gTextContext;
 extern u32 func_08029188(void *, TaskDescriptor08025688 *, void *);
 extern void *func_08005954(void *, TaskCallback08025688, u16,
                          TaskDescriptor08025688 *, void *);
@@ -46,8 +46,8 @@ void func_08025688(u16 identifier, u16 value, const void *argument)
         data_0200F438->identifier = identifier | 0x8000;
     else
         data_0200F438->identifier = identifier;
-    g_state_020020D0.value = value;
-    g_state_020020D0.argument = argument;
+    gTextContext.value = value;
+    gTextContext.argument = argument;
     descriptor.delay = 11;
     func_08005954(data_0200F438->manager, func_08029188, 0xA4, &descriptor, 0);
 }

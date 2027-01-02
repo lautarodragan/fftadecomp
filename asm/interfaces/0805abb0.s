@@ -1,11 +1,7 @@
 .syntax unified
 .thumb
-.global ApplySceneKeyIfResolved
-.thumb_set ApplySceneKeyIfResolved, 0x08017885
 .global PreserveMenuScrollObject
 .thumb_set PreserveMenuScrollObject, 0x08017fbd
-.global QueryClampedSelectionIndex
-.thumb_set QueryClampedSelectionIndex, 0x08017b69
 .global ReadMappedJobContentPointer
 .thumb_set ReadMappedJobContentPointer, 0x080ccb69
 .global RenderSelectionText

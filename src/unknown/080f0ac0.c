@@ -26,7 +26,7 @@ typedef struct {
 extern s16 func_08007A60(u8 angle);
 extern s32 func_08007A4C(u8 angle);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
-extern void func_08011058(void *object, s16 order);
+extern void SetSpriteOrder(void *object, s16 order);
 extern void func_080E064C(Interpolation080F0AC0 *state);
 extern u8 func_080E0690(Interpolation080F0AC0 *state);
 
@@ -54,7 +54,7 @@ u32 func_080F0AC0(Orbit080F0AC0 *state)
             if (i != j && depth[i] == depth[j])
                 depth[i]++;
         }
-        func_08011058(state->objects[i], depth[i]);
+        SetSpriteOrder(state->objects[i], depth[i]);
     }
     if (func_080E0690(&state->radius)) {
         return 1;

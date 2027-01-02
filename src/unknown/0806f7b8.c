@@ -85,11 +85,11 @@ typedef struct {
 extern Display data_030008B0;
 extern u8 *data_0200F428;
 extern void func_0806FFE4(const Image *image, void *destination);
-extern void func_08017424(Window *window, u32 first, u32 second,
+extern void InitializeWindow(Window *window, u32 first, u32 second,
                          u8 x, u8 y, u8 width, u8 height, u16 value,
                          u8 setting, u16 first_value, u16 second_value,
                          u8 final_setting);
-extern void func_08017528(TextRecord *record, u16 *source,
+extern void InitializeList(TextRecord *record, u16 *source,
                          const void *content, u8 x, u8 y, u8 width,
                          u8 height, u8 pitch, u16 first, u8 setting,
                          u16 second);
@@ -111,10 +111,10 @@ void func_0806F7B8(Menu *menu, u16 first, u32 value,
     func_0806FFE4(menu->second_image, (u8 *)menu + 0xA60);
     menu->value = value;
     menu->id = id;
-    func_08017424(&menu->window, (u32)menu->first_image->data,
+    InitializeWindow(&menu->window, (u32)menu->first_image->data,
                  (u32)menu->second_image->data, x, y, 13, 18, 0,
                  data_030008B0.pitch, 5, 1, 11);
-    func_08017528(&menu->text, data_030008B0.tiles, menu->text_buffer,
+    InitializeList(&menu->text, data_030008B0.tiles, menu->text_buffer,
                  x, y, 13, 9, data_030008B0.pitch, first,
                  menu->window.field_17, 0);
     zero = 0;

@@ -38,9 +38,9 @@ typedef struct {
 
 extern const u8 *g_table_08526680[];
 extern const u8 data_083A9CA4[];
-extern void func_08018C24(void *, const void *);
-extern void func_080142DC(void *, u32, u32);
-extern void func_08015110(void *, void *, const void *, u32, u32);
+extern void CopyText(void *, const void *);
+extern void WriteZeroPaddedNumber(void *, u32, u32);
+extern void DrawTextLine(void *, void *, const void *, u32, u32);
 extern void *func_08005B28(u32);
 extern void func_08005318(const void *, void *, u32, u32);
 extern void func_0814186C(const void *, void *, u32);
@@ -56,10 +56,10 @@ void func_080675A0(State080675A0 *state, void *context, u8 *tiles, u16 index)
 
     if (state->types[state->selection] == 5) {
         digits = 3;
-        func_08018C24(state->text, g_table_08526680[0]);
+        CopyText(state->text, g_table_08526680[0]);
     } else {
         digits = entry->first <= 9 ? 1 : 2;
-        func_080142DC(state->text, entry->first, digits);
+        WriteZeroPaddedNumber(state->text, entry->first, digits);
     }
     tiles += (position->row - 10) * 0x40;
     if (digits == 1)
@@ -68,9 +68,9 @@ void func_080675A0(State080675A0 *state, void *context, u8 *tiles, u16 index)
         s32 flag = (s8)state->flags[index];
 
         if (flag == 0)
-            func_08015110(context, tiles, state->text, 1, 1);
+            DrawTextLine(context, tiles, state->text, 1, 1);
         else
-            func_08015110(context, tiles, state->text, 0, 1);
+            DrawTextLine(context, tiles, state->text, 0, 1);
     }
 
     tiles += 0x40;
@@ -83,15 +83,15 @@ void func_080675A0(State080675A0 *state, void *context, u8 *tiles, u16 index)
 
     tiles += 0x40;
     digits = entry->second <= 9 ? 1 : 2;
-    func_080142DC(state->text, entry->second, digits);
+    WriteZeroPaddedNumber(state->text, entry->second, digits);
     if (digits == 1)
         tiles += 0x40;
     {
         s32 flag = (s8)state->flags[index];
 
         if (flag == 0)
-            func_08015110(context, tiles, state->text, 1, 1);
+            DrawTextLine(context, tiles, state->text, 1, 1);
         else
-            func_08015110(context, tiles, state->text, 0, 1);
+            DrawTextLine(context, tiles, state->text, 0, 1);
     }
 }

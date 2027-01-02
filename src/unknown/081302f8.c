@@ -3,14 +3,14 @@
 /* Complete [0x081302F8, 0x0813034A): 82 bytes, 38 instructions.
  *
  * Unless the unit's byte at 0xFD is 5, returns func_0813034C(unit, height of
- * (x, y) - height of (other_x, other_y)), heights from func_0801CC18.
+ * (x, y) - height of (other_x, other_y)), heights from GetCellHeight.
  */
 typedef struct {
     u8 unknown_00[0xFD];
     u8 movement;
 } Unit;
 
-extern u8 func_0801CC18(u8 column, u8 row);
+extern u8 GetCellHeight(u8 column, u8 row);
 extern s16 func_0813034C(void *unit, s16 limit);
 
 /* The coordinates are s8: the only caller, func_080A23B8, sign-extends all
@@ -23,6 +23,6 @@ s16 func_081302F8(Unit *unit, s8 x, s8 y, s8 other_x, s8 other_y)
 
     if (unit->movement == 5)
         return 0;
-    height = func_0801CC18(x, y);
-    return func_0813034C(unit, height - func_0801CC18(other_x, other_y));
+    height = GetCellHeight(x, y);
+    return func_0813034C(unit, height - GetCellHeight(other_x, other_y));
 }

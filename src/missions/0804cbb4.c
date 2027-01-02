@@ -77,13 +77,13 @@ extern void func_0804E9F0(void *unused, u8 *state);
 extern u8 func_0804ED60(void);
 extern u8 func_08050E84(void);
 extern void func_08006B8C(Table *table, u8 index);
-extern void func_0801174C(void *window, u32 kind, u8 index, void *first,
+extern void StartDialog(void *window, u32 kind, u8 index, void *first,
                           void *second, u32 x, u32 y, u32 width, u32 height,
                           u32 tile);
-extern void func_0801339C(u16 value);
-extern void func_08013404(void (*first)(void), void (*second)(void));
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
+extern void SetDialogConfirmKeys(u16 value);
+extern void SetDialogCallbacks(void (*first)(void), void (*second)(void));
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
 extern void func_08141540(u16 song_id);
 
 /* Every access to the 0x020020D0 record loads the record's own address from
@@ -241,10 +241,10 @@ u8 func_0804CBB4(void)
             index = 0;
         }
         data_0201F544->window = func_0804CA58(0xA04);
-        func_0801174C(data_0201F544->window, 1, index, data_030008B0,
+        StartDialog(data_0201F544->window, 1, index, data_030008B0,
                       data_03000990, 2, 2, 24, 4, 0x360);
-        func_0801339C(2);
-        func_08013404(func_0804CABC, func_0804CAD0);
+        SetDialogConfirmKeys(2);
+        SetDialogCallbacks(func_0804CABC, func_0804CAD0);
         func_0804E3BC(data_0201F544->second, 0);
         if (choice->count != 0) {
             PUSH_STATE();
@@ -258,9 +258,9 @@ u8 func_0804CBB4(void)
         data_0201F544->current = 24;
         break;
     case 12:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
-        if (func_08013380() != 0) {
+        if (GetDialogChoice() != 0) {
             data_0201F544->third = func_0804E128(10);
             func_0804E1F0(data_0201F544->second);
             func_0804CA6C(data_0201F544->window);
@@ -278,7 +278,7 @@ u8 func_0804CBB4(void)
         func_0804E3BC(data_0201F544->second, 1);
         break;
     case 13:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         func_08141540(100);
         data_0201F544->third = func_0804E128(10);
@@ -292,15 +292,15 @@ u8 func_0804CBB4(void)
         break;
     case 14:
         func_0804D7E8();
-        func_0801174C(data_0201F544->window, 1, 11, data_030008B0,
+        StartDialog(data_0201F544->window, 1, 11, data_030008B0,
                       data_03000990, 2, 2, 24, 4, 0x360);
-        func_0801339C(2);
-        func_08013404(func_0804CABC, func_0804CAD0);
+        SetDialogConfirmKeys(2);
+        SetDialogCallbacks(func_0804CABC, func_0804CAD0);
         func_0804E3BC(data_0201F544->second, 0);
         POP_STATE();
         break;
     case 15:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_0201F544->third = func_0804E128(10);
         func_0804CA6C(data_0201F544->window);
@@ -344,10 +344,10 @@ u8 func_0804CBB4(void)
         func_0804E9C4(func_0804E224(data_0201F544->second));
         SELECTION->field_04 = func_0804E9D0() | 0x20000;
         data_0201F544->window = func_0804CA58(0xA04);
-        func_0801174C(data_0201F544->window, 1, 0, data_030008B0,
+        StartDialog(data_0201F544->window, 1, 0, data_030008B0,
                       data_03000990, 2, 2, 24, 4, 0x360);
-        func_0801339C(2);
-        func_08013404(func_0804CABC, func_0804CAD0);
+        SetDialogConfirmKeys(2);
+        SetDialogCallbacks(func_0804CABC, func_0804CAD0);
         func_0804E3BC(data_0201F544->second, 0);
         PUSH_STATE();
         data_0201F544->current = 17;
@@ -356,9 +356,9 @@ u8 func_0804CBB4(void)
         data_0201F544->current = 24;
         break;
     case 17:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
-        if (func_08013380() != 0) {
+        if (GetDialogChoice() != 0) {
             data_0201F544->third = func_0804E128(10);
             func_0804E1F0(data_0201F544->second);
             func_0804CA6C(data_0201F544->window);
@@ -375,15 +375,15 @@ u8 func_0804CBB4(void)
         break;
     case 18:
         func_0804D840();
-        func_0801174C(data_0201F544->window, 1, 11, data_030008B0,
+        StartDialog(data_0201F544->window, 1, 11, data_030008B0,
                       data_03000990, 2, 2, 24, 4, 0x360);
-        func_0801339C(2);
-        func_08013404(func_0804CABC, func_0804CAD0);
+        SetDialogConfirmKeys(2);
+        SetDialogCallbacks(func_0804CABC, func_0804CAD0);
         func_0804E3BC(data_0201F544->second, 0);
         POP_STATE();
         break;
     case 19:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_0201F544->third = func_0804E128(10);
         func_0804CA6C(data_0201F544->window);

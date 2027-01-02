@@ -57,7 +57,7 @@ extern u8 RelativeDirection179(void *,void *);
 extern void TouchTarget179(void *);
 extern u32 TestTarget179(void *);
 extern void StartProjected179(TaskNode *);
-extern void SetResourcePhase179(void *,u32);
+extern void SetSpriteVisible(void *,u32);
 extern void ReleaseResources179(void **,u16);
 extern TaskNode *CreateMotion179(void *,const void *,u8,u16,u16,TaskNode *,u16);
 extern u32 PollActor179(void *);
@@ -71,7 +71,7 @@ static inline void SetResourcePhases(u32 mask,u32 value,void **resources)
 
     value&=mask;
     for(index=0;index<2;index++) {
-        if(resources[index]!=0) SetResourcePhase179(resources[index],value);
+        if(resources[index]!=0) SetSpriteVisible(resources[index],value);
     }
 }
 
@@ -82,7 +82,7 @@ static inline void SetAlternatingPhase(u8 phase,void **resources)
 
     phase&=1;
     for(index=0;index<2;index++) {
-        if(resources[index]!=0) SetResourcePhase179(resources[index],phase);
+        if(resources[index]!=0) SetSpriteVisible(resources[index],phase);
     }
 }
 

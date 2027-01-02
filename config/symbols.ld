@@ -49,6 +49,7 @@ gLawCards = 0x02001f3c;
 gContentRecords = 0x0854cd54;
 gMissionDefinitions = 0x0855ae4c;
 gContentState = 0x020020d0;
+gTextContext = 0x020020d0;
 gMissionRewardUnitSlots = 0x02000080;
 gMissionRewardRows = 0x08529764;
 gRewardTemplatePointers = 0x085516d0;

@@ -1,6 +1,6 @@
 #include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0812E1A8.c; SHA256 ce6cacdb4dda8b037bc84b15bced986b6dda1e3c946b1ffe6aea56d85e3be68b; upstream contributors; original notices retained; no additional license grant inferred. */
 
-extern u8 ReadMapCellPrimaryByte(u8 column, u8 row) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 column, u8 row);
 extern s32 ReadBoundedAbilityRuleValue(const void *unit, const void *unused, u32 options) __asm__("func_0812E130");
 extern u8 ReadAbilitySlotCRangeLimit(const void *selection) __asm__("func_0812E3B0");
 extern u8 SelectUnitItemCategory(void *unit, u16 entry) __asm__("func_0812EE98");
@@ -19,8 +19,8 @@ s32 EvaluateBattleTargetGeometry(void *unit, u8 from_x, u8 from_y, u8 to_x, u8 t
 s32 EvaluateBattleTargetGeometry(void *unit, u8 from_x, u8 from_y, u8 to_x, u8 to_y,
                                  u16 item, u8 flags)
 {
-    u8 from_height = ReadMapCellPrimaryByte(from_x, from_y);
-    s32 height_delta = ReadMapCellPrimaryByte(to_x, to_y) - from_height;
+    u8 from_height = GetCellHeight(from_x, from_y);
+    s32 height_delta = GetCellHeight(to_x, to_y) - from_height;
     u8 equipment_category;
 
     if (flags & 8)
@@ -62,7 +62,7 @@ s32 EvaluateBattleTargetGeometry(void *unit, u8 from_x, u8 from_y, u8 to_x, u8 t
                 middle_y = to_y;
             }
 
-            middle_delta = ReadMapCellPrimaryByte(middle_x, middle_y) - from_height;
+            middle_delta = GetCellHeight(middle_x, middle_y) - from_height;
             if (middle_delta < 0)
             {
                 if (height_delta >= -3 && height_delta <= 2)

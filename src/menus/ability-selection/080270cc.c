@@ -59,7 +59,7 @@ extern const void *g_table_085567F0[];
 extern u32 func_080CCD50(u16 index, u8 selector);
 extern u8 func_080CDB3C(const Unit *unit);
 extern u16 func_080258C4(const void *unit, u16 value);
-extern u16 func_080161BC(const u8 *text);
+extern u16 GetTextWidthInTiles(const u8 *text);
 
 /* Raise the list severity for an entry that has a cost: at least 3, and 4
  * when the cost is over 99.  The ROM has this block twice here, register
@@ -113,7 +113,7 @@ void CollectFilteredAbilityRows(MenuContext *context, MenuList *list)
                     context->enabled[count] = 0;
             }
             count++;
-            width = func_080161BC(g_table_085567F0[resource->name]);
+            width = GetTextWidthInTiles(g_table_085567F0[resource->name]);
             if (width > list->width)
                 list->width = width;
         }

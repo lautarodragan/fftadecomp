@@ -48,8 +48,8 @@ extern void ReleaseSceneTaskAllocation(void*) __asm__("Release");
 extern void CopyBytes(void*,const void*,u32) ;
 extern u8 GetGameFlag(u16) __asm__("ReadFlag");
 extern void SetGameFlag(u16,u16) __asm__("WriteFlag");
-extern void InitializeManagedDialogObject(void*,u32,u32,void*,void*,s32,s32,u32,u32,u32) __asm__("OpenDialog");
-extern u32 StepManagedDialogWindow(void) __asm__("PollDialog");
+extern void StartDialog(void*,u32,u32,void*,void*,s32,s32,u32,u32,u32);
+extern u32 UpdateDialog(void);
 extern void QueueDmaFixedSource16(void*,u32,void*,u32) __asm__("StartCopy");
 typedef __typeof__(g_control_flags_03000940) ModeFiveDialogDisplay;
 extern ModeFiveDialogDisplay DisplayShadow;
@@ -86,10 +86,10 @@ s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDial
  }
  case MODE5_DIALOG_CREATE:
   work->dialog_object=AllocateSceneTaskBytes(MODE5_DIALOG_WINDOW_BYTES);
-  InitializeManagedDialogObject(work->dialog_object,5,work->dialog_record,&DialogState,&SecondaryDialogState,-1,-1,0,6,576);
+  StartDialog(work->dialog_object,5,work->dialog_record,&DialogState,&SecondaryDialogState,-1,-1,0,6,576);
   event->phase=MODE5_DIALOG_STEP;break;
  case MODE5_DIALOG_STEP:
-  if((u16)StepManagedDialogWindow()){
+  if((u16)UpdateDialog()){
    register u32 flag_setup =MODE5_DIALOG_RESTORE_FIELD_FLAG;
    register u32 flag_id ;
    ;

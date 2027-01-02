@@ -2,8 +2,8 @@
 .thumb
 .global CollectStageBytes
 .thumb_set CollectStageBytes, 0x080c9209
-.global ContentMetric
-.thumb_set ContentMetric, 0x080161bd
+.global GetTextWidthInTiles
+.thumb_set GetTextWidthInTiles, 0x080161bd
 .global GetJobProperty
 .thumb_set GetJobProperty, 0x080c8571
 .global GetSelectedIndex

@@ -9,9 +9,9 @@ struct State { void *object; u8 mode,a,b,index; u32 unused; u16 x,pad14,z; };
 typedef void (*ObjectCall)(void *,int); typedef void (*ResourceCall)(void *,const void *);
 extern const s16 ObjectVerticalOffsets[];
 extern void *CreateObject(void) __asm__("RetailCall_0808f79c");
-extern u32 Height(u32,u32) __asm__("RetailCall_0801cc18");
-extern void Project(int,int,int,s16*,s16*,s16*) __asm__("RetailCall_0801c918");
-extern void Transform(int,int,s16*,s16*) __asm__("RetailCall_0801c960");
+extern u32 GetCellHeight(u32,u32);
+extern void WorldToMap(int,int,int,s16*,s16*,s16*);
+extern void MapToScreen(int,int,s16*,s16*);
 extern void Draw(const void*,int,int,int,int,int) __asm__("RetailCall_08001dac");
 extern void Position(void*,int,int,int) __asm__("RetailCall_0808efcc");
 void UpdateBattleControllerObject(struct State *state) __asm__("CoreFrontier_00025238");
@@ -26,12 +26,12 @@ void UpdateBattleControllerObject(struct State *state)
     }
     x=(state->x<<5)+16;
     z=(state->z<<5)+16;
-    rawHeight=Height((u8)state->x,(u8)state->z);
+    rawHeight=GetCellHeight((u8)state->x,(u8)state->z);
     worldX=(s16)x;
     height=(u8)rawHeight<<4;
     worldZ=(s16)z;
-    Project(worldX,height,worldZ,&sx,&sy,&sz);
-    Transform(sx,sy,&sx,&sy);
+    WorldToMap(worldX,height,worldZ,&sx,&sy,&sz);
+    MapToScreen(sx,sy,&sx,&sy);
     Draw((const void*)ADDRESS_08391554,sx-5,sy-ObjectVerticalOffsets[state->index>>1],0,0,0);
     if(state->object) Position(state->object,worldX,height,worldZ);
 }

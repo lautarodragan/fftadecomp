@@ -20,8 +20,8 @@ struct Selection080206C0 {
     u8 position;
 };
 
-extern const u8 data_08569104[];
-extern struct Selection080206C0 data_02007F10;
+extern const u8 gMapResources[];
+extern struct Selection080206C0 gMapGrid;
 
 static inline u8 has_resource(const struct ResourceRecord080206C0 *record)
 {
@@ -30,8 +30,8 @@ static inline u8 has_resource(const struct ResourceRecord080206C0 *record)
 
 u8 func_080206C0(void)
 {
-    const u8 *base = data_08569104;
-    struct Selection080206C0 *selection = &data_02007F10;
+    const u8 *base = gMapResources;
+    struct Selection080206C0 *selection = &gMapGrid;
     const struct ResourceRecord080206C0 *record =
         &((const struct ResourceRecord080206C0 *)base)[selection->selected];
 

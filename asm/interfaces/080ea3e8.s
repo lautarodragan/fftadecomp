@@ -8,7 +8,3 @@
 .thumb_set ConfigureTimedChild, 0x080d984d
 .global CreateTimedChild
 .thumb_set CreateTimedChild, 0x080d979d
-.global MarkScrollDirty
-.thumb_set MarkScrollDirty, 0x0801b879
-.global ReadLayers
-.thumb_set ReadLayers, 0x0801e611

@@ -26,8 +26,6 @@
 .thumb_set PollPalette, 0x080d4775
 .global PollRenderer
 .thumb_set PollRenderer, 0x080d9b65
-.global ReadDisplayPair
-.thumb_set ReadDisplayPair, 0x0801e611
 .global SetRendererPosition
 .thumb_set SetRendererPosition, 0x080d9add
 .global UpdateRenderer

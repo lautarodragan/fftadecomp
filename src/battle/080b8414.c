@@ -143,12 +143,12 @@ extern void func_080BA7FC(void *markers);
 extern void func_080BA7D8(void *markers);
 extern void func_080BA818(void *markers, u8 x, u8 y);
 extern u8 func_080C95A8(u16 condition);
-extern u8 func_0801CC18(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 extern void func_08096F3C(s16 x, s16 z, s16 y);
 extern MenuSceneObject *func_08099560(void *parent, MenuUnit *unit);
 extern u8 CanOpenLawWindow(void);
 extern void func_08029544(u32 mode);
-extern u16 func_08011860(void);
+extern u16 UpdateDialog(void);
 extern void func_0802966C(void);
 extern void func_08024ABC(MapCursor *cursor, u8 mode);
 extern s32 func_08099D08(void *parent, MenuSceneObject **list);
@@ -179,7 +179,7 @@ extern void func_0802542C(u8 mode);
 extern s16 func_08025464(void);
 extern void func_080A8288(MenuSceneObject *object, s16 x, s16 z, s16 y, s8 direction);
 extern s32 func_080A82C0(u16 first, u16 second);
-extern s8 func_08013380(void);
+extern s8 GetDialogChoice(void);
 extern void func_0809A6C4(void *parent, u8 value);
 extern void func_080C7554(void *sub_menu, void *parent);
 extern u8 func_080C7560(void *sub_menu);
@@ -334,7 +334,7 @@ static inline void AddPlacementMarkers(void *markers, const u8 *points, u8 count
         MapPosition position;                                          \
         position.x = (entry)->points[PlacementVariant()][0];           \
         position.y = (entry)->points[PlacementVariant()][1];           \
-        position.z = func_0801CC18(position.x, position.y);            \
+        position.z = GetCellHeight(position.x, position.y);            \
         FOCUS_POSITION(position);                                      \
         func_08096F3C((position.x << 5) + 16, position.z << 4,           \
                       (position.y << 5) + 16);                           \
@@ -436,7 +436,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
     case 4: {
         ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
         s16 x = entry->points[PlacementVariant()][0] * 32 + 16;
-        s16 z = func_0801CC18(entry->points[PlacementVariant()][0], entry->points[PlacementVariant()][1]) * 16;
+        s16 z = GetCellHeight(entry->points[PlacementVariant()][0], entry->points[PlacementVariant()][1]) * 16;
 
         func_08096F3C(x, z, entry->points[PlacementVariant()][1] * 32 + 16);
         menu->flags |= 3;
@@ -461,7 +461,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         menu->stack.current = 6;
         break;
     case 6:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         func_0802966C();
         POP_STATE();
@@ -474,7 +474,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         menu->stack.current = 8;
         break;
     case 8:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         func_0802966C();
         menu->flags |= 0x20;
@@ -824,7 +824,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
                 struct { s16 x, z, y; } position;
                 position.x = CURSOR_TILE->x;
                 position.y = CURSOR_TILE->y;
-                position.z = func_0801CC18(position.x, position.y);
+                position.z = GetCellHeight(position.x, position.y);
                 func_08096F3C((position.x << 5) + 16, position.z << 4, (position.y << 5) + 16);
             }
             menu->flags |= 3;
@@ -844,7 +844,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         if (object) {
             MenuUnit *unit = object->unit;
 
-            func_08096F3C(unit->x * 32 + 16, func_0801CC18(unit->x, unit->y) * 16,
+            func_08096F3C(unit->x * 32 + 16, GetCellHeight(unit->x, unit->y) * 16,
                           object->unit->y * 32 + 16);
             menu->flags |= 3;
         } else {
@@ -943,9 +943,9 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         menu->stack.current = 30;
         break;
     case 30:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
-        if (!func_08013380()) {
+        if (!GetDialogChoice()) {
             func_0809A6C4(menu->parent, 0);
             CLOSE_UNIT_WINDOWS();
             PUSH_STATE(32);

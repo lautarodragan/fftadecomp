@@ -4,8 +4,6 @@
 .thumb_set ChooseDirectionFromByteDifference, 0x0809d6bd
 .global CleanupDirectionInputs
 .thumb_set CleanupDirectionInputs, 0x080d38b5
-.global ConfigureDirectionProjection
-.thumb_set ConfigureDirectionProjection, 0x08011119
 .global ConfigureDirectionRecord
 .thumb_set ConfigureDirectionRecord, 0x080dbffd
 .global CopyDirectionTable
@@ -52,8 +50,6 @@
 .thumb_set PollDirectionAuxiliary, 0x080dba5d
 .global PollDirectionInitial
 .thumb_set PollDirectionInitial, 0x080e05dd
-.global PollDirectionProjection
-.thumb_set PollDirectionProjection, 0x08011485
 .global PollDirectionSequence
 .thumb_set PollDirectionSequence, 0x080d4775
 .global ProjectDirectionTarget

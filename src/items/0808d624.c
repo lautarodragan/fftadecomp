@@ -153,7 +153,7 @@ extern Window76 data_030009E0[];
 extern u16 data_03000000[];
 extern u8 data_0200F298;
 extern u8 data_0200F299;
-extern u8 data_020020D0[];
+extern u8 gTextContext[];
 extern u8 data_02003CB0[];
 extern u8 data_03000990[];
 extern u8 data_03000E80[];
@@ -177,23 +177,23 @@ extern void func_081443FC(void *dst, const void *src, u32 size);
 extern u8 func_0808D5BC(void);
 extern u8 func_0808D554(void);
 extern void func_0808D0C4(u8 owner, void *buffer);
-extern void func_0801174C(void *buffer, u32 a, u32 b, void *c, void *d, u32 e,
+extern void StartDialog(void *buffer, u32 a, u32 b, void *c, void *d, u32 e,
                           u32 f, u32 g, u32 h, u32 i);
-extern void func_0801339C(u32 a);
-extern u16 func_08011860(void);
-extern s8 func_08013380(void);
-extern void func_08013364(void);
+extern void SetDialogConfirmKeys(u32 a);
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 extern void func_08088F5C(void *list);
 extern void func_08089CAC(void *list);
 extern void func_08088FEC(void *list, u32 a);
 extern void func_08088DF0(void *list, const void *data, u32 a, u32 b, u32 c,
                           u32 d, u32 e, u32 f, u32 g, u32 h, s32 i);
 extern u16 func_080876F4(u32 a, u32 b, u32 c);
-extern u16 func_08017B68(Selection32 *selection, s32 row);
+extern u16 GetListIndex(Selection32 *selection, s32 row);
 extern void func_080895A0(void);
 extern void func_08089570(void);
 extern void func_08087660(void *a, void *b, u32 c, u32 d);
-extern u16 func_080161BC(void);
+extern u16 GetTextWidthInTiles(void);
 extern u32 func_080CB99C(u16 id);
 extern void func_080CB980(void *buffer, u16 id);
 extern void func_0814186C(const void *src, void *dst, u32 control);
@@ -201,7 +201,7 @@ extern u16 *func_0808B8E4(u32 a, u32 b, u32 x, u32 y);
 extern void func_0808B7C0(u32 a, u16 *p, u32 tile, u32 count, u32 attr);
 extern void func_0808B80C(u32 a, u16 *p, u32 tile, u32 count, u32 attr);
 extern void func_0808B858(u32 a, u16 *p, u32 tile, u32 count);
-extern void func_08015110(void *a, void *b, void *c, u32 d, u32 e);
+extern void DrawTextLine(void *a, void *b, void *c, u32 d, u32 e);
 extern u8 func_080CB5A8(u8 index, u16 id);
 extern u8 func_080CBA14(u8 index);
 
@@ -223,7 +223,7 @@ extern u8 func_080CBA14(u8 index);
 
 static inline u16 selected_row(Selection32 *selection, s8 row)
 {
-    return func_08017B68(selection, row);
+    return GetListIndex(selection, row);
 }
 
 static inline void fill16(u16 value, void *destination, u32 control)
@@ -302,17 +302,17 @@ void Registered39_0008D624(u32 unused, u8 *state)
             *state = 1;
             break;
         }
-        func_0801174C(buffer, 1, 40, data_03000990, data_03000E80, 2, 2,
+        StartDialog(buffer, 1, 40, data_03000990, data_03000E80, 2, 2,
                       24, 4, 928);
-        func_0801339C(4);
+        SetDialogConfirmKeys(4);
         *state = 3;
         break;
     }
     case 3:
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         data_03002818->unknown_42a &= 0x7f;
-        if (data_020020D0[182]) {
+        if (gTextContext[182]) {
             func_08141540(105);
             data_03002818->unknown_1d06 = 0;
             func_0808A604(6, 5);
@@ -621,7 +621,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         func_08087660(data_03003A00 + 32, data_03003A00 - 0x180, 64, 40);
         id = func_080876F4(0, 0, -1);
         text = data_08526680[data_0851D180[id * 16]];
-        n = (12 - func_080161BC()) >> 1; /* left column of the title */
+        n = (12 - GetTextWidthInTiles()) >> 1; /* left column of the title */
         vram = (u8 *)0x6002a20;
         attr = (func_080CB99C(id) << 12) + 0xd000;
         func_080CB980(buffer, id);
@@ -635,7 +635,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         zero = 0;
         vram += 0x80;
         func_0814186C(&zero, vram, 0x1000180);
-        func_08015110(data_03002818->unknown_68c, vram, text, 0, 1);
+        DrawTextLine(data_03002818->unknown_68c, vram, text, 0, 1);
         for (n = 0; n <= 41; n++) {
             if (func_080CB5A8(n + 2, id))
                 marks[n] = 1;
@@ -688,7 +688,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         data_03002818->unknown_43b = data_03002818->unknown_43a;
         data_03002818->unknown_43a = 3;
         data_03002818->unknown_1d04 = 0;
-        func_0801174C(buffer, 1, 39, data_03000990, data_03000E80, 2, 2,
+        StartDialog(buffer, 1, 39, data_03000990, data_03000E80, 2, 2,
                       24, 4, 928);
         *state = 9;
         break;
@@ -696,16 +696,16 @@ void Registered39_0008D624(u32 unused, u8 *state)
     case 9: {
         s8 answer;
 
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
-        answer = func_08013380();
+        answer = GetDialogChoice();
         if (answer == 0) {
-            func_08013364();
+            ContinueDialog();
             data_03002818->unknown_43a = data_03002818->unknown_43b;
             data_0200F298 = 10;
             *state = 23;
         } else if (answer == 1) {
-            func_08013364();
+            ContinueDialog();
             data_03002818->unknown_43a = data_03002818->unknown_43b;
             data_03002818->unknown_25 = 15;
             SET_CURSOR(4);
@@ -714,7 +714,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
             data_0200F298 = 4;
             *state = 23;
         } else {
-            func_08013364();
+            ContinueDialog();
             data_03002818->unknown_43a = data_03002818->unknown_43b;
             data_03002818->unknown_25 = 15;
             data_0200F298 = 1;
@@ -738,7 +738,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
     case 23:
         if (data_03002818->unknown_25)
             data_03002818->unknown_25--;
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
         data_03002818->unknown_42b = 5;
         *state = data_0200F298;

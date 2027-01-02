@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global C_Index
-.thumb_set C_Index, 0x08017b69
 .global P_Accept
 .thumb_set P_Accept, 0x08060469
 .global P_ChannelSound

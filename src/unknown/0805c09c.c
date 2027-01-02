@@ -2,7 +2,7 @@
 typedef signed char s8;
 typedef struct {u8 prefix[17];s8 index;} IndexView;
 extern u8 *gMenuContext asm("MenuContext");
-extern u32 GetCount(void *) asm("RetailCall_08017b50");
+extern u32 CountVisibleListRows(void *);
 extern void PaintRow(void *,int,u32,u32,u32) asm("RetailCall_0802acd4");
 void RefreshSelectedMenuRowStyle(void) asm("CoreClosure31_0005C09C");
 void RefreshSelectedMenuRowStyle(void) {
@@ -11,7 +11,7 @@ void RefreshSelectedMenuRowStyle(void) {
  IndexView *view=(IndexView *)(context+0xd40);
  u8 row=0;
  int selected=view->index;
- while(row<(u16)GetCount(data)) {
+ while(row<(u16)CountVisibleListRows(data)) {
   if(row==selected)PaintRow(data,row,11,2,(u8)(data[21]-2));
   else PaintRow(data,(s8)row,255,2,(u8)(data[21]-2));
   row++;

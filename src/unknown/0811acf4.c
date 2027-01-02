@@ -3,7 +3,7 @@ typedef signed short s16;
 struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;};
 struct Work {u16 delay;u8 unknown2[6];struct Ramp first,second;u32 unknown32;};
 typedef char WorkSize[sizeof(struct Work)==36?1:-1];
-extern void ReadChannels(u8 *,u8 *);
+extern void GetMapBackgrounds(u8 *,u8 *);
 extern void SetChannelMode(u32,u32);
 extern void SetChannels(u32,u32);
 extern void InitializeRamp(struct Ramp *,u16,u16,u16);
@@ -21,7 +21,7 @@ u32 AdvanceAuthoredPairedEnvelope(void *parent,u16 *phase,struct Work *work)
             --work->delay;
             break;
         }
-        ReadChannels(&first_channel,&second_channel);
+        GetMapBackgrounds(&first_channel,&second_channel);
         SetChannelMode(first_channel,1);
         SetChannelMode(second_channel,1);
         SetChannels(0,0);

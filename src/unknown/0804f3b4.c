@@ -27,11 +27,11 @@ typedef struct {
 } MenuState;
 
 extern InputState data_03000000;
-extern ChoiceState g_state_020020D0;
+extern ChoiceState gTextContext;
 extern void func_08141570(u32 channel, u32 sound);
 extern void func_08141540(u32 sound);
-extern void func_08013364(void);
-extern void func_08011B30(u32 index, u32 value);
+extern void ContinueDialog(void);
+extern void ChangeDialogText(u32 index, u32 value);
 
 /* Complete target: [0x0804F3B4, 0x0804F470), 188 bytes. */
 u8 func_0804F3B4(MenuState *state)
@@ -41,40 +41,40 @@ u8 func_0804F3B4(MenuState *state)
 
     if (buttons & 2) {
         func_08141570(1, 0x69);
-        func_08013364();
+        ContinueDialog();
         state->active = 0;
         state->state = 0x40;
         return 1;
     }
     if (buttons & 1) {
         func_08141540(0x64);
-        func_08013364();
+        ContinueDialog();
         state->active = 0;
         state->state = 0x40;
         return 1;
     }
     if (buttons & 0x10) {
-        if (g_state_020020D0.mode == 3)
+        if (gTextContext.mode == 3)
             return 0;
         changed = 1;
-        if (g_state_020020D0.selection < g_state_020020D0.count - 1)
-            g_state_020020D0.selection++;
+        if (gTextContext.selection < gTextContext.count - 1)
+            gTextContext.selection++;
         else
-            g_state_020020D0.selection = 0;
+            gTextContext.selection = 0;
     } else if (buttons & 0x20) {
         u8 selection;
-        if (g_state_020020D0.mode == 3)
+        if (gTextContext.mode == 3)
             return 0;
         changed = 1;
-        selection = g_state_020020D0.selection;
+        selection = gTextContext.selection;
         if (selection == 0)
-            selection = g_state_020020D0.count;
-        g_state_020020D0.selection = selection - 1;
+            selection = gTextContext.count;
+        gTextContext.selection = selection - 1;
     }
     if (changed) {
         func_08141540(0x6D);
-        func_08013364();
-        func_08011B30(9, g_state_020020D0.selection);
+        ContinueDialog();
+        ChangeDialogText(9, gTextContext.selection);
         return 1;
     }
     return 0;

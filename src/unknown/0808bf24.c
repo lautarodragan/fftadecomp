@@ -68,12 +68,12 @@ extern void func_08035578(const u16 *source, u16 *destination, u32 count,
                           u16 offset);
 extern void func_0808136C(u32 slot, void *resource, u32 renderer, u32 column,
                           u32 row, u8 mode);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                           u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                           u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 
 void func_0808BF24(void)
@@ -113,12 +113,12 @@ void func_0808BF24(void)
     data_030009E0[5].source_width = 19;
     data_030009E0[5].source_height = 10;
     func_0808136C(0, data_03002818->text_resource, 5, 0, 0, 0);
-    func_08016344(data_030009E0[5].second_plane,
+    DrawWindowBorder(data_030009E0[5].second_plane,
         data_030009E0[5].width, data_030009E0[5].height, 0xc0,
         data_030009E0[5].width, 5, 12);
-    func_08016560(data_030009E0[5].first_plane, 22, 11, 0xc0, 22, 1, 12);
+    FillWindow(data_030009E0[5].first_plane, 22, 11, 0xc0, 22, 1, 12);
     func_08035678(0xc03e, func_0808B8E4(5, 1, 14, 1),
-        func_08018524(data_02003CB0, 0x3e, 0x1e) - 3, 1);
+        LoadWindowLabelTiles(data_02003CB0, 0x3e, 0x1e) - 3, 1);
     func_08035678(0xc044, func_0808B8E4(5, 1, 18, 1),
-        func_08018524(data_02003CB0, 0x44, 6), 1);
+        LoadWindowLabelTiles(data_02003CB0, 0x44, 6), 1);
 }

@@ -12,10 +12,10 @@ extern u8 gSelectionState[];
 extern const u8 gFirstSelectionCallback[];
 extern const u8 gSecondSelectionCallback[];
 extern void *AllocateSelectionMemory(void *handle,u32 size);
-extern void ConfigureSelectionRecord(void *record,u8 layout,u16 code,
+extern void StartDialog(void *record,u8 layout,u16 code,
     void *output,void *state,u16 first,u16 second,u8 width,u8 option,u16 limit);
-extern void SetSelectionState(u16 state);
-extern void SetSelectionCallbacks(const void *first,const void *second);
+extern void SetDialogConfirmKeys(u16 state);
+extern void SetDialogCallbacks(const void *first,const void *second);
 
 void ConfigureBattleSelectionRecord(u8 mode)
 {
@@ -39,13 +39,13 @@ void ConfigureBattleSelectionRecord(u8 mode)
     allocation = AllocateSelectionMemory(gTurnSelectionWorkspace->handle,2564);
     gTurnSelectionWorkspace->allocation = allocation;
     if (expanded) {
-        ConfigureSelectionRecord(allocation,2,code,gSelectionOutput,
+        StartDialog(allocation,2,code,gSelectionOutput,
                                  gSelectionState,2,2,24,0,928);
-        SetSelectionState(2);
+        SetDialogConfirmKeys(2);
     } else {
-        ConfigureSelectionRecord(allocation,1,code,gSelectionOutput,
+        StartDialog(allocation,1,code,gSelectionOutput,
                                  gSelectionState,2,2,24,4,928);
-        SetSelectionState(2);
+        SetDialogConfirmKeys(2);
     }
-    SetSelectionCallbacks(gFirstSelectionCallback,gSecondSelectionCallback);
+    SetDialogCallbacks(gFirstSelectionCallback,gSecondSelectionCallback);
 }

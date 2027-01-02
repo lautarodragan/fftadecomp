@@ -20,8 +20,8 @@ typedef struct {
 
 extern QueryPosition data_0200F3B8;
 extern const QueryRegion data_08394364[];
-extern u8 func_0801CC18(u8, u8);
-extern void func_0801C984(s16, s16, s16, s16 *, s16 *);
+extern u8 GetCellHeight(u8, u8);
+extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 
 /* Target: [0x0809DE00, 0x0809DE94), 148 bytes including literals. */
 u8 func_0809DE00(void)
@@ -29,8 +29,8 @@ u8 func_0809DE00(void)
     s16 x, y;
     u32 i;
 
-    func_0801C984(data_0200F3B8.x * 32 + 16,
-                   func_0801CC18(data_0200F3B8.x, data_0200F3B8.y) * 16,
+    WorldToScreen(data_0200F3B8.x * 32 + 16,
+                   GetCellHeight(data_0200F3B8.x, data_0200F3B8.y) * 16,
                    data_0200F3B8.y * 32 + 16, &x, &y);
     y -= 12;
     for (i = 0; i < 4; i++) {

@@ -20,8 +20,6 @@
 .thumb_set Import_0810A134_PollAll, 0x080d5f25
 .global Import_0810A134_PollBlend
 .thumb_set Import_0810A134_PollBlend, 0x080d3f09
-.global Import_0810A134_Position
-.thumb_set Import_0810A134_Position, 0x08011041
 .global Import_0810A134_SpawnTable
 .set Import_0810A134_SpawnTable, 0x083a1b38
 .global Import_0810A134_Sprite

@@ -21,7 +21,7 @@ typedef struct {
 extern const u16 g_table_08529EE4[];
 extern u32 func_080CE4DC(u16 index, u8 selector);
 extern u32 func_080CB9CC(u16 category);
-extern u16 func_080161A0(u8 x, u8 y, u8 width);
+extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 
 /* Complete target [0x0804FDF4, 0x0804FF48): 340 bytes, 135 instructions.
  * 02bc0847
@@ -69,7 +69,7 @@ u32 func_0804FDF4(State0804FDF4 *state, u16 x, u16 y, u16 selection)
         break;
     }
 
-    tiles = menu->row + func_080161A0(x, y, menu->stride);
+    tiles = menu->row + GetTilemapIndex(x, y, menu->stride);
     tiles[0] = tile++ | (palette << 12);
     tiles[1] = tile++ | (palette << 12);
     tiles += menu->width;

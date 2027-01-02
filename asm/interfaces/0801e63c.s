@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global MapCornerState
-.set MapCornerState, 0x02007f40
+.global gMapView
+.set gMapView, 0x02007f40

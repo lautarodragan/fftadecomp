@@ -18,7 +18,7 @@ struct UnitSelectionView {
     u8 unknown169[0xef4 - 169];
     struct UnitRecord units[12];
 };
-extern struct UnitSelectionView gUnitSelection;
+extern struct UnitSelectionView gTextContext;
 extern int UnitField27HasBit14(const struct UnitRecord *);
 extern int UnitField27HasBit8(const struct UnitRecord *);
 extern int UnitField27HasBit5(const struct UnitRecord *);

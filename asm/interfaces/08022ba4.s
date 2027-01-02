@@ -6,5 +6,5 @@
 .set data_06009280, 0x06009280
 .global data_08391414
 .set data_08391414, 0x08391414
-.global func_0801D2B8
-.thumb_set func_0801D2B8, 0x0801d2b9
+.global OpenRangeOverlay
+.thumb_set OpenRangeOverlay, 0x0801d2b9

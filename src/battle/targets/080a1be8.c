@@ -32,7 +32,7 @@ typedef char DirectionNodeTarget[((u32)&((DirectionNode *)0)->effect_target==84)
 typedef void (*DirectionEffect)(u32 object, u32 enabled);
 extern DirectionEffect DirectionEffectSlot;
 extern const void *const DirectionIndicatorLists[];
-extern void ProjectDirectionCoordinates(s32 x,s32 height,s32 y,s16 *screen_x,s16 *screen_y);
+extern void WorldToScreen(s32 x,s32 height,s32 y,s16 *screen_x,s16 *screen_y);
 extern void DrawDirectionIndicator(const void *list,s32 x,s32 y,u32 attributes,u32 attribute_12,u32 attribute_13,u32 mirror_x,u32 mirror_y,s32 tile_offset,u32 priority,u32 palette);
 extern void ApplyDirectionToNode(DirectionNode *node,u32 code,s32 direction,u32 value);
 extern void PlayDirectionSound(u32 sound);
@@ -48,7 +48,7 @@ s32 StepBattleDirectionChoice(
     u32 first_mask;
     int index;
 
-    ProjectDirectionCoordinates(choice->x, choice->height, choice->y, &screen_x, &screen_y);
+    WorldToScreen(choice->x, choice->height, choice->y, &screen_x, &screen_y);
     screen_x -= 4;
     screen_y -= 8;
     if (choice->draw_enabled != 0) {

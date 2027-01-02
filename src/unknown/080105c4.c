@@ -24,10 +24,10 @@ typedef struct Node080105C4 {
     struct Node080105C4 *next;
 } Node080105C4;
 
-extern Node080105C4 *data_02009178;
-extern Node080105C4 *data_0200917C;
-extern Node080105C4 *data_02009174;
-extern Node080105C4 *data_02009180;
+extern Node080105C4 *gSpriteList0;
+extern Node080105C4 *gSpriteList1;
+extern Node080105C4 *gDrawnSprites;
+extern Node080105C4 *gSpriteList3;
 
 static inline u8 uses_priority_only(Node080105C4 *node)
 {
@@ -46,16 +46,16 @@ static inline Node080105C4 **get_head(Node080105C4 *node)
 
     switch (node->list) {
     case 0:
-        head = &data_02009178;
+        head = &gSpriteList0;
         break;
     case 1:
-        head = &data_0200917C;
+        head = &gSpriteList1;
         break;
     case 2:
-        head = &data_02009174;
+        head = &gDrawnSprites;
         break;
     case 3:
-        head = &data_02009180;
+        head = &gSpriteList3;
         break;
     }
     return head;

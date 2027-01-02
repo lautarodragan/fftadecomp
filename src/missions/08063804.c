@@ -18,7 +18,7 @@ typedef char SceneDisplayOffset[(unsigned)&((struct SceneContinuationFrame *)0)-
 typedef char SceneResultOffset[(unsigned)&((struct SceneContinuationFrame *)0)->selection_result==92?1:-1];
 typedef char TransactionModeOffset[(unsigned)&((struct SceneSelectionRoot *)0)->transaction_mode==12?1:-1];
 extern struct SceneContinuationFrame *gSceneFrame;
-extern struct SceneSelectionRoot gSceneSelection;
+extern struct SceneSelectionRoot gTextContext;
 #define QUEUE_CONTINUATION(frame, next) \
     do { \
         (frame)->selector = (next); \
@@ -28,7 +28,7 @@ extern struct SceneSelectionRoot gSceneSelection;
 void PrepareSceneSelectionContinuation(void);
 void PrepareSceneSelectionContinuation(void)
 {
-    struct SceneSelectionRoot *selection = &gSceneSelection;
+    struct SceneSelectionRoot *selection = &gTextContext;
     struct SceneContinuationFrame **reference;
     struct SceneContinuationFrame *frame;
     u32 continuation;

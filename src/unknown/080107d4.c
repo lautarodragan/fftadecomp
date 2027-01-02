@@ -14,10 +14,10 @@ struct DefinitionPositionObject {
     struct DefinitionPositionObject *next;
 };
 typedef char DefinitionPositionObjectMustBe64Bytes[sizeof(struct DefinitionPositionObject)==64?1:-1];
-extern struct DefinitionPositionObject *gDefinitionObjectList0;
-extern struct DefinitionPositionObject *gDefinitionObjectList1;
-extern struct DefinitionPositionObject *gDefinitionObjectList2;
-extern struct DefinitionPositionObject *gDefinitionObjectList3;
+extern struct DefinitionPositionObject *gSpriteList0;
+extern struct DefinitionPositionObject *gSpriteList1;
+extern struct DefinitionPositionObject *gDrawnSprites;
+extern struct DefinitionPositionObject *gSpriteList3;
 extern void ReinsertDefinitionObject(struct DefinitionPositionObject *);
 
 static inline u8 IsDefinitionObjectDirect(struct DefinitionPositionObject *object)
@@ -36,10 +36,10 @@ static inline void UnlinkDefinitionObject(struct DefinitionPositionObject *objec
     struct DefinitionPositionObject *next;
 
     switch (object->group) {
-    case 0: head = &gDefinitionObjectList0; break;
-    case 1: head = &gDefinitionObjectList1; break;
-    case 2: head = &gDefinitionObjectList2; break;
-    case 3: head = &gDefinitionObjectList3; break;
+    case 0: head = &gSpriteList0; break;
+    case 1: head = &gSpriteList1; break;
+    case 2: head = &gDrawnSprites; break;
+    case 3: head = &gSpriteList3; break;
     }
     previous = object->previous;
     next = object->next;

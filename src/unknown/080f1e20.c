@@ -12,7 +12,7 @@ extern const s16 data_0839A5D2[];
 s32 func_08007A4C(u8 angle);
 s16 func_08007A60(u8 angle);
 void func_080107D4(void *object, s16 x, s16 y, s16 z);
-void func_080112CC(Vec3 *object, s16 x, s16 y, s16 z);
+void SetSpriteScale(Vec3 *object, s16 x, s16 y, s16 z);
 
 void func_080F1E20(Vec3 **objects, u8 angle, u8 radius, u8 style)
 {
@@ -32,6 +32,6 @@ void func_080F1E20(Vec3 **objects, u8 angle, u8 radius, u8 style)
     }
     for (i = 0; i < 6; i++) {
         func_080107D4(objects[i], (s16)x[i], (s16)y[i], 0);
-        func_080112CC(objects[i], data_0839A5D2[style], data_0839A5D2[style], 0);
+        SetSpriteScale(objects[i], data_0839A5D2[style], data_0839A5D2[style], 0);
     }
 }

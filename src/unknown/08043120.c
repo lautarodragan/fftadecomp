@@ -63,18 +63,18 @@ extern void func_08085450(u32, void *, void *, int);
 extern void func_080425F8(u32, void *, void *, u8, u8);
 extern void func_080430CC(Menu08043120 *);
 extern void func_08042FDC(u32);
-extern s16 func_08017B68(Menu08043120 *, s8);
-extern u16 func_08017B50(Menu08043120 *);
-extern void func_08017AF4(Menu08043120 *, s8, int);
+extern s16 GetListIndex(Menu08043120 *, s8);
+extern u16 CountVisibleListRows(Menu08043120 *);
+extern void SetListRowPalette(Menu08043120 *, s8, int);
 extern void func_08042EC4(u32);
 extern u8 func_08042774(u32);
-extern void func_08017E28(Record08043120 *);
+extern void UpdateScrollArrowFlags(Record08043120 *);
 extern void func_08037FB0(u32);
 extern u8 func_08038014(u32);
 extern void func_08031708(int);
-extern void func_08019AE4(void *, u16, void *, void *, int);
-extern void func_08013428(int);
-extern u16 func_08011860(void);
+extern void OpenHelpDialogAtRow(void *, u16, void *, void *, int);
+extern void SetDialogCursorTile(int);
+extern u16 UpdateDialog(void);
 extern void func_080356A0(u32, u8);
 extern void func_0808537C(u16, void *, int);
 
@@ -99,12 +99,12 @@ u8 func_08043120(u32 index)
                      g_state_03002810->entries[index].source, 4);
         func_080430CC(&g_state_03002810->entries[index].menu);
         func_08042FDC(index);
-        func_08017B68(&g_state_03002810->entries[index].menu,
+        GetListIndex(&g_state_03002810->entries[index].menu,
                      ((Controls08043120 *)g_state_03002810->entries[index].controls)->cursor);
-        count = func_08017B50(&g_state_03002810->entries[index].menu);
+        count = CountVisibleListRows(&g_state_03002810->entries[index].menu);
         for (row = 0; row < count; row++)
-            func_08017AF4(&g_state_03002810->entries[index].menu, row, 0x0c);
-        func_08017AF4(&g_state_03002810->entries[index].menu,
+            SetListRowPalette(&g_state_03002810->entries[index].menu, row, 0x0c);
+        SetListRowPalette(&g_state_03002810->entries[index].menu,
                      ((Controls08043120 *)g_state_03002810->entries[index].controls)->cursor, 0x0b);
         g_state_03002810->entries[index].phase = 3;
         break;
@@ -112,7 +112,7 @@ u8 func_08043120(u32 index)
     case 2:
         func_08042EC4(index);
         g_state_03002810->entries[index].menu.flags |= 2;
-        func_08017AF4(&g_state_03002810->entries[index].menu,
+        SetListRowPalette(&g_state_03002810->entries[index].menu,
                      ((Controls08043120 *)g_state_03002810->entries[index].controls)->cursor, 0x0b);
         g_state_03002810->entries[index].phase = 3;
         break;
@@ -120,7 +120,7 @@ u8 func_08043120(u32 index)
         g_state_03002810->entries[index].phase = func_08042774(index);
         break;
     case 4:
-        func_08017E28(&g_state_03002810->entries[index].record);
+        UpdateScrollArrowFlags(&g_state_03002810->entries[index].record);
         g_state_03002810->entries[index].phase = 3;
         break;
     case 6:
@@ -136,13 +136,13 @@ u8 func_08043120(u32 index)
     case 9:
         g_state_03002810->saved = data_030027A4;
         func_08031708(0x37);
-        func_08019AE4(data_02003CB0, g_state_03002810->entries[index].key,
+        OpenHelpDialogAtRow(data_02003CB0, g_state_03002810->entries[index].key,
                      data_03000990, data_030008B0, 1);
-        func_08013428(-0x120);
+        SetDialogCursorTile(-0x120);
         g_state_03002810->entries[index].phase = 11;
         break;
     case 11:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_08031708(g_state_03002810->saved);
             g_state_03002810->entries[index].dirty = 1;
             func_080356A0(index, g_state_03002810->mode);

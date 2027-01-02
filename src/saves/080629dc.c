@@ -10,9 +10,9 @@ union ControllerState {
 };
 extern struct SaveImage live_save;
 extern union ControllerState *controller;
-extern u32 PollDisplayCompletion(void);
-extern s8 GetConfirmation(void);
-extern void ClearConfirmation(void);
+extern u32 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 typedef char ControllerLayout[sizeof(union ControllerState)==0x88c?1:-1];
 typedef char SaveLayout[sizeof(struct SaveImage)==0x21a0?1:-1];
 
@@ -28,11 +28,11 @@ extern const struct SelectedRecord *GetStoredSelectedRecord(void);
 void AdvanceSelectionOptionPolicy(void)
 {
     s32 confirmation;
-    if (!(u16)PollDisplayCompletion()) return;
-    confirmation = GetConfirmation();
+    if (!(u16)UpdateDialog()) return;
+    confirmation = GetDialogChoice();
     if (confirmation < 0) {
         union ControllerState *state;
-        ClearConfirmation();
+        ContinueDialog();
         state = controller;
         state->navigation.current = 8;
         state->navigation.stack[state->navigation.depth++] = 8;
@@ -48,7 +48,7 @@ void AdvanceSelectionOptionPolicy(void)
         message_state = controller;
         message_state->dispatch.signature = 0x9001;
         message_state->dispatch.value = 0x1234;
-        ClearConfirmation();
+        ContinueDialog();
         state = controller;
         state->navigation.current = 48;
         state->navigation.stack[state->navigation.depth++] = 48;

@@ -79,7 +79,7 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern u8 func_080DD73C(void *);
 extern void *func_080D5E80(const void *, u16, s16, s16, s16, s16, u8);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern void *func_080D4704(const void *, void *);
 extern u8 func_080DD670(void *, u8);
 extern u8 func_080DD5EC(void *);
@@ -190,9 +190,9 @@ u32 func_080F2FFC(void *context, EffectCommand *command, EffectState *state)
                 state->x, state->y, state->z, 0x359, 6);
             state->particles[2] = func_080D5E80(data_084F6130, 5,
                 state->x, state->y - 16, state->z, 0x39F, 6);
-            func_08011058(state->particles[0], -1);
-            func_08011058(state->particles[1], -1);
-            func_08011058(state->particles[2], 1);
+            SetSpriteOrder(state->particles[0], -1);
+            SetSpriteOrder(state->particles[1], -1);
+            SetSpriteOrder(state->particles[2], 1);
             state->timeline = func_080D4704(data_0839AA70[state->kind],
                                             context);
             data_0836D4BC(&state->config, &data_0839AA90,

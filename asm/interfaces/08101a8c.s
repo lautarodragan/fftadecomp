@@ -48,11 +48,7 @@
 .thumb_set PollDirectionInitial, 0x080e05dd
 .global PollDirectionPositioned
 .thumb_set PollDirectionPositioned, 0x080d6135
-.global PollDirectionResource
-.thumb_set PollDirectionResource, 0x08011485
 .global ProjectDirectionTarget
 .thumb_set ProjectDirectionTarget, 0x080dd749
-.global SetDirectionResourceVariant
-.thumb_set SetDirectionResourceVariant, 0x08011119
 .global TestDirectionTargetBit7
 .thumb_set TestDirectionTargetBit7, 0x080dd581

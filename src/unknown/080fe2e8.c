@@ -118,7 +118,7 @@ u32 OriginalRegisteredActionQuestion_000FE2E8(TaskNode *parent, EventRecord *eve
             SetTaskState(work->driver, 260);
             driver = ReadDriverWork(work->driver);
             StopDriverChannel(driver->channel);
-            ConfigureDriverActor(driver->actor, 1);
+            SetSpriteVisible(driver->actor, 1);
             ApplySourceTargetStage(work->source, work->target);
             work->secondary_child = CreateSecondarySequence(SecondarySequenceData,
                                                              1, 4, 0, parent);

@@ -50,9 +50,9 @@ void InitializeBattleMenuWindow(MenuWork *work) __asm__("func_080282D4");
 void ConfigureWindow0TileBounds(u8 x, u8 y, u8 width, u8 height) __asm__("func_0802A2C0");
 u8 *GetSelectionPalette(u32 index) __asm__("func_080CBA84");
 void CommitSelectionCacheAndFinishRoot(MenuWork *work) __asm__("func_0802800C");
-u8 RefreshNativeWindowTargetSize(TileRegion *region) __asm__("func_080172F0");
+u8 UpdateCaptionBar(TileRegion *region);
 void RebuildManagedSelectionState(MenuWork *work, u32 update) __asm__("func_08025DC8");
-void SetSelectionControlMode(TileRegion *region, u8 appearance) __asm__("func_08017508");
+void CloseWindow(TileRegion *region, u8 appearance);
 
 enum BattleMenuWindowPhase {
     MENU_WINDOW_CAPTURE = 0,
@@ -102,18 +102,18 @@ u32 StepBattleMenuWindowLifecycle(void *owner, MenuEvent *event, MenuWork *work)
         }
         break;
     case MENU_WINDOW_WAIT_SIZE:
-        if (RefreshNativeWindowTargetSize(&work->region)) {
+        if (UpdateCaptionBar(&work->region)) {
             RebuildManagedSelectionState(work, 1);
             event->mode = MENU_WINDOW_WAIT_PENDING;
         }
         break;
     case MENU_WINDOW_WAIT_FINAL_SIZE:
-        if (RefreshNativeWindowTargetSize(&work->region))
+        if (UpdateCaptionBar(&work->region))
             event->mode = MENU_WINDOW_RESTORE_PALETTE;
         break;
     case MENU_WINDOW_WAIT_PENDING:
         if (gMenuWindowControl->pending == 0) {
-            SetSelectionControlMode(&work->region, 0x10);
+            CloseWindow(&work->region, 0x10);
             event->mode = MENU_WINDOW_WAIT_FINAL_SIZE;
         }
         break;

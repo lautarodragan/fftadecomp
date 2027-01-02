@@ -5,12 +5,12 @@ void AdvanceScriptForSelectedUnitCondition(struct ScriptContext *context,
                                            const struct ConditionalCommand *command)
 {
     struct UnitRecord *unit;
-    s8 selected_index = gUnitSelection.selected - 1;
+    s8 selected_index = gTextContext.selected - 1;
     u32 distance;
 
     if ((u8)selected_index > 11)
         return;
-    unit = &gUnitSelection.units[selected_index];
+    unit = &gTextContext.units[selected_index];
     if (unit->kind == 0 ||
         (u8)UnitField27HasBit14(unit) == 0 ||
         (u8)UnitField27HasBit8(unit) != 0 ||

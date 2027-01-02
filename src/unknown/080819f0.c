@@ -56,9 +56,9 @@ typedef struct {
 
 extern MenuState *data_03002818;
 extern MenuEntry data_030009E0[];
-extern u16 func_08017B68(MenuList *list, u32 index);
+extern u16 GetListIndex(MenuList *list, u32 index);
 extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_08015110(void *state, void *tiles, const void *text,
+extern void DrawTextLine(void *state, void *tiles, const void *text,
                           u32 style, u32 spacing);
 
 /* Complete target [0x080819F0,0x08081B24), 308 bytes. */
@@ -90,11 +90,11 @@ void func_080819F0(u32 index, u16 row)
     zero = 0;
     func_08141868(&zero, destination, 0x1000000 | (width << 4));
 
-    entry = func_08017B68(&data_03002818->records[index].list, (s8)row);
+    entry = GetListIndex(&data_03002818->records[index].list, (s8)row);
     if (layout->unknown_18[entry].unknown_02 == 0)
         mode = 0;
     else
         mode = layout->unknown_18[entry].unknown_02 & 1;
     text = layout->unknown_04[layout->unknown_18[entry].unknown_08];
-    func_08015110(data_03002818->text_state, destination, text, mode, 1);
+    DrawTextLine(data_03002818->text_state, destination, text, mode, 1);
 }

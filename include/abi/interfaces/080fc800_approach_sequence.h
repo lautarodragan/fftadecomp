@@ -49,8 +49,8 @@ extern ActorRecord *ProjectActorWithDefaultTransition(void *, u16 *, u16 *, u16 
 extern u32 ReadActorFlag15(ActorRecord *);
 extern s32 ReadActorSignedDirection(ActorRecord *);
 extern void *CreatePositionedResource(const void *, u32, s32, s32, u32, u32, u32, u32);
-extern void ConfigureResourceOptionA(void *, u32);
-extern void ConfigureResourceOptionB(void *, u32);
+extern void SetSpriteOrder(void *, u32);
+extern void SetSpriteFlipX(void *, u32);
 /* Parent call sites retain full SIGN16 coordinate values even where the
  * accepted helper subsequently consumes their low halfwords. */
 extern void InitializeDefinitionRamp(DefinitionRamp *, s32, s32, u32);
@@ -59,13 +59,13 @@ extern TaskNode *CreateSecondarySequence(const void *, u32, u32, u32, TaskNode *
 extern void CopyBytes(void *, const void *, u32);
 extern void AdvanceDefinitionRamp(DefinitionRamp *);
 extern void SetResourceCoordinates(void *, s32, s32, u32);
-extern void CommitResource(void *);
+extern void HideSpriteWhenFinished(void *);
 extern u32 IsDefinitionRampComplete(DefinitionRamp *);
-extern void RemoveDefinitionResource(void *);
+extern void RemoveSprite(void *);
 extern TaskNode *CreateDefinitionPaletteTask(const void *, TaskNode *);
 extern u32 IsActorSequenceFinished(ActorRecord *);
 extern u32 PollAndReleaseDefinitionWorkset(void **, u32);
-extern void *PollFinalResource(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern TaskNode *PollPaletteSequence(TaskNode *);
 extern void *PollTargetSequence(void *);
 extern const u8 InitialSequenceData[], ReadySequenceData[], TargetSequenceData[];

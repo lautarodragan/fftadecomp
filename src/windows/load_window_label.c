@@ -1,0 +1,31 @@
+/* 0x08016E4C LoadWindowLabel */
+#include "ffta/unsigned_types.h"
+struct ControlResourceRouteView {
+    u8 unknown_00[20];
+    u16 format_flags;
+    u8 unknown_22[7];
+    u8 first_tag;
+    u8 second_tag;
+};
+extern u8 LoadWindowLabelTiles(u8 *data, u16 base_tile, u8 resource_tag);
+
+void LoadWindowLabel(struct ControlResourceRouteView *control,
+    u8 *data, u8 first);
+void LoadWindowLabel(struct ControlResourceRouteView *control,
+    u8 *data, u8 first)
+{
+    u32 resource_tag;
+    u16 base_tile;
+    u8 *data_argument;
+    if (first != 0) {
+        resource_tag = control->first_tag & 127;
+        base_tile = 62;
+    } else {
+        resource_tag = control->second_tag & 127;
+        base_tile = 68;
+    }
+    if (control->format_flags & 0x0800)
+        base_tile = 74;
+    data_argument = data;
+    LoadWindowLabelTiles(data_argument, base_tile, resource_tag);
+}

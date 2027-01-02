@@ -91,23 +91,23 @@ extern u8 PollSelectionPanelInput(Context0806094C *) __asm__("func_08060618");
 extern void func_08060828(Context0806094C *);
 extern u8 AdvanceSceneInputAndSpecialFlag(Context0806094C *) __asm__("func_080608E0");
 extern void func_0805F6EC(Context0806094C *);
-extern void SetSelectionControlMode(void *window, u8 appearance) __asm__("func_08017508");
+extern void CloseWindow(void *window, u8 appearance);
 extern u8 PollPanelWindowStep(Context0806094C *) __asm__("func_080603F4");
 extern u8 func_080098F4(u8 (*)(Context0806094C *), Context0806094C *);
-extern void func_08017D18(Cursor0806094C *, u8);
-extern void func_08017E28(Cursor0806094C *);
+extern void SetListCursorFlags(Cursor0806094C *, u8);
+extern void UpdateScrollArrowFlags(Cursor0806094C *);
 extern void *GetTaskPayload(void *) __asm__("func_08005BFC");
 extern u32 IsTaskStateTwo(const void *) __asm__("func_08005BB0");
 extern void RemoveCurrentGroupTask(void *) __asm__("func_08005B58");
 extern void func_080601D0(Context0806094C *, s16);
-extern void func_080178A4(List0806094C *, s8);
+extern void DrawListRow(List0806094C *, s8);
 extern void *func_081443FC(void *, const void *, u32);
-extern u16 func_08017B68(List0806094C *, u32);
+extern u16 GetListIndex(List0806094C *, u32);
 extern void *func_08022840(u32);
 extern void func_08022854(u8 *);
 extern void func_0814186C(const void *, void *, u32);
 extern void func_08022E90(u16, u8);
-extern void UpdateManagedSelectionWidgets(void *) __asm__("func_08016234");
+extern void UpdateMenuCursors(void *);
 
 enum SelectionPanelTaskState {
     SELECTION_PANEL_INITIALIZE = 0,
@@ -163,7 +163,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
 
                 if (layout->unknown_09 & 0x10) {
                     context->flags = 1;
-                    func_08017D18(&context->cursor, 1);
+                    SetListCursorFlags(&context->cursor, 1);
                     event->state = SELECTION_PANEL_WAIT_CURSOR_FLAGS;
                 } else {
                     event->state = SELECTION_PANEL_POLL_INPUT;
@@ -192,7 +192,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
                     func_0805F6EC(context);
                     event->state = SELECTION_PANEL_WAIT_CHILD_STATE_TWO;
                 } else {
-                    SetSelectionControlMode(context->window, layout->appearance);
+                    CloseWindow(context->window, layout->appearance);
                     context->handle = func_080098F4(PollPanelWindowStep, context);
                     event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
                 }
@@ -200,7 +200,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
             case 2:
             case 4:
                 context->flags = 1;
-                func_08017D18(&context->cursor, 1);
+                SetListCursorFlags(&context->cursor, 1);
                 event->state = SELECTION_PANEL_WAIT_CURSOR_FLAGS;
                 break;
             case 5:
@@ -221,7 +221,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
         break;
     }
     case SELECTION_PANEL_RESET_SECONDARY_CURSOR:
-        func_08017E28(&context->secondary);
+        UpdateScrollArrowFlags(&context->secondary);
         event->state = SELECTION_PANEL_POLL_INPUT;
         break;
     case SELECTION_PANEL_WAIT_SCENE_INPUT:
@@ -233,11 +233,11 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
             Layout0806094C *layout = &context->layout;
 
             if (context->flags & 4) {
-                SetSelectionControlMode(context->window, layout->appearance);
+                CloseWindow(context->window, layout->appearance);
                 context->handle = func_080098F4(PollPanelWindowStep, context);
                 event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
             } else {
-                func_08017D18(&context->cursor, 3);
+                SetListCursorFlags(&context->cursor, 3);
                 event->state = SELECTION_PANEL_POLL_INPUT;
             }
             context->flags = 0;
@@ -253,7 +253,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
 
             RemoveCurrentGroupTask(context->task);
             context->task = 0;
-            SetSelectionControlMode(context->window, layout->appearance);
+            CloseWindow(context->window, layout->appearance);
             context->handle = func_080098F4(PollPanelWindowStep, context);
             event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
         }
@@ -262,13 +262,13 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
         List0806094C *list = &context->list;
 
         func_080601D0(context, context->row);
-        func_080178A4(list, context->row);
+        DrawListRow(list, context->row);
         event->state = context->next_state;
         break;
     }
     case SELECTION_PANEL_START_RECORD_SCENE:
         func_081443FC(data_0200F44C->control_flags, g_control_flags_03000940, 0x50);
-        data_030027F4 = data_0200F44C->records[func_08017B68(&context->list, context->cursor.selection)];
+        data_030027F4 = data_0200F44C->records[GetListIndex(&context->list, context->cursor.selection)];
         data_030027D4 = 0;
         data_0200F44C->backup_first = func_08022840(0x6C00);
         data_0200F44C->backup_second = func_08022840(0x1000);
@@ -294,6 +294,6 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
         break;
     }
     if (event->state > SELECTION_PANEL_WAIT_CALLBACK_SLOT)
-        UpdateManagedSelectionWidgets(context->window);
+        UpdateMenuCursors(context->window);
     return 0;
 }

@@ -13,7 +13,7 @@ u32 AdvanceMissionMenuOperation(void)
         gMissionMenu->state = 1;
         break;
     case 1:
-        ready = WaitMissionMenuPanel();
+        ready = UpdateDialog();
         goto wait_result;
     case 2:
         ready = PollMissionMenuOperation();
@@ -42,20 +42,20 @@ u32 AdvanceMissionMenuOperation(void)
         }
         break;
     case 5:
-        CloseMissionMenu();
+        ContinueDialog();
         SetMissionMenuMessage(gMissionMenu->message);
         gMissionMenu->continuation = 8;
         gMissionMenu->state = 1;
         break;
     case 6:
-        CloseMissionMenu();
+        ContinueDialog();
         SetMissionMenuMessage(gMissionMenu->message);
         gMissionMenu->continuation = 7;
         gMissionMenu->state = 1;
         break;
     case 7:
         if (gMissionKeys.pressed & 1) {
-            CloseMissionMenu();
+            ContinueDialog();
             SetMissionMenuMessage(63);
             gMissionMenu->continuation = 3;
             gMissionMenu->state = 1;

@@ -111,8 +111,8 @@ extern const u8 *func_080CB928(Unit0807F168 *unit);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern u8 func_080C8240(void *data);
 extern u16 func_080C9314(const void *data);
-extern void func_08019A8C(void *context, u16 value, void *first, void *second);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
+extern u16 UpdateDialog(void);
 extern void func_0808A604(u8, u8);
 extern void func_080748AC(void *state);
 extern void func_08141540(u16 song_id);
@@ -200,11 +200,11 @@ void func_0807F168(u32 index, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        func_08019A8C(data_02003CB0, value, data_03000990, data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, data_03000990, data_03000E80);
         *state = 27;
         break;
     case 27:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->marker_y -= 128;
             data_03002818->field_42b = 10;
             data_03002818->mode = data_03002818->saved_mode;

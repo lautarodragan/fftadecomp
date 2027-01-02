@@ -8,7 +8,7 @@ union ControllerState {
  struct {u16 current;u16 depth;u16 stack[1];} navigation;
  struct {u8 unknown00[68];void *event;u8 unknown48[8];u8 mode;u8 pending;u8 unknown52[2];u32 flags;s32 selection88;s32 selection92;u32 original;u16 signature;u16 value;} dispatch;
 };
-extern struct TransactionRecord transaction;
+extern struct TransactionRecord gTextContext;
 extern union ControllerState *controller;
 extern s16 GetEventRuntimePayloadField06(void *);
 extern u32 GetSelectedValue(void *);
@@ -32,7 +32,7 @@ void CommitSelectedObjectContinuation(void)
         controller->dispatch.mode=3;
         if(selection!=-1) {
             struct SelectedObject *selected=(struct SelectedObject *)GetSelectedValue(controller->dispatch.event);
-            transaction.selected=selected;
+            gTextContext.selected=selected;
             selected->key=FindSelectedObjectKey(selected);
             controller->dispatch.original=GetOriginalSelectedValue(controller->dispatch.event);
         }

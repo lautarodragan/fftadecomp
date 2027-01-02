@@ -35,17 +35,17 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern u8 func_080DBC18(void *, u32);
 extern void func_080DBEB4(void *, u8);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern int func_080DE488(void *);
 extern u8 func_080DBC58(void *, u32);
 extern void *func_08147D94(u16, u16, u16, u16, u8, u8);
 extern void *func_081484CC(void *);
 extern u32 func_080DBD30(void *, u8 *, u8 *);
 extern u32 func_080DBD48(void *);
-extern u32 func_08011348(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
-extern void func_08011118(u8 *, u8);
-extern void func_08011120(u8 *, u8);
-extern void func_08011138(u8 *, u8);
+extern u32 CreateAnimatedSprite(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
+extern void SetSpriteFlipX(u8 *, u8);
+extern void SetSpriteFlipY(u8 *, u8);
+extern void SetSpriteOamPriority(u8 *, u8);
 extern void *func_08147D2C(int, u16, u16, const u16 *);
 
 u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
@@ -70,7 +70,7 @@ u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
             func_080DBEB4(payload->actor, 1);
         }
         if (payload->object) {
-            func_08011428(payload->object);
+            RemoveSprite(payload->object);
             payload->object = 0;
         }
         break;
@@ -86,11 +86,11 @@ u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
         if (!payload->transfer) {
             resource = func_080DBD30(payload->actor, &first, &second);
             frame = func_080DBD48(payload->actor);
-            payload->object = (u8 *)func_08011348(resource, 0, 0, 0,
+            payload->object = (u8 *)CreateAnimatedSprite(resource, 0, 0, 0,
                 payload->x, (s16)(payload->y + 8), 0, (s16)frame, 7, 6);
-            func_08011118(payload->object, first);
-            func_08011120(payload->object, second);
-            func_08011138(payload->object, 1);
+            SetSpriteFlipX(payload->object, first);
+            SetSpriteFlipY(payload->object, second);
+            SetSpriteOamPriority(payload->object, 1);
             payload->transfer = func_08147D2C(0x100 + (payload->slot + 7) * 16, 16, 20,
                 data_03003A60[payload->palette].colors);
             *payload->ready = 1;

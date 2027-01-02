@@ -46,15 +46,15 @@ extern u8 data_030008B0[];
 extern void func_08085450(u32, void *, void *, int);
 extern void func_0803FAA4(u32, void *, void *, u8, u8);
 extern void func_08040280(s32);
-extern void func_08017AF4(void *, u32, u32);
+extern void SetListRowPalette(void *, u32, u32);
 extern u32 func_0803FC20(u32 index, u32 mask);
-extern void func_08017E28(void *);
+extern void UpdateScrollArrowFlags(void *);
 extern void func_08037FB0(u32);
 extern u8 func_08038014(u32);
 extern void func_08031708(u8);
-extern void func_08019A8C(void *, u16, void *, void *);
-extern void func_08013428(int);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *, u16, void *, void *);
+extern void SetDialogCursorTile(int);
+extern u16 UpdateDialog(void);
 extern u8 func_080356A0(s32, u8);
 extern void func_0808537C(u16, void *, int);
 
@@ -76,7 +76,7 @@ u32 func_08040388(u32 index, u16 mask)
         /* Read through the controls as the siblings read theirs: the ROM
          * forms their address, index * 0xCC + state + 0x9EC, and loads the
          * byte at +0x11 (0x08040486-0x0804048C). */
-        func_08017AF4(g_state_03002810->entries[index].menu,
+        SetListRowPalette(g_state_03002810->entries[index].menu,
                       ((struct Controls08040388 *)g_state_03002810->entries[index].controls)->cursor,
                       11);
         g_state_03002810->entries[index].phase = 3;
@@ -85,7 +85,7 @@ u32 func_08040388(u32 index, u16 mask)
         g_state_03002810->entries[index].phase = func_0803FC20(index, mask);
         break;
     case 4:
-        func_08017E28(g_state_03002810->entries[index].record);
+        UpdateScrollArrowFlags(g_state_03002810->entries[index].record);
         g_state_03002810->entries[index].phase = 3;
         break;
     case 6:
@@ -100,13 +100,13 @@ u32 func_08040388(u32 index, u16 mask)
     case 9:
         g_state_03002810->saved = data_030027A4;
         func_08031708(0x3f);
-        func_08019A8C(data_02003CB0, g_state_03002810->entries[index].key,
+        OpenHelpDialog(data_02003CB0, g_state_03002810->entries[index].key,
                       data_03000990, data_030008B0);
-        func_08013428(-0x120);
+        SetDialogCursorTile(-0x120);
         g_state_03002810->entries[index].phase = 11;
         break;
     case 11:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_08031708(g_state_03002810->saved);
             func_080356A0(index, g_state_03002810->mode);
             g_state_03002810->entries[index].phase = 3;

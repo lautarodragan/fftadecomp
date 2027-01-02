@@ -44,10 +44,10 @@ typedef struct {
 extern State08008F94 *data_02009188;
 extern const u8 *const g_table_085567F0[];
 
-u16 func_08017B68(ClampState08017B68 *state, u32 index);
-u16 func_08017B9C(ClampState08017B9C *state, u32 index);
-void func_08013A88(void *destination, u16 count);
-extern void func_08015110(void *, void *, const void *, u32, u32);
+u16 GetListIndex(ClampState08017B68 *state, u32 index);
+u16 GetListRowTile(ClampState08017B9C *state, u32 index);
+void ClearTextTiles(void *destination, u16 count);
+extern void DrawTextLine(void *, void *, const void *, u32, u32);
 u8 func_08009030(u8 index, u8 *destination);
 
 void func_08008F94(s16 index)
@@ -60,13 +60,13 @@ void func_08008F94(s16 index)
     u8 unavailable = 0;
 
     destination = data_02009188->display->rows[
-        func_08017B9C(control, (s8)index)];
-    func_08013A88(destination, control->field_15 * 2);
-    selected = func_08017B68((ClampState08017B68 *)control, (s8)index);
+        GetListRowTile(control, (s8)index)];
+    ClearTextTiles(destination, control->field_15 * 2);
+    selected = GetListIndex((ClampState08017B68 *)control, (s8)index);
     text = g_table_085567F0[selected + 0x2e9];
     entry = &data_02009188->entries[selected];
     if (entry->enabled == 0)
         unavailable = 1;
-    func_08015110(data_02009188->renderer, destination, text, unavailable, 1);
+    DrawTextLine(data_02009188->renderer, destination, text, unavailable, 1);
     func_08009030(selected, destination);
 }

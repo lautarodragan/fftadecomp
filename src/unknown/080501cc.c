@@ -2,7 +2,7 @@ typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typ
 extern u32 Cell(void*,int,int,u32) asm("RetailCall_0804fdf4");
 extern void Label(void*,int,int,u32,u32) asm("RetailCall_0804ffb8");
 extern void Empty(void*,int,int) asm("RetailCall_0804ff48");
-extern u32 Position(u32,u32,u32) asm("RetailCall_080161a0");
+extern u32 GetTilemapIndex(u32,u32,u32);
 extern u32 PrepareCopy(void) asm("RetailCall_0804ca8c");
 extern void Copy(u32,void*,void*,u32,u32,u32,u32) asm("RetailCall_08000bac");
 extern void Page(void*,u32) asm("RetailCall_0804fd24");
@@ -20,13 +20,13 @@ void BuildPageGrid(u8 *ctx) {
    Label(view,(s16)(x-1),(s16)(y+2),index,status);item++;
   } else Empty(view,(s16)x,(s16)y);
  }
- pos=(u16)Position(0,3,view[30]);
+ pos=(u16)GetTilemapIndex(0,3,view[30]);
  dst=*(u8**)(view+12)+2*pos;
- pos=(u16)Position(0,3,32);
+ pos=(u16)GetTilemapIndex(0,3,32);
  src=*(u8**)(view+8)+2*pos;
  copy=PrepareCopy();
  Copy(copy,dst,src,view[21],(u16)(view[22]-3),2*view[21],64);
- pos=(u16)Position(20,1,32);
+ pos=(u16)GetTilemapIndex(20,1,32);
  src=*(u8**)(view+8)+2*pos;
  Page(src,(*(u8**)ctx)[0x560]+1);
 }

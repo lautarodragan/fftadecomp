@@ -12,13 +12,13 @@ struct MenuDetailGeometry {
 extern u8 *gNativeMenuRoot;
 extern u8 gNativeSelectionRuntime[];
 extern u8 gNativeWindowRuntime[];
-extern void *SetCurrentNativeTextContext(void *context);
-extern void ConfigureNativeTextRecord(void *context, u16 record,
+extern void *SetCurrentDialog(void *context);
+extern void OpenHelpDialog(void *context, u16 record,
                                       void *selection_runtime,
                                       void *window_runtime);
-extern u32 EnableTextContextFlag512(void);
+extern u32 SaveFullRowsBehindDialog(void);
 extern void InstallNativeMenuCallbackPair(void);
-extern void RestoreNativeSelectionRequestFlags(void *selection, u32 enabled);
+extern void SetListCursorFlags(void *selection, u32 enabled);
 
 void ConfigureNativeMenuDetailWindow(void *object)
 {
@@ -28,14 +28,14 @@ void ConfigureNativeMenuDetailWindow(void *object)
         (struct MenuDetailGeometry *)((u32)object + 112);
     u8 *context;
 
-    SetCurrentNativeTextContext(gNativeMenuRoot + 0x5B4);
+    SetCurrentDialog(gNativeMenuRoot + 0x5B4);
     context = gNativeMenuRoot;
-    ConfigureNativeTextRecord(context + 0x5B4, *(u16 *)(context + 30),
+    OpenHelpDialog(context + 0x5B4, *(u16 *)(context + 30),
                               gNativeSelectionRuntime, gNativeWindowRuntime);
     switch (*(u8 *)object) {
     case 1:
     case 5:
-        EnableTextContextFlag512();
+        SaveFullRowsBehindDialog();
         break;
     case 6:
         InstallNativeMenuCallbackPair();
@@ -43,9 +43,9 @@ void ConfigureNativeMenuDetailWindow(void *object)
     }
     gNativeMenuRoot[29] = selection->flags;
     if (selection->height + selection->top <= 64)
-        RestoreNativeSelectionRequestFlags(selection, 0);
+        SetListCursorFlags(selection, 0);
     else
-        RestoreNativeSelectionRequestFlags(selection, 1);
+        SetListCursorFlags(selection, 1);
 
     if (window != 0) {
         if (window->width <= 224 && window->height <= 64)

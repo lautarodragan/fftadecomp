@@ -96,24 +96,24 @@ extern u8 Started(void *);
 extern void Attach(void *, void **, int);
 extern void ActorMode(void *, int);
 extern void Stop(void *);
-extern void Visible(void *, int);
+extern void SetSpriteVisible(void *, int);
 extern void *Aux(const void *, int, int, int, void *);
 extern void UpdateModels(Work *);
 extern u8 Complete(void *);
-extern void Flag(void *, int);
+extern void SetSpritePaused(void *, int);
 extern void *Tick(void *);
 extern void *Begin(void *, void **, u32, int, u8 *, const void *, int, u32, void *);
 extern void InitTween(Tween *, int, int, int);
 extern void Step(Tween *);
 extern u8 Done(Tween *);
-extern void ReadPosition(void *, s16 *, s16 *, s16 *);
+extern void GetSpritePosition(void *, s16 *, s16 *, s16 *);
 extern void Position(void *, int, int, int);
-extern void Transform(void *, int, int, int);
-extern void Active(void *, int);
+extern void SetSpriteScale(void *, int, int, int);
+extern void SetSpriteAffine(void *, int);
 extern void *RecordPart(void *, int);
 extern void UpdateRecord(void *, int);
 extern u8 RecordMode(void *, int);
-extern void Destroy(void *);
+extern void RemoveSprite(void *);
 extern void DestroyChildren(void **, int);
 
 /* The first motion rises from 56 above the source to 48 frames later. */
@@ -234,7 +234,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 	case 258:
 		if (!--work->counter) {
 			Stop(work->motionA);
-			Visible(work->main, 1);
+			SetSpriteVisible(work->main, 1);
 			work->effect = Aux(data_0839EFB4, 2, 4, 0, node);
 			++event->phase;
 		}
@@ -243,7 +243,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 	case 259:
 		UpdateModels(work);
 		if (Complete(work->motionA)) {
-			Flag(work->main, 1);
+			SetSpritePaused(work->main, 1);
 			++event->phase;
 		}
 		break;
@@ -273,7 +273,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 		Step(&work->a);
 		Step(&work->b);
 		Step(&work->c);
-		ReadPosition(work->main, &x, &y, &z);
+		GetSpritePosition(work->main, &x, &y, &z);
 		switch (work->orientation) {
 		case 0: z = work->source.z - work->a.value; break;
 		case 1: x = work->source.x + work->a.value; break;
@@ -285,7 +285,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 		angle = work->c.bytes[0];
 		if (work->orientation <= 1)
 			angle = ~angle + 1;
-		Transform(work->main, 256, 256, angle << 8);
+		SetSpriteScale(work->main, 256, 256, angle << 8);
 		if (Done(&work->a)) {
 			InitTween(&work->a, 16, 0, 12);
 			InitTween(&work->b, (s16)(work->source.y + 44), (s16)(work->source.y + 56), 12);
@@ -308,7 +308,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 			Step(&work->a);
 			Step(&work->b);
 			Step(&work->c);
-			ReadPosition(work->main, &x, &y, &z);
+			GetSpritePosition(work->main, &x, &y, &z);
 			switch (work->orientation) {
 			case 0: z = work->source.z - work->a.value; break;
 			case 1: x = work->source.x + work->a.value; break;
@@ -320,15 +320,15 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 			angle = work->c.bytes[0];
 			if (work->orientation <= 1)
 				angle = ~angle + 1;
-			Transform(work->main, 256, 256, angle << 8);
+			SetSpriteScale(work->main, 256, 256, angle << 8);
 		}
 		if (work->signal) {
 			u8 i;
 
 			for (i = 0; i < 4; ++i)
 				Attach(work->motionB, &work->children[i], ReturnBindings[i]);
-			Flag(work->main, 0);
-			Active(work->main, 0);
+			SetSpritePaused(work->main, 0);
+			SetSpriteAffine(work->main, 0);
 			Stop(work->motionB);
 			UpdateRecord(RecordPart(work->record, 0), 0);
 			++event->phase;
@@ -350,7 +350,7 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 
 		work->motionB = motion;
 		if (!motion) {
-			Destroy(work->main);
+			RemoveSprite(work->main);
 			work->main = motion;
 			DestroyChildren(work->children, 4);
 			event->phase = 2;

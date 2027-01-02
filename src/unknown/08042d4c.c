@@ -46,7 +46,7 @@ typedef struct {
 
 extern State08042D4C *g_state_03002810;
 extern Unit08042D4C data_030009E0[];
-extern u16 func_08017B68(void *, u32);
+extern u16 GetListIndex(void *, u32);
 extern u16 func_08037F40(void *, s8, u16);
 extern void func_08141868(const void *, void *, u32);
 extern void func_08042B70(u16, u16, u8 *, TextList08042D4C *, void *, u8, u32);
@@ -56,7 +56,7 @@ extern void func_08042C10(u16, void *, u16, u32);
 void func_08042D4C(s32 slot, s16 row, void *map)
 {
     TextList08042D4C *text = g_state_03002810->records[slot].text;
-    u16 selected = func_08017B68(g_state_03002810->records[slot].list, (s8)row);
+    u16 selected = GetListIndex(g_state_03002810->records[slot].list, (s8)row);
     u16 unit = g_state_03002810->records[slot].id;
     u16 width = data_030009E0[unit].width;
     u16 offset = func_08037F40(g_state_03002810->records[slot].list, (s8)row, width);

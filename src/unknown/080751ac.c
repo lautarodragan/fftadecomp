@@ -42,10 +42,10 @@ extern void *ConfigureUnitPanel(u32,u32,void *,void *,void *,void *,u32,u32,u32,
 extern void NativeCpuSet(const void *,void *,u32);
 extern u16 *GetWindowCell(u32,u32,u32,u32);
 extern void DrawWindowTileRun(u32,u16 *,u32,u32,u32);
-extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
-extern void RenderUnitPanelFrame(u16 *,u32,u32,u32,u32,u32,u32);
-extern void FillUnitPanelRows(u16 *,u32,u32,u32,u32,u32,u32);
-extern u32 LoadUnitPanelResource(void *,u32,u32);
+extern void DrawTextLine(u8 *,u8 *,const u8 *,u32,u32);
+extern void DrawWindowBorder(u16 *,u32,u32,u32,u32,u32,u32);
+extern void FillWindow(u16 *,u32,u32,u32,u32,u32,u32);
+extern u32 LoadWindowLabelTiles(void *,u32,u32);
 extern void WriteUnitPanelTiles(u32,u16 *,u32,u32);
 asm("\n\n\n\n\n.global LabelTileBuffer\n.set LabelTileBuffer,0x0600b4e0\n\n\n\n\n\n\n\n\n");
 u32 InitializeUnitThreeRowPanel(u8 *incoming) __asm__("CoreScene34_000751AC");
@@ -88,14 +88,14 @@ u32 InitializeUnitThreeRowPanel(u8 *unit)
             if (available == 0)
                 goto disabled;
         }
-        DrawUnitMenuLabel(SceneDisplayRoot->font,LabelTileBuffer+352*index,label,0,1);
+        DrawTextLine(SceneDisplayRoot->font,LabelTileBuffer+352*index,label,0,1);
         continue;
 disabled:
-        DrawUnitMenuLabel(SceneDisplayRoot->font,(u8 *)(0x0600B4E0u+352*index),label,1,1);
+        DrawTextLine(SceneDisplayRoot->font,(u8 *)(0x0600B4E0u+352*index),label,1,1);
     }
-    RenderUnitPanelFrame(PanelLayouts.frame,PanelLayouts.columns,PanelLayouts.rows,192,PanelLayouts.columns,5,12);
-    FillUnitPanelRows(PanelLayouts.fill,12,9,192,12,1,12);
-    WriteUnitPanelTiles(0xC03E,GetWindowCell(4,1,1,1),LoadUnitPanelResource(scratch,62,3),1);
+    DrawWindowBorder(PanelLayouts.frame,PanelLayouts.columns,PanelLayouts.rows,192,PanelLayouts.columns,5,12);
+    FillWindow(PanelLayouts.fill,12,9,192,12,1,12);
+    WriteUnitPanelTiles(0xC03E,GetWindowCell(4,1,1,1),LoadWindowLabelTiles(scratch,62,3),1);
     SceneDisplayRoot->panel_ready = 1;
     return available;
 }

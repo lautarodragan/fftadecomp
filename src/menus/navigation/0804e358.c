@@ -60,8 +60,8 @@ void func_0804E358(u8 group)
        RemoveLawCard, with group 5).  The category menu still offers the
        empty list (func_0804D6B0), and func_0804F948 restores the row
        without a check: the low byte, read as s8 (ldrsb at 0x0804FA46), goes
-       to func_08017AF4 as -1 (bl at 0x0804FA4C) and, as 0xFF, to
-       func_08017FB0 (bl at 0x0804FAA0).  docs/bugs/0804E358/ has the case. */
+       to SetListRowPalette as -1 (bl at 0x0804FA4C) and, as 0xFF, to
+       SetListCursorRow (bl at 0x0804FAA0).  docs/bugs/0804E358/ has the case. */
 #ifdef BUGFIX
     /* An empty list has no row to step back to: leave the cursor on row 0,
        where a list that was never opened has it. */

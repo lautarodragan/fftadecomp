@@ -26,7 +26,7 @@ typedef struct DisplayShadowPrefix {
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern void CoreFrontier_0001E458(u8 layer, u8 format, u8 mode, u16 x, u16 y,
+extern void SetUpBackground(u8 layer, u8 format, u8 mode, u16 x, u16 y,
                                   u32 source, u32 destination);
 extern void BiosCpuSet(const void *source, void *destination, u32 control);
 extern void *func_0804CA8C(void);
@@ -70,13 +70,13 @@ void CoreRegion_0004D9D0(void)
     void *request;
     const u8 *palette;
 
-    CoreFrontier_0001E458(0, 2, 1, 0, 0, 0x06000000,
+    SetUpBackground(0, 2, 1, 0, 0, 0x06000000,
                           0x06005000);
-    CoreFrontier_0001E458(1, 2, 2, 0, 0, 0x06008000,
+    SetUpBackground(1, 2, 2, 0, 0, 0x06008000,
                           0x06006000);
-    CoreFrontier_0001E458(2, 0, 0, 0, 0, 0x06008000,
+    SetUpBackground(2, 0, 0, 0, 0, 0x06008000,
                           0x06007000);
-    CoreFrontier_0001E458(3, 0, 0, 0, 0, 0x06008000,
+    SetUpBackground(3, 0, 0, 0, 0, 0x06008000,
                           0x06007800);
 
     layer0 = &data_03000E60;

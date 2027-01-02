@@ -34,8 +34,6 @@
 .thumb_set PollHandles, 0x08099c65
 .global PollTask
 .thumb_set PollTask, 0x080d3879
-.global Project
-.thumb_set Project, 0x0801c985
 .global PublishCoordinates
 .thumb_set PublishCoordinates, 0x080e2849
 .global Random

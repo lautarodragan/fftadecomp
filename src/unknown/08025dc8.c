@@ -22,19 +22,19 @@ struct SelectionState {
 };
 struct SavedSelection { u16 top; s8 row; u8 row_high; };
 struct SelectionWorkspace { u8 unknown_00[4]; u8 mode; u8 has_single_page; u8 unknown_06[18]; u32 previous_choice; };
-extern void SetManagedControllerData(void *, void *, u16, u16);
-extern u32 GetManagedSelectionVisibleCount(struct SelectionList *);
+extern void InitializeMenuListForWindow(void *, void *, u16, u16);
+extern u32 CountVisibleListRows(struct SelectionList *);
 extern void AdjustManagedSavedSelection(struct SelectionState *, struct SavedSelection *);
-extern void SetManagedSelectionListFlags(struct SelectionList *, u32, u32);
-extern u32 QueryManagedSelectionIndex(struct SelectionList *, int);
-extern void BindManagedSelectionRowCallback(struct SelectionList *, u32, void *);
+extern void ChangeListFlags(struct SelectionList *, u32, u32);
+extern u32 GetListIndex(struct SelectionList *, int);
+extern void SetListRowPaletteCallback(struct SelectionList *, u32, void *);
 extern void RenderManagedSelectionRow(struct SelectionState *, int);
-extern void RefreshManagedSelectionList(struct SelectionList *);
-extern void SetManagedSelectionRowAttribute(struct SelectionList *, int, u32);
-extern void BindManagedControllerCallbacks(void *, u32, u32);
-extern void SetManagedWidgetRow(struct SelectionWidget *, u32);
-extern void SetManagedWidgetMode(struct SelectionWidget *, u32);
-extern void FinalizeManagedController(void *);
+extern void RedrawList(struct SelectionList *);
+extern void SetListRowPalette(struct SelectionList *, int, u32);
+extern void InitializeMenuCursors(void *, u32, u32);
+extern void SetListCursorRow(struct SelectionWidget *, u32);
+extern void SetListCursorFlags(struct SelectionWidget *, u32);
+extern void UpdateMenuCursors(void *);
 #define CURRENT_SELECTION (*(struct SelectionWorkspace **)ADDRESS_0200F438)
 #define OFFSET_OF(type, field) ((u32)&(((type *)0)->field))
 typedef char SelectionListSize[(sizeof(struct SelectionList) == 32) ? 1 : -1];
@@ -45,7 +45,7 @@ typedef char StateChoicesOffset[(OFFSET_OF(struct SelectionState, choices) == 14
 
 static inline void BindController(void *controller, u32 callback, u32 argument)
 {
-    BindManagedControllerCallbacks(controller, callback, argument);
+    InitializeMenuCursors(controller, callback, argument);
 }
 
 void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
@@ -68,26 +68,26 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
     workspace_cell = (struct SelectionWorkspace **)ADDRESS_0200F438;
     saved_offset = 1092 + (u32)state->slot * 4;
     saved = (struct SavedSelection *)((u8 *)*workspace_cell + saved_offset);
-    SetManagedControllerData(state->controller, state->records, 512, options->limit);
-    state->count = GetManagedSelectionVisibleCount(list);
+    InitializeMenuListForWindow(state->controller, state->records, 512, options->limit);
+    state->count = CountVisibleListRows(list);
     if (adjust != 0)
         AdjustManagedSavedSelection(state, saved);
     list->top = saved->top;
     switch ((*workspace_cell)->mode) {
     case 12:
-        SetManagedSelectionListFlags(list, 0, 1);
+        ChangeListFlags(list, 0, 1);
         break;
     case 2:
-        item = QueryManagedSelectionIndex(list, saved->row);
+        item = GetListIndex(list, saved->row);
         current = CURRENT_SELECTION;
         current->previous_choice = state->choices[(u16)item];
         break;
     case 3:
-        BindManagedSelectionRowCallback(list, ADDRESS_08025D85, state);
+        SetListRowPaletteCallback(list, ADDRESS_08025D85, state);
         break;
     case 13:
     case 14:
-        BindManagedSelectionRowCallback(list, ADDRESS_08025DAD, state);
+        SetListRowPaletteCallback(list, ADDRESS_08025DAD, state);
         break;
     }
     row = 0;
@@ -99,8 +99,8 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
         ++row;
         count = state->count;
     }
-    RefreshManagedSelectionList(list);
-    SetManagedSelectionRowAttribute(list, saved->row, 11);
+    RedrawList(list);
+    SetListRowPalette(list, saved->row, 11);
     if (list->visible < options->limit) {
         callback = ADDRESS_08017F05;
         CURRENT_SELECTION->has_single_page = 0;
@@ -113,8 +113,8 @@ void RebuildManagedSelectionState(struct SelectionState *state, u8 adjust)
         void *controller_argument = controller;
         BindController(controller_argument, ADDRESS_08017E81, callback);
     }
-    SetManagedWidgetRow(primary, (u8)saved->row);
+    SetListCursorRow(primary, (u8)saved->row);
     if ((options->flags & 1) != 0)
-        SetManagedWidgetMode(primary, 0);
-    FinalizeManagedController(controller);
+        SetListCursorFlags(primary, 0);
+    UpdateMenuCursors(controller);
 }

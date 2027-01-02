@@ -150,27 +150,27 @@ extern Input08083FB0 data_03000000;
 extern u8 data_02003CB0[];
 extern u8 data_03000990[];
 extern u8 data_03000E80[];
-extern void func_08017424(State08017424 *state, u32 value_00, u32 value_04,
+extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
-extern void func_08016C90(State08017424 *state, u8 mode);
+extern void OpenWindow(State08017424 *state, u8 mode);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 /* The ROM tests this call's result as a full word: cmp r0, #0 right after the
  * bl at 0x080842AC, with no 16-bit narrowing. */
 extern s32 func_0808389C(s32 index, u32 refresh);
 extern u8 func_08083C08(s32 index);
-extern u16 func_08017B68(List08083FB0 *list, s32 row);
-extern u16 func_08017B50(List08083FB0 *list);
+extern u16 GetListIndex(List08083FB0 *list, s32 row);
+extern u16 CountVisibleListRows(List08083FB0 *list);
 extern void func_08080F68(List08083FB0 *list, s8 row, u8 palette, u8 count);
 extern void func_0807BCD8(u8 value);
-extern void func_08017E28(void *settings);
-extern void func_08017508(State08017424 *window, u8 appearance);
-extern void func_08017D18(void *control, u8 flags);
-extern u8 func_08017180(State08017424 *window);
+extern void UpdateScrollArrowFlags(void *settings);
+extern void CloseWindow(State08017424 *window, u8 appearance);
+extern void SetListCursorFlags(void *control, u8 flags);
+extern u8 UpdateWindow(State08017424 *window);
 extern void func_080812E8(u32 context, void *control, s32 enabled);
-extern void func_08019A8C(void *data, u16 index, void *first, void *second);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *data, u16 index, void *first, void *second);
+extern u16 UpdateDialog(void);
 
 /* As in src/08081DEC.c: the target forms the cursor's address (record + 0x98,
  * literal 0x2D20) at each of its three row reads and loads row from it at +0x11
@@ -191,11 +191,11 @@ static inline void inlined_080853A0(u32 index, State08017424 *state,
         descriptor.y = y;
     }
     enabled = 1;
-    func_08017424(state, data_03002818->records[index].field_14,
+    InitializeWindow(state, data_03002818->records[index].field_14,
                  data_03002818->records[index].field_2C,
                  descriptor.x, descriptor.y, descriptor.width, descriptor.height,
                  descriptor.flags, data_030009E0[selection].field_28, 5, enabled, 12);
-    func_08016C90(state, descriptor.mode);
+    OpenWindow(state, descriptor.mode);
 }
 
 /* An inlined copy of func_0808537C (src/0808537C.c). */
@@ -268,9 +268,9 @@ u8 func_08083FB0(s32 index)
         inlined_08085450(0, values, configuration);
         clear_window(&data_03002818->records[index].menu.list);
         func_0808389C(index, 1);
-        func_08017B68(&data_03002818->records[index].menu.list,
+        GetListIndex(&data_03002818->records[index].menu.list,
                       (s8)RECORD_CURSOR(index)->row);
-        count = func_08017B50(&data_03002818->records[index].menu.list);
+        count = CountVisibleListRows(&data_03002818->records[index].menu.list);
         for (row = 0; row < count; row++)
             func_08080F68(&data_03002818->records[index].menu.list, row, 12, 11);
         func_08080F68(&data_03002818->records[index].menu.list,
@@ -287,7 +287,7 @@ u8 func_08083FB0(s32 index)
         data_03002818->records[index].phase = 6;
         if (data_03002818->field_95D) {
             Object08083FB0 *object = data_03002818->records[index].object;
-            u16 selected = func_08017B68(&data_03002818->records[index].menu.list, 0);
+            u16 selected = GetListIndex(&data_03002818->records[index].menu.list, 0);
 
             func_0807BCD8(object->entries[selected].field_10);
         }
@@ -298,21 +298,21 @@ u8 func_08083FB0(s32 index)
                          &data_03002818->records[index].menu, 1);
         break;
     case 7:
-        func_08017E28(data_03002818->records[index].menu.settings);
+        UpdateScrollArrowFlags(data_03002818->records[index].menu.settings);
         inlined_0808537C(data_03002818->records[index].field_30,
                          &data_03002818->records[index].menu, 1);
         data_03002818->records[index].phase = 6;
         break;
     case 8:
         data_03002818->records[index].selection = 0xFF;
-        func_08017508(&data_03002818->records[index].menu.window, 0x10);
-        func_08017D18(&data_03002818->records[index].menu.cursor, 0);
-        func_08017D18(data_03002818->records[index].menu.settings, 0);
+        CloseWindow(&data_03002818->records[index].menu.window, 0x10);
+        SetListCursorFlags(&data_03002818->records[index].menu.cursor, 0);
+        SetListCursorFlags(data_03002818->records[index].menu.settings, 0);
         data_03002818->records[index].field_3A = 0;
         data_03002818->records[index].phase = 9;
         /* fall through: 0x0808443E runs on into case 9 at 0x08084440 */
     case 9:
-        if (func_08017180(&data_03002818->records[index].menu.window))
+        if (UpdateWindow(&data_03002818->records[index].menu.window))
             data_03002818->records[index].phase = 0xFF;
         break;
     case 10:
@@ -322,12 +322,12 @@ u8 func_08083FB0(s32 index)
         data_03002818->field_43B = data_03002818->field_43A;
         data_03002818->field_C0C = 0;
         data_03002818->field_43A = 3;
-        func_08019A8C(data_02003CB0, data_03002818->records[index].value,
+        OpenHelpDialog(data_02003CB0, data_03002818->records[index].value,
                       data_03000990, data_03000E80);
         data_03002818->records[index].phase = 11;
         break;
     case 11:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->delay = 10;
             data_03002818->field_43A = data_03002818->field_43B;
             data_03002818->field_1D04 = data_03002818->field_42A;

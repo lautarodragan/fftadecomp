@@ -10,11 +10,11 @@ struct PackedKind2ResourceHeader {
     u8 entry_data[0];
 } __attribute__((packed));
 
-extern u32 CreateKind2ObjectWordReturnNarrowArgsView(const void *entries, const void *data, u16 index,
+extern u32 CreateAnimatedSprite(const void *entries, const void *data, u16 index,
                         u8 layer, s16 x, s16 y, s16 width, s16 parameter_8,
-                        u8 parameter_9, u16 attributes) __asm__("func_08011348");
-extern void SetKind2ObjectOptionByteNarrowView(void *object, u8 option_byte) __asm__("func_08011138");
-extern void ReadCurrentCoordinatesSignedView(s16 *x, s16 *y) __asm__("func_0801E6F0");
+                        u8 parameter_9, u16 attributes);
+extern void SetSpriteOamPriority(void *object, u8 option_byte);
+extern void GetCamera(s16 *x, s16 *y);
 
 /* Only the bit-to-attribute mapping is known here. The byte written at
  * object+0x2A has no confirmed palette meaning in the selected producer. */
@@ -40,14 +40,14 @@ u32 CreateKind2ObjectFromPackedResource(const struct PackedKind2ResourceHeader *
     if (header->flags & PACKED_KIND2_RESOURCE_FLAG3)
         attributes |= KIND2_OBJECT_ATTRIBUTE_4000;
     if (use_current_coordinate_offset == 0) {
-        object = CreateKind2ObjectWordReturnNarrowArgsView(entries, data, index, 0,
+        object = CreateAnimatedSprite(entries, data, index, 0,
                                x, y, 0, parameter_8, parameter_9, attributes);
     } else {
-        ReadCurrentCoordinatesSignedView(&offset_x, &offset_y);
-        object = CreateKind2ObjectWordReturnNarrowArgsView(entries, data, index, 1,
+        GetCamera(&offset_x, &offset_y);
+        object = CreateAnimatedSprite(entries, data, index, 1,
                                x + offset_x, y + offset_y, 0, parameter_8,
                                parameter_9, attributes);
     }
-    SetKind2ObjectOptionByteNarrowView((void *)object, option_byte);
+    SetSpriteOamPriority((void *)object, option_byte);
     return object;
 }

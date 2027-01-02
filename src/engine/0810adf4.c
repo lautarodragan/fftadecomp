@@ -65,10 +65,10 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080DD580(void *);
 extern void *func_080D6134(void *);
 extern void *func_080D5FD8(u16, u8, s16, s16, u16, u32, u8, void *);
-extern void func_080111A8(void *, u8);
+extern void SetSpriteFlicker(void *, u8);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080D4774(void *);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern void *func_080DCFE4(void *, const void *, u16, u16, u16, void *, u16);
 extern u8 func_080DE244(void *);
 extern void *func_080DBA5C(void *);
@@ -136,14 +136,14 @@ u32 func_0810ADF4(void *owner, Event *event, State *state)
             break;
         state->sprite = func_080D5FD8(state->graphic, 0, state->x, (s16)(state->y - 32),
                                      0, (u32)data_06017A60, 8, owner);
-        func_080111A8(state->sprite, 1);
+        SetSpriteFlicker(state->sprite, 1);
         state->timer = 6;
         event->phase++;
         break;
     case 0x103:
         if (--state->timer)
             break;
-        func_080111A8(state->sprite, 0);
+        SetSpriteFlicker(state->sprite, 0);
         state->layer_task = func_080D4724(data_0894A76C, owner, 20);
         state->record_task = func_080DFD8C(data_083A1E28, 1, 4, 0, owner);
         event->phase++;
@@ -152,7 +152,7 @@ u32 func_0810ADF4(void *owner, Event *event, State *state)
         state->layer_task = func_080D4774(state->layer_task);
         if (state->layer_task)
             break;
-        func_08011428(state->sprite);
+        RemoveSprite(state->sprite);
         state->sprite = 0;
         state->coordinate_task = func_080D6098(state->x, state->y, 0, 1, 2,
                                          state->coordinate_output, data_083A1DC4, owner);

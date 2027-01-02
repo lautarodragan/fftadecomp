@@ -17,8 +17,8 @@ typedef struct {
 } Unit;
 
 extern u16 GetEligibleUnitReactionRule(const Unit *) __asm__("func_0812E6A4");
-extern u8 IsBattleGridCellPopulated(u8, u8) __asm__("func_0801CC7C");
-extern u32 ReadBattleGridCellHighByte(u8, u8) __asm__("func_0801CD08");
+extern u8 IsMapCell(u8, u8);
+extern u32 GetCellFlags(u8, u8);
 extern u8 CanApplyBattleReaction(const Unit *, const Unit *, u16, u16) __asm__("func_0812E6E0");
 
 static inline u8 IsReactionUnitGridPositionEligible(const Unit *unit)
@@ -26,8 +26,8 @@ static inline u8 IsReactionUnitGridPositionEligible(const Unit *unit)
     u32 x = unit->x;
     u32 y = unit->y;
 
-    if (!IsBattleGridCellPopulated(x, y) ||
-        (unit->terrain_movement_mode == 2 && (ReadBattleGridCellHighByte(x, y) & 2)))
+    if (!IsMapCell(x, y) ||
+        (unit->terrain_movement_mode == 2 && (GetCellFlags(x, y) & 2)))
         return 0;
     else
         return 1;

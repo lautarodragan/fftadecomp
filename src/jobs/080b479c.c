@@ -20,7 +20,7 @@ extern s32 func_080A0014(void *context, u8 from_x, u8 from_y,
                        u8 to_x, u8 to_y, u16 action, u16 parameter, u8 flags);
 extern s32 func_080A0254(void *context, u8 from_x, u8 from_y,
                        u8 to_x, u8 to_y, u16 action, u16 parameter, u8 flags);
-extern u8 func_0801CC18(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 
 static inline u8 range_080B479C(void *context, u16 action, u16 parameter, s32 mode)
 {
@@ -63,7 +63,7 @@ s32 func_080B479C(void *context, s8 x, s8 y, s8 dx, s8 dy,
         if (accepted) {
             count++;
             output->x = current_x;
-            output->height = func_0801CC18(current_x, current_y);
+            output->height = GetCellHeight(current_x, current_y);
             output->y = current_y;
             output++;
         }

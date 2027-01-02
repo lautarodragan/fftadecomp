@@ -1,7 +1,7 @@
 .syntax unified
 .thumb
-.global func_080178A4
-.thumb_set func_080178A4, 0x080178a5
+.global DrawListRow
+.thumb_set DrawListRow, 0x080178a5
 .global func_0805F6EC
 .thumb_set func_0805F6EC, 0x0805f6ed
 .global func_0805FB9C

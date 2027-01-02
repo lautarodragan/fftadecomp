@@ -48,20 +48,10 @@
 .thumb_set ReadVariantActorPosition, 0x080dbdc9
 .global ReadVariantTargetDefinition
 .thumb_set ReadVariantTargetDefinition, 0x080dd56d
-.global ReleaseVariantObject
-.thumb_set ReleaseVariantObject, 0x08011429
 .global RestoreVariantActorPresentation
 .thumb_set RestoreVariantActorPresentation, 0x080de391
 .global SetVariantObjectCoordinates
 .thumb_set SetVariantObjectCoordinates, 0x080107d5
-.global SetVariantObjectFlag8
-.thumb_set SetVariantObjectFlag8, 0x080111a9
-.global SetVariantObjectHidden
-.thumb_set SetVariantObjectHidden, 0x0801115d
-.global SetVariantObjectSortKey
-.thumb_set SetVariantObjectSortKey, 0x08011059
-.global SetVariantObjectVariant
-.thumb_set SetVariantObjectVariant, 0x08011119
 .global SetVariantPositionedOption
 .thumb_set SetVariantPositionedOption, 0x080d6195
 .global ShouldSkipVariantSequence

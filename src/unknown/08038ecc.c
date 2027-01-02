@@ -33,7 +33,7 @@ extern void func_080355E4(const u16 *source, u16 *destination, u32 height,
 extern void func_08035638(const u16 *source, u16 *destination, u32 height,
                           u16 width, u16 stride, u16 value);
 extern void func_08141868(const void *source, void *destination, u32 control);
-extern u16 func_08015110(void *context, void *tiles, const u8 *text,
+extern u16 DrawTextLine(void *context, void *tiles, const u8 *text,
                          u8 mode, u8 reset);
 
 void func_08038ECC(void)
@@ -72,7 +72,7 @@ void func_08038ECC(void)
             func_08141868(&zero, tiles, 0x010000E0);
             if (g_state_03002810->display[i].kind & 2)
                 tiles = (u8 *)0x0600B260 + i * 0x380;
-            func_08015110(g_state_03002810->text_state, tiles,
+            DrawTextLine(g_state_03002810->text_state, tiles,
                           g_state_03002810->display[i].second, 0, 1);
         } else {
             func_08035638(data_08391D44[g_state_03002810->display[i].kind],

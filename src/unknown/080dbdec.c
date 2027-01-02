@@ -26,7 +26,7 @@ typedef struct CoordinateObject080DBDEC {
 extern void *func_0800A654(u32 size);
 extern void func_0800A668(void *object);
 extern u32 func_080DCD08(u8 selector, void **destination, void **argument);
-extern void func_0801C918(s16 first, s16 second, s16 third,
+extern void WorldToMap(s16 first, s16 second, s16 third,
                         s16 *first_output, s16 *second_output,
                         s16 *third_output);
 extern s32 func_08141870(s32 first, s32 second);
@@ -51,7 +51,7 @@ void func_080DBDEC(u8 selector, void **argument, s16 *first_output,
     third_sum = 0;
     for (index = 0; index < count; index++) {
         CoordinateObject080DBDEC *object = list[index];
-        func_0801C918(object->x, object->y, object->z,
+        WorldToMap(object->x, object->y, object->z,
                      &first, &second, &third);
         first_sum += first;
         second_sum += second;

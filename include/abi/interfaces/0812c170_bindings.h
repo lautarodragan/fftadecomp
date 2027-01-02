@@ -21,11 +21,11 @@
 #define SaveCall_1443FC RetailCopyBytes
 #define SaveCall_121B64 EntityHelper_08121B64
 #define SaveCall_121B78 EntityHelper_08121B78
-#define SaveCall_1174C SceneTaskDependency_0001174C
-#define SaveCall_11860 CoreMutationDependency_00011860
+#define SaveCall_1174C StartDialog
+#define SaveCall_11860 UpdateDialog
 #define SaveCall_141540 PlayNameEditorSound
-#define SaveCall_13364 sub_08013364
-#define SaveCall_11B30 IT01_Message
+#define SaveCall_13364 ContinueDialog
+#define SaveCall_11B30 ChangeDialogText
 
 u32 ReadDecodedGameImage(u8 slot, u8 *image);
 u32 WriteEncodedGameImage(u8 slot, u8 *image);
@@ -50,10 +50,10 @@ void SaveCall_33C8(u32 mode);
 void SaveCall_1443FC(void *destination, const void *source, u32 size);
 u8 *SaveCall_121B64(u32 kind);
 void SaveCall_121B78(u8 *window);
-void SaveCall_1DB78(void);
+void StopBackdrop(void);
 void SaveCall_1174C(u8 *window, u32 mode, u32 text, u8 *argument,
                    u8 *palette, u32 x, u32 y, u32 width, u32 height, u32 tile);
-void SaveCall_1339C(u32 mode);
+void SetDialogConfirmKeys(u32 mode);
 u32 SaveCall_11860(void);
 void SaveCall_141540(u32 sound);
 void SaveCall_13364(void);

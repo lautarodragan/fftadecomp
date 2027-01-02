@@ -6,7 +6,7 @@ union ControllerState {
  struct {u16 current;u16 depth;u16 stack[1];} navigation;
  struct {u8 unknown00[77];u8 mode;u8 unknown4e[3];u8 pending;u8 unknown52[2];u32 flags;u8 unknown58[12];u16 signature;u16 value;} dispatch;
 };
-extern struct TransactionRecord transaction;
+extern struct TransactionRecord gTextContext;
 extern struct SceneStatus scene_status;
 extern union ControllerState *controller;
 extern void StopCurrentAudioSequence(void);
@@ -15,7 +15,7 @@ typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 void BeginSceneSelectionMode11(void)
 {
     union ControllerState *state;
-    transaction.selector=25;
+    gTextContext.selector=25;
     controller->dispatch.mode=11;
     controller->dispatch.signature=0x9005;
     controller->dispatch.value=0x1238;

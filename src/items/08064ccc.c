@@ -19,8 +19,8 @@ extern void ReleaseOwnedBuffer(void *);
 extern void WriteSaveByte(u16,u8);
 extern void ResetSceneHardware(void);
 extern void *Allocate(u32);
-extern void InitializeSceneDisplay(void *,u8,u16,void *,void *,u16,u16,u8,u8,u16);
-extern void SetSceneDisplayFlags(u16);
+extern void StartDialog(void *,u8,u16,void *,void *,u16,u16,u8,u8,u16);
+extern void SetDialogConfirmKeys(u16);
 extern void SetSceneDisplayBounds(u8,u8,u8,u8);
 typedef char LiveSaveStorage[(sizeof(struct LiveSave)==0x3c2c)?1:-1];
 
@@ -52,8 +52,8 @@ void ResetSelectionAndCreateDisplay(void)
     ResetSceneHardware();
     buffer=Allocate(0xa04);
     controller->display.buffer=buffer;
-    InitializeSceneDisplay(buffer,1,12,graphics_context,palette_context,2,2,24,4,928);
-    SetSceneDisplayFlags(2);
+    StartDialog(buffer,1,12,graphics_context,palette_context,2,2,24,4,928);
+    SetDialogConfirmKeys(2);
     SetSceneDisplayBounds(2,2,26,6);
     controller->navigation.depth=1;
     controller->navigation.first=1;

@@ -47,8 +47,8 @@ extern void *func_0808A268(s32 index, u8 mode,
     u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_08016344(u16 *, u8, u8, u16, u8, u16, u8);
-extern void func_08016560(u16 *, u8, u8, u16, u8, u16, u8);
+extern void DrawWindowBorder(u16 *, u8, u8, u16, u8, u16, u8);
+extern void FillWindow(u16 *, u8, u8, u16, u8, u16, u8);
 extern void func_0814186C(const void *, void *, u32);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B858(s32 index, u16 *destination, u16 tile, u16 count);
@@ -79,8 +79,8 @@ void func_0807C144(u32 x)
     data_030009E0[8].field_4b = 4;
     func_0808B858(8, func_0808B8E4(8, 1, 0, 2), 0, 12);
     func_0808B858(8, func_0808B8E4(8, 1, 0, 4), 0, 12);
-    func_08016344(data_030009E0[8].second_plane,
+    DrawWindowBorder(data_030009E0[8].second_plane,
         data_030009E0[8].width - 2, data_030009E0[8].height - 2,
         0xc0, data_030009E0[8].width, 5, 12);
-    func_08016560(data_030009E0[8].first_plane, 10, 5, 0xc0, 12, 1, 12);
+    FillWindow(data_030009E0[8].first_plane, 10, 5, 0xc0, 12, 1, 12);
 }

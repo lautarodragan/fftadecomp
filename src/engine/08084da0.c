@@ -136,21 +136,21 @@ extern u8 func_080846B0(u32 index, u16 mask);
    0x080850E6, no narrowing), so the result is a full word here. */
 extern s32 func_08084C98(s32 index, u32 refresh);
 extern void func_080812E8(u32 context, void *control, s32 enabled);
-extern void func_08017424(State08017424 *state, u32 value_00, u32 value_04,
+extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
-extern void func_08016C90(State08017424 *state, u8 mode);
+extern void OpenWindow(State08017424 *state, u8 mode);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u16 func_08017B68(List08084DA0 *list, u32 row);
-extern u16 func_08017B50(List08084DA0 *list);
-extern void func_08017AF4(List08084DA0 *list, s8 row, u8 mode);
-extern void func_08017508(State08017424 *panel, u8 mode);
-extern void func_08017D18(void *control, u8 flags);
-extern void func_08017E28(void *control);
-extern u8 func_08017180(State08017424 *panel);
-extern void func_08019A8C(void *data, u16 index, void *first, void *second);
-extern u16 func_08011860(void);
+extern u16 GetListIndex(List08084DA0 *list, u32 row);
+extern u16 CountVisibleListRows(List08084DA0 *list);
+extern void SetListRowPalette(List08084DA0 *list, s8 row, u8 mode);
+extern void CloseWindow(State08017424 *panel, u8 mode);
+extern void SetListCursorFlags(void *control, u8 flags);
+extern void UpdateScrollArrowFlags(void *control);
+extern u8 UpdateWindow(State08017424 *panel);
+extern void OpenHelpDialog(void *data, u16 index, void *first, void *second);
+extern u16 UpdateDialog(void);
 
 /* An inlined copy of func_08085450 (src/08085450.c) that walks the output
    with a cursor; this text compiles func_08085450 byte for byte as well.
@@ -203,11 +203,11 @@ static inline void inlined_080853A0(u32 index, State08017424 *state,
         descriptor.y = y;
     }
     enabled = 1;
-    func_08017424(state, data_03002818->records[index].field_14,
+    InitializeWindow(state, data_03002818->records[index].field_14,
                  data_03002818->records[index].field_2C,
                  descriptor.x, descriptor.y, descriptor.width, descriptor.height,
                  descriptor.flags, data_030009E0[selection].field_28, 5, enabled, 12);
-    func_08016C90(state, descriptor.mode);
+    OpenWindow(state, descriptor.mode);
 }
 
 int func_08084DA0(u32 index, u16 mask)
@@ -233,12 +233,12 @@ int func_08084DA0(u32 index, u16 mask)
                          data_03002818->records[index].table);
         inlined_080430CC(&data_03002818->records[index].menu.list);
         func_08084C98(index, 1);
-        func_08017B68(&data_03002818->records[index].menu.list,
+        GetListIndex(&data_03002818->records[index].menu.list,
                       (s8)(&data_03002818->records[index].menu.cursor)->row);
-        count = func_08017B50(&data_03002818->records[index].menu.list);
+        count = CountVisibleListRows(&data_03002818->records[index].menu.list);
         for (row = 0; row < count; row++)
-            func_08017AF4(&data_03002818->records[index].menu.list, row, 12);
-        func_08017AF4(&data_03002818->records[index].menu.list,
+            SetListRowPalette(&data_03002818->records[index].menu.list, row, 12);
+        SetListRowPalette(&data_03002818->records[index].menu.list,
                       (&data_03002818->records[index].menu.cursor)->row, 11);
         inlined_0808537C(data_03002818->records[index].object_id,
                          &data_03002818->records[index].menu, 1);
@@ -247,14 +247,14 @@ int func_08084DA0(u32 index, u16 mask)
     }
     case 3:
         if (func_08084C98(index, 0))
-            func_08017AF4(&data_03002818->records[index].menu.list,
+            SetListRowPalette(&data_03002818->records[index].menu.list,
                           (&data_03002818->records[index].menu.cursor)->row, 11);
         data_03002818->records[index].state = 6;
         break;
     case 1:
         data_03002818->delay += 3;
         if (func_08084C98(index, 1))
-            func_08017AF4(&data_03002818->records[index].menu.list,
+            SetListRowPalette(&data_03002818->records[index].menu.list,
                           (&data_03002818->records[index].menu.cursor)->row, 11);
         data_03002818->records[index].state = 6;
         break;
@@ -264,7 +264,7 @@ int func_08084DA0(u32 index, u16 mask)
                          &data_03002818->records[index].menu, 1);
         break;
     case 7:
-        func_08017E28(data_03002818->records[index].menu.settings);
+        UpdateScrollArrowFlags(data_03002818->records[index].menu.settings);
         if (!data_03002818->delay)
             inlined_0808537C(data_03002818->records[index].object_id,
                              &data_03002818->records[index].menu, 1);
@@ -272,15 +272,15 @@ int func_08084DA0(u32 index, u16 mask)
         break;
     case 8:
         data_03002818->records[index].cancel = 0xFF;
-        func_08017508(&data_03002818->records[index].menu.panel, 16);
-        func_08017D18(&data_03002818->records[index].menu.cursor, 0);
-        func_08017D18(data_03002818->records[index].menu.settings, 0);
+        CloseWindow(&data_03002818->records[index].menu.panel, 16);
+        SetListCursorFlags(&data_03002818->records[index].menu.cursor, 0);
+        SetListCursorFlags(data_03002818->records[index].menu.settings, 0);
         data_03002818->records[index].flag = 0;
         data_03002818->records[index].state = 9;
         /* fall through: case 9's block (0x0808521A) follows this store
            (0x08085216) with no branch. */
     case 9:
-        if (func_08017180(&data_03002818->records[index].menu.panel))
+        if (UpdateWindow(&data_03002818->records[index].menu.panel))
             data_03002818->records[index].state = 0xFF;
         break;
     case 10:
@@ -289,12 +289,12 @@ int func_08084DA0(u32 index, u16 mask)
         data_03002818->unknown_043B = data_03002818->unknown_043A;
         data_03002818->unknown_0C0C = 0;
         data_03002818->unknown_043A = 3;
-        func_08019A8C(data_02003CB0, data_03002818->records[index].value,
+        OpenHelpDialog(data_02003CB0, data_03002818->records[index].value,
                       data_03000990, data_03000E80);
         data_03002818->records[index].state = 11;
         break;
     case 11:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->delay = 10;
             data_03002818->unknown_043A = data_03002818->unknown_043B;
             data_03002818->unknown_1D04 = data_03002818->unknown_042A;

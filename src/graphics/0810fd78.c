@@ -71,14 +71,14 @@ extern u32 func_080035A8(u8);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u8);
-extern void func_0801121C(void *, s16);
+extern void SetSpriteRepeatCount(void *, s16);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4774(void *);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
 extern void func_080107D4(void *, s16, s16, u8);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 
 u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
 {
@@ -121,7 +121,7 @@ u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
         payload->velocity = 0x2E666;
         payload->sprite = func_080D5CC0(data_08501D1C, 0, 120, payload->y,
                                         0x398, 6, 0, 0);
-        func_0801121C(payload->sprite, -1);
+        SetSpriteRepeatCount(payload->sprite, -1);
         payload->counter = 20;
         descriptor->phase++;
         break;
@@ -223,7 +223,7 @@ u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
         if (++payload->counter == 0xB8)
             *payload->status = 5;
         if (func_080E0690(&payload->drop)) {
-            func_08011428(payload->sprite);
+            RemoveSprite(payload->sprite);
             payload->sprite = 0;
             descriptor->phase = 2;
         }

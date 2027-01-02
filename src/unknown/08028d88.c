@@ -14,10 +14,10 @@ struct ManagedSelectionWorkspace {
     u8 saved_input_mode;
 };
 struct BattleModeRecord;
-extern u32 PollManagedSelectionTransition(void);
+extern u32 UpdateDialog(void);
 extern void RestoreManagedBattleRecordMode(struct BattleModeRecord *, u8);
-extern void RestoreManagedWidgetMode(struct ManagedWidget *, u8);
-extern void RefreshManagedWidget(struct ManagedWidget *);
+extern void SetListCursorFlags(struct ManagedWidget *, u8);
+extern void UpdateScrollArrowFlags(struct ManagedWidget *);
 extern void WriteManagedEffectByte(u8);
 
 u32 FinishManagedSelectionTransitionIfReady(void *state)
@@ -29,17 +29,17 @@ u32 FinishManagedSelectionTransitionIfReady(void *state)
 
     primary = (struct ManagedWidget *)((u32)state + 88);
     secondary = (struct ManagedWidget *)((u32)state + 108);
-    if ((u16)PollManagedSelectionTransition() == 0)
+    if ((u16)UpdateDialog() == 0)
         return 0;
     /* Retail materializes the first argument before the shared cell address. */
     mode_record = (struct BattleModeRecord *)ADDRESS_0200F3AC;
     workspace = (struct ManagedSelectionWorkspace **)ADDRESS_0200F438;
     RestoreManagedBattleRecordMode(mode_record,
                                   (*workspace)->saved_input_mode);
-    RestoreManagedWidgetMode(primary, (*workspace)->saved_primary_mode);
+    SetListCursorFlags(primary, (*workspace)->saved_primary_mode);
     if (secondary != 0) {
         secondary->flags &= 191;
-        RefreshManagedWidget(secondary);
+        UpdateScrollArrowFlags(secondary);
     }
     WriteManagedEffectByte(0);
     return 1;

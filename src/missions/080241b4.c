@@ -44,16 +44,16 @@ u32 StepSceneSuspendResumeTransitions(void)
  switch(gScene.state) {
  case SCENE_TRANSITION_RETURN_254:return 254;
  case SCENE_TRANSITION_INITIALIZE_AND_REGISTER_SLOT3:
-  InitializeScene(ReadSave(7),0);RegisterTask(&gTasks,3,CallbackA);gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR;break;
+  SelectMap(ReadSave(7),0);RegisterTask(&gTasks,3,UpdateMap);gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR;break;
  case SCENE_TRANSITION_WAIT_CONTEXT_BIT15_CLEAR:
-  if(!PollEnter()) break;
-  BeginEnter();GetChoices(&first_display_mask_index,&second_display_mask_index);
-  if(PollPrimary()) {
+  if(!IsMapLoaded()) break;
+  StartBackdrop();GetMapBackgrounds(&first_display_mask_index,&second_display_mask_index);
+  if(HasFrontMapLayer()) {
    u32 mask=ChoiceMask(first_display_mask_index);
    u32 merged=gDisplayFlags|mask;
    gDisplayFlags=merged;
   }
-  if(PollSecondary()) {
+  if(HasBackMapLayer()) {
    u32 mask=ChoiceMask(second_display_mask_index);
    u32 merged=gDisplayFlags|mask;
    gDisplayFlags=merged;
@@ -64,10 +64,10 @@ u32 StepSceneSuspendResumeTransitions(void)
    gDisplayFlags=merged_control;
   }
   SetMode(6);gKeys.flags|=1;gScene.state=14;break;
- case SCENE_TRANSITION_SET_CONTEXT_BIT14:BeginExit();gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET;break;
+ case SCENE_TRANSITION_SET_CONTEXT_BIT14:CloseMap();gScene.state=SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET;break;
  case SCENE_TRANSITION_WAIT_CONTEXT_BIT13_SET:
-  if(!PollExit()) break;
-  FinishExit();if(gScene.return_early) gScene.state=SCENE_TRANSITION_RETURN_254;else gScene.state=14;break;
+  if(!IsMapClosed()) break;
+  StopBackdrop();if(gScene.return_early) gScene.state=SCENE_TRANSITION_RETURN_254;else gScene.state=14;break;
  case SCENE_TRANSITION_WAIT_BRIGHTNESS15_TO_STATE0:if(PollTransition(15)) gScene.state=0;break;
  case SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_EXIT:if(PollTransition(16)) gScene.state=SCENE_TRANSITION_SET_CONTEXT_BIT14;break;
  case SCENE_TRANSITION_REQUEST_BRIGHTNESS16_EXIT:gScene.return_early=1;SetTransition(16,16);gScene.state=SCENE_TRANSITION_WAIT_BRIGHTNESS16_BEFORE_EXIT;break;
@@ -86,7 +86,7 @@ u32 StepSceneSuspendResumeTransitions(void)
   ResetNode(GetActor());PrepareAssets();gScene.state=SCENE_TRANSITION_WAIT_RESET_RESOURCES_READY;break;
  case SCENE_TRANSITION_WAIT_RESET_RESOURCES_READY:
   ResetNode(GetActor());if(!PollAssets()) break;
-  ClearAssets();FinishAssets();
+  StartBackdrop();FinishAssets();
   if(gPending) {
    node=FindNode(GetActor(),gPending);
    if(node)ApplyNode(node,10,node->direction,0);

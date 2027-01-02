@@ -75,12 +75,12 @@ typedef struct {
 
 extern InputState data_03000000;
 extern MenuState *data_03002818;
-extern u16 func_08017B68(MenuList *list, u32 row);
-extern u16 func_08017B50(MenuList *list);
-extern u8 func_08017A90(MenuList *list, u16 direction);
+extern u16 GetListIndex(MenuList *list, u32 row);
+extern u16 CountVisibleListRows(MenuList *list);
+extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void func_08080F68(MenuList *list, s8 row, u8 mode, u8 style);
 extern void func_0807BCD8(u8 kind);
-extern void func_08017E28(void *control);
+extern void UpdateScrollArrowFlags(void *control);
 extern void func_08141540(u16 song_id);
 extern void func_080837AC(u32 index, u8 direction, s8 row, u8 refresh);
 
@@ -105,7 +105,7 @@ u8 CoreScene34_00083C08(u32 index)
         return 6;
     }
     if (data_03000000.pressed == 4) {
-        u16 selected = func_08017B68(&data_03002818->records[index].list,
+        u16 selected = GetListIndex(&data_03002818->records[index].list,
             SignedCursorRow(&data_03002818->records[index].cursor));
         MenuSlot *slot = (MenuSlot *)((u8 *)data_03002818 + index * sizeof(MenuRecord));
         EntryTable *table = data_03002818->records[index].primary;
@@ -144,7 +144,7 @@ u8 CoreScene34_00083C08(u32 index)
                     else
                         slot->record.list.offset = offset + page - (offset + page * 2 - count);
                     func_08141540(109);
-                    func_08017E28(data_03002818->records[index].settings);
+                    UpdateScrollArrowFlags(data_03002818->records[index].settings);
                     return 4;
                 } else {
                     if (page > count)
@@ -156,14 +156,14 @@ u8 CoreScene34_00083C08(u32 index)
         }
         if (data_03002818->preview_enabled) {
             EntryTable *table = data_03002818->records[index].secondary;
-            u16 selected = func_08017B68(&data_03002818->records[index].list, (s8)next);
+            u16 selected = GetListIndex(&data_03002818->records[index].list, (s8)next);
             func_0807BCD8(table->entries[selected].preview_kind);
         }
-        if ((s8)next < func_08017B50(&data_03002818->records[index].list)) {
+        if ((s8)next < CountVisibleListRows(&data_03002818->records[index].list)) {
             func_08141540(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 128, (s8)next, 0);
-        } else if (func_08017A90(&data_03002818->records[index].list, 128)) {
+        } else if (CanScrollList(&data_03002818->records[index].list, 128)) {
             func_08141540(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 128, (s8)next, 1);
@@ -188,20 +188,20 @@ u8 CoreScene34_00083C08(u32 index)
                 else
                     slot->record.list.offset = 0;
                 func_08141540(109);
-                func_08017E28(data_03002818->records[index].settings);
+                UpdateScrollArrowFlags(data_03002818->records[index].settings);
                 return 4;
             }
         }
         if (data_03002818->preview_enabled) {
             EntryTable *table = data_03002818->records[index].secondary;
-            u16 selected = func_08017B68(&data_03002818->records[index].list, (s8)next);
+            u16 selected = GetListIndex(&data_03002818->records[index].list, (s8)next);
             func_0807BCD8(table->entries[selected].preview_kind);
         }
         if ((s8)next >= 0) {
             func_08141540(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 64, (s8)next, 0);
-        } else if (func_08017A90(&data_03002818->records[index].list, 64)) {
+        } else if (CanScrollList(&data_03002818->records[index].list, 64)) {
             func_08141540(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 64, (s8)next, 1);

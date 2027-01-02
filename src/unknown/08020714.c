@@ -13,7 +13,7 @@ typedef struct {
     u8 busy;
 } State08020714;
 
-extern State08020714 g_state_02007F40;
+extern State08020714 gMapView;
 
 /* 0x08020714 - 32 bytes.
  */
@@ -21,7 +21,7 @@ u8 func_08020714(void)
 {
     u8 ready = 0;
 
-    if (g_state_02007F40.busy == 0)
+    if (gMapView.busy == 0)
         ready = 1;
     return ready;
 }

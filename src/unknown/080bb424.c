@@ -38,7 +38,7 @@ typedef struct State080BB424 {
 extern const u8 data_08394648[];
 extern void func_080BB370(Entry080BB424 *);
 extern void func_08007AD0(Motion080BB424 *);
-extern void func_0801C984(s16, s16, s16, s16 *, s16 *);
+extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
 extern void func_080018A0(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, s16, s16, u16, u32);
 
@@ -64,7 +64,7 @@ u32 func_080BB424(State080BB424 *state)
             s16 x;
             s16 y;
 
-            func_0801C984(entry->x, entry->z, entry->y, &x, &y);
+            WorldToScreen(entry->x, entry->z, entry->y, &x, &y);
             func_080018A0(data_08394648, x, y, 1, 0, 0, 0, 0, 6,
                           0xC0, 0xC0, entry->angle << 8, 1);
         }

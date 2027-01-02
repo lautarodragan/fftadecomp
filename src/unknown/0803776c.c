@@ -3,7 +3,7 @@ extern u8 NativeIconTileScratch[];
 extern u8 *NativeIconTextRoot;
 extern void LoadNativeIconTile(u8 *,u8) asm("RetailCall_080cb9b0");
 extern void CopyNativeIconHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
-extern u32 RenderNativeIconText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 void RenderNativeIconTilemapAndText(u8 *,u16 *,u32,const u8 *,u32,u32) asm("CoreRegion_0003776C");
 void RenderNativeIconTilemapAndText(u8 *buffer,u16 *tilemap,u32 icon_id,const u8 *text,u32 initial_tile,u32 stride)
 {
@@ -22,5 +22,5 @@ void RenderNativeIconTilemapAndText(u8 *buffer,u16 *tilemap,u32 icon_id,const u8
     CopyNativeIconHalfwords(scratch,buffer,64);
     context=NativeIconTextRoot+3148;
     buffer += 128;
-    RenderNativeIconText(context,(u32)buffer,text,0,1);
+    DrawTextLine(context,(u32)buffer,text,0,1);
 }

@@ -3,7 +3,7 @@ extern const u8 *const UnitMenuLabels[];
 extern u8 *SceneDisplayRoot;
 extern u16 *GetWindowCell(u32,u32,u32,u32);
 extern void DrawWindowTileRun(u32,u16 *,u32,u32,u32);
-extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
+extern void DrawTextLine(u8 *,u8 *,const u8 *,u32,u32);
 
 #define DRAW_LABEL(label, style) do {                  \
     u16 *row;                                          \
@@ -17,7 +17,7 @@ extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
     DrawWindowTileRun(4,row,tile,10,0xC000);           \
     font = SceneDisplayRoot+0x68C;                     \
     destination = (u8 *)0x0600BA60;                    \
-    DrawUnitMenuLabel(font,destination,label,style,1); \
+    DrawTextLine(font,destination,label,style,1); \
 } while (0)
 
 void RefreshUnitByte6LabelStyle(u8 *unit) __asm__("CoreScene34_000750D8");

@@ -8,10 +8,10 @@ struct NativeShopItemWidget {
 struct NativeShopItemRecord { u16 text_index; u8 unknown02[30]; };
 extern const struct NativeShopItemRecord gNativeShopItemRecords[];
 extern const u8 *const gNativeShopItemText[];
-extern void ClearNativeShopItemText(void *,u16);
+extern void ClearTextTiles(void *,u16);
 extern void LoadNativeShopItemIcon(u8 *,u16);
 extern void CopyNativeShopItemIcon(const void *,void *,u32);
-extern u32 DrawNativeShopItemText(void *,void *,const u8 *,u32,u32);
+extern u32 DrawTextLine(void *,void *,const u8 *,u32,u32);
 extern u32 ReadNativeShopItemPalette(u16);
 
 void RebuildNativeShopItemStrip(void *,struct NativeShopItemWidget *,
@@ -30,9 +30,9 @@ void RebuildNativeShopItemStrip(void *text_context,struct NativeShopItemWidget *
     }
     LoadNativeShopItemIcon(icon_graphic,item_id);
     pixels = destination->pixels + tile_base * 32;
-    ClearNativeShopItemText(pixels,26);
+    ClearTextTiles(pixels,26);
     CopyNativeShopItemIcon(icon_graphic,pixels,64);
-    DrawNativeShopItemText(text_context,pixels + 128,
+    DrawTextLine(text_context,pixels + 128,
                           gNativeShopItemText[gNativeShopItemRecords[item_id].text_index],0,1);
     for (i = 0; i < 2; i++) {
         destination->tilemap[position + i] =

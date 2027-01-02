@@ -42,11 +42,11 @@ extern void FillAbilityMenuRow(u32 index, u16 *cell, u32 value, u32 count);
 extern void ConfigureAbilityMenuGroup(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void CpuSetAbilityMenu(const void *source, void *destination, u32 control);
 extern void BuildAbilityMenuContents(u32,void *,u32,u32,u32,u32);
-extern void ConfigureAbilityMenuSurface(u16 *destination, u8 width, u8 height,
+extern void DrawWindowBorder(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern void ConfigureAbilityMenuFrame(u16 *destination, u8 width, u8 height,
+extern void FillWindow(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern u32 ReadAbilityMenuTitle(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void DrawAbilityMenuTitle(u16 value, u16 *destination, u32 count, u16 step);
 
 void CoreScene34_0007DC24(u32 mode)
@@ -78,10 +78,10 @@ void CoreScene34_0007DC24(u32 mode)
     if (mode == 0)
         BuildAbilityMenuContents(0, gAbilityMenuOwner->content, 5, 0, 0, 0);
 
-    ConfigureAbilityMenuSurface(gAbilityMenuDisplay[5].second_plane,
+    DrawWindowBorder(gAbilityMenuDisplay[5].second_plane,
         gAbilityMenuDisplay[5].stride, gAbilityMenuDisplay[5].height,
         0xC0, gAbilityMenuDisplay[5].stride, 5, 12);
-    ConfigureAbilityMenuFrame(gAbilityMenuDisplay[5].first_plane, 14, 13, 0xC0, 14, 1, 12);
+    FillWindow(gAbilityMenuDisplay[5].first_plane, 14, 13, 0xC0, 14, 1, 12);
     DrawAbilityMenuTitle(0xC044, ResolveAbilityMenuTilemap(5, 1, 1, 1),
-        ReadAbilityMenuTitle(title_work, 0x44, 4), 1);
+        LoadWindowLabelTiles(title_work, 0x44, 4), 1);
 }

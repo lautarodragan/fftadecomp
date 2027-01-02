@@ -40,6 +40,6 @@ extern s16 PollDefinitionChooser(void);
 extern u8 ReadDefinitionChoiceResult(void);
 extern s16 ReadDefinitionSelectedIndex(void);
 extern u32 CancelDefinitionChoice(void);
-extern void OpenDefinitionDialog(void*,u8,u16,void*,void*,u16,u16,u8,u8,u16);
-extern u32 PollDefinitionDialog(void);
+extern void StartDialog(void*,u8,u16,void*,void*,u16,u16,u8,u8,u16);
+extern u32 UpdateDialog(void);
 extern void UnlockDefinitionProgressFlag(const u8*);

@@ -48,7 +48,7 @@ extern TileWindow data_030009E0[];
 extern s32 func_08049E10(void *, u8);
 extern void func_08049C24(u32, u32, u32);
 extern u16 *func_0808B8E4(u32, u32, u32, u32);
-extern u32 func_08018524(void *, u16, u8);
+extern u32 LoadWindowLabelTiles(void *, u16, u8);
 extern void func_08035678(u16, u16 *, u32, u16);
 extern u32 func_08040388(u32, u16);
 extern u32 func_0808A604(u32, u16);
@@ -68,7 +68,7 @@ void func_08049FB4(u32 index)
         else
             func_08049C24(index, (count % 7) * 2 + 3, 0);
         func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
-                      func_08018524(text, 62, 10), 1);
+                      LoadWindowLabelTiles(text, 62, 10), 1);
         data_0201F534 = 1;
         g_state_03002810->records[index].panel_phase = 3;
         break;

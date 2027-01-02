@@ -19,7 +19,7 @@ typedef char PreviewPoolOffset[(u32)&((struct NativeRecordPreviewWindow *)0)->po
 typedef char PreviewGroupOffset[(u32)&((struct NativeRecordPreviewWindow *)0)->group == 128 ? 1 : -1];
 typedef char PreviewPhaseOffset[(u32)&((struct NativeRecordPreviewWindow *)0)->phase == 0x1089 ? 1 : -1];
 
-extern u32 RefreshPreviewWindowFrame(void *);
+extern u32 UpdateWindow(void *);
 extern void *InitializePreviewPool(void *, u32);
 extern void *CreatePreviewOwner(void *, u16, u16, u16, u16);
 extern void (*const ClearPreviewWord)(void *, u32);
@@ -33,7 +33,7 @@ extern void AdvancePreviewOwner(void *);
 extern u16 ReadPreviewSelectorValue(u32);
 extern void DrawPreviewRecord(void *, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void DrawPreviewSpriteList(const u8 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-extern void SetPreviewWindowMode(void *, u32);
+extern void CloseWindow(void *, u32);
 
 
 u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *)
@@ -51,7 +51,7 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         u8 *request_address;
         u8 vertical;
 
-        if ((u8)RefreshPreviewWindowFrame(window) == 0)
+        if ((u8)UpdateWindow(window) == 0)
             break;
         pool = InitializePreviewPool(window->pool_storage, 4096);
         window->pool = pool;
@@ -145,11 +145,11 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         break;
     }
     case 2:
-        SetPreviewWindowMode(window, 1);
+        CloseWindow(window, 1);
         window->phase = 3;
         break;
     case 3:
-        if ((u8)RefreshPreviewWindowFrame(window) != 0)
+        if ((u8)UpdateWindow(window) != 0)
             window->phase = 4;
         break;
     case 4:

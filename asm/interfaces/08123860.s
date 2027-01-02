@@ -8,5 +8,3 @@
 .thumb_set CommitStoryUnitPropertyFlags, 0x0802d825
 .global RefreshStoryUnitValues
 .thumb_set RefreshStoryUnitValues, 0x0809a951
-.global gStoryCleanup
-.set gStoryCleanup, 0x020020d0

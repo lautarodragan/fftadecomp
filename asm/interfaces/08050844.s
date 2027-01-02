@@ -8,8 +8,6 @@
 .thumb_set PlaySound, 0x08141541
 .global ResetInputState
 .thumb_set ResetInputState, 0x080023d1
-.global SetCursor
-.thumb_set SetCursor, 0x08017fb1
 .global UpdateSelectionStyle
 .thumb_set UpdateSelectionStyle, 0x08050b9d
 .global gInputState

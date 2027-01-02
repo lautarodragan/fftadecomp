@@ -90,7 +90,7 @@ extern void *func_08005B6C(u32 (*)(), u32, void *, void *);
 extern void func_080DE3BC(void *, u8);
 extern void func_080DBA50(void *);
 extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
-extern u16 func_0801BB0C(s16, s16, u16);
+extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void *func_080D6134(void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
@@ -194,7 +194,7 @@ u32 func_0810BEA0(void *task, Descriptor *descriptor, Payload *payload)
         payload->record_child = func_080DFD8C(data_083A22D0, 1, 4, 0, task);
         for (i = 0; i <= 2; i++)
             payload->status[i] = 2;
-        func_0801BB0C(payload->to.x - 120, payload->to.y - 96, 40);
+        MoveCameraInFrames(payload->to.x - 120, payload->to.y - 96, 40);
         descriptor->phase++;
         break;
     }

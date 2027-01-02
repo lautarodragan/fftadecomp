@@ -4,7 +4,7 @@ struct Scene {u8 prefix,request,flags,gap3[3],substate,gap7[85];void *allocation
 struct PackedMode {u8 value:2;u8 remaining:6;} __attribute__((packed));
 struct GameContext {u8 prefix[179],saved_mode,gap180[0xEF2-180];struct PackedMode mode;};
 extern struct Scene gScene;
-extern struct GameContext gGame;
+extern struct GameContext gTextContext;
 extern void (*gCopyRoutine)(void*,const void*,u32);
 extern u8 gCopyScratch[];
 extern void *AllocateModal(u32);
@@ -23,7 +23,7 @@ u32 AdvanceSavedModeSelection(void)
         break;
     case 1:
         if (TransitionReady()) {
-            gGame.saved_mode=gGame.mode.value;
+            gTextContext.saved_mode=gTextContext.mode.value;
             BeginModal(gScene.allocation);
             gScene.substate=2;
         }
@@ -36,7 +36,7 @@ u32 AdvanceSavedModeSelection(void)
         }
         break;
     case 3:
-        if (gGame.saved_mode!=gGame.mode.value) RebuildBattleState();
+        if (gTextContext.saved_mode!=gTextContext.mode.value) RebuildBattleState();
         gScene.flags=128;
         gScene.request=0;
         return 1;

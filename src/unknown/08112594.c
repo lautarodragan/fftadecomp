@@ -15,7 +15,7 @@ extern void SetLayerY(s32,u32) __asm__("SetLayerY");
 extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("CreateAux");
 extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
-extern void DestroyObject(void *) __asm__("DestroyObject");
+extern void RemoveSprite(void *);
 u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
 {
     switch(event->phase) {
@@ -64,7 +64,7 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
             bothDone=0;
         }
         if(bothDone) {
-            DestroyObject(work->object);
+            RemoveSprite(work->object);
             work->object=0;
             event->phase=2;
         }

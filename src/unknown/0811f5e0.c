@@ -57,7 +57,7 @@ extern void *StartStageSequence(const void *,void *) asm("RetailCall_080d4704");
 extern void StopSceneChild(void *) asm("RetailCall_08005b58");
 extern void *CreateSceneChild(SceneCallback,u32,const SceneEvent *,void *) asm("RetailCall_08005b6c");
 extern s32 PairedTransformChild(void *,SceneEvent *,void *) asm("StageChild_0811F28D");
-extern void *PollStageSprite(void *) asm("RetailCall_08011484");
+extern void *RemoveSpriteIfFinished(void *);
 extern void *PollStageSequence(void *) asm("RetailCall_080d4774");
 extern void *PollStageWindow(void *) asm("RetailCall_080d9b64");
 s32 AdvanceAuthoredSecondStage(void *,SceneEvent *,SecondStageWork *) asm("RemainingBand43_0011F5E0");
@@ -143,7 +143,7 @@ s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *w
         }
         work->tick++;
         if (work->ordinal > 6) {
-            work->sprite = PollStageSprite(work->sprite);
+            work->sprite = RemoveSpriteIfFinished(work->sprite);
             if (!work->sprite) {
                 work->tick = 12;
                 event->state++;

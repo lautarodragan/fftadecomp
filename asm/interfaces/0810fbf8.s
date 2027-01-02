@@ -22,8 +22,6 @@
 .thumb_set PollSequenceChild, 0x080e051d
 .global PollSequenceTimer
 .thumb_set PollSequenceTimer, 0x080dfed9
-.global ReadCurrentCoordinates
-.thumb_set ReadCurrentCoordinates, 0x0801e6f1
 .global ResetSequenceDisplay
 .thumb_set ResetSequenceDisplay, 0x080d38b5
 .global data_083A2D64

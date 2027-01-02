@@ -58,7 +58,7 @@ extern u32 func_080CB2B4(u32 id);
 extern u32 func_080CD95C(Unit *unit);
 extern u32 func_080C95A8(u32 value);
 extern u32 func_080CCD50(u32 id, u32 category);
-extern u32 func_080161BC(const void *text);
+extern u32 GetTextWidthInTiles(const void *text);
 extern u32 func_080269D8(Unit *unit);
 extern u32 func_08026A30(Unit *unit);
 
@@ -87,7 +87,7 @@ void func_08026B90(MenuContext *context, MenuList *list)
             {
                 u32 offset = entry->id * sizeof(ResourceEntry);
                 const ResourceEntry *resource = (const ResourceEntry *)((const u8 *)data_0855187C + offset);
-                width = func_080161BC(g_table_085567F0[resource->name]);
+                width = GetTextWidthInTiles(g_table_085567F0[resource->name]);
             }
             if (width > list->width)
                 list->width = width;
@@ -107,7 +107,7 @@ void func_08026B90(MenuContext *context, MenuList *list)
     {
         u32 offset = entry->id * sizeof(ResourceEntry);
         const ResourceEntry *resource = (const ResourceEntry *)((const u8 *)data_0855187C + offset);
-        width = func_080161BC(g_table_085567F0[resource->name]);
+        width = GetTextWidthInTiles(g_table_085567F0[resource->name]);
     }
     if (width > list->width)
         list->width = width;

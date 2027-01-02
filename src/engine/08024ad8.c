@@ -39,8 +39,8 @@ typedef struct {
 extern u8 g_state_02000000[];
 extern FilteredInput08024AD8 data_0200F3A4;
 extern InputState08024AD8 data_03000000;
-extern u8 func_0801CC7C(u8 column, u8 row);
-extern u8 func_0801CD08(u8 column, u8 row);
+extern u8 IsMapCell(u8 column, u8 row);
+extern u8 GetCellFlags(u8 column, u8 row);
 extern void func_08141540(u32 sound);
 
 /* Whether the cursor may stop on a tile: the tile exists and its flags do
@@ -51,9 +51,9 @@ extern void func_08141540(u32 sound);
  * way (0x0812EA9A-0x0812EAA0), and it takes the cursor's u16 coordinates. */
 static inline u8 tile_is_open(u16 column, u16 row)
 {
-    if (!func_0801CC7C(column, row))
+    if (!IsMapCell(column, row))
         return 0;
-    if (func_0801CD08(column, row) & 8)
+    if (GetCellFlags(column, row) & 8)
         return 0;
     return 1;
 }

@@ -4,8 +4,6 @@
 .thumb_set RetailCall_080035A8, 0x080035a9
 .global RetailCall_080035D0
 .thumb_set RetailCall_080035D0, 0x080035d1
-.global RetailCall_0801C960
-.thumb_set RetailCall_0801C960, 0x0801c961
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C

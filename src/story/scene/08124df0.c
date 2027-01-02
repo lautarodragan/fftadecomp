@@ -22,7 +22,7 @@ typedef struct {
 
 extern const u32 data_08A19D18[];
 extern CoordinateList *func_08121C58(u8);
-extern u8 func_0801CC18(u8, u8);
+extern u8 GetCellHeight(u8, u8);
 
 static inline int read_u16(const u8 *bytes)
 {
@@ -48,7 +48,7 @@ u8 func_08124DF0(u16 index, u8 selection)
     for (i = 0; i < read_u16(record);) {
         entry->x = source[0];
         entry->y = source[1];
-        entry->height = func_0801CC18(entry->x, entry->y);
+        entry->height = GetCellHeight(entry->x, entry->y);
         entry->flags = 0;
         ++i;
         source += 2;

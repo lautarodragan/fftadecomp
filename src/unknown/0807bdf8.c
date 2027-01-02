@@ -38,7 +38,7 @@ extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_08005318(const void *table, void *destination, u32 index, u32 flag);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern s32 func_080C7EA4(const void *unit, u32 field);
-extern void func_08015110(void *state, void *tiles, const void *text, u32 style, u32 spacing);
+extern void DrawTextLine(void *state, void *tiles, const void *text, u32 style, u32 spacing);
 
 void func_0807BDF8(u32 unused, u32 mode)
 {
@@ -87,5 +87,5 @@ void func_0807BDF8(u32 unused, u32 mode)
     func_080C7EA4(data_03002818->unit, 0x22);
     string = g_table_085567F0[text];
     vram = data_0600C820;
-    func_08015110(data_03002818->text_state, vram, string, 0, 1);
+    DrawTextLine(data_03002818->text_state, vram, string, 0, 1);
 }

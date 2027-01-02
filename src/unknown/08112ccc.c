@@ -38,16 +38,16 @@ extern const u8 data_083A37A0[];
 extern const s16 data_083A35C0[];
 
 extern void *func_080D5CC0(const void *, int, int, int, int, int, int, int);
-extern void func_08011058(void *, int);
-extern void func_080110F8(void *, int);
-extern void func_080112E8(void *, int);
+extern void SetSpriteOrder(void *, int);
+extern void SetSpriteAffine(void *, int);
+extern void SetSpriteDoubleSize(void *, int);
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080E064C(struct InterpolationState *);
 extern void func_080107D4(void *, s16, s16, s16);
 extern u8 func_080E0690(struct InterpolationState *);
-extern void func_080112CC(void *, s16, s16, u16);
-extern void func_08011428(void *);
+extern void SetSpriteScale(void *, s16, s16, u16);
+extern void RemoveSprite(void *);
 
 u32 func_08112CCC(void *task, struct Descriptor *descriptor, struct Payload *payload)
 {
@@ -60,9 +60,9 @@ u32 func_08112CCC(void *task, struct Descriptor *descriptor, struct Payload *pay
                                              660, 7, 0, 0);
         payload->second_object = func_080D5CC0(data_08505D4C, 0, 120, 128,
                                               658, 8, 0, 0);
-        func_08011058(payload->first_object, 1);
-        func_080110F8(payload->first_object, 1);
-        func_080112E8(payload->first_object, 1);
+        SetSpriteOrder(payload->first_object, 1);
+        SetSpriteAffine(payload->first_object, 1);
+        SetSpriteDoubleSize(payload->first_object, 1);
         func_080E0608(&payload->motion, -8, 32, 29);
         payload->record_task = func_080DFD8C(data_083A37A0, 1, 4, 0, task);
         descriptor->phase++;
@@ -76,7 +76,7 @@ u32 func_08112CCC(void *task, struct Descriptor *descriptor, struct Payload *pay
         }
         break;
     case 0x102:
-        func_080112CC(payload->first_object, data_083A35C0[payload->index],
+        SetSpriteScale(payload->first_object, data_083A35C0[payload->index],
                      data_083A35C0[payload->index], 0);
         payload->index++;
         if (--payload->counter == 0) {
@@ -87,13 +87,13 @@ u32 func_08112CCC(void *task, struct Descriptor *descriptor, struct Payload *pay
     case 0x103:
         func_080E064C(&payload->motion);
         func_080107D4(payload->first_object, 120, payload->motion.current, 0);
-        func_080112CC(payload->first_object, data_083A35C0[payload->index],
+        SetSpriteScale(payload->first_object, data_083A35C0[payload->index],
                      data_083A35C0[payload->index], 0);
         payload->index++;
         if (func_080E0690(&payload->motion)) {
-            func_08011428(payload->first_object);
+            RemoveSprite(payload->first_object);
             payload->first_object = 0;
-            func_08011428(payload->second_object);
+            RemoveSprite(payload->second_object);
             payload->second_object = 0;
             descriptor->phase++;
         }

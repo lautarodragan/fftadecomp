@@ -47,11 +47,11 @@ extern void ProjectDefinitionRecordPosition(const void *,s16 *,s16 *);
 /* The native entry consumes low halves; this caller passes signed coordinates. */
 extern void *CreatePositionedDefinitionResource(const struct DefinitionResourceHeader *,
                                                int,s16,s16,s16,u16,u8);
-extern void SetDefinitionObjectSortKey(void *,s16);
-extern void SetDefinitionObjectOption(void *,u8);
+extern void SetSpriteOrder(void *,s16);
+extern void SetSpriteFlipX(void *,u8);
 extern TaskNode *CreatePositionedDefinitionTaskAtPoint(s16,s16,int,u8,u32,
                                                       void *,const void *,TaskNode *);
-extern void *PollAndReleaseDefinitionObject(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern TaskNode *PollAndReleasePositionedDefinitionTask(TaskNode *);
 extern void CopyOrFillHalfwords(const void *,void *,u32);
 extern void CopyOrFillFastWords(const void *,void *,u32);
@@ -148,8 +148,8 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
                                               (u16 *)&type_seven_y,(u16 *)&type_seven_z);
             payload->output.resource = CreatePositionedDefinitionResource(
                 &gDefinitionResourceTypeSeven,0,type_seven_x,type_seven_y,type_seven_z,996,6);
-            SetDefinitionObjectSortKey(payload->output.resource,direction_order[(s8)direction]);
-            SetDefinitionObjectOption(payload->output.resource,direction_options[(s8)direction]);
+            SetSpriteOrder(payload->output.resource,direction_order[(s8)direction]);
+            SetSpriteFlipX(payload->output.resource,direction_options[(s8)direction]);
             /* The direction index is dead after the option call.  The original
              * type-seven path defines its state value in that saved R4 now,
              * independently of type seventeen's later R0 definition. */
@@ -187,8 +187,8 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
                 (s16)(type_seventeen_x + resource_offsets.entries[(s8)direction].x),
                 (s16)(type_seventeen_y + resource_offsets.entries[(s8)direction].y),
                 (s16)(type_seventeen_z + resource_offsets.entries[(s8)direction].z),0x3ad,6);
-            SetDefinitionObjectSortKey(payload->output.resource,direction_order[(s8)direction]);
-            SetDefinitionObjectOption(payload->output.resource,direction_options[(s8)direction]);
+            SetSpriteOrder(payload->output.resource,direction_order[(s8)direction]);
+            SetSpriteFlipX(payload->output.resource,direction_options[(s8)direction]);
             /* This path defines a fresh full-word state value in R0 after the
              * option call; it does not inherit type seven's R4 state carrier. */
             event->state = 258;
@@ -200,7 +200,7 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
         break;
     }
     case 258:
-        payload->output.resource = PollAndReleaseDefinitionObject(payload->output.resource);
+        payload->output.resource = RemoveSpriteIfFinished(payload->output.resource);
         if (payload->output.resource != 0)
             break;
         CLEAR_DEFINITION_SHADOWS();

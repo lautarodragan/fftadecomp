@@ -9,7 +9,7 @@ typedef struct { u8 before_fields[0x94]; u16 field_94; u16 field_96; } SceneRunt
 typedef void (*SceneContinuation)(void);
 typedef void (*SceneClearRoutine)(void *destination, u32 byte_count);
 extern SceneSave gSceneSave;
-extern SceneContent gSceneContent;
+extern SceneContent gTextContext;
 extern SceneRuntime gSceneRuntime;
 extern u8 gSceneUnitsToClear[3168];
 extern u32 gSceneObjectCell;

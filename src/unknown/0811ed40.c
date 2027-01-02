@@ -59,7 +59,7 @@ extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void func_080E0608(Motion0811ED40 *, s16, s16, s16);
 extern void func_080E064C(Motion0811ED40 *);
 extern void func_080107D4(void *, s16, s16, u8);
-extern void *func_08011484(void *);
+extern void *RemoveSpriteIfFinished(void *);
 
 u32 func_0811ED40(void *task, Descriptor0811ED40 *descriptor,
                   Payload0811ED40 *payload)
@@ -94,7 +94,7 @@ u32 func_0811ED40(void *task, Descriptor0811ED40 *descriptor,
         func_080E064C(&payload->y_motion);
         func_080107D4(payload->object, payload->x_motion.current,
                       payload->y_motion.current, 0);
-        payload->object = func_08011484(payload->object);
+        payload->object = RemoveSpriteIfFinished(payload->object);
         if (payload->object == 0)
             descriptor->phase = 2;
         break;

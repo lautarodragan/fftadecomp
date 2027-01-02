@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global Call_08017B68
-.thumb_set Call_08017B68, 0x08017b69
-.global Call_08017BE8
-.thumb_set Call_08017BE8, 0x08017be9
 .global Call_08025DC8
 .thumb_set Call_08025DC8, 0x08025dc9
 .global Call_08141540

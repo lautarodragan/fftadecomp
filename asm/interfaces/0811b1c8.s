@@ -2,8 +2,8 @@
 .thumb
 .global RetailCall_08000B68
 .thumb_set RetailCall_08000B68, 0x08000b69
-.global RetailCall_0801B73C
-.thumb_set RetailCall_0801B73C, 0x0801b73d
+.global FillMapRectangle
+.thumb_set FillMapRectangle, 0x0801b73d
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3904

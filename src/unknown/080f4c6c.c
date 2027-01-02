@@ -32,9 +32,9 @@ extern const u8 data_08149D1C[];
 extern const s8 data_08149D20[];
 extern const u8 data_085000D8[];
 extern void *func_080D5E80(const void *, u16, s16, s16, s16, s16, u8);
-extern void func_08011118(void *, u8);
+extern void SetSpriteFlipX(void *, u8);
 extern void func_08010884(void *, u8);
-extern void func_08011058(void *, s16);
+extern void SetSpriteOrder(void *, s16);
 extern void *func_081443FC(void *, const void *, u32);
 extern u8 func_080D5F24(void **, u16);
 
@@ -83,11 +83,11 @@ u32 RemainingBand43_000F4C6C(void *task, Descriptor080F4C6C *descriptor,
                     payload->objects[i] = func_080D5E80(
                         data_085000D8, a[i][payload->index],
                         payload->x, payload->y, payload->width, 0x392, 6);
-                    func_08011118(payload->objects[i], c[payload->index]);
+                    SetSpriteFlipX(payload->objects[i], c[payload->index]);
                     if (b[i][payload->index] == 0)
                         func_08010884(payload->objects[i], 1);
                     else
-                        func_08011058(payload->objects[i], b[i][payload->index]);
+                        SetSpriteOrder(payload->objects[i], b[i][payload->index]);
                 }
             }
             descriptor->phase++;

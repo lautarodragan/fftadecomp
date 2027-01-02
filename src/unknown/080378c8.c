@@ -26,7 +26,7 @@ extern u8 *func_0808B92C(u32 index, u8 *tiles, u32 column, u32 row);
 extern u32 func_080CB9CC(u16 category);
 extern void func_080CB9B0(void *object, u32 value);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08015110(void *context, void *tiles, const void *text,
+extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 
 /* Complete [0x080378C8, 0x080379A8): 224 bytes, 98 instructions. */
@@ -49,6 +49,6 @@ void func_080378C8(u32 index, u8 *tiles, s32 x, s32 y,
     destination = func_0808B92C(index, tiles, x, y);
     func_0814186C(buffer, destination, 0x40);
     destination += 0xC0;
-    func_08015110(g_state_03002810->text_state, destination,
+    DrawTextLine(g_state_03002810->text_state, destination,
                   text, 0, 1);
 }

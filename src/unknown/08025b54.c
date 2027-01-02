@@ -54,13 +54,13 @@ typedef struct {
 extern TileState08025B54 data_030008B0;
 extern MenuState08025B54 *data_0200F438;
 
-u16 func_08017B9C(RowList08025B54 *list, u32 index);
-u16 func_08017B68(RowList08025B54 *list, u32 index);
-void func_08013A88(void *destination, u32 rows);
+u16 GetListRowTile(RowList08025B54 *list, u32 index);
+u16 GetListIndex(RowList08025B54 *list, u32 index);
+void ClearTextTiles(void *destination, u32 rows);
 void *func_08025758(RowState08025B54 *state, s16 index);
-void func_080142DC(void *destination, u16 value, u32 digits);
-void func_08015110(void *state, void *tiles, void *text, u32 style, u32 spacing);
-void func_0801539C(void *state, void *tiles, void *text, u32 style, u32 count);
+void WriteZeroPaddedNumber(void *destination, u16 value, u32 digits);
+void DrawTextLine(void *state, void *tiles, void *text, u32 style, u32 spacing);
+void DrawTextCentered(void *state, void *tiles, void *text, u32 style, u32 count);
 u8 func_080C8240(void *object);
 void func_080CB980(void *resource, u32 id);
 void func_0814186C(void *source, void *destination, u32 count);
@@ -76,15 +76,15 @@ void func_08025B54(RowState08025B54 *state, s8 row)
     u16 index;
     void *text;
 
-    tiles = data_030008B0.tiles + func_08017B9C(list, row) * 32;
-    func_08013A88(tiles, list->height << 1);
-    index = func_08017B68(list, row);
+    tiles = data_030008B0.tiles + GetListRowTile(list, row) * 32;
+    ClearTextTiles(tiles, list->height << 1);
+    index = GetListIndex(list, row);
     text = func_08025758(state, (s16)index);
 
     switch (data_0200F438->mode) {
     case 2:
-        func_080142DC(data_0200F438->number_text, (u16)(index + 1), 2);
-        func_08015110(data_0200F438->text_state, tiles,
+        WriteZeroPaddedNumber(data_0200F438->number_text, (u16)(index + 1), 2);
+        DrawTextLine(data_0200F438->text_state, tiles,
                       data_0200F438->number_text, 0, 1);
         tiles += 0xc0;
         if (func_080C8240(state->entries[index].object))
@@ -106,12 +106,12 @@ void func_08025B54(RowState08025B54 *state, s8 row)
     if (state->available != 0) {
         if (state->available[index] == 0)
             style = 1;
-        func_08015110(data_0200F438->text_state, tiles, text, style, 1);
+        DrawTextLine(data_0200F438->text_state, tiles, text, style, 1);
     } else if (options->flags & 4) {
-        func_0801539C(data_0200F438->text_state, tiles, text, 5,
+        DrawTextCentered(data_0200F438->text_state, tiles, text, 5,
                      (u8)(options->count - 2));
     } else {
-        func_08015110(data_0200F438->text_state, tiles, text, style, 1);
+        DrawTextLine(data_0200F438->text_state, tiles, text, style, 1);
     }
 
     if ((u8)(data_0200F438->mode - 6) <= 2 || data_0200F438->mode == 15)

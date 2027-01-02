@@ -5,7 +5,7 @@
 struct ChoiceState { u16 state, count, continuation[0]; };
 extern struct ChoiceState *gChoiceContext;
 extern void PrepareChoiceText(void *, unsigned int);
-extern void ApplyChoiceTextFlag(unsigned int);
+extern void SetDialogTextSpeed(unsigned int);
 
 void RemainingCore48_000643BC(void)
 {
@@ -17,7 +17,7 @@ void RemainingCore48_000643BC(void)
         PrepareChoiceText(text, message);
     }
     if (*(u32 *)((u8 *)gChoiceContext + 84) & 4)
-        ApplyChoiceTextFlag(4096);
+        SetDialogTextSpeed(4096);
     state = gChoiceContext;
     state->state = state->continuation[--state->count];
 }

@@ -48,12 +48,8 @@
 .thumb_set func_08005B6C, 0x08005b6d
 .global func_080107D4
 .thumb_set func_080107D4, 0x080107d5
-.global func_08011040
-.thumb_set func_08011040, 0x08011041
-.global func_08011428
-.thumb_set func_08011428, 0x08011429
-.global func_0801CAE0
-.thumb_set func_0801CAE0, 0x0801cae1
+.global GetMapPixelBounds
+.thumb_set GetMapPixelBounds, 0x0801cae1
 .global func_080D3904
 .thumb_set func_080D3904, 0x080d3905
 .global func_080D3E9C

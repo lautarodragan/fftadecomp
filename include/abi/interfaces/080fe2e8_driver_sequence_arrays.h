@@ -79,7 +79,7 @@ extern void *CreateSpecialTargetSequence(TargetRecord *, u16, u8, u8, u8, u32, T
 extern void SetActorSequenceState(ActorModel *, u32);
 extern void SetTaskState(TaskNode *, u32);
 extern void StopDriverChannel(void *);
-extern void ConfigureDriverActor(void *, u32);
+extern void SetSpriteVisible(void *, u32);
 extern void ApplySourceTargetStage(void *, void *);
 extern TaskNode *CreateSecondarySequence(const void *, u32, u32, u32, TaskNode *);
 extern TaskNode *PollSequenceTask(TaskNode *);

@@ -40,7 +40,7 @@ typedef struct {
 extern u8 data_0201F4A0[];
 extern const u8 data_084B64A4[];
 extern u8 data_02003CB0[];
-extern u16 func_08013E9C(u8 *destination, const u8 *table,
+extern u16 LoadText(u8 *destination, const u8 *table,
                           u8 *workspace, u16 index, u8 *status, u8 *mode);
 
 void func_0803F650(PanelState *state, u16 index)
@@ -62,7 +62,7 @@ void func_0803F650(PanelState *state, u16 index)
     state->field_17 = 0;
     state->mode = 2;
     text = data_0201F4A0;
-    func_08013E9C(text, data_084B64A4, data_02003CB0, index, 0, 0);
+    LoadText(text, data_084B64A4, data_02003CB0, index, 0, 0);
     segments[0].field_00 = 0;
     segments[0].field_02 = 1;
     segments[0].field_04 = 0;

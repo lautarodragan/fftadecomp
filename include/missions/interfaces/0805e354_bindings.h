@@ -24,6 +24,6 @@ extern u32 ResolveProgressChoiceCode(u8);
 
 struct GameContext {u8 prefix[16],cursor,count;};
 struct KeyState {u16 held,pressed;};
-extern struct GameContext gGameContext;
+extern struct GameContext gTextContext;
 extern struct KeyState gKeys;
-extern void CloseMessage(void),ShowMessage(u8),SetSlotDisplay(u8),SetParticipantSlot(u8),ClearParticipantSlot(u16);
+extern void ContinueDialog(void),ShowMessage(u8),SetSlotDisplay(u8),SetParticipantSlot(u8),ClearParticipantSlot(u16);

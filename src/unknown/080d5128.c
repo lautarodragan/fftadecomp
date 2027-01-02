@@ -62,8 +62,8 @@ typedef struct {
 } State;
 
 extern void func_080107D4(Object *, s16, s16, s16);
-extern void func_0801115C(Object *, u8);
-extern void func_080112A4(Object *, u8);
+extern void SetSpriteVisible(Object *, u8);
+extern void SetSpritePaused(Object *, u8);
 extern void *func_080E077C(s16, s16, s16, s16, s16, s16,
                           u16, u16, s16 *, s16 *, s16 *, void *);
 extern void *func_080E07F8(void *);
@@ -118,7 +118,7 @@ u32 func_080D5128(void *task, Descriptor *descriptor, State *state)
         if (state->follower_count) {
             s16 x, y, z;
             u8 i;
-            func_08011040(state->object->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
+            GetSpritePosition(state->object->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
             for (i = 0; i < state->follower_count; i++) {
                 if (state->x_curve)
                     x = *state->x_curve;
@@ -134,7 +134,7 @@ u32 func_080D5128(void *task, Descriptor *descriptor, State *state)
     case 0x103: {
         s16 x, y, z;
         u8 i;
-        func_08011040(state->object->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
+        GetSpritePosition(state->object->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
         if (state->x_curve)
             x = state->x_curve[state->frame];
         if (state->y_curve)
@@ -148,13 +148,13 @@ u32 func_080D5128(void *task, Descriptor *descriptor, State *state)
                 if (frame < 0)
                     continue;
                 if (frame == 0) {
-                    func_0801115C(state->followers[i].object->object, 1);
-                    func_080112A4(state->followers[i].object->object, 0);
+                    SetSpriteVisible(state->followers[i].object->object, 1);
+                    SetSpritePaused(state->followers[i].object->object, 0);
                 } else if (frame >= state->duration) {
-                    func_0801115C(state->followers[i].object->object, 0);
+                    SetSpriteVisible(state->followers[i].object->object, 0);
                     continue;
                 }
-                func_08011040(state->followers[i].object->object,
+                GetSpritePosition(state->followers[i].object->object,
                               (u16 *)&x, (u16 *)&y, (u16 *)&z);
                 if (state->x_curve)
                     x = state->x_curve[frame];
@@ -167,7 +167,7 @@ u32 func_080D5128(void *task, Descriptor *descriptor, State *state)
         }
         if (++state->frame >= state->duration) {
             if (!(state->flags & 1))
-                func_0801115C(state->object->object, 0);
+                SetSpriteVisible(state->object->object, 0);
             state->status = 3;
             descriptor->phase++;
         }
@@ -186,14 +186,14 @@ u32 func_080D5128(void *task, Descriptor *descriptor, State *state)
                     continue;
                 }
                 if (frame == 0) {
-                    func_0801115C(state->followers[i].object->object, 1);
+                    SetSpriteVisible(state->followers[i].object->object, 1);
                 } else if (frame >= state->duration) {
-                    func_0801115C(state->followers[i].object->object, 0);
+                    SetSpriteVisible(state->followers[i].object->object, 0);
                     continue;
                 }
                 {
                     s16 x, y, z;
-                    func_08011040(state->followers[i].object->object,
+                    GetSpritePosition(state->followers[i].object->object,
                                   (u16 *)&x, (u16 *)&y, (u16 *)&z);
                     if (state->x_curve)
                         x = state->x_curve[frame];

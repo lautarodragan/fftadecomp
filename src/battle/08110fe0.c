@@ -73,7 +73,7 @@ extern void *func_080DFED8(void *);
 extern void *func_08115AE4(void *, u8, void *);
 extern void *func_08115B40(void *);
 extern void func_080D38B4(void);
-extern void func_0801CAE0(s16 *);
+extern void GetMapPixelBounds(s16 *);
 
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
                            u8, u8, u8, u8, void *);
@@ -82,12 +82,12 @@ extern void *func_080D8AEC(void *);
 /* Shared text with src/08112AEC.c and src/08113FEC.c. */
 static inline void get_map_bounds(MapBounds *bounds)
 {
-    func_0801CAE0(bounds->values);
+    GetMapPixelBounds(bounds->values);
 }
 
 /* The map height, or 0x137 when it is 0x138 or more.  Nothing reads the
  * result.  Both ROM functions keep only the compare's operand loads after
- * func_0801CAE0: movs r2, #0x9c; lsls r2, r2, #1; ldrh r1, [r0, #0xa] at
+ * GetMapPixelBounds: movs r2, #0x9c; lsls r2, r2, #1; ldrh r1, [r0, #0xa] at
  * 0x0812096E-0x08120972 (081208C8) and 0x08111122-0x08111126 (08110FE0).
  * Neither compares r1 with r2, branches on them or decrements r2: the else
  * arm leaves no instruction, and both registers are written again before

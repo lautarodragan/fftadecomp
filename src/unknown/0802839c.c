@@ -12,7 +12,7 @@ struct SelectionState {
     u8 controller[116];
     struct SelectionInput input;
 };
-extern u32 PollManagedSelectionInput(void *);
+extern u32 UpdateWindow(void *);
 extern void SetManagedTaskState(struct TaskNode *, u16);
 extern struct TaskNode *GetManagedUnitTaskHandle(u32);
 extern void QueueManagedUnitTaskTransition(struct TaskNode *, u8, u8);
@@ -25,7 +25,7 @@ u32 RouteManagedSelectionResult(struct SelectionState *state)
     s16 result;
 
     input = (struct SelectionInput *)((u8 *)state + 128);
-    if ((u8)PollManagedSelectionInput(state->controller) != 0) {
+    if ((u8)UpdateWindow(state->controller) != 0) {
         owner = state->owner;
         if (owner != 0) {
             result = (*(struct SelectionResult **)ADDRESS_0200F438)->result;

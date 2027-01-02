@@ -19,17 +19,17 @@ typedef struct {
     u8 direction;
 } Record0809C6B8;
 
-extern u8 func_0801CC7C(u8, u8);
-extern u8 func_0801CC18(u8, u8);
+extern u8 IsMapCell(u8, u8);
+extern u8 GetCellHeight(u8, u8);
 extern u32 func_08002804(void);
 extern s32 func_08142950(s32, s32);
 
 static inline s32 height_at(s8 x, s8 y)
 {
     if (x < 0 || y < 0 || x > 15 || y > 15 ||
-        !func_0801CC7C((u8)x, (u8)y))
+        !IsMapCell((u8)x, (u8)y))
         return -1;
-    return func_0801CC18((u8)x, (u8)y);
+    return GetCellHeight((u8)x, (u8)y);
 }
 
 /* Complete [0x0809C6B8, 0x0809C8C8): 528 bytes, 252 instructions. */

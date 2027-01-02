@@ -1,13 +1,13 @@
 typedef unsigned int u32;
 typedef struct MissionRecord MissionRecord;
 typedef struct Unit Unit;
-extern MissionRecord *CurrentMission __asm__("CurrentMission");
+extern MissionRecord *gTextContext;
 extern u32 RetailCall_080cf310(MissionRecord *,Unit *,unsigned char);
 u32 GetMissionOutcomeDispatchValue(Unit *unit) __asm__("CoreRegion30_000614C4");
 u32 GetMissionOutcomeDispatchValue(Unit *unit)
 {
     u32 dispatch_value=0;
-    switch(RetailCall_080cf310(CurrentMission,unit,0)) {
+    switch(RetailCall_080cf310(gTextContext,unit,0)) {
     case 1:
     case 2:
         dispatch_value=24;

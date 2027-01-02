@@ -53,9 +53,9 @@ typedef struct {
 extern MenuRowState *NativeMenuRowRoot;
 extern MenuRowDisplay NativeMenuRowDisplays[];
 extern u32 NativeRowOffset(void *,s8,u16) asm("RetailCall_08037f40");
-extern u32 NativeRowSelection(void *,u32) asm("RetailCall_08017b68");
+extern u32 GetListIndex(void *,u32);
 extern void NativeRowFastFill(const void *,void *,u32) asm("RetailCall_08141868");
-extern u32 NativeRowText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 
 /* A halfword-sized mask, so that the test keeps the flags in their own register. */
 typedef struct __attribute__((packed,aligned(2))) { u16 value; } HalfwordMask;
@@ -78,7 +78,7 @@ void RedrawNativeMenuRow(u32 slot,s8 row)
     destination=NativeMenuRowRoot->records[slot].tiles+row_offset*32;
     zero=0;
     NativeRowFastFill(&zero,destination,0x01000000|(width<<4));
-    selected=(u16)NativeRowSelection(NativeMenuRowRoot->records[slot].list,row);
+    selected=(u16)GetListIndex(NativeMenuRowRoot->records[slot].list,row);
     row_flags=NativeMenuRowRoot->records[slot].flags;
     marker.value=128;
     flags=row_flags->flags;
@@ -99,7 +99,7 @@ void RedrawNativeMenuRow(u32 slot,s8 row)
     }
     string=text->entries[selected].text;
     if(text->entries[selected].disabled==0)
-        NativeRowText(NativeMenuRowRoot->text_state,(u32)destination,string,1,1);
+        DrawTextLine(NativeMenuRowRoot->text_state,(u32)destination,string,1,1);
     else
-        NativeRowText(NativeMenuRowRoot->text_state,(u32)destination,string,0,1);
+        DrawTextLine(NativeMenuRowRoot->text_state,(u32)destination,string,0,1);
 }

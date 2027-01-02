@@ -101,7 +101,7 @@ extern void func_08022854(void *allocation);
 extern u8 *func_080920DC(s32 value);
 extern void *func_08096D7C(void);
 extern Unit *func_0809966C(void *context);
-extern u8 func_0801CC18(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 extern void func_08096F3C(s16 x, s16 y, s16 z);
 extern u32 func_08096F7C(void);
 extern void func_0809209C(void *context);
@@ -183,7 +183,7 @@ u8 func_0808FA98(void *object, u16 first, u16 second)
         if (!state) {
 #endif
             func_08096F3C(state->owner->position->x * 32 + 16,
-                          func_0801CC18(state->owner->position->x,
+                          GetCellHeight(state->owner->position->x,
                                         state->owner->position->z) << 4,
                           state->owner->position->z * 32 + 16);
         } else {

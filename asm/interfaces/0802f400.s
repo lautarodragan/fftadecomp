@@ -20,7 +20,5 @@
 .thumb_set ResetPairWidget_080255FC, 0x080255fd
 .global SceneState
 .set SceneState, 0x0200f390
-.global SetPairCursorDescriptor_08017FA8
-.thumb_set SetPairCursorDescriptor_08017FA8, 0x08017fa9
 .global LoadLawWindowGraphics
 .thumb_set LoadLawWindowGraphics, 0x0802f27d

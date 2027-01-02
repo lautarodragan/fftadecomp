@@ -23,9 +23,9 @@ typedef struct {
 } Object08067CF8;
 
 extern void func_08017FBC(void *, u32);
-extern void func_08017FB0(Cursor08067CF8 *, u8);
+extern void SetListCursorRow(Cursor08067CF8 *, u8);
 extern void func_080676F8(Object08067CF8 *, s16);
-extern void func_08017884(void *, u32, u32);
+extern void ScrollList(void *, u32, u32);
 extern void func_08067E48(Object08067CF8 *, u8, u32);
 extern void func_08066C28(Object08067CF8 *);
 
@@ -40,10 +40,10 @@ void func_08067CF8(Object08067CF8 *object, u8 option, u8 row, u8 refresh)
     func_08017FBC(settings, option);
     selected = row;
     if (!refresh) {
-        func_08017FB0(cursor, (u8)selected);
+        SetListCursorRow(cursor, (u8)selected);
     } else {
         func_080676F8(object, (s8)selected);
-        func_08017884(list, option, 1);
+        ScrollList(list, option, 1);
     }
     func_08067E48(object, cursor->row, 0);
     if (object->owner)

@@ -6,8 +6,6 @@
 .thumb_set IsSelectedContextActive, 0x080cdb3d
 .global MeasureDefinitionValue
 .thumb_set MeasureDefinitionValue, 0x080258c5
-.global MetricFromContent
-.thumb_set MetricFromContent, 0x080161bd
 .global QualifiesRecord
 .thumb_set QualifiesRecord, 0x080cd561
 .global ReadSaveByte

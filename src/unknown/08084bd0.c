@@ -23,7 +23,7 @@ typedef struct {
     u8 unknown_1F;
 } State08084BD0;
 
-extern u16 func_08017B50(State08084BD0 *state);
+extern u16 CountVisibleListRows(State08084BD0 *state);
 extern s32 func_08142950(s32 value, s32 divisor);
 extern void func_0814186C(const void *source, void *destination, u32 count);
 
@@ -56,7 +56,7 @@ void func_08084BD0(void *unknown, State08084BD0 *state)
     }
 
     frame = state->unknown_1A * 2;
-    line_count = func_08017B50(state) * 2;
+    line_count = CountVisibleListRows(state) * 2;
     width = state->unknown_15;
     destination = state->unknown_08;
     count = line_count;

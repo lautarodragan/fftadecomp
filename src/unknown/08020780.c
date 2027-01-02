@@ -4,8 +4,8 @@
  * pool.
  *
  * Returns 1 when the window's rectangle - its x, y and dimensions in tiles,
- * times 8 - overlaps the area that starts at the position func_0801E700
- * reports and has the sizes func_0801E674 and func_0801E680 return, else 0.
+ * times 8 - overlaps the area that starts at the position GetMapTilemapOrigin
+ * reports and has the sizes GetMapTilemapWidth and GetMapTilemapHeight return, else 0.
  */
 
 typedef struct {
@@ -15,9 +15,9 @@ typedef struct {
     u8 y;
 } MapWindow;
 
-extern void func_0801E700(u16 *x, u16 *y);
-extern u32 func_0801E674(void);
-extern u16 func_0801E680(void);
+extern void GetMapTilemapOrigin(u16 *x, u16 *y);
+extern u32 GetMapTilemapWidth(void);
+extern u16 GetMapTilemapHeight(void);
 
 u8 func_08020780(const MapWindow *window)
 {
@@ -30,9 +30,9 @@ u8 func_08020780(const MapWindow *window)
     u16 extent_x;
     u16 extent_y;
 
-    func_0801E700((u16 *)&origin_x, (u16 *)&origin_y);
-    extent_x = func_0801E674();
-    extent_y = func_0801E680();
+    GetMapTilemapOrigin((u16 *)&origin_x, (u16 *)&origin_y);
+    extent_x = GetMapTilemapWidth();
+    extent_y = GetMapTilemapHeight();
     if (x + width > origin_x && x < origin_x + extent_x &&
         y + height > origin_y && y < origin_y + extent_y)
         return 1;

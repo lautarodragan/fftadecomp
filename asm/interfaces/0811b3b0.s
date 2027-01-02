@@ -4,12 +4,10 @@
 .thumb_set RetailCall_080035A8, 0x080035a9
 .global RetailCall_080035D0
 .thumb_set RetailCall_080035D0, 0x080035d1
-.global RetailCall_0801A42C
-.thumb_set RetailCall_0801A42C, 0x0801a42d
-.global RetailCall_0801E1B8
-.thumb_set RetailCall_0801E1B8, 0x0801e1b9
-.global RetailCall_0801E6D4
-.thumb_set RetailCall_0801E6D4, 0x0801e6d5
+.global CopyMapPalette
+.thumb_set CopyMapPalette, 0x0801a42d
+.global GetMapPaletteRange
+.thumb_set GetMapPaletteRange, 0x0801e6d5
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3904

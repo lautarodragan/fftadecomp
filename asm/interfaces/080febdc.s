@@ -6,8 +6,6 @@
 .thumb_set Coordinates, 0x080d6099
 .global Copy
 .thumb_set Copy, 0x081443fd
-.global Destroy
-.thumb_set Destroy, 0x08011429
 .global Path
 .thumb_set Path, 0x080d62cd
 .global Poll
@@ -26,8 +24,6 @@
 .thumb_set Request, 0x080dcfe5
 .global Sequence
 .thumb_set Sequence, 0x080d4705
-.global SetSprite
-.thumb_set SetSprite, 0x0801121d
 .global Sprite
 .thumb_set Sprite, 0x080d5dd5
 .global StartPath

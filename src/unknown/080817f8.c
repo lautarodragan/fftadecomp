@@ -41,7 +41,7 @@ typedef struct {
 
 extern State080817F8 *data_03002818;
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08017D18(Control080817F8 *control, u8 flags);
+extern void SetListCursorFlags(Control080817F8 *control, u8 flags);
 
 static inline void fill16(u16 value, void *destination, u32 size)
 {
@@ -67,7 +67,7 @@ void func_080817F8(u32 slot)
     clear_window(&data_03002818->slots[slot].window);
     /* The ROM loads the global before the slot index for this call only. */
     state = data_03002818;
-    func_08017D18(&state->slots[slot].first, 0);
-    func_08017D18(&data_03002818->slots[slot].second, 0);
+    SetListCursorFlags(&state->slots[slot].first, 0);
+    SetListCursorFlags(&data_03002818->slots[slot].second, 0);
     data_03002818->slots[slot].active = 0;
 }

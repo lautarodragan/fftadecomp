@@ -277,7 +277,7 @@ instruction off, so these three are the whole remaining difference.
 
 ## Lane 12: 0x0801BDBC exact (2026-12-30)
 
-33 -> 0: src/unknown/0801bdbc.c is byte-exact with the pinned agbcc (plain C,
+33 -> 0: src/map/terrain/slide_along_cells.c is byte-exact with the pinned agbcc (plain C,
 2,908 bytes, uncatalogued range). The three residuals closed separately; each
 was confirmed first with the diagnostic agbcc (forced table size / live
 length) and then with the pinned compiler:
@@ -1069,10 +1069,10 @@ loop, and their size and reload counts moved everything after them.
    FIXED_BASE_PLUS_P constant equivalence; a `u8 *const` parameter does not
    help). So the loop stays in the caller and only its body is inline
    (`AddChoice(i, id, sel)`), with the clear and the enumerate call in a
-   second helper (`GetChoices(ids, sel)`).
+   second helper (`GetMapBackgrounds(ids, sel)`).
 3. The selection pointer: the original computes `sp+264` once, stores the
    zero through a copy of it and copies it to ip before the loop for the
-   later call. `sel = &selected; i = 0; count = GetChoices(ids, sel);`
+   later call. `sel = &selected; i = 0; count = GetMapBackgrounds(ids, sel);`
    with `sel` passed to AddChoice (the later call still takes
    `&selected`) gives exactly that, and i shares the zero register with
    the cleared selection. `i = 0` after the call, or `sel` taken after it,
@@ -1111,7 +1111,7 @@ pinned primary is 73. Steps, each measured with the size-independent diff:
    &gRewardControllerAddress` for the whole case and every controller
    access through `*cell` (the cell gets r9, each read a low reload), the
    item_window offset `0x1690 | Zero(*cell)` so cse keeps it in a register
-   (r4 across RenderWindowStep), the y byte read through the variable that
+   (r4 across UpdateWindow), the y byte read through the variable that
    held its offset, the x byte through an inline helper. 213 -> about 425 at
    first, because `state` then lost r8.
 2. GR_LOG showed why: the shared `category` variable (cases 21, 100, 121)
@@ -1141,7 +1141,7 @@ matching constraint). (b) case 121's x read. With `offset += 16` in place
 the instructions are the original's, but the reload rotation after
 FillTiles is three steps behind. A scratch agbcc with `RL_SKIP=<uid>:3` at
 the y-offset reload makes case 121 exact, which places the missing reloads
-between the y-offset reload and UploadWindow's 0x1690 reload. The helper
+between the y-offset reload and InitializeMenuListForWindow's 0x1690 reload. The helper
 form used now trades that for a copy (`adds r0, r4, #0; adds r0, #16`) and
 a reused r4 for 0x1690.
 
@@ -1169,7 +1169,7 @@ and the nopin alternative are gone from `undone/`). From lane 38's 17:
    (with or without Zero), the suffix variable reused for the base.
 2. Case 121's x read: a plain `controller->item_window.x`. Its 0x16A0
    constant is a reload of its own; with the offset pseudo dead after
-   RenderWindowStep the round-robin reaches r4 (r2 and r3 are live), and
+   UpdateWindow the round-robin reaches r4 (r2 and r3 are live), and
    reload_cse's move2add turns `ldr r4, =0x16A0` into `adds r4, #16`
    because r4 still holds 0x1690. That is the original's code and the three
    extra rotation steps lane 38 measured with RL_SKIP. 6 -> 1.

@@ -43,7 +43,7 @@ typedef struct {
 
 extern MenuState *data_0200F428;
 extern EntryState g_state_02000000;
-extern u16 func_08017B68(MenuPanel *panel, u32 index);
+extern u16 GetListIndex(MenuPanel *panel, u32 index);
 extern void func_080593E0(u8 selection);
 extern void func_0805C4BC(u8 identifier, u32 enabled);
 
@@ -51,7 +51,7 @@ extern void func_0805C4BC(u8 identifier, u32 enabled);
 void func_0805AAA8(void)
 {
     MenuControls *controls = &data_0200F428->controls;
-    u16 selection = func_08017B68(&data_0200F428->panel, controls->selection);
+    u16 selection = GetListIndex(&data_0200F428->panel, controls->selection);
 
     func_080593E0(selection);
     data_0200F428->selection = selection;

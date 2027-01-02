@@ -12,7 +12,7 @@ struct InitialProgressionSave {
 extern struct InitialProgressionSave gInitialProgressionSave;
 extern const u8 *const gPrimaryDefaultNames[];
 extern const u8 *const gSecondaryDefaultNames[];
-extern u16 CopyEncodedTextToBuffer(u8 *destination, const u8 *source);
+extern u16 CopyText(u8 *destination, const u8 *source);
 
 #endif
 
@@ -23,6 +23,6 @@ void InitializeProgressionDefaults(void)
 {
     gInitialProgressionSave.field_2190 = 1;
     gInitialProgressionSave.field_2191 = 1;
-    CopyEncodedTextToBuffer(gInitialProgressionSave.primary_name, gPrimaryDefaultNames[2]);
-    CopyEncodedTextToBuffer(gInitialProgressionSave.secondary_name, gSecondaryDefaultNames[0]);
+    CopyText(gInitialProgressionSave.primary_name, gPrimaryDefaultNames[2]);
+    CopyText(gInitialProgressionSave.secondary_name, gSecondaryDefaultNames[0]);
 }

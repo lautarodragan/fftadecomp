@@ -28,12 +28,12 @@ typedef struct {
 
 typedef void (*CursorCallback)(MenuCursor *cursor);
 
-extern void func_08017F04(MenuCursor *cursor);
-extern void func_08017DB4(MenuCursor *cursor, MenuList *list,
+extern void DrawScrollArrows(MenuCursor *cursor);
+extern void InitializeScrollArrows(MenuCursor *cursor, MenuList *list,
                          CursorCallback callback, u32 mode);
-extern s16 func_08017B68(MenuList *list, s8 row);
+extern s16 GetListIndex(MenuList *list, s8 row);
 extern void func_08017FBC(MenuCursor *cursor, u32 amount);
-extern void func_08017E28(MenuCursor *cursor);
+extern void UpdateScrollArrowFlags(MenuCursor *cursor);
 
 /* Complete target: [0x0805C02C, 0x0805C09C), 112 bytes, 49 instructions. */
 void func_0805C02C(MenuState *menu)
@@ -43,12 +43,12 @@ void func_0805C02C(MenuState *menu)
         s16 count;
         s16 i;
 
-        func_08017DB4(&menu->cursor, &menu->list, func_08017F04, 0);
-        count = func_08017B68(&menu->list, menu->list.row);
+        InitializeScrollArrows(&menu->cursor, &menu->list, DrawScrollArrows, 0);
+        count = GetListIndex(&menu->list, menu->list.row);
         for (i = 0; i < count; i++)
         {
             func_08017FBC(&menu->cursor, 0x80);
-            func_08017E28(&menu->cursor);
+            UpdateScrollArrowFlags(&menu->cursor);
         }
     }
 }

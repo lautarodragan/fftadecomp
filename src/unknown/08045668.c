@@ -5,10 +5,10 @@ extern u8 *gNativeDetailContext;
 extern u8 gNativeMenuGraphics[];
 extern u8 gNativeMenuDisplay[];
 extern u8 *ConfigureNativeMenuWindow(u32,u32,void*,void*,void*,void*,void*,void*,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void RenderNativeTextLayout(u16*,u32,u32,u32,u32,u32,u32);
-extern void FillNativeTextRows(u16*,u32,u32,u32,u32,u32,u32);
+extern void DrawWindowBorder(u16*,u32,u32,u32,u32,u32,u32);
+extern void FillWindow(u16*,u32,u32,u32,u32,u32,u32);
 extern u16 *NativeLayerCell(u32,u32,u32,u32);
-extern u32 LoadNativeWindowDescriptorTiles(void*,u16,u32);
+extern u32 LoadWindowLabelTiles(void*,u16,u32);
 extern void WriteSequentialNativeTiles(u32,u16*,u32,u32);
 extern void WriteNativeTilePairs(u32,u16*,u16,u16,u16);
 extern void CopyNativeHalfwords(const void*,void*,u32);
@@ -39,13 +39,13 @@ void InitializeNativeListCaptionWindow(void)
     ConfigureNativeMenuWindow(5,12,resource,header,plane,plane+616,0,0,
         1,9,28,11,1,9,28,11,28,11);
     display=gNativeMenuDisplay;
-    RenderNativeTextLayout(*(u16 **)(display+408),display[420],display[421],
+    DrawWindowBorder(*(u16 **)(display+408),display[420],display[421],
         192,display[420],5,12);
-    FillNativeTextRows(*(u16 **)(display+404),28,11,192,28,1,12);
+    FillWindow(*(u16 **)(display+404),28,11,192,28,1,12);
     initial_tile=0xc03e;
     /* Actual tile definition precedes both cell lookup and descriptor loading. */
     cells=NativeLayerCell(5,1,1,1);
-    tile_count=LoadNativeWindowDescriptorTiles(scratch,62,17);
+    tile_count=LoadWindowLabelTiles(scratch,62,17);
     WriteSequentialNativeTiles(initial_tile,cells,tile_count,1);
     {
         u16 *caption_tile_destination=(u16 *)(display+394);
@@ -60,7 +60,7 @@ void InitializeNativeListCaptionWindow(void)
         u16 *loop_cells;
         next_row=row+2;
         /* This returned cell dies at the next call, unlike the earlier
-         * cell that survives LoadNativeWindowDescriptorTiles. */
+         * cell that survives LoadWindowLabelTiles. */
         loop_cells=NativeLayerCell(5,1,1,next_row);
         WriteNativeTilePairs(5,loop_cells,(u16)(row*26+383),26,0xc000);
         row=next_row;

@@ -18,7 +18,7 @@ struct Tile {
 
 extern int func_080C92F0(void *owner, int option);
 extern int func_080B7C94(u16 first, u16 second, int enabled);
-extern u8 func_0801CC18(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 extern int func_080A0254(void *owner, u8 start_x, u8 start_y,
     u8 x, u8 y, u16 first, u16 second, int flags);
 
@@ -41,7 +41,7 @@ int func_080B44F8(void *owner, int unused_first, int unused_second,
     if (remaining == 1) {
         tiles->x = x;
         tiles->y = y;
-        tiles->value = func_0801CC18(x, y);
+        tiles->value = GetCellHeight(x, y);
         return 1;
     }
 
@@ -69,7 +69,7 @@ int func_080B44F8(void *owner, int unused_first, int unused_second,
         while (remaining > 0) {
             if (func_080A0254(owner, x, y, current_x, current_y, first, second, 0)) {
                 tiles->x = current_x;
-                tiles->value = func_0801CC18(current_x, current_y);
+                tiles->value = GetCellHeight(current_x, current_y);
                 tiles->y = current_y;
                 tiles++;
                 count++;

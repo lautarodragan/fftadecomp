@@ -84,10 +84,10 @@ extern const Step080EC7DC data_08399160[];
 extern const u8 data_08399244[];
 extern const u8 data_0839924C[];
 
-extern void func_0801E610(u8 *first, u8 *second);
-extern void func_0801E620(u8 *first, u8 *second);
-extern void func_0801E144(s16 x, s16 y, s16 inset_x, s16 inset_y);
-extern void func_0801B630(int x, int y, int layer, u16 *first, u16 *second);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
+extern void GetMapPriorities(u8 *first, u8 *second);
+extern void PlaceCameraWithMargins(s16 x, s16 y, s16 inset_x, s16 inset_y);
+extern void DrawMapTilemapAt(int x, int y, int layer, u16 *first, u16 *second);
 extern TransferRecord *func_080D3AF8(void);
 extern void func_08000A98(TransferRecord *entry, const void *source,
                           void *destination, u16 count);
@@ -120,7 +120,7 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         payload->y = descriptor->y;
         payload->tile_x = descriptor->x >> 3;
         payload->tile_y = (descriptor->y >> 3) - 10;
-        func_0801E610(&payload->first_layer, &payload->second_layer);
+        GetMapBackgrounds(&payload->first_layer, &payload->second_layer);
         payload->timer = 1;
         break;
     case 1:
@@ -129,14 +129,14 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         g_control_flags_03000940.display &= ~0x2000;
         break;
     case 0x100:
-        func_0801B630(payload->tile_x, payload->tile_y, 0,
+        DrawMapTilemapAt(payload->tile_x, payload->tile_y, 0,
                       &payload->first_map[0][0], 0);
         func_08000A98(func_080D3AF8(), payload->first_map,
                       (void *)0x06005800, 0x400);
         descriptor->phase++;
         break;
     case 0x101:
-        func_0801B630(payload->tile_x, payload->tile_y, 0, 0,
+        DrawMapTilemapAt(payload->tile_x, payload->tile_y, 0, 0,
                       &payload->second_map[0][0]);
         func_08000A98(func_080D3AF8(), payload->second_map,
                       (void *)0x06005000, 0x400);
@@ -148,7 +148,7 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         u8 second;
         memcpy(priorities, data_08149CE0, sizeof(priorities));
 
-        func_0801E144(payload->x, payload->y, 0x88, 0x50);
+        PlaceCameraWithMargins(payload->x, payload->y, 0x88, 0x50);
         g_control_flags_03000940.winin_lo =
             0x3F & ~(func_080035D0(2) | func_080035D0(3));
         g_control_flags_03000940.winout_lo =
@@ -159,7 +159,7 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         g_control_flags_03000940.win0v_hi = 0;
         g_control_flags_03000940.win0v_lo = 0xFF;
         g_control_flags_03000940.display |= 0x2000;
-        func_0801E620(&first, &second);
+        GetMapPriorities(&first, &second);
         func_080034B8(func_08003A74(0x06005800) | func_08003A80(0x06000000)
                       | priorities[first], 2);
         func_08003508(0, 2);

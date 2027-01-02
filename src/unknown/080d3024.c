@@ -11,9 +11,9 @@
 /* Complete [0x080D3024, 0x080D3208): 484 bytes, 217 instructions and four
  * literal words. */
 
-/* A sprite object from +0x18 on, which is what func_08010FEC returns.  The
+/* A sprite object from +0x18 on, which is what GetSpriteAttributes returns.  The
  * object's setters name the fields: func_0801093C (list, mode, position),
- * func_080112CC (scale and angle), func_080112E8 (double_size); sort_key and
+ * SetSpriteScale (scale and angle), SetSpriteDoubleSize (double_size); sort_key and
  * priority are as in src/080105C4.c. */
 typedef struct {
     const void *image;
@@ -45,12 +45,12 @@ typedef struct {
     void *current;
 } ListIterator080D3024;
 
-extern void func_0801E6F0(u16 *x, u16 *y);
-extern void func_08011634(ListIterator080D3024 *iterator);
-extern void *func_08011690(ListIterator080D3024 *iterator);
-extern u8 func_080110D8(void *object);
-extern Sprite080D3024 *func_08010FEC(void *object);
-extern void func_0801C984(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y);
+extern void GetCamera(u16 *x, u16 *y);
+extern void StartDrawnSprites(ListIterator080D3024 *iterator);
+extern void *NextVisibleSprite(ListIterator080D3024 *iterator);
+extern u8 HasSpriteFixedOrder(void *object);
+extern Sprite080D3024 *GetSpriteAttributes(void *object);
+extern void WorldToScreen(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y);
 extern void func_0808EFCC(void *target, s16 x, s16 y, s16 z);
 extern void func_08001F34(const void *image, s32 x, s32 y, u8 object_mode,
                           u8 mosaic, u8 color_mode, u8 flip_x, u8 flip_y,
@@ -86,7 +86,7 @@ static inline void draw_sprite(Sprite080D3024 *sprite, s16 x, s16 y)
                       sprite->angle, sprite->double_size);
 }
 
-/* Draw the sprites func_080110D8 selects (mode 0 at a screen position, mode 1
+/* Draw the sprites HasSpriteFixedOrder selects (mode 0 at a screen position, mode 1
  * at a map position, any other mode with flag 0x80 at a world position) and
  * hand the rest to the render objects.  func_080105C4 keeps the selected ones
  * in front of the others in the list, so the first other one ends the first
@@ -103,28 +103,28 @@ void func_080D3024(void **targets)
     Sprite080D3024 *sprite;
     s32 i;
 
-    func_0801E6F0(&origin_x, &origin_y);
-    func_08011634(&iterator);
+    GetCamera(&origin_x, &origin_y);
+    StartDrawnSprites(&iterator);
     for (;;) {
-        object = func_08011690(&iterator);
+        object = NextVisibleSprite(&iterator);
         if (object == 0)
             return;
-        if (!func_080110D8(object))
+        if (!HasSpriteFixedOrder(object))
             break;
-        sprite = func_08010FEC(object);
+        sprite = GetSpriteAttributes(object);
         if (sprite->mode == 0) {
             draw_sprite(sprite, sprite->x, sprite->y);
         } else if (sprite->mode == 1) {
             draw_sprite(sprite, sprite->x - origin_x, sprite->y - origin_y);
         } else {
-            func_0801C984(sprite->x, sprite->y, sprite->z, &screen_x,
+            WorldToScreen(sprite->x, sprite->y, sprite->z, &screen_x,
                           &screen_y);
             draw_sprite(sprite, screen_x, screen_y);
         }
     }
     i = 0;
     do {
-        sprite = func_08010FEC(object);
+        sprite = GetSpriteAttributes(object);
         data_08394038[0](targets[i], sprite->image);
         data_08394034[0](targets[i], sprite->object_mode, sprite->mosaic,
                          sprite->color_mode, sprite->tile, sprite->palette);
@@ -133,5 +133,5 @@ void func_080D3024(void **targets)
         if (sprite->priority != 0)
             data_08394040[0](targets[i], -sprite->priority);
         i++;
-    } while ((object = func_08011690(&iterator)) != 0);
+    } while ((object = NextVisibleSprite(&iterator)) != 0);
 }

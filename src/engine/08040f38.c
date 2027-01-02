@@ -52,16 +52,16 @@ extern u8 data_030008B0[];
 extern void func_08085450(u32, void *, void *, int);
 extern void func_08040628(u32, void *, void *, u8, u8);
 extern void func_08040E30(u32);
-extern void func_08017AF4(Menu08040F38 *, s8, int);
+extern void SetListRowPalette(Menu08040F38 *, s8, int);
 extern void func_080407A4(u32);
 extern u32 func_0804082C(u32, u16);
-extern void func_08017E28(Record08040F38 *);
+extern void UpdateScrollArrowFlags(Record08040F38 *);
 extern void func_08037FB0(u32);
 extern u8 func_08038014(u32);
 extern void func_08031708(u8);
-extern void func_08019A8C(void *, u16, void *, void *);
-extern void func_08013428(int);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *, u16, void *, void *);
+extern void SetDialogCursorTile(int);
+extern u16 UpdateDialog(void);
 extern void func_080356A0(u32, u8);
 extern void func_0808537C(u16, void *, int);
 
@@ -81,7 +81,7 @@ u32 func_08040F38(u32 index, u16 mask)
         break;
     case 2:
         func_08040E30(index);
-        func_08017AF4(&g_state_03002810->entries[index].menu,
+        SetListRowPalette(&g_state_03002810->entries[index].menu,
                      ((Controls08040F38 *)g_state_03002810->entries[index].controls)->cursor, 0x0b);
         g_state_03002810->entries[index].phase = 3;
         func_080407A4(index);
@@ -90,7 +90,7 @@ u32 func_08040F38(u32 index, u16 mask)
         g_state_03002810->entries[index].phase = func_0804082C(index, mask);
         break;
     case 4:
-        func_08017E28(&g_state_03002810->entries[index].record);
+        UpdateScrollArrowFlags(&g_state_03002810->entries[index].record);
         g_state_03002810->entries[index].phase = 3;
         break;
     case 6:
@@ -104,13 +104,13 @@ u32 func_08040F38(u32 index, u16 mask)
     case 9:
         g_state_03002810->saved = data_030027A4;
         func_08031708(0x3f);
-        func_08019A8C(data_02003CB0, g_state_03002810->entries[index].key,
+        OpenHelpDialog(data_02003CB0, g_state_03002810->entries[index].key,
                      data_03000990, data_030008B0);
-        func_08013428(-0x120);
+        SetDialogCursorTile(-0x120);
         g_state_03002810->entries[index].phase = 11;
         break;
     case 11:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             func_08031708(g_state_03002810->saved);
             g_state_03002810->entries[index].dirty = 1;
             g_state_03002810->entries[index].record = g_state_03002810->record;

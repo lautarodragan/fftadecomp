@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global func_08018790
-.thumb_set func_08018790, 0x08018791
+.global UpdateCaption
+.thumb_set UpdateCaption, 0x08018791

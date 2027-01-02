@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global gCurrentContentState
-.set gCurrentContentState, 0x020020d0
+.global gTextContext
+.set gTextContext, 0x020020d0

@@ -34,7 +34,7 @@ struct Context {
 };
 
 extern void func_080686C0(struct Context *context);
-extern void func_08016C90(void *menu, u8 appearance);
+extern void OpenWindow(void *menu, u8 appearance);
 extern void func_08066EA0(struct Context *context);
 extern u8 func_080098F4(void (*callback)(struct Context *), struct Context *context);
 
@@ -47,6 +47,6 @@ void func_0806890C(struct Context *context)
     if (widget)
         widget->flags &= 0xF3;
     func_080686C0(context);
-    func_08016C90(context->menu, config->appearance);
+    OpenWindow(context->menu, config->appearance);
     context->handle = func_080098F4(func_08066EA0, context);
 }

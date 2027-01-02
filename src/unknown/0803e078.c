@@ -41,7 +41,7 @@ extern void *func_0808A268(s32 index, u32 mode, u16 *first_resource,
     u16 *first_buffer, u16 *second_buffer, u32 x, u32 y, u32 width,
     u32 height, s32 source_x, s32 source_y, u32 source_width,
     u32 source_height, u32 stride, u32 rows);
-extern void func_08016800(void *destination, u8 width, u8 height, u16 flags,
+extern void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
     u8 stride, u16 border_tile, u16 fill_tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
@@ -65,7 +65,7 @@ void func_0803E078(s32 inset)
     zero = 0;
     func_0814186C(&zero, data_0600AFE0,
         (((16 - inset) << 6) & 0x1fffff) | 0x01000000);
-    func_08016800(data_030009E0[5].second_plane,
+    DrawNoticeWindow(data_030009E0[5].second_plane,
         data_030009E0[5].width, data_030009E0[5].height,
         0x800, data_030009E0[5].width, 13, 3, 11);
     func_0808B7C0(5, func_0808B8E4(5, 1, 1, 1),

@@ -4,10 +4,10 @@
 #include "ffta/unsigned_types.h"
 
 /* Content-text entry points retain their original linker identities. */
-extern u8 DispatchTextCallback(u8 *destination, u8 code) __asm__("func_08018CEC");
-extern u32 WriteMappedContentTextFromContextIndex(u8 *destination) __asm__("func_08018D4C");
-extern u32 WriteItemPropertyContentText(u8 *destination) __asm__("func_08018D80");
-extern u32 WriteItemOrExtendedContentText(u8 *destination) __asm__("func_08018DAC");
-extern u32 WriteContextOrDefaultContentText(u8 *destination) __asm__("func_08018DF0");
+extern u8 WriteTextVariable(u8 *destination, u8 code);
+extern u32 WriteTradeGoodName(u8 *destination);
+extern u32 WriteIdentifiedItemName(u8 *destination);
+extern u32 WriteItemArgumentName(u8 *destination);
+extern u32 WriteUnitArgumentName(u8 *destination);
 
 #endif

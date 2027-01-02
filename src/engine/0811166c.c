@@ -64,13 +64,13 @@ extern const u8 data_0894BD40[];
 extern const u8 data_083A33BC[];
 
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_080110F8(void *, u8);
-extern void func_080112E8(void *, u8);
+extern void SetSpriteAffine(void *, u8);
+extern void SetSpriteDoubleSize(void *, u8);
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern void func_080E064C(struct InterpolationState *);
 extern u8 func_080E0690(struct InterpolationState *);
 extern void func_080107D4(void *, s16, s16, u8);
-extern void func_080112CC(void *, s16, s16, u16);
+extern void SetSpriteScale(void *, s16, s16, u16);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4774(void *);
 extern void func_080D5F74(void **, u16);
@@ -95,8 +95,8 @@ u32 func_0811166C(void *task, struct Descriptor *descriptor, struct Payload *pay
         for (index = 0; index < 10; index++) {
             payload->pieces[index] = func_080D5CC0(data_08504E58, index,
                 data_083A3264[index].x, data_083A3264[index].y, 0x33F, 7, 0, 0);
-            func_080110F8(payload->pieces[index], 1);
-            func_080112E8(payload->pieces[index], 1);
+            SetSpriteAffine(payload->pieces[index], 1);
+            SetSpriteDoubleSize(payload->pieces[index], 1);
             func_080E0608(&payload->piece_x[index], data_083A3264[index].x,
                           data_083A3264[index].end_x, 60);
             func_080E0608(&payload->piece_y[index], data_083A3264[index].y,
@@ -139,7 +139,7 @@ u32 func_0811166C(void *task, struct Descriptor *descriptor, struct Payload *pay
             }
             func_080107D4(payload->pieces[index], payload->piece_x[index].current,
                           payload->piece_y[index].current, 0);
-            func_080112CC(payload->pieces[index], scale_x, scale_y, angle);
+            SetSpriteScale(payload->pieces[index], scale_x, scale_y, angle);
         }
         for (index = 0; index < 16; index++) {
             func_080E064C(&payload->shard_x[index]);

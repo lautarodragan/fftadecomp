@@ -27,11 +27,11 @@ typedef struct MapTilemapDmaRegisterView {
     u32 control;
 } MapTilemapDmaRegisterView;
 
-extern void ReadMapScrollPixels(s16 *x, s16 *y) __asm__("RetailCall_0801e700");
-extern unsigned int ReadMapScreenWidthPixels(void) __asm__("RetailCall_0801e674");
-extern u16 ReadMapScreenHeightPixels(void) __asm__("RetailCall_0801e680");
-extern u16 *SelectMapTilemapBuffer(u8 map_bank) __asm__("RetailCall_0801ad1c");
-extern u16 *SelectMapScreenBlockAddress(u8 map_bank) __asm__("RetailCall_0801e6b4");
+extern void GetMapTilemapOrigin(s16 *x, s16 *y);
+extern unsigned int GetMapTilemapWidth(void);
+extern u16 GetMapTilemapHeight(void);
+extern u16 *GetMapTilemap(u8 map_bank);
+extern u16 *GetMapTilemapVram(u8 map_bank);
 
 void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request) __asm__("TaskConstructor45_000207F4");
 
@@ -67,9 +67,9 @@ void CopyVisibleMapTilemapRectangleDma0(const MapTilemapCopyRequest *request)
         initialFlags[0] = 0;
         initialFlags[1] = 0;
     }
-    ReadMapScrollPixels(&scroll_x, &scroll_y);
-    screen_width = ReadMapScreenWidthPixels();
-    screen_height = ReadMapScreenHeightPixels();
+    GetMapTilemapOrigin(&scroll_x, &scroll_y);
+    screen_width = GetMapTilemapWidth();
+    screen_height = GetMapTilemapHeight();
     scroll_x >>= 3;
     scroll_y >>= 3;
     screen_width >>= 3;
@@ -141,8 +141,8 @@ enablePrimary:
     active_region_flags[0] = 1;
 regionsReady:
     /* Retain the real initialized flags base through its clipping phase. */
-    source = SelectMapTilemapBuffer(request->map_bank);
-    destination = SelectMapScreenBlockAddress(request->map_bank);
+    source = GetMapTilemap(request->map_bank);
+    destination = GetMapTilemapVram(request->map_bank);
     if (active_region_flags[0]) {
         u32 source_row_address = regions[0][SOURCE_Y];
         register u32 source_column_bytes asm("r4");

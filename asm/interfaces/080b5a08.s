@@ -24,8 +24,6 @@
 .thumb_set CreateUnitTask, 0x802b70d
 .global DirectionFromDelta
 .thumb_set DirectionFromDelta, 0x809d6bd
-.global EvaluateCellCorners
-.thumb_set EvaluateCellCorners, 0x801d625
 .global ExchangeNodeState
 .thumb_set ExchangeNodeState, 0x8099c15
 .global FindActor
@@ -36,8 +34,6 @@
 .thumb_set GetUnitTask, 0x802d72d
 .global InitializeDirection
 .thumb_set InitializeDirection, 0x80a8289
-.global IsSharedSelectorThree
-.thumb_set IsSharedSelectorThree, 0x801d8b9
 .global PendingEffect
 .thumb_set PendingEffect, 0x80b4c91
 .global PlaySound
@@ -50,8 +46,6 @@
 .thumb_set QueryMemberList, 0x80b41cd
 .global ReadAdvanceMode
 .thumb_set ReadAdvanceMode, 0x80c19a9
-.global ReadCellHeight
-.thumb_set ReadCellHeight, 0x801cc19
 .global ReadGameFlag
 .thumb_set ReadGameFlag, 0x80c95a9
 .global ReadUnitSlot
@@ -64,8 +58,6 @@
 .thumb_set RefreshNodeStatus, 0x809a305
 .global RequestFlaggedAction
 .thumb_set RequestFlaggedAction, 0x8029529
-.global ResetContinuationBuffers
-.thumb_set ResetContinuationBuffers, 0x801d939
 .global ResetManagedHalfwords
 .thumb_set ResetManagedHalfwords, 0x8029515
 .global RunDisplaySetup
@@ -78,8 +70,6 @@
 .thumb_set SetCursorMode, 0x8024abd
 .global SetHighlightModes
 .thumb_set SetHighlightModes, 0x8022ba5
-.global SetSharedUpdateTwo
-.thumb_set SetSharedUpdateTwo, 0x801d919
 .global SignedDivide
 .thumb_set SignedDivide, 0x81426b9
 .global StepListColors

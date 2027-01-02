@@ -43,11 +43,11 @@ extern State08041BB0 *g_state_03002810;
 extern Unit08041BB0 data_030009E0[];
 extern u8 data_02003CB0[];
 extern const u8 *const g_table_085567F0[];
-extern u16 func_08017B68(void *, u32);
+extern u16 GetListIndex(void *, u32);
 extern u16 func_08037F40(void *, s8, u16);
 extern void func_08141868(const void *, void *, u32);
-extern void func_08015110(void *, void *, const u8 *, u32, u32);
-extern u16 func_080142DC(void *destination, u32 number, u32 field_width);
+extern void DrawTextLine(void *, void *, const u8 *, u32, u32);
+extern u16 WriteZeroPaddedNumber(void *destination, u32 number, u32 field_width);
 extern void func_08041848(u32, u16, u8 *, TextList08041BB0 *, void *);
 extern void func_080418B4(u16, void *);
 extern void func_08041988(u16, void *, u16, u32);
@@ -71,11 +71,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
     u8 number;
 
     func_08141868(&fill, tiles, (width << 4) | 0x01000000);
-    selected = func_08017B68(g_state_03002810->records[slot].list, (s8)row);
+    selected = GetListIndex(g_state_03002810->records[slot].list, (s8)row);
     switch (text->entries[selected].type) {
     case 0:
         string = text->entries[selected].text;
-        func_08015110(g_state_03002810->text_state, tiles, string, 0, 1);
+        DrawTextLine(g_state_03002810->text_state, tiles, string, 0, 1);
         func_080418B4(selected, map);
         break;
     case 1:
@@ -83,11 +83,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_10;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;
@@ -98,11 +98,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_10;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;
@@ -131,11 +131,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_0f;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;
@@ -144,11 +144,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_0f;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;
@@ -157,11 +157,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_0f;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;
@@ -170,11 +170,11 @@ void func_08041BB0(s32 slot, s16 row, void *map)
         func_08041988(selected, map, 0xD000, 1);
         number = text->entries[selected].value_0f;
         if (number < 0xFF) {
-            func_080142DC(buffer, number, 2);
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            WriteZeroPaddedNumber(buffer, number, 2);
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           buffer, 0, 1);
         } else {
-            func_08015110(g_state_03002810->text_state, tiles + 0x380,
+            DrawTextLine(g_state_03002810->text_state, tiles + 0x380,
                           g_table_085567F0[0], 0, 1);
         }
         break;

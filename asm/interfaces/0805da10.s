@@ -6,8 +6,6 @@
 .thumb_set ReadSelectionKind, 0x08060dd5
 .global UpdateSelectionPanel
 .thumb_set UpdateSelectionPanel, 0x08029e49
-.global gLiveSelection
-.set gLiveSelection, 0x020020d0
 .global gSelectionFrameAddress
 .set gSelectionFrameAddress, 0x0200f448
 .global gSelectionPanel

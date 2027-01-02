@@ -15,10 +15,10 @@ void SceneActionDependency_00123E00(u8 mode)
     for (index = 580; index <= 589; ++index)
         SetSceneGameFlag((u16)index, 0);
     SetSceneGameFlag(595, 0);
-    gSceneContent.counter_aa = 0;
-    gSceneContent.counter_a9 = 0;
-    gSceneContent.counter_a8 = 0;
-    gSceneContent.reference_1bd6 = 0;
+    gTextContext.counter_aa = 0;
+    gTextContext.counter_a9 = 0;
+    gTextContext.counter_a8 = 0;
+    gTextContext.reference_1bd6 = 0;
     switch (mode) {
     case 0:
         WriteSceneSaveByte(51, 0);

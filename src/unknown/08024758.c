@@ -26,8 +26,8 @@ struct BattleGridExtentState {
 typedef char BattleGridExtentStateMustBe40Bytes[sizeof(struct BattleGridExtentState)==40?1:-1];
 extern MemoryRoutine const gClearBytesRoutine;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
-extern void ReadBattleGridBounds(u8 *, u8 *, u8 *, u8 *);
-extern void ReadBattleScreenBounds(u16 *);
+extern void GetMapBounds(u8 *, u8 *, u8 *, u8 *);
+extern void GetMapPixelBounds(u16 *);
 
 void InitializeBattleGridExtents(struct BattleGridExtentState *record)
 {
@@ -44,12 +44,12 @@ void InitializeBattleGridExtents(struct BattleGridExtentState *record)
     record->selection = 0xffff;
     record->target = 0xffff;
     record->pending = 0xffff;
-    ReadBattleGridBounds(&horizontal_extent, &vertical_extent, &minimum_x, &minimum_y);
+    GetMapBounds(&horizontal_extent, &vertical_extent, &minimum_x, &minimum_y);
     record->minimum_x = minimum_x;
     record->minimum_y = minimum_y;
     record->maximum_x = minimum_x + horizontal_extent;
     record->maximum_y = minimum_y + vertical_extent;
-    ReadBattleScreenBounds(screen_bounds);
+    GetMapPixelBounds(screen_bounds);
     record->screen_left = screen_bounds[0] - 104;
     record->screen_top = screen_bounds[1] - 80;
     record->screen_right = screen_bounds[2] - 136;

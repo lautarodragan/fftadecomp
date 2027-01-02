@@ -3,6 +3,6 @@
 #include "ffta/unsigned_types.h"
 struct ChoiceScriptState { u16 offset; };
 struct ChoiceBranchCommand { u8 opcode; u8 delta_low; u8 delta_high; };
-extern u32 ReadConfirmedStoryChoice(void);
+extern u32 GetDialogChoice(void);
 
 #endif

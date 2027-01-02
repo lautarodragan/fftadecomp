@@ -29,11 +29,11 @@ extern u8 *RetailCall_0800a654(u32);
 extern void RetailCall_0800a668(u8*);
 extern u8 *RetailCall_08005b28(u32);
 extern void RetailCall_08005b40(u8*);
-extern const u8 *RetailCall_0801e6a8(void);
-extern const u16 *RetailCall_0801ad1c(u32);
-extern u32 RetailCall_0801e648(void);
-extern u32 RetailCall_0801e658(void);
-extern u32 RetailCall_0801e6e4(void);
+extern const u8 *GetMapTileVram(void);
+extern const u16 *GetMapTilemap(u32);
+extern u32 HasFrontMapLayer(void);
+extern u32 HasBackMapLayer(void);
+extern u32 GetEmptyMapTile(void);
 extern void RetailCall_08141868(const void*,void*,u32);
 extern void RetailCall_0814186c(const void*,void*,u32);
 extern void RetailCall_0814224c(void*,u32,u32);
@@ -105,9 +105,9 @@ static inline u32 RenderMapTile(u16 x, u32 y, u32 format, u32 flip_x, u32 flip_y
         FillHalfwords(0, out, 0x01000010U);
     else
         FillHalfwords((transparent << 8) | transparent, out, 0x01000020U);
-    empty = (u16)RetailCall_0801e6e4();
-    map_a = RetailCall_0801ad1c(0);
-    map_b = RetailCall_0801ad1c(1);
+    empty = (u16)GetEmptyMapTile();
+    map_a = GetMapTilemap(0);
+    map_b = GetMapTilemap(1);
     for (row = 0; row < 8; row++) {
         u32 row_offset = data_083954D8[row + flip_y * 8];
         if ((s32)(y + row_offset) > 63)
@@ -128,12 +128,12 @@ static inline u32 RenderMapTile(u16 x, u32 y, u32 format, u32 flip_x, u32 flip_y
             pixel_a = 0;
             pixel_b = 0;
             index = (y + row_offset) * 64 + cell_x;
-            if ((u8)RetailCall_0801e648()) {
+            if ((u8)HasFrontMapLayer()) {
                 u16 entry = map_a[index];
                 if (entry != empty)
                     READ_TILE_PIXEL(pixel_a, palette_a, entry)
             }
-            if ((u8)RetailCall_0801e658() && pixel_a == 0) {
+            if ((u8)HasBackMapLayer() && pixel_a == 0) {
                 u16 entry = map_b[index];
                 if (entry != empty)
                     READ_TILE_PIXEL(pixel_b, palette_b, entry)
@@ -215,7 +215,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
         RetailCall_08141868((const void *)&source, work->map_scratch, 0x01000200U);
         work->bank0 = RetailCall_0800a654(0x4000);
         work->bank1 = RetailCall_08005b28(0x1000);
-        work->tile_source = RetailCall_0801e6a8();
+        work->tile_source = GetMapTileVram();
         work->x = work->x_begin;
         work->y = work->y_begin;
         break;

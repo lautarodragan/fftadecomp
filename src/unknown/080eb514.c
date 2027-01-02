@@ -62,9 +62,9 @@ extern void *func_080DFD8C(const void *data, u32 first, u32 second,
 extern u16 func_080D5FA4(void **objects, u16 count);
 extern void *func_080D5CC0(const void *data, u8 id, s16 x, s16 y,
                           u16 resource, u16 priority, u32 first, u32 second);
-extern void func_080110F8(void *object, u8 enabled);
-extern void func_080112CC(void *object, s16 x, s16 y, u16 value);
-extern void func_080112E8(void *object, u8 enabled);
+extern void SetSpriteAffine(void *object, u8 enabled);
+extern void SetSpriteScale(void *object, s16 x, s16 y, u16 value);
+extern void SetSpriteDoubleSize(void *object, u8 enabled);
 extern void func_080075CC(struct Tween080EB514 *tween, s16 start, u16 mode,
                           s16 end, u16 duration);
 extern void *func_080D6098(s16 x, s16 y, u32 first, u32 second,
@@ -95,9 +95,9 @@ u32 func_080EB514(void *context, struct Command080EB514 *command,
 
                     runtime->objects[(s16)slot] = func_080D5CC0(data_084F7B24,
                         entry->id, entry->x, entry->y, 0x34D, 7, 0, 0);
-                    func_080110F8(runtime->objects[(s16)slot], 1);
-                    func_080112CC(runtime->objects[(s16)slot], 0x800, 0x800, 0);
-                    func_080112E8(runtime->objects[(s16)slot], 1);
+                    SetSpriteAffine(runtime->objects[(s16)slot], 1);
+                    SetSpriteScale(runtime->objects[(s16)slot], 0x800, 0x800, 0);
+                    SetSpriteDoubleSize(runtime->objects[(s16)slot], 1);
                     func_080075CC(&runtime->effects[(s16)slot].x, entry->x, 0, entry->end_x,
                                   entry->duration);
                     func_080075CC(&runtime->effects[(s16)slot].y, entry->y, 0, entry->end_y,
@@ -114,9 +114,9 @@ u32 func_080EB514(void *context, struct Command080EB514 *command,
                 } else {
                     runtime->overlay = func_080D5CC0(data_084F7B24, entry->id,
                         entry->x, entry->y, 0x34D, 7, 0, 0);
-                    func_080110F8(runtime->overlay, 1);
-                    func_080112CC(runtime->overlay, 0x800, 0x800, 0);
-                    func_080112E8(runtime->overlay, 1);
+                    SetSpriteAffine(runtime->overlay, 1);
+                    SetSpriteScale(runtime->overlay, 0x800, 0x800, 0);
+                    SetSpriteDoubleSize(runtime->overlay, 1);
                     func_080075CC(&runtime->scale, 0x800, 0, 0x80,
                                   entry->duration);
                     runtime->state = 0;

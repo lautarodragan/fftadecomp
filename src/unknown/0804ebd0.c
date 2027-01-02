@@ -7,10 +7,10 @@ extern u8 *OverlayMenuRoot;
 extern const ByteCopyRoutine OverlayByteCopy;
 extern const u8 OverlayWindowTemplate[];
 extern struct WindowLayerPrefix OverlayLayerA,OverlayLayerB;
-extern u16 UpdateOverlayDescriptor(struct OverlayWindowDescriptor *);
-extern void ConfigureOverlayWindow(u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void BindOverlayDescriptor(struct OverlayWindowDescriptor *,u8 *,u8 *);
-extern void AdvanceOverlayWindow(u8 *,u32);
+extern u16 SizeWindowForText(struct OverlayWindowDescriptor *);
+extern void InitializeWindow(u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void SetUpWindowLabels(struct OverlayWindowDescriptor *,u8 *,u8 *);
+extern void OpenWindow(u8 *,u32);
 extern u8 ReadOverlayWindowReadiness(void);
 extern u32 RegisterOverlayCallback(u8 (*)(void),u32);
 
@@ -22,16 +22,16 @@ void InitializeMenuOverlayWindow(void)
     struct OverlayWindowDescriptor *descriptor = (struct OverlayWindowDescriptor *)(root+636);
     u32 callback_slot;
     OverlayByteCopy((u8 *)descriptor,OverlayWindowTemplate,16);
-    UpdateOverlayDescriptor(descriptor);
-    ConfigureOverlayWindow(window,OverlayLayerA.buffer,OverlayLayerB.buffer,
+    SizeWindowForText(descriptor);
+    InitializeWindow(window,OverlayLayerA.buffer,OverlayLayerB.buffer,
         descriptor->x,descriptor->y,descriptor->columns,descriptor->rows,
         descriptor->selector,32,5,1,12);
-    BindOverlayDescriptor(descriptor,window,OverlayMenuRoot+1308);
+    SetUpWindowLabels(descriptor,window,OverlayMenuRoot+1308);
     {
         u32 enable_mask = 1 | (window[28]);
         window[28] = (u8)enable_mask;
     }
-    AdvanceOverlayWindow(window,descriptor->advance);
+    OpenWindow(window,descriptor->advance);
     callback_slot = RegisterOverlayCallback(ReadOverlayWindowReadiness,(u32)OverlayMenuRoot);
     OverlayMenuRoot[0] = (u8)callback_slot;
 }

@@ -32,7 +32,7 @@ extern const ActorPaletteBank ActorPaletteBanks[] __asm__("data_03003A60");
 extern void *GetActorTargetRecord(void *, u8) __asm__("func_080DD4A4");
 extern void *ProjectActorWithDefaultTransition(void *, s16 *, s16 *, s16 *) __asm__("func_080DD748");
 extern u8 ExchangeActorPaletteSlot(void *, u32) __asm__("func_080DBC18");
-extern void ReleaseDefinitionObject(void *) __asm__("func_08011428");
+extern void RemoveSprite(void *);
 /* The caller supplies an actor word; the retained callee ignores that word. */
 extern int ReadEffectStartGate(void *) __asm__("func_080DE488");
 extern u8 ExchangeActorPaletteSlotAndCopyBank(void *, u32) __asm__("func_080DBC58");
@@ -41,10 +41,10 @@ extern void *CreatePaletteEffectResourceTask(const void *, void *) __asm__("func
 extern void *ReleaseCompletedPaletteTransition(void *) __asm__("func_081484CC");
 extern u32 ReadActorResourceAndOptionBytes(void *, u8 *, u8 *) __asm__("func_080DBD30");
 extern u16 ReadActorHandleValue(void *) __asm__("func_080DBD48");
-extern u32 CreateDefinitionObject(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16) __asm__("func_08011348");
-extern void SetDefinitionOptionByte(u8 *, u8) __asm__("func_08011118");
-extern void SetDefinitionSecondaryOptionByte(u8 *, u8) __asm__("func_08011120");
-extern void SetDefinitionOption2AByte(u8 *, u8) __asm__("func_08011138");
+extern u32 CreateAnimatedSprite(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
+extern void SetSpriteFlipX(u8 *, u8);
+extern void SetSpriteFlipY(u8 *, u8);
+extern void SetSpriteOamPriority(u8 *, u8);
 extern void *BeginSavedPaletteTransition(u16, u16, u16, const u16 *) __asm__("func_08147D2C");
 extern void *ReleaseCompletedPaletteResourceTask(void *) __asm__("func_080D4774");
 
@@ -71,7 +71,7 @@ u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *de
         if (payload->actor)
             ExchangeActorPaletteSlot(payload->actor, payload->palette);
         if (payload->object) {
-            ReleaseDefinitionObject(payload->object);
+            RemoveSprite(payload->object);
             payload->object = 0;
         }
         break;
@@ -88,11 +88,11 @@ u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *de
         if (!payload->palette_transition) {
             resource = ReadActorResourceAndOptionBytes(payload->actor, &primary_option, &secondary_option);
             handle_value = ReadActorHandleValue(payload->actor);
-            payload->object = (u8 *)CreateDefinitionObject(resource, 0, 0, 0,
+            payload->object = (u8 *)CreateAnimatedSprite(resource, 0, 0, 0,
                 payload->x, (s16)(payload->y + 8), 0, (s16)handle_value, 7, 6);
-            SetDefinitionOptionByte(payload->object, primary_option);
-            SetDefinitionSecondaryOptionByte(payload->object, secondary_option);
-            SetDefinitionOption2AByte(payload->object, 1);
+            SetSpriteFlipX(payload->object, primary_option);
+            SetSpriteFlipY(payload->object, secondary_option);
+            SetSpriteOamPriority(payload->object, 1);
             payload->palette_transition = BeginSavedPaletteTransition(0x170, 16, 20,
                 ActorPaletteBanks[payload->palette].colors);
             *payload->object_ready = 1;

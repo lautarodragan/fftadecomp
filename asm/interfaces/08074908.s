@@ -1,19 +1,13 @@
 .syntax unified
 .thumb
-.global ClearPreviewArea
-.thumb_set ClearPreviewArea, 0x08016345
 .global CopyItemPreview
 .thumb_set CopyItemPreview, 0x0814186d
 .global DecodeItemPreview
 .thumb_set DecodeItemPreview, 0x080cb981
-.global DecodePreviewResource
-.thumb_set DecodePreviewResource, 0x08018525
 .global DrawPreviewName
 .thumb_set DrawPreviewName, 0x08089aad
 .global DrawPreviewTiles
 .thumb_set DrawPreviewTiles, 0x08089249
-.global FillPreviewArea
-.thumb_set FillPreviewArea, 0x08016561
 .global ReadItemPreviewVariant
 .thumb_set ReadItemPreviewVariant, 0x080cb99d
 .global ResolvePreviewTilemap

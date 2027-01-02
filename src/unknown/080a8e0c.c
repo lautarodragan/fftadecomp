@@ -50,7 +50,7 @@ extern void (*data_08394044)(const void *, s32, s32, u8, u8, u8, u8, u8,
 extern void func_080C7B78(const Pair *source, AnimationState **second,
                           u32 *first);
 extern void func_080A8DB8(AnimationState *state);
-extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
+extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
 extern void func_08001F34(const void *, s32, s32, u8, u8, u8, u8, u8,
                           u32, u8, u32);
 
@@ -68,7 +68,7 @@ u32 func_080A8E0C(const Pair *source, Owner *owner)
     func_080A8DB8(state);
     if (state->current == 0)
         return 1;
-    func_0801C960(state->x, state->y, &x, &y);
+    MapToScreen(state->x, state->y, &x, &y);
     if (state->mode > 1) {
         if (owner->entries[state->number].value != state->mode) {
             state->playing = 0;

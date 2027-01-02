@@ -40,8 +40,8 @@ typedef struct {
 extern MenuContext *data_0200F428;
 extern SelectionState g_state_02000000;
 extern void func_08141540(u32 sound);
-extern s16 func_08017B68(MenuList *list, s8 row);
-extern void func_08017D18(MenuControls *controls, u8 flags);
+extern s16 GetListIndex(MenuList *list, s8 row);
+extern void SetListCursorFlags(MenuControls *controls, u8 flags);
 
 /* Complete target: [0x0805AB34, 0x0805ABB0), 124 bytes, 48 instructions. */
 void func_0805AB34(u8 *state)
@@ -52,7 +52,7 @@ void func_0805AB34(u8 *state)
     {
         MenuControls *controls = &data_0200F428->controls;
 
-        selected = func_08017B68(&data_0200F428->list, controls->row);
+        selected = GetListIndex(&data_0200F428->list, controls->row);
     }
     {
         u32 state_address = (u32)&g_state_02000000;
@@ -62,7 +62,7 @@ void func_0805AB34(u8 *state)
         if (entry->value == 0) {
             *state = 0x2C;
         } else {
-            func_08017D18(&data_0200F428->controls, 1);
+            SetListCursorFlags(&data_0200F428->controls, 1);
             data_0200F428->selected = selected;
             *state = 0x28;
             data_0200F428->timer = 0x3C;

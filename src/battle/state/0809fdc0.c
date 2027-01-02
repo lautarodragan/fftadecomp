@@ -12,13 +12,13 @@ typedef struct {
     s16 zero_quotient_limit;
 } ProjectedPointFollowState;
 
-extern void ReadCurrentCoordinates(s16 *x, s16 *y) __asm__("func_0801E6F0");
-extern void ProjectBattlePoint(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
-                          s16 *depth) __asm__("func_0801C918");
+extern void GetCamera(s16 *x, s16 *y);
+extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
+                          s16 *depth);
 extern u16 BiosArcTan2(s16 horizontal, s16 vertical) __asm__("func_08141860");
 extern s16 ReadCosine8Q8(u8 angle) __asm__("func_08007A60");
 extern s32 ReadSine8Q8(u8 angle) __asm__("func_08007A4C");
-extern void SetCurrentCoordinates(s16 x, s16 y) __asm__("func_0801E5E0");
+extern void SetCamera(s16 x, s16 y);
 
 u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state) __asm__("func_0809FDC0");
 u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state)
@@ -31,8 +31,8 @@ u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state)
     s16 *p = origin;
     s16 screen[3];
 
-    ReadCurrentCoordinates(p, &origin[1]);
-    ProjectBattlePoint(state->x, state->y, state->z, &screen[0], &screen[1], &screen[2]);
+    GetCamera(p, &origin[1]);
+    WorldToMap(state->x, state->y, state->z, &screen[0], &screen[1], &screen[2]);
     screen[0] += state->offset_x;
     screen[1] += state->offset_y;
     dx = screen[0] - origin[0];
@@ -66,6 +66,6 @@ u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state)
             dy = quotient;
         }
     }
-    SetCurrentCoordinates(origin[0] + dx, origin[1] + dy);
+    SetCamera(origin[0] + dx, origin[1] + dy);
     return 1;
 }

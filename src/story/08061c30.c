@@ -6,7 +6,7 @@
  * Sorts a table of pointers to the sixteen 28-byte cache entries at
  * data_02002948 by age (+0x15; func_08061C24 compares through the pointers),
  * then sets each non-zero age to its 1-based position in the sorted order.
- * The entry layout is the caller's, src/08061C9C.c (g_state_020020D0 + 0x878).
+ * The entry layout is the caller's, src/08061C9C.c (gTextContext + 0x878).
  *
  * The fill is the ascending loop; loop.c reverses it ("Reversed loop and
  * added reg_nonneg", -dL), reduces its givs and eliminates the counter,

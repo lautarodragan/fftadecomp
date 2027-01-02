@@ -18,10 +18,10 @@ struct SelectionContext {
     u16 pending;
 };
 typedef char PointerWidthIsFour[(sizeof(void *) == 4) ? 1 : -1];
-extern u32 AdvancePendingInput(void);
-extern void ApplyRecordInputFlags(void *, u8);
-extern void RefreshRecordCursor(void *);
-extern void SetActiveInputRecord(void *);
+extern u32 UpdateDialog(void);
+extern void SetListCursorFlags(void *, u8);
+extern void UpdateScrollArrowFlags(void *);
+extern void SetCurrentDialog(void *);
 extern u8 *GetTaskPayload(void *);
 extern void SetGameFlag(u16, u8);
 /* Declaration-only bindings to verified original direct targets. */
@@ -32,14 +32,14 @@ u32 FinalizePendingRecordSelection(struct SelectionContext *context)
     u8 *primary = (u8 *)context + 112;
     u8 *secondary = (u8 *)context + 132;
     context->pending = 0;
-    if ((u16)AdvancePendingInput() == 0)
+    if ((u16)UpdateDialog() == 0)
         return 0;
-    ApplyRecordInputFlags(primary, context->data->input_flags);
+    SetListCursorFlags(primary, context->data->input_flags);
     if (secondary != 0) {
         secondary[16] &= 191;
-        RefreshRecordCursor(secondary);
+        UpdateScrollArrowFlags(secondary);
     }
-    SetActiveInputRecord(context->data->next_input_record);
+    SetCurrentDialog(context->data->next_input_record);
     if (context->data->record_code == 1145)
         SetGameFlag(1409, 1);
     if (context->mode == 4) {

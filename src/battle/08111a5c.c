@@ -58,8 +58,8 @@ extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080
 extern void SetDefinitionResourceCoordinates(void *, s16, s16, u8) __asm__("func_080107D4");
 extern void *CreateDefinitionStageTask(const void *, u8, u16, u16, void *) __asm__("func_080DFD8C");
 extern void *CreateDefinitionResourceObject(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
-extern void UnlinkDefinitionObjectListNode(void *) __asm__("func_08011428");
-extern void *PollAndReleaseDefinitionObject(void *) __asm__("func_08011484");
+extern void RemoveSprite(void *);
+extern void *RemoveSpriteIfFinished(void *);
 extern u8 PollAndReleaseDefinitionWorkset(void **, u8) __asm__("func_080D5F24");
 
 enum TimedPieceConvergencePhase {
@@ -103,7 +103,7 @@ u32 StepTimedDefinitionPieceConvergence(void *task, struct Descriptor *descripto
         for (index = 0; index < TIMED_PIECE_COUNT; index++) {
             if (payload->pieces[index] != 0) {
                 if (IsDefinitionRampComplete(&payload->x_motion[index])) {
-                    UnlinkDefinitionObjectListNode(payload->pieces[index]);
+                    RemoveSprite(payload->pieces[index]);
                     payload->pieces[index] = 0;
                 } else {
                     AdvanceDefinitionRamp(&payload->x_motion[index]);
@@ -125,7 +125,7 @@ u32 StepTimedDefinitionPieceConvergence(void *task, struct Descriptor *descripto
             }
         }
         payload->counter++;
-        payload->center_object = PollAndReleaseDefinitionObject(payload->center_object);
+        payload->center_object = RemoveSpriteIfFinished(payload->center_object);
         if (payload->center_object == 0 &&
             payload->counter >= gTimedPieceDefinitions[27].time + 24 &&
             PollAndReleaseDefinitionWorkset(payload->pieces, TIMED_PIECE_COUNT))

@@ -41,16 +41,16 @@ extern const u8 data_088F5F08[];
 extern const u8 data_0894DBF4[];
 extern u8 data_0600CC00[], data_06007000[], data_06007800[];
 extern u16 data_03003860[];
-extern void func_0801E6F0(u16 *, u16 *);
-extern u16 func_0801BA20(s16, s16, u16);
+extern void GetCamera(u16 *, u16 *);
+extern u16 MoveCameraAtSpeed(s16, s16, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u8 func_0801BDB0(void);
+extern u8 IsCameraMoving(void);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *, void *);
-extern void func_0801E610(u8 *, u8 *);
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern u16 func_080035A8(u8);
 extern void func_080DBED4(u8, u8, void *, void *);
-extern void func_0801CAE0(s16 *);
+extern void GetMapPixelBounds(s16 *);
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
                            u8, u8, u8, u8, void *);
 extern void func_080D8B18(u32, u32);
@@ -59,11 +59,11 @@ extern void *func_080D8AEC(void *);
 extern void func_08115A1C(u32, u16, u16, s16 *, s16 *);
 extern void *func_080D3AF8(void);
 extern void func_08000B20(void *, u16, u32, u16);
-extern void func_0801DB78(void);
+extern void StopBackdrop(void);
 
 static inline void get_map_bounds(MapBounds *bounds)
 {
-    func_0801CAE0(bounds->values);
+    GetMapPixelBounds(bounds->values);
 }
 
 u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
@@ -80,19 +80,19 @@ u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
     case 1:
         break;
     case 0x100:
-        func_0801E6F0(&x, &y);
+        GetCamera(&x, &y);
         pan_y = -192;
         y = pan_y;
-        func_0801BA20((s16)x, pan_y, 8);
+        MoveCameraAtSpeed((s16)x, pan_y, 8);
         payload->sound_task = func_080DFD8C(data_083A3798, 1, 4, 0, task);
         descriptor->phase++;
         break;
     case 0x101:
-        if (func_0801BDB0())
+        if (IsCameraMoving())
             break;
         func_080D7220(data_088F5F08, 0, 2, 0, 0, 0);
         payload->script = func_080D3E9C(data_0894DBF4, task);
-        func_0801E610(&first_layer, &second_layer);
+        GetMapBackgrounds(&first_layer, &second_layer);
         g_control_flags_03000940.display &= ~func_080035A8(first_layer);
         g_control_flags_03000940.display &= ~func_080035A8(second_layer);
         func_080DBED4(0, 0, 0, 0);
@@ -116,7 +116,7 @@ u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
             break;
         func_08115A1C(120, 112, payload->rows, payload->x_out, payload->y_out);
         func_08000B20(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
-        func_0801DB78();
+        StopBackdrop();
         descriptor->phase++;
         break;
     case 0x103:

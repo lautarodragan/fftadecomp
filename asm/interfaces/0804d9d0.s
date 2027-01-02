@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CoreFrontier_0001E458
-.thumb_set CoreFrontier_0001E458, 0x0801e459
 .global CoreFrontier_000CBA84
 .thumb_set CoreFrontier_000CBA84, 0x080cba85
 .global QueueDmaFixedSource16

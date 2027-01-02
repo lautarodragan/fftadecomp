@@ -32,8 +32,6 @@
 .thumb_set PollAndReleaseAuthoredOperation, 0x080eef6d
 .global PollAndReleaseDefinitionMotion
 .thumb_set PollAndReleaseDefinitionMotion, 0x080dba5d
-.global PollAndReleaseDefinitionObject
-.thumb_set PollAndReleaseDefinitionObject, 0x08011485
 .global PollAndReleaseDefinitionResource
 .thumb_set PollAndReleaseDefinitionResource, 0x080d4d2d
 .global PollAndReleasePositionedDefinitionTask
@@ -48,8 +46,6 @@
 .thumb_set ReadDefinitionTargetRowCount, 0x080dd495
 .global ReadDisplayHighMaskWord
 .thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global SetDefinitionObjectSortKey
-.thumb_set SetDefinitionObjectSortKey, 0x08011059
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d834
 .global gMotionRow

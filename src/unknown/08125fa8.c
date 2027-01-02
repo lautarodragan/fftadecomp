@@ -50,10 +50,10 @@ extern u8 data_03000990[];
 extern void *func_08121B64(u32 size);
 extern void func_08121B78(u8 *object);
 extern void *func_081443FC(void *, const void *, u32);
-extern void func_0801174C(void *, u32, u32, void *, void *, u32, u32,
+extern void StartDialog(void *, u32, u32, void *, void *, u32, u32,
                           u32, u32, u32);
-extern void func_0801339C(u16);
-extern u16 func_08011860(void);
+extern void SetDialogConfirmKeys(u16);
+extern u16 UpdateDialog(void);
 
 u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
 {
@@ -81,20 +81,20 @@ u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
         state->window = func_08121B64(0xA04);
         switch (state->kind) {
         case 1:
-            func_0801174C(state->window, 1, state->variant, data_030008B0,
+            StartDialog(state->window, 1, state->variant, data_030008B0,
                           data_03000990, 2, 2, 24, 4, 0x3A0);
-            func_0801339C(2);
+            SetDialogConfirmKeys(2);
             break;
         case 2:
-            func_0801174C(state->window, 2, state->variant, data_030008B0,
+            StartDialog(state->window, 2, state->variant, data_030008B0,
                           data_03000990, 2, 2, 24, 0, 0x3A0);
-            func_0801339C(2);
+            SetDialogConfirmKeys(2);
             break;
         }
         request->phase = 0x101;
         break;
     case 0x101:
-        if (func_08011860())
+        if (UpdateDialog())
             request->phase = 0x102;
         break;
     case 0x102:

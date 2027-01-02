@@ -44,7 +44,7 @@ typedef struct {
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern MenuState g_state_0200F390;
-extern ResourceState g_state_020020D0;
+extern ResourceState gTextContext;
 extern const ResourceEntry data_0855187C[];
 extern const void *g_table_085567F0[];
 extern const u8 data_08497418[];
@@ -60,20 +60,20 @@ extern void func_0802D704(void *object);
 extern u8 func_0802B880(void *task);
 extern void *func_08022840(u32 size);
 extern void func_08022854(u8 *object);
-extern u16 func_08013E9C(u8 *destination, const u8 *table, u8 *workspace,
+extern u16 LoadText(u8 *destination, const u8 *table, u8 *workspace,
                          u16 index, u8 *status, u8 *mode);
-extern u16 func_08014778(const u8 *text);
-extern u16 func_08018CB8(u8 *destination, s8 width);
-extern void func_080185C8(void *context, void *buffer, void *resource,
+extern u16 MeasureTextWidth(const u8 *text);
+extern u16 WriteTextSpace(u8 *destination, s8 width);
+extern void InitializeCaption(void *context, void *buffer, void *resource,
                           void *secondary, u16 tile);
-extern void func_08018624(s8 x, u8 y, u16 text, u8 width, u16 value,
+extern void ShowCaption(s8 x, u8 y, u16 text, u8 width, u16 value,
                           const void *argument);
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern u8 func_080C95A8(u16 selector);
-extern void func_08016A98(u16 *destination, u8 width, u8 height, u16 value,
+extern void ClearTilemapRectangle(u16 *destination, u8 width, u8 height, u16 value,
                           u16 stride);
-extern u16 func_08018790(void);
-extern void func_08018AA8(void);
+extern u16 UpdateCaption(void);
+extern void CloseCaption(void);
 extern u16 func_080294D8(void);
 extern void func_080A9528(void);
 extern u32 func_080294FC(void);
@@ -121,12 +121,12 @@ u32 func_08023560(void)
                     g_state_0200F390.flags |= 0x20;
                     if (g_state_0200F390.flags & 0x40) {
                         const ResourceEntry *entry =
-                            &data_0855187C[g_state_020020D0.index];
+                            &data_0855187C[gTextContext.index];
 
-                        g_state_020020D0.resource = g_table_085567F0[entry->id];
+                        gTextContext.resource = g_table_085567F0[entry->id];
                         g_state_0200F390.message = 0x2E;
                     } else {
-                        g_state_020020D0.resource = 0;
+                        gTextContext.resource = 0;
                         g_state_0200F390.message = 0x2D;
                     }
                     break;
@@ -176,14 +176,14 @@ u32 func_08023560(void)
             g_state_0200F390.object = object;
             text = object + 0x3D8;
             message = object + 0x458;
-            func_08013E9C(message, data_08497418, text,
+            LoadText(message, data_08497418, text,
                           g_state_0200F390.message, 0, 0);
-            g_state_020020D0.argument = g_state_020020D0.resource;
-            func_08018CB8(text, (0xC0 - (u8)func_08014778(message)) >> 1);
+            gTextContext.argument = gTextContext.resource;
+            WriteTextSpace(text, (0xC0 - (u8)MeasureTextWidth(message)) >> 1);
             data_0836D4BC[0](text + 3, message, 0xFD);
-            func_080185C8(g_state_0200F390.object, text,
+            InitializeCaption(g_state_0200F390.object, text,
                           &data_030008B0, &data_03000990, 0xE0);
-            func_08018624(-1, 1, 0xFFFF, 0x18, 0, g_state_020020D0.resource);
+            ShowCaption(-1, 1, 0xFFFF, 0x18, 0, gTextContext.resource);
             func_0802A2C0(2, 1, 0x1A, 2);
             g_state_0200F390.action = 7;
             g_state_0200F390.mode = 0xA;
@@ -198,12 +198,12 @@ u32 func_08023560(void)
         g_state_0200F390.mode = 2;
         break;
     case 10:
-        if (func_08018790())
+        if (UpdateCaption())
             g_state_0200F390.mode = g_state_0200F390.action;
         break;
     case 11:
-        if ((g_state_020020D0.choice = func_08025464()) != 0) {
-            func_08018AA8();
+        if ((gTextContext.choice = func_08025464()) != 0) {
+            CloseCaption();
             g_state_0200F390.action = 9;
             g_state_0200F390.mode = 0xA;
         }
@@ -213,21 +213,21 @@ u32 func_08023560(void)
             g_state_0200F390.timer = 4;
         else
             g_state_0200F390.timer = 2;
-        func_08016A98(data_03000990.tilemap + 0x22, 0x1A, 2, 0, 0x20);
-        func_08016A98(data_030008B0.tilemap + 0x22, 0x1A, 2, 0, 0x20);
+        ClearTilemapRectangle(data_03000990.tilemap + 0x22, 0x1A, 2, 0, 0x20);
+        ClearTilemapRectangle(data_030008B0.tilemap + 0x22, 0x1A, 2, 0, 0x20);
         g_state_0200F390.action = 0xC;
         g_state_0200F390.mode = 2;
         break;
     case 12:
         {
-            s16 choice = g_state_020020D0.choice;
+            s16 choice = gTextContext.choice;
 
             func_0802A2C0(0, 0, 0, 0);
             func_08022854(g_state_0200F390.object);
             g_state_0200F390.object = 0;
             if (g_state_0200F390.selection == 0x16
                 && !(g_state_0200F390.flags & 0x40))
-                g_state_020020D0.index = func_080294D8();
+                gTextContext.index = func_080294D8();
             if (choice >= 0) {
                 g_state_0200F390.phase = 0;
                 g_state_0200F390.active = 0;

@@ -1,0 +1,23 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/0801E6E4.c
+ * Original SHA-256: 6f99eddb45450202286b9dcccc4aba53d147daf7ff4f2e171387386461508182
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
+ */
+/* Target (12 bytes).
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+struct StateHalfwordAt1E {
+    u16 unknown_00[15];
+    u16 value_1E;
+};
+
+extern struct StateHalfwordAt1E gMapView;
+
+u16 GetEmptyMapTile(void)
+{
+    return gMapView.value_1E;
+}

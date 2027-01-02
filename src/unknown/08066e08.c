@@ -38,8 +38,8 @@ typedef struct {
 
 extern TileMap08066E08 data_03000990;
 extern TileMap08066E08 data_030008B0;
-extern u16 func_080161A0(u8 x, u8 y, u8 width);
-extern u8 func_08017180(TileRegion08066E08 *region);
+extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
+extern u8 UpdateWindow(TileRegion08066E08 *region);
 
 /* Complete target [0x08066E08, 0x08066E9E): 150 bytes, 68 instructions. */
 u8 func_08066E08(MenuContext08066E08 *context)
@@ -49,13 +49,13 @@ u8 func_08066E08(MenuContext08066E08 *context)
     s32 column;
 
     if (context->mode == 4 && context->counter == 0) {
-        destination = data_03000990.tiles + func_080161A0(1, 11, 32);
+        destination = data_03000990.tiles + GetTilemapIndex(1, 11, 32);
         for (row = 0; row < 8; row++) {
             for (column = 0; column < 28; column++)
                 destination[column + row * 32] = 0;
         }
 
-        destination = data_030008B0.tiles + func_080161A0(1, 11, 32);
+        destination = data_030008B0.tiles + GetTilemapIndex(1, 11, 32);
         for (row = 0; row < 8; row++) {
             for (column = 0; column < 28; column++)
                 destination[column + row * 32] = 0;
@@ -63,5 +63,5 @@ u8 func_08066E08(MenuContext08066E08 *context)
         context->counter = 1;
         return 0;
     }
-    return func_08017180(&context->region);
+    return UpdateWindow(&context->region);
 }

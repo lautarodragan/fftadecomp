@@ -9,9 +9,9 @@ extern void *CopyMemory(void*,const void*,u32);
 extern void ReadActionPosition(void*,s16*,s16*);
 extern void ProjectActor(void*,s16*,s16*,s16*);
 extern void *CreatePositionedObject(const void*,u16,s16,s16,u16,u8,u8,u8);
-extern void SetObjectAnimation(void*,u16);
+extern void SetSpriteFlipX(void*,u16);
 extern struct Task *CreateRecordEffect(void*,u8,u16,struct Task*);
-extern void *PollObject(void*);
+extern void *RemoveSpriteIfFinished(void*);
 extern struct Task *PollRecordEffect(struct Task*);
 extern const u8 gDirectionFrames[],gDirectionAnimations[],gObjectResource[];
 u32 AdvanceDirectionalTargetEffect(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_001171CC");
@@ -45,12 +45,12 @@ u32 AdvanceDirectionalTargetEffect(struct Task *task,struct Event *event,struct 
             else work->direction=3;
         }
         work->object=CreatePositionedObject(gObjectResource,frames[work->direction],work->x,work->y,942,6,1,1);
-        SetObjectAnimation(work->object,animations[work->direction]);
+        SetSpriteFlipX(work->object,animations[work->direction]);
         work->effect=CreateRecordEffect(work->record,2,0,task);
         event->state++;
         break;
     case 257:
-        work->object=PollObject(work->object);
+        work->object=RemoveSpriteIfFinished(work->object);
         if(work->object==0) {
             work->effect=PollRecordEffect(work->effect);
             if(work->effect==0)event->state=2;

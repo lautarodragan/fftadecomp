@@ -17,9 +17,9 @@ extern void *RetailCall_0808a268(s32 index, u8 kind, const void *first,
  void *fourth, u8 left, u8 top, u8 width, u8 height, u8 x, u8 y,
  u8 first_width, u8 first_height, u8 second_width, u8 second_height);
 extern void RetailCall_0814186c(const void *source, void *destination, u32 control);
-extern void RetailCall_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
  u8 stride, u16 tile, u8 palette);
-extern void RetailCall_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
  u8 stride, u16 tile, u8 palette);
 extern u16 *RetailCall_0808b8e4(u32 index, u32 plane, s32 x, s32 y);
 extern void RetailCall_0808b7c0(s32 index, u16 *destination, u16 tile,
@@ -60,10 +60,10 @@ void CoreScene34_0007C00C(u32 enabled)
  windows[0x2a9] = one;
  windows[0x2aa] = 11;
  windows[0x2ab] = 4;
- RetailCall_08016344(*(u16 **)(windows + 0x27c),
+ DrawWindowBorder(*(u16 **)(windows + 0x27c),
   (u8)(windows[0x288] - 2), (u8)(windows[0x289] - 2), 0xc0,
   windows[0x288], 5, 12);
- RetailCall_08016560(*(u16 **)(windows + 0x278), 10, 5, 0xc0, 12, one, 12);
+ FillWindow(*(u16 **)(windows + 0x278), 10, 5, 0xc0, 12, one, 12);
  destination = RetailCall_0808b8e4(8, 1, 1, 2);
  attributes = 0xe000;
  RetailCall_0808b7c0(8, destination, tile, 11, attributes);

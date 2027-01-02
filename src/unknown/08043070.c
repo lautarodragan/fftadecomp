@@ -24,14 +24,14 @@ typedef struct {
 } MenuContext;
 
 extern MenuContext *g_state_03002810;
-extern u16 func_08017B50(MenuList *list);
+extern u16 CountVisibleListRows(MenuList *list);
 extern void func_08042D4C(s32 slot, s16 item, MenuList *list);
 
 /* Complete [0x08043070, 0x080430CC): 92 bytes, 38 reachable Thumb instructions.
  */
 void func_08043070(s32 slot)
 {
-    u16 count = func_08017B50(&g_state_03002810->records[slot].list);
+    u16 count = CountVisibleListRows(&g_state_03002810->records[slot].list);
     s32 item;
 
     for (item = 0; item < count; item++)

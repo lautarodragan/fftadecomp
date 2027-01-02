@@ -4,7 +4,7 @@ struct MissionContext { u8 prefix[0x794]; u8 dialog[0x1199-0x794]; u8 state,cont
 struct GameContext {u8 prefix[16];u8 cursor,count;};
 struct KeyState {u16 held,pressed;};
 extern struct MissionContext *gMissionContext;
-extern struct GameContext gGameContext;
+extern struct GameContext gTextContext;
 extern struct KeyState gKeys;
 extern u32 MissionHasRuleBit4(const struct Mission*),ResolveProgressChoiceCode(u8);
-extern void ShowChoiceDialogue(void*,u8),CloseMessage(void),PlayChoiceSound(u16),PlayChoiceSoundGroup(int,u16),SetMessageChoice(u8,u16);
+extern void ShowChoiceDialogue(void*,u8),ContinueDialog(void),PlayChoiceSound(u16),PlayChoiceSoundGroup(int,u16),ChangeDialogText(u8,u16);

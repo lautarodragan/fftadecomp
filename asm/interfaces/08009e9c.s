@@ -24,7 +24,5 @@
 .thumb_set ReadSaveByte, 0x080c95a9
 .global gContentRecords
 .set gContentRecords, 0x0854cd54
-.global gContentSelection
-.set gContentSelection, 0x020020d0
 .global gEwramBase
 .set gEwramBase, 0x02000000

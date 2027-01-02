@@ -4,16 +4,6 @@
 .thumb_set RetailCall_080035A8, 0x080035a9
 .global RetailCall_080035D0
 .thumb_set RetailCall_080035D0, 0x080035d1
-.global RetailCall_08011100
-.thumb_set RetailCall_08011100, 0x08011101
-.global RetailCall_08011484
-.thumb_set RetailCall_08011484, 0x08011485
-.global RetailCall_0801B798
-.thumb_set RetailCall_0801B798, 0x0801b799
-.global RetailCall_0801B878
-.thumb_set RetailCall_0801B878, 0x0801b879
-.global RetailCall_0801C960
-.thumb_set RetailCall_0801C960, 0x0801c961
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C

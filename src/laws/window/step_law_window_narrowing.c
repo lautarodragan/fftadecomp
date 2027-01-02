@@ -28,7 +28,7 @@ extern BorderState *gLawWindow;
 extern const u16 data_083C4AD8[];
 extern BorderMap data_03000990;
 extern BorderMap data_030008B0;
-extern u16 func_080161A0(u8 x, u8 y, u8 width);
+extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern void DrawAddedLawName(void);
 
 /* Complete target: [0x0802E890, 0x0802EAE0), 592 bytes. */
@@ -45,7 +45,7 @@ u32 StepLawWindowNarrowing(void)
         finished = 1;
     source = data_083C4AD8;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + offset, gLawWindow->y, 32);
+        GetTilemapIndex(gLawWindow->x + offset, gLawWindow->y, 32);
     destination[0] = 0;
     destination[1] = 0;
     destination -= 2;
@@ -62,7 +62,7 @@ u32 StepLawWindowNarrowing(void)
 
     source += 26;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + offset, gLawWindow->y + 1, 32);
+        GetTilemapIndex(gLawWindow->x + offset, gLawWindow->y + 1, 32);
     destination[0] = 0;
     destination[1] = 0;
     destination -= 2;
@@ -80,7 +80,7 @@ u32 StepLawWindowNarrowing(void)
 
     source += 26;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + offset,
+        GetTilemapIndex(gLawWindow->x + offset,
                       gLawWindow->height * 2 + gLawWindow->y + 2, 32);
     destination[0] = 0;
     destination[1] = 0;
@@ -103,7 +103,7 @@ u32 StepLawWindowNarrowing(void)
         u16 *background_left;
         u16 *lower;
 
-        index = func_080161A0(gLawWindow->x + offset,
+        index = GetTilemapIndex(gLawWindow->x + offset,
                              i * 2 + 2 + gLawWindow->y, 32);
         destination = data_03000990.map + index;
         background = data_030008B0.map + index;

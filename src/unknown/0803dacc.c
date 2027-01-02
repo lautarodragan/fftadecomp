@@ -4,11 +4,11 @@ extern u8 gTextScratch[],gPopupResources[];
 extern void *gDisplayControl[];
 extern void ConfigurePopup(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void CopyTiles(const void *,void *,u32);
-extern void DrawPopupResource(const void *,u32,u32,u32,u32,u32,u32);
-extern void DrawPopupFrame(const void *,u32,u32,u32,u32,u32,u32);
+extern void DrawWindowBorder(const void *,u32,u32,u32,u32,u32,u32);
+extern void FillWindow(const void *,u32,u32,u32,u32,u32,u32);
 extern void *GetPanelBuffer(u32,u32,u32,u32);
 extern void FillPanelBuffer(u32,void *,u32,u32,u32);
-extern void *ResolveTextBuffer(void *,u32,u32);
+extern void *LoadWindowLabelTiles(void *,u32,u32);
 extern void SubmitPanelText(u32,void *,void *,u32);
 void ConfigureTextPopup(u32 rows)
 {
@@ -40,14 +40,14 @@ void ConfigureTextPopup(u32 rows)
  zero=0;
  CopyTiles(&zero,(void *)0x06009960,0x01000c00);
  resources=gPopupResources;
- DrawPopupResource(*(void **)(resources+332),resources[344],resources[345],192,resources[344],5,12);
- DrawPopupFrame(*(void **)(resources+328),26,height,192,26,1,12);
+ DrawWindowBorder(*(void **)(resources+332),resources[344],resources[345],192,resources[344],5,12);
+ FillWindow(*(void **)(resources+328),26,height,192,26,1,12);
  FillPanelBuffer(4,GetPanelBuffer(4,1,1,2),203,24,0xc000);
  if(rows==2) {
   FillPanelBuffer(4,GetPanelBuffer(4,1,1,4),251,24,0xc000);
  }
  text_attribute=0xc03e;
  grid=GetPanelBuffer(4,1,1,1);
- text=ResolveTextBuffer(scratch,62,18);
+ text=LoadWindowLabelTiles(scratch,62,18);
  SubmitPanelText(text_attribute,grid,text,1);
 }

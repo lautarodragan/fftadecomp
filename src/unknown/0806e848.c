@@ -11,10 +11,10 @@ struct MenuTileRows {
 struct TileLayer { u8 unknown_prefix[16]; u8 *tiles; };
 extern struct TileLayer MenuTileLayer;
 extern u8 *MenuWorkspace;
-extern u32 QuerySelectionIndex(struct MenuTileRows *, int relative_row);
+extern u32 GetListIndex(struct MenuTileRows *, int relative_row);
 extern int SignedModulo(int value, int divisor);
-extern void ClearTileUnits(u8 *output, u16 count);
-extern u32 ProcessText(void *context, u8 *destination, const u8 *text,
+extern void ClearTextTiles(u8 *output, u16 count);
+extern u32 DrawTextLine(void *context, u8 *destination, const u8 *text,
                        u8 glyph, u32 mode);
 extern void DrawValue(void *context, u8 *destination, u32 value,
                       u8 width, u8 mode);
@@ -35,15 +35,15 @@ void RenderMenuValueRow(struct MenuTileRows *rows, u8 icon_kind,
     void *live_text_context;
     int doubled_row;
 
-    selection_index = (u16)QuerySelectionIndex(rows, (s8)relative_row);
+    selection_index = (u16)GetListIndex(rows, (s8)relative_row);
     selection_index = SignedModulo(selection_index, rows->last_row + 1);
     {
         u32 tile_width = rows->width;
         first_tile = (u16)(selection_index * tile_width * 2 + rows->first_tile);
         row_tiles = MenuTileLayer.tiles + ((u32)first_tile << 5);
-        ClearTileUnits(row_tiles, tile_width * 2);
+        ClearTextTiles(row_tiles, tile_width * 2);
     }
-    ProcessText(MenuWorkspace + 0x39f4, row_tiles + 128, label, 0, 1);
+    DrawTextLine(MenuWorkspace + 0x39f4, row_tiles + 128, label, 0, 1);
     /* The label renderer may replace the workspace or row configuration. */
     live_text_context = MenuWorkspace + 0x39f4;
     row_tiles += ((int)rows->width - 5) * 64;

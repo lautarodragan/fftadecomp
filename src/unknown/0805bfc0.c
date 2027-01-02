@@ -12,7 +12,7 @@ void CommitCollectionSelection(u8 *flow_state)
     selection = &gCollectionFlowRoot->list.selection;
     gCollectionFlowRoot->selected_row = selection->mode;
     resolver_selection = &gCollectionFlowRoot->list.selection;
-    gCollectionFlowRoot->selected_index = NormalizeCollectionPosition(
+    gCollectionFlowRoot->selected_index = GetListIndex(
         &gCollectionFlowRoot->list,
         (s8)resolver_selection->mode);
 }

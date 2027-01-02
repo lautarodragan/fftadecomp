@@ -28,8 +28,6 @@
 .thumb_set F_LoadUnitPreview, 0x08075621
 .global F_MoveGraphic
 .thumb_set F_MoveGraphic, 0x0804c789
-.global F_PollMessage
-.thumb_set F_PollMessage, 0x08011861
 .global F_PollSelector
 .thumb_set F_PollSelector, 0x08088fed
 .global F_Register
@@ -58,8 +56,6 @@
 .thumb_set F_SetSound, 0x08141541
 .global F_SetWindow
 .thumb_set F_SetWindow, 0x0808a605
-.global F_ShowMessage
-.thumb_set F_ShowMessage, 0x08019a8d
 .global F_UnitGraphicSize
 .thumb_set F_UnitGraphicSize, 0x080cb809
 .global JobChangeCallback

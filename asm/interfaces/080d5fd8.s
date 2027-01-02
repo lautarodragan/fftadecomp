@@ -2,8 +2,6 @@
 .thumb
 .global RetailCopyHalfwords
 .thumb_set RetailCopyHalfwords, 0x0814186d
-.global RetailCreateKindTwoDefinition
-.thumb_set RetailCreateKindTwoDefinition, 0x08011349
 .global RetailCreateTask
 .thumb_set RetailCreateTask, 0x08005b6d
 .global RetailQueryPaletteIndex

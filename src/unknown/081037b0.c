@@ -120,10 +120,10 @@ extern void func_080DE3BC(void *, u8);
 extern void *func_080D5DD4(const void *header, u16 index, s16 x, s16 y,
                            u16 height, u8 mode, u8 palette);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u16 func_0801BB0C(s16, s16, u16);
-extern void *func_08011484(void *);
-extern void func_08011138(void *, u8);
-extern void func_08011198(void *);
+extern u16 MoveCameraInFrames(s16, s16, u16);
+extern void *RemoveSpriteIfFinished(void *);
+extern void SetSpriteOamPriority(void *, u8);
+extern void HideSpriteWhenFinished(void *);
 extern u8 func_080E0570(void **, int);
 extern u8 func_080D5F24(void **, u16);
 extern u8 func_080D8858(void *, u16);
@@ -256,21 +256,21 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
         p->effect = func_080DFD8C(data_0839F27C, 2, 4, 0, task);
         for (i = 0; i < 3; i++)
             p->arrow_status[i] = 2;
-        func_0801BB0C(p->points[4].x + target_x.v[facing],
+        MoveCameraInFrames(p->points[4].x + target_x.v[facing],
                       p->points[4].y + target_y.v[facing], 60);
         d->phase++;
         break;
     }
     case 0x104:
-        p->sprites[0] = func_08011484(p->sprites[0]);
+        p->sprites[0] = RemoveSpriteIfFinished(p->sprites[0]);
         if (p->sprites[0] != 0)
             break;
         if (p->arrow_status[0] != 3)
             break;
         p->sprites[0] = func_080D5DD4(data_08502A10, 11, p->points[0].x,
                                       p->points[0].y, 0x393, 6, 0);
-        func_08011138(p->sprites[0], 0xFF);
-        func_08011198(p->sprites[0]);
+        SetSpriteOamPriority(p->sprites[0], 0xFF);
+        HideSpriteWhenFinished(p->sprites[0]);
         p->timer = 20;
         d->phase++;
         break;
@@ -279,8 +279,8 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
             break;
         p->sprites[1] = func_080D5DD4(data_08502A10, 12, p->points[0].x,
                                       p->points[0].y, 0x393, 6, 0);
-        func_08011138(p->sprites[1], 0xFF);
-        func_08011198(p->sprites[1]);
+        SetSpriteOamPriority(p->sprites[1], 0xFF);
+        HideSpriteWhenFinished(p->sprites[1]);
         d->phase++;
         break;
     case 0x106: {

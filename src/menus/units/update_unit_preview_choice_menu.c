@@ -40,10 +40,10 @@ DISPLAY_HANDLE(gContext)=result;EFFECT_FLAGS(gContext)=3;}
   {struct Context *preview=gContext;SAVED_PREVIEW(preview)=PREVIEW(preview);}PREVIEW(gContext)=0;
   {struct Context *cursor=gContext;SAVED_CURSOR(cursor)=CATEGORY_CURSOR(cursor);}
   COUNTER(gContext)=0;CATEGORY_CURSOR(gContext)=3;
-  F_ShowMessage(gTextScratch,message_id,&gSurfaceB,&gSurfaceD);*state=27;break;
+  OpenHelpDialog(gTextScratch,message_id,&gSurfaceB,&gSurfaceD);*state=27;break;
  }
  case 27:
-  if(!F_PollMessage())break;
+  if(!UpdateDialog())break;
   TICK(gContext)=15;
   {struct Context *cursor=gContext;CATEGORY_CURSOR(cursor)=SAVED_CURSOR(cursor);}
   {struct Context *preview=gContext;PREVIEW(preview)=SAVED_PREVIEW(preview);}

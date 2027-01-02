@@ -76,7 +76,7 @@ extern void InitializeBattleMenuLayoutAndBuffers(NavigationState *state) __asm__
 extern void InitializeBattleMenuWindow(NavigationState *state) __asm__("func_080282D4");
 extern u8 RestoreCachedSelectionAndRestart(NavigationState *state) __asm__("func_08028B20");
 extern void CommitSelectionCacheAndFinishRoot(NavigationState *state) __asm__("func_0802800C");
-extern u8 RefreshNativeWindowFrame(void *window) __asm__("func_08017180");
+extern u8 UpdateWindow(void *window);
 extern void BeginManagedSelectionMode(u8 mode, void *task) __asm__("func_080253B0");
 extern void RestartSelectionControls(NavigationState *state) __asm__("func_080282A4");
 extern u8 DeliverManagedSelectionPendingCommand(NavigationState *state) __asm__("func_08028350");
@@ -84,9 +84,9 @@ extern u8 RouteManagedSelectionResult(NavigationState *state) __asm__("func_0802
 extern u8 FinishManagedSelectionTransitionIfReady(NavigationState *state) __asm__("func_08028D88");
 extern u8 PollBattleMenuSelectionInput(NavigationState *state) __asm__("func_08028970");
 extern void PrepareManagedSelectionTransition(NavigationState *state) __asm__("func_08028CA4");
-extern void UpdateManagedSelectionWidgets(void *window) __asm__("func_08016234");
-extern void UpdateSelectionBoundaryFlags(void *control) __asm__("func_08017E28");
-extern u16 MapVisibleRowToSelectionIndex(NavigationUnit *unit, u32 row) __asm__("func_08017B68");
+extern void UpdateMenuCursors(void *window);
+extern void UpdateScrollArrowFlags(void *control);
+extern u16 GetListIndex(NavigationUnit *unit, u32 row);
 
 enum BattleNavigationMenuTaskState {
     BATTLE_MENU_INITIALIZE = 0,
@@ -129,7 +129,7 @@ u32 StepBattleNavigationSelectionTask(void *task, TaskEvent *event, NavigationSt
         event->state = BATTLE_MENU_EXIT;
         break;
     case BATTLE_MENU_WAIT_FRAME_AND_BEGIN_MODE:
-        if (RefreshNativeWindowFrame(state->window)) {
+        if (UpdateWindow(state->window)) {
             NavigationOptions *options = &state->cursor.options;
 
             BeginManagedSelectionMode(options->mode, state->task);
@@ -152,7 +152,7 @@ u32 StepBattleNavigationSelectionTask(void *task, TaskEvent *event, NavigationSt
     case BATTLE_MENU_WAIT_SECONDARY_TRANSITION:
         if (FinishManagedSelectionTransitionIfReady(state))
             event->state = BATTLE_MENU_POLL_SELECTION;
-        UpdateManagedSelectionWidgets(state->window);
+        UpdateMenuCursors(state->window);
         break;
     case BATTLE_MENU_POLL_SELECTION:
         if (PollBattleMenuSelectionInput(state)) {
@@ -183,17 +183,17 @@ u32 StepBattleNavigationSelectionTask(void *task, TaskEvent *event, NavigationSt
                 break;
             }
         }
-        UpdateManagedSelectionWidgets(state->window);
+        UpdateMenuCursors(state->window);
         break;
     case BATTLE_MENU_REFRESH_ONLY:
-        UpdateManagedSelectionWidgets(state->window);
+        UpdateMenuCursors(state->window);
         break;
     case BATTLE_MENU_UPDATE_SECONDARY_BOUNDARY:
-        UpdateSelectionBoundaryFlags(state->cursor.second);
-        UpdateManagedSelectionWidgets(state->window);
+        UpdateScrollArrowFlags(state->cursor.second);
+        UpdateMenuCursors(state->window);
         if (gBattleNavigationControl->mode == 2)
             gBattleNavigationControl->selected =
-                state->entries[MapVisibleRowToSelectionIndex(&state->unit, state->cursor.row)];
+                state->entries[GetListIndex(&state->unit, state->cursor.row)];
         event->state = BATTLE_MENU_POLL_SELECTION;
         break;
     }

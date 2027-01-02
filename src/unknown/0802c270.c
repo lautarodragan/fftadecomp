@@ -19,7 +19,7 @@ struct Game {
     u8 unknown_00[181];
     u8 alternate_layout;
 };
-extern struct Game gGame;
+extern struct Game gTextContext;
 extern u8 *gResources;
 extern void Decimal(u8 *, u32, u32);
 extern void Labeled(u8 *, u32, u32);
@@ -47,7 +47,7 @@ void TaskConstructor45_0002C270(struct StatusView *view)
     /* Set before the branch: a constant whose only use is in another block is
      * moved to that use, here after the fifth argument's store. */
     second_tile = 1088;
-    if (gGame.alternate_layout == 0) {
+    if (gTextContext.alternate_layout == 0) {
         u32 tile;
 
         QueueCopy32(NextRequest(), gResources + 0xBDC, (void *)0x060139C0, 16);

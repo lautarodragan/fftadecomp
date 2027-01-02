@@ -19,7 +19,7 @@ extern void *GetScenePalette(void) asm("RetailCall_080D3904");
 extern u32 TransferScenePalette(const void*,void*,u32) asm("RetailCall_0814186C");
 extern void *GetSceneTransferSource(void) asm("RetailCall_080D3AF8");
 extern u32 TransferSceneData(const void*,u32,void*,u32) asm("RetailCall_08000B68");
-extern u32 CommitSceneRecord(const struct SceneRecord*,u32,u32) asm("RetailCall_0801B73C");
+extern u32 FillMapRectangle(const struct SceneRecord*,u32,u32);
 typedef char WorkSize[(sizeof(struct PaletteSceneSequence)==16)?1:-1];
 typedef char RecordSize[(sizeof(struct SceneRecord)==12)?1:-1];
 u32 AdvancePaletteCompletionScene(void*,struct SceneContext*,struct PaletteSceneSequence*) asm("OriginalCallbackQuestion_0011B1C8");
@@ -53,7 +53,7 @@ u32 AdvancePaletteCompletionScene(void *owner,struct SceneContext *context,struc
         {
             u32 record_parameter=0x927F;
             for(ordinal=0;ordinal<2;ordinal++)
-                CommitSceneRecord(gCompletionRecords+ordinal,1,record_parameter);
+                FillMapRectangle(gCompletionRecords+ordinal,1,record_parameter);
         }
         context->state=2;
         break;

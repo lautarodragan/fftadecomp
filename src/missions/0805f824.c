@@ -39,12 +39,12 @@ typedef struct {
 extern InputState gNativePanelInput __asm__("data_03000000");
 extern MenuState *gNativePanelState __asm__("data_0200F44C");
 extern void NavigateMenuPage(Menu *menu, u8 direction) __asm__("func_0805F774");
-extern void UpdateListRowValue(MenuList *list, s8 index, u8 value) __asm__("func_08017AF4");
+extern void SetListRowPalette(MenuList *list, s8 index, u8 value);
 extern void DispatchIndexedDefinition(u16 song_id) __asm__("func_08141540");
 extern void ConsumePressedInput(InputState *input) __asm__("func_080023D0");
 extern void ClearPanelIndicatorTiles(u8 enabled) __asm__("func_0806144C");
 extern void WritePanelIndicatorTiles(void) __asm__("func_080613D0");
-extern void SetCursorRow(Cursor *cursor, u8 index) __asm__("func_08017FB0");
+extern void SetListCursorRow(Cursor *cursor, u8 index);
 
 enum NativePanelNavigationInput {
     PANEL_NAV_UP = 0x40,
@@ -73,7 +73,7 @@ u8 PollNativePanelRowNavigation(Menu *menu)
         }
         row = cursor->index;
         oldRow = row;
-        UpdateListRowValue(&menu->list, row, 0xFF);
+        SetListRowPalette(&menu->list, row, 0xFF);
         if (menu->count > 1 && menu->mode != 5)
             DispatchIndexedDefinition(0x6D);
         ConsumePressedInput(&gNativePanelInput);
@@ -104,7 +104,7 @@ u8 PollNativePanelRowNavigation(Menu *menu)
         }
         row = cursor->index;
         oldRow = row;
-        UpdateListRowValue(&menu->list, row, 0xFF);
+        SetListRowPalette(&menu->list, row, 0xFF);
         if (menu->count > 1 && menu->mode != 5)
             DispatchIndexedDefinition(0x6D);
         ConsumePressedInput(&gNativePanelInput);
@@ -141,8 +141,8 @@ u8 PollNativePanelRowNavigation(Menu *menu)
                     ClearPanelIndicatorTiles(0);
             }
         }
-        SetCursorRow(cursor, row);
-        UpdateListRowValue(&menu->list, row, 0x0B);
+        SetListCursorRow(cursor, row);
+        SetListRowPalette(&menu->list, row, 0x0B);
     }
     return changed;
 }

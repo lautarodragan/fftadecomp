@@ -80,9 +80,9 @@ extern void func_08000ADC(TransferRecord *entry, const void *source,
 extern void func_0802B3A8(AnimationState *state, void *first, u8 *source,
                           u16 index, u8 value);
 extern void *func_0802B3D4(AnimationState *state);
-extern void func_0801C918(s16 first, s16 height, s16 second,
+extern void WorldToMap(s16 first, s16 height, s16 second,
                           s16 *x, s16 *y, s16 *depth);
-extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
+extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
 extern void func_08002050(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 attributes, u8 priority, u32 layer);
@@ -148,8 +148,8 @@ u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,
             s16 y;
             s16 depth;
 
-            func_0801C918(0xC0, 0xF0, 0x40, &x, &y, &depth);
-            func_0801C960(x, y, &x, &y);
+            WorldToMap(0xC0, 0xF0, 0x40, &x, &y, &depth);
+            MapToScreen(x, y, &x, &y);
             func_08002050(func_0802B3D4(animation), x, y,
                           0, 0, 0, 0, 0, 0x1E0, 3, 6);
             if (animation->field_14 == animation->count - 1

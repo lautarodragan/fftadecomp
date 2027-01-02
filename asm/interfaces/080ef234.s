@@ -16,5 +16,3 @@
 .thumb_set PollGroup, 0x080d5f25
 .global SetFlag
 .thumb_set SetFlag, 0x08010885
-.global SetValue
-.thumb_set SetValue, 0x08011059

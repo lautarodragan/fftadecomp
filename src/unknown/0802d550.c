@@ -35,7 +35,7 @@ typedef char unit_offset_check[(u32)&((struct UnitTaskPayload *)0)->unit==12?1:-
 typedef char status_offset_check[(u32)&((struct UnitTaskPayload *)0)->status==18?1:-1];
 typedef char request_size_check[sizeof(struct UnitTaskRequest)==28?1:-1];
 /* Requests and payload retain their entry addresses while helper-visible fields reload. */
-extern u8 data_020020D0[];
+extern u8 gTextContext[];
 u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
                          struct UnitTaskPayload *payload)
 {
@@ -101,7 +101,7 @@ u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
         if (!(payload->flags & 16) && (gInputState.edges & 4)) {
             PlayTaskSound(156);
             {
-                u8 *selection = data_020020D0;
+                u8 *selection = gTextContext;
                 selection += 181;
                 *selection ^= 1;
             }

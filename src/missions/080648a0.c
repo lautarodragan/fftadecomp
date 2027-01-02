@@ -6,7 +6,7 @@ union ControllerState {
  struct {u16 current;u16 depth;u16 stack[1];} navigation;
  struct {u8 unknown00[77];u8 mode;u8 unknown4e[3];u8 pending;u8 result;u8 unknown53;u32 flags;u8 unknown58[12];u16 signature;u16 value;} dispatch;
 };
-extern struct TransactionRecord transaction;
+extern struct TransactionRecord gTextContext;
 extern struct SceneStatus scene_status;
 extern union ControllerState *controller;
 extern void StopCurrentAudioSequence(void);
@@ -17,9 +17,9 @@ void ScheduleResultDependentSceneContinuation(void)
     union ControllerState *state;
     scene_status.active=1;
     if(controller->dispatch.result==0)
-        transaction.selector=28;
+        gTextContext.selector=28;
     else
-        transaction.selector=27;
+        gTextContext.selector=27;
     controller->dispatch.mode=11;
     controller->dispatch.pending=90;
     state=controller;

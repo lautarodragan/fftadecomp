@@ -18,18 +18,8 @@
 .thumb_set func_08000B20, 0x08000b21
 .global func_080035A8
 .thumb_set func_080035A8, 0x080035a9
-.global func_0801BA20
-.thumb_set func_0801BA20, 0x0801ba21
-.global func_0801BDB0
-.thumb_set func_0801BDB0, 0x0801bdb1
-.global func_0801CAE0
-.thumb_set func_0801CAE0, 0x0801cae1
-.global func_0801DB78
-.thumb_set func_0801DB78, 0x0801db79
-.global func_0801E610
-.thumb_set func_0801E610, 0x0801e611
-.global func_0801E6F0
-.thumb_set func_0801E6F0, 0x0801e6f1
+.global GetMapPixelBounds
+.thumb_set GetMapPixelBounds, 0x0801cae1
 .global func_080D3AF8
 .thumb_set func_080D3AF8, 0x080d3af9
 .global func_080D3E9C

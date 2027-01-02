@@ -3,10 +3,10 @@ typedef signed char s8;
 typedef signed short s16;
 extern u8 gInputState[];
 extern void ResetInputRepeat(u8*);
-extern u32 QueryClampedRow(u8*,u32);
-extern u32 GetDataEndRaw(u8*);
-extern u32 GetVisibleCount(u8*);
-extern u32 CanShiftSelection(u8*,u32);
+extern u32 GetListIndex(u8*,u32);
+extern u32 GetLastListIndex(u8*);
+extern u32 CountVisibleListRows(u8*);
+extern u32 CanScrollList(u8*,u32);
 extern void MarkMenuRow(u8*,u8);
 extern void MoveMenuCursor(u8*,u8,u32,u8);
 extern void MoveMenuPage(u8*,u8);
@@ -28,16 +28,16 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
             return 0;
         }
         row=cursor->row;
-        if ((u16)QueryClampedRow(list,row)<(s16)GetDataEndRaw(list))
+        if ((u16)GetListIndex(list,row)<(s16)GetLastListIndex(list))
             MarkMenuRow(context,(u8)row);
         next_row=row+1;
-        if (next_row<(u16)GetVisibleCount(list)) {
+        if (next_row<(u16)CountVisibleListRows(list)) {
             if (context[10]>1)
                 RequestMenuFeedback(109);
             MoveMenuCursor(context,128,next_row,0);
             return 0;
         }
-        if ((u8)CanShiftSelection(list,128)==0)
+        if ((u8)CanScrollList(list,128)==0)
             return 0;
         RequestMenuFeedback(109);
         MoveMenuCursor(context,128,next_row,1);
@@ -55,7 +55,7 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
             return 0;
         }
         row=cursor->row;
-        if ((u16)QueryClampedRow(list,row)!=0)
+        if ((u16)GetListIndex(list,row)!=0)
             MarkMenuRow(context,(u8)row);
         next_row=row-1;
         if (next_row>=0) {
@@ -64,7 +64,7 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
             MoveMenuCursor(context,64,next_row,0);
             return 0;
         }
-        if ((u8)CanShiftSelection(list,64)==0)
+        if ((u8)CanScrollList(list,64)==0)
             return 0;
         RequestMenuFeedback(109);
         MoveMenuCursor(context,64,next_row,1);

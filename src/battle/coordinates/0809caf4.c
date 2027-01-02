@@ -15,11 +15,11 @@ struct BattleCoordinateProgress {
     u8 flags;
 };
 extern struct BattleCoordinateProgress BattleCoordinateProgress;
-extern void ProjectBattleCoordinate(s32,s32,s32,u16 *,u16 *,u16 *);
+extern void WorldToMap(s32,s32,s32,u16 *,u16 *,u16 *);
 extern u32 GetBattleCoordinateAngle(s16,s16);
 extern s32 DivideBattleCoordinate(s32,s32);
 extern void AdvanceBattleCoordinateInterpolation(struct CoordinateStep *);
-extern void PublishBattleCoordinates(s32,s16);
+extern void SetCamera(s32,s16);
 #define ABS(value) ((value)<0 ? -(value) : (value))
 
 static inline u16 WrappedCoordinateMagnitude(s32 delta)
@@ -40,7 +40,7 @@ u32 AdvanceProjectedBattleCoordinate(void)
     s16 delta_x,delta_y;
     s16 largest;
 
-    ProjectBattleCoordinate(BattleCoordinateProgress.node->x,BattleCoordinateProgress.node->height,BattleCoordinateProgress.node->y,
+    WorldToMap(BattleCoordinateProgress.node->x,BattleCoordinateProgress.node->height,BattleCoordinateProgress.node->y,
                             &projected_x,&projected_y,&depth);
     projected_x+=BattleCoordinateProgress.offset_x;
     projected_y+=BattleCoordinateProgress.offset_y;
@@ -77,7 +77,7 @@ u32 AdvanceProjectedBattleCoordinate(void)
         AdvanceBattleCoordinateInterpolation(&state->interpolation);
         x=state->interpolation.current_x>>8;
         y=state->interpolation.current_y>>8;
-        PublishBattleCoordinates(x,y);
+        SetCamera(x,y);
     }
     return 1;
 }

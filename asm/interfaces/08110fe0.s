@@ -8,8 +8,8 @@
 .set data_083A2E70, 0x083a2e70
 .global func_08005B6C
 .thumb_set func_08005B6C, 0x08005b6d
-.global func_0801CAE0
-.thumb_set func_0801CAE0, 0x0801cae1
+.global GetMapPixelBounds
+.thumb_set GetMapPixelBounds, 0x0801cae1
 .global func_080D38B4
 .thumb_set func_080D38B4, 0x080d38b5
 .global func_080D89D0

@@ -11,7 +11,7 @@ typedef union FacingPosition {
     struct { unsigned short low; unsigned short high; } halves;
 } FacingPosition;
 typedef char facing_word_size[sizeof(FacingPosition)==4 ? 1:-1];
-extern u8 ReadPositionHeight(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
 
 /* These packed local words retain the original X/height/Y subfields.
    Height is looked up and stored even though only X/Y select the result. */
@@ -23,8 +23,8 @@ u32 DetermineSceneFacing_08124ACC(u8 source_x, u8 source_y, u8 target_x, u8 targ
     source.fields.y = source_y;
     target.fields.x = target_x;
     target.fields.y = target_y;
-    source.fields.height = ReadPositionHeight(source.fields.x, source.halves.high);
-    target.fields.height = ReadPositionHeight(target.fields.x, target.halves.high);
+    source.fields.height = GetCellHeight(source.fields.x, source.halves.high);
+    target.fields.height = GetCellHeight(target.fields.x, target.halves.high);
     if (source.fields.x == target.fields.x) {
         if (source.fields.y < target.fields.y)
             goto facing_zero;

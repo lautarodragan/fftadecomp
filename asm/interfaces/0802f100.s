@@ -12,7 +12,5 @@
 .set NativeSelectionMemory, 0x02000000
 .global RetailCall_08000adc
 .thumb_set RetailCall_08000adc, 0x08000add
-.global RetailCall_08015110
-.thumb_set RetailCall_08015110, 0x08015111
 .global RetailCall_080cb4e0
 .thumb_set RetailCall_080cb4e0, 0x080cb4e1

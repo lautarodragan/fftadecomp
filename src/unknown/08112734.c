@@ -78,15 +78,15 @@ extern void *func_08115B40(void *);
 extern void func_08115ACC(void *);
 extern void func_080D38B4(void);
 extern void *func_080D3904(void);
-extern void func_0801E6F0(s16 *first, s16 *second);
+extern void GetCamera(s16 *first, s16 *second);
 extern void *func_0800A654(u32 size);
 extern void func_0800A668(void *allocation);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_0801E2A4(void);
-extern void func_0801E610(u8 *first, u8 *second);
+extern void ShowMapLayers(void);
+extern void GetMapBackgrounds(u8 *first, u8 *second);
 extern u16 func_080035A8(u8 index);
-extern void func_0801E5E0(s16 x, s16 y);
-extern void func_0801B878(void);
+extern void SetCamera(s16 x, s16 y);
+extern void RequestMapRedraw(void);
 
 u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
 {
@@ -109,7 +109,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
             kind = 0;
         state->object = func_080E03F8(state->argument, data_083A31E0, kind, 7, 0,
                                       owner);
-        func_0801E6F0(&state->x, &state->y);
+        GetCamera(&state->x, &state->y);
         break;
     case 1:
         func_080D38B4();
@@ -197,12 +197,12 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
             u8 first;
             u8 second;
 
-            func_0801E2A4();
-            func_0801E610(&first, &second);
+            ShowMapLayers();
+            GetMapBackgrounds(&first, &second);
             g_control_flags_03000940.display |= func_080035A8(first);
             g_control_flags_03000940.display |= func_080035A8(second);
-            func_0801E5E0(state->x, state->y);
-            func_0801B878();
+            SetCamera(state->x, state->y);
+            RequestMapRedraw();
             func_08115ACC(state->argument);
             state->fade = func_080DFD68(0, 30, owner);
             func_0814186C(state->buffer, data_03003862, 0x5F);

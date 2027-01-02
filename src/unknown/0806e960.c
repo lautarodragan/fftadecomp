@@ -17,7 +17,7 @@ extern const struct NativeShopLanguageRow data_08393E78[];
 extern u32 DecodeNativeShopBytes(void *,const void *);
 extern u32 DecodeNativeShopA7(const void *,void *,u16,u16);
 extern void CopyNativeShopScreen(const void *,void *,u32);
-extern u32 LoadNativeShopDescriptorTiles(void *,u16,u32);
+extern u32 LoadWindowLabelTiles(void *,u16,u32);
 extern void TransformNativeShopPalette(const u16 *,u16 *,u8,u8);
 
 void LoadNativeShopScreenResources(void) __asm__("SceneTaskDependency_0006E960");
@@ -41,9 +41,9 @@ void LoadNativeShopScreenResources(void)
     CopyNativeShopScreen(SCRATCH + 0x1280,(void *)0x0600A920,64);
     DecodeNativeShopBytes(SCRATCH,(const void *)ADDRESS_083AEEA4);
     CopyNativeShopScreen(SCRATCH + 0x220,(void *)0x06015A80,96);
-    LoadNativeShopDescriptorTiles(SCRATCH,832,5);
-    LoadNativeShopDescriptorTiles(SCRATCH,838,6);
-    LoadNativeShopDescriptorTiles(SCRATCH,844,2);
+    LoadWindowLabelTiles(SCRATCH,832,5);
+    LoadWindowLabelTiles(SCRATCH,838,6);
+    LoadWindowLabelTiles(SCRATCH,844,2);
     DecodeNativeShopBytes(SCRATCH,(const void *)ADDRESS_083AEEA4);
     CopyNativeShopScreen(SCRATCH + 0x9A0,(void *)0x0600E680,32);
     CopyNativeShopScreen(data_08393E78[gNativeShopSaveLanguage.language].graphics + 288,PALETTE,16);

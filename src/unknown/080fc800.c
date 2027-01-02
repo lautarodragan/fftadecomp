@@ -87,9 +87,9 @@ u32 AdvanceActorTargetApproachSequence(TaskNode *parent, EventRecord *event,
         resource = CreatePositionedResource(PrimaryResourceData, 0,
             (s16)start_x, (s16)start_y, 0x3F6, 6, busy, busy);
         work->primary_resource = resource;
-        ConfigureResourceOptionA(resource, 1);
+        SetSpriteOrder(resource, 1);
         if (work->direction > 1)
-            ConfigureResourceOptionB(work->primary_resource, 1);
+            SetSpriteFlipX(work->primary_resource, 1);
         InitializeDefinitionRamp(&work->x_ramp, (s16)start_x, (s16)work->x, 25);
         InitializeDefinitionRamp(&work->y_ramp, (s16)start_y, (s16)work->y, 25);
         work->target_sequence = CreateTargetSequence(target, TargetSequenceData,
@@ -131,22 +131,22 @@ u32 AdvanceActorTargetApproachSequence(TaskNode *parent, EventRecord *event,
                     (s16)x, (s16)y, 0x3D5, 7, (u32)child, (u32)child);
                 *cell = resource;
                 if (work->direction > 1)
-                    ConfigureResourceOptionB(resource, 1);
-                CommitResource(*cell);
+                    SetSpriteFlipX(resource, 1);
+                HideSpriteWhenFinished(*cell);
             }
             index++;
         } while (index < 3);
         if ((u8)IsDefinitionRampComplete(x_ramp) == 0)
             break;
-        RemoveDefinitionResource(work->primary_resource);
+        RemoveSprite(work->primary_resource);
         zero = 0;
         work->primary_resource = (void *)zero;
         resource = CreatePositionedResource(FinalResourceData, 0,
             (s16)work->x, (s16)work->y, 0x368, 7, zero, zero);
         work->final_resource = resource;
         if (work->direction > 1)
-            ConfigureResourceOptionB(resource, 1);
-        CommitResource(work->final_resource);
+            SetSpriteFlipX(resource, 1);
+        HideSpriteWhenFinished(work->final_resource);
         work->palette_sequence = CreateDefinitionPaletteTask(PaletteSequenceData, parent);
         event->state++;
         break;
@@ -156,7 +156,7 @@ u32 AdvanceActorTargetApproachSequence(TaskNode *parent, EventRecord *event,
             TaskNode *palette;
             void *target;
             PollAndReleaseDefinitionWorkset(work->children, 3);
-            work->final_resource = PollFinalResource(work->final_resource);
+            work->final_resource = RemoveSpriteIfFinished(work->final_resource);
             palette = PollPaletteSequence(work->palette_sequence);
             work->palette_sequence = palette;
             if (palette != 0)

@@ -4,12 +4,12 @@ typedef signed short s16;
 extern u16 InputState[];
 extern u8 *ContextCell;
 extern u8 *ChoiceTables[];
-extern u32 Call_08017B68(u8 *,int);
+extern u32 GetListIndex(u8 *,int);
 extern u32 Call_08028824(u8 *,int);
 extern u32 Call_080287F0(u8 *);
 extern u32 Call_080287C4(u8 *);
-extern void Call_08016D64(u8 *);
-extern void Call_08017D18(u8 *,u32);
+extern void StartWindowClosing(u8 *);
+extern void SetListCursorFlags(u8 *,u32);
 extern u32 Call_08028708(u8 *,u32);
 extern u32 Call_08028584(u8 *,u32,u32);
 extern void Call_08141540(u32);
@@ -24,7 +24,7 @@ u32 TaskConstructor45_00028970(u8 *input_request)
  u32 repeated=InputState[2];
  u32 held=InputState[0];
  if(pressed&4) {
-   u32 index=Call_08017B68(request+56,*(s8 *)(row_control+17));
+   u32 index=GetListIndex(request+56,*(s8 *)(row_control+17));
    u32 value=Call_08028824(request,(s16)index);
    u8 *context=ContextCell;
    *(u16 *)(context+8)=value;
@@ -38,8 +38,8 @@ u32 TaskConstructor45_00028970(u8 *input_request)
  if(pressed&2) {
    if((u8)Call_080287F0(request)) goto reject;
    Call_08141570(1,105);
-   Call_08016D64(widget);
-   Call_08017D18(row_control,0);
+   StartWindowClosing(widget);
+   SetListCursorFlags(row_control,0);
    {
      u8 *context=ContextCell;
      u32 sentinel=0xffff;
@@ -49,7 +49,7 @@ u32 TaskConstructor45_00028970(u8 *input_request)
  }
  pressed &= 1;
  if(pressed) {
-   u32 queried=Call_08017B68(request+56,*(s8 *)(row_control+17));
+   u32 queried=GetListIndex(request+56,*(s8 *)(row_control+17));
    u8 *context;
    u16 index;
    u16 mode;
@@ -106,8 +106,8 @@ reject:
    }
    }
    Call_08141540(100);
-   Call_08016D64(widget);
-   Call_08017D18(row_control,0);
+   StartWindowClosing(widget);
+   SetListCursorFlags(row_control,0);
    return 1;
  }
  {

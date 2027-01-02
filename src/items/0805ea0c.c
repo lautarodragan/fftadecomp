@@ -18,7 +18,7 @@ extern struct NumericFeedbackContext gMissionNumericFeedback;
 /* The original caller passes full registers. The existing ASM helper consumes
  * low16 of column/row; it does not require caller extension of these constants. */
 extern void BeginCurrencyFeedback(s32,struct NumericFeedbackContext*,void*,u32,u32);
-extern void CloseCurrencyFeedback(void);
+extern void ContinueDialog(void);
 
 
 
@@ -34,7 +34,7 @@ void AdvanceMissionFeeCommit(void)
     } else if (gMissionController->fee_timer > 10) {
         gMissionController->fee_timer = 0;
         gMissionCurrencyState.currency -= gMissionController->fee_amount;
-        CloseCurrencyFeedback();
+        ContinueDialog();
         gMissionController->state = 17;
         gMissionController->phase = 2;
     }

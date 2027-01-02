@@ -29,7 +29,7 @@ extern void *data_03002778;
 extern u32 data_03000E54;
 extern void func_08006BE0(TableSlot *table, u8 index);
 extern void func_08022E24(void);
-extern void func_0801DB78(void);
+extern void StopBackdrop(void);
 extern void *func_08022840(u32 size);
 
 void func_080245DC(u8 reset)
@@ -50,7 +50,7 @@ void func_080245DC(u8 reset)
     func_08006BE0(&data_030027E0, 0);
     if (reset) {
         func_08022E24();
-        func_0801DB78();
+        StopBackdrop();
     }
     {
         void **buffer = &data_03002778;

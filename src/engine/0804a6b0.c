@@ -59,14 +59,14 @@ extern void *func_0808A268(s32 index, u8 mode,
     u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count,
     u16 flags);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void func_080CB980(void *buffer, u32 id);
@@ -74,7 +74,7 @@ extern u8 func_080CB99C(u32 id);
 extern void func_08089400(s32 index, u16 tile, u8 x, u8 y, u8 width,
     u8 height);
 extern void func_08003398(void);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
     u8 mode, u8 reset);
 
 /* The SDK's CpuFill16 (pret include/gba/macro.h, CPU_FILL with 16 bits),
@@ -123,12 +123,12 @@ void func_0804A6B0(s32 count, s32 mode)
         for (i = 0; i < 10; i += 2)
             func_0808B7C0(5, func_0808B8E4(5, 1, 0, i + 2),
                 (u16)(0x12B + 13 * i), 13, 0xC000);
-        func_08016344(data_030009E0[5].second_plane, data_030009E0[5].width,
+        DrawWindowBorder(data_030009E0[5].second_plane, data_030009E0[5].width,
             count * 2 + 5, 0xC0, data_030009E0[5].width, 5, 12);
-        func_08016560(data_030009E0[5].first_plane, 13, count * 2 + 5,
+        FillWindow(data_030009E0[5].first_plane, 13, count * 2 + 5,
             0xC0, 13, 1, 12);
         func_08035678(0xC03E, func_0808B8E4(5, 1, 1, 1),
-            func_08018524(text, 0x3E, 13), 1);
+            LoadWindowLabelTiles(text, 0x3E, 13), 1);
         CpuFill16(0, (u8 *)0x0600A560, 0x2080);
     }
     for (i = 0; i < count; i++) {
@@ -149,7 +149,7 @@ void func_0804A6B0(s32 count, s32 mode)
                 name = g_table_08526680[value + 0x7B];
                 func_08003398();
                 CpuFill16(0, (u8 *)0x0600A5E0 + i * 0x340, 0x2C0);
-                func_08015110(g_state_03002810->text_state,
+                DrawTextLine(g_state_03002810->text_state,
                     (u8 *)0x0600A5E0 + i * 0x340, name, 0, 1);
             } else {
                 index = g_state_03002810->entries[i].id;
@@ -163,14 +163,14 @@ void func_0804A6B0(s32 count, s32 mode)
                 name = g_table_08526680[index + 0x271];
                 func_08003398();
                 CpuFill16(0, (u8 *)0x0600A5E0 + i * 0x340, 0x2C0);
-                func_08015110(g_state_03002810->text_state,
+                DrawTextLine(g_state_03002810->text_state,
                     (u8 *)0x0600A5E0 + i * 0x340, name, 0, 1);
             }
         } else {
             tiles = (u8 *)0x0600A560 + i * 0x340;
             CpuFill16(0, tiles, 0x340);
             name = data_085668B0[42];
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                 (u8 *)0x0600A5E0 + i * 0x340, name, 5, 1);
         }
     }
@@ -180,7 +180,7 @@ void func_0804A6B0(s32 count, s32 mode)
 
         func_08003398();
         CpuFill16(0, last, 0x340);
-        func_08015110(g_state_03002810->text_state,
+        DrawTextLine(g_state_03002810->text_state,
             (u8 *)0x0600A5E0 + i * 0x340, label, 0, 1);
     }
 }

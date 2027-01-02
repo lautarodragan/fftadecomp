@@ -2,8 +2,6 @@
 .thumb
 .global data_02000000
 .set data_02000000, 0x2000000
-.global data_020020D0
-.set data_020020D0, 0x20020d0
 .global data_0200F298
 .set data_0200F298, 0x200f298
 .global data_0200F299

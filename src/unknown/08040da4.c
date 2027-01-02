@@ -22,7 +22,7 @@ typedef struct {
     u8 step;
 } AnimationState;
 
-extern u16 func_08017B50(AnimationState *state);
+extern u16 CountVisibleListRows(AnimationState *state);
 extern s32 func_08142950(s32 value, s32 divisor);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
@@ -30,7 +30,7 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
  */
 void func_08040DA4(AnimationState *state, u16 frame)
 {
-    u16 count = func_08017B50(state) * 2;
+    u16 count = CountVisibleListRows(state) * 2;
     s32 width = state->width;
     u16 *destination = state->destination;
     s32 rows = count;

@@ -109,7 +109,7 @@ extern void *func_080D9B64(void *);
 extern u8 func_080D48DC(void **, u16);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
-extern const u8 *func_0801DC7C(s16);
+extern const u8 *GetBackdropSource(s16);
 extern void *func_080D9B18(u32, void *, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern u8 func_080D5F24(void **, u16);
@@ -167,10 +167,10 @@ static inline void *open_lines(void *parent)
 /* Named, shaped and split as the start_gradient of src/08114910.c (the caller
  * enables the task and stores it), with one state and a colour table in
  * place of three ramps.  The gradient's address is formed before
- * func_0801DC7C is called (0x08110BD8-0x08110BE0). */
+ * GetBackdropSource is called (0x08110BD8-0x08110BE0). */
 static inline void *start_gradient(u16 *gradient, void *parent)
 {
-    const u16 *colors = (const u16 *)func_0801DC7C(-1);
+    const u16 *colors = (const u16 *)GetBackdropSource(-1);
     InterpolationState index;
     u16 i;
 

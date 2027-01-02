@@ -6,11 +6,11 @@
 /* Target: 0x0800A640, 18 bytes. */
 extern void func_0800B568(void);
 extern void func_0800C4B4(void);
-extern void func_08010DD0(void);
+extern void UpdateSprites(void);
 
 void func_0800A640(void)
 {
     func_0800B568();
     func_0800C4B4();
-    func_08010DD0();
+    UpdateSprites();
 }

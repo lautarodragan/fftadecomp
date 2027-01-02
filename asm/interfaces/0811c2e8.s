@@ -12,8 +12,6 @@
 .thumb_set RetailCall_08003A74, 0x08003a75
 .global RetailCall_08003A80
 .thumb_set RetailCall_08003A80, 0x08003a81
-.global RetailCall_0801C960
-.thumb_set RetailCall_0801C960, 0x0801c961
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C

@@ -25,8 +25,8 @@ typedef struct {
 extern const u8 gThreeObjectRiseResource[] __asm__("data_08501200");
 extern void ReadRecordProjectedPosition(const u8 *, s16 *, s16 *) __asm__("func_080D8C58");
 extern void *CreateDefinitionResourceObject(const void *, u16, s16, s16, u16, u8, u8, u32) __asm__("func_080D5CC0");
-extern void SetDefinitionResourceFlag1Inverted(void *, u8) __asm__("func_0801115C");
-extern void SetDefinitionResourceFlag8(void *, u8) __asm__("func_080111A8");
+extern void SetSpriteVisible(void *, u8);
+extern void SetSpriteFlicker(void *, u8);
 extern void InitializeDefinitionRamp(InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
 extern void AdvanceDefinitionRamp(InterpolationState *) __asm__("func_080E064C");
 extern u8 IsDefinitionRampComplete(InterpolationState *) __asm__("func_080E0690");
@@ -69,8 +69,8 @@ int StepThreeObjectRiseSequence(void *owner, Event *event, State *s)
         for (i = 0; i < 3; i++) {
             s->object[i] = CreateDefinitionResourceObject(gThreeObjectRiseResource, i, s->x, s->y,
                                          0x3E3, 6, 0, 0);
-            SetDefinitionResourceFlag1Inverted(s->object[i], 0);
-            SetDefinitionResourceFlag8(s->object[i], 1);
+            SetSpriteVisible(s->object[i], 0);
+            SetSpriteFlicker(s->object[i], 1);
         }
         InitializeDefinitionRamp(&s->motion[0], 0, 0x54, 0x78);
         InitializeDefinitionRamp(&s->motion[1], 0, 0x3B, 0x78);
@@ -85,10 +85,10 @@ int StepThreeObjectRiseSequence(void *owner, Event *event, State *s)
         s->timer++;
         if (s->timer == THREE_OBJECT_RISE_FLAG1_CLEAR_TICK) {
             for (i = 0; i < 3; i++)
-                SetDefinitionResourceFlag1Inverted(s->object[i], 1);
+                SetSpriteVisible(s->object[i], 1);
         } else if (s->timer == THREE_OBJECT_RISE_FLAG8_CLEAR_TICK) {
             for (i = 0; i < 3; i++)
-                SetDefinitionResourceFlag8(s->object[i], 0);
+                SetSpriteFlicker(s->object[i], 0);
         }
         if (IsDefinitionRampComplete(&s->motion[0])) {
             UnlinkAndClearDefinitionObjectArray(s->object, 3);

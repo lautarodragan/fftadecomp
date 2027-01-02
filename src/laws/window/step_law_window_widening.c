@@ -24,7 +24,7 @@ extern BorderMap data_03000990;
 extern BorderMap data_030008B0;
 extern void ClearAddedLawRecommendation(void);
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
-extern u16 func_080161A0(u8 x, u8 y, u8 width);
+extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern void *NextLawWindowTransfer(void);
 extern void func_08000BAC(struct ExtendedRequestNode *entry, u32 source,
                           u32 destination, u16 width, u16 height,
@@ -55,25 +55,25 @@ u8 StepLawWindowWidening(void)
     column = 24 - gLawWindow->step * 2;
     source = data_083C4AA8 + column;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + column, gLawWindow->y, 32);
+        GetTilemapIndex(gLawWindow->x + column, gLawWindow->y, 32);
     copy_four_tiles(destination, source);
 
     source += 26;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + column, gLawWindow->y + 1, 32);
+        GetTilemapIndex(gLawWindow->x + column, gLawWindow->y + 1, 32);
     if (gLawWindow->step == 6)
         destination[-1] = source[-1];
     copy_four_tiles(destination, source);
 
     source += 26;
     destination = data_03000990.map +
-        func_080161A0(gLawWindow->x + column,
+        GetTilemapIndex(gLawWindow->x + column,
                       gLawWindow->height * 2 + gLawWindow->y + 2, 32);
     copy_four_tiles(destination, source);
 
     source += 26;
     for (i = 0; i < gLawWindow->height; i++) {
-        index = func_080161A0(gLawWindow->x + column,
+        index = GetTilemapIndex(gLawWindow->x + column,
                              gLawWindow->y + (i * 2 + 2), 32);
         destination = data_03000990.map + index;
         copy_four_tiles(destination, source);
@@ -88,7 +88,7 @@ u8 StepLawWindowWidening(void)
         for (i = 0; i < gLawWindow->height; i++) {
             source = gLawWindow->rows[i];
             destination = data_030008B0.map +
-                func_080161A0(gLawWindow->x + 1, i * 2 + gLawWindow->y + 2, 32);
+                GetTilemapIndex(gLawWindow->x + 1, i * 2 + gLawWindow->y + 2, 32);
             func_08000BAC(NextLawWindowTransfer(), (u32)source, (u32)destination, 26, 2, 52, 64);
         }
     }

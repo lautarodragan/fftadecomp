@@ -43,12 +43,12 @@ extern void *ConfigureUnitPanel(u32,u32,void *,void *,void *,void *,u32,u32,u32,
 extern void NativeCpuSet(const void *source, void *destination, u32 control);
 extern u16 *GetWindowCell(u32 index, u32 plane, s32 x, s32 y);
 extern void DrawWindowTileRun(u32 index, u16 *cell, u16 tile, u8 count, u16 flags);
-extern void DrawUnitMenuLabel(u8 *state, u8 *destination, const u8 *label, u32 style, u32 mode);
-extern void RenderUnitPanelFrame(u16 *destination, u8 width, u8 height,
+extern void DrawTextLine(u8 *state, u8 *destination, const u8 *label, u32 style, u32 mode);
+extern void DrawWindowBorder(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern void FillUnitPanelRows(u16 *destination, u8 width, u8 height,
+extern void FillWindow(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern u32 LoadUnitPanelResource(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void WriteUnitPanelTiles(u16 value, u16 *destination, u32 count, u16 step);
 
 void CoreScene34_00074DC4(void)
@@ -78,16 +78,16 @@ void CoreScene34_00074DC4(void)
         if (i <= 4) {
             const u8 *label = UnitMenuLabels[(i >> 1) + 49];
 
-            DrawUnitMenuLabel(SceneDisplayRoot->text_state, (u8 *)0x0600B4E0 + i * 352,
+            DrawTextLine(SceneDisplayRoot->text_state, (u8 *)0x0600B4E0 + i * 352,
                 label, 0, 1);
         }
     }
 
-    RenderUnitPanelFrame(PanelLayouts[4].second_plane,
+    DrawWindowBorder(PanelLayouts[4].second_plane,
         PanelLayouts[4].stride, PanelLayouts[4].height,
         0xC0, PanelLayouts[4].stride, 5, 12);
-    FillUnitPanelRows(PanelLayouts[4].first_plane, 12, 11, 0xC0, 12, 1, 12);
+    FillWindow(PanelLayouts[4].first_plane, 12, 11, 0xC0, 12, 1, 12);
     WriteUnitPanelTiles(0xC03E, GetWindowCell(4, 1, 1, 1),
-        LoadUnitPanelResource(scratch, 0x3E, 3), 1);
+        LoadWindowLabelTiles(scratch, 0x3E, 3), 1);
     SceneDisplayRoot->ready = 1;
 }

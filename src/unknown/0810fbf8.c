@@ -28,7 +28,7 @@ typedef u32 (*SequenceCallback)(struct TaskNode *, struct SequenceEvent *, void 
 /* This call provides full-word 0/8 in R2; the retail callee captures LOW8. */
 extern struct TaskNode *CreateDefinitionEffect(void *, const void *, u32, u8,
                                               const void *, struct TaskNode *);
-extern void ReadCurrentCoordinates(u16 *, u16 *);
+extern void GetCamera(u16 *, u16 *);
 extern void ResetSequenceDisplay(void);
 extern struct TaskNode *PollDefinitionEffect(struct TaskNode *);
 extern struct TaskNode *CreateSequenceTimer(u8, u16, struct TaskNode *);
@@ -66,7 +66,7 @@ u32 AdvanceAuthoredSequenceParent(struct TaskNode *parent,
             count = 0;
         work->definition = CreateDefinitionEffect(record, (const void *)data_083A2D64,
                                                   count, 7, 0, parent);
-        ReadCurrentCoordinates(&work->x, &work->y);
+        GetCamera(&work->x, &work->y);
         break;
     }
     case 1:

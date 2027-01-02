@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 extern u8 *gMenuContext;
-extern int GetLastMenuRow(void *);
+extern int GetLastListIndex(void *);
 extern void PlayMenuSound(unsigned);
 extern void RebuildMenuView(void *);
 
@@ -14,7 +14,7 @@ void NavigateMenuPage(u8 *view,u8 direction)
     u16 *output=(u16 *)(gMenuContext+296+4*view[0]);
     int initial=*(s16 *)(widget+26);
     int start=initial;
-    int bound=(s16)GetLastMenuRow(widget)+1;
+    int bound=(s16)GetLastListIndex(widget)+1;
     unsigned cursor=control[17];
     int remaining=*(s8 *)(view+1);
     while(remaining!=0) {

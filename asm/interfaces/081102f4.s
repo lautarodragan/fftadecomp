@@ -16,10 +16,6 @@
 .thumb_set func_08003A74, 0x08003a75
 .global func_08003A80
 .thumb_set func_08003A80, 0x08003a81
-.global func_0801DB78
-.thumb_set func_0801DB78, 0x0801db79
-.global func_0801E610
-.thumb_set func_0801E610, 0x0801e611
 .global func_080D3AF8
 .thumb_set func_080D3AF8, 0x080d3af9
 .global func_08141864

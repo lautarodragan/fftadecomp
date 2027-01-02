@@ -44,7 +44,7 @@ extern const u8 data_0894BDB4[];
 extern const u8 data_083A37D0[];
 extern u8 data_03003920[];
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
-extern void func_08011100(void *, u8);
+extern void SetSpriteObjectMode(void *, u8);
 extern u16 func_080035D0(u8);
 extern u16 func_080035A8(u8);
 extern void func_0814186C(const void *, void *, u32);
@@ -58,7 +58,7 @@ extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
 extern void func_080D7468(const void *, u8, s16, s16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 
 /* Complete [0x0811360C, 0x081137BC): 432 bytes, 167 instructions. */
 u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
@@ -68,7 +68,7 @@ u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
     case 0:
         payload->value = descriptor->value;
         payload->sprite = func_080D5CC0(data_085055D0, 1, 120, 112, 664, 6, 1, 0);
-        func_08011100(payload->sprite, 2);
+        SetSpriteObjectMode(payload->sprite, 2);
         g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
         g_control_flags_03000940.winout_hi = 0x3F;
         g_control_flags_03000940.display |= 0x8000;
@@ -104,7 +104,7 @@ u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
     case 0x102:
         payload->timeline = func_080D3F08(payload->timeline);
         if (!payload->timeline) {
-            func_08011428(payload->sprite);
+            RemoveSprite(payload->sprite);
             payload->sprite = 0;
             g_control_flags_03000940.display &= ~func_080035A8(2);
             g_control_flags_03000940.display &= 0x7FFF;

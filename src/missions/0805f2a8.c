@@ -25,12 +25,12 @@ u32 PollMissionContinuation(void)
         if (has_result != 0)
             message = MISSION_RESULT_MESSAGE_PRESENT;
         entry_context->message = message;
-        ResetDialogStatus();
+        ContinueDialog();
         StartResultMessage(gResultContext->message);
         gResultContext->state = MISSION_RESULT_WAIT_MESSAGE;
         break;
     case MISSION_RESULT_WAIT_MESSAGE:
-        if ((u16)PollDialogCompletion() != 0) {
+        if ((u16)UpdateDialog() != 0) {
             CloseDisplay(0, 0, 0, 0);
             gResultContext->selected_scene = 167;
             gResultContext->state = MISSION_RESULT_MESSAGE_FINISHED;

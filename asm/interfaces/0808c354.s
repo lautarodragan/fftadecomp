@@ -2,8 +2,6 @@
 .thumb
 .global ConfigureEquipmentInfoGroup
 .thumb_set ConfigureEquipmentInfoGroup, 0x0808a269
-.global ConfigureEquipmentInfoSurface
-.thumb_set ConfigureEquipmentInfoSurface, 0x08016801
 .global DrawEquipmentInfoNumber
 .thumb_set DrawEquipmentInfoNumber, 0x0808b80d
 .global DrawEquipmentInfoText

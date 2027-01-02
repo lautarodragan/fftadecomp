@@ -14,15 +14,15 @@ struct BattleCoordinateTransition {
     u32 parameter;
     s32 maximum_delta;
 };
-extern void ProjectBattlePoint(s16, s16, s16, u16 *, u16 *, u16 *);
-extern void ReadCurrentCoordinates(u16 *, u16 *);
+extern void WorldToMap(s16, s16, s16, u16 *, u16 *, u16 *);
+extern void GetCamera(u16 *, u16 *);
 extern u32 BiosArcTan2(s32, s32);
 
 static inline void SetTransitionTarget(struct BattleCoordinateTransition *state, s16 x, s16 height, s16 y, s32 offset_x, s32 offset_y)
 {
     u16 projected_x, projected_y, depth;
 
-    ProjectBattlePoint(x, height, y, &projected_x, &projected_y, &depth);
+    WorldToMap(x, height, y, &projected_x, &projected_y, &depth);
     state->target_x = ((s16)projected_x + offset_x) << 8;
     state->target_y = ((s16)projected_y + offset_y) << 8;
 }
@@ -39,7 +39,7 @@ void InitializeBattleCoordinateTransition(struct BattleCoordinateTransition *sta
     SetTransitionTarget(state, x, height, y, offset_x, offset_y);
     if (state->step == 0)
         state->step = 256;
-    ReadCurrentCoordinates(&current_x, &current_y);
+    GetCamera(&current_x, &current_y);
     state->saved_x = current_x;
     state->saved_y = current_y;
     state->current_x = state->saved_x << 8;

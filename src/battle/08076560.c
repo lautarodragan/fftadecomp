@@ -170,8 +170,8 @@ extern void func_0808A1EC(Menu08076560 *menu);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B890(int index, u16 *destination, u16 count, u16 flags);
 extern void func_08073254(void);
-extern void func_08019A8C(void *context, u16 value, void *first, void *second);
-extern u16 func_08011860(void);
+extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
+extern u16 UpdateDialog(void);
 extern u8 func_080C8194(const void *object, u8 category);
 extern void func_08072C78(u16 keys, int fast);
 /* An empty function (src/08080D34.c); both calls pass 0 in r0
@@ -259,12 +259,12 @@ void func_08076560(void *unused, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        func_08019A8C(data_02003CB0, value, &data_03000990, &data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, &data_03000990, &data_03000E80);
         *state = 0x1B;
         break;
     }
     case 0x1B:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->timer = 15;
         data_03002818->mode = data_03002818->saved_mode;

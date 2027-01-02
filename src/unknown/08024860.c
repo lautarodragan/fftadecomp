@@ -15,11 +15,11 @@ struct BattleMovementView {
     u8 unknown_1a[14];
 };
 typedef char BattleMovementViewMustBe40Bytes[sizeof(struct BattleMovementView)==40?1:-1];
-extern u8 ReadDefinitionReadiness(void);
-extern u8 ReadMapCellPrimaryByte(u8, u8);
-extern void ProjectBattlePoint(s16, s16, s16, u16 *, u16 *, u16 *);
-extern void ReadCurrentCoordinates(u16 *, u16 *);
-extern void SetCurrentCoordinates(s32, s16);
+extern u8 IsCameraMoving(void);
+extern u8 GetCellHeight(u8, u8);
+extern void WorldToMap(s16, s16, s16, u16 *, u16 *, u16 *);
+extern void GetCamera(u16 *, u16 *);
+extern void SetCamera(s32, s16);
 extern void SnapBattleMovementView(struct BattleMovementView *);
 extern void DrawBattleMovementView(struct BattleMovementView *);
 extern s32 DivideSigned(s32, s32);
@@ -44,17 +44,17 @@ void ProcessBattleMovementView(struct BattleMovementView *record)
         SnapBattleMovementView(record);
         return;
     }
-    if (ReadDefinitionReadiness() == 0) {
+    if (IsCameraMoving() == 0) {
         u16 target_x;
         u16 target_y;
         s32 delta_x;
         s32 delta_y;
         projected_x = (record->cell_x << 5) + 16;
         projected_depth = (record->cell_y << 5) + 16;
-        projected_y = ReadMapCellPrimaryByte((u8)record->cell_x, (u8)record->cell_y) << 4;
-        ProjectBattlePoint(projected_x, projected_y, projected_depth,
+        projected_y = GetCellHeight((u8)record->cell_x, (u8)record->cell_y) << 4;
+        WorldToMap(projected_x, projected_y, projected_depth,
                           (u16 *)&projected_x, (u16 *)&projected_y, (u16 *)&projected_depth);
-        ReadCurrentCoordinates((u16 *)&current_x, (u16 *)&current_y);
+        GetCamera((u16 *)&current_x, (u16 *)&current_y);
         target_x = (u16)current_x;
         target_y = (u16)current_y;
         if (projected_x < current_x + 48)
@@ -86,7 +86,7 @@ void ProcessBattleMovementView(struct BattleMovementView *record)
             target_y = (u16)current_y + step_y;
         }
         if ((s16)target_x != current_x || (s16)target_y != current_y)
-            SetCurrentCoordinates((s16)target_x, (s16)target_y);
+            SetCamera((s16)target_x, (s16)target_y);
     }
     DrawBattleMovementView(record);
 }

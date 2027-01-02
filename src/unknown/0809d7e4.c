@@ -8,7 +8,7 @@ typedef void (*ClearFunction)(void *, u32);
 extern ClearFunction const gMovementContextClear;
 extern void ClearRecordThroughCallback(u32 destination, u32 byte_count,
                                        u32 callback_address);
-extern void ComputeMovementContextWords(u16 *output_word_0,
+extern void GetCamera(u16 *output_word_0,
                                         u16 *output_word_2);
 
 
@@ -65,7 +65,7 @@ void InitializeBattleMovementContext(void *unit_pointer, u32 mode_word,
     context->y_offset_low16_at_042 = y_offset_low16;
     first_output_word = &output_word_0;
     second_output_word = &output_word_2;
-    ComputeMovementContextWords(first_output_word, second_output_word);
+    GetCamera(first_output_word, second_output_word);
     context->result_word_0 = output_word_0;
     context->result_word_2 = *second_output_word;
 }

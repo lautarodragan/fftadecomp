@@ -59,8 +59,8 @@ typedef struct {
 extern Input0802A6A0 data_03000000;
 extern TileState0802A6A0 data_030008B0;
 extern const u8 data_083916B8[];
-extern u8 func_08017180(void *window);
-extern void func_08017508(void *window, u8 appearance);
+extern u8 UpdateWindow(void *window);
+extern void CloseWindow(void *window, u8 appearance);
 extern void func_080023D0(void *input);
 extern void func_08141540(u32 sound);
 extern void func_0802979C(void *context, void *tiles, u32 number,
@@ -81,7 +81,7 @@ u8 func_0802A6A0(Picker0802A6A0 *state)
 
     switch (state->phase) {
     case 0:
-        if (!func_08017180(&state->window))
+        if (!UpdateWindow(&state->window))
             break;
         state->panel.palette = 12;
         state->panel.buffer[1] = state->base_tile | 0xB000;
@@ -185,21 +185,21 @@ u8 func_0802A6A0(Picker0802A6A0 *state)
     /* The bodies run 4, 6, 5, 7 in the ROM (0x0802AAE0, 0x0802AAF0,
        0x0802AB12, 0x0802AB22). */
     case 4:
-        func_08017508(&state->window, 0x10);
+        CloseWindow(&state->window, 0x10);
         state->phase = 6;
         break;
     case 6:
-        if (func_08017180(&state->window)) {
+        if (UpdateWindow(&state->window)) {
             state->phase = 8;
             func_0802A370(0, 0, 0, 0);
         }
         break;
     case 5:
-        func_08017508(&state->window, 0x10);
+        CloseWindow(&state->window, 0x10);
         state->phase = 7;
         break;
     case 7:
-        if (func_08017180(&state->window))
+        if (UpdateWindow(&state->window))
             state->phase = 8;
         break;
     case 8:

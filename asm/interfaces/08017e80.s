@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global SelectionPhaseDrawingState
-.set SelectionPhaseDrawingState, 0x020020d0
 .global SelectionPhasePlainSprite
 .set SelectionPhasePlainSprite, 0x0851ba5a
 .global SelectionPhaseTransformedSprite

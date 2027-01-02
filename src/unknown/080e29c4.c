@@ -40,8 +40,8 @@ extern void func_080D45D0(const void *palette, u8 slot, u8 bank, u8 first, u8 co
 extern s16 func_080D5FA4(void *const *entries, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
                            u16 attributes, u8 palette, u8 unknown, u32 flags);
-extern void func_08011428(void *object);
-extern void func_08011280(void *object, u8 value);
+extern void RemoveSprite(void *object);
+extern void SetSpriteBackwards(void *object, u8 value);
 
 void func_080E29C4(void *task, s16 x, s16 y, u8 group, u8 palette)
 {
@@ -69,7 +69,7 @@ void func_080E29C4(void *task, s16 x, s16 y, u8 group, u8 palette)
         if (slot == -1) {
             for (slot = 0; slot < 8; slot++) {
                 if (state->ages[slot] == 1) {
-                    func_08011428(state->objects[slot]);
+                    RemoveSprite(state->objects[slot]);
                     state->objects[slot] = 0;
                     state->ages[slot] = 0;
                     age = 8;
@@ -100,7 +100,7 @@ void func_080E29C4(void *task, s16 x, s16 y, u8 group, u8 palette)
                                piece->attributes, state->palette, 0, 1);
         state->objects[slot] = object;
         if (piece->flags & 1)
-            func_08011280(object, 1);
+            SetSpriteBackwards(object, 1);
         state->ages[slot] = age;
     }
     func_08005BA8(task, 0x102);

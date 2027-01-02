@@ -12,8 +12,6 @@
 .set NativeCounterVariants, 0x0839195a
 .global RetailCall_08005318
 .thumb_set RetailCall_08005318, 0x08005319
-.global RetailCall_08015110
-.thumb_set RetailCall_08015110, 0x08015111
 .global RetailCall_08035cac
 .thumb_set RetailCall_08035cac, 0x08035cad
 .global RetailCall_0808a604

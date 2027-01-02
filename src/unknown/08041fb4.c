@@ -21,14 +21,14 @@ typedef struct {
     u8 unknown_1F;
 } MenuList;
 
-extern u16 func_08017B50(MenuList *list);
+extern u16 CountVisibleListRows(MenuList *list);
 extern s32 func_08142950(s32 dividend, s32 divisor);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
 /* Complete owner: 0x08041FB4..0x08042024, 112 bytes. */
 void func_08041FB4(MenuList *list, u16 row)
 {
-    u16 rows = func_08017B50(list) * 2;
+    u16 rows = CountVisibleListRows(list) * 2;
     u16 width = list->width;
     u16 *destination = list->destination;
     u32 remaining = rows;

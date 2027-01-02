@@ -15,7 +15,7 @@ extern Shadow DisplayShadow asm("DisplayShadow");
 extern void CopyHalfwords(const void*,void*,u32) asm("CopyHalfwords");
 extern void PlaceResource(const void*,u32,u32,u32,s32,u32) asm("PlaceResource");
 extern Task *CreateRenderer(u8,u8,u8,const void*,Task*) asm("CreateRenderer");
-extern void ReadDisplayPair(volatile u8*,volatile u8*) asm("ReadDisplayPair");
+extern void GetMapBackgrounds(volatile u8*,volatile u8*);
 extern u32 LowMask(u8) asm("LowMask");
 extern u32 HighMask(u8) asm("HighMask");
 extern void InitializeCurve(Curve*,s32,s32,s32,s32) asm("InitializeCurve");
@@ -45,7 +45,7 @@ s32 RemainingBand43_000EA6F4(Task *parent,Event *event,Work *work)
    Curve *curve;
    PlaceResource((void*)ADDRESS_088F491C,0,2,0,0,0);
    work->renderer=CreateRenderer(16,16,3,work->template_data,parent);
-   ReadDisplayPair(&first,&second);
+   GetMapBackgrounds(&first,&second);
    setup_mask=LowMask(2);
    shadow=&DisplayShadow;
    shadow->control74=setup_mask|64;

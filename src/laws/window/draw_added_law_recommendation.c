@@ -13,7 +13,7 @@ extern u8 *gLawWindow;
 extern u8 NativePairWindowScratch[];
 extern struct NativePairLayer NativePairWindowLayer;
 extern u8 *ResolveNativePairText(u32) asm("RetailCall_080cb4e0");
-extern u32 RenderNativePairText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern struct NativePairCopyRequest *NextLawWindowTransfer(void);
 extern void QueueNativePairWindowCopy(struct NativePairCopyRequest *,u32,u32,u16) asm("RetailCall_08000adc");
 extern void DrawAddedLawName(void);
@@ -41,9 +41,9 @@ void DrawAddedLawRecommendation(void)
     NativePairClear(buffer,704);
     if (selector!=0) {
         const u8 *text=ResolveNativePairText(selector);
-        RenderNativePairText(gLawWindow+16,(u32)buffer,text,0,1);
+        DrawTextLine(gLawWindow+16,(u32)buffer,text,0,1);
     } else {
-        RenderNativePairText(gLawWindow+16,(u32)buffer,NativePairTextCatalog[0],0,1);
+        DrawTextLine(gLawWindow+16,(u32)buffer,NativePairTextCatalog[0],0,1);
     }
     request=NextLawWindowTransfer();
     queue_layer=&NativePairWindowLayer;

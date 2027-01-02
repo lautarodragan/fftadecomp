@@ -10,12 +10,8 @@
 .thumb_set CopyDefinitionChoices, 0x0805f541
 .global InitializeDefinitionChooser
 .thumb_set InitializeDefinitionChooser, 0x0805f44d
-.global OpenDefinitionDialog
-.thumb_set OpenDefinitionDialog, 0x0801174d
 .global PollDefinitionChooser
 .thumb_set PollDefinitionChooser, 0x0805f4ad
-.global PollDefinitionDialog
-.thumb_set PollDefinitionDialog, 0x08011861
 .global ReadDefinitionChoiceResult
 .thumb_set ReadDefinitionChoiceResult, 0x08060dd5
 .global ReadDefinitionSelectedIndex

@@ -67,10 +67,10 @@ extern const ItemRecord g_table_0851D180[];
 extern const EffectList g_table_08520080[];
 extern const u8 *const g_table_08526680[];
 extern const u8 *const g_table_085567F0[];
-extern u16 func_08017B9C(TileList *, u32);
-extern void func_08013A88(void *, u16);
+extern u16 GetListRowTile(TileList *, u32);
+extern void ClearTextTiles(void *, u16);
 extern u32 func_080CA7A4(u16, u8);
-extern void func_08015110(void *, void *, const void *, u32, u32);
+extern void DrawTextLine(void *, void *, const void *, u32, u32);
 extern void func_0802AB64(TileList *, u16, u16, u8, u8, u16, u8);
 extern u8 func_080C8D14(u16, AbilityGroups *);
 extern u32 func_080C8570(u8, u8, u8);
@@ -145,14 +145,14 @@ void func_080670B4(Menu *menu)
     const u8 *text;
 
     g_callbacks_0836D4B8[0](menu->tilemap, 0x1D4);
-    tiles = data_030008B0.tiles + func_08017B9C(list, 0) * 32;
-    func_08013A88(tiles, list->width * 2);
+    tiles = data_030008B0.tiles + GetListRowTile(list, 0) * 32;
+    ClearTextTiles(tiles, list->width * 2);
     selected_index = menu->selection->first;
     selected_index += menu->selection->selection;
     item = menu->table->entries[selected_index];
     menu->selected = item;
     text = g_table_08526680[func_080CA7A4(item->id, 0)];
-    func_08015110(menu->table->text_context, tiles, text, 5, 1);
+    DrawTextLine(menu->table->text_context, tiles, text, 5, 1);
     func_0802AB64(list, width + 1, list->first_tile, width, layout->width, 0, 1);
     count = func_080C8D14(item->id, &menu->abilities);
     effects = &g_table_08520080[item_record(item->id)->effects];
@@ -160,10 +160,10 @@ void func_080670B4(Menu *menu)
     for (i = 0; i < 3; i++) {
         s32 j;
         tiles += width * 64;
-        func_08013A88(tiles, list->width * 2);
+        ClearTextTiles(tiles, list->width * 2);
         if (i < count && menu->abilities.records.groups[i].categories[0] != 0xFF) {
             text = g_table_085567F0[menu->abilities.records.groups[i].name];
-            func_08015110(menu->table->text_context, tiles, text, 5, 1);
+            DrawTextLine(menu->table->text_context, tiles, text, 5, 1);
             func_0802AB64(list, width * 5 + 1 + (width << 2) * i,
                          first_tile + width * i * 2, width, layout->width, 0, 1);
             for (j = 0; j < effects->count; j++) {

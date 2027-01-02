@@ -1,9 +1,9 @@
 #include "ffta/unsigned_types.h"
 struct Resource {u8 unknown0[20];u16 flags;u8 unknown22[6];u8 list;u8 mode;u8 unknown30[26];struct Resource *previous,*next;};
-extern struct Resource *data_02009174;
-extern struct Resource *data_02009178;
-extern struct Resource *data_0200917C;
-extern struct Resource *data_02009180;
+extern struct Resource *gDrawnSprites;
+extern struct Resource *gSpriteList0;
+extern struct Resource *gSpriteList1;
+extern struct Resource *gSpriteList3;
 extern void ReconcileDefinitionResource(struct Resource*);
 
 static inline u8 IsResourceDirect(struct Resource *resource)
@@ -22,10 +22,10 @@ static inline void UnlinkResource(struct Resource *resource)
     struct Resource *next;
 
     switch (resource->list) {
-    case 0: head = &data_02009178; break;
-    case 1: head = &data_0200917C; break;
-    case 2: head = &data_02009174; break;
-    case 3: head = &data_02009180; break;
+    case 0: head = &gSpriteList0; break;
+    case 1: head = &gSpriteList1; break;
+    case 2: head = &gDrawnSprites; break;
+    case 3: head = &gSpriteList3; break;
     }
     previous = resource->previous;
     next = resource->next;

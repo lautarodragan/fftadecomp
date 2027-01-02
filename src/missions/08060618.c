@@ -31,7 +31,7 @@ u32 PollSelectionPanelInput(struct Object *object)
 
     if (pressed & PANEL_INPUT_DETAIL) {
         detail = P_Detail(object,
-            (s16)C_Index(object->selector, (s8)object->effect.row));
+            (s16)GetListIndex(object->selector, (s8)object->effect.row));
         ((u16 *)gRoot)[15] = detail;
         if ((u16)detail) {
             ((u16 *)gRoot)[15] = detail - 1;
@@ -50,7 +50,7 @@ u32 PollSelectionPanelInput(struct Object *object)
     }
     if (pressed & PANEL_INPUT_CONFIRM) {
         result = ValidateNativePanelSelection(object,
-            (s16)C_Index(object->selector, (s8)object->effect.row), &changed);
+            (s16)GetListIndex(object->selector, (s8)object->effect.row), &changed);
         if ((s16)result == -2) {
             P_ChannelSound(1, 107);
             return 0;
@@ -71,7 +71,7 @@ u32 PollSelectionPanelInput(struct Object *object)
     }
     if ((config->flags & 32) && (pressed & PANEL_INPUT_TOGGLE)) {
         result = P_Toggle(object,
-            (s16)C_Index(object->selector, (s8)object->effect.row));
+            (s16)GetListIndex(object->selector, (s8)object->effect.row));
         if ((s16)result == -2 || (s16)result == 2) {
             P_ChannelSound(1, 107);
             return 0;

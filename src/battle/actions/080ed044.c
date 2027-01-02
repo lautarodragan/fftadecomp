@@ -45,8 +45,8 @@ extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
 extern s16 func_08007A60(u8 angle);
 extern s32 func_08007A4C(u8 angle);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
-extern void func_08011138(void *object, u8 value);
-extern void func_08011428(void *object);
+extern void SetSpriteOamPriority(void *object, u8 value);
+extern void RemoveSprite(void *object);
 
 /* The ROM carries this chain twice, at 0x080ED138 and 0x080ED1E4, and
  * nowhere else; there is no out-of-line copy.  Both sites keep the test
@@ -123,9 +123,9 @@ u32 func_080ED044(void *task, Descriptor080ED044 *descriptor,
                 x -= payload->offsets[ordinate];
             func_080107D4(payload->objects[i], x, y, 0);
             half = (u8)(angle - 0x40) >> 7;
-            func_08011138(payload->objects[i], half);
+            SetSpriteOamPriority(payload->objects[i], half);
             if (y < -16) {
-                func_08011428(payload->objects[i]);
+                RemoveSprite(payload->objects[i]);
                 payload->objects[i] = 0;
             }
         }

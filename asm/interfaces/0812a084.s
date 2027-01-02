@@ -8,10 +8,10 @@
 .thumb_set Allocate, 0x08022841
 .global BiosCpuSet
 .thumb_set BiosCpuSet, 0x0814186d
-.global ConfigureBackground
-.thumb_set ConfigureBackground, 0x0801e459
-.global ConfigureDisplay
-.thumb_set ConfigureDisplay, 0x080157a9
+.global SetUpBackground
+.thumb_set SetUpBackground, 0x0801e459
+.global PlaceTextTiles
+.thumb_set PlaceTextTiles, 0x080157a9
 .global ConfigureEditor
 .thumb_set ConfigureEditor, 0x0812b259
 .global CopyEditorPage

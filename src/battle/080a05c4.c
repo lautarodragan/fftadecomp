@@ -49,7 +49,7 @@ typedef struct {
 extern void InitializeProjectedLineSegment(BattleLineTraceState *state, const BattleLinePosition *start,
                           const BattleLinePosition *end) __asm__("func_080A04E8");
 extern s32 StepLineRaster(BattleLineRaster *projection) __asm__("func_080A7FE8");
-extern u8 ReadMapCellPrimaryByte(u8 column, u8 row) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 column, u8 row);
 extern BattleLineActorView *FindBattleActorAtUnitCoordinates(void *owner, s8 x, s8 z) __asm__("func_08099644");
 extern u8 BattleUnitPassesTurnStateGate(const void *unit) __asm__("func_0812E470");
 extern u8 UnitField27HasBit12(const void *unit) __asm__("func_080C8298");
@@ -116,7 +116,7 @@ BattleLineActorView *TraceBattleLineUntilContact(BattleLineOwnerView *owner, con
         if (cell.x != previous.x || cell.z != previous.z) {
             previous.x = cell.x;
             previous.z = cell.z;
-            previous.y = ReadMapCellPrimaryByte(previous.x, previous.z);
+            previous.y = GetCellHeight(previous.x, previous.z);
             floor = previous.y << 4;
             object = FindBattleActorAtUnitCoordinates(owner->context, previous.x, previous.z);
             if (object != 0

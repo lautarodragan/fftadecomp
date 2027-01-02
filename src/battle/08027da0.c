@@ -60,7 +60,7 @@ extern u8 func_080CDB9C(void *unit);
 extern u8 func_080CDCEC(void *unit);
 extern u8 func_08025F70(void *unit);
 extern u8 func_080C9540(u16 bit_index);
-extern u16 UpdateRequestBytePairAndReadResult(Layout08027DA0 *layout) __asm__("func_08013B50");
+extern u16 SizeWindowForText(Layout08027DA0 *layout);
 extern void func_08027B2C(Menu08027DA0 *menu);
 extern void func_08026580(Menu08027DA0 *menu);
 extern void func_080261D8(Menu08027DA0 *menu);
@@ -164,5 +164,5 @@ void InitializeBattleMenuLayoutAndBuffers(Menu08027DA0 *menu)
         break;
     }
 
-    menu->text = AllocateBoundPoolBytes(UpdateRequestBytePairAndReadResult(layout));
+    menu->text = AllocateBoundPoolBytes(SizeWindowForText(layout));
 }

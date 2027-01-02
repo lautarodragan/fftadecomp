@@ -10,10 +10,6 @@
 .set DisplayShadow, 0x03000940
 .global GameData
 .set GameData, 0x02000000
-.global OpenDialog
-.thumb_set OpenDialog, 0x0801174d
-.global PollDialog
-.thumb_set PollDialog, 0x08011861
 .global ReadFlag
 .thumb_set ReadFlag, 0x080c9541
 .global Release

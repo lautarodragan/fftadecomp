@@ -131,16 +131,16 @@ extern const u8 *func_080CB928(Unit080802E4 *unit);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 extern u8 func_080C8240(void *data);
 extern u16 func_080C9314(const void *data);
-extern void func_08019A8C(void *context, u16 value, void *first, void *second);
-extern void func_0801174C(void *window, u32 kind, u8 index, void *first,
+extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
+extern void StartDialog(void *window, u32 kind, u8 index, void *first,
                           void *second, u32 x, u32 y, u32 width, u32 height,
                           u32 tile);
 /* A halfword result (src/08011860.c returns u32): narrowed with lsls #16
  * before each test (0x080806DC, 0x08080780, 0x08080908), as in
  * src/0807F168.c. */
-extern u16 func_08011860(void);
-extern void func_08013364(void);
-extern s8 func_08013380(void);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
 extern void *func_081443FC(void *destination, const void *source, u32 bytes);
 extern void func_080D2F2C(void);
 extern void func_080C9574(u16 bit_index, u16 enabled);
@@ -211,7 +211,7 @@ void func_080802E4(u32 index, u8 *state)
             data_03002818->saved_mode = data_03002818->mode;
             data_03002818->counter = 0;
             data_03002818->mode = 3;
-            func_0801174C(data_03002818->window, 1, 0x15, data_03000990,
+            StartDialog(data_03002818->window, 1, 0x15, data_03000990,
                           data_03000E80, 2, 6, 0x18, 4, 0x30d);
             if (data_03002818->field_960 == 0)
                 *state = 6;
@@ -227,12 +227,12 @@ void func_080802E4(u32 index, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        func_08019A8C(data_02003CB0, value, data_03000990, data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, data_03000990, data_03000E80);
         *state = 27;
         break;
     }
     case 27:
-        if (func_08011860()) {
+        if (UpdateDialog()) {
             data_03002818->field_42b = 10;
             data_03002818->mode = data_03002818->saved_mode;
             data_03002818->submode = data_03002818->saved_submode;
@@ -256,11 +256,11 @@ void func_080802E4(u32 index, u8 *state)
         }
         break;
     case 6:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->wait = 0;
-        func_08013364();
-        choice = func_08013380();
+        ContinueDialog();
+        choice = GetDialogChoice();
         if (choice == -1) {
             data_0200F288 = 2;
             *state = 1;
@@ -287,25 +287,25 @@ void func_080802E4(u32 index, u8 *state)
             }
             if (data_03002818->field_962_0)
                 func_08141520(8);
-            func_0801174C(data_03002818->window, 1, 0x16, data_03000990,
+            StartDialog(data_03002818->window, 1, 0x16, data_03000990,
                           data_03000E80, 2, 6, 0x18, 4, 0x30d);
             data_03002818->field_43c = 0x18;
             *state = 9;
         } else {
             if (data_03002818->field_962_0)
                 func_08141520(0x9e);
-            func_0801174C(data_03002818->window, 1, 0x17, data_03000990,
+            StartDialog(data_03002818->window, 1, 0x17, data_03000990,
                           data_03000E80, 2, 6, 0x18, 4, 0x30d);
             data_03002818->field_43c = 2;
             *state = 10;
         }
         break;
     case 7:
-        if (func_08011860() == 0)
+        if (UpdateDialog() == 0)
             break;
         data_03002818->wait = 0;
-        func_08013364();
-        choice = func_08013380();
+        ContinueDialog();
+        choice = GetDialogChoice();
         if (choice == -1) {
             data_0200F288 = 2;
             *state = 1;
@@ -344,7 +344,7 @@ void func_080802E4(u32 index, u8 *state)
             } else {
                 if (data_03002818->field_962_0)
                     func_08141520(0x9e);
-                func_0801174C(data_03002818->window, 1, 0x2b, data_03000990,
+                StartDialog(data_03002818->window, 1, 0x2b, data_03000990,
                               data_03000E80, 2, 6, 0x18, 4, 0x30d);
                 data_03002818->field_43c = 2;
                 *state = 10;
@@ -363,34 +363,34 @@ void func_080802E4(u32 index, u8 *state)
          * (0x08080B18, shared with case 10 by cross-jumping), reached from
          * the tests at 0x08080AB6 and 0x08080AC6 with the loaded byte still
          * in r2 and its address in r3. */
-        func_08011860();
+        UpdateDialog();
         if (data_03002818->wait < 60)
             data_03002818->wait++;
         else if (data_03002818->wait > 90 || (data_03000000.pressed & 3)) {
             data_03002818->wait = 0;
-            func_08013364();
+            ContinueDialog();
             *state = 11;
         } else
             data_03002818->wait++;
         break;
     case 10:
-        func_08011860();
+        UpdateDialog();
         if (data_03002818->wait < 80)
             data_03002818->wait++;
         else if (data_03002818->wait > 90 || (data_03000000.pressed & 3)) {
             data_03002818->wait = 0;
-            func_08013364();
+            ContinueDialog();
             *state = 11;
         } else
             data_03002818->wait++;
         break;
     case 11:
         if (data_03002818->wait++ > 60) {
-            func_08013364();
+            ContinueDialog();
             data_0200F288 = 0xfe;
             *state = 25;
         }
-        func_08011860();
+        UpdateDialog();
         break;
     case 35:
         if (data_03002818->counter++ > 10) {

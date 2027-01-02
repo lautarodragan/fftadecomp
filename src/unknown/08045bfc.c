@@ -4,7 +4,7 @@ extern u8 NativeWindowBufferState[];
 extern u8 NativeWindowLayouts[];
 extern void *ConfigureNativeWindowRecord(u32,u8,u32,u32,u8 *,u8 *,u8 *,u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
 extern void CopyNativeWindowPlaneRows(u32) asm("RetailCall_0808aa18");
-extern void RenderNativeWindowFrame(volatile u16 *,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08016800");
+extern void DrawNoticeWindow(volatile u16 *,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *ResolveNativeWindowTilemap(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeWindowTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall_0808b7c0");
 extern void FillNativeWindowHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
@@ -33,7 +33,7 @@ void InitializeNativeTwoRowTextWindow(void)
     frame_output=*(volatile u16 **)(layout_state+480);
     columns=layout_state[496];
     rows=layout_state[497];
-    RenderNativeWindowFrame(frame_output,columns,rows,2048,columns,13,3,11);
+    DrawNoticeWindow(frame_output,columns,rows,2048,columns,13,3,11);
     tiles=ResolveNativeWindowTilemap(6,1,1,1);
     WriteNativeWindowTilePairs(6,tiles,0x24f,24,0xb000);
     tiles=ResolveNativeWindowTilemap(6,1,1,3);

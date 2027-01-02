@@ -3,7 +3,7 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;
 struct Scene {u8 unknown0,active,request_flags,request_index;u16 scene_id;u8 substate,mode,message_state,gap9[4],config;u8 gap14[134];u16 flags;};
 struct GameContext {const u8 *definition;u8 gap4[168];u16 record_index;};
 struct Definition {u16 text;u8 unknown2[26];};
-extern struct Scene gScene;extern struct GameContext gGame;
+extern struct Scene gScene;extern struct GameContext gTextContext;
 extern const struct Definition gDefinitions[];
 extern const u8 *const gTexts[];
 extern void InitializeSceneRequests(u32),InitializeSceneObjects(u32),ReleaseSceneObjects(void),ReleaseSceneRequests(void),SetSceneRequest(u8);
@@ -30,11 +30,11 @@ void AdvanceSceneRequestOwner(void *unused,u8 *state)
                 SetSceneRequest(gScene.request_index);
                 if (gScene.flags&32) {
                     if (gScene.flags&64) {
-                        const struct Definition *definition=&gDefinitions[gGame.record_index];
-                        gGame.definition=gTexts[definition->text];
+                        const struct Definition *definition=&gDefinitions[gTextContext.record_index];
+                        gTextContext.definition=gTexts[definition->text];
                         gScene.message_state=46;
                     } else {
-                        gGame.definition=0;
+                        gTextContext.definition=0;
                         gScene.message_state=45;
                     }
                 }

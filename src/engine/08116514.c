@@ -44,12 +44,12 @@ extern const u8 data_085071F0[];
 extern const u8 data_088F63D8[];
 
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
-extern void func_08011100(void *object, u8 value);
-extern void func_080110F8(void *object, u8 value);
-extern void func_080112E8(void *object, u8 value);
-extern void func_08011118(void *object, u8 value);
-extern void func_08011120(void *object, u8 value);
-extern void func_080112CC(void *object, s16 scale_x, s16 scale_y, u16 angle);
+extern void SetSpriteObjectMode(void *object, u8 value);
+extern void SetSpriteAffine(void *object, u8 value);
+extern void SetSpriteDoubleSize(void *object, u8 value);
+extern void SetSpriteFlipX(void *object, u8 value);
+extern void SetSpriteFlipY(void *object, u8 value);
+extern void SetSpriteScale(void *object, s16 scale_x, s16 scale_y, u16 angle);
 extern u32 func_080035D0(u8);
 extern void func_080D7468(const void *, u8, u16, u16);
 extern void func_080107D4(void *, s16, s16, s16);
@@ -86,20 +86,20 @@ u32 func_08116514(void *task, Descriptor08116514 *descriptor,
             payload->objects[i] = func_080D5CC0(data_085071F0, frame,
                                                 x + 120, y + 80,
                                                 0x2E7, 6, 0, 0);
-            func_08011100(payload->objects[i], 2);
+            SetSpriteObjectMode(payload->objects[i], 2);
             if ((scale_x != 0 && scale_x != 6) ||
                 (scale_y != 0 && scale_y != 6) ||
                 data_083A4AE4[i].rotation != 0 ||
                 data_083A4AE4[i].unknown_04 != 0) {
-                func_080110F8(payload->objects[i], 1);
+                SetSpriteAffine(payload->objects[i], 1);
                 payload->scaled[i] = 1;
                 if (data_083A4AE4[i].frame == 2 || data_083A4AE4[i].frame == 6)
-                    func_080112E8(payload->objects[i], 1);
+                    SetSpriteDoubleSize(payload->objects[i], 1);
             } else {
                 if (scale_x == 6)
-                    func_08011118(payload->objects[i], 1);
+                    SetSpriteFlipX(payload->objects[i], 1);
                 if (scale_y == 6)
-                    func_08011120(payload->objects[i], 1);
+                    SetSpriteFlipY(payload->objects[i], 1);
             }
             payload->scale_x[i] = scale_x;
             payload->scale_y[i] = scale_y;
@@ -124,7 +124,7 @@ u32 func_08116514(void *task, Descriptor08116514 *descriptor,
                     angle = 0x4000;
                 else if (data_083A4AE4[i].rotation == 3)
                     angle = 0x8000;
-                func_080112CC(payload->objects[i], sx, sy, angle);
+                SetSpriteScale(payload->objects[i], sx, sy, angle);
             }
         }
         g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
@@ -165,12 +165,12 @@ u32 func_08116514(void *task, Descriptor08116514 *descriptor,
             if (payload->scaled[j]) {
                 s16 sx, sy, angle;
 
-                func_080112D4(payload->objects[j], &sx, &sy, &angle);
+                GetSpriteScale(payload->objects[j], &sx, &sy, &angle);
                 if (data_083A4314[payload->scale_x[j]] != 0)
                     sx = data_083A4314[payload->scale_x[j]][payload->timer];
                 if (data_083A4314[payload->scale_y[j]] != 0)
                     sy = data_083A4314[payload->scale_y[j]][payload->timer];
-                func_080112CC(payload->objects[j], sx, sy, angle);
+                SetSpriteScale(payload->objects[j], sx, sy, angle);
             }
         }
 #ifdef BUGFIX

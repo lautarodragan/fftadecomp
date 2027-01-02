@@ -9,7 +9,7 @@ extern void SoundActionStage_08141540(u32);
 extern u32 MoveActionChoice_080292A0(void *);
 extern void DrawActionChoice_080292E0(void *);
 extern u32 HandleActionChoice_08029350(void *);
-extern void UpdateActionWidget_08017C68(void *);
+extern void UpdateListCursor(void *);
 u32 TaskConstructor45_000293DC(u32 origin, struct ActionStage *stage, u8 *object)
 {
     u16 phase = stage->phase;
@@ -41,7 +41,7 @@ u32 TaskConstructor45_000293DC(u32 origin, struct ActionStage *stage, u8 *object
     case 258:
         if ((u8)HandleActionChoice_08029350(object) != 0)
             stage->phase = 259;
-        UpdateActionWidget_08017C68(object + 88);
+        UpdateListCursor(object + 88);
         DrawActionChoice_080292E0(object);
         break;
     case 1:

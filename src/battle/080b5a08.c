@@ -190,11 +190,11 @@ union ActionScratch {
 OFFSET_CHECK(Capture, count, 8);
 typedef char check_action_scratch[sizeof(union ActionScratch) == 20 ? 1 : -1];
 
-u8 ReadCellHeight(u8, u8);
-void EvaluateCellCorners(u8, u8, u8);
-u32 IsSharedSelectorThree(void);
-void SetSharedUpdateTwo(void);
-void ResetContinuationBuffers(void);
+u8 GetCellHeight(u8, u8);
+void MarkRangeCell(u8, u8, u8);
+u32 IsRangeOverlayReady(void);
+void RequestRangeRedraw(void);
+void ClearRangeOverlay(void);
 u16 ReadUnitSlot(void *, u8 *);
 void SetHighlightModes(u8, u8);
 void RunDisplaySetup(void);
@@ -292,7 +292,7 @@ extern struct MarkerState data_02010050;
 #define PublishCell(point, cell_x, cell_y) do { \
     (point).x = (cell_x); \
     (point).y = (cell_y); \
-    (point).height = ReadCellHeight((u8)(point).x, (u8)(point).y); \
+    (point).height = GetCellHeight((u8)(point).x, (u8)(point).y); \
     StorePackedPoint(point); \
 } while (0)
 #define PublishPoint(node_value, point) do { \
@@ -502,7 +502,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
     case 20:
         {
             s32 x = record->temporary->x;
-            u32 height = (u8)ReadCellHeight((u8)(record->temporary->x >> 5),
+            u32 height = (u8)GetCellHeight((u8)(record->temporary->x >> 5),
                                            (u8)(record->temporary->y >> 5));
             BeginCoordinateTransition(x, height << 4, record->temporary->y);
             record->flow.selector = 21;
@@ -705,7 +705,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
         record->flow.selector = 20;
         goto done;
     case 11:
-        ResetContinuationBuffers();
+        ClearRangeOverlay();
         { PopState(&record->flow); goto done; }
     case 12:
         RunDisplaySetup();
@@ -817,15 +817,15 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
          * the loop body, so the hoisted `mode << 24` of the u8 argument's
          * conversion stays unfolded (`movs r0, #2; lsls r6, r0, #24`). */
         s32 mode = 2;
-        if ((u8)IsSharedSelectorThree() == 0) goto done;
+        if ((u8)IsRangeOverlayReady() == 0) goto done;
         point_count = record->point_count;
         point = record->points;
         {
             s32 i;
             for (i = 0; i < point_count; i++, point++)
-                EvaluateCellCorners(point->x, point->y, mode);
+                MarkRangeCell(point->x, point->y, mode);
         }
-        SetSharedUpdateTwo();
+        RequestRangeRedraw();
         record->flow.selector = 9;
         goto done;
     }
@@ -868,7 +868,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
                     (s8)record->requested_x, (s8)record->requested_y);
                 {
                 s32 start_x = (s8)record->requested_x * 32 + 16;
-                s32 height = (u8)ReadCellHeight(record->requested_x, record->requested_y);
+                s32 height = (u8)GetCellHeight(record->requested_x, record->requested_y);
                 BeginCoordinateTransition(start_x, height << 4,
                     (s8)record->requested_y * 32 + 16);
                 }
@@ -914,7 +914,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
             SetCursorMode(data_0200F390.mode_state, 0);
             if (record->list.count == 0) {
                 BeginCoordinateTransition(record->primary->x,
-                    (u8)ReadCellHeight(record->primary->x >> 5, record->primary->y >> 5) << 4,
+                    (u8)GetCellHeight(record->primary->x >> 5, record->primary->y >> 5) << 4,
                     record->primary->y);
                 BeginBattleTransition();
                 PushState(&record->flow, 21);
@@ -1065,7 +1065,7 @@ matching_coordinate:
 transition_to_selection:
         {
         s32 start_x = (s16)((selection.x << 5) + 16);
-        s32 height = (u8)ReadCellHeight((u8)selection.x, (u8)selection.y);
+        s32 height = (u8)GetCellHeight((u8)selection.x, (u8)selection.y);
         BeginCoordinateTransition(start_x, height << 4, (s16)((selection.y << 5) + 16));
         }
         PushState(&record->flow, 21);

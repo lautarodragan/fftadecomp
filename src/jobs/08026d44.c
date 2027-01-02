@@ -127,7 +127,7 @@ restricted:
         context->stage_bytes[count] = 0;
 listed:
         count++;
-        width = MetricFromContent(gContentPointers_085567F0[definition->content]);
+        width = GetTextWidthInTiles(gContentPointers_085567F0[definition->content]);
         if (width > state->maximum_metric)
             state->maximum_metric = width;
     }

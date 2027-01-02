@@ -65,8 +65,8 @@ extern u32 func_08003A80(u32 packed);
 extern void func_080075CC(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
 extern void func_080076A0(LineState *state);
 extern u32 func_08007880(const void *state);
-extern void func_0801A42C(s16 index, void *destination);
-extern void func_0801DC04(void);
+extern void CopyMapPalette(s16 index, void *destination);
+extern void ReloadBackdrop(void);
 extern void *func_080D3904(void);
 extern u8 func_080D39F0(void);
 extern void func_080D3A30(void);
@@ -82,7 +82,7 @@ u32 func_080E0A8C(void *task, Descriptor *descriptor, Payload *payload)
         if (func_080D39F0()) {
             payload->colors = func_080D3904();
         } else {
-            func_0801A42C(-1, payload->palette);
+            CopyMapPalette(-1, payload->palette);
             payload->colors = &payload->palette[1];
         }
         payload->mode = descriptor->mode;
@@ -119,7 +119,7 @@ u32 func_080E0A8C(void *task, Descriptor *descriptor, Payload *payload)
             g_control_flags_03000940.display |= func_080035A8(2);
             func_080075CC(&payload->first, payload->first_alpha, 0, 0, 20);
             func_080075CC(&payload->second, payload->second_alpha, 0, 16, 20);
-            func_0801DC04();
+            ReloadBackdrop();
         }
         descriptor->phase++;
         break;

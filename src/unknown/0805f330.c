@@ -16,12 +16,12 @@ state_zero:
         gMissionSelection->state_1199 = 11;
         return 2;
     }
-    Call_08013364();
+    ContinueDialog();
     gMissionSelection->state_1199 = 1;
     goto state_default;
 
 state_one: {
-    u32 readiness_result = Call_08011860();
+    u32 readiness_result = UpdateDialog();
     if ((readiness_result << 16) == 0)
         goto state_default;
 

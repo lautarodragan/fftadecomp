@@ -10,9 +10,9 @@ union ControllerState {
 };
 extern struct SaveImage live_save;
 extern union ControllerState *controller;
-extern u32 PollDisplayCompletion(void);
-extern s8 GetConfirmation(void);
-extern void ClearConfirmation(void);
+extern u32 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 typedef char ControllerLayout[sizeof(union ControllerState)==104?1:-1];
 typedef char SaveLayout[sizeof(struct SaveImage)==0x20d8?1:-1];
 
@@ -23,12 +23,12 @@ typedef char SaveLayout[sizeof(struct SaveImage)==0x20d8?1:-1];
 
 void AdvanceSelectionConfirmation(void)
 {
-    if((u16)PollDisplayCompletion()!=0) {
-        s32 confirmation=GetConfirmation();
+    if((u16)UpdateDialog()!=0) {
+        s32 confirmation=GetDialogChoice();
         if(confirmation<0) {
             union ControllerState *state;
             controller->dispatch.flags&=~1;
-            ClearConfirmation();
+            ContinueDialog();
             state=controller;
             state->navigation.current=23;
             state->navigation.stack[state->navigation.depth++]=23;

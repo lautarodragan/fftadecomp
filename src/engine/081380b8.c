@@ -44,16 +44,16 @@ void *func_0808A268(s32 index, u8 kind, const void *first,
     u8 x, u8 y, u8 first_width, u8 first_height, u8 second_width,
     u8 second_height);
 void func_0814186C(const void *source, void *destination, u32 control);
-void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                    u8 stride, u16 tile, u8 palette);
-void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                    u8 stride, u16 tile, u8 palette);
 u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count,
                    u16 flags);
-void func_08015110(void *context, void *destination, const void *text,
+void DrawTextLine(void *context, void *destination, const void *text,
                    u32 style, u32 spacing);
-u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 
 void func_081380B8(void)
@@ -89,15 +89,15 @@ void func_081380B8(void)
         func_0808B7C0(2, func_0808B8E4(2, 1, 1, row + 2),
                       row * 11 + 0x1AB, 11, 0xC000);
         *func_0808B8E4(2, 1, 0, row + 3) = 0xD00C;
-        func_08015110(data_030027D8->text_state,
+        DrawTextLine(data_030027D8->text_state,
                       data_0600B560 + row * 0x160, text, enabled, 1);
     }
 
-    func_08016344(data_030009E0[2].second_plane,
+    DrawWindowBorder(data_030009E0[2].second_plane,
                   data_030009E0[2].stride, data_030009E0[2].height,
                   0xc0, data_030009E0[2].stride, 5, 12);
-    func_08016560(data_030009E0[2].first_plane, 13, 7,
+    FillWindow(data_030009E0[2].first_plane, 13, 7,
                   0xc0, 13, 1, 12);
     func_08035678(0xc03e, func_0808B8E4(2, 1, 1, 1),
-                  func_08018524(data_02003CB0, 0x3e, 3), 1);
+                  LoadWindowLabelTiles(data_02003CB0, 0x3e, 3), 1);
 }

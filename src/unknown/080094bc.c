@@ -25,7 +25,7 @@ extern u8 *gSavedOptionsContext;
 extern const struct SavedSettings gDefaultSavedSettings;
 extern int CompareSavedSettingsBytes(const void *, const void *, int);
 extern void ApplySavedCursorSpeed(u8);
-extern u32 ReadOptionSelectionRow(void *, s8);
+extern u32 GetListIndex(void *, s8);
 extern void RetailCopyBytes(void *, const void *, u32);
 
 
@@ -62,7 +62,7 @@ u32 QueryOrUpdateSavedOption(u8 option, u8 query)
     } else {
         void *selection_view = context + 752;
         struct OptionsMenuWindow *window = (struct OptionsMenuWindow *)(context + 784);
-        u32 row_result = ReadOptionSelectionRow(selection_view, (s8)window->selected);
+        u32 row_result = GetListIndex(selection_view, (s8)window->selected);
         u8 *current_context = gSavedOptionsContext;
         s16 row = (s16)row_result;
         u32 value;

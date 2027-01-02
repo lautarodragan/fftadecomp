@@ -36,7 +36,7 @@ typedef struct {
 } Entry080A96B0;
 
 extern const u8 data_08394560[];
-extern void func_0801C984(s16 first, s16 second, s16 third,
+extern void WorldToScreen(s16 first, s16 second, s16 third,
                          s16 *first_output, s16 *second_output);
 extern s16 func_08002804(void);
 
@@ -60,7 +60,7 @@ Entry080A96B0 *func_080A96B0(Entry080A96B0 *entries, s32 count,
     Entry080A96B0 *entry;
     s16 side;
 
-    func_0801C984(x, y, z, &screen_x, &screen_y);
+    WorldToScreen(x, y, z, &screen_x, &screen_y);
     entry = find_free_entry(entries, count);
     entry->x = screen_x << 8;
     entry->y = screen_y << 8;

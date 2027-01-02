@@ -47,7 +47,7 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
 extern void func_0806E528(void);
 extern void func_0806E66C(MenuList0806E170 *list, u16 item, u8 flags,
                           u8 unknown_02, u32 mode, u32 row, u32 option);
-extern void func_08017FB0(void *controls, u8 row);
+extern void SetListCursorRow(void *controls, u8 row);
 extern void func_0806E4E0(void *object);
 extern void func_0806F0D8(void *state, u16 item);
 extern void func_0806F3C4(void *state, u16 item);
@@ -81,7 +81,7 @@ void func_0806E170(u16 top, u8 row, u8 mode)
                       data_0200F428->items[index].unknown_02, mode, i, 0);
     }
 
-    func_08017FB0(data_0200F428->controls, row);
+    SetListCursorRow(data_0200F428->controls, row);
     func_0806E4E0(data_0200F428->object);
     func_0806E528();
     func_0806F0D8(data_0200F428->detail, data_0200F428->selected_item);

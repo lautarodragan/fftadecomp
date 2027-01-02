@@ -63,13 +63,13 @@ extern void *func_080E051C(void *);
 extern void *func_080E05DC(void *);
 extern void *func_080DFD68(int, int, void *);
 extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
-extern void func_0801E6F0(s16 *, s16 *);
+extern void GetCamera(s16 *, s16 *);
 extern void func_080D38B4(void);
-extern void func_0801E2A4(void);
-extern void func_0801E610(u8 *, u8 *);
+extern void ShowMapLayers(void);
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern u16 func_080035A8(u8);
-extern void func_0801E5E0(s16, s16);
-extern void func_0801B878(void);
+extern void SetCamera(s16, s16);
+extern void RequestMapRedraw(void);
 extern void func_08115ACC(void *);
 extern void *func_08115AE4(void *, int, void *);
 extern void *func_08115B40(void *);
@@ -87,7 +87,7 @@ static inline void enable_layers(void)
     u8 first;
     u8 second;
 
-    func_0801E610(&first, &second);
+    GetMapBackgrounds(&first, &second);
     g_control_flags_03000940.display |= func_080035A8(first);
     g_control_flags_03000940.display |= func_080035A8(second);
 }
@@ -105,7 +105,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             kind = 0;
         payload->effect = func_080E03F8(payload->object, data_083A3848,
                                         kind, 7, 0, task);
-        func_0801E6F0(&payload->x, &payload->y);
+        GetCamera(&payload->x, &payload->y);
         break;
     }
     case 1:
@@ -211,10 +211,10 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
         break;
     }
     case 0x109:
-        func_0801E2A4();
+        ShowMapLayers();
         enable_layers();
-        func_0801E5E0(payload->x, payload->y);
-        func_0801B878();
+        SetCamera(payload->x, payload->y);
+        RequestMapRedraw();
         func_08115ACC(payload->object);
         payload->fade = func_080DFD68(0, 30, task);
         event->phase++;

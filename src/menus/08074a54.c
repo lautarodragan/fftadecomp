@@ -52,12 +52,12 @@ extern const EncodedRecord data_08527244[];
 extern const TableRecord *const g_table_0851BA84[];
 extern const u8 *const g_table_085567F0[];
 
-extern void func_08016344(u16 *destination, u8 width, u8 height,
+extern void DrawWindowBorder(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *destination, u8 width, u8 height,
+extern void FillWindow(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern const u8 *func_080C7EA4(const void *object, u32 selector);
 extern void func_08089248(u32 index, u16 tile, u16 attributes,
@@ -73,12 +73,12 @@ void func_08074A54(Unit *unit)
     const u8 *name;
 
     data_03002818->ready = 3;
-    func_08016344(data_030009E0[4].second_plane,
+    DrawWindowBorder(data_030009E0[4].second_plane,
         data_030009E0[4].stride, data_030009E0[4].height,
         0xC0, data_030009E0[4].stride, 5, 12);
-    func_08016560(data_030009E0[4].first_plane, 14, 13, 0xC0, 14, 1, 12);
+    FillWindow(data_030009E0[4].first_plane, 14, 13, 0xC0, 14, 1, 12);
     func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
-        func_08018524(buffer, 0x3E, 4), 1);
+        LoadWindowLabelTiles(buffer, 0x3E, 4), 1);
 
     info = func_080C7EA4(unit, 0x22);
     ids[0] = (data_08527244 + info[1])->name;

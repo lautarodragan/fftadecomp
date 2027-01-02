@@ -29,8 +29,8 @@ typedef struct {
 extern Roster g_state_02000000;
 extern Graphics data_030008B0;
 extern u8 func_0805871C(MenuList *list, u8 row);
-extern void func_08013A88(void *destination, u16 count);
-extern u16 func_08015110(void *context, void *destination, const u8 *name,
+extern void ClearTextTiles(void *destination, u16 count);
+extern u16 DrawTextLine(void *context, void *destination, const u8 *name,
                          u8 style, u8 spacing);
 extern void func_080CB9E0(void *destination, u32 graphic);
 extern void func_0814186C(const void *source, void *destination, u32 control);
@@ -52,24 +52,24 @@ void func_08057CDC(MenuList *list, void *text, u8 unit_id, u8 row, u8 mode)
     switch (mode) {
     case 0:
         tiles = data_030008B0.tiles + (list->tile_base + offset) * 32;
-        func_08013A88(tiles, list->width * 2);
+        ClearTextTiles(tiles, list->width * 2);
         if (flagged)
-            func_08015110(text, tiles, name, 4, 1);
+            DrawTextLine(text, tiles, name, 4, 1);
         else
-            func_08015110(text, tiles, name, 0, 1);
+            DrawTextLine(text, tiles, name, 0, 1);
 
         tiles = data_030008B0.tiles + (list->tile_base + offset + list->width * 2) * 32;
-        func_08013A88(tiles, list->width * 2);
+        ClearTextTiles(tiles, list->width * 2);
         func_080CB9E0(buffer, graphic);
         func_0814186C(buffer, tiles, 128);
         break;
     case 1:
         tiles = data_030008B0.tiles + (list->tile_base + offset) * 32;
-        func_08013A88(tiles, list->width * 2);
-        func_08015110(text, tiles, name, 0, 1);
+        ClearTextTiles(tiles, list->width * 2);
+        DrawTextLine(text, tiles, name, 0, 1);
 
         tiles = data_030008B0.tiles + (list->tile_base + offset + list->width * 2) * 32;
-        func_08013A88(tiles, list->width * 2);
+        ClearTextTiles(tiles, list->width * 2);
         func_080CB9E0(buffer, graphic);
         func_0814186C(buffer, tiles, 128);
         break;

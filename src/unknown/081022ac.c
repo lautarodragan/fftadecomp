@@ -37,7 +37,7 @@ void func_081022AC(State *state)
         offset = data_0839EFCC[state->step];
         if (state->facing > 1)
             offset = -offset;
-        func_08011040(state->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
+        GetSpritePosition(state->object, (u16 *)&x, (u16 *)&y, (u16 *)&z);
         x = state->x + offset;
         z = state->z - offset;
         func_080107D4(state->object, x, y, z);
@@ -51,7 +51,7 @@ void func_081022AC(State *state)
             offset = data_0839EFCC[state->follower_steps[i]];
             if (state->facing > 1)
                 offset = -offset;
-            func_08011040(state->followers[i], (u16 *)&x, (u16 *)&y, (u16 *)&z);
+            GetSpritePosition(state->followers[i], (u16 *)&x, (u16 *)&y, (u16 *)&z);
             x = state->x + offset;
             z = state->z - offset;
             func_080107D4(state->followers[i], x, y, z);

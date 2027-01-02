@@ -10,8 +10,8 @@ void UpdateMissionSelectionController(void *unused, u8 *state)
         gMissionSave.active_mission = initial_state;
         gMissionSelection->message = 62;
         ConfigureMissionRuntime(gRuntimeInterface, 0, 0, 20, 17, 1);
-        InitializeMissionLabel(&gMissionSelection->title, gMissionTitle, 216, 14);
-        InitializeMissionLabel(&gMissionSelection->subtitle, gMissionSubtitle, 24, 14);
+        SetCursorSprite(&gMissionSelection->title, gMissionTitle, 216, 14);
+        SetCursorSprite(&gMissionSelection->subtitle, gMissionSubtitle, 24, 14);
         *state = 1;
         break;
     case 255:
@@ -43,5 +43,5 @@ void UpdateMissionSelectionController(void *unused, u8 *state)
     case 7: *state = StepMissionCommit(); break;
     }
     if (*state > 1 && gMissionSelection != 0)
-        TickMissionInterface();
+        DrawDialogPortrait();
 }

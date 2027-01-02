@@ -2,8 +2,8 @@
 typedef struct NativeRowWorkspace {u8 opaque00[16];u8 *buffer;} NativeRowWorkspace;
 extern NativeRowWorkspace NativeRowBufferWorkspace;
 extern const u8 *NativeWidgetLabelPointer;
-extern void ClearNativeWidgetText(void *,u16) asm("RetailCall_08013a88");
-extern u32 ProcessNativeWidgetText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern void ClearTextTiles(void *,u16);
+extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern void DrawNativeWidgetNumber(void *,void *,u32,u32,u32) asm("RetailCall_0802979c");
 extern void FillNativeWidgetRuns(void *,u16,u16,u8,u8,u16,u8) asm("RetailCall_0802ab64");
 extern void CopyNativeWidgetRows(void *,u16 *,u8,u8,u8) asm("RetailCall_0802ac14");
@@ -18,8 +18,8 @@ void DrawNativeWidgetLabelAndNumber(u8 *widget,void *context,u32 number_input)
     row_index=(u16 *)(widget+72);
     buffer=workspace->buffer+((u32)*row_index<<5);
     row_width=widget+65;
-    ClearNativeWidgetText(buffer,2*(*row_width));
-    ProcessNativeWidgetText(context,(u32)buffer,NativeWidgetLabelPointer,5,1);
+    ClearTextTiles(buffer,2*(*row_width));
+    DrawTextLine(context,(u32)buffer,NativeWidgetLabelPointer,5,1);
     buffer += 448;
     DrawNativeWidgetNumber(context,buffer,number,2,5);
     FillNativeWidgetRuns(widget+44,0,*row_index,widget[18],*row_width,widget[75],1);

@@ -18,7 +18,7 @@ typedef struct {
     u8 stride;
 } Menu0804FD60;
 
-extern u16 func_080161A0(u8, u8, u8);
+extern u16 GetTilemapIndex(u8, u8, u8);
 extern void *func_0804CA8C(void);
 extern void func_08000BAC(void *, const u16 *, void *, u16, u16, u16, u16);
 
@@ -33,8 +33,8 @@ void func_0804FD60(Menu0804FD60 *menu)
         row[i] = 0xc050;
     row[0] = 0xc051;
     row[menu->width - 1] = 0xc451;
-    source = menu->row + func_080161A0(0, 2, menu->stride);
-    row = menu->destination + func_080161A0(0, 2, 32);
+    source = menu->row + GetTilemapIndex(0, 2, menu->stride);
+    row = menu->destination + GetTilemapIndex(0, 2, 32);
     func_08000BAC(func_0804CA8C(), source, row, menu->width,
                   1, menu->width * 2, 64);
 }

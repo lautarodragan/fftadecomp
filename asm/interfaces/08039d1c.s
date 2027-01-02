@@ -6,10 +6,6 @@
 .set NativeWindowContext, 0x03002810
 .global NativeWindowLayouts
 .set NativeWindowLayouts, 0x030009e0
-.global RetailCall_08016344
-.thumb_set RetailCall_08016344, 0x08016345
-.global RetailCall_08016560
-.thumb_set RetailCall_08016560, 0x08016561
 .global RetailCall_0808a268
 .thumb_set RetailCall_0808a268, 0x0808a269
 .global RetailCall_0808a604

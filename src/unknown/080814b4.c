@@ -60,16 +60,16 @@ extern Window080814B4 data_030009E0[];
 extern const u8 data_08393C64[];
 extern const u8 data_08393C67[];
 
-extern u16 func_08017B68(Menu080814B4 *menu, u32 row);
+extern u16 GetListIndex(Menu080814B4 *menu, u32 row);
 extern void func_08141868(const void *source, void *destination, u32 control);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
                           u32 mode, u32 reset);
 extern u8 func_080CB99C(u16 id);
 extern void func_080CB980(void *buffer, u32 id);
-extern void func_080142DC(void *buffer, u32 value, u32 digits);
+extern void WriteZeroPaddedNumber(void *buffer, u32 value, u32 digits);
 
-/* The clamp, remainder and scale of func_08017B9C (src/08017B9C.c), with the
+/* The clamp, remainder and scale of GetListRowTile (src/08017B9C.c), with the
    window's width where that function reads the menu's own stride. */
 static inline u16 row_offset(Menu080814B4 *menu, u32 row, u16 width)
 {
@@ -107,7 +107,7 @@ void func_080814B4(u32 slot, u16 row, Menu080814B4 *menu)
     id = data_03002818->slots[slot].window;
     width = data_030009E0[id].width;
     rows = data_030009E0[id].height >> 1;
-    index = func_08017B68(&data_03002818->slots[slot].menu, (s8)row);
+    index = GetListIndex(&data_03002818->slots[slot].menu, (s8)row);
     if (object->entries[index].flags == 0)
         flag = 0;
     else
@@ -117,7 +117,7 @@ void func_080814B4(u32 slot, u16 row, Menu080814B4 *menu)
     zero = 0;
     func_08141868(&zero, tiles, (width << 4) | 0x01000000);
     text = texts[index];
-    func_08015110(data_03002818->text_state, tiles + 0x80, text, flag, 1);
+    DrawTextLine(data_03002818->text_state, tiles + 0x80, text, flag, 1);
     id = object->entries[index].icon;
     attributes = (func_080CB99C(id) + 13) << 12;
     out = &menu->tiles[menu->stride * 2 * (index % rows)];
@@ -131,25 +131,25 @@ void func_080814B4(u32 slot, u16 row, Menu080814B4 *menu)
     }
     func_080CB980(buffer, id);
     func_0814186C(buffer, tiles, 0x40);
-    func_08015110(data_03002818->text_state, tiles + 0x400, data_08393C64, flag, 1);
+    DrawTextLine(data_03002818->text_state, tiles + 0x400, data_08393C64, flag, 1);
     number = object->entries[index].first;
     if (number == 0xff) {
-        func_08015110(data_03002818->text_state, tiles + 0x380, data_08393C67, flag, 1);
+        DrawTextLine(data_03002818->text_state, tiles + 0x380, data_08393C67, flag, 1);
     } else if (number <= 9) {
-        func_080142DC(buffer, number, 1);
-        func_08015110(data_03002818->text_state, tiles + 0x3c0, buffer, flag, 1);
+        WriteZeroPaddedNumber(buffer, number, 1);
+        DrawTextLine(data_03002818->text_state, tiles + 0x3c0, buffer, flag, 1);
     } else {
-        func_080142DC(buffer, number, 2);
-        func_08015110(data_03002818->text_state, tiles + 0x380, buffer, flag, 1);
+        WriteZeroPaddedNumber(buffer, number, 2);
+        DrawTextLine(data_03002818->text_state, tiles + 0x380, buffer, flag, 1);
     }
     number = object->entries[index].second;
     if (number == 0xff) {
-        func_08015110(data_03002818->text_state, tiles + 0x440, data_08393C67, flag, 1);
+        DrawTextLine(data_03002818->text_state, tiles + 0x440, data_08393C67, flag, 1);
     } else if (number <= 9) {
-        func_080142DC(buffer, number, 1);
-        func_08015110(data_03002818->text_state, tiles + 0x480, buffer, flag, 1);
+        WriteZeroPaddedNumber(buffer, number, 1);
+        DrawTextLine(data_03002818->text_state, tiles + 0x480, buffer, flag, 1);
     } else {
-        func_080142DC(buffer, number, 2);
-        func_08015110(data_03002818->text_state, tiles + 0x440, buffer, flag, 1);
+        WriteZeroPaddedNumber(buffer, number, 2);
+        DrawTextLine(data_03002818->text_state, tiles + 0x440, buffer, flag, 1);
     }
 }

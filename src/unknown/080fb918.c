@@ -64,11 +64,11 @@ extern void *func_080DD4A4(void *, int);
 extern void *func_080DD748(void *, s16 *, s16 *, int);
 extern s8 func_080DBC88(void *);
 extern void *func_080D5CC0(const void *, int, int, int, int, int, int, int);
-extern void func_08011058(void *, int);
-extern void func_0801121C(void *, int);
-extern void func_080111A8(void *, int);
-extern void func_08011118(void *, int);
-extern void func_08011198(void *);
+extern void SetSpriteOrder(void *, int);
+extern void SetSpriteRepeatCount(void *, int);
+extern void SetSpriteFlicker(void *, int);
+extern void SetSpriteFlipX(void *, int);
+extern void HideSpriteWhenFinished(void *);
 extern void *func_080DCFE4(void *, const void *, int, int, int, void *, int);
 extern void *func_080DFD8C(const void *, int, int, int, void *);
 extern void *func_080D4704(const void *, void *);
@@ -139,12 +139,12 @@ int func_080FB918(void *task, struct Descriptor *descriptor, struct Payload *pay
                                               992, 6, busy, 1);
         payload->second_object = func_080D5CC0(data_08502CF0, 0, payload->x, payload->y,
                                                992, 6, busy, 1);
-        func_08011058(payload->first_object, -2);
-        func_0801121C(payload->first_object, -1);
-        func_080111A8(payload->second_object, 1);
+        SetSpriteOrder(payload->first_object, -2);
+        SetSpriteRepeatCount(payload->first_object, -1);
+        SetSpriteFlicker(payload->second_object, 1);
         if (payload->property > 1) {
-            func_08011118(payload->first_object, 1);
-            func_08011118(payload->second_object, 1);
+            SetSpriteFlipX(payload->first_object, 1);
+            SetSpriteFlipX(payload->second_object, 1);
         }
         payload->transition = func_080DCFE4(actor_state, data_0839CF10,
                                            12, 56, 4, task, 56);
@@ -155,7 +155,7 @@ int func_080FB918(void *task, struct Descriptor *descriptor, struct Payload *pay
     case 0x103:
         if (++payload->counter <= 5)
             break;
-        func_080111A8(payload->second_object, 0);
+        SetSpriteFlicker(payload->second_object, 0);
         descriptor->phase++;
         break;
     case 0x104:
@@ -163,17 +163,17 @@ int func_080FB918(void *task, struct Descriptor *descriptor, struct Payload *pay
             break;
         payload->third_object = func_080D5CC0(data_084FF654, 1, payload->x, payload->y,
                                               980, 7, 0, 1);
-        func_08011058(payload->third_object, -1);
-        func_08011198(payload->third_object);
+        SetSpriteOrder(payload->third_object, -1);
+        HideSpriteWhenFinished(payload->third_object);
         if (payload->property > 1)
-            func_08011118(payload->third_object, 1);
+            SetSpriteFlipX(payload->third_object, 1);
         payload->effect = func_080D4704(data_08949DD8, task);
         descriptor->phase++;
         break;
     case 0x105:
         if (++payload->counter <= 49)
             break;
-        func_080111A8(payload->second_object, 1);
+        SetSpriteFlicker(payload->second_object, 1);
         payload->counter = 6;
         descriptor->phase++;
         break;

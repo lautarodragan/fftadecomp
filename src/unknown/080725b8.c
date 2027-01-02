@@ -39,7 +39,7 @@ struct RosterOptions {
 };
 extern struct RosterMenu *data_03002818;
 extern struct RosterGame g_state_02000000;
-extern struct RosterOptions g_state_020020D0;
+extern struct RosterOptions gTextContext;
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void DrawRosterDecimal(u16 *destination, u32 digits, u32 value, u16 attributes);
@@ -78,7 +78,7 @@ void CoreScene34_000725B8(u32 clear)
         return;
     }
     palette = 15;
-    switch (g_state_020020D0.column) {
+    switch (gTextContext.column) {
     case 0:
         DrawRosterLabels(0xD0BF);
         for (i = 0; i < data_03002818->count; i++) {

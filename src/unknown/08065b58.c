@@ -4,17 +4,17 @@ struct Mode11Work { void *owner; u16 flags; u16 value; u8 mode, message; u8 unus
 struct MessageState { u8 unused00[12]; u16 message; };
 struct NativeDialogResource;
 extern void *choice_owner;
-extern struct MessageState message_state;
+extern struct MessageState gTextContext;
 extern const u8 choice_text_bank[];
 extern struct NativeDialogResource dialog_resource;
 extern u32 dialog_auxiliary;
 extern void *AllocateChoiceWork(u32);
 extern void FreeChoiceWork(void *);
-extern void InitializeDialogContext(void *, const u8 *, struct NativeDialogResource *, u32, u16);
+extern void InitializeCaption(void *, const u8 *, struct NativeDialogResource *, u32, u16);
 /* First coordinate is the original full-word -1 carrier at this call site. */
-extern void OpenChoiceDialog(int, u32, u16, u8, u16, const void *);
-extern u32 PollChoiceDialog(void);
-extern void SetDialogFlag1(void);
+extern void ShowCaption(int, u32, u16, u8, u16, const void *);
+extern u32 UpdateCaption(void);
+extern void CloseCaption(void);
 extern void ClearChoiceViewport(u32, u32, u32, u32);
 extern void RequestFixedDefinition(u32);
 extern void RequestDefinitionRoute(int, int);
@@ -32,21 +32,21 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
     case 0:
         work->mode = event->mode;
         work->owner = choice_owner;
-        work->message = message_state.message;
+        work->message = gTextContext.message;
         ClearChoiceViewport(0, 0, 30, 20);
         break;
     case 256:
         work->dialog = AllocateChoiceWork(984);
-        InitializeDialogContext(work->dialog, choice_text_bank, &dialog_resource,
+        InitializeCaption(work->dialog, choice_text_bank, &dialog_resource,
                                 (u32)&dialog_auxiliary, 448);
         if (work->message == 25 || work->message == 27 || work->message == 28)
-            OpenChoiceDialog(-1, 10, work->message, 20, 0, 0);
+            ShowCaption(-1, 10, work->message, 20, 0, 0);
         else
-            OpenChoiceDialog(-1, 10, work->message, 0, 0, 0);
+            ShowCaption(-1, 10, work->message, 0, 0, 0);
         event->phase = 260;
         break;
     case 260:
-        if ((u16)PollChoiceDialog()) {
+        if ((u16)UpdateCaption()) {
             if (work->flags & 64) {
                 work->flags &= 0xFFBF;
                 event->phase = 259;
@@ -68,7 +68,7 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
             work->flags &= 0xFF7F;
             event->phase = 3;
         } else if (work->flags & 64) {
-            SetDialogFlag1();
+            CloseCaption();
             event->phase = 260;
         }
         break;

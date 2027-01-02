@@ -74,7 +74,7 @@ typedef void (*ClearFunction)(void *destination, u32 size);
 typedef void (*CopyFunction)(void *destination, const void *source, u32 size);
 
 extern SystemState g_state_0200F390;
-extern GameState g_state_020020D0;
+extern GameState gTextContext;
 extern Background data_030008B0;
 extern Background data_03000990;
 extern InputState data_03000000;
@@ -95,9 +95,9 @@ extern const void *func_080CEB34(u8 selection);
 extern u32 func_080CEBF8(u8 selection);
 extern void func_080CB9B0(void *destination, u8 job);
 extern u32 func_080CB9CC(u8 job);
-extern void func_08015110(void *state, void *buffer, const void *text,
+extern void DrawTextLine(void *state, void *buffer, const void *text,
                          u32 zero, u32 enabled);
-extern void func_080157A8(u16 *tilemap, u32 x, u32 y, u32 width,
+extern void PlaceTextTiles(u16 *tilemap, u32 x, u32 y, u32 width,
                          u32 height, u32 stride, u32 tile, u8 palette);
 extern void *func_0800D61C(u32 type, u32 count);
 extern void func_0800DAB8(void *effect, u8 first, u8 second,
@@ -148,13 +148,13 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
     case 0:
         state->context = request->context;
         state->selection = request->selection;
-        g_state_020020D0.selection = state->selection;
+        gTextContext.selection = state->selection;
         state->graphics = func_08121B64(0xA80);
         state->text_buffer = func_08121B64(0x2C0);
         g_callbacks_0836D4B8[0](state->text_buffer, 4);
         g_callbacks_0836D4B8[0](state->tilemap, 0x38);
         if (state->selection == 0)
-            state->mode = g_state_020020D0.selection_mode == 0;
+            state->mode = gTextContext.selection_mode == 0;
         else
             state->mode = state->selection != 1;
         data_0836D4BC[0](data_03003920, func_080CBABC(8), 0x40);
@@ -171,7 +171,7 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         u8 job;
 
         func_0800543C(state->graphics, data_083C11BC);
-        func_08015110(state->text, state->text_buffer,
+        DrawTextLine(state->text, state->text_buffer,
                      func_080CEB34(state->selection), 0, 1);
         job = func_080CEBF8(state->selection);
         func_080CB9B0(state->icon, job);
@@ -205,7 +205,7 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
     {
         u16 *row;
 
-        func_080157A8(&state->tilemap[0][3], 0, 0, 11, 1, 14,
+        PlaceTextTiles(&state->tilemap[0][3], 0, 0, 11, 1, 14,
                      0x134, state->mode + 6);
         row = state->tilemap[0];
         row[0] = (state->palette << 12) + 0x14A;

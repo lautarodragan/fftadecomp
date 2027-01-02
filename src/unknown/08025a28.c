@@ -38,8 +38,8 @@ typedef struct {
 extern PairContext08025A28 *data_0200F438;
 
 PairRecord08025A28 *func_080CB210(u32 identifier, s32 *count);
-void func_080142DC(u8 *text, u32 value, u32 digits);
-void func_08015110(void *context, s32 position, const u8 *text, u32 mode, u32 style);
+void WriteZeroPaddedNumber(u8 *text, u32 value, u32 digits);
+void DrawTextLine(void *context, s32 position, const u8 *text, u32 mode, u32 style);
 void func_0814186C(void *source, s32 destination, u32 count);
 
 void func_08025A28(PairPanel08025A28 *panel, void *context, s32 position, u16 index)
@@ -57,24 +57,24 @@ void func_08025A28(PairPanel08025A28 *panel, void *context, s32 position, u16 in
         ;
 
     digits = record->first <= 9 ? 1 : 2;
-    func_080142DC(data_0200F438->text, record->first, digits);
+    WriteZeroPaddedNumber(data_0200F438->text, record->first, digits);
     position += (layout->width - 9) * 64;
     if (digits == 1)
         position += 0x40;
     if (panel->enabled[index] == 0)
-        func_08015110(context, position, data_0200F438->text, 1, 1);
+        DrawTextLine(context, position, data_0200F438->text, 1, 1);
     else
-        func_08015110(context, position, data_0200F438->text, 0, 1);
+        DrawTextLine(context, position, data_0200F438->text, 0, 1);
     position += 0x40;
     func_0814186C(glyph, position, 0x20);
     position += 0x40;
 
     digits = record->second <= 9 ? 1 : 2;
-    func_080142DC(data_0200F438->text, record->second, digits);
+    WriteZeroPaddedNumber(data_0200F438->text, record->second, digits);
     if (digits == 1)
         position += 0x40;
     if (panel->enabled[index] == 0)
-        func_08015110(context, position, data_0200F438->text, 1, 1);
+        DrawTextLine(context, position, data_0200F438->text, 1, 1);
     else
-        func_08015110(context, position, data_0200F438->text, 0, 1);
+        DrawTextLine(context, position, data_0200F438->text, 0, 1);
 }

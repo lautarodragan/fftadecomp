@@ -44,15 +44,15 @@ extern void *CopyVariantOffsets(void *,const void *,u32);
 extern s16 ReadVariantTargetDefinition(void *);
 extern DefinitionObject *CreateVariantIndexedObject(u16,u8,int,int,u16,const void *,u8,TaskNode *);
 extern DefinitionObject *CreateVariantObject(const void *,u8,int,int,u16,u8,u32,u32);
-extern void SetVariantObjectVariant(DefinitionObject *,u8);
-extern void SetVariantObjectSortKey(DefinitionObject *,s16);
-extern void SetVariantObjectFlag8(DefinitionObject *,u8);
-extern void SetVariantObjectHidden(DefinitionObject *,u8);
+extern void SetSpriteFlipX(DefinitionObject *,u8);
+extern void SetSpriteOrder(DefinitionObject *,s16);
+extern void SetSpriteFlicker(DefinitionObject *,u8);
+extern void SetSpriteVisible(DefinitionObject *,u8);
 extern TaskNode *CreateVariantPositioned(int,int,int,u8,u32,void *,const void *,TaskNode *);
 extern void SetVariantPositionedOption(TaskNode *,u8);
 extern TaskNode *CreateVariantStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollVariantPositioned(TaskNode *);
-extern void ReleaseVariantObject(DefinitionObject *);
+extern void RemoveSprite(DefinitionObject *);
 extern TaskNode *CreateVariantActorSequence(void *,void **,u16,u8,u8 *,const void *,u32,u32,TaskNode *);
 extern void ConfigureVariantRecord(void *,u8,u32);
 extern u32 IsVariantSequenceBusy(void);
@@ -152,11 +152,11 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         }
         secondary_object=CreateVariantObject(VariantSecondaryObject,0,actor_x,*actor_y_source,1007,6,0,0);
         work->secondary_object=secondary_object;
-        if(work->direction>1) SetVariantObjectVariant(secondary_object,1);
-        SetVariantObjectSortKey(work->primary,1);
-        SetVariantObjectSortKey(work->secondary_object,2);
-        SetVariantObjectFlag8(work->primary,1);
-        SetVariantObjectFlag8(work->secondary_object,1);
+        if(work->direction>1) SetSpriteFlipX(secondary_object,1);
+        SetSpriteOrder(work->primary,1);
+        SetSpriteOrder(work->secondary_object,2);
+        SetSpriteFlicker(work->primary,1);
+        SetSpriteFlicker(work->secondary_object,1);
         positioned=CreateVariantPositioned(actor_x,*actor_y_source,0,1,2,work->first_output,
                                              VariantFirstPositioned,task);
         work->first_positioned=positioned;
@@ -171,14 +171,14 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         if(work->timer!=0) {
             work->timer--;
             if(work->timer==0) {
-                SetVariantObjectFlag8(work->primary,0);
-                SetVariantObjectFlag8(work->secondary_object,0);
+                SetSpriteFlicker(work->primary,0);
+                SetSpriteFlicker(work->secondary_object,0);
             }
         }
         work->first_positioned=PollVariantPositioned(work->first_positioned);
         if(work->first_positioned!=0) break;
-        SetVariantObjectFlag8(work->primary,1);
-        SetVariantObjectFlag8(work->secondary_object,1);
+        SetSpriteFlicker(work->primary,1);
+        SetSpriteFlicker(work->secondary_object,1);
         work->timer=6;
         event->phase++;
         break;
@@ -188,9 +188,9 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         work->timer=raw_timer;
         timer_working=(u16)raw_timer;
         if(timer_working!=0) break;
-        SetVariantObjectFlag8(work->primary,0);
-        SetVariantObjectHidden(work->primary,0);
-        ReleaseVariantObject(work->secondary_object);
+        SetSpriteFlicker(work->primary,0);
+        SetSpriteVisible(work->primary,0);
+        RemoveSprite(work->secondary_object);
         work->secondary_object=(DefinitionObject *)(u32)timer_working;
         work->actor_sequence=CreateVariantActorSequence(work->record,0,0x8007,1,&work->ready,
                                                            VariantActorSequenceResource,5,timer_working,task);
@@ -212,7 +212,7 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         if((u8)IsVariantSequenceBusy()!=0) break;
         target_count=(u8)CountVariantTargets(work->record,0);
         if(target_count==0) {
-            ReleaseVariantObject(work->primary);
+            RemoveSprite(work->primary);
             work->primary=(DefinitionObject *)(u32)target_count;
             event->phase=2;
             break;
@@ -220,12 +220,12 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         work->projected=ProjectVariantTarget(work->target,&work->x,&work->y,0);
         target_flag=(u8)TestVariantTargetBit7(work->target);
         if(target_flag==0) {
-            ReleaseVariantObject(work->primary);
+            RemoveSprite(work->primary);
             work->primary=(DefinitionObject *)(u32)target_flag;
             event->phase=262;
             break;
         }
-        SetVariantObjectHidden(work->primary,1);
+        SetSpriteVisible(work->primary,1);
         SetVariantObjectCoordinates(work->primary,work->x,(s16)((u16)work->y-32),0);
         work->palette=CreateVariantPalette(VariantPaletteSequence,task,20);
         work->stage=CreateVariantStage(VariantTargetStage,1,4,0,task);
@@ -237,7 +237,7 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
         completed=PollVariantPalette(work->palette);
         work->palette=completed;
         if(completed!=0) break;
-        ReleaseVariantObject(work->primary);
+        RemoveSprite(work->primary);
         work->primary=(DefinitionObject *)completed;
         work->followup_positioned=CreateVariantPositioned(work->x,work->y,0,1,2,work->followup_output,
                                                             VariantFollowupPositioned,task);

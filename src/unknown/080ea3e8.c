@@ -2,12 +2,12 @@
 
 #include "ffta/unsigned_types.h"
 typedef struct { u16 counter, padding; void *child; } TimedChildWork;
-extern void ReadLayers(u8 *, u8 *) __asm__("ReadLayers");
+extern void GetMapBackgrounds(u8 *, u8 *);
 extern void *CreateTimedChild(u32,u32,u32,const void *,void *) __asm__("CreateTimedChild");
 extern void ConfigureTimedChild(void *,u32,u32,u32) __asm__("ConfigureTimedChild");
 extern void BeginChildClose(void *) __asm__("BeginChildClose");
 extern void CloseChild(void *) __asm__("CloseChild");
-extern void MarkScrollDirty(void) __asm__("MarkScrollDirty");
+extern void RequestMapRedraw(void);
 u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
 {
     switch (*phase) {
@@ -19,7 +19,7 @@ u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
             u8 first, second;
             u32 layer;
             u8 *firstValue;
-            ReadLayers(&first,&second);
+            GetMapBackgrounds(&first,&second);
             firstValue=&first;
             layer=second;
             if (layer>*firstValue) layer=*firstValue;
@@ -37,7 +37,7 @@ u32 RemainingBand43_000EA3E8(void *parent,u16 *phase,TimedChildWork *work)
         break;
     case 258:
         CloseChild(work->child);
-        MarkScrollDirty();
+        RequestMapRedraw();
         *phase=2;
         break;
     }

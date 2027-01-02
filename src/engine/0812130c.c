@@ -58,12 +58,12 @@ extern Object0812130C *func_080DD350(void *object);
 extern void *func_080D3818(u16 id, void *first, void *second);
 extern void *func_080D3888(void *script);
 extern u8 func_080D8B4C(void);
-extern void func_0801E6F0(s16 *x, s16 *y);
+extern void GetCamera(s16 *x, s16 *y);
 extern int func_080D8B28(s16 x, s16 y);
 extern void func_080DBED4(u8 selector, u8 flag, void *skip, void *arg);
 extern void func_080D3AC0(u8 enabled);
 extern void func_080D4020(void);
-extern void func_0801B878(void);
+extern void RequestMapRedraw(void);
 extern void func_080DE390(void *object);
 extern void func_080DBEB4(void *object, u8 visible);
 extern void func_080DE10C(void *object, u16 command);
@@ -71,12 +71,12 @@ extern s8 func_080DBC88(void *object);
 extern void func_080DBC90(void *object, s8 value);
 extern u8 func_080DBC18(void *object, u32 value);
 extern void func_080DBD70(void *object, s16 x, s16 y, s16 z);
-extern void func_0801AD60(u8 mode);
-extern void func_0801DB78(void);
+extern void PauseMapAnimations(u8 mode);
+extern void StopBackdrop(void);
 extern u16 func_080035A8(u8 index);
-extern void func_0801AE20(void);
-extern u8 func_0801AE10(void);
-extern void func_0801DB3C(void);
+extern void ReloadMap(void);
+extern u8 IsMapLoaded(void);
+extern void StartBackdrop(void);
 
 /* The objects a record's target byte selects.  The ROM has this block three
  * times (0x0812152E, 0x08121588, 0x081215E6): the word at +0xC is read as a
@@ -150,7 +150,7 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             x = first;
             y = second;
             if (state->id == 1) {
-                func_0801E6F0(&x, &y);
+                GetCamera(&x, &y);
                 x += first;
                 y += second;
             }
@@ -177,7 +177,7 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             func_080D4020();
             break;
         case 7:
-            func_0801B878();
+            RequestMapRedraw();
             break;
         case 8:
             advance = 0;
@@ -273,8 +273,8 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             break;
         case 17:
             func_080DBED4(0, 0, 0, 0);
-            func_0801AD60(1);
-            func_0801DB78();
+            PauseMapAnimations(1);
+            StopBackdrop();
             g_control_flags_03000940.display &= ~func_080035A8(0);
             g_control_flags_03000940.display &= ~func_080035A8(1);
             break;
@@ -283,15 +283,15 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             break;
         case 19:
             func_080DBED4(0, 1, 0, 0);
-            func_0801AE20();
+            ReloadMap();
             break;
         case 20:
-            if (func_0801AE10() == 0) {
+            if (IsMapLoaded() == 0) {
                 advance = 0;
                 break;
             }
-            func_0801DB3C();
-            func_0801B878();
+            StartBackdrop();
+            RequestMapRedraw();
             g_control_flags_03000940.display |= func_080035A8(0);
             g_control_flags_03000940.display |= func_080035A8(1);
             break;

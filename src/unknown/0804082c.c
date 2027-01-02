@@ -75,10 +75,10 @@ extern State0804082C *g_state_03002810;
 
 #define CHANNEL_OPTIONS(n) ((ListOptions0804082C *)((n) * sizeof(Channel0804082C) + (u32)g_state_03002810 + 0x9ec))
 
-u16 func_08017B68(List0804082C *list, s32 index);
-u16 func_08017B50(List0804082C *list);
-void func_08017AF4(List0804082C *list, s32 index, u8 mode);
-u8 func_08017A90(List0804082C *list, u16 direction);
+u16 GetListIndex(List0804082C *list, s32 index);
+u16 CountVisibleListRows(List0804082C *list);
+void SetListRowPalette(List0804082C *list, s32 index, u8 mode);
+u8 CanScrollList(List0804082C *list, u16 direction);
 u8 func_080356A0(s32 channel, u8 mode);
 void func_08085374(void);
 void func_08141540(u32 sound);
@@ -91,7 +91,7 @@ u32 func_0804082C(s32 channel, u16 mask)
     s32 current;
 
     if (pressed == 4) {
-        s8 selected = func_08017B68(&g_state_03002810->channels[channel].list,
+        s8 selected = GetListIndex(&g_state_03002810->channels[channel].list,
             (s8)CHANNEL_OPTIONS(channel)->current);
         g_state_03002810->channels[channel].selected =
             g_state_03002810->channels[channel].owner->choices[selected].value_0c;
@@ -104,7 +104,7 @@ u32 func_0804082C(s32 channel, u16 mask)
     if (pressed & 3) {
         ChoiceOwner0804082C *owner = g_state_03002810->channels[channel].selection_owner;
         ListOptions0804082C *options = CHANNEL_OPTIONS(channel);
-        u16 selected = func_08017B68(&g_state_03002810->channels[channel].list,
+        u16 selected = GetListIndex(&g_state_03002810->channels[channel].list,
             (s8)options->current);
         g_state_03002810->channels[channel].action = (pressed & 1) ? 1 : 2;
         g_state_03002810->channels[channel].value_40 = owner->choices[selected].value_04;
@@ -120,21 +120,21 @@ u32 func_0804082C(s32 channel, u16 mask)
         func_08085374();
         current = CHANNEL_OPTIONS(channel)->current;
         next = (s8)(current + 1);
-        if (next < func_08017B50(&g_state_03002810->channels[channel].list)) {
+        if (next < CountVisibleListRows(&g_state_03002810->channels[channel].list)) {
             func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
             func_080406D4(channel, 0x80, next, 0);
             func_080407A4(channel);
         } else if (g_state_03002810->channels[channel].owner->flags & 1) {
             s32 wrapped = (s8)current;
             if (wrapped != 0)
                 func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, wrapped, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, wrapped, 0xc);
             func_080406D4(channel, 0x80, 0, 0);
             func_080407A4(channel);
-        } else if (func_08017A90(&g_state_03002810->channels[channel].list, 0x80)) {
+        } else if (CanScrollList(&g_state_03002810->channels[channel].list, 0x80)) {
             func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
             func_080406D4(channel, 0x80, next, 1);
             func_080407A4(channel);
             return 4;
@@ -148,19 +148,19 @@ u32 func_0804082C(s32 channel, u16 mask)
         previous = current - 1;
         if (previous >= 0) {
             func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
             func_080406D4(channel, 0x40, previous, 0);
             func_080407A4(channel);
         } else if (g_state_03002810->channels[channel].owner->flags & 1) {
-            previous = func_08017B50(&g_state_03002810->channels[channel].list) - 1;
+            previous = CountVisibleListRows(&g_state_03002810->channels[channel].list) - 1;
             if (previous != (s8)current)
                 func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
             func_080406D4(channel, 0x80, previous, 0);
             func_080407A4(channel);
-        } else if (func_08017A90(&g_state_03002810->channels[channel].list, 0x40)) {
+        } else if (CanScrollList(&g_state_03002810->channels[channel].list, 0x40)) {
             func_08141540(0x6d);
-            func_08017AF4(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
+            SetListRowPalette(&g_state_03002810->channels[channel].list, (s8)current, 0xc);
             func_080406D4(channel, 0x40, previous, 1);
             func_080407A4(channel);
             return 4;

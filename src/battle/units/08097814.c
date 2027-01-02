@@ -43,9 +43,9 @@ extern void VisitLinkedNodes(ListContext08097814 *context,
                           Closure08097814 *closure) __asm__("func_080C7CC0");
 extern u32 VisitListOwnerWord(ListNode08097814 *node, void *closure) __asm__("func_0809ABE8");
 extern s32 MarkActorGridCell(Unit08097814 *node, Pair08097814 *pair) __asm__("func_0809779C");
-extern u8 IsBattleGridCellPopulated(u8 x, u8 y) __asm__("func_0801CC7C");
-extern u8 ReadMapCellPrimaryByte(u8 x, u8 y) __asm__("func_0801CC18");
-extern u8 ReadBattleGridCellHighByte(u8 x, u8 y) __asm__("func_0801CD08");
+extern u8 IsMapCell(u8 x, u8 y);
+extern u8 GetCellHeight(u8 x, u8 y);
+extern u8 GetCellFlags(u8 x, u8 y);
 extern void SetPathGridCell(void *, s16, s16, u32, u32, u32, u32, u32) __asm__("func_081491C0");
 
 static inline void MarkOtherActorPathCells(Unit08097814 *unit, Pair08097814 *pair)
@@ -97,7 +97,7 @@ void ConfigureUnitPathGridForPosition(void *context, u16 x, u16 y, void *argumen
 
     column = x;
     row = y;
-    if (IsBattleGridCellPopulated(column, row) == 0) {
+    if (IsMapCell(column, row) == 0) {
         if (unit->object->movement_mode == 3)
             SetPathGridCell(context, x, y, 1, 0, 1, 0, 0);
         else
@@ -105,8 +105,8 @@ void ConfigureUnitPathGridForPosition(void *context, u16 x, u16 y, void *argumen
         return;
     }
 
-    height = ReadMapCellPrimaryByte(column, row);
-    terrain = ReadBattleGridCellHighByte(column, row);
+    height = GetCellHeight(column, row);
+    terrain = GetCellFlags(column, row);
     if (((terrain & 1) && (u8)(unit->object->movement_mode - 2) > 1) || (u8)(terrain & 8)) {
         SetPathGridCell(context, x, y, 0, 0, 1, 0, 0);
         return;

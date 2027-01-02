@@ -12,13 +12,13 @@ extern const u16 gMenuKeyShadow;
 extern const u8 gSelectionState[];
 extern const u8 gCommonTextPointers[];
 extern void *PreserveMenuScrollObject(void *, u32);
-extern u32 QueryClampedSelectionIndex(void *, s32);
+extern u32 GetListIndex(void *, s32);
 extern const u8 *ReadMappedJobContentPointer(u8);
 /* The row is the full saved byte; this callee interprets its LOW8 as signed. */
 extern void RenderSelectionText(const u8 *, void *, u32, u32);
 /* The original explicitly passes a third word of one. The selected callee
  * consumes only the first two arguments; no meaning is assigned to the extra. */
-extern void ApplySceneKeyIfResolved(void *, u16, ...);
+extern void ScrollList(void *, u16, ...);
 
 
 
@@ -43,7 +43,7 @@ void RefreshMappedJobList(void)
 
         row = (u8)(row - 1);
         PreserveMenuScrollObject(owner + 0xd54, 64);
-        selected = (u8)QueryClampedSelectionIndex(gMenuOwner + 0xd20, (s8)row);
+        selected = (u8)GetListIndex(gMenuOwner + 0xd20, (s8)row);
         record_base = (u32)gSelectionState;
         record_offset = (u32)selected * 16;
 
@@ -62,7 +62,7 @@ void RefreshMappedJobList(void)
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
             }
         }
-        ApplySceneKeyIfResolved(gMenuOwner + 0xd20, 64, 1);
+        ScrollList(gMenuOwner + 0xd20, 64, 1);
         return;
     }
 
@@ -76,7 +76,7 @@ void RefreshMappedJobList(void)
 
         row = (u8)(row + 1);
         PreserveMenuScrollObject(owner + 0xd54, 128);
-        selected = (u8)QueryClampedSelectionIndex(gMenuOwner + 0xd20, (s8)row);
+        selected = (u8)GetListIndex(gMenuOwner + 0xd20, (s8)row);
         record_base = (u32)gSelectionState;
         record_offset = (u32)selected * 16;
 
@@ -95,7 +95,7 @@ void RefreshMappedJobList(void)
                 RenderSelectionText(text, gMenuOwner + 0xd20, row, 0);
             }
         }
-        ApplySceneKeyIfResolved(gMenuOwner + 0xd20, 128, 1);
+        ScrollList(gMenuOwner + 0xd20, 128, 1);
     }
     }
 }

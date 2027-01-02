@@ -1,7 +1,7 @@
 #include "ffta/types.h"
 extern u8 *ContextCell;
-extern u32 Call_08017BE8(u8 *);
-extern u32 Call_08017B68(u8 *,int);
+extern u32 GetLastListIndex(u8 *);
+extern u32 GetListIndex(u8 *,int);
 extern void Call_08141540(u32);
 extern void Call_08025DC8(u8 *,u32);
 
@@ -13,7 +13,7 @@ void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
  u16 *cell=(u16 *)(ContextCell+0x444+request[8]*4);
  s32 old_base=*(s16 *)(widget+26);
  u32 base=old_base;
- s32 total=(s16)Call_08017BE8(widget)+1;
+ s32 total=(s16)GetLastListIndex(widget)+1;
  u32 row=control[17];
  u32 remaining=*(s8 *)(request+9);
  while(remaining!=0) {
@@ -39,7 +39,7 @@ void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
    Call_08141540(109);
    Call_08025DC8(request,0);
    if(ContextCell[4]==2) {
-     u32 index=Call_08017B68(widget,(s8)row);
+     u32 index=GetListIndex(widget,(s8)row);
      u8 *context=ContextCell;
      u32 *entries;
      index <<= 16;

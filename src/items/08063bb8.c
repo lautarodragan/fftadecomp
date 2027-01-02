@@ -33,9 +33,9 @@ typedef struct {
 
 extern CommandState *data_0200F450;
 extern u8 g_state_02000000[];
-extern u32 func_08011860(void);
-extern s8 func_08013380(void);
-extern void func_08013364(void);
+extern u32 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void ContinueDialog(void);
 
 static inline void queue_command(CommandState *state, u16 command)
 {
@@ -48,12 +48,12 @@ void func_08063BB8(void)
 {
     s8 choice;
 
-    if ((u16)func_08011860() == 0)
+    if ((u16)UpdateDialog() == 0)
         return;
-    choice = func_08013380();
+    choice = GetDialogChoice();
     if (choice < 0) {
         data_0200F450->flags = (data_0200F450->flags & ~1u) | 4u;
-        func_08013364();
+        ContinueDialog();
         queue_command(data_0200F450, 0x1F);
         queue_command(data_0200F450, 0x34);
         data_0200F450->current = 0x42;

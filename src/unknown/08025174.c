@@ -18,9 +18,9 @@ typedef struct {
 } MoveState08025174;
 
 extern u16 data_0200F3A4;
-extern void func_0801E6F0(u16 *x, u16 *y);
+extern void GetCamera(u16 *x, u16 *y);
 /* The matched two-argument caller contract uses the observed first two words. */
-extern void func_0801E5E0(u32 x, s16 y);
+extern void SetCamera(u32 x, s16 y);
 
 /* Complete target [0x08025174, 0x08025236): 194 bytes including literal pool. */
 void func_08025174(MoveState08025174 *state)
@@ -29,7 +29,7 @@ void func_08025174(MoveState08025174 *state)
     u16 original_x, original_y;
     s16 x, y;
 
-    func_0801E6F0(&original_x, &original_y);
+    GetCamera(&original_x, &original_y);
     x = original_x;
     y = original_y;
     if (*keys & 0x20) {
@@ -51,5 +51,5 @@ void func_08025174(MoveState08025174 *state)
             y = state->bottom;
     }
     if ((s16)original_x != x || (s16)original_y != y)
-        func_0801E5E0(x, y);
+        SetCamera(x, y);
 }

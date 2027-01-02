@@ -113,7 +113,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   break;
  }
  case 260: {
-  void *sprite=PollSpriteDefinition(work->sprite);
+  void *sprite=RemoveSpriteIfFinished(work->sprite);
   work->sprite=sprite;
   if(sprite!=0) break;
   if(work->property_flag==0) SetDefinitionMode(2,0);

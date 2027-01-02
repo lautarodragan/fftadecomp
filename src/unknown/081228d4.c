@@ -15,8 +15,8 @@ typedef struct {
 
 extern const u8 g_table_083A8190[];
 
-u16 func_0801BB0C(s16 first, s16 second, u16 amount);
-u16 func_0801BA20(s16 first, s16 second, u16 amount);
+u16 MoveCameraInFrames(s16 first, s16 second, u16 amount);
+u16 MoveCameraAtSpeed(s16 first, s16 second, u16 amount);
 void func_08128898(ScriptContext *context, u16 first, u16 second, u8 amount);
 
 u32 func_081228D4(ScriptContext *context, const u8 *script)
@@ -27,17 +27,17 @@ u32 func_081228D4(ScriptContext *context, const u8 *script)
     switch (script[5]) {
     case 1:
         if (script[6] == 0) {
-            func_0801BB0C(first, second, 1);
+            MoveCameraInFrames(first, second, 1);
             return 0x110;
         }
-        context->countdown = func_0801BB0C(first, second, script[6]);
+        context->countdown = MoveCameraInFrames(first, second, script[6]);
         break;
     case 2:
-        context->countdown = func_0801BA20(first, second, script[6]);
+        context->countdown = MoveCameraAtSpeed(first, second, script[6]);
         break;
     case 0:
         context->countdown =
-            func_0801BA20(first, second, g_table_083A8190[script[6] - 1]);
+            MoveCameraAtSpeed(first, second, g_table_083A8190[script[6] - 1]);
         break;
     case 3:
         func_08128898(context, first, second, script[6]);

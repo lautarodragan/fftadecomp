@@ -22,7 +22,7 @@ typedef struct Motion08092390 {
 
 extern s32 func_081426B8(s32 numerator, s32 denominator);
 extern void func_08007AD0(Motion08092390 *state);
-extern void func_0801E5E0(s16 x, s16 y);
+extern void SetCamera(s16 x, s16 y);
 
 /* Complete target [0x08092390, 0x0809243E): 174 bytes. */
 u32 func_08092390(Motion08092390 *state)
@@ -78,6 +78,6 @@ u32 func_08092390(Motion08092390 *state)
     func_08007AD0(state);
     x = state->current_x >> 8;
     y = state->current_y >> 8;
-    func_0801E5E0(x, y);
+    SetCamera(x, y);
     return 1;
 }

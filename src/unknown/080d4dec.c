@@ -68,14 +68,14 @@ typedef struct {
     const EffectEntry *entries;
 } EffectState;
 
-extern u32 func_08011348(const void *entries, const void *data, u16 index,
+extern u32 CreateAnimatedSprite(const void *entries, const void *data, u16 index,
                          u8 layer, s16 x, s16 y, s16 width, s16 height,
                          u8 mode, u16 attributes);
-extern void func_08011138(EffectObject *object, u8 palette);
-extern void func_08011058(EffectObject *object, s16 order);
-extern void func_0801121C(EffectObject *object, s16 value);
-extern u8 func_08010FF0(EffectObject *object);
-extern void func_08011428(EffectObject *object);
+extern void SetSpriteOamPriority(EffectObject *object, u8 palette);
+extern void SetSpriteOrder(EffectObject *object, s16 order);
+extern void SetSpriteRepeatCount(EffectObject *object, s16 value);
+extern u8 IsSpriteFinished(EffectObject *object);
+extern void RemoveSprite(EffectObject *object);
 extern void func_080D5F74(void **objects, u16 count);
 
 /* Creates the effect object for one entry, offset by the task's position.
@@ -98,15 +98,15 @@ static inline EffectObject *spawn_entry(const EffectEntry *entry, s16 x, s16 y,
         attributes |= 0x2000;
     if (resource->flags & 8)
         attributes |= 0x4000;
-    object = (EffectObject *)func_08011348(frames, data, entry->index, mode,
+    object = (EffectObject *)CreateAnimatedSprite(frames, data, entry->index, mode,
                                            entry->x + x, entry->y + y,
                                            entry->depth + depth,
                                            entry->tile + tile_offset,
                                            entry->priority, attributes);
     if (mode != 2)
-        func_08011138(object, entry->palette);
+        SetSpriteOamPriority(object, entry->palette);
     if (order != 0)
-        func_08011058(object, order);
+        SetSpriteOrder(object, order);
     return object;
 }
 
@@ -145,7 +145,7 @@ u32 func_080D4DEC(void *task, TaskRequest *request, EffectState *state)
                                                 state->order,
                                                 state->tile_offset, flags);
                 if (state->flags & 8)
-                    func_0801121C(state->outputs[i], -1);
+                    SetSpriteRepeatCount(state->outputs[i], -1);
             }
         }
         request->state++;
@@ -159,9 +159,9 @@ u32 func_080D4DEC(void *task, TaskRequest *request, EffectState *state)
         state->time++;
         for (i = 0, finished = 0; i < state->count; i++) {
             if (state->outputs[i] != 0) {
-                if (func_08010FF0(state->outputs[i])) {
+                if (IsSpriteFinished(state->outputs[i])) {
                     if (!(state->flags & 1)) {
-                        func_08011428(state->outputs[i]);
+                        RemoveSprite(state->outputs[i]);
                         state->outputs[i] = 0;
                     }
                     finished++;

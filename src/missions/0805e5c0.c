@@ -22,7 +22,7 @@ extern void PopulateNativePanelRecords(void *const *records, s32 count) __asm__(
 extern void SetMenuPanelContinuation(u8 kind, u16 value) __asm__("func_0805F59C");
 extern u32 QueryNextMissionState(u8 option) __asm__("func_0805D1C0");
 extern void InitializeKindHeader(void *context, u8 entry) __asm__("func_08061028");
-extern void ApplyConfiguredProgressLimit(u16 value) __asm__("func_080133B0");
+extern void SetDialogTextSpeed(u16 value);
 extern u8 QueryMenuSlotChoice(u8 index) __asm__("func_08060E0C");
 extern void WriteParticipantPanelTilePattern(void) __asm__("func_080613D0");
 extern void RouteMenuPanelState(u8 id, u8 mode) __asm__("func_0805F4D8");
@@ -44,7 +44,7 @@ u8 HandleMissionParticipantPanelOutcome(void)
     case MISSION_PARTICIPANT_CANCEL_VIA_CURSOR:
         if (gMissionParticipantPanelState->stage == 0) {
             InitializeKindHeader(gMissionParticipantPanelState, QueryNextMissionState(1));
-            ApplyConfiguredProgressLimit(0x1000);
+            SetDialogTextSpeed(0x1000);
             gMissionParticipantPanelState->stage = 1;
             gMissionParticipantPanelState->continuation = 10;
             gMissionParticipantPanelState->state = 3;
@@ -73,7 +73,7 @@ u8 HandleMissionParticipantPanelOutcome(void)
             PopulateNativePanelRecords(gMissionParticipantPanelState->records, gMissionParticipantPanelState->candidate_count + 2);
             SetMenuPanelContinuation(5, gMissionParticipantPanelState->slot);
             InitializeKindHeader(gMissionParticipantPanelState, QueryNextMissionState(1));
-            ApplyConfiguredProgressLimit(0x1000);
+            SetDialogTextSpeed(0x1000);
             index = QueryMenuSlotChoice(5);
             if (index != 2) {
                 void *entry = gMissionParticipantPanelState->records[gMissionParticipantPanelState->candidate_count + index];

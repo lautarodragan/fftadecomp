@@ -74,9 +74,9 @@ typedef struct {
 
 extern Root0803FAA4 *g_state_03002810;
 extern Resource0803FAA4 data_030009E0[];
-extern void func_08017424(State08017424 *, u32, u32,
+extern void InitializeWindow(State08017424 *, u32, u32,
                           u8, u8, u8, u8, u16, u8, u16, u16, u8);
-extern void func_08016C90(State08017424 *, u8);
+extern void OpenWindow(State08017424 *, u8);
 
 /* 0x0803FAA4..0x0803FB50: complete 172-byte target, 76 instructions.
  */
@@ -93,11 +93,11 @@ void func_0803FAA4(u32 index, State08017424 *state,
         descriptor.field_01 = second;
     }
     enabled = 1;
-    func_08017424(state, g_state_03002810->records[index].field_14,
+    InitializeWindow(state, g_state_03002810->records[index].field_14,
                    g_state_03002810->records[index].field_2C,
                    descriptor.field_00, descriptor.field_01,
                    descriptor.field_02, descriptor.field_03,
                    descriptor.field_08, data_030009E0[identifier].field_28,
                    5, enabled, 12);
-    func_08016C90(state, descriptor.field_0A);
+    OpenWindow(state, descriptor.field_0A);
 }

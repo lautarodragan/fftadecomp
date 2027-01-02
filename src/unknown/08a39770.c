@@ -11,7 +11,7 @@
  */
 /* Adapted upstream C, submitted by gg: c9e042201cbff2afeb0108cda849e8eb036ee382.
  * Linkage aliases only; no emitted instructions or helper implementations. */
-asm(".global func_08006ADC\n.thumb_set func_08006ADC,0x08006add\n.global func_0800BC08\n.thumb_set func_0800BC08,0x0800bc09\n.global func_0800BC28\n.thumb_set func_0800BC28,0x0800bc29\n.global func_08011040\n.thumb_set func_08011040,0x08011041\n.global func_080112D4\n.thumb_set func_080112D4,0x080112d5\n.global func_08017514\n.thumb_set func_08017514,0x08017515\n.global func_08017AC4\n.thumb_set func_08017AC4,0x08017ac5\n.global func_0801CD4C\n.thumb_set func_0801CD4C,0x0801cd4d\n.global func_0801E68C\n.thumb_set func_0801E68C,0x0801e68d\n.global func_0804C524\n.thumb_set func_0804C524,0x0804c525\n.global func_0804C5F8\n.thumb_set func_0804C5F8,0x0804c5f9\n.global func_0804C788\n.thumb_set func_0804C788,0x0804c789\n.global func_08063F18\n.thumb_set func_08063F18,0x08063f19\n.global func_08064004\n.thumb_set func_08064004,0x08064005\n.global func_08064278\n.thumb_set func_08064278,0x08064279\n.global func_08092084\n.thumb_set func_08092084,0x08092085\n.global func_0809D620\n.thumb_set func_0809D620,0x0809d621\n.global func_080DBD5C\n.thumb_set func_080DBD5C,0x080dbd5d\n.global func_0814860C\n.thumb_set func_0814860C,0x0814860d\n.global g_state_02001940\n.set g_state_02001940,0x02001940\n.global g_state_020020D0\n.set g_state_020020D0,0x020020D0\n.global g_table_0854CD54\n.set g_table_0854CD54,0x0854CD54\n.global g_table_08563A70\n.set g_table_08563A70,0x08563A70\n.global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n.global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n.global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n.global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n.global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n.global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
+asm(".global func_08006ADC\n.thumb_set func_08006ADC,0x08006add\n.global func_0800BC08\n.thumb_set func_0800BC08,0x0800bc09\n.global func_0800BC28\n.thumb_set func_0800BC28,0x0800bc29\n.global GetSpritePosition\n.thumb_set GetSpritePosition,0x08011041\n.global GetSpriteScale\n.thumb_set GetSpriteScale,0x080112d5\n.global SetRectangle\n.thumb_set SetRectangle,0x08017515\n.global SetListRowPaletteCallback\n.thumb_set SetListRowPaletteCallback,0x08017ac5\n.global func_0801CD4C\n.thumb_set func_0801CD4C,0x0801cd4d\n.global GetMapVram\n.thumb_set GetMapVram,0x0801e68d\n.global func_0804C524\n.thumb_set func_0804C524,0x0804c525\n.global func_0804C5F8\n.thumb_set func_0804C5F8,0x0804c5f9\n.global func_0804C788\n.thumb_set func_0804C788,0x0804c789\n.global func_08063F18\n.thumb_set func_08063F18,0x08063f19\n.global func_08064004\n.thumb_set func_08064004,0x08064005\n.global func_08064278\n.thumb_set func_08064278,0x08064279\n.global func_08092084\n.thumb_set func_08092084,0x08092085\n.global func_0809D620\n.thumb_set func_0809D620,0x0809d621\n.global func_080DBD5C\n.thumb_set func_080DBD5C,0x080dbd5d\n.global func_0814860C\n.thumb_set func_0814860C,0x0814860d\n.global g_state_02001940\n.set g_state_02001940,0x02001940\n.global gTextContext\n.set gTextContext,0x020020D0\n.global g_table_0854CD54\n.set g_table_0854CD54,0x0854CD54\n.global g_table_08563A70\n.set g_table_08563A70,0x08563A70\n.global _call_via_r0\n.thumb_set _call_via_r0,0x08142245\n.global _call_via_r1\n.thumb_set _call_via_r1,0x08142249\n.global _call_via_r2\n.thumb_set _call_via_r2,0x0814224d\n.global _call_via_r3\n.thumb_set _call_via_r3,0x08142251\n.global _call_via_r4\n.thumb_set _call_via_r4,0x08142255\n.global _call_via_r5\n.thumb_set _call_via_r5,0x08142259\n.global _call_via_r6\n.thumb_set _call_via_r6,0x0814225d\n.global _call_via_r7\n.thumb_set _call_via_r7,0x08142261");
 #define func_08020FC8 f_target
 /* Upstream interface declarations retained; the function body is adapted. */
 #ifndef FFTA_H
@@ -25,7 +25,7 @@ asm(".global func_08006ADC\n.thumb_set func_08006ADC,0x08006add\n.global func_08
 #include "ffta/types.h"
 
 /* 0x08017514 - 18 bytes - MATCH */
-void func_08017514(u8 *p, u8 a, u8 b, u8 c, u8 d);
+void SetRectangle(u8 *p, u8 a, u8 b, u8 c, u8 d);
 
 /* 0x080112D4 - 20 bytes - MATCH
  * The three fields are at +0x32, +0x34, +0x36.  What lives in front of them is
@@ -37,7 +37,7 @@ typedef struct {
     s16 x, y, z;
 } Vec3;
 
-void func_080112D4(Vec3 *src, s16 *a, s16 *b, s16 *c);
+void GetSpriteScale(Vec3 *src, s16 *a, s16 *b, s16 *c);
 
 /* 0x08006ADC - 26 bytes - MATCH
  * The two pointers are at +8 and +0xC, so eight bytes precede them; again the
@@ -62,7 +62,7 @@ typedef struct {
     u16 fields[3];
 } Struct08011040;
 
-u8 func_08011040(Struct08011040 *source, u16 *first, u16 *second, u16 *third);
+u8 GetSpritePosition(Struct08011040 *source, u16 *first, u16 *second, u16 *third);
 
 typedef struct {
     u32 first;
@@ -71,8 +71,8 @@ typedef struct {
     u16 flags;
 } Struct08017AC4;
 
-void func_08017AC4(Struct08017AC4 *state, u32 first, u32 second);
-void func_0801E68C(u32 *first, u32 *second, u32 *third);
+void SetListRowPaletteCallback(Struct08017AC4 *state, u32 first, u32 second);
+void GetMapVram(u32 *first, u32 *second, u32 *third);
 
 /* 0x080DBD5C - a s16 triple at +8; same shape as the +0x1e one, different
  * struct, so its own type rather than a shared one. */

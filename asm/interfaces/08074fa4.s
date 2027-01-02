@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global DrawUnitMenuLabel
-.thumb_set DrawUnitMenuLabel, 0x08015111
 .global DrawWindowTileRun
 .thumb_set DrawWindowTileRun, 0x0808b7c1
 .global GetWindowCell

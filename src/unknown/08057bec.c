@@ -28,7 +28,7 @@ extern u8 *func_0800543C(void *destination, const void *source);
 extern void func_08005318(const void *source, void *destination, u32 index, u32 flag);
 extern void func_08141868(const void *source, void *destination, u32 control);
 extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u32 func_08018524(u8 *destination, u16 code, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *destination, u16 code, u8 variant);
 
 /* Complete [0x08057BEC, 0x08057C88): 156 bytes, 50 instructions. */
 void func_08057BEC(void)
@@ -43,5 +43,5 @@ void func_08057BEC(void)
                   data_03003960, 0x10);
     func_08005318(data_083ACD68, buffer, 0, 0);
     func_0814186C(buffer, data_06015C00, 0x3c0);
-    func_08018524(buffer, 0x340, 2);
+    LoadWindowLabelTiles(buffer, 0x340, 2);
 }

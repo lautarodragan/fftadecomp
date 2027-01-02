@@ -40,8 +40,8 @@ typedef struct OrbitPayload {
 extern void func_080076A0(void *state);
 extern u32 func_08007880(const void *state);
 extern void func_080107D4(Vec3 *object, s16 x, s16 y, s16 z);
-extern void func_080112CC(Vec3 *object, s16 x, s16 y, u16 angle);
-extern void func_08011428(Vec3 *object);
+extern void SetSpriteScale(Vec3 *object, s16 x, s16 y, u16 angle);
+extern void RemoveSprite(Vec3 *object);
 extern void *func_080D6134(void *task);
 
 u8 func_080EB410(OrbitPayload *payload)
@@ -57,10 +57,10 @@ u8 func_080EB410(OrbitPayload *payload)
             func_080107D4(payload->objects[index], (s16)payload->records[index].x.value,
                          (s16)payload->records[index].y.value, 0);
             payload->records[index].angle += payload->records[index].angle_step;
-            func_080112CC(payload->objects[index], (s16)payload->records[index].scale.value,
+            SetSpriteScale(payload->objects[index], (s16)payload->records[index].scale.value,
                          (s16)payload->records[index].scale.value, payload->records[index].angle);
             if (func_08007880(&payload->records[index].x)) {
-                func_08011428(payload->objects[index]);
+                RemoveSprite(payload->objects[index]);
                 payload->objects[index] = 0;
             }
         }
@@ -68,10 +68,10 @@ u8 func_080EB410(OrbitPayload *payload)
     if (payload->large_object != 0) {
         func_080076A0(&payload->large_scale);
         payload->large_angle += 0x200;
-        func_080112CC(payload->large_object, (s16)payload->large_scale.value,
+        SetSpriteScale(payload->large_object, (s16)payload->large_scale.value,
                      (s16)payload->large_scale.value, payload->large_angle);
         if (func_08007880(&payload->large_scale)) {
-            func_08011428(payload->large_object);
+            RemoveSprite(payload->large_object);
             payload->large_object = 0;
             completed = 1;
         }

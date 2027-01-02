@@ -18,7 +18,7 @@ typedef char RecordStride[(sizeof(ContentRecord) == 40) ? 1 : -1];
 typedef char KindOffset[((u32)&(((ContentRecord *)0)->kind) == 34) ? 1 : -1];
 typedef char ReadyOffset[((u32)&(((ContentRecord *)0)->ready) == 36) ? 1 : -1];
 
-extern ContentSelectionContext gContentSelection;
+extern ContentSelectionContext gTextContext;
 extern const ContentRecord gContentRecords[];
 typedef struct {
     u8 before_flags[0x3c24];
@@ -48,10 +48,10 @@ u32 ResolveContentInteractionDisposition(u32 fallback_arg)
     u32 index;
     const ContentRecord *record;
 
-    if (gContentSelection.override_index == 0)
-        index = gContentSelection.default_index;
+    if (gTextContext.override_index == 0)
+        index = gTextContext.default_index;
     else
-        index = gContentSelection.override_index;
+        index = gTextContext.override_index;
     record = &gContentRecords[index];
 
     if ((u8)ReadSaveByte(13) != 1) {

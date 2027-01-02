@@ -69,12 +69,12 @@ extern void func_08006AF8(Table *, u8, void (*)(void), u8);
 extern void func_080358B0(u32);
 extern void func_08035844(u32);
 extern void func_08031708(u8);
-extern void func_0801174C(void *, u8, u16, void *, void *, u16, u16, u8, u8, u16);
-extern void func_08013428(s16);
+extern void StartDialog(void *, u8, u16, void *, void *, u16, u16, u8, u8, u16);
+extern void SetDialogCursorTile(s16);
 extern void func_08037428(void);
-extern u16 func_08011860(void);
-extern void func_08013364(void);
-extern s8 func_08013380(void);
+extern u16 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
 extern void func_08141540(u16);
 extern void func_08031714(void);
 extern void func_0814186C(const void *, void *, u32);
@@ -111,18 +111,18 @@ void func_08035174(void *unused, u8 *state)
         if (data_03000000[1] & 1) {
             func_08035844(0);
             func_08031708(0x80);
-            func_0801174C(data_02003CB0, 1, 0x2a, data_03000990,
+            StartDialog(data_02003CB0, 1, 0x2a, data_03000990,
                           data_030008B0, 2, 6, 24, 4, 0x30d);
-            func_08013428(-0x120);
+            SetDialogCursorTile(-0x120);
             *state = 6;
         } else {
             func_08037428();
         }
         break;
     case 6:
-        if (func_08011860() != 0) {
-            func_08013364();
-            if (func_08013380() == 0) {
+        if (UpdateDialog() != 0) {
+            ContinueDialog();
+            if (GetDialogChoice() == 0) {
                 func_08141540(0x69);
                 g_state_03002810->timer = 0;
                 data_0201F466 = 0xff;

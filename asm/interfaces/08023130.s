@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global func_0801AECC
-.thumb_set func_0801AECC, 0x0801aecd
+.global ReloadMapPalette
+.thumb_set ReloadMapPalette, 0x0801aecd

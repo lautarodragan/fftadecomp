@@ -54,13 +54,13 @@ extern TileWindow *func_0808A268(u32 index, u8 mode, u16 *first_resource,
     u16 *first_output, u16 *second_output, u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_08016344(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_08016560(u16 *tiles, u8 width, u8 height, u16 flags,
+extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern void func_0808AA18(u32 index);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern u32 func_08018524(u8 *buffer, u16 tile, u8 variant);
+extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void func_08037C84(u32 slot, void *resource, u32 renderer, u32 column,
                          u32 row, u8 mode, u32 kind, u32 enabled);
@@ -73,20 +73,20 @@ void func_0804A4CC(u32 index, u32 selection)
         g_state_03002810->first_resource, data_03002740.tiles,
         data_03002740.tiles + 0xE1, 0, 0, 16, 5, 15, 15,
         16, 5, 15, 15, 15, 15);
-    func_08016344(data_030009E0[6].second_plane + 1,
+    DrawWindowBorder(data_030009E0[6].second_plane + 1,
         data_030009E0[6].width - 2, data_030009E0[6].height, 0xC0,
         data_030009E0[6].width, 5, 12);
-    func_08016560(data_030009E0[6].first_plane + 1, 13, 15, 0xC0, 15, 1, 12);
+    FillWindow(data_030009E0[6].first_plane + 1, 13, 15, 0xC0, 15, 1, 12);
     func_0808AA18(6);
     if (selection == 1) {
         func_08035678(0xC044, func_0808B8E4(6, 1, 2, 1),
-                      func_08018524(text, 0x44, 15), 1);
+                      LoadWindowLabelTiles(text, 0x44, 15), 1);
     } else if (selection == 2) {
         func_08035678(0xC044, func_0808B8E4(6, 1, 2, 1),
-                      func_08018524(text, 0x44, 16), 1);
+                      LoadWindowLabelTiles(text, 0x44, 16), 1);
     } else {
         func_08035678(0xC044, func_0808B8E4(6, 1, 2, 1),
-                      func_08018524(text, 0x44, 10), 1);
+                      LoadWindowLabelTiles(text, 0x44, 10), 1);
     }
     data_030009E0[6].x = 16;
     data_030009E0[6].y = 5;

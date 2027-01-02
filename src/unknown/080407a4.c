@@ -59,7 +59,7 @@ typedef struct {
 } MenuState;
 
 extern MenuState *g_state_03002810;
-extern u16 func_08017B68(MenuList *state, u32 index);
+extern u16 GetListIndex(MenuList *state, u32 index);
 extern u32 func_08035A20(u8 index);
 extern u32 func_08035A44(u8 index);
 
@@ -68,7 +68,7 @@ void func_080407A4(s32 channel)
     ChoiceOwner *owner = g_state_03002810->channels[channel].selection_owner;
     ListOptions *options = (ListOptions *)(channel * sizeof(MenuChannel)
         + (u32)g_state_03002810 + 0x9EC);
-    u16 selected = func_08017B68(&g_state_03002810->channels[channel].list,
+    u16 selected = GetListIndex(&g_state_03002810->channels[channel].list,
         (s8)options->current);
 
     if (!(owner->choices[selected].flags & 1)) {

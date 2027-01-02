@@ -29,7 +29,7 @@ typedef struct TaskRequest {
     u32 unknown_08[5];
 } TaskRequest;
 
-void func_0801E6F0(u16 *x, u16 *y);
+void GetCamera(u16 *x, u16 *y);
 u32 func_080D4DEC(void *task, void *descriptor, void *payload);
 void *func_08005B6C(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
@@ -50,7 +50,7 @@ void *func_080D6098(s16 x, s16 y, u16 depth, u8 mode, u16 count,
     parameters.outputs = outputs;
     parameters.entries = entries;
     if (parameters.mode == 1 && !(mode & 0x80)) {
-        func_0801E6F0(&offset_x, &offset_y);
+        GetCamera(&offset_x, &offset_y);
         parameters.x += offset_x;
         parameters.y += offset_y;
     }

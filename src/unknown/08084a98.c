@@ -59,8 +59,8 @@ extern State08084A98 *data_03002818;
 extern Layer08084A98 data_030009E0[];
 extern s32 func_08142950(s32 value, s32 divisor);
 extern void func_08141868(const void *source, void *destination, u32 control);
-extern u16 func_08017B68(Menu08084A98 *menu, u32 row);
-extern void func_08015110(void *context, void *destination, const u8 *text, u32 mode, u32 reset);
+extern u16 GetListIndex(Menu08084A98 *menu, u32 row);
+extern void DrawTextLine(void *context, void *destination, const u8 *text, u32 mode, u32 reset);
 
 void func_08084A98(s32 index, u16 row)
 {
@@ -94,10 +94,10 @@ void func_08084A98(s32 index, u16 row)
     zero = 0;
     func_08141868(&zero, destination, ((u32)size << 3) | 0x01000000);
 
-    selected = func_08017B68(&data_03002818->slots[index].menu, (s8)row);
+    selected = GetListIndex(&data_03002818->slots[index].menu, (s8)row);
     text = object->unknown_18[selected].unknown_08;
     if (object->unknown_18[selected].unknown_02 == 0)
-        func_08015110(data_03002818->text, destination, text, 1, 1);
+        DrawTextLine(data_03002818->text, destination, text, 1, 1);
     else
-        func_08015110(data_03002818->text, destination, text, 0, 1);
+        DrawTextLine(data_03002818->text, destination, text, 0, 1);
 }

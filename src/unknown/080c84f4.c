@@ -12,12 +12,12 @@ struct ContentRecord {
 extern u8 GetGameFlag(u16 flag);
 extern u16 ReadCurrentContentIndex(void);
 extern const struct ContentRecord gContentRecords[];
-extern u8 gContentState[];
+extern u8 gTextContext[];
 
 u8 ReadContentValue0(void)
 {
     if (GetGameFlag(0x253)) {
-        return gContentState[0xa6];
+        return gTextContext[0xa6];
     } else {
         u16 index = ReadCurrentContentIndex();
         const struct ContentRecord *record = &gContentRecords[index];
@@ -28,7 +28,7 @@ u8 ReadContentValue0(void)
 u8 ReadContentValue1(void)
 {
     if (GetGameFlag(0x253)) {
-        return gContentState[0xa7];
+        return gTextContext[0xa7];
     } else {
         u16 index = ReadCurrentContentIndex();
         const struct ContentRecord *record = &gContentRecords[index];

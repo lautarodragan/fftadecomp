@@ -9,7 +9,7 @@ struct Tile {
 
 extern u32 func_080C92F0(void *unit, u32 selector);
 extern u8 func_080B7C94(u16 ability, u16 parameter, s32 mode);
-extern u8 ReadBattleGridCellPayload(u8 x, u8 y) __asm__("func_0801CC18");
+extern u8 GetCellHeight(u8 x, u8 y);
 extern s32 CheckBattleActionTileRules(void *owner, u8 start_x, u8 start_y,
     u8 x, u8 y, u16 first, u16 second, u8 flags) __asm__("func_080A0014");
 
@@ -49,7 +49,7 @@ s32 CollectBattleDiamondTiles(void *owner, s8 x, s8 y, u16 first, u16 second,
         while (1) {
             if (CheckBattleActionTileRules(owner, x, y, current_x, current_y, first, second, 0)) {
                 tiles->x = current_x;
-                tiles->value = ReadBattleGridCellPayload(current_x, current_y);
+                tiles->value = GetCellHeight(current_x, current_y);
                 tiles->y = current_y;
                 tiles++;
                 count++;

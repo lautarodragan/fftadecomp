@@ -51,9 +51,9 @@ extern const u8 *data_085668B0[];
 extern const u8 *const g_table_08526680[];
 extern void func_08038CF0(u8 *destination, const u8 *first,
                          const u8 *second);
-extern u16 func_080161BC(const u8 *text);
+extern u16 GetTextWidthInTiles(const u8 *text);
 extern void func_0803DACC(u32 mode);
-extern void func_08015110(void *context, void *destination, const u8 *text,
+extern void DrawTextLine(void *context, void *destination, const u8 *text,
                          u32 mode, u32 spacing);
 extern void func_0808A604(u32 object, u32 command);
 
@@ -81,16 +81,16 @@ void func_0803DC1C(u32 index)
         resource_table = (ResourceTable *)data_085668B0;
         secondary = &resource_table->resource;
         func_08038CF0(workspace, resource, *secondary);
-        if (func_080161BC(workspace) > 24) {
+        if (GetTextWidthInTiles(workspace) > 24) {
             func_0803DACC(2);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                          data_06009960, resource, 0, 1);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                          data_0600A160, *secondary, 0, 1);
         } else {
             func_0803DACC(1);
             func_08038CF0(workspace, resource, *secondary);
-            func_08015110(g_state_03002810->text_state,
+            DrawTextLine(g_state_03002810->text_state,
                          data_06009960, workspace, 0, 1);
         }
         data_0201F48E = 4;

@@ -69,8 +69,8 @@ typedef struct InterpolationState {
 } InterpolationState;
 
 void func_080107D4(void *object, s16 x, s16 y, s16 z);
-void func_0801115C(void *object, u8 visible);
-void func_080112A4(void *object, u8 enabled);
+void SetSpriteVisible(void *object, u8 visible);
+void SetSpritePaused(void *object, u8 enabled);
 void func_080E0608(InterpolationState *state, s16 start, s16 end, s16 duration);
 void func_080E064C(InterpolationState *state);
 u8 func_080E0690(InterpolationState *state);
@@ -146,7 +146,7 @@ u32 func_080D5594(void *task, AnimationMessage *message, AnimationState *state)
         if (state->status != 2)
             break;
         if (state->follower_count) {
-            func_08011040(*state->object, &x, &y, &z);
+            GetSpritePosition(*state->object, &x, &y, &z);
             for (i = 0; i < state->follower_count; i++) {
                 if (state->x_samples)
                     x = state->x_samples[0];
@@ -163,7 +163,7 @@ u32 func_080D5594(void *task, AnimationMessage *message, AnimationState *state)
     case 0x102: {
         u16 x, y, z;
         u8 i;
-        func_08011040(*state->object, &x, &y, &z);
+        GetSpritePosition(*state->object, &x, &y, &z);
         if (state->x_samples)
             x = state->x_samples[state->frame];
         if (state->y_samples)
@@ -177,13 +177,13 @@ u32 func_080D5594(void *task, AnimationMessage *message, AnimationState *state)
                 if (elapsed < 0)
                     continue;
                 if (elapsed == 0) {
-                    func_0801115C(*state->followers[i].object, 1);
-                    func_080112A4(*state->followers[i].object, 0);
+                    SetSpriteVisible(*state->followers[i].object, 1);
+                    SetSpritePaused(*state->followers[i].object, 0);
                 } else if (elapsed >= state->duration) {
-                    func_0801115C(*state->followers[i].object, 0);
+                    SetSpriteVisible(*state->followers[i].object, 0);
                     continue;
                 }
-                func_08011040(*state->followers[i].object, &x, &y, &z);
+                GetSpritePosition(*state->followers[i].object, &x, &y, &z);
                 if (state->x_samples)
                     x = state->x_samples[elapsed];
                 if (state->y_samples)
@@ -197,7 +197,7 @@ u32 func_080D5594(void *task, AnimationMessage *message, AnimationState *state)
         if (state->frame < state->duration)
             break;
         if (!(state->flags & 1))
-            func_0801115C(*state->object, 0);
+            SetSpriteVisible(*state->object, 0);
         state->status = 3;
         message->code++;
         break;
@@ -216,12 +216,12 @@ u32 func_080D5594(void *task, AnimationMessage *message, AnimationState *state)
                     continue;
                 }
                 if (elapsed == 0) {
-                    func_0801115C(*state->followers[i].object, 1);
+                    SetSpriteVisible(*state->followers[i].object, 1);
                 } else if (elapsed >= state->duration) {
-                    func_0801115C(*state->followers[i].object, 0);
+                    SetSpriteVisible(*state->followers[i].object, 0);
                     continue;
                 }
-                func_08011040(*state->followers[i].object, &x, &y, &z);
+                GetSpritePosition(*state->followers[i].object, &x, &y, &z);
                 if (state->x_samples)
                     x = state->x_samples[elapsed];
                 if (state->y_samples)

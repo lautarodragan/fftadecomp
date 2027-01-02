@@ -99,12 +99,12 @@ extern void func_080039E8(u16 value, u8 mode);
 extern void func_08006B8C(Table *t, u8 index);
 extern void func_08009920(u8 mode);
 extern void func_08009AFC(u16 event);
-extern u16 func_08011860(void);
-extern void func_0801174C(void *context, u8 kind, u16 selection, void *first,
+extern u16 UpdateDialog(void);
+extern void StartDialog(void *context, u8 kind, u16 selection, void *first,
                           void *second, u32 field5, s32 field6, u32 width,
                           u32 height, u32 tile);
-extern void func_08013364(void);
-extern s8 func_08013380(void);
+extern void ContinueDialog(void);
+extern s8 GetDialogChoice(void);
 extern void func_0804C834(void *entries, s32 count);
 extern void func_08088DF0(Menu08139C70 *object,
                           const MenuEntry08139C70 *entries, s32 count,
@@ -355,7 +355,7 @@ void func_08139C70(u8 index, u8 *state)
             func_0808A604(5, 2);
         }
         if (data_03000000.pressed & 1) {
-            func_0801174C(data_02003CB0, 1, 0x26, data_03000990, data_03000E80,
+            StartDialog(data_02003CB0, 1, 0x26, data_03000990, data_03000E80,
                           3, 2, 0x17, 4, 0x3A0);
             *state = 0xE;
         } else if (data_03000000.pressed & 2) {
@@ -380,11 +380,11 @@ void func_08139C70(u8 index, u8 *state)
          * widened by lsls #24; asrs #8; lsrs #16 at 0x0813A844. */
         u16 choice;
 
-        if (!func_08011860())
+        if (!UpdateDialog())
             break;
-        choice = func_08013380();
+        choice = GetDialogChoice();
         if (choice == 0) {
-            func_08013364();
+            ContinueDialog();
             data_03000ED0.enabled = 0;
             func_08138354(data_085668B0[0x3F]);
             func_0808A604(3, 2);
@@ -393,7 +393,7 @@ void func_08139C70(u8 index, u8 *state)
             data_0201C3D2 = 0xF;
             *state = 0x16;
         } else {
-            func_08013364();
+            ContinueDialog();
             data_0201C3D2 = 0xD;
             *state = 0xD;
         }

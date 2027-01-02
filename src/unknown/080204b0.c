@@ -13,13 +13,13 @@ struct LoaderState080204B0 {
     const u8 *current;
 };
 
-extern struct LoaderState080204B0 g_state_02007F40;
+extern struct LoaderState080204B0 gMapView;
 
 u32 func_080204B0(void)
 {
     u32 idle = 0;
 
-    if (g_state_02007F40.current == 0)
+    if (gMapView.current == 0)
         idle = 1;
     return idle;
 }

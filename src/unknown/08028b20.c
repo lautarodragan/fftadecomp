@@ -38,7 +38,7 @@ struct SelectionCacheValuesView {
     u8 option;
 };
 extern struct ManagedSelectionCacheView *gManagedSelection;
-extern void SetSelectionControlMode_08017508(void *control, u32 mode);
+extern void CloseWindow(void *control, u32 mode);
 extern void BeginManagedSelectionMode_080253B0(u8 mode, struct TaskNode *parent);
 
 typedef char cache_offset_check[(u32)&((struct ManagedSelectionCacheView *)0)->cached == 0x444 ? 1 : -1];
@@ -67,7 +67,7 @@ u32 RestoreCachedSelectionAndRestart(struct SelectionPayloadView *payload)
             selected_option = cached->option;
             option_target = &values->option;
             *option_target = selected_option;
-            SetSelectionControlMode_08017508(payload->control_prefix, 16);
+            CloseWindow(payload->control_prefix, 16);
             BeginManagedSelectionMode_080253B0(payload->next_mode, payload->parent);
             return 1;
         }

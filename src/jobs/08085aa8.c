@@ -139,7 +139,7 @@ static inline u16 BuildWheel(s32 count, WheelCenter *center)
 static inline void SetCursorStyle(u8 style) { ROOT->cursor_style = style; }
 
 #define PROMPT(dialog, message) \
-    SceneTaskDependency_0001174C(dialog, 1, message, gRegistrationGraphics_03000990, \
+    StartDialog(dialog, 1, message, gRegistrationGraphics_03000990, \
                                  gRegistrationPrompt_03000E80, 2, 2, 24, 4, 928)
 
 void CoreRegistration33_00085AA8(u32 unused, u8 *state)
@@ -245,14 +245,14 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         break;
     }
     case 13:
-        if ((u16)CoreMutationDependency_00011860()) {
-            if (!(u8)SceneTaskDependency_00013380()) {
-                sub_08013364();
+        if ((u16)UpdateDialog()) {
+            if (!(u8)GetDialogChoice()) {
+                ContinueDialog();
                 ROOT->text_speed = ROOT->saved_text_speed;
                 gRegistrationNext_0200F28C = 14;
                 *state = 16;
             } else {
-                sub_08013364();
+                ContinueDialog();
                 ROOT->text_speed = ROOT->saved_text_speed;
                 ROOT->delay = 15;
                 gRegistrationNext_0200F28C = 4;
@@ -279,12 +279,12 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
     }
     case 15:
         if (ROOT->delay++ > 70) {
-            sub_08013364();
+            ContinueDialog();
             ROOT->text_speed = ROOT->saved_text_speed;
             gRegistrationNext_0200F28C = 5;
             *state = 16;
         }
-        CoreMutationDependency_00011860();
+        UpdateDialog();
         break;
     case 4:
         if (ROOT->delay) {
@@ -337,13 +337,13 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         ROOT->saved_text_speed = ROOT->text_speed;
         ROOT->dialog_result = 0;
         ROOT->text_speed = 3;
-        SceneTaskDependency_00019A8C(gRegistrationScratch_02003CB0, text, gRegistrationGraphics_03000990,
+        OpenHelpDialog(gRegistrationScratch_02003CB0, text, gRegistrationGraphics_03000990,
                                      gRegistrationPrompt_03000E80);
         *state = 18;
         break;
     }
     case 18:
-        if ((u16)CoreMutationDependency_00011860()) {
+        if ((u16)UpdateDialog()) {
             ROOT->input_delay = 10;
             ROOT->text_speed = ROOT->saved_text_speed;
             ROOT->arrow_layout = ROOT->saved_arrow_layout;
@@ -456,7 +456,7 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         }
         break;
     case 16:
-        if ((u16)CoreMutationDependency_00011860())
+        if ((u16)UpdateDialog())
             *state = gRegistrationNext_0200F28C;
         break;
     case 11:

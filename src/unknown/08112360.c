@@ -43,9 +43,9 @@ extern u8 func_080E0690(struct InterpolationState *);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern u32 func_080D3904(void);
-extern void func_0801DCB8(u32);
+extern void SetBackdropColors(u32);
 extern void func_080107D4(void *, s16, s16, u8);
-extern void func_08011428(void *);
+extern void RemoveSprite(void *);
 extern u32 func_080035A8(u8);
 extern void *func_080D9B64(void *);
 extern void *func_080D3F08(void *);
@@ -87,7 +87,7 @@ u32 func_08112360(void *task, struct Descriptor *descriptor, struct Payload *pay
             func_080E0608(&payload->y_motion, 172, -12, 32);
             payload->object = func_080D5CC0(data_08504D8C, 3, 120,
                                            payload->y_motion.current, 779, 8, 0, 0);
-            func_0801DCB8(func_080D3904() + 192);
+            SetBackdropColors(func_080D3904() + 192);
             descriptor->phase++;
         }
         break;
@@ -117,7 +117,7 @@ u32 func_08112360(void *task, struct Descriptor *descriptor, struct Payload *pay
             payload->counter++;
             func_080107D4(payload->object, x, y, 0);
             if (func_080E0690(&payload->y_motion)) {
-                func_08011428(payload->object);
+                RemoveSprite(payload->object);
                 payload->object = 0;
             }
         }

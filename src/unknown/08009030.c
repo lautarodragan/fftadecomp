@@ -28,9 +28,9 @@ extern const u8 data_0836D59C[];
 extern const u8 *const g_table_085567F0[];
 
 extern u8 func_080C9540(u16 bit_index);
-extern void func_08013528(void *renderer, const void *source);
-extern void func_08013728(void *renderer, s16 amount);
-extern void func_08015110(void *, void *, const void *, u32, u32);
+extern void PlaceTextPen(void *renderer, const void *source);
+extern void MoveTextPen(void *renderer, s16 amount);
+extern void DrawTextLine(void *, void *, const void *, u32, u32);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
 u8 func_08009030(u8 index, u8 *destination)
@@ -57,10 +57,10 @@ u8 func_08009030(u8 index, u8 *destination)
     buffer = data_02009188->work;
     g_callbacks_0836D4B8[0](buffer, length);
     if (index == 8) {
-        func_08013528(data_02009188->renderer, buffer);
-        func_08013728(data_02009188->renderer, data_0836D59C[value]);
+        PlaceTextPen(data_02009188->renderer, buffer);
+        MoveTextPen(data_02009188->renderer, data_0836D59C[value]);
     }
-    func_08015110(data_02009188->renderer, buffer, text, 0, index != 8);
+    DrawTextLine(data_02009188->renderer, buffer, text, 0, index != 8);
     buffer = destination + entry->width * 64;
     func_0814186C(data_02009188->work, buffer, length / 2);
     return 1;

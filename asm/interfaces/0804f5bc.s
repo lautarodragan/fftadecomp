@@ -2,20 +2,12 @@
 .thumb
 .global AllocateBytes
 .thumb_set AllocateBytes, 0x08005b29
-.global AnimateWindow
-.thumb_set AnimateWindow, 0x08016c91
-.global ApplyWindowEdges
-.thumb_set ApplyWindowEdges, 0x08013b7d
 .global GetGameFlag
 .thumb_set GetGameFlag, 0x080c9541
-.global GetTileOffset
-.thumb_set GetTileOffset, 0x080161a1
-.global InitializeWindow
-.thumb_set InitializeWindow, 0x08017491
+.global InitializeWindowOnDefaultLayers
+.thumb_set InitializeWindowOnDefaultLayers, 0x08017491
 .global MilestoneMenuCallback
 .thumb_set MilestoneMenuCallback, 0x0804f939
-.global NormalizeMenuDescriptor
-.thumb_set NormalizeMenuDescriptor, 0x08013b51
 .global RegisterMenuTask
 .thumb_set RegisterMenuTask, 0x080098f5
 .global clear_bytes

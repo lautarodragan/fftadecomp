@@ -6,8 +6,6 @@
 .thumb_set CreateObject, 0x080d5cc1
 .global CurveDone
 .thumb_set CurveDone, 0x080e0691
-.global DestroyObject
-.thumb_set DestroyObject, 0x08011429
 .global InitCurve
 .thumb_set InitCurve, 0x080e0609
 .global LayerMask

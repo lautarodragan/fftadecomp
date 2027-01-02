@@ -6,11 +6,11 @@ extern void CoreRegion_00035578(u32 resource,u32 destination,u32 first,u32 secon
 extern void CoreFrontier_001443FC(void *destination,const void *source,u32 length);
 extern void ApplyUnitJobWithFlag(u8 *unit,u8 job);
 extern void CoreScene34_00080DB4(u8 *unit);
-extern u32 CoreMutationDependency_00011860(void);
-extern void sub_08013364(void);
-extern u32 SceneTaskDependency_00013380(void);
-extern void SceneTaskDependency_0001174C(void *,u32,u32,void *,void *,u32,u32,u32,u32,u32);
-extern void SceneTaskDependency_00019A8C(void *,u16,void *,void *);
+extern u32 UpdateDialog(void);
+extern void ContinueDialog(void);
+extern u32 GetDialogChoice(void);
+extern void StartDialog(void *,u32,u32,void *,void *,u32,u32,u32,u32,u32);
+extern void OpenHelpDialog(void *,u16,void *,void *);
 extern void CoreRegion_0004C4D4(u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void CoreRegion_0004C7A0(u32,u16);
 extern void CoreRegion_000717CC(u8 *,u32,u32);

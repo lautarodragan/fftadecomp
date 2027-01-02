@@ -14,16 +14,16 @@ struct SelectionBranchContextView {
     u8 branch_data[0];
 };
 extern struct SelectionBranchContextView *gManagedSelection;
-extern void ConfigureSelectionBranches_08013B7C(struct SelectionRestartGateView *,
+extern void SetUpWindowLabels(struct SelectionRestartGateView *,
                                                struct SelectionControl *, void *);
-extern void ActivateSelectionControl_08016C90(struct SelectionControl *, u8 mode);
+extern void OpenWindow(struct SelectionControl *, u8 mode);
 
 void RestartSelectionControls(struct SelectionRestartPayloadView *payload) __asm__("TaskConstructor45_000282A4");
 void RestartSelectionControls(struct SelectionRestartPayloadView *payload)
 {
     struct SelectionControl *control = (struct SelectionControl *)payload->control_prefix;
     struct SelectionRestartGateView *gate = &payload->gate;
-    ConfigureSelectionBranches_08013B7C(gate, control, gManagedSelection->branch_data);
+    SetUpWindowLabels(gate, control, gManagedSelection->branch_data);
     /* The first service can change the mode consumed by the second service. */
-    ActivateSelectionControl_08016C90(control, gate->mode);
+    OpenWindow(control, gate->mode);
 }

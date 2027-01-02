@@ -86,22 +86,22 @@ extern BufferFiller data_0836D4C0[];
 extern u32 func_08067F14(ItemRecord **entries, u8 type);
 extern void func_08005B40(void *allocation);
 extern void *func_08005B28(u32 size);
-extern void func_08016210(ItemWindow *window, const void *content,
+extern void InitializeMenuListForWindow(ItemWindow *window, const void *content,
                          u16 tile_offset, u16 count);
 extern void func_08068158(MenuState *state);
 extern u32 func_08067504(MenuState *state, u32 index);
 extern void func_08068620(MenuState *state);
-extern u16 func_08017B50(ItemList *list);
+extern u16 CountVisibleListRows(ItemList *list);
 extern void func_080676F8(MenuState *state, s16 row);
-extern void func_08017AD8(ItemList *list);
+extern void RedrawList(ItemList *list);
 extern void func_08067E48(MenuState *state, u8 row, u8 skip_empty);
-extern void func_08015D58(ItemWindow *window, CursorCallback arrows,
+extern void InitializeMenuCursors(ItemWindow *window, CursorCallback arrows,
                          CursorCallback cursor);
-extern void func_08017E80(void *arrows);
-extern void func_08017F04(void *cursor);
-extern void func_08017FB0(ListCursor *cursor, u8 row);
+extern void DrawListCursor(void *arrows);
+extern void DrawScrollArrows(void *cursor);
+extern void SetListCursorRow(ListCursor *cursor, u8 row);
 extern TaskContext *func_08005BFC(void *task);
-extern void func_08016234(ItemWindow *window);
+extern void UpdateMenuCursors(ItemWindow *window);
 
 /* Complete target [0x080682E4, 0x080684B4), 464 bytes, 197 instructions.
  * Rebuilds the selected item menu.
@@ -134,26 +134,26 @@ void func_080682E4(MenuState *state)
             state->enabled[i] = 0;
     }
     depth = list->depth;
-    func_08016210(window, state->content, layout->tile_offset + 0x100,
+    InitializeMenuListForWindow(window, state->content, layout->tile_offset + 0x100,
                   layout->count);
     list->depth = depth;
     func_08068158(state);
-    func_08017AC4((Struct08017AC4 *)list, (u32)func_08067504, (u32)state);
+    SetListRowPaletteCallback((Struct08017AC4 *)list, (u32)func_08067504, (u32)state);
     state->flags |= 4;
     list->position = position->position;
     func_08068620(state);
-    state->visible = func_08017B50(list);
+    state->visible = CountVisibleListRows(list);
     for (i = 0; i < state->visible; i++)
         func_080676F8(state, i);
-    func_08017AD8(list);
+    RedrawList(list);
     func_08067E48(state, position->row, 0);
     state->flags &= ~0x10;
     if (list->visible < layout->count)
-        cursor_callback = func_08017F04;
+        cursor_callback = DrawScrollArrows;
     else
         state->flags |= 0x10;
-    func_08015D58(window, func_08017E80, cursor_callback);
-    func_08017FB0(arrows, position->row);
+    InitializeMenuCursors(window, DrawListCursor, cursor_callback);
+    SetListCursorRow(arrows, position->row);
     task = func_08005BFC(state->task);
     cursor = &window->cursor;
     /* The ROM null-tests the member address itself: sl = state + 0x84
@@ -161,5 +161,5 @@ void func_080682E4(MenuState *state)
      * does for the same member at 0x08068922. */
     if (cursor != 0 && (task->flags & 1))
         cursor->flags &= ~0xC;
-    func_08016234(window);
+    UpdateMenuCursors(window);
 }

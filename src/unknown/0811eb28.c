@@ -23,7 +23,7 @@ extern void *func_080D8A58(u8 mode, u8 palette, void *first_destination,
                            void *second_destination, void *parent);
 extern void *func_080D8AEC(void *task);
 extern void func_080D8A98(u16 *first_output, u16 *second_output);
-extern void func_0801E620(u8 *first, u8 *second);
+extern void GetMapPriorities(u8 *first, u8 *second);
 extern void func_080D74E0(u8 first, u8 second, u8 third, s16 x, s16 y,
                           void *first_buffer, void *second_buffer);
 extern u16 func_080035A8(u8 index);
@@ -52,7 +52,7 @@ u32 func_0811EB28(void *task, Descriptor0811EB28 *descriptor,
         payload->transition = func_080D8AEC(payload->transition);
         if (payload->transition == 0) {
             func_080D8A98(&x, &y);
-            func_0801E620(&first, &second);
+            GetMapPriorities(&first, &second);
             func_080D74E0(2, 0, second, x, y, (void *)0x06000000, data_06005800);
             func_080D74E0(3, 0, first, x, y, (void *)0x06000000, data_06005000);
             g_control_flags_03000940.display |= func_080035A8(2);

@@ -6,8 +6,6 @@
 .thumb_set ClearRows, 0x0808b859
 .global CollectPreviewEntries
 .thumb_set CollectPreviewEntries, 0x0803ad09
-.global ConfigureDialogChild
-.thumb_set ConfigureDialogChild, 0x08011cc5
 .global ConfigureTransition
 .thumb_set ConfigureTransition, 0x0808a269
 .global CpuSet
@@ -20,20 +18,8 @@
 .thumb_set DrawTitleValue, 0x08035679
 .global FillRows
 .thumb_set FillRows, 0x0808b7c1
-.global FillTextRows
-.thumb_set FillTextRows, 0x08016561
 .global GridPointer
 .thumb_set GridPointer, 0x0808b8e5
-.global InitializeDialog
-.thumb_set InitializeDialog, 0x0801174d
-.global PollDialog
-.thumb_set PollDialog, 0x08011861
-.global ProcessText
-.thumb_set ProcessText, 0x08015111
-.global ReadTitleValue
-.thumb_set ReadTitleValue, 0x08018525
-.global RenderTextLayout
-.thumb_set RenderTextLayout, 0x08016345
 .global RequestService
 .thumb_set RequestService, 0x08141541
 .global RequestTransition

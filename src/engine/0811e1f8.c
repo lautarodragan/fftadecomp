@@ -53,11 +53,11 @@ extern const u8 data_083A7328[];
 extern const u8 data_083A732C[];
 
 extern u16 func_080035D0(u8);
-extern void func_0801B798(const Region *, u8);
-extern void func_0801B878(void);
-extern void func_0801E58C(s16, s16);
-extern void func_0801E610(u8 *, u8 *);
-extern void func_0801E6F0(s16 *, s16 *);
+extern void ClearMapRectangle(const Region *, u8);
+extern void RequestMapRedraw(void);
+extern void SetMapTilemapOrigin(s16, s16);
+extern void GetMapBackgrounds(u8 *, u8 *);
+extern void GetCamera(s16 *, s16 *);
 extern void func_080D35D8(void);
 extern void func_080D3AC0(u8);
 extern void *func_080D3EC0(const void *, u16, void *);
@@ -101,14 +101,14 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
         func_080D35D8();
         break;
     case 0x100:
-        func_0801E6F0(&context->x, &context->y);
+        GetCamera(&context->x, &context->y);
         {
             /* CpuFill16 source, as in sibling src/0811E034.c: the ROM takes
              * &fill twice (0x0811E292, 0x0811E29E). */
             volatile u16 fill = context->x;
             func_0814186C((const void *)&fill, context->offsets, 0x010000A0);
         }
-        func_0801E58C(0, context->y >> 3);
+        SetMapTilemapOrigin(0, context->y >> 3);
         event->state++;
         break;
     case 0x101:
@@ -120,7 +120,7 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
         u8 i;
 
         func_081443FC(heights, data_08149FB4, sizeof(heights));
-        func_0801E610(&first, &second);
+        GetMapBackgrounds(&first, &second);
         context->window_a = func_080D993C(second > first ? first : second, 0, 2, owner);
         if (context->mode == 0)
             context->window_b = func_080DAB84(0, 0, 0, owner);
@@ -235,9 +235,9 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
                     if (context->mode == 0 && context->index == 3) {
                         Region region = data_08149FB8;
 
-                        func_0801B798(&region, 0);
+                        ClearMapRectangle(&region, 0);
                     }
-                    func_0801B878();
+                    RequestMapRedraw();
                     event->state = 2;
                 }
             }
