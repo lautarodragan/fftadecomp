@@ -30,54 +30,44 @@ extern void RetailCall_0802baf8(void *, const void *);
 extern struct DmaRequest *RetailCall_0802ba08(void);
 extern void RetailCall_08000adc(struct DmaRequest *, u32, u32, u16);
 
-void TaskConstructor45_0002C8C4(struct UnitDisplayTask *input_state)
+#define ABS(value) ((value) < 0 ? -(value) : (value))
+
+void TaskConstructor45_0002C8C4(struct UnitDisplayTask *state)
 {
-    struct UnitDisplayTask *state = input_state;
-    u32 loaded_flags;
-    register u32 masked_flags asm("r0");
-    register u32 enabled asm("r4");
-    u16 graphics_zero;
-    u16 text_zero;
-    u8 *graphics;
-    loaded_flags = state->flags;
-    masked_flags = 2;
-    masked_flags &= loaded_flags;
-    enabled = (u16)masked_flags;
-    if (enabled) {
+    if (state->flags & 2) {
         MemoryCopy *copy;
-        u8 **resource;
-        int magnitude;
-        void *magnitude_destination;
-        graphics = state->graphics;
+
         {
-            u16 *clear_source = &graphics_zero;
-            *clear_source = 0;
-            RetailCall_0814186c(clear_source, graphics, 0x01000180);
+            u8 *destination = state->graphics;
+            u16 zero;
+            u16 *source = &zero;
+
+            *source = 0;
+            RetailCall_0814186c(source, destination, 0x01000180);
         }
         copy = (MemoryCopy *)ADDRESS_0836D4BC;
-        resource = (u8 **)ADDRESS_0200F440;
-        RetailCall_08142250(graphics, *resource + 0x8fc, 256, *copy);
+        RetailCall_08142250(state->graphics, *(u8 **)ADDRESS_0200F440 + 0x8fc, 256, *copy);
         if (state->magnitude < 0)
-            RetailCall_08142250(state->graphics + 256, *resource + 0xa3c, 32, *copy);
-        magnitude_destination = state->graphics + 288;
-        magnitude = state->magnitude;
-        if (magnitude < 0)
-            magnitude = -magnitude;
-        RetailCall_0802c830(magnitude_destination, (s16)magnitude);
+            RetailCall_08142250(state->graphics + 256, *(u8 **)ADDRESS_0200F440 + 0xa3c, 32, *copy);
+        RetailCall_0802c830(state->graphics + 288, ABS(state->magnitude));
         RetailCall_0802c830(state->graphics + 416, state->amount);
-        RetailCall_08142250(state->graphics + 512, *resource + 0xf5c, 64, *copy);
-        RetailCall_08142250(state->graphics + 640, *resource + 0xa1c, 32, *copy);
+        RetailCall_08142250(state->graphics + 512, *(u8 **)ADDRESS_0200F440 + 0xf5c, 64, *copy);
+        RetailCall_08142250(state->graphics + 640, *(u8 **)ADDRESS_0200F440 + 0xa1c, 32, *copy);
     } else {
         u8 *temporary = RetailCall_08022840(768);
-        const u8 *text;
-        text_zero = enabled;
-        RetailCall_0814186c(&text_zero, temporary, 0x01000180);
-        text = (const u8 *)RetailCall_080c7ea4(state->unit, 0);
-        RetailCall_08015110(*(u8 **)ADDRESS_0200F440 + 972,
-            (u32)temporary, text, 0, 1);
-        graphics = state->graphics;
-        RetailCall_0802baf8(graphics, temporary);
+
+        {
+            u16 zero;
+            u16 *source = &zero;
+
+            *source = 0;
+            RetailCall_0814186c(source, temporary, 0x01000180);
+        }
+
+        RetailCall_08015110(*(u8 **)ADDRESS_0200F440 + 972, (u32)temporary,
+            (const u8 *)RetailCall_080c7ea4(state->unit, 0), 0, 1);
+        RetailCall_0802baf8(state->graphics, temporary);
         RetailCall_08022854(temporary);
     }
-    RetailCall_08000adc(RetailCall_0802ba08(), (u32)graphics, 0x060097c0, 192);
+    RetailCall_08000adc(RetailCall_0802ba08(), (u32)state->graphics, 0x060097c0, 192);
 }

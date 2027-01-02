@@ -20,6 +20,8 @@ extern u32 GetBattleCoordinateAngle(s16,s16);
 extern s32 DivideBattleCoordinate(s32,s32);
 extern void AdvanceBattleCoordinateInterpolation(struct CoordinateStep *);
 extern void PublishBattleCoordinates(s32,s16);
+#define ABS(value) ((value)<0 ? -(value) : (value))
+
 static inline u16 WrappedCoordinateMagnitude(s32 delta)
 {
     u16 magnitude;
@@ -34,92 +36,48 @@ static inline u16 WrappedCoordinateMagnitude(s32 delta)
 u32 AdvanceProjectedBattleCoordinate(void) __asm__("CoreFrontier_0009CAF4");
 u32 AdvanceProjectedBattleCoordinate(void)
 {
-    struct ProjectedPoint projected;
-    u16 delta_x,delta_y;
-    s32 abs_x;
-    s32 abs_y;
+    u16 projected_x,projected_y,depth;
+    s16 delta_x,delta_y;
     s16 largest;
-    register s32 chosen asm("r0");
-    u32 shifted_x;
-    s32 signed_x;
-    s32 signed_y;
-    {
-    struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
-    struct BattleCoordinateNode *node=state->node;
-    s32 px=node->x, ph=node->height, py=node->y;
-    u16 *y_out;
-    u32 y_added;
-    y_out=&projected.y;
-    asm("" : "+r" (y_out));
-    ProjectBattleCoordinate(px,ph,py,
-                           &projected.x,y_out,&projected.depth);
-    {
-        u16 *x_store=&projected.x;
-        u16 *x_read=x_store;
-        u16 x_offset;
-        /* Native CB18..CB22 has distinct initialized address roles:
-         * R2 survives to the store while R1 supplies the halfword load. */
-        asm("" : "+r"(x_store), "+r"(x_read));
-        x_offset=state->offset_x;
-        asm("" : "+r"(x_offset));
-        *x_store=x_offset+*x_read;
-    }
-    y_added=state->offset_y+*y_out;
-    *y_out=y_added;
-    state->interpolation.target_x=(s16)projected.x<<8;
-    state->interpolation.target_y=(s16)*y_out<<8;
-    /* Native CB40..CB52 keeps the shifted word until both its low16
-     * snapshot and signed working value are defined. */
-    shifted_x=(u32)(projected.x-(u16)state->x)<<16;
-    delta_y=y_added-state->y;
-    }
-    delta_x=shifted_x>>16;
-    signed_x=(s32)shifted_x>>16;
-    abs_x=signed_x;
-    if(signed_x<0) abs_x=-signed_x;
-    signed_y=(s16)delta_y;
-    abs_y=signed_y;
-    if(signed_y<0) abs_y=-signed_y;
-    if(abs_x>abs_y) {
-        chosen=signed_x;
-    } else {
-        chosen=signed_y;
-    }
-    largest=WrappedCoordinateMagnitude(chosen);
+
+    ProjectBattleCoordinate(BattleCoordinateProgress.node->x,BattleCoordinateProgress.node->height,BattleCoordinateProgress.node->y,
+                            &projected_x,&projected_y,&depth);
+    projected_x+=BattleCoordinateProgress.offset_x;
+    projected_y+=BattleCoordinateProgress.offset_y;
+    BattleCoordinateProgress.interpolation.target_x=(s16)projected_x<<8;
+    BattleCoordinateProgress.interpolation.target_y=(s16)projected_y<<8;
+    delta_x=projected_x-BattleCoordinateProgress.x;
+    delta_y=projected_y-BattleCoordinateProgress.y;
+    if(ABS(delta_x)>ABS(delta_y)) largest=ABS(delta_x);
+    else largest=ABS(delta_y);
     if(largest<=1) {
-        BattleCoordinateProgress.flags &= 0xFE;
+        BattleCoordinateProgress.flags&=0xFE;
         return 0;
     }
-    {
-    struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
-    if(!(state->flags & 1)) {
-        state->interpolation.angle=(u16)GetBattleCoordinateAngle(
-            (s16)delta_x>>8,(s16)delta_y>>8)>>8;
-        state->interpolation.current_x=state->x<<8;
-        state->interpolation.current_y=state->y<<8;
-        state->flags |= 1;
+    if(!(BattleCoordinateProgress.flags&1)) {
+        BattleCoordinateProgress.interpolation.angle=(u16)GetBattleCoordinateAngle(delta_x>>8,delta_y>>8)>>8;
+        BattleCoordinateProgress.interpolation.current_x=BattleCoordinateProgress.x<<8;
+        BattleCoordinateProgress.interpolation.current_y=BattleCoordinateProgress.y<<8;
+        BattleCoordinateProgress.flags|=1;
     }
-    state->x=state->interpolation.current_x>>8;
-    state->y=state->interpolation.current_y>>8;
-    state->interpolation.step=DivideBattleCoordinate(largest<<8,state->divisor);
-    if(state->interpolation.step<=255)
-        state->interpolation.step=256;
+    BattleCoordinateProgress.x=BattleCoordinateProgress.interpolation.current_x>>8;
+    BattleCoordinateProgress.y=BattleCoordinateProgress.interpolation.current_y>>8;
+    BattleCoordinateProgress.interpolation.step=DivideBattleCoordinate(largest<<8,BattleCoordinateProgress.divisor);
+    if(BattleCoordinateProgress.interpolation.step<=255)
+        BattleCoordinateProgress.interpolation.step=256;
     if(largest<=7) {
-        state->interpolation.rate=100-(largest*100)/8;
-        if(state->interpolation.rate<=9)
-            state->interpolation.rate=10;
-    } else state->interpolation.rate=10;
-    }
+        BattleCoordinateProgress.interpolation.rate=100-(largest*100)/8;
+        if(BattleCoordinateProgress.interpolation.rate<=9)
+            BattleCoordinateProgress.interpolation.rate=10;
+    } else BattleCoordinateProgress.interpolation.rate=10;
     {
-    struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
-    AdvanceBattleCoordinateInterpolation(&state->interpolation);
-    {
-        u32 x_bits=(u32)state->interpolation.current_x<<8;
-        u32 y_bits=(u32)state->interpolation.current_y<<8;
-        /* Both actual scaled words exist before either final signed shift,
-         * matching CC1E..CC28. The helper still receives signed16 values. */
-        PublishBattleCoordinates((s32)x_bits>>16,(s32)y_bits>>16);
-    }
+        struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
+        s16 x,y;
+
+        AdvanceBattleCoordinateInterpolation(&state->interpolation);
+        x=state->interpolation.current_x>>8;
+        y=state->interpolation.current_y>>8;
+        PublishBattleCoordinates(x,y);
     }
     return 1;
 }

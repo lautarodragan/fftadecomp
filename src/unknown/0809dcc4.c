@@ -12,8 +12,10 @@ extern u32 SelectUnitStateRule(const void *unit, u16 rule);
 void IsolatedCore57_0009DCC4(const void *unit, StatusCycle *cycle)
 {
     /* Native countdown stays in r1 while r0 forms the preserved high bit. */
-    register int countdown __asm__("r1") = (cycle->timing & ~0x80) - 1;
+    int countdown = cycle->timing & ~0x80;
     int phase;
+
+    countdown--;
     if (countdown < 0) countdown = 0;
     cycle->timing = (cycle->timing & 0x80) | countdown;
     if (countdown <= 0) {
@@ -60,11 +62,9 @@ void IsolatedCore57_0009DCC4(const void *unit, StatusCycle *cycle)
         cycle->dwell++;
         if (cycle->dwell > 79) {
             /* Native saves full helper return in r1 before signed-byte reload. */
-            register u32 next_rule __asm__("r1");
             cycle->dwell = 0;
-            next_rule = SelectUnitStateRule(unit, (u16)(cycle->displayed_rule + 1));
-            __asm__("" : "+r" (next_rule));
-            if (next_rule != cycle->displayed_rule) cycle->phase = 4;
+            countdown = SelectUnitStateRule(unit, (u16)(cycle->displayed_rule + 1));
+            if (countdown != cycle->displayed_rule) cycle->phase = 4;
         }
         break;
     case 4:

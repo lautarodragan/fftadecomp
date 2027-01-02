@@ -22,45 +22,26 @@ enum {
 void RenderFixedWidthDecimalCells(void *context,u8 *output,u32 number,
                                u32 width_input,u32 style_input)
 {
+    u8 width=width_input;
+    u8 style=style_input;
     u8 tokens[DECIMAL_TOKEN_BUFFER_BYTES];
     u16 zero;
-    u32 width=(u8)width_input;
-    u32 style=(u8)style_input;
-    register u32 index asm("r6");
+    u8 index;
     u32 code;
-    register u32 last_pair asm("r9");
-    s32 leading_cells;
+
     tokens[DECIMAL_TOKEN_TERMINATOR_OFFSET]=0;
     code=DECIMAL_ZERO_GLYPH_CODE;
-    index=0;
-    last_pair=DECIMAL_LAST_PAIR_INDEX;
-next_digit:
-    {
-        register u32 byte_offset asm("r1")=ENCODED_GLYPH_BYTES*(last_pair-index);
-        u8 *low_byte;
-        /* The byte offset remains a value through the prefix store, then
-         * defines the distinct low-byte destination carried across modulo. */
-        tokens[byte_offset]=code>>8;
-        byte_offset++;
-        low_byte=tokens+byte_offset;
-        *low_byte=(number % 10u)+code;
-        number=(number / 10u);
-        if (number==0) goto digits_done;
-        {
-            register u32 nextIndex asm("r0") = index + 1;
-            index = (u8)nextIndex;
-        }
-        if (index<=DECIMAL_LAST_PAIR_INDEX) goto next_digit;
-        if (index<width) goto next_digit;
+    for (index=0;index<=DECIMAL_LAST_PAIR_INDEX || index<width;index++) {
+        tokens[ENCODED_GLYPH_BYTES*(DECIMAL_LAST_PAIR_INDEX-index)]=code>>8;
+        tokens[ENCODED_GLYPH_BYTES*(DECIMAL_LAST_PAIR_INDEX-index)+1]=number%10+code;
+        number/=10;
+        if (number==0) break;
     }
-digits_done:
-    leading_cells=(s32)width-(s32)index-1;
-    asm("" : "+r"(last_pair));
-    ProcessEncodedTextStream(context,(u32)output+((u32)leading_cells<<DECIMAL_CELL_BYTE_SHIFT),
-                             tokens+ENCODED_GLYPH_BYTES*(last_pair-index),style,1);
-    if ((s32)index < (s32)width-1) {
+    ProcessEncodedTextStream(context,(u32)output+((width-index-1)<<DECIMAL_CELL_BYTE_SHIFT),
+                             tokens+ENCODED_GLYPH_BYTES*(DECIMAL_LAST_PAIR_INDEX-index),style,1);
+    if (index<width-1) {
         zero=0;
         BiosCpuSetHalfwordView(&zero,output,
-             (((u32)leading_cells<<DECIMAL_CELL_HALFWORD_SHIFT)&BIOS_CPU_SET_COUNT_MASK)|BIOS_CPU_SET_SOURCE_FIXED);
+             (((width-index-1)<<DECIMAL_CELL_HALFWORD_SHIFT)&BIOS_CPU_SET_COUNT_MASK)|BIOS_CPU_SET_SOURCE_FIXED);
     }
 }

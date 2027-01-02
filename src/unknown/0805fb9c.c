@@ -16,49 +16,33 @@ extern unsigned RegisterDescriptorCallback(void (*)(void),void *);
 extern void DescriptorPanelCallback(void);
 
 void InitializeMenuPanelDescriptor(u8 *context) {
- CopyFunction *copy_cell=&gDescriptorCopy;
- CopyFunction copy_function;
- const struct PanelDescriptor *template;
- struct PanelDescriptor *copy_destination;
+ CopyFunction *copy=&gDescriptorCopy;
+ struct PanelDescriptor *target=(struct PanelDescriptor *)(context+132);
  struct PanelDescriptor *descriptor;
- copy_destination=(struct PanelDescriptor *)(context+132);
- template=&gPanelTemplates[context[0]];
- copy_function=*copy_cell;
- InvokeDescriptorCopy(copy_destination,template,16,copy_function);
- descriptor=copy_destination;
+
+ InvokeDescriptorCopy(target,&gPanelTemplates[context[0]],16,*copy);
+ descriptor=target;
  switch(context[0]) {
  case 3:case 7: {
-  unsigned count=gPanelRoot[27];
-  unsigned capacity_count=count;
-  __asm__("" : "+r"(capacity_count));
-  descriptor->count=count;
-  if(count<descriptor->capacity) descriptor->capacity=capacity_count;
+  descriptor->count=gPanelRoot[27];
+  if(descriptor->count<descriptor->capacity) descriptor->capacity=descriptor->count;
   if(descriptor->count<=6) descriptor->b=gPanelDimensions[descriptor->count];
   break;
  }
  case 2: {
-  unsigned count=gPanelRoot[27];
-  unsigned capacity_count=count;
-  __asm__("" : "+r"(capacity_count));
-  descriptor->count=count;
-  if(count<descriptor->capacity) descriptor->capacity=capacity_count;
+  descriptor->count=gPanelRoot[27];
+  if(descriptor->count<descriptor->capacity) descriptor->capacity=descriptor->count;
   if(descriptor->count<=8) descriptor->b=gPanelDimensions[descriptor->count-1];
   break;
  }
  case 4: {
-  unsigned count=gPanelRoot[27];
-  unsigned capacity_count=count;
-  __asm__("" : "+r"(capacity_count));
-  descriptor->count=count;
-  if(count<descriptor->capacity) descriptor->capacity=capacity_count;
+  descriptor->count=gPanelRoot[27];
+  if(descriptor->count<descriptor->capacity) descriptor->capacity=descriptor->count;
   break;
  }
  case 6: {
-  int count=gPanelRoot[27]-2;
-  int capacity_count=count;
-  __asm__("" : "+r"(capacity_count));
-  descriptor->count=count;
-  if((u16)count<descriptor->capacity) descriptor->capacity=capacity_count;
+  descriptor->count=gPanelRoot[27]-2;
+  if(descriptor->count<descriptor->capacity) descriptor->capacity=descriptor->count;
   if(descriptor->count<=6) descriptor->b=gPanelDimensions[descriptor->count+1]*2+4;
   break;
  }

@@ -4,22 +4,27 @@ extern u8 *MenuResponseWorkspace;
 extern u32 ReadMenuResponseState(const void *state);
 extern void RequestMenuResponseDefinition(u32 index);
 
+static inline void SetState(void *state, u8 value)
+{
+    *(u8 *)state = value;
+}
+
+static inline void UpdateFromMenuResponse(u8 *controller_state)
+{
+    if ((u8)ReadMenuResponseState(MenuResponseWorkspace + 0x1a88) == 4) {
+        RequestMenuResponseDefinition(100);
+        SetState(controller_state, 60);
+        MenuResponseWorkspace[0x446c] = 23;
+    } else if ((u8)ReadMenuResponseState(MenuResponseWorkspace + 0x1a88) == 1) {
+        RequestMenuResponseDefinition(104);
+        SetState(controller_state, 62);
+        MenuResponseWorkspace[0x446c] = 23;
+    }
+}
+
 void CoreClosure31_0006D590(u8 *controller_state)
 {
-    register u8 *first_destination asm("r4") = controller_state;
-    u8 *second_destination = first_destination;
-    u8 **workspace_cell = &MenuResponseWorkspace;
-    /* Keep the original cell address, not a snapshot of its loaded workspace. */
-    /* Original entry retains both initialized destination aliases across calls. */
-    if ((u8)ReadMenuResponseState(*workspace_cell + 0x1a88) == 4) {
-        RequestMenuResponseDefinition(100);
-        *first_destination = 60;
-    } else {
-        /* The original queries again through a freshly loaded workspace. */
-        if ((u8)ReadMenuResponseState(*workspace_cell + 0x1a88) != 1)
-            return;
-        RequestMenuResponseDefinition(104);
-        *second_destination = 62;
-    }
-    (*workspace_cell)[0x446c] = 23;
+    u8 *state = controller_state;
+
+    UpdateFromMenuResponse(state);
 }

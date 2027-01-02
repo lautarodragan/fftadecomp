@@ -5,9 +5,7 @@ u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
 {
     const u16 *categories;
     s32 count;
-    u8 field;
-    const u8 *field_target;
-    u32 value;
+
     switch (rule) {
     case 15:
         count = 3;
@@ -31,33 +29,20 @@ u8 CheckActorTargetStateRule(const u8 *actor, const u8 *target, s32 rule)
         break;
     case 9:
         if (!IsPrimaryRosterUnit(target))
-            goto accept;
-        value = gRosterRuleState.value;
-        goto check_value;
-    /* Preserve every observed dispatch slot that shares the rejection tail. */
-    case 10: case 11: case 12: case 13: case 14:
-    case 18: case 19: case 20: case 21: case 22: case 23:
-    case 24: case 25: case 26: case 28: case 29: case 30:
-    case 31: case 32: case 33: case 34: case 35: case 36:
+            return 1;
+        if (gRosterRuleState.value == 0)
+            return 0;
+        return 1;
     default:
-    reject:
         return 0;
     case 17:
-        field_target = target;
-        /* Preserve this branch's actual first-argument definition before selector setup. */
-        field = 7;
-        goto read_field;
+        if (ReadUnitField(target, 7) != 0)
+            return 1;
+        return 0;
     case 6:
-        field_target = target;
-        __asm__("" : "+r" (field_target));
-        field = 38;
-    read_field:
-        value = ReadUnitField(field_target, field);
-    check_value:
-        if (value == 0)
-            goto reject;
-    accept:
-        return 1;
+        if (ReadUnitField(target, 38) != 0)
+            return 1;
+        return 0;
     case 8:
         return HasCompatibleActorTargetChoice(actor, target);
     }

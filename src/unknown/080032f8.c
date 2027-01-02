@@ -1,57 +1,35 @@
-#define ADDRESS_03000940 0x03000940
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
+#include "abi/upstream/shubshub/control_flags.h"
 
 typedef struct {
     u16 control[4];
-    u32 packed_pair[2];
+    s32 position[2];
 } DisplayShadowBank;
 
 /* Read the previous shadow value before every write, as the retail routine does. */
-#define WRITE_SHADOW_HALFWORD(index, value) do { \
-    u32 next_value = (value);                      \
-    (void)shadow[(index)];                         \
-    shadow[(index)] = next_value;                  \
-} while (0)
+#define SHADOW g_control_flags_03000940
 
-/* Keep the packed pair in r1 through its low and high halfword stores. */
-#define COPY_DISPLAY_BANK(first_index) do {                              \
-    register u32 pair __asm__("r1");                                     \
-    WRITE_SHADOW_HALFWORD((first_index) + 0, source->control[0]);        \
-    WRITE_SHADOW_HALFWORD((first_index) + 1, source->control[1]);        \
-    WRITE_SHADOW_HALFWORD((first_index) + 2, source->control[2]);        \
-    WRITE_SHADOW_HALFWORD((first_index) + 3, source->control[3]);        \
-    pair = source->packed_pair[0];                                        \
-    (void)shadow[(first_index) + 4];                                     \
-    shadow[(first_index) + 4] = pair;                                     \
-    pair = (s32)pair >> 16;                                               \
-    (void)shadow[(first_index) + 5];                                     \
-    shadow[(first_index) + 5] = pair;                                     \
-    pair = source->packed_pair[1];                                        \
-    (void)shadow[(first_index) + 6];                                     \
-    shadow[(first_index) + 6] = pair;                                     \
-    pair = (s32)pair >> 16;                                               \
-    (void)shadow[(first_index) + 7];                                     \
-    shadow[(first_index) + 7] = pair;                                     \
-} while (0)
-
-/* Select one of two eight-halfword banks in the display register shadow. */
-void SetDisplayShadowBank(const volatile DisplayShadowBank *source, u32 bank)
+void SetDisplayShadowBank(const DisplayShadowBank *source, u32 bank)
 {
-    /* The fixed pointer register preserves the retail Thumb layout. */
     switch (bank) {
-    case 2: {
-        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)ADDRESS_03000940;
-        COPY_DISPLAY_BANK(13);
+    case 2:
+        SHADOW.bg2pa = source->control[0];
+        SHADOW.bg2pb = source->control[1];
+        SHADOW.bg2pc = source->control[2];
+        SHADOW.bg2pd = source->control[3];
+        SHADOW.bg2x_l = source->position[0];
+        SHADOW.bg2x_h = source->position[0] >> 16;
+        SHADOW.bg2y_l = source->position[1];
+        SHADOW.bg2y_h = source->position[1] >> 16;
         break;
-    }
-    case 3: {
-        register volatile u16 *shadow __asm__("r0") = (volatile u16 *)ADDRESS_03000940;
-        COPY_DISPLAY_BANK(21);
-        break;
-    }
-    default:
+    case 3:
+        SHADOW.bg3pa = source->control[0];
+        SHADOW.bg3pb = source->control[1];
+        SHADOW.bg3pc = source->control[2];
+        SHADOW.bg3pd = source->control[3];
+        SHADOW.bg3x_l = source->position[0];
+        SHADOW.bg3x_h = source->position[0] >> 16;
+        SHADOW.bg3y_l = source->position[1];
+        SHADOW.bg3y_h = source->position[1] >> 16;
         break;
     }
 }

@@ -37,79 +37,74 @@ extern u32 SelectActorAtCoordinates(void *, void *);
 typedef char registry_offset_check[(u32)&((struct BattleActorView *)0)->registry==128?1:-1];
 /* Keep the observed first halfword load out of combine's commuted PLUSmem.
  * The initialized HI operand constraint emits no instructions. */
-#define READ_COORD_OFFSET(field) ({ u16 offset_value = (field); __asm__("" : "+r"(offset_value)); offset_value; })
-/* Actual post-callback halfword is zero-extended to the machine-word
- * working value before the signed sum consumer. No empty template here. */
-#define READ_POST_X(field) ({ register u32 post_x __asm__("r5") = (u32)(field); post_x; })
-/* Preserve the original signed-cell extraction and distinct live reloads. */
 u32 UpdateBattleActorObjects(struct BattleActorView *, struct BattleRegistry *)
     __asm__("CoreClosure31_00097F04");
-u32 UpdateBattleActorObjects(struct BattleActorView *input, struct BattleRegistry *registry)
+
+static inline struct BattleActorView *FindActorAt(s32 x, s32 y, struct BattleRegistry *registry, u32 none)
 {
-    register struct BattleActorView *actor __asm__("r4") = input;
-    u32 flags;
-    u32 secondary_gate;
-    u32 kind;
-    u32 state;
-    s32 cell_value;
-    s32 actor_y;
-    s32 found_y;
     struct CoordinateSearch search;
+
+    search.found = (struct BattleActorView *)none;
+    search.x = x;
+    search.y = y;
+    VisitBattleRecords(registry->records, SelectActorAtCoordinates, &search);
+    return search.found;
+}
+
+u32 UpdateBattleActorObjects(struct BattleActorView *actor, struct BattleRegistry *registry)
+{
+    s32 cell_value;
+    u32 hidden;
+    u8 kind;
+    u16 state;
     struct BattleActorView *found;
-    u32 query_x;
-    u32 query_y;
-    struct BattleRegistry *search_registry;
-    flags = actor->flags;
-    if (flags & 1)
-        goto done;
-    if ((flags & 0x20000) && (registry->flags & 64))
-        goto done;
+
+    if (actor->flags & 1)
+        return 1;
+    if ((actor->flags & 0x20000) && (registry->flags & 64))
+        return 1;
     UpdateObjectCoordinates(actor->primary_object,
-                            (s16)(READ_COORD_OFFSET(actor->x_offset) + actor->x), actor->y,
-                            (s16)(READ_COORD_OFFSET(actor->z_offset) + actor->z));
-    secondary_gate = actor->flags & 0x8000;
-    if (secondary_gate)
-        goto done;
+                            (s16)(actor->x + actor->x_offset), actor->y,
+                            (s16)(actor->z + actor->z_offset));
+    hidden = actor->flags & 0x8000;
+    if (hidden)
+        return 1;
     kind = actor->unit->kind;
-    if (kind == 31) goto done;
-    if (kind == 64) goto done;
-    if (kind == 65) goto done;
-    if (kind == 66) goto done;
-    if (kind == 67) goto done;
-    if (kind == 68) goto done;
-    if (kind == 69) goto done;
-    if (kind == 70) goto done;
+    if (kind == 31)
+        return 1;
+    if (kind == 64)
+        return 1;
+    if (kind == 65)
+        return 1;
+    if (kind == 66)
+        return 1;
+    if (kind == 67)
+        return 1;
+    if (kind == 68)
+        return 1;
+    if (kind == 69)
+        return 1;
+    if (kind == 70)
+        return 1;
     state = actor->state;
-    if (state == 0) goto done;
-    if (state == 12) goto done;
-    if (state == 16) goto done;
-    if (state == 128) goto done;
-    cell_value = ReadAdmissibleBattleCell((s32)((u32)actor->x << 19) >> 24,
-                                         (s32)((u32)actor->z << 19) >> 24);
-    query_x = actor->x >> 5;
-    query_y = actor->z >> 5;
-    search_registry = actor->registry;
-    /* This branch carries the zero gate value; do not initialize unused words. */
-    search.found = (struct BattleActorView *)secondary_gate;
-    search.x = query_x;
-    search.y = query_y;
-    VisitBattleRecords(search_registry->records, SelectActorAtCoordinates, &search);
-    /* Fresh full pointer written by the real visitor; its actual lifetime
-     * ends at the found Y read, with no intervening callback. */
-    found = search.found;
-    if (found != 0 && found != actor) {
-        actor_y = actor->y;
-        found_y = found->y + 48;
-        if (actor_y > found_y)
-            cell_value = found_y >> 4;
-    }
+    if (state == 0)
+        return 1;
+    if (state == 12)
+        return 1;
+    if (state == 16)
+        return 1;
+    if (state == 128)
+        return 1;
+    cell_value = ReadAdmissibleBattleCell((s8)(actor->x >> 5), (s8)(actor->z >> 5));
+    found = FindActorAt(actor->x >> 5, actor->z >> 5, actor->registry, hidden);
+    if (found != 0 && found != actor && actor->y > found->y + 48)
+        cell_value = (found->y + 48) >> 4;
     if (actor->flags & 4)
-        goto done;
+        return 1;
     (ObjectWordCallbackSlot)(actor->secondary_object, -2);
     UpdateObjectCoordinates(actor->secondary_object,
-                            (s16)(READ_COORD_OFFSET(actor->x_offset) + READ_POST_X(actor->x)),
-                            (s16)((u32)cell_value << 4),
-                            (s16)(READ_COORD_OFFSET(actor->z_offset) + actor->z));
-done:
+                            (s16)(actor->x + actor->x_offset),
+                            (s16)(cell_value << 4),
+                            (s16)(actor->z + actor->z_offset));
     return 1;
 }

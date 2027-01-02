@@ -107,7 +107,7 @@
       "original_bytes": 112,
       "kind": "c",
       "source": "src/graphics/display/08000718.c",
-      "source_sha256": "357ca3c7a323a361edec782de8158efe15a58273f08c8bb5311c48db78ceeff5"
+      "source_sha256": "cc5069dd8287400a1d8888569961054226ba19fd62913658d2119d16404d1c88"
     },
     {
       "name": "RestoreDisplayRegisters",
@@ -1173,7 +1173,7 @@
       "original_bytes": 132,
       "kind": "c",
       "source": "src/unknown/080032f8.c",
-      "source_sha256": "7666efdebf083550d3bd835f374081c8f61400bfe133869c21ae439ddc6d2adb"
+      "source_sha256": "f501d11342f0d27f497ea0d8f68efc2acb9804318b6208931e108fe8265e5d24"
     },
     {
       "name": "InitializeDisplayControlDefaults",
@@ -1332,7 +1332,7 @@
       "original_bytes": 32,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "SetDisplayStateValue",
@@ -1341,7 +1341,7 @@
       "original_bytes": 24,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "SetDisplayStateFlagAndValue",
@@ -1350,7 +1350,7 @@
       "original_bytes": 24,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "ClearDisplayStateValue",
@@ -1359,7 +1359,7 @@
       "original_bytes": 28,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "SetDisplayStateFlagAndClearValue",
@@ -1368,7 +1368,7 @@
       "original_bytes": 28,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "GetDisplayStateResult",
@@ -1377,7 +1377,7 @@
       "original_bytes": 12,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "IsDisplayStatePointerActive",
@@ -1386,7 +1386,7 @@
       "original_bytes": 32,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "func_0800397C",
@@ -1409,7 +1409,7 @@
       "original_bytes": 32,
       "kind": "c",
       "source": "src/unknown/080038c8.c",
-      "source_sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "source_sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "name": "DmaHardwareWaitAndDisable",
@@ -13546,7 +13546,7 @@
       "original_bytes": 332,
       "kind": "c",
       "source": "src/unknown/080273dc.c",
-      "source_sha256": "984dc584b3dca684a48772092461b203b5e935ae924e6413224429257cbe2866"
+      "source_sha256": "9f8536913cbb59aa18ddd170a5d61ac4242b59f3fb662b600300d96244adb0be"
     },
     {
       "name": "StoreBattleTurnOrderInContext_08027528",
@@ -14088,7 +14088,7 @@
       "original_bytes": 200,
       "kind": "c",
       "source": "src/graphics/tilemap/0802979c.c",
-      "source_sha256": "08ef583c75fcca5fa10631e748518c06075c72fd4adcc6f5bbc114e284b794ef",
+      "source_sha256": "f18222882b6333f73a2bd061eff516949957f03174b3c2476b2a4fcce88e2182",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -14472,7 +14472,7 @@
       "original_bytes": 324,
       "kind": "c",
       "source": "src/menus/items/0802b164.c",
-      "source_sha256": "12b2b96ae70327aeb975d15f249829d69a4a64be726a34e253b9980a9776ee78",
+      "source_sha256": "eff277ff7e957122d91fb36795badaf5d0588dd73010b81eb0cae87939461d7b",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -14994,7 +14994,7 @@
       "original_bytes": 304,
       "kind": "c",
       "source": "src/unknown/0802c8c4.c",
-      "source_sha256": "36602069b0f8f7fb17519ec92d60604766f0fc46df8ace294500987950bb37d5"
+      "source_sha256": "93c3dcb276f026c3c2e59715a64fc4eb43e4090938a7e07cdf62477dfb7ebf23"
     },
     {
       "name": "TaskConstructor45_0002C9F4",
@@ -15267,7 +15267,7 @@
       "original_bytes": 184,
       "kind": "c",
       "source": "src/saves/0802de58.c",
-      "source_sha256": "c02fb3b46ec60fa28f7eddf2a7d78b03028a599ab0aeb1eb34b597206ad3227d"
+      "source_sha256": "ae9d91e2f2079af2a811497f64171896521e1e6c4673827e5733f85c205de3aa"
     },
     {
       "name": "func_0802DF10",
@@ -16500,7 +16500,7 @@
       "original_bytes": 124,
       "kind": "c",
       "source": "src/unknown/08036440.c",
-      "source_sha256": "f2ec88f9573e049cb24f277a05b70428cefefe54bcc00b3c36b425dfa792e35f"
+      "source_sha256": "bc208a15da19bbef50b2b945edd79a8f72818dd7259a7c0482bcf5f21beb58ca"
     },
     {
       "name": "FindSceneSelectorFieldSlot",
@@ -17145,7 +17145,7 @@
       "original_bytes": 388,
       "kind": "c",
       "source": "src/unknown/08038b58.c",
-      "source_sha256": "50a048f805d33cea44a6ba99f444fe23f66d03fcd6ff625f8e683cac1c573fcc"
+      "source_sha256": "c92821b507a702078f990ad745835ce8b6ad869ee1a20c7a383627d920a778a0"
     },
     {
       "name": "Remaining38_00038CDC",
@@ -18482,7 +18482,7 @@
       "original_bytes": 180,
       "kind": "c",
       "source": "src/unknown/08044d90.c",
-      "source_sha256": "cae1d72d11de49125c3a40acf03aad75216d508fb86053df100b40c212ffeabd"
+      "source_sha256": "a79b5e97bd077ad5dda80a5a686210fcc9687f7f9c5d9352c39d69fb7a076eaf"
     },
     {
       "name": "CoreRegion_00044E44",
@@ -20041,7 +20041,7 @@
       "original_bytes": 228,
       "kind": "c",
       "source": "src/unknown/0804f28c.c",
-      "source_sha256": "06afef77d83f0bf074938168e8e7ac0347de1318544179bc9b9a8692aca879e0"
+      "source_sha256": "d93e0b52ad813488a0d9bcd3e05b9042099d0b15fe4db824a5077ab88b77d4f1"
     },
     {
       "name": "func_0804F370",
@@ -20148,7 +20148,7 @@
       "original_bytes": 410,
       "kind": "c",
       "source": "src/unknown/0804f948.c",
-      "source_sha256": "b68a218857567365dabce5dd109406c4ca80b138e8c93281c7fe1d77f9fc97b2"
+      "source_sha256": "e1f080214726c5ec479d4d9485ab687ac860fa1b2be798776034145ba7127823"
     },
     {
       "name": "CoreRegion_0004FAE4",
@@ -20394,7 +20394,7 @@
       "original_bytes": 336,
       "kind": "c",
       "source": "src/unknown/0805093c.c",
-      "source_sha256": "ade159de9bbce0fc6bf2196978fd4ecd5a7d7411ff72ce1a150fe3aabbdacae6"
+      "source_sha256": "1a2ce609016ac9b815e6f3be094516962a1005e0275ed9108b820c5a2ef8c51a"
     },
     {
       "name": "CoreRegion_00050A8C",
@@ -22358,7 +22358,7 @@
       "original_bytes": 360,
       "kind": "c",
       "source": "src/unknown/0805fb9c.c",
-      "source_sha256": "8ae3b83a928c808e03302252449b700b6aea256d16cfd0b6687b1891514d9af5"
+      "source_sha256": "21f249c159f4414646c700725ebdfa535a5e1f8f71b1e6e4548841a26b088ca5"
     },
     {
       "name": "CoreRegion30_0005FD04",
@@ -24293,7 +24293,7 @@
       "original_bytes": 296,
       "kind": "c",
       "source": "src/items/0806779c.c",
-      "source_sha256": "b0fe23fc3f3bd1a5dafb87d807c6111f55b762bf17ec5ef201c8c3b1d6491603"
+      "source_sha256": "4ff2fdd85c862009487df5970f80d7f279844d7ed1c4bb3178f65987ec90a69d"
     },
     {
       "name": "RemainingCore48_000678C4",
@@ -24883,7 +24883,7 @@
       "original_bytes": 100,
       "kind": "c",
       "source": "src/unknown/0806d590.c",
-      "source_sha256": "77d4f5862f0685d7ee6aad4152fbebab837ff4ccbaebfe87b1325bd18f424e8c"
+      "source_sha256": "b38aaf55023c8510f59ee6e7d464af7c17a25057328d7bc90942a569e5efd615"
     },
     {
       "name": "SceneTaskDependency_0006D5F4",
@@ -25031,7 +25031,7 @@
       "original_bytes": 424,
       "kind": "c",
       "source": "src/unknown/0806e960.c",
-      "source_sha256": "c0493bf35351d082bbb0aeeca88ee8a20c73d884ae7b41addaff8e4d4692ee1c"
+      "source_sha256": "4b70fdd8301b979fea68add547a4985cd7d9de4c1fe0d99fd584e3cf78d35dd3"
     },
     {
       "name": "SceneTaskDependency_0006EB08",
@@ -29382,7 +29382,7 @@
       "original_bytes": 280,
       "kind": "c",
       "source": "src/battle/08097f04.c",
-      "source_sha256": "2834adc0d37db8dc90ec3f5ed133feb397ed8d9fcc8210345fd53a8376882258"
+      "source_sha256": "d912d4ba3ab4252a13e677f1721cce1b2622b0a9338e19d673c581a27eb2dea6"
     },
     {
       "name": "CoreConsumer_0009801C",
@@ -31110,7 +31110,7 @@
       "original_bytes": 328,
       "kind": "c",
       "source": "src/battle/coordinates/0809caf4.c",
-      "source_sha256": "3a5b0c228358c0591effdf6d45a023eeb6437820d4ead752ad82c9c8390b695c",
+      "source_sha256": "349f9b4365b0ddb0d9b9263721c996b71b4c5aff55812b56db0bedebd371d391",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -31440,7 +31440,7 @@
       "original_bytes": 316,
       "kind": "c",
       "source": "src/unknown/0809dcc4.c",
-      "source_sha256": "ca49ab5e26853a8b8ebe32f12f57af853d44869ec96e91697863ed4b6a82f5e4"
+      "source_sha256": "8fc5903aed11d64d7f8ef7bb28f6a651697b4af5bf9e76bf88a13f8c2bafa4b3"
     },
     {
       "name": "CoreFrontier_0009DE00",
@@ -31523,7 +31523,7 @@
       "original_bytes": 358,
       "kind": "c",
       "source": "src/unknown/0809e8f8.c",
-      "source_sha256": "7ed387cbe30b5cfb97a9dfae5deac6f0ddf378af987344d5b4fece3f08582245"
+      "source_sha256": "9ee617c546efe4f9b996c314d01fadda055aa5fc629a0875ade343113caa2867"
     },
     {
       "name": "CoreFrontier_0009EA60",
@@ -32174,7 +32174,7 @@
       "original_bytes": 284,
       "kind": "c",
       "source": "src/unknown/080a5a7c.c",
-      "source_sha256": "b82c3df8a537850221947acdeb470d6068a0003f5774fabc0e352f6ab522b722"
+      "source_sha256": "353e779e4946105640627b9618378a0acab91bbf698196f0dd7610788f6b0f11"
     },
     {
       "name": "BattleCallbackProducer_000A5B98",
@@ -32392,7 +32392,7 @@
       "original_bytes": 208,
       "kind": "c",
       "source": "src/unknown/080a8194.c",
-      "source_sha256": "7c759cc31cd2e817eba465f288fc089ff6596bdb47f768e4c8e661cffdf49981"
+      "source_sha256": "894e337755876e3a4b4a157fec90e30b5e35ac525ddb3e0b2994ae3090fa2c73"
     },
     {
       "name": "CoreFrontier_000A8264",
@@ -34673,7 +34673,7 @@
       "original_bytes": 354,
       "kind": "c",
       "source": "src/battle/selection/080bd8cc.c",
-      "source_sha256": "65a9b36ca03f59d10b8bbab168a760ff54b0aaf59ddd1fa927d6ef032b9441b3",
+      "source_sha256": "02a731388681345ff9903dcd0b355a32f8bff16fe9ea43ce56b4d6e1c4ee0aab",
       "origin": "independently_authored_recovery"
     },
     {
@@ -40391,7 +40391,7 @@
       "original_bytes": 228,
       "kind": "c",
       "source": "src/story/scene/080d3bd0.c",
-      "source_sha256": "2d202a1ad12b8fbf680156595f41dccb4925417200ed3a88f067190874b04d18"
+      "source_sha256": "d0541332d465719fe8951c49a2ca0e7b0ccd17ca494248d4c0f2c4bf0d52d7c5"
     },
     {
       "name": "RemainingBand43_000D3CB4",
@@ -40990,7 +40990,7 @@
       "original_bytes": 160,
       "kind": "c",
       "source": "src/unknown/080d5c20.c",
-      "source_sha256": "4df372099b5579922310ac79db326a100a8e5e3b654b0d663b4b8cd47aa0d463"
+      "source_sha256": "a1428e319cc725d9b5b3ba68b0ab265d9b89f62394417b355283ca4d77ee29f9"
     },
     {
       "name": "CoreDependency29_000D5CC0",
@@ -41304,7 +41304,7 @@
       "original_bytes": 108,
       "kind": "c",
       "source": "src/unknown/080d6530.c",
-      "source_sha256": "5b326190a1222d258386c7cc71da8c387935fd892adb0a8a36671a5019afae72"
+      "source_sha256": "b2737c7c04d2fff7df14b94be338fda00b0424ba2d87f1ff7c9659dd6ef69869"
     },
     {
       "name": "RemainingBand43_000D659C",
@@ -46817,7 +46817,7 @@
       "original_bytes": 654,
       "kind": "c",
       "source": "src/unknown/080f0ef4.c",
-      "source_sha256": "341d436974de1e054b3153b61a6998ae8e2a1d7b6de54f5e34fd5da3d816fdc2"
+      "source_sha256": "2ce77de524e096de2ca2546326af99d883da65fe89e224ef8257249f546e55a7"
     },
     {
       "name": "RemainingBand43_000F1184",
@@ -52814,7 +52814,7 @@
       "original_bytes": 102,
       "kind": "c",
       "source": "src/unknown/08123c58.c",
-      "source_sha256": "fe18575b157db93178c9c05bae27e114a61e4c85af3bbb670a9979c5e438e90e"
+      "source_sha256": "b9a5bf25e6d93e80546a35a6fa1d777aca1dc85dc6f1e425523af44194fc3cb2"
     },
     {
       "name": "AdvanceSceneCounterWhenContentRecordClear",
@@ -53637,7 +53637,7 @@
       "original_bytes": 68,
       "kind": "c",
       "source": "src/unknown/08127b80.c",
-      "source_sha256": "0fb336666aa6e32f5fc26ec5d3760041de9714295cf2a224abdb369f5dad503f",
+      "source_sha256": "c7e12b8dfa53e784eac50b82a3156a73b372ecbc9b210a929cb1bfbc843a4720",
       "origin": "gg_contribution",
       "contributor": "gg"
     },
@@ -53648,7 +53648,7 @@
       "original_bytes": 76,
       "kind": "c",
       "source": "src/unknown/08127bc4.c",
-      "source_sha256": "326a15a173b14ad16aa21c3e5831d5d972cd6b6dde9fb3fa608e5926faa152ac"
+      "source_sha256": "93bcc394f4689a325f0c7b1bf362863170c77a7de3039412e0d9333d72dfb14e"
     },
     {
       "name": "Remaining38_00127C10",
@@ -53657,7 +53657,7 @@
       "original_bytes": 68,
       "kind": "c",
       "source": "src/unknown/08127c10.c",
-      "source_sha256": "a36b8c8e0ee4d6f47477dff55e269b412c9492016aba1371d3049cb41812bb08"
+      "source_sha256": "7b34ec0c1121e4a8e16a7bec30864068d26277197d680562d4159a8c545c18eb"
     },
     {
       "name": "Remaining38_00127C54",
@@ -54639,7 +54639,7 @@
       "original_bytes": 300,
       "kind": "c",
       "source": "src/jobs/0812d474.c",
-      "source_sha256": "89cdef5fbb040766f81a8be5cdd678d33a92093f7e4f8d873b780fef3f480dc3"
+      "source_sha256": "b82e198633c7de24d07dfe26a1eb17798579cdd8b5def1bfc8e64e5f44b5e67b"
     },
     {
       "name": "CoreContinuation_0012D5A0",
@@ -56366,7 +56366,7 @@
       "original_bytes": 70,
       "kind": "c",
       "source": "src/battle/0813158c.c",
-      "source_sha256": "fa8c646048f98fddb3b76ff647f6e3e83481bd8c17ee4c1b1dcb0cea09101c47"
+      "source_sha256": "e19fdcaac9979f0b5772891a7471662d7db0a14736bb94b79692a4571cb29096"
     },
     {
       "name": "EffectAuxiliary_001315D4",
@@ -59310,7 +59310,7 @@
       "original_bytes": 224,
       "kind": "c",
       "source": "src/graphics/display/0813dd58.c",
-      "source_sha256": "c73a21a0ce7700b840f0b56f2ecfc1543199c702c13ae61596f85d8d78316297"
+      "source_sha256": "ae6a2ba517ee556089fd0ba1009fdff4e01e9af19a2f91f8aa9e44d302da62c9"
     },
     {
       "name": "CoreRegistered40_0013DE38",
@@ -64999,6 +64999,10 @@
       "sha256": "b9dea45c2b732e33a5207f32191d90d9511cb94432244e36fed2b6fa94f77496"
     },
     {
+      "path": "asm/interfaces/08036440.s",
+      "sha256": "a4613edb6836804daf43af551f33a5cae9a7349e811428a74f7b30e2380b280e"
+    },
+    {
       "path": "asm/interfaces/080364bc.s",
       "sha256": "40b09f1fd7b55e41822fa1172def44f116d751fdd0b59910323d8d66ebe571bb"
     },
@@ -65085,6 +65089,10 @@
     {
       "path": "asm/interfaces/080388c8.s",
       "sha256": "048c9611bbf1bf3d3d9cd466435ba48eb8f3c80be8c91b9475d64e3ef5cd1f85"
+    },
+    {
+      "path": "asm/interfaces/08038b58.s",
+      "sha256": "2302040d5b89965f9cc5c0bc36ce84f243940164e1b67ab7a18712bddda6e5b8"
     },
     {
       "path": "asm/interfaces/08038cdc.s",
@@ -66732,7 +66740,7 @@
     },
     {
       "path": "asm/interfaces/0806e960.s",
-      "sha256": "179bac3cf1ce666fbf6701c08a6a278f17506e6dbc505004ef900014db9f025f"
+      "sha256": "9bc0544f1745a9485da49f17d32aaae3520cb59a43032b31e3bc4c5cbd20a76f"
     },
     {
       "path": "asm/interfaces/0806eb08.s",
@@ -75564,7 +75572,7 @@
     },
     {
       "path": "src/battle/08097f04.c",
-      "sha256": "2834adc0d37db8dc90ec3f5ed133feb397ed8d9fcc8210345fd53a8376882258"
+      "sha256": "d912d4ba3ab4252a13e677f1721cce1b2622b0a9338e19d673c581a27eb2dea6"
     },
     {
       "path": "src/battle/080989ac.c",
@@ -76068,7 +76076,7 @@
     },
     {
       "path": "src/battle/0813158c.c",
-      "sha256": "fa8c646048f98fddb3b76ff647f6e3e83481bd8c17ee4c1b1dcb0cea09101c47"
+      "sha256": "e19fdcaac9979f0b5772891a7471662d7db0a14736bb94b79692a4571cb29096"
     },
     {
       "path": "src/battle/0813163c.c",
@@ -76356,7 +76364,7 @@
     },
     {
       "path": "src/battle/coordinates/0809caf4.c",
-      "sha256": "3a5b0c228358c0591effdf6d45a023eeb6437820d4ead752ad82c9c8390b695c"
+      "sha256": "349f9b4365b0ddb0d9b9263721c996b71b4c5aff55812b56db0bedebd371d391"
     },
     {
       "path": "src/battle/effect-application/08131dec.c",
@@ -76904,7 +76912,7 @@
     },
     {
       "path": "src/battle/selection/080bd8cc.c",
-      "sha256": "65a9b36ca03f59d10b8bbab168a760ff54b0aaf59ddd1fa927d6ef032b9441b3"
+      "sha256": "02a731388681345ff9903dcd0b355a32f8bff16fe9ea43ce56b4d6e1c4ee0aab"
     },
     {
       "path": "src/battle/snapshot/0808fa98.c",
@@ -77852,7 +77860,7 @@
     },
     {
       "path": "src/graphics/display/08000718.c",
-      "sha256": "357ca3c7a323a361edec782de8158efe15a58273f08c8bb5311c48db78ceeff5"
+      "sha256": "cc5069dd8287400a1d8888569961054226ba19fd62913658d2119d16404d1c88"
     },
     {
       "path": "src/graphics/display/08000788.c",
@@ -77932,7 +77940,7 @@
     },
     {
       "path": "src/graphics/display/0813dd58.c",
-      "sha256": "c73a21a0ce7700b840f0b56f2ecfc1543199c702c13ae61596f85d8d78316297"
+      "sha256": "ae6a2ba517ee556089fd0ba1009fdff4e01e9af19a2f91f8aa9e44d302da62c9"
     },
     {
       "path": "src/graphics/display/0813f438.c",
@@ -78124,7 +78132,7 @@
     },
     {
       "path": "src/graphics/tilemap/0802979c.c",
-      "sha256": "08ef583c75fcca5fa10631e748518c06075c72fd4adcc6f5bbc114e284b794ef"
+      "sha256": "f18222882b6333f73a2bd061eff516949957f03174b3c2476b2a4fcce88e2182"
     },
     {
       "path": "src/graphics/tilemap/08037c84.c",
@@ -78340,7 +78348,7 @@
     },
     {
       "path": "src/items/0806779c.c",
-      "sha256": "b0fe23fc3f3bd1a5dafb87d807c6111f55b762bf17ec5ef201c8c3b1d6491603"
+      "sha256": "4ff2fdd85c862009487df5970f80d7f279844d7ed1c4bb3178f65987ec90a69d"
     },
     {
       "path": "src/items/08067f14.c",
@@ -78764,7 +78772,7 @@
     },
     {
       "path": "src/jobs/0812d474.c",
-      "sha256": "89cdef5fbb040766f81a8be5cdd678d33a92093f7e4f8d873b780fef3f480dc3"
+      "sha256": "b82e198633c7de24d07dfe26a1eb17798579cdd8b5def1bfc8e64e5f44b5e67b"
     },
     {
       "path": "src/jobs/0812e130.c",
@@ -79124,7 +79132,7 @@
     },
     {
       "path": "src/menus/items/0802b164.c",
-      "sha256": "12b2b96ae70327aeb975d15f249829d69a4a64be726a34e253b9980a9776ee78"
+      "sha256": "eff277ff7e957122d91fb36795badaf5d0588dd73010b81eb0cae87939461d7b"
     },
     {
       "path": "src/menus/items/080458a4.c",
@@ -79908,7 +79916,7 @@
     },
     {
       "path": "src/saves/0802de58.c",
-      "sha256": "c02fb3b46ec60fa28f7eddf2a7d78b03028a599ab0aeb1eb34b597206ad3227d"
+      "sha256": "ae9d91e2f2079af2a811497f64171896521e1e6c4673827e5733f85c205de3aa"
     },
     {
       "path": "src/saves/080469f8.c",
@@ -80224,7 +80232,7 @@
     },
     {
       "path": "src/story/scene/080d3bd0.c",
-      "sha256": "2d202a1ad12b8fbf680156595f41dccb4925417200ed3a88f067190874b04d18"
+      "sha256": "d0541332d465719fe8951c49a2ca0e7b0ccd17ca494248d4c0f2c4bf0d52d7c5"
     },
     {
       "path": "src/story/scene/0811cdcc.c",
@@ -80756,7 +80764,7 @@
     },
     {
       "path": "src/unknown/080032f8.c",
-      "sha256": "7666efdebf083550d3bd835f374081c8f61400bfe133869c21ae439ddc6d2adb"
+      "sha256": "f501d11342f0d27f497ea0d8f68efc2acb9804318b6208931e108fe8265e5d24"
     },
     {
       "path": "src/unknown/0800337c.c",
@@ -80792,7 +80800,7 @@
     },
     {
       "path": "src/unknown/080038c8.c",
-      "sha256": "9791e859a025bb159d349555a6c7fc5e12b26809f6fde09697d9695e035e47eb"
+      "sha256": "37d40bed80ab091f4536d86bce08cdd9cc146d752701f2ef7b589b5ec3713575"
     },
     {
       "path": "src/unknown/0800397c.c",
@@ -83884,7 +83892,7 @@
     },
     {
       "path": "src/unknown/080273dc.c",
-      "sha256": "984dc584b3dca684a48772092461b203b5e935ae924e6413224429257cbe2866"
+      "sha256": "9f8536913cbb59aa18ddd170a5d61ac4242b59f3fb662b600300d96244adb0be"
     },
     {
       "path": "src/unknown/08027528.c",
@@ -84364,7 +84372,7 @@
     },
     {
       "path": "src/unknown/0802c8c4.c",
-      "sha256": "36602069b0f8f7fb17519ec92d60604766f0fc46df8ace294500987950bb37d5"
+      "sha256": "93c3dcb276f026c3c2e59715a64fc4eb43e4090938a7e07cdf62477dfb7ebf23"
     },
     {
       "path": "src/unknown/0802c9f4.c",
@@ -84788,7 +84796,7 @@
     },
     {
       "path": "src/unknown/08036440.c",
-      "sha256": "f2ec88f9573e049cb24f277a05b70428cefefe54bcc00b3c36b425dfa792e35f"
+      "sha256": "bc208a15da19bbef50b2b945edd79a8f72818dd7259a7c0482bcf5f21beb58ca"
     },
     {
       "path": "src/unknown/080364bc.c",
@@ -84988,7 +84996,7 @@
     },
     {
       "path": "src/unknown/08038b58.c",
-      "sha256": "50a048f805d33cea44a6ba99f444fe23f66d03fcd6ff625f8e683cac1c573fcc"
+      "sha256": "c92821b507a702078f990ad745835ce8b6ad869ee1a20c7a383627d920a778a0"
     },
     {
       "path": "src/unknown/08038cdc.c",
@@ -85332,7 +85340,7 @@
     },
     {
       "path": "src/unknown/08044d90.c",
-      "sha256": "cae1d72d11de49125c3a40acf03aad75216d508fb86053df100b40c212ffeabd"
+      "sha256": "a79b5e97bd077ad5dda80a5a686210fcc9687f7f9c5d9352c39d69fb7a076eaf"
     },
     {
       "path": "src/unknown/080450dc.c",
@@ -85752,7 +85760,7 @@
     },
     {
       "path": "src/unknown/0804f28c.c",
-      "sha256": "06afef77d83f0bf074938168e8e7ac0347de1318544179bc9b9a8692aca879e0"
+      "sha256": "d93e0b52ad813488a0d9bcd3e05b9042099d0b15fe4db824a5077ab88b77d4f1"
     },
     {
       "path": "src/unknown/0804f370.c",
@@ -85784,7 +85792,7 @@
     },
     {
       "path": "src/unknown/0804f948.c",
-      "sha256": "b68a218857567365dabce5dd109406c4ca80b138e8c93281c7fe1d77f9fc97b2"
+      "sha256": "e1f080214726c5ec479d4d9485ab687ac860fa1b2be798776034145ba7127823"
     },
     {
       "path": "src/unknown/0804fae4.c",
@@ -85860,7 +85868,7 @@
     },
     {
       "path": "src/unknown/0805093c.c",
-      "sha256": "ade159de9bbce0fc6bf2196978fd4ecd5a7d7411ff72ce1a150fe3aabbdacae6"
+      "sha256": "1a2ce609016ac9b815e6f3be094516962a1005e0275ed9108b820c5a2ef8c51a"
     },
     {
       "path": "src/unknown/08050a8c.c",
@@ -86348,7 +86356,7 @@
     },
     {
       "path": "src/unknown/0805fb9c.c",
-      "sha256": "8ae3b83a928c808e03302252449b700b6aea256d16cfd0b6687b1891514d9af5"
+      "sha256": "21f249c159f4414646c700725ebdfa535a5e1f8f71b1e6e4548841a26b088ca5"
     },
     {
       "path": "src/unknown/0805fd04.c",
@@ -86936,7 +86944,7 @@
     },
     {
       "path": "src/unknown/0806d590.c",
-      "sha256": "77d4f5862f0685d7ee6aad4152fbebab837ff4ccbaebfe87b1325bd18f424e8c"
+      "sha256": "b38aaf55023c8510f59ee6e7d464af7c17a25057328d7bc90942a569e5efd615"
     },
     {
       "path": "src/unknown/0806d664.c",
@@ -86976,7 +86984,7 @@
     },
     {
       "path": "src/unknown/0806e960.c",
-      "sha256": "c0493bf35351d082bbb0aeeca88ee8a20c73d884ae7b41addaff8e4d4692ee1c"
+      "sha256": "4b70fdd8301b979fea68add547a4985cd7d9de4c1fe0d99fd584e3cf78d35dd3"
     },
     {
       "path": "src/unknown/0806eb08.c",
@@ -88780,7 +88788,7 @@
     },
     {
       "path": "src/unknown/0809dcc4.c",
-      "sha256": "ca49ab5e26853a8b8ebe32f12f57af853d44869ec96e91697863ed4b6a82f5e4"
+      "sha256": "8fc5903aed11d64d7f8ef7bb28f6a651697b4af5bf9e76bf88a13f8c2bafa4b3"
     },
     {
       "path": "src/unknown/0809de00.c",
@@ -88804,7 +88812,7 @@
     },
     {
       "path": "src/unknown/0809e8f8.c",
-      "sha256": "7ed387cbe30b5cfb97a9dfae5deac6f0ddf378af987344d5b4fece3f08582245"
+      "sha256": "9ee617c546efe4f9b996c314d01fadda055aa5fc629a0875ade343113caa2867"
     },
     {
       "path": "src/unknown/0809f78c.c",
@@ -88920,7 +88928,7 @@
     },
     {
       "path": "src/unknown/080a5a7c.c",
-      "sha256": "b82c3df8a537850221947acdeb470d6068a0003f5774fabc0e352f6ab522b722"
+      "sha256": "353e779e4946105640627b9618378a0acab91bbf698196f0dd7610788f6b0f11"
     },
     {
       "path": "src/unknown/080a5b98.c",
@@ -88960,7 +88968,7 @@
     },
     {
       "path": "src/unknown/080a8194.c",
-      "sha256": "7c759cc31cd2e817eba465f288fc089ff6596bdb47f768e4c8e661cffdf49981"
+      "sha256": "894e337755876e3a4b4a157fec90e30b5e35ac525ddb3e0b2994ae3090fa2c73"
     },
     {
       "path": "src/unknown/080a8264.c",
@@ -91008,7 +91016,7 @@
     },
     {
       "path": "src/unknown/080d5c20.c",
-      "sha256": "4df372099b5579922310ac79db326a100a8e5e3b654b0d663b4b8cd47aa0d463"
+      "sha256": "a1428e319cc725d9b5b3ba68b0ab265d9b89f62394417b355283ca4d77ee29f9"
     },
     {
       "path": "src/unknown/080d5dd4.c",
@@ -91112,7 +91120,7 @@
     },
     {
       "path": "src/unknown/080d6530.c",
-      "sha256": "5b326190a1222d258386c7cc71da8c387935fd892adb0a8a36671a5019afae72"
+      "sha256": "b2737c7c04d2fff7df14b94be338fda00b0424ba2d87f1ff7c9659dd6ef69869"
     },
     {
       "path": "src/unknown/080d659c.c",
@@ -92824,7 +92832,7 @@
     },
     {
       "path": "src/unknown/080f0ef4.c",
-      "sha256": "341d436974de1e054b3153b61a6998ae8e2a1d7b6de54f5e34fd5da3d816fdc2"
+      "sha256": "2ce77de524e096de2ca2546326af99d883da65fe89e224ef8257249f546e55a7"
     },
     {
       "path": "src/unknown/080f1184.c",
@@ -94552,7 +94560,7 @@
     },
     {
       "path": "src/unknown/08123c58.c",
-      "sha256": "fe18575b157db93178c9c05bae27e114a61e4c85af3bbb670a9979c5e438e90e"
+      "sha256": "b9a5bf25e6d93e80546a35a6fa1d777aca1dc85dc6f1e425523af44194fc3cb2"
     },
     {
       "path": "src/unknown/08123cc0.c",
@@ -94748,15 +94756,15 @@
     },
     {
       "path": "src/unknown/08127b80.c",
-      "sha256": "0fb336666aa6e32f5fc26ec5d3760041de9714295cf2a224abdb369f5dad503f"
+      "sha256": "c7e12b8dfa53e784eac50b82a3156a73b372ecbc9b210a929cb1bfbc843a4720"
     },
     {
       "path": "src/unknown/08127bc4.c",
-      "sha256": "326a15a173b14ad16aa21c3e5831d5d972cd6b6dde9fb3fa608e5926faa152ac"
+      "sha256": "93bcc394f4689a325f0c7b1bf362863170c77a7de3039412e0d9333d72dfb14e"
     },
     {
       "path": "src/unknown/08127c10.c",
-      "sha256": "a36b8c8e0ee4d6f47477dff55e269b412c9492016aba1371d3049cb41812bb08"
+      "sha256": "7b34ec0c1121e4a8e16a7bec30864068d26277197d680562d4159a8c545c18eb"
     },
     {
       "path": "src/unknown/08127c54.c",

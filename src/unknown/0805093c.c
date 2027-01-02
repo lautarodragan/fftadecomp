@@ -12,104 +12,68 @@ extern void MoveMenuCursor(u8*,u8,u32,u8);
 extern void MoveMenuPage(u8*,u8);
 extern void RequestMenuFeedback(u32);
 
-
-
-
-
-
-
-
-
-
-
+struct MenuCursor { u8 unknown_00[17]; u8 row; };
 u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier) __asm__("CoreRegion_0005093C");
 u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
 {
-    register u8 *list __asm__("r8")=context+72;
-    u8 *cursor;
-    int next_row;
-    u32 direction;
-    u8 *call_context;
-    cursor=context+104;
-    if (!(pressed&128))
-        goto up_input;
-    ResetInputRepeat(gInputState);
-    if ((modifier&512) && context[8]!=1) {
-        MoveMenuPage(context,128);
-        goto no_change;
-    }
-    {
-        register u32 raw_row __asm__("r1");
-        u32 row_bits;
-        int old_row;
-        u32 selected;
-        int end;
-        raw_row=cursor[17];
-        row_bits=raw_row<<24;
-        old_row=(int)row_bits>>24;
-        selected=(u16)QueryClampedRow(list,old_row);
-        end=(s16)GetDataEndRaw(list);
-        if ((int)selected<end)
-            MarkMenuRow(context,row_bits>>24);
-        next_row=(s8)(old_row+1);
-    }
-    if (next_row>=(int)(u16)GetVisibleCount(list))
-        goto down_wrap;
-    if (context[10]>1)
+    u8 *list=context+72;
+    struct MenuCursor *cursor=(struct MenuCursor *)(context+104);
+    s8 row;
+    s8 next_row;
+
+    if (pressed&128) {
+        ResetInputRepeat(gInputState);
+        if ((modifier&512) && context[8]!=1) {
+            MoveMenuPage(context,128);
+            return 0;
+        }
+        row=cursor->row;
+        if ((u16)QueryClampedRow(list,row)<(s16)GetDataEndRaw(list))
+            MarkMenuRow(context,(u8)row);
+        next_row=row+1;
+        if (next_row<(u16)GetVisibleCount(list)) {
+            if (context[10]>1)
+                RequestMenuFeedback(109);
+            MoveMenuCursor(context,128,next_row,0);
+            return 0;
+        }
+        if ((u8)CanShiftSelection(list,128)==0)
+            return 0;
         RequestMenuFeedback(109);
-    call_context=context;
-    direction=128;
-normal_move:
-    MoveMenuCursor(call_context,direction,next_row,0);
-    goto no_change;
-down_wrap:
-    if ((u8)CanShiftSelection(list,128)==0)
-        goto no_change;
-    RequestMenuFeedback(109);
-    call_context=context;
-    direction=128;
-    goto wrap_move;
-up_input:
-    if (!(pressed&64))
-        goto no_change;
-    ResetInputRepeat(gInputState);
-    if (modifier&512) {
-        MoveMenuPage(context,64);
-        goto no_change;
+        MoveMenuCursor(context,128,next_row,1);
+        {
+            u32 committed=0xfffd;
+
+            *(u16*)(context+6)=committed;
+        }
+        return 1;
     }
-    {
-        register u32 raw_row __asm__("r1");
-        u32 row_bits;
-        int old_row;
-        raw_row=cursor[17];
-        row_bits=raw_row<<24;
-        old_row=(int)row_bits>>24;
-        if ((u16)QueryClampedRow(list,old_row)!=0)
-            MarkMenuRow(context,row_bits>>24);
-        next_row=(s8)(old_row-1);
-    }
-    if (next_row<0)
-        goto up_wrap;
-    if (context[10]>1)
+    if (pressed&64) {
+        ResetInputRepeat(gInputState);
+        if (modifier&512) {
+            MoveMenuPage(context,64);
+            return 0;
+        }
+        row=cursor->row;
+        if ((u16)QueryClampedRow(list,row)!=0)
+            MarkMenuRow(context,(u8)row);
+        next_row=row-1;
+        if (next_row>=0) {
+            if (context[10]>1)
+                RequestMenuFeedback(109);
+            MoveMenuCursor(context,64,next_row,0);
+            return 0;
+        }
+        if ((u8)CanShiftSelection(list,64)==0)
+            return 0;
         RequestMenuFeedback(109);
-    call_context=context;
-    __asm__("" : "+r"(call_context));
-    direction=64;
-    goto normal_move;
-up_wrap:
-    if ((u8)CanShiftSelection(list,64)==0)
-        goto no_change;
-    RequestMenuFeedback(109);
-    call_context=context;
-    __asm__("" : "+r"(call_context));
-    direction=64;
-wrap_move:
-    MoveMenuCursor(call_context,direction,next_row,1);
-    {
-        u32 committed_state=0xfffd;
-        *(u16*)(context+6)=committed_state;
+        MoveMenuCursor(context,64,next_row,1);
+        {
+            u32 committed=0xfffd;
+
+            *(u16*)(context+6)=committed;
+        }
+        return 1;
     }
-    return 1;
-no_change:
     return 0;
 }

@@ -34,82 +34,58 @@ extern void *SequenceCreateTask(u16, u32, struct EffectNode *);
 extern u32 SequenceTaskReady(void *);
 extern void SequenceEndTask(void *);
 
-
-/* Each call performs one stage; stage5 reports completion without redispatch. */
 u32 AdvanceBattleRecordEffectSequence(struct BattleEffectRoot *root,
                                      struct RecordEffectSequence *record)
 {
-    u32 next_stage;
     switch (record->stage) {
     case 0:
         SequenceSpawnEffect(record->effect_slot, record->node->coordinate08,
             (s16)(record->node->coordinate0a + 48), record->node->coordinate0c, 0);
-        if (record->effect_slot < 0)
-            goto finish;
+        if (record->effect_slot < 0) {
+            record->stage = 5;
+            return 0;
+        }
         SequenceApplyNodeOperation(record->node, 5, record->node->operation_tag, 0);
-        next_stage = 1;
-        goto store_stage;
+        record->stage = 1;
+        break;
     case 1:
         if (SequencePollNode(record->node) == 0)
             break;
-        if (record->flags & 0x1000)
-            goto prepare_session;
-finish:
-        record->stage = 5;
-    case 5:
-        return 0;
-prepare_session:
-        {
-            u16 *root_flags = &root->flags;
-            if (*root_flags & 8)
-                goto stage_three;
-            SequenceLaunchSession();
-            *root_flags |= 8;
-            next_stage = 2;
-            goto store_stage;
+        if (!(record->flags & 0x1000)) {
+            record->stage = 5;
+            return 0;
         }
+        if (root->flags & 8) {
+            record->stage = 3;
+        } else {
+            SequenceLaunchSession();
+            root->flags |= 8;
+            record->stage = 2;
+        }
+        break;
     case 2:
         if ((u8)SequenceSessionReady() == 0)
             break;
         if ((u8)SequenceAdvanceSession() == 0)
             break;
-stage_three:
-        next_stage = 3;
-        goto store_stage;
-    case 3:
-        {
-            void *pending_task = SequenceCreateTask(348, 0, record->node);
-            root->pending_task = pending_task;
-        }
-        next_stage = 4;
-        goto store_stage;
-    case 4:
-        {
-            void **pending_cell = &root->pending_task;
-            if (*pending_cell != (void *)0) {
-                if ((u8)SequenceTaskReady(*pending_cell) == 0)
-                    break;
-                SequenceEndTask(*pending_cell);
-                *pending_cell = 0;
-            }
-        }
-        {
-            /* Recall253 cause01: the native footer reloads record->node into r2,
-             * reads node flags into r0, ORs the initialized bit mask in r1, and
-             * stores through r2. Keep this real initialized pointer at r2 after
-             * SequenceEndTask so the source preserves the original reload point. */
-            register struct EffectNode *node asm("r2") = record->node;
-            u32 node_flags = node->flags;
-            node_flags |= 16;
-            node->flags = node_flags;
-        }
-        next_stage = 5;
-        goto store_stage;
-    default:
+        record->stage = 3;
         break;
+    case 3:
+        root->pending_task = SequenceCreateTask(348, 0, record->node);
+        record->stage = 4;
+        break;
+    case 4:
+        if (root->pending_task != 0) {
+            if ((u8)SequenceTaskReady(root->pending_task) == 0)
+                break;
+            SequenceEndTask(root->pending_task);
+            root->pending_task = 0;
+        }
+        record->node->flags |= 16;
+        record->stage = 5;
+        break;
+    case 5:
+        return 0;
     }
-    return 1;
-store_stage:
-    record->stage = next_stage;
     return 1;
 }

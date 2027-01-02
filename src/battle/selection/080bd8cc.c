@@ -8,15 +8,12 @@ u8 AdvanceNearbyUnitSelection(struct NearbySelection *state)
     s8 x, y;
     switch (state->selector) {
     case 0: {
-        u32 entry_index;
-        register u32 entry_count asm("r1");
         attempts = 0;
-        entry_index = state->index;
-        entry_count = state->count;
-        /* Entry compares the independently loaded index r0 and count r1.
-           Keep the initialized count snapshot distinct from the loop latch. */
-        asm ("" : "+r" (entry_count) : "r" (entry_index));
-        if (entry_index < entry_count) do {
+        if (state->index >= state->count) {
+            state->selector = 5;
+            break;
+        }
+        do {
             u8 *unit = state->candidates[state->index]->unit;
             s8 *unit_x = (s8 *)(unit + 246);
             s8 *unit_y = (s8 *)(unit + 247);

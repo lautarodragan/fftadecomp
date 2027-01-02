@@ -13,10 +13,10 @@ void ApplyDisplayRegistersDma(void)
     dma[1] = 0x04000008;
     dma[2] = 0x80000027;
     dma[2];
-    /* Preserve agbcc's retail register allocation for the pointer reload. */
-    __asm__ volatile ("" ::: "r2");
-    dma = (volatile u32 *)0x040000b0;
-    while (dma[2] & 0x80000000) {
+    {
+        dma = (volatile u32 *)0x040000b0;
+        while (dma[2] & 0x80000000) {
+        }
     }
     gSavedDisplayControl = *(volatile u16 *)DISPLAY_ADDRESS_03000940;
 }

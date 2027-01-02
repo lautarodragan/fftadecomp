@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef void (*CopyBytes)(void *, const void *, u32);
-struct RecordHeader { u8 kind, unused, length; };
-struct RecordState { u8 before_header[128]; u8 kind, unused, length; u8 before_result[17]; u32 *resolved; u8 before_allocation[8]; u8 *allocation; };
+struct RecordHeader { u8 kind, unused, length; } __attribute__((packed));
+struct RecordState { u8 before_header[128]; struct RecordHeader header; u8 before_result[17]; u32 *resolved; u8 before_allocation[8]; u8 *allocation; };
 struct RecordRoot { u8 before_code[12]; u16 code; };
 extern struct RecordRoot *RecordRootCell;
 extern CopyBytes RecordCopyCell;
@@ -13,104 +13,33 @@ extern u8 *AllocateRecordBuffer_08005B28(u32);
 extern u32 DecodePackedRecord_08013E9C(u8 *, const u8 *, u8 *, u32, u8 *, u8 *);
 extern u32 GetRecordProperty_080CCD50(u16, u8);
 extern u16 CopyRecordText_08018C24(u8 *, const u8 *);
-#define FIELD_OFFSET(T,M) ((u32)&(((T *)0)->M))
-typedef char result_offset[(FIELD_OFFSET(struct RecordState,resolved)==148)?1:-1];
-typedef char allocation_offset[(FIELD_OFFSET(struct RecordState,allocation)==160)?1:-1];
 void Source52_000273DC(struct RecordState *state)
 {
-    u32 header_offset = 128;
-    struct RecordHeader *header;
-    struct RecordRoot **root_cell;
-    u16 code;
-    u16 first_category;
-    header = (struct RecordHeader *)(header_offset + (u32)state);
-    root_cell = (&RecordRootCell);
-    code = (*(&RecordRootCell))->code;
-    first_category = code & 0x4000;
-    if (first_category != 0) {
-        CopyBytes *copy_cell = &RecordCopyCell;
-        u8 *destination = RecordPalette;
-        const u8 *source;
-        u8 *allocation;
-        source = RecordPaletteSource_080CBABC(0);
-        (*copy_cell)(destination, source + 8, 6);
-        destination += 18;
-        source = RecordPaletteSource_080CBABC(0);
-        (*copy_cell)(destination, source + 26, 6);
-        allocation = AllocateRecordBuffer_08005B28(256);
-        state->allocation = allocation;
+    struct RecordHeader *header = &state->header;
+
+    if (RecordRootCell->code & 0x4000) {
+        RecordCopyCell(RecordPalette, RecordPaletteSource_080CBABC(0) + 8, 6);
+        RecordCopyCell(RecordPalette + 18, RecordPaletteSource_080CBABC(0) + 26, 6);
         {
-            const u8 *bank = PackedRecordBank;
-            u8 *scratch;
-            struct RecordRoot **decode_cell;
-            struct RecordRoot *decode_root;
-            register u32 current_code asm("r4");
-            u32 category_mask;
-            u32 index;
-            u32 header_value;
-            struct RecordHeader *header_target;
-            u32 *output;
-            struct RecordRoot **result_cell;
-            scratch = allocation + 128;
-            decode_cell = root_cell;
-            decode_root = *decode_cell;
-            current_code = decode_root->code;
-            category_mask = 0x3fff;
-            index = category_mask & current_code;
-            DecodePackedRecord_08013E9C(allocation, bank, scratch, index, 0, 0);
-            header_value = 24;
-            header_target = header;
-            header_target->length = header_value;
-            header_value = 2;
-            header_target->kind = header_value;
-            output = state->resolved;
-            result_cell = root_cell;
-            category_mask &= (*result_cell)->code;
-            *output = category_mask;
-        }
-    } else {
-        u32 secondary_test = 0x8000;
-        secondary_test &= code;
-        if (secondary_test != 0) {
         u8 *allocation = AllocateRecordBuffer_08005B28(256);
+
         state->allocation = allocation;
-        {
-            const u8 *bank = PackedRecordBank;
-            u8 *scratch;
-            struct RecordRoot **decode_cell;
-            struct RecordRoot *decode_root;
-            register u32 current_code asm("r5");
-            u32 category_mask;
-            u32 index;
-            u32 header_value;
-            struct RecordHeader *header_target;
-            u32 *output;
-            struct RecordRoot **result_cell;
-            scratch = allocation + 128;
-            decode_cell = root_cell;
-            decode_root = *decode_cell;
-            current_code = decode_root->code;
-            category_mask = 0x7fff;
-            index = category_mask & current_code;
-            DecodePackedRecord_08013E9C(allocation, bank, scratch, index, 0, 0);
-            header_value = 24;
-            header_target = header;
-            header_target->length = header_value;
-            header_value = 2;
-            header_target->kind = header_value;
-            output = state->resolved;
-            result_cell = root_cell;
-            category_mask &= (*result_cell)->code;
-            *output = category_mask;
+        DecodePackedRecord_08013E9C(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x3fff, 0, 0);
+        header->length = 24;
+        header->kind = 2;
+        *state->resolved = RecordRootCell->code & 0x3fff;
         }
+    } else if (RecordRootCell->code & 0x8000) {
+        u8 *allocation = AllocateRecordBuffer_08005B28(256);
+
+        state->allocation = allocation;
+        DecodePackedRecord_08013E9C(allocation, PackedRecordBank, allocation + 128, RecordRootCell->code & 0x7fff, 0, 0);
+        header->length = 24;
+        header->kind = 2;
+        *state->resolved = RecordRootCell->code & 0x7fff;
     } else {
         state->allocation = AllocateRecordBuffer_08005B28(64);
-        {
-            struct RecordRoot **property_cell = root_cell;
-            *state->resolved = GetRecordProperty_080CCD50((*property_cell)->code, 0);
-        }
-        CopyRecordText_08018C24(state->allocation,
-                              RecordTextWords[*state->resolved]);
-    }
+        *state->resolved = GetRecordProperty_080CCD50(RecordRootCell->code, 0);
+        CopyRecordText_08018C24(state->allocation, RecordTextWords[*state->resolved]);
     }
 }

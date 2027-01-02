@@ -1,83 +1,46 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
+#include "abi/upstream/shubshub/control_flags.h"
 
 extern s32 DivideDisplayOffset(s32, s32);
 
-extern volatile u16 DisplayShadowHalfwords[] __asm__("g_control_flags_03000940");
+#define SHADOW g_control_flags_03000940
 
-#define DISPLAY_SHADOW DisplayShadowHalfwords
-
-/* The old shadow halfwords are observed independently before their writes. */
-#define WRITE_OFFSETS(first, second)                                   \
-    do {                                                                \
-        volatile u16 *shadow = DISPLAY_SHADOW;                          \
-        (void)shadow[first];                                            \
-        shadow[first] = (u16)firstResult;                               \
-        (void)shadow[second];                                           \
-        shadow[second] = (u16)secondResult;                             \
-    } while (0)
-
-u32 InterpolateDisplayOffsetPair(u32 rawMode, u32 rawDuration, u32 rawElapsed,
-                                 u32 rawStartA, u32 rawStartB,
-                                 u32 rawEndA, u32 rawEndB)
-    __asm__("CoreRegistered40_0013DD58");
-u32 InterpolateDisplayOffsetPair(u32 rawMode, u32 rawDuration, u32 rawElapsed,
-                                 u32 rawStartA, u32 rawStartB,
-                                 u32 rawEndA, u32 rawEndB)
+static inline s16 InterpolateOffset(s16 start, s16 end, u16 elapsed, u16 duration)
 {
-    u32 mode = (u8)rawMode;
-    register u32 duration __asm__("r8") = (u16)rawDuration;
-    u32 elapsed = (u16)rawElapsed;
-    u32 startA = (u16)rawStartA;
-    u32 startB = (u16)rawStartB;
-    u32 endA = (u16)rawEndA;
-    u32 endB = (u16)rawEndB;
-    s32 start, finish;
-    u32 firstResult;
-    register u32 secondResult __asm__("r4");
+    if (elapsed < duration)
+        return start + DivideDisplayOffset((end - start) * elapsed, duration);
+    return end;
+}
+
+u32 InterpolateDisplayOffsetPair(u8 mode, u16 duration, u16 elapsed,
+                                 u16 startA, u16 startB, u16 endA, u16 endB)
+    __asm__("CoreRegistered40_0013DD58");
+
+u32 InterpolateDisplayOffsetPair(u8 mode, u16 duration, u16 elapsed,
+                                 u16 startA, u16 startB, u16 endA, u16 endB)
+{
+    u16 horizontal;
+    u16 vertical;
 
     if (duration <= elapsed)
         return 0;
-
-    start = (s16)startA;
-    finish = (s16)endA;
-    if (elapsed < duration)
-        finish = (s32)((u32)start +
-                       (u32)DivideDisplayOffset((s32)((u32)(finish - start) * elapsed),
-                                                (s32)duration));
-    {
-        u32 shiftedA;
-        shiftedA = (u32)finish << 16;
-        firstResult = shiftedA >> 16;
-    }
-
-    start = (s16)startB;
-    finish = (s16)endB;
-    if (elapsed < duration)
-        finish = (s32)((u32)start +
-                       (u32)DivideDisplayOffset((s32)((u32)(finish - start) * elapsed),
-                                                (s32)duration));
-    {
-        register u32 shiftedB __asm__("r0");
-        shiftedB = (u32)finish << 16;
-        secondResult = shiftedB >> 16;
-    }
-
-    switch ((s32)mode) {
+    horizontal = InterpolateOffset(startA, endA, elapsed, duration);
+    vertical = InterpolateOffset(startB, endB, elapsed, duration);
+    switch (mode) {
     case 0:
-        WRITE_OFFSETS(5, 6);
+        SHADOW.bg0hofs = horizontal;
+        SHADOW.bg0vofs = vertical;
         break;
     case 1:
-        WRITE_OFFSETS(7, 8);
+        SHADOW.bg1hofs = horizontal;
+        SHADOW.bg1vofs = vertical;
         break;
     case 2:
-        WRITE_OFFSETS(9, 10);
+        SHADOW.bg2hofs = horizontal;
+        SHADOW.bg2vofs = vertical;
         break;
     case 3:
-        WRITE_OFFSETS(11, 12);
+        SHADOW.bg3hofs = horizontal;
+        SHADOW.bg3vofs = vertical;
         break;
     }
     return 1;

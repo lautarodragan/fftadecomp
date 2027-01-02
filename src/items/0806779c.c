@@ -20,15 +20,10 @@ const char *RemainingCore48_0006779C(struct SelectionMenu *menu,u16 index)
         u16 name = ReadItemNameId(*menu->parent->entries[(s16)index].item);
         return content_names[name];
     }
-    case 5: {
-        const u8 *category = menu->parent->entries[(s16)index].category;
-        register u32 name_base __asm__("r2") = 498;
-        register u32 name __asm__("r0");
-        __asm__("" : "+r"(category), "+r"(name_base));
-        name = name_base;
-        __asm__("" : "+r"(name));
-        name += *category;
-        __asm__("" : "+r"(name));
+    case 5:
+    {
+        u16 name = 498 + *menu->parent->entries[(s16)index].category;
+
         return content_names[name];
     }
     case 6: {

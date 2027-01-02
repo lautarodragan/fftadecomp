@@ -1,5 +1,43 @@
 #define ADDRESS_083A9CA4 0x083A9CA4
 
-typedef unsigned char u8;typedef unsigned short u16;extern u8 scratch_object[];extern void decode(void*,void*,unsigned,unsigned);extern void copy(void*,void*,unsigned);extern unsigned divide(unsigned,unsigned);extern unsigned modulo(unsigned,unsigned);
-#define GLYPH(v) ({unsigned digit=(u8)(v);unsigned scaled=digit<<6;unsigned glyph_offset=576;__asm__("" : "+r"(glyph_offset));scratch+(scaled+glyph_offset);})
-void CoreRegion_0004F28C(u8 *p){u8 *scratch=scratch_object;unsigned maximum,current,tens;u8 *dest;u16 zero;if((u8)(p[8]-4)<=1){decode((void*)ADDRESS_083A9CA4,scratch,0,0);{unsigned mode=p[8];maximum=20;if(mode==4)maximum=64;}dest=(u8*)0x06012780;current=(*(u8**)p)[4];tens=(u8)divide(current,10);if(tens)copy(scratch+576+64*tens,dest,32);else{zero=0;copy(&zero,dest,0x01000020);}dest+=64;copy(GLYPH(modulo(current,10)),dest,32);dest+=64;copy(scratch+2016,dest,16);dest+=32;copy(GLYPH(divide(maximum,10)),dest,32);dest+=64;copy(GLYPH(modulo(maximum,10)),dest,32);}}
+typedef unsigned char u8;typedef unsigned short u16;
+
+struct GlyphSheet {u8 unknown_000[576];u8 digits[10][64];};
+extern struct GlyphSheet scratch_object;
+extern void decode(void*,void*,unsigned,unsigned);extern void copy(void*,void*,unsigned);extern unsigned divide(unsigned,unsigned);extern unsigned modulo(unsigned,unsigned);
+static inline void CopyDigit(struct GlyphSheet *sheet, u8 digit, u8 *dest)
+{
+    copy(sheet->digits[digit], dest, 32);
+}
+
+void CoreRegion_0004F28C(u8 *p)
+{
+    unsigned maximum;
+    unsigned current;
+    u8 tens;
+    u8 *dest;
+    struct GlyphSheet *scratch = &scratch_object;
+    u16 zero;
+
+    if (p[8] == 4 || p[8] == 5) {
+        decode((void *)ADDRESS_083A9CA4, scratch, 0, 0);
+        maximum = p[8] == 4 ? 64 : 20;
+        dest = (u8 *)0x06012780;
+        current = (*(u8 **)p)[4];
+        tens = divide(current, 10);
+        if (tens) {
+            CopyDigit(scratch, tens, dest);
+        } else {
+            zero = 0;
+            copy(&zero, dest, 0x01000020);
+        }
+        dest += 64;
+        CopyDigit(scratch, (u8)modulo(current, 10), dest);
+        dest += 64;
+        copy((u8 *)scratch + 2016, dest, 16);
+        dest += 32;
+        CopyDigit(scratch, (u8)divide(maximum, 10), dest);
+        dest += 64;
+        CopyDigit(scratch, (u8)modulo(maximum, 10), dest);
+    }
+}

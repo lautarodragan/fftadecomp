@@ -1,3 +1,4 @@
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -11,31 +12,26 @@ extern u32 AdvanceDefinitionPointTransition(struct TaskNode*,u16*,void*);
 extern u32 AdvanceAlternateDefinitionTransition(struct TaskNode*,u16*,void*);
 extern void ReleaseDefinitionTask(struct TaskNode*);
 struct TaskNode *ReleaseFinishedDefinitionTransition(struct TaskNode*) __asm__("RemainingBand43_000D6530");
+static inline u8 IsTransitionFinished(struct TaskNode *task)
+{
+    TaskCallback callback=GetDefinitionTaskCallback(task);
+    u8 finished;
+
+    if(callback==AdvanceDefinitionTransition || callback==AdvanceDefinitionPointTransition) {
+        if(*GetDefinitionTaskPayload(task)==4) return 1;
+        else finished=0;
+    } else if(callback==AdvanceAlternateDefinitionTransition) {
+        if((u16)GetDefinitionTaskState(task)==260) return 1;
+        else finished=0;
+    } else finished=0;
+    return finished;
+}
+
 struct TaskNode *ReleaseFinishedDefinitionTransition(struct TaskNode *task)
 {
-    if(task) {
-        TaskCallback callback=GetDefinitionTaskCallback(task);
-        register u32 finished __asm__("r0");
-        if(callback==AdvanceDefinitionTransition || callback==AdvanceDefinitionPointTransition) {
-            s16 *state=GetDefinitionTaskPayload(task);
-            if(*state==4) {
-                finished=1;
-                /* This path has its own native numeric-result definition before
-                   the callback literal pool; retain that defined lifetime. */
-                __asm__("" : "+r"(finished));
-            }
-            else finished=0;
-        }else if(callback==AdvanceAlternateDefinitionTransition) {
-            if((u16)GetDefinitionTaskState(task)==260)finished=1;
-            else finished=0;
-        }else finished=0;
-        /* The native join holds a defined numeric 0/1 before the cleanup test.
-           This instruction-free constraint preserves that value/lifetime. */
-        __asm__("" : "+r"(finished));
-        if(finished) {
-            ReleaseDefinitionTask(task);
-            return 0;
-        }
+    if(task && IsTransitionFinished(task)) {
+        ReleaseDefinitionTask(task);
+        return 0;
     }
     return task;
 }

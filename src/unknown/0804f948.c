@@ -29,62 +29,48 @@ extern void ShowPolicyCursor(void *,unsigned);
 extern void InitializePolicyAlternate(void *);
 extern void InitializePolicyModeEight(void *);
 
-void InitializeMenuRowPolicy(struct MenuContext *ctx) {
+void InitializeMenuRowPolicy(struct MenuContext *ctx)
+{
  struct MenuPanel *panel;
  struct MenuDescriptor *descriptor;
  struct MenuList *list;
  struct MenuCursor *cursor;
+ void *continuation;
+ struct MenuCursor *shown;
  struct MenuRecord *record;
- struct {void *continuation;struct MenuCursor *cursor;} snapshots;
- u8 mode;
- void *new_continuation;
- register void *continuation_panel __asm__("r0");
- void *continuation_function;
  int i;
- unsigned count;
+ int mode;
+
  switch(ctx->mode) {
  case 1:case 3:case 4:case 5:case 6:
   panel=&ctx->panel;
   descriptor=&ctx->descriptor;
   list=&ctx->list;
   cursor=&ctx->cursor;
-  snapshots.continuation=0;
+  continuation=0;
   record=&ctx->root->records[ctx->mode];
   InitializePolicyPanel(panel,ctx->handle,(u16)(320+descriptor->tile),descriptor->count);
   mode=ctx->mode;
-  snapshots.cursor=cursor;
-  __asm__("" : "+r"(mode), "+m"(snapshots.cursor));
+  shown=cursor;
   switch(mode) {
    case 3:SetPolicyCallback(list,(void *)ADDRESS_0804FAE5,ctx);break;
    case 4:SetPolicyCallback(list,(void *)ADDRESS_0804FB39,ctx);break;
    case 5:SetPolicyCallback(list,(void *)ADDRESS_0804FB85,ctx);break;
   }
   list->value=record->value;
-  count=QueryPolicyRows(list);
-  ctx->count=count;
-  for(i=0;i<(int)count;) {
-   PopulatePolicyRow(ctx,(s16)i);
-   ++i;
-   count=ctx->count;
-  }
+  ctx->count=QueryPolicyRows(list);
+  for(i=0;i<ctx->count;i++) PopulatePolicyRow(ctx,(s16)i);
   RefreshPolicyList(list);
   MarkPolicyRow(list,(s8)record->selected,11);
   if(ctx->mode==4) {
-   for(i=0;i<ctx->count;++i) AdjustPolicyRow(ctx,(u8)i,1);
+   for(i=0;i<ctx->count;i++) AdjustPolicyRow(ctx,(u8)i,1);
   }
-  if(list->visible<descriptor->count) {
-   new_continuation=(void *)ADDRESS_08017F05;
-   __asm__("" : "+r"(new_continuation));
-   snapshots.continuation=new_continuation;
-  }
+  if(list->visible<descriptor->count) continuation=(void *)ADDRESS_08017F05;
   else ctx->flags|=16;
-  continuation_function=(void *)ADDRESS_08017E81;
-  continuation_panel=panel;
-  __asm__("" : "+r"(continuation_function), "+r"(continuation_panel));
-  SetPolicyContinuation(continuation_panel,continuation_function,snapshots.continuation);
+  SetPolicyContinuation(panel,(void *)ADDRESS_08017E81,continuation);
   SetPolicyCursor(cursor,record->selected);
   TickPolicyPanel(panel);
-  if(*(u8 *)&ctx->flags&1) ShowPolicyCursor(snapshots.cursor,1);
+  if((u8)ctx->flags&1) ShowPolicyCursor(shown,1);
   break;
  case 2:case 7:InitializePolicyAlternate(ctx);break;
  case 8:InitializePolicyModeEight(ctx);break;

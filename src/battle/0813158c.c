@@ -11,23 +11,12 @@ u32 VaryUnitPropertyAmount(EffectContext *context)
     __asm__("EffectAuxiliary_0013158C");
 u32 VaryUnitPropertyAmount(EffectContext *context)
 {
-    u32 scaled;
-    if ((context->flags & 16) == 0) {
-        /* The normal-path carrier receives the signed narrowed helper value. */
-        register s32 factor __asm__("r4") =
-            (s16)SignedRemainder((s16)NextRandom(), 257);
-        factor += 128;
-        {
-            u32 product =
-                UnitProperty(context->actor, 20);
-            product *= (u32)factor;
-            factor = product >> 8;
-        }
-        /* The original shifted result survives in R4 before the R0 return. */
-        __asm__("" : "+r" (factor));
-        scaled = (u32)factor;
-    } else {
-        scaled = UnitProperty(context->actor, 20);
-    }
-    return scaled;
+    u32 amount;
+
+    if (context->flags & 16)
+        return UnitProperty(context->actor, 20);
+    amount = (s16)SignedRemainder((s16)NextRandom(), 257);
+    amount += 128;
+    amount = UnitProperty(context->actor, 20) * amount >> 8;
+    return amount;
 }

@@ -38433,16 +38433,6 @@
       "binary_sha256": "652607e5743cf2cad4a66a36731ee077a773c3aa25f3a5f47e1a9fc3986946b3"
     },
     {
-      "compiler_data_policy": {
-        "input_assembly_sha256": "7c5b37270e2645ee90c1bf314a50966893cc32a36cd1339eb677f0ae251fca91",
-        "name": "agbcc-unreferenced-pointer-objects-v1",
-        "objects": [
-          {
-            "label": "gSceneSelectorStatePointer",
-            "target": "50341904"
-          }
-        ]
-      },
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -38464,7 +38454,8 @@
       "padding_bytes": 2,
       "size": 124,
       "source": "src/unknown/08036440.c",
-      "binary_sha256": "7a1585628d9492d4e0e7e71fd78a777af8d8762ef813f426c89047c7cbbc2b2f"
+      "binary_sha256": "7a1585628d9492d4e0e7e71fd78a777af8d8762ef813f426c89047c7cbbc2b2f",
+      "external_symbol_supplement": "asm/interfaces/08036440.s"
     },
     {
       "compiler_flags": [
@@ -39883,7 +39874,8 @@
           "size": 388
         }
       ],
-      "binary_sha256": "b3ccd51973a95fad7dee355f4435aa4f4ac51da4760aeaa7b3b197281515bad4"
+      "binary_sha256": "b3ccd51973a95fad7dee355f4435aa4f4ac51da4760aeaa7b3b197281515bad4",
+      "external_symbol_supplement": "asm/interfaces/08038b58.s"
     },
     {
       "compiler_flags": [
@@ -145577,7 +145569,11 @@
           "size": 32
         }
       ],
-      "binary_sha256": "c3d23903d0b87a7b19fcd84aa0234c674e3014a9a2835853727defeaad3422dc"
+      "binary_sha256": "c3d23903d0b87a7b19fcd84aa0234c674e3014a9a2835853727defeaad3422dc",
+      "assembly_ratio_exception": {
+        "class": "audio",
+        "reason": "m4a sound-driver RealClearChain: hand-written assembly. It branches and returns with a bare bx lr (the game's agbcc saves lr in every branching leaf: none of the 610 plain-C leaves that end in bx lr has a branch) and works on the channel in R0 itself; the compiled unlink copies R0 to R2 and is 8 bytes longer, also 4 longer with -fprologue-bugfix."
+      }
     },
     {
       "name": "CoreLibrary42_001448FC",
@@ -145718,7 +145714,7 @@
       "external_symbols": true,
       "instructions_bytes": 20,
       "inline_assembly_bytes": 2,
-      "component": "system",
+      "component": "audio",
       "functions": [
         {
           "name": "CoreLibrary42_001449A8",
@@ -145726,7 +145722,11 @@
           "size": 20
         }
       ],
-      "binary_sha256": "ef262893b794449af48fcfa195da908bfb53beaa56c74bcf0b4da5ca3747a84b"
+      "binary_sha256": "ef262893b794449af48fcfa195da908bfb53beaa56c74bcf0b4da5ca3747a84b",
+      "assembly_ratio_exception": {
+        "class": "audio",
+        "reason": "m4a sound-driver command ply_pend (entry 3 of the jump table at 0x0836D098, between ply_patt and ply_rept): hand-written assembly. Private ABI: it leaves R0 and R1 intact and works in R2/R3; a branching leaf without a saved lr, which the game's agbcc never emits; the compiled body uses R0 and is 8 bytes longer."
+      }
     },
     {
       "name": "AudioDispatchSharedFrameWrapper",
@@ -146292,7 +146292,11 @@
           "size": 26
         }
       ],
-      "binary_sha256": "2520cbe759e30a49acc9769675f4dad70f7513d26dfe90e4c80f6d885cab3a94"
+      "binary_sha256": "2520cbe759e30a49acc9769675f4dad70f7513d26dfe90e4c80f6d885cab3a94",
+      "assembly_ratio_exception": {
+        "class": "audio",
+        "reason": "m4a sound-driver clear_modM: hand-written assembly. Its callers 0x08145070 and 0x08145084 keep their return address in IP across the call, and it leaves the unused R0 alone and uses R3; a branching leaf without a saved lr, which the game's agbcc never emits."
+      }
     },
     {
       "name": "CoreLibrary42_00145064",

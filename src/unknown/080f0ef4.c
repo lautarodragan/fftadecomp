@@ -25,11 +25,6 @@ extern const u16 gServiceIds[];
 u32 ProcessActionTargetEffects(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_000F0EF4");
 u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work *work)
 {
-    /* Both polling phases assign these same real array-base quantities.
-     * They are fresh addresses within the current work object each time. */
-    u32 suppress;
-    struct Task **effects;
-    struct Task **optional;
     switch(event->state) {
     case 0:
         work->mode=event->mode;
@@ -38,83 +33,66 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
         work->unit=ReadActionUnit(work->action,work->index);
         RequestUnitVisibility(work->unit);
         break;
-    case 1:break;
+    case 1:
+        break;
     case 256: {
-        u32 index;
+        u8 index;
         u16 x,y;
-        void *record,*actor;
+        void *record;
         u32 selected;
-        u16 flags;
-        const struct Definition *definition;
-        u8 count;
+        u16 mode;
+        u32 flags;
+        u32 suppress;
+        u32 *actor;
+
         suppress=0;
-        if((u8)ActionBusy())break;
-        /* The actual fullword ordinal is defined after the busy gate but
-         * before either retained array address. Its real updated value is
-         * narrowed at the original low-byte wrap, not by a QI ASM output. */
-        index=0;
-        effects=work->effects;
-        optional=work->optional;
-        do {
-            /* One native scaled offset, then the two true slot addresses. */
-            u32 byte_offset=index*4;
-            struct Task **effect_slot=(struct Task **)((u8*)effects+byte_offset);
-            struct Task **optional_slot;
-            *effect_slot=PollEffect(*effect_slot);
-            optional_slot=(struct Task **)((u8*)optional+byte_offset);
-            *optional_slot=PollEffect(*optional_slot);
-            index=(u8)(index+1);
-        } while(index<=3);
+        if((u8)ActionBusy()) break;
+        for(index=0;index<4;index++) {
+            work->effects[index]=PollEffect(work->effects[index]);
+            work->optional[index]=PollEffect(work->optional[index]);
+        }
         record=ReadTargetRecord(work->action,work->index);
         actor=ResolveRecordPosition(record,&x,&y,0);
         selected=work->mode;
-        {
-            u32 dispatch_mode = selected;
-            asm("" : "+r"(dispatch_mode));
-            if(dispatch_mode==0) {
-                if(!(u8)RecordSpecialFlag(record)) {
-                    selected=8;
-                    if((u16)RecordValue(record)==0)suppress=1;
-                } else {
-                    if((u8)RecordProperty(record,5))selected=10;
-                }
-            } else if(dispatch_mode==6) {
-                if(!(u8)RecordOptionalFlag(record,0)) {
-                    selected=9;
-                    if((u16)RecordValue(record)==0)suppress=1;
-                }
+        mode=selected;
+        if(mode==0) {
+            if(!(u8)RecordSpecialFlag(record)) {
+                selected=8;
+                if((u16)RecordValue(record)==0) suppress=1;
+            } else if((u8)RecordProperty(record,5)) {
+                selected=10;
+            }
+        } else if(mode==6) {
+            if(!(u8)RecordOptionalFlag(record,0)) {
+                selected=9;
+                if((u16)RecordValue(record)==0) suppress=1;
             }
         }
-        {
-            flags=(work->index&1)?4:2;
-            definition=&gDefinitions[selected];
-            count=12-(work->index&6);
-        }
-        effects[work->index&3]=CreateRecordEffect(record,definition,count,10,flags,task,10);
-        if(selected==6) {
-            struct Task *created=CreateOptionalEffect(actor,0,task);
-            u32 byte_offset=(work->index&3)*4;
-            struct Task **slot=(struct Task **)((u8*)optional+byte_offset);
-            *slot=created;
-        }
+        flags=(work->index&1)?4:2;
+        work->effects[work->index&3]=CreateRecordEffect(record,&gDefinitions[selected],12-(work->index&6),10,flags,task,10);
+        if(selected==6)
+            work->optional[work->index&3]=CreateOptionalEffect(actor,0,task);
         if((u8)RecordHasActor(record)) {
             u32 allowed=1;
+
             if(suppress==0) {
-                int mode=work->mode;
-                if(mode>=(int)allowed) {
-                    if(mode<=3 || mode==7) {
-                        s16 value=RecordValue(record);
-                        if(value==32767 || value<=0)allowed=0;
-                    }
+                switch(work->mode) {
+                case 1:
+                case 2:
+                case 3:
+                case 7: {
+                    s16 value=RecordValue(record);
+
+                    if(value==32767 || value<=0) allowed=0;
+                    break;
                 }
-                if(allowed) {
-                    u8 channel=(work->index&1)?2:1;
-                    DispatchIndexedService(channel,gServiceIds[selected]);
                 }
+                if(allowed)
+                    DispatchIndexedService((work->index&1)?2:1,gServiceIds[selected]);
             }
         }
         work->index++;
-        if(work->index==work->count)event->state=259;
+        if(work->index==work->count) event->state=259;
         else {
             work->delay=48;
             event->state++;
@@ -129,24 +107,20 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
             event->state=256;
         }
         break;
-    case 258:event->state++;break;
+    case 258:
+        event->state++;
+        break;
     case 259: {
         u32 complete=1;
-        u8 index=0;
-        effects=work->effects;
-        optional=work->optional;
-        for(;index<=3;index++) {
-            u32 byte_offset=index*4;
-            struct Task **slot;
-            asm("" : "+r"(byte_offset));
-            slot=(struct Task **)((u8*)effects+byte_offset);
-            *slot=PollEffect(*slot);
-            if(*slot!=0)complete=0;
-            slot=(struct Task **)((u8*)optional+byte_offset);
-            *slot=PollEffect(*slot);
-            if(*slot!=0)complete=0;
+        u8 index;
+
+        for(index=0;index<4;index++) {
+            work->effects[index]=PollEffect(work->effects[index]);
+            if(work->effects[index]!=0) complete=0;
+            work->optional[index]=PollEffect(work->optional[index]);
+            if(work->optional[index]!=0) complete=0;
         }
-        if(complete)event->state=2;
+        if(complete) event->state=2;
         break;
     }
     }

@@ -388,6 +388,27 @@ def undone_args(address, source):
     return source or c['source'], c['address'], c['original_bytes'], extra
 
 
+def census():
+    """data/pin-census.json: the sites left in every selected C source"""
+    path = ROOT / 'data/pin-census.json'
+    data = json.loads(path.read_text())
+    config = json.loads((ROOT / 'config/completed-build.json').read_text())
+    rows = []
+    for source in sorted({m['source'] for m in config['modules'] if m['source'].endswith('.c')}):
+        sites = find_sites((ROOT / source).read_text())
+        if sites:
+            pins = sum(s['kind'] == 'pin' for s in sites)
+            rows.append({'source': source, 'remaining': len(sites), 'pins': pins,
+                         'barriers': len(sites) - pins})
+    data.update(schema='pin-census-v2', tool='tools/minimize_pins.py --census', sources=rows,
+                note='Register pins and empty asm barriers left in the selected sources. Pins that '
+                     'feed instruction-bearing asm are not counted.')
+    data.pop('generated', None)
+    path.write_text(json.dumps(data, indent=1) + '\n')
+    print(f"{len(rows)} sources, {sum(r['remaining'] for r in rows)} sites "
+          f"({sum(r['pins'] for r in rows)} pins)")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--rom')
@@ -400,9 +421,13 @@ def main():
                    help='keep register/pin comment blocks directly above removed sites (default: drop them)')
     p.add_argument('--sites', action='store_true', help='only list the removable sites')
     p.add_argument('--work', default=None)
+    p.add_argument('--census', action='store_true', help='recount the sites of every selected source into data/pin-census.json')
     p.add_argument('positional', nargs='*', help='SOURCE ADDRESS SIZE [-- quick_match args]')
     args, rest = p.parse_known_args()
     rest = [a for a in rest if a != '--']
+    if args.census:
+        census()
+        return 0
     if args.module:
         source, address, size, extra = module_args(args.module)
     elif args.undone:

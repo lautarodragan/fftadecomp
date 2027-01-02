@@ -974,3 +974,14 @@ by struct fields, array indexing, early returns and one complete body per
 | A pointer argument chosen by a condition, with the rest of the call shared (0x08105930) | Two complete calls in the two arms of an `if`; jump2 merges everything after the first argument | `f(c ? a : b, ...)` keeps the choice in another register and copies it |
 | `ldr r5, =object` before a call whose result is stored there (`str r0, [r5]`) (0x08030200) | An inline that takes `void **out` and does `*out = Allocate(pool, size);`, with the other uses of `size` in the same inline so that the constant stays in one register | `object = Allocate(...)` loads the address after the call |
 | A pointer read once although a store through it follows (`ldr r3, [r4]; ...; strh; ldr r1, [r3, #4]`) | Store through a struct member or bitfield: a struct store at a varying address cannot change a scalar global, so the global pointer is not read again | A `*(s16 *)p` store forces a reload |
+
+- Two adjacent cells reached through separate pool words: declare two externs, not one array or struct.
+- A small struct passed by value arrives split over argument registers; the callee's prototype must then match the callers' (ScriptArguments).
+- `for (;;)` with a `goto` out stops the loop being rotated when the target tests at the top.
+- An inline helper with a u8 parameter reloads a constant at every call; a local keeps it in one register.
+- `u16 name = 498 + x` puts the constant first in the add.
+- A copied zero (`u16 *source = &zero; *source = 0;`) keeps the address before the constant; a plain initialiser swaps them.
+- An early `if (index >= count) { ...; break; }` before a do/while keeps the entry compare that a `while` merges away.
+- A key shifted left in one local and shifted down inside the compare leaves room for the other operand's load between the two shifts.
+- At `-O0` an assignment in its own block (`{ dma = DMA0; while (...) {} }`, the shape of a wait macro) restarts the reload register choice (0x08000718).
+- A tail kept in a callee-saved register and copied to r0 (`lsr r4; mov r0, r4`): the exceptional case returns early and the main path returns one reused local (0x0813158C).
