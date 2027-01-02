@@ -121,6 +121,12 @@ and change what a script does by setting one.
 Known ones: 0x207 law cards exist, 0x206 and 0x211 the second and third law, 0x300 and
 up finished missions, 0x5AE all missions finished.
 
+## A new game
+
+`InitializeGame` runs at power-on and fills `gGame` with what a new game starts with:
+5000 gil, 10 of item 362, 4 of 367 and 373, 2 of 375, the first units, the settings of
+`gDefaultSettings`. Change the numbers there. Story scenes come later and may add to it.
+
 ## Memory
 
 There is no general heap. Each screen makes one in a fixed buffer with
@@ -161,6 +167,14 @@ the start, everything happens the same way.
 one list, `gSongs`. `PlaySound` always uses the second effect player; `PlaySoundOn(1,
 number)` uses the first, for sounds that should not be cut off. The driver is Nintendo's
 m4a, with the names of the public decompilations.
+
+## Link cable
+
+`UpdateLink` exchanges one packet of 16 bytes per frame with the other console.
+`SendLinkData` copies a block to an address of the other side, `SwapLinkData` copies one
+each way, six halfwords per packet. The addresses are sent as they are and the receiver
+does not check them, so **both consoles need the same build**: two mods, or a mod and
+the original, would write over each other's memory.
 
 ## Surprises
 

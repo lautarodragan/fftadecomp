@@ -37,7 +37,10 @@ typedef struct Game {
     u8 law_day;                             /* 0x1F6B: column of gDayLaws, day % 20 */
     u8 unknown_1f6c[4];
     u8 flags[0x2030 - 0x1F70];              /* 0x1F70: GetGameFlag bits */
-    u8 scene_values[0x2190 - 0x2030];       /* 0x2030: numbers of the scripts */
+    u8 scene_values[0x2182 - 0x2030];       /* 0x2030: numbers of the scripts */
+    u8 unknown_2182[3];
+    u8 unknown_2185;                        /* 1 in a new game */
+    u8 unknown_2186[0x2190 - 0x2186];
     u8 story_phase;                         /* 0x2190 */
     u8 story_step;                          /* 0x2191: chooses the battle script */
     u16 story_scene;                        /* 0x2192: the one that runs or ran last */
@@ -45,8 +48,8 @@ typedef struct Game {
     u8 queue_position;                      /* 0x219C */
     u8 unknown_219d[3];
     u8 clan_name[20];                       /* 0x21A0 */
-    u8 clan_level;                          /* 0x21B4 */
-    u8 unknown_21b5[0x2E5E - 0x21B5];
+    u8 unknown_21b4[9][2];                  /* 0x21B4: [0][0] is the level of the clan */
+    u8 unknown_21c6[0x2E5E - 0x21C6];
     u8 card_trader_likes[2];                /* 0x2E5E: Law.trade_category */
     u8 card_trader_likes_next[2];           /* 0x2E60 */
     u8 unknown_2e62[2];

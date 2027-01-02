@@ -1,29 +1,17 @@
 /* 0x080094BC GetOrChangeOption */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef signed short s16;
-typedef unsigned int u32;
+
+#include "ffta/types.h"
+#include "game/settings.h"
 
 struct OptionsMenuWindow { u8 prefix[17]; u8 selected; };
 
-struct SavedSettings {
-    u8 cursor_type:1;
-    u8 cursor_speed:2;
-    u8 message_speed:2;
-    u8 reserved_bit5:1;
-    u8 attack_name:1;
-    u8 judge_points:1;
-    u8 show_exp:1;
-    u8 include_unequipped:1;
-    u8 l_button:3;
-    u8 reserved_byte1:3;
-    u8 color_mode:2;
-    u8 reserved_byte2:6;
-    u8 reserved_byte3;
-} __attribute__((packed));
-typedef char SettingsSize[sizeof(struct SavedSettings)==4?1:-1];
+enum Option {
+    OPTION_COLOR_MODE, OPTION_CURSOR_TYPE, OPTION_CURSOR_SPEED, OPTION_MESSAGE_SPEED,
+    OPTION_ATTACK_NAME, OPTION_SHOW_EXP, OPTION_JUDGE_POINTS, OPTION_INCLUDE_UNEQUIPPED,
+    OPTION_L_BUTTON, OPTION_DEFAULTS
+};
 extern u8 *gOptionsMenu;
-extern const struct SavedSettings gDefaultSettings;
+extern const Settings gDefaultSettings;
 extern int AreBytesDifferent(const void *, const void *, int);
 extern void SetCursorSpeed(u8);
 extern u32 GetListIndex(void *, s8);
@@ -34,19 +22,19 @@ extern void memcpy(void *, const void *, u32);
 u32 GetOrChangeOption(u8 option, u8 query)
 {
     u8 *context = gOptionsMenu;
-    struct SavedSettings *settings = (struct SavedSettings *)(context + 0x1bcc);
+    Settings *settings = (Settings *)(context + 0x1bcc);
     if (query) {
         switch (option) {
-        case 0: return settings->color_mode;
-        case 1: return settings->cursor_type;
-        case 2: return settings->cursor_speed;
-        case 3: return settings->message_speed != 0;
-        case 4: return (((const u8 *)settings)[0] >> 6) & 1;
-        case 5: return ((const u8 *)settings)[1] & 1;
-        case 6: return settings->judge_points;
-        case 7: return (((const u8 *)settings)[1] >> 1) & 1;
-        case 8: return settings->l_button;
-        case 9: {
+        case OPTION_COLOR_MODE: return settings->color_mode;
+        case OPTION_CURSOR_TYPE: return settings->cursor_type;
+        case OPTION_CURSOR_SPEED: return settings->cursor_speed;
+        case OPTION_MESSAGE_SPEED: return settings->message_speed != 0;
+        case OPTION_ATTACK_NAME: return (((const u8 *)settings)[0] >> 6) & 1;
+        case OPTION_SHOW_EXP: return ((const u8 *)settings)[1] & 1;
+        case OPTION_JUDGE_POINTS: return settings->judge_points;
+        case OPTION_INCLUDE_UNEQUIPPED: return (((const u8 *)settings)[1] >> 1) & 1;
+        case OPTION_L_BUTTON: return settings->l_button;
+        case OPTION_DEFAULTS: {
             int comparison = AreBytesDifferent(settings, &gDefaultSettings, 4);
             u32 is_default = 0;
             if (comparison == 0)
@@ -64,19 +52,19 @@ u32 GetOrChangeOption(u8 option, u8 query)
         current_context += row * 4;
         value = current_context[824];
         switch (option) {
-        case 0: settings->color_mode = value; break;
-        case 1: settings->cursor_type = value; break;
-        case 2:
+        case OPTION_COLOR_MODE: settings->color_mode = value; break;
+        case OPTION_CURSOR_TYPE: settings->cursor_type = value; break;
+        case OPTION_CURSOR_SPEED:
             settings->cursor_speed = value;
             SetCursorSpeed(settings->cursor_speed);
             break;
-        case 3: settings->message_speed = (0u - value) >> 31; break;
-        case 4: settings->attack_name = (0u - value) >> 31; break;
-        case 5: settings->show_exp = (0u - value) >> 31; break;
-        case 6: settings->judge_points = (0u - value) >> 31; break;
-        case 7: settings->include_unequipped = (0u - value) >> 31; break;
-        case 8: settings->l_button = value; break;
-        case 9:
+        case OPTION_MESSAGE_SPEED: settings->message_speed = (0u - value) >> 31; break;
+        case OPTION_ATTACK_NAME: settings->attack_name = (0u - value) >> 31; break;
+        case OPTION_SHOW_EXP: settings->show_exp = (0u - value) >> 31; break;
+        case OPTION_JUDGE_POINTS: settings->judge_points = (0u - value) >> 31; break;
+        case OPTION_INCLUDE_UNEQUIPPED: settings->include_unequipped = (0u - value) >> 31; break;
+        case OPTION_L_BUTTON: settings->l_button = value; break;
+        case OPTION_DEFAULTS:
             if (value == 0)
                 return 1;
             {

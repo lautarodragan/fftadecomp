@@ -6,13 +6,14 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+#include "ffta/types.h"
+#include "link/link.h"
 
 /* Complete target [0x08003F10, 0x08004AC0): 2992 bytes, 1211 instructions,
  * with two jump tables (0x08004058: commands 3-22, 0x080044C8: phases 1-24).
  *
  * The per-frame step of the multi-player link: it exchanges one packet through
- * ExchangePackets, reads the partner's packet (gLinkPacketsIn[peer]), acts on its
+ * ExchangePackets, reads the other side's packet (gLinkPacketsIn[peer]), acts on its
  * command, then builds the next packet for the current phase.  The transfer
  * fields at 0x12C-0x150 are the ones SendLinkData and SwapLinkData set up.
  */
@@ -29,61 +30,16 @@ typedef struct {
     u16 mode : 2;
     u16 irq_enable : 1;
     u16 unknown_0F : 1;
-} SioControl08003F10;
+} SioControl;
 
-typedef struct {
-    u8 flags; /* bit 3: this unit is the parent */
-    u8 unknown_001[8];
-    u8 active;
-    u8 unknown_00A[0x116];
-    u16 errors;
-    u16 timer;
-    u8 phase;
-    u8 remote_phase;
-    u8 unknown_126[2];
-    u16 repeat;
-    u8 unknown_12A[2];
-    u16 send_counter;
-    u16 receive_counter;
-    u16 send_chunks;
-    u16 receive_chunks;
-    u16 send_position;
-    u16 receive_position;
-    u16 send_count;
-    u16 receive_count;
-    u16 send_checksum;
-    u16 receive_checksum;
-    u8 id;
-    u8 remote_id;
-    u8 unknown_142[2];
-    u16 *source;        /* data this unit sends */
-    u16 *destination;   /* where the one-way transfer lands */
-    u16 *remote_source; /* the partner's source, sent in the 0x0C header */
-    u16 *receive;       /* where the two-way transfer lands */
-} LinkState08003F10;
-
-/* One multi-player transfer: the header halfword carries the command in bits
- * 0-4, the sender's id in bits 5-7 and a checksum in the high byte. */
-typedef struct {
-    u16 header;
-    u16 arg;
-    u16 data[6];
-} LinkPacket08003F10;
-
-/* A short message: the argument and payload words of one packet. */
-typedef struct {
-    u16 arg;
-    u16 data[6];
-} LinkMessage08003F10;
-
-extern LinkState08003F10 gLink;
+extern LinkState gLink;
 extern u32 gLinkReceivedBefore;
 extern u32 gLinkReceived;
-extern LinkPacket08003F10 gLinkPacketOut;
+extern LinkPacket gLinkPacketOut;
 extern u16 gLinkPacketsIn[4][8];
-extern LinkMessage08003F10 gLinkMessageIn;
+extern LinkMessage gLinkMessageIn;
 extern u16 data_03002B40;
-extern LinkMessage08003F10 gLinkMessageOut;
+extern LinkMessage gLinkMessageOut;
 extern u16 data_03002B64;
 extern u32 ExchangePackets(const void *send, void *receive);
 extern void StopLink(void);
@@ -93,7 +49,7 @@ extern void CpuSet(const void *source, void *destination, u32 control);
 u32 UpdateLink(void)
 {
     s32 peer;
-    u8 cmd;
+    u8 command;
     u8 check;
     u16 seq;
     u16 fill;
@@ -105,112 +61,112 @@ u32 UpdateLink(void)
         return 1;
     gLinkReceivedBefore = gLinkReceived;
     gLinkReceived = ExchangePackets(&gLinkPacketOut, gLinkPacketsIn);
-    if (!(gLink.flags & 8) && ((SioControl08003F10 *)0x04000128)->id != 1) {
-        if (gLink.timer > 70) {
+    if (!(gLink.flags & LINK_PARENT) && ((SioControl *)0x04000128)->id != 1) {
+        if (gLink.silent_frames > 70) {
             StopLink();
             gLink.errors++;
-            gLink.timer = 0;
+            gLink.silent_frames = 0;
         } else
-            gLink.timer++;
+            gLink.silent_frames++;
         return 1;
     }
-    if (gLinkReceived != 3) {
-        if (gLink.timer > 70) {
+    if (gLinkReceived != LINK_BOTH_ANSWERED) {
+        if (gLink.silent_frames > 70) {
             gLink.errors++;
-            gLink.timer = 0;
+            gLink.silent_frames = 0;
         } else
-            gLink.timer++;
+            gLink.silent_frames++;
         return 1;
     }
 
     peer = (gLink.flags >> 3) & 1;
-    gLink.timer = 0;
-    cmd = gLinkPacketsIn[peer][0] & 0x1F;
-    gLink.remote_id = (u8)gLinkPacketsIn[peer][0] >> 5;
+    gLink.silent_frames = 0;
+    command = gLinkPacketsIn[peer][0] & LINK_COMMAND_MASK;
+    gLink.other_id = (u8)gLinkPacketsIn[peer][0] >> 5;
     check = gLinkPacketsIn[peer][0] >> 8;
     seq = gLinkPacketsIn[peer][1];
-    gLink.remote_phase = cmd;
+    gLink.other_step = command;
     fill = 0;
     CpuSet(&fill, &gLinkPacketOut, 0x01000008);
 
-    switch (cmd) {
-    case 5:
-        gLink.phase = 8;
-        gLink.receive_counter = 0;
+    switch (command) {
+    case LINK_SEND:
+        gLink.step = LINK_RECEIVE;
+        gLink.received_pieces = 0;
         gLink.receive_position = 0;
         gLink.receive_count = gLinkPacketsIn[peer][1];
-        gLink.receive_chunks = (gLink.receive_count + 5) / 6;
+        gLink.receive_pieces = (gLink.receive_count + 5) / 6;
         gLink.destination =
             (u16 *)(gLinkPacketsIn[peer][2] | (gLinkPacketsIn[peer][3] << 16));
         break;
-    case 9:
-        gLink.send_counter = gLinkPacketsIn[peer][1];
-        gLink.send_position = gLink.send_counter * 6;
-        gLink.phase = 5;
+    case LINK_AGAIN:
+        gLink.sent_pieces = gLinkPacketsIn[peer][1];
+        gLink.send_position = gLink.sent_pieces * 6;
+        gLink.step = LINK_SEND;
         break;
-    case 15:
+    case LINK_SWAP_RESTART:
         gLink.send_position = 0;
-        gLink.send_counter = 0;
-        gLink.phase = 15;
+        gLink.sent_pieces = 0;
+        gLink.step = LINK_SWAP_RESTART;
         break;
-    case 3:
-    case 4:
-    case 10:
-    case 22:
-        gLinkMessageIn.arg = gLinkPacketsIn[peer][1];
+    case LINK_MESSAGE_3:
+    case LINK_MESSAGE_4:
+    case LINK_MESSAGE_10:
+    case LINK_MESSAGE_22:
+        gLinkMessageIn.argument = gLinkPacketsIn[peer][1];
         for (i = 0; i < 6; i++)
             gLinkMessageIn.data[i] = gLinkPacketsIn[peer][2 + i];
         break;
-    case 6:
-        if (gLink.phase != 8) {
-            if (gLink.phase == 18 || gLink.phase == 1) {
-                gLink.receive_counter = 0;
+    case LINK_SEND_DATA:
+        if (gLink.step != LINK_RECEIVE) {
+            if (gLink.step == LINK_RECEIVED || gLink.step == LINK_IDLE) {
+                gLink.received_pieces = 0;
                 gLink.receive_position = 0;
-                gLinkPacketOut.header = 9;
-                gLinkPacketOut.arg = gLink.receive_counter;
+                gLinkPacketOut.header = LINK_AGAIN;
+                gLinkPacketOut.argument = gLink.received_pieces;
             } else {
                 StopLink();
                 gLink.errors = 10;
             }
             break;
         }
-        if (seq == gLink.receive_counter) {
-            gLink.receive_counter++;
+        if (seq == gLink.received_pieces) {
+            gLink.received_pieces++;
             if (gLink.receive_count - gLink.receive_position > 6)
                 n = 6;
             else {
                 n = gLink.receive_count - gLink.receive_position;
                 gLink.repeat = 4;
-                gLink.phase = 18;
+                gLink.step = LINK_RECEIVED;
             }
             for (i = 0; i < n; i++)
                 gLink.destination[gLink.receive_position++] =
                     gLinkPacketsIn[peer][2 + i];
-        } else if (seq > gLink.receive_counter) {
-            gLinkPacketOut.header = 9;
-            gLinkPacketOut.arg = gLink.receive_counter;
+        } else if (seq > gLink.received_pieces) {
+            gLinkPacketOut.header = LINK_AGAIN;
+            gLinkPacketOut.argument = gLink.received_pieces;
         }
         break;
-    case 18:
+    case LINK_RECEIVED:
         gLink.repeat = 3;
         break;
-    case 17:
-        if (gLink.phase == 8) {
-            gLinkPacketOut.header = ((gLink.id & 7) << 5) | 9;
-            gLinkPacketOut.arg = gLink.receive_counter;
+    case LINK_SENT:
+        if (gLink.step == LINK_RECEIVE) {
+            gLinkPacketOut.header = ((gLink.id & 7) << 5) | LINK_AGAIN;
+            gLinkPacketOut.argument = gLink.received_pieces;
             return 1;
         }
         break;
-    case 12:
-        gLink.phase = 14;
-        gLink.receive_counter = 0;
-        gLink.send_counter = 0;
+    case LINK_SWAP:
+        gLink.step = LINK_SWAP_DATA;
+        gLink.received_pieces = 0;
+        gLink.sent_pieces = 0;
         gLink.receive_position = 0;
         gLink.send_position = 0;
         gLink.receive_count = gLinkPacketsIn[peer][1];
         gLink.send_count = gLinkPacketsIn[peer][2];
-        gLink.send_chunks = (gLink.send_count + 5) / 6;
-        gLink.receive_chunks = (gLink.receive_count + 5) / 6;
+        gLink.send_pieces = (gLink.send_count + 5) / 6;
+        gLink.receive_pieces = (gLink.receive_count + 5) / 6;
         gLink.receive =
             (u16 *)(gLinkPacketsIn[peer][3] | (gLinkPacketsIn[peer][4] << 16));
         gLink.source =
@@ -219,11 +175,11 @@ u32 UpdateLink(void)
         gLink.send_checksum =
             ~SumBytes((u8 *)gLink.source, gLink.send_count);
         break;
-    case 14:
-        if (gLink.phase != 14 && gLink.phase != 12
-            && gLink.phase != 20)
+    case LINK_SWAP_DATA:
+        if (gLink.step != LINK_SWAP_DATA && gLink.step != LINK_SWAP
+            && gLink.step != LINK_SWAP_SENT)
             return 1;
-        if (seq == gLink.receive_counter) {
+        if (seq == gLink.received_pieces) {
             sum = 0;
             for (i = 0; i < 6; i++) {
                 sum += gLinkPacketsIn[peer][2 + i];
@@ -235,170 +191,170 @@ u32 UpdateLink(void)
                 n = 6;
             else {
                 n = gLink.receive_count - gLink.receive_position;
-                if (gLink.phase == 20)
-                    gLink.phase = 19;
+                if (gLink.step == LINK_SWAP_SENT)
+                    gLink.step = LINK_SWAP_CLOSE;
                 else
-                    gLink.phase = 16;
+                    gLink.step = LINK_SWAP_RECEIVED;
             }
             for (i = 0; i < n; i++)
                 gLink.receive[gLink.receive_position++] =
                     gLinkPacketsIn[peer][2 + i];
-            gLink.receive_counter++;
-        } else if (seq > gLink.receive_counter) {
+            gLink.received_pieces++;
+        } else if (seq > gLink.received_pieces) {
             gLink.receive_position = 0;
-            gLink.receive_counter = 0;
-            gLinkPacketOut.header = ((gLink.id & 7) << 5) | 15;
+            gLink.received_pieces = 0;
+            gLinkPacketOut.header = ((gLink.id & 7) << 5) | LINK_SWAP_RESTART;
             return 1;
         }
         break;
     }
 
-    switch (gLink.phase) {
-    case 23:
-        gLinkPacketOut.header = 2;
-        gLink.phase = 1;
+    switch (gLink.step) {
+    case LINK_BECOME_IDLE:
+        gLinkPacketOut.header = LINK_READY;
+        gLink.step = LINK_IDLE;
         break;
-    case 1:
-        gLinkPacketOut.header = 1;
+    case LINK_IDLE:
+        gLinkPacketOut.header = LINK_IDLE;
         break;
-    case 24:
+    case LINK_BECOME_IDLE_LATER:
         if (gLink.repeat != 0) {
-            gLinkPacketOut.header = 2;
+            gLinkPacketOut.header = LINK_READY;
             gLink.repeat--;
         } else
-            gLink.phase = 1;
+            gLink.step = LINK_IDLE;
         break;
-    case 2:
-        gLinkPacketOut.header = 2;
+    case LINK_READY:
+        gLinkPacketOut.header = LINK_READY;
         break;
-    case 18:
+    case LINK_RECEIVED:
         if (gLink.repeat != 0) {
-            gLinkPacketOut.header = 18;
+            gLinkPacketOut.header = LINK_RECEIVED;
             gLink.repeat--;
         } else
-            gLink.phase = 1;
+            gLink.step = LINK_IDLE;
         break;
-    case 17:
-        if (cmd == 18 || cmd == 1) {
+    case LINK_SENT:
+        if (command == LINK_RECEIVED || command == LINK_IDLE) {
             gLink.repeat = 3;
-            gLink.phase = 21;
-        } else if (cmd == 9) {
-            gLink.send_counter = gLinkPacketsIn[peer][1];
-            gLink.send_position = gLink.send_counter * 6;
-            gLink.phase = 5;
+            gLink.step = LINK_CLOSE;
+        } else if (command == LINK_AGAIN) {
+            gLink.sent_pieces = gLinkPacketsIn[peer][1];
+            gLink.send_position = gLink.sent_pieces * 6;
+            gLink.step = LINK_SEND;
         } else
-            gLinkPacketOut.header = 17;
+            gLinkPacketOut.header = LINK_SENT;
         break;
-    case 21:
-        if (gLink.repeat == 0 || cmd == 1)
-            gLink.phase = 1;
+    case LINK_CLOSE:
+        if (gLink.repeat == 0 || command == LINK_IDLE)
+            gLink.step = LINK_IDLE;
         else {
-            gLinkPacketOut.header = 17;
+            gLinkPacketOut.header = LINK_SENT;
             gLink.repeat--;
         }
         break;
-    case 19:
-        if (cmd == 1)
-            gLink.phase = 1;
-        else if (cmd == 20) {
-            gLinkPacketOut.header = 20;
-            gLink.phase = 23;
+    case LINK_SWAP_CLOSE:
+        if (command == LINK_IDLE)
+            gLink.step = LINK_IDLE;
+        else if (command == LINK_SWAP_SENT) {
+            gLinkPacketOut.header = LINK_SWAP_SENT;
+            gLink.step = LINK_BECOME_IDLE;
         } else
-            gLinkPacketOut.header = 20;
+            gLinkPacketOut.header = LINK_SWAP_SENT;
         break;
-    case 20:
-        gLinkPacketOut.header = 20;
+    case LINK_SWAP_SENT:
+        gLinkPacketOut.header = LINK_SWAP_SENT;
         if (gLink.receive_count == gLink.receive_position) {
-            if (cmd == 20 || cmd == 1)
-                gLink.phase = 23;
+            if (command == LINK_SWAP_SENT || command == LINK_IDLE)
+                gLink.step = LINK_BECOME_IDLE;
         } else if (gLink.repeat == 0) {
-            gLink.receive_counter = 0;
+            gLink.received_pieces = 0;
             gLink.receive_position = 0;
-            gLink.repeat = gLink.receive_chunks * 2;
-            gLinkPacketOut.header = ((gLink.id & 7) << 5) | 15;
+            gLink.repeat = gLink.receive_pieces * 2;
+            gLinkPacketOut.header = ((gLink.id & 7) << 5) | LINK_SWAP_RESTART;
             return 1;
         } else
             gLink.repeat--;
         break;
-    case 22:
-        gLinkPacketOut.header = 22;
-        gLinkPacketOut.arg = 0;
+    case LINK_MESSAGE_22:
+        gLinkPacketOut.header = LINK_MESSAGE_22;
+        gLinkPacketOut.argument = 0;
         for (i = 0; i < 6; i++)
             gLinkPacketOut.data[i] = gLinkMessageOut.data[i];
-        gLink.phase = 1;
+        gLink.step = LINK_IDLE;
         break;
-    case 3:
-        gLinkPacketOut.header = 3;
-        gLinkPacketOut.arg = gLinkMessageOut.arg;
+    case LINK_MESSAGE_3:
+        gLinkPacketOut.header = LINK_MESSAGE_3;
+        gLinkPacketOut.argument = gLinkMessageOut.argument;
         for (i = 0; i < 6; i++)
             gLinkPacketOut.data[i] = gLinkMessageOut.data[i];
-        gLink.phase = 1;
+        gLink.step = LINK_IDLE;
         break;
-    case 4:
-        gLinkPacketOut.header = 4;
-        gLinkPacketOut.arg = 0;
+    case LINK_MESSAGE_4:
+        gLinkPacketOut.header = LINK_MESSAGE_4;
+        gLinkPacketOut.argument = 0;
         gLinkPacketOut.data[0] = gLinkMessageOut.data[0];
-        gLink.phase = 1;
+        gLink.step = LINK_IDLE;
         break;
-    case 10:
-        gLinkPacketOut.header = 10;
-        gLinkPacketOut.arg = gLinkMessageOut.arg;
+    case LINK_MESSAGE_10:
+        gLinkPacketOut.header = LINK_MESSAGE_10;
+        gLinkPacketOut.argument = gLinkMessageOut.argument;
         for (i = 0; i < 6; i++)
             gLinkPacketOut.data[i] = gLinkMessageOut.data[i];
-        gLink.phase = 1;
+        gLink.step = LINK_IDLE;
         break;
-    case 5:
-        if (cmd == 7) {
-            gLinkPacketOut.header = 6;
-            gLinkPacketOut.arg = gLink.send_counter++;
+    case LINK_SEND:
+        if (command == LINK_NEXT) {
+            gLinkPacketOut.header = LINK_SEND_DATA;
+            gLinkPacketOut.argument = gLink.sent_pieces++;
             if (gLink.send_count - gLink.send_position > 6)
                 n = 6;
             else {
                 n = gLink.send_count - gLink.send_position;
-                gLink.phase = 17;
+                gLink.step = LINK_SENT;
             }
             for (i = 0; i < n; i++)
                 gLinkPacketOut.data[i] = gLink.source[gLink.send_position++];
-        } else if (gLink.send_counter == 0) {
+        } else if (gLink.sent_pieces == 0) {
             gLinkPacketOut.data[1] = (u32)gLink.destination >> 16;
             gLinkPacketOut.data[0] = (u32)gLink.destination;
-            gLinkPacketOut.arg = gLink.send_count;
-            gLinkPacketOut.header = 5;
+            gLinkPacketOut.argument = gLink.send_count;
+            gLinkPacketOut.header = LINK_SEND;
         }
         break;
-    case 8:
-        gLinkPacketOut.arg = gLink.receive_counter;
-        gLinkPacketOut.header = 7;
+    case LINK_RECEIVE:
+        gLinkPacketOut.argument = gLink.received_pieces;
+        gLinkPacketOut.header = LINK_NEXT;
         break;
-    case 12:
+    case LINK_SWAP:
         data_03002B40 = 0;
-        if (cmd != 13 && cmd != 14) {
-            if (gLink.send_counter == 0) {
-                gLinkPacketOut.header = 12;
-                gLinkPacketOut.arg = gLink.send_count;
+        if (command != LINK_SWAP_WAIT && command != LINK_SWAP_DATA) {
+            if (gLink.sent_pieces == 0) {
+                gLinkPacketOut.header = LINK_SWAP;
+                gLinkPacketOut.argument = gLink.send_count;
                 gLinkPacketOut.data[0] = gLink.receive_count;
                 gLinkPacketOut.data[1] = (u32)gLink.destination;
                 gLinkPacketOut.data[2] = (u32)gLink.destination >> 16;
-                gLinkPacketOut.data[3] = (u32)gLink.remote_source;
-                gLinkPacketOut.data[4] = (u32)gLink.remote_source >> 16;
+                gLinkPacketOut.data[3] = (u32)gLink.other_source;
+                gLinkPacketOut.data[4] = (u32)gLink.other_source >> 16;
             }
             break;
         }
         /* The partner answered the header (0x08004864: bls 0x080048B4 into
          * the next case): start sending as in phases 14 and 16. */
         /* fall through */
-    case 14:
-    case 16:
-        if (cmd == 14 || cmd == 20 || cmd == 12 || cmd == 13) {
+    case LINK_SWAP_DATA:
+    case LINK_SWAP_RECEIVED:
+        if (command == LINK_SWAP_DATA || command == LINK_SWAP_SENT || command == LINK_SWAP || command == LINK_SWAP_WAIT) {
             data_03002B40 = 0;
-            gLinkPacketOut.arg = gLink.send_counter++;
+            gLinkPacketOut.argument = gLink.sent_pieces++;
             if (gLink.send_count - gLink.send_position > 6)
                 n = 6;
             else {
                 n = gLink.send_count - gLink.send_position;
                 gLink.repeat =
-                    gLink.receive_chunks + 2 - gLink.receive_counter;
-                gLink.phase = 20;
+                    gLink.receive_pieces + 2 - gLink.received_pieces;
+                gLink.step = LINK_SWAP_SENT;
             }
             for (i = 0; i < n; i++)
                 gLinkPacketOut.data[i] = gLink.source[gLink.send_position++];
@@ -407,21 +363,21 @@ u32 UpdateLink(void)
                 sum += gLinkPacketOut.data[i];
                 sum += gLinkPacketOut.data[i] >> 8;
             }
-            gLinkPacketOut.header = (sum << 8) | 14;
+            gLinkPacketOut.header = (sum << 8) | LINK_SWAP_DATA;
         } else if (data_03002B40++ > 70) {
             data_03002B40 = 0;
             data_03002B64++;
-            gLink.receive_counter = 0;
+            gLink.received_pieces = 0;
             gLink.receive_position = 0;
             gLink.repeat = 0;
-            gLinkPacketOut.header = ((gLink.id & 7) << 5) | 15;
+            gLinkPacketOut.header = ((gLink.id & 7) << 5) | LINK_SWAP_RESTART;
             return 1;
         } else
-            gLinkPacketOut.header = 13;
+            gLinkPacketOut.header = LINK_SWAP_WAIT;
         break;
-    case 15:
+    case LINK_SWAP_RESTART:
         data_03002B40 = 0;
-        gLinkPacketOut.arg = gLink.send_counter++;
+        gLinkPacketOut.argument = gLink.sent_pieces++;
         if (gLink.send_count - gLink.send_position > 6)
             n = 6;
         else {
@@ -431,7 +387,7 @@ u32 UpdateLink(void)
              * send step of phases 14 and 16 without the command test and
              * the repeat count, ending in phase 14.  Harmless: phase 14 sends
              * an empty last chunk in a later frame and then moves to 20. */
-            gLink.phase = 20;
+            gLink.step = LINK_SWAP_SENT;
         }
         for (i = 0; i < n; i++)
             gLinkPacketOut.data[i] = gLink.source[gLink.send_position++];
@@ -440,8 +396,8 @@ u32 UpdateLink(void)
             sum += gLinkPacketOut.data[i];
             sum += gLinkPacketOut.data[i] >> 8;
         }
-        gLinkPacketOut.header = (sum << 8) | 14;
-        gLink.phase = 14;
+        gLinkPacketOut.header = (sum << 8) | LINK_SWAP_DATA;
+        gLink.step = LINK_SWAP_DATA;
         break;
     }
     gLinkPacketOut.header |= (gLink.id & 7) << 5;

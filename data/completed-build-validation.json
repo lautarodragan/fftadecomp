@@ -8,7 +8,7 @@
   "retained_original_bytes": 15425274,
   "compiler_starts": 5607,
   "module_cache_hits": 0,
-  "elapsed_seconds": 710.780181877999,
+  "elapsed_seconds": 555.1797435709959,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -21,7 +21,7 @@
   "source_module_count": 5607,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "1e67820ac5c6c4b6407f7af0c894c665c1702001da841b615d03207e4c0cfa10",
+    "src/completed-index.json": "bda51b0a302cc9c17f050adc9bdb4e1a668e3b7e1e8f733353102eb59eb357fb",
     "config/completed-build.json": "04b4beb62f049d10757521a0073697549dd59fa801d185f253d63333df7f11cd",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
@@ -40,15 +40,15 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "bf7b19c62de7da404e17d9b870c00a8281cdf951",
+    "agbcc_revision": "3bb6b58c417bac4388db5bd86c93d3e0e870735f",
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "bf7b19c62de7da404e17d9b870c00a8281cdf951",
+    "commit": "3bb6b58c417bac4388db5bd86c93d3e0e870735f",
     "path": "data/completed-build-validation.json",
-    "sha256": "1b727107cec629b8937c4378e194510df6826012912542aa8c7299c6817e7f34",
+    "sha256": "5a6bfac852c506753b51712cd48fa552bb6387e17f685f286d86e2b57580da10",
     "source_module_count": 5607,
     "compiled_original_bytes": 1351942
   }

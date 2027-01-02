@@ -1,37 +1,22 @@
-/* 0x0800977C InitializeGame */
-#include "ffta/unsigned_types.h"
-typedef signed int s32;
-typedef void (*ClearBytesFunction)(void *, u32);
-struct InitialRosterDefinition {
-    u8 preceding[0x438];
-    u16 count;
-    u16 alignment;
-    const struct InitialUnitDefinition *records;
-};
-struct InitialUnit {
-    u8 unknown_00[264];
-};
-struct InitialUnitDefinition {
+#include "ffta/types.h"
+#include "game/state.h"
+
+/* A unit as the ROM describes it; ConstructInitialUnit makes a Unit of it. */
+struct UnitDefinition {
     u8 unknown_00[48];
 };
-struct SaveImage {
-    u8 unknown_0000[0x80];
-    struct InitialUnit units[24];
-    u8 unknown_1940[0x1f64 - 0x1940];
-    u32 gold;
-    u8 unknown_1f68[0x2185 - 0x1f68];
-    u8 started;
-    u8 unknown_2186[0x21b4 - 0x2186];
-    u8 enabled[9][2];
-    u8 unknown_21c6[0x2fc0 - 0x21c6];
-    u8 signature[4];
-    u8 unknown_2fc4[0x3ca8 - 0x2fc4];
+struct UnitDefinitions {
+    u8 unknown_000[0x438];
+    u16 first_units;                /* how many are in the clan at the start */
+    u16 unknown_43a;
+    const struct UnitDefinition *units;
 };
-extern struct SaveImage gInitialSaveImage;
-extern u8 gInitialSecondaryRegion[0x4000];
-extern const u8 gDefaultSettings[4];
-extern const struct InitialRosterDefinition gInitialRosterDefinition;
-extern ClearBytesFunction gClearBytes;
+typedef char UnitDefinitionsCheck[((u32)&((struct UnitDefinitions *)0)->units == 0x43C) ? 1 : -1];
+
+extern u8 gSecondSaveArea[0x4000] __asm__("gInitialSecondaryRegion");
+extern const Settings gDefaultSettings;
+extern const struct UnitDefinitions gUnitDefinitions __asm__("gInitialRosterDefinition");
+extern void (*gClearBytes)(void *, u32);
 extern u8 gLoadScreenOrigin;
 extern u8 gOpeningSkipped;
 extern void SetRandomSeed(u32 seed);
@@ -41,38 +26,35 @@ extern void SetDefaultNames(void);
 extern void ConstructInitialUnit(void *destination, const void *source, u8 level);
 extern void InitializeCardTraderLikes(void);
 extern int AddInventoryItem(u16 item, u8 quantity);
-/* Link existing implementations and real objects; no helper bodies or stubs. */
 
-typedef char initial_definition_count_offset[((u32)&((struct InitialRosterDefinition *)0)->count==0x438)?1:-1];
-typedef char initial_definition_records_offset[((u32)&((struct InitialRosterDefinition *)0)->records==0x43c)?1:-1];
-
+/* At power-on, so this is what a new game starts with. */
 void InitializeGame(void)
 {
     s32 i;
     u32 count;
-    const struct InitialUnitDefinition *definitions;
+    const struct UnitDefinition *units;
 
-    gClearBytes(&gInitialSaveImage, sizeof(gInitialSaveImage));
-    gClearBytes(gInitialSecondaryRegion, 0x4000);
+    gClearBytes(&gGame, SAVE_BYTES_SUSPEND);
+    gClearBytes(gSecondSaveArea, 0x4000);
     SetRandomSeed(1);
-    memcpy(gInitialSaveImage.signature, gDefaultSettings, 4);
+    memcpy(&gGame.settings, &gDefaultSettings, 4);
     EnableFixedJobFlags();
     SetDefaultNames();
 
-    count = gInitialRosterDefinition.count;
-    definitions = gInitialRosterDefinition.records;
+    count = gUnitDefinitions.first_units;
+    units = gUnitDefinitions.units;
     for (i = 0; i < count; ++i)
-        ConstructInitialUnit(&gInitialSaveImage.units[i], &definitions[i], 0);
+        ConstructInitialUnit(&gGame.units[i], &units[i], 0);
     InitializeCardTraderLikes();
 
     for (i = 0; i < 9; ++i)
-        gInitialSaveImage.enabled[i][0] = 1;
-    gInitialSaveImage.gold = 5000;
+        gGame.unknown_21b4[i][0] = 1;
+    gGame.gil = 5000;
     AddInventoryItem(362, 10);
     AddInventoryItem(367, 4);
     AddInventoryItem(373, 4);
     AddInventoryItem(375, 2);
     gLoadScreenOrigin = 0;
     gOpeningSkipped = 0;
-    gInitialSaveImage.started = 1;
+    gGame.unknown_2185 = 1;
 }

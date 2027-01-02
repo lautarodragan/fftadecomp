@@ -1,25 +1,20 @@
-/* 0x08009920 SetCursorSpeed */
-typedef unsigned char u8;
-struct CursorKeyState { u8 prefix[10]; u8 initial_delay; u8 repeat_delay; };
-#define CURSOR_KEYS (&gKeys)
-extern struct CursorKeyState gKeys;
+#include "engine/keys.h"
 
-/* Saved Cursor Spd mode selects two ordered key timing bytes. */
-void SetCursorSpeed(u8 mode)
+void SetCursorSpeed(u8 speed)
 {
-    switch (mode) {
+    switch (speed) {
     case 2:
-        CURSOR_KEYS->initial_delay = 25;
-        CURSOR_KEYS->repeat_delay = 8;
+        gKeys.first_delay = 25;
+        gKeys.next_delay = 8;
         break;
     case 1:
-        CURSOR_KEYS->initial_delay = 15;
-        CURSOR_KEYS->repeat_delay = 4;
+        gKeys.first_delay = 15;
+        gKeys.next_delay = 4;
         break;
     case 0:
     default:
-        CURSOR_KEYS->initial_delay = 10;
-        CURSOR_KEYS->repeat_delay = 2;
+        gKeys.first_delay = 10;
+        gKeys.next_delay = 2;
         break;
     }
 }

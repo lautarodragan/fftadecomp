@@ -21,11 +21,11 @@ void FillSaveHeader(u8 slot, Game *game)
     header->hours = game->play_hours;
     header->minutes = game->play_minutes;
     COPY_BYTES(header->clan_name, game->clan_name, 20);
-    level = game->clan_level;
+    level = game->unknown_21b4[0][0];
     header->clan_level = level;
     header->completed_missions = CountCompletedMissions(game);
     header->version = 1;
-    place = GetSavedPlace(game, ((u8 *)game)[0x2182]);
+    place = GetSavedPlace(game, game->unknown_2182[0]);
     header->place = place;
     header->place_high = place >> 16;
 }

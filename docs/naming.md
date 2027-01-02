@@ -164,6 +164,7 @@ Each file used to declare its own struct for the same memory. The shared ones ar
 | [`engine/system.h`](../include/engine/system.h) | `gSystem` |
 | [`graphics/dma.h`](../include/graphics/dma.h) | DMA queue and H-blank DMA |
 | [`graphics/palette_effects.h`](../include/graphics/palette_effects.h) | fades |
+| [`link/link.h`](../include/link/link.h) | `gLink`, `enum LinkStep`, packets |
 | [`sound/sound.h`](../include/sound/sound.h) | music and sounds |
 | [`laws/law.h`](../include/laws/law.h) | `Law`, `LawViolation`, `gLaws`, `gDayLaws` |
 | [`laws/law_window.h`](../include/laws/law_window.h) | the object behind `gLawWindow` |

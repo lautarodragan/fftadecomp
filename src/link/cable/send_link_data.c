@@ -5,48 +5,31 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
 
-struct TransferState
+#include "link/link.h"
+
+extern LinkState gLink;
+
+/* Both sides must be idle. The other side needs no call of its own: the data appears
+ * at destination in its memory. Returns 0 when it cannot start. */
+u32 SendLinkData(const void *source, void *destination, u16 halfwords)
 {
-    u8 unknown_000[2];
-    u8 mode;
-    u8 unknown_003[0x121];
-    u16 status;
-    u8 unknown_126[6];
-    u16 completed;
-    u16 unknown_12E;
-    u16 groups;
-    u16 unknown_132;
-    u16 position;
-    u16 unknown_136;
-    u16 length;
-    u8 unknown_13A[10];
-    const void *source;
-    void *destination;
-};
+    LinkState *link = &gLink;
+    u8 *step = &link->step;
 
-extern struct TransferState gLink;
-
-u32 SendLinkData(const void *source, void *destination, u16 length)
-{
-    struct TransferState *state = &gLink;
-    u8 *phase = (u8 *)&state->status;
-
-    if (state->status != 0x101 || state->mode != 3)
+    if (LINK_STEPS(link) != LINK_BOTH_IDLE || link->connected != LINK_BOTH_ANSWERED)
         return 0;
-
     {
     unsigned int progress = 0;
 
-    *phase = 2;
-    state->source = source;
-    state->destination = destination;
-    state->groups = (length + 5) / 6;
-    state->length = length;
-    state->position = progress;
-    state->completed = progress;
-    *phase = 5;
+    *step = LINK_READY;
+    link->source = (u16 *)source;
+    link->destination = destination;
+    link->send_pieces = (halfwords + 5) / 6;
+    link->send_count = halfwords;
+    link->send_position = progress;
+    link->sent_pieces = progress;
+    *step = LINK_SEND;
     return 1;
     }
 }

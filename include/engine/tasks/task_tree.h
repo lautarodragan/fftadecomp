@@ -1,6 +1,9 @@
 #ifndef TASK_TREE_CORE_H
 #define TASK_TREE_CORE_H
 
+/* The same objects as in engine/tasks.h, with the names of the first reconstruction.
+ * New code should use engine/tasks.h. */
+
 #include "ffta/unsigned_types.h"
 
 typedef struct TaskNode TaskNode;

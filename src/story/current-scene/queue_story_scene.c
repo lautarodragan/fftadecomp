@@ -5,42 +5,49 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+#include "ffta/types.h"
 
+/* Part of gGame: queued_scenes and queue_position. */
 typedef struct {
-    u16 entries[4];
+    u16 scenes[4];
     u8 count;
-} EventQueue;
+} SceneQueue;
+
+/* gGame.story_step, three bytes before the queue. */
+#define STORY_STEP(queue) (((u8 *)(queue))[-3])
+
+enum StoryScene { SCENE_GAME_OVER = 0xAA };
+enum { FLAG_1 = 1, VALUE_8 = 8 };       /* not understood: how the scene ends? */
 
 typedef void (*ClearCallback)(void *destination, u32 size);
 
 extern const ClearCallback gClearBytes[];
-extern EventQueue data_02002194;
+extern SceneQueue gSceneQueue __asm__("data_02002194");
 extern u8 g_state_02000000[];
 
 u8 func_080C9540(u16 bit_index);
 void func_080C9574(u16 bit_index, u16 enabled);
 void func_080C95C0(u16 index, u32 value);
 
-void QueueStoryScene(u16 event)
+void QueueStoryScene(u16 scene)
 {
-    if (event != 0) {
+    if (scene != 0) {
         const ClearCallback *callbacks = gClearBytes;
-        EventQueue *queue = &data_02002194;
+        SceneQueue *queue = &gSceneQueue;
 
-        callbacks[0](queue->entries, sizeof(queue->entries));
+        callbacks[0](queue->scenes, sizeof(queue->scenes));
         queue->count = 1;
-        queue->entries[0] = event;
+        queue->scenes[0] = scene;
 
-        if (event == 0xAA || event == 0xAB)
-            ((u8 *)queue)[-3] = 60;
+        if (scene == SCENE_GAME_OVER || scene == 0xAB)
+            STORY_STEP(queue) = 60;
 
-        switch (event) {
+        switch (scene) {
         case 0xA2:
         case 0xA3:
         case 0xA4:
         case 0xA5:
-            ((u8 *)queue)[-3] = 60;
+            STORY_STEP(queue) = 60;
             func_080C95C0(8, 1);
             func_080C9574(1, 0);
             break;
@@ -49,11 +56,11 @@ void QueueStoryScene(u16 event)
                 func_080C9540(0x371) &&
                 func_080C9540(0x33A)) {
                 func_080C9574(0x265, 1);
-                callbacks[0](queue->entries, sizeof(queue->entries));
+                callbacks[0](queue->scenes, sizeof(queue->scenes));
                 queue->count = 1;
-                queue->entries[0] = 0x96;
+                queue->scenes[0] = 0x96;
                 func_080C9574(0x48C, 1);
-                ((u8 *)queue)[-3] = 55;
+                STORY_STEP(queue) = 55;
                 func_080C9574(1, 1);
                 func_080C95C0(8, 0);
             } else {

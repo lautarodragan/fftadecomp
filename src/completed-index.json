@@ -1523,7 +1523,7 @@
       "original_bytes": 122,
       "kind": "c",
       "source": "src/link/cable/send_link_data.c",
-      "source_sha256": "85458675342132448067e75f21ef429c8a2fcb03dd4c62863c05f31b9b7728ca",
+      "source_sha256": "7b27e5c36f817c7ddaa01a4ada697818bdec4a2990940bb5d8fabca6a5849e5b",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -1565,7 +1565,7 @@
       "original_bytes": 2992,
       "kind": "c",
       "source": "src/link/cable/update_link.c",
-      "source_sha256": "8c8c27f311c104c57c71ef1964cf86d08299a370c122f3e8c3e70e1009d6994b",
+      "source_sha256": "cd1cce953da376750b41d4447de8b325697e22fec70060805f3873feb6fb3623",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -3113,7 +3113,7 @@
       "original_bytes": 500,
       "kind": "c",
       "source": "src/menus/options/get_or_change_option.c",
-      "source_sha256": "7ac5117689cc68b546578fb76ced1db1803f49a98b29abca1e5a73c61c16c84c"
+      "source_sha256": "9ca4b2a7dfa24a3aeeb6e2938539bcb2a0b5c8fcc73a432f945a03c92e99b169"
     },
     {
       "name": "AreBytesDifferent",
@@ -3168,7 +3168,7 @@
       "original_bytes": 268,
       "kind": "c",
       "source": "src/game/initialize_game.c",
-      "source_sha256": "d85764731ec322e66c90d8b0707fe7a218c854df97610930410f36b980cdac8d"
+      "source_sha256": "5d47eacca87efc3b247ec883771ad7bbbe0cb2c90eaf4d5e68fb23d6db937103"
     },
     {
       "name": "ResetPlayTime",
@@ -3210,7 +3210,7 @@
       "original_bytes": 68,
       "kind": "c",
       "source": "src/menus/options/set_cursor_speed.c",
-      "source_sha256": "51261bb87ed677855038e88e7e731c4acf773d10d49fced8615d3f7a7d98ad37"
+      "source_sha256": "3458b0f9eeabede180409e698b18b0faaa4a8fee046731e63effdea2f33cb3b3"
     },
     {
       "name": "StartVBlankJobs",
@@ -3254,7 +3254,7 @@
       "original_bytes": 80,
       "kind": "c",
       "source": "src/game/set_default_names.c",
-      "source_sha256": "37a795c9b0980ba0b489d95198289ae3af68f0dbf8d0bc46e7b893f710ef699c"
+      "source_sha256": "5b3064f759e02bfe3f962ae5222f51876bf16e296b42195af15493fb7b465a61"
     },
     {
       "name": "GetStorySceneInfo",
@@ -3291,7 +3291,7 @@
       "original_bytes": 262,
       "kind": "c",
       "source": "src/story/current-scene/queue_story_scene.c",
-      "source_sha256": "f6c217ca9dc237ea3aaea4a14492976416362cf2990c7840e206fee7d6cfe3f0",
+      "source_sha256": "f60b82371783ed60ccde09da6b10a341164e129b4e66fc07f7db3a6d9c5899af",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -58798,7 +58798,7 @@
       "original_bytes": 896,
       "kind": "c",
       "source": "src/saves/screen/draw_save_info.c",
-      "source_sha256": "91737277c8303103a709f6a4c043e96c156a489f74776bbf6c26b968220bcf6d",
+      "source_sha256": "0e476d595b222acb63c214a070abcd8686c1f9851eb0bf67182320a0471521cb",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -59061,7 +59061,7 @@
       "original_bytes": 180,
       "kind": "c",
       "source": "src/saves/flash/fill_save_header.c",
-      "source_sha256": "678173484e78db7ee4917177baf46e5c74d5755778ed479c4363e47d543e333b"
+      "source_sha256": "03e6e1311cd2a50ddea3316d0bd982d4c2f6385bcf7a90286461901fd5f22877"
     },
     {
       "name": "CountPlayTime",
@@ -74808,7 +74808,7 @@
     },
     {
       "path": "include/engine/tasks/task_tree.h",
-      "sha256": "67bacccca9f31aaa05df257e154e95eb378362e29d6f1c6d8fb379af91252e56"
+      "sha256": "f8a64f90e1ce51d37e5721fe39641e34426d3d4b2446cd48e9ec1f0cc8ea15ea"
     },
     {
       "path": "include/ffta.h",
@@ -74828,7 +74828,7 @@
     },
     {
       "path": "include/game/state.h",
-      "sha256": "33c9ddef9680be382c87e414957a36a6dc93579ad6100cb6e7427d90ebefd59e"
+      "sha256": "b735e2fd931f337d4d2ee08da1bb3b734d92911533ef8204bd79755462de9914"
     },
     {
       "path": "include/game/unit.h",
@@ -75077,6 +75077,10 @@
     {
       "path": "include/libraries/m4a/m4a_internal.h",
       "sha256": "30269c984b92eabe9294078580669ae736d25aeb161c5dc5b156351e4f4ba981"
+    },
+    {
+      "path": "include/link/link.h",
+      "sha256": "0881a5f0eb8096cc9612a90f13ba85668de1396de6f597ffee8d1c4f52992d0d"
     },
     {
       "path": "include/link/packet_send.h",
@@ -78196,7 +78200,7 @@
     },
     {
       "path": "src/game/initialize_game.c",
-      "sha256": "d85764731ec322e66c90d8b0707fe7a218c854df97610930410f36b980cdac8d"
+      "sha256": "5d47eacca87efc3b247ec883771ad7bbbe0cb2c90eaf4d5e68fb23d6db937103"
     },
     {
       "path": "src/game/reset_play_time.c",
@@ -78204,7 +78208,7 @@
     },
     {
       "path": "src/game/set_default_names.c",
-      "sha256": "37a795c9b0980ba0b489d95198289ae3af68f0dbf8d0bc46e7b893f710ef699c"
+      "sha256": "5b3064f759e02bfe3f962ae5222f51876bf16e296b42195af15493fb7b465a61"
     },
     {
       "path": "src/graphics/0800de70.c",
@@ -80784,7 +80788,7 @@
     },
     {
       "path": "src/link/cable/send_link_data.c",
-      "sha256": "85458675342132448067e75f21ef429c8a2fcb03dd4c62863c05f31b9b7728ca"
+      "sha256": "7b27e5c36f817c7ddaa01a4ada697818bdec4a2990940bb5d8fabca6a5849e5b"
     },
     {
       "path": "src/link/cable/send_link_message.c",
@@ -80808,7 +80812,7 @@
     },
     {
       "path": "src/link/cable/update_link.c",
-      "sha256": "8c8c27f311c104c57c71ef1964cf86d08299a370c122f3e8c3e70e1009d6994b"
+      "sha256": "cd1cce953da376750b41d4447de8b325697e22fec70060805f3873feb6fb3623"
     },
     {
       "path": "src/link/sum_bytes.c",
@@ -81536,7 +81540,7 @@
     },
     {
       "path": "src/menus/options/get_or_change_option.c",
-      "sha256": "7ac5117689cc68b546578fb76ced1db1803f49a98b29abca1e5a73c61c16c84c"
+      "sha256": "9ca4b2a7dfa24a3aeeb6e2938539bcb2a0b5c8fcc73a432f945a03c92e99b169"
     },
     {
       "path": "src/menus/options/handle_options_keys.c",
@@ -81564,7 +81568,7 @@
     },
     {
       "path": "src/menus/options/set_cursor_speed.c",
-      "sha256": "51261bb87ed677855038e88e7e731c4acf773d10d49fced8615d3f7a7d98ad37"
+      "sha256": "3458b0f9eeabede180409e698b18b0faaa4a8fee046731e63effdea2f33cb3b3"
     },
     {
       "path": "src/menus/options/show_options_question_window.c",
@@ -82412,7 +82416,7 @@
     },
     {
       "path": "src/saves/flash/fill_save_header.c",
-      "sha256": "678173484e78db7ee4917177baf46e5c74d5755778ed479c4363e47d543e333b"
+      "sha256": "03e6e1311cd2a50ddea3316d0bd982d4c2f6385bcf7a90286461901fd5f22877"
     },
     {
       "path": "src/saves/flash/find_name_number.c",
@@ -82480,7 +82484,7 @@
     },
     {
       "path": "src/saves/screen/draw_save_info.c",
-      "sha256": "91737277c8303103a709f6a4c043e96c156a489f74776bbf6c26b968220bcf6d"
+      "sha256": "0e476d595b222acb63c214a070abcd8686c1f9851eb0bf67182320a0471521cb"
     },
     {
       "path": "src/saves/screen/draw_save_screen_background.c",
@@ -82804,7 +82808,7 @@
     },
     {
       "path": "src/story/current-scene/queue_story_scene.c",
-      "sha256": "f6c217ca9dc237ea3aaea4a14492976416362cf2990c7840e206fee7d6cfe3f0"
+      "sha256": "f60b82371783ed60ccde09da6b10a341164e129b4e66fc07f7db3a6d9c5899af"
     },
     {
       "path": "src/story/current-scene/resolve_battle_result.c",
