@@ -65,6 +65,27 @@ extern TaskNode *PollMotion179(TaskNode *);
 
 u32 AdvanceDefinition179ActionTimeline(TaskNode *,struct SequenceEvent179 *,struct SequenceWork179 *)
     __asm__("OriginalAuthoredSequence_001004B8");
+static inline void SetResourcePhases(u32 mask,u32 value,void **resources)
+{
+    u8 index;
+
+    value&=mask;
+    for(index=0;index<2;index++) {
+        if(resources[index]!=0) SetResourcePhase179(resources[index],value);
+    }
+}
+
+/* The same with a byte flag: both resources follow the timer's low bit. */
+static inline void SetAlternatingPhase(u8 phase,void **resources)
+{
+    u8 index;
+
+    phase&=1;
+    for(index=0;index<2;index++) {
+        if(resources[index]!=0) SetResourcePhase179(resources[index],phase);
+    }
+}
+
 u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *event,
                                      struct SequenceWork179 *work)
 {
@@ -134,34 +155,13 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
         work->stage=CreateStage179((const void *)ADDRESS_0839E888,1,4,0,task);
         event->phase++;
         break;
-    case 260: {
-        register u32 phase __asm__("r6");
-        u32 timer, one;
-        u8 index;
-        register void **resources __asm__("r8");
-        timer=(u32)work->timer-1;
-        work->timer=timer;
-        one=1;
-        /* Materialize the original shared ONE before its working copy.
-         * The working value is copied from this real carrier, then XORed;
-         * the original ONE separately survives for the later AND. */
-        __asm__("" : "+r"(one) : "r"(timer));
-        phase=one;
-        phase^=timer;
-        resources=work->resources;
-        /* Actual pre-mask array address is retained in R8 through the loop.
-         * The ordinary event pointer is not fixed to the frame-pointer R7. */
-        __asm__("" : "+r"(resources) : "r"(phase));
-        phase&=one;
-        for(index=0;index<=1;index++) {
-            void *resource=resources[index];
-            if(resource!=0) SetResourcePhase179(resource,phase);
-        }
+    case 260:
+        work->timer--;
+        SetAlternatingPhase(!(work->timer&1),work->resources);
         if(work->timer!=0) break;
         work->timer=18;
         event->phase++;
         break;
-    }
     case 261:
         work->timer--;
         if(work->timer!=0) break;
@@ -169,25 +169,12 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
         event->phase++;
         break;
     case 262: {
-        u32 phase, timer;
-        u8 index;
-        void **scan_resources;
-        void **release_resources;
+        u32 timer;
         timer=(u32)work->timer-1;
         work->timer=timer;
-        phase=1;
-        scan_resources=work->resources;
-        phase&=timer;
-        index=0;
-        release_resources=scan_resources;
-        /* Original 10074A/752 has a scan base and a separately retained
-         * release consumer before the loop.  Both are initialized real
-         * addresses; the empty annotation emits no instruction. */
-        for(;index<=1;index++) {
-            if(scan_resources[index]!=0) SetResourcePhase179(scan_resources[index],phase);
-        }
+        SetResourcePhases(1,timer,work->resources);
         if(work->timer!=0) break;
-        ReleaseResources179(release_resources,2);
+        ReleaseResources179(work->resources,2);
         event->phase++;
         break;
     }
@@ -211,8 +198,6 @@ u32 AdvanceDefinition179ActionTimeline(TaskNode *task,struct SequenceEvent179 *e
     }
     return 0;
 }
-
-
 
 /* The registered native envelope owns two trailing zero alignment bytes.
  * This directive supplies data alignment only, outside the 822-byte FUNC. */

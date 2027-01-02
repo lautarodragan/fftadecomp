@@ -23,62 +23,27 @@ static inline void DecodeMovementStep(s32 direction, s8 *x, s8 *y)
     default: *x = 0; *y = 0; break;
     }
 }
+/* One step toward the target, stopping on it. */
 static inline s32 SelectMovementCoordinate(s32 current, s32 target,
-                                          s32 proposal)
+                                          s32 speed, s32 direction)
 {
-    s32 selected;
-    if (target < current) {
-        selected = proposal;
-        if (target < selected)
-            goto selected_coordinate;
-    }
-    selected = target;
-    if (selected <= current)
-        goto selected_coordinate;
-    if (selected <= proposal)
-        goto selected_coordinate;
-    selected = proposal;
-selected_coordinate:
-    return selected;
+    s32 proposal = current + direction * speed;
+
+    if (target < current && target < proposal)
+        return proposal;
+    if (target > current && target > proposal)
+        return proposal;
+    return target;
 }
-static inline s32 SelectFirstMovementCoordinate(s32 current, s32 target,
-                                          s32 proposal)
-{
-    s32 selected;
-    if (target < current) {
-        selected = proposal;
-        /* The first-axis CMP consumes the initialized selected r1 alias. */
-        __asm__("" : "+r" (selected));
-        if (target < selected)
-            goto selected_coordinate;
-    }
-    selected = target;
-    __asm__("" : "+r" (selected));
-    if (selected <= current)
-        goto selected_coordinate;
-    if (selected <= proposal)
-        goto selected_coordinate;
-    selected = proposal;
-selected_coordinate:
-    return selected;
-}
-/* Reached coordinates advance the stored halfword once and complete this call. */
 u32 AdvanceBattleRecordTowardTarget(struct MovementRecord *record)
 {
     s8 dx, dy;
-    s32 current, target, speed, proposal;
-    s32 direction = (s8)record->direction;
-    DecodeMovementStep(direction, &dx, &dy);
-    current = record->node->x;
-    target = record->target_x;
-    speed = record->speed;
-    proposal = current + dx * speed;
-    record->node->x = SelectFirstMovementCoordinate(current, target, proposal);
-    current = record->node->y;
-    target = record->target_y;
-    speed = record->speed;
-    proposal = current + dy * speed;
-    record->node->y = SelectMovementCoordinate(current, target, proposal);
+
+    DecodeMovementStep((s8)record->direction, &dx, &dy);
+    record->node->x = SelectMovementCoordinate(record->node->x, record->target_x,
+                                               record->speed, dx);
+    record->node->y = SelectMovementCoordinate(record->node->y, record->target_y,
+                                               record->speed, dy);
     if (record->node->x == record->target_x &&
         record->node->y == record->target_y) {
         ++record->completed_steps;

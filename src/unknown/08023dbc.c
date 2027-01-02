@@ -1,6 +1,7 @@
 #include "ffta/unsigned_types.h"
 struct InputSnapshot { u16 held, pressed, repeated; };
-struct MissionMenu { u8 unknown_00[92]; u8 *dialog; };
+struct Dialog { u8 state, flags; };
+struct MissionMenu { u8 unknown_00[92]; struct Dialog *dialog; };
 struct MissionChoice { u8 unknown_00[16]; u8 selected, count; };
 extern struct InputSnapshot KeyState;
 extern struct MissionMenu MissionMenu;
@@ -10,69 +11,48 @@ extern void RequestFixedDefinition(u32);
 extern void ResetDialogTextState(void);
 extern void RenderDialogRecord(u32, u32);
 u32 HandleMissionChoiceInput(void) __asm__("CoreFrontier_00023DBC");
+/* Every branch has its own return: the compiler then keeps the two equal
+ * dialog updates apart. */
 u32 HandleMissionChoiceInput(void)
 {
     u32 changed=0;
-    u32 pressed=KeyState.pressed;
-    u16 decrement_snapshot=pressed;
-    u8 *dialog;
-    u32 confirmed;
-    dialog=MissionMenu.dialog;
+    u16 pressed=KeyState.pressed;
+    struct Dialog *dialog=MissionMenu.dialog;
+
     if (pressed&2) {
         RequestDefinitionRoute(1,105);
         ResetDialogTextState();
-        dialog[0]=0;
-        {
-            u32 old_flags=dialog[1];
-            u32 result_flags=1;
-            result_flags|=old_flags;
-            dialog[1]=result_flags;
-        }
-        goto handled;
-    }
-    confirmed=pressed&1;
-    if (confirmed) {
+        dialog->state=0;
+        dialog->flags|=1;
+        return 1;
+    } else if (pressed&1) {
         RequestFixedDefinition(100);
         ResetDialogTextState();
-        dialog[0]=0;
-        {
-            u32 old_flags=dialog[1];
-            u32 result_flags=1;
-            __asm__("" : "+r"(result_flags) : "r"(old_flags));
-            result_flags|=old_flags;
-            __asm__("" : "+r"(result_flags));
-            dialog[1]=result_flags;
+        dialog->state=0;
+        dialog->flags|=1;
+        return 1;
+    } else {
+        if (pressed&16) {
+            if (MissionChoice.count==1) return 0;
+            changed=1;
+            if (MissionChoice.selected<MissionChoice.count-1)
+                MissionChoice.selected++;
+            else
+                MissionChoice.selected=0;
+        } else if (pressed&32) {
+            if (MissionChoice.count==1) return 0;
+            changed=1;
+            if (MissionChoice.selected!=0)
+                MissionChoice.selected--;
+            else
+                MissionChoice.selected=MissionChoice.count-1;
         }
-        goto handled;
+        if (changed) {
+            RequestFixedDefinition(109);
+            ResetDialogTextState();
+            RenderDialogRecord(9,MissionChoice.selected);
+            return 1;
+        }
     }
-    if (pressed&16) {
-        u32 selected;
-        if (MissionChoice.count==1) return 0;
-        changed=1;
-        selected=MissionChoice.selected;
-        if ((int)selected < MissionChoice.count-1)
-            MissionChoice.selected=selected+1;
-        else
-            MissionChoice.selected=confirmed;
-    } else if ((decrement_snapshot &=32)) {
-        struct MissionChoice *choice=&MissionChoice;
-        int count;
-        u32 selected;
-        __asm__("" : "+r"(choice));
-        count=choice->count;
-        if (count==1) return 0;
-        changed=1;
-        selected=choice->selected;
-        if (selected)
-            selected--;
-        else
-            selected=count-1;
-        choice->selected=selected;
-    }
-    if (!changed) return 0;
-    RequestFixedDefinition(109);
-    ResetDialogTextState();
-    RenderDialogRecord(9,MissionChoice.selected);
-handled:
-    return 1;
+    return 0;
 }

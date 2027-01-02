@@ -1,25 +1,27 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-extern u8 gSavedImage[];
+#include "ffta/unsigned_types.h"
 
-void SetMissionItemOccupancy(unsigned occupied,unsigned index_word)
+/* The 64-entry item table of src/unknown/08038564.c and 080385a8.c. */
+struct ItemSlot {
+    u8 item;
+    u8 unknown01;
+    u16 count;
+};
+
+struct ItemSlotState {
+    u8 unknown0000[0x2b08];
+    struct ItemSlot slots[64];
+};
+
+extern struct ItemSlotState gSavedImage;
+
+/* Exchange one slot's item: store the new one and return the old one. The
+ * caller in src/inventory/0804afe0.c writes the result back to the record it
+ * took the new item from, like its twin ExchangePendingIdentifier
+ * (src/unknown/0803865c.c). */
+u16 SetMissionItemOccupancy(u16 item, u16 index)
 {
-    register unsigned value __asm__("r2")=occupied;
-    u8 *address;
-    u8 *saved_image_base;
-    unsigned shifted_index;
-    u8 previous;
-    shifted_index=index_word<<16;
-    saved_image_base=gSavedImage;
-    /* The real displaced word is still live when the actual saved-image base
-     * is materialized; its lower shift is consumed by the following address. */
-    /* Native evolves the byte displacement into a working address word before
-     * its actual byte-pointer consumption. Keep this destructive association. */
-    shifted_index>>=14;
-    shifted_index+=(unsigned)saved_image_base;
-    address=(u8 *)shifted_index;
-    address+=0x2b08;
-    previous=*address;
-    __asm__ volatile("" : : "r"(previous));
-    *address=value;
+    u16 old = gSavedImage.slots[index].item;
+
+    gSavedImage.slots[index].item = item;
+    return old;
 }

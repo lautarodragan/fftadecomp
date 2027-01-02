@@ -1,54 +1,43 @@
 #include "ffta/unsigned_types.h"
-enum {
-    INTERLEAVE_PLANE_HALFWORD_COUNT = 160,
-    INTERLEAVE_BYTE_MASK = 0xFF,
+
+typedef signed short s16;
+
+enum { INTERLEAVE_PLANE_HALFWORD_COUNT = 160 };
+
+/* Two planes of 160 halfwords, read one halfword at a time. */
+struct HalfwordPlanes {
+    s16 first[INTERLEAVE_PLANE_HALFWORD_COUNT];
+    s16 second[INTERLEAVE_PLANE_HALFWORD_COUNT];
 };
 
-struct __attribute__((packed)) InterleavedPlanePairBytesView {
-    unsigned int first_low : 8;
-    unsigned int first_high : 8;
-    unsigned int second_low : 8;
-    unsigned int second_high : 8;
+struct InterleavedBytes {
+    volatile u8 first_low : 8;
+    volatile u8 first_high : 8;
+    volatile u8 second_low : 8;
+    volatile u8 second_high : 8;
 };
 
-void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *interleaved_output) __asm__("Buffer55_0000DE70");
+/* The two bytes of a halfword are stored separately. */
+#define WRITE_HALFWORD(low_field, high_field, source) { \
+    u16 value = (source); \
+    u32 low, high; \
+ \
+    low = value & 0xff; \
+    (low_field) = low; \
+    high = value >> 8; \
+    (high_field) = high; \
+}
 
-void Interleave160HalfwordPlanePairs(const u16 *planes, volatile unsigned char *interleaved_output)
+void Interleave160HalfwordPlanePairs(const volatile struct HalfwordPlanes *planes,
+                                     struct InterleavedBytes *output) __asm__("Buffer55_0000DE70");
+
+void Interleave160HalfwordPlanePairs(const volatile struct HalfwordPlanes *planes,
+                                     struct InterleavedBytes *output)
 {
-    const u16 *first_plane = planes;
-    volatile unsigned char *destination = interleaved_output;
-    unsigned char pair_index = 0;
-    unsigned int byte_mask = INTERLEAVE_BYTE_MASK;
-    const u16 *second_plane;
-    second_plane = first_plane + INTERLEAVE_PLANE_HALFWORD_COUNT;
-    do {
-        unsigned int plane_byte_offset = (unsigned int)pair_index * 2;
-        unsigned int source_byte_address = (unsigned int)first_plane + plane_byte_offset;
-        unsigned int halfword_value = *(const u16 *)source_byte_address;
-        register unsigned int high_byte_working asm("r2") = halfword_value << 16;
-        register unsigned int low_byte_working asm("r0");
-        low_byte_working = byte_mask;
-        low_byte_working &= halfword_value;
-        asm("" : : "r" (low_byte_working));
-        (void)destination[0];
-        destination[0] = low_byte_working;
-        high_byte_working >>= 24;
-        (void)destination[1];
-        destination[1] = high_byte_working;
+    u8 i;
 
-        halfword_value = second_plane[pair_index];
-        high_byte_working = halfword_value << 16;
-        low_byte_working = byte_mask;
-        asm("" : "+r" (low_byte_working) : "r" (halfword_value));
-        low_byte_working &= halfword_value;
-        asm("" : : "r" (low_byte_working));
-        (void)destination[2];
-        destination[2] = low_byte_working;
-        high_byte_working >>= 24;
-        (void)destination[3];
-        destination[3] = high_byte_working;
-
-        pair_index++;
-        destination += 4;
-    } while (pair_index <= INTERLEAVE_PLANE_HALFWORD_COUNT - 1);
+    for (i = 0; i < INTERLEAVE_PLANE_HALFWORD_COUNT; i++, output++) {
+        WRITE_HALFWORD(output->first_low, output->first_high, planes->first[i]);
+        WRITE_HALFWORD(output->second_low, output->second_high, planes->second[i]);
+    }
 }

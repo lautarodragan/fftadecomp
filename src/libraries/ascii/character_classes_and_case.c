@@ -61,31 +61,27 @@ int IsAsciiPrintable(int value)
     return 0;
 }
 #elif defined(CLASS_NONLETTER_NONCONTROL)
+static inline u8 IsLetter(u8 character)
+{
+    if ((u8)(character - 'a') <= 25 || (u8)(character - 'A') <= 25)
+        return 1;
+    else
+        return 0;
+}
+
+static inline u8 IsControl(u8 character)
+{
+    if (character <= 0x1f || character == 0x7f)
+        return 1;
+    else
+        return 0;
+}
+
 int IsAsciiNonLetterNonControl(int value)
 {
     u8 character = (u8)value;
-    register int predicate __asm__("r0");
-
-    if ((u8)(character - 'a') <= 25 || (u8)(character - 'A') <= 25)
-        predicate = 1;
-    else
-        predicate = 0;
-    /* Keep the two materialized booleans in the retail result register. */
-    __asm__ volatile("" : "+r" (predicate));
-    if (predicate != 0)
-        goto reject;
-
-    if (character <= 0x1f || character == 0x7f)
-        predicate = 1;
-    else
-        predicate = 0;
-    __asm__ volatile("" : "+r" (predicate));
-    if (predicate == 0)
-        goto accept;
-
-reject:
-    return 0;
-accept:
+    if (IsLetter(character) || IsControl(character))
+        return 0;
     return 1;
 }
 #elif defined(CLASS_WHITESPACE)
@@ -118,12 +114,8 @@ int ToAsciiLowercase(int value)
 int ToAsciiUppercase(int value)
 {
     u8 character = (u8)value;
-    register u8 result __asm__("r2") = character;
-    /* Preserve retail's r2 result before forming the range check in r0. */
-    __asm__ volatile("" : "+r" (result));
-    if ((u8)(character - 'a') <= 25) {
-        result = character - ('a' - 'A');
-    }
+    u8 result = (u8)(character - 'a') <= 25 ? character - ('a' - 'A') : character;
+
     return result;
 }
 #else

@@ -1,3 +1,5 @@
+#define Z
+
 #include "ffta/unsigned_types.h"
 struct InputSnapshot { u16 held, pressed, repeated; };
 struct ChoiceState { void *owner; u16 flags, current; u8 mode, continuation; u16 choice; };
@@ -10,89 +12,55 @@ extern void ResetDialogTextState(void);
 extern void RenderDialogRecord(u32, u32);
 
 u32 ProcessChoiceInput(struct ChoiceState *) __asm__("RemainingCore48_00066AD0");
+/* Every branch has its own return: the compiler then keeps the two equal
+ * flag updates apart. */
 u32 ProcessChoiceInput(struct ChoiceState *state)
 {
     u32 changed = 0;
-    u32 pressed;
-    u16 decrement_snapshot;
-    u32 confirmed;
-    pressed = KeyState.pressed;
-    decrement_snapshot = pressed;
+    u16 pressed = KeyState.pressed;
+
     if (pressed & 2) {
-        u32 old_flags;
-        register u32 result_flags __asm__("r0");
         if (state->mode != 10)
             RequestDefinitionRoute(1, 105);
         ResetDialogTextState();
-        state->continuation = changed;
+        state->continuation = 0;
         state->choice = 0xFFFF;
-        if (state->mode == 10) {
-            register u32 mode_mask __asm__("r2");
-            old_flags = state->flags;
-            mode_mask = 256;
-            __asm__("" : "+r"(mode_mask) : "r"(old_flags));
-            result_flags = mode_mask;
-        } else {
-            old_flags = state->flags;
-            result_flags = 64;
-        }
-        /* B preserves the old halfword while the mask is the OR destination. */
-        result_flags |= old_flags;
-        state->flags = result_flags;
-        goto handled;
-    }
-    confirmed = pressed & 1;
-    if (confirmed) {
-        u32 result_flags;
-        register u32 mode_mask __asm__("r1");
+        if (state->mode == 10)
+            state->flags |= 256;
+        else
+            state->flags |= 64;
+        return 1;
+    } else if (pressed & 1) {
         if (state->mode != 10)
             RequestFixedDefinition(100);
         ResetDialogTextState();
-        state->continuation = changed;
-        /* This actual initialized R1 zero precedes the choice halfword write. */
-        mode_mask = 0;
-        __asm__ __volatile__("" : "+r"(mode_mask));
+        state->continuation = 0;
         state->choice = 0xFFFE;
-        if (state->mode == 10) {
-            register u32 wide_mask __asm__("r2");
-            result_flags = state->flags;
-            wide_mask = 256;
-            __asm__("" : "+r"(wide_mask) : "r"(result_flags));
-            mode_mask = wide_mask;
-        } else {
-            result_flags = state->flags;
-            mode_mask = 64;
-        }
-        /* A instead destructively updates the actual loaded flag halfword. */
-        result_flags |= mode_mask;
-        __asm__("" : "+r"(result_flags));
-        state->flags = result_flags;
-        goto handled;
-    }
-    if (pressed & 16) {
-        u32 selected;
-        changed = 1;
-        selected = ChoiceView.selected;
-        if ((int)selected < (int)ChoiceView.count - 1)
-            ChoiceView.selected = selected + 1;
+        if (state->mode == 10)
+            state->flags |= 256;
         else
-            ChoiceView.selected = confirmed;
-    } else if ((decrement_snapshot &= 32)) {
-        struct ChoiceView *view;
-        u32 selected;
-        changed = 1;
-        view = &ChoiceView;
-        selected = view->selected;
-        if (!selected)
-            selected = view->count;
-        selected--;
-        view->selected = selected;
+            state->flags |= 64;
+        return 1;
+    } else {
+        if (pressed & 16) {
+            changed = 1;
+            if (ChoiceView.selected < ChoiceView.count - 1)
+                ChoiceView.selected++;
+            else
+                ChoiceView.selected = 0;
+        } else if (pressed & 32) {
+            changed = 1;
+            if (ChoiceView.selected == 0)
+                ChoiceView.selected = ChoiceView.count - 1;
+            else
+                ChoiceView.selected--;
+        }
+        if (changed) {
+            RequestFixedDefinition(109);
+            ResetDialogTextState();
+            RenderDialogRecord(9, ChoiceView.selected);
+            return 1;
+        }
     }
-    if (!changed)
-        return 0;
-    RequestFixedDefinition(109);
-    ResetDialogTextState();
-    RenderDialogRecord(9, ChoiceView.selected);
-handled:
-    return 1;
+    return 0;
 }

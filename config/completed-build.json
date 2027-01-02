@@ -144704,7 +144704,7 @@
     },
     {
       "name": "CompilerDivideZeroHook",
-      "kind": "c",
+      "kind": "mixed",
       "offset": 1320780,
       "size": 2,
       "compiler_flags": [
@@ -144716,6 +144716,13 @@
       "vendor_repository": "https://github.com/pret/agbcc.git",
       "vendor_revision": "da598c1d918402c42c0c0d7128ba14567f3175e9",
       "external_symbols": true,
+      "instructions_bytes": 2,
+      "inline_assembly_bytes": 2,
+      "component": "system",
+      "assembly_ratio_exception": {
+        "class": "low_level_engine",
+        "reason": "libgcc lib1funcs __div0, the divide-by-zero hook of the four division routines; its original is the hand-written `mov pc, lr`, a return no compiled function uses."
+      },
       "trailing_alignment_bytes": 2,
       "functions": [
         {

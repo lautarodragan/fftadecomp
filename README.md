@@ -38,14 +38,14 @@ integrated build are listed in [unmatched C candidates](undone/index.json)
 | Known original code | Modules | Bytes | Share |
 | --- | ---: | ---: | ---: |
 | **Exact, recovered as C (all three rows below)** | 5,603 | 1,349,394 | 99.784% |
-| Plain C: no register pins, barriers or asm statements | 5,510 | 1,318,140 | 97.473% |
-| C with register pins or empty asm barriers | 46 | 24,228 | 1.792% |
-| C mixed with inline asm instructions | 47 | 7,026 | 0.520% |
+| Plain C: no register pins, barriers or asm statements | 5,536 | 1,321,884 | 97.749% |
+| C with register pins or empty asm barriers | 19 | 20,482 | 1.515% |
+| C mixed with inline asm instructions | 48 | 7,028 | 0.520% |
 | Exact, original library assembly (not counted as C) | 4 | 2,548 | 0.188% |
 | Not built | | 376 | 0.028% |
 | **Total** | 5,607 | 1,352,318 | 100% |
 
-Of the inline-asm row, 46 modules (1,572 B: BIOS SWI wrappers, libgcc
+Of the inline-asm row, 47 modules (1,574 B: BIOS SWI wrappers, libgcc
 routines and sound-driver handlers with a private call ABI) have no C form; each
 records an `assembly_ratio_exception` in the build manifest.
 <!-- source-purity:end -->

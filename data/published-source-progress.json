@@ -1,6 +1,6 @@
 {
   "schema": "published-source-progress-v1",
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "scope": "Known original function envelopes, including internal literals/alignment; resources excluded. Published verified source spans extend this historical catalogue when outside it. Not whole-game content completion.",
   "published_original_bytes": 1349394,
   "original_assembly_bytes": 2548,
@@ -15,8 +15,8 @@
   "upstream_import_original_bytes": 813276,
   "denominator_id": "cbc9f638d203c9d61dd94125f292882b2af6a28f609441bae3c73d22bc188073",
   "inputs": {
-    "src/completed-index.json": "f98380b136b36bea0ad76949d6e1ff9404e49832054b3991fd4c23e4549bc2eb",
-    "data/completed-build-validation.json": "b7ec25cb947b4997dd361df88f44a85ab0c900092dc49d634d7db79bc23d4955",
+    "src/completed-index.json": "45061a12e8708c74f2b45b41f66910dd381a7879bf700476cd1e97162ce37288",
+    "data/completed-build-validation.json": "803e1753c0884a78015fea59c9a104e419c4ac5a85936171be31cb348e086f68",
     "data/original-code-catalogue.json": "c85b70cdc69a362755245d72b6f5f375ea8b2f9ad4d3643227a0b23ab468c795"
   }
 }

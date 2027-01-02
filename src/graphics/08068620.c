@@ -1,42 +1,39 @@
-#include "graphics/strided_rows.h"
-struct StridedHalfwordRowsView {
-    unsigned char unknown00[8];
-    unsigned char *destination;
-    unsigned char unknown0c[6];
-    unsigned char halfword_count;
-};
-extern void BiosCpuSetHalfwordView(const void *source, void *destination, unsigned int control) __asm__("RetailCall_0814186c");
+#include "ffta/unsigned_types.h"
 
-/* Clear eight rows at a fixed byte stride. The halfword count is reloaded
- * for each BIOS call; keep the original zero slot and register constraints. */
+struct StridedRows {
+    u8 unknown00[8];
+    u8 *destination;
+    u8 unknown0c[6];
+    u8 halfword_count;
+};
+
+struct StridedRowsContext {
+    u8 unknown00[80];
+    struct StridedRows rows;
+};
+
+extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("RetailCall_0814186c");
+
 enum {
-    STRIDED_ROWS_CONTEXT_OFFSET = 80,
-    STRIDED_CLEAR_ROW_COUNT = 8,
-    STRIDED_CLEAR_BYTE_STRIDE = 64,
-    BIOS_CPU_SET_SOURCE_FIXED = 0x01000000
+    ROW_COUNT = 8,
+    ROW_STRIDE = 64,
+    CPU_SET_SOURCE_FIXED = 0x01000000
 };
 
+void ClearEightStridedHalfwordRows(struct StridedRowsContext *context) __asm__("RemainingCore48_00068620");
 
-void ClearEightStridedHalfwordRows(void *context)
+/* Clear eight rows at a fixed byte stride. The halfword count is read again
+ * for each BIOS call. */
+void ClearEightStridedHalfwordRows(struct StridedRowsContext *context)
 {
-    struct StridedHalfwordRowsView *transfer = (struct StridedHalfwordRowsView *)((char *)context + STRIDED_ROWS_CONTEXT_OFFSET);
-    unsigned char *destination;
-    u16 zero;
-    u16 *scratch = &zero;
-    int remaining;
-    unsigned int zero_value;
-    destination = transfer->destination;
-    asm("" : "+r" (scratch));
-    remaining = STRIDED_CLEAR_ROW_COUNT - 1;
-    zero_value = 0;
-    for (; remaining >= 0; remaining--) {
-        unsigned int control;
-        unsigned int fill_bit;
-        *scratch = zero_value;
-        control = transfer->halfword_count;
-        fill_bit = BIOS_CPU_SET_SOURCE_FIXED;
-        asm("" : "+r" (fill_bit) : "r" (control));
-        BiosCpuSetHalfwordView(&zero, destination, control | fill_bit);
-        destination += STRIDED_CLEAR_BYTE_STRIDE;
+    struct StridedRows *rows = &context->rows;
+    u8 *destination = rows->destination;
+    int row;
+
+    for (row = 0; row < ROW_COUNT; row++) {
+        volatile u16 zero = 0;
+
+        BiosCpuSet((const void *)&zero, destination, rows->halfword_count | CPU_SET_SOURCE_FIXED);
+        destination += ROW_STRIDE;
     }
 }
