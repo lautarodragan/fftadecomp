@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5505,
-      "bytes": 1314746
+      "modules": 5510,
+      "bytes": 1318140
     },
     "constrained": {
-      "modules": 51,
-      "bytes": 27622
+      "modules": 46,
+      "bytes": 24228
     },
     "inline_asm": {
       "modules": 47,
@@ -40,7 +40,6 @@
     "src/graphics/display/0813f438.c",
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
-    "src/jobs/08026d44.c",
     "src/libraries/ascii/character_classes_and_case.c",
     "src/menus/08054314.c",
     "src/menus/08135b40.c",
@@ -58,16 +57,12 @@
     "src/unknown/08035d00.c",
     "src/unknown/08038524.c",
     "src/unknown/08066ad0.c",
-    "src/unknown/080725b8.c",
-    "src/unknown/0807dc24.c",
     "src/unknown/08085820.c",
     "src/unknown/0808c630.c",
     "src/unknown/0809b6d0.c",
     "src/unknown/080a39f8.c",
-    "src/unknown/080e4cf4.c",
     "src/unknown/081004b8.c",
     "src/unknown/08122b50.c",
-    "src/unknown/081242a0.c",
     "src/unknown/0813c0ec.c"
   ],
   "inline_asm_sources": [
