@@ -3,7 +3,7 @@
 <!-- rewritten-note -->
 The tables below are the 2026-12-30 census. Since then most of the pinned
 sources were rewritten as plain C (patterns.md, "Pinned sources back to plain
-C"): 71 modules (34,578 bytes) still carry a pin or an empty barrier.
+C"): 69 modules (34,022 bytes) still carry a pin or an empty barrier.
 `python3 tools/source_purity.py --list constrained` lists them, and
 `python3 tools/minimize_pins.py --census` recounts their sites into
 data/pin-census.json.

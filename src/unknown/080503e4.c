@@ -1,8 +1,49 @@
-#define ADDRESS_083937BE 0x083937BE
-#define ADDRESS_083937C6 0x083937C6
-#define ADDRESS_0851BA52 0x0851BA52
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
 
-typedef unsigned char u8;typedef unsigned short u16;typedef short s16;
-#define P(p,n) (*(u8**)((p)+(n)))
-extern void init1(void*);extern void init2(void*);extern void clear(void*);extern void init3(void*);extern unsigned cell(unsigned,unsigned,unsigned);extern void digits(void*,unsigned);extern void widget(void*,void*,unsigned,int);
-void CoreRegion_000503E4(u8 *p){u8 *surface=p+72;u16 *dst;init1(p);init2(p);clear(surface);init3(p);{register int start __asm__("r4")=(int)P(surface,8)+42;int tile;int value;value=(s16)0xC087;tile=(int)P(surface,8)+46;do{*(u16*)tile=value;value--;tile-=2;}while(tile>=start);}{unsigned offset=2*(u16)cell(20,1,32);register u8 *base __asm__("r1")=P(surface,8);dst=(u16*)(base+offset);}digits(dst,P(p,0)[0x560]+1);dst+=2;*dst=0xC088;dst++;digits(dst,P(p,0)[0x561]);{u8 *control=p+156;void *name=(void*)ADDRESS_0851BA52;u8 *root;unsigned x;int y;root=P(p,0);x=root[0x562]*32+16;y=(int)(((unsigned)root[0x563]<<21)+0x00440000)>>16;widget(control,name,x,y);}widget(p+172,(void*)ADDRESS_083937BE,212,24);widget(p+188,(void*)ADDRESS_083937C6,28,24);p[11]=1;}
+struct StageRoot { u8 unknown_000[0x560]; u8 chapter; u8 total; u8 cursor_x; u8 cursor_y; };
+struct StageSurface { u8 unknown_00[8]; u16 *tilemap; u8 unknown_0c[72]; };
+struct StageWidget { u8 unknown_00[16]; };
+struct StagePanel {
+    struct StageRoot *root;
+    u8 unknown_04[7];
+    u8 ready;
+    u8 unknown_0c[60];
+    struct StageSurface surface;
+    struct StageWidget cursor;
+    struct StageWidget right_arrow;
+    struct StageWidget left_arrow;
+};
+
+extern void init1(void *);
+extern void init2(void *);
+extern void clear(void *);
+extern void init3(void *);
+extern unsigned cell(unsigned, unsigned, unsigned);
+extern void digits(void *, unsigned);
+extern void widget(void *, void *, unsigned, int);
+
+void CoreRegion_000503E4(struct StagePanel *panel)
+{
+    struct StageSurface *surface = &panel->surface;
+    u16 *tile;
+    int i;
+
+    init1(panel);
+    init2(panel);
+    clear(surface);
+    init3(panel);
+    tile = surface->tilemap + 21;
+    for (i = 0; i <= 2; i++)
+        tile[i] = 0xC085 + i;
+    tile = surface->tilemap + (u16)cell(20, 1, 32);
+    digits(tile, panel->root->chapter + 1);
+    tile += 2;
+    *tile++ = 0xC088;
+    digits(tile, panel->root->total);
+    widget(&panel->cursor, (void *)0x0851BA52, panel->root->cursor_x * 32 + 16, (s16)(panel->root->cursor_y * 32 + 68));
+    widget(&panel->right_arrow, (void *)0x083937BE, 212, 24);
+    widget(&panel->left_arrow, (void *)0x083937C6, 28, 24);
+    panel->ready = 1;
+}

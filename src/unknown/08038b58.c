@@ -1,11 +1,4 @@
-#define ADDRESS_03002810 0x03002810
-#define ADDRESS_03000940 0x03000940
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-
+#include "abi/upstream/shubshub/pin-f6df61ff/control_flags.h"
 /* Observed prefix only; padding is not a claim of the complete record size. */
 struct MotionView {
     u8 flags;
@@ -23,10 +16,8 @@ struct OwnerView {
     u32 reserved0;
     struct MotionView *record;
 };
-extern int RetailCall_081426b8(int numerator, int denominator);
 
 extern struct OwnerView *data_03002810;
-extern volatile u16 data_03000940[];
 #define OWNER data_03002810
 
 void CoreRegion_00038B58(void)
@@ -96,6 +87,6 @@ void CoreRegion_00038B58(void)
         OWNER->record->current = 192;
         OWNER->record->remaining = 0;
     }
-    data_03000940[6] = OWNER->record->current;
-    data_03000940[8] = OWNER->record->current;
+    g_control_flags_03000940.bg0vofs = OWNER->record->current;
+    g_control_flags_03000940.bg1vofs = OWNER->record->current;
 }

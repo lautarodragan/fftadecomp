@@ -990,3 +990,8 @@ by struct fields, array indexing, early returns and one complete body per
 - An update chain `low = x & 0xff; store; high = x >> 8; store` with u32 temporaries keeps the mask and the order; direct bitfield stores drop the mask (0x0800C720).
 - `largest = ABS(x)` and `largest = ABS(y)` in the two arms (jump2 merges the tails) gives the allocation that a shared "chosen" local does not (0x0809CAF4).
 - `a = b = 0` for two fields of one record reads the record pointer once; two statements read it twice.
+- Describe the record as structs and index the array through the record itself (`record->objects[view].x`), without an element pointer: the address arithmetic of 0x080A9D18 falls out.
+- A local pointer to a sub-record (`header = &state->header`) made at function entry explains an address computed before the first branch (0x080273DC).
+- Registers of the display shadow: use the shared volatile bitfield header (abi/.../control_flags.h); every halfword and byte store then loads the same member first.
+- One function-scope local reused by two exclusive blocks (`weight` in 0x080BB5C4) allocates differently from two block locals; try it when two callee-saved registers are swapped.
+- A loop that fills through the pointer it is about to reassign (`tile = map + 21; for (...) tile[i] = ...; tile = map + cell`) keeps the address compare as the loop test (0x080503E4).

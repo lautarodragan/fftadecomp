@@ -352,12 +352,6 @@
    "barriers": 1
   },
   {
-   "source": "src/unknown/080503e4.c",
-   "remaining": 2,
-   "pins": 2,
-   "barriers": 0
-  },
-  {
    "source": "src/unknown/08066ad0.c",
    "remaining": 8,
    "pins": 4,
@@ -427,12 +421,6 @@
    "source": "src/unknown/080a39f8.c",
    "remaining": 5,
    "pins": 4,
-   "barriers": 1
-  },
-  {
-   "source": "src/unknown/080a9d18.c",
-   "remaining": 2,
-   "pins": 1,
    "barriers": 1
   },
   {

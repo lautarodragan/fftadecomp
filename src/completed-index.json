@@ -17145,7 +17145,7 @@
       "original_bytes": 388,
       "kind": "c",
       "source": "src/unknown/08038b58.c",
-      "source_sha256": "c92821b507a702078f990ad745835ce8b6ad869ee1a20c7a383627d920a778a0"
+      "source_sha256": "f16b92026e4c32dd8d0de7a0bb6d3fd684320d1195fd4b3b2258d8557cc99f2f"
     },
     {
       "name": "Remaining38_00038CDC",
@@ -20330,7 +20330,7 @@
       "original_bytes": 216,
       "kind": "c",
       "source": "src/unknown/080503e4.c",
-      "source_sha256": "6d655de51c7a1c92d8f63268a2d498842a6557c1950ae82372d671e176d5ece2"
+      "source_sha256": "ae3ecdf57941aaf661eaea2ed1267858911f1475034418cc5acd44c725ce6c3d"
     },
     {
       "name": "CoreRegion_000504BC",
@@ -33163,7 +33163,7 @@
       "original_bytes": 340,
       "kind": "c",
       "source": "src/unknown/080a9d18.c",
-      "source_sha256": "1fc4cb7e2047cf68cb668c5a874af64ed665d28169bec46857409c539bfbc212"
+      "source_sha256": "0b5b0f1f0cc63295647b89fbcfec4e0b28f51a52d012bbf03166408b3e918972"
     },
     {
       "name": "BattleRuntimeDependency_000A9E6C",
@@ -84996,7 +84996,7 @@
     },
     {
       "path": "src/unknown/08038b58.c",
-      "sha256": "c92821b507a702078f990ad745835ce8b6ad869ee1a20c7a383627d920a778a0"
+      "sha256": "f16b92026e4c32dd8d0de7a0bb6d3fd684320d1195fd4b3b2258d8557cc99f2f"
     },
     {
       "path": "src/unknown/08038cdc.c",
@@ -85848,7 +85848,7 @@
     },
     {
       "path": "src/unknown/080503e4.c",
-      "sha256": "6d655de51c7a1c92d8f63268a2d498842a6557c1950ae82372d671e176d5ece2"
+      "sha256": "ae3ecdf57941aaf661eaea2ed1267858911f1475034418cc5acd44c725ce6c3d"
     },
     {
       "path": "src/unknown/080505bc.c",
@@ -89252,7 +89252,7 @@
     },
     {
       "path": "src/unknown/080a9d18.c",
-      "sha256": "1fc4cb7e2047cf68cb668c5a874af64ed665d28169bec46857409c539bfbc212"
+      "sha256": "0b5b0f1f0cc63295647b89fbcfec4e0b28f51a52d012bbf03166408b3e918972"
     },
     {
       "path": "src/unknown/080a9e6c.c",
