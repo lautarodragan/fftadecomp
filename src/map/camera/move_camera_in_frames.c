@@ -1,44 +1,17 @@
 /* 0x0801BB0C MoveCameraInFrames */
-#include "engine/tasks/task_tree.h"
-typedef signed short s16;
-struct CoordinateCurve {
-    int from_x,from_y,to_x,to_y,sign_x,sign_y;
-    u32 delta_x,delta_y;
-    int error,half_delta_y;
-    u32 full_delta_y;
-};
-struct CoordinateTransitionPrefix {
-    u8 unknown0[36];
-    s16 current_x;
-    s16 current_y;
-    u8 unknown40[12];
-    u8 active;
-    u8 phase;
-    u16 target_x;
-    u16 target_y;
-    struct CoordinateCurve curves[2];
-};
-typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
-typedef char StatePrefixSize[sizeof(struct CoordinateTransitionPrefix)==148?1:-1];
-extern struct CoordinateTransitionPrefix gMapView;
-extern void InitializeLine(struct CoordinateCurve *,int,int,int,int);
-u32 MoveCameraInFrames(u16 target_x,u16 target_y,u16 duration)
+#include "map/map.h"
+
+extern void InitializeLine(MapLine *line, s32 x, s32 y, s32 end_x, s32 end_y);
+
+u32 MoveCameraInFrames(s16 x, s16 y, u16 frames)
 {
-    if ((s16)target_x == gMapView.current_x &&
-        (s16)target_y == gMapView.current_y)
+    if (x == gMapView.camera_x && y == gMapView.camera_y)
         return 0;
-    {
-        u32 reset_phase = 0;
-        int end_frame;
-        gMapView.target_x = target_x;
-        gMapView.target_y = target_y;
-        InitializeLine(&gMapView.curves[0],
-            gMapView.current_x,0,(s16)target_x,
-            end_frame = (int)duration - 1);
-        InitializeLine(&gMapView.curves[1],
-            gMapView.current_y,0,(s16)target_y,end_frame);
-        gMapView.active = 1;
-        gMapView.phase = reset_phase;
-    }
-    return duration;
+    gMapView.motion.target_x = x;
+    gMapView.motion.target_y = y;
+    InitializeLine(&gMapView.motion.line_x, gMapView.camera_x, 0, x, frames - 1);
+    InitializeLine(&gMapView.motion.line_y, gMapView.camera_y, 0, y, frames - 1);
+    gMapView.motion.active = 1;
+    gMapView.motion.eased = 0;
+    return frames;
 }

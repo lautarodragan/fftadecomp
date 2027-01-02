@@ -5,82 +5,61 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DE88 UpdateMapShake */
+#include "map/map.h"
 
-/* 0x0801DE88..0x0801DF8C: 260 bytes. */
-struct Parameters0801DE88 {
-    u8 value0;
-    u8 value1;
-    u8 value2;
-    u8 unknown_03;
-};
-
-struct State0801DE88 {
-    struct Parameters0801DE88 first;
-    struct Parameters0801DE88 second;
-    u8 current[2];
-    u8 active[2];
-    s16 counters[2];
-};
-
-struct Second0801DE88 {
-    struct Parameters0801DE88 parameters;
-    u8 unknown_04[6];
-    s16 counter;
-};
-
-struct Control0801DE88 {
-    u8 unknown_00[0x2C];
-    u16 flags;
-    u8 unknown_2E[0x1F6];
-    s16 x;
-    s16 y;
-};
-
-extern struct State0801DE88 gMapShake;
-extern struct Second0801DE88 gMapShakeY;
-extern struct Control0801DE88 gMapView;
 extern s16 NextRandom(void);
+
+typedef struct {
+    ShakeSetting setting;
+    u8 unknown_04[6];
+    s16 offset;
+} ShakeY;
+
+extern ShakeY gMapShakeWithY __asm__("gMapShakeY");
 
 void UpdateMapShake(void)
 {
-    struct State0801DE88 *state = &gMapShake;
-    struct Parameters0801DE88 *first = &state->first;
-    struct Second0801DE88 *second;
+    MapShake *shake = &gMapShake;
+    ShakeSetting *x = &shake->x;
+    ShakeY *y;
 
-    if (first->value0 != 0 && --state->current[0] == 0) {
-        if (state->active[0] == 0) {
-            state->active[0] = 1;
-            state->counters[0] = -first->value0;
+    if (x->pixels != 0 && --shake->timers[0] == 0) {
+        if (shake->negative[0] == 0) {
+            shake->negative[0] = 1;
+            shake->offsets[0] = -x->pixels;
         } else {
-            state->active[0] = 0;
-            state->counters[0] = first->value0;
+            shake->negative[0] = 0;
+            shake->offsets[0] = x->pixels;
         }
-        if (first->value2 != 0) {
-            int range = first->value2 * 2;
-            u16 value = NextRandom() % (range + 1);
-            s16 delta = value - first->value2;
-            gMapView.x += delta;
+        if (x->jitter != 0) {
+            int range = x->jitter * 2;
+            u16 random = NextRandom() % (range + 1);
+            s16 distance = random - x->jitter;
+
+            gMapView.shake.offsets[0] += distance;
         }
-        state->current[0] = first->value1;
-        gMapView.flags |= 0x200;
+        shake->timers[0] = x->interval;
+        gMapView.flags |= MAP_SCROLL;
     }
-    second = &gMapShakeY;
-    if (second->parameters.value0 != 0 && --state->current[1] == 0) {
-        if (state->active[1] == 0) {
-            state->active[1] = 1;
-            second->counter = -second->parameters.value0;
+
+    y = &gMapShakeWithY;
+    if (y->setting.pixels != 0 && --shake->timers[1] == 0) {
+        if (shake->negative[1] == 0) {
+            shake->negative[1] = 1;
+            y->offset = -y->setting.pixels;
         } else {
-            state->active[1] = 0;
-            second->counter = second->parameters.value0;
+            shake->negative[1] = 0;
+            y->offset = y->setting.pixels;
         }
-        if (second->parameters.value2 != 0) {
-            int range = second->parameters.value2 * 2;
-            u16 value = NextRandom() % (range + 1);
-            s16 delta = value - second->parameters.value2;
-            gMapView.y += delta;
+        if (y->setting.jitter != 0) {
+            int range = y->setting.jitter * 2;
+            u16 random = NextRandom() % (range + 1);
+            s16 distance = random - y->setting.jitter;
+
+            gMapView.shake.offsets[1] += distance;
         }
-        state->current[1] = second->parameters.value1;
-        gMapView.flags |= 0x200;
+        shake->timers[1] = y->setting.interval;
+        gMapView.flags |= MAP_SCROLL;
     }
 }

@@ -6,10 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08011110 SetSpriteColorMode */
+#include "graphics/sprite.h"
 
-/* Complete [0x08011110, 0x08011116): 6 bytes, 3 instructions. */
-void SetSpriteColorMode(u8 *object, u8 value)
+void SetSpriteColorMode(Sprite *sprite, u8 color_mode)
 {
-    object[0x27] = value;
+    sprite->attributes.color_mode = color_mode;
 }

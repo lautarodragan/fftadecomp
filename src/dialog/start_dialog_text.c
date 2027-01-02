@@ -5,93 +5,50 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08012A98 StartDialogText */
+#include "dialog/dialog.h"
 
-typedef struct {
-    u8 unknown_00[0x14];
-    const void *data;
-} Resource08012A98;
+extern void PlaceMissionTextTiles(u16 *tilemap, u8 x, u8 y, u8 width, u8 lines, u8 stride,
+                                  u16 tile, u8 palette);
 
-typedef struct {
-    Resource08012A98 *resource;
-    u8 unknown_04[6];
-    u8 mode;
-    u8 unknown_0b;
-    u16 flags;
-    u8 column;
-    u8 row;
-    u8 unknown_10;
-    u8 height;
-    u16 parameter;
-    u8 unknown_14[6];
-    u8 stride;
-    u8 unknown_1b[0x10];
-    u8 column_flags;
-    u8 unknown_2c[0x44];
-    u8 drawing[0x290];
-    u8 *buffer;
-    const void *input;
-} Context08012A98;
-
-extern Context08012A98 *gDialog;
-
-extern u8 IsSpeechDialog(u8 mode);
-extern u8 IsSpeechOrNoticeDialog(u8 mode);
-extern u8 IsMissionDialog(u8 mode);
-extern void PlaceTextPenWithOffset(void *drawing, const void *input, u8 stride, u32 mode);
-extern void PlaceTextPen(void *drawing, const void *input);
-extern void SetTextPenColor(void *drawing, u32 value);
-extern void ClearTextTiles(void *buffer, u32 length);
-extern void PlaceTextTiles(const void *source, u8 column, u8 row, u8 stride,
-                          u32 rows, u32 width, u16 parameter, u32 mode);
-extern void PlaceMissionTextTiles(const void *source, u8 column, u8 row, u8 stride,
-                          u32 rows, u32 width, u16 parameter, u32 mode);
-
-/* 0x08012A98 - 338 bytes, including literal pools. */
+/* After the window opened: clears the tiles and shows them on the screen. */
 void StartDialogText(void)
 {
-    u8 column;
+    u8 x;
     s32 i;
-    u32 mode;
-    u8 row_offset;
+    u32 palette;
+    u8 margin;
 
-    if (IsSpeechDialog(gDialog->mode)) {
-        PlaceTextPenWithOffset(gDialog->drawing, gDialog->input,
-                      gDialog->stride, 1);
+    if (IsSpeechDialog(gDialog->kind)) {
+        PlaceTextPenWithOffset(&gDialog->pen, gDialog->line_tiles, gDialog->text_width, 1);
     } else {
-        PlaceTextPen(gDialog->drawing, gDialog->input);
+        PlaceTextPen(&gDialog->pen, gDialog->line_tiles);
     }
-    if (IsSpeechOrNoticeDialog(gDialog->mode))
-        SetTextPenColor(gDialog->drawing, 5);
-
-    if (gDialog->column_flags != 0 || (gDialog->flags & 0x10)) {
-        if (gDialog->column_flags & 1)
-            column = gDialog->column + 8;
+    if (IsSpeechOrNoticeDialog(gDialog->kind))
+        SetTextPenColor(&gDialog->pen, TEXT_COLOR_ON_LIGHT);
+    if (gDialog->portrait_side != 0 || (gDialog->window_flags & WINDOW_BUBBLE_LEFT)) {
+        if (gDialog->portrait_side & DIALOG_PORTRAIT_LEFT)
+            x = gDialog->x + 8;
         else
-            column = gDialog->column + 3;
+            x = gDialog->x + 3;
     } else {
-        column = gDialog->column + 1;
+        x = gDialog->x + 1;
     }
-
     for (i = 0; i < gDialog->height / 2; i++) {
-        ClearTextTiles(gDialog->buffer + i * gDialog->stride * 64,
-                      gDialog->stride * 2);
+        ClearTextTiles(gDialog->text_tiles + i * gDialog->text_width * 64,
+                       gDialog->text_width * 2);
     }
+    palette = IsSpeechOrNoticeDialog(gDialog->kind) ? 11 : 12;
+    margin = (gDialog->window_flags & (WINDOW_LEFT_CORNERS | WINDOW_RIGHT_CORNERS)) ? 2 : 1;
+    if (!IsMissionDialog(gDialog->kind)) {
+        Dialog *dialog = gDialog;
 
-    mode = IsSpeechOrNoticeDialog(gDialog->mode) ? 11 : 12;
-    row_offset = (gDialog->flags & 0xc0) ? 2 : 1;
-
-    if (!IsMissionDialog(gDialog->mode)) {
-        Context08012A98 *context = gDialog;
-
-        PlaceTextTiles(context->resource->data, column,
-                      (u8)(row_offset + context->row), context->stride,
-                      context->height / 2, 32, context->parameter, mode);
+        PlaceTextTiles(dialog->layer->tilemap, x, (u8)(margin + dialog->y), dialog->text_width,
+                       dialog->height / 2, 32, dialog->tile, palette);
     } else {
-        Context08012A98 *context = gDialog;
+        Dialog *dialog = gDialog;
 
-        PlaceMissionTextTiles(context->resource->data, column,
-                      (u8)(row_offset + context->row), context->stride,
-                      context->height / 2, 32, context->parameter, mode);
+        PlaceMissionTextTiles(dialog->layer->tilemap, x, (u8)(margin + dialog->y),
+                              dialog->text_width, dialog->height / 2, 32, dialog->tile, palette);
     }
 }

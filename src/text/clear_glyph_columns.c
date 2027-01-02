@@ -5,27 +5,21 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08013858 ClearGlyphColumns */
+#include "text/text.h"
 
-/* 0x08013858..0x08013890: 56 bytes. */
-enum { TEXT_DEFAULT_COLUMN_COUNT = 6 };
+extern void ClearGlyphColumn(TextPen *pen, u32 column);
 
-typedef struct TextColumnState TextColumnState;
-extern void ClearGlyphColumn(TextColumnState *state, u32 column);
-
-void ClearGlyphColumns(TextColumnState *state, s32 first, s32 count);
-
-void ClearGlyphColumns(TextColumnState *state, s32 first, s32 count)
+/* count 0: the columns 0 to 5. */
+void ClearGlyphColumns(TextPen *pen, s32 first, s32 count)
 {
     s32 column;
 
     if (count == 0) {
-        for (column = 0; column < TEXT_DEFAULT_COLUMN_COUNT; column++) {
-            ClearGlyphColumn(state, column);
-        }
+        for (column = 0; column < 6; column++)
+            ClearGlyphColumn(pen, column);
     } else {
-        for (column = first; column < first + count; column++) {
-            ClearGlyphColumn(state, column);
-        }
+        for (column = first; column < first + count; column++)
+            ClearGlyphColumn(pen, column);
     }
 }

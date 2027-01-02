@@ -5,29 +5,23 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/number_text.h"
+/* 0x080193CC WriteClanPoints */
+#include "text/text_variables.h"
 
 typedef struct {
     u8 unknown_00;
-    u8 value;
-} StoredTextByteView;
+    u8 points;
+} ClanPoints;
 
-extern StoredTextByteView StoredTextByte __asm__("data_020021B4");
-extern u16 WriteTextSpace(u8 *destination, s8 width);
-extern u16 WriteNumber(u8 *destination, u32 value);
+extern ClanPoints gClanPoints __asm__("data_020021B4");
 
-/* The byte owner is unresolved; keep the reload after the width callback. */
-enum { SINGLE_DIGIT_WIDTH_PREFIX = 8 };
-
-/* Complete [0x080193CC, 0x080193FC): 48 bytes, 19 instructions. */
-u32 WriteClanPoints(u8 *destination)
+u32 WriteClanPoints(u8 *output)
 {
-    StoredTextByteView *state = &StoredTextByte;
-    u8 *cursor = destination;
+    ClanPoints *clan = &gClanPoints;
+    u8 *cursor = output;
 
-    if (state->value < 10)
-        cursor += WriteTextSpace(cursor, SINGLE_DIGIT_WIDTH_PREFIX);
-    WriteNumber(cursor, state->value);
+    if (clan->points < 10)
+        cursor += WriteTextSpace(cursor, DIGIT_WIDTH);
+    WriteNumber(cursor, clan->points);
     return 0;
 }

@@ -1,36 +1,29 @@
 /* 0x08013B7C SetUpWindowLabels */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct SelectionControl;
-struct SelectionBranchGateView {
-    u8 unknown[12];
+#include "windows/window.h"
+
+struct WindowSetup {
+    u8 unknown_00[12];
     union {
-        u16 combined;
+        u16 both;
         struct {
             u8 first;
             u8 second;
-        } bytes;
-    } resource_tags;
+        } each;
+    } labels;
 };
-extern void SetWindowLabels(struct SelectionControl *, u8 first, u8 second);
-extern void LoadWindowLabel(struct SelectionControl *, u8 *data, u8 first);
 
-void SetUpWindowLabels(struct SelectionBranchGateView *gate,
-    struct SelectionControl *control, u8 *data);
-void SetUpWindowLabels(struct SelectionBranchGateView *gate,
-    struct SelectionControl *control, u8 *data)
+/* buffer: room for both labels, 192 bytes for the first. */
+void SetUpWindowLabels(const struct WindowSetup *setup, Window *window, u8 *buffer)
 {
-    if (gate->resource_tags.combined != 0) {
-        u8 *branch_data = data;
-        /* Keep this real copy across configuration, with the original data
-         * pointer retained separately for the second branch's +192 view. */
-        SetWindowLabels(control,
-            gate->resource_tags.bytes.first, gate->resource_tags.bytes.second);
-        if (gate->resource_tags.bytes.first != 0)
-            LoadWindowLabel(control, branch_data, 1);
-        if (gate->resource_tags.bytes.second != 0) {
-            branch_data = data + 192;
-            LoadWindowLabel(control, branch_data, 0);
+    if (setup->labels.both != 0) {
+        u8 *tiles = buffer;
+
+        SetWindowLabels(window, setup->labels.each.first, setup->labels.each.second);
+        if (setup->labels.each.first != 0)
+            LoadWindowLabel(window, tiles, 1);
+        if (setup->labels.each.second != 0) {
+            tiles = buffer + 192;
+            LoadWindowLabel(window, tiles, 0);
         }
     }
 }

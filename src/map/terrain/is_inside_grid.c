@@ -1,18 +1,23 @@
 /* 0x0801CD7C IsInsideGrid */
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-u32 IsInsideGrid(int raw_x,int raw_y)
+#include "map/map.h"
+
+/* The array, not the part with cells: for that IsMapCell. */
+u32 IsInsideGrid(int column_arg, int row_arg)
 {
- u16 y=raw_y;
- int x=(s16)raw_x;
- int second;
- if(x<0) goto invalid;
- if(x>15) goto invalid;
- second=(s16)y;
- if(second<0) goto invalid;
- if(second>15) goto invalid;
- return 1;
-invalid:
- return 0;
+    u16 row_halfword = row_arg;
+    int column = (s16)column_arg;
+    int row;
+
+    if (column < 0)
+        goto outside;
+    if (column > MAP_CELLS - 1)
+        goto outside;
+    row = (s16)row_halfword;
+    if (row < 0)
+        goto outside;
+    if (row > MAP_CELLS - 1)
+        goto outside;
+    return 1;
+outside:
+    return 0;
 }

@@ -1,9 +1,7 @@
 /* 0x08011118 SetSpriteFlipX */
-#include "engine/tasks/task_tree.h"
+#include "graphics/sprite.h"
 
-typedef signed short s16;
-
-void SetSpriteFlipX(void *object, u8 option)
+void SetSpriteFlipX(Sprite *sprite, u8 flip_x)
 {
-    ((u8 *)object)[40] = option;
+    sprite->attributes.flip_x = flip_x;
 }

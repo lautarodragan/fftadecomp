@@ -5,28 +5,15 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/content_text.h"
-#include "items/property_access.h"
+/* 0x08018D80 WriteIdentifiedItemName */
+#include "text/text_variables.h"
 
-typedef struct {
-    u8 unknown_00[0x0C];
-    u16 identifier;
-} TextState;
+extern s32 GetItemProperty(u16 item, u8 property) __asm__("func_080CA7A4");
 
-extern TextState gTextContext;
-extern const u8 *const g_table_08526680[];
-/* Preserve this caller's original signed return and byte selector ABI. */
-extern s32 GetItemProperty(u16 identifier, u8 selector)
-    __asm__("func_080CA7A4");
-extern u16 CopyText(u8 *destination, const u8 *source);
+enum { ITEM_PROPERTY_NAME = 0 };
 
-/* 08018D80..08018DAC: 44 bytes. */
-u32 WriteIdentifiedItemName(u8 *destination)
+u32 WriteIdentifiedItemName(u8 *output)
 {
-    const u8 *const *strings = g_table_08526680;
-    s32 index = ReadItemNameId(gTextContext.identifier);
-
-    CopyText(destination, strings[index]);
+    CopyText(output, gNames[GetItemProperty(gTextContext.number_0c, ITEM_PROPERTY_NAME)]);
     return 0;
 }

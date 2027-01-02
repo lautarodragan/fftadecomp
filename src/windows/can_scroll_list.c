@@ -1,15 +1,18 @@
 /* 0x08017A90 CanScrollList */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-u32 CanScrollList(u8 *object,u32 input_direction)
+#include "windows/window.h"
+
+u8 CanScrollList(const List *list, u32 key_arg)
 {
-    u16 direction=input_direction;
-    switch(direction) {
-    case 128:
-        if (*(s16 *)(object+26)+object[22]>=*(s16 *)(object+24)) return 0;
+    u16 key = key_arg;
+
+    switch (key) {
+    case KEY_DOWN:
+        if ((s16)list->top_row + list->visible_rows >= list->row_count)
+            return 0;
         break;
-    case 64:
-        if (*(s16 *)(object+26)==0) return 0;
+    case KEY_UP:
+        if ((s16)list->top_row == 0)
+            return 0;
         break;
     }
     return 1;

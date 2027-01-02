@@ -1,49 +1,24 @@
 /* 0x08013108 SetDialogPortrait */
-#include "ffta/unsigned_types.h"
-struct MenuLayoutRequest {
-    u8 unknown_00[11];
-    u8 flags_0b;
-    u16 flags_0c;
-    u8 unknown_0e[29];
-    u8 mode_flags;
-    u32 packed_layout;
-    u32 payload;
-    u8 unknown_34[6];
-    u16 flags_3a;
-    u8 unknown_3c[1816];
-    const u8 *layout_record;
-};
-extern struct MenuLayoutRequest *volatile gDialog;
-extern const u8 *GetIndexedGraphicsLayoutRecord(u8 entry_index);
-void SetDialogPortrait(u8, u8, u8, u32);
-void SetDialogPortrait(u8 layout_id, u8 sub_id, u8 alternate, u32 payload)
+#include "dialog/dialog.h"
+
+extern const u8 *GetPortraitImage(u8 graphics) __asm__("GetIndexedGraphicsLayoutRecord");
+
+/* vram: bytes from 0x06010000, where the tiles go. */
+void SetDialogPortrait(u8 graphics, u8 palette, u8 right, u32 vram)
 {
-    struct MenuLayoutRequest *initial_request = gDialog;
-    struct MenuLayoutRequest *request;
-    const u8 *record;
-    initial_request->flags_3a &= 0xff7f;
-    initial_request->packed_layout = (u32)layout_id << 8 | sub_id;
-    initial_request->payload = payload;
-    record = GetIndexedGraphicsLayoutRecord(layout_id);
-    request = gDialog;
-    request->layout_record = record;
-    if (alternate != 0) {
-        struct MenuLayoutRequest *next_mode;
-        struct MenuLayoutRequest *enabled_request;
-        request->mode_flags &= 0xfe;
-        next_mode = gDialog;
-        next_mode->mode_flags |= 2;
-        enabled_request = gDialog;
-        enabled_request->flags_0c |= 16;
-        enabled_request->flags_0b |= 2;
+    gDialog->options &= 0xFFFF & ~DIALOG_UNIT_PORTRAIT;
+    gDialog->portrait.packed = (graphics << 8) | palette;
+    gDialog->portrait_vram = vram;
+    gDialog->portrait_image = GetPortraitImage(graphics);
+    if (right) {
+        gDialog->portrait_side &= 0xFF & ~DIALOG_PORTRAIT_LEFT;
+        gDialog->portrait_side |= DIALOG_PORTRAIT_RIGHT;
+        gDialog->window_flags |= WINDOW_BUBBLE_LEFT;
+        gDialog->motion |= WINDOW_GROW_LEFT;
     } else {
-        struct MenuLayoutRequest *next_mode;
-        struct MenuLayoutRequest *disabled_request;
-        request->mode_flags &= 0xfd;
-        next_mode = gDialog;
-        next_mode->mode_flags |= 1;
-        disabled_request = gDialog;
-        disabled_request->flags_0c &= 0xffef;
-        disabled_request->flags_0b &= 0xfd;
+        gDialog->portrait_side &= 0xFF & ~DIALOG_PORTRAIT_RIGHT;
+        gDialog->portrait_side |= DIALOG_PORTRAIT_LEFT;
+        gDialog->window_flags &= 0xFFFF & ~WINDOW_BUBBLE_LEFT;
+        gDialog->motion &= 0xFF & ~WINDOW_GROW_LEFT;
     }
 }

@@ -6,31 +6,33 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08018524 LoadWindowLabelTiles */
+#include "windows/window_label.h"
 
-/* Complete 0x08018524..0x080185B8: 148 bytes, 58 instructions.
- */
-
-extern const u32 *GetWindowLabel(u32 index);
-extern s32 DecodeDictionaryEntries(const void *source, u8 *output,
-                         u16 first, u16 count);
+extern const WindowLabel *GetWindowLabel(u32 label);
+extern void DecodeDictionaryEntries(const void *images, void *destination, u32 image, u32 mode);
 extern void CpuSet(const void *source, void *destination, u32 control);
+
 extern const u8 gWindowLabelImages[];
-extern u8 data_06008000[];
+extern u8 gWindowTiles[] __asm__("data_06008000");
 
-u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant)
+enum { TILE_BYTES = 32 };
+
+/* Returns the width in tiles. */
+u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 number)
 {
-    const u8 *entry = (const u8 *)GetWindowLabel(variant);
+    const WindowLabel *label = GetWindowLabel(number);
 
-    if (variant == 30) {
-        DecodeDictionaryEntries(gWindowLabelImages, buffer, entry[2], 1);
-        CpuSet(buffer, data_06008000 + tile * 32, 48);
-        DecodeDictionaryEntries(gWindowLabelImages, buffer, entry[1], 1);
-        CpuSet(buffer, data_06008000 + (tile + 3) * 32, 48);
+    if (number == 30) {
+        /* made of two pieces */
+        DecodeDictionaryEntries(gWindowLabelImages, buffer, label->image, 1);
+        CpuSet(buffer, gWindowTiles + tile * TILE_BYTES, 48);
+        DecodeDictionaryEntries(gWindowLabelImages, buffer, label->first_tile, 1);
+        CpuSet(buffer, gWindowTiles + (tile + 3) * TILE_BYTES, 48);
     } else {
-        DecodeDictionaryEntries(gWindowLabelImages, buffer, entry[2], 1);
-        CpuSet(buffer + entry[1] * 32,
-                       data_06008000 + tile * 32, entry[0] * 16);
+        DecodeDictionaryEntries(gWindowLabelImages, buffer, label->image, 1);
+        CpuSet(buffer + label->first_tile * TILE_BYTES, gWindowTiles + tile * TILE_BYTES,
+               label->width * (TILE_BYTES / 2));
     }
-    return entry[0];
+    return label->width;
 }

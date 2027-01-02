@@ -6,18 +6,10 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-/* Target (12 bytes).
- */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E6A8 GetMapTileVram */
+#include "map/map.h"
 
-struct StateWordAt10 {
-    u32 unknown_00[4];
-    u32 value_10;
-};
-
-extern struct StateWordAt10 gMapView;
-
-u32 GetMapTileVram(void)
+void *GetMapTileVram(void)
 {
-    return gMapView.value_10;
+    return gMapView.tile_vram;
 }

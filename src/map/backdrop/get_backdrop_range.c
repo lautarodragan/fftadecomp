@@ -5,33 +5,21 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801DD00 GetBackdropRange */
+#include "map/map.h"
 
-/* 0x0801DD00..0x0801DD34: 52 bytes / 24 instructions. */
-typedef struct {
-    u8 unknown_00[2];
-    u16 selector;
-    u16 first;
-    u8 unknown_06[6];
-    u16 second;
-    u16 third;
-    u32 fourth;
-} ParameterState;
-
-extern ParameterState gMapBackdrop;
-
-void GetBackdropRange(u16 *first, u16 *second, u16 *third, u32 *fourth)
+void GetBackdropRange(u16 *color_count, u16 *top, u16 *bottom, u32 *colors)
 {
-    ParameterState *state = &gMapBackdrop;
+    MapBackdrop *backdrop = &gMapBackdrop;
 
-    *first = 0;
-    *second = 0;
-    *third = 0;
-    *fourth = 0;
-    if (state->selector != 0xFF) {
-        *first = state->first;
-        *second = state->second;
-        *third = state->third;
-        *fourth = state->fourth;
+    *color_count = 0;
+    *top = 0;
+    *bottom = 0;
+    *colors = 0;
+    if (backdrop->number != 0xFF) {
+        *color_count = backdrop->color_count;
+        *top = backdrop->top;
+        *bottom = backdrop->bottom;
+        *colors = (u32)backdrop->first;
     }
 }

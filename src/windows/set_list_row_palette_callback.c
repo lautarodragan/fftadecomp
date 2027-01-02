@@ -1,15 +1,10 @@
 /* 0x08017AC4 SetListRowPaletteCallback */
-typedef unsigned short u16;
-typedef struct SelectionCallbackRecord {
-    void *callback;
-    void *context;
-    unsigned char unknown[8];
-    u16 flags;
-} SelectionCallbackRecord;
-void SetListRowPaletteCallback(SelectionCallbackRecord *record, void *callback, void *context);
-void SetListRowPaletteCallback(SelectionCallbackRecord *record, void *callback, void *context)
+#include "windows/window.h"
+
+/* Sets flag 2 of the list as well. */
+void SetListRowPaletteCallback(List *list, u8 (*get_row_palette)(void *, u16), void *context)
 {
-    record->flags |= 2;
-    record->callback = callback;
-    record->context = context;
+    list->flags |= LIST_LEFT_ICON;
+    list->get_row_palette = get_row_palette;
+    list->context = context;
 }

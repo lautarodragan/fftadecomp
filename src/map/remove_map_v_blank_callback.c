@@ -6,12 +6,13 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801ADE0 RemoveMapVBlankCallback */
+#include "map/map.h"
 
-extern Table gVBlankRoutine2;
+extern void RemoveRoutine(void *routines, u8 index);
+extern u8 gVBlankRoutine2[];
 
-/* Complete [0x0801ADE0, 0x0801ADF4): 20 bytes, 6 instructions. */
 void RemoveMapVBlankCallback(void)
 {
-    RemoveRoutine(&gVBlankRoutine2, 0);
+    RemoveRoutine(gVBlankRoutine2, 0);
 }

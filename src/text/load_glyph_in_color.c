@@ -1,33 +1,35 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/0801348C.c; original notices retained; no additional license grant. */
+/* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/0801348C.c; original notices retained; no additional license grant. */
+/* 0x0801348C LoadGlyphInColor */
+#include "ffta/types.h"
 
-/* 0x0801348C..0x08013526: 154 bytes. */
-extern s16 LoadGlyph(u16 *, s16);
+extern s16 LoadGlyph(void *destination, s16 glyph);
 
-s16 LoadGlyphInColor(u16 *buffer, s16 index, u8 offset)
+/* The font has 4 bits for each pixel. Adds the colour to the ones that are not empty. */
+s16 LoadGlyphInColor(u16 *destination, s16 glyph, u8 color)
 {
-    s16 result = LoadGlyph(buffer, index);
+    s16 width = LoadGlyph(destination, glyph);
 
-    if (offset != 0) {
-        u16 *entry = buffer;
-        u16 increment = offset & 0xF;
+    if (color != 0) {
+        u16 *pixels = destination;
+        u16 add = color & 0xF;
         int remaining;
 
-        increment |= (increment << 4) | (increment << 8) | (increment << 12);
-        for (remaining = 63; remaining >= 0; --remaining, ++entry) {
-            if (*entry != 0) {
-                u16 value = *entry;
+        add |= (add << 4) | (add << 8) | (add << 12);
+        for (remaining = 63; remaining >= 0; --remaining, ++pixels) {
+            if (*pixels != 0) {
+                u16 value = *pixels;
 
                 if (value & 0x000F)
-                    value += increment & 0x000F;
+                    value += add & 0x000F;
                 if (value & 0x00F0)
-                    value += increment & 0x00F0;
+                    value += add & 0x00F0;
                 if (value & 0x0F00)
-                    value += increment & 0x0F00;
+                    value += add & 0x0F00;
                 if (value & 0xF000)
-                    value += increment & 0xF000;
-                *entry = value;
+                    value += add & 0xF000;
+                *pixels = value;
             }
         }
     }
-    return result;
+    return width;
 }

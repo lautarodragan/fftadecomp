@@ -1,9 +1,8 @@
 /* 0x0801339C SetDialogConfirmKeys */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct ManagedDialogContext { u8 unknown_00[32]; u16 output_flags; };
-extern struct ManagedDialogContext *gDialog;
-void SetDialogConfirmKeys(u16 flags)
+#include "dialog/dialog.h"
+
+/* A always turns the page. */
+void SetDialogConfirmKeys(u16 keys)
 {
-    gDialog->output_flags = flags | 1;
+    gDialog->confirm_keys = keys | 1;
 }

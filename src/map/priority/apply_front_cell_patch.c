@@ -5,52 +5,45 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801F62C ApplyFrontCellPatch */
+#include "map/map_runs.h"
 
-/* 0x0801F62C..0x0801F6C0: 148 bytes. */
-typedef struct {
-    u8 unknown_00[0x16C];
-    const u8 *current;
-    u32 unknown_170;
-    const u8 *end;
-} LoaderState;
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
 
-extern LoaderState gMapView;
-extern u8 data_02003CB0[];
-extern void LZ77UnCompWram(const void *, void *);
-extern void WriteFrontCellRuns(void);
-
-int ApplyFrontCellPatch(const u32 *table, u16 index)
+/* table: see CountRunTables. Returns 0 while the one before is still being written. */
+int ApplyFrontCellPatch(const u32 *table, u16 step)
 {
     const u32 *entry = table;
     u16 last;
-    u32 last_offset;
+    u32 dictionary_offset;
     u32 offset;
 
     while (!*entry)
         entry++;
     last = (*entry - 4) / 4;
-    if (gMapView.current)
+    if (gMapView.front_cell_runs)
         return 0;
     {
-        const u8 **end = &gMapView.end;
+        const u8 **dictionary = (const u8 **)&gMapView.front_cell_dictionary;
 
-        last_offset = table[last];
-        *end = (const u8 *)table + last_offset;
-        if (last_offset == (u32)-1)
-            *end = 0;
+        dictionary_offset = table[last];
+        *dictionary = (const u8 *)table + dictionary_offset;
+        if (dictionary_offset == (u32)-1)
+            *dictionary = 0;
     }
-    offset = table[index];
+    offset = table[step];
     if (offset) {
-        const u8 *payload = (const u8 *)table + offset;
+        const u8 *runs = (const u8 *)table + offset;
 
-        if (*payload) {
-            LZ77UnCompWram(payload, data_02003CB0);
-            payload = data_02003CB0;
+        if (*runs) {
+            LZ77UnCompWram(runs, gDecompressionBuffer);
+            runs = gDecompressionBuffer;
         } else {
-            payload += 4;
+            runs += 4;
         }
-        gMapView.current = payload;
+        gMapView.front_cell_runs = runs;
         WriteFrontCellRuns();
     }
     return 1;

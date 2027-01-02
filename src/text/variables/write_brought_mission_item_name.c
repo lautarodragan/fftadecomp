@@ -1,128 +1,42 @@
 /* 0x080192C0 WriteBroughtMissionItemName */
-#include "ffta/unsigned_types.h"
-#include "missions/definition.h"
+#include "text/text_variables.h"
 
-#define ADDRESS_020020D0 0x020020d0
-#define ADDRESS_085567F0 0x085567f0
-#define ADDRESS_020021C6 0x020021c6
-#define ADDRESS_08569034 0x08569034
-#define ADDRESS_08526680 0x08526680
-#define TEXT_CONTEXT ((volatile u8 *)ADDRESS_020020D0)
-#define JOB_CONTENT_POINTERS ((const u32 *)ADDRESS_085567F0)
-#define CONTEXT_COUNT (*(volatile const u8 *)ADDRESS_020021C6)
-#define CONTEXT_INDEXED_WORDS ((const u32 *)ADDRESS_08569034)
-typedef struct __attribute__((packed)) {
-    u16 mission_id : 10;
-    u16 unknown_id_bits : 6;
-} PackedMissionRecord;
-typedef char MissionRecordSize[sizeof(PackedMissionRecord) == 2 ? 1 : -1];
-#define SELECTED_RECORD_ID(record) \
-    (((const volatile PackedMissionRecord *)(record))->mission_id)
+extern u32 GetMissionProperty(u16 mission, u8 property) __asm__("func_080CE4DC");
+extern u16 GetMissionItemOfByte(u8 byte) __asm__("func_080CB4A4");
+extern const u8 *GetMissionItemName(u32 mission_item) __asm__("func_080CB524");
 
-extern const volatile u32 MissionRequirementContentPointers[];
-
-extern u32 DecodeMissionItemId(u8 encoded_item_id);
-extern u32 GetContentPointer123(u16 content_index);
-extern u32 CopyText(u8 *output, const u8 *source);
-extern u32 WriteNumber(u8 *output, u32 value);
-extern u32 WriteTextColor(u8 *output, u8 marker);
-
-#if defined(CALLBACK_H_1920C)
-u32 WriteMissionConditionalByteText(u8 *output)
+/* What the party took on a dispatch mission, in colour if the mission needs an item. */
+u32 WriteBroughtMissionItemName(u8 *output, u8 code)
 {
-    const volatile u8 *record =
-        (const volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
-    u32 value = record[3];
-
-    if ((record[2] & 0x1c) != 0) {
-        u16 mission_id = SELECTED_RECORD_ID(record);
-        value = (u8)GetMissionProperty(mission_id, 0x10);
-        if (value == 0)
-            value = 0xff;
-    }
-
-    if (value == 0xff) {
-        CopyText(output,
-            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
-        return 8;
-    }
-
-    WriteNumber(output, value);
-    return 0;
-}
-#elif defined(CALLBACK_H_19268)
-u32 WriteMissionPackedByteText(u8 *output)
-{
-    const volatile u8 *record =
-        (const volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
-    u8 value = (u8)(((record[2] & 3) << 6) | (record[1] >> 2));
-
-    WriteNumber(output, value);
-    return 0;
-}
-#elif defined(CALLBACK_H_1928C)
-u32 WriteContextIndexedWordText(u8 *output)
-{
-    u8 count = CONTEXT_COUNT;
-    if (count == 0)
-        return 0;
-
-    count = CONTEXT_COUNT;
-    CopyText(output, (const u8 *)CONTEXT_INDEXED_WORDS[count]);
-    return 0;
-}
-#elif defined(CALLBACK_H_192C0)
-u32 WriteBroughtMissionItemName(u8 *output, u32 parameter)
-{
-    u8 parameter_u8 = (u8)parameter;
-    volatile u8 *record =
-        (volatile u8 *)(*(volatile const u32 *)TEXT_CONTEXT);
+    const TextMission *mission = gTextContext.subject.mission;
     u8 *cursor = output;
-    u32 field_address = (u32)record + parameter_u8;
-    u8 field;
-    u16 content_index;
-    u8 selector;
-    u16 first_property;
+    const u8 *brought = (const u8 *)mission + code;
+    u16 mission_item = GetMissionItemOfByte(brought[-0x1E]);
+    u8 property;
+    u16 required;
 
-    field_address -= 0x1e;
-    field = *(volatile u8 *)field_address;
-    content_index = (u16)DecodeMissionItemId(field);
-    if (content_index == 0) {
-        CopyText(cursor,
-            (const u8 *)*(const volatile u32 *)ADDRESS_08526680);
+    if (mission_item == 0) {
+        CopyText(cursor, gNames[NAME_NONE]);
         return 0;
     }
 
-    selector = 0;
-    switch (parameter_u8) {
+    property = 0;
+    switch (code) {
     case 0x22:
-        selector = 0x2a;
+        property = MISSION_TEXT_REQUIRED_ITEM_1;
         break;
     case 0x23:
-        selector = 0x2c;
-        break;
-    default:
+        property = MISSION_TEXT_REQUIRED_ITEM_2;
         break;
     }
 
-    first_property = (u16)GetMissionProperty(SELECTED_RECORD_ID(record), selector);
-    if (first_property != 0)
-        cursor += (u16)WriteTextColor(cursor, 3);
-
-    cursor += (u16)CopyText(
-        cursor, (const u8 *)GetContentPointer123(content_index));
-
-    /* Retail reloads the ID bytes here while retaining the original record pointer. */
-    if (GetMissionProperty(SELECTED_RECORD_ID(record),
-                           (u8)(selector + 1)) != 0) {
-        cursor += (u16)CopyText(
-            cursor, (const u8 *)MissionRequirementContentPointers[66]);
-    }
-
-    if (first_property != 0)
+    required = GetMissionProperty(mission->mission, property);
+    if (required != 0)
+        cursor += WriteTextColor(cursor, TEXT_COLOR_REQUIRED);
+    cursor += CopyText(cursor, GetMissionItemName(mission_item));
+    if (GetMissionProperty(mission->mission, (u8)(property + 1)) != 0)
+        cursor += CopyText(cursor, gWords[WORD_USED]);
+    if (required != 0)
         WriteTextColor(cursor, 0);
     return 0;
 }
-#else
-#error Select one callback-cluster-H entry
-#endif

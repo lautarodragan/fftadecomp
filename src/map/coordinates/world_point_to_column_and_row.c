@@ -5,34 +5,33 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801CA48 WorldPointToColumnAndRow */
+#include "map/map.h"
 
-/* Target: complete [0x0801CA48, 0x0801CA76), 46 bytes. */
 typedef struct {
     s16 x;
     s16 z;
-} WorldPoint0801CA48;
+} WorldPoint;
 
 typedef struct {
-    u8 x;
-    u8 z;
-} GridPoint0801CA48;
+    u8 column;
+    u8 row;
+} CellPoint;
 
-static inline void world_to_grid(s16 x, s16 y, s16 z,
-                                 s16 *grid_x, s16 *grid_y, s16 *grid_z)
+static inline void ToCell(s16 x, s16 y, s16 z, s16 *column, s16 *height, s16 *row)
 {
-    *grid_x = x >> 5;
-    *grid_y = y >> 4;
-    *grid_z = z >> 5;
+    *column = x >> 5;
+    *height = y >> 4;
+    *row = z >> 5;
 }
 
-void WorldPointToColumnAndRow(const WorldPoint0801CA48 *world, GridPoint0801CA48 *point)
+void WorldPointToColumnAndRow(const WorldPoint *point, CellPoint *cell)
 {
-    s16 grid_x;
-    s16 grid_y;
-    s16 grid_z;
+    s16 column;
+    s16 height;
+    s16 row;
 
-    world_to_grid(world->x, 0, world->z, &grid_x, &grid_y, &grid_z);
-    point->x = grid_x;
-    point->z = grid_z;
+    ToCell(point->x, 0, point->z, &column, &height, &row);
+    cell->column = column;
+    cell->row = row;
 }

@@ -1,29 +1,22 @@
 /* 0x08017B9C GetListRowTile */
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-struct SelectionTileRows {
-    u8 unknown_00[21]; u8 width; u8 unknown_16; u8 period;
-    s16 total; u16 top; u16 tile_base;
-};
-extern int __modsi3(int, int);
-u32 GetListRowTile(struct SelectionTileRows *list, u32 input_row)
-{
-    s16 sum;
-    u32 index;
-    u32 row_stride;
-    u32 remainder;
+#include "windows/window.h"
 
-    sum = (u16)(list->top + (s8)input_row);
+/* The tiles for the text at a row of the screen. */
+u32 GetListRowTile(const List *list, u32 row)
+{
+    s16 sum = (u16)(list->top_row + (s8)row);
+    u32 index;
+    u32 tiles_per_row;
+    u32 stored_row;
+
     if (sum < 0)
         index = 0;
-    else if (sum > list->total - 1)
-        index = (u16)list->total - 1;
+    else if (sum > list->row_count - 1)
+        index = (u16)list->row_count - 1;
     else
         index = (u16)sum;
     index = (u16)index;
-    remainder = (u16)__modsi3(index, list->period);
-    /* Native materializes each factor separately before the product. */
-    row_stride = (u32)list->width * 2;
-    return (u16)(remainder * row_stride + list->tile_base);
+    stored_row = (u16)((s32)index % list->stored_rows);
+    tiles_per_row = (u32)list->inner_width * 2;
+    return (u16)(stored_row * tiles_per_row + list->tile);
 }

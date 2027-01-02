@@ -6,19 +6,12 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08011004 RestartSprite */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 status;
-    u8 unknown_01[0x0D];
-    u16 field_0e;
-    u16 field_10;
-} State08011004;
-
-/* Complete [0x08011004, 0x08011010): 12 bytes, 6 instructions. */
-void RestartSprite(State08011004 *state)
+void RestartSprite(Sprite *sprite)
 {
-    state->field_0e = 0;
-    state->field_10 = 0;
-    state->status = 1;
+    sprite->step = 0;
+    sprite->elapsed = 0;
+    sprite->state = SPRITE_PLAYING;
 }

@@ -5,86 +5,75 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x0801360C DrawGlyph */
+#include "text/text.h"
 
-typedef struct {
-    u32 unknown_00;
-    u8 *output_cursor;
-    u16 pixel_cursor;
-    u8 glyph_style;
-    u8 unknown_0B[0x205];
-    u8 glyph_scratch[1];
-} TextGlyphLayoutView;
+extern s16 LoadGlyphInColor(void *destination, s16 glyph, u8 color);
+extern void MergeGlyphColumn(TextPen *pen, s32 column, s32 glyph_column, s32 shift);
+extern void WriteGlyphColumn(TextPen *pen, u32 column, u32 tile_column);
+extern void CopyGlyphColumn(TextPen *pen, u32 destination, u32 source);
+extern void ClearGlyphColumns(TextPen *pen, s32 first, s32 count);
 
-s16 LoadGlyphInColor(void *glyph_scratch, s16 requested_glyph_index, u8 glyph_style);
-void MergeGlyphColumn(u8 *context, s32 word_column, s32 source_block, s32 pixel_shift);
-void WriteGlyphColumn(TextGlyphLayoutView *context, u32 source_column, u32 destination_column);
-void CopyGlyphColumn(TextGlyphLayoutView *context, u32 destination_column, u32 source_column);
-void ClearGlyphColumns(TextGlyphLayoutView *context, s32 first_column, s32 column_count);
-
-/* Complete target: [0x0801360C, 0x08013728), 284 bytes. */
-void DrawGlyph(TextGlyphLayoutView *context, s32 requested_glyph_index);
-
-void DrawGlyph(TextGlyphLayoutView *context, s32 requested_glyph_index)
+/* Glyphs need not begin at a tile: the pen keeps the tile column in which it stands in
+ * columns[0], and the column before in 6, for codes that move it back. */
+void DrawGlyph(TextPen *pen, s32 glyph)
 {
-    s32 pixel_shift = context->pixel_cursor & 7;
-    s32 glyph_width = LoadGlyphInColor(context->glyph_scratch, requested_glyph_index, context->glyph_style);
-    s32 remaining_pixels = glyph_width;
-    s32 column_index = 0;
-    s32 occupied_pixels;
+    s32 shift = pen->x & 7;
+    s32 width = LoadGlyphInColor(pen->glyph, glyph, pen->color);
+    s32 remaining = width;
+    s32 column = 0;
+    s32 end;
 
-    if (pixel_shift == 0) {
-        occupied_pixels = glyph_width;
-        if (remaining_pixels > 0) {
+    if (shift == 0) {
+        end = width;
+        if (remaining > 0) {
             do {
-                MergeGlyphColumn((u8 *)context, column_index, column_index, 0);
-                WriteGlyphColumn(context, column_index, column_index);
-                remaining_pixels -= 8;
-                if (remaining_pixels < 0) {
+                MergeGlyphColumn(pen, column, column, 0);
+                WriteGlyphColumn(pen, column, column);
+                remaining -= 8;
+                if (remaining < 0)
                     break;
-                }
-                column_index++;
-            } while (remaining_pixels > 0);
+                column++;
+            } while (remaining > 0);
         }
     } else {
-        MergeGlyphColumn((u8 *)context, 0, 0, pixel_shift);
-        WriteGlyphColumn(context, 0, 0);
+        MergeGlyphColumn(pen, 0, 0, shift);
+        WriteGlyphColumn(pen, 0, 0);
         {
-            s32 after_first_column = glyph_width - 8;
-            remaining_pixels = after_first_column + pixel_shift;
+            s32 after_first_column = width - 8;
+
+            remaining = after_first_column + shift;
         }
-        occupied_pixels = pixel_shift + glyph_width;
-        if (remaining_pixels > 0) {
-            column_index = 1;
+        end = shift + width;
+        if (remaining > 0) {
+            column = 1;
             do {
-                if (column_index <= 1) {
-                    MergeGlyphColumn((u8 *)context, column_index, column_index, pixel_shift);
-                }
-                WriteGlyphColumn(context, column_index, column_index);
-                remaining_pixels -= 8;
-                if (remaining_pixels < 0) {
+                if (column <= 1)
+                    MergeGlyphColumn(pen, column, column, shift);
+                WriteGlyphColumn(pen, column, column);
+                remaining -= 8;
+                if (remaining < 0)
                     break;
-                }
-                column_index++;
-            } while (remaining_pixels > 0);
+                column++;
+            } while (remaining > 0);
         }
     }
 
-    pixel_shift = occupied_pixels;
-    context->pixel_cursor += glyph_width;
-    context->output_cursor += (pixel_shift & 0xFFF8) * 8;
-    if (column_index) {
-        CopyGlyphColumn(context, 6, column_index - 1);
+    shift = end;
+    pen->x += width;
+    pen->destination += (shift & 0xFFF8) * 8;
+    if (column)
+        CopyGlyphColumn(pen, 6, column - 1);
+    else
+        CopyGlyphColumn(pen, 6, 0);
+
+    if ((shift & 7) == 0) {
+        ClearGlyphColumns(pen, 0, 0);
     } else {
-        CopyGlyphColumn(context, 6, 0);
-    }
-    if ((pixel_shift & 7) == 0) {
-        ClearGlyphColumns(context, 0, 0);
-    } else {
-        CopyGlyphColumn(context, 7, column_index);
-        if (column_index) {
-            CopyGlyphColumn(context, 0, column_index);
-            ClearGlyphColumns(context, 1, column_index);
+        CopyGlyphColumn(pen, 7, column);
+        if (column) {
+            CopyGlyphColumn(pen, 0, column);
+            ClearGlyphColumns(pen, 1, column);
         }
     }
 }

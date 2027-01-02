@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* Target: 16 bytes. Test the cleared high bit of the state halfword at 0x2C. */
-extern unsigned short gMapView[];
+/* 0x0801AE10 IsMapLoaded */
+#include "map/map.h"
 
-unsigned int IsMapLoaded(void)
+u32 IsMapLoaded(void)
 {
-    return (gMapView[0x16] >> 15) ^ 1;
+    return (gMapView.flags >> 15) ^ 1;
 }

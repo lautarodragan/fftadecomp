@@ -5,32 +5,28 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801C984 WorldToScreen */
+#include "map/map.h"
 
-extern u16 gMapView[];
-
-/* 0x0801C984: 102 bytes of Thumb code, two alignment bytes and a data literal. */
-void WorldToScreen(s16 first, s16 second, s16 third,
-                   s16 *firstOutput, s16 *secondOutput)
+void WorldToScreen(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y)
 {
-    s16 scaled[3];
-    s16 *low = &scaled[0];
-    s16 *mid = &scaled[1];
-    s16 *high = &scaled[2];
-    u16 *origin;
-    s32 a, b, difference;
-    u16 originX;
-    s16 *readback;
+    s16 place[3];
+    s16 *map_x = &place[0];
+    s16 *map_y = &place[1];
+    s16 *depth = &place[2];
 
-    difference = first - third;
-    origin = gMapView;
-    *low = (difference >> 1) + origin[0x10];
-    *mid = ((first + third) >> 2) - (second >> 1) + origin[0x11];
-    *high = first + third;
-    readback = scaled;
-    b = *mid;
-    originX = origin[0x12];
-    a = *readback;
-    *firstOutput = a - originX;
-    *secondOutput = b - origin[0x13];
+    const s16 *result;
+    s32 left;
+    s32 top;
+    u16 camera_x;
+
+    *map_x = ((x - z) >> 1) + gMapView.scene_x;
+    *map_y = ((x + z) >> 2) - (y >> 1) + gMapView.scene_y;
+    *depth = x + z;
+    result = place;
+    top = *map_y;
+    camera_x = gMapView.camera_x;
+    left = *result;
+    *screen_x = left - camera_x;
+    *screen_y = top - (u16)gMapView.camera_y;
 }

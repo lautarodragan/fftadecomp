@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08013F20 ExpandCompactText */
+#include "text/text.h"
 
 extern u8 IsMissionTextVariable(u8);
 extern u16 ExpandMissionTextVariable(u8);
@@ -13,13 +14,15 @@ extern u8 GetCompactTextControl(u8);
 extern void (*gCopyBytes)(void *, const void *, u32);
 extern const u8 gMissionVariableText[];
 
+/* Ends with 0xFF. Bytes below 0x80 are glyphs of the first page, the others codes: see
+ * GetCompactTextControl. */
 u16 ExpandCompactText(u8 *destination, const u8 *source)
 {
     u16 length = 0;
 
     while (*source != 0xFF) {
         if ((s8)*source < 0) {
-            *destination++ = 0x40;
+            *destination++ = TEXT_CODE;
             switch (*source) {
             case 0x88:
             case 0x89:
@@ -60,19 +63,19 @@ u16 ExpandCompactText(u8 *destination, const u8 *source)
                 break;
             case 0x83:
                 *destination++ = GetCompactTextControl(*source++);
-                *destination++ = 0x4C;
+                *destination++ = 'L';
                 *destination++ = *source++;
                 length += 4;
                 break;
             case 0x84:
                 *destination++ = GetCompactTextControl(*source++);
-                *destination++ = 0x52;
+                *destination++ = 'R';
                 *destination++ = *source++;
                 length += 4;
                 break;
             }
         } else {
-            *destination++ = 0x80;
+            *destination++ = TEXT_GLYPH_FLAG;
             *destination++ = *source++;
             length += 2;
         }

@@ -1,16 +1,17 @@
 /* 0x08017B68 GetListIndex */
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-u32 GetListIndex(u8 *state, u32 input_offset)
+#include "windows/window.h"
+
+/* The entry at a row of the screen. */
+u32 GetListIndex(const List *list, u32 row)
 {
     u32 result;
-    s16 candidate = (u16)(*(u16 *)(state + 26) + (s8)input_offset);
-    if (candidate < 0)
+    s16 index = (u16)(list->top_row + (s8)row);
+
+    if (index < 0)
         return 0;
-    if (candidate <= *(s16 *)(state + 24) - 1)
-        result = (u16)candidate;
+    if (index <= list->row_count - 1)
+        result = (u16)index;
     else
-        result = (u16)(*(u16 *)(state + 24) - 1);
+        result = (u16)(list->row_count - 1);
     return result;
 }

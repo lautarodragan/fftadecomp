@@ -169,6 +169,14 @@ Each file used to declare its own struct for the same memory. The shared ones ar
 | [`laws/law.h`](../include/laws/law.h) | `Law`, `LawViolation`, `gLaws`, `gDayLaws` |
 | [`laws/law_window.h`](../include/laws/law_window.h) | the object behind `gLawWindow` |
 | [`laws/functions.h`](../include/laws/functions.h) | prototypes |
+| [`text/text.h`](../include/text/text.h) | codes of a text, `TextPen`, `TextLayer`, prototypes |
+| [`text/text_context.h`](../include/text/text_context.h), [`text_variables.h`](../include/text/text_variables.h) | `gTextContext`, what the `@%` codes read; names and words |
+| [`dialog/dialog.h`](../include/dialog/dialog.h) | `Dialog`, its kinds and states |
+| [`text/caption.h`](../include/text/caption.h) | `Caption` |
+| [`windows/window.h`](../include/windows/window.h) | `Window`, `List`, `ListCursor`, `Menu` |
+| [`graphics/sprite.h`](../include/graphics/sprite.h) | `Sprite` and its animations |
+| [`map/map.h`](../include/map/map.h) | `gMapCells`, `gMapGrid`, `gMapView`: cells, camera, marks |
+| [`map/map_resource.h`](../include/map/map_resource.h), [`map_runs.h`](../include/map/map_runs.h), [`front_cells.h`](../include/map/front_cells.h) | maps in the ROM |
 
 Use them in a file when you work on it, and compare its bytes
 (`tools/quick_match.py`, or `names.py verify`). Add a field only when it is

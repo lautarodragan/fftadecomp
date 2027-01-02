@@ -6,12 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801ADF4 GetMapIndex */
+#include "map/map.h"
 
-extern u16 gMapGrid;
-
-/* Complete [0x0801ADF4, 0x0801AE00): 12 bytes, 3 instructions. */
 u16 GetMapIndex(void)
 {
-    return gMapGrid;
+    return gMapGrid.map;
 }

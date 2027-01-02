@@ -1,11 +1,10 @@
 /* 0x08013404 SetDialogCallbacks */
-typedef unsigned int u32;
-typedef unsigned char u8;
-extern u8 *gDialog;
+#include "dialog/dialog.h"
 
-void SetDialogCallbacks(u32 first,u32 second)
+void SetDialogCallbacks(void (*on_open)(void), void (*on_close)(void))
 {
- u8 *context=gDialog;
- *(u32 *)(context+1868)=first;
- *(u32 *)(context+1872)=second;
+    Dialog *dialog = gDialog;
+
+    dialog->on_open = on_open;
+    dialog->on_close = on_close;
 }

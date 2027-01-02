@@ -1,29 +1,31 @@
 /* 0x0801439C GetCompactTextControl */
-typedef unsigned char u8;
-u8 GetCompactTextControl(u8 token)
+#include "text/text.h"
+
+/* 0x92 is unused. */
+u8 GetCompactTextControl(u8 code)
 {
-    switch (token) {
-    case 136: return 110;
-    case 137: return 115;
-    case 138: return 99;
-    case 139: return 120;
-    case 140: return 117;
-    case 141: return 97;
-    case 142: return 112;
-    case 143: return 98;
-    case 144: return 119;
-    case 145: return 107;
-    case 149: return 121;
-    case 128: return 37;
-    case 130: return 108;
-    case 134: return 116;
-    case 135: return 114;
-    case 131:
-    case 132: return 102;
-    case 129: return 103;
-    case 147: return 60;
-    case 148: return 62;
-    case 150: return 33;
+    switch (code) {
+    case 0x88: return TEXT_NEW_LINE;
+    case 0x89: return TEXT_SPACE;
+    case 0x8A: return TEXT_CLEAR;
+    case 0x8B: return TEXT_FAST;
+    case 0x8C: return TEXT_SLOW;
+    case 0x8D: return TEXT_WAIT_LAST;
+    case 0x8E: return TEXT_WAIT;
+    case 0x8F: return TEXT_UNUSED_B;
+    case 0x90: return TEXT_WAIT_FOR_CALLER;
+    case 0x91: return TEXT_AUTO;
+    case 0x95: return TEXT_ALIGN_RIGHT;
+    case 0x80: return TEXT_VARIABLE;
+    case 0x82: return TEXT_COLOR;
+    case 0x86: return TEXT_PAUSE;
+    case 0x87: return TEXT_CHARACTER_NAME;
+    case 0x83:
+    case 0x84: return TEXT_FORMAT_F;
+    case 0x81: return TEXT_ICON;
+    case 0x93: return TEXT_MOVE_LEFT;
+    case 0x94: return TEXT_MOVE_RIGHT;
+    case 0x96: return TEXT_SOUND;
     default: return 0;
     }
 }

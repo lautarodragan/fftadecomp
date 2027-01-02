@@ -5,41 +5,25 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080114FC RemoveSpritesOfList */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 active;
-    u8 unknown_01[27];
-    u8 category;
-    u8 unknown_1d[35];
-} Entry080114FC;
-
-typedef struct {
-    u16 count;
-    u16 unknown_02;
-    u32 field_04;
-    u32 field_08;
-    u32 field_0c;
-    u32 field_10;
-    Entry080114FC *entries;
-} State080114FC;
-
-extern State080114FC gSpritePool;
-
-/* Complete body 0x080114FC..0x08011564: 104 bytes including middle literal. */
-void RemoveSpritesOfList(u8 category)
+void RemoveSpritesOfList(u8 list)
 {
-    s32 index;
-    for (index = 0; index < gSpritePool.count; index++) {
-        u32 offset = index * sizeof(Entry080114FC);
-        Entry080114FC *entry = (Entry080114FC *)((u8 *)gSpritePool.entries + offset);
-        if (entry->active && entry->category == category)
-            entry->active = 0;
+    s32 i;
+
+    for (i = 0; i < gSpritePool.count; i++) {
+        u32 offset = i * sizeof(Sprite);
+        Sprite *sprite = (Sprite *)((u8 *)gSpritePool.slots + offset);
+
+        if (sprite->state && sprite->attributes.list == list)
+            sprite->state = SPRITE_FREE;
     }
-    switch (category) {
-    case 0: gSpritePool.field_08 = 0; break;
-    case 1: gSpritePool.field_0c = 0; break;
-    case 2: gSpritePool.field_04 = 0; break;
-    case 3: gSpritePool.field_10 = 0; break;
+
+    switch (list) {
+    case 0: gSpritePool.list0 = 0; break;
+    case 1: gSpritePool.list1 = 0; break;
+    case 2: gSpritePool.list2 = 0; break;
+    case 3: gSpritePool.list3 = 0; break;
     }
 }

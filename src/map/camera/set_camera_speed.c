@@ -6,17 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801BDA4 SetCameraSpeed */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x3A];
-    u16 speed;
-} State0801BDA4;
-
-extern State0801BDA4 gMapView;
-
-/* Complete [0x0801BDA4, 0x0801BDB0): 12 bytes, 3 instructions. */
 void SetCameraSpeed(u16 speed)
 {
-    gMapView.speed = speed;
+    gMapView.motion.speed = speed;
 }

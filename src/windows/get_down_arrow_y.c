@@ -5,24 +5,12 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08017FC4 GetDownArrowY */
+#include "windows/window.h"
 
-/* 0x08017FC4..0x08017FE2: 30 bytes. */
-typedef struct {
-    u8 unknown_00[0x16];
-    u8 value;
-} State08017FC4;
+extern u8 GetListHeight(const List *list);
 
-typedef struct {
-    u32 unknown_00;
-    State08017FC4 *state;
-    u16 unknown_08;
-    u16 value;
-} Record08017FC4;
-
-extern u8 GetListHeight(const State08017FC4 *state);
-
-u16 GetDownArrowY(const Record08017FC4 *record)
+u16 GetDownArrowY(const ListCursor *arrows)
 {
-    return GetListHeight(record->state) * 8 + 8 + record->value;
+    return GetListHeight(arrows->data) * 8 + 8 + arrows->y;
 }

@@ -1,12 +1,12 @@
 /* 0x0801843C IsSpeechDialog */
-typedef unsigned char u8;
-typedef unsigned int u32;
-u32 IsSpeechDialog(u8 profile);
-u32 IsSpeechDialog(u8 profile)
+#include "dialog/dialog.h"
+
+u8 IsSpeechDialog(u8 kind)
 {
     u32 result = 0;
-    if ((u8)(profile - 3) <= 1 || profile == 10 || profile == 11 ||
-        profile == 12 || profile == 13 || profile == 15 || profile == 14)
+
+    if ((u8)(kind - DIALOG_SCENE) <= 1 || kind == DIALOG_TREASURE || kind == DIALOG_MISSION_RESULT ||
+        kind == 12 || kind == 13 || kind == DIALOG_FAREWELL || kind == 14)
         result = 1;
     return result;
 }

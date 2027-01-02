@@ -1,35 +1,26 @@
-#include "text/command_icon.h"
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08016070.c; SHA256 b5b3e4364b3b6621efc25fd4daac0bc743a2ec498c18a539ee047f7fd38f3aea; original notices retained. */
+/* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08016070.c; SHA256 b5b3e4364b3b6621efc25fd4daac0bc743a2ec498c18a539ee047f7fd38f3aea; original notices retained. */
+/* 0x08016070 DrawTextIcon */
+#include "text/text.h"
+#include "windows/window.h"
 
-/* Complete [0x08016070, 0x080161A0), 304 bytes: 145 instructions and the
- * literal words for gBackground2 (0x080160F8) and gTextCommandIconTileBuffer
- * (0x0801619C).  Draws the icon of an "@g" text command: it finds the text
- * cursor's character cell from its tile address, places a 2x2 block of tile
- * numbers in the window's tilemap and copies the icon's four tiles to the
- * cursor, then advances the cursor by 16 pixels, including when missing.  Called from RunTextControl
- * (0x080127F8) and DrawTextBlock (0x08015792). */
-
-extern TextIconSurfaceView gBackground2;
-extern u8 gTextCommandIconTileBuffer[] __asm__("data_02003CB0");
-extern u8 LoadTextIcon(void *destination, u8 code, u8 *missing);
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
+extern u8 LoadTextIcon(void *destination, u8 icon, u8 *missing);
 extern void CpuSet(const void *source, void *destination, u32 control);
-extern void MoveTextPen(TextIconCursorView *cursor, s16 amount);
 
-/* SWI CpuSet control 0x40 copies 64 halfwords, four 4bpp 8x8 tiles.
- * Keep the original pointer-argument BIOS view and signed cursor delta. */
 enum {
-    TEXT_ICON_HALFWORD_COUNT = 0x40,
-    TEXT_ICON_CURSOR_ADVANCE_PIXELS = 16
+    ICON_HALFWORDS = 0x40,
+    ICON_WIDTH = 16
 };
 
-
-void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
-                   u8 x, u8 y, u16 base, u16 flags)
+/* The place in the tilemap is computed from the place of the pen in the tiles. tile_base:
+ * first tile of the text. */
+void DrawTextIcon(u8 icon, TextPen *pen, void *layer_arg, u8 width,
+                  u8 x, u8 y, u16 tile_base, u16 window_flags)
 {
     u8 missing = 0;
     /* The ROM copies the incoming pointer from r2 to sb at 0x080160AA,
      * between the missing-flag store and row = 0. */
-    TextIconSurfaceView *display = graphics;
+    TextLayer *layer = layer_arg;
     u8 row = 0;
     u32 cells;
     u8 column;
@@ -41,7 +32,7 @@ void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
 
     /* The difference and the shift are two operations on one register:
      * subs r1, r1, r0 at 0x080160BA, then lsrs r1, r1, #6. */
-    cells = cursor->destination - (gBackground2.tiles + base * 32);
+    cells = pen->destination - (gBackground2.tiles + tile_base * 32);
     cells >>= 6;
     while (cells >= width) {
         cells -= width;
@@ -49,24 +40,24 @@ void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
     }
     column = cells;
 
-    top = (flags & 0xC0) ? 2 : 1;
-    if (flags & 0x20)
-        left = (flags & 0x10) ? 3 : 8;
+    top = (window_flags & (WINDOW_LEFT_CORNERS | WINDOW_RIGHT_CORNERS)) ? 2 : 1;
+    if (window_flags & WINDOW_BUBBLE)
+        left = (window_flags & WINDOW_BUBBLE_LEFT) ? 3 : 8;
     else
         left = 1;
-    if (code >= 0x81 && code <= 0x85)
+    if (icon >= 0x81 && icon <= 0x85)
         top++;
 
-    tile = base + row * width + column * 2;
-    map = &display->tilemap[(y + top + row) * 32 + (x + left + column)];
-    palette_index = LoadTextIcon(gTextCommandIconTileBuffer, code, &missing);
+    tile = tile_base + row * width + column * 2;
+    map = &layer->tilemap[(y + top + row) * 32 + (x + left + column)];
+    palette_index = LoadTextIcon(gDecompressionBuffer, icon, &missing);
     if (!missing) {
         tile += palette_index << 12;
         map[0] = tile++;
         map[1] = tile++;
         map[32] = tile++;
         map[33] = tile;
-        CpuSet(gTextCommandIconTileBuffer, cursor->destination, TEXT_ICON_HALFWORD_COUNT);
+        CpuSet(gDecompressionBuffer, pen->destination, ICON_HALFWORDS);
     }
-    MoveTextPen(cursor, TEXT_ICON_CURSOR_ADVANCE_PIXELS);
+    MoveTextPen(pen, ICON_WIDTH);
 }

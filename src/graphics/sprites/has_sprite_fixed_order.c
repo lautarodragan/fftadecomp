@@ -5,23 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x080110D8 HasSpriteFixedOrder */
+#include "graphics/sprite.h"
 
-/* 0x080110D8..0x080110F8: 32 bytes. */
-typedef struct {
-    u8 unknown_00[0x14];
-    u16 flags;
-    u8 unknown_16[7];
-    u8 mode;
-} Record080110D8;
-
-u8 HasSpriteFixedOrder(const Record080110D8 *record)
+u8 HasSpriteFixedOrder(const Sprite *sprite)
 {
-    if (record->mode == 0)
+    if (sprite->attributes.space == SPRITE_SPACE_SCREEN)
         return 1;
-    if (record->mode == 1)
+    if (sprite->attributes.space == SPRITE_SPACE_MAP)
         return 1;
-    if ((record->flags & 0x80) == 0)
+    if ((sprite->flags & SPRITE_FIXED_ORDER) == 0)
         return 0;
     return 1;
 }

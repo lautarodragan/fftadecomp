@@ -5,31 +5,20 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801DD34 SetBackdropRange */
+#include "map/map.h"
 
-typedef struct ParameterState0801DD34 {
-    u8 unknown_00[2];
-    u16 selector;
-    u16 first;
-    u8 unknown_06[6];
-    u16 second;
-    u16 third;
-    u32 fourth;
-    u32 derived;
-} ParameterState0801DD34;
-
-extern ParameterState0801DD34 gMapBackdrop;
-
-/* Complete [0x0801DD34, 0x0801DD68): 52 bytes, 23 instructions. */
-void SetBackdropRange(u16 first, u16 second, u16 third, u32 fourth)
+/* ORIGINAL BUG: the last address is counted in bytes, not in colours. See
+ * docs/original-bugs.md. */
+void SetBackdropRange(u16 color_count, u16 top, u16 bottom, const u16 *colors)
 {
-    ParameterState0801DD34 *state = &gMapBackdrop;
+    MapBackdrop *backdrop = &gMapBackdrop;
 
-    if (state->selector != 0xFF) {
-        state->first = first;
-        state->second = second;
-        state->third = third;
-        state->fourth = fourth;
-        state->derived = fourth + state->first - 160;
+    if (backdrop->number != 0xFF) {
+        backdrop->color_count = color_count;
+        backdrop->top = top;
+        backdrop->bottom = bottom;
+        backdrop->first = colors;
+        backdrop->last = (const u16 *)((u32)colors + backdrop->color_count - 160);
     }
 }

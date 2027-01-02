@@ -1,27 +1,20 @@
 /* 0x0801E5E0 SetCamera */
-#define ADDRESS_02007F40 0x02007f40
+#include "map/map.h"
 
-typedef unsigned short u16;
-typedef signed short s16;
-struct CoordinateState { unsigned char unknown[36]; u16 x; s16 y; };
 extern void UpdateMapScroll(void);
 extern void ScrollBackdrop(void);
 
-void SetCamera(int x,s16 y);
-void SetCamera(int x,s16 y)
+void SetCamera(int x, s16 y)
 {
-    unsigned int changed = 0;
-    struct CoordinateState *state = (struct CoordinateState *)ADDRESS_02007F40;
-    state->x = x;
-    {
-    int current_y = state->y;
-    /* Native materializes the signed current Y before comparing incoming Y. */
-    if (current_y != y) {
-        state->y = y;
-        changed = 1;
-    }
+    unsigned int height_changed = 0;
+    MapView *view = &gMapView;
+
+    view->camera_x = x;
+    if (view->camera_y != y) {
+        view->camera_y = y;
+        height_changed = 1;
     }
     UpdateMapScroll();
-    if (changed)
+    if (height_changed)
         ScrollBackdrop();
 }

@@ -5,43 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x080191B0 WriteMissionName */
+#include "text/text_variables.h"
 
-typedef struct __attribute__((packed)) PackedTextMissionIdView {
-    u16 mission_id : 10;
-    u16 unknown_0a : 6;
-} PackedTextMissionIdView;
+extern const u8 *GetScriptText(u8 number) __asm__("func_080CEB34");
 
-typedef struct TextMissionScriptSelectionView {
-    const PackedTextMissionIdView *current;
-    u32 unknown_04;
-    u32 unknown_08;
-    u16 mission_id;
-    u8 unknown_0e[0xa4];
-    u8 script_text_mode;
-    u8 unknown_b3;
-    u8 use_script_text;
-} TextMissionScriptSelectionView;
-
-extern TextMissionScriptSelectionView gTextContext;
-extern const u8 *const MissionIndexedTextPointers[] __asm__("g_table_0855A64C");
-/* Retain this caller pointer view of the selected producer U32 return. */
-extern const u8 *LookupSelectedScriptTextPointer(u8 mode) __asm__("func_080CEB34");
-extern u16 CopyText(u8 *destination, const u8 *text);
-
-#define CURRENT_TEXT_MISSION_ID \
-    (gTextContext.current \
-        ? gTextContext.current->mission_id : gTextContext.mission_id)
-
-/* 080191B0..0801920A: 90 bytes, 38 instructions. */
-u32 WriteMissionName(u8 *destination);
-
-u32 WriteMissionName(u8 *destination)
+u32 WriteMissionName(u8 *output)
 {
-    if (gTextContext.use_script_text != 0) {
-        CopyText(destination, LookupSelectedScriptTextPointer(gTextContext.script_text_mode));
-    } else {
-        CopyText(destination, MissionIndexedTextPointers[CURRENT_TEXT_MISSION_ID]);
-    }
+    if (gTextContext.use_script_text != 0)
+        CopyText(output, GetScriptText(gTextContext.script_text));
+    else
+        CopyText(output, gMissionNames[TEXT_MISSION]);
     return 0;
 }

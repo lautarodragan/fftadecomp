@@ -5,35 +5,22 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x0801539C DrawTextCentered */
+#include "text/text.h"
 
-typedef struct TextState TextState;
-
-extern void PlaceTextPen(TextState *state, const void *source);
-extern u16 MeasureTextWidth(const u8 *text);
-extern void MoveTextPen(TextState *state, s16 amount);
-/* Keep this caller's original halfword result and byte argument views. */
-extern u16 DrawTextLine(TextState *state, void *buffer, const u8 *text,
-                                    u8 style, u8 mode);
-
-static inline s16 centered_text_offset(const u8 *text, u8 width)
+static inline s16 GetCenteringOffset(const u8 *text, u8 width)
 {
     u16 text_width = MeasureTextWidth(text);
 
     return (width * 8 - text_width) / 2;
 }
 
-/* Complete target: 0x0801539C..0x080153FC, 96 bytes. */
-u16 DrawTextCentered(TextState *state, void *buffer, const u8 *text,
-                                     u8 style, u8 width);
-
-u16 DrawTextCentered(TextState *state, void *buffer, const u8 *text,
-                                     u8 style, u8 width)
+u16 DrawTextCentered(TextPen *pen, void *tiles, const u8 *text, u8 color, u8 width)
 {
     s16 offset;
 
-    PlaceTextPen(state, buffer);
-    offset = centered_text_offset(text, width);
-    MoveTextPen(state, offset);
-    return DrawTextLine(state, buffer, text, style, 0);
+    PlaceTextPen(pen, tiles);
+    offset = GetCenteringOffset(text, width);
+    MoveTextPen(pen, offset);
+    return DrawTextLine(pen, tiles, text, color, 0);
 }

@@ -5,28 +5,21 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DC24 ChangeBackdrop */
+#include "map/map.h"
 
-typedef struct TransferState0801DC24 {
-    u8 unknown_00[0x10];
-    u8 enabled;
-    u8 unknown_11;
-    u16 selector;
-} TransferState0801DC24;
+extern u16 gPaletteBuffer[];
+extern u16 LoadBackdrop(u16 number, u8 at_vblank);
 
-extern TransferState0801DC24 gMapGrid;
-extern u16 gPaletteBuffer;
-extern u16 LoadBackdrop(u16 index, u8 mode);
-
-/* Complete [0x0801DC24, 0x0801DC5C): 56 bytes, 22 instructions. */
-void ChangeBackdrop(u16 index)
+/* Does nothing on a map without backdrop. */
+void ChangeBackdrop(u16 number)
 {
-    TransferState0801DC24 *state = &gMapGrid;
+    MapGrid *grid = &gMapGrid;
 
-    if (state->selector != 0xFF) {
-        if (state->enabled != 0)
-            gPaletteBuffer = LoadBackdrop(index, 1);
+    if (grid->backdrop.number != 0xFF) {
+        if (grid->backdrop.running != 0)
+            gPaletteBuffer[0] = LoadBackdrop(number, 1);
         else
-            LoadBackdrop(index, 0);
+            LoadBackdrop(number, 0);
     }
 }

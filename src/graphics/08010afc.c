@@ -1,74 +1,35 @@
-#include "graphics/animation.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08010AFC.c; SHA256 71b6a1790a941b56c2651b22bc52c1cc8a27710bb99a7b5177051705af034e1c; upstream contributors; original notices retained; no additional license grant inferred. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08010AFC.c; SHA256 71b6a1790a941b56c2651b22bc52c1cc8a27710bb99a7b5177051705af034e1c; upstream contributors; original notices retained; no additional license grant inferred. */
+/* 0x08010AFC func_08010AFC */
+#include "graphics/sprite.h"
 
-/* Complete [0x08010AFC, 0x08010D2C): 560 bytes, 269 instructions. */
-/* Advance a sprite's blink and step timers by one tick.  Returns 0 only when
- * the sprite has just stopped with flag 0x200 set: UpdateSprites, the one
- * caller, unlinks the sprite on 0. */
-
-/* Flag 0x20 is the hidden phase of a blink: NextVisibleSprite skips a sprite that
- * has it set together with 8 or 0x10.  SetSpriteBlink sets blink_on and
- * blink_off with flag 0x10; SetSpriteRepeatCount sets repeats with flag 0x800. */
-typedef struct ObjectAnimationTimerView {
-    u8 active;
-    u8 blink_on;
-    u8 blink_off;
-    u8 blink_elapsed;
-    const u8 *data;
-    const u8 *frames;
-    u16 frame;
-    s16 index;
-    s16 elapsed;
-    u16 frame_count;
-    u16 flags;
-    s16 repeats;
-} ObjectAnimationTimerView;
-
-/* A frame is a step count followed by its steps.  Frames are not aligned in
- * the frame data: the halfwords are read bytewise.  Flag 0x4000 selects the
- * frames with byte-sized steps. */
-typedef struct __attribute__((packed)) {
-    u16 count;
-    struct __attribute__((packed)) {
-        u8 cell;
-        u8 duration;
-    } steps[0];
-} CompactAnimationSequence;
-
-typedef struct __attribute__((packed)) {
-    u16 count;
-    struct __attribute__((packed)) {
-        u16 cell;
-        u16 duration;
-    } steps[0];
-} WideAnimationSequence;
-
-/* Declared as in src/0801093C.c, which records why index is s16 here. */
-extern u16 CountObjectAnimationSteps(ObjectAnimationTimerView *sprite, s16 index, u16 format)
+/* 0x08010AFC UpdateObjectAnimationState: counts the blinking and the time of the
+ * current step. Returns 0 when UpdateSprites must remove the sprite. */
+extern u16 CountObjectAnimationSteps(Sprite *sprite, s16 index, u16 format)
     __asm__("func_0801075C");
 
-/* -1 selects the sprite's own frame or step, as in func_0801075C. */
-static inline s32 get_duration(ObjectAnimationTimerView *sprite, s16 frame, s16 index)
+/* -1: the current animation or step. */
+static inline s32 get_duration(Sprite *sprite, s16 animation, s16 index)
 {
-    if (frame == -1)
-        frame = sprite->frame;
+    if (animation == -1)
+        animation = sprite->animation;
     if (index == -1)
-        index = sprite->index;
-    if (sprite->flags & ANIMATION_COMPACT_SEQUENCES) {
-        const CompactAnimationSequence *compact = (const CompactAnimationSequence *)
-            (sprite->frames + ((const u16 *)sprite->frames)[frame]);
+        index = sprite->step;
+    if (sprite->flags & SPRITE_SHORT_ANIMATIONS) {
+        const ShortSpriteAnimation *short_form = (const ShortSpriteAnimation *)
+            (sprite->animations + ((const u16 *)sprite->animations)[animation]);
 
-        return compact->steps[index].duration;
+        return short_form->steps[index].duration;
     } else {
-        const WideAnimationSequence *wide = (const WideAnimationSequence *)
-            (sprite->frames + ((const u32 *)sprite->frames)[frame]);
+        const SpriteAnimation *long_form = (const SpriteAnimation *)
+            (sprite->animations + ((const u32 *)sprite->animations)[animation]);
 
-        return wide->steps[index].duration;
+        return long_form->steps[index].duration;
     }
 }
 
-u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite) __asm__("func_08010AFC");
+u32 UpdateObjectAnimationState(Sprite *sprite) __asm__("func_08010AFC");
 
-u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite)
+u32 UpdateObjectAnimationState(Sprite *sprite)
 {
     u32 result = 1;
     u16 length;
@@ -79,29 +40,29 @@ u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite)
     u32 restart;
     s16 previous;
 
-    if (sprite->flags & ANIMATION_BYPASS_COUNTER) {
-        sprite->flags ^= ANIMATION_COUNTER_PASSED;
-    } else if (sprite->flags & ANIMATION_USE_COUNTER) {
+    if (sprite->flags & SPRITE_FLICKER) {
+        sprite->flags ^= SPRITE_BLINKED_OFF;
+    } else if (sprite->flags & SPRITE_BLINK) {
         sprite->blink_elapsed++;
         if (sprite->blink_elapsed <= sprite->blink_on)
-            sprite->flags &= ~ANIMATION_COUNTER_PASSED;
+            sprite->flags &= ~SPRITE_BLINKED_OFF;
         else
-            sprite->flags |= ANIMATION_COUNTER_PASSED;
+            sprite->flags |= SPRITE_BLINKED_OFF;
         if (sprite->blink_elapsed == sprite->blink_on + sprite->blink_off)
             sprite->blink_elapsed = 0;
     }
 
-    if (sprite->active == 2)
+    if (sprite->state == SPRITE_FINISHED)
         return result;
-    if (sprite->flags & ANIMATION_PAUSED)
+    if (sprite->flags & SPRITE_PAUSED)
         return result;
-    if (sprite->flags & 6)
+    if (sprite->flags & (SPRITE_SINGLE_IMAGE | SPRITE_SINGLE_FRAME))
         return result;
 
     length = CountObjectAnimationSteps(sprite, -1, 0);
-    count = sprite->frame_count;
-    index = sprite->index;
-    if (sprite->flags & ANIMATION_REVERSE_INDEX)
+    count = sprite->step_count;
+    index = sprite->step;
+    if (sprite->flags & SPRITE_BACKWARDS)
         index = count - index - 1;
     duration = get_duration(sprite, -1, index);
     sprite->elapsed++;
@@ -111,16 +72,16 @@ u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite)
     stop = 0;
     restart = 0;
     sprite->elapsed = 0;
-    previous = sprite->index;
-    sprite->index++;
-    if (sprite->index == length) {
-        if (sprite->flags & ANIMATION_STOP_AT_END) {
+    previous = sprite->step;
+    sprite->step++;
+    if (sprite->step == length) {
+        if (sprite->flags & SPRITE_STOP_AT_END) {
             stop = 1;
-        } else if (sprite->flags & ANIMATION_REPEAT_COUNTDOWN) {
+        } else if (sprite->flags & SPRITE_REPEAT) {
             if (sprite->repeats > 0)
                 sprite->repeats--;
             if (sprite->repeats == 0) {
-                sprite->flags &= ~ANIMATION_REPEAT_COUNTDOWN;
+                sprite->flags &= ~SPRITE_REPEAT;
                 stop = 1;
             } else {
                 restart = 1;
@@ -128,9 +89,9 @@ u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite)
         } else {
             stop = 1;
         }
-    } else if (sprite->index == length - 1) {
-        if (get_duration(sprite, -1, count - 1) == 999) {
-            if (sprite->flags & ANIMATION_STOP_AT_END)
+    } else if (sprite->step == length - 1) {
+        if (get_duration(sprite, -1, count - 1) == SPRITE_STEP_RESTART) {
+            if (sprite->flags & SPRITE_STOP_AT_END)
                 stop = 1;
             else
                 restart = 1;
@@ -138,13 +99,13 @@ u32 UpdateObjectAnimationState(ObjectAnimationTimerView *sprite)
     }
 
     if (restart) {
-        sprite->index = 0;
+        sprite->step = 0;
     } else if (stop == 1) {
-        sprite->index = previous;
-        sprite->active = 2;
-        if (sprite->flags & ANIMATION_MARK_TERMINAL)
-            sprite->flags |= ANIMATION_TERMINAL;
-        if (sprite->flags & ANIMATION_ZERO_RETURN_AT_END)
+        sprite->step = previous;
+        sprite->state = SPRITE_FINISHED;
+        if (sprite->flags & SPRITE_HIDE_AT_END)
+            sprite->flags |= SPRITE_HIDDEN;
+        if (sprite->flags & SPRITE_REMOVE_AT_END)
             result = 0;
     }
     return result;

@@ -5,68 +5,42 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08016BD8 SaveWindowBackground */
+#include "windows/window.h"
 
-typedef struct Rectangle {
-    u8 left;
-    u8 top;
-    u8 width;
-    u8 height;
-} Rectangle;
-
-typedef struct Window {
-    const u16 *first_source;
-    const u16 *second_source;
-    u16 *first_buffer;
-    u16 *second_buffer;
-    u8 left;
-    u8 top;
-    u8 width;
-    u8 height;
-    u8 unknown_14[2];
-    u8 palette;
-    u8 unknown_17[5];
-    u8 flags;
-} Window;
-
-extern void CopyTilemapRectangle(u16 *destination, u32 stride,
-                          const u16 *source, Rectangle area, u8 palette);
-
-static inline void set_rectangle(Rectangle *area, u8 left, u8 top,
-                                  u8 width, u8 height)
+static inline void SetArea(Rectangle *area, u8 x, u8 y, u8 width, u8 height)
 {
-    area->left = left;
-    area->top = top;
+    area->x = x;
+    area->y = y;
     area->width = width;
     area->height = height;
 }
 
-/* 08016BD8..08016C90: 184 bytes, 88 instructions. */
+enum { FULL_ROW = 30 };
+
+/* EraseWindow puts it back. With WINDOW_SAVED_FULL_ROWS it takes the whole width of the
+ * screen and one more row above and below, otherwise just the window. */
 void SaveWindowBackground(Window *window, u16 *buffer)
 {
     Rectangle area;
 
-    if (window->flags & 8) {
-        set_rectangle(&area, 0, window->top - 1, 30, window->height + 2);
-
-        window->first_buffer = buffer;
-        CopyTilemapRectangle(buffer, 30, window->first_source, area, window->palette);
-        if (window->second_source != 0) {
-            window->second_buffer = window->first_buffer + (window->height + 2) * 30;
-            CopyTilemapRectangle(window->second_buffer, 30, window->second_source,
-                          area, window->palette);
+    if (window->state & WINDOW_SAVED_FULL_ROWS) {
+        SetArea(&area, 0, window->y - 1, FULL_ROW, window->height + 2);
+        window->saved_tilemap = buffer;
+        CopyTilemapRectangle(buffer, FULL_ROW, window->tilemap, area, window->stride);
+        if (window->inner_tilemap != 0) {
+            window->saved_inner_tilemap = window->saved_tilemap + (window->height + 2) * FULL_ROW;
+            CopyTilemapRectangle(window->saved_inner_tilemap, FULL_ROW, window->inner_tilemap, area,
+                                 window->stride);
         }
     } else {
-        set_rectangle(&area, window->left, window->top,
-                       window->width, window->height);
-
-        window->first_buffer = buffer;
-        CopyTilemapRectangle(buffer, window->width, window->first_source, area,
-                      window->palette);
-        if (window->second_source != 0) {
-            window->second_buffer = window->first_buffer + window->width * window->height;
-            CopyTilemapRectangle(window->second_buffer, window->width, window->second_source,
-                          area, window->palette);
+        SetArea(&area, window->x, window->y, window->width, window->height);
+        window->saved_tilemap = buffer;
+        CopyTilemapRectangle(buffer, window->width, window->tilemap, area, window->stride);
+        if (window->inner_tilemap != 0) {
+            window->saved_inner_tilemap = window->saved_tilemap + window->width * window->height;
+            CopyTilemapRectangle(window->saved_inner_tilemap, window->width, window->inner_tilemap,
+                                 area, window->stride);
         }
     }
 }

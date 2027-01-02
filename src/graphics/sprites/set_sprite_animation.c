@@ -1,11 +1,11 @@
 /* 0x08011014 SetSpriteAnimation */
-typedef unsigned char u8;typedef unsigned short u16;
-struct DefinitionResource {u8 state;u8 unknown1[11];u16 mode,counter14,counter16;};
-void SetSpriteAnimation(struct DefinitionResource*,u16);
-void SetSpriteAnimation(struct DefinitionResource *resource,u16 mode)
+#include "graphics/sprite.h"
+
+void SetSpriteAnimation(Sprite *sprite, u16 animation)
 {
-    resource->mode=mode;
-    resource->counter14=0;
-    resource->counter16=0;
-    if(resource->state==2)resource->state=1;
+    sprite->animation = animation;
+    sprite->step = 0;
+    sprite->elapsed = 0;
+    if (sprite->state == SPRITE_FINISHED)
+        sprite->state = SPRITE_PLAYING;
 }

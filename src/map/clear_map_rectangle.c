@@ -5,36 +5,29 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801B798 ClearMapRectangle */
+#include "map/map.h"
 
-typedef struct Rectangle {
+typedef struct TileRectangle {
     s16 left;
     s16 top;
     s16 right;
     s16 bottom;
-} Rectangle;
+} TileRectangle;
 
-typedef struct DrawingState {
-    u8 unknown_00[0x1E];
-    u16 fill;
-} DrawingState;
-
-extern DrawingState gMapView;
-extern u16 *GetMapTilemap(u8 layer);
-
-/* 0801B798..0801B7F6: 94 bytes, 43 instructions. */
-void ClearMapRectangle(const Rectangle *rectangle, u8 layer)
+/* Only in RAM; then RequestMapRedraw. */
+void ClearMapRectangle(const TileRectangle *rectangle, u8 back)
 {
-    u16 fill = gMapView.fill;
-    u16 *tiles = GetMapTilemap(layer);
+    u16 empty = gMapView.empty_tile;
+    u16 *tiles = GetMapTilemap(back);
     u8 x;
     u8 y;
 
-    for (y = rectangle->top; y < rectangle->bottom && y < 64; y++) {
-        for (x = rectangle->left; x < rectangle->right && x < 64; x++) {
-            u16 *tile = tiles + (y * 64 + x);
+    for (y = rectangle->top; y < rectangle->bottom && y < MAP_TILES; y++) {
+        for (x = rectangle->left; x < rectangle->right && x < MAP_TILES; x++) {
+            u16 *tile = tiles + (y * MAP_TILES + x);
 
-            *tile = fill;
+            *tile = empty;
         }
     }
 }

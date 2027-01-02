@@ -5,89 +5,74 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
-
-// Target 0x0801D130, complete [0x0801D130, 0x0801D2B8), 392 bytes.
-typedef struct {
-    u8 active;
-    u8 mode;
-    u8 style;
-    u8 palette;
-    u8 unknown_04[2];
-    u16 tile_base;
-    u8 unknown_08[8];
-    u8 *destination;
-    u8 unknown_14[0x14];
-    u8 cells[2 * 16 * 16];
-} State0801D130;
+/* 0x0801D130 MarkRangeCorners */
+#include "map/map.h"
 
 typedef struct {
     s16 x;
     s16 y;
-} Offset0801D130;
+} CornerOffset;
 
 typedef struct {
-    Offset0801D130 at[4];
-} Offsets0801D130;
+    CornerOffset corner[4];
+} CornerOffsets;
 
-extern State0801D130 gRangeOverlay;
-extern const Offsets0801D130 data_081498F4;
-extern const u8 data_081498F0[];
-extern void WriteRangeCorner(u8 kind, u8 x, u8 y, u8 direction, u8 layer,
-                          u16 base_tile, u16 *output);
+/* In tiles and in pixels: left, top, bottom, right. */
+extern const CornerOffsets gCornerTiles __asm__("data_081498F4");
+extern const u8 gCornerTileSteps[] __asm__("data_081498F0");
+extern void WriteRangeCorner(u8 kind, u8 column, u8 row, u8 corner, u8 back, u16 first_tile,
+                             u16 *tilemap);
 
-void MarkRangeCorners(u8 x, u8 y, u8 column, u8 row, u8 *layers, u8 kind)
+/* tile_x, tile_y: of the cell on the map. layers: 1 for each corner that goes to the back. */
+void MarkRangeCorners(u8 column, u8 row, u8 tile_x, u8 tile_y, u8 *layers, u8 kind)
 {
-    State0801D130 *state = &gRangeOverlay;
-    Offsets0801D130 offsets = data_081498F4;
-    u8 direction;
+    RangeOverlay *range = &gRangeOverlay;
+    CornerOffsets tiles = gCornerTiles;
+    u8 corner;
 
-    for (direction = 0; direction < 4; direction++) {
+    for (corner = 0; corner < 4; corner++) {
         s32 index;
         u16 tile;
         u8 step;
-        u8 *destination;
+        u8 *tilemap;
 
-        switch (direction) {
+        switch (corner) {
         case 0:
-            index = x + y * 16 + (layers[direction] << 8);
-            if ((state->cells[index] >> 6) == kind)
+            index = column + row * 16 + (layers[corner] << 8);
+            if ((range->corners[0][0][index] >> 6) == kind)
                 continue;
-            state->cells[index] = (state->cells[index] & 0x3f) | (kind << 6);
+            range->corners[0][0][index] = (range->corners[0][0][index] & 0x3F) | (kind << 6);
             break;
         case 1:
-            index = x + y * 16 + (layers[direction] << 8);
-            if (((state->cells[index] >> 4) & 3) == kind)
+            index = column + row * 16 + (layers[corner] << 8);
+            if (((range->corners[0][0][index] >> 4) & 3) == kind)
                 continue;
-            state->cells[index] = (state->cells[index] & 0xcf) | (kind << 4);
+            range->corners[0][0][index] = (range->corners[0][0][index] & 0xCF) | (kind << 4);
             break;
         case 2:
-            index = x + y * 16 + (layers[direction] << 8);
-            if (((state->cells[index] >> 2) & 3) == kind)
+            index = column + row * 16 + (layers[corner] << 8);
+            if (((range->corners[0][0][index] >> 2) & 3) == kind)
                 continue;
-            state->cells[index] = (state->cells[index] & 0xf3) | (kind << 2);
+            range->corners[0][0][index] = (range->corners[0][0][index] & 0xF3) | (kind << 2);
             break;
         case 3:
-            index = x + y * 16 + (layers[direction] << 8);
-            if ((state->cells[index] & 3) == kind)
+            index = column + row * 16 + (layers[corner] << 8);
+            if ((range->corners[0][0][index] & 3) == kind)
                 continue;
-            state->cells[index] = (state->cells[index] & 0xfc) | kind;
+            range->corners[0][0][index] = (range->corners[0][0][index] & 0xFC) | kind;
             break;
         }
 
-        tile = (state->palette << 12) | state->tile_base;
-        step = data_081498F0[state->style];
+        tile = (range->palette << 12) | range->tile_offset;
+        step = gCornerTileSteps[range->style];
         if (kind == 2)
             tile += step * 3;
-
-        if (layers[direction] == 0)
-            destination = state->destination;
+        if (layers[corner] == 0)
+            tilemap = range->tilemaps;
         else
-            destination = state->destination + 0x2000;
-        destination += (row + offsets.at[direction].y) * 128;
-        destination += (column + offsets.at[direction].x) * 2;
-
-        WriteRangeCorner(kind, x, y, direction, layers[direction], tile,
-                      (u16 *)destination);
+            tilemap = range->tilemaps + 0x2000;
+        tilemap += (tile_y + tiles.corner[corner].y) * 128;
+        tilemap += (tile_x + tiles.corner[corner].x) * 2;
+        WriteRangeCorner(kind, column, row, corner, layers[corner], tile, (u16 *)tilemap);
     }
 }

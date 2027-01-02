@@ -1,4 +1,3 @@
-#include "text/flag_count_text.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08019638.c
@@ -6,41 +5,24 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08019638 WriteOtherClanJointMissionCount */
+#include "text/text_variables.h"
 
-typedef struct {
-    u8 unknown_00[0x1A];
-    u16 flags;
-} SelectedFlagCountRecordView;
+enum { JOINT_MISSION_BITS = 16 };
 
-extern SelectedFlagCountRecordView *gTextContext;
-extern u16 WriteTextSpace(u8 *destination, s8 width);
-extern u16 WriteNumber(u8 *destination, u32 value);
-
-/* The global is a pointer object here. The flags' individual meanings are
- * unknown; count all sixteen bits and retain the numeric width token. */
-enum {
-    SELECTED_FLAG_COUNT_BITS = 16,
-    SINGLE_DIGIT_LIMIT = 10,
-    SINGLE_DIGIT_PREFIX_WIDTH = 8
-};
-
-/* 08019638..08019680: 72 bytes. */
-
-u32 WriteOtherClanJointMissionCount(u8 *destination)
+u32 WriteOtherClanJointMissionCount(u8 *output)
 {
-    SelectedFlagCountRecordView *state = gTextContext;
-    u8 *cursor = destination;
+    const TextClan *clan = gTextContext.subject.clan;
+    u8 *cursor = output;
     s32 count = 0;
     s32 bit;
 
-    for (bit = 0; bit < SELECTED_FLAG_COUNT_BITS; bit++) {
-        if ((state->flags >> bit) & 1)
+    for (bit = 0; bit < JOINT_MISSION_BITS; bit++) {
+        if ((clan->joint_missions >> bit) & 1)
             count++;
     }
-
-    if (count < SINGLE_DIGIT_LIMIT)
-        cursor += WriteTextSpace(cursor, SINGLE_DIGIT_PREFIX_WIDTH);
+    if (count < 10)
+        cursor += WriteTextSpace(cursor, DIGIT_WIDTH);
     WriteNumber(cursor, count);
     return 0;
 }

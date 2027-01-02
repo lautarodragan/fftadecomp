@@ -33645,8 +33645,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "85e420e303da6b7381dd5a34fee1c4bd8eddf81ee1556e1bba9984bb6b433a11",
-  "function_table_sha256": "b4456e4569da257aba114ac7458a2ff050bcb942f62c4514962e16ea246ee6ec",
+  "module_set_sha256": "cecd9eac318c9b1df862e2a7646937be1848fb9e94c1d818d919cf3b130eb789",
+  "function_table_sha256": "c79f4f4042ff3b9a3978ad04cc76d713a8607514e429942dc6b724661f110d7f",
   "function_range_count": 5893,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

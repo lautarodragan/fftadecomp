@@ -5,34 +5,17 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
-
-/* 0x08011564..0x0801159C: 56 bytes / 25 instructions. */
-typedef struct {
-    u8 active;
-    u8 unknown_01[0x3F];
-} Slot;
-
-typedef struct {
-    u16 count;
-    u8 unknown_02[2];
-    u32 unknown_04;
-    u32 unknown_08;
-    u32 unknown_0C;
-    u32 unknown_10;
-    Slot *slots;
-} SlotState;
-
-extern SlotState gSpritePool;
+/* 0x08011564 RemoveAllSprites */
+#include "graphics/sprite.h"
 
 void RemoveAllSprites(void)
 {
-    s32 index;
+    s32 i;
 
-    for (index = 0; index < gSpritePool.count; index++)
-        gSpritePool.slots[index].active = 0;
-    gSpritePool.unknown_04 = 0;
-    gSpritePool.unknown_08 = 0;
-    gSpritePool.unknown_0C = 0;
-    gSpritePool.unknown_10 = 0;
+    for (i = 0; i < gSpritePool.count; i++)
+        gSpritePool.slots[i].state = SPRITE_FREE;
+    gSpritePool.list2 = 0;
+    gSpritePool.list0 = 0;
+    gSpritePool.list1 = 0;
+    gSpritePool.list3 = 0;
 }

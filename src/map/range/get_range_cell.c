@@ -5,61 +5,51 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801D58C GetRangeCell */
+#include "map/map.h"
 
-/* 0x0801D58C .. 0x0801D624: 152 bytes. */
-typedef struct {
-    u8 active;
-    u8 mode;
-    u8 unknown_02[38];
-    u8 first[16][16];
-    u8 second[16][16];
-} Grid0801D58C;
-
-extern Grid0801D58C gRangeOverlay;
-
-static inline u8 grid_active(const Grid0801D58C *grid)
+static inline u8 IsReady(const RangeOverlay *range)
 {
-    if (!grid->active || grid->mode != 3)
+    if (!range->open || range->phase != 3)
         return 0;
     return 1;
 }
 
-u32 GetRangeCell(u8 x, u8 y)
+/* The kind that MarkRangeCell got for this cell. */
+u32 GetRangeCell(u8 column, u8 row)
 {
-    const Grid0801D58C *grid = &gRangeOverlay;
-    u8 first;
-    u8 second;
-    u32 result;
+    const RangeOverlay *range = &gRangeOverlay;
+    u8 front;
+    u8 back;
+    u32 kind;
 
-    if (!grid_active(grid))
+    if (!IsReady(range))
         return 0;
+    front = range->corners[0][row][column];
+    back = range->corners[1][row][column];
+    kind = 0;
+    if (front) {
+        u32 corner;
 
-    first = grid->first[y][x];
-    second = grid->second[y][x];
-    result = 0;
-    if (first) {
-        u32 pair;
+        if ((corner = front >> 6) != 0)
+            kind = corner;
+        else if ((corner = (front >> 4) & 3) != 0)
+            kind = corner;
+        else if ((corner = (front >> 2) & 3) != 0)
+            kind = corner;
+        else if ((corner = front & 3) != 0)
+            kind = corner;
+    } else if (back) {
+        u32 corner;
 
-        if ((pair = first >> 6) != 0)
-            result = pair;
-        else if ((pair = (first >> 4) & 3) != 0)
-            result = pair;
-        else if ((pair = (first >> 2) & 3) != 0)
-            result = pair;
-        else if ((pair = first & 3) != 0)
-            result = pair;
-    } else if (second) {
-        u32 pair;
-
-        if ((pair = second >> 6) != 0)
-            result = pair;
-        else if ((pair = (second >> 4) & 3) != 0)
-            result = pair;
-        else if ((pair = (second >> 2) & 3) != 0)
-            result = pair;
-        else if ((pair = second & 3) != 0)
-            result = pair;
+        if ((corner = back >> 6) != 0)
+            kind = corner;
+        else if ((corner = (back >> 4) & 3) != 0)
+            kind = corner;
+        else if ((corner = (back >> 2) & 3) != 0)
+            kind = corner;
+        else if ((corner = back & 3) != 0)
+            kind = corner;
     }
-    return result;
+    return kind;
 }

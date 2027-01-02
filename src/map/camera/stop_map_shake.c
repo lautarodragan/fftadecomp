@@ -5,27 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DE20 StopMapShake */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x2C];
-    u16 flags;
-    u8 unknown_2E[0x1EA];
-    u8 first_ready;
-    u8 unknown_219[3];
-    u8 second_ready;
-} ReadinessState0801DE20;
-
-extern ReadinessState0801DE20 gMapView;
-
-/* Complete [0x0801DE20, 0x0801DE88): 104 bytes, 48 instructions. */
-void StopMapShake(u8 mode)
+void StopMapShake(u8 axes)
 {
-    if (mode == 1 || mode == 3)
-        gMapView.first_ready = 0;
-    if (mode == 2 || mode == 3)
-        gMapView.second_ready = 0;
-    if (gMapView.first_ready == 0 && gMapView.second_ready == 0)
-        gMapView.flags &= ~0x400;
-    gMapView.flags |= 0x200;
+    if (axes == MAP_AXIS_X || axes == MAP_AXIS_BOTH)
+        gMapView.shake.x.pixels = 0;
+    if (axes == MAP_AXIS_Y || axes == MAP_AXIS_BOTH)
+        gMapView.shake.y.pixels = 0;
+    if (gMapView.shake.x.pixels == 0 && gMapView.shake.y.pixels == 0)
+        gMapView.flags &= ~MAP_SHAKING;
+    gMapView.flags |= MAP_SCROLL;
 }

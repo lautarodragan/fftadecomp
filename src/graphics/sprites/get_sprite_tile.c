@@ -6,15 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08011154 GetSpriteTile */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 unknown_00[0x2C];
-    s16 field_2c;
-} Struct08011154;
-
-/* Complete [0x08011154, 0x0801115A): 6 bytes, 3 instructions. */
-s16 GetSpriteTile(const Struct08011154 *object)
+s16 GetSpriteTile(const Sprite *sprite)
 {
-    return object->field_2c;
+    return sprite->attributes.tile;
 }

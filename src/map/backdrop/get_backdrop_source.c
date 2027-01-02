@@ -5,27 +5,25 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DC7C GetBackdropSource */
+#include "map/map.h"
 
-/* 0x0801DC7C..0x0801DCB8: 60 bytes. */
-typedef struct {
-    u8 unknown_00[0x12];
-    u16 current;
-} State0801DC7C;
-
-extern State0801DC7C gMapGrid;
 extern const u16 gBackdrops[];
 
-const u8 *GetBackdropSource(u16 index)
-{
-    const State0801DC7C *state = &gMapGrid;
+enum { BACKDROP_HEADER_BYTES = 6 };
 
-    if (state->current == 0xFF)
+/* number -1: the current one. */
+const u8 *GetBackdropSource(u16 number)
+{
+    const MapGrid *grid = &gMapGrid;
+
+    if (grid->backdrop.number == 0xFF)
         return 0;
-    if ((s16)index == -1)
-        index = state->current;
+    if ((s16)number == -1)
+        number = grid->backdrop.number;
     {
         const u16 *offsets = gBackdrops;
-        return (const u8 *)offsets + offsets[(s16)index] + 6;
+
+        return (const u8 *)offsets + offsets[(s16)number] + BACKDROP_HEADER_BYTES;
     }
 }

@@ -5,21 +5,12 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x08013800 ClearGlyphColumn */
+#include "text/text.h"
 
-enum { TEXT_COLUMN_ROW_COUNT = 16, TEXT_ROW_COLUMN_COUNT = 8 };
-
-typedef struct TextColumnState {
-    u8 unknown_00[0x10];
-    u32 columns[TEXT_COLUMN_ROW_COUNT][TEXT_ROW_COLUMN_COUNT];
-} TextColumnState;
-
-/* 08013800..08013856: 86 bytes, 43 instructions. */
-void ClearGlyphColumn(TextColumnState *state, u32 column);
-
-void ClearGlyphColumn(TextColumnState *state, u32 column)
+void ClearGlyphColumn(TextPen *pen, u32 column)
 {
-    u32 *cell = &state->columns[0][column];
+    u32 *cell = &pen->columns[0][column];
 
     cell[0] = 0;
     cell[8] = 0;

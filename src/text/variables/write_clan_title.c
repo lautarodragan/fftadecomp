@@ -5,23 +5,15 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x0801928C WriteClanTitle */
+#include "text/text_variables.h"
+#include "game/state.h"
 
-typedef struct IndexedTextStateView {
-    u8 unknown_0000[0x21C6];
-    u8 text_index;
-} IndexedTextStateView;
-
-extern IndexedTextStateView IndexedTextState __asm__("g_state_02000000");
 extern const u8 *const gClanTitles[];
-extern u16 CopyText(u8 *destination, const u8 *source);
 
-/* 0801928C..080192C0: 52 bytes, 18 instructions. */
-u32 WriteClanTitle(u8 *destination);
-
-u32 WriteClanTitle(u8 *destination)
+u32 WriteClanTitle(u8 *output)
 {
-    if (IndexedTextState.text_index != 0)
-        CopyText(destination, gClanTitles[IndexedTextState.text_index]);
+    if (gGame.clan_title != 0)
+        CopyText(output, gClanTitles[gGame.clan_title]);
     return 0;
 }

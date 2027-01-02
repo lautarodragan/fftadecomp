@@ -5,23 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08011614 ReleaseSprites */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 unknown_00[0x14];
-    void *allocation;
-} ReleaseState;
+extern void FreeMemory(void *heap, void *block);
 
-extern void *gSpriteHeap;
-extern ReleaseState gSpritePool;
-extern void FreeMemory(void *allocator, void *allocation);
-
-/* 08011614..08011634: 32 bytes. */
 void ReleaseSprites(void)
 {
-    void *allocator = gSpriteHeap;
-    ReleaseState *state = &gSpritePool;
+    void *heap = gSpriteHeap;
+    SpritePool *pool = &gSpritePool;
 
-    FreeMemory(allocator, state->allocation);
-    state->allocation = 0;
+    FreeMemory(heap, pool->slots);
+    pool->slots = 0;
 }

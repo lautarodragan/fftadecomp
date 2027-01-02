@@ -5,77 +5,36 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-/* 0x08011B30: complete 304-byte owner. */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08011B30 ChangeDialogText */
+#include "dialog/dialog.h"
 
-typedef struct {
-    u8 unknown_00[0x14];
-    u16 *tilemap;
-} WindowParent;
+extern void PlaceMissionTextTiles(u16 *tilemap, u8 x, u8 y, u8 width, u8 lines, u8 stride,
+                                  u16 tile, u8 palette);
 
-typedef struct {
-    WindowParent *parent;
-    u8 unknown_04[4];
-    u8 state;
-    u8 unknown_09;
-    u8 kind;
-    u8 unknown_0b;
-    u16 flags;
-    s8 column;
-    s8 row;
-    u8 width;
-    u8 height;
-    u16 tile;
-    u8 unknown_14[6];
-    u8 base_width;
-    u8 unknown_1b[0x0f];
-    u8 pending;
-    u8 unknown_2b[0x2d5];
-    u8 *pixels;
-    u8 unknown_304[4];
-    u8 *current_data;
-    u8 data_tag;
-    u8 data_limit;
-    u8 data_body[0x1fe];
-    u8 scratch[0];
-} WindowObject;
-
-extern WindowObject *gDialog;
-extern const u8 *SetUpDialogKindForChange(WindowObject *, u8, u16 *);
-extern u16 LoadText(u8 *, const u8 *, u8 *, u16, u8 *, u8 *);
-extern u8 IsSpeechDialog(u8);
-extern u8 IsNoticeDialog(u8);
-extern u8 IsMissionDialog(u8);
-extern void ClearTextTiles(void *, u16);
-extern void PlaceMissionTextTiles(u16 *, u8, u8, u8, u8, u8, u16, u8);
-
+/* The dialog keeps its window. */
 void ChangeDialogText(u8 kind, u16 entry)
 {
     const u8 *table;
-    u16 clear_width = gDialog->base_width * 2;
-    u8 row_offset;
+    u16 tiles_per_line = gDialog->text_width * 2;
+    u8 margin;
     s32 i;
 
     table = SetUpDialogKindForChange(gDialog, kind, &entry);
-    gDialog->data_tag = 0x40;
-    gDialog->data_limit = 0x63;
-    LoadText(gDialog->data_body, table,
-                  gDialog->scratch, entry, 0, 0);
-    gDialog->current_data = &gDialog->data_tag;
-    row_offset = (gDialog->flags & 0xc0) ? 2 : 1;
-    if (IsSpeechDialog(gDialog->kind) ||
-        IsNoticeDialog(gDialog->kind)) {
-        gDialog->state = 4;
+    gDialog->text[0] = TEXT_CODE;
+    gDialog->text[1] = TEXT_CLEAR;
+    LoadText(&gDialog->text[2], table, gDialog->workspace, entry, 0, 0);
+    gDialog->cursor = gDialog->text;
+    margin = (gDialog->window_flags & (WINDOW_LEFT_CORNERS | WINDOW_RIGHT_CORNERS)) ? 2 : 1;
+    if (IsSpeechDialog(gDialog->kind) || IsNoticeDialog(gDialog->kind)) {
+        gDialog->state = DIALOG_START_TEXT;
     } else if (IsMissionDialog(gDialog->kind)) {
-        WindowObject *object;
+        Dialog *dialog;
 
         for (i = 1; i < (gDialog->height >> 1); i++)
-            ClearTextTiles(gDialog->pixels +
-                         i * gDialog->base_width * 64, clear_width);
-        object = gDialog;
-        PlaceMissionTextTiles(object->parent->tilemap, object->column + 1,
-                      object->row + row_offset, object->base_width,
-                      object->height >> 1, 0x20, object->tile, 0x0c);
+            ClearTextTiles(gDialog->text_tiles + i * gDialog->text_width * 64, tiles_per_line);
+        dialog = gDialog;
+        PlaceMissionTextTiles(dialog->layer->tilemap, dialog->x + 1, dialog->y + margin,
+                              dialog->text_width, dialog->height >> 1, 0x20, dialog->tile, 12);
     }
-    gDialog->pending = 0;
+    gDialog->page = 0;
 }

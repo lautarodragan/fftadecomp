@@ -5,16 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801446C MeasureChoiceText */
+#include "text/text.h"
 
-extern u16 MeasureTextWidth(const u8 *field);
-extern u16 RoundUpToMultiple(u16 value, u8 bits);
+extern u16 RoundUpToMultiple(u16 value, u16 multiple);
 
-/* Complete [0x0801446C, 0x080144F2): 134 bytes, 63 instructions. */
-u16 MeasureChoiceText(const u8 *data, u16 *total)
+/* text: see DrawChoiceText. Returns its length. */
+u16 MeasureChoiceText(const u8 *text, u16 *width)
 {
-    u8 kind = data[2] & 0xF0;
-    const u8 *cursor = data + 3;
+    u8 layout = text[2] & 0xF0;
+    const u8 *cursor = text + 3;
     u16 first = MeasureTextWidth(cursor);
     u16 second;
 
@@ -23,12 +23,11 @@ u16 MeasureChoiceText(const u8 *data, u16 *total)
     second = MeasureTextWidth(cursor);
     while (*cursor++ != 0)
         ;
-
-    if (kind == 0x10) {
+    if (layout == 0x10) {
         first = RoundUpToMultiple(first, 8);
         second = RoundUpToMultiple(second, 8);
-        if (total != 0)
-            *total += first + second + 0x30;
+        if (width != 0)
+            *width += first + second + 48;
     }
-    return (u16)(cursor - data);
+    return (u16)(cursor - text);
 }

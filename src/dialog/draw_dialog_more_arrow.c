@@ -5,40 +5,25 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08012FD8 DrawDialogMoreArrow */
+#include "dialog/dialog.h"
 
-typedef struct {
-    u8 unknown_00[0x0C];
-    u16 flags_0C;
-    u8 unknown_0E[0x16];
-    s16 value;
-    u8 unknown_26[0x0E];
-    u16 x;
-    u16 y;
-    s8 phase;
-    u8 timer;
-    u16 flags_3A;
-} State08012FD8;
-
-extern State08012FD8 *gDialog;
 extern const u8 gDialogArrowBounce[];
 extern const u8 gDialogArrowImage[];
+extern void DrawFrontSprite(const void *image, s32 x, s32 y, s32 object_mode, s32 mosaic,
+                      s32 color_mode, s32 flip_x, s32 flip_y, s32 tile, s32 priority,
+                      s32 palette);
 
-void DrawFrontSprite(const void *source, s32 first, s32 second, u8 mode,
-                  u8 first_flag, u8 second_flag, u8 third_flag, u8 fourth_flag,
-                  u32 value, u8 count, u32 extra);
-
-/* Complete target: [0x08012FD8, 0x08013060), 136 bytes. */
 void DrawDialogMoreArrow(void)
 {
-    if (gDialog->flags_3A & 1) {
-        s8 offset = gDialogArrowBounce[gDialog->phase++] + 10;
+    if (gDialog->options & DIALOG_SHOW_ARROW) {
+        s8 offset = gDialogArrowBounce[gDialog->arrow_phase++] + 10;
 
-        if (gDialog->flags_0C & 0x20)
+        if (gDialog->window_flags & WINDOW_BUBBLE)
             offset -= 4;
-        DrawFrontSprite(gDialogArrowImage, gDialog->x,
-                     (s8)offset + gDialog->y, 0,
-                     0, 0, 0, 0, gDialog->value, 0, 0);
-        gDialog->phase &= 0x1F;
+        DrawFrontSprite(gDialogArrowImage, gDialog->arrow_x,
+                  (s8)offset + gDialog->arrow_y, 0,
+                  0, 0, 0, 0, gDialog->cursor_tile, 0, 0);
+        gDialog->arrow_phase &= 0x1F;
     }
 }

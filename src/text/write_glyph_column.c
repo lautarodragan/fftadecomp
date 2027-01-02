@@ -5,24 +5,13 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x08013890 WriteGlyphColumn */
+#include "text/text.h"
 
-enum { TEXT_COLUMN_ROW_COUNT = 16, TEXT_ROW_COLUMN_COUNT = 8 };
-
-typedef struct TextColumnBufferView {
-    u32 unknown_00;
-    u32 *output_columns;
-    u8 unknown_08[8];
-    u32 rows[TEXT_COLUMN_ROW_COUNT][TEXT_ROW_COLUMN_COUNT];
-} TextColumnBufferView;
-
-/* 08013890..08013910: 128 bytes, 64 instructions. */
-void WriteGlyphColumn(TextColumnBufferView *matrix, u32 source_index, u32 destination_index);
-
-void WriteGlyphColumn(TextColumnBufferView *matrix, u32 source_index, u32 destination_index)
+void WriteGlyphColumn(TextPen *pen, u32 column, u32 tile_column)
 {
-    u32 *source = &matrix->rows[0][source_index];
-    u32 *destination = matrix->output_columns + destination_index * TEXT_COLUMN_ROW_COUNT;
+    u32 *source = &pen->columns[0][column];
+    u32 *destination = (u32 *)pen->destination + tile_column * 16;
 
     destination[0] = source[0];
     destination[1] = source[8];

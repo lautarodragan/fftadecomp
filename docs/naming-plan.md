@@ -35,6 +35,7 @@ exactly one part.
 | 14 | Animations of abilities: second half | `080F0000`-`08121B00` | 399, 387 | 198 K | `0200F430`, tables at `0894xxxx` |
 
 Part 0 is done: laws, `0802D700`-`08030200`.
+Part 11 is done: [text and windows](text.md), [the battle map](battle-map.md).
 
 Part 12 is done except for 23 functions: nine small ones that run from RAM and set
 fields of a map object (`08A396F8`-`08A398B8`; they need the names of part 11), four
@@ -102,3 +103,4 @@ Left for the owner of the part, because the right name needs its context.
 | `080C832C`, `080C8348`, `080C82D8` | `UnitField27HasBit6`, `5`, `3` | Yellow card, red card, in prison (`enum UnitFlag`) |
 | `08135890`, `08135984`-`08136028` | various | Title screen (`MODE_TITLE`), like part 12's `src/title/screen/` |
 | `08030200`, `08023F00`, `08070414`, `08070604`, `0804C888`, `08070C94` | various | Routines of the game modes 1, 2, 3, 4, 8 and 10 ([engine](engine.md#game-modes)) |
+| `080CED5C` | none | No judge in this battle or mission, as in a jagd: then units that are knocked out are lost. `SetUpDialogKind` chooses the page of the mission with it |

@@ -5,110 +5,71 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08019D18 LoadMapCells */
+#include "map/map.h"
 
-typedef struct __attribute__((packed)) {
-    u8 value;
-    u8 unknown_01;
-} Cell;
+extern void ClearMapTilemap(void);
+extern void StartLoadingTerrain(const void *source) __asm__("func_08020484");
+extern void StartLoadingFrontCells(const void *source) __asm__("func_08020478");
+extern void StartLoadingTilemap(const void *source) __asm__("func_0802046C");
+extern MapCell gMapCells[];
 
-typedef struct {
-    u32 unknown_00;
-    Cell *cells;
-    u8 width;
-    u8 height;
-    u8 min_column;
-    u8 min_value;
-    u8 min_row;
-    u8 occupied_width;
-    u8 max_value;
-    u8 occupied_height;
-} Grid;
-
-typedef struct {
-    u8 unknown_00[0xC];
-    u16 offset_x;
-    u16 offset_y;
-    u8 unknown_10[0x10];
-    u16 x;
-    u16 y;
-    u16 target_x;
-    u16 target_y;
-    u16 aligned_x;
-    u16 aligned_y;
-} MapState;
-
-extern Grid gMapGrid;
-extern Cell gMapCells[];
-extern MapState gMapView;
-
-void ClearMapTilemap(void);
-void func_08020484(void *source);
-void func_08020478(void *source);
-void func_0802046C(void *source);
-
-/* Complete target: [0x08019D18, 0x08019E84), 364 bytes. */
-void LoadMapCells(void *first, void *second, void *third, u8 x, u8 y)
+/* x and y: place of the corner of cell 0, 0 on the map, in tiles. */
+void LoadMapCells(const void *terrain, const void *tilemap, const void *front_cells, u8 x, u8 y)
 {
-    u8 max_column = 0;
-    u8 max_value = 0;
-    u8 max_row = 0;
-    u8 min_column = 32;
-    u8 min_value = 32;
-    u8 min_row = 32;
+    u8 last_column = 0;
+    u8 highest = 0;
+    u8 last_row = 0;
+    u8 first_column = 32;
+    u8 lowest = 32;
+    u8 first_row = 32;
     s16 row;
     s16 column;
-    u32 occupied;
-    Cell *cell;
-    MapState *state;
+    u32 used;
+    MapCell *cell;
+    MapView *view;
 
     ClearMapTilemap();
-    func_08020484(first);
-    func_08020478(third);
-    func_0802046C(second);
+    StartLoadingTerrain(terrain);
+    StartLoadingFrontCells(front_cells);
+    StartLoadingTilemap(tilemap);
     gMapGrid.cells = gMapCells;
-    gMapGrid.width = 16;
-    gMapGrid.height = 16;
+    gMapGrid.width = MAP_CELLS;
+    gMapGrid.depth = MAP_CELLS;
 
-    for (row = 0; row < gMapGrid.height; row++) {
-        occupied = 0;
+    for (row = 0; row < gMapGrid.depth; row++) {
+        used = 0;
         for (column = 0; column < gMapGrid.width; column++) {
             cell = gMapGrid.cells + gMapGrid.width * row + column;
-            if (cell->value != 0) {
-                occupied = 1;
-                if (column > max_column) {
-                    max_column = column;
-                }
-                if (column < min_column) {
-                    min_column = column;
-                }
-                if (cell->value > max_value) {
-                    max_value = cell->value;
-                }
-                if (cell->value < min_value) {
-                    min_value = cell->value;
-                }
+            if (cell->height != 0) {
+                used = 1;
+                if (column > last_column)
+                    last_column = column;
+                if (column < first_column)
+                    first_column = column;
+                if (cell->height > highest)
+                    highest = cell->height;
+                if (cell->height < lowest)
+                    lowest = cell->height;
             }
         }
-        if (occupied) {
-            if (row > max_row) {
-                max_row = row;
-            }
-            if (row < min_row) {
-                min_row = row;
-            }
+        if (used) {
+            if (row > last_row)
+                last_row = row;
+            if (row < first_row)
+                first_row = row;
         }
     }
+    gMapGrid.columns = last_column - first_column + 1;
+    gMapGrid.highest = highest;
+    gMapGrid.rows = last_row - first_row + 1;
+    gMapGrid.first_column = first_column;
+    gMapGrid.lowest = lowest;
+    gMapGrid.first_row = first_row;
 
-    gMapGrid.occupied_width = max_column - min_column + 1;
-    gMapGrid.max_value = max_value;
-    gMapGrid.occupied_height = max_row - min_row + 1;
-    gMapGrid.min_column = min_column;
-    gMapGrid.min_value = min_value;
-    gMapGrid.min_row = min_row;
-    state = &gMapView;
-    state->x = x * 8;
-    state->y = y * 8;
-    state->aligned_x = (state->target_x - state->offset_x) & ~7;
-    state->aligned_y = (state->target_y - state->offset_y) & ~7;
+    view = &gMapView;
+    view->scene_x = x * 8;
+    view->scene_y = y * 8;
+    view->origin_x = (view->camera_x - view->margin_x) & ~7;
+    view->origin_y = (view->camera_y - view->margin_y) & ~7;
 }

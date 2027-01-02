@@ -5,87 +5,57 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08012950 PrintDialogText */
+#include "dialog/dialog.h"
+#include "game/state.h"
 
-typedef struct {
-    u8 unknown_00[8];
-    u8 status;
-    u8 unknown_09[2];
-    u8 variant;
-    u16 flags;
-    u8 unknown_0e[8];
-    u16 scale;
-    u16 limit;
-    u8 unknown_1a[0x0d];
-    u8 handle;
-    u8 sound_played;
-    u8 unknown_29[2];
-    u8 extra;
-    u8 unknown_2c[0x0e];
-    u16 options;
-    u8 unknown_3c[8];
-    u8 object[0x2c];
-    u8 renderer[0x290];
-    u8 *buffer;
-    u8 *selected;
-    const u8 *active;
-} Context08012950;
-
-typedef struct {
-    u8 unknown_0000[0x2fc0];
-    u8 sound_flags;
-} Global08012950;
-
-extern Context08012950 *gDialog;
-extern Global08012950 g_state_02000000;
 extern u8 ReturnFromTextVariable(void);
-extern void CloseWindow(void *, u8);
-extern void UpdateDialogWindow(void);
-extern u8 StartVBlankJob(void (*)(void), u8);
-extern void DrawGlyph(void *, u16);
-extern void PlaySound(u16);
-extern u8 RunTextControl(void);
+extern u8 UpdateDialogWindow(void);
+extern u8 StartVBlankJob(u8 (*callback)(void), u32 argument);
+extern void PlaySound(u32 number);
 
-/* 0x08012950..0x08012A98: 328 bytes, 139 instructions. */
-u8 PrintDialogText(u8 immediate)
+enum { SOUND_LETTER = 0x6E };
+
+/* Each frame adds the speed to the time, and each glyph and most codes cost
+ * DIALOG_GLYPH_TIME. */
+u8 PrintDialogText(u8 at_once)
 {
-    s32 forced = 0;
+    s32 silent = 0;
 
-    if (immediate) {
-        gDialog->limit = 0x8000;
-        forced = 1;
+    if (at_once) {
+        gDialog->time = DIALOG_TIME_MAX;
+        silent = 1;
     } else {
-        if (gDialog->limit + gDialog->scale <= 0x7fff)
-            gDialog->limit += gDialog->scale;
+        if (gDialog->time + gDialog->speed <= DIALOG_TIME_MAX - 1)
+            gDialog->time += gDialog->speed;
     }
 
-    while (gDialog->limit > 0x100) {
-        u8 code = *gDialog->active;
+    while (gDialog->time > DIALOG_GLYPH_TIME) {
+        u8 code = *gDialog->cursor;
 
         if (code == 0) {
             if (!ReturnFromTextVariable()) {
-                CloseWindow(gDialog->object, gDialog->variant);
-                if (gDialog->extra)
-                    gDialog->options &= 0xfeff;
-                if (!(gDialog->flags & 0x1000))
-                    gDialog->handle = StartVBlankJob(UpdateDialogWindow, 0);
-                gDialog->status = 3;
+                CloseWindow(&gDialog->window, gDialog->motion);
+                if (gDialog->portrait_side)
+                    gDialog->options &= 0xFFFF & ~DIALOG_PORTRAIT_VISIBLE;
+                if (!(gDialog->window_flags & WINDOW_INVISIBLE))
+                    gDialog->callback_slot = StartVBlankJob(UpdateDialogWindow, 0);
+                gDialog->state = DIALOG_WINDOW_CLOSING;
                 break;
             }
-        } else if (code & 0x80) {
-            DrawGlyph(gDialog->renderer,
-                          ((code << 8) | gDialog->active[1]) & 0x7fff);
-            gDialog->active += 2;
-            if (!gDialog->sound_played && !forced) {
-                PlaySound(0x6e);
-                if ((g_state_02000000.sound_flags & 0x18) == 8)
-                    gDialog->sound_played = 1;
+        } else if (code & TEXT_GLYPH_FLAG) {
+            DrawGlyph(&gDialog->pen, (u16)(((code << 8) | gDialog->cursor[1]) & 0x7FFF));
+            gDialog->cursor += 2;
+            if (!gDialog->silent && !silent) {
+                PlaySound(SOUND_LETTER);
+                if (gGame.settings.message_speed == MESSAGE_SPEED_FAST)
+                    gDialog->silent = 1;
             }
-        } else if (code == 0x40) {
+        } else if (code == TEXT_CODE) {
             if (RunTextControl())
                 break;
         }
-        gDialog->limit -= 0x100;
+        gDialog->time -= DIALOG_GLYPH_TIME;
     }
-    return gDialog->status;
+    return gDialog->state;
 }

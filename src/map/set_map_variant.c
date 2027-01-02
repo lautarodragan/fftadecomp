@@ -6,17 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801AD54 SetMapVariant */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x29];
-    u8 unknown_29;
-} State0801AD54;
-
-extern State0801AD54 gMapGrid;
-
-/* Complete [0x0801AD54, 0x0801AD60): 12 bytes, 4 instructions. */
-void SetMapVariant(u8 value)
+void SetMapVariant(u8 variant)
 {
-    gMapGrid.unknown_29 = value;
+    gMapGrid.variant = variant;
 }

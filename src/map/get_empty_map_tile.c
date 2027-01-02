@@ -6,18 +6,10 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-/* Target (12 bytes).
- */
-#include "abi/upstream/shubshub/ffta.h"
-
-struct StateHalfwordAt1E {
-    u16 unknown_00[15];
-    u16 value_1E;
-};
-
-extern struct StateHalfwordAt1E gMapView;
+/* 0x0801E6E4 GetEmptyMapTile */
+#include "map/map.h"
 
 u16 GetEmptyMapTile(void)
 {
-    return gMapView.value_1E;
+    return gMapView.empty_tile;
 }

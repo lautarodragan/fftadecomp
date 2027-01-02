@@ -6,42 +6,36 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
-
-// Target: 080153FC, complete 218-byte Thumb function
-// [0x080153FC, 0x080154D6), literal pool word 0x08149868 at 0x08015484.
+/* 0x080153FC DrawChoiceText */
+#include "text/text.h"
 
 extern const u8 gChoiceMark[];
-extern void *memcpy(void *destination, const void *source, u32 bytes);
-extern void MoveTextPen(void *cursor, s16 amount);
-extern u16 DrawTextLine(void *drawing, const void *source,
-    const u8 *text, u8 palette, u8 reset);
+extern void *memcpy(void *destination, const void *source, u32 size);
 
-u16 DrawChoiceText(void *drawing, u32 unused, const u8 *text, u8 palette)
+/* text: '@S', a byte (0x10: side by side with room for the hand before both), two texts. */
+u16 DrawChoiceText(TextPen *pen, void *unused_tiles, const u8 *text, u8 color, u8 unused_width)
 {
     u8 mark[3];
     const u8 *cursor;
     u8 single = 1;
-    u8 kind;
+    u8 layout;
 
     memcpy(mark, gChoiceMark, sizeof(mark));
-    kind = text[2] & 0xF0;
-    if (kind != 0)
-        single = kind != 0x10;
+    layout = text[2] & 0xF0;
+    if (layout != 0)
+        single = layout != 0x10;
     cursor = text + 3;
-
-    MoveTextPen(drawing, 2);
-    DrawTextLine(drawing, 0, mark, palette, 0);
-    MoveTextPen(drawing, -2);
-    cursor += DrawTextLine(drawing, 0, cursor, palette, 0);
-
+    MoveTextPen(pen, 2);
+    DrawTextLine(pen, 0, mark, color, 0);
+    MoveTextPen(pen, -2);
+    cursor += DrawTextLine(pen, 0, cursor, color, 0);
     if (single) {
-        MoveTextPen(drawing, 0x10);
+        MoveTextPen(pen, 0x10);
     } else {
-        MoveTextPen(drawing, 2);
-        DrawTextLine(drawing, 0, mark, palette, 0);
-        MoveTextPen(drawing, -2);
+        MoveTextPen(pen, 2);
+        DrawTextLine(pen, 0, mark, color, 0);
+        MoveTextPen(pen, -2);
     }
-    cursor += DrawTextLine(drawing, 0, cursor, palette, 0);
+    cursor += DrawTextLine(pen, 0, cursor, color, 0);
     return cursor - text;
 }

@@ -1,58 +1,55 @@
 /* 0x0801F438 LoadTerrain */
-#include "ffta/unsigned_types.h"
-extern void CpuFastSet(const void *,void *,u32);
-extern void LZ77UnCompWram(const void *,void *);
-extern void WriteTerrainRuns(const u8 *,const u16 *);
-struct TerrainSourceHeader { u32 format:8; u32 index:24; } __attribute__((packed));
-struct TerrainMapRecord { u8 unknown00[16]; u32 terrain_relative; u8 unknown14[68]; } __attribute__((packed));
-typedef char CheckHeaderSize[sizeof(struct TerrainSourceHeader)==4?1:-1];
-typedef char CheckRecordSize[sizeof(struct TerrainMapRecord)==88?1:-1];
-typedef char CheckTerrainOffset[(u32)&((struct TerrainMapRecord *)0)->terrain_relative==16?1:-1];
-extern const struct TerrainMapRecord gMapResources[];
-extern u8 gMapCells[],gMapTerrainScratch[];
+#include "map/map_runs.h"
+#include "map/map_resource.h"
 
-void LoadTerrain(const u8 *);
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern u8 gMapCells[];
+extern u8 gDecompressionBuffer[] __asm__("gMapTerrainScratch");
+
+struct TerrainHeader {
+    u32 format : 8;
+    u32 map : 24;
+} __attribute__((packed));
+
 void LoadTerrain(const u8 *source)
 {
-    const struct TerrainSourceHeader *header=(const struct TerrainSourceHeader *)source;
+    const struct TerrainHeader *header = (const struct TerrainHeader *)source;
     const u8 *runs;
     u32 empty;
-    if(header->format==16) {
-        LZ77UnCompWram(source,gMapCells);
-        return;
-    }
-    if(header->format==1) {
-        u32 index=header->index;
-        if(index!=0xffffff) {
-            const struct TerrainMapRecord *record=&gMapResources[index];
-            u32 offset=record->terrain_relative;
-            LoadTerrain((const u8 *)gMapResources+offset);
+
+    if (header->format == MAP_DATA_LZ77) {
+        LZ77UnCompWram(source, gMapCells);
+    } else if (header->format == MAP_DATA_RUNS) {
+        u32 map = header->map;
+
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->terrain;
+
+            LoadTerrain((const u8 *)gMapResources + offset);
         } else {
-            empty=0;
-            CpuFastSet(&empty,gMapCells,0x01000080);
+            empty = 0;
+            CpuFastSet(&empty, gMapCells, 0x01000080);
         }
-        runs=source+4;
-        goto apply_runs;
-    }
-    if(header->format!=17)goto raw_copy;
-    {
-        u32 index=header->index;
-        if(index!=0xffffff) {
-            const struct TerrainMapRecord *record=&gMapResources[index];
-            u32 offset=record->terrain_relative;
-            LoadTerrain((const u8 *)gMapResources+offset);
+        runs = source + 4;
+        WriteTerrainRuns(runs, 0);
+    } else if (header->format == MAP_DATA_LZ77_RUNS) {
+        u32 map = header->map;
+
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->terrain;
+
+            LoadTerrain((const u8 *)gMapResources + offset);
         } else {
-            empty=0;
-            CpuFastSet(&empty,gMapCells,0x01000080);
+            empty = 0;
+            CpuFastSet(&empty, gMapCells, 0x01000080);
         }
-        LZ77UnCompWram(source+4,gMapTerrainScratch);
-        runs=gMapTerrainScratch;
+        LZ77UnCompWram(source + 4, gDecompressionBuffer);
+        runs = gDecompressionBuffer;
+        WriteTerrainRuns(runs, 0);
+    } else {
+        CpuFastSet(source + 4, gMapCells, 128);
     }
-apply_runs:
-    WriteTerrainRuns(runs,0);
-    goto done;
-raw_copy:
-    CpuFastSet(source+4,gMapCells,128);
-done:
-    return;
 }

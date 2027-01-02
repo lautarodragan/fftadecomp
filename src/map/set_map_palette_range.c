@@ -6,19 +6,11 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E574 SetMapPaletteRange */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x1C];
-    u8 first;
-    u8 second;
-} State0801E574;
-
-extern State0801E574 gMapView;
-
-/* Complete [0x0801E574, 0x0801E580): 12 bytes, 4 instructions. */
-void SetMapPaletteRange(u8 first, u8 second)
+void SetMapPaletteRange(u8 first, u8 count)
 {
-    gMapView.first = first;
-    gMapView.second = second;
+    gMapView.first_palette = first;
+    gMapView.palette_count = count;
 }

@@ -1,21 +1,22 @@
 /* 0x08018484 IsSpeechOrNoticeDialog */
-typedef unsigned char u8;
-typedef unsigned int u32;
-extern u32 IsNoticeDialog(u32 profile);
+#include "dialog/dialog.h"
 
-static inline u32 IsExtendedStreamProfile(u8 profile)
+static inline u32 IsSpeech(u8 kind)
 {
     u32 result = 0;
-    if ((u8)(profile - 3) <= 1 || profile == 10 || profile == 11 ||
-        profile == 12 || profile == 13 || profile == 15 || profile == 14)
+
+    if ((u8)(kind - DIALOG_SCENE) <= 1 || kind == DIALOG_TREASURE || kind == DIALOG_MISSION_RESULT ||
+        kind == 12 || kind == 13 || kind == DIALOG_FAREWELL || kind == 14)
         result = 1;
     return result;
 }
-u32 IsSpeechOrNoticeDialog(u8 profile);
-u32 IsSpeechOrNoticeDialog(u8 profile)
+
+/* The ones with a light window: TEXT_COLOR_ON_LIGHT and palette 11. */
+u8 IsSpeechOrNoticeDialog(u8 kind)
 {
     u32 result = 0;
-    if (IsExtendedStreamProfile(profile) || (u8)IsNoticeDialog(profile))
+
+    if (IsSpeech(kind) || IsNoticeDialog(kind))
         result = 1;
     return result;
 }

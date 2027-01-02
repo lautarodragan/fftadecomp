@@ -5,47 +5,37 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801CB20 GetMapCenterOnMap */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x0A];
-    u8 x, y, z;
-    u8 width, height, depth;
-} MapBox0801CB20;
-
-extern MapBox0801CB20 gMapGrid;
-extern void WorldToMap(s16 first, s16 second, s16 third,
-                         s16 *first_output, s16 *second_output, s16 *third_output);
-
-/* Complete target [0x0801CB20, 0x0801CBE8): 200 bytes including its literal. */
-void GetMapCenterOnMap(s16 *first_output, s16 *second_output, s16 *third_output)
+void GetMapCenterOnMap(u16 *map_x, u16 *map_y, u16 *depth)
 {
-    s16 position[3];
-    s16 *first = &position[0];
-    s16 *second = &position[1];
-    s16 *third = &position[2];
-    u8 box[6];
-    u8 *width = &box[0];
-    u8 *depth = &box[1];
-    u8 *x = &box[2];
-    u8 *z = &box[3];
+    s16 center[3];
+    s16 *x = &center[0];
+    s16 *y = &center[1];
+    s16 *z = &center[2];
+    u8 bounds[6];
+    u8 *columns = &bounds[0];
+    u8 *rows = &bounds[1];
+    u8 *first_column = &bounds[2];
+    u8 *first_row = &bounds[3];
 
-    *width = gMapGrid.width;
-    *depth = gMapGrid.depth;
-    *x = gMapGrid.x;
-    *z = gMapGrid.z;
+    *columns = gMapGrid.columns;
+    *rows = gMapGrid.rows;
+    *first_column = gMapGrid.first_column;
+    *first_row = gMapGrid.first_row;
     {
-    u8 *height = &box[4];
-    u8 *y = &box[5];
-    *height = gMapGrid.height;
-    *y = gMapGrid.y;
-    *first = ((*width << 5) + 16) >> 1;
-    *second = (*height - *y) << 3;
-    *third = ((*depth << 5) + 16) >> 1;
-    *first += 16 + (*x << 5);
-    *second += *y << 4;
-    *third += 16 + (*z << 5);
-    WorldToMap(position[0], *second, *third,
-                  first_output, second_output, third_output);
+        u8 *highest = &bounds[4];
+        u8 *lowest = &bounds[5];
+
+        *highest = gMapGrid.highest;
+        *lowest = gMapGrid.lowest;
+        *x = ((*columns << 5) + 16) >> 1;
+        *y = (*highest - *lowest) << 3;
+        *z = ((*rows << 5) + 16) >> 1;
+        *x += 16 + (*first_column << 5);
+        *y += *lowest << 4;
+        *z += 16 + (*first_row << 5);
+        WorldToMap(center[0], *y, *z, map_x, map_y, depth);
     }
 }

@@ -5,33 +5,24 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801AD60 PauseMapAnimations */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_000[0xA0];
-    void *primary;
-    u8 unknown_0A4[0xB4];
-    void *objects[4];
-} ObjectGroup;
+extern void SetAnimationPaused(void *animation, u8 paused) __asm__("func_08020F80");
 
-extern ObjectGroup gMapView;
-extern void func_08020F80(void *object, u8 mode);
-
-/* 0801AD60..0801ADA4: 68 bytes. */
-void PauseMapAnimations(u8 mode)
+void PauseMapAnimations(u8 paused)
 {
-    ObjectGroup *group = &gMapView;
-    void **objects;
-    u8 index;
+    MapView *view = &gMapView;
+    void **animations;
+    u8 i;
 
-    if (group->primary != 0)
-        func_08020F80(group->primary, mode);
-
-    index = 0;
-    objects = group->objects;
+    if (view->first_animation != 0)
+        SetAnimationPaused(view->first_animation, paused);
+    i = 0;
+    animations = view->animations;
     do {
-        if (objects[index] != 0)
-            func_08020F80(objects[index], mode);
-        index++;
-    } while (index < 4);
+        if (animations[i] != 0)
+            SetAnimationPaused(animations[i], paused);
+        i++;
+    } while (i < 4);
 }

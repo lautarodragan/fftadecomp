@@ -5,81 +5,73 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801CF10 WriteRangeCorner */
+#include "map/map.h"
 
-struct State0801CF10 {
-    u8 unknown_000[0x22a];
-    u8 style;
-    u8 unknown_22b[5];
-    u16 blank_tile;
-    u8 unknown_232[0x1e];
-    u8 cells[0][16][16];
-};
+/* kind 0 removes the corner; then a neighbour of kind 1 or 2 gets its edge back. */
+extern const u8 gCornerFirstTiles[][4][4] __asm__("data_081498D0");
+extern const u8 gCornerTileSteps[] __asm__("data_081498F0");
+extern const u16 gCornerFlips[][4][4] __asm__("data_08149890");
 
-extern struct State0801CF10 gMapView;
-extern const u8 data_081498D0[][4][4];
-extern const u8 data_081498F0[];
-extern const u16 data_08149890[][4][4];
-extern u8 GetCellHeight(u8, u8);
+enum { TILE_FLIP_X = 0x400 };
 
-/* Target: [0x0801CF10, 0x0801D130), 544 bytes, 252 instructions. */
-void WriteRangeCorner(u8 kind, u8 x, u8 y, u8 direction, u8 layer,
-                   u16 base_tile, u16 *output)
+/* corner: 0 towards column - 1, 1 row - 1, 2 row + 1, 3 column + 1. Cells of one kind and
+ * height get no border between them. */
+void WriteRangeCorner(u8 kind, u8 column, u8 row, u8 corner, u8 back, u16 first_tile,
+                      u16 *tilemap)
 {
-    s32 neighbor_exists = 0;
+    s32 has_neighbor = 0;
     s32 draw = 1;
-    s32 side = 0;
-    u32 style = gMapView.style;
-    u8 neighbor_x = x;
-    u8 neighbor_y = y;
-    u32 tile_step;
-    u16 tile_flags;
+    s32 removed = 0;
+    u32 style = gMapView.range.style;
+    u8 neighbor_column = column;
+    u8 neighbor_row = row;
+    u32 step;
+    u16 flips;
     u16 flipped;
     u16 tile;
     s32 opposite;
 
     if (kind == 0)
-        side = 1;
-    tile = base_tile + data_081498D0[side][style][direction];
-    tile_step = data_081498F0[style];
-    tile_flags = data_08149890[side][style][direction];
-    flipped = tile_flags & 0x400;
+        removed = 1;
+    tile = first_tile + gCornerFirstTiles[removed][style][corner];
+    step = gCornerTileSteps[style];
+    flips = gCornerFlips[removed][style][corner];
+    flipped = flips & TILE_FLIP_X;
     flipped = flipped != 0;
-    tile |= tile_flags;
-
+    tile |= flips;
     opposite = 0;
-    switch (direction) {
+    switch (corner) {
     case 0:
-        if (neighbor_x != 0) {
-            neighbor_exists = 1;
-            neighbor_x--;
+        if (neighbor_column != 0) {
+            has_neighbor = 1;
+            neighbor_column--;
             opposite = 3;
         }
         break;
     case 1:
-        if (neighbor_y != 0) {
-            neighbor_exists = 1;
-            neighbor_y--;
+        if (neighbor_row != 0) {
+            has_neighbor = 1;
+            neighbor_row--;
             opposite = 2;
         }
         break;
     case 2:
-        if (neighbor_y < 15) {
-            neighbor_exists = 1;
-            neighbor_y++;
+        if (neighbor_row < 15) {
+            has_neighbor = 1;
+            neighbor_row++;
             opposite = 1;
         }
         break;
     case 3:
-        if (neighbor_x < 15) {
-            neighbor_exists = 1;
-            neighbor_x++;
+        if (neighbor_column < 15) {
+            has_neighbor = 1;
+            neighbor_column++;
         }
         break;
     }
-
-    if (neighbor_exists) {
-        u8 neighbor = gMapView.cells[layer][neighbor_y][neighbor_x];
+    if (has_neighbor) {
+        u8 neighbor = gMapView.range.corners[back][neighbor_row][neighbor_column];
 
         switch (opposite) {
         case 0:
@@ -97,35 +89,33 @@ void WriteRangeCorner(u8 kind, u8 x, u8 y, u8 direction, u8 layer,
         }
         if (kind != 0) {
             if (neighbor != 0 &&
-                GetCellHeight(x, y) == GetCellHeight(neighbor_x, neighbor_y)) {
+                GetCellHeight(column, row) == GetCellHeight(neighbor_column, neighbor_row)) {
                 if (kind == neighbor)
-                    tile += tile_step;
+                    tile += step;
                 else
-                    tile += 2 * tile_step;
+                    tile += 2 * step;
             }
         } else {
             if (neighbor == 0 ||
-                GetCellHeight(x, y) != GetCellHeight(neighbor_x, neighbor_y))
+                GetCellHeight(column, row) != GetCellHeight(neighbor_column, neighbor_row))
                 goto empty;
             if (neighbor == 2)
-                tile += 3 * tile_step;
+                tile += 3 * step;
         }
     } else if (kind == 0) {
         draw = 0;
     }
-
     if (draw) {
         if (flipped) {
-            output[0] = tile + 1;
-            output[1] = tile;
+            tilemap[0] = tile + 1;
+            tilemap[1] = tile;
         } else {
-            output[0] = tile;
-            output[1] = tile + 1;
+            tilemap[0] = tile;
+            tilemap[1] = tile + 1;
         }
         return;
     }
-
 empty:
-    output[0] = gMapView.blank_tile;
-    output[1] = gMapView.blank_tile;
+    tilemap[0] = gMapView.range.empty_tile;
+    tilemap[1] = gMapView.range.empty_tile;
 }

@@ -5,64 +5,51 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801D980 LoadBackdrop */
+#include "map/map.h"
 
-typedef struct ParameterState0801D980 {
-    u16 unknown_00;
-    u16 selector;
-    u16 first;
-    u8 enabled;
-    u8 unknown_07;
-    const u16 *source;
-    u16 second;
-    u16 third;
-    const u16 *payload;
-    const u16 *derived;
-} ParameterState0801D980;
-
-typedef struct ParameterHeader0801D980 {
-    u16 first;
-    u16 start;
-    u16 count;
-    u16 values[1];
-} ParameterHeader0801D980;
-
-extern ParameterState0801D980 gMapBackdrop;
 extern const u16 gBackdrops[];
-extern u16 gBackdropColors[];
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-/* Complete target 0801D980..0801DA10, 144 bytes. */
-u16 LoadBackdrop(u16 index, u8 mode)
+typedef struct {
+    u16 color_count;
+    u16 scroll_length;
+    u16 top;
+    u16 colors[1];
+} Backdrop;
+
+enum { BACKDROP_LINES = 160 };
+
+/* Returns the first colour, or 0 for a map without backdrop. */
+u16 LoadBackdrop(u16 number, u8 at_vblank)
 {
-    ParameterState0801D980 *state = &gMapBackdrop;
+    MapBackdrop *backdrop = &gMapBackdrop;
     const u16 *offsets;
-    const ParameterHeader0801D980 *header;
-    const u16 *payload;
+    const Backdrop *data;
+    const u16 *colors;
 
-    if (state->selector == 0xFF)
+    if (backdrop->number == 0xFF)
         return 0;
-
     offsets = gBackdrops;
-    header = (const ParameterHeader0801D980 *)((const u8 *)offsets + offsets[index]);
-    payload = header->values;
-    if (mode != 0) {
-        state->enabled = 1;
-        state->source = payload;
+    data = (const Backdrop *)((const u8 *)offsets + offsets[number]);
+    colors = data->colors;
+    if (at_vblank != 0) {
+        backdrop->changed = 1;
+        backdrop->source = colors;
     } else {
         u16 *buffer = gBackdropColors;
         u16 first;
 
-        CpuSet(payload, buffer, 0xA1);
+        CpuSet(colors, buffer, BACKDROP_LINES + 1);
         first = *buffer;
-        buffer += 160;
+        buffer += BACKDROP_LINES;
         *buffer = first;
     }
-    state->first = header->first;
-    state->second = header->count;
-    state->third = header->count + header->start - 1;
-    state->payload = payload;
-    state->derived = payload + state->first - 160;
-    state->selector = index;
-    return payload[0];
+    backdrop->color_count = data->color_count;
+    backdrop->top = data->top;
+    backdrop->bottom = data->top + data->scroll_length - 1;
+    backdrop->first = colors;
+    backdrop->last = colors + backdrop->color_count - BACKDROP_LINES;
+    backdrop->number = number;
+    return colors[0];
 }

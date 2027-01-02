@@ -6,24 +6,15 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801DB78 StopBackdrop */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x10];
-    u8 field_10;
-    u8 unknown_11;
-    u16 field_12;
-} State0801DB78;
+extern void StopHBlankDma(u8 channel);
 
-extern State0801DB78 gMapGrid;
-extern void StopHBlankDma(u32 channel);
-
-/* Complete target: [0x0801DB78, 0x0801DB98), 32 bytes.
- */
 void StopBackdrop(void)
 {
-    if (gMapGrid.field_12 != 0xFF) {
+    if (gMapGrid.backdrop.number != 0xFF) {
         StopHBlankDma(2);
-        gMapGrid.field_10 = 0;
+        gMapGrid.backdrop.running = 0;
     }
 }

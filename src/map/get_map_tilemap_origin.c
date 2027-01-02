@@ -5,19 +5,11 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801E700 GetMapTilemapOrigin */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x28];
-    u16 x;
-    u16 y;
-} State_02007F40;
-
-extern State_02007F40 gMapView;
-
-/* 0x0801E700: 16 bytes, including the referenced state literal. */
 void GetMapTilemapOrigin(u16 *x, u16 *y)
 {
-    *x = gMapView.x;
-    *y = gMapView.y;
+    *x = gMapView.origin_x;
+    *y = gMapView.origin_y;
 }

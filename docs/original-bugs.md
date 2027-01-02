@@ -114,3 +114,19 @@ original does set is a reconstruction error, not an original bug.
   is 0, which is also the number of the first place. The caller then waits with
   `IsVBlankJobDone(0)` for somebody else's job.
 - **When it shows:** no place in the game is known that starts a fifth job.
+
+## 0x0801DD34: the last address of a scrolling backdrop is counted in bytes
+
+- **Source:** `src/map/backdrop/set_backdrop_range.c`, `SetBackdropRange`.
+- **What happens:** the function stores where the last 160 colours begin. A colour
+  has two bytes, but the distance, `color_count - 160`, is added to the address
+  as bytes.
+- **When it shows:** the sky has more than 160 colours, its colours were changed
+  by the fade in 0x080E0824, and the camera is at the lower end of the map. Then
+  `ScrollBackdrop` takes colours from too high in the sky. With an odd number of
+  colours the address is odd as well.
+- **Evidence:** `LoadBackdrop` (0x0801D980) fills the same field from the same
+  numbers with the distance doubled, and `ScrollBackdrop` uses both results in the
+  same way. 0x080E0824 is the only caller in the source.
+- **Likely intended code:** `colors + backdrop->color_count - 160` with a
+  halfword pointer, as in `LoadBackdrop`.

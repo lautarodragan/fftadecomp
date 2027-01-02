@@ -1,96 +1,64 @@
-#include "graphics/map_layer_requests.h"
-#include "abi/interfaces/map_layer_dependencies.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0801FEB8.c; SHA256 70513253053bb5072cf9ee6d408716e36fcfaf45c8f1bdbb5cab5219ce12054b; original notices retained. */
+/* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0801FEB8.c; SHA256 70513253053bb5072cf9ee6d408716e36fcfaf45c8f1bdbb5cab5219ce12054b; original notices retained. */
+/* 0x0801FEB8 StartMapChangeAtCamera */
 #include "graphics/display_control_shadow.h"
+#include "map/map_runs.h"
 
-typedef struct {
-    u8 active;
-    u8 mode;
-    u8 phase;
-    u8 unknown_03;
-    const u32 *table;
-    const u32 *resources;
-    u8 unknown_0C[4];
-    void *secondary_destination;
-    void *primary_destination;
-    s16 tile_x;
-    s16 tile_y;
-    u8 unknown_1C[4];
-    u8 first;
-    u8 last;
-    u16 fade_frames;
-} MapLayerCameraRequestView;
+enum { CHANGE_BEGIN_STEP = 6 };
 
-typedef struct {
-    u8 unknown_00[0x168];
-    void *pending_resource;
-    void *pending_stream;
-    u8 unknown_170[0x14];
-    MapLayerCameraRequestView request;
-} MapLayerCameraOwnerView;
-
-/* Source-local partial layout; +0x22 is consumed as fade frames by 1F80C. */
-enum { MAP_LAYER_REQUEST_PREPARE_BUFFER = 6 };
-
-extern MapLayerCameraOwnerView gMapView;
-
-extern void GetCamera(u16 *x, u16 *y);
 extern u32 GetMapTileVram(void);
-extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
-                          void *source, void *destination);
-extern u8 HasFrontMapLayer(void);
+extern u32 UpdateMapChange(void);
 extern u16 GetBackgroundDisplayBit(u8 layer);
 
-/* The two readiness predicates also occur at 0x08020490 and 0x080204B0. */
-static inline u8 transfer_idle(void)
+static inline u8 IsTilemapDone(void)
 {
-    return gMapView.pending_resource == 0;
+    return gMapView.tilemap_runs == 0;
 }
 
-static inline u32 stream_idle(void)
+static inline u32 AreFrontCellsDone(void)
 {
     u32 idle = 0;
-    if (gMapView.pending_stream == 0)
+    if (gMapView.front_cell_runs == 0)
         idle = 1;
     return idle;
 }
 
-/* Complete 0x0801FEB8..0x08020008, 336 bytes. */
-
-u8 StartMapChangeAtCamera(const u32 *table, const u32 *resources, u16 fade_frames,
-                 void *secondary_destination, void *primary_destination,
-                 u16 first, u16 last)
+/* fade_frames: for each step. front_vram, back_vram: free places for two tilemaps. Returns 0
+ * while another change is being written. */
+u8 StartMapChangeAtCamera(const u32 *tilemaps, const u32 *front_cells, u16 fade_frames,
+                          void *front_vram, void *back_vram,
+                          u16 first_step, u16 last_step)
 {
-    MapLayerCameraRequestView *request = &gMapView.request;
+    MapChange *change = &gMapView.change;
     u16 camera_x, camera_y;
     s32 origin_x, origin_y;
-    s16 offset_x, offset_y;
+    s16 scroll_x, scroll_y;
     void *source;
 
-    if (!transfer_idle() || !stream_idle())
+    if (!IsTilemapDone() || !AreFrontCellsDone())
         return 0;
     GetCamera(&camera_x, &camera_y);
     origin_x = (camera_x - 8) & ~7;
     origin_x = (s16)origin_x;
-    offset_x = camera_x - origin_x;
+    scroll_x = camera_x - origin_x;
     origin_y = (camera_y - 48) & ~7;
     origin_y = (s16)origin_y;
-    offset_y = camera_y - origin_y;
+    scroll_y = camera_y - origin_y;
     source = (void *)GetMapTileVram();
-    SetUpBackground(3, 0, 0, offset_x, offset_y, source, primary_destination);
+    SetUpBackground(3, 0, 0, scroll_x, scroll_y, (u32)source, (u32)back_vram);
     if (HasFrontMapLayer())
-        SetUpBackground(2, 0, 0, offset_x, offset_y, source, secondary_destination);
-    request->active = 1;
-    request->mode = MAP_LAYER_REQUEST_PREPARE_BUFFER;
-    request->table = table;
-    request->resources = resources;
-    request->secondary_destination = secondary_destination;
-    request->primary_destination = primary_destination;
-    request->tile_x = origin_x >> 3;
-    request->tile_y = origin_y >> 3;
-    request->first = first;
-    request->last = last;
-    request->fade_frames = fade_frames;
-    request->phase = 0;
+        SetUpBackground(2, 0, 0, scroll_x, scroll_y, (u32)source, (u32)front_vram);
+    change->active = 1;
+    change->state = CHANGE_BEGIN_STEP;
+    change->tilemaps = tilemaps;
+    change->front_cells = front_cells;
+    change->front_vram = front_vram;
+    change->back_vram = back_vram;
+    change->tile_x = origin_x >> 3;
+    change->tile_y = origin_y >> 3;
+    change->step = first_step;
+    change->last_step = last_step;
+    change->fade_frames = fade_frames;
+    change->number = 0;
     gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
     if (HasFrontMapLayer()) {
         gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);

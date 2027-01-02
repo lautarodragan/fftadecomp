@@ -5,18 +5,11 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801133C SetSpriteImage */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 unknown_00[4];
-    void *value;
-    u8 unknown_08[0x0C];
-    u16 flags;
-} ValueState;
-
-/* 0801133C..08011348: 12 bytes, 6 instructions. */
-void SetSpriteImage(ValueState *state, void *value)
+void SetSpriteImage(Sprite *sprite, const void *image)
 {
-    state->value = value;
-    state->flags |= 6;
+    sprite->frames = image;
+    sprite->flags |= SPRITE_SINGLE_IMAGE | SPRITE_SINGLE_FRAME;
 }

@@ -5,47 +5,27 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
-
-/* CpuSet controls count 16-bit units; keep both distinct fill-source objects. */
-enum {
-    TEXT_CPUSET_FIXED_SOURCE = 0x01000000,
-    TEXT_COLUMN_WORKSPACE_HALFWORDS = 0x100,
-    TEXT_GLYPH_SCRATCH_HALFWORDS = 0x40,
-};
-
-typedef struct {
-    const void *output_base;
-    const void *output_cursor;
-    u16 pixel_cursor;
-    u8 glyph_style;
-    u8 vertical_row_offset;
-    u8 row_stride_columns;
-    u8 row_index;
-    u8 unknown_0E[2];
-    u16 column_workspace_halfwords[0x100];
-    u16 glyph_scratch_halfwords[0x40];
-} TextContextResetView;
+/* 0x08013528 PlaceTextPen */
+#include "text/text.h"
 
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-/* Complete target: [0x08013528, 0x08013570), 72 bytes. */
-void PlaceTextPen(TextContextResetView *context, const void *output_base);
+enum { CPU_SET_FILL = 0x01000000 };
 
-void PlaceTextPen(TextContextResetView *context, const void *output_base)
+void PlaceTextPen(TextPen *pen, void *tiles)
 {
-    u16 first_zero;
-    u16 second_zero;
+    u16 no_columns;
+    u16 no_glyph;
 
-    context->output_base = output_base;
-    context->output_cursor = output_base;
-    context->pixel_cursor = 0;
-    context->glyph_style = 0;
-    context->vertical_row_offset = 0;
-    context->row_stride_columns = 0;
-    context->row_index = 0;
-    first_zero = 0;
-    CpuSet(&first_zero, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
-    second_zero = 0;
-    CpuSet(&second_zero, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
+    pen->tiles = tiles;
+    pen->destination = tiles;
+    pen->x = 0;
+    pen->color = 0;
+    pen->offset_y = 0;
+    pen->line_width = 0;
+    pen->line = 0;
+    no_columns = 0;
+    CpuSet(&no_columns, pen->columns, CPU_SET_FILL | sizeof(pen->columns) / 2);
+    no_glyph = 0;
+    CpuSet(&no_glyph, pen->glyph, CPU_SET_FILL | sizeof(pen->glyph) / 2);
 }

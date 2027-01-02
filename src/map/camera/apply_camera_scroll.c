@@ -5,81 +5,46 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta.h"
+/* 0x08019B48 ApplyCameraScroll */
+#include "map/map.h"
 
-typedef struct {
-    u8 enabled;
-    u8 unknown_01[0x1B];
-    u16 x;
-    u16 y;
-} SecondaryLayer;
+extern void SetBackgroundScrollX(s16 x, u8 background);
+extern void SetBackgroundScrollY(s16 y, u8 background);
 
-typedef struct {
-    u8 enabled;
-    u8 unknown_01[3];
-} ScrollAxis;
-
-typedef struct {
-    u8 background0;
-    u8 background1;
-    u8 unknown_02[0x22];
-    s16 focusX;
-    s16 focusY;
-    s16 originX;
-    s16 originY;
-    u16 flags;
-    u8 unknown_2E[0x156];
-    SecondaryLayer secondary;
-    u8 unknown_1A4[0x74];
-    ScrollAxis horizontal;
-    ScrollAxis vertical;
-    u8 unknown_220[4];
-    u16 offsetX;
-    u16 offsetY;
-} ScrollState;
-
-extern ScrollState gMapView;
-extern void SetBackgroundScrollX(s16 offset, u8 background);
-extern void SetBackgroundScrollY(s16 offset, u8 background);
-
-static inline s32 adjusted_coordinate(const u16 *adjustment, s16 coordinate)
+static inline s32 AddShake(const u16 *offset, s16 scroll)
 {
-    return coordinate + *adjustment;
+    return scroll + *offset;
 }
 
-/* Complete target: [0x08019B48, 0x08019C74), 300 bytes, 135 instructions. */
 void ApplyCameraScroll(void)
 {
-    u16 x = gMapView.focusX - gMapView.originX;
-    u16 y = gMapView.focusY - gMapView.originY;
+    u16 x = gMapView.camera_x - gMapView.origin_x;
+    u16 y = gMapView.camera_y - gMapView.origin_y;
 
-    if (gMapView.flags & 0x400)
-    {
-        if (gMapView.horizontal.enabled)
-            x = adjusted_coordinate(&gMapView.offsetX, x);
-        if (gMapView.vertical.enabled)
-            y = adjusted_coordinate(&gMapView.offsetY, y);
+    if (gMapView.flags & MAP_SHAKING) {
+        if (gMapView.shake.x.pixels)
+            x = AddShake((const u16 *)&gMapView.shake.offsets[0], x);
+        if (gMapView.shake.y.pixels)
+            y = AddShake((const u16 *)&gMapView.shake.offsets[1], y);
     }
-    SetBackgroundScrollX(x, gMapView.background0);
-    SetBackgroundScrollY(y, gMapView.background0);
-    SetBackgroundScrollX(x, gMapView.background1);
-    SetBackgroundScrollY(y, gMapView.background1);
+    SetBackgroundScrollX(x, gMapView.front_background);
+    SetBackgroundScrollY(y, gMapView.front_background);
+    SetBackgroundScrollX(x, gMapView.back_background);
+    SetBackgroundScrollY(y, gMapView.back_background);
 
-    if (gMapView.flags & 0x400)
-    {
-        SecondaryLayer *secondary = &gMapView.secondary;
+    if (gMapView.flags & MAP_SHAKING) {
+        MapChange *change = &gMapView.change;
 
-        if (secondary->enabled)
-        {
-            if (gMapView.horizontal.enabled)
-                x = secondary->x + gMapView.offsetX;
-            if (gMapView.vertical.enabled)
-                y = secondary->y + gMapView.offsetY;
+        if (change->active) {
+            if (gMapView.shake.x.pixels)
+                x = change->scroll_x + gMapView.shake.offsets[0];
+            if (gMapView.shake.y.pixels)
+                y = change->scroll_y + gMapView.shake.offsets[1];
             SetBackgroundScrollX(x, 2);
             SetBackgroundScrollY(y, 2);
             SetBackgroundScrollX(x, 3);
             SetBackgroundScrollY(y, 3);
         }
     }
-    gMapView.flags &= ~0x200;
+    gMapView.flags &= ~MAP_SCROLL;
 }

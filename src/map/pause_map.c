@@ -5,19 +5,13 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801AE58 PauseMap */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x2c];
-    u16 flags;
-} State0801AE58;
-
-extern State0801AE58 gMapView;
-
-void PauseMap(u8 enabled)
+void PauseMap(u8 paused)
 {
-    if (enabled)
-        gMapView.flags |= 0x1000;
+    if (paused)
+        gMapView.flags |= MAP_PAUSED;
     else
-        gMapView.flags &= 0xefff;
+        gMapView.flags &= 0xFFFF & ~MAP_PAUSED;
 }

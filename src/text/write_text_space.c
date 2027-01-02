@@ -1,25 +1,18 @@
 /* 0x08018CB8 WriteTextSpace */
-typedef signed char s8;
-#include "ffta/unsigned_types.h"
+#include "text/text.h"
 
-enum {
-    TEXT_CONTROL_MARKER = 0x40,
-    TEXT_CONTROL_SUBTRACT_WIDTH = 0x3C,
-    TEXT_CONTROL_ADD_WIDTH = 0x3E,
-};
-u16 WriteTextSpace(u8 *output, s8 value)
+/* Moves the pen by this many pixels, left if negative. */
+u16 WriteTextSpace(u8 *destination, s8 pixels)
 {
-    int magnitude;
+    int distance;
 
-    if (value == 0)
+    if (pixels == 0)
         return 0;
-
-    /* These are text tokens, not ASCII sign characters. */
-    output[0] = TEXT_CONTROL_MARKER;
-    output[1] = value < 0 ? TEXT_CONTROL_SUBTRACT_WIDTH : TEXT_CONTROL_ADD_WIDTH;
-    magnitude = (s8)(u8)value;
-    if (magnitude < 0)
-        magnitude = -magnitude;
-    output[2] = (u8)magnitude;
+    destination[0] = TEXT_CODE;
+    destination[1] = pixels < 0 ? TEXT_MOVE_LEFT : TEXT_MOVE_RIGHT;
+    distance = (s8)(u8)pixels;
+    if (distance < 0)
+        distance = -distance;
+    destination[2] = (u8)distance;
     return 3;
 }

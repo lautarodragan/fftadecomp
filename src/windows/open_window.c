@@ -5,61 +5,48 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08016C90 OpenWindow */
+#include "windows/window.h"
 
-typedef struct {
-    u8 unknown_00[0x12];
-    u8 width;
-    u8 height;
-    u16 flags;
-    u8 unknown_16[6];
-    u8 status;
-    u8 unknown_1D[2];
-    u8 mode;
-    s16 current_width;
-    s16 current_height;
-    s16 target_width;
-    s16 target_height;
-    s16 width_step;
-    s16 height_step;
-} State08016C90;
+extern void PlaySound(u32 number);
 
-extern void PlaySound(u32 sound);
+enum { SOUND_WINDOW = 0x65 };
 
-/* Complete target [0x08016C90, 0x08016D62): 210 bytes. */
-void OpenWindow(State08016C90 *state, u8 mode)
+/* Then pass UpdateWindow to StartVBlankJob. */
+void OpenWindow(Window *window, u8 motion)
 {
-    u8 frames;
+    u8 steps;
 
-    if (!(state->status & 1))
-        PlaySound(0x65);
-    state->status |= 4;
-    if (mode == 0x10) {
-        state->current_width = state->width;
-        state->current_height = state->height;
-        state->mode = mode;
+    if (!(window->state & WINDOW_SILENT))
+        PlaySound(SOUND_WINDOW);
+    window->state |= WINDOW_OPEN;
+
+    if (motion == WINDOW_AT_ONCE) {
+        window->drawn_width = window->width;
+        window->drawn_height = window->height;
+        window->motion = motion;
     } else {
-        state->current_width = 0;
-        state->current_height = 0;
-        state->mode = mode & 0x7F;
-        frames = (mode & 0x80) ? 8 : 4;
-        if (state->flags & 0x20)
-            state->width_step = 4;
+        window->drawn_width = 0;
+        window->drawn_height = 0;
+        window->motion = motion & (0xFF & ~WINDOW_SLOWLY);
+        steps = (motion & WINDOW_SLOWLY) ? 8 : 4;
+        if (window->flags & WINDOW_BUBBLE)
+            window->width_step = 4;
         else
-            state->width_step = (u8)((u32)state->width / frames);
-        if (!state->width_step)
-            state->width_step = 1;
-        if (state->mode & 1)
-            state->width_step += state->width_step & 1;
-        if ((state->flags & 0x20) || !(state->mode & 1)) {
-            state->height_step = 1;
-            state->current_height = state->height;
+            window->width_step = (u8)((u32)window->width / steps);
+        if (!window->width_step)
+            window->width_step = 1;
+        if (window->motion & WINDOW_GROW_BOTH_WAYS)
+            window->width_step += window->width_step & 1;
+        if ((window->flags & WINDOW_BUBBLE) || !(window->motion & WINDOW_GROW_BOTH_WAYS)) {
+            window->height_step = 1;
+            window->drawn_height = window->height;
         } else {
-            state->height_step = (u8)((u32)state->height / frames);
-            if (!state->height_step)
-                state->height_step = 1;
+            window->height_step = (u8)((u32)window->height / steps);
+            if (!window->height_step)
+                window->height_step = 1;
         }
     }
-    state->target_width = state->width;
-    state->target_height = state->height;
+    window->target_width = window->width;
+    window->target_height = window->height;
 }

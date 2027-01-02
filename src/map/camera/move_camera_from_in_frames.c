@@ -5,14 +5,11 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801BD68 MoveCameraFromInFrames */
+#include "map/map.h"
 
-/* 0x0801BD68..0x0801BDA4: 60 bytes. */
-extern void SetCamera(s16 x, s16 y);
-extern u16 MoveCameraInFrames(s16 x, s16 y, u16 duration);
-
-u16 MoveCameraFromInFrames(s16 x, s16 y, u16 target_x, u16 target_y, u16 duration)
+u16 MoveCameraFromInFrames(s16 from_x, s16 from_y, u16 x, u16 y, u16 frames)
 {
-    SetCamera(x, y);
-    return MoveCameraInFrames((s16)target_x, (s16)target_y, duration);
+    SetCamera(from_x, from_y);
+    return MoveCameraInFrames((s16)x, (s16)y, frames);
 }

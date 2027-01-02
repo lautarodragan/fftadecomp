@@ -5,28 +5,18 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta.h"
+/* 0x0801DB3C StartBackdrop */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x10];
-    u8 field_10;
-    u8 unknown_11;
-    u16 field_12;
-} State0801DB3C;
+extern u16 gPaletteBuffer[];
+extern void StartHBlankDma(u8 channel, const void *source, void *destination, u32 control);
 
-extern State0801DB3C gMapGrid;
-extern u16 gPaletteBuffer;
-extern u16 gBackdropColors[];
-extern void StartHBlankDma(u32 channel, const void *source,
-                          void *destination, u32 control);
-
-/* Target [0x0801DB3C, 0x0801DB78), 60 complete bytes:
- */
+/* One halfword at each HBlank, to the background colour. */
 void StartBackdrop(void)
 {
-    if (gMapGrid.field_12 != 0xFF) {
-        gPaletteBuffer = gBackdropColors[0];
+    if (gMapGrid.backdrop.number != 0xFF) {
+        gPaletteBuffer[0] = gBackdropColors[0];
         StartHBlankDma(2, gBackdropColors + 1, (void *)0x05000000, 0x20400001);
-        gMapGrid.field_10 = 1;
+        gMapGrid.backdrop.running = 1;
     }
 }

@@ -5,36 +5,25 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E58C SetMapTilemapOrigin */
+#include "map/map.h"
 
-typedef struct LayerState {
-    u8 first_layer;
-    u8 second_layer;
-    u8 unknown_02[0x22];
-    u16 x;
-    u16 y;
-    u16 offset_x;
-    u16 offset_y;
-} LayerState;
+extern void SetBackgroundScrollX(s16 x, u8 background);
+extern void SetBackgroundScrollY(s16 y, u8 background);
 
-extern LayerState gMapView;
-extern void SetBackgroundScrollX(s16 coordinate, u8 layer);
-extern void SetBackgroundScrollY(s16 coordinate, u8 layer);
-extern void RequestMapRedraw(void);
-
-/* 0801E58C..0801E5E0: 84 bytes, 34 instructions. */
+/* x and y in tiles. */
 void SetMapTilemapOrigin(s16 x, s16 y)
 {
-    u16 relative_x;
-    u16 relative_y;
+    u16 scroll_x;
+    u16 scroll_y;
 
-    gMapView.offset_x = x * 8;
-    gMapView.offset_y = y * 8;
-    relative_x = gMapView.x - gMapView.offset_x;
-    relative_y = gMapView.y - gMapView.offset_y;
-    SetBackgroundScrollX(relative_x, gMapView.first_layer);
-    SetBackgroundScrollY(relative_y, gMapView.first_layer);
-    SetBackgroundScrollX(relative_x, gMapView.second_layer);
-    SetBackgroundScrollY(relative_y, gMapView.second_layer);
+    gMapView.origin_x = x * 8;
+    gMapView.origin_y = y * 8;
+    scroll_x = gMapView.camera_x - gMapView.origin_x;
+    scroll_y = gMapView.camera_y - gMapView.origin_y;
+    SetBackgroundScrollX(scroll_x, gMapView.front_background);
+    SetBackgroundScrollY(scroll_y, gMapView.front_background);
+    SetBackgroundScrollX(scroll_x, gMapView.back_background);
+    SetBackgroundScrollY(scroll_y, gMapView.back_background);
     RequestMapRedraw();
 }

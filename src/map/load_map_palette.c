@@ -1,36 +1,30 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0801A320.c; original SHA256 0f341b40f4f4b26a6abf3224bb070a6f1a27691f88d3d5756b78751802de3592; original notices retained; no additional license grant. */
+/* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0801A320.c; original SHA256 0f341b40f4f4b26a6abf3224bb070a6f1a27691f88d3d5756b78751802de3592; original notices retained; no additional license grant. */
+/* 0x0801A320 LoadMapPalette */
+#include "map/map.h"
+#include "map/map_resource.h"
 
-// Complete [0x0801A320, 0x0801A42C): 268 bytes, 134 instructions.
-
-struct PackedRecord0801A320 {
-    u8 unknown_00[0xC];
-    u32 palette;
-    u8 unknown_10[0x46];
-    u8 palette_index;
-    u8 unknown_57;
-} __attribute__((packed));
-
-struct CompressedHeader0801A320 {
-    u8 type;
-    u32 size : 24;
-    u8 data[0];
-} __attribute__((packed));
-
-extern u16 gMapGrid;
 extern u16 gPaletteBuffer[];
-extern const struct PackedRecord0801A320 gMapResources[];
-extern void (*const gCopyBytes)(void *destination, const void *source, u32 length);
-extern const u16 data_08427A04[];
-extern const u16 data_0842CC80[];
-extern void GetMapPaletteRange(u8 *first, u8 *second);
-extern u32 GetMapPaletteSet(void);
+extern const u16 gPaletteSet1[] __asm__("data_08427A04");
+extern const u16 gPaletteSet2[] __asm__("data_0842CC80");
 extern void CpuSet(const void *source, void *destination, u32 control);
 extern void LZ77UnCompWram(const void *source, void *destination);
 extern void DecompressLz(void *destination, const void *source);
 
+struct PaletteHeader {
+    u8 format;              /* 0x10: LZ77 */
+    u32 bytes : 24;
+    u8 colors[0];
+} __attribute__((packed));
+
+enum { PALETTE_LZ77 = 0x10 };
+
+extern void (*const gCopyBytes)(void *destination, const void *source, u32 size);
+extern void GetMapPaletteRange(u8 *first, u8 *count);
+extern u8 GetMapPaletteSet(void);
+
 void LoadMapPalette(void)
 {
-    if (gMapGrid == 0xFF) {
+    if (gMapGrid.map == MAP_NONE) {
         u8 first;
         u8 count;
         u16 zero;
@@ -39,35 +33,32 @@ void LoadMapPalette(void)
         zero = 0;
         CpuSet(&zero, gPaletteBuffer, 0x01000000 | (count << 4));
     } else {
-        u16 saved = gPaletteBuffer[0];
+        u16 backdrop = gPaletteBuffer[0];
         u8 first;
         u8 count;
         u8 *destination;
-        u8 mode;
+        u8 set;
 
         GetMapPaletteRange(&first, &count);
         destination = (u8 *)gPaletteBuffer + first * 32;
-        mode = GetMapPaletteSet();
-        if (mode == 0) {
-            const struct CompressedHeader0801A320 *header =
-                (const void *)((const u8 *)gMapResources
-                               + gMapResources[gMapGrid].palette);
-            const u8 *data = header->data;
+        set = GetMapPaletteSet();
+        if (set == 0) {
+            const struct PaletteHeader *header = (const void *)
+                ((const u8 *)gMapResources + gMapResources[gMapGrid.map].palette);
+            const u8 *colors = header->colors;
 
-            if (header->type == 0x10)
+            if (header->format == PALETTE_LZ77)
                 LZ77UnCompWram(header, destination);
             else
-                gCopyBytes(destination, data, header->size);
+                gCopyBytes(destination, colors, header->bytes);
         } else {
-            u8 index = gMapResources[gMapGrid].palette_index;
+            u8 number = gMapResources[gMapGrid.map].other_palette;
 
-            if (mode == 1)
-                DecompressLz(destination,
-                              (const u8 *)data_08427A04 + data_08427A04[index]);
+            if (set == 1)
+                DecompressLz(destination, (const u8 *)gPaletteSet1 + gPaletteSet1[number]);
             else
-                DecompressLz(destination,
-                              (const u8 *)data_0842CC80 + data_0842CC80[index]);
+                DecompressLz(destination, (const u8 *)gPaletteSet2 + gPaletteSet2[number]);
         }
-        gPaletteBuffer[0] = saved;
+        gPaletteBuffer[0] = backdrop;
     }
 }

@@ -5,41 +5,29 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08011644 StartSpritesOfList */
+#include "graphics/sprite_list.h"
 
-/* 0x08011644..0x08011690: 76 bytes / 29 instructions. */
-struct Entry08011644;
-
-struct Snapshot08011644 {
-    struct Entry08011644 **source;
-    struct Entry08011644 *value;
-};
-
-extern struct Entry08011644 *gSpriteList0;
-extern struct Entry08011644 *gSpriteList1;
-extern struct Entry08011644 *gDrawnSprites;
-extern struct Entry08011644 *gSpriteList3;
-
-void StartSpritesOfList(struct Snapshot08011644 *snapshot, u8 selector)
+void StartSpritesOfList(SpriteIterator *iterator, u8 list)
 {
-    struct Entry08011644 **source;
+    Sprite **head;
 
-    switch (selector) {
+    switch (list) {
     case 0:
-        source = &gSpriteList0;
+        head = &gSpriteList0;
         break;
     case 1:
-        source = &gSpriteList1;
+        head = &gSpriteList1;
         break;
     case 2:
-        source = &gDrawnSprites;
+        head = &gDrawnSprites;
         break;
     case 3:
-        source = &gSpriteList3;
+        head = &gSpriteList3;
         break;
     default:
         return;
     }
-    snapshot->source = source;
-    snapshot->value = *source;
+    iterator->head = head;
+    iterator->next = *head;
 }

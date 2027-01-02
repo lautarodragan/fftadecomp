@@ -1,107 +1,83 @@
-/* Complete [0x080198D4, 0x080199EC): 280 bytes.  Text control-code writer
- * beside WriteForgedWeaponElements: codes 74-77 use selection slot 0 and 78-82 slot 1
- * of the 0x020020D0 state.  An empty slot writes the fixed string behind
- * 0x08526680; otherwise one of the record's bytes 9-12 (chosen by the code)
- * picks one of six two-byte glyph pairs from the string at
- * 0x08391850[9].  The pair's code is then measured to right-align the
- * following text (WriteTextSpace).
- *
- * Both arms end with their own measurement and return; jump2 cross-jumps
- * the two copies from the ORRS on.  A glyph variable shared by both arms is
- * one global pseudo that the block-local byte loads push from r0 to r1; a
- * u16 per arm keeps the OR in the low byte's register, and `(s16)glyph`
- * gives the copied 0x7FFF mask (patterns.md, "Expression shape"). */
-#include "ffta/types.h"
+/* 0x080198D4 WriteForgedWeaponGrade */
+#include "text/text_variables.h"
+#include "text/forged_weapon.h"
 
-typedef struct {
-    u8 unknown_00[4];
-    u8 selection[2];
-} SelectedRecordTextStateView;
-
-typedef struct {
-    u8 unknown_00[9];
-    u8 values[4];
-    u8 unknown_0D[3];
-} TextRecordView;
-
-extern SelectedRecordTextStateView *gTextContext;
-extern const TextRecordView TextRecords[] __asm__("g_table_08521214");
-extern const u8 *const TextPointers[] __asm__("data_08391850");
-extern const u8 *const EmptySelectionText __asm__("data_08526680");
-extern u16 CopyText(u8 *, const u8 *);
+extern const u8 *const gElementWords[] __asm__("data_08391850");
 extern int GetGlyphWidth(u32 glyph);
-extern void WriteTextSpace(u8 *, s8);
 
-static inline u8 SelectRecordTextSlot(u8 code)
+enum { WORD_GRADES = 9, GRADE_WIDTH = 16 };
+
+static inline u8 GetWeaponOfCode(u8 code)
 {
-    u8 slot = 1;
+    u8 which = 1;
 
-    if (code <= 77)
-        slot = 0;
-    return slot;
+    if (code <= 0x4D)
+        which = 0;
+    return which;
 }
 
-int WriteForgedWeaponGrade(u8 *destination_start, u8 code)
+/* One glyph, six grades for the bonus 0 to 2, 5, 8, 11, 14 and more, in 16 pixels. */
+int WriteForgedWeaponGrade(u8 *output, u8 code)
 {
-    u8 pair[3];
-    const SelectedRecordTextStateView *state = gTextContext;
-    u8 *destination = destination_start;
-    u8 slot = SelectRecordTextSlot(code);
-    const u8 *selections = state->selection;
-    u8 selection = selections[slot];
+    u8 grade[3];
+    const struct ForgedWeapons *weapons = gForgedWeapons;
+    u8 *cursor = output;
+    u8 which = GetWeaponOfCode(code);
+    const u8 *items = weapons->items;
+    u8 item = items[which];
 
-    if (selection == 0) {
-        const u8 *text = EmptySelectionText;
-
+    if (item == 0) {
+        const u8 *text = gNames[NAME_NONE];
         u16 glyph;
 
-        destination += CopyText(destination, text);
+        cursor += CopyText(cursor, text);
         glyph = (text[0] << 8) | text[1];
-        WriteTextSpace(destination, 16 - GetGlyphWidth((s16)glyph & 0x7FFF));
+        WriteTextSpace(cursor, GRADE_WIDTH - GetGlyphWidth((s16)glyph & 0x7FFF));
         return 0;
     } else {
-        const TextRecordView *record = &TextRecords[selection];
-        u8 value = 0;
+        const MissionItem *weapon = &gMissionItems[item];
+        u8 bonus = 0;
         const u8 *glyphs;
         u16 glyph;
 
         switch (code) {
-        case 74:
-        case 79:
-            value = record->values[0];
+        case 0x4A:
+        case 0x4F:
+            bonus = weapon->attack;
             break;
-        case 76:
-        case 81:
-            value = record->values[1];
+        case 0x4C:
+        case 0x51:
+            bonus = weapon->defense;
             break;
-        case 75:
-        case 80:
-            value = record->values[2];
+        case 0x4B:
+        case 0x50:
+            bonus = weapon->magic_power;
             break;
-        case 77:
-        case 82:
-            value = record->values[3];
+        case 0x4D:
+        case 0x52:
+            bonus = weapon->magic_resistance;
             break;
         }
-        glyphs = TextPointers[9];
-        if (value > 2) {
-            if (value <= 5)
+
+        glyphs = gElementWords[WORD_GRADES];
+        if (bonus > 2) {
+            if (bonus <= 5)
                 glyphs += 2;
-            else if (value <= 8)
+            else if (bonus <= 8)
                 glyphs += 4;
-            else if (value <= 11)
+            else if (bonus <= 11)
                 glyphs += 6;
-            else if (value <= 14)
+            else if (bonus <= 14)
                 glyphs += 8;
             else
                 glyphs += 10;
         }
-        pair[0] = glyphs[0];
-        pair[1] = glyphs[1];
-        pair[2] = 0;
-        destination += CopyText(destination, pair);
-        glyph = (pair[0] << 8) | pair[1];
-        WriteTextSpace(destination, 16 - GetGlyphWidth((s16)glyph & 0x7FFF));
+        grade[0] = glyphs[0];
+        grade[1] = glyphs[1];
+        grade[2] = 0;
+        cursor += CopyText(cursor, grade);
+        glyph = (grade[0] << 8) | grade[1];
+        WriteTextSpace(cursor, GRADE_WIDTH - GetGlyphWidth((s16)glyph & 0x7FFF));
         return 0;
     }
 }

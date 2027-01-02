@@ -5,14 +5,11 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x08016800 DrawNoticeWindow */
+#include "windows/window.h"
 
-/* 0x08016800 .. 0x0801692A: 298 bytes. */
-void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
-                   u8 stride, u16 border_tile, u16 fill_tile, u8 palette);
-
-void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
-                   u8 stride, u16 border_tile, u16 fill_tile, u8 palette)
+void DrawNoticeWindow(void *tilemap, u8 width, u8 height, u16 flags,
+                      u8 stride, u16 border_tile, u16 inner_tile, u8 palette)
 {
     u16 *buffer;
     u16 tile;
@@ -26,7 +23,7 @@ void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
     if (width < 2 || height < 2)
         return;
 
-    buffer = destination;
+    buffer = tilemap;
     tile = border_tile + (palette << 12);
     right = width - 1;
     bottom = stride * (height - 1);
@@ -51,7 +48,7 @@ void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
         *(u16 *)((u8 *)row + right * sizeof(u16)) = tile + 5;
     }
 
-    tile = fill_tile + (palette << 12);
+    tile = inner_tile + (palette << 12);
     {
         u16 columns = width - 2;
         u16 rows = height - 2;

@@ -1,8 +1,7 @@
 /* 0x08011138 SetSpriteOamPriority */
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct ResourceOption { u8 unknown0[42]; u8 option; };
-void SetSpriteOamPriority(struct ResourceOption *resource,u32 option)
+#include "graphics/sprite.h"
+
+void SetSpriteOamPriority(Sprite *sprite, u32 priority)
 {
-    resource->option=option;
+    sprite->attributes.oam_priority = priority;
 }

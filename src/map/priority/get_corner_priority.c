@@ -1,15 +1,12 @@
 /* 0x0801EC28 GetCornerPriority */
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned int u32;
-extern u8 gCornerQuery;
-extern u32 GetMapPriorityAt(s16,s16,s16,u8,u8,u8);
-u8 GetCornerPriority(s16 x, s16 y, s16 layer, u8 primary,
-                       u8 enabled, u8 reserved)
+#include "map/front_cells.h"
+
+u8 GetCornerPriority(s16 x, s16 y, s16 depth, u8 height, u8 width_log2, u8 height_log2)
 {
-    u8 result;
+    u8 priority;
+
     gCornerQuery = 1;
-    result = GetMapPriorityAt(x,y,layer,primary,enabled,reserved);
+    priority = GetMapPriorityAt(x, y, depth, height, width_log2, height_log2);
     gCornerQuery = 0;
-    return result;
+    return priority;
 }

@@ -5,49 +5,18 @@
  * Git blob 316f6301ebb961bf95f732072eb5817888131463.
  * Original body unchanged; original export-name-only adaptation.
  */
-/* Complete target [0x080178A4, 0x0801799C), 248 bytes, 116 instructions
- * (literal pool 0x00000FFF, 0x001FFFFF at 0x08017994):
- *
- * Copies two tile rows of a scrolling region out to the destination; the
- * record is the one 0x0801799C recolours (and 0x08085558 / 0x08017B9C read).
- * The source row is (source_row_offset + row) * 2 wrapped by rows * 2 through
- * __modsi3 (signed remainder); the destination row is row * 2.  Each row
- * is a 16-bit CpuSet (CpuSet) of `stride` halfwords.  An optional
- * callback at +0 picks a palette for the row (called through _call_via_r3),
- * and flags & 4 gives the last two entries palette 0xD.
- */
+/* 0x080178A4 DrawListRow */
+#include "windows/window.h"
 
-#include "abi/upstream/shubshub/headers-abf21d825bd8-aac1e134/ffta.h"
+void CpuSet(const void *source, void *destination, u32 control)
+    __asm__("CpuSet");
 
-typedef u8 (*RowPalette080178A4)(void *context, u16 line);
-
-typedef struct {
-    RowPalette080178A4 row_palette;
-    void *context;
-    u16 *destination;
-    u16 *tiles;
-    u16  flags;
-    u8   unknown_12[0x03];
-    u8   stride;
-    u8   unknown_16;
-    u8   rows;
-    u8   unknown_18[0x02];
-    u16  source_row_offset;
-    u8   unknown_1C[0x02];
-    u8   destination_row_stride;
-} State080178A4;
-
-s32 __modsi3(s32 numerator, s32 denominator);
-void CpuSet(const void *source, void *destination, u32 control);
-
-void DrawListRow(State080178A4 *state, s8 row);
-
-void DrawListRow(State080178A4 *state, s8 row)
+void DrawListRow(List *list, s8 row)
 {
-    u8 stride = state->stride;
-    u16 first = __modsi3((u16)((state->source_row_offset + row) << 1), state->rows << 1);
-    u16 *row_tiles = state->tiles + stride * first;
-    u16 *copy = state->destination + (row << 1) * state->destination_row_stride;
+    u8 stride = list->inner_width;
+    u16 first = (u16)((list->top_row + row) << 1) % (list->stored_rows << 1);
+    u16 *row_tiles = list->tilemap + stride * first;
+    u16 *copy = list->screen + (row << 1) * list->stride;
     /* The ROM keeps the remainder twice: r0 scales the source row
      * (0x080178D0) and sl, set at 0x080178E4, is the callback's row counter,
      * advanced at 0x0801790E only when the callback is present. */
@@ -56,16 +25,16 @@ void DrawListRow(State080178A4 *state, s8 row)
 
     for (i = 0; i < 2; i++) {
         CpuSet(row_tiles, copy, ((stride * sizeof(u16)) >> 1) & 0x1FFFFF);
-        if (state->row_palette) {
-            u8 palette = state->row_palette(state->context, line++ >> 1);
+        if (list->get_row_palette) {
+            u8 palette = list->get_row_palette(list->context, line++ >> 1);
             copy[0] = (row_tiles[0] & 0xFFF) | (palette << 12);
             copy[1] = (row_tiles[1] & 0xFFF) | (palette << 12);
         }
-        if (state->flags & 4) {
+        if (list->flags & LIST_RIGHT_ICON) {
             copy[stride - 2] = (row_tiles[stride - 2] & 0xFFF) | 0xD000;
             copy[stride - 1] = (row_tiles[stride - 1] & 0xFFF) | 0xD000;
         }
-        row_tiles += state->stride;
-        copy += state->destination_row_stride;
+        row_tiles += list->inner_width;
+        copy += list->stride;
     }
 }

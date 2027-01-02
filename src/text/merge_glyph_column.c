@@ -5,18 +5,18 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x080139B8 MergeGlyphColumn */
+#include "text/text.h"
 
-/* Complete 0x080139B8..0x08013A5A: 162 bytes, 79 instructions. */
 typedef unsigned long long u64;
 
-void MergeGlyphColumn(u8 *buffer, int word_column, int source_block,
-                   int nibble_shift)
+/* A glyph that does not begin at a tile also fills part of the next column. */
+void MergeGlyphColumn(TextPen *pen, int column, int glyph_column, int pixels)
 {
-    u32 *source = (u32 *)(buffer + 0x210) + source_block * 16;
-    u32 *destination = (u32 *)(buffer + 0x10) + word_column;
-    int shift = nibble_shift * 4;
-    int row = (s8)buffer[0xb];
+    u32 *source = pen->glyph + glyph_column * 16;
+    u32 *destination = pen->columns[0] + column;
+    int shift = pixels * 4;
+    int row = pen->offset_y;
     int count;
 
     if (row >= 0) {

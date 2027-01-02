@@ -1,11 +1,7 @@
 /* 0x0801B878 RequestMapRedraw */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct SharedUpdateState { u8 unknown[44]; u16 flags; };
-extern struct SharedUpdateState gMapView;
+#include "map/map.h"
 
-void RequestMapRedraw(void);
 void RequestMapRedraw(void)
 {
-    gMapView.flags = 1 | gMapView.flags;
+    gMapView.flags |= MAP_REDRAW;
 }

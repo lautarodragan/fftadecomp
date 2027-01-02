@@ -1,26 +1,25 @@
 /* 0x08017C28 InitializeListCursor */
-#include "ffta/unsigned_types.h"
-struct ManagedWidgetData { u8 unknown_00[20]; u8 height_units; };
-struct ManagedSelectionWidget {
-    void *callback; struct ManagedWidgetData *data;
-    u16 width, height, x, y; u8 flags, counter, state;
-};
-extern u32 GetListCursorX(struct ManagedSelectionWidget *);
-void InitializeListCursor(struct ManagedSelectionWidget *widget,
-                                     struct ManagedWidgetData *data,
-                                     void *callback, u8 flags)
+#include "windows/window.h"
+
+extern u16 GetListCursorX(const ListCursor *cursor);
+
+/* draw: DrawListCursor. flags 0: drawn and animated. */
+void InitializeListCursor(ListCursor *cursor, List *list, void (*draw)(ListCursor *cursor),
+                          u32 flags_arg)
 {
-    widget->callback = callback;
-    widget->data = data;
-    widget->counter = 0;
-    widget->flags = flags == 0 ? 3 : flags;
-    widget->state = 0;
-    widget->y = 0;
-    widget->x = 0;
-    widget->height = 0;
-    widget->width = 0;
-    if (data != 0) {
-        widget->width = GetListCursorX(widget);
-        widget->height = ((u32)widget->data->height_units << 3) + 4;
+    u8 flags = flags_arg;
+
+    cursor->draw = draw;
+    cursor->data = list;
+    cursor->row = 0;
+    cursor->flags = flags == 0 ? LIST_CURSOR_DRAWN | LIST_CURSOR_ANIMATED : flags;
+    cursor->phase = 0;
+    cursor->row_y = 0;
+    cursor->timer = 0;
+    cursor->y = 0;
+    cursor->x = 0;
+    if (list != 0) {
+        cursor->x = GetListCursorX(cursor);
+        cursor->y = (((List *)cursor->data)->y << 3) + 4;
     }
 }

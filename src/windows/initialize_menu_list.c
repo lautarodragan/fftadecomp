@@ -5,52 +5,40 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08015C90 InitializeMenuList */
+#include "windows/window.h"
 
-typedef struct {
-    void *source;
-    u8 unknown_04[0x0C];
-    u8 x;
-    u8 y;
-    u8 unknown_12[2];
-    u16 flags;
-    u8 setting_a;
-    u8 setting_b;
-    u8 unknown_18[0x14];
-} Window;
+extern void InitializeList(List *list, u16 *tilemap, u16 *own_tilemap, u8 x, u8 y, u8 width,
+                           u8 visible_rows, u8 stride, u16 tile, u8 palette, u16 row_count);
 
-extern void InitializeList(void *output, void *source, const void *content,
-                          u8 x, u8 y, u8 width, u8 height, u8 setting_a,
-                          u16 first, u8 setting_b, u16 second);
-
-/* Complete [0x08015C90, 0x08015D58): 200 bytes, 99 instructions. */
-void InitializeMenuList(void *object, const void *content, u8 width,
-                   u8 height, u16 first, u16 second)
+/* The list fills the inside of the window. */
+void InitializeMenuList(Menu *menu, u16 *own_tilemap, u8 window_width, u8 window_height,
+                        u16 tile, u16 row_count)
 {
-    void *output = (u8 *)object + 0x2C;
-    const Window *window = object;
+    List *list = &menu->list;
+    const Window *window = &menu->window;
     u8 x = window->x + 1;
     u8 y = window->y + 1;
-    u8 inner_width = width - 2;
-    u8 inner_height = (height - 2) / 2;
+    u8 width = window_width - 2;
+    u8 rows = (window_height - 2) / 2;
 
-    if (window->flags & 2) {
+    if (window->flags & WINDOW_NO_SIDE_MARGINS) {
         x = window->x;
-        inner_width = width;
+        width = window_width;
     }
-    if (window->flags & 4) {
+    if (window->flags & WINDOW_NO_ROW_MARGINS) {
         u32 even_height;
+
         y = window->y;
-        even_height = height;
-        if (height & 1)
-            even_height = height + 1;
-        inner_height = (u8)even_height / 2;
+        even_height = window_height;
+        if (window_height & 1)
+            even_height = window_height + 1;
+        rows = (u8)even_height / 2;
     }
-    if ((window->flags & 0xC20) == 0) {
+    if ((window->flags & (WINDOW_NOTICE | WINDOW_CAPTION | WINDOW_BUBBLE)) == 0) {
         y++;
-        inner_height = (u8)(height - 3) / 2;
+        rows = (u8)(window_height - 3) / 2;
     }
-    InitializeList(output, window->source, content, x, y, inner_width,
-                   inner_height, window->setting_a, first,
-                   window->setting_b, second);
+    InitializeList(list, window->tilemap, own_tilemap, x, y, width, rows, window->stride, tile,
+                   window->palette, row_count);
 }

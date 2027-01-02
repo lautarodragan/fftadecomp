@@ -5,7 +5,8 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08016A08 DrawCaptionBarEdges */
+#include "windows/window.h"
 
 typedef union TileEntry {
     struct {
@@ -17,8 +18,7 @@ typedef union TileEntry {
     u16 value;
 } TileEntry;
 
-/* 0x08016A08: 144 bytes, 67 instructions. Draw the horizontal frame edges. */
-void DrawCaptionBarEdges(u16 *buffer, u8 width, u8 height, u8 stride)
+void DrawCaptionBarEdges(u16 *tilemap, u8 width, u8 height, u8 stride)
 {
     if (width > 1 && height > 1) {
         TileEntry corner = {{0x32, 0, 0, 0xB}};
@@ -29,14 +29,14 @@ void DrawCaptionBarEdges(u16 *buffer, u8 width, u8 height, u8 stride)
         u16 *bottom;
         s32 x;
 
-        buffer[0] = tile;
-        top_right = (u16 *)(right * sizeof(u16) + (u32)buffer);
+        tilemap[0] = tile;
+        top_right = (u16 *)(right * sizeof(u16) + (u32)tilemap);
         top_right[0] = tile + 0x400;
-        bottom = (u16 *)(bottom_offset * sizeof(u16) + (u32)buffer);
+        bottom = (u16 *)(bottom_offset * sizeof(u16) + (u32)tilemap);
         bottom[0] = tile + 0x800;
         top_right[bottom_offset] = tile + 0xC00;
         for (x = 1; x < width - 1; ++x) {
-            buffer[x] = tile + 1;
+            tilemap[x] = tile + 1;
             bottom[x] = tile + 0x801;
         }
     }

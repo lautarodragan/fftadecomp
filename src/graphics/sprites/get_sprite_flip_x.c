@@ -1,8 +1,7 @@
 /* 0x08011128 GetSpriteFlipX */
-typedef unsigned char u8;
-typedef unsigned int u32;
-u32 GetSpriteFlipX(const u8*);
-u32 GetSpriteFlipX(const u8 *object)
+#include "graphics/sprite.h"
+
+u32 GetSpriteFlipX(const Sprite *sprite)
 {
-    return object[40];
+    return sprite->attributes.flip_x;
 }

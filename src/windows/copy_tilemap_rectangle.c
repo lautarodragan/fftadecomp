@@ -5,32 +5,24 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08016AEC CopyTilemapRectangle */
+#include "windows/window.h"
 
-typedef struct Rectangle {
-    u8 left;
-    u8 top;
-    u8 width;
-    u8 height;
-} Rectangle;
+extern void CpuSet(const void *source, void *destination, u32 control);
 
-extern u16 GetTilemapIndex(u8 x, u8 y, u8 stride);
-extern void CpuSet(const void *source, void *destination, u32 count);
-
-/* 08016AEC..08016B4E: 98 bytes, 47 instructions. */
-void CopyTilemapRectangle(u16 *destination, u8 destination_stride,
-                   const u16 *source, Rectangle area, u8 source_stride)
+void CopyTilemapRectangle(u16 *destination, u8 destination_stride, const u16 *source,
+                          Rectangle area, u8 source_stride)
 {
-    u16 *output = destination;
-    const u16 *cursor;
+    u16 *to = destination;
+    const u16 *from;
     s32 remaining;
 
-    cursor = source + GetTilemapIndex(area.left, area.top, source_stride);
+    from = source + GetTilemapIndex(area.x, area.y, source_stride);
     remaining = area.height;
     while (remaining != 0) {
-        CpuSet(cursor, output, area.width);
-        cursor += source_stride;
-        output += destination_stride;
+        CpuSet(from, to, area.width);
+        from += source_stride;
+        to += destination_stride;
         remaining--;
     }
 }

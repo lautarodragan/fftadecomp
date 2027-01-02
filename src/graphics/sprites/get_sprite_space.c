@@ -6,10 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801103C GetSpriteSpace */
+#include "graphics/sprite.h"
 
-/* Complete [0x0801103C, 0x08011040): 4 bytes, 2 instructions. */
-u8 GetSpriteSpace(const Struct08011040 *source)
+u8 GetSpriteSpace(const Sprite *sprite)
 {
-    return source->value;
+    return sprite->attributes.space;
 }

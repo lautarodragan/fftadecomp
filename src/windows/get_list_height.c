@@ -1,9 +1,7 @@
 /* 0x08017B48 GetListHeight */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "windows/window.h"
 
-/* The broader role of data byte22 is tentative; retain the observed wrap. */
-u32 GetListHeight(const u8 *data)
+u8 GetListHeight(const List *list)
 {
-    return (u8)(data[22] << 1);
+    return list->visible_rows << 1;
 }

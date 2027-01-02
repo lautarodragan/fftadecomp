@@ -1,6 +1,7 @@
 /* 0x08017BE8 GetLastListIndex */
-short GetLastListIndex(const unsigned short *data);
-short GetLastListIndex(const unsigned short *data)
+#include "windows/window.h"
+
+s16 GetLastListIndex(const List *list)
 {
-    return (short)(data[12] - 1);
+    return (s16)(list->row_count - 1);
 }

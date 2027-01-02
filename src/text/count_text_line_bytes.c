@@ -5,21 +5,8 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-// Target 0x080149C0..0x08014B84: complete 452-byte body (jump table inline).
-#include "ffta/unsigned_types.h"
-
-enum {
-    TEXT_CONTROL_PREFIX = 0x40,
-    TEXT_CONTROL_COUNTED_STOP = 0x63,
-    TEXT_CONTROL_STOP_N = 0x6E,
-    TEXT_CONTROL_EXPAND_CALLBACK = 0x25,
-    TEXT_SHORT_TOKEN_BYTES = 2,
-    TEXT_PARAMETER_TOKEN_BYTES = 3,
-    TEXT_TWO_PARAMETER_TOKEN_BYTES = 4,
-};
-
-
-u16 CountTextLineBytes(const u8 *input);
+/* 0x080149C0 CountTextLineBytes */
+#include "text/text.h"
 
 u16 CountTextLineBytes(const u8 *input)
 {
@@ -28,40 +15,40 @@ u16 CountTextLineBytes(const u8 *input)
     u16 count = 0;
     /* Unknown controls retain the original same-byte redispatch. */
     while (!done && *text) {
-        if (*text != TEXT_CONTROL_PREFIX) {
-            count += TEXT_SHORT_TOKEN_BYTES;
-            text += TEXT_SHORT_TOKEN_BYTES;
+        if (*text != TEXT_CODE) {
+            count += 2;
+            text += 2;
         } else {
             switch (text[1]) {
-            case TEXT_CONTROL_COUNTED_STOP:
-            case TEXT_CONTROL_STOP_N:
-                count += TEXT_SHORT_TOKEN_BYTES;
+            case TEXT_CLEAR:
+            case TEXT_NEW_LINE:
+                count += 2;
                 done = 1;
                 break;
-            case 'a':
-            case 'b':
-            case 'k':
-            case 'p':
-            case 's':
-            case 'u':
-            case 'w':
-            case 'x':
-            case 'y':
-                count += TEXT_SHORT_TOKEN_BYTES;
-                text += TEXT_SHORT_TOKEN_BYTES;
+            case TEXT_WAIT_LAST:
+            case TEXT_UNUSED_B:
+            case TEXT_AUTO:
+            case TEXT_WAIT:
+            case TEXT_SPACE:
+            case TEXT_SLOW:
+            case TEXT_WAIT_FOR_CALLER:
+            case TEXT_FAST:
+            case TEXT_ALIGN_RIGHT:
+                count += 2;
+                text += 2;
                 break;
-            case '!':
-            case TEXT_CONTROL_EXPAND_CALLBACK:
-            case 'g':
-            case 'l':
-            case 'r':
-            case 't':
-                count += TEXT_PARAMETER_TOKEN_BYTES;
-                text += TEXT_PARAMETER_TOKEN_BYTES;
+            case TEXT_SOUND:
+            case TEXT_VARIABLE:
+            case TEXT_ICON:
+            case TEXT_COLOR:
+            case TEXT_CHARACTER_NAME:
+            case TEXT_PAUSE:
+                count += 3;
+                text += 3;
                 break;
-            case 'f':
-                count += TEXT_TWO_PARAMETER_TOKEN_BYTES;
-                text += TEXT_TWO_PARAMETER_TOKEN_BYTES;
+            case TEXT_FORMAT_F:
+                count += 4;
+                text += 4;
                 break;
             }
         }

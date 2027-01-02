@@ -5,86 +5,76 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E2A4 ShowMapLayers */
+#include "map/map.h"
 
-// Target: complete [0x0801E2A4, 0x0801E458), 436 bytes, 218 instructions.
+extern void SetBackgroundScrollX(s16 x, u8 background);
+extern void SetBackgroundScrollY(s16 y, u8 background);
+
+extern u32 GetMapBaseBits(u32 tilemap);
+extern u32 GetTileBaseBits(u32 tiles);
+extern void SetBackgroundControl(u16 control, u8 background);
+extern void *memcpy(void *destination, const void *source, u32 size);
+
+/* What the display code knows about each background. */
 typedef struct {
-    u8 unknown_00[0xC];
-    u8 tile_x;
-    u8 tile_y;
-    u8 unknown_0E[2];
-    u32 source_a;
-    u32 source_b;
-} Layer;
+    u8 unknown_00[12];
+    u8 width;               /* tiles */
+    u8 height;
+    u8 unknown_0e[2];
+    u32 tiles;
+    u32 tilemap;
+} BackgroundInfo;
 
 typedef struct {
-    u8 layer_a;
-    u8 layer_b;
-    u8 offset_a;
-    u8 offset_b;
-    u8 index;
-    u8 unknown_05[0xB];
-    u32 source_a;
-    u32 source_b;
-    u32 source_c;
-    u8 unknown_1C[8];
-    s16 x;
-    s16 y;
-    s16 base_x;
-    s16 base_y;
-} Camera;
+    BackgroundInfo *background[4];
+} BackgroundInfos;
 
-extern Camera gMapView;
-extern const u8 gTilemapSizeBits[];
-extern const u8 gPriorityBits[];
-typedef struct { Layer *v[4]; } Layers;
-extern const Layers gBackgroundInfos;
+extern const u16 gTilemapSizeBits[];
+extern const u16 gPriorityBits[];
+extern const BackgroundInfos gBackgroundInfos;
 extern const u16 gTilemapWidths[];
 extern const u16 gTilemapHeights[];
-extern void *memcpy(void *destination, const void *source, u32 bytes);
-extern void SetBackgroundControl(u16 control, u8 layer);
-extern void SetBackgroundScrollX(s16 offset, u8 layer);
-extern void SetBackgroundScrollY(s16 offset, u8 layer);
-extern u32 GetMapBaseBits(u32 packed);
-extern u32 GetTileBaseBits(u32 packed);
 
-static inline void place(u8 layer, u8 index, u8 offset, s16 x, s16 y, u32 a, u32 b)
+static inline void SetUp(u8 background, u8 tilemap_size, u8 priority, s16 x, s16 y, u32 tiles,
+                         u32 tilemap)
 {
     u16 sizes[4];
-    u16 modes[4];
-    Layers layers;
-    Layer *l;
+    u16 priorities[4];
+    BackgroundInfos infos;
+    BackgroundInfo *info;
 
     memcpy(sizes, gTilemapSizeBits, sizeof(sizes));
-    memcpy(modes, gPriorityBits, sizeof(modes));
-    layers = gBackgroundInfos;
+    memcpy(priorities, gPriorityBits, sizeof(priorities));
+    infos = gBackgroundInfos;
     {
-    u32 p = GetMapBaseBits(b);
-    u32 q = GetTileBaseBits(a);
-    u32 c = sizes[index];
-    c |= p;
-    c |= q;
-    c |= modes[offset];
-    SetBackgroundControl(c, layer);
+        u32 tilemap_bits = GetMapBaseBits(tilemap);
+        u32 tile_bits = GetTileBaseBits(tiles);
+        u32 control = sizes[tilemap_size];
+
+        control |= tilemap_bits;
+        control |= tile_bits;
+        control |= priorities[priority];
+        SetBackgroundControl(control, background);
     }
-    SetBackgroundScrollX(x, layer);
-    SetBackgroundScrollY(y, layer);
-    l = layers.v[layer];
-    l->tile_x = gTilemapWidths[index] >> 3;
-    l->tile_y = gTilemapHeights[index] >> 3;
-    l->source_a = a;
-    l->source_b = b;
+    SetBackgroundScrollX(x, background);
+    SetBackgroundScrollY(y, background);
+    info = infos.background[background];
+    info->width = gTilemapWidths[tilemap_size] >> 3;
+    info->height = gTilemapHeights[tilemap_size] >> 3;
+    info->tiles = tiles;
+    info->tilemap = tilemap;
 }
 
 void ShowMapLayers(void)
 {
-    u16 dx = gMapView.x - gMapView.base_x;
-    u16 dy = gMapView.y - gMapView.base_y;
+    u16 x = gMapView.camera_x - gMapView.origin_x;
+    u16 y = gMapView.camera_y - gMapView.origin_y;
 
-    if ((gMapView.layer_a >> 7) != 1)
-        place(gMapView.layer_a, gMapView.index, gMapView.offset_a, dx, dy,
-              gMapView.source_a, gMapView.source_b);
-    if ((gMapView.layer_b >> 7) != 1)
-        place(gMapView.layer_b, gMapView.index, gMapView.offset_b, dx, dy,
-              gMapView.source_a, gMapView.source_c);
+    if ((gMapView.front_background >> 7) != 1)
+        SetUp(gMapView.front_background, gMapView.tilemap_size, gMapView.front_priority, x, y,
+              (u32)gMapView.tile_vram, (u32)gMapView.front_vram);
+    if ((gMapView.back_background >> 7) != 1)
+        SetUp(gMapView.back_background, gMapView.tilemap_size, gMapView.back_priority, x, y,
+              (u32)gMapView.tile_vram, (u32)gMapView.back_vram);
 }

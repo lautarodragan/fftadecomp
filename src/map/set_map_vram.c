@@ -6,21 +6,12 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E564 SetMapVram */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x10];
-    void *resource;
-    u16 *first_tilemap;
-    u16 *second_tilemap;
-} LayerState0801E564;
-
-extern LayerState0801E564 gMapView;
-
-/* Complete [0x0801E564, 0x0801E574): 16 bytes, 5 instructions. */
-void SetMapVram(void *resource, u16 *first_tilemap, u16 *second_tilemap)
+void SetMapVram(void *tiles, void *front, void *back)
 {
-    gMapView.resource = resource;
-    gMapView.first_tilemap = first_tilemap;
-    gMapView.second_tilemap = second_tilemap;
+    gMapView.tile_vram = tiles;
+    gMapView.front_vram = front;
+    gMapView.back_vram = back;
 }

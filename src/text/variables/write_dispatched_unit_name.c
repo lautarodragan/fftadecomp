@@ -1,56 +1,37 @@
-#include "text/record_callbacks.h"
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08018E20.c; SHA256 73a2e8cc8a82aa1b940e5a40696f12a77fd0d2cc7acbee309bf7114d4a69f21e; upstream contributors; original notices retained; no additional license grant inferred. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08018E20.c; SHA256 73a2e8cc8a82aa1b940e5a40696f12a77fd0d2cc7acbee309bf7114d4a69f21e; upstream contributors; original notices retained; no additional license grant inferred. */
+/* 0x08018E20 WriteDispatchedUnitName */
+#include "text/text_variables.h"
+#include "game/state.h"
 
-/* 08018E20..08018E94: 116 bytes, 50 instructions (pool words at
- * 0x08018E3C, 0x08018E40 and 0x08018E7C). */
+enum { CLAN_UNITS = 24 };
 
-enum { TEXT_MATCH_RECORD_COUNT = 24 };
+/* Unit offset 0x16: the mission on which the unit is away. */
+#define UNIT_MISSION(unit) (*(const u16 *)((const u8 *)(unit) + 0x16))
 
-typedef struct __attribute__((packed)) {
-    u16 id : 10;
-    u16 unknown_0a : 6;
-} PackedTextMatchIdView;
-
+/* The clan and gTextContext as one object, as the original reaches them here. */
 typedef struct {
-    const PackedTextMatchIdView *current;
-    u32 unknown_04;
-    u32 unknown_08;
-    u16 id;
-} TextMatchSelectionView;
+    Unit units[CLAN_UNITS];
+    u8 unknown_18c0[0x2050 - 0x18C0];
+    TextContext context;
+} ClanAndContext;
 
-typedef struct {
-    const u8 *text;
-    u8 unknown_04[0x12];
-    u16 id;
-    u8 unknown_18[0xF0];
-} TextMatchRecordView;
+extern ClanAndContext gClanAndContext __asm__("g_state_02000080");
 
-typedef struct {
-    TextMatchRecordView records[TEXT_MATCH_RECORD_COUNT];
-    u8 unknown_18C0[0x790];
-    TextMatchSelectionView selection;
-} TextMatchOwnerView;
-
-extern TextMatchOwnerView TextMatchOwner __asm__("g_state_02000080");
-extern const u8 *const DefaultContentTextPointers[] __asm__("g_table_08526680");
-extern u16 CopyText(u8 *destination, const u8 *source);
-
-
-u32 WriteDispatchedUnitName(u8 *destination)
+u32 WriteDispatchedUnitName(u8 *output)
 {
-    const TextMatchRecordView *record = TextMatchOwner.records;
-    s32 index;
+    const Unit *unit = gClanAndContext.units;
+    s32 i;
 
-    for (index = 0; index < TEXT_MATCH_RECORD_COUNT; index++, record++) {
-        TextMatchSelectionView *selection = &TextMatchOwner.selection;
+    for (i = 0; i < CLAN_UNITS; i++, unit++) {
+        TextContext *context = &gClanAndContext.context;
 
-        if (record->id == (selection->current
-                           ? selection->current->id : selection->id))
+        if (UNIT_MISSION(unit) == (context->subject.mission
+                              ? context->subject.mission->mission : context->number_0c))
             break;
     }
-    if (index == TEXT_MATCH_RECORD_COUNT)
-        CopyText(destination, DefaultContentTextPointers[0]);
+    if (i == CLAN_UNITS)
+        CopyText(output, gNames[NAME_NONE]);
     else
-        CopyText(destination, record->text);
+        CopyText(output, unit->name);
     return 0;
 }

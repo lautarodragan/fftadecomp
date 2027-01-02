@@ -5,68 +5,37 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801BA20 MoveCameraAtSpeed */
+#include "map/map.h"
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 end_x;
-    s32 end_y;
-    s32 step_x;
-    s32 step_y;
-    s32 delta_x;
-    s32 delta_y;
-    s32 accumulator;
-    s32 error;
-    s32 remaining;
-} LineState;
+extern void InitializeLine(MapLine *line, s32 x, s32 y, s32 end_x, s32 end_y);
+extern u16 Sqrt(u32 number);
+extern s32 Div(s32 number, s32 divisor);
+extern s32 Mod(s32 number, s32 divisor);
 
-typedef struct {
-    u8 unknown_00[0x24];
-    s16 x;
-    s16 y;
-    u8 unknown_28[0xC];
-    u8 moving;
-    u8 elapsed;
-    s16 target_x;
-    s16 target_y;
-    u8 unknown_3A[2];
-    LineState x_line;
-    LineState y_line;
-} MapState;
-
-extern MapState gMapView;
-
-u32 Sqrt(u32 value);
-u32 Div(u32 dividend, u32 divisor);
-u32 Mod(u32 dividend, u32 divisor);
-void InitializeLine(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
-
-/* Complete target: [0x0801BA20, 0x0801BB0C), 236 bytes. */
+/* x and y: the corner of the screen on the map. */
 u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed)
 {
-    s16 delta_x;
-    s16 delta_y;
+    s16 distance_x;
+    s16 distance_y;
     u16 distance;
     u16 frames;
 
-    if (x == gMapView.x && y == gMapView.y) {
+    if (x == gMapView.camera_x && y == gMapView.camera_y)
         return 0;
-    }
 
-    delta_x = x - gMapView.x;
-    delta_y = y - gMapView.y;
-    distance = (u16)Sqrt((u32)(delta_x * delta_x + delta_y * delta_y) << 8) >> 4;
+    distance_x = x - gMapView.camera_x;
+    distance_y = y - gMapView.camera_y;
+    /* four bits of fraction */
+    distance = (u16)Sqrt((u32)(distance_x * distance_x + distance_y * distance_y) << 8) >> 4;
     frames = Div(distance, speed);
-    if (Mod(distance, speed) != 0) {
+    if (Mod(distance, speed) != 0)
         frames++;
-    }
-
-    gMapView.target_x = x;
-    gMapView.target_y = y;
-    InitializeLine(&gMapView.x_line, gMapView.x, 0, x, frames - 1);
-    InitializeLine(&gMapView.y_line, gMapView.y, 0, y, frames - 1);
-    gMapView.moving = 1;
-    gMapView.elapsed = 0;
+    gMapView.motion.target_x = x;
+    gMapView.motion.target_y = y;
+    InitializeLine(&gMapView.motion.line_x, gMapView.camera_x, 0, x, frames - 1);
+    InitializeLine(&gMapView.motion.line_y, gMapView.camera_y, 0, y, frames - 1);
+    gMapView.motion.active = 1;
+    gMapView.motion.eased = 0;
     return frames;
 }

@@ -5,18 +5,11 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* 0x08011634 - 16 bytes: capture a shared word and its address. */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08011634 StartDrawnSprites */
+#include "graphics/sprite_list.h"
 
-extern u32 gDrawnSprites;
-
-typedef struct {
-    u32 *address;
-    u32 value;
-} WordSnapshot08011634;
-
-void StartDrawnSprites(WordSnapshot08011634 *snapshot)
+void StartDrawnSprites(SpriteIterator *iterator)
 {
-    snapshot->address = &gDrawnSprites;
-    snapshot->value = gDrawnSprites;
+    iterator->head = &gDrawnSprites;
+    iterator->next = gDrawnSprites;
 }

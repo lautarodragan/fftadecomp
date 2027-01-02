@@ -1,5 +1,3 @@
-#define RESOURCE_RELOCATION_OFFSET_MASK 0x0FFFFFFF
-
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801F124.c
@@ -7,36 +5,31 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801F124 StartTilemapRuns */
+#include "map/map_runs.h"
 
-typedef struct {
-    u8 unknown_00[0x168];
-    const void *transfer;
-    u8 unknown_16C[4];
-    const void *relocation_base;
-    u8 unknown_174[12];
-    u8 flags;
-} ResourceState;
+/* The header of a list of runs: where its dictionary is, and how it is packed. */
+enum {
+    HAS_DICTIONARY = 0x80000000,
+    LONG_INDICES = 0x40000000,
+    DICTIONARY_OFFSET = 0x0FFFFFFF,
+};
 
-extern ResourceState gMapView;
-
-/* 0801F124..0801F1A8: 132 bytes, 62 instructions. */
-void StartTilemapRuns(const u32 *resource)
+void StartTilemapRuns(const u32 *source)
 {
     u32 header;
 
-    gMapView.flags = 0;
-    header = *resource;
-    if (header & 0x80000000) {
-        gMapView.transfer = resource + 1;
-        gMapView.relocation_base = (const u8 *)resource +
-                                 (header & RESOURCE_RELOCATION_OFFSET_MASK);
-        gMapView.flags = 1;
+    gMapView.tilemap_run_flags = 0;
+    header = *source;
+    if (header & HAS_DICTIONARY) {
+        gMapView.tilemap_runs = source + 1;
+        gMapView.tilemap_dictionary = (const u8 *)source + (header & DICTIONARY_OFFSET);
+        gMapView.tilemap_run_flags = RUNS_SHORT_ENTRIES;
     } else {
-        gMapView.transfer = resource + 1;
-        gMapView.relocation_base = 0;
+        gMapView.tilemap_runs = source + 1;
+        gMapView.tilemap_dictionary = 0;
     }
-    if (*resource & 0x40000000)
-        gMapView.flags |= 2;
-    gMapView.flags |= 4;
+    if (*source & LONG_INDICES)
+        gMapView.tilemap_run_flags |= RUNS_LONG_INDICES;
+    gMapView.tilemap_run_flags |= RUNS_ALL_AT_ONCE;
 }

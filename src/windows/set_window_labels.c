@@ -1,21 +1,13 @@
 /* 0x08016E1C SetWindowLabels */
-typedef unsigned char u8;
-struct ControlResourceTagsView {
-    u8 unknown[28];
-    u8 flags;
-    u8 first_tag;
-    u8 second_tag;
-};
-void SetWindowLabels(struct ControlResourceTagsView *control,
-    u8 first_tag, u8 second_tag);
-void SetWindowLabels(struct ControlResourceTagsView *control,
-    u8 first_tag, u8 second_tag)
+#include "windows/window.h"
+
+void SetWindowLabels(Window *window, u8 first, u8 second)
 {
-    if (first_tag == 0 && second_tag == 0) {
-        control->flags &= 0xfd;
+    if (first == 0 && second == 0) {
+        window->state &= 0xFF & ~WINDOW_LABELED;
     } else {
-        control->flags |= 2;
-        control->first_tag = first_tag;
-        control->second_tag = second_tag;
+        window->state |= WINDOW_LABELED;
+        window->first_label = first;
+        window->second_label = second;
     }
 }

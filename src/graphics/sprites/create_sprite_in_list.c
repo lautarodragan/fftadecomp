@@ -5,16 +5,16 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080113B4 CreateSpriteInList */
+#include "graphics/sprite.h"
 
-/* 0x080113B4..0x08011428: 116 bytes. */
-extern u32 func_0801093C(u8, u32, u32, u16, u8,
-                         s16, s16, s16, s16, s16, u16);
+extern Sprite *CreateSpriteFromPool(u8 list, const void *frames, const void *animations,
+                                    u16 animation, u8 space, s16 x, s16 y, s16 z, s16 tile,
+                                    s16 palette, u16 flags) __asm__("func_0801093C");
 
-u32 CreateSpriteInList(u8 arg0, u32 arg1, u32 arg2, u16 arg3, u8 arg4,
-                  s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9,
-                  u16 arg10)
+Sprite *CreateSpriteInList(u8 list, const void *frames, const void *animations, u16 animation,
+                           u8 space, s16 x, s16 y, s16 z, s16 tile, s16 palette, u16 flags)
 {
-    return func_0801093C(arg0, arg1, arg2, arg3, arg4,
-                         arg5, arg6, arg7, arg8, arg9, arg10);
+    return CreateSpriteFromPool(list, frames, animations, animation, space, x, y, z, tile,
+                                palette, flags);
 }

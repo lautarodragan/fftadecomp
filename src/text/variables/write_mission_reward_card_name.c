@@ -1,4 +1,3 @@
-#include "text/mission_pair_text.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08019574.c
@@ -6,66 +5,39 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08019574 WriteMissionRewardCardName */
+#include "text/text_variables.h"
 
-typedef struct __attribute__((packed)) {
-    u16 mission_id : 10;
-    u16 unknown_0A : 6;
-    u8 unknown_02[10];
-    u16 paired_text_ids[2];
-} MissionMappedTextRecordView;
+extern u32 GetMissionProperty(u16 mission, u32 property) __asm__("func_080CE4DC");
+extern u8 GetGameFlag(u16 flag) __asm__("func_080C9540");
+extern const u8 *GetLawCardName(u32 card) __asm__("func_080CB4E0");
 
-typedef struct {
-    const MissionMappedTextRecordView *record;
-} MissionMappedTextSelectionView;
+enum { GAME_FLAG_LAW_CARDS = 0x207 };
 
-extern MissionMappedTextSelectionView gTextContext;
-extern const char *const RequirementContentTextPointersCharView[] __asm__("g_table_085567F0");
-extern const char *const ContentTextPointersCharView[] __asm__("g_table_08526680");
-extern u32 ReadMissionPropertyWideSelectorView(u16 identifier, u32 selector) __asm__("func_080CE4DC");
-extern u8 ReadGameFlag(u16 index) __asm__("func_080C9540");
-extern const char *LookupPairedTextByWideIdCharView(u32 identifier) __asm__("func_080CB4E0");
-extern void CopyText(void *display, const char *text);
-
-/* The current record carries a ten-bit mission ID. The selected getter's
- * selectors test mission flag bits; their UI wording remains unconfirmed.
- * Keep this source's partial record layout and call-site type views. */
-enum {
-    MAPPED_PAIR_FIRST_TEXT_CODE = 0x84,
-    MISSION_MAPPED_PAIR_FLAG_A_PROPERTY = 63,
-    MISSION_MAPPED_PAIR_FLAG_B_PROPERTY = 64,
-    REQUIREMENT_PLACEHOLDER_TEXT_INDEX = 38,
-    MAPPED_PAIR_TEXT_GAME_FLAG = 0x207
-};
-
-/* 08019574..080195F2: 126 bytes, 49 instructions. */
-
-u32 WriteMissionRewardCardName(void *display, u8 code)
+u32 WriteMissionRewardCardName(u8 *output, u8 code)
 {
-    const MissionMappedTextRecordView *record = gTextContext.record;
+    const TextMission *mission = gTextContext.subject.mission;
     u32 index;
-    u32 selector;
-    const char *text;
+    u32 hidden_property;
+    const u8 *text;
 
-    if (code == MAPPED_PAIR_FIRST_TEXT_CODE) {
+    if (code == 0x84) {
         index = 0;
-        selector = MISSION_MAPPED_PAIR_FLAG_A_PROPERTY;
+        hidden_property = MISSION_TEXT_HIDE_CARD_1;
     } else {
         index = 1;
-        selector = MISSION_MAPPED_PAIR_FLAG_B_PROPERTY;
+        hidden_property = MISSION_TEXT_HIDE_CARD_2;
     }
-
-    if (ReadMissionPropertyWideSelectorView(record->mission_id, selector)) {
-        text = RequirementContentTextPointersCharView[REQUIREMENT_PLACEHOLDER_TEXT_INDEX];
+    if (GetMissionProperty(mission->mission, hidden_property)) {
+        text = gWords[WORD_UNKNOWN_REWARD];
     } else {
-        /* Only the low byte of the selected halfword is used. */
-        u8 identifier = record->paired_text_ids[index];
+        u8 card = mission->reward_cards[index];
 
-        if (!identifier || !ReadGameFlag(MAPPED_PAIR_TEXT_GAME_FLAG))
-            text = ContentTextPointersCharView[0];
+        if (!card || !GetGameFlag(GAME_FLAG_LAW_CARDS))
+            text = gNames[NAME_NONE];
         else
-            text = LookupPairedTextByWideIdCharView(identifier);
+            text = GetLawCardName(card);
     }
-    CopyText(display, text);
+    CopyText(output, text);
     return 0;
 }

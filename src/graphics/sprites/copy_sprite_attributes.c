@@ -5,18 +5,13 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08010FD0 CopySpriteAttributes */
+#include "graphics/sprite.h"
 
-typedef struct BufferState08010FD0 {
-    u8 unknown_00[0x18];
-    u8 data[0x20];
-} BufferState08010FD0;
+/* The pointer may be any place with room for SpriteAttributes. */
+extern void (*const gCopyBytes)(void *destination, const void *source, s32 size);
 
-extern void (*const gCopyBytes)(void *destination, const void *source,
-                                  s32 size);
-
-/* Complete [0x08010FD0, 0x08010FEC): 28 bytes, 11 instructions. */
-void CopySpriteAttributes(const BufferState08010FD0 *state, void *destination)
+void CopySpriteAttributes(const Sprite *sprite, void *destination)
 {
-    gCopyBytes(destination, state->data, sizeof(state->data));
+    gCopyBytes(destination, &sprite->attributes, sizeof(sprite->attributes));
 }

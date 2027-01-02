@@ -1,145 +1,71 @@
 /* 0x0801F1A8 LoadMapTilemap */
-#include "graphics/map_arrangement_stream.h"
+#include "map/map_runs.h"
+#include "map/map_resource.h"
 
-struct MapArrangementLoadStateView {
-    u8 previous_fields[360];
-    u32 pending_transfer;
-    u32 unknown364;
-    u32 transfer_relocation_base;
-    u8 unknown372[12];
-    u8 transfer_flags;
-};
-
-extern struct MapArrangementLoadStateView gMapView;
-extern const u8 gMapResources[];
-extern u8 MapArrangementPatchScratch[] __asm__("MapPatchScratch");
-extern void *GetMapTilemap(u32 bank);
-extern u32 GetEmptyMapTile(void);
-extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void LZ77UnCompWram(const void *source, void *destination);
-extern void StartTilemapRuns(const u8 *source);
-extern u32 WriteTilemapRuns(u32 handle, u32 input, u32 index,
-                                u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern u8 gDecompressionBuffer[] __asm__("MapPatchScratch");
+extern u16 GetEmptyMapTile(void);
+extern void StartTilemapRuns(const void *source);
 
-/* The integer carriers below retain this caller ABI. Configure writes the
- * pending input, relocation base and flags; Process applies runs immediately.
- * Keep the recursive reference load and every macro read in original order. */
-enum {
-    MAP_ARRANGEMENT_RAW_PATCHES = 1,
-    MAP_ARRANGEMENT_LZ77 = 16,
-    MAP_ARRANGEMENT_LZ77_PATCHES = 17,
-    MAP_ARRANGEMENT_REFERENCE_NONE = 0x00FFFFFF,
-    MAP_RESOURCE_RECORD_BYTES = 88,
-    MAP_ARRANGEMENT_FILL_CONTROL = 0x01001000,
-    MAP_ARRANGEMENT_COPY_WORD_COUNT = 0x1000,
-    MAP_ARRANGEMENT_RUN_BUDGET = 0x800
-};
-
-
-#define READ_MAP_ARRANGEMENT_REFERENCE() do {                                  \
-    u32 byte_part  = stream[1];            \
-    u32 combined  = stream[2];             \
-    ;       \
-    combined = (combined << 8) | byte_part;                     \
-    ;                       \
-    byte_part = (u32)stream[3] << 16;                           \
-    map_index = byte_part | combined;                          \
-    ;                     \
-} while (0)
-
-#define LOAD_REFERENCED_MAP_ARRANGEMENT() do {                                      \
-    u32 record_address ;                            \
-    const u8 *record_table ;                   \
-    u32 record_stride  = MAP_RESOURCE_RECORD_BYTES;                     \
-    u32 packed_low ;                           \
-    u32 packed_high ;                          \
-    const u8 *record;                                       \
-    ;                       \
-    record_address = map_index;                                      \
-    ;                    \
-    record_address *= record_stride;                                           \
-    ;                    \
-    record_table = gMapResources;                              \
-    ;                      \
-    record_address += (u32)record_table;                             \
-    ;                    \
-    record = (const u8 *)record_address;                   \
-    packed_low = record[4];                                         \
-    packed_high = record[5];                                        \
-    ;    \
-    packed_high = (packed_high << 8) | packed_low;                  \
-    ;                       \
-    packed_low = ((u32)record[6] << 16) | packed_high;              \
-    ;                        \
-    packed_high = ((u32)record[7] << 24) | packed_low;               \
-    ;                       \
-    packed_high += (u32)record_table;                               \
-    ;                       \
-    LoadMapTilemap((const u8 *)packed_high);                  \
-} while (0)
-
-#define FILL_MAP_ARRANGEMENT_BUFFER() do {                       \
-    u32 pattern = (u16)GetEmptyMapTile();             \
-    fill_word = pattern | (pattern << 16);           \
-    CpuFastSet(&fill_word, bank, MAP_ARRANGEMENT_FILL_CONTROL);         \
-} while (0)
-
-void LoadMapTilemap(const u8 *stream)
+static inline u32 ReadMapNumber(const u8 *source)
 {
-    void *bank ;
-    u32 tag ;
-    u32 map_index ;
-    u32 fill_word;
-    const u8 *patch;
-    u32 pending_transfer;
-    u32 transfer_relocation_base;
-    u8 transfer_flags;
+    u32 low = source[1];
+    u32 number = source[2];
 
-    bank = GetMapTilemap(0);
+    number = (number << 8) | low;
+    low = (u32)source[3] << 16;
+    return low | number;
+}
 
-    tag = stream[0];
+void LoadMapTilemap(const u8 *source)
+{
+    void *tilemap = GetMapTilemap(0);
+    u32 map;
+    u32 fill;
+    const u8 *runs;
 
-    if (tag == MAP_ARRANGEMENT_LZ77) {
-        LZ77UnCompWram((const u8 *)stream, bank);
+    if (source[0] == MAP_DATA_LZ77) {
+        LZ77UnCompWram(source, tilemap);
         return;
     }
-    if (tag != MAP_ARRANGEMENT_RAW_PATCHES)
-        goto check_compressed;
+    if (source[0] == MAP_DATA_RUNS) {
+        map = ReadMapNumber(source);
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->tilemap;
 
-    READ_MAP_ARRANGEMENT_REFERENCE();
-    if (map_index == MAP_ARRANGEMENT_REFERENCE_NONE)
-        goto seed_raw_patches;
-    LOAD_REFERENCED_MAP_ARRANGEMENT();
-    goto raw_patches;
-seed_raw_patches:
-    FILL_MAP_ARRANGEMENT_BUFFER();
-raw_patches:
-    patch = (const u8 *)stream + 4;
-    goto transfer;
+            LoadMapTilemap((const u8 *)gMapResources + offset);
+        } else {
+            u32 tile = GetEmptyMapTile();
 
-check_compressed:
-    if (tag != MAP_ARRANGEMENT_LZ77_PATCHES)
-        goto raw_bank;
-    READ_MAP_ARRANGEMENT_REFERENCE();
-    if (map_index == MAP_ARRANGEMENT_REFERENCE_NONE)
-        goto seed_compressed_patches;
-    LOAD_REFERENCED_MAP_ARRANGEMENT();
-    goto compressed_patches;
-seed_compressed_patches:
-    FILL_MAP_ARRANGEMENT_BUFFER();
-compressed_patches:
-    LZ77UnCompWram((const u8 *)stream + 4, MapArrangementPatchScratch);
-    patch = MapArrangementPatchScratch;
+            fill = tile | (tile << 16);
+            CpuFastSet(&fill, tilemap, 0x01001000);
+        }
+        runs = source + 4;
+    } else if (source[0] == MAP_DATA_LZ77_RUNS) {
+        map = ReadMapNumber(source);
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->tilemap;
 
-transfer:
-    StartTilemapRuns(patch);
-    pending_transfer = gMapView.pending_transfer;
-    transfer_relocation_base = gMapView.transfer_relocation_base;
-    transfer_flags = gMapView.transfer_flags;
-    gMapView.pending_transfer = WriteTilemapRuns(pending_transfer, transfer_relocation_base,
-                                                         transfer_flags, 0, 0, 0, 0, MAP_ARRANGEMENT_RUN_BUDGET);
+            LoadMapTilemap((const u8 *)gMapResources + offset);
+        } else {
+            u32 tile = GetEmptyMapTile();
+
+            fill = tile | (tile << 16);
+            CpuFastSet(&fill, tilemap, 0x01001000);
+        }
+        LZ77UnCompWram(source + 4, gDecompressionBuffer);
+        runs = gDecompressionBuffer;
+    } else {
+        goto plain;
+    }
+    StartTilemapRuns(runs);
+    gMapView.tilemap_runs = WriteTilemapRuns(gMapView.tilemap_runs, gMapView.tilemap_dictionary,
+                                             gMapView.tilemap_run_flags, 0, 0, 0, 0, RUN_BUDGET);
     return;
 
-raw_bank:
-    CpuFastSet((const u8 *)stream + 4, bank, MAP_ARRANGEMENT_COPY_WORD_COUNT);
+plain:
+    CpuFastSet(source + 4, tilemap, 0x1000);
 }

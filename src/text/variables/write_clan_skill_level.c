@@ -5,25 +5,19 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/number_text.h"
+/* 0x08019398 WriteClanSkillLevel */
+#include "text/text_variables.h"
 
-extern u8 IndexedTextBytePairs[][2] __asm__("data_0200216A");
-extern u16 WriteTextSpace(u8 *destination, s8 width);
-extern u16 WriteNumber(u8 *destination, u32 value);
+/* gGame.clan_levels, reached from the code: 0x26 is the first skill. */
+extern u8 gClanSkillsByCode[][2] __asm__("data_0200216A");
 
-/* The byte owner is unresolved; keep the reload after the width callback. */
-enum { SINGLE_DIGIT_WIDTH_PREFIX = 8 };
-
-/* Complete [0x08019398, 0x080193CC): 52 bytes, 22 instructions. */
-u32 WriteClanSkillLevel(u8 *destination, u8 index)
+u32 WriteClanSkillLevel(u8 *output, u8 code)
 {
-    u8 *cursor = destination;
-    u8 *entry = IndexedTextBytePairs[index];
+    u8 *cursor = output;
+    u8 *skill = gClanSkillsByCode[code];
 
-    if (entry[0] < 10)
-        cursor += WriteTextSpace(cursor, SINGLE_DIGIT_WIDTH_PREFIX);
-    WriteNumber(cursor, entry[0]);
-
+    if (skill[0] < 10)
+        cursor += WriteTextSpace(cursor, DIGIT_WIDTH);
+    WriteNumber(cursor, skill[0]);
     return 0;
 }

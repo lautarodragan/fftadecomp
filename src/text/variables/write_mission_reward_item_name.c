@@ -1,68 +1,39 @@
-#include "text/mission_pair_text.h"
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080194E4.c; SHA256 ca73c465ae69e342ccaacbcbb80f9b3dc0fc4314bc0f6a9384d5ecffb1f0128a; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080194E4.c; SHA256 ca73c465ae69e342ccaacbcbb80f9b3dc0fc4314bc0f6a9384d5ecffb1f0128a; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+/* 0x080194E4 WriteMissionRewardItemName */
+#include "text/text_variables.h"
 
-typedef struct __attribute__((packed)) {
-    u16 mission_id : 10;
-    u16 unknown_0A : 6;
-    u8 unknown_02[6];
-    u16 item_ids[2];
-} MissionItemTextRecordView;
+extern u32 GetMissionProperty(u16 mission, u8 property) __asm__("func_080CE4DC");
+extern s32 GetItemProperty(u16 item, u8 property) __asm__("func_080CA7A4");
 
-typedef struct {
-    MissionItemTextRecordView *current;
-} MissionItemTextSelectionView;
+enum { ITEM_PROPERTY_NAME = 0, LAST_ITEM = 375, FIRST_CARD_NAME = 0x7B };
 
-extern MissionItemTextSelectionView gTextContext;
-extern const u8 *const ContentTextPointers[] __asm__("g_table_08526680");
-extern const u8 *const RequirementContentTextPointers[] __asm__("g_table_085567F0");
-extern u32 ReadMissionPropertyByteSelectorView(u16 mission_id, u8 field) __asm__("func_080CE4DC");
-extern s32 ReadItemPropertySignedResultView(u16 entry, u8 selector) __asm__("func_080CA7A4");
-extern u16 CopyText(u8 *destination, const u8 *text);
-
-/* The current record carries a ten-bit mission ID. The selected getter's
- * selectors test mission flag bits; their UI wording remains unconfirmed.
- * Keep this source's partial record layout and call-site type views. */
-enum {
-    ITEM_PAIR_FIRST_TEXT_CODE = 0x82,
-    MISSION_ITEM_PAIR_FLAG_A_PROPERTY = 61,
-    MISSION_ITEM_PAIR_FLAG_B_PROPERTY = 62,
-    REQUIREMENT_PLACEHOLDER_TEXT_INDEX = 38,
-    LAST_DIRECT_ITEM_ID = 375,
-    EXTENDED_ITEM_TEXT_OFFSET = 123,
-    ITEM_NAME_PROPERTY = 0
-};
-
-/* Complete target: [0x080194E4, 0x08019574), 144 bytes, 58 instructions.
- */
-
-u32 WriteMissionRewardItemName(u8 *destination, u8 field)
+u32 WriteMissionRewardItemName(u8 *output, u8 code)
 {
-    MissionItemTextRecordView *record = gTextContext.current;
+    const TextMission *mission = gTextContext.subject.mission;
     u32 index;
-    u32 mission_flag_selector;
-    u16 item_id;
-    u16 text_index;
+    u32 hidden_property;
+    u16 item;
+    u16 name;
 
-    if (field == ITEM_PAIR_FIRST_TEXT_CODE) {
+    if (code == 0x82) {
         index = 0;
-        mission_flag_selector = MISSION_ITEM_PAIR_FLAG_A_PROPERTY;
+        hidden_property = MISSION_TEXT_HIDE_ITEM_1;
     } else {
         index = 1;
-        mission_flag_selector = MISSION_ITEM_PAIR_FLAG_B_PROPERTY;
+        hidden_property = MISSION_TEXT_HIDE_ITEM_2;
     }
-
-    if (ReadMissionPropertyByteSelectorView(record->mission_id, mission_flag_selector)) {
-        CopyText(destination, RequirementContentTextPointers[REQUIREMENT_PLACEHOLDER_TEXT_INDEX]);
+    if (GetMissionProperty(mission->mission, hidden_property)) {
+        CopyText(output, gWords[WORD_UNKNOWN_REWARD]);
         return 0;
     }
 
-    item_id = record->item_ids[index];
-    if (item_id == 0)
-        text_index = 0;
-    else if (item_id <= LAST_DIRECT_ITEM_ID)
-        text_index = ReadItemPropertySignedResultView(item_id, ITEM_NAME_PROPERTY);
+    item = mission->reward_items[index];
+    if (item == 0)
+        name = NAME_NONE;
+    else if (item <= LAST_ITEM)
+        name = GetItemProperty(item, ITEM_PROPERTY_NAME);
     else
-        text_index = item_id + EXTENDED_ITEM_TEXT_OFFSET;
-    CopyText(destination, ContentTextPointers[text_index]);
+        name = item + FIRST_CARD_NAME;
+    CopyText(output, gNames[name]);
     return 0;
 }

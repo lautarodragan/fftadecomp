@@ -49,7 +49,7 @@ void InitializeGame(void)
     InitializeCardTraderLikes();
 
     for (i = 0; i < 9; ++i)
-        gGame.unknown_21b4[i][0] = 1;
+        gGame.clan_levels[i][0] = 1;
     gGame.gil = 5000;
     AddInventoryItem(362, 10);
     AddInventoryItem(367, 4);

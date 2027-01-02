@@ -5,64 +5,20 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08018790 UpdateCaption */
+#include "text/caption.h"
 
-// Complete [0x08018790, 0x080189A0): 528 bytes, including the jump table
-// and literal pools.
+extern u8 StartVBlankJob(u32 (*job)(void), u32 argument);
+extern u8 IsVBlankJobDone(u8 slot);
+extern u32 DrawCaptionBar(void);
+extern u32 EraseCaptionBar(void);
+extern u32 DrawCaptionWindow(void);
+extern u32 EraseCaptionWindow(void);
 
-typedef struct {
-    u8 unknown_00[0x14];
-    u32 data;
-} Resource;
-
-typedef struct {
-    u8 unknown_00[0x1C];
-    u8 flags;
-    u8 unknown_1D[0x0F];
-} WindowState;
-
-typedef struct {
-    Resource *first;
-    Resource *second;
-    u8 phase;
-    u8 width;
-    u8 x;
-    u8 y;
-    u16 tile;
-    u8 flags;
-    u8 handle;
-    u8 height;
-    u8 unknown_11[3];
-    WindowState window;
-    u8 context[0x10];
-    u8 buffer[0x280];
-    void *unknown_2D0;
-    u8 *graphics;
-    u8 text[0x100];
-} PanelContext;
-
-extern PanelContext *gCaption;
-extern u8 GetWindowWidthForText(u8 width, u16 flags);
-extern void InitializeWindow(WindowState *state, u32 first, u32 second,
-                          u8 x, u8 y, u8 width, u8 height, u16 flags,
-                          u8 value_16, u16 value_18, u16 value_1A,
-                          u8 value_17);
-extern void SetWindowLabels(WindowState *state, u8 first, u8 second);
-extern void LoadWindowLabel(WindowState *state, u8 *destination, u8 first);
-extern void OpenWindow(WindowState *state, u8 mode);
-extern u8 StartVBlankJob(u8 (*callback)(void), void *context);
-extern u8 IsVBlankJobDone(u8 handle);
-extern void DrawText(void *source, void *destination, void *buffer,
-                          u8 rows, u8 width, u8 height, u8 mode);
-extern void CloseWindow(WindowState *window, u8 value);
-extern u8 DrawCaptionWindow(void);
-extern u8 DrawCaptionBar(void);
-extern u8 EraseCaptionWindow(void);
-extern u8 EraseCaptionBar(void);
-
+/* Every frame. 0: still opening or closing. */
 u8 UpdateCaption(void)
 {
-    WindowState *window;
+    Window *window;
     u16 flags;
     u8 width;
     u8 height;
@@ -70,60 +26,57 @@ u8 UpdateCaption(void)
     if (gCaption == 0)
         return 1;
 
-    switch (gCaption->phase) {
-    case 0:
+    switch (gCaption->state) {
+    case CAPTION_IDLE:
         break;
-    case 1:
+    case CAPTION_OPEN_WINDOW:
         window = &gCaption->window;
-        if (gCaption->flags & 2)
-            flags = 0x800;
+        if (gCaption->flags & CAPTION_WINDOW)
+            flags = WINDOW_NOTICE;
         else
-            flags = 0x404;
+            flags = WINDOW_CAPTION | WINDOW_NO_ROW_MARGINS;
         width = GetWindowWidthForText(gCaption->width, flags);
-        if (gCaption->flags & 2)
-            height = gCaption->height * 2 + 2;
+        if (gCaption->flags & CAPTION_WINDOW)
+            height = gCaption->lines * 2 + 2;
         else
             height = 2;
-        InitializeWindow(window, gCaption->first->data,
-                      gCaption->second->data, gCaption->x,
-                      gCaption->y, width, height, flags, 0x20, 0xD, 3,
-                      0xB);
-        window->flags |= 1;
-        if (gCaption->flags & 2) {
+        InitializeWindow(window, gCaption->layer->tilemap, gCaption->inner_layer->tilemap,
+                         gCaption->x, gCaption->y, width, height, flags, 32, 13, 3, 11);
+        window->state |= WINDOW_SILENT;
+        if (gCaption->flags & CAPTION_WINDOW) {
             SetWindowLabels(window, 2, 0);
-            LoadWindowLabel(window, gCaption->buffer, 1);
+            LoadWindowLabel(window, (u8 *)gCaption->pen.columns, 1);
         }
-        OpenWindow(window, 0x10);
-        if (gCaption->flags & 2)
-            gCaption->handle = StartVBlankJob(DrawCaptionWindow, 0);
+        OpenWindow(window, WINDOW_AT_ONCE);
+        if (gCaption->flags & CAPTION_WINDOW)
+            gCaption->job = StartVBlankJob(DrawCaptionWindow, 0);
         else
-            gCaption->handle = StartVBlankJob(DrawCaptionBar, 0);
-        gCaption->phase = 2;
+            gCaption->job = StartVBlankJob(DrawCaptionBar, 0);
+        gCaption->state = CAPTION_OPENING;
         break;
-    case 5:
+    case CAPTION_CLOSED:
         gCaption = 0;
         return 1;
-    case 2:
-        if (IsVBlankJobDone(gCaption->handle)) {
-            if (gCaption->flags & 2)
-                DrawText(gCaption->context, gCaption->graphics,
-                              gCaption->text, gCaption->width,
-                              gCaption->x, gCaption->y, 0);
-            gCaption->phase = 3;
+    case CAPTION_OPENING:
+        if (IsVBlankJobDone(gCaption->job)) {
+            if (gCaption->flags & CAPTION_WINDOW)
+                DrawText(&gCaption->pen, gCaption->text_tiles, gCaption->text, gCaption->width,
+                         gCaption->x, gCaption->y, 0);
+            gCaption->state = CAPTION_SHOWN;
         }
         return 1;
-    case 4:
-        if (IsVBlankJobDone(gCaption->handle))
-            gCaption->phase = 5;
+    case CAPTION_CLOSING:
+        if (IsVBlankJobDone(gCaption->job))
+            gCaption->state = CAPTION_CLOSED;
         break;
-    case 3:
-        if (gCaption->flags & 1) {
-            CloseWindow(&gCaption->window, 0x10);
-            if (gCaption->flags & 2)
-                gCaption->handle = StartVBlankJob(EraseCaptionWindow, 0);
+    case CAPTION_SHOWN:
+        if (gCaption->flags & CAPTION_CLOSE) {
+            CloseWindow(&gCaption->window, WINDOW_AT_ONCE);
+            if (gCaption->flags & CAPTION_WINDOW)
+                gCaption->job = StartVBlankJob(EraseCaptionWindow, 0);
             else
-                gCaption->handle = StartVBlankJob(EraseCaptionBar, 0);
-            gCaption->phase = 4;
+                gCaption->job = StartVBlankJob(EraseCaptionBar, 0);
+            gCaption->state = CAPTION_CLOSING;
         }
         break;
     }

@@ -21,7 +21,7 @@ void FillSaveHeader(u8 slot, Game *game)
     header->hours = game->play_hours;
     header->minutes = game->play_minutes;
     COPY_BYTES(header->clan_name, game->clan_name, 20);
-    level = game->unknown_21b4[0][0];
+    level = game->clan_levels[0][0];
     header->clan_level = level;
     header->completed_missions = CountCompletedMissions(game);
     header->version = 1;

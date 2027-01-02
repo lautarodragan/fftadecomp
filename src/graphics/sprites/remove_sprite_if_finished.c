@@ -1,61 +1,18 @@
 /* 0x08011484 RemoveSpriteIfFinished */
-#include "engine/tasks/task_tree.h"
+#include "graphics/sprite_list.h"
 
-typedef signed short s16;
-
-struct DefinitionObject {
-    u8 state;
-    u8 unknown_01[27];
-    u8 group;
-    u8 unknown_1d[11];
-    u8 option;
-    u8 unknown_29[7];
-    signed char sort_key;
-    u8 unknown_31[7];
-    struct DefinitionObject *previous;
-    struct DefinitionObject *next;
-};
-typedef char DefinitionObjectMustBe64Bytes[sizeof(struct DefinitionObject)==64?1:-1];
-extern struct DefinitionObject *gSpriteList0;
-extern struct DefinitionObject *gSpriteList1;
-extern struct DefinitionObject *gDrawnSprites;
-extern struct DefinitionObject *gSpriteList3;
-static inline u8 IsDefinitionObjectFinished(struct DefinitionObject *object)
+static inline u8 HasFinished(Sprite *sprite)
 {
-    if (object->state == 2)
+    if (sprite->state == SPRITE_FINISHED)
         return 1;
     return 0;
 }
 
-static inline void ReleaseDefinitionObject(void *pointer)
+Sprite *RemoveSpriteIfFinished(Sprite *sprite)
 {
-    struct DefinitionObject *object = pointer;
-    struct DefinitionObject **head = 0;
-    struct DefinitionObject *previous;
-    struct DefinitionObject *next;
-
-    switch (object->group) {
-    case 0: head = &gSpriteList0; break;
-    case 1: head = &gSpriteList1; break;
-    case 2: head = &gDrawnSprites; break;
-    case 3: head = &gSpriteList3; break;
-    }
-    previous = object->previous;
-    next = object->next;
-    if (previous != 0)
-        previous->next = next;
-    else
-        *head = next;
-    if (next != 0)
-        next->previous = previous;
-    object->state = 0;
-}
-
-struct DefinitionObject *RemoveSpriteIfFinished(struct DefinitionObject *object)
-{
-    if (object != 0 && IsDefinitionObjectFinished(object)) {
-        ReleaseDefinitionObject(object);
+    if (sprite != 0 && HasFinished(sprite)) {
+        FreeSprite(sprite);
         return 0;
     }
-    return object;
+    return sprite;
 }

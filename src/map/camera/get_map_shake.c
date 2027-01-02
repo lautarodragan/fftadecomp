@@ -5,34 +5,29 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E038 GetMapShake */
+#include "map/map.h"
 
-extern u8 gMapShake[];
-extern u8 gMapShakeY[];
-
-/* 0801E038..0801E098: 96 bytes, 43 instructions. */
-void GetMapShake(u8 mode, u8 *first, u8 *second, u8 *third)
+void GetMapShake(u8 axes, u8 *pixels, u8 *interval, u8 *jitter)
 {
-    const u8 *values;
+    const ShakeSetting *setting;
 
-    if (mode == 1 || mode == 3) {
-        values = gMapShake;
-
-        if (first)
-            *first = values[0];
-        if (second)
-            *second = values[1];
-        if (third)
-            *third = values[2];
+    if (axes == MAP_AXIS_X || axes == MAP_AXIS_BOTH) {
+        setting = &gMapShake.x;
+        if (pixels)
+            *pixels = setting->pixels;
+        if (interval)
+            *interval = setting->interval;
+        if (jitter)
+            *jitter = setting->jitter;
     }
-    if (mode == 2 || mode == 3) {
-        values = gMapShakeY;
-
-        if (first)
-            *first = values[0];
-        if (second)
-            *second = values[1];
-        if (third)
-            *third = values[2];
+    if (axes == MAP_AXIS_Y || axes == MAP_AXIS_BOTH) {
+        setting = &gMapShakeY;
+        if (pixels)
+            *pixels = setting->pixels;
+        if (interval)
+            *interval = setting->interval;
+        if (jitter)
+            *jitter = setting->jitter;
     }
 }

@@ -5,30 +5,22 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08019FC8 CreateMapAnimation */
+#include "map/map.h"
+#include "map/map_resource.h"
 
-struct PackedRecord08019FC8 {
-    u8 unknown_00[0x20];
-    u32 first[4];
-    u32 second[4];
-    u32 parameters[4];
-    u8 unknown_50[8];
-} __attribute__((packed));
+extern void *CreateTileAnimation(const u8 *script, u32 vram, const u8 *tiles)
+    __asm__("func_08020DA0");
+extern void SetAnimationLooping(void *animation, u8 enabled) __asm__("func_08020FA4");
 
-extern u16 gMapGrid;
-extern const struct PackedRecord08019FC8 gMapResources[];
-extern void *func_08020DA0(const void *first, u32 parameters, const void *second);
-extern void func_08020FA4(void *object, u32 value);
-
-/* Complete [0x08019FC8, 0x0801A060): 152 bytes, 70 instructions. */
 void *CreateMapAnimation(u8 index)
 {
     const u8 *base = (const u8 *)gMapResources;
-    const u8 *first = base + gMapResources[gMapGrid].first[index];
-    const u8 *second = base + gMapResources[gMapGrid].second[index];
-    u32 parameters = gMapResources[gMapGrid].parameters[index];
-    void *object = func_08020DA0(first, parameters, second);
+    const u8 *script = base + gMapResources[gMapGrid.map].animation_scripts[index];
+    const u8 *tiles = base + gMapResources[gMapGrid.map].animation_tiles[index];
+    u32 vram = gMapResources[gMapGrid.map].animation_vram[index];
+    void *animation = CreateTileAnimation(script, vram, tiles);
 
-    func_08020FA4(object, 0);
-    return object;
+    SetAnimationLooping(animation, 0);
+    return animation;
 }

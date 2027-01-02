@@ -5,34 +5,30 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801DFDC ChangeMapShake */
+#include "map/map.h"
 
-extern u8 gMapShake[];
-extern u8 gMapShakeY[];
-
-/* Complete target: 0x0801DFDC..0x0801E038, 92 bytes. */
-void ChangeMapShake(u8 mode, u8 first, u8 second, u8 third)
+/* 0 leaves a value as it is. */
+void ChangeMapShake(u8 axes, u8 pixels, u8 interval, u8 jitter)
 {
-    u8 *values;
+    ShakeSetting *setting;
 
-    if (mode == 1 || mode == 3) {
-        values = gMapShake;
-
-        if (first)
-            values[0] = first;
-        if (second)
-            values[1] = second;
-        if (third)
-            values[2] = third;
+    if (axes == MAP_AXIS_X || axes == MAP_AXIS_BOTH) {
+        setting = &gMapShake.x;
+        if (pixels)
+            setting->pixels = pixels;
+        if (interval)
+            setting->interval = interval;
+        if (jitter)
+            setting->jitter = jitter;
     }
-    if (mode == 2 || mode == 3) {
-        values = gMapShakeY;
-
-        if (first)
-            values[0] = first;
-        if (second)
-            values[1] = second;
-        if (third)
-            values[2] = third;
+    if (axes == MAP_AXIS_Y || axes == MAP_AXIS_BOTH) {
+        setting = &gMapShakeY;
+        if (pixels)
+            setting->pixels = pixels;
+        if (interval)
+            setting->interval = interval;
+        if (jitter)
+            setting->jitter = jitter;
     }
 }

@@ -5,65 +5,31 @@
  * Git blob e7cbf75793d114c1bd4b6e4b5644ca9c9bf1d183.
  * Original body unchanged; original export-name-only adaptation.
  */
-/* Complete target [0x08017734, 0x0801784C), 280 bytes, 128 instructions
- * (literal pools 0x00000FFF, 0x001FFFFF at 0x080177D0 and 0x001FFFFF at
- * 0x08017848):
- *
- * Copies CountVisibleListRows(region) * 2 tile rows of a region record (the layout
- * of src/08017618.c and src/0801799C.c) out to its destination.  Each source
- * row is `row + n` wrapped by rows * 2 through __modsi3 (signed
- * remainder).  With a palette callback the first two tiles of the row get
- * the callback's palette for item index / 2 and the rest is copied from the
- * third tile on; without one the whole row is copied.  `flags & 4` gives the
- * last two tiles palette 0xD.
- */
+/* 0x08017734 DrawList */
+#include "windows/window.h"
 
-#include "abi/upstream/shubshub/headers-abf21d825bd8-aac1e134/ffta.h"
+void CpuSet(const void *source, void *destination, u32 control)
+    __asm__("CpuSet");
 
-typedef struct {
-    u8 (*row_palette)(void *context, u16 line);
-    void *context;
-    u16 *destination;
-    u16 *tiles;
-    u16 flags;
-    u8 width;
-    u8 unknown_13[2];
-    u8 stride;
-    u8 unknown_16;
-    u8 rows;
-    u8 unknown_18[6];
-    u8 destination_row_stride;
-} TileRegion;
-
-/* The int return of an implicit declaration: this call precedes the u16
- * definition (src/08017B50.c) in its module, and with u16 here r5 and r6
- * swap (22 halfwords, every declaration order).  0x08017E28, the module's
- * other caller, follows the definition and needs u16; src/0804F948.c needs
- * the int view too. */
-s32 CountVisibleListRows(TileRegion *region);
-s32 __modsi3(s32 numerator, s32 denominator);
-void CpuSet(const void *source, void *destination, u32 control);
-
-void DrawList(TileRegion *region, u16 row);
-
-void DrawList(TileRegion *region, u16 row)
+/* line: two for each row. The list goes round in its own tilemap. */
+void DrawList(List *list, u16 row)
 {
     u16 *source;
     u32 stride;
     s32 width;
     u16 index = row;
-    u16 count = CountVisibleListRows(region) * 2;
+    u16 count = CountVisibleListRows(list) * 2;
     s32 i;
     u16 *destination;
 
-    stride = region->stride;
-    width = region->width;
-    destination = region->destination;
+    stride = list->inner_width;
+    width = list->width;
+    destination = list->screen;
     for (i = count; i != 0; i--, row++) {
-        row = __modsi3(row, region->rows * 2);
-        source = region->tiles + row * stride;
-        if (region->row_palette) {
-            u8 palette = region->row_palette(region->context, index++ >> 1);
+        row = row % (list->stored_rows * 2);
+        source = list->tilemap + row * stride;
+        if (list->get_row_palette) {
+            u8 palette = list->get_row_palette(list->context, index++ >> 1);
             s32 size;
 
             destination[0] = (source[0] & 0xFFF) | (palette << 12);
@@ -82,10 +48,10 @@ void DrawList(TileRegion *region, u16 row)
 
             CpuSet(source, destination, (size / 2) & 0x1FFFFF);
         }
-        if (region->flags & 4) {
+        if (list->flags & LIST_RIGHT_ICON) {
             destination[stride - 2] = (source[stride - 2] & 0xFFF) | 0xD000;
             destination[stride - 1] = (source[stride - 1] & 0xFFF) | 0xD000;
         }
-        destination += region->destination_row_stride;
+        destination += list->stride;
     }
 }

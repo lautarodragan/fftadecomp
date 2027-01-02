@@ -6,20 +6,14 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801DC04 ReloadBackdrop */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x12];
-    u16 value;
-} State0801DC04;
+extern void ChangeBackdrop(u16 number);
 
-extern State0801DC04 gMapGrid;
-extern void ChangeBackdrop(u16 index);
-
-/* 0801DC04..0801DC18. */
 void ReloadBackdrop(void)
 {
-    State0801DC04 *state = &gMapGrid;
+    MapGrid *grid = &gMapGrid;
 
-    ChangeBackdrop(state->value);
+    ChangeBackdrop(grid->backdrop.number);
 }

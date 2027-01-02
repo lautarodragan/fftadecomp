@@ -6,17 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E580 SetEmptyMapTile */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x1E];
-    u16 fill_tile;
-} State0801E580;
-
-extern State0801E580 gMapView;
-
-/* Complete [0x0801E580, 0x0801E58C): 12 bytes, 3 instructions. */
-void SetEmptyMapTile(u16 fill_tile)
+void SetEmptyMapTile(u16 tile)
 {
-    gMapView.fill_tile = fill_tile;
+    gMapView.empty_tile = tile;
 }

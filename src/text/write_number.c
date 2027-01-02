@@ -5,95 +5,94 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08018ABC WriteNumber */
+#include "text/text.h"
 
-enum { ENCODED_ZERO_GLYPH_CODE = 0x8118 };
+enum { GLYPH_ZERO = 0x8118 };
 
-/* Complete target: [0x08018ABC, 0x08018C24), 360 bytes. */
-u16 WriteNumber(u8 *destination, u32 remaining_value);
-
-u16 WriteNumber(u8 *destination, u32 remaining_value)
+/* The digits are glyphs in a row. Numbers up to 9,999,999. */
+u16 WriteNumber(u8 *destination, u32 number)
 {
-    u16 zero_glyph_code = ENCODED_ZERO_GLYPH_CODE;
+    u16 zero = GLYPH_ZERO;
     u8 *cursor = destination;
-    u8 has_leading_digit = 0;
-    u16 digit_or_glyph_code = 0;
+    u8 started = 0;
+    u16 digit = 0;
 
-    while (remaining_value >= 1000000) {
-        remaining_value -= 1000000;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
+    while (number >= 1000000) {
+        number -= 1000000;
+        digit++;
+        started = 1;
     }
-    if (digit_or_glyph_code != 0) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
-    }
-
-    digit_or_glyph_code = 0;
-    while (remaining_value >= 100000) {
-        remaining_value -= 100000;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
-    }
-    if (digit_or_glyph_code != 0 || has_leading_digit) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
+    if (digit != 0) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
     }
 
-    digit_or_glyph_code = 0;
-    while (remaining_value >= 10000) {
-        remaining_value -= 10000;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
+    digit = 0;
+    while (number >= 100000) {
+        number -= 100000;
+        digit++;
+        started = 1;
     }
-    if (digit_or_glyph_code != 0 || has_leading_digit) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
-    }
-
-    digit_or_glyph_code = 0;
-    while (remaining_value >= 1000) {
-        remaining_value -= 1000;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
-    }
-    if (digit_or_glyph_code != 0 || has_leading_digit) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
+    if (digit != 0 || started) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
     }
 
-    digit_or_glyph_code = 0;
-    while (remaining_value >= 100) {
-        remaining_value -= 100;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
+    digit = 0;
+    while (number >= 10000) {
+        number -= 10000;
+        digit++;
+        started = 1;
     }
-    if (digit_or_glyph_code != 0 || has_leading_digit) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
-    }
-
-    digit_or_glyph_code = 0;
-    while (remaining_value >= 10) {
-        remaining_value -= 10;
-        digit_or_glyph_code++;
-        has_leading_digit = 1;
-    }
-    if (digit_or_glyph_code != 0 || has_leading_digit) {
-        digit_or_glyph_code += zero_glyph_code;
-        *cursor++ = digit_or_glyph_code >> 8;
-        *cursor++ = digit_or_glyph_code;
+    if (digit != 0 || started) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
     }
 
-    digit_or_glyph_code = remaining_value;
-    digit_or_glyph_code += zero_glyph_code;
-    *cursor++ = digit_or_glyph_code >> 8;
-    *cursor++ = digit_or_glyph_code;
+    digit = 0;
+    while (number >= 1000) {
+        number -= 1000;
+        digit++;
+        started = 1;
+    }
+    if (digit != 0 || started) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
+    }
+
+    digit = 0;
+    while (number >= 100) {
+        number -= 100;
+        digit++;
+        started = 1;
+    }
+    if (digit != 0 || started) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
+    }
+
+    digit = 0;
+    while (number >= 10) {
+        number -= 10;
+        digit++;
+        started = 1;
+    }
+    if (digit != 0 || started) {
+        digit += zero;
+        *cursor++ = digit >> 8;
+        *cursor++ = digit;
+    }
+
+    digit = number;
+    digit += zero;
+    *cursor++ = digit >> 8;
+    *cursor++ = digit;
     *cursor = 0;
     return cursor - destination;
 }

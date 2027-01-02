@@ -5,11 +5,12 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DB2C LoadBackdropNow */
+#include "map/map.h"
 
-u16 LoadBackdrop(u16 index, u8 mode);
+extern u16 LoadBackdrop(u16 number, u8 at_vblank);
 
-void LoadBackdropNow(u16 index)
+void LoadBackdropNow(u16 number)
 {
-    LoadBackdrop(index, 0);
+    LoadBackdrop(number, 0);
 }

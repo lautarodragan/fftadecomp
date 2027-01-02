@@ -48,8 +48,10 @@ typedef struct Game {
     u8 queue_position;                      /* 0x219C */
     u8 unknown_219d[3];
     u8 clan_name[20];                       /* 0x21A0 */
-    u8 unknown_21b4[9][2];                  /* 0x21B4: [0][0] is the level of the clan */
-    u8 unknown_21c6[0x2E5E - 0x21C6];
+    u8 clan_levels[9][2];                   /* 0x21B4: level, and points to the next: the
+                                             * clan, then its eight skills */
+    u8 clan_title;                          /* 0x21C6: 0: none yet */
+    u8 unknown_21c7[0x2E5E - 0x21C7];
     u8 card_trader_likes[2];                /* 0x2E5E: Law.trade_category */
     u8 card_trader_likes_next[2];           /* 0x2E60 */
     u8 unknown_2e62[2];
@@ -69,6 +71,7 @@ typedef char GameLawSetCheck[GAME_OFFSET(law_set) == 0x1F6A ? 1 : -1];
 typedef char GameStoryPhaseCheck[GAME_OFFSET(story_phase) == 0x2190 ? 1 : -1];
 typedef char GameTraderStockCheck[GAME_OFFSET(card_trader_stock) == 0x2E64 ? 1 : -1];
 typedef char GameClanNameCheck[GAME_OFFSET(clan_name) == 0x21A0 ? 1 : -1];
+typedef char GameClanTitleCheck[GAME_OFFSET(clan_title) == 0x21C6 ? 1 : -1];
 typedef char GamePlayTimeCheck[GAME_OFFSET(play_hours) == 0x2FBC ? 1 : -1];
 typedef char GameSettingsCheck[GAME_OFFSET(settings) == 0x2FC0 ? 1 : -1];
 typedef char GameBattleCheck[GAME_OFFSET(battle) == 0x2FC4 ? 1 : -1];

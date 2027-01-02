@@ -5,68 +5,51 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08016D64 StartWindowClosing */
+#include "windows/window.h"
 
-/* Complete 0x08016D64..0x08016E1A: 182 bytes, 89 instructions. */
-typedef struct {
-    u8 unknown_00[0x12];
-    u8 width;
-    u8 height;
-    u16 layout;
-    u8 unknown_16[6];
-    u8 flags;
-    u8 unknown_1d[2];
-    u8 mode;
-    s16 end_x;
-    s16 end_y;
-    s16 start_x;
-    s16 start_y;
-    s16 step_x;
-    s16 step_y;
-} Transition;
-
-void StartWindowClosing(Transition *transition)
+void StartWindowClosing(Window *window)
 {
-    transition->flags &= ~4;
-    transition->mode &= 0x7F;
-    if (transition->mode == 0x10) {
-        transition->end_x = transition->end_y = 0;
-        transition->start_x = transition->start_y = 0;
+    window->state &= ~WINDOW_OPEN;
+    window->motion &= 0xFF & ~WINDOW_SLOWLY;
+    if (window->motion == WINDOW_AT_ONCE) {
+        window->drawn_width = window->drawn_height = 0;
+        window->target_width = window->target_height = 0;
     } else {
-        u32 divisions;
-        u16 layout;
-        u32 fixed_width;
+        u32 steps;
         u16 flags;
-        u16 masked_layout;
+        u32 bubble;
+        u16 all_flags;
+        u16 still_bubble;
         u8 width;
         u8 height;
 
-        transition->end_x = transition->width;
-        transition->end_y = transition->height;
-        divisions = 4;
-        flags = transition->layout;
-        fixed_width = flags & 0x20;
-        width = transition->width;
-        height = transition->height;
-        layout = flags;
-        if (fixed_width)
-            transition->step_x = divisions;
+        window->drawn_width = window->width;
+        window->drawn_height = window->height;
+        steps = 4;
+        all_flags = window->flags;
+        bubble = all_flags & WINDOW_BUBBLE;
+        width = window->width;
+        height = window->height;
+        flags = all_flags;
+        if (bubble)
+            window->width_step = steps;
         else
-            transition->step_x = (u8)(width / divisions);
-        if (transition->step_x == 0)
-            transition->step_x = 1;
-        if (transition->mode & 1)
-            transition->step_x += transition->step_x & 1;
-        masked_layout = layout & 0x20;
-        if (masked_layout || !(transition->mode & 1)) {
-            transition->step_y = 1;
-            transition->start_x = 0;
-            transition->start_y = height;
+            window->width_step = (u8)(width / steps);
+        if (window->width_step == 0)
+            window->width_step = 1;
+        if (window->motion & WINDOW_GROW_BOTH_WAYS)
+            window->width_step += window->width_step & 1;
+        still_bubble = flags & WINDOW_BUBBLE;
+        if (still_bubble || !(window->motion & WINDOW_GROW_BOTH_WAYS)) {
+            window->height_step = 1;
+            window->target_width = 0;
+            window->target_height = height;
         } else {
-            transition->step_y = (u8)(height / divisions);
-            if (transition->step_y == 0)
-                transition->step_y = 1;
-            transition->start_x = transition->start_y = 0;
+            window->height_step = (u8)(height / steps);
+            if (window->height_step == 0)
+                window->height_step = 1;
+            window->target_width = window->target_height = 0;
         }
     }
 }

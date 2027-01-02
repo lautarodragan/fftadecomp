@@ -1,40 +1,27 @@
 /* 0x08013210 SetDialogUnitPortraitAt */
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;
-struct ActiveTextState {
-    u8 unknown0[11];u8 dirty;u16 control;
-    u8 unknown14[29];u8 flags;const void *reference;u32 timing;
-    u8 unknown52[6];u16 status;
-    u8 unknown60[0x754-60];u32 resolved;
-};
-extern struct ActiveTextState *gDialog;
-extern u32 ResolveDialogRecordResource(const void*) asm("RetailCall_080CB928");
-void SetDialogUnitPortraitAt(const void*,u8,u32);
-void SetDialogUnitPortraitAt(const void *record,u8 side,u32 parameter)
+#include "dialog/dialog.h"
+
+extern const u8 *GetUnitPortraitImage(const void *unit) __asm__("RetailCall_080CB928");
+
+/* unit 0: no portrait. */
+void SetDialogUnitPortraitAt(const void *unit, u8 right, u32 vram)
 {
-    {
-        struct ActiveTextState *initial_context=gDialog;
-        initial_context->status|=128;
-        initial_context->reference=record;
-        initial_context->timing=parameter;
-    }
-    if(record) {
-        u32 result=ResolveDialogRecordResource(record);
-        gDialog->resolved=result;
-    }
-    if(side) {
-        struct ActiveTextState *mode_context;
-        gDialog->flags&=254;
-        gDialog->flags|=2;
-        mode_context=gDialog;
-        mode_context->control|=16;
-        mode_context->dirty|=2;
+    gDialog->options |= DIALOG_UNIT_PORTRAIT;
+    gDialog->portrait.unit = (void *)unit;
+    gDialog->portrait_vram = vram;
+    if (unit)
+        gDialog->portrait_image = GetUnitPortraitImage(unit);
+    if (right) {
+        gDialog->portrait_side &= 0xFF & ~DIALOG_PORTRAIT_LEFT;
+        gDialog->portrait_side |= DIALOG_PORTRAIT_RIGHT;
+        gDialog->window_flags |= WINDOW_BUBBLE_LEFT;
+        gDialog->motion |= WINDOW_GROW_LEFT;
     } else {
-        struct ActiveTextState *mode_context;
-        gDialog->flags&=253;
-        gDialog->flags|=1;
-        mode_context=gDialog;
-        mode_context->control&=0xFFEF;
-        mode_context->dirty&=253;
+        gDialog->portrait_side &= 0xFF & ~DIALOG_PORTRAIT_RIGHT;
+        gDialog->portrait_side |= DIALOG_PORTRAIT_LEFT;
+        gDialog->window_flags &= 0xFFFF & ~WINDOW_BUBBLE_LEFT;
+        gDialog->motion &= 0xFF & ~WINDOW_GROW_LEFT;
     }
-    if(!record) gDialog->flags=0;
+    if (!unit)
+        gDialog->portrait_side = 0;
 }

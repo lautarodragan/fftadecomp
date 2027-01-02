@@ -1,4 +1,3 @@
-#include "text/record_callbacks.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08018EB4.c
@@ -6,89 +5,54 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08018EB4 WriteRequiredMissionItemName */
+#include "text/text_variables.h"
 
-enum {
-    MISSION_REQUIRED_ITEM_A_PROPERTY = 42,
-    MISSION_REQUIRED_ITEM_B_PROPERTY = 44,
-    MISSION_REQUIRED_ITEM_A_TEXT_CODE = 0x16,
-    MISSION_REQUIRED_ITEM_B_TEXT_CODE = 0x17,
-    MISSION_REQUIRED_ITEM_A_FORMATTED_CODE = 0x24,
-    MISSION_REQUIRED_ITEM_B_FORMATTED_CODE = 0x25,
-    MISSION_REQUIREMENT_SUFFIX_INDEX = 66,
-};
+extern u32 GetMissionProperty(u16 mission, u32 property) __asm__("func_080CE4DC");
+extern const u8 *GetMissionItemName(u32 mission_item) __asm__("func_080CB524");
 
-/* 0x08018EB4..0x08018FF0: 316 bytes. */
-typedef struct __attribute__((packed)) {
-    u16 id : 10;
-    u16 unknown_0a : 6;
-} PackedMissionTextSelectionIdView;
-
-typedef struct {
-    PackedMissionTextSelectionIdView *current;
-    u32 unknown_04;
-    u32 unknown_08;
-    u16 id;
-} MissionTextSelectionView;
-
-extern MissionTextSelectionView gTextContext;
-extern const u8 *const DefaultContentTextPointers[] __asm__("g_table_08526680");
-extern const u8 *const RequirementContentTextPointers[] __asm__("g_table_085567F0");
-
-extern u32 ReadMissionPropertyWideSelector(u16 id, u32 property_selector) __asm__("func_080CE4DC");
-extern const u8 *LookupOffset123ContentTextWideIndex(u32 id) __asm__("func_080CB524");
-extern u16 CopyText(u8 *destination, const u8 *text);
-extern u16 WriteTextColor(u8 *destination, u32 control_value);
-
-#define CURRENT_MISSION_TEXT_ID \
-    (gTextContext.current \
-        ? gTextContext.current->id : gTextContext.id)
-
-
-u32 WriteRequiredMissionItemName(u8 *destination, u8 code)
+/* 0x16 and 0x17: the name. 0x24 and 0x25: in the colour of requirements, and with a note if
+ * the mission uses the item up. */
+u32 WriteRequiredMissionItemName(u8 *output, u8 code)
 {
-    u8 *cursor = destination;
-    u32 item_property = MISSION_REQUIRED_ITEM_A_PROPERTY;
-    u16 required_item_id;
+    u8 *cursor = output;
+    u32 property = MISSION_TEXT_REQUIRED_ITEM_1;
+    u16 mission_item;
 
     switch (code) {
-    case MISSION_REQUIRED_ITEM_A_TEXT_CODE:
-    case MISSION_REQUIRED_ITEM_A_FORMATTED_CODE:
-        item_property = MISSION_REQUIRED_ITEM_A_PROPERTY;
+    case 0x16:
+    case 0x24:
+        property = MISSION_TEXT_REQUIRED_ITEM_1;
         break;
-    case MISSION_REQUIRED_ITEM_B_TEXT_CODE:
-    case MISSION_REQUIRED_ITEM_B_FORMATTED_CODE:
-        item_property = MISSION_REQUIRED_ITEM_B_PROPERTY;
+    case 0x17:
+    case 0x25:
+        property = MISSION_TEXT_REQUIRED_ITEM_2;
         break;
     }
 
-    required_item_id = ReadMissionPropertyWideSelector(CURRENT_MISSION_TEXT_ID, item_property);
-    if (required_item_id == 0) {
-        CopyText(cursor, DefaultContentTextPointers[0]);
+    mission_item = GetMissionProperty(TEXT_MISSION, property);
+    if (mission_item == 0) {
+        CopyText(cursor, gNames[NAME_NONE]);
     } else {
-        u16 format_item_id = 0;
-        u32 formatted_item_property = 0;
+        u16 colored = 0;
+        u32 colored_property = 0;
 
         switch (code) {
-        case MISSION_REQUIRED_ITEM_A_FORMATTED_CODE:
-            formatted_item_property = MISSION_REQUIRED_ITEM_A_PROPERTY;
+        case 0x24:
+            colored_property = MISSION_TEXT_REQUIRED_ITEM_1;
             break;
-        case MISSION_REQUIRED_ITEM_B_FORMATTED_CODE:
-            formatted_item_property = MISSION_REQUIRED_ITEM_B_PROPERTY;
+        case 0x25:
+            colored_property = MISSION_TEXT_REQUIRED_ITEM_2;
             break;
         }
-        if (formatted_item_property != 0)
-            format_item_id = ReadMissionPropertyWideSelector(CURRENT_MISSION_TEXT_ID, formatted_item_property);
-
-        if (format_item_id != 0)
-            cursor += WriteTextColor(cursor, 3);
-        cursor += CopyText(cursor, LookupOffset123ContentTextWideIndex(required_item_id));
-
-        if (formatted_item_property != 0 &&
-            ReadMissionPropertyWideSelector(CURRENT_MISSION_TEXT_ID, formatted_item_property + 1) != 0)
-            cursor += CopyText(cursor, RequirementContentTextPointers[MISSION_REQUIREMENT_SUFFIX_INDEX]);
-
-        if (format_item_id != 0)
+        if (colored_property != 0)
+            colored = GetMissionProperty(TEXT_MISSION, colored_property);
+        if (colored != 0)
+            cursor += WriteTextColor(cursor, TEXT_COLOR_REQUIRED);
+        cursor += CopyText(cursor, GetMissionItemName(mission_item));
+        if (colored_property != 0 && GetMissionProperty(TEXT_MISSION, colored_property + 1) != 0)
+            cursor += CopyText(cursor, gWords[WORD_USED]);
+        if (colored != 0)
             WriteTextColor(cursor, 0);
     }
     return 0;

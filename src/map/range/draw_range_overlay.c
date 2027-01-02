@@ -1,58 +1,21 @@
 /* 0x0801D818 DrawRangeOverlay */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct TransferDescriptor {
-    u8 enabled;
-    u8 mode;
-    u8 unknown2[2];
-    u8 priority;
-    u8 unknown5;
-    u16 tileOffset;
-    u16 scaleX;
-    u16 scaleY;
-    u8 unknown12[18];
-    u16 format;
-    u8 unknown32[8];
-    u16 x;
-    u16 y;
-    u8 unknown44[4];
-} TransferDescriptor;
-
-typedef struct TransferContext {
-    u8 prefix[8];
-    u16 format;
-    u16 x;
-    u16 y;
-    u8 unknown[2];
-    u32 tiles;
-    u8 unknown2[4];
-    u32 map;
-    u32 palette;
-} TransferContext;
-
-extern TransferContext gRangeOverlay;
-extern void DrawMapTilemapByDma(TransferDescriptor *, u32, u32, u32, u32, int);
+#include "map/map.h"
 
 void DrawRangeOverlay(void)
 {
-    TransferDescriptor descriptor;
-    TransferContext *display = &gRangeOverlay;
-    u8 *shadow;
+    MapTilemapLayout layout;
+    RangeOverlay *range = &gRangeOverlay;
 
-    descriptor.priority = 0;
-    descriptor.tileOffset = 2048;
-    descriptor.scaleX = 256;
-    descriptor.scaleY = 256;
-    descriptor.enabled = 1;
-    descriptor.mode = 0;
-    descriptor.x = display->x;
-    descriptor.y = display->y;
-    descriptor.format = display->format;
-    DrawMapTilemapByDma(&descriptor, display->map, display->palette,
-                       display->tiles, display->tiles + 8192, 1);
-    shadow = (u8 *)display - 552;
-    ;
-    *(u16 *)(shadow + 44) &= 0xFFFD;
+    layout.tilemap_size = 0;
+    layout.tilemap_bytes = 0x800;
+    layout.tilemap_width = 256;
+    layout.tilemap_height = 256;
+    layout.front_background = 1;
+    layout.back_background = 0;
+    layout.origin_x = range->x;
+    layout.origin_y = range->y;
+    layout.empty_tile = range->empty_tile;
+    DrawMapTilemapByDma(&layout, range->front_vram, range->back_vram, range->tilemaps,
+                        range->tilemaps + 0x2000, 1);
+    MAP_VIEW_OF(range)->flags &= 0xFFFF & ~MAP_REDRAW_RANGE;
 }

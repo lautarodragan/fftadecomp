@@ -1,16 +1,18 @@
 /* 0x0801AECC ReloadMapPalette */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-extern void GetMapPaletteRange(u8 *,u8 *);
-extern void CopyMapPalette(s16,const u8 *);
-extern u32 GetMapBackdrop(s16);
-extern void ChangeBackdrop(u16);
-extern u8 gPaletteBuffer[];
+#include "map/map.h"
+
+extern u16 gPaletteBuffer[];
+extern void GetMapPaletteRange(u8 *first, u8 *count);
+extern void CopyMapPalette(s16 map, void *destination);
+extern u8 GetMapBackdrop(s16 map);
+extern void ChangeBackdrop(u16 backdrop);
 
 void ReloadMapPalette(void)
 {
-    u8 selection[2];
-    GetMapPaletteRange(&selection[0],&selection[1]);
-    CopyMapPalette(-1,gPaletteBuffer+((u32)selection[0]<<5));
-    ChangeBackdrop((u8)GetMapBackdrop(-1));
+    u8 first;
+    u8 count;
+
+    GetMapPaletteRange(&first, &count);
+    CopyMapPalette(-1, gPaletteBuffer + first * 16);
+    ChangeBackdrop(GetMapBackdrop(-1));
 }

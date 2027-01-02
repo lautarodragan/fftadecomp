@@ -1,14 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
  * Linkage aliases only; no emitted instructions or helper implementations. */
+/* 0x08011010 GetCurrentSpriteAnimation */
+#include "graphics/sprite.h"
 
-#define GetCurrentSpriteAnimation GetCurrentSpriteAnimation
-/* 0x08011010, 4 bytes: 80897047. */
-struct State08011010 {
-    unsigned char unknown_00[0x0C];
-    unsigned short field_0C;
-};
-
-unsigned short GetCurrentSpriteAnimation(const struct State08011010 *state)
+u16 GetCurrentSpriteAnimation(const Sprite *sprite)
 {
-    return state->field_0C;
+    return sprite->animation;
 }

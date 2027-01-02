@@ -1,15 +1,10 @@
 /* 0x080111A8 SetSpriteFlicker */
-#include "engine/tasks/task_tree.h"
+#include "graphics/sprite.h"
 
-struct DefinitionResourceFlags {
-    u8 unknown_00[20];
-    u16 flags;
-};
-void SetSpriteFlicker(struct DefinitionResourceFlags *,u8);
-void SetSpriteFlicker(struct DefinitionResourceFlags *resource,u8 enabled)
+void SetSpriteFlicker(Sprite *sprite, u8 enabled)
 {
-    if (enabled!=0)
-        resource->flags|=8;
+    if (enabled)
+        sprite->flags |= SPRITE_FLICKER;
     else
-        resource->flags&=0xfff7;
+        sprite->flags &= ~SPRITE_FLICKER;
 }

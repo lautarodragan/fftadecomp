@@ -5,219 +5,199 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08015DAC LoadTextIcon */
+#include "text/text_variables.h"
 
-/* 0x08015DAC..0x0801606E: 706 bytes. */
-typedef struct __attribute__((packed)) {
-    u16 id : 10;
-    u16 unknown_0a : 6;
-    u8 unknown_02[6];
-    u16 items[2];
-    u16 abilities[2];
-} TextResource;
+extern u32 GetMissionProperty(u16 mission, u32 property) __asm__("func_080CE4DC");
+extern u8 GetScriptIcon(u8 number) __asm__("func_080CEBF8");
+extern void DecompressItemIcon(void *destination, u32 icon) __asm__("func_080CB980");
+extern u32 GetItemIconPalette(u16 icon) __asm__("func_080CB99C");
+extern void DecompressMenuIcon(void *destination, u32 icon) __asm__("func_080CB9B0");
+extern u32 GetMenuIconPalette(u32 icon) __asm__("func_080CB9CC");
+extern u8 GetGameFlag(u32 flag) __asm__("func_080C9540");
 
 typedef struct {
-    TextResource *current;
-    u32 selected;
-    u32 unknown_08;
-    u16 id;
-    u16 table_index;
-    u8 unknown_10[0xA2];
-    u8 category;
-    u8 unknown_b3;
-    u8 override_category;
-} TextSelection;
+    u8 icon;
+    u8 unknown_01[3];
+} TradeGoodIcon;
 
 typedef struct {
     u8 unknown_00[2];
-    u8 category;
+    u8 icon;
     u8 unknown_03[13];
-} ItemCategory;
+} ItemIcon;
 
-typedef struct {
-    u8 category;
-    u8 unknown_01[3];
-} NameCategory;
+extern const TradeGoodIcon gTradeGoods[] __asm__("data_08528968");
+extern const ItemIcon gMissionItems[] __asm__("g_table_08521214");
+extern const ItemIcon gCardIcons[] __asm__("data_0851FAA4");
 
-extern TextSelection gTextContext;
-extern const NameCategory data_08528968[];
-extern const ItemCategory g_table_08521214[];
-extern const ItemCategory data_0851FAA4[];
+enum {
+    MISSION_TEXT_BEHAVIOR = 1,
+    MISSION_TEXT_TYPE = 2,
+    LAST_ITEM = 375,
+    LAST_LAW = 85,              /* law cards, then antilaw cards */
+    ITEM_ICON_PALETTE = 13,
+};
 
-extern u32 func_080CE4DC(u16 id, u32 field);
-extern u8 func_080CEBF8(u8 category);
-extern void func_080CB980(void *destination, u32 id);
-extern u32 func_080CB99C(u16 id);
-extern void func_080CB9B0(void *destination, u32 category);
-extern u32 func_080CB9CC(u32 category);
-extern u8 func_080C9540(u32 flag);
+enum ItemIconNumber {
+    ICON_UNKNOWN_REWARD = 386,
+    ICON_GIL = 392,
+    ICON_LAW_CARD = 393,
+    ICON_ANTILAW_CARD = 394,    /* and the icons of mission items after it */
+};
 
-#define CURRENT_RESOURCE_ID \
-    (gTextContext.current \
-        ? gTextContext.current->id : gTextContext.id)
-
+/* Writes four tiles and returns the palette. The codes: 0 type of the mission, 1 trade good, 2
+ * item, 3 and 4 reward, 0x81 gil, 0x82 to 0x85 rewards of the mission, 0x86 to 0x8D clan
+ * skills, 0x8E two clans. missing gets 1 when there is no such reward. */
 u8 LoadTextIcon(void *destination, u8 code, u8 *missing)
 {
-    u8 result = 0;
-    u16 id;
+    u8 palette = 0;
+    u16 icon;
 
     switch (code) {
-    case 0:
-        {
-            u8 category;
+    case 0: {
+        u8 menu_icon;
 
-            if (gTextContext.override_category) {
-                category = func_080CEBF8(gTextContext.category);
-            } else {
-                category = func_080CE4DC(CURRENT_RESOURCE_ID, 2);
-                category += 15;
-                if (func_080CE4DC(CURRENT_RESOURCE_ID, 1) == 1)
-                    category = 6;
-            }
-            func_080CB9B0(destination, category);
-            result = func_080CB9CC(category);
+        if (gTextContext.use_script_text) {
+            menu_icon = GetScriptIcon(gTextContext.script_text);
+        } else {
+            menu_icon = GetMissionProperty(TEXT_MISSION, MISSION_TEXT_TYPE);
+            menu_icon += 15;
+            if (GetMissionProperty(TEXT_MISSION, MISSION_TEXT_BEHAVIOR) == 1)
+                menu_icon = 6;
         }
+        DecompressMenuIcon(destination, menu_icon);
+        palette = GetMenuIconPalette(menu_icon);
         break;
+    }
 
-    case 1:
-        {
-            u32 offset = gTextContext.table_index * sizeof(NameCategory);
-            const NameCategory *entry = (const NameCategory *)
-                ((const u8 *)data_08528968 + offset);
+    case 1: {
+        u32 offset = gTextContext.number_0e * sizeof(TradeGoodIcon);
+        const TradeGoodIcon *good = (const TradeGoodIcon *)((const u8 *)gTradeGoods + offset);
 
-            func_080CB9B0(destination, (u8)(entry->category + 31));
-            result = func_080CB9CC(entry->category + 31);
-        }
+        DecompressMenuIcon(destination, (u8)(good->icon + 31));
+        palette = GetMenuIconPalette(good->icon + 31);
         break;
+    }
 
     case 2:
-        func_080CB980(destination, gTextContext.id);
-        result = func_080CB99C(gTextContext.id) + 13;
+        DecompressItemIcon(destination, gTextContext.number_0c);
+        palette = GetItemIconPalette(gTextContext.number_0c) + ITEM_ICON_PALETTE;
         break;
 
     case 3:
-    case 4:
-        {
-            u32 selected = gTextContext.selected;
-            u32 kind = selected >> 16;
-            id = selected;
+    case 4: {
+        u32 reward = gTextContext.object.reward;
+        u32 kind = reward >> 16;
 
-            switch (kind) {
-            case 1:
-                {
-                    u32 offset = id * sizeof(ItemCategory);
-                    const ItemCategory *entry = (const ItemCategory *)
-                        ((const u8 *)g_table_08521214 + offset);
-                    id = entry->category ? 394 + entry->category : 0;
-                }
-                break;
-            case 2:
-                if (id > 85)
-                    id = 394;
-                else
-                    id = 393;
-                break;
-            }
-            func_080CB980(destination, id);
-            result = func_080CB99C(id) + 13;
+        icon = reward;
+        switch (kind) {
+        case TEXT_REWARD_MISSION_ITEM: {
+            u32 offset = icon * sizeof(ItemIcon);
+            const ItemIcon *item = (const ItemIcon *)((const u8 *)gMissionItems + offset);
+
+            icon = item->icon ? ICON_ANTILAW_CARD + item->icon : 0;
+            break;
         }
+        case TEXT_REWARD_LAW_CARD:
+            if (icon > LAST_LAW)
+                icon = ICON_ANTILAW_CARD;
+            else
+                icon = ICON_LAW_CARD;
+            break;
+        }
+        DecompressItemIcon(destination, icon);
+        palette = GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
         break;
+    }
 
     case 0x81:
-        {
-            id = 392;
-
-            func_080CB980(destination, id);
-            result = func_080CB99C(id) + 13;
-        }
+        icon = ICON_GIL;
+        DecompressItemIcon(destination, icon);
+        palette = GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
         break;
 
     case 0x82:
-    case 0x83:
-        {
-            TextResource *current = gTextContext.current;
-            u8 slot;
-            u32 field;
+    case 0x83: {
+        const TextMission *mission = gTextContext.subject.mission;
+        u8 index;
+        u32 hidden_property;
 
-            if (code == 0x82) {
-                slot = 0;
-                field = 0x3D;
-            } else {
-                slot = 1;
-                field = 0x3E;
-            }
-            if (func_080CE4DC(current->id, field)) {
-                id = 386;
-                func_080CB980(destination, id);
-                return func_080CB99C(id) + 13;
-            } else {
-                u16 item = current->items[slot];
+        if (code == 0x82) {
+            index = 0;
+            hidden_property = MISSION_TEXT_HIDE_ITEM_1;
+        } else {
+            index = 1;
+            hidden_property = MISSION_TEXT_HIDE_ITEM_2;
+        }
+        if (GetMissionProperty(mission->mission, hidden_property)) {
+            icon = ICON_UNKNOWN_REWARD;
+            DecompressItemIcon(destination, icon);
+            return GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
+        } else {
+            u16 item = mission->reward_items[index];
 
-                if (item == 0) {
-                    *missing = 1;
-                    return 0;
-                }
-                if (item <= 375) {
-                    id = item;
-                } else {
-                    u32 offset = item * sizeof(ItemCategory);
-                    const ItemCategory *entry = (const ItemCategory *)
-                        ((const u8 *)data_0851FAA4 + offset);
-                    id = entry->category ? 394 + entry->category : 0;
-                }
-                func_080CB980(destination, id);
-                result = func_080CB99C(id) + 13;
+            if (item == 0) {
+                *missing = 1;
+                return 0;
             }
+            if (item <= LAST_ITEM) {
+                icon = item;
+            } else {
+                u32 offset = item * sizeof(ItemIcon);
+                const ItemIcon *card = (const ItemIcon *)((const u8 *)gCardIcons + offset);
+
+                icon = card->icon ? ICON_ANTILAW_CARD + card->icon : 0;
+            }
+            DecompressItemIcon(destination, icon);
+            palette = GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
         }
         break;
+    }
 
     case 0x84:
-    case 0x85:
-        {
-            TextResource *current = gTextContext.current;
-            u8 slot;
-            u32 field;
+    case 0x85: {
+        const TextMission *mission = gTextContext.subject.mission;
+        u8 index;
+        u32 hidden_property;
 
-            if (code == 0x84) {
-                slot = 0;
-                field = 0x3F;
-            } else {
-                slot = 1;
-                field = 0x40;
-            }
-            if (func_080CE4DC(current->id, field)) {
-                id = 386;
-                func_080CB980(destination, id);
-                return func_080CB99C(id) + 13;
-            } else {
-                u8 ability = current->abilities[slot];
+        if (code == 0x84) {
+            index = 0;
+            hidden_property = MISSION_TEXT_HIDE_CARD_1;
+        } else {
+            index = 1;
+            hidden_property = MISSION_TEXT_HIDE_CARD_2;
+        }
+        if (GetMissionProperty(mission->mission, hidden_property)) {
+            icon = ICON_UNKNOWN_REWARD;
+            DecompressItemIcon(destination, icon);
+            return GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
+        } else {
+            u8 card = mission->reward_cards[index];
 
-                if (ability == 0 || !func_080C9540(0x207)) {
-                    *missing = 1;
-                    return 0;
-                }
-                id = 393;
-                if (ability > 85)
-                    id++;
-                func_080CB980(destination, id);
-                result = func_080CB99C(id) + 13;
+            if (card == 0 || !GetGameFlag(0x207)) {
+                *missing = 1;
+                return 0;
             }
+            icon = ICON_LAW_CARD;
+            if (card > LAST_LAW)
+                icon++;
+            DecompressItemIcon(destination, icon);
+            palette = GetItemIconPalette(icon) + ITEM_ICON_PALETTE;
         }
         break;
+    }
 
     case 0x86 ... 0x8D:
-        {
-            id = code - 0x72;
-
-            func_080CB9B0(destination, (u8)id);
-            result = func_080CB9CC(id);
-        }
+        icon = code - 0x72;
+        DecompressMenuIcon(destination, (u8)icon);
+        palette = GetMenuIconPalette(icon);
         break;
 
     case 0x8E:
-        func_080CB9B0(destination, 18);
-        result = func_080CB9CC(18);
+        DecompressMenuIcon(destination, 18);
+        palette = GetMenuIconPalette(18);
         break;
     }
-    return result;
+    return palette;
 }

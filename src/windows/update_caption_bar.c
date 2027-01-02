@@ -1,47 +1,30 @@
 /* 0x080172F0 UpdateCaptionBar */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef struct NativeWindowSurface {
-    u16 *first_buffer;
-    u16 *second_buffer;
-    u8 unknown08[8];
-    u8 origin_x, origin_y, width, height;
-    u16 flags20;
-    u8 stride, rows;
-    u16 unknown24, unknown26;
-    u8 flags28;
-    u8 unknown29[3];
-    u16 current_width, current_height;
-    s16 target_width, target_height;
-} NativeWindowSurface;
-extern u32 GetTilemapIndex(u32,u32,u32);
-extern void ClearTilemapRectangle(void *,u32,u32,u32,u32);
-extern void DrawCaptionBarEdges(void *,u32,u32,u32);
-u32 UpdateCaptionBar(NativeWindowSurface *);
-u32 UpdateCaptionBar(NativeWindowSurface *surface)
+#include "windows/window.h"
+
+extern void DrawCaptionBarEdges(u16 *tilemap, u8 width, u8 height, u8 stride);
+
+u32 UpdateCaptionBar(Window *window)
 {
-    u16 width, height;
-    u32 offset_bytes;
-    u8 *destination;
-    u32 ready;
-    if (!(surface->flags28 & 4)) {
-        u32 clear_offset = (u16)GetTilemapIndex(
-            surface->origin_x, surface->origin_y, surface->stride) * 2;
-        ClearTilemapRectangle((u8 *)surface->first_buffer + clear_offset,
-            surface->width, surface->height, 0, surface->stride);
-        ClearTilemapRectangle((u8 *)surface->second_buffer + clear_offset,
-            surface->width, surface->height, 0, surface->stride);
+    u16 width;
+    u16 height;
+    u16 offset;
+    u32 finished;
+
+    if (!(window->state & WINDOW_OPEN)) {
+        offset = GetTilemapIndex(window->x, window->y, window->stride);
+        ClearTilemapRectangle(window->tilemap + offset, window->width, window->height, 0,
+                              window->stride);
+        ClearTilemapRectangle(window->inner_tilemap + offset, window->width, window->height, 0,
+                              window->stride);
     }
-    surface->current_width = (u16)surface->target_width;
-    surface->current_height = (u16)surface->target_height;
-    width = surface->current_width;
-    height = surface->current_height;
-    offset_bytes = (u16)GetTilemapIndex(
-        surface->origin_x, surface->origin_y, surface->stride) * 2;
-    destination = (u8 *)surface->second_buffer + offset_bytes;
-    DrawCaptionBarEdges(destination, (u8)width, (u8)height, surface->stride);
-    ready = 0;
-    if (width == surface->target_width && height == surface->target_height)
-        ready = 1;
-    return ready;
+    window->drawn_width = window->target_width;
+    window->drawn_height = window->target_height;
+    width = window->drawn_width;
+    height = window->drawn_height;
+    offset = GetTilemapIndex(window->x, window->y, window->stride);
+    DrawCaptionBarEdges(window->inner_tilemap + offset, width, height, window->stride);
+    finished = 0;
+    if (width == window->target_width && height == window->target_height)
+        finished = 1;
+    return finished;
 }

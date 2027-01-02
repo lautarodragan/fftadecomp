@@ -1,60 +1,30 @@
-#include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/0801B630/0801B630.c; original notices retained, no additional license grant. */
+/* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/0801B630/0801B630.c; original notices retained, no additional license grant. */
+/* 0x0801B630 DrawMapTilemapAt */
+#include "map/map.h"
 
-// 0x0801B630..0x0801B6C8: 152 bytes, 140 bytes of Thumb code and four
-// literal words (gScreenTilemapBytes, gScreenTilemapWidths, gScreenTilemapHeights, gMapView).
-// Builds a 0x30-byte descriptor on the stack and hands it to DrawMapTilemap
-// together with the two tile-map layer buffers.
-
-typedef struct {
-    u8 flags_a;
-    u8 flags_b;
-    u8 unknown_02[2];
-    u8 screen_layout_kind;
-    u8 unknown_05;
-    u16 screen_block_byte_count;
-    u16 map_width;
-    u16 map_height;
-    u8 unknown_0C[0x12];
-    u16 fill_tile;
-    u8 unknown_20[8];
-    u16 scroll_pixel_x;
-    u16 scroll_pixel_y;
-    u8 unknown_2C[4];
-} MapTilemapRedrawDescriptorView;
-
-typedef struct {
-    u8 unknown_00[0x1e];
-    u16 fill_tile;
-} MapFillTileStateView;
-
-extern MapFillTileStateView gMapView;
 extern u16 gScreenTilemapBytes[];
 extern u16 gScreenTilemapWidths[];
 extern u16 gScreenTilemapHeights[];
 
-extern u16 *GetMapTilemap(u8 layer);
-extern void DrawMapTilemap(MapTilemapRedrawDescriptorView *descriptor, u32 first_screen_block_address, u32 second_screen_block_address, u16 *first_tilemap, u16 *second_tilemap, u32 use_dma);
-
-void DrawMapTilemapAt(u16 scroll_tile_x, u16 scroll_tile_y, u8 screen_layout_kind, u32 first_screen_block_address, u32 second_screen_block_address);
-
-void DrawMapTilemapAt(u16 scroll_tile_x, u16 scroll_tile_y, u8 screen_layout_kind, u32 first_screen_block_address, u32 second_screen_block_address)
+/* x and y: the corner in tiles. An address of 0 leaves that layer out. */
+void DrawMapTilemapAt(u16 x, u16 y, u8 tilemap_size, void *front_vram, void *back_vram)
 {
-    MapTilemapRedrawDescriptorView descriptor;
-    u16 *first_tilemap;
+    MapTilemapLayout layout;
+    u16 *front;
 
-    descriptor.screen_layout_kind = screen_layout_kind;
-    descriptor.screen_block_byte_count = gScreenTilemapBytes[screen_layout_kind];
-    descriptor.map_width = gScreenTilemapWidths[screen_layout_kind];
-    descriptor.map_height = gScreenTilemapHeights[screen_layout_kind];
-    descriptor.flags_a = 0;
-    descriptor.flags_b = 0;
-    if (first_screen_block_address == 0)
-        descriptor.flags_a = 0x80;
-    if (second_screen_block_address == 0)
-        descriptor.flags_b = 0x80;
-    descriptor.scroll_pixel_x = scroll_tile_x << 3;
-    descriptor.scroll_pixel_y = scroll_tile_y << 3;
-    descriptor.fill_tile = gMapView.fill_tile;
-    first_tilemap = GetMapTilemap(0);
-    DrawMapTilemap(&descriptor, first_screen_block_address, second_screen_block_address, first_tilemap, GetMapTilemap(1), 0);
+    layout.tilemap_size = tilemap_size;
+    layout.tilemap_bytes = gScreenTilemapBytes[tilemap_size];
+    layout.tilemap_width = gScreenTilemapWidths[tilemap_size];
+    layout.tilemap_height = gScreenTilemapHeights[tilemap_size];
+    layout.front_background = 0;
+    layout.back_background = 0;
+    if (front_vram == 0)
+        layout.front_background = MAP_LAYER_ABSENT;
+    if (back_vram == 0)
+        layout.back_background = MAP_LAYER_ABSENT;
+    layout.origin_x = x << 3;
+    layout.origin_y = y << 3;
+    layout.empty_tile = gMapView.empty_tile;
+    front = GetMapTilemap(0);
+    DrawMapTilemap(&layout, front_vram, back_vram, front, GetMapTilemap(1), 0);
 }

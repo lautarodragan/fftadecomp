@@ -5,48 +5,36 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801B6C8 ClearMapTilemap */
+#include "map/map.h"
 
-// 0x0801B6C8..0x0801B73C: 116 bytes, 104 bytes of Thumb code and three
-// literal words (gMapView, 0x01001000, 0x01000800).
-// Fills both 0x2000-byte tile maps with the state's fill tile and clears
-// both 0x1000-byte maps, each through a BIOS CpuSet fixed-source fill.
-
-typedef struct {
-    u8 unknown_00[0x1e];
-    u16 fill_tile;
-} State0801B6C8;
-
-extern State0801B6C8 gMapView;
-
-extern u16 *GetMapTilemap(u8 layer);
-extern u16 *GetFrontCells(u8 layer);
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-static inline void Fill16(const u16 *source, void *destination, u32 size)
+enum { CPU_SET_FILL = 0x01000000 };
+
+static inline void Fill(const u16 *value, void *destination, u32 bytes)
 {
-    CpuSet(source, destination, 0x01000000 | (size / 2));
+    CpuSet(value, destination, CPU_SET_FILL | (bytes / 2));
 }
 
 void ClearMapTilemap(void)
 {
     u16 fill[4];
-    /* One pointer per fill value: the ROM keeps each slot address live across its CpuSet call. */
     u16 *first;
     u16 *second;
     u16 *third;
     u16 *fourth;
 
     first = &fill[0];
-    *first = gMapView.fill_tile;
-    Fill16(first, GetMapTilemap(0), 0x2000);
+    *first = gMapView.empty_tile;
+    Fill(first, GetMapTilemap(0), 0x2000);
     second = &fill[1];
-    *second = gMapView.fill_tile;
-    Fill16(second, GetMapTilemap(1), 0x2000);
+    *second = gMapView.empty_tile;
+    Fill(second, GetMapTilemap(1), 0x2000);
     third = &fill[2];
     *third = 0;
-    Fill16(third, GetFrontCells(0), 0x1000);
+    Fill(third, GetFrontCells(0), 0x1000);
     fourth = &fill[3];
     *fourth = 0;
-    Fill16(fourth, GetFrontCells(1), 0x1000);
+    Fill(fourth, GetFrontCells(1), 0x1000);
 }

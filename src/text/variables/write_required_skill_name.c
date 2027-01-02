@@ -5,42 +5,22 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08018FF0 WriteRequiredSkillName */
+#include "text/text_variables.h"
 
-/* 0x08018FF0..0x0801904C: 92 bytes. */
-struct __attribute__((packed)) PackedTextMissionIdView {
-    u16 mission_id : 10;
-    u16 unknown_0A : 6;
-};
+extern u32 GetMissionProperty(u16 mission, u8 property) __asm__("func_080CE4DC");
 
-struct TextMissionSelectionView {
-    const struct PackedTextMissionIdView *current;
-    u32 unknown_04;
-    u32 unknown_08;
-    u16 mission_id;
-};
+enum { LEVEL_AFTER_SKILL_BYTES = 13 };
 
-extern struct TextMissionSelectionView gTextContext;
-extern const u8 *const ContentTextPointers[] __asm__("g_table_085567F0");
-extern u32 ReadMissionPropertyByteSelector(u16 mission_id, u8 selector)
-    __asm__("func_080CE4DC");
-extern u16 CopyText(u8 *destination, const u8 *source);
-
-/* Field 46 is packed in four bits; its meaning remains unresolved. */
-enum { MISSION_TEXT_PROPERTY_46 = 46, MISSION_PROPERTY46_TEXT_OFFSET = 97 };
-
-u32 WriteRequiredSkillName(u8 *destination);
-
-u32 WriteRequiredSkillName(u8 *destination)
+/* Without a skill, the level that follows is left out. */
+u32 WriteRequiredSkillName(u8 *output)
 {
-    u16 index = ReadMissionPropertyByteSelector(gTextContext.current
-                            ? gTextContext.current->mission_id
-                            : gTextContext.mission_id, MISSION_TEXT_PROPERTY_46);
+    u16 word = GetMissionProperty(TEXT_MISSION, MISSION_TEXT_REQUIRED_SKILL);
 
-    if (index != 0)
-        index += MISSION_PROPERTY46_TEXT_OFFSET;
-    CopyText(destination, ContentTextPointers[index]);
-    if (index == 0)
-        return 13;
+    if (word != 0)
+        word += WORD_FIRST_CLAN_SKILL - 1;
+    CopyText(output, gWords[word]);
+    if (word == 0)
+        return LEVEL_AFTER_SKILL_BYTES;
     return 0;
 }

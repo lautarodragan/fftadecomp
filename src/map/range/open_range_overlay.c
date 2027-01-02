@@ -6,110 +6,66 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-// Target: complete [0x0801D2B8, 0x0801D494), 476 bytes.
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
-#include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
+/* 0x0801D2B8 OpenRangeOverlay */
+#include "graphics/display_control_shadow.h"
+#include "map/map.h"
 
-
-typedef struct {
-    u8 primaryLayer;
-    u8 secondaryLayer;
-    u8 primaryMode;
-    u8 secondaryMode;
-    u8 format;
-    u8 unknown_05[0xB];
-    void *source;
-    void *primaryDestination;
-    void *secondaryDestination;
-    u8 unknown_1C[8];
-    s16 viewportX;
-    s16 viewportY;
-    s16 originX;
-    s16 originY;
-} LayerState;
-
-typedef void (*BufferInitializer)(void *destination, u32 size);
-
-typedef struct {
-    u8 active;
-    u8 mode;
-    u8 unknown_02;
-    u8 unknown_03;
-    u8 primaryLayer;
-    u8 secondaryLayer;
-    u16 unknown_06;
-    u16 unknown_08;
-    s16 x;
-    s16 y;
-    u8 unknown_0E[2];
-    void *unknown_10;
-    void *unknown_14;
-    void *unknown_18;
-    void *unknown_1C;
-    void *unknown_20;
-    void *unknown_24;
-    u8 buffer[0x200];
-} Secondary;
-
-extern Secondary gRangeOverlay;
-extern BufferInitializer const gClearBytes[];
-extern u8 HasFrontMapLayer(void);
-extern u8 HasBackMapLayer(void);
-/* The callee takes the last two as u32.  Here they are addresses. */
-extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
-                          void *source, void *destination);
-extern u16 GetBackgroundDisplayBit(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 background);
+extern void (*const gClearBytes[])(void *destination, u32 size);
+extern void *StartPaletteRotation(s32 entry, s32 count, s32 level, s32 speed, s32 unknown);
 extern void ClearRangeOverlay(void);
 extern void CenterRangeOverlay(void);
-extern void *StartPaletteRotation(u16, u16, s16, u16, u16);
 
-void OpenRangeOverlay(u32 a, void *b, void *c, u8 d, u16 e, u8 f)
+/* tiles, front_vram, back_vram: addresses in VRAM that are free. style 0 to 3: row of the
+ * tables of WriteRangeCorner. */
+void OpenRangeOverlay(u32 tiles, void *front_vram, void *back_vram, u8 palette, u16 empty_tile,
+                      u8 style)
 {
-    Secondary *secondary = &gRangeOverlay;
-    LayerState *state = (LayerState *)((u8 *)secondary - 0x228);
-    u16 width = state->viewportX - state->originX;
-    u16 height = state->viewportY - state->originY;
-    u16 baseX;
-    u16 baseY;
+    RangeOverlay *range = &gRangeOverlay;
+    MapView *view = MAP_VIEW_OF(range);
+    u16 map_scroll_x = view->camera_x - view->origin_x;
+    u16 map_scroll_y = view->camera_y - view->origin_y;
+    u16 scroll_x;
+    u16 scroll_y;
 
-    secondary->x = (state->viewportX & ~7) - 16;
-    secondary->y = (state->viewportY & ~7) - 96;
-    baseX = state->viewportX - secondary->x;
-    baseY = state->viewportY - secondary->y;
-    secondary->primaryLayer = state->primaryLayer;
-    secondary->secondaryLayer = state->secondaryLayer;
+    range->x = (view->camera_x & ~7) - 16;
+    range->y = (view->camera_y & ~7) - 96;
+    scroll_x = view->camera_x - range->x;
+    scroll_y = view->camera_y - range->y;
+    range->front_background = view->front_background;
+    range->back_background = view->back_background;
 
     if (HasFrontMapLayer()) {
-        SetUpBackground(3, state->format, state->primaryMode, width,
-                      height, state->source, state->primaryDestination);
-        SetUpBackground(1, 0, state->primaryMode, baseX, baseY, (void *)a, b);
+        SetUpBackground(3, view->tilemap_size, view->front_priority, map_scroll_x, map_scroll_y,
+                        (u32)view->tile_vram, (u32)view->front_vram);
+        SetUpBackground(1, 0, view->front_priority, scroll_x, scroll_y, tiles, (u32)front_vram);
         gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
-        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(state->primaryLayer);
-        state->primaryLayer = 3;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(view->front_background);
+        view->front_background = 3;
     }
 
     if (HasBackMapLayer()) {
-        SetUpBackground(2, state->format, state->secondaryMode, width,
-                      height, state->source, state->secondaryDestination);
-        SetUpBackground(0, 0, state->secondaryMode, baseX, baseY, (void *)a, c);
+        SetUpBackground(2, view->tilemap_size, view->back_priority, map_scroll_x, map_scroll_y,
+                        (u32)view->tile_vram, (u32)view->back_vram);
+        SetUpBackground(0, 0, view->back_priority, scroll_x, scroll_y, tiles, (u32)back_vram);
         gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
-        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(state->secondaryLayer);
-        state->secondaryLayer = 2;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(view->back_background);
+        view->back_background = 2;
     }
 
-    secondary->unknown_02 = f;
-    secondary->unknown_03 = d;
-    secondary->unknown_14 = (void *)a;
-    secondary->unknown_18 = b;
-    secondary->unknown_1C = c;
-    secondary->unknown_10 = (void *)0x02003CB0;
-    secondary->unknown_06 = (a << 18) >> 23;
-    secondary->unknown_08 = e;
-    secondary->mode = 0;
-    gClearBytes[0](secondary->buffer, sizeof(secondary->buffer));
-    secondary->active = 1;
+    range->style = style;
+    range->palette = palette;
+    range->tile_vram = (void *)tiles;
+    range->front_vram = front_vram;
+    range->back_vram = back_vram;
+    range->tilemaps = (u8 *)0x02003CB0;
+    range->tile_offset = (tiles << 18) >> 23;
+    range->empty_tile = empty_tile;
+    range->phase = 0;
+    gClearBytes[0](range->corners, sizeof(range->corners));
+    range->open = 1;
     ClearRangeOverlay();
     CenterRangeOverlay();
-    secondary->unknown_20 = StartPaletteRotation(0xA2, 7, -1, 8, 0);
-    secondary->unknown_24 = StartPaletteRotation(0xA9, 7, -1, 8, 1);
+    range->front_palette_effect = StartPaletteRotation(0xA2, 7, -1, 8, 0);
+    range->back_palette_effect = StartPaletteRotation(0xA9, 7, -1, 8, 1);
 }

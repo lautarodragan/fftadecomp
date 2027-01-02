@@ -5,43 +5,27 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08013060 DrawDialogChoiceCursor */
+#include "dialog/dialog.h"
 
-struct Context08013060 {
-    u8 unknown_00[0x24];
-    s16 value;
-    u8 unknown_26[0x0e];
-    u16 first_offset;
-    u16 second_offset;
-    s8 phase;
-    u8 timer;
-    u16 flags;
-    u8 unknown_3c[5];
-    u8 stride;
-    u8 unknown_42;
-    u8 count;
-};
-
-extern struct Context08013060 *gDialog;
 extern const u8 gDialogMarkDurations[];
 extern const u8 gListMarkImage[];
-extern void DrawFrontSprite(const u8 *, u32, u16, u32,
-                          u32, u32, u32, u32, s32, u32, u32);
+extern void DrawFrontSprite(const void *image, s32 x, s32 y, s32 object_mode, s32 mosaic,
+                      s32 color_mode, s32 flip_x, s32 flip_y, s32 tile, s32 priority,
+                      s32 palette);
 
-/* Target: [0x08013060, 0x08013108), 168 bytes, 76 instructions. */
 void DrawDialogChoiceCursor(void)
 {
-    if (gDialog->flags & 1) {
-        if (gDialog->timer++ >= gDialogMarkDurations[gDialog->phase]) {
-            gDialog->phase++;
-            if (gDialog->phase > 2)
-                gDialog->phase = 0;
-            gDialog->timer = 0;
+    if (gDialog->options & DIALOG_SHOW_ARROW) {
+        if (gDialog->arrow_timer++ >= gDialogMarkDurations[gDialog->arrow_phase]) {
+            gDialog->arrow_phase++;
+            if (gDialog->arrow_phase > 2)
+                gDialog->arrow_phase = 0;
+            gDialog->arrow_timer = 0;
         }
         DrawFrontSprite(gListMarkImage,
-                       gDialog->stride * (gDialog->count + 11) +
-                           gDialog->first_offset,
-                       gDialog->second_offset, 0, 0, 0, 0, 0,
-                       gDialog->phase + gDialog->value, 0, 0);
+                  gDialog->choice * (gDialog->choice_width + 11) + gDialog->arrow_x,
+                  gDialog->arrow_y, 0, 0, 0, 0, 0,
+                  gDialog->arrow_phase + gDialog->cursor_tile, 0, 0);
     }
 }

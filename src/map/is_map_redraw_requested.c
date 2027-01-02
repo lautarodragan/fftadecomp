@@ -5,17 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801B888 IsMapRedrawRequested */
+#include "map/map.h"
 
-struct State0801B888 {
-    u16 unknown_00[22];
-    u16 flags;
-};
-
-extern struct State0801B888 gMapView;
-
-/* 0x0801B888..0x0801B898: 16 bytes. */
 u32 IsMapRedrawRequested(void)
 {
-    return gMapView.flags & 1;
+    return gMapView.flags & MAP_REDRAW;
 }

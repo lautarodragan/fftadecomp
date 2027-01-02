@@ -1,22 +1,17 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08013A5C.c; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
+/* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08013A5C.c; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
+/* 0x08013A5C GetGlyphWidth */
+#include "text/text.h"
+#include "text/text_context.h"
 
-/* 0x08013A5C..0x08013A86: 42 bytes.
- */
-typedef struct {
-    u8 unknown_00[0x13];
-    u8 mode;
-} State08013A5C;
-
-extern State08013A5C gTextContext;
 extern const u8 gGlyphWidths[];
 
-u8 GetGlyphWidth(u16 index)
+u8 GetGlyphWidth(u16 glyph)
 {
-    u8 result;
+    u8 width;
 
-    if (gTextContext.mode == 0)
-        result = gGlyphWidths[(s16)index];
+    if (gTextContext.fixed_width == 0)
+        width = gGlyphWidths[(s16)glyph];
     else
-        result = 0x10;
-    return result;
+        width = TEXT_FIXED_WIDTH;
+    return width;
 }

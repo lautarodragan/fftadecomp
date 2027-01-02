@@ -1,12 +1,14 @@
 /* 0x08017B1C SetListRowTextPalette */
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-extern void ColorListRow(u8 *,int,u32,u32);
-void SetListRowTextPalette(u8 *,u32,u32);
-void SetListRowTextPalette(u8 *window, u32 input_row, u32 input_value)
+#include "windows/window.h"
+
+extern void ColorListRow(List *list, s8 row, u8 palette, u8 width);
+
+/* row: on the screen, 0 is the first visible one. palette 0xFF: the one of the list. */
+void SetListRowTextPalette(List *list, u32 row_arg, u32 palette_arg)
 {
-    u8 row = input_row;
-    u8 value = input_value;
-    if (!(*(u16 *)(window + 16) & 1))
-        ColorListRow(window, (s8)row, value, window[18]);
+    u8 row = row_arg;
+    u8 palette = palette_arg;
+
+    if (!(list->flags & LIST_COLOR_LOCKED))
+        ColorListRow(list, (s8)row, palette, list->width);
 }

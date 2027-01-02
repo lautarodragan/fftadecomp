@@ -1,55 +1,29 @@
 /* 0x08019758 WriteMissionPlaceName */
-#include "ffta/unsigned_types.h"
-
-typedef struct __attribute__((packed)) {
-    u16 mission_id : 10;
-    u16 unknown_id_bits : 6;
-} PackedMissionRecord;
-typedef char PackedMissionRecordSize[sizeof(PackedMissionRecord) == 2 ? 1 : -1];
-
-/* The selected record pointer and fallback mission ID share one RAM block. */
-typedef struct {
-    const u8 *selected_record;
-    u8 reserved_04[8];
-    u16 context_mission_id;
-} MissionContentContext;
+#include "text/text_variables.h"
 
 typedef struct {
-    u8 fields_00_68[69];
-    u8 property60;
-} __attribute__((packed)) MissionDefinitionBytes;
-typedef char MissionDefinitionSize[sizeof(MissionDefinitionBytes) == 70 ? 1 : -1];
-typedef char MissionPropertyOffset[(u32)&((MissionDefinitionBytes *)0)->property60 == 69 ? 1 : -1];
+    u8 unknown_00[69];
+    u8 place;
+} __attribute__((packed)) MissionPlaceView;
 
-extern volatile MissionContentContext gTextContext;
-#define MISSION_CONTENT_CONTEXT (&gTextContext)
-extern const u8 MissionProperty60Rows[][12] __asm__("g_table_08563A70");
-#define MISSION_PROPERTY60_ROWS ((const u8 *)MissionProperty60Rows)
+extern const MissionPlaceView gMissions[] __asm__("gMissionDefinitions");
+extern const u8 gMissionPlaces[][12] __asm__("g_table_08563A70");
 
-extern const MissionDefinitionBytes gMissionDefinitions[];
-extern const u8 *const ContentTextPointers[] __asm__("gJobContentPointers");
-extern u16 CopyText(u8 *output, const u8 *source);
+enum { FIRST_PLACE_NAME = 717 };
 
-/* Property 60 meaning is unresolved; retain its row-index mapping. */
-u32 WriteMissionPlaceName(u8 *output);
-
+/* Where the clan has to go. */
 u32 WriteMissionPlaceName(u8 *output)
 {
-    volatile MissionContentContext *context = MISSION_CONTENT_CONTEXT;
-    const u8 *selected_record = context->selected_record;
-    const MissionDefinitionBytes *definition;
-    u8 property60;
-    const u8 *property_row;
+    const MissionPlaceView *mission;
+    const u8 *place;
     const u8 *name;
-    if (selected_record != 0)
-        definition = &gMissionDefinitions[
-            ((const PackedMissionRecord *)selected_record)->mission_id];
-    else
-        definition = &gMissionDefinitions[context->context_mission_id];
-    property60 = definition->property60;
-    property_row = MISSION_PROPERTY60_ROWS + property60 * 12;
-    name = ContentTextPointers[717 + *property_row];
 
+    if (gTextContext.subject.mission != 0)
+        mission = &gMissions[gTextContext.subject.mission->mission];
+    else
+        mission = &gMissions[gTextContext.number_0c];
+    place = gMissionPlaces[mission->place];
+    name = gNames[FIRST_PLACE_NAME + place[0]];
     CopyText(output, name);
     return 0;
 }

@@ -1,4 +1,3 @@
-#include "text/record_callbacks.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/08018E94.c
@@ -6,21 +5,13 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08018E94 WriteMissionItemName */
+#include "text/text_variables.h"
 
-typedef struct {
-    u8 unknown_00[0x0C];
-    u16 content_index;
-} IndexedTextContextView;
+extern const u8 *GetMissionItemName(u32 mission_item) __asm__("func_080CB524");
 
-extern IndexedTextContextView gTextContext;
-extern const u8 *LookupOffset123ContentTextWideIndex(u32 content_index) __asm__("func_080CB524");
-extern u16 CopyText(u8 *destination, const u8 *source);
-
-/* 08018E94..08018EB4: 32 bytes, 12 instructions. */
-
-u32 WriteMissionItemName(u8 *destination)
+u32 WriteMissionItemName(u8 *output)
 {
-    CopyText(destination, LookupOffset123ContentTextWideIndex(gTextContext.content_index));
+    CopyText(output, GetMissionItemName(gTextContext.number_0c));
     return 0;
 }

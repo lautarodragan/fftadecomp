@@ -1,26 +1,20 @@
 /* 0x0801344C LoadGlyph */
-/* Original game glyph data and width mode; generic copy stays native. */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef void *(*NativeGlyphCopy)(void *destination, const void *source, u32 bytes);
-struct NativeTextRuntime {
-    u8 prefix[19];
-    u8 fixed_width_mode;
-};
+#include "text/text.h"
+#include "text/text_context.h"
+
 extern const u8 gGlyphs[];
 extern const u8 gGlyphWidths[];
-extern struct NativeTextRuntime gTextContext;
-extern NativeGlyphCopy gCopyBytes;
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
 
-u32 LoadGlyph(void *destination, s16 glyph_index)
+enum { GLYPH_BYTES = 128 };
+
+u32 LoadGlyph(void *destination, s16 glyph)
 {
-    const u8 *glyph = gGlyphs + glyph_index * 128;
-    NativeGlyphCopy copy = gCopyBytes;
-    copy(destination, glyph, 128);
-    if (gTextContext.fixed_width_mode != 0)
-        return 16;
-    return gGlyphWidths[glyph_index];
-}
+    const u8 *source = gGlyphs + glyph * GLYPH_BYTES;
+    void (*copy)(void *, const void *, u32) = gCopyBytes;
 
-/* Actual original object bases and Thumb R3 trampoline, no instructions. */
+    copy(destination, source, GLYPH_BYTES);
+    if (gTextContext.fixed_width != 0)
+        return TEXT_FIXED_WIDTH;
+    return gGlyphWidths[glyph];
+}

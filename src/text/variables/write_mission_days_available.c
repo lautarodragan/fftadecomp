@@ -1,116 +1,25 @@
 /* 0x0801920C WriteMissionDaysAvailable */
-#include "ffta/unsigned_types.h"
-#include "missions/definition.h"
+#include "text/text_variables.h"
 
-struct MissionPackedId { u16 mission_id:10; u16 other_bits:6; } __attribute__((packed));
-typedef char MissionPackedIdSize[(sizeof(struct MissionPackedId)==2)?1:-1];
+extern u32 GetMissionProperty(u16 mission, u8 property) __asm__("func_080CE4DC");
 
-#define ADDRESS_020020D0 0x020020d0
-#define ADDRESS_085567F0 0x085567f0
-#define ADDRESS_020021C6 0x020021c6
-#define ADDRESS_08569034 0x08569034
-#define ADDRESS_08526680 0x08526680
-#define ADDRESS_085568F8 0x085568f8
-#define TEXT_CONTEXT ((u8 *)ADDRESS_020020D0)
-#define JOB_CONTENT_POINTERS ((const u32 *)ADDRESS_085567F0)
-#define CONTEXT_COUNT (*(const u8 *)ADDRESS_020021C6)
-#define CONTEXT_INDEXED_WORDS ((const u32 *)ADDRESS_08569034)
-#define SELECTED_RECORD_ID(record) \
-    ((u16)(((record)[0] | ((u16)((record)[1] & 3) << 8)) & 0x03ff))
+enum { DAYS_UNLIMITED = 0xFF, DAYS_AFTER_NUMBER_BYTES = 8 };
 
-extern u32 DecodeMissionItemId(u8 encoded_item_id);
-extern u32 GetContentPointer123(u16 content_index);
-extern u32 CopyText(u8 *output, const u8 *source);
-extern u32 WriteNumber(u8 *output, u32 value);
-extern u32 WriteTextColor(u8 *output, u8 marker);
-
-#if defined(CALLBACK_H_1920C)
+/* Without a limit, a dash, and the word for days that follows is left out. */
 u32 WriteMissionDaysAvailable(u8 *output)
 {
-    const u8 *record =
-        (const u8 *)(*(const u32 *)TEXT_CONTEXT);
-    u32 value = record[3];
+    const TextMission *mission = gTextContext.subject.mission;
+    u32 days = mission->days_available;
 
-    if ((record[2] & 0x1c) != 0) {
-        u16 mission_id = ((const struct MissionPackedId *)record)->mission_id;
-        value = (u8)GetMissionProperty(mission_id, 0x10);
-        if (value == 0)
-            value = 0xff;
+    if (mission->flags & MISSION_TAKEN_BITS) {
+        days = (u8)GetMissionProperty(mission->mission, MISSION_TEXT_DAYS_AVAILABLE);
+        if (days == 0)
+            days = DAYS_UNLIMITED;
     }
-
-    if (value == 0xff) {
-        CopyText(output,
-            (const u8 *)*(const u32 *)ADDRESS_08526680);
-        return 8;
+    if (days == DAYS_UNLIMITED) {
+        CopyText(output, gNames[NAME_NONE]);
+        return DAYS_AFTER_NUMBER_BYTES;
     }
-
-    WriteNumber(output, value);
+    WriteNumber(output, days);
     return 0;
 }
-#elif defined(CALLBACK_H_19268)
-u32 WriteMissionPackedByteText(u8 *output)
-{
-    const u8 *record =
-        (const u8 *)(*(const u32 *)TEXT_CONTEXT);
-    u8 value = (u8)(((record[2] & 3) << 6) | (record[1] >> 2));
-
-    WriteNumber(output, value);
-    return 0;
-}
-#elif defined(CALLBACK_H_1928C)
-u32 WriteContextIndexedWordText(u8 *output)
-{
-    u8 count = CONTEXT_COUNT;
-    if (count == 0)
-        return 0;
-
-    count = CONTEXT_COUNT;
-    CopyText(output, (const u8 *)CONTEXT_INDEXED_WORDS[count]);
-    return 0;
-}
-#elif defined(CALLBACK_H_192C0)
-u32 WriteMissionPropertyMappedText(u8 *output, u32 parameter)
-{
-    u8 parameter_u8 = (u8)parameter; u8 *record =
-        (u8 *)(*(const u32 *)TEXT_CONTEXT);
-    u32 field_address = (u32)record + parameter_u8;
-    u8 field;
-    u16 content_index;
-    u8 selector = 0;
-    u16 first_property;
-
-    field_address -= 0x1e;
-    field = *(u8 *)field_address;
-    content_index = (u16)DecodeMissionItemId(field);
-    if (content_index == 0) {
-        CopyText(output,
-            (const u8 *)*(const u32 *)ADDRESS_08526680);
-        return 0;
-    }
-
-    if (parameter_u8 == 0x22)
-        selector = 0x2a;
-    else if (parameter_u8 == 0x23)
-        selector = 0x2c;
-
-    first_property = (u16)GetMissionProperty(SELECTED_RECORD_ID(record), selector);
-    if (first_property != 0)
-        output += (u16)WriteTextColor(output, 3);
-
-    output += (u16)CopyText(
-        output, (const u8 *)GetContentPointer123(content_index));
-
-    /* Retail reloads the ID bytes here while retaining the original record pointer. */
-    if (GetMissionProperty(SELECTED_RECORD_ID(record),
-                           (u8)(selector + 1)) != 0) {
-        output += (u16)CopyText(
-            output, (const u8 *)*(const u32 *)ADDRESS_085568F8);
-    }
-
-    if (first_property != 0)
-        WriteTextColor(output, 0);
-    return 0;
-}
-#else
-#error Select one callback-cluster-H entry
-#endif

@@ -5,52 +5,42 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
-
-struct State0801AC78 {
-    u8 unknown_00[0x14];
-    void *first;
-    void *second;
-    u8 unknown_1C[0x10];
-    u16 flags;
-};
+/* 0x0801AC78 UpdateMapInVBlank */
+#include "map/map.h"
 
 extern u16 gMainRoutines;
-extern u8 data_02009198;
+extern u8 gMapVBlankBusy __asm__("data_02009198");
 extern u8 gMapTilemaps[];
-extern struct State0801AC78 gMapView;
-extern void func_08020BA0(u8 enabled);
+
+extern void UpdateMapAnimations(u8 mode) __asm__("func_08020BA0");
 extern u8 IsMapRedrawRequested(void);
-extern void DrawMapTilemapByDma(struct State0801AC78 *state, void *first, void *second,
-                          void *buffer, void *secondary_buffer, u32 enabled);
 extern u8 IsRangeRedrawRequested(void);
 extern void DrawRangeOverlay(void);
 extern void ApplyRangeScroll(void);
 extern void ApplyCameraScroll(void);
 extern void UpdateBackdropInVBlank(void);
 
-/* Complete [0x0801AC78, 0x0801AD1C): 164 bytes, 61 instructions. */
 void UpdateMapInVBlank(void)
 {
-    if (gMainRoutines != 0 || data_02009198 != 0)
+    if (gMainRoutines != 0 || gMapVBlankBusy != 0)
         return;
-    data_02009198 = 1;
-    func_08020BA0(1);
+    gMapVBlankBusy = 1;
+    UpdateMapAnimations(1);
     if (IsMapRedrawRequested()) {
-        struct State0801AC78 *state = &gMapView;
+        MapView *view = &gMapView;
 
-        DrawMapTilemapByDma(state, state->first, state->second,
-                      gMapTilemaps, gMapTilemaps + 0x2000, 1);
-        state->flags |= 0x200;
+        DrawMapTilemapByDma((MapTilemapLayout *)view, view->front_vram, view->back_vram,
+                            gMapTilemaps, gMapTilemaps + 0x2000, 1);
+        view->flags |= MAP_SCROLL;
     } else {
-        func_08020BA0(0);
+        UpdateMapAnimations(0);
     }
     if (IsRangeRedrawRequested()) {
         DrawRangeOverlay();
         ApplyRangeScroll();
     }
-    if (gMapView.flags & 0x200)
+    if (gMapView.flags & MAP_SCROLL)
         ApplyCameraScroll();
     UpdateBackdropInVBlank();
-    data_02009198 = 0;
+    gMapVBlankBusy = 0;
 }

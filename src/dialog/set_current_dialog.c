@@ -1,7 +1,8 @@
 /* 0x08013390 SetCurrentDialog */
-#define ADDRESS_0200918C 0x0200918C
-void *SetCurrentDialog(void *value)
+#include "dialog/dialog.h"
+
+void *SetCurrentDialog(void *dialog)
 {
-    *(void **)ADDRESS_0200918C = value;
-    return value;
+    gDialog = dialog;
+    return dialog;
 }

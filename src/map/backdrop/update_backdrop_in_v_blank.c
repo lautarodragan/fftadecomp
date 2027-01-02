@@ -5,33 +5,20 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DD68 UpdateBackdropInVBlank */
+#include "map/map.h"
 
-typedef struct BufferState {
-    u8 unknown_00[0x10];
-    u8 enabled;
-    u8 unknown_11;
-    u16 id;
-    u8 unknown_14[2];
-    u8 refresh;
-    u8 unknown_17;
-    const u16 *source;
-} BufferState;
+extern u16 gPaletteBuffer[];
+extern void CpuSet(const void *source, void *destination, u32 control);
 
-extern BufferState gMapGrid;
-extern u16 gBackdropColors[];
-extern u16 gPaletteBuffer;
-extern void CpuSet(const void *source, void *destination, u32 count);
-
-/* 0801DD68..0801DDB4: 76 bytes, 30 instructions. */
 void UpdateBackdropInVBlank(void)
 {
-    if (gMapGrid.id != 0xff && gMapGrid.enabled != 0) {
-        if (gMapGrid.refresh != 0) {
-            CpuSet(gMapGrid.source, gBackdropColors, 0xa1);
+    if (gMapGrid.backdrop.number != 0xFF && gMapGrid.backdrop.running != 0) {
+        if (gMapGrid.backdrop.changed != 0) {
+            CpuSet(gMapGrid.backdrop.source, gBackdropColors, 161);
             gBackdropColors[160] = gBackdropColors[0];
-            gMapGrid.refresh = 0;
+            gMapGrid.backdrop.changed = 0;
         }
-        gPaletteBuffer = gBackdropColors[0];
+        gPaletteBuffer[0] = gBackdropColors[0];
     }
 }

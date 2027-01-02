@@ -1,7 +1,7 @@
 /* 0x08011120 SetSpriteFlipY */
-#include "engine/tasks/task_tree.h"
+#include "graphics/sprite.h"
 
-void SetSpriteFlipY(void *object,u8 option)
+void SetSpriteFlipY(Sprite *sprite, u8 flip_y)
 {
-    ((u8 *)object)[41] = option;
+    sprite->attributes.flip_y = flip_y;
 }

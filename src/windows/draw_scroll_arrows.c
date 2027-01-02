@@ -1,53 +1,32 @@
 /* 0x08017F04 DrawScrollArrows */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
+#include "windows/window.h"
+#include "text/text_context.h"
 
-struct SelectionBlinkWidget {
-    void *callback;
-    const u8 *data;
-    u16 x;
-    u16 y;
-    u16 counter;
-    u16 unknown_0e;
-    u8 flags;
-    u8 blink;
-    u8 phase;
-    u8 unknown_13;
-};
-struct gTextContext {
-    u8 unknown[176];
-    s16 tile_offset;
-};
-extern struct gTextContext gTextContext;
+extern void DrawFrontSprite(const void *image, s32 x, s32 y, s32 object_mode, s32 mosaic,
+                      s32 color_mode, s32 flip_x, s32 flip_y, s32 tile, s32 priority,
+                      s32 palette);
+extern void DrawFrontSpritePlain(const void *image, s32 x, s32 y, s32 tile, s32 priority,
+                            s32 palette);
 extern const u8 gScrollArrowImage[];
-extern u32 GetListHeight(const u8 *);
-extern void DrawFrontSpritePlain(const u8 *, u32, u32, u32, u32, u32);
-extern void DrawFrontSprite(const u8 *, u32, u32, u32,
-                                             u32, u32, u32, u32, u32, u32, u32);
+extern u8 GetListHeight(const List *list);
 
-void DrawScrollArrows(struct SelectionBlinkWidget *widget)
+void DrawScrollArrows(ListCursor *arrows)
 {
-    if ((widget->flags & 64) == 0) {
-        widget->counter = (widget->counter + 1) & 7;
-        if (widget->counter == 0)
-            widget->blink ^= 1;
+    if ((arrows->flags & LIST_ARROWS_STILL) == 0) {
+        arrows->timer = (arrows->timer + 1) & 7;
+        if (arrows->timer == 0)
+            arrows->row ^= 1;
     }
-    if ((widget->flags & 4) != 0)
-        DrawFrontSpritePlain(gScrollArrowImage, widget->x,
-                                   widget->y - widget->blink,
-                                   gTextContext.tile_offset, 0, 0);
-    if ((widget->flags & 8) != 0) {
-        u16 y = (u8)GetListHeight(widget->data) * 8 + 8 + widget->y;
-        u32 draw_y = y;
-        u32 blink;
-        /* Finish the native truncation before the final blink read. */
-        blink = widget->blink;
-        draw_y += blink;
-        /* Complete Y before preparing the remaining outgoing arguments. */
-        /* The native Y wraps before the fresh blink-byte addition. */
-        DrawFrontSprite(gScrollArrowImage, widget->x,
-                                         draw_y, 0,
-                                         0, 0, 0, 1,
-                                         gTextContext.tile_offset, 0, 0);
+    if (arrows->flags & LIST_CURSOR_MARK)
+        DrawFrontSpritePlain(gScrollArrowImage, arrows->x, arrows->y - arrows->row,
+                        gTextContext.cursor_tile, 0, 0);
+    if (arrows->flags & LIST_CURSOR_RIGHT) {
+        u16 top = GetListHeight(arrows->data) * 8 + 8 + arrows->y;
+        u32 y = top;
+        u32 moved = arrows->row;
+
+        y += moved;
+        DrawFrontSprite(gScrollArrowImage, arrows->x, y, 0, 0, 0, 0, 1,
+                  gTextContext.cursor_tile, 0, 0);
     }
 }

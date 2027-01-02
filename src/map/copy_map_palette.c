@@ -1,72 +1,58 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801A42C.c; SHA256 a426d6f13e91c1b12f4bbb91a506620f410c2594b2609fca6f40daa2ebcefaab; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801A42C.c; SHA256 a426d6f13e91c1b12f4bbb91a506620f410c2594b2609fca6f40daa2ebcefaab; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+/* 0x0801A42C CopyMapPalette */
+#include "game/state.h"
+#include "map/map.h"
+#include "map/map_resource.h"
 
-/* Complete [0x0801A42C, 0x0801A518): 236 bytes, 96 instructions.
- */
-
-typedef struct __attribute__((packed)) {
-    u8 unknown_00[0x0C];
-    u32 offset;
-    u8 unknown_10[0x46];
-    u8 variant;
-    u8 unknown_57;
-} ResourceRecord;
-
-typedef struct __attribute__((packed)) {
-    u8 type;
-    u32 size : 24;
-} ResourceHeader;
-
-typedef struct State0801A42C {
-    u8 unknown_0000[0x2FC2];
-    u8 flags;
-} State0801A42C;
-
-extern u16 gMapGrid;
-extern State0801A42C g_state_02000000;
-extern const ResourceRecord gMapResources[];
-extern const u16 data_08427A04[];
-extern const u16 data_0842CC80[];
-
-extern void LZ77UnCompWram(const void *source, void *destination);
+extern u16 gPaletteBuffer[];
+extern const u16 gPaletteSet1[] __asm__("data_08427A04");
+extern const u16 gPaletteSet2[] __asm__("data_0842CC80");
 extern void CpuSet(const void *source, void *destination, u32 control);
-extern u32 DecompressLz(void *destination, const void *source);
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void DecompressLz(void *destination, const void *source);
 
-/* An inlined copy of GetMapPaletteSet (src/0801AE9C.c). */
-static inline u8 inlined_0801AE9C(void)
+struct PaletteHeader {
+    u8 format;              /* 0x10: LZ77 */
+    u32 bytes : 24;
+    u8 colors[0];
+} __attribute__((packed));
+
+enum { PALETTE_LZ77 = 0x10 };
+
+static inline u8 GetPaletteSet(void)
 {
-    u8 mode = g_state_02000000.flags & 3;
+    u8 option = gGame.settings.color_mode;
 
-    if (mode == 2)
+    if (gGame.settings.color_mode == 2)
         return 1;
-    if (mode == 1)
+    if (gGame.settings.color_mode == 1)
         return 2;
     return 0;
 }
 
-void CopyMapPalette(s16 index, void *destination)
+/* map: from 0, -1: the selected one. */
+void CopyMapPalette(s16 map, void *destination)
 {
-    u8 mode;
+    u8 set;
 
-    if (index == -1)
-        index = gMapGrid;
+    if (map == -1)
+        map = gMapGrid.map;
+    set = GetPaletteSet();
+    if (set == 0) {
+        const struct PaletteHeader *header = (const struct PaletteHeader *)
+            ((const u8 *)gMapResources + gMapResources[map].palette);
+        const void *colors = header + 1;
 
-    mode = inlined_0801AE9C();
-
-    if (mode == 0) {
-        const ResourceHeader *header = (const ResourceHeader *)
-            ((const u8 *)gMapResources + gMapResources[index].offset);
-        const void *payload = header + 1;
-
-        if (header->type == 0x10)
+        if (header->format == PALETTE_LZ77)
             LZ77UnCompWram(header, destination);
         else
-            CpuSet(payload, destination, (header->size >> 1) & 0x1FFFFF);
+            CpuSet(colors, destination, (header->bytes >> 1) & 0x1FFFFF);
     } else {
-        u8 variant = gMapResources[index].variant;
+        u8 number = gMapResources[map].other_palette;
 
-        if (mode == 1)
-            DecompressLz(destination, (const u8 *)data_08427A04 + data_08427A04[variant]);
+        if (set == 1)
+            DecompressLz(destination, (const u8 *)gPaletteSet1 + gPaletteSet1[number]);
         else
-            DecompressLz(destination, (const u8 *)data_0842CC80 + data_0842CC80[variant]);
+            DecompressLz(destination, (const u8 *)gPaletteSet2 + gPaletteSet2[number]);
     }
 }

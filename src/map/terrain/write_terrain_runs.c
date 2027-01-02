@@ -5,50 +5,57 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801F098 WriteTerrainRuns */
+#include "map/map_runs.h"
 
 extern u8 gMapCells[];
 
-static inline u16 read_u16(const u8 *data)
+static inline u16 ReadHalfword(const u8 *data)
 {
     return data[0] | (data[1] << 8);
 }
 
-static inline s32 take_byte(const u8 **stream)
+static inline s32 TakeByte(const u8 **data)
 {
-    s32 value = **stream;
-    (*stream)++;
+    s32 value = **data;
+
+    (*data)++;
     return value;
 }
 
-void WriteTerrainRuns(const u8 *data, const u16 *lookup)
+/* dictionary 0: the values themselves. */
+void WriteTerrainRuns(const u8 *runs, const u16 *dictionary)
 {
     u8 *base = gMapCells;
 
     do {
-        u16 offset = read_u16(data);
+        u16 offset = ReadHalfword(runs);
         u16 *destination = (u16 *)(base + offset);
         s16 i;
-        data += 2;
 
-        if (lookup) {
-            s16 count = take_byte(&data);
+        runs += 2;
+        if (dictionary) {
+            s16 count = TakeByte(&runs);
+
             i = 0;
             if (i < count) {
                 do {
-                    u8 index = take_byte(&data);
-                    *destination++ = lookup[index];
+                    u8 index = TakeByte(&runs);
+
+                    *destination++ = dictionary[index];
                     i++;
                 } while (i < count);
             }
         } else {
-            u16 count = read_u16(data);
-            data += 2;
-            for (i = 0; i < count / 2; i++) {
-                u16 value = read_u16(data);
-                data += 2;
+            u16 bytes = ReadHalfword(runs);
+
+            runs += 2;
+            for (i = 0; i < bytes / 2; i++) {
+                u16 value = ReadHalfword(runs);
+
+                runs += 2;
                 *destination++ = value;
             }
         }
-    } while (data[0] | data[1]);
+    } while (runs[0] | runs[1]);
 }

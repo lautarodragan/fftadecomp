@@ -5,34 +5,24 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801ADA4 RemoveMapAnimations */
+#include "map/map.h"
 
-/* 0x0801ADA4..0x0801ADE0: 60 bytes. */
-typedef struct {
-    u8 unknown_00[0xA0];
-    u8 *primary;
-    u8 unknown_A4[0xB4];
-    u8 *objects[4];
-} ObjectGroup;
-
-extern ObjectGroup gMapView;
-extern void func_08020F64(u8 *object);
+extern void RemoveAnimation(void *animation) __asm__("func_08020F64");
 
 void RemoveMapAnimations(void)
 {
-    ObjectGroup *group = &gMapView;
-    u8 **objects;
-    u8 index;
+    MapView *view = &gMapView;
+    void **animations;
+    u8 i;
 
-    if (group->primary != 0) {
-        func_08020F64(group->primary);
-    }
-    index = 0;
-    objects = group->objects;
+    if (view->first_animation != 0)
+        RemoveAnimation(view->first_animation);
+    i = 0;
+    animations = view->animations;
     do {
-        if (objects[index] != 0) {
-            func_08020F64(objects[index]);
-        }
-        index++;
-    } while (index < 4);
+        if (animations[i] != 0)
+            RemoveAnimation(animations[i]);
+        i++;
+    } while (i < 4);
 }

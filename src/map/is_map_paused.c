@@ -6,16 +6,9 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801AE8C IsMapPaused */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x2C];
-    u16 flags;
-} State0801AE8C;
-
-extern State0801AE8C gMapView;
-
-/* Complete [0x0801AE8C, 0x0801AE9C): 16 bytes, 6 instructions. */
 u32 IsMapPaused(void)
 {
     return (gMapView.flags >> 12) & 1;

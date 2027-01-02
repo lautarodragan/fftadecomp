@@ -6,32 +6,20 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E098 SetMapTilemapSize */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[4];
-    u8 field_04;
-    u8 unknown_05;
-    u16 field_06;
-    u16 field_08;
-    u16 field_0A;
-    u16 field_0C;
-    u16 field_0E;
-} State0801E098;
+extern const u16 gTilemapWidths[];
+extern const u16 gTilemapHeights[];
+extern const u16 gTilemapBytes[];
 
-extern State0801E098 gMapView;
-extern u16 gTilemapWidths[];
-extern u16 gTilemapHeights[];
-extern u16 gTilemapBytes[];
-
-/* Target 0801E098..0801E0DC: 68 bytes.
- */
-void SetMapTilemapSize(u8 index)
+/* size: as in the control register of a background, 0 to 3. */
+void SetMapTilemapSize(u8 size)
 {
-    gMapView.field_04 = index;
-    gMapView.field_08 = gTilemapWidths[index];
-    gMapView.field_0A = gTilemapHeights[index];
-    gMapView.field_06 = gTilemapBytes[index];
-    gMapView.field_0C = (gMapView.field_08 - 240) >> 1;
-    gMapView.field_0E = (gMapView.field_0A - 160) >> 1;
+    gMapView.tilemap_size = size;
+    gMapView.tilemap_width = gTilemapWidths[size];
+    gMapView.tilemap_height = gTilemapHeights[size];
+    gMapView.tilemap_bytes = gTilemapBytes[size];
+    gMapView.margin_x = (gMapView.tilemap_width - 240) >> 1;
+    gMapView.margin_y = (gMapView.tilemap_height - 160) >> 1;
 }

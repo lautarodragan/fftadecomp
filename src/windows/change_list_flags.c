@@ -1,12 +1,17 @@
 /* 0x080175E0 ChangeListFlags */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct SelectionFlags { u8 unknown_00[16]; u16 flags; };
-void ChangeListFlags(struct SelectionFlags *selection, u8 operation, u16 mask)
+#include "windows/window.h"
+
+enum ListFlagOperation {
+    LIST_FLAGS_SET = 0,
+    LIST_FLAGS_ADD = 1,
+    LIST_FLAGS_REMOVE = 2,
+};
+
+void ChangeListFlags(List *list, u8 operation, u16 flags)
 {
     switch (operation) {
-    case 0: selection->flags = mask; break;
-    case 1: selection->flags |= mask; break;
-    case 2: selection->flags &= ~mask; break;
+    case LIST_FLAGS_SET: list->flags = flags; break;
+    case LIST_FLAGS_ADD: list->flags |= flags; break;
+    case LIST_FLAGS_REMOVE: list->flags &= ~flags; break;
     }
 }

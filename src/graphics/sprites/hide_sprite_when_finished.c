@@ -1,10 +1,7 @@
 /* 0x08011198 HideSpriteWhenFinished */
-#include "engine/tasks/task_tree.h"
-struct DefinitionFlagsPrefix {
-    u8 unknown0[20];
-    u16 flags;
-};
-void HideSpriteWhenFinished(struct DefinitionFlagsPrefix *resource)
+#include "graphics/sprite.h"
+
+void HideSpriteWhenFinished(Sprite *sprite)
 {
-    resource->flags |= 0x100;
+    sprite->flags |= SPRITE_HIDE_AT_END;
 }

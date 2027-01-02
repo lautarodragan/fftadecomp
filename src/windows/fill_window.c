@@ -1,14 +1,10 @@
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08016560.c; SHA256 d0ea539ca135207478478ceb8ed532bbc78580de831a7ba3cd0e25324141d80c; upstream contributors; original notices retained; no additional license grant inferred. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08016560.c; SHA256 d0ea539ca135207478478ceb8ed532bbc78580de831a7ba3cd0e25324141d80c; upstream contributors; original notices retained; no additional license grant inferred. */
+/* 0x08016560 FillWindow */
+#include "windows/window.h"
 
-/* 0x08016560 .. 0x080165C4: 100 bytes.
- * Fill rows 2 .. height - 2 of a buffer of stride-tile rows: width cells
- * per row, each fill_tile + (palette << 12).  Nothing is drawn unless
- * width >= 2 and height >= 4; flags is not read. */
-void FillWindow(void *destination, u8 width, u8 height, u16 flags,
-                   u8 stride, u16 fill_tile, u8 palette);
-
-void FillWindow(void *destination, u8 width, u8 height, u16 flags,
-                   u8 stride, u16 fill_tile, u8 palette)
+/* The rows below the two of the upper border, without the lower one. */
+void FillWindow(void *tilemap, u8 width, u8 height, u16 flags,
+                u8 stride, u16 inner_tile, u8 palette)
 {
     u16 *buffer;
     u16 tile;
@@ -20,11 +16,11 @@ void FillWindow(void *destination, u8 width, u8 height, u16 flags,
     if (width < 2 || height < 4)
         return;
 
-    buffer = destination;
+    buffer = tilemap;
     columns = width;
     buffer += stride * 2;
     rows = height - 3;
-    tile = fill_tile + (palette << 12);
+    tile = inner_tile + (palette << 12);
     for (row = rows; row != 0; row--) {
         for (x = 0; x < columns; x++)
             buffer[x] = tile;

@@ -1,12 +1,11 @@
 /* 0x08016210 InitializeMenuListForWindow */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct ManagedControllerExtent { u8 unknown_00[18]; u8 extent_x, extent_y; };
-extern void InitializeMenuList(struct ManagedControllerExtent *, void *,
-                                         unsigned int, unsigned int, unsigned int, unsigned int);
-void InitializeMenuListForWindow(struct ManagedControllerExtent *controller, void *buffer,
-                              u16 first_value, u16 second_value)
+#include "windows/window.h"
+
+extern void InitializeMenuList(Menu *menu, u16 *own_tilemap, u8 window_width, u8 window_height,
+                               u16 tile, u16 row_count);
+
+void InitializeMenuListForWindow(Menu *menu, u16 *own_tilemap, u16 tile, u16 row_count)
 {
-    InitializeMenuList(controller, buffer, controller->extent_x,
-                                   controller->extent_y, first_value, second_value);
+    InitializeMenuList(menu, own_tilemap, menu->window.width, menu->window.height, tile,
+                       row_count);
 }

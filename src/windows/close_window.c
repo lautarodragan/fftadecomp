@@ -1,15 +1,11 @@
 /* 0x08017508 CloseWindow */
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct SelectionControlView {
-    u8 unknown[31];
-    u8 mode;
-};
-extern void StartWindowClosing(struct SelectionControlView *control);
+#include "windows/window.h"
 
-void CloseWindow(struct SelectionControlView *control, u32 mode);
-void CloseWindow(struct SelectionControlView *control, u32 mode)
+extern void StartWindowClosing(Window *window);
+
+/* Then pass UpdateWindow to StartVBlankJob. */
+void CloseWindow(Window *window, u32 motion)
 {
-    control->mode = mode;
-    StartWindowClosing(control);
+    window->motion = motion;
+    StartWindowClosing(window);
 }

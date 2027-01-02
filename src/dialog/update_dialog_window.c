@@ -5,13 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08011EA4 UpdateDialogWindow */
+#include "dialog/dialog.h"
 
-extern u8 *gDialog;
-extern u8 UpdateWindow(u8 *region);
-
-/* 08011EA4..08011EBC: 24 bytes. */
 u8 UpdateDialogWindow(void)
 {
-    return UpdateWindow(gDialog + 0x44);
+    return UpdateWindow(&gDialog->window);
 }

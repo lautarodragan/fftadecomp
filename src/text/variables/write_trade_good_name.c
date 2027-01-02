@@ -5,30 +5,21 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/content_text.h"
+/* 0x08018D4C WriteTradeGoodName */
+#include "text/text_variables.h"
 
-typedef struct NameSelection {
-    u8 unknown_00[0x0E];
-    u16 table_index;
-} NameSelection;
-
-typedef struct NameRecord {
-    u8 category;
-    u8 text_index;
+typedef struct TradeGood {
+    u8 icon;
+    u8 name;
     u8 unknown_02[2];
-} NameRecord;
+} TradeGood;
 
-extern NameSelection gTextContext;
-extern const NameRecord data_08528968[];
-extern const u8 *const g_table_085567F0[];
-extern u16 CopyText(u8 *destination, const u8 *source);
+extern const TradeGood gTradeGoods[] __asm__("data_08528968");
 
-/* 08018D4C..08018D80: 52 bytes, 17 instructions. */
-u32 WriteTradeGoodName(u8 *destination)
+u32 WriteTradeGoodName(u8 *output)
 {
-    const NameRecord *entry = data_08528968 + gTextContext.table_index;
+    const TradeGood *good = gTradeGoods + gTextContext.number_0e;
 
-    CopyText(destination, g_table_085567F0[entry->text_index + 0x2AF]);
+    CopyText(output, gWords[good->name + WORD_FIRST_TRADE_GOOD]);
     return 0;
 }

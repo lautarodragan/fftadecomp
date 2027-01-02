@@ -1,4 +1,3 @@
-#include "text/selection_formatters.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801984C.c
@@ -6,55 +5,40 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x0801984C WriteForgedWeaponElements */
+#include "text/text_variables.h"
+#include "text/forged_weapon.h"
 
-/* 0x0801984C..0x080198D4: 136 bytes. */
-typedef struct {
-    u8 unknown_00[4];
-    u8 selection[2];
-} SelectedFlagTextStateView;
+extern const u8 *const gElementWords[] __asm__("data_08391850");
 
-typedef struct {
-    u8 unknown_00[7];
-    u8 flags;
-    u8 unknown_08[8];
-} TextFlagRecordView;
+enum { ELEMENTS = 8, WORD_SEPARATOR = 8 };
 
-extern SelectedFlagTextStateView *gTextContext;
-extern const TextFlagRecordView TextFlagRecords[] __asm__("g_table_08521214");
-extern const u8 *const FlagTextPointers[] __asm__("data_08391850");
-extern u16 CopyText(u8 *, const u8 *);
-
-/* Flag meanings and the selection-record owner remain unresolved. */
-enum { FIRST_FLAG_TEXT_SELECTION_CODE = 0x49,
-       FLAG_TEXT_BIT_COUNT = 8, FLAG_TEXT_SEPARATOR_INDEX = 8 };
-
-static inline u8 SelectFlagTextSlot(u8 code)
+static inline u8 GetWeaponOfCode(u8 code)
 {
-    return code != FIRST_FLAG_TEXT_SELECTION_CODE;
+    return code != 0x49;
 }
 
-
-int WriteForgedWeaponElements(u8 *destination, u8 code)
+/* The words of the elements with a separator between them. */
+int WriteForgedWeaponElements(u8 *output, u8 code)
 {
-    const SelectedFlagTextStateView *state = gTextContext;
-    u8 *cursor = destination;
-    u8 slot = SelectFlagTextSlot(code);
-    const u8 *selections = state->selection;
-    u8 selection = selections[slot];
+    const struct ForgedWeapons *weapons = gForgedWeapons;
+    u8 *cursor = output;
+    u8 which = GetWeaponOfCode(code);
+    const u8 *items = weapons->items;
+    u8 item = items[which];
 
-    if (selection) {
-        const TextFlagRecordView *entry = &TextFlagRecords[selection];
+    if (item) {
+        const MissionItem *weapon = &gMissionItems[item];
 
-        if (entry->flags) {
-            int index = 0;
-            const u8 *const *strings = FlagTextPointers;
-            const u8 *const *text = strings;
+        if (weapon->elements) {
+            int i = 0;
+            const u8 *const *words = gElementWords;
+            const u8 *const *word = words;
 
-            for (; index < FLAG_TEXT_BIT_COUNT; text++, index++) {
-                if ((entry->flags >> index) & 1) {
-                    cursor += CopyText(cursor, *text);
-                    cursor += CopyText(cursor, strings[FLAG_TEXT_SEPARATOR_INDEX]);
+            for (; i < ELEMENTS; word++, i++) {
+                if ((weapon->elements >> i) & 1) {
+                    cursor += CopyText(cursor, *word);
+                    cursor += CopyText(cursor, words[WORD_SEPARATOR]);
                 }
             }
             cursor[-2] = 0;

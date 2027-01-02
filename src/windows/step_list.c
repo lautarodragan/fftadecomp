@@ -1,21 +1,16 @@
 /* 0x0801784C StepList */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-typedef signed int s32;
-typedef struct NativeWindowScrollPrefix {
-    u8 opaque00[26];
-    u16 row_offset;
-} NativeWindowScrollPrefix;
-extern u32 CanScrollList(NativeWindowScrollPrefix *,u32);
-s32 StepList(NativeWindowScrollPrefix *,u32);
-s32 StepList(NativeWindowScrollPrefix *window, u32 input_mask)
+#include "windows/window.h"
+
+/* Returns the first visible line, two for each row, or -1 when the list cannot move. */
+s32 StepList(List *list, u32 key_arg)
 {
-    u16 mask = input_mask;
-    if (!(u8)CanScrollList(window, mask))
+    u16 key = key_arg;
+
+    if (!CanScrollList(list, key))
         return -1;
-    if (mask == 128)
-        window->row_offset++;
+    if (key == KEY_DOWN)
+        list->top_row++;
     else
-        window->row_offset--;
-    return (s16)(window->row_offset * 2);
+        list->top_row--;
+    return (s16)(list->top_row * 2);
 }

@@ -13,6 +13,8 @@ remain as links to those topics. You do not need to read every document.
 | Build completed sources and check one final ROM | [Build guide](build-completed-sources.md) |
 | Name or rename something; find what a name was called before | [Names](naming.md), [plan](naming-plan.md) |
 | How the laws work | [Laws](laws.md) |
+| Texts, dialogs, windows; show a message from a mod | [Text](text.md) |
+| Cells, coordinates, camera and marks of the battle map | [Battle map](battle-map.md) |
 | What runs every frame: tasks, keys, game flags, fades, sound | [Engine](engine.md) |
 | How saves work | [Saves](saves.md) |
 | Make or build a mod | [Modding](modding.md) |

@@ -6,15 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08011188 RemoveSpriteWhenFinished */
+#include "graphics/sprite.h"
 
-struct State08011188 {
-    u8 unknown_00[0x14];
-    u16 flags;
-};
-
-/* Complete [0x08011188, 0x08011196): 14 bytes, 7 instructions. */
-void RemoveSpriteWhenFinished(struct State08011188 *state)
+void RemoveSpriteWhenFinished(Sprite *sprite)
 {
-    state->flags |= 0x200;
+    sprite->flags |= SPRITE_REMOVE_AT_END;
 }

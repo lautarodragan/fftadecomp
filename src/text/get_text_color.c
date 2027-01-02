@@ -5,23 +5,14 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
+/* 0x08013794 GetTextColor */
+#include "game/state.h"
 
-enum { TEXT_STYLE_COLORS_PER_GROUP = 4 };
-
-typedef struct {
-    u8 unknown_0000[0x2FC2];
-    u8 palette_group : 2;
-    u8 unknown_2FC2 : 6;
-} TextPaletteGroupStateView;
-
-extern TextPaletteGroupStateView TextPaletteState __asm__("g_state_02000000");
+/* Four for each colour mode. */
 extern const u16 gTextColors[];
 
-/* 08013794..080137C0: 44 bytes, 16 instructions. */
-u16 GetTextColor(u8 style);
-
-u16 GetTextColor(u8 style)
+/* color: 1 to 4. */
+u16 GetTextColor(u8 color)
 {
-    return gTextColors[(u16)(TextPaletteState.palette_group * TEXT_STYLE_COLORS_PER_GROUP + style - 1)];
+    return gTextColors[(u16)(gGame.settings.color_mode * 4 + color - 1)];
 }

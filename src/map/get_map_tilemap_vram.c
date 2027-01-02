@@ -6,21 +6,12 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  * Local adaptation: hex dump removed from a comment.
  */
-/* Target (32 bytes).
- */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801E6B4 GetMapTilemapVram */
+#include "map/map.h"
 
-struct StateWordSelection {
-    u32 unknown_00[5];
-    u32 value_14;
-    u32 value_18;
-};
-
-extern struct StateWordSelection gMapView;
-
-u32 GetMapTilemapVram(u8 selector)
+void *GetMapTilemapVram(u8 back)
 {
-    if (selector)
-        return gMapView.value_18;
-    return gMapView.value_14;
+    if (back)
+        return gMapView.back_vram;
+    return gMapView.front_vram;
 }

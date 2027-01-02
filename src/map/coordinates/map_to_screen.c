@@ -1,23 +1,16 @@
 /* 0x0801C960 MapToScreen */
-#include "engine/tasks/task_tree.h"
-typedef signed short s16;
-typedef signed int s32;
-struct RelativeCoordinateState {
-    u8 unknown_00[36];
-    u16 x;
-    u16 y;
-};
-extern struct RelativeCoordinateState gMapView;
-void MapToScreen(s32 x, s32 y, u16 *out_x, u16 *out_y)
+#include "map/map.h"
+
+void MapToScreen(s32 map_x, s32 map_y, u16 *screen_x, u16 *screen_y)
 {
-    u16 current_x = gMapView.x;
-    s32 signed_x = (s16)x;
-    /* The native signed working value is consumed after its current-X sample. */
-    *out_x = signed_x - current_x;
+    u16 camera_x = gMapView.camera_x;
+    s32 x = (s16)map_x;
+
+    *screen_x = x - camera_x;
     {
-        u16 current_y = gMapView.y;
-        s32 signed_y = (s16)y;
-        /* Preserve the second narrowing after the alias-visible first store. */
-        *out_y = signed_y - current_y;
+        u16 camera_y = gMapView.camera_y;
+        s32 y = (s16)map_y;
+
+        *screen_y = y - camera_y;
     }
 }

@@ -1,36 +1,11 @@
-/* Complete target [0x0801799C, 0x08017A90), 244 bytes, 115 instructions
- * (literal pool 0x00000FFF, 0x001FFFFF at 0x08017A88).
- *
- * Recolours two rows of a tile region and copies them out.  The source row is
- * (field_1A + row) * 2 wrapped by rows * 2 through __modsi3 (signed
- * remainder); the destination row is row * 2.  A 0xFF palette selects the
- * region's own; `flags & 2` and `flags & 4` trim two columns from the left and
- * the right.  Each entry from start to end gets `palette << 12` as its top
- * nibble, then the span is copied with the 16-bit CpuSet (CpuSet).
- */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801799C.c; SHA256 0d2b34f68e576bcf2a468b147489624c50190bf7a0a66051182e2621c4df7c83; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+/* 0x0801799C ColorListRow */
+#include "windows/window.h"
 
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801799C.c; SHA256 0d2b34f68e576bcf2a468b147489624c50190bf7a0a66051182e2621c4df7c83; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
+void CpuSet(const void *source, void *destination, u32 control) __asm__("CpuSet");
 
-typedef struct {
-    u8   unknown_00[0x08];
-    u16 *destination;
-    u16 *tiles;
-    u16  flags;
-    u8   unknown_12[0x03];
-    u8   stride;
-    u8   unknown_16;
-    u8   rows;
-    u8   unknown_18[0x02];
-    u16  field_1A;
-    u8   unknown_1C[0x02];
-    u8   field_1E;
-    u8   palette;
-} State0801799C;
-
-s32 __modsi3(s32 numerator, s32 denominator);
-void CpuSet(const void *source, void *destination, u32 control);
-
-void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
+/* palette 0xFF: the one of the list. */
+void ColorListRow(List *list, s8 row, u8 palette, u8 width)
 {
     u16 *row_tiles;
     u16 *copy;
@@ -41,16 +16,16 @@ void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
     int i;
     int j;
 
-    stride = state->stride;
-    row_tiles = state->tiles
-        + (u16)__modsi3((u16)((state->field_1A + row) << 1), state->rows << 1) * stride;
-    copy = state->destination + (row << 1) * state->field_1E;
+    stride = list->inner_width;
+    row_tiles = list->tilemap
+        + (u16)((u16)((list->top_row + row) << 1) % (list->stored_rows << 1)) * stride;
+    copy = list->screen + (row << 1) * list->stride;
 
     if (palette == 0xFF)
-        palette = state->palette;
+        palette = list->palette;
 
-    start = (state->flags & 2) ? 2 : 0;
-    if (state->flags & 4)
+    start = (list->flags & LIST_LEFT_ICON) ? 2 : 0;
+    if (list->flags & LIST_RIGHT_ICON)
         end = width - 2;
     else
         end = width;
@@ -66,7 +41,7 @@ void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
         for (j = start; j < end; j++)
             row_tiles[j] = (row_tiles[j] & 0xFFF) | (palette << 12);
         CpuSet(row_tiles + start, copy + start, (size / 2) & 0x1FFFFF);
-        row_tiles += state->stride;
-        copy += state->field_1E;
+        row_tiles += list->inner_width;
+        copy += list->stride;
     }
 }

@@ -5,23 +5,17 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801AE9C GetMapPaletteSet */
+#include "game/state.h"
 
-typedef struct State0801AE9C {
-    u8 unknown_0000[0x2FC2];
-    u8 flags;
-} State0801AE9C;
-
-extern State0801AE9C g_state_02000000;
-
-/* Complete [0x0801AE9C, 0x0801AECA): 46 bytes, 18 instructions. */
+/* 0: the palette of the map itself. 1 and 2: from two other tables. */
 u32 GetMapPaletteSet(void)
 {
-    u8 mode = g_state_02000000.flags & 3;
+    u8 option = gGame.settings.color_mode;
 
-    if (mode == 2)
+    if (gGame.settings.color_mode == 2)
         return 1;
-    if (mode == 1)
+    if (gGame.settings.color_mode == 1)
         return 2;
     return 0;
 }

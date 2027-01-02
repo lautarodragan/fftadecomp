@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801B73C FillMapRectangle */
+#include "map/map.h"
 
-/* 0801B73C..0801B796: 90 bytes. */
-struct Rectangle {
+struct TileRectangle {
     u8 left;
     u8 unknown_01;
     u8 top;
@@ -18,19 +18,18 @@ struct Rectangle {
 };
 
 struct TileMap {
-    u16 tiles[64 * 64];
+    u16 tiles[MAP_TILES * MAP_TILES];
 };
 
-extern u16 *GetMapTilemap(u8 layer);
-
-void FillMapRectangle(const struct Rectangle *rectangle, u8 layer, u16 tile)
+/* Only in RAM; then RequestMapRedraw. */
+void FillMapRectangle(const struct TileRectangle *rectangle, u8 back, u16 tile)
 {
-    struct TileMap *map = (struct TileMap *)GetMapTilemap(layer);
+    struct TileMap *map = GetMapTilemap(back);
     u8 y;
     u8 x;
 
-    for (y = rectangle->top; y < rectangle->bottom && y < 64; y++) {
-        for (x = rectangle->left; x < rectangle->right && x < 64; x++)
-            map->tiles[y * 64 + x] = tile;
+    for (y = rectangle->top; y < rectangle->bottom && y < MAP_TILES; y++) {
+        for (x = rectangle->left; x < rectangle->right && x < MAP_TILES; x++)
+            map->tiles[y * MAP_TILES + x] = tile;
     }
 }

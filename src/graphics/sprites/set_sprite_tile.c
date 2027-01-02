@@ -1,9 +1,7 @@
 /* 0x08011150 SetSpriteTile */
-typedef unsigned char u8;
-typedef signed short s16;
-struct HandleHalfword44 { u8 unknown00[44]; s16 value44; };
-/* The halfword role is tentative; preserve the physical store and truncation. */
-void SetSpriteTile(struct HandleHalfword44 *handle, int value)
+#include "graphics/sprite.h"
+
+void SetSpriteTile(Sprite *sprite, int tile)
 {
-    handle->value44 = value;
+    sprite->attributes.tile = tile;
 }

@@ -1,76 +1,94 @@
 /* 0x080182CC SetUpDialogKindForChange */
-/* Method-local interface declarations from the frozen build. */
-#include "ffta/unsigned_types.h"
-struct MenuContext { u8 unknown00[22]; u16 mask22,mask24; u8 unknown1a[14]; u8 flags40; };
-struct MissionRecordIdPrefix { u32 mission_id:10; u32 unknown_high:6; } __attribute__((packed));
-typedef char MissionIdPrefixSize[sizeof(struct MissionRecordIdPrefix)==2?1:-1];
-struct MissionMenuRuntime { const struct MissionRecordIdPrefix *record; u8 unknown04[8]; u16 mission_id; u8 unknown0e[4]; u8 mode; u8 unknown13[161]; u8 available; };
-struct SceneFlags {u8 unknown00[0x2fc0];u8 mode_flags;};
-typedef char RuntimeModeOffset[(u32)&((struct MissionMenuRuntime*)0)->mode==18?1:-1];
-typedef char RuntimeAvailableOffset[(u32)&((struct MissionMenuRuntime*)0)->available==180?1:-1];
-typedef char MenuFlagsOffset[(u32)&((struct MenuContext*)0)->flags40==40?1:-1];
-extern const u8 *const gDialogTexts[];
-extern struct MissionMenuRuntime gTextContext;
-extern struct SceneFlags gSceneFlags;
-extern u32 GetMissionProperty(u16,u8);
-extern u32 ReadSaveByte(u16);
-extern u32 CanUseCurrentContent(u8);
+#include "dialog/dialog.h"
+#include "game/state.h"
+#include "text/text_context.h"
 
-const u8 *SetUpDialogKindForChange(struct MenuContext *menu,u8 kind,u16 *option);
-const u8 *SetUpDialogKindForChange(struct MenuContext *menu,u8 kind,u16 *option)
+extern const u8 *const gDialogTexts[];
+extern u32 GetMissionProperty(u16 mission, u8 property) __asm__("func_080CE4DC");
+extern u8 ReadSaveByte(u16 index);
+/* Without a judge, as in a jagd, a unit that is knocked out is lost. */
+extern u8 HasNoJudge(u8 in_battle) __asm__("CanUseCurrentContent");
+
+enum { MISSION_PROPERTY_TYPE = 2, MISSION_TYPE_DISPATCH = 3, SAVE_BYTE_LINK_BATTLE = 13 };
+
+/* The part of SetUpDialogKind that a new text in the same window needs. */
+const u8 *SetUpDialogKindForChange(Dialog *dialog, u8 kind, u16 *entry)
 {
-    const u8 *text=gDialogTexts[kind];
-    switch(kind) {
-    case 1: case 2:
-        menu->mask22=0x1000;
-        menu->mask24=0x8000;
+    const u8 *table = gDialogTexts[kind];
+
+    switch (kind) {
+    case DIALOG_MESSAGE:
+    case DIALOG_BATTLE_MESSAGE:
+        dialog->speed = DIALOG_SPEED_FAST;
+        dialog->time = DIALOG_TIME_MAX;
         break;
-    case 9: {
+    case DIALOG_MISSION_PAGE: {
         u16 mission;
-        menu->mask22=0x1000;
-        menu->mask24=0x8000;
-        if (gTextContext.record)
-            mission=gTextContext.record->mission_id;
-        else mission=gTextContext.mission_id;
-        if (GetMissionProperty(mission,2)==3) {
-            switch(*option) {
-            case 1: *option=10; break;
-            case 2: *option=11; break;
+        u32 in_link_battle;
+
+        dialog->speed = DIALOG_SPEED_FAST;
+        dialog->time = DIALOG_TIME_MAX;
+        if (gTextContext.subject.mission != 0)
+            mission = gTextContext.subject.mission->mission;
+        else
+            mission = gTextContext.number_0c;
+        if (GetMissionProperty(mission, MISSION_PROPERTY_TYPE) == MISSION_TYPE_DISPATCH) {
+            switch (*entry) {
+            case 1:
+                *entry = 10;
+                break;
+            case 2:
+                *entry = 11;
+                break;
             }
         }
-        if (gTextContext.mode==4) {
-            u32 alternate=(u8)ReadSaveByte(13)==1;
-            switch(*option) {
+        if (gTextContext.mode == 4) {
+            in_link_battle = (ReadSaveByte(SAVE_BYTE_LINK_BATTLE) == 1);
+            switch (*entry) {
             case 0:
-                if (gTextContext.available) {
-                    if ((u8)CanUseCurrentContent(1)) *option=15;
-                    else *option=13;
+                if (gTextContext.use_script_text != 0) {
+                    if (HasNoJudge(1) != 0)
+                        *entry = 15;
+                    else
+                        *entry = 13;
                 }
                 break;
             case 3:
-                if (!alternate) *option=12;
-                else *option=16;
+                if (in_link_battle == 0)
+                    *entry = 12;
+                else
+                    *entry = 16;
                 break;
             case 4:
-                if (!alternate) {
-                    if ((u8)CanUseCurrentContent(1)) *option=15;
-                    else *option=13;
+                if (in_link_battle == 0) {
+                    if (HasNoJudge(1) != 0)
+                        *entry = 15;
+                    else
+                        *entry = 13;
                 }
                 break;
             }
         }
         break;
     }
-    case 3: case 4: case 10: case 11: case 12: case 13: case 14: case 15:
-        menu->flags40=0;
-        menu->mask22=0x80;
-        menu->mask24=0x100;
+    case DIALOG_SCENE:
+    case DIALOG_SHOP:
+    case DIALOG_TREASURE:
+    case DIALOG_MISSION_RESULT:
+    case 12:
+    case 13:
+    case 14:
+    case DIALOG_FAREWELL:
+        dialog->silent = 0;
+        dialog->speed = DIALOG_SPEED_NORMAL;
+        dialog->time = DIALOG_GLYPH_TIME;
         break;
-    default: break;
+    default:
+        break;
     }
-    if ((gSceneFlags.mode_flags&24)==8) {
-        menu->mask22=0x1000;
-        menu->mask24=0x8000;
+    if (gGame.settings.message_speed == MESSAGE_SPEED_FAST) {
+        dialog->speed = DIALOG_SPEED_FAST;
+        dialog->time = DIALOG_TIME_MAX;
     }
-    return text;
+    return table;
 }

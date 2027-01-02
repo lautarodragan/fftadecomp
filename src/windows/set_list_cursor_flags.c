@@ -1,35 +1,35 @@
 /* 0x08017D18 SetListCursorFlags */
-#include "ffta/unsigned_types.h"
-typedef struct SelectionRequest {
-    void *unknown;
-    u8 *data;
-    u16 width, height, reset, unknown14;
-    u8 flags, unknown17, phase;
-} SelectionRequest;
-extern u32 GetListCursorX(SelectionRequest *request);
+#include "windows/window.h"
 
-void SetListCursorFlags(SelectionRequest *request, u8 flags);
-void SetListCursorFlags(SelectionRequest *request, u8 flags)
+extern u16 GetListCursorX(const ListCursor *cursor);
+
+enum { FIRST_PHASE_OF_STILL_HAND = 17 };
+
+/* LIST_CURSOR_DRAWN | LIST_CURSOR_ANIMATED: the hand moves. Only drawn: it stands still,
+ * for a menu with another one in front. 0: none. Whether it is a mark, and at the right,
+ * stays as it was. */
+void SetListCursorFlags(ListCursor *cursor, u8 flags)
 {
-    u32 old_kind = request->flags & 6;
-    u8 old_eight = request->flags & 8;
-    request->flags = flags;
-    if (!(old_kind & flags) && request->data) {
-        if ((flags & 1) && (old_eight & 8))
-            request->flags = flags | 8;
-        if ((old_kind & 4) || (flags & 4)) {
-            request->phase = 0;
-            request->reset = 0;
+    u32 old_kind = cursor->flags & (LIST_CURSOR_ANIMATED | LIST_CURSOR_MARK);
+    u8 was_right = cursor->flags & LIST_CURSOR_RIGHT;
+
+    cursor->flags = flags;
+    if (!(old_kind & flags) && cursor->data) {
+        if ((flags & LIST_CURSOR_DRAWN) && (was_right & LIST_CURSOR_RIGHT))
+            cursor->flags = flags | LIST_CURSOR_RIGHT;
+        if ((old_kind & LIST_CURSOR_MARK) || (flags & LIST_CURSOR_MARK)) {
+            cursor->phase = 0;
+            cursor->timer = 0;
         } else {
-            request->width = GetListCursorX(request) + 8;
-            request->height = request->data[20] * 8 + 4;
-            request->phase = 17;
+            cursor->x = GetListCursorX(cursor) + 8;
+            cursor->y = ((List *)cursor->data)->y * 8 + 4;
+            cursor->phase = FIRST_PHASE_OF_STILL_HAND;
         }
     }
-    if (request->flags & 1) {
-        if (old_kind & 4)
-            request->flags |= 4;
-        if (old_eight)
-            request->flags |= 8;
+    if (cursor->flags & LIST_CURSOR_DRAWN) {
+        if (old_kind & LIST_CURSOR_MARK)
+            cursor->flags |= LIST_CURSOR_MARK;
+        if (was_right)
+            cursor->flags |= LIST_CURSOR_RIGHT;
     }
 }

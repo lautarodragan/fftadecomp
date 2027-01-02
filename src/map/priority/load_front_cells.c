@@ -1,110 +1,61 @@
-/* Complete [0x0801F2EC, 0x0801F438): 332 bytes.  Loads one block into the
- * buffer that GetFrontCells(0) returns.  The block's first byte selects the
- * format: 0x10 is LZ77 data (BIOS LZ77UnCompWram), 1 and 17 name a base
- * block by a 24-bit index into the 88-byte records at 0x08569104 (loaded
- * first, recursively; 0xFFFFFF clears the buffer instead) followed by a
- * patch stream that WriteFrontCellRuns applies (17: LZ77-compressed into
- * 0x02003CB0 first); anything else is a 0x2000-byte raw copy.
- *
- * Pure C.  The byte assemblies follow the sibling LoadMapTilemap
- * (src/map/load_map_tilemap.c, 80% of the opcode skeleton): each
- * partial value is its own statement, so every ORRS lands in the original
- * register.  The base-block load is a macro: written as a static inline
- * function, its index parameter becomes a copied pseudo and the offset
- * assembly comes out with r0/r1 swapped (41 instructions differ). */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+/* 0x0801F2EC LoadFrontCells */
+#include "map/map_runs.h"
+#include "map/map_resource.h"
 
-typedef struct {
-    u8 unknown_00[0x16C];
-    const u8 *source;
-    u32 unknown_170;
-    const u16 *palette;
-} TransferState;
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
 
-/* Byte-aligned little-endian fields; byte 8 starts the block's offset from
- * the table base. */
-typedef struct {
-    u8 unknown_00[8];
-    u8 block_offset[4];
-    u8 unknown_0C[0x4C];
-} BlockRecord;
-
-extern TransferState gMapView;
-extern BlockRecord gMapResources[];
-extern u8 data_02003CB0[];
-extern u8 *GetFrontCells(u32 index);
-void LoadFrontCells(const u8 *block);
-extern void WriteFrontCellRuns(void);
-extern void LZ77UnCompWram(const void *source, void *destination); /* LZ77UnCompWram */
-extern void CpuFastSet(const void *source, void *destination, u32 control); /* CpuFastSet */
-
-/* Little-endian 24-bit index of a base block (bytes 1..3). */
-static inline u32 ReadBaseBlockIndex(const u8 *block)
+static inline u32 ReadMapNumber(const u8 *source)
 {
-    u32 low = block[1];
-    u32 index = block[2];
+    u32 low = source[1];
+    u32 number = source[2];
 
-    index = (index << 8) | low;
-    low = (u32)block[3] << 16;
-    return low | index;
+    number = (number << 8) | low;
+    low = (u32)source[3] << 16;
+    return low | number;
 }
 
-/* The base block lives at the table base plus the record's 32-bit offset. */
-#define LOAD_BASE_BLOCK(index) do {                                  \
-    u32 address = (index);                                          \
-    const u8 *table;                                                \
-    const u8 *record;                                               \
-    u32 low, high;                                                  \
-                                                                    \
-    address *= sizeof(BlockRecord);                                 \
-    table = (const u8 *)gMapResources;                              \
-    address += (u32)table;                                          \
-    record = (const u8 *)address;                                   \
-    low = record[8];                                                \
-    high = record[9];                                               \
-    high = (high << 8) | low;                                       \
-    low = ((u32)record[10] << 16) | high;                           \
-    high = ((u32)record[11] << 24) | low;                           \
-    high += (u32)table;                                             \
-    LoadFrontCells((const u8 *)high);                                \
-} while (0)
-
-void LoadFrontCells(const u8 *block)
+void LoadFrontCells(const u8 *source)
 {
     u8 *buffer = GetFrontCells(0);
     u32 zero;
-    u32 index;
+    u32 map;
 
-    if (block[0] == 0x10) {
-        LZ77UnCompWram(block, buffer);
-    } else if (block[0] == 1) {
-        index = ReadBaseBlockIndex(block);
-        if (index != 0xFFFFFF) {
-            LOAD_BASE_BLOCK(index);
+    if (source[0] == MAP_DATA_LZ77) {
+        LZ77UnCompWram(source, buffer);
+    } else if (source[0] == MAP_DATA_RUNS) {
+        map = ReadMapNumber(source);
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->front_cells;
+
+            LoadFrontCells((const u8 *)gMapResources + offset);
         } else {
             zero = 0;
             CpuFastSet(&zero, buffer, 0x01000800);
         }
-        gMapView.source = block + 4;
-        gMapView.palette = 0;
-        while (gMapView.source != 0)
+        gMapView.front_cell_runs = source + 4;
+        gMapView.front_cell_dictionary = 0;
+        while (gMapView.front_cell_runs != 0)
             WriteFrontCellRuns();
-    } else if (block[0] == 17) {
-        index = ReadBaseBlockIndex(block);
-        if (index != 0xFFFFFF) {
-            LOAD_BASE_BLOCK(index);
+    } else if (source[0] == MAP_DATA_LZ77_RUNS) {
+        map = ReadMapNumber(source);
+        if (map != MAP_RUNS_FROM_NOTHING) {
+            const MapResource *resource = &gMapResources[map];
+            u32 offset = resource->front_cells;
+
+            LoadFrontCells((const u8 *)gMapResources + offset);
         } else {
             zero = 0;
             CpuFastSet(&zero, buffer, 0x01000800);
         }
-        LZ77UnCompWram(block + 4, data_02003CB0);
-        gMapView.source = data_02003CB0;
-        gMapView.palette = 0;
-        while (gMapView.source != 0)
+        LZ77UnCompWram(source + 4, gDecompressionBuffer);
+        gMapView.front_cell_runs = gDecompressionBuffer;
+        gMapView.front_cell_dictionary = 0;
+        while (gMapView.front_cell_runs != 0)
             WriteFrontCellRuns();
     } else {
-        CpuFastSet(block + 4, buffer, 0x800);
+        CpuFastSet(source + 4, buffer, 0x800);
     }
 }

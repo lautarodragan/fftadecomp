@@ -5,101 +5,93 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E710 GetMapPriorityAt */
+#include "map/front_cells.h"
 
-/* 0x0801E710..0x0801E952: 578 target bytes, including literal pool. */
-typedef struct {
-    s16 x;
-    s16 height;
-    s16 z;
-    s16 unknown_06;
-} Position0801E710;
-
-extern u8 gCornerQuery;
-extern Position0801E710 gCellsBehind[3];
-extern Position0801E710 gCellsInFront[3];
-extern u16 *GetFrontCells(int);
 extern u8 GetFrontMapPriority(void);
-extern u8 HasFrontMapLayer(void);
-extern void WorldToMap(int, int, int, s16 *, s16 *, s16 *);
 
-u8 GetMapPriorityAt(u16 x, u16 z, u16 height, u8 minimum, u8 width, u8 depth)
+/* x, y: pixel of the map at the corner of a part of a sprite, with the size as a power of
+ * two in tiles. depth and height: where the sprite stands. */
+u8 GetMapPriorityAt(s16 x, s16 y, s16 depth, u8 height, u8 width_log2, u8 height_log2)
 {
-    u8 result;
-    s16 out_x, out_z, out_height;
-    s16 current_x, current_z;
-    s16 tile_x, tile_z;
+    u8 priority;
+    s16 map_x, map_y, map_depth;
+    s16 block_x, block_y;
+    s16 first_x, first_y;
     s16 row, column;
     u8 columns, rows;
-    u16 (*tiles)[32];
-    u16 tile;
-    u32 px, py, pz;
+    u16 (*blocks)[FRONT_CELL_COLUMNS];
+    u16 cell;
+    u32 cell_column, cell_height, cell_row;
     int i;
-    int dx, dz;
+    int columns_away, rows_away;
     int signed_x;
 
-    tiles = (u16 (*)[32])GetFrontCells(0);
+    blocks = (u16 (*)[FRONT_CELL_COLUMNS])GetFrontCells(0);
     signed_x = (s16)x;
-    tile_x = signed_x >> 4;
-    tile_z = (s16)z >> 3;
-    columns = 1 << (width >> 1);
-    if (width == 0) {
+    first_x = signed_x >> 4;
+    first_y = (s16)y >> 3;
+    columns = 1 << (width_log2 >> 1);
+    if (width_log2 == 0) {
         if ((signed_x & 8) && (signed_x & 7))
             columns++;
     } else if (signed_x & 15) {
         columns++;
     }
-    rows = 1 << depth;
-    if (z & 7)
+    rows = 1 << height_log2;
+    if (y & 7)
         rows++;
-    result = GetFrontMapPriority();
+    priority = GetFrontMapPriority();
     if (!HasFrontMapLayer())
-        return result;
+        return priority;
+
     for (row = 0; row < rows; row++) {
-        current_z = tile_z + row;
+        block_y = first_y + row;
         for (column = 0; column < columns; column++) {
-            current_x = tile_x + column;
-            if ((u16)current_x > 31 || current_z < 0 || current_z > 63)
+            block_x = first_x + column;
+            if ((u16)block_x > FRONT_CELL_COLUMNS - 1 || block_y < 0
+                || block_y > FRONT_CELL_ROWS - 1)
                 continue;
-            tile = tiles[current_z][current_x];
-            if (!tile)
+            cell = blocks[block_y][block_x];
+            if (!cell)
                 continue;
-            px = tile & 31;
-            py = (tile & 0x3e0) >> 5;
-            pz = (tile & 0x7c00) >> 10;
-            WorldToMap(px * 32 + 16, py * 16, pz * 32 + 16,
-                         &out_x, &out_z, &out_height);
-            if (out_height < (s16)height || minimum >= py)
+            cell_column = FRONT_CELL_COLUMN(cell);
+            cell_height = FRONT_CELL_HEIGHT(cell);
+            cell_row = FRONT_CELL_ROW(cell);
+            WorldToMap(cell_column * 32 + 16, cell_height * 16, cell_row * 32 + 16,
+                       (u16 *)&map_x, (u16 *)&map_y, (u16 *)&map_depth);
+            if (map_depth < (s16)depth || height >= cell_height)
                 continue;
             if (gCornerQuery == 0) {
-                if (out_height == (s16)height) {
-                    if (gCellsBehind[2].x != px || gCellsBehind[2].z != pz) {
+                if (map_depth == (s16)depth) {
+                    if (gCellsBehind[2].column != cell_column || gCellsBehind[2].row != cell_row) {
                         for (i = 0; i <= 1; i++) {
-                            dx = gCellsBehind[i].x - px;
-                            if (dx < 0)
-                                dx = -dx;
-                            dz = gCellsBehind[i].z - pz;
-                            if (dz < 0)
-                                dz = -dz;
-                            if (dx + dz <= 1 && gCellsBehind[i].height >= gCellsBehind[2].height)
-                                return result;
+                            columns_away = gCellsBehind[i].column - cell_column;
+                            if (columns_away < 0)
+                                columns_away = -columns_away;
+                            rows_away = gCellsBehind[i].row - cell_row;
+                            if (rows_away < 0)
+                                rows_away = -rows_away;
+                            if (columns_away + rows_away <= 1
+                                && gCellsBehind[i].height >= gCellsBehind[2].height)
+                                return priority;
                         }
                     }
                 }
                 for (i = 0; i <= 2; i++) {
                     if (gCellsInFront[i].height > gCellsBehind[2].height)
-                        goto found;
+                        goto behind;
                 }
                 for (i = 0; i <= 1; i++) {
-                    if (gCellsBehind[i].x == px && gCellsBehind[i].z == pz &&
-                        gCellsBehind[i].height > gCellsBehind[2].height)
-                        return result;
+                    if (gCellsBehind[i].column == cell_column && gCellsBehind[i].row == cell_row
+                        && gCellsBehind[i].height > gCellsBehind[2].height)
+                        return priority;
                 }
             }
-found:
-            result++;
-            return result;
+behind:
+            priority++;
+            return priority;
         }
     }
-    return result;
+    return priority;
 }

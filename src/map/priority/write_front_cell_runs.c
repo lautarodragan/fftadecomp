@@ -5,25 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801EFB0 WriteFrontCellRuns */
+#include "map/map_runs.h"
 
-/* 0x0801EFB0..0x0801F098: 232 bytes. */
-typedef struct {
-    u8 unknown_00[0x16C];
-    const u8 *source;
-    u32 unknown_170;
-    const u16 *palette;
-} TransferState;
-
-extern TransferState gMapView;
-extern u8 *GetFrontCells(u32 index);
-
+/* From gMapView.front_cell_runs; the rest in the next frame. */
 void WriteFrontCellRuns(void)
 {
-    const u8 *source = gMapView.source;
-    const u16 *palette = gMapView.palette;
+    const u8 *source = gMapView.front_cell_runs;
+    const u16 *dictionary = gMapView.front_cell_dictionary;
     u8 *base = GetFrontCells(0);
-    u16 processed = 0;
+    u16 read = 0;
 
     for (;;) {
         u16 offset = source[0] | (source[1] << 8);
@@ -32,36 +23,33 @@ void WriteFrontCellRuns(void)
         s16 count;
 
         source += 2;
-        if (palette != 0) {
+        if (dictionary != 0) {
             count = *source++;
-
-            processed += 3;
+            read += 3;
             for (i = 0; i < count; i++) {
                 u8 index = *source++;
 
-                *destination++ = palette[index];
-                processed++;
+                *destination++ = dictionary[index];
+                read++;
             }
         } else {
             count = *(const u16 *)source >> 1;
-
             source += 2;
-            processed += 4;
+            read += 4;
             for (i = 0; i < count; i++) {
                 u16 value = source[0] | (source[1] << 8);
 
                 source += 2;
                 *destination++ = value;
-                processed += 2;
+                read += 2;
             }
         }
-
         if ((source[0] | source[1]) == 0) {
-            gMapView.source = 0;
+            gMapView.front_cell_runs = 0;
             return;
         }
-        if (processed > 0x800)
+        if (read > RUN_BUDGET)
             break;
     }
-    gMapView.source = source;
+    gMapView.front_cell_runs = source;
 }

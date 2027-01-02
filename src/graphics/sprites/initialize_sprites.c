@@ -5,41 +5,23 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801159C InitializeSprites */
+#include "graphics/sprite.h"
 
-/* 0x0801159C..0x080115D8: 60 bytes / 22 instructions. */
-typedef struct {
-    u8 active;
-    u8 unknown_01[0x3F];
-} Slot;
+extern void *AllocateMemory(void *heap, u32 size);
+extern void (*const gClearBytes[])(void *destination, u32 size);
 
-typedef struct {
-    u16 count;
-    u8 unknown_02[2];
-    u32 unknown_04;
-    u32 unknown_08;
-    u32 unknown_0C;
-    u32 unknown_10;
-    Slot *slots;
-} SlotState;
-
-typedef void (*BufferInitializer)(void *destination, u32 size);
-extern void *gSpriteHeap;
-extern SlotState gSpritePool;
-extern BufferInitializer const gClearBytes[];
-extern void *AllocateMemory(void *owner, u32 bytes);
-
-void InitializeSprites(void *allocator)
+void InitializeSprites(void *heap)
 {
-    SlotState *state;
+    SpritePool *pool;
 
-    gSpriteHeap = allocator;
-    state = &gSpritePool;
-    state->count = 40;
-    state->slots = AllocateMemory(allocator, state->count * sizeof(Slot));
-    gClearBytes[0](state->slots, state->count * sizeof(Slot));
-    state->unknown_04 = 0;
-    state->unknown_08 = 0;
-    state->unknown_0C = 0;
-    state->unknown_10 = 0;
+    gSpriteHeap = heap;
+    pool = &gSpritePool;
+    pool->count = 40;
+    pool->slots = AllocateMemory(heap, pool->count * sizeof(Sprite));
+    gClearBytes[0](pool->slots, pool->count * sizeof(Sprite));
+    pool->list2 = 0;
+    pool->list0 = 0;
+    pool->list1 = 0;
+    pool->list3 = 0;
 }

@@ -1,8 +1,4 @@
 /* Contributed by gg; original source and attribution follow. */
-/* CloseMap
-   entry 0x0801AE34, 20 bytes, restored from the US retail ROM (AFXE).
-   Self-contained: headers inlined. Address-named targets (f_XXXXXXXX)
-   are bound by symbols/aliases.s. */
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801AE20.c
@@ -10,24 +6,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* ---- inlined ffta.h ---- */
-#ifndef FFTA_SHIM_H
-#define FFTA_SHIM_H
-#include "ffta/types.h"
-typedef unsigned char byte;
-typedef unsigned short word;
-typedef unsigned int dword;
-#endif
+/* 0x0801AE34 CloseMap */
+#include "map/map.h"
 
-struct State0801AE20 {
-    u16 unknown_00[22];
-    u16 flags : 16;
-};
-
-extern struct State0801AE20 gMapView;
-
-/* 0x0801AE20..0x0801AE34: 20 bytes. */
 void CloseMap(void)
 {
-    gMapView.flags |= 0x4000;
+    gMapView.flags |= MAP_CLOSE;
 }

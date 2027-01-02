@@ -1,34 +1,22 @@
 /* 0x08017E28 UpdateScrollArrowFlags */
-#include "ffta/unsigned_types.h"
-typedef short s16;
-typedef struct SelectionData {
-    u8 unknown[26];
-    s16 position;
-} SelectionData;
-typedef struct SelectionBoundaryRequest {
-    void *unknown;
-    SelectionData *data;
-    u8 unknown8[8];
-    u8 flags;
-} SelectionBoundaryRequest;
-extern u32 CountVisibleListRows(SelectionData *data);
-extern s16 GetLastListIndex(SelectionData *data);
+#include "windows/window.h"
 
-void UpdateScrollArrowFlags(SelectionBoundaryRequest *request);
-void UpdateScrollArrowFlags(SelectionBoundaryRequest *request)
+extern s16 GetLastListIndex(const List *list);
+
+void UpdateScrollArrowFlags(ListCursor *arrows)
 {
-    u32 length;
-    SelectionData *data;
-    int end;
-    if (request->data->position != 0)
-        request->flags |= 4;
+    List *list;
+    u32 visible;
+
+    if ((s16)((List *)arrows->data)->top_row != 0)
+        arrows->flags |= LIST_CURSOR_MARK;
     else
-        request->flags &= 251;
-    length = CountVisibleListRows(request->data);
-    data = request->data;
-    end = data->position + (u16)length - 1;
-    if (end == GetLastListIndex(data))
-        request->flags &= 247;
+        arrows->flags &= 0xFF & ~LIST_CURSOR_MARK;
+
+    visible = CountVisibleListRows(arrows->data);
+    list = arrows->data;
+    if ((s16)list->top_row + (u16)visible - 1 == GetLastListIndex(list))
+        arrows->flags &= 0xFF & ~LIST_CURSOR_RIGHT;
     else
-        request->flags |= 8;
+        arrows->flags |= LIST_CURSOR_RIGHT;
 }

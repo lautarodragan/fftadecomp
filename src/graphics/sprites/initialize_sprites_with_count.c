@@ -5,42 +5,23 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080115D8 InitializeSpritesWithCount */
+#include "graphics/sprite.h"
 
-/* 0x080115D8..0x08011614: 60 bytes / 22 instructions. */
-typedef struct {
-    u8 active;
-    u8 unknown_01[0x3f];
-} Slot080115D8;
+extern void *AllocateMemory(void *heap, u32 size);
+extern void (*const gClearBytes[])(void *destination, u32 size);
 
-typedef struct {
-    u16 count;
-    u8 unknown_02[2];
-    u32 unknown_04;
-    u32 unknown_08;
-    u32 unknown_0c;
-    u32 unknown_10;
-    Slot080115D8 *slots;
-} SlotState080115D8;
-
-typedef void (*BufferInitializer080115D8)(void *, u32);
-
-extern void *gSpriteHeap;
-extern SlotState080115D8 gSpritePool;
-extern BufferInitializer080115D8 const gClearBytes[];
-extern void *AllocateMemory(void *, u32);
-
-void InitializeSpritesWithCount(void *allocator, u16 count)
+void InitializeSpritesWithCount(void *heap, u16 count)
 {
-    SlotState080115D8 *state;
+    SpritePool *pool;
 
-    gSpriteHeap = allocator;
-    state = &gSpritePool;
-    state->count = count;
-    state->slots = AllocateMemory(allocator, state->count * sizeof(Slot080115D8));
-    gClearBytes[0](state->slots, state->count * sizeof(Slot080115D8));
-    state->unknown_04 = 0;
-    state->unknown_08 = 0;
-    state->unknown_0c = 0;
-    state->unknown_10 = 0;
+    gSpriteHeap = heap;
+    pool = &gSpritePool;
+    pool->count = count;
+    pool->slots = AllocateMemory(heap, pool->count * sizeof(Sprite));
+    gClearBytes[0](pool->slots, pool->count * sizeof(Sprite));
+    pool->list2 = 0;
+    pool->list0 = 0;
+    pool->list1 = 0;
+    pool->list3 = 0;
 }

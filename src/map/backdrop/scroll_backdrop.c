@@ -5,116 +5,68 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DA10 ScrollBackdrop */
+#include "map/map.h"
 
-typedef struct LineState {
-    s32 x, y, endX, endY, stepX, stepY;
-    s32 deltaX, deltaY, accumulator, error, remaining;
-} LineState;
+extern u16 gPaletteBuffer[];
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void InitializeLine(MapLine *line, s32 x, s32 y, s32 end_x, s32 end_y);
+extern void StepLine(MapLine *line);
 
-typedef struct TransferState {
-    u8 unknown_00[0x10];
-    u8 enabled;
-    u8 unknown_11;
-    u16 selector;
-    u8 unknown_14[2];
-    u8 pending;
-    u8 unknown_17;
-    const u16 *source;
-} TransferState;
+static inline void Show(const u16 *source)
+{
+    if (gMapGrid.backdrop.number == 0xFF)
+        return;
+    if (gMapGrid.backdrop.running) {
+        gMapGrid.backdrop.changed = 1;
+        gMapGrid.backdrop.source = source;
+        gPaletteBuffer[0] = source[0];
+    } else {
+        CpuSet(source, gBackdropColors, 161);
+        gBackdropColors[160] = gBackdropColors[0];
+    }
+}
 
-typedef struct WindowState {
-    u8 active;
-    u8 unknown_01;
-    u16 selector;
-    u16 width;
-    u8 unknown_06[6];
-    s16 left;
-    s16 right;
-    const u16 *first;
-    const u16 *second;
-} WindowState;
-
-typedef struct PositionState {
-    u8 unknown_00[0x26];
-    u16 position;
-} PositionState;
-
-typedef union Controller {
-    TransferState transfer;
-    struct {
-        u8 unknown_00[0x10];
-        WindowState window;
-    } local;
-} Controller;
-
-extern Controller gMapGrid;
-extern PositionState gMapView;
-extern u16 gBackdropColors[];
-extern u16 gPaletteBuffer;
-extern void InitializeLine(LineState *, s32, s32, s32, s32);
-extern void StepLine(LineState *);
-extern void CpuSet(const void *, void *, u32);
-
+/* With more than 160 colours, the part that is shown follows the height of the camera. */
 void ScrollBackdrop(void)
 {
-    WindowState *window = &gMapGrid.local.window;
-    LineState line;
+    MapBackdrop *backdrop = &gMapGrid.backdrop;
+    MapLine line;
     const u16 *source;
-    u16 position;
-    u16 offset;
-    s16 x;
+    u16 camera_y;
+    u16 hidden;
+    s16 y;
 
-    if (window->selector == 0xFF)
+    if (backdrop->number == 0xFF)
         return;
-    if (!window->active)
+    if (!backdrop->running)
         return;
-    position = gMapView.position;
-    if (window->width > 160) {
-        x = position;
-        if (x < window->left)
-            source = window->first;
-        else if (x >= window->right)
-            source = window->second;
-        else {
-            offset = window->width - 160;
-            if (x < ((window->right - window->left) >> 1)) {
-                InitializeLine(&line, window->left, 0,
-                             window->right, offset);
-                while (line.x < x)
+
+    camera_y = gMapView.camera_y;
+    if (backdrop->color_count > 160) {
+        y = camera_y;
+        if (y < backdrop->top) {
+            source = backdrop->first;
+        } else if (y >= backdrop->bottom) {
+            source = backdrop->last;
+        } else {
+            hidden = backdrop->color_count - 160;
+            if (y < ((backdrop->bottom - backdrop->top) >> 1)) {
+                InitializeLine(&line, backdrop->top, 0, backdrop->bottom, hidden);
+                while (line.x < y)
                     StepLine(&line);
-                offset -= line.remaining;
+                hidden -= line.remaining;
             } else {
-                InitializeLine(&line, window->right, offset,
-                             window->left, 0);
-                while (line.x > x)
+                InitializeLine(&line, backdrop->bottom, hidden, backdrop->top, 0);
+                while (line.x > y)
                     StepLine(&line);
-                offset = line.remaining;
+                hidden = line.remaining;
             }
-            source = window->first + offset;
+            source = backdrop->first + hidden;
         }
-
-        if (gMapGrid.transfer.selector == 0xFF)
-            return;
-        if (gMapGrid.transfer.enabled) {
-            gMapGrid.transfer.pending = 1;
-            gMapGrid.transfer.source = source;
-            gPaletteBuffer = source[0];
-        } else {
-            CpuSet(source, gBackdropColors, 0xA1);
-            gBackdropColors[160] = gBackdropColors[0];
-        }
+        Show(source);
     } else {
-        source = window->first;
-        if (gMapGrid.transfer.selector == 0xFF)
-            return;
-        if (gMapGrid.transfer.enabled) {
-            gMapGrid.transfer.pending = 1;
-            gMapGrid.transfer.source = source;
-            gPaletteBuffer = source[0];
-        } else {
-            CpuSet(source, gBackdropColors, 0xA1);
-            gBackdropColors[160] = gBackdropColors[0];
-        }
+        source = backdrop->first;
+        Show(source);
     }
 }

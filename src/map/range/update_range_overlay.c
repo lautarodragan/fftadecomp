@@ -5,66 +5,49 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/control_flags.h"
+/* 0x0801CE6C UpdateRangeOverlay */
+#include "graphics/display_control_shadow.h"
+#include "map/map.h"
 
-// Target 0x0801CE6C, complete [0x0801CE6C, 0x0801CF10), 164 bytes.
-typedef struct {
-    u8 active;
-    u8 mode;
-    u8 unknown_02[6];
-    u16 color;
-    u8 unknown_0A[6];
-    u8 *destination;
-    u8 unknown_14[4];
-    void *first_request;
-    void *second_request;
-} State0801CE6C;
-
-typedef struct RequestNode {
-    u8 status;
-    u8 kind;
-    u8 unknown_02[2];
-    u32 first;
-    u32 second;
-    u32 control;
-    u8 unknown_10[8];
-    struct RequestNode *next;
-} RequestNode;
-
-extern State0801CE6C gRangeOverlay;
-extern RequestNode gMapDmaRequests[];
+extern u16 GetBackgroundDisplayBit(u8 background);
 extern void CpuFastSet(const void *source, void *destination, u32 control);
-extern void QueueDmaFill32(RequestNode *entry, u32 first, void *second, u16 count);
-extern u16 GetBackgroundDisplayBit(u8 layer);
+extern void QueueDmaFill32(void *request, u32 value, void *destination, u16 words);
+extern u8 gMapDmaRequests[][0x1C];
 
+enum RangePhase {
+    RANGE_CLEAR_FRONT = 0,
+    RANGE_CLEAR_BACK = 1,
+    RANGE_SHOW = 2,
+    RANGE_READY = 3,
+};
+
+/* After OpenRangeOverlay, one step in each frame. */
 void UpdateRangeOverlay(void)
 {
-    State0801CE6C *state = &gRangeOverlay;
-    u32 fill = state->color | (state->color << 16);
+    RangeOverlay *range = &gRangeOverlay;
+    u32 empty = range->empty_tile | (range->empty_tile << 16);
 
-    switch (state->mode) {
-    case 0:
-    {
-        u32 word = fill;
+    switch (range->phase) {
+    case RANGE_CLEAR_FRONT: {
+        u32 fill = empty;
 
-        CpuFastSet(&word, state->destination, 0x01000800);
-        QueueDmaFill32(&gMapDmaRequests[0], fill, state->first_request, 0x200);
-        state->mode = 1;
+        CpuFastSet(&fill, range->tilemaps, 0x01000800);
+        QueueDmaFill32(gMapDmaRequests[0], empty, range->front_vram, 0x200);
+        range->phase = RANGE_CLEAR_BACK;
         break;
     }
-    case 1:
-    {
-        u32 word = fill;
+    case RANGE_CLEAR_BACK: {
+        u32 fill = empty;
 
-        CpuFastSet(&word, state->destination + 0x2000, 0x01000800);
-        QueueDmaFill32(&gMapDmaRequests[1], fill, state->second_request, 0x200);
-        state->mode = 2;
+        CpuFastSet(&fill, range->tilemaps + 0x2000, 0x01000800);
+        QueueDmaFill32(gMapDmaRequests[1], empty, range->back_vram, 0x200);
+        range->phase = RANGE_SHOW;
         break;
     }
-    case 2:
+    case RANGE_SHOW:
         gDisplayRegisters.display |= GetBackgroundDisplayBit(1);
         gDisplayRegisters.display |= GetBackgroundDisplayBit(0);
-        state->mode = 3;
+        range->phase = RANGE_READY;
         break;
     }
 }

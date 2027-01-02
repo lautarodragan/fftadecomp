@@ -6,18 +6,11 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E54C SetMapBackgrounds */
+#include "map/map.h"
 
-typedef struct {
-    u8 first_layer;
-    u8 second_layer;
-} LayerState0801E54C;
-
-extern LayerState0801E54C gMapView;
-
-/* Complete [0x0801E54C, 0x0801E558): 12 bytes, 4 instructions. */
-void SetMapBackgrounds(u8 first_layer, u8 second_layer)
+void SetMapBackgrounds(u8 front, u8 back)
 {
-    gMapView.first_layer = first_layer;
-    gMapView.second_layer = second_layer;
+    gMapView.front_background = front;
+    gMapView.back_background = back;
 }

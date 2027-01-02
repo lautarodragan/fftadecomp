@@ -5,24 +5,10 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/unsigned_types.h"
+/* 0x08014B84 FindTextPage */
+#include "text/text.h"
 
-enum {
-    TEXT_CONTROL_PREFIX = 0x40,
-    TEXT_CONTROL_COUNTED_STOP = 0x63,
-    TEXT_CONTROL_STOP_N = 0x6E,
-    TEXT_CONTROL_EXPAND_CALLBACK = 0x25,
-    TEXT_CONTROL_OFFSET_LEFT = 0x3C,
-    TEXT_CONTROL_OFFSET_RIGHT = 0x3E,
-    TEXT_SHORT_TOKEN_BYTES = 2,
-    TEXT_PARAMETER_TOKEN_BYTES = 3,
-    TEXT_TWO_PARAMETER_TOKEN_BYTES = 4,
-};
-
-
-// Complete target [0x08014B84, 0x08014D42): 446 bytes, 223 instructions.
-u8 * FindTextPage(u8 *text, u8 index);
-
+/* page 0 is the text itself. 0: there is no such page. */
 u8 * FindTextPage(u8 *text, u8 index)
 {
     u8 *p = text;
@@ -31,41 +17,41 @@ u8 * FindTextPage(u8 *text, u8 index)
     if (index == 0)
         return text;
     while (*p) {
-        if (*p != TEXT_CONTROL_PREFIX) {
-            p += TEXT_SHORT_TOKEN_BYTES;
+        if (*p != TEXT_CODE) {
+            p += 2;
             continue;
         }
         switch (p[1]) {
-        case 'a':
-        case 'b':
-        case 'k':
-        case TEXT_CONTROL_STOP_N:
-        case 'p':
-        case 's':
-        case 'u':
-        case 'w':
-        case 'x':
-        case 'y':
-            p += TEXT_SHORT_TOKEN_BYTES;
+        case TEXT_WAIT_LAST:
+        case TEXT_UNUSED_B:
+        case TEXT_AUTO:
+        case TEXT_NEW_LINE:
+        case TEXT_WAIT:
+        case TEXT_SPACE:
+        case TEXT_SLOW:
+        case TEXT_WAIT_FOR_CALLER:
+        case TEXT_FAST:
+        case TEXT_ALIGN_RIGHT:
+            p += 2;
             break;
-        case TEXT_CONTROL_COUNTED_STOP:
-            p += TEXT_SHORT_TOKEN_BYTES;
+        case TEXT_CLEAR:
+            p += 2;
             count++;
             if (count == index)
                 return p;
             break;
-        case '!':
-        case TEXT_CONTROL_EXPAND_CALLBACK:
-        case TEXT_CONTROL_OFFSET_LEFT:
-        case TEXT_CONTROL_OFFSET_RIGHT:
-        case 'g':
-        case 'l':
-        case 'r':
-        case 't':
-            p += TEXT_PARAMETER_TOKEN_BYTES;
+        case TEXT_SOUND:
+        case TEXT_VARIABLE:
+        case TEXT_MOVE_LEFT:
+        case TEXT_MOVE_RIGHT:
+        case TEXT_ICON:
+        case TEXT_COLOR:
+        case TEXT_CHARACTER_NAME:
+        case TEXT_PAUSE:
+            p += 3;
             break;
-        case 'f':
-            p += TEXT_TWO_PARAMETER_TOKEN_BYTES;
+        case TEXT_FORMAT_F:
+            p += 4;
             break;
         }
     }

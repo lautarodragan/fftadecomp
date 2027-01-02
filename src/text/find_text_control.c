@@ -5,70 +5,55 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-// Target: 0x08014F10-0x080150D2, 450 complete bytes (jump table at 0x08014F44).
-#include "ffta/unsigned_types.h"
+/* 0x08014F10 FindTextControl */
+#include "text/text.h"
 
-enum {
-    TEXT_CONTROL_PREFIX = 0x40,
-    TEXT_CONTROL_COUNTED_STOP = 0x63,
-    TEXT_CONTROL_STOP_N = 0x6E,
-    TEXT_CONTROL_EXPAND_CALLBACK = 0x25,
-    TEXT_CONTROL_OFFSET_LEFT = 0x3C,
-    TEXT_CONTROL_OFFSET_RIGHT = 0x3E,
-    TEXT_CONTROL_STRING_PAIR = 0x53,
-    TEXT_SHORT_TOKEN_BYTES = 2,
-    TEXT_PARAMETER_TOKEN_BYTES = 3,
-    TEXT_TWO_PARAMETER_TOKEN_BYTES = 4,
-};
-
-
-u8 * FindTextControl(u8 *text, u8 opcode);
-
-u8 * FindTextControl(u8 *text, u8 opcode)
+/* 0: there is none on this page. */
+u8 * FindTextControl(u8 *text, u8 code)
 {
     u8 *cursor = text;
     int string_index;
 
     while (*cursor != 0) {
-        if (*cursor != TEXT_CONTROL_PREFIX) {
-            cursor += TEXT_SHORT_TOKEN_BYTES;
+        if (*cursor != TEXT_CODE) {
+            cursor += 2;
             continue;
         }
-        if (cursor[1] == opcode) {
+        if (cursor[1] == code) {
             return cursor;
         }
         switch (cursor[1]) {
-        case '!':
-        case TEXT_CONTROL_EXPAND_CALLBACK:
-        case TEXT_CONTROL_OFFSET_LEFT:
-        case TEXT_CONTROL_OFFSET_RIGHT:
-        case 'g':
-        case 'l':
-        case 'r':
-        case 't':
-            cursor += TEXT_PARAMETER_TOKEN_BYTES;
+        case TEXT_SOUND:
+        case TEXT_VARIABLE:
+        case TEXT_MOVE_LEFT:
+        case TEXT_MOVE_RIGHT:
+        case TEXT_ICON:
+        case TEXT_COLOR:
+        case TEXT_CHARACTER_NAME:
+        case TEXT_PAUSE:
+            cursor += 3;
             break;
-        case 'f':
-            cursor += TEXT_TWO_PARAMETER_TOKEN_BYTES;
+        case TEXT_FORMAT_F:
+            cursor += 4;
             break;
-        case TEXT_CONTROL_STRING_PAIR:
+        case TEXT_CHOICE:
             for (string_index = 0; string_index < 2; string_index++) {
                 while (*cursor++ != 0)
                     continue;
             }
             break;
-        case 'a':
-        case 'b':
-        case 'k':
-        case TEXT_CONTROL_STOP_N:
-        case 'p':
-        case 's':
-        case 'u':
-        case 'w':
-        case 'x':
-            cursor += TEXT_SHORT_TOKEN_BYTES;
+        case TEXT_WAIT_LAST:
+        case TEXT_UNUSED_B:
+        case TEXT_AUTO:
+        case TEXT_NEW_LINE:
+        case TEXT_WAIT:
+        case TEXT_SPACE:
+        case TEXT_SLOW:
+        case TEXT_WAIT_FOR_CALLER:
+        case TEXT_FAST:
+            cursor += 2;
             break;
-        case TEXT_CONTROL_COUNTED_STOP:
+        case TEXT_CLEAR:
             return 0;
         }
     }

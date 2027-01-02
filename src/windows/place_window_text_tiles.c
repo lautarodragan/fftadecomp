@@ -1,42 +1,28 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08017380.c; SHA256 2afd4e014f5207362e074e951804413748e795cfcbaea376f055ee5b30f6d6d1; upstream contributors; original notices retained; no additional license grant inferred. */
+/* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08017380.c; SHA256 2afd4e014f5207362e074e951804413748e795cfcbaea376f055ee5b30f6d6d1; upstream contributors; original notices retained; no additional license grant inferred. */
+/* 0x08017380 PlaceWindowTextTiles */
+#include "windows/window.h"
+#include "text/text.h"
 
-typedef struct {
-    u16 *primary;
-    u16 *secondary;
-    u8 unknown_08[8];
-    u8 x;
-    u8 y;
-    u8 outerWidth;
-    u8 outerHeight;
-    u16 value;
-    u8 stride;
-} TileRegion;
-
-extern void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
-                          u8 height, u8 stride, u16 tile, u8 palette);
-
-/* Target: complete [0x08017380, 0x08017424), 164 bytes. */
-void PlaceWindowTextTiles(TileRegion *region, u16 tile, u8 palette)
+/* tile: first tile of the text. */
+void PlaceWindowTextTiles(Window *window, u16 tile, u8 palette)
 {
-    u8 x = region->x + 1;
-    u8 y = region->y + 1;
-    u8 width = region->outerWidth - 2;
-    u8 height = (region->outerHeight - 2) / 2;
+    u8 x = window->x + 1;
+    u8 y = window->y + 1;
+    u8 width = window->width - 2;
+    u8 lines = (window->height - 2) / 2;
 
-    if (region->value & 2) {
-        x = region->x;
-        width = region->outerWidth;
+    if (window->flags & WINDOW_NO_SIDE_MARGINS) {
+        x = window->x;
+        width = window->width;
     }
-    if (region->value & 4) {
-        y = region->y;
-        height = (region->outerHeight & 1) ? region->outerHeight + 1
-                                           : region->outerHeight;
-        height /= 2;
+    if (window->flags & WINDOW_NO_ROW_MARGINS) {
+        y = window->y;
+        lines = (window->height & 1) ? window->height + 1 : window->height;
+        lines /= 2;
     }
-    if (!(region->value & 0xC20)) {
+    if (!(window->flags & (WINDOW_NOTICE | WINDOW_CAPTION | WINDOW_BUBBLE))) {
         y++;
-        height = (u8)(region->outerHeight - 3) / 2;
+        lines = (u8)(window->height - 3) / 2;
     }
-    PlaceTextTiles(region->primary, x, y, width, height, region->stride,
-                  tile, palette);
+    PlaceTextTiles(window->tilemap, x, y, width, lines, window->stride, tile, palette);
 }

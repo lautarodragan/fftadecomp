@@ -6,17 +6,11 @@
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801B7F8 DrawMapTilemapByDma */
+#include "map/map.h"
 
-typedef struct State0801B7F8 State0801B7F8;
-
-extern void DrawMapTilemap(State0801B7F8 *state, void *first, void *second,
-                          void *buffer, void *secondary_buffer, u8 enabled);
-
-/* 0x0801B7F8 - 28 bytes.
- */
-void DrawMapTilemapByDma(State0801B7F8 *state, void *first, void *second,
-                   void *buffer, void *secondary_buffer, u8 enabled)
+void DrawMapTilemapByDma(MapTilemapLayout *layout, void *front_vram, void *back_vram, void *front,
+                         void *back, u8 dma)
 {
-    DrawMapTilemap(state, first, second, buffer, secondary_buffer, enabled);
+    DrawMapTilemap(layout, front_vram, back_vram, front, back, dma);
 }

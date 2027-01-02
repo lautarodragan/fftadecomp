@@ -5,20 +5,12 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DC5C GetBackdropColors */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x12];
-    u16 value;
-} SelectionState;
-
-extern SelectionState gMapGrid;
-extern u8 gBackdropColors[];
-
-/* 0801DC5C..0801DC7A: 30 bytes. */
-u8 *GetBackdropColors(void)
+u16 *GetBackdropColors(void)
 {
-    if (gMapGrid.value == 0xFF)
+    if (gMapGrid.backdrop.number == 0xFF)
         return 0;
     return gBackdropColors;
 }

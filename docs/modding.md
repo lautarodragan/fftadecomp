@@ -45,7 +45,9 @@ numbers from the table of the day. Store `LAW_NONE` instead:
 ```
 
 and the same for `laws[1]` and `laws[2]`. That is the whole mod. [The law
-system](laws.md) lists other places to change.
+system](laws.md) lists other places to change. [Text](text.md) has examples that show a
+line, a message or a question, and [the battle map](battle-map.md) explains cells and
+camera.
 
 Two complete mods used to be in this repository: `mods/anarchy` (this idea) and
 `mods/hello-world`, which adds a function with its own text. Both were played and

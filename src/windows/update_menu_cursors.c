@@ -1,9 +1,10 @@
 /* 0x08016234 UpdateMenuCursors */
-typedef unsigned char u8;
-extern void UpdateListCursor(void *widget);
+#include "windows/window.h"
 
-void UpdateMenuCursors(u8 *controller)
+extern void UpdateListCursor(ListCursor *cursor);
+
+void UpdateMenuCursors(Menu *menu)
 {
-    UpdateListCursor(controller + 76);
-    UpdateListCursor(controller + 96);
+    UpdateListCursor(&menu->cursor);
+    UpdateListCursor(&menu->arrows);
 }

@@ -1,10 +1,9 @@
 /* 0x08013AAC GetWindowWidthForText */
-#include "ffta/unsigned_types.h"
+#include "windows/window.h"
 
-/* Preserve unsigned-byte wrap; the parent record meaning is tentative. */
-u32 GetWindowWidthForText(u8 value, u16 flags)
+u32 GetWindowWidthForText(u8 width, u16 flags)
 {
-    if (flags & 2)
-        return value;
-    return (u8)(value + 2);
+    if (flags & WINDOW_NO_SIDE_MARGINS)
+        return width;
+    return (u8)(width + 2);
 }

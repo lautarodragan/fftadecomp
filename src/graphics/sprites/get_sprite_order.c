@@ -5,15 +5,10 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080110CC GetSpriteOrder */
+#include "graphics/sprite.h"
 
-/* 0x080110CC..0x080110D6: 10 bytes. */
-typedef struct {
-    u8 unknown_00[0x30];
-    s8 value;
-} Record080110CC;
-
-s8 GetSpriteOrder(Record080110CC *record)
+s8 GetSpriteOrder(const Sprite *sprite)
 {
-    return record->value;
+    return sprite->attributes.order;
 }

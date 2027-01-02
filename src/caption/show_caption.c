@@ -5,65 +5,36 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08018624 ShowCaption */
+#include "text/caption.h"
+#include "text/text_context.h"
 
-/* 0x08018624..0x08018790: 364 bytes, 166 instructions. */
-typedef struct {
-    u8 unknown_00[8];
-    u8 active;
-    u8 width;
-    u8 x;
-    u8 y;
-    u16 tile;
-    u8 flags;
-    u8 unknown_0F;
-    u8 height;
-    u8 unknown_11[0x2BF];
-    const u8 *source;
-    u8 *graphics;
-    u8 text[0x80];
-    u8 workspace[0x80];
-} PanelContext;
+extern void (*gCopyBytes[])(void *destination, const void *source, u32 size);
 
-typedef struct {
-    u8 unknown_00[8];
-    const void *argument;
-    u16 value;
-} TextArguments;
-
-typedef void (*BufferCopier)(void *, const void *, u32);
-extern BufferCopier gCopyBytes[];
-extern PanelContext *gCaption;
-extern TextArguments gTextContext;
-extern u16 MeasureTextWidth(const u8 *text);
-extern u16 MeasureTextBlockWidth(const u8 *text, u8 mode);
-extern u16 LoadText(u8 *destination, const u8 *source, u8 *workspace,
-                         u16 index, u32 mode, u8 *height);
-extern void ClearTextTiles(void *graphics, u16 count);
-extern void DrawTextLine(void *context, void *graphics, const u8 *text,
-                          u32 style, u32 spacing);
-
-void ShowCaption(u8 x, u8 y, u16 text, u8 width,
-                   u16 value, const void *argument)
+/* x, y and width in tiles; width 0 takes the one of the text. entry CAPTION_TEXT_ONLY: one
+ * line in a bar; otherwise an entry of the table in a window. item and number fill in '@%06'
+ * and '@%04'. */
+void ShowCaption(u8 x, u8 y, u16 entry, u8 width, u16 item, const void *number)
 {
-    gTextContext.value = value;
-    gTextContext.argument = argument;
+    gTextContext.number_0c = item;
+    gTextContext.value.name = number;
     gCaption->flags = 0;
-    if (text == 0xFFFF) {
-        gCaption->height = 1;
-        gCopyBytes[0](gCaption->text, gCaption->source, 0x80);
+
+    if (entry == CAPTION_TEXT_ONLY) {
+        gCaption->lines = 1;
+        gCopyBytes[0](gCaption->text, gCaption->texts, 0x80);
         if (width == 0)
             width = MeasureTextWidth(gCaption->text) >> 3;
     } else {
-        gCaption->flags |= 2;
-        LoadText(gCaption->text, gCaption->source,
-                      gCaption->workspace, text, 0,
-                      &gCaption->height);
+        gCaption->flags |= CAPTION_WINDOW;
+        LoadText(gCaption->text, gCaption->texts, gCaption->text + 0x80, entry, 0,
+                 &gCaption->lines);
         if (width == 0)
             width = MeasureTextBlockWidth(gCaption->text, 1) >> 3;
     }
     if (width & 1)
         width++;
+
     switch ((s8)x) {
     case -1:
         x = (28 - width) >> 1;
@@ -83,10 +54,8 @@ void ShowCaption(u8 x, u8 y, u16 text, u8 width,
     gCaption->x = x;
     gCaption->y = y;
     gCaption->width = width;
-    ClearTextTiles(gCaption->graphics,
-                  width * gCaption->height * 2);
-    if (!(gCaption->flags & 2))
-        DrawTextLine((u8 *)gCaption + 0x40,
-                      gCaption->graphics, gCaption->text, 5, 1);
-    gCaption->active = 1;
+    ClearTextTiles(gCaption->text_tiles, width * gCaption->lines * 2);
+    if (!(gCaption->flags & CAPTION_WINDOW))
+        DrawTextLine(&gCaption->pen, gCaption->text_tiles, gCaption->text, TEXT_COLOR_ON_LIGHT, 1);
+    gCaption->state = CAPTION_OPEN_WINDOW;
 }

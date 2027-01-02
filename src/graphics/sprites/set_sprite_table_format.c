@@ -5,25 +5,19 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-/* 0x080112F0 - 76 bytes: update two high attribute flags. */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080112F0 SetSpriteTableFormat */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 unknown_00[0x14];
-    u16 attributes;
-} Attributes080112F0;
-
-void SetSpriteTableFormat(void *record, u8 first, u8 second)
+void SetSpriteTableFormat(Sprite *sprite_arg, u8 short_frame_offsets, u8 short_animations)
 {
-    Attributes080112F0 *object = record;
+    Sprite *sprite = sprite_arg;
 
-    if (first)
-        object->attributes |= 0x2000;
+    if (short_frame_offsets)
+        sprite->flags |= SPRITE_SHORT_FRAME_OFFSETS;
     else
-        object->attributes &= 0xDFFF;
-
-    if (second)
-        object->attributes |= 0x4000;
+        sprite->flags &= ~SPRITE_SHORT_FRAME_OFFSETS;
+    if (short_animations)
+        sprite->flags |= SPRITE_SHORT_ANIMATIONS;
     else
-        object->attributes &= 0xBFFF;
+        sprite->flags &= ~SPRITE_SHORT_ANIMATIONS;
 }

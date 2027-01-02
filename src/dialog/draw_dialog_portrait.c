@@ -1,31 +1,19 @@
 /* 0x08011C60 DrawDialogPortrait */
-#include "ffta/unsigned_types.h"
-typedef signed short s16;
-struct NativeTextAttachmentContext {
-    u8 unknown00[8];
-    u8 active;
-    u8 unknown09[3];
-    u16 control;
-    u8 unknown14[34];
-    u32 phase;
-    u8 unknown52[6];
-    u16 status;
-    s16 x,y;
-    u8 unknown64[0x754-64];
-    const u8 *resolved_reference;
-};
-extern struct NativeTextAttachmentContext *gDialog;
-extern void DrawSprite(const u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+#include "dialog/dialog.h"
 
-void DrawDialogPortrait(void);
+extern void DrawSprite(const void *image, s32 x, s32 y, s32 object_mode, s32 mosaic,
+                      s32 color_mode, s32 flip_x, s32 flip_y, s32 tile, s32 priority,
+                      s32 palette);
+
 void DrawDialogPortrait(void)
 {
-    struct NativeTextAttachmentContext *context = gDialog;
-    if (context != 0 && context->active > 1 && (context->status & 0x100)) {
-        const u8 *reference = context->resolved_reference;
-        if (reference != 0)
-            DrawSprite(reference,context->x,context->y,0,
-                                     0,1,1u & ~(context->control >> 4),0,
-                                     context->phase >> 5,0,0);
+    Dialog *dialog = gDialog;
+
+    if (dialog != 0 && dialog->state > 1 && (dialog->options & DIALOG_PORTRAIT_VISIBLE)) {
+        const u8 *image = dialog->portrait_image;
+
+        if (image != 0)
+            DrawSprite(image, (s16)dialog->portrait_x, (s16)dialog->portrait_y, 0, 0, 1,
+                      1u & ~(dialog->window_flags >> 4), 0, dialog->portrait_vram >> 5, 0, 0);
     }
 }

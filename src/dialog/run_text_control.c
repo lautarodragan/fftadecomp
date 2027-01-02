@@ -1,327 +1,232 @@
 /* 0x080120F0 RunTextControl */
-#define ADDRESS_0200918C 0x0200918c
+#include "dialog/dialog.h"
+#include "game/state.h"
+#include "text/text_context.h"
 
-#include "ffta/types.h"
-struct DialogCommandContext {
-    u8 *destination;
-    u8 unknown04[4];
-    u8 phase, next_phase, profile, unknown0b;
-    u16 text_flags;
-    s8 column, row;
-    u8 selector, row_count;
-    u16 text_parameter, return_offset, scale, delay;
-    u8 stride, parameter, pending;
-    u8 unknown1d[3];
-    u16 timer;
-    u8 unknown22[4];
-    u8 control26, unknown27, control28, unknown29, reset_count;
-    u8 unknown2b[9];
-    u16 position_x, position_y;
-    u8 position_state, unknown39;
-    u16 flags;
-    u8 unknown3c[4];
-    u8 row_index, header_low, header_high_empty, metric;
-    u8 unknown44[44];
-    u8 text_object[656];
-    u8 *text_origin, *current_row, *cursor;
-    u8 unknown30c[1024];
-    u8 buffer[64];
-};
-#define OFF(t,f) ((u32)&((t *)0)->f)
-typedef char CheckTimer[(OFF(struct DialogCommandContext,timer)==32)?1:-1];
-typedef char CheckText[(OFF(struct DialogCommandContext,text_object)==112)?1:-1];
-typedef char CheckRow[(OFF(struct DialogCommandContext,current_row)==772)?1:-1];
-typedef char CheckCursor[(OFF(struct DialogCommandContext,cursor)==776)?1:-1];
-typedef char CheckBuffer[(OFF(struct DialogCommandContext,buffer)==0x70c)?1:-1];
-struct RuntimeDialogFields {
-    u8 unknown0000[0x2174];
-    u16 dialog_parameter;
-    u8 unknown2176[0xe4a];
-    u8 mode;
-};
-extern struct RuntimeDialogFields gRuntimeDialogFields;
-extern u8 gTextContext[];
 extern const s8 gSpeechLineOffsets[];
-extern void (* const gClearBytes)(void *,u32);
-#define CURRENT (*current_dialog_cell)
-#define LIVE_DIALOG (*(struct DialogCommandContext **)ADDRESS_0200918C)
-#define TEXT (CURRENT->text_object)
-extern void PlaceTextPen(void *,const void *);
-extern void PlaceTextPenWithOffset(void *,const void *,u32,u32);
-extern void MoveTextPenToNextLine(void *,u32);
-extern void MoveTextPen(void *,s16);
-extern void SetTextPenColor(void *,u8);
-extern void ClearTextTiles(void *,u16);
-extern u32 GetWindowWidthForText(u32,u32);
-extern u32 MeasureTextWidth(const u8 *);
-extern u8 *FindTextControl(const u8 *,u32);
-/* The original caller publishes a fifth word even though the selected callee
- * does not consume it. Keep that actual outgoing word in this caller ABI. */
-extern u32 DrawChoiceText(void *,const void *,const u8 *,u32,u32);
-extern void DrawTextIcon(u32,void *,void *,u32,u32,u32,u32,u32);
-extern void WriteCharacterName(void *,u32);
-extern u32 IsSpeechDialog(u8);
-extern u32 IsMissionDialog(u8);
-extern u32 IsSpeechOrNoticeDialog(u8);
-extern u32 IsNoticeDialog(u8);
-extern u32 WriteTextVariable(void *,u32);
-extern void PlaySound(u32);
+extern void MoveTextPenToNextLine(TextPen *pen, s8 offset_y);
+extern void (*const gClearBytes)(void *destination, u32 size);
+extern void PlaySound(u32 number);
+extern u8 *FindTextControl(u8 *text, u8 code);
+extern u16 DrawChoiceText(TextPen *pen, void *tiles, const u8 *text, u8 color, u8 width);
 
-u32 RunTextControl(void);
-u32 RunTextControl(void)
+enum {
+    FIRST_TEXT_SOUND = 147,
+    SCENE_VALUE_PAGE_FRAMES = 0x144     /* how long a page stays after @k */
+};
+
+/* Runs the code at gDialog->cursor. Returns 1 when the text has to wait. */
+u8 RunTextControl(void)
 {
-    u32 operation=(u32)LIVE_DIALOG->cursor[1]-33;
-    struct DialogCommandContext **current_dialog_cell=(struct DialogCommandContext **)ADDRESS_0200918C;
-    switch (operation) {
-    case 110-33: {
-        struct DialogCommandContext *context=LIVE_DIALOG;
-        struct DialogCommandContext *delay_context;
-        context->current_row += (u32)context->stride << 6;
-        context->row_index++;
-        if ((u8)IsSpeechDialog(LIVE_DIALOG->profile))
-            MoveTextPenToNextLine(LIVE_DIALOG->text_object,(u32)gSpeechLineOffsets[LIVE_DIALOG->row_index]);
-        else PlaceTextPen(LIVE_DIALOG->text_object,LIVE_DIALOG->current_row);
-        if ((u8)IsSpeechOrNoticeDialog(LIVE_DIALOG->profile)) SetTextPenColor(LIVE_DIALOG->text_object,5);
-        delay_context=LIVE_DIALOG;
-        delay_context->delay += 256;
-        delay_context->cursor += 2;
+    switch (gDialog->cursor[1]) {
+    case TEXT_NEW_LINE:
+        gDialog->line_tiles += gDialog->text_width * 64;
+        gDialog->line++;
+        if (IsSpeechDialog(gDialog->kind))
+            MoveTextPenToNextLine(&gDialog->pen, gSpeechLineOffsets[gDialog->line]);
+        else
+            PlaceTextPen(&gDialog->pen, gDialog->line_tiles);
+        if (IsSpeechOrNoticeDialog(gDialog->kind))
+            SetTextPenColor(&gDialog->pen, TEXT_COLOR_ON_LIGHT);
+        gDialog->time += DIALOG_GLYPH_TIME;
+        gDialog->cursor += 2;
         break;
-    }
-    case 115-33:
-        MoveTextPen(TEXT,6);
-        CURRENT->cursor += 2;
+    case TEXT_SPACE:
+        MoveTextPen(&gDialog->pen, TEXT_SPACE_WIDTH);
+        gDialog->cursor += 2;
         break;
-    case 99-33: {
+    case TEXT_CLEAR: {
         s32 i;
-        struct DialogCommandContext *context;
-        struct DialogCommandContext *reset_context;
-        u8 *old_cursor;
-        u8 *found_cursor;
-        LIVE_DIALOG->reset_count++;
-        if (!(u8)IsMissionDialog(LIVE_DIALOG->profile)) {
-            for (i=0;i<(LIVE_DIALOG->row_count>>1);i++)
-                ClearTextTiles(LIVE_DIALOG->text_origin+((i*LIVE_DIALOG->stride)<<6),LIVE_DIALOG->stride*2);
+
+        gDialog->page++;
+        if (!IsMissionDialog(gDialog->kind)) {
+            for (i = 0; i < gDialog->height >> 1; i++)
+                ClearTextTiles(gDialog->text_tiles + i * gDialog->text_width * 64,
+                               gDialog->text_width * 2);
         }
-        reset_context=LIVE_DIALOG;
-        reset_context->current_row=reset_context->text_origin;
-        reset_context->row_index=0;
-        if ((u8)IsSpeechDialog(LIVE_DIALOG->profile))
-            PlaceTextPenWithOffset(LIVE_DIALOG->text_object,LIVE_DIALOG->current_row,LIVE_DIALOG->stride,1);
-        else PlaceTextPen(LIVE_DIALOG->text_object,LIVE_DIALOG->current_row);
-        if ((u8)IsSpeechOrNoticeDialog(LIVE_DIALOG->profile)) SetTextPenColor(LIVE_DIALOG->text_object,5);
-        context=LIVE_DIALOG;
-        old_cursor=context->cursor;
-        context->cursor=old_cursor+2;
-        if (old_cursor[2] && (u8)IsMissionDialog(LIVE_DIALOG->profile)) {
-            struct DialogCommandContext *advance_context=LIVE_DIALOG;
-            advance_context->current_row += (u32)advance_context->stride<<6;
-            advance_context->row_index++;
-            PlaceTextPen(LIVE_DIALOG->text_object,LIVE_DIALOG->current_row);
-            found_cursor=FindTextControl(LIVE_DIALOG->cursor,110);
-            LIVE_DIALOG->cursor=found_cursor+2;
+        gDialog->line_tiles = gDialog->text_tiles;
+        gDialog->line = 0;
+        if (IsSpeechDialog(gDialog->kind))
+            PlaceTextPenWithOffset(&gDialog->pen, gDialog->line_tiles, gDialog->text_width, 1);
+        else
+            PlaceTextPen(&gDialog->pen, gDialog->line_tiles);
+        if (IsSpeechOrNoticeDialog(gDialog->kind))
+            SetTextPenColor(&gDialog->pen, TEXT_COLOR_ON_LIGHT);
+        gDialog->cursor += 2;
+        /* The pages of a mission keep the title, their first line. */
+        if (*gDialog->cursor && IsMissionDialog(gDialog->kind)) {
+            gDialog->line_tiles += gDialog->text_width * 64;
+            gDialog->line++;
+            PlaceTextPen(&gDialog->pen, gDialog->line_tiles);
+            gDialog->cursor = FindTextControl(gDialog->cursor, TEXT_NEW_LINE) + 2;
         }
         break;
     }
-    case 120-33: {
-        struct DialogCommandContext *context;
-        CURRENT->control28=1;
-        context=CURRENT;
-        context->scale=4096;
-        context->delay+=4096;
-        context->cursor+=2;
+    case TEXT_FAST:
+        gDialog->silent = 1;
+        gDialog->speed = DIALOG_SPEED_FAST;
+        gDialog->time += 0x1000;
+        gDialog->cursor += 2;
         break;
-    }
-    case 117-33: {
-        struct DialogCommandContext *context=CURRENT;
-        context->scale=128;
-        context->delay=256;
-        context->cursor+=2;
+    case TEXT_SLOW:
+        gDialog->speed = DIALOG_SPEED_NORMAL;
+        gDialog->time = DIALOG_GLYPH_TIME;
+        gDialog->cursor += 2;
         break;
-    }
-    case 97-33:
-    case 112-33: {
-        struct DialogCommandContext *context=CURRENT;
-        context->delay=128;
-        if ((gRuntimeDialogFields.mode&24)==8) context->delay=4096;
-        CURRENT->next_phase=5;
-        if (CURRENT->pending) {
-            struct DialogCommandContext *pending_context;
-            CURRENT->parameter=gRuntimeDialogFields.dialog_parameter;
-            pending_context=CURRENT;
-            pending_context->timer=0;
-            pending_context->phase=7;
+    case TEXT_WAIT_LAST:
+    case TEXT_WAIT:
+        gDialog->time = 0x80;
+        if (gGame.settings.message_speed == MESSAGE_SPEED_FAST)
+            gDialog->time = 0x1000;
+        gDialog->next_state = DIALOG_PRINT;
+        if (gDialog->automatic) {
+            gDialog->timer = *(u16 *)&gGame.scene_values[SCENE_VALUE_PAGE_FRAMES];
+            gDialog->confirm_keys = 0;
+            gDialog->state = DIALOG_WAIT_FRAMES;
         } else {
-            if ((u8)IsNoticeDialog(CURRENT->profile)) CURRENT->parameter=10;
-            context=CURRENT;
-            if (context->cursor[1]==97) context->flags&=0xfffe;
-            else context->flags|=1;
-            {
-                struct DialogCommandContext **parameter_cell=(struct DialogCommandContext **)ADDRESS_0200918C;
-                if ((*parameter_cell)->flags&1) {
-                    u8 selector=(u8)GetWindowWidthForText((*parameter_cell)->selector,(*parameter_cell)->text_flags);
-                    s32 preceding_rows;
-                    struct DialogCommandContext *projection_context=*parameter_cell;
-                    projection_context->position_x=(u32)selector*4+projection_context->column*8;
-                    preceding_rows=(s32)projection_context->row_count-1;
-                    projection_context->position_y=(projection_context->row+preceding_rows)*8;
-                    projection_context->position_state=0;
-                }
-                gTextContext[182]=0;
-                (*parameter_cell)->phase=6;
-                current_dialog_cell=parameter_cell;
+            if (IsNoticeDialog(gDialog->kind))
+                gDialog->timer = 10;
+            if (gDialog->cursor[1] == TEXT_WAIT_LAST)
+                gDialog->options &= 0xFFFF & ~DIALOG_SHOW_ARROW;
+            else
+                gDialog->options |= DIALOG_SHOW_ARROW;
+            if (gDialog->options & DIALOG_SHOW_ARROW) {
+                u8 width = GetWindowWidthForText(gDialog->width, gDialog->window_flags);
+                s32 last_row;
+
+                gDialog->arrow_x = width * 4 + gDialog->x * 8;
+                last_row = gDialog->height - 1;
+                gDialog->arrow_y = (gDialog->y + last_row) * 8;
+                gDialog->arrow_phase = 0;
             }
+            gTextContext.confirmed_with_select = 0;
+            gDialog->state = DIALOG_WAIT_FOR_BUTTON;
         }
-        CURRENT->cursor+=2;
+        gDialog->cursor += 2;
+        return 1;
+    case TEXT_WAIT_FOR_CALLER:
+        gDialog->waiting_for_caller = 1;
+        gDialog->next_state = DIALOG_PRINT;
+        gDialog->state = DIALOG_WAIT_FOR_CALLER;
+        gDialog->cursor += 2;
+        return 1;
+    case TEXT_AUTO:
+        gDialog->automatic = 1;
+        gDialog->confirm_keys = 0;
+        gDialog->time += DIALOG_GLYPH_TIME;
+        gDialog->cursor += 2;
+        break;
+    case TEXT_ALIGN_RIGHT: {
+        s16 width = MeasureTextWidth(gDialog->cursor + 2);
+
+        MoveTextPen(&gDialog->pen, gDialog->text_width * 8 - width);
+        gDialog->time += DIALOG_GLYPH_TIME;
+        gDialog->cursor += 2;
+        break;
+    }
+    case TEXT_CHOICE: {
+        u8 color;
+        u16 length;
+        u8 look;
+        s32 row;
+        s32 line_row;
+
+        gDialog->timer = 10;
+        color = IsSpeechOrNoticeDialog(gDialog->kind) ? TEXT_COLOR_ON_LIGHT : TEXT_COLOR_NORMAL;
+        length = DrawChoiceText(&gDialog->pen, gDialog->pen.tiles, gDialog->cursor, color,
+                                gDialog->text_width);
+        gDialog->choice_vertical = 0;
+        look = gDialog->cursor[2];
+        if (!(look & 0xF0))
+            gDialog->choice_vertical = 1;
+        gDialog->choice = (look & 0x0F) != 0;
+        if (!gDialog->choice_vertical)
+            gDialog->choice_width = MeasureTextWidth(gDialog->cursor + 3);
+        gDialog->options |= DIALOG_SHOW_ARROW;
+        gDialog->arrow_phase = 0;
+        gDialog->arrow_x = (gDialog->x + 1) * 8 + 3;
+        row = gDialog->y;
+        line_row = 2 * gDialog->line + 1;
+        gDialog->arrow_y = (row + line_row) * 8 + 4;
+        if (IsSpeechDialog(gDialog->kind)) {
+            gDialog->arrow_x += 16;
+            if ((gDialog->options & DIALOG_PORTRAIT_VISIBLE)
+                && !(gDialog->window_flags & WINDOW_BUBBLE_LEFT))
+                gDialog->arrow_x += 40;
+            gDialog->arrow_y += gSpeechLineOffsets[gDialog->line];
+        }
+        if (!(gDialog->window_flags & (WINDOW_NOTICE | WINDOW_CAPTION | WINDOW_BUBBLE)))
+            gDialog->arrow_y += 8;
+        gDialog->next_state = DIALOG_PRINT;
+        gDialog->state = DIALOG_CHOOSE;
+        gDialog->cursor += length;
         return 1;
     }
-    case 119-33:
-        CURRENT->control26=1;
-        CURRENT->next_phase=5;
-        CURRENT->phase=8;
-        CURRENT->cursor+=2;
+    case TEXT_COLOR: {
+        u8 color = gDialog->cursor[2];
+
+        if (IsSpeechDialog(gDialog->kind)) {
+            if (!color)
+                color = TEXT_COLOR_ON_LIGHT;
+            else
+                color = TEXT_COLOR_NORMAL;
+        }
+        SetTextPenColor(&gDialog->pen, color);
+        gDialog->time += DIALOG_GLYPH_TIME;
+        gDialog->cursor += 3;
+        break;
+    }
+    case TEXT_VARIABLE: {
+        u8 skipped;
+
+        gClearBytes(gDialog->variable_text, sizeof(gDialog->variable_text));
+        skipped = WriteTextVariable(gDialog->variable_text, gDialog->cursor[2]);
+        gDialog->cursor += 3;
+        gDialog->return_offset = gDialog->cursor - gDialog->text + skipped;
+        gDialog->cursor = gDialog->variable_text;
+        gDialog->time += DIALOG_GLYPH_TIME;
+        break;
+    }
+    case TEXT_ICON:
+        DrawTextIcon(gDialog->cursor[2], &gDialog->pen, gDialog->layer, gDialog->text_width,
+                     gDialog->x, gDialog->y, gDialog->tile, gDialog->window_flags);
+        gDialog->time += DIALOG_GLYPH_TIME;
+        gDialog->cursor += 3;
+        break;
+    case TEXT_PAUSE:
+        gDialog->time = 0x80;
+        if (gGame.settings.message_speed == MESSAGE_SPEED_FAST)
+            gDialog->time = 0x1000;
+        gDialog->timer = gDialog->cursor[2];
+        gDialog->next_state = DIALOG_PRINT;
+        gDialog->state = DIALOG_WAIT_FRAMES;
+        gDialog->cursor += 3;
         return 1;
-    case 107-33: {
-        struct DialogCommandContext *context;
-        CURRENT->pending=1;
-        context=CURRENT;
-        context->timer=0;
-        context->delay+=256;
-        context->cursor+=2;
+    case TEXT_CHARACTER_NAME:
+        gClearBytes(gDialog->variable_text, sizeof(gDialog->variable_text));
+        WriteCharacterName(gDialog->variable_text, gDialog->cursor[2]);
+        gDialog->cursor += 3;
+        gDialog->return_offset = gDialog->cursor - gDialog->text;
+        gDialog->cursor = gDialog->variable_text;
+        gDialog->time += DIALOG_GLYPH_TIME;
+        break;
+    case TEXT_MOVE_LEFT:
+    case TEXT_MOVE_RIGHT: {
+        u16 pixels = gDialog->cursor[2];
+
+        if (gDialog->cursor[1] == TEXT_MOVE_LEFT)
+            pixels = -pixels;
+        gDialog->time += DIALOG_GLYPH_TIME;
+        MoveTextPen(&gDialog->pen, pixels);
+        gDialog->cursor += 3;
         break;
     }
-    case 121-33: {
-        s16 metric=(s16)MeasureTextWidth(CURRENT->cursor+2);
-        struct DialogCommandContext *context;
-        MoveTextPen(TEXT,(s16)(CURRENT->stride*8-metric));
-        context=CURRENT;
-        context->delay+=256;
-        context->cursor+=2;
+    case TEXT_SOUND:
+        if (gDialog->cursor[2])
+            PlaySound(gDialog->cursor[2] + FIRST_TEXT_SOUND);
+        gDialog->silent = 1;
+        gDialog->cursor += 3;
         break;
-    }
-    case 83-33: {
-        u8 style;
-        u16 consumed;
-        u8 header;
-        struct DialogCommandContext *context;
-        struct DialogCommandContext *header_context;
-        struct DialogCommandContext *flags_context;
-        LIVE_DIALOG->parameter=10;
-        style=(u8)IsSpeechOrNoticeDialog(LIVE_DIALOG->profile)?5:0;
-        consumed=(u16)DrawChoiceText(LIVE_DIALOG->text_object,*(void **)LIVE_DIALOG->text_object,LIVE_DIALOG->cursor,style,LIVE_DIALOG->stride);
-        LIVE_DIALOG->header_high_empty=0;
-        header_context=LIVE_DIALOG;
-        header=header_context->cursor[2];
-        if (!(header&240)) header_context->header_high_empty=1;
-        LIVE_DIALOG->header_low=(header&15)!=0;
-        if (!LIVE_DIALOG->header_high_empty) {
-            u32 metric=MeasureTextWidth(LIVE_DIALOG->cursor+3);
-            LIVE_DIALOG->metric=metric;
-        }
-        flags_context=LIVE_DIALOG;
-        flags_context->flags|=1;
-        flags_context->position_state=0;
-        context=LIVE_DIALOG;
-        context->position_x=(context->column+1)*8+3;
-        {
-            s32 row=context->row;
-            s32 row_step=2*(s32)context->row_index+1;
-            context->position_y=(row+row_step)*8+4;
-        }
-        if ((u8)IsSpeechDialog(context->profile)) {
-            u16 old_position;
-            context=LIVE_DIALOG;
-            old_position=context->position_x;
-            context->position_x=old_position+16;
-            if ((context->flags&256) && !(context->text_flags&16)) context->position_x=old_position+56;
-            LIVE_DIALOG->position_y+=gSpeechLineOffsets[LIVE_DIALOG->row_index];
-        }
-        if (!(LIVE_DIALOG->text_flags&0xc20)) LIVE_DIALOG->position_y+=8;
-        LIVE_DIALOG->next_phase=5;
-        LIVE_DIALOG->phase=9;
-        LIVE_DIALOG->cursor+=consumed;
-        return 1;
-    }
-    case 108-33: {
-        u8 style=LIVE_DIALOG->cursor[2];
-        struct DialogCommandContext *context;
-        if ((u8)IsSpeechDialog(LIVE_DIALOG->profile)) {
-            if (!style) style=5;
-            else style=0;
-        }
-        SetTextPenColor(LIVE_DIALOG->text_object,style);
-        context=LIVE_DIALOG;
-        context->delay+=256;
-        context->cursor+=3;
-        break;
-    }
-    case 37-33: {
-        u8 count;
-        u8 *old_cursor;
-        u32 biased_cursor;
-        struct DialogCommandContext *context;
-        gClearBytes(CURRENT->buffer,64);
-        count=(u8)WriteTextVariable(CURRENT->buffer,CURRENT->cursor[2]);
-        context=CURRENT;
-        old_cursor=context->cursor;
-        context->cursor=old_cursor+3;
-        biased_cursor=(u32)old_cursor-777;
-        context->return_offset=biased_cursor-(u32)context+count;
-        context->cursor=context->buffer;
-        context->delay+=256;
-        break;
-    }
-    case 103-33: {
-        struct DialogCommandContext *argument_context=CURRENT;
-        struct DialogCommandContext *context;
-        DrawTextIcon(argument_context->cursor[2],argument_context->text_object,argument_context->destination,argument_context->stride,
-            (u8)argument_context->column,(u8)argument_context->row,argument_context->text_parameter,argument_context->text_flags);
-        context=CURRENT;
-        context->delay+=256;
-        context->cursor+=3;
-        break;
-    }
-    case 116-33: {
-        struct DialogCommandContext *context=CURRENT;
-        context->delay=128;
-        if ((gRuntimeDialogFields.mode&24)==8) context->delay=4096;
-        CURRENT->parameter=CURRENT->cursor[2];
-        CURRENT->next_phase=5;
-        CURRENT->phase=7;
-        CURRENT->cursor+=3;
-        return 1;
-    }
-    case 114-33: {
-        u8 *old_cursor;
-        u32 biased_cursor;
-        struct DialogCommandContext *context;
-        gClearBytes(CURRENT->buffer,64);
-        WriteCharacterName(CURRENT->buffer,CURRENT->cursor[2]);
-        context=CURRENT;
-        old_cursor=context->cursor;
-        context->cursor=old_cursor+3;
-        biased_cursor=(u32)old_cursor-777;
-        context->return_offset=biased_cursor-(u32)context;
-        context->cursor=context->buffer;
-        context->delay+=256;
-        break;
-    }
-    case 60-33:
-    case 62-33: {
-        struct DialogCommandContext *context=CURRENT;
-        u16 offset=context->cursor[2];
-        if (context->cursor[1]==60) offset=-offset;
-        context->delay+=256;
-        MoveTextPen(context->text_object,(s16)offset);
-        CURRENT->cursor+=3;
-        break;
-    }
-    case 33-33: {
-        u8 *cue_cursor=CURRENT->cursor;
-        if (cue_cursor[2]) PlaySound((cue_cursor[2])+147);
-        CURRENT->control28=1;
-        CURRENT->cursor+=3;
-        break;
-    }
     }
     return 0;
 }

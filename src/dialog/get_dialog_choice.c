@@ -1,11 +1,12 @@
 /* 0x08013380 GetDialogChoice */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-extern u8 ReadSaveByte(u16 index);
+#include "dialog/dialog.h"
 
-/* Preserve the original signed-byte extension, even for low-byte-only callers. */
+extern u32 ReadSaveByte(u32 index);
+
+enum { SAVE_BYTE_DIALOG_CHOICE = 0x13 };
+
+/* 0: the first answer, 1: the second, -1: B. */
 int GetDialogChoice(void)
 {
-    return (s8)ReadSaveByte(19);
+    return (s8)ReadSaveByte(SAVE_BYTE_DIALOG_CHOICE);
 }

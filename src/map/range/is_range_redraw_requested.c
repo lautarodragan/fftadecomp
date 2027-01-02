@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* Target: 16 bytes. Read bit 1 of the state halfword at 0x2C. */
-extern unsigned short gMapView[];
+/* 0x0801D928 IsRangeRedrawRequested */
+#include "map/map.h"
 
-unsigned int IsRangeRedrawRequested(void)
+u32 IsRangeRedrawRequested(void)
 {
-    return (gMapView[0x16] >> 1) & 1;
+    return (gMapView.flags >> 1) & 1;
 }

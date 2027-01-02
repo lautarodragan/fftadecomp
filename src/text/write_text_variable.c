@@ -5,14 +5,14 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/content_text.h"
+/* 0x08018CEC WriteTextVariable */
+#include "text/text.h"
 
-/* 0x08018CEC..0x08018D10: 36 bytes / 14 instructions. */
-typedef u32 (*TextFormatter)(u8 *destination, u8 code);
+typedef u32 (*TextVariableWriter)(u8 *destination, u8 code);
 
-extern TextFormatter const gTextVariables[];
+extern TextVariableWriter const gTextVariables[];
 
+/* Returns how many bytes after the code are left out of the text. */
 u8 WriteTextVariable(u8 *destination, u8 code)
 {
     *destination = 0;

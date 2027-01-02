@@ -5,64 +5,24 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08011860 UpdateDialog */
+#include "dialog/dialog.h"
+#include "engine/keys.h"
+#include "text/text_context.h"
 
-// 0x08011860: complete [0x08011860, 0x08011B30), 720 bytes, 291 instructions.
-// Steps the window object through its open, wait, input and close phases.
-
-typedef struct {
-    u8 unknown_00[8];
-    u8 state;
-    u8 next_state;
-    u8 unknown_0a[2];
-    u16 flags;
-    u8 unknown_0e[0x0d];
-    u8 timer;
-    u8 unknown_1c[4];
-    u16 confirm_keys;
-    u16 cancel_keys;
-    u8 unknown_24[2];
-    u8 busy;
-    u8 message;
-    u8 unknown_28;
-    u8 count;
-    u8 cursor;
-    u8 mark_closed;
-    u8 unknown_2c[0x0e];
-    u16 options;
-    u8 unknown_3c[5];
-    u8 choice;
-    u8 locked;
-    u8 unknown_43[0x709];
-    void (*on_open)(void);
-    void (*on_close)(void);
-} Window08011860;
-
-typedef struct {
-    u16 held;
-    u16 pressed;
-    u16 repeated;
-} Input08011860;
-
-typedef struct {
-    u8 unknown_00[0xb6];
-    u8 confirm_sound;
-} Sound08011860;
-
-extern Window08011860 *gDialog;
-extern Input08011860 gKeys;
-extern Sound08011860 gTextContext;
-extern void LayOutDialog(void);
-extern void OpenDialogWindow(void);
-extern u8 IsVBlankJobDone(u8 message);
-extern void StartDialogText(void);
+extern void PlaySound(u32 number);
+extern void WriteSaveByte(u16 index, u32 value) __asm__("func_080C95C0");
+extern u8 IsVBlankJobDone(u8 slot);
 extern void UpdateDialogText(void);
-extern void ShowPreviousDialogPage(void);
 extern void DrawDialogMoreArrow(void);
 extern void DrawDialogChoiceCursor(void);
-extern void PlaySound(u32 sound);
-extern void func_080C95C0(u16 index, u32 value);
+extern void ShowPreviousDialogPage(void);
 
+enum { KEYS_LEFT_RIGHT = KEY_LEFT | KEY_RIGHT, KEYS_UP_DOWN = KEY_UP | KEY_DOWN };
+enum { SOUND_CONFIRM = 0x64, SOUND_CANCEL = 0x69, SOUND_MOVE = 0x6D };
+enum { SAVE_BYTE_DIALOG_CHOICE = 0x13 };
+
+/* 0: still open, 1: closed, 2: the text waits for ContinueDialog. */
 u32 UpdateDialog(void)
 {
     u16 keys;
@@ -70,53 +30,54 @@ u32 UpdateDialog(void)
 
     if (gDialog == 0)
         return 1;
+
     switch (gDialog->state) {
-    case 0:
+    case DIALOG_LAY_OUT:
         LayOutDialog();
         if (gDialog->on_open)
             gDialog->on_open();
-        if (gDialog->flags & 0x1000)
-            gDialog->state = 4;
+        if (gDialog->window_flags & WINDOW_INVISIBLE)
+            gDialog->state = DIALOG_START_TEXT;
         else
-            gDialog->state = 1;
+            gDialog->state = DIALOG_OPEN_WINDOW;
         break;
-    case 11:
-        gDialog->options &= 0xfeff;
+    case DIALOG_CLOSED:
+        gDialog->options &= 0xFFFF & ~DIALOG_PORTRAIT_VISIBLE;
         gDialog = 0;
         return 1;
-    case 8:
-        if (gDialog->busy == 0) {
+    case DIALOG_WAIT_FOR_CALLER:
+        if (gDialog->waiting_for_caller == 0) {
             gDialog->state = gDialog->next_state;
             break;
         }
         return 2;
-    case 1:
+    case DIALOG_OPEN_WINDOW:
         OpenDialogWindow();
-        gDialog->state = 2;
+        gDialog->state = DIALOG_WINDOW_OPENING;
         break;
-    case 2:
-        if (!IsVBlankJobDone(gDialog->message))
+    case DIALOG_WINDOW_OPENING:
+        if (!IsVBlankJobDone(gDialog->callback_slot))
             break;
-        if (gDialog->mark_closed)
-            gDialog->options |= 0x100;
-        gDialog->state = 4;
+        if (gDialog->portrait_side)
+            gDialog->options |= DIALOG_PORTRAIT_VISIBLE;
+        gDialog->state = DIALOG_START_TEXT;
         break;
-    case 3:
-        if (!(gDialog->flags & 0x1000) &&
-            !IsVBlankJobDone(gDialog->message))
+    case DIALOG_WINDOW_CLOSING:
+        if (!(gDialog->window_flags & WINDOW_INVISIBLE) &&
+            !IsVBlankJobDone(gDialog->callback_slot))
             break;
         if (gDialog->on_close)
             gDialog->on_close();
-        gDialog->state = 11;
+        gDialog->state = DIALOG_CLOSED;
         break;
-    case 4:
+    case DIALOG_START_TEXT:
         StartDialogText();
-        gDialog->state = 5;
+        gDialog->state = DIALOG_PRINT;
         break;
-    case 5:
+    case DIALOG_PRINT:
         UpdateDialogText();
         break;
-    case 6:
+    case DIALOG_WAIT_FOR_BUTTON:
         if (gDialog->timer) {
             gDialog->timer--;
             if (gDialog->timer)
@@ -124,24 +85,24 @@ u32 UpdateDialog(void)
         }
         pressed = gKeys.pressed;
         if ((keys = gDialog->confirm_keys & pressed)) {
-            if (keys & 4)
-                gTextContext.confirm_sound = 1;
-            if (gDialog->cursor + 1 >= gDialog->count &&
-                (keys & 0xf0))
+            if (keys & KEY_SELECT)
+                gTextContext.confirmed_with_select = 1;
+            if (gDialog->page + 1 >= gDialog->page_count &&
+                (keys & KEY_DIRECTIONS))
                 goto update;
-            if (gDialog->options & 0x40)
-                PlaySound(0x64);
+            if (gDialog->options & DIALOG_PAGE_SOUND)
+                PlaySound(SOUND_CONFIRM);
             gDialog->state = gDialog->next_state;
-        } else if ((keys = gDialog->cancel_keys & pressed)) {
-            if (gDialog->cursor == 0 && (keys & 0xf0))
+        } else if ((keys = gDialog->back_keys & pressed)) {
+            if (gDialog->page == 0 && (keys & KEY_DIRECTIONS))
                 goto update;
-            PlaySound(0x69);
-            gDialog->state = 10;
+            PlaySound(SOUND_CANCEL);
+            gDialog->state = DIALOG_PAGE_BACK;
         }
     update:
         DrawDialogMoreArrow();
         break;
-    case 7:
+    case DIALOG_WAIT_FRAMES:
         if (gKeys.pressed & gDialog->confirm_keys)
             gDialog->timer = 0;
         if (gDialog->timer) {
@@ -150,39 +111,39 @@ u32 UpdateDialog(void)
         }
         gDialog->state = gDialog->next_state;
         break;
-    case 9:
+    case DIALOG_CHOOSE:
         if (gDialog->timer) {
             gDialog->timer--;
             if (gDialog->timer)
                 goto choose;
         }
-        if (gKeys.pressed & 1) {
-            PlaySound(0x64);
+        if (gKeys.pressed & KEY_A) {
+            PlaySound(SOUND_CONFIRM);
             gDialog->state = gDialog->next_state;
-            func_080C95C0(0x13, gDialog->choice);
-        } else if (gKeys.pressed & 2) {
-            PlaySound(0x69);
-            gDialog->choice = 0xff;
+            WriteSaveByte(SAVE_BYTE_DIALOG_CHOICE, gDialog->choice);
+        } else if (gKeys.pressed & KEY_B) {
+            PlaySound(SOUND_CANCEL);
+            gDialog->choice = 0xFF;
             gDialog->state = gDialog->next_state;
-            func_080C95C0(0x13, gDialog->choice);
+            WriteSaveByte(SAVE_BYTE_DIALOG_CHOICE, gDialog->choice);
             break;
-        } else if (gKeys.repeated & 0x30) {
-            if (!gDialog->locked) {
-                PlaySound(0x6d);
+        } else if (gKeys.repeat & KEYS_LEFT_RIGHT) {
+            if (!gDialog->choice_vertical) {
+                PlaySound(SOUND_MOVE);
                 gDialog->choice ^= 1;
             }
-        } else if (gKeys.repeated & 0xc0) {
-            if (gDialog->locked) {
-                PlaySound(0x6d);
+        } else if (gKeys.repeat & KEYS_UP_DOWN) {
+            if (gDialog->choice_vertical) {
+                PlaySound(SOUND_MOVE);
                 gDialog->choice ^= 1;
             }
         }
     choose:
         DrawDialogChoiceCursor();
         break;
-    case 10:
+    case DIALOG_PAGE_BACK:
         ShowPreviousDialogPage();
-        gDialog->state = 5;
+        gDialog->state = DIALOG_PRINT;
         break;
     }
     return 0;

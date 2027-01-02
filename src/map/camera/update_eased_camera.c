@@ -1,53 +1,27 @@
 /* 0x0801B898 UpdateEasedCamera */
-#include "engine/tasks/task_tree.h"
-typedef signed short s16;
-union CoordinateValue { int word; struct { s16 low; u16 high; } halves; };
-struct CoordinateCurve {
-    union CoordinateValue from_x;
-    int from_y,to_x,to_y,sign_x,sign_y;
-    u32 delta_x,delta_y;
-    int error,half_delta_y;
-    u32 remaining_steps;
-};
-struct CoordinateRequest {
-    u8 active,phase;
-    s16 target_x,target_y;
-    struct CoordinateCurve curves[2];
-    u8 minimum_control,second_control,control_delta,current_control;
-    u32 half_distance;
-    u8 decelerating;
-};
-struct CoordinateStatePrefix { u8 unknown0[36]; s16 current_x,current_y; };
-typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
-typedef char RequestSize[sizeof(struct CoordinateRequest)==108?1:-1];
-extern struct CoordinateRequest CoordinateRequest;
-extern struct CoordinateStatePrefix gMapView;
-extern void AdvanceLine(struct CoordinateCurve *,u16);
-extern void SetCamera(int,s16);
+#include "map/map.h"
+
+extern void AdvanceLine(MapLine *line, u8 steps);
+
 void UpdateEasedCamera(void)
 {
-    struct CoordinateRequest *request = &CoordinateRequest;
-    /* Keep the real request header as the address anchor; no hard binding. */
-    AdvanceLine(&request->curves[0],
-                             request->current_control);
-    AdvanceLine(&request->curves[1],
-                             request->current_control);
-    SetCamera(request->curves[0].from_x.halves.low,
-                          request->curves[1].from_x.halves.low);
-    if (request->decelerating == 0) {
-        if (request->curves[0].remaining_steps <= request->half_distance)
-            request->decelerating = 1;
-        if (request->decelerating == 0) {
-            request->current_control += request->control_delta;
-            goto check_completion;
+    CameraMotion *motion = &gMapView.motion;
+
+    AdvanceLine(&motion->line_x, motion->current_speed);
+    AdvanceLine(&motion->line_y, motion->current_speed);
+    SetCamera((s16)motion->line_x.x, (s16)motion->line_y.x);
+    if (motion->slowing == 0) {
+        if (motion->line_x.remaining <= motion->half_distance)
+            motion->slowing = 1;
+        if (motion->slowing == 0) {
+            motion->current_speed += motion->speed_step;
+            goto check_end;
         }
     }
-    /* The subtraction wraps as a byte before the observed minimum comparison. */
-    request->current_control -= request->control_delta;
-    if (request->current_control < request->minimum_control)
-        request->current_control = request->minimum_control;
-check_completion:
-    if (request->target_x == gMapView.current_x &&
-        request->target_y == gMapView.current_y)
-        request->active = 0;
+    motion->current_speed -= motion->speed_step;
+    if (motion->current_speed < motion->minimum_speed)
+        motion->current_speed = motion->minimum_speed;
+check_end:
+    if (motion->target_x == gMapView.camera_x && motion->target_y == gMapView.camera_y)
+        motion->active = 0;
 }

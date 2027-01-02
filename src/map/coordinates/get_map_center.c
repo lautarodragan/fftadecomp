@@ -1,36 +1,38 @@
 /* 0x0801CDA4 GetMapCenter */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
-extern const u8 gMapGrid[];
+#include "map/map.h"
 
-static inline void CaptureCurrentFrame(u8 *a, u8 *b, u8 *c, u8 *d)
+static inline void ReadBounds(u8 *columns, u8 *rows, u8 *first_column, u8 *first_row)
 {
-    const u8 *state = (const u8 *)gMapGrid;
-    *a = state[13];
-    *b = state[15];
-    *c = state[10];
-    *d = state[12];
+    const MapGrid *grid = &gMapGrid;
+
+    *columns = grid->columns;
+    *rows = grid->rows;
+    *first_column = grid->first_column;
+    *first_row = grid->first_row;
 }
-static inline void CaptureCurrentFrameDepth(u8 *e, u8 *f)
+
+static inline void ReadHeights(u8 *highest, u8 *lowest)
 {
-    const u8 *state = (const u8 *)gMapGrid;
-    *e = state[14];
-    *f = state[11];
+    const MapGrid *grid = &gMapGrid;
+
+    *highest = grid->highest;
+    *lowest = grid->lowest;
 }
-void GetMapCenter(s16 *out_x, s16 *out_y, s16 *out_z)
+
+void GetMapCenter(s16 *x, s16 *y, s16 *z)
 {
-    u8 a, b, c, d, e, f;
-    int x;
-    CaptureCurrentFrame(&a, &b, &c, &d);
-    CaptureCurrentFrameDepth(&e, &f);
-    x = (a << 5) + 16;
-    x >>= 1;
-    *out_y = (e - f) << 3;
-    *out_z = ((b << 5) + 16) >> 1;
-    x += 16;
-    x += c << 5;
-    *out_x = x;
-    *out_y = (u16)*out_y + (f << 4);
-    *out_z = (u16)*out_z + 16 + (d << 5);
+    u8 columns, rows, first_column, first_row, highest, lowest;
+    int center_x;
+
+    ReadBounds(&columns, &rows, &first_column, &first_row);
+    ReadHeights(&highest, &lowest);
+    center_x = (columns << 5) + 16;
+    center_x >>= 1;
+    *y = (highest - lowest) << 3;
+    *z = ((rows << 5) + 16) >> 1;
+    center_x += 16;
+    center_x += first_column << 5;
+    *x = center_x;
+    *y = (u16)*y + (lowest << 4);
+    *z = (u16)*z + 16 + (first_row << 5);
 }

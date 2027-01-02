@@ -1,21 +1,15 @@
 /* 0x08017FE8 DrawCursorSprite */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned int u32;
-struct PositionedMarker {
-    const void *descriptor;
-    s16 x, y;
-    s16 offset_x, offset_y;
-    u8 depth, selector;
-};
-extern void DrawFrontSprite(const void *, int, int, u32,
-                                u32, u32, u32, u32, u32, u32, u32);
+#include "windows/window.h"
 
-void DrawCursorSprite(const struct PositionedMarker *marker)
+extern void DrawFrontSprite(const void *image, s32 x, s32 y, s32 object_mode, s32 mosaic,
+                      s32 color_mode, s32 flip_x, s32 flip_y, s32 tile, s32 priority,
+                      s32 palette);
+
+void DrawCursorSprite(const CursorSprite *cursor)
 {
-    const void *descriptor = marker->descriptor;
-    int x = marker->x + marker->offset_x;
-    int y = marker->y + marker->offset_y;
-    DrawFrontSprite(descriptor, x, y, 0,
-                         0, 0, 0, 0, marker->depth, 0, marker->selector);
+    const void *image = cursor->image;
+    int x = cursor->x + cursor->offset_x;
+    int y = cursor->y + cursor->offset_y;
+
+    DrawFrontSprite(image, x, y, 0, 0, 0, 0, 0, cursor->tile, 0, cursor->palette);
 }

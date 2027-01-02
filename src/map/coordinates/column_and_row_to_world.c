@@ -5,31 +5,29 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801CAB8 ColumnAndRowToWorld */
+#include "map/map.h"
 
-typedef struct TilePosition0801CAB8 {
-    s8 x;
-    s8 y;
-} TilePosition0801CAB8;
+typedef struct {
+    s8 column;
+    s8 row;
+} CellPoint;
 
-typedef struct WorldPosition0801CAB8 {
+typedef struct {
     s16 x;
-    s16 y;
-} WorldPosition0801CAB8;
+    s16 z;
+} WorldPoint;
 
-static inline void tile_to_world(s16 x, s16 height, s16 y,
-                          s16 *world_x, s16 *world_height, s16 *world_y)
+static inline void ToWorld(s16 column, s16 height, s16 row, s16 *x, s16 *y, s16 *z)
 {
-    *world_x = x * 32 + 16;
-    *world_height = height * 16;
-    *world_y = y * 32 + 16;
+    *x = column * CELL_UNITS + CELL_UNITS / 2;
+    *y = height * HEIGHT_UNITS;
+    *z = row * CELL_UNITS + CELL_UNITS / 2;
 }
 
-/* Complete [0x0801CAB8, 0x0801CAE0): 40 bytes, 20 instructions. */
-void ColumnAndRowToWorld(const TilePosition0801CAB8 *tile,
-                   WorldPosition0801CAB8 *world)
+void ColumnAndRowToWorld(const CellPoint *cell, WorldPoint *point)
 {
-    s16 height;
+    s16 y;
 
-    tile_to_world(tile->x, 0, tile->y, &world->x, &height, &world->y);
+    ToWorld(cell->column, 0, cell->row, &point->x, &y, &point->z);
 }

@@ -1,8 +1,7 @@
 /* 0x08011130 GetSpriteFlipY */
-typedef unsigned char u8;
-typedef unsigned int u32;
-u32 GetSpriteFlipY(const u8*);
-u32 GetSpriteFlipY(const u8 *object)
+#include "graphics/sprite.h"
+
+u32 GetSpriteFlipY(const Sprite *sprite)
 {
-    return object[41];
+    return sprite->attributes.flip_y;
 }

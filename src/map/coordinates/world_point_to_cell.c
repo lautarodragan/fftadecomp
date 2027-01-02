@@ -1,34 +1,34 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0801CA10.c; original SHA256 4db7a708f1a82bfb87da142016276ad62ad51dc726c01c24289f32404f0e3533; original notices retained; no additional license grant. */
+/* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0801CA10.c; original SHA256 4db7a708f1a82bfb87da142016276ad62ad51dc726c01c24289f32404f0e3533; original notices retained; no additional license grant. */
+/* 0x0801CA10 WorldPointToCell */
+#include "map/map.h"
 
-/* Target: complete [0x0801CA10, 0x0801CA46), 54 bytes. */
 typedef struct {
     s16 x;
     s16 y;
     s16 z;
-} WorldPoint0801CA10;
+} WorldPoint;
 
 typedef struct {
-    u8 x;
-    u8 y;
-    u8 z;
-} GridPoint0801CA10;
+    u8 column;
+    u8 height;
+    u8 row;
+} CellPoint;
 
-static inline void world_to_grid(s16 x, s16 y, s16 z,
-                                 s16 *grid_x, s16 *grid_y, s16 *grid_z)
+static inline void ToCell(s16 x, s16 y, s16 z, s16 *column, s16 *height, s16 *row)
 {
-    *grid_x = x >> 5;
-    *grid_y = y >> 4;
-    *grid_z = z >> 5;
+    *column = x >> 5;
+    *height = y >> 4;
+    *row = z >> 5;
 }
 
-void WorldPointToCell(const WorldPoint0801CA10 *world, GridPoint0801CA10 *point)
+void WorldPointToCell(const WorldPoint *point, CellPoint *cell)
 {
-    s16 grid_x;
-    s16 grid_y;
-    s16 grid_z;
+    s16 column;
+    s16 height;
+    s16 row;
 
-    world_to_grid(world->x, world->y, world->z, &grid_x, &grid_y, &grid_z);
-    point->x = grid_x;
-    point->y = grid_y;
-    point->z = grid_z;
+    ToCell(point->x, point->y, point->z, &column, &height, &row);
+    cell->column = column;
+    cell->height = height;
+    cell->row = row;
 }

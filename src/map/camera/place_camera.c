@@ -5,39 +5,24 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801E0DC PlaceCamera */
+#include "map/map.h"
 
-typedef struct {
-    u8 first_layer;
-    u8 second_layer;
-    u8 unknown_02[10];
-    u16 origin_x;
-    u16 origin_y;
-    u8 unknown_10[0x14];
-    u16 target_x;
-    u16 target_y;
-    u16 shift_x;
-    u16 shift_y;
-} ScrollState;
+extern void SetBackgroundScrollX(s16 x, u8 background);
+extern void SetBackgroundScrollY(s16 y, u8 background);
 
-extern ScrollState gMapView;
-extern void SetBackgroundScrollX(s16 coordinate, u8 layer);
-extern void SetBackgroundScrollY(s16 coordinate, u8 layer);
-extern void RequestMapRedraw(void);
-
-/* 0801E0DC..0801E144: 104 bytes, 45 instructions. */
+/* Draws the map again around the new place, unlike SetCamera. */
 void PlaceCamera(u16 x, u16 y)
 {
-    gMapView.target_x = x;
-    gMapView.target_y = y;
-    gMapView.shift_x = (x - gMapView.origin_x) & ~7;
-    gMapView.shift_y = (y - gMapView.origin_y) & ~7;
-    x -= gMapView.shift_x;
-    y -= gMapView.shift_y;
-
-    SetBackgroundScrollX(x, gMapView.first_layer);
-    SetBackgroundScrollY(y, gMapView.first_layer);
-    SetBackgroundScrollX(x, gMapView.second_layer);
-    SetBackgroundScrollY(y, gMapView.second_layer);
+    gMapView.camera_x = x;
+    gMapView.camera_y = y;
+    gMapView.origin_x = (x - gMapView.margin_x) & ~7;
+    gMapView.origin_y = (y - gMapView.margin_y) & ~7;
+    x -= gMapView.origin_x;
+    y -= gMapView.origin_y;
+    SetBackgroundScrollX(x, gMapView.front_background);
+    SetBackgroundScrollY(y, gMapView.front_background);
+    SetBackgroundScrollX(x, gMapView.back_background);
+    SetBackgroundScrollY(y, gMapView.back_background);
     RequestMapRedraw();
 }

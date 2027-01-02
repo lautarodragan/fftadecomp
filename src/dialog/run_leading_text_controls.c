@@ -1,93 +1,54 @@
 /* 0x08012D3C RunLeadingTextControls */
-#define ADDRESS_0200918C 0x0200918c
+#include "dialog/dialog.h"
 
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-struct DialogControlContext {
-    u8 unknown_00[10];
-    u8 profile;
-    u8 unknown_0b[11];
-    u16 scale_x;
-    u16 scale_y;
-    u8 row_stride;
-    u8 unknown_1b;
-    u8 yield_requested;
-    u8 unknown_1d[3];
-    u16 timer;
-    u8 unknown_22[30];
-    u8 row_index;
-    u8 unknown_41[707];
-    u8 *current_row;
-    u8 *cursor;
-};
-#define FIELD_OFFSET(t,f) ((u32)&(((t*)0)->f))
-typedef char CheckRowIndex[(FIELD_OFFSET(struct DialogControlContext,row_index)==64)?1:-1];
-typedef char CheckRowPointer[(FIELD_OFFSET(struct DialogControlContext,current_row)==772)?1:-1];
-typedef char CheckCursor[(FIELD_OFFSET(struct DialogControlContext,cursor)==776)?1:-1];
-#define CURRENT_DIALOG (*(struct DialogControlContext **)ADDRESS_0200918C)
-#define DIALOG_TEXT_OBJECT ((u8 *)CURRENT_DIALOG+112)
-extern void PlaceTextPen(void*,const void*);
-extern void MoveTextPenToNextLine(void*,u32);
-extern void MoveTextPen(void*,s16);
-extern void SetTextPenColor(void*,u8);
-extern u32 IsSpeechDialog(u8);
-extern u32 IsSpeechOrNoticeDialog(u8);
 extern const s8 gSpeechLineOffsets[];
+extern void MoveTextPenToNextLine(TextPen *pen, s8 offset_y);
 
-void RunLeadingTextControls(void);
+/* Before the window opens. Stops at the first code that prints or waits. */
 void RunLeadingTextControls(void)
 {
-    while (CURRENT_DIALOG->cursor[0] == 64) {
-        switch (CURRENT_DIALOG->cursor[1]) {
-        case 110:
-            CURRENT_DIALOG->current_row += (u32)CURRENT_DIALOG->row_stride << 6;
-            CURRENT_DIALOG->row_index++;
-            if ((u8)IsSpeechDialog(CURRENT_DIALOG->profile))
-                MoveTextPenToNextLine(DIALOG_TEXT_OBJECT,
-                    (u32)gSpeechLineOffsets[CURRENT_DIALOG->row_index]);
+    while (gDialog->cursor[0] == TEXT_CODE) {
+        switch (gDialog->cursor[1]) {
+        case TEXT_NEW_LINE:
+            gDialog->line_tiles += gDialog->text_width * 64;
+            gDialog->line++;
+            if (IsSpeechDialog(gDialog->kind))
+                MoveTextPenToNextLine(&gDialog->pen, gSpeechLineOffsets[gDialog->line]);
             else
-                PlaceTextPen(DIALOG_TEXT_OBJECT,CURRENT_DIALOG->current_row);
-            if ((u8)IsSpeechOrNoticeDialog(CURRENT_DIALOG->profile))
-                SetTextPenColor(DIALOG_TEXT_OBJECT,5);
-            CURRENT_DIALOG->cursor += 2;
+                PlaceTextPen(&gDialog->pen, gDialog->line_tiles);
+            if (IsSpeechOrNoticeDialog(gDialog->kind))
+                SetTextPenColor(&gDialog->pen, TEXT_COLOR_ON_LIGHT);
+            gDialog->cursor += 2;
             break;
-        case 120: {
-            struct DialogControlContext *scale_context = CURRENT_DIALOG;
-            scale_context->scale_x = 4096;
-            scale_context->scale_y = 4096;
-            scale_context->cursor += 2;
+        case TEXT_FAST:
+            gDialog->speed = DIALOG_SPEED_FAST;
+            gDialog->time = 0x1000;
+            gDialog->cursor += 2;
             break;
-        }
-        case 117: {
-            struct DialogControlContext *scale_context = CURRENT_DIALOG;
-            scale_context->scale_x = 128;
-            scale_context->scale_y = 256;
-            scale_context->cursor += 2;
+        case TEXT_SLOW:
+            gDialog->speed = DIALOG_SPEED_NORMAL;
+            gDialog->time = 0x100;
+            gDialog->cursor += 2;
             break;
-        }
-        case 107: {
-            struct DialogControlContext *yield_context;
-            CURRENT_DIALOG->yield_requested = 1;
-            yield_context = CURRENT_DIALOG;
-            yield_context->timer = 0;
-            yield_context->cursor += 2;
+        case TEXT_AUTO:
+            gDialog->automatic = 1;
+            gDialog->confirm_keys = 0;
+            gDialog->cursor += 2;
             break;
-        }
-        case 108:
-            SetTextPenColor(DIALOG_TEXT_OBJECT,CURRENT_DIALOG->cursor[2]);
-            CURRENT_DIALOG->cursor += 3;
+        case TEXT_COLOR:
+            SetTextPenColor(&gDialog->pen, gDialog->cursor[2]);
+            gDialog->cursor += 3;
             break;
-        case 60:
-            MoveTextPen(DIALOG_TEXT_OBJECT,-(s16)CURRENT_DIALOG->cursor[2]);
-            CURRENT_DIALOG->cursor += 3;
+        case TEXT_MOVE_LEFT:
+            MoveTextPen(&gDialog->pen, -gDialog->cursor[2]);
+            gDialog->cursor += 3;
             break;
-        case 62:
-            MoveTextPen(DIALOG_TEXT_OBJECT,CURRENT_DIALOG->cursor[2]);
-            CURRENT_DIALOG->cursor += 3;
+        case TEXT_MOVE_RIGHT:
+            MoveTextPen(&gDialog->pen, gDialog->cursor[2]);
+            gDialog->cursor += 3;
             break;
-        case 102:
-            CURRENT_DIALOG->cursor += 4;
+        case TEXT_FORMAT_F:
+            gDialog->cursor += 4;
             break;
         default:
             return;

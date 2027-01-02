@@ -1,31 +1,12 @@
 /* 0x0801CD4C GetMapBounds */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "map/map.h"
 
-struct BattleGridContext {
-    u32 unknown_00;
-    u8 *cells;
-    u8 grid_width;
-    u8 reserved_09;
-    u8 minimum_x;
-    u8 reserved_0b;
-    u8 minimum_y;
-    u8 horizontal_extent;
-    u8 reserved_0e;
-    u8 vertical_extent;
-};
-
-extern volatile struct BattleGridContext gMapGrid;
-
-#define BATTLE_GRID ((volatile struct BattleGridContext *)(&gMapGrid))
-
-/* Copy the current grid bounds into caller-provided bytes. */
-void GetMapBounds(u8 *horizontal_extent, u8 *vertical_extent,
-                          u8 *minimum_x, u8 *minimum_y)
+void GetMapBounds(u8 *columns, u8 *rows, u8 *first_column, u8 *first_row)
 {
-    volatile struct BattleGridContext *grid = BATTLE_GRID;
-    *horizontal_extent = grid->horizontal_extent;
-    *vertical_extent = grid->vertical_extent;
-    *minimum_x = grid->minimum_x;
-    *minimum_y = grid->minimum_y;
+    volatile MapGrid *grid = &gMapGrid;
+
+    *columns = grid->columns;
+    *rows = grid->rows;
+    *first_column = grid->first_column;
+    *first_row = grid->first_row;
 }

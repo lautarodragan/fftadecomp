@@ -5,51 +5,33 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801E1B8 GetMapLayer */
+#include "map/map.h"
 
-typedef struct {
-    u8 first_layer;
-    u8 second_layer;
-    u8 first_mode;
-    u8 second_mode;
-    u8 format;
-    u8 unknown_05[0x0b];
-    const void *resource;
-    u16 *first_tilemap;
-    u16 *second_tilemap;
-    u8 unknown_1c[8];
-    u16 target_x;
-    u16 target_y;
-    u16 shift_x;
-    u16 shift_y;
-} ScrollState0801E1B8;
-
-typedef struct {
-    u8 layer;
-    u8 format;
-    u8 mode;
+typedef struct MapLayer {
+    u8 background;
+    u8 tilemap_size;
+    u8 priority;
     u8 unknown_03;
-    u16 x;
-    u16 y;
-    const void *resource;
-    u16 *tilemap;
-} ScrollDescriptor0801E1B8;
+    u16 scroll_x;
+    u16 scroll_y;
+    void *tile_vram;
+    void *tilemap_vram;
+} MapLayer;
 
-extern ScrollState0801E1B8 gMapView;
-
-void GetMapLayer(u8 layer, ScrollDescriptor0801E1B8 *output)
+void GetMapLayer(u8 back, MapLayer *layer)
 {
-    if (layer == 0) {
-        output->layer = gMapView.first_layer;
-        output->mode = gMapView.first_mode;
-        output->tilemap = gMapView.first_tilemap;
+    if (back == 0) {
+        layer->background = gMapView.front_background;
+        layer->priority = gMapView.front_priority;
+        layer->tilemap_vram = gMapView.front_vram;
     } else {
-        output->layer = gMapView.second_layer;
-        output->mode = gMapView.second_mode;
-        output->tilemap = gMapView.second_tilemap;
+        layer->background = gMapView.back_background;
+        layer->priority = gMapView.back_priority;
+        layer->tilemap_vram = gMapView.back_vram;
     }
-    output->format = gMapView.format;
-    output->resource = gMapView.resource;
-    output->x = gMapView.target_x - gMapView.shift_x;
-    output->y = gMapView.target_y - gMapView.shift_y;
+    layer->tilemap_size = gMapView.tilemap_size;
+    layer->tile_vram = gMapView.tile_vram;
+    layer->scroll_x = gMapView.camera_x - gMapView.origin_x;
+    layer->scroll_y = gMapView.camera_y - gMapView.origin_y;
 }

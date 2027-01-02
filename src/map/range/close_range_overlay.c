@@ -5,91 +5,63 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801D494 CloseRangeOverlay */
+#include "map/map.h"
 
-typedef struct {
-    u8 primaryLayer;
-    u8 secondaryLayer;
-    u8 primaryMode;
-    u8 secondaryMode;
-    u8 format;
-    u8 unknown_05[0xB];
-    void *source;
-    void *primaryDestination;
-    void *secondaryDestination;
-    u8 unknown_1C[8];
-    s16 viewportX;
-    s16 viewportY;
-    s16 originX;
-    s16 originY;
-    u8 unknown_2C[0x228 - 0x2C];
-    u8 refresh;
-    u8 unknown_229[3];
-    u8 pendingPrimaryLayer;
-    u8 pendingSecondaryLayer;
-    u8 unknown_22E[0x248 - 0x22E];
-    void *primaryResource;
-    void *secondaryResource;
-} LayerState;
-
-extern LayerState gMapView;
+extern u32 GetBackgroundDisplayBit(u8 background);
 extern u16 gDisplayRegisters;
-extern u8 HasFrontMapLayer(void);
-extern u8 HasBackMapLayer(void);
-extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
-                          void *source, void *destination);
-extern u32 GetBackgroundDisplayBit(u8 layer);
-extern void StopPaletteEffect(void *resource);
+extern void StopPaletteEffect(void *effect);
 
-/* Complete target: [0x0801D494, 0x0801D58C), 248 bytes. */
 void CloseRangeOverlay(void)
 {
-    LayerState *state = &gMapView;
-    u16 x = state->viewportX - state->originX;
-    u16 y = state->viewportY - state->originY;
+    MapView *view = &gMapView;
+    u16 x = view->camera_x - view->origin_x;
+    u16 y = view->camera_y - view->origin_y;
 
-    state->primaryLayer = state->pendingPrimaryLayer;
-    state->secondaryLayer = state->pendingSecondaryLayer;
+    view->front_background = view->range.front_background;
+    view->back_background = view->range.back_background;
 
-    if (HasFrontMapLayer())
-    {
-        SetUpBackground(state->primaryLayer, state->format, state->primaryMode,
-                      (s16)x, (s16)y, state->source, state->primaryDestination);
+    if (HasFrontMapLayer()) {
+        SetUpBackground(view->front_background, view->tilemap_size, view->front_priority, (s16)x,
+                        (s16)y, (u32)view->tile_vram, (u32)view->front_vram);
         {
-            u32 mask = GetBackgroundDisplayBit(state->primaryLayer);
-            u16 flags = gDisplayRegisters;
-            flags |= mask;
-            gDisplayRegisters = flags;
+            u32 bit = GetBackgroundDisplayBit(view->front_background);
+            u16 control = gDisplayRegisters;
+
+            control |= bit;
+            gDisplayRegisters = control;
         }
         {
-            u32 mask = GetBackgroundDisplayBit(3);
-            u16 flags = gDisplayRegisters;
-            flags &= ~mask;
-            gDisplayRegisters = flags;
-        }
-    }
+            u32 bit = GetBackgroundDisplayBit(3);
+            u16 control = gDisplayRegisters;
 
-    if (HasBackMapLayer())
-    {
-        SetUpBackground(state->secondaryLayer, state->format, state->secondaryMode,
-                      (s16)x, (s16)y, state->source, state->secondaryDestination);
-        {
-            u32 mask = GetBackgroundDisplayBit(state->secondaryLayer);
-            u16 flags = gDisplayRegisters;
-            flags |= mask;
-            gDisplayRegisters = flags;
-        }
-        {
-            u32 mask = GetBackgroundDisplayBit(2);
-            u16 flags = gDisplayRegisters;
-            flags &= ~mask;
-            gDisplayRegisters = flags;
+            control &= ~bit;
+            gDisplayRegisters = control;
         }
     }
 
-    state->refresh = 0;
-    StopPaletteEffect(state->primaryResource);
-    state->primaryResource = 0;
-    StopPaletteEffect(state->secondaryResource);
-    state->secondaryResource = 0;
+    if (HasBackMapLayer()) {
+        SetUpBackground(view->back_background, view->tilemap_size, view->back_priority, (s16)x,
+                        (s16)y, (u32)view->tile_vram, (u32)view->back_vram);
+        {
+            u32 bit = GetBackgroundDisplayBit(view->back_background);
+            u16 control = gDisplayRegisters;
+
+            control |= bit;
+            gDisplayRegisters = control;
+        }
+        {
+            u32 bit = GetBackgroundDisplayBit(2);
+            u16 control = gDisplayRegisters;
+
+            control &= ~bit;
+            gDisplayRegisters = control;
+        }
+    }
+
+    view->range.open = 0;
+    StopPaletteEffect(view->range.front_palette_effect);
+    view->range.front_palette_effect = 0;
+    StopPaletteEffect(view->range.back_palette_effect);
+    view->range.back_palette_effect = 0;
 }

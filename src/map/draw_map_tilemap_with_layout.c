@@ -7,62 +7,39 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801B5D4 DrawMapTilemapWithLayout */
+#include "map/map.h"
 
-// 0x0801B5D4..0x0801B630: 92 bytes, 46 instructions.
-
-struct Request0801B5D4 {
-    u8 unknown_00;
-    u8 unknown_01;
-    u8 unknown_02;
+typedef struct {
+    u8 front_background;
+    u8 back_background;
+    u8 tilemap_size;
     u8 unknown_03;
-    u16 unknown_04;
-    u16 unknown_06;
-    u16 unknown_08;
-    u16 unknown_0A;
-    u16 unknown_0C;
-    u16 unknown_0E;
-    void *first;
-    void *second;
-};
+    u16 origin_x;
+    u16 origin_y;
+    u16 tilemap_bytes;
+    u16 tilemap_width;
+    u16 tilemap_height;
+    u16 unknown_0e;
+    void *front_vram;
+    void *back_vram;
+} TilemapRequest;
 
-struct State0801B5D4 {
-    u8 unknown_00;
-    u8 unknown_01;
-    u8 unknown_02[2];
-    u8 unknown_04;
-    u8 unknown_05;
-    u16 unknown_06;
-    u16 unknown_08;
-    u16 unknown_0A;
-    u8 unknown_0C[0x12];
-    u16 unknown_1E;
-    u8 unknown_20[8];
-    u16 unknown_28;
-    u16 unknown_2A;
-    u8 unknown_2C[4];
-};
-
-extern struct State0801B5D4 gMapView;
-extern void *GetMapTilemap(u8 selector);
-extern void DrawMapTilemapByDma(struct State0801B5D4 *state, void *first, void *second,
-                          void *buffer, void *secondary_buffer, u8 enabled);
-
-void DrawMapTilemapWithLayout(const struct Request0801B5D4 *request)
+void DrawMapTilemapWithLayout(const TilemapRequest *request)
 {
-    struct State0801B5D4 state;
-    void *buffer;
+    MapTilemapLayout layout;
+    void *front;
 
-    state.unknown_04 = request->unknown_02;
-    state.unknown_06 = request->unknown_08;
-    state.unknown_08 = request->unknown_0A;
-    state.unknown_0A = request->unknown_0C;
-    state.unknown_00 = request->unknown_00;
-    state.unknown_01 = request->unknown_01;
-    state.unknown_28 = request->unknown_04;
-    state.unknown_2A = request->unknown_06;
-    state.unknown_1E = gMapView.unknown_1E;
-    buffer = GetMapTilemap(0);
-    DrawMapTilemapByDma(&state, request->first, request->second,
-                  buffer, GetMapTilemap(1), 1);
+    layout.tilemap_size = request->tilemap_size;
+    layout.tilemap_bytes = request->tilemap_bytes;
+    layout.tilemap_width = request->tilemap_width;
+    layout.tilemap_height = request->tilemap_height;
+    layout.front_background = request->front_background;
+    layout.back_background = request->back_background;
+    layout.origin_x = request->origin_x;
+    layout.origin_y = request->origin_y;
+    layout.empty_tile = gMapView.empty_tile;
+    front = GetMapTilemap(0);
+    DrawMapTilemapByDma(&layout, request->front_vram, request->back_vram, front, GetMapTilemap(1),
+                        1);
 }

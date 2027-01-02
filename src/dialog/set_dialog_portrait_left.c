@@ -6,37 +6,21 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080131A4 SetDialogPortraitLeft */
+#include "dialog/dialog.h"
 
-typedef struct {
-    u8 unknown_00[0xB];
-    u8 flags_0B;
-    u16 flags_0C;
-    u8 unknown_0E[0x1D];
-    u8 flags_2B;
-    u32 selection;
-    u32 value;
-    u8 unknown_34[6];
-    u16 flags_3A;
-    u8 unknown_3C[0x718];
-    void *resource;
-} State080131A4;
+extern const u8 *GetPortraitImage(u8 graphics) __asm__("func_080CB968");
 
-extern State080131A4 *gDialog;
-extern void *func_080CB968(u8 key);
-
-/* Target [080131A4, 08013210).
- */
-void SetDialogPortraitLeft(u8 key, u8 selection)
+void SetDialogPortraitLeft(u8 graphics, u8 palette)
 {
-    u32 value = 0x4800;
+    u32 vram = 0x4800;
 
-    gDialog->flags_3A &= 0xFF7F;
-    gDialog->selection = (key << 8) | selection;
-    gDialog->value = value;
-    gDialog->resource = func_080CB968(key);
-    gDialog->flags_2B &= 0xFD;
-    gDialog->flags_2B |= 1;
-    gDialog->flags_0C &= 0xFFEF;
-    gDialog->flags_0B &= 0xFD;
+    gDialog->options &= 0xFFFF & ~DIALOG_UNIT_PORTRAIT;
+    gDialog->portrait.packed = (graphics << 8) | palette;
+    gDialog->portrait_vram = vram;
+    gDialog->portrait_image = GetPortraitImage(graphics);
+    gDialog->portrait_side &= 0xFF & ~DIALOG_PORTRAIT_RIGHT;
+    gDialog->portrait_side |= DIALOG_PORTRAIT_LEFT;
+    gDialog->window_flags &= 0xFFFF & ~WINDOW_BUBBLE_LEFT;
+    gDialog->motion &= 0xFF & ~WINDOW_GROW_LEFT;
 }

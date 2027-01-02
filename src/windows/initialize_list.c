@@ -5,46 +5,27 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08017528 InitializeList */
+#include "windows/window.h"
 
-/* 0x08017528..0x080175E0: 184 bytes, 87 instructions. */
-typedef struct {
-    u8 unknown_00[8];
-    u16 *cursor;
-    const void *content;
-    u8 unknown_10[2];
-    u8 remaining;
-    u8 x;
-    u8 y;
-    u8 width;
-    u8 height;
-    u8 next_row;
-    u16 second;
-    u8 unknown_1a[2];
-    u16 first;
-    u8 pitch;
-    u8 setting;
-} TextRecord;
+extern void (*gClearBytes[])(void *destination, u32 size);
 
-typedef void (*BufferInitializer)(void *, u32);
-extern BufferInitializer gClearBytes[];
-extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
-
-void InitializeList(TextRecord *record, u16 *source, const void *content,
-                   u8 x, u8 y, u8 width, u8 height, u8 pitch,
-                   u16 first, u8 setting, u16 second)
+/* own_tilemap: inner_width columns and two rows for each of stored_rows. tile: first tile
+ * of the texts. */
+void InitializeList(List *list, u16 *tilemap, u16 *own_tilemap, u8 x, u8 y, u8 width,
+                    u8 visible_rows, u8 stride, u16 tile, u8 palette, u16 row_count)
 {
-    gClearBytes[0](record, sizeof(*record));
-    record->x = x;
-    record->y = y;
-    record->cursor = source + GetTilemapIndex(x, y, pitch);
-    record->content = content;
-    record->width = width;
-    record->height = height;
-    record->first = first;
-    record->pitch = pitch;
-    record->setting = setting;
-    record->second = second;
-    record->next_row = height + 1;
-    record->remaining = width;
+    gClearBytes[0](list, sizeof(*list));
+    list->x = x;
+    list->y = y;
+    list->screen = tilemap + GetTilemapIndex(x, y, stride);
+    list->tilemap = own_tilemap;
+    list->inner_width = width;
+    list->visible_rows = visible_rows;
+    list->tile = tile;
+    list->stride = stride;
+    list->palette = palette;
+    list->row_count = row_count;
+    list->stored_rows = visible_rows + 1;
+    list->width = width;
 }

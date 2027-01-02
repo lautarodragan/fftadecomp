@@ -5,29 +5,18 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08012910 ReturnFromTextVariable */
+#include "dialog/dialog.h"
 
-typedef struct {
-    u8 unknown_00[0x14];
-    u16 pending_offset;
-    u16 scale;
-    u16 limit;
-    u8 unknown_1A[0x2EE];
-    const u8 *active;
-    u8 fallback[1];
-} Context08012910;
-
-extern Context08012910 *gDialog;
-
+/* The end of the text of an '@%' or '@r' code: back to the text with the code. */
 u8 ReturnFromTextVariable(void)
 {
-    Context08012910 *context = gDialog;
+    Dialog *dialog = gDialog;
 
-    if (context->pending_offset == 0)
+    if (dialog->return_offset == 0)
         return 0;
-
-    context->limit += 0x100;
-    context->active = context->fallback + context->pending_offset;
-    context->pending_offset = 0;
+    dialog->time += DIALOG_GLYPH_TIME;
+    dialog->cursor = dialog->text + dialog->return_offset;
+    dialog->return_offset = 0;
     return 1;
 }

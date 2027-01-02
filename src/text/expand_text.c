@@ -1,38 +1,40 @@
 /* 0x0801407C ExpandText */
-#include "ffta/unsigned_types.h"
-typedef void (*CopyBytesFn)(u8 *, const u8 *, u32);
-extern CopyBytesFn const gCopyBytes;
+#include "text/text.h"
+
+typedef void (*CopyBytes)(u8 *, const u8 *, u32);
+extern CopyBytes const gCopyBytes;
 extern const u8 gMissionVariableText[];
 extern u8 IsMissionTextVariable(u32);
 extern u32 ExpandMissionTextVariable(u32);
 u16 ExpandText(u8 *, const u8 *);
+/* Returns the number of bytes with the 0. */
 u16 ExpandText(u8 *destination, const u8 *source)
 {
     u16 written = 0;
-    u32 byte;
-    while ((byte = *source) != 0) {
-        if (byte == 64) {
-            *destination = (u8)byte;
+    u32 code;
+    while ((code = *source) != 0) {
+        if (code == TEXT_CODE) {
+            *destination = (u8)code;
             source++;
             destination++;
             switch (*source) {
-            case 37:
+            case TEXT_VARIABLE:
                 if (IsMissionTextVariable(source[1])) {
                     u16 length = (u16)ExpandMissionTextVariable(source[1]);
                     destination--;
                     if (length) {
-                        CopyBytesFn const *copy_slot = &gCopyBytes;
-                        const u8 *replacement = gMissionVariableText;
-                        (*copy_slot)(destination, replacement, length);
+                        CopyBytes const *copy_slot = &gCopyBytes;
+                        const u8 *variable_text = gMissionVariableText;
+                        (*copy_slot)(destination, variable_text, length);
                     }
                     destination += length;
                     source += 2;
                     written = (u16)(written + length);
                     break;
                 }
-                /* A false predicate shares the original two-byte command. */
-            case 33: case 60: case 62: case 103:
-            case 108: case 114: case 116:
+                /* A false predicate shares the original two-code command. */
+            case TEXT_SOUND: case TEXT_MOVE_LEFT: case TEXT_MOVE_RIGHT: case TEXT_ICON:
+            case TEXT_COLOR: case TEXT_CHARACTER_NAME: case TEXT_PAUSE:
                 *destination = *source;
                 source++;
                 destination++;
@@ -41,7 +43,7 @@ u16 ExpandText(u8 *destination, const u8 *source)
                 destination++;
                 written = (u16)(written + 3);
                 break;
-            case 102:
+            case TEXT_FORMAT_F:
                 *destination = *source;
                 source++;
                 destination++;
@@ -53,17 +55,17 @@ u16 ExpandText(u8 *destination, const u8 *source)
                 destination++;
                 written = (u16)(written + 4);
                 break;
-            case 83: {
+            case TEXT_CHOICE: {
                 int piece = 0;
 copy_next_segment:
-                    byte = *source;
+                    code = *source;
                     piece++;
-                    while (byte != 0) {
-                        *destination = (u8)byte;
+                    while (code != 0) {
+                        *destination = (u8)code;
                         source++;
                         destination++;
                         written = (u16)(written + 1);
-                        byte = *source;
+                        code = *source;
                     }
                     *destination = *source;
                     source++;
@@ -73,15 +75,15 @@ copy_next_segment:
                     goto copy_next_segment;
                 break;
             }
-            case 97: case 98: case 99: case 107: case 110:
-            case 112: case 115: case 117: case 119: case 120: case 121:
+            case TEXT_WAIT_LAST: case TEXT_UNUSED_B: case TEXT_CLEAR: case TEXT_AUTO: case TEXT_NEW_LINE:
+            case TEXT_WAIT: case TEXT_SPACE: case TEXT_SLOW: case TEXT_WAIT_FOR_CALLER: case TEXT_FAST: case TEXT_ALIGN_RIGHT:
                 goto copy_one_byte;
             default:
                 /* The prefix and source advance already occurred. */
                 break;
             }
         } else {
-            *destination = (u8)byte;
+            *destination = (u8)code;
             source++;
             destination++;
 copy_one_byte:

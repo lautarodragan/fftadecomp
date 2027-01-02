@@ -5,26 +5,17 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x080111CC SetSpriteBlink */
+#include "graphics/sprite.h"
 
-typedef struct {
-    u8 unknown_00;
-    u8 value_01;
-    u8 value_02;
-    u8 value_03;
-    u8 unknown_04[0x10];
-    u16 flags;
-} State080111CC;
-
-/* Complete [0x080111CC, 0x08011204): 56 bytes, 25 instructions. */
-void SetSpriteBlink(State080111CC *state, u8 enabled, u8 first, u8 second)
+void SetSpriteBlink(Sprite *sprite, u8 enabled, u8 frames_on, u8 frames_off)
 {
     if (enabled) {
-        state->flags |= 0x10;
-        state->value_01 = first;
-        state->value_02 = second;
-        state->value_03 = 0;
+        sprite->flags |= SPRITE_BLINK;
+        sprite->blink_on = frames_on;
+        sprite->blink_off = frames_off;
+        sprite->blink_elapsed = 0;
     } else {
-        state->flags &= ~0x10;
+        sprite->flags &= ~SPRITE_BLINK;
     }
 }

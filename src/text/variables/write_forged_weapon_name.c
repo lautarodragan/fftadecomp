@@ -1,4 +1,3 @@
-#include "text/selection_formatters.h"
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/080199EC.c
@@ -6,39 +5,27 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x080199EC WriteForgedWeaponName */
+#include "text/text_variables.h"
 
-typedef struct {
-    const u8 *current;
-} TextItemRecordSelectionView;
+extern u16 GetMissionItemOfByte(u8 byte) __asm__("func_080CB4A4");
+extern const u8 *GetMissionItemName(u32 mission_item) __asm__("func_080CB524");
 
-extern TextItemRecordSelectionView gTextContext;
-extern const u8 *const ContentTextPointers[] __asm__("g_table_085567F0");
+enum { NAME_WIDTH = 88 };
 
-extern u32 DecodeItemByteNarrowArgument(u8 code) __asm__("func_080CB4A4");
-extern const u8 *LookupOffset123ContentTextWideIndex(u32 identifier) __asm__("func_080CB524");
-extern u16 CopyText(u8 *destination, const u8 *text);
-extern u32 MeasureTextWidth(const u8 *text);
-extern void WriteTextSpace(u8 *destination, s8 width);
-
-/* Retain this caller U32 metric return and ignored void prefix view. */
-enum { MISSING_ITEM_TEXT_INDEX = 75, ITEM_TEXT_FIELD_WIDTH = 88 };
-
-/* Complete target: 0x080199EC..0x08019A50, 100 bytes. */
-
-u32 WriteForgedWeaponName(u8 *destination, u8 field)
+/* Filled up to NAME_WIDTH pixels. */
+u32 WriteForgedWeaponName(u8 *output, u8 code)
 {
-    const u8 *record = gTextContext.current;
-    u8 *cursor = destination;
-    u16 identifier = DecodeItemByteNarrowArgument(*(record + field - 0x34));
-    const u8 *text;
+    const u8 *record = (const u8 *)gTextContext.subject.mission;
+    u8 *cursor = output;
+    u16 mission_item = GetMissionItemOfByte(*(record + code - 0x34));
+    const u8 *name;
 
-    if (identifier == 0) {
-        text = ContentTextPointers[MISSING_ITEM_TEXT_INDEX];
-    } else {
-        text = LookupOffset123ContentTextWideIndex(identifier);
-    }
-    cursor += CopyText(cursor, text);
-    WriteTextSpace(cursor, (s8)(ITEM_TEXT_FIELD_WIDTH - MeasureTextWidth(text)));
+    if (mission_item == 0)
+        name = gWords[WORD_NO_WEAPON];
+    else
+        name = GetMissionItemName(mission_item);
+    cursor += CopyText(cursor, name);
+    WriteTextSpace(cursor, (s8)(NAME_WIDTH - MeasureTextWidth(name)));
     return 0;
 }

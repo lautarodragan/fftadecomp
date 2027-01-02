@@ -5,58 +5,35 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DDB4 StartMapShake */
+#include "map/map.h"
 
-/* 0x0801DDB4..0x0801DE20: 108 bytes. */
-struct Parameters0801DDB4 {
-    u8 value0;
-    u8 value1;
-    u8 value2;
-    u8 unknown_03;
-};
-
-struct State0801DDB4 {
-    struct Parameters0801DDB4 first;
-    struct Parameters0801DDB4 second;
-    u8 current[2];
-    u8 active[2];
-    u16 counters[2];
-};
-
-struct Control0801DDB4 {
-    u8 unknown_00[0x2C];
-    u16 flags;
-};
-
-extern struct State0801DDB4 gMapShake;
-extern struct Parameters0801DDB4 gMapShakeY;
-extern struct Control0801DDB4 gMapView;
-
-void StartMapShake(u8 mode, u8 value0, u8 value1, u8 value2)
+/* jitter: every change also adds a random number from -jitter to jitter. */
+void StartMapShake(u8 axes, u8 pixels, u8 interval, u8 jitter)
 {
-    int changed = 0;
-    struct State0801DDB4 *state = &gMapShake;
+    int started = 0;
+    MapShake *shake = &gMapShake;
 
-    if (mode == 1 || mode == 3) {
-        state->first.value0 = value0;
-        state->first.value1 = value1;
-        state->first.value2 = value2;
-        state->current[0] = value1;
-        state->active[0] = 0;
-        state->counters[0] = 0;
-        changed = 1;
+    if (axes == MAP_AXIS_X || axes == MAP_AXIS_BOTH) {
+        shake->x.pixels = pixels;
+        shake->x.interval = interval;
+        shake->x.jitter = jitter;
+        shake->timers[0] = interval;
+        shake->negative[0] = 0;
+        shake->offsets[0] = 0;
+        started = 1;
     }
-    if (mode == 2 || mode == 3) {
-        struct Parameters0801DDB4 *second = &gMapShakeY;
+    if (axes == MAP_AXIS_Y || axes == MAP_AXIS_BOTH) {
+        ShakeSetting *y = &gMapShakeY;
 
-        second->value0 = value0;
-        second->value1 = value1;
-        second->value2 = value2;
-        state->current[1] = value1;
-        state->active[1] = 0;
-        state->counters[1] = 0;
-        changed = 1;
+        y->pixels = pixels;
+        y->interval = interval;
+        y->jitter = jitter;
+        shake->timers[1] = interval;
+        shake->negative[1] = 0;
+        shake->offsets[1] = 0;
+        started = 1;
     }
-    if (changed)
-        gMapView.flags |= 0x400;
+    if (started)
+        gMapView.flags |= MAP_SHAKING;
 }

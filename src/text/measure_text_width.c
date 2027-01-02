@@ -1,82 +1,71 @@
 /* Upstream reuse/adaptation: shubshub/fftadecomp contributors; commit aac1e1343862fc1cfc96148120ca2c6e1336334b; Parked/08014778/08014778.c.
  * Whole original582B; preserve existing exported entry by symbol-name adaptation only. */
-#include "ffta/types.h"
-#include "text/content_text.h"
+/* 0x08014778 MeasureTextWidth */
+#include "text/text.h"
+#include "text/text_context.h"
 
-// Complete [0x08014778, 0x080149BE): 582 bytes, with an 89-entry jump table
-// for the @-codes 0x21..0x79 at 0x080147E0.
-// Measures the pixel width of an encoded text string; @% expands a field
-// into a stack buffer and measures it recursively.
-
-typedef struct {
-    u8 unknown_00[0x13];
-    u8 mode;
-} TextMeasureControlView;
-
-extern TextMeasureControlView gTextContext;
 extern s32 GetGlyphWidth(s32 index);
 
-u16 MeasureTextWidth(const u8 *text);
-
+/* Up to the end of the line. An '@r' is not expected, and would never end. */
 u16 MeasureTextWidth(const u8 *text)
 {
-    u8 buffer[0x2C];
-    s32 raw = 0;
+    u8 variable_text[TEXT_VARIABLE_BYTES];
+    s32 short_glyphs = 0;
     s16 width = 0;
 
     while (*text != 0) {
-        if (*text == 1) {
-            raw = 1;
-        } else if (!raw) {
-            if (*text & 0x80) {
+        if (*text == TEXT_SHORT_GLYPHS) {
+            short_glyphs = 1;
+        } else if (!short_glyphs) {
+            if (*text & TEXT_GLYPH_FLAG) {
                 width += GetGlyphWidth((u16)(text[0] << 8 | text[1]) & 0x7FFF);
                 text += 2;
                 continue;
             }
-            if (*text != 0x40)
+            if (*text != TEXT_CODE)
                 continue;
             switch (text[1]) {
-            case 0x73:
-                width += gTextContext.mode != 0 ? 0x10 : 6;
+            case TEXT_SPACE:
+                width += gTextContext.fixed_width != 0 ? TEXT_FIXED_WIDTH : TEXT_SPACE_WIDTH;
                 text += 2;
                 break;
-            case 0x25:
-                WriteTextVariable(buffer, text[2]);
-                width += MeasureTextWidth(buffer);
+            case TEXT_VARIABLE:
+                WriteTextVariable(variable_text, text[2]);
+                width += MeasureTextWidth(variable_text);
                 text += 3;
                 break;
-            case 0x66:
+            case TEXT_FORMAT_F:
                 text += 4;
                 break;
-            case 0x67:
-                width += 0x10;
+            case TEXT_ICON:
+                width += 16;
                 text += 3;
                 break;
-            case 0x3C:
+            case TEXT_MOVE_LEFT:
                 width -= text[2];
                 text += 3;
                 break;
-            case 0x3E:
+            case TEXT_MOVE_RIGHT:
                 width += text[2];
                 text += 3;
                 break;
-            case 0x21:
-            case 0x6C:
-            case 0x74:
+            case TEXT_SOUND:
+            case TEXT_COLOR:
+            case TEXT_PAUSE:
                 text += 3;
                 break;
-            case 0x61:
-            case 0x62:
-            case 0x6B:
-            case 0x70:
-            case 0x75:
-            case 0x77:
-            case 0x78:
-            case 0x79:
+            case TEXT_WAIT_LAST:
+            case TEXT_UNUSED_B:
+            case TEXT_AUTO:
+            case TEXT_WAIT:
+            case TEXT_SLOW:
+            case TEXT_WAIT_FOR_CALLER:
+            case TEXT_FAST:
+            case TEXT_ALIGN_RIGHT:
                 text += 2;
                 break;
-            case 0x63:
-            case 0x6E:
+            case TEXT_CLEAR:
+            case TEXT_NEW_LINE:
                 return width;
             }
             continue;

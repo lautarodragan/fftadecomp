@@ -5,17 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* 0801D880..0801D890: read the state byte at offset 0x228. */
-typedef unsigned char u8;
-
-typedef struct {
-    u8 unknown_000[0x228];
-    u8 value;
-} State0801D880;
-
-extern State0801D880 gMapView;
+/* 0x0801D880 IsRangeOverlayOpen */
+#include "map/map.h"
 
 u8 IsRangeOverlayOpen(void)
 {
-    return gMapView.value;
+    return gMapView.range.open;
 }

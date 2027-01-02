@@ -1,62 +1,42 @@
 /* 0x080193FC WriteFreedAreaCount */
 /* 0x08019430 WriteMissionCount */
-#include "ffta/unsigned_types.h"
+#include "text/text_variables.h"
 
-extern u16 WriteTextSpace(u8 *output, u8 value);
-extern u16 WriteNumber(u8 *output, u32 value);
-extern u8 CountStatusRecordsWithBits0And1(void);
-extern u16 CountSelectedRecordFlags(void);
-extern u16 GetSelectedFlagMilestoneCount(void);
+extern u8 CountFreedAreas(void) __asm__("func_080CECF4");
+extern u16 CountClearedMissions(void) __asm__("func_080CE8A8");
+extern u16 GetMissionCountGoal(void) __asm__("func_080CED2C");
 
-/* The owner of these EWRAM counters has not been established. */
-#define ADDRESS_0200216A 0x0200216a
-#define ADDRESS_020021B5 0x020021b5
-#define INDEXED_COUNTER_BYTES ((volatile const u8 *)ADDRESS_0200216A)
-#define STORED_COUNTER_BYTE (*(volatile const u8 *)ADDRESS_020021B5)
+enum { AREA_COUNT = 30 };
 
-#if defined(INDEXED_COUNTER)
-u32 WriteIndexedCounterAsNumber(u8 *output, u32 selector)
-{
-    volatile const u8 *selected_count = INDEXED_COUNTER_BYTES + (u8)selector * 2;
-    if (*selected_count <= 9)
-        output += (u16)WriteTextSpace(output, 8);
-    WriteNumber(output, *selected_count);
-    return 0;
-}
-#elif defined(STORED_COUNTER)
-u32 WriteStoredCounterByteAsNumber(u8 *output)
-{
-    if (STORED_COUNTER_BYTE <= 9)
-        output += (u16)WriteTextSpace(output, 8);
-    WriteNumber(output, STORED_COUNTER_BYTE);
-    return 0;
-}
-#elif defined(STATUS_RECORD_COUNT)
+/* Both write nothing when all are done. */
+#if defined(STATUS_RECORD_COUNT)
+
 u32 WriteFreedAreaCount(u8 *output)
 {
-    u8 count = CountStatusRecordsWithBits0And1();
-    if (count != 30) {
-        if (count <= 9)
-            output += (u16)WriteTextSpace(output, 8);
+    u8 count = CountFreedAreas();
+
+    if (count != AREA_COUNT) {
+        if (count < 10)
+            output += WriteTextSpace(output, DIGIT_WIDTH);
         WriteNumber(output, count);
     }
     return 0;
 }
+
 #elif defined(DISTINCT_SELECTED_COUNT)
+
 u32 WriteMissionCount(u8 *output)
 {
-    u16 count = CountSelectedRecordFlags();
-    u16 milestone_count = GetSelectedFlagMilestoneCount();
-    if (count != milestone_count) {
-        if (count <= 99)
-            output += (u16)WriteTextSpace(output, 8);
-        /* The retail path emits a second prefix when the count is one digit. */
-        if (count <= 9)
-            output += (u16)WriteTextSpace(output, 8);
+    u16 count = CountClearedMissions();
+
+    if (count != GetMissionCountGoal()) {
+        if (count < 100)
+            output += WriteTextSpace(output, DIGIT_WIDTH);
+        if (count < 10)
+            output += WriteTextSpace(output, DIGIT_WIDTH);
         WriteNumber(output, count);
     }
     return 0;
 }
-#else
-#error Select one text count callback
+
 #endif

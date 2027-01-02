@@ -1,21 +1,17 @@
 /* 0x08017BF4 GetListCursorX */
-#include "ffta/unsigned_types.h"
-typedef struct SelectionExtentRequest {
-    void *unknown;
-    u8 *data;
-    u8 unknown8[8];
-    u8 flags;
-} SelectionExtentRequest;
-u16 GetListCursorX(SelectionExtentRequest *request);
-u16 GetListCursorX(SelectionExtentRequest *request)
+#include "windows/window.h"
+
+/* Pixels. With LIST_CURSOR_RIGHT at the right side of the list. */
+u16 GetListCursorX(const ListCursor *cursor)
 {
-    u8 *data = request->data;
-    u8 extra;
-    if (!data)
+    List *list = cursor->data;
+    u8 width;
+
+    if (!list)
         return 0;
-    if (request->flags & 8)
-        extra = data[21] + 1;
+    if (cursor->flags & LIST_CURSOR_RIGHT)
+        width = list->inner_width + 1;
     else
-        extra = 0;
-    return (u16)(((u32)request->data[19] + extra - 3) * 8);
+        width = 0;
+    return (u16)((((List *)cursor->data)->x + width - 3) * 8);
 }

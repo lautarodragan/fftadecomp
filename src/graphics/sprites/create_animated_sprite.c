@@ -1,12 +1,13 @@
 /* 0x08011348 CreateAnimatedSprite */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-struct DefinitionObject;
-extern struct DefinitionObject *CreateDefinitionObject(u8 kind,const void *data,const void *relative,u16 id,u8 mode,s16 x,s16 y,s16 z,s16 group,s16 palette,u16 flags) __asm__("RetailCreateDefinitionObject");
+#include "graphics/sprite.h"
 
-struct DefinitionObject *CreateAnimatedSprite(const void *data,const void *relative,u16 id,u8 mode,s16 x,s16 y,s16 z,s16 group,s16 palette,u16 flags);
-struct DefinitionObject *CreateAnimatedSprite(const void *data,const void *relative,u16 id,u8 mode,s16 x,s16 y,s16 z,s16 group,s16 palette,u16 flags)
+extern Sprite *CreateSpriteFromPool(u8 list, const void *frames, const void *animations,
+                                    u16 animation, u8 space, s16 x, s16 y, s16 z, s16 tile,
+                                    s16 palette, u16 flags) __asm__("RetailCreateDefinitionObject");
+
+Sprite *CreateAnimatedSprite(const void *frames, const void *animations, u16 animation,
+                             u8 space, s16 x, s16 y, s16 z, s16 tile, s16 palette, u16 flags)
 {
-    return CreateDefinitionObject(2,data,relative,id,mode,x,y,z,group,palette,flags);
+    return CreateSpriteFromPool(2, frames, animations, animation, space, x, y, z, tile, palette,
+                                flags);
 }

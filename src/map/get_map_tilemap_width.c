@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* Target: 12 bytes. Read the state halfword at offset 8. */
-extern unsigned short gMapView[];
+/* 0x0801E674 GetMapTilemapWidth */
+#include "map/map.h"
 
-unsigned int GetMapTilemapWidth(void)
+u16 GetMapTilemapWidth(void)
 {
-    return gMapView[4];
+    return gMapView.tilemap_width;
 }

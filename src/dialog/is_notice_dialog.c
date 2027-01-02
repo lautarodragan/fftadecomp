@@ -1,13 +1,16 @@
 /* 0x080184D0 IsNoticeDialog */
-typedef unsigned char u8;
-typedef unsigned int u32;
-u32 IsNoticeDialog(u8 profile);
-u32 IsNoticeDialog(u8 profile)
+#include "dialog/dialog.h"
+
+/* Questions, messages and help. */
+u8 IsNoticeDialog(u8 kind)
 {
     u32 result = 0;
-    if ((u8)(profile - 1) <= 1 || profile == 16 || profile == 17 ||
-        profile == 18 || profile == 19 || profile == 20 || profile == 21 ||
-        profile == 22 || profile == 23 || profile == 24 || profile == 25 || profile == 26)
+
+    if ((u8)(kind - DIALOG_MESSAGE) <= 1 || kind == DIALOG_HELP_COMMAND ||
+        kind == DIALOG_HELP_ABILITY || kind == DIALOG_HELP_SKILL_SET || kind == DIALOG_HELP_COMBO ||
+        kind == DIALOG_HELP_TOWN || kind == DIALOG_HELP_ITEM || kind == DIALOG_HELP_JOB ||
+        kind == DIALOG_HELP_LAW || kind == DIALOG_HELP_LAW_CARD ||
+        kind == DIALOG_HELP_MISSION_ITEM || kind == DIALOG_HELP_TRADE_GOOD)
         result = 1;
     return result;
 }

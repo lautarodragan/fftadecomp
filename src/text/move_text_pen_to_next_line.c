@@ -5,47 +5,28 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
-
-/* CpuSet controls count 16-bit units; keep both distinct fill-source objects. */
-enum {
-    TEXT_CPUSET_FIXED_SOURCE = 0x01000000,
-    TEXT_COLUMN_WORKSPACE_HALFWORDS = 0x100,
-    TEXT_GLYPH_SCRATCH_HALFWORDS = 0x40,
-};
-
-struct TextContextRowAdvanceView {
-    u8 *output_base;
-    u8 *output_cursor;
-    u16 pixel_cursor;
-    u8 glyph_style;
-    u8 vertical_row_offset;
-    u8 row_stride_columns;
-    u8 row_index;
-    u8 unknown_0E[2];
-    u16 column_workspace_halfwords[0x100];
-    u16 glyph_scratch_halfwords[0x40];
-};
+/* 0x080135B8 MoveTextPenToNextLine */
+#include "text/text.h"
 
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-/* Target: 84 bytes, 36 instructions, including both control literals. */
-void MoveTextPenToNextLine(struct TextContextRowAdvanceView *context, u8 vertical_row_offset);
+enum { CPU_SET_FILL = 0x01000000 };
 
-void MoveTextPenToNextLine(struct TextContextRowAdvanceView *context, u8 vertical_row_offset)
+/* For pens placed with PlaceTextPenWithOffset. */
+void MoveTextPenToNextLine(TextPen *pen, s8 offset_y)
 {
     u16 zero[2];
     u16 *fill;
-    u8 row_stride_columns = context->row_stride_columns;
+    u8 line_width = pen->line_width;
 
-    context->output_cursor = context->output_base + (++context->row_index << 6) * row_stride_columns;
-    context->pixel_cursor = 0;
-    context->glyph_style = 0;
-    context->vertical_row_offset = vertical_row_offset;
+    pen->destination = pen->tiles + (++pen->line << 6) * line_width;
+    pen->x = 0;
+    pen->color = 0;
+    pen->offset_y = offset_y;
     fill = &zero[0];
     *fill = 0;
-    CpuSet(fill, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
+    CpuSet(fill, pen->columns, CPU_SET_FILL | sizeof(pen->columns) / 2);
     fill = &zero[1];
     *fill = 0;
-    CpuSet(fill, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
+    CpuSet(fill, pen->glyph, CPU_SET_FILL | sizeof(pen->glyph) / 2);
 }

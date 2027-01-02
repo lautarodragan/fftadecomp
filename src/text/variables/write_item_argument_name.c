@@ -5,31 +5,22 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
-#include "text/content_text.h"
-#include "items/property_access.h"
+/* 0x08018DAC WriteItemArgumentName */
+#include "text/text_variables.h"
 
-typedef struct TextState {
-    u8 unknown_00[0x0E];
-    u16 identifier;
-} TextState;
+extern s32 GetItemProperty(u16 item, u8 property) __asm__("func_080CA7A4");
 
-extern TextState gTextContext;
-extern const u8 *g_table_08526680[];
-/* Preserve this caller's original halfword return and word selector ABI. */
-extern u16 GetItemProperty(u16 identifier, u32 mode)
-    __asm__("func_080CA7A4");
-extern u16 CopyText(u8 *destination, const u8 *source);
+enum { ITEM_PROPERTY_NAME = 0, LAST_ITEM = 0x178, FIRST_CARD_NAME = 0x7B };
 
-/* 08018DAC..08018DF0: 68 bytes, 26 instructions. */
-u32 WriteItemArgumentName(u8 *destination)
+/* Law cards follow the items: LAST_ITEM + 1 is law 1. */
+u32 WriteItemArgumentName(u8 *output)
 {
-    u16 index;
+    u16 name;
 
-    if (gTextContext.identifier <= 0x178)
-        index = ReadItemNameId(gTextContext.identifier);
+    if (gTextContext.number_0e <= LAST_ITEM)
+        name = GetItemProperty(gTextContext.number_0e, ITEM_PROPERTY_NAME);
     else
-        index = gTextContext.identifier + 0x7B;
-    CopyText(destination, g_table_08526680[index]);
+        name = gTextContext.number_0e + FIRST_CARD_NAME;
+    CopyText(output, gNames[name]);
     return 0;
 }

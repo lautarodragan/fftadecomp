@@ -5,23 +5,16 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801D890 GetRangeBackgrounds */
+#include "map/map.h"
 
-/* 0x0801D890..0x0801D8B8: 40 bytes. */
-typedef struct {
-    u8 unknown_00[0x228];
-    u8 enabled;
-} OutputState;
-
-extern OutputState gMapView;
-
-void GetRangeBackgrounds(u8 *first, u8 *second)
+void GetRangeBackgrounds(u8 *front, u8 *back)
 {
-    if (gMapView.enabled == 0) {
-        *first = 0xFF;
-        *second = 0xFF;
+    if (gMapView.range.open == 0) {
+        *front = 0xFF;
+        *back = 0xFF;
     } else {
-        *first = 1;
-        *second = 0;
+        *front = 1;
+        *back = 0;
     }
 }

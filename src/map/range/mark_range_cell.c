@@ -1,95 +1,79 @@
 /* 0x0801D624 MarkRangeCell */
-#define ADDRESS_081498F4 0x081498f4
-#define ADDRESS_08149904 0x08149904
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef signed int s32;
+#include "map/map.h"
 
 typedef struct {
     s16 x;
     s16 y;
-} MapCornerOffset;
+} CornerOffset;
 
-#define MAP_PIXEL_CORNERS ((const MapCornerOffset *)ADDRESS_08149904)
-#define MAP_CLIPPING_CORNERS ((const MapCornerOffset *)ADDRESS_081498F4)
+typedef struct {
+    CornerOffset corner[4];
+} CornerOffsets;
 
-extern u8 GetCellHeight(u8 column, u8 row);
-extern void CellToWorld(s16 column, s16 primary, s16 row,
-                                      s16 *projected_x, s16 *projected_height,
-                                      s16 *projected_y);
-extern void WorldToMap(s16 projected_x, s16 projected_height,
-                                       s16 projected_y, s16 *screen_x,
-                                       s16 *screen_y, s16 *combined_position);
-extern u8 GetCornerPriority(s16 screen_x, s16 screen_y, s16 layer,
-                              u8 primary, u8 enabled, u8 reserved);
+/* In tiles and in pixels: left, top, bottom, right. */
+#define gCornerTiles (*(const CornerOffsets *)0x081498F4)
+#define gCornerPixels (*(const CornerOffsets *)0x08149904)
+
+extern u8 GetCornerPriority(s16 x, s16 y, s16 depth, u8 height, u8 width_log2, u8 height_log2);
 extern u8 GetBackMapPriority(void);
-extern u16 *GetFrontCells(unsigned bank);
-extern void MarkRangeCorners(u8 column, u8 row, u8 screen_x,
-                                          u8 screen_y, const u8 *available,
-                                          u8 mode);
+extern void MarkRangeCorners(u8 column, u8 row, u8 tile_x, u8 tile_y, const u8 *layers, u8 kind);
 
-typedef struct { MapCornerOffset corners[4]; } MapCornerBlock;
-
-void MarkRangeCell(u8 column, u8 row, u8 mode)
+/* kind: 1 or 2, two looks; 0 removes the mark. Needs IsRangeOverlayReady. Each of the four
+ * corners goes to the front layer, or to the back one if the map hides it there. */
+void MarkRangeCell(u8 column, u8 row, u8 kind)
 {
-    u8 available[4];
-    MapCornerBlock pixel_corners;
-    s16 projected_x, projected_height, projected_y;
-    s16 screen_x, screen_y, combined_position;
-    u8 primary;
-    u8 base_layer;
+    u8 layers[4];
+    CornerOffsets pixels;
+    s16 x, y, z;
+    s16 map_x, map_y, depth;
+    u8 height;
+    u8 cell_depth;
     u8 corner;
 
-    /* Retail captures both four-corner blocks into distinct local objects. */
-    pixel_corners = *(const MapCornerBlock *)MAP_PIXEL_CORNERS;
-    primary = GetCellHeight(column, row);
-    CellToWorld(column, primary, row, &projected_x,
-                              &projected_height, &projected_y);
-    WorldToMap(projected_x, projected_height, projected_y,
-                               &screen_x, &screen_y, &combined_position);
-    screen_x = (s16)(screen_x - 16);
-    screen_y = (s16)(screen_y - 8);
-    base_layer = (u8)(column + row);
+    pixels = gCornerPixels;
+    height = GetCellHeight(column, row);
+    CellToWorld(column, height, row, &x, &y, &z);
+    WorldToMap(x, y, z, (u16 *)&map_x, (u16 *)&map_y, (u16 *)&depth);
+    map_x = (s16)(map_x - 16);
+    map_y = (s16)(map_y - 8);
+    /* In cells, while GetMapPriorityAt compares it with world units: every cell that is seen
+     * there and is higher counts as in front. */
+    cell_depth = (u8)(column + row);
 
-    for (corner=0; corner<4; corner++) {
-        u8 observed;
-        combined_position = base_layer;
+    for (corner = 0; corner < 4; corner++) {
+        u8 priority;
+
+        depth = cell_depth;
         if (corner == 2) {
-            if (row <= 14 &&
-                primary == GetCellHeight(column, (u8)(row+1)))
-                ++combined_position;
+            if (row <= 14 && height == GetCellHeight(column, (u8)(row + 1)))
+                ++depth;
         } else if (corner == 3) {
-            if (column <= 14 &&
-                primary == GetCellHeight((u8)(column+1), row))
-                ++combined_position;
+            if (column <= 14 && height == GetCellHeight((u8)(column + 1), row))
+                ++depth;
         }
-        available[corner] = 0;
-        observed = GetCornerPriority(
-            (s16)(screen_x + pixel_corners.corners[corner].x),
-            (s16)(screen_y + pixel_corners.corners[corner].y),
-            combined_position, primary, 1, 0);
-        if (observed == GetBackMapPriority())
-            available[corner] = 1;
+        layers[corner] = 0;
+        priority = GetCornerPriority((s16)(map_x + pixels.corner[corner].x),
+                                     (s16)(map_y + pixels.corner[corner].y), depth, height, 1, 0);
+        if (priority == GetBackMapPriority())
+            layers[corner] = 1;
     }
 
-    screen_x = (s16)(screen_x >> 3);
-    screen_y = (s16)(screen_y >> 3);
+    map_x = (s16)(map_x >> 3);
+    map_y = (s16)(map_y >> 3);
     {
-    MapCornerBlock clipping_corners;
-    clipping_corners = *(const MapCornerBlock *)MAP_CLIPPING_CORNERS;
-    for (corner=0; corner<4; corner++) {
-        if (!available[corner]) {
-            u16 *clipping = GetFrontCells(0);
-            /* The original advances to the row before reading the X pair. */
-            clipping += (screen_y + clipping_corners.corners[corner].y) * 32;
-            clipping += (screen_x + clipping_corners.corners[corner].x) >> 1;
-            if (*clipping == 0)
-                available[corner] = 1;
+        CornerOffsets tiles;
+
+        tiles = gCornerTiles;
+        for (corner = 0; corner < 4; corner++) {
+            if (!layers[corner]) {
+                u16 *cells = GetFrontCells(0);
+
+                cells += (map_y + tiles.corner[corner].y) * 32;
+                cells += (map_x + tiles.corner[corner].x) >> 1;
+                if (*cells == 0)
+                    layers[corner] = 1;
+            }
         }
     }
-    }
-    MarkRangeCorners(column, row, (u8)screen_x,
-                                  (u8)screen_y, available, mode);
+    MarkRangeCorners(column, row, (u8)map_x, (u8)map_y, layers, kind);
 }

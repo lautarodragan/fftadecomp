@@ -5,13 +5,13 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801E620 GetMapPriorities */
+#include "map/map.h"
 
-extern u8 gMapView[];
-
-/* 0x0801E620..0x0801E630: 16 bytes. */
-void GetMapPriorities(u8 *first, u8 *second)
+void GetMapPriorities(u8 *front, u8 *back)
 {
-    *first = gMapView[2];
-    *second = gMapView[3];
+    MapView *view = &gMapView;
+
+    *front = view->front_priority;
+    *back = view->back_priority;
 }

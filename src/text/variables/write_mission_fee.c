@@ -5,53 +5,32 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "ffta/types.h"
+/* 0x08019120 WriteMissionFee */
+#include "text/text_variables.h"
 
-typedef struct __attribute__((packed)) PackedTextMissionStatusView {
-    u16 mission_id : 10;
-    u16 unknown_0a : 6;
-    u8 flags;
-} PackedTextMissionStatusView;
+extern u8 GetClanLevelOfSet(u8 number) __asm__("func_08036350");
+extern u8 CountFreedAreas(void) __asm__("func_080CECF4");
+extern u32 GetMissionFee(u16 mission, u8 level, u8 areas) __asm__("func_080CEC78");
 
-typedef struct TextMissionStatusSelectionView {
-    const PackedTextMissionStatusView *current;
-} TextMissionStatusSelectionView;
-
-extern TextMissionStatusSelectionView gTextContext;
-extern const u8 *const ContentTextPointers[] __asm__("g_table_085567F0");
-extern u8 ResolveSceneSelectorByteView(u8 value) __asm__("func_08036350");
-extern u8 CountStatusRecordsWithBits0And1(void) __asm__("func_080CECF4");
-extern u32 ReadAdjustedMissionProperty54(u16 mission_id, u8 slot, u8 entry)
-    __asm__("func_080CEC78");
-extern u16 WriteNumber(u8 *destination, u32 value);
-extern u16 CopyText(u8 *destination, const u8 *source);
-
-/* 08019120..080191B0: 144 bytes, 57 instructions. */
-/* Source-local byte ABI for the scene selector is retained. Property 54
- * is scaled by 200 in the mission getter; its UI meaning is unresolved. */
-enum { MISSION_STATUS_TEXT_MASK = 0x1C,
-       MISSION_STATUS_EMPTY_TEXT_INDEX = 68,
-       MISSION_PROPERTY54_SUFFIX_TEXT_INDEX = 732 };
-
-u32 WriteMissionFee(u8 *destination);
-
-u32 WriteMissionFee(u8 *destination)
+/* Nothing to pay for a mission that is taken: then the word for it. */
+u32 WriteMissionFee(u8 *output)
 {
-    TextMissionStatusSelectionView *selection = &gTextContext;
-    const PackedTextMissionStatusView *mission_record = selection->current;
-    u8 *output = destination;
+    TextContext *context = &gTextContext;
+    const TextMission *mission = context->subject.mission;
+    u8 *cursor = output;
 
-    if (!(mission_record->flags & MISSION_STATUS_TEXT_MASK)) {
-        CopyText(output, ContentTextPointers[MISSION_STATUS_EMPTY_TEXT_INDEX]);
+    if (!(mission->flags & MISSION_TAKEN_BITS)) {
+        CopyText(cursor, gWords[WORD_PAID]);
     } else {
-        u16 id = mission_record->mission_id;
-        u8 index = ResolveSceneSelectorByteView(((u8 *)selection)[-0x167]);
-        u8 count = CountStatusRecordsWithBits0And1();
-        u16 value = ReadAdjustedMissionProperty54(id, index, count);
-        u16 length = WriteNumber(output, value);
+        u16 number = mission->mission;
+        /* 0x02001F69, an unnamed byte of gGame */
+        u8 level = GetClanLevelOfSet(((u8 *)context)[-0x167]);
+        u8 areas = CountFreedAreas();
+        u16 fee = GetMissionFee(number, level, areas);
+        u16 length = WriteNumber(cursor, fee);
 
-        output += length;
-        CopyText(output, ContentTextPointers[MISSION_PROPERTY54_SUFFIX_TEXT_INDEX]);
+        cursor += length;
+        CopyText(cursor, gWords[WORD_GIL]);
     }
     return 0;
 }

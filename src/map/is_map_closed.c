@@ -1,8 +1,4 @@
 /* Contributed by gg; original source and attribution follow. */
-/* IsMapClosed
-   entry 0x0801AE48, 16 bytes, restored from the US retail ROM (AFXE).
-   Self-contained: headers inlined. Address-named targets (f_XXXXXXXX)
-   are bound by symbols/aliases.s. */
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
  * Original file: src/0801D928.c
@@ -10,10 +6,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-/* Target: 16 bytes. Read bit 1 of the state halfword at 0x2C. */
-extern unsigned short gMapView[];
+/* 0x0801AE48 IsMapClosed */
+#include "map/map.h"
 
-unsigned int IsMapClosed(void)
+u32 IsMapClosed(void)
 {
-    return (gMapView[0x16] >> 13) & 1;
+    return (gMapView.flags >> 13) & 1;
 }

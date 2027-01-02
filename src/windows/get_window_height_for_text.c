@@ -5,18 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08013ACC GetWindowHeightForText */
+#include "windows/window.h"
 
-/* 0x08013ACC..0x08013B06: 58 bytes. */
-u8 GetWindowHeightForText(u8 value, u16 flags)
+u8 GetWindowHeightForText(u8 lines, u16 flags)
 {
-    u16 related = flags & 0x1C20;
+    u16 low_border = flags & (WINDOW_INVISIBLE | WINDOW_NOTICE | WINDOW_CAPTION | WINDOW_BUBBLE);
 
-    if (flags & 4) {
-        return value * 2;
-    }
-    if (!related) {
-        return value * 2 + 3;
-    }
-    return value * 2 + 2;
+    if (flags & WINDOW_NO_ROW_MARGINS)
+        return lines * 2;
+    if (!low_border)
+        return lines * 2 + 3;
+    return lines * 2 + 2;
 }

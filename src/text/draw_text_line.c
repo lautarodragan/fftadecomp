@@ -6,113 +6,105 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-// Complete [0x08015110,0x0801539C): 652 bytes, 326 instructions.
-// Draws a text script: glyph pairs, raw bytes after 0x01, and '@' escapes.
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08015110 DrawTextLine */
+#include "text/text.h"
 
-typedef struct TextState {
-    u8 unknown_00[4];
-    void *destination;
-} TextState;
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
 
-extern u8 data_02003CB0[];
-
-extern void PlaceTextPen(TextState *state, const void *source);
-extern void SetTextPenColor(TextState *state, u8 style);
-extern void DrawGlyph(TextState *state, s32 character);
-extern void MoveTextPen(TextState *state, s32 amount);
-extern u8 WriteTextVariable(u8 *destination, u8 code);
 extern u8 LoadTextIcon(void *destination, u8 code, u8 *missing);
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-u16 DrawTextLine(TextState *state, void *buffer, const u8 *text,
-                  u8 style, u8 mode)
+/* Draws a line at once. tiles is used only with place_pen; otherwise the line goes on where
+ * the pen is. Returns the bytes up to and with the 0, '@n' or '@c'. Codes without a case
+ * are not skipped: the line would never end. */
+u16 DrawTextLine(TextPen *pen, void *tiles, const u8 *text,
+                 u8 color, u8 place_pen)
 {
-    const u8 *p = text;
-    u8 raw = 0;
+    const u8 *cursor = text;
+    u8 short_glyphs = 0;
     const u8 *resume = 0;
     u8 done = 0;
-    u8 name[0x2C];
-    u8 c;
+    u8 variable_text[TEXT_VARIABLE_BYTES];
+    u8 code;
 
-    if (mode)
-        PlaceTextPen(state, buffer);
-    SetTextPenColor(state, style);
+    if (place_pen)
+        PlaceTextPen(pen, tiles);
+    SetTextPenColor(pen, color);
 
     for (;;) {
-        c = *p;
-        if (c == 1) {
-            raw = 1;
-            p++;
+        code = *cursor;
+        if (code == TEXT_SHORT_GLYPHS) {
+            short_glyphs = 1;
+            cursor++;
             continue;
         }
-        if (c == 0) {
+        if (code == 0) {
             if (resume) {
-                p = resume;
+                cursor = resume;
                 resume = 0;
                 continue;
             }
-            p++;
+            cursor++;
             break;
         }
-        if (!raw) {
-            if (c & 0x80) {
-                DrawGlyph(state, (u16)((c << 8) | p[1]) & 0x7FFF);
-                p += 2;
-            } else if (c == '@') {
-                switch (p[1]) {
-                case 'c':
-                case 'n':
-                    p += 2;
+        if (!short_glyphs) {
+            if (code & TEXT_GLYPH_FLAG) {
+                DrawGlyph(pen, (u16)((code << 8) | cursor[1]) & 0x7FFF);
+                cursor += 2;
+            } else if (code == TEXT_CODE) {
+                switch (cursor[1]) {
+                case TEXT_CLEAR:
+                case TEXT_NEW_LINE:
+                    cursor += 2;
                     done = 1;
                     break;
-                case 's':
-                    MoveTextPen(state, 6);
-                    p += 2;
+                case TEXT_SPACE:
+                    MoveTextPen(pen, TEXT_SPACE_WIDTH);
+                    cursor += 2;
                     break;
-                case '<':
-                    MoveTextPen(state, -p[2]);
-                    p += 3;
+                case TEXT_MOVE_LEFT:
+                    MoveTextPen(pen, -cursor[2]);
+                    cursor += 3;
                     break;
-                case '>':
-                    MoveTextPen(state, p[2]);
-                    p += 3;
+                case TEXT_MOVE_RIGHT:
+                    MoveTextPen(pen, cursor[2]);
+                    cursor += 3;
                     break;
-                case '!':
-                case 't':
-                    p += 3;
+                case TEXT_SOUND:
+                case TEXT_PAUSE:
+                    cursor += 3;
                     break;
-                case '%':
-                    WriteTextVariable(name, p[2]);
-                    p += 3;
-                    resume = p;
-                    p = name;
+                case TEXT_VARIABLE:
+                    WriteTextVariable(variable_text, cursor[2]);
+                    cursor += 3;
+                    resume = cursor;
+                    cursor = variable_text;
                     break;
-                case 'g':
+                case TEXT_ICON:
                     {
                         u8 missing = 0;
 
-                        LoadTextIcon(data_02003CB0, p[2], &missing);
+                        LoadTextIcon(gDecompressionBuffer, cursor[2], &missing);
                         if (!missing) {
-                            CpuSet(data_02003CB0, state->destination,
+                            CpuSet(gDecompressionBuffer, pen->destination,
                                           0x40);
-                            MoveTextPen(state, 16);
+                            MoveTextPen(pen, 16);
                         }
-                        p += 3;
+                        cursor += 3;
                     }
                     break;
-                case 'u':
-                case 'x':
-                    p += 2;
+                case TEXT_SLOW:
+                case TEXT_FAST:
+                    cursor += 2;
                     break;
                 }
             }
         } else {
-            DrawGlyph(state, c - 1);
-            p++;
+            DrawGlyph(pen, code - 1);
+            cursor++;
         }
         if (done)
             break;
     }
-    return p - text;
+    return cursor - text;
 }

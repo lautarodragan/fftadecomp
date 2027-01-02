@@ -6,74 +6,45 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08012014 LoadDialogPortrait */
+#include "dialog/dialog.h"
 
-typedef struct Transfer08012014 {
-    u8 status;
-    u8 kind;
-    u8 unknown_02[2];
-    const void *source;
-    void *destination;
-    u32 control;
-    u8 unknown_10[8];
-    struct Transfer08012014 *next;
-} Transfer08012014;
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
+extern u8 gPortraitPalette[] __asm__("data_03003B20");
+extern u8 gObjectVram[] __asm__("data_06010000");
+extern void (*const gCopyBytes[])(void *destination, const void *source, u32 size);
+extern u8 GetUnitPortraitGraphics(void *unit) __asm__("func_080CB78C");
+extern u8 GetUnitPortraitPalette(void *unit, u8 enemy) __asm__("func_080CB7C0");
+extern u8 IsClanUnit(void *unit) __asm__("func_080C8240");
+extern u16 DecompressPortrait(void *destination, u8 graphics) __asm__("func_080CB8B4");
+extern void DecompressPortraitPalette(void *destination, u8 palette) __asm__("func_080CB8D4");
+extern void QueueDmaCopy32(DialogTransfer *transfer, const void *source, void *destination,
+                           u16 words);
 
-typedef struct {
-    u8 unknown_00[0x2c];
-    union {
-        void *unit;
-        u32 packed;
-    } subject;
-    u32 tile_offset;
-    u8 unknown_34[6];
-    u16 options;
-    u8 unknown_3c[0x758 - 0x3c];
-    Transfer08012014 first_transfer;
-    Transfer08012014 second_transfer;
-} Context08012014;
-
-typedef void (*BufferCopier08012014)(void *destination, const void *source,
-                                    u32 size);
-
-extern Context08012014 *gDialog;
-extern u8 data_02003CB0[];
-extern u8 data_03003B20[];
-extern u8 data_06010000[];
-extern BufferCopier08012014 const gCopyBytes[];
-extern u8 func_080CB78C(void *unit);
-extern u8 func_080C8240(void *unit);
-extern u8 func_080CB7C0(void *unit, u8 selector);
-extern u32 func_080CB8B4(void *destination, u8 index);
-extern void QueueDmaCopy32(Transfer08012014 *record, const void *source,
-                          void *destination, u16 words);
-extern void func_080CB8D4(void *object, u8 index);
-
-/* Target: complete [0x08012014, 0x080120F0), 220 bytes.
- */
+/* Two transfers, so that no VBlank gets too long. */
 void LoadDialogPortrait(void)
 {
-    u8 graphic;
+    u8 graphics;
     u8 palette;
     u16 size;
     u16 half;
 
-    if (!(gDialog->options & 0x80)) {
-        graphic = gDialog->subject.packed >> 8;
-        palette = gDialog->subject.packed;
+    if (!(gDialog->options & DIALOG_UNIT_PORTRAIT)) {
+        graphics = gDialog->portrait.packed >> 8;
+        palette = gDialog->portrait.packed;
     } else {
-        void *unit = gDialog->subject.unit;
+        void *unit = gDialog->portrait.unit;
 
-        graphic = func_080CB78C(unit);
-        palette = func_080CB7C0(unit, !func_080C8240(unit));
+        graphics = GetUnitPortraitGraphics(unit);
+        palette = GetUnitPortraitPalette(unit, !IsClanUnit(unit));
     }
-    size = func_080CB8B4(data_02003CB0, graphic);
+
+    size = DecompressPortrait(gDecompressionBuffer, graphics);
     half = size >> 1;
-    QueueDmaCopy32(&gDialog->first_transfer, data_02003CB0,
-                  data_06010000 + gDialog->tile_offset, half >> 2);
-    QueueDmaCopy32(&gDialog->second_transfer, data_02003CB0 + half,
-                  data_06010000 + gDialog->tile_offset + half,
-                  half >> 2);
-    func_080CB8D4(data_02003CB0 + size, palette);
-    gCopyBytes[0](data_03003B20, data_02003CB0 + size, 0x60);
+    QueueDmaCopy32(&gDialog->portrait_transfers[0], gDecompressionBuffer,
+                   gObjectVram + gDialog->portrait_vram, half >> 2);
+    QueueDmaCopy32(&gDialog->portrait_transfers[1], gDecompressionBuffer + half,
+                   gObjectVram + gDialog->portrait_vram + half, half >> 2);
+    DecompressPortraitPalette(gDecompressionBuffer + size, palette);
+    gCopyBytes[0](gPortraitPalette, gDecompressionBuffer + size, 0x60);
 }

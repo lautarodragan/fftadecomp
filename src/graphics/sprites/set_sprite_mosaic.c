@@ -6,10 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x08011108 SetSpriteMosaic */
+#include "graphics/sprite.h"
 
-/* Complete [0x08011108, 0x0801110E): 6 bytes, 3 instructions. */
-void SetSpriteMosaic(u8 *object, u8 value)
+void SetSpriteMosaic(Sprite *sprite, u8 mosaic)
 {
-    object[0x26] = value;
+    sprite->attributes.mosaic = mosaic;
 }

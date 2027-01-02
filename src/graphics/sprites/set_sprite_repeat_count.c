@@ -6,30 +6,17 @@
  * No additional license grant is inferred.
  * Local adaptation: disassembly listing removed from a comment.
  */
-/* SetSpriteRepeatCount - 0x0801121C, 44 bytes (0x0801121C .. 0x08011248)
- *
- * Bit 11 of the halfword at +0x14 follows the flag: clear when it is zero,
- * set otherwise; the flag itself lands in the halfword at +0x16.
- */
+/* 0x0801121C SetSpriteRepeatCount */
+#include "graphics/sprite.h"
 
-#include "graphics/animation.h"
-
-typedef struct {
-    u8 unknown_00[0x14];
-    u16 flags;
-    u16 repeat_count;
-} ObjectAnimationRepeatView;
-
-void SetSpriteRepeatCount(ObjectAnimationRepeatView *arg, s16 count);
-
-void SetSpriteRepeatCount(ObjectAnimationRepeatView *arg, s16 count)
+/* 0 turns the repetition off, -1 repeats for ever. */
+void SetSpriteRepeatCount(Sprite *sprite_arg, s16 count)
 {
-    ObjectAnimationRepeatView *item = arg;
+    Sprite *sprite = sprite_arg;
 
     if (count == 0)
-        item->flags &= 0xF7FF;
+        sprite->flags &= 0xFFFF & ~SPRITE_REPEAT;
     else
-        item->flags |= ANIMATION_REPEAT_COUNTDOWN;
-
-    item->repeat_count = count;
+        sprite->flags |= SPRITE_REPEAT;
+    sprite->repeats = count;
 }

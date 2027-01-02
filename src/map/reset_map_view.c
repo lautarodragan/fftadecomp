@@ -5,84 +5,41 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801A060 ResetMapView */
+#include "map/map.h"
 
-typedef struct {
-    u8 value;
-    u8 unknown_01[0x2B];
-} InitializationEntry0801A060;
-
-typedef struct {
-    u16 value;
-    u8 unknown_02[2];
-    InitializationEntry0801A060 entries[4];
-} InitializationState0801A060;
-
-typedef struct {
-    u8 unknown_00[0x20];
-    u16 value_20;
-    u16 value_22;
-    u16 value_24;
-    u16 value_26;
-    u8 unknown_28[4];
-    u16 value_2C;
-    u8 unknown_2E[6];
-    u8 active;
-    u8 unknown_35[5];
-    u16 value_3A;
-    u8 unknown_3C[0x64];
-    u32 value_A0;
-    InitializationState0801A060 initialization;
-    u8 unknown_158[0x10];
-    u32 value_168;
-    u32 value_16C;
-    u8 unknown_170[8];
-    u32 value_178;
-    u32 value_17C;
-    u8 unknown_180[4];
-    u8 value_184;
-    u8 unknown_185[0x2CB];
-} MapState0801A060;
-
-typedef struct {
-    u8 unknown_00[0x28];
-    u8 value;
-} SelectionState0801A060;
-
-typedef void (*ClearBuffer0801A060)(void *destination, u32 size);
-
-extern MapState0801A060 gMapView;
-extern ClearBuffer0801A060 const gClearBytes[];
-extern SelectionState0801A060 gMapGrid;
-extern u8 data_02009198;
+extern void (*const gClearBytes[])(void *destination, u32 size);
 extern void SetUpMapLayers(void);
-extern void func_08020F34(InitializationState0801A060 *state);
+extern void ClearAnimationSlots(void *slots) __asm__("func_08020F34");
+extern u8 gMapVBlankBusy __asm__("data_02009198");
 
-/* Complete [0x0801A060, 0x0801A100): 160 bytes, 68 instructions. */
+enum { DEFAULT_CAMERA_SPEED = 16 };
+
+/* Keeps the camera and the place of the cells. */
 void ResetMapView(void)
 {
-    MapState0801A060 *state = &gMapView;
-    u16 value_24 = state->value_24;
-    u16 value_26 = state->value_26;
-    u16 value_20 = state->value_20;
-    u16 value_22 = state->value_22;
+    MapView *view = &gMapView;
+    u16 camera_x = view->camera_x;
+    u16 camera_y = view->camera_y;
+    u16 scene_x = view->scene_x;
+    u16 scene_y = view->scene_y;
 
-    gClearBytes[0](state, sizeof(*state));
-    state->value_24 = value_24;
-    state->value_26 = value_26;
-    state->value_20 = value_20;
-    state->value_22 = value_22;
+    gClearBytes[0](view, sizeof(*view));
+    view->camera_x = camera_x;
+    view->camera_y = camera_y;
+    view->scene_x = scene_x;
+    view->scene_y = scene_y;
     SetUpMapLayers();
-    state->value_2C = 0;
-    state->active = 0;
-    state->value_3A = 0x10;
-    state->value_A0 = 0;
-    func_08020F34(&state->initialization);
-    state->value_168 = 0;
-    state->value_16C = 0;
-    state->value_178 = 0;
-    state->value_17C = 0;
-    state->value_184 = 0;
-    gMapGrid.value = 0;
-    data_02009198 = 0;
+    view->flags = 0;
+    view->motion.active = 0;
+    view->motion.speed = DEFAULT_CAMERA_SPEED;
+    view->first_animation = 0;
+    ClearAnimationSlots(view->animation_slots);
+    view->tilemap_runs = 0;
+    view->front_cell_runs = 0;
+    view->unknown_178 = 0;
+    view->unknown_17c = 0;
+    view->change.active = 0;
+    gMapGrid.unknown_28 = 0;
+    gMapVBlankBusy = 0;
 }

@@ -5,131 +5,107 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08015858 PlaceMissionTextTiles */
+#include "text/text_variables.h"
 
-/* 0x08015858..0x08015C90: 1080 bytes. */
-typedef struct __attribute__((packed)) {
-    u16 mission_id : 10;
-    u16 unknown_0a : 6;
-    u8 flags;
-} SelectedMissionPanelRecord;
+/* The page with the mission details: a title, a line below it, and the page number. */
 
-typedef struct {
-    SelectedMissionPanelRecord *current;
-    u32 unknown_04;
-    u32 unknown_08;
-    u16 fallback_mission_id;
-    u8 unknown_0e[2];
-    u8 selection_10;
-    u8 selection_11;
-    u8 mode;
-    u8 unknown_13[0xA1];
-    u8 field_b4;
-} MissionPanelContext;
-
-extern MissionPanelContext gTextContext;
 extern u8 GetGameFlag(u16 bitIndex) __asm__("func_080C9540");
-extern u32 GetMissionDefinitionProperty(u16 id, u32 field) __asm__("func_080CE4DC");
+extern u32 GetMissionProperty(u16 id, u32 field) __asm__("func_080CE4DC");
 
-#define CURRENT_MISSION_PANEL_ID \
-    (gTextContext.current \
-        ? gTextContext.current->mission_id : gTextContext.fallback_mission_id)
-
-/* The selected mission ID macro deliberately rereads its original fields.
- * Selector 4 is kept physical: byte 3 bits 4..6, with no inferred rank name. */
 enum {
-    MISSION_DEFINITION_KIND = 2,
-    MISSION_DEFINITION_BYTE03_BITS4_6 = 4
+    MISSION_PROPERTY_TYPE = 2,
+    MISSION_PROPERTY_RANK = 4
 };
 
 void PlaceMissionTextTiles(u16 *, u8, u8, u8, u8, u8, u16, u8);
-void PlaceMissionTextTiles(u16 *tilemap, u8 x, u8 y, u8 width, u8 height,
-                   u8 row_stride_tiles, u16 first_tile, u8 palette_bank)
+void PlaceMissionTextTiles(u16 *tilemap, u8 x, u8 y, u8 width, u8 lines,
+                           u8 stride, u16 first_tile, u8 palette)
 {
     u16 *row;
-    u16 tile_entry;
+    u16 entry;
     u16 tilemap_offset;
-    u16 tile_column;
-    u16 tile_pair_line;
+    u16 column;
+    u16 line;
     s32 i;
-    u16 paired_row_stride;
-    u32 insert_blank_row = 0;
+    u16 line_stride;
+    u32 gap_before_last_line = 0;
 
-    tilemap_offset = row_stride_tiles * y + x;
+    tilemap_offset = stride * y + x;
     row = tilemap + tilemap_offset;
-    tile_entry = first_tile + (palette_bank << 12);
-    paired_row_stride = row_stride_tiles * 2;
-    tile_entry += 4;
-    for (tile_column = 2; tile_column < width; tile_column++) {
-        row[tile_column] = tile_entry++;
-        (row + row_stride_tiles)[tile_column] = tile_entry++;
+    entry = first_tile + (palette << 12);
+    line_stride = stride * 2;
+    entry += 4;
+    for (column = 2; column < width; column++) {
+        row[column] = entry++;
+        (row + stride)[column] = entry++;
     }
 
-    if (!(gTextContext.mode == 4 && gTextContext.field_b4)
-        && (GetGameFlag(CURRENT_MISSION_PANEL_ID + 0x2FF)
-            || (CURRENT_MISSION_PANEL_ID == 0x1A && GetGameFlag(0x36)))) {
+    if (!(gTextContext.mode == 4 && gTextContext.use_script_text)
+        && (GetGameFlag(TEXT_MISSION + 0x2FF)
+            || (TEXT_MISSION == 0x1A && GetGameFlag(0x36)))) {
         {
             for (i = 0; i < 6; i++)
                 (row + width - 6)[i] = 0xD089 + i;
         }
     }
 
-    if (!(gTextContext.mode == 4 && gTextContext.field_b4)) {
+    if (!(gTextContext.mode == 4 && gTextContext.use_script_text)) {
         {
             for (i = 0; i < 4; i++)
-                (row + row_stride_tiles - 5 + width)[i] = 0xD081 + i;
+                (row + stride - 5 + width)[i] = 0xD081 + i;
         }
-        (row + row_stride_tiles)[width - 1] = 0xD01E
-            + GetMissionDefinitionProperty(CURRENT_MISSION_PANEL_ID, MISSION_DEFINITION_BYTE03_BITS4_6);
+        (row + stride)[width - 1] = 0xD01E
+            + GetMissionProperty(TEXT_MISSION, MISSION_PROPERTY_RANK);
     }
 
-    row += paired_row_stride;
-    for (tile_column = 0; tile_column < width; tile_column++)
-        row[tile_column] = 0xC050;
+    row += line_stride;
+    for (column = 0; column < width; column++)
+        row[column] = 0xC050;
     row[-1] = 0xC051;
     row[width] = 0xC451;
 
     if (gTextContext.mode != 3) {
-        row += (height - 2) * paired_row_stride;
+        row += (lines - 2) * line_stride;
         {
             for (i = 0; i < 3; i++)
-                (row + row_stride_tiles - 6 + width)[i] = 0xD085 + i;
+                (row + stride - 6 + width)[i] = 0xD085 + i;
         }
-        (row + row_stride_tiles)[width - 3] = 0xD01F + gTextContext.selection_10;
-        (row + row_stride_tiles)[width - 2] = 0xD088;
-        (row + row_stride_tiles)[width - 1] = 0xD01E + gTextContext.selection_11;
+        (row + stride)[width - 3] = 0xD01F + gTextContext.page;
+        (row + stride)[width - 2] = 0xD088;
+        (row + stride)[width - 1] = 0xD01E + gTextContext.page_count;
     }
 
-    row = tilemap + (u16)(row_stride_tiles * y + x) + 3 * row_stride_tiles;
-    if (GetMissionDefinitionProperty(CURRENT_MISSION_PANEL_ID, MISSION_DEFINITION_KIND) == 3) {
-        if (gTextContext.selection_10 == 1)
-            insert_blank_row = 1;
-    } else if (gTextContext.selection_10 == 2) {
-        insert_blank_row = 1;
+    row = tilemap + (u16)(stride * y + x) + 3 * stride;
+    if (GetMissionProperty(TEXT_MISSION, MISSION_PROPERTY_TYPE) == 3) {
+        if (gTextContext.page == 1)
+            gap_before_last_line = 1;
+    } else if (gTextContext.page == 2) {
+        gap_before_last_line = 1;
     }
 
-    if (insert_blank_row) {
-        for (tile_pair_line = 1; tile_pair_line < height - 3; tile_pair_line++) {
-            for (tile_column = 0; tile_column < width; tile_column++) {
-                row[tile_column] = tile_entry++;
-                (row + row_stride_tiles)[tile_column] = tile_entry++;
+    if (gap_before_last_line) {
+        for (line = 1; line < lines - 3; line++) {
+            for (column = 0; column < width; column++) {
+                row[column] = entry++;
+                (row + stride)[column] = entry++;
             }
-            row += paired_row_stride;
+            row += line_stride;
         }
-        for (tile_column = 0; tile_column < width; tile_column++)
-            row[tile_column] = 0;
-        row += row_stride_tiles;
-        for (tile_column = 0; tile_column < width; tile_column++) {
-            row[tile_column] = tile_entry++;
-            (row + row_stride_tiles)[tile_column] = tile_entry++;
+        for (column = 0; column < width; column++)
+            row[column] = 0;
+        row += stride;
+        for (column = 0; column < width; column++) {
+            row[column] = entry++;
+            (row + stride)[column] = entry++;
         }
     } else {
-        for (tile_pair_line = 1; tile_pair_line < height - 1; tile_pair_line++) {
-            for (tile_column = 0; tile_column < width; tile_column++) {
-                row[tile_column] = tile_entry++;
-                (row + row_stride_tiles)[tile_column] = tile_entry++;
+        for (line = 1; line < lines - 1; line++) {
+            for (column = 0; column < width; column++) {
+                row[column] = entry++;
+                (row + stride)[column] = entry++;
             }
-            row += paired_row_stride;
+            row += line_stride;
         }
     }
 }

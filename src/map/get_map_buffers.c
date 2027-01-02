@@ -1,25 +1,30 @@
 /* 0x0801AD1C GetMapTilemap */
 /* 0x0801AD38 GetFrontCells */
-typedef unsigned char u8;
-typedef unsigned int u32;
-#define ADDRESS_020091A0 0x020091a0
-#define ADDRESS_0200D1A0 0x0200d1a0
+#include "map/map.h"
 
-u8 *GetMapTilemap(u32 bank)
+/* Two buffers each: the tilemaps of the front and the back layer with 64 by 64 tiles, and the
+ * front cells (see map/front_cells.h); the second one of these is only cleared. */
+#define TILEMAPS 0x020091A0
+#define FRONT_CELLS 0x0200D1A0
+#define TILEMAP_BYTES 0x2000
+#define FRONT_CELL_BYTES 0x1000
+
+void *GetMapTilemap(u32 back)
 {
-    /* The retail selector tests the low byte, including for wider callers. */
-    u8 selected_bank = (u8)bank;
-    u8 *buffer = (u8 *)ADDRESS_020091A0;
-    if (selected_bank != 0)
-        buffer += 0x2000;
+    u8 second = (u8)back;
+    u8 *buffer = (u8 *)TILEMAPS;
+
+    if (second != 0)
+        buffer += TILEMAP_BYTES;
     return buffer;
 }
 
-u8 *GetFrontCells(u32 bank)
+void *GetFrontCells(u32 back)
 {
-    u8 selected_bank = (u8)bank;
-    u8 *buffer = (u8 *)ADDRESS_0200D1A0;
-    if (selected_bank != 0)
-        buffer += 0x1000;
+    u8 second = (u8)back;
+    u8 *buffer = (u8 *)FRONT_CELLS;
+
+    if (second != 0)
+        buffer += FRONT_CELL_BYTES;
     return buffer;
 }

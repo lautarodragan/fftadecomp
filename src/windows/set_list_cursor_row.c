@@ -1,8 +1,10 @@
 /* 0x08017FB0 SetListCursorRow */
-#include "ffta/unsigned_types.h"
-void SetListCursorRow(u8 *object, u32 input_row)
+#include "windows/window.h"
+
+void SetListCursorRow(ListCursor *cursor, u32 row_arg)
 {
-    u32 row = (u8)input_row;
-    object[17] = row;
-    *(u16 *)(object + 14) = row << 4;
+    u32 row = (u8)row_arg;
+
+    cursor->row = row;
+    cursor->row_y = row << 4;
 }

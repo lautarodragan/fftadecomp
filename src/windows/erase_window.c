@@ -5,92 +5,67 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08016FE4 EraseWindow */
+#include "windows/window.h"
 
-typedef struct Rectangle {
-    u8 left;
-    u8 top;
-    u8 width;
-    u8 height;
-} Rectangle;
-
-typedef struct Region16FE4 {
-    u16 *primary;
-    u16 *secondary;
-    const u16 *primary_pattern;
-    const u16 *secondary_pattern;
-    u8 x;
-    u8 y;
-    u8 width;
-    u8 height;
-    u8 unknown_14[2];
-    u8 stride;
-    u8 unknown_17[5];
-    u8 flags;
-    u8 unknown_1D[2];
-    u8 alignment;
-    u16 content_width;
-    u16 content_height;
-} Region16FE4;
-
-extern u16 GetTilemapIndex(u8, u8, u8);
-extern void CopyTilemapRectangle(u16 *, u8, const u16 *, Rectangle, u8);
-extern void ClearTilemapRectangle(u16 *, u8, u8, u16, u8);
-
-static inline void set_rectangle(Rectangle *area, u8 left, u8 top,
-                                  u8 width, u8 height)
+static inline void SetArea(Rectangle *area, u8 x, u8 y, u8 width, u8 height)
 {
-    area->left = left;
-    area->top = top;
+    area->x = x;
+    area->y = y;
     area->width = width;
     area->height = height;
 }
 
-/* Complete target [0x08016FE4, 0x0801717E), 410 bytes. */
-void EraseWindow(Region16FE4 *region)
+enum { FULL_ROW = 30 };
+
+void EraseWindow(Window *window)
 {
     Rectangle area;
     u16 offset;
 
-    if (region->flags & 8) {
-        set_rectangle(&area, 0, 0, 30, region->height + 2);
-    } else {
-        set_rectangle(&area, 0, 0, region->width, region->height);
-    }
-    offset = GetTilemapIndex(region->x, region->y, region->stride);
-    if (region->primary_pattern) {
-        if (region->flags & 8) {
-            u16 *destination = region->primary + GetTilemapIndex(0, region->y - 1, region->stride);
-            CopyTilemapRectangle(destination, region->stride, region->primary_pattern, area, 30);
+    if (window->state & WINDOW_SAVED_FULL_ROWS)
+        SetArea(&area, 0, 0, FULL_ROW, window->height + 2);
+    else
+        SetArea(&area, 0, 0, window->width, window->height);
+
+    offset = GetTilemapIndex(window->x, window->y, window->stride);
+    if (window->saved_tilemap) {
+        if (window->state & WINDOW_SAVED_FULL_ROWS) {
+            u16 *destination = window->tilemap + GetTilemapIndex(0, window->y - 1, window->stride);
+
+            CopyTilemapRectangle(destination, window->stride, window->saved_tilemap, area, FULL_ROW);
         } else {
-            CopyTilemapRectangle(region->primary + offset, region->stride,
-                         region->primary_pattern, area, region->width);
+            CopyTilemapRectangle(window->tilemap + offset, window->stride, window->saved_tilemap,
+                                 area, window->width);
         }
-    } else if (region->alignment & 0x10) {
-        ClearTilemapRectangle(region->primary + offset, region->width,
-                      region->height, 0, region->stride);
+    } else if (window->motion & WINDOW_AT_ONCE) {
+        ClearTilemapRectangle(window->tilemap + offset, window->width, window->height, 0,
+                              window->stride);
     } else {
-        if (region->alignment & 1)
-            offset += (region->width - (s16)region->content_width) >> 1;
-        else if (region->alignment & 2)
-            offset += region->width - region->content_width;
-        ClearTilemapRectangle(region->primary + offset, region->content_width,
-                      region->content_height, 0, region->stride);
+        if (window->motion & WINDOW_GROW_BOTH_WAYS)
+            offset += (window->width - window->drawn_width) >> 1;
+        else if (window->motion & WINDOW_GROW_LEFT)
+            offset += window->width - window->drawn_width;
+        ClearTilemapRectangle(window->tilemap + offset, window->drawn_width, window->drawn_height,
+                              0, window->stride);
     }
 
-    if (region->secondary_pattern) {
-        if (region->flags & 8) {
-            u16 *destination = region->secondary + GetTilemapIndex(0, region->y - 1, region->stride);
-            CopyTilemapRectangle(destination, region->stride, region->secondary_pattern, area, 30);
+    if (window->saved_inner_tilemap) {
+        if (window->state & WINDOW_SAVED_FULL_ROWS) {
+            u16 *destination = window->inner_tilemap
+                + GetTilemapIndex(0, window->y - 1, window->stride);
+
+            CopyTilemapRectangle(destination, window->stride, window->saved_inner_tilemap, area,
+                                 FULL_ROW);
         } else {
-            CopyTilemapRectangle(region->secondary + offset, region->stride,
-                         region->secondary_pattern, area, region->width);
+            CopyTilemapRectangle(window->inner_tilemap + offset, window->stride,
+                                 window->saved_inner_tilemap, area, window->width);
         }
-    } else if (region->alignment & 0x10) {
-        ClearTilemapRectangle(region->secondary + offset, region->width,
-                      region->height, 0, region->stride);
+    } else if (window->motion & WINDOW_AT_ONCE) {
+        ClearTilemapRectangle(window->inner_tilemap + offset, window->width, window->height, 0,
+                              window->stride);
     } else {
-        ClearTilemapRectangle(region->secondary + offset, region->content_width,
-                      region->content_height, 0, region->stride);
+        ClearTilemapRectangle(window->inner_tilemap + offset, window->drawn_width,
+                              window->drawn_height, 0, window->stride);
     }
 }

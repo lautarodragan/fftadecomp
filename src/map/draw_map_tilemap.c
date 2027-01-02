@@ -1,56 +1,27 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0801AF08.c; SHA256 f45ad6e89378db52e4134a4237ca5cfa675031bdb02bfb8528575cc2b94cb089; original notices retained. Local adaptation: hex dump removed from a comment. */
-
-/* DrawMapTilemap - complete [0x0801AF08, 0x0801B5D4): 1740 bytes, 826 instructions.
- *
- * Redraws the two BG tile maps for the scroll position in the state.  When
- * the view runs past an edge of the map (bit 0 left, 1 right, 2 top,
- * 3 bottom), both screen blocks are first filled with the fill tile.  The
- * visible window of each 64-tile-wide map buffer is then copied to its
- * screen block a row at a time, by DMA0 or by BIOS CpuSet as use_dma says,
- * for each layer that HasFrontMapLayer / HasBackMapLayer report enabled.  A map
- * 256 pixels wide is one copy; a wider one is two, the columns from 32 on
- * going to the second screen block, 0x800 bytes further on.  Bit 0 of the
- * state flags is cleared at the end.
- */
+/* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0801AF08.c; SHA256 f45ad6e89378db52e4134a4237ca5cfa675031bdb02bfb8528575cc2b94cb089; original notices retained. Local adaptation: hex dump removed from a comment. */
+/* 0x0801AF08 DrawMapTilemap */
+#include "map/map.h"
 
 enum MapRedrawOutsideEdges {
-    MAP_REDRAW_OUTSIDE_LEFT = 1,
-    MAP_REDRAW_OUTSIDE_RIGHT = 2,
-    MAP_REDRAW_OUTSIDE_TOP = 4,
-    MAP_REDRAW_OUTSIDE_BOTTOM = 8,
+    OUTSIDE_LEFT = 1,
+    OUTSIDE_RIGHT = 2,
+    OUTSIDE_TOP = 4,
+    OUTSIDE_BOTTOM = 8,
 };
-
-typedef struct {
-    u8 unknown_00[6];
-    u16 screen_block_byte_count;
-    u16 map_width;
-    u16 map_height;
-    u8 unknown_0C[0x12];
-    u16 fill_tile;
-    u8 unknown_20[8];
-    s16 scroll_x;
-    s16 scroll_y;
-    u16 flags;
-} MapTilemapRedrawStateView;
 
 typedef struct {
     const void *source;
     void *destination;
     u32 control;
-} MapDma0RegisterView;
+} DmaRegisters;
 
-extern MapDma0RegisterView MapDma0Registers __asm__("data_040000B0");
-extern u8 HasFrontMapLayer(void);
-extern u8 HasBackMapLayer(void);
+extern DmaRegisters gDma0 __asm__("data_040000B0");
 extern void CpuSet(const void *source, void *destination, u32 control);
 
-/* One DMA0 transfer and its completion wait, the register sequence of
- * src/080012BC.c's DMA0_COPY32; the ROM has it eight times (0x0801AFCC,
- * 0x0801B02C and the six row loops). */
 #define DMA0_TRANSFER(source_address, dest, cnt)                                        \
     {                                                                        \
         /* plausible: DMA0 MMIO requires word writes and control readback. */ \
-        volatile MapDma0RegisterView *dma = &MapDma0Registers;                 \
+        volatile DmaRegisters *dma = &gDma0;                 \
         dma->source = (source_address);                                                 \
         dma->destination = (dest);                                           \
         dma->control = (cnt);                                                \
@@ -58,15 +29,11 @@ extern void CpuSet(const void *source, void *destination, u32 control);
     }                                                                        \
     {                                                                        \
         /* plausible: each test reads the current DMA0 enable bit. */        \
-        volatile MapDma0RegisterView *dma = &MapDma0Registers;                 \
+        volatile DmaRegisters *dma = &gDma0;                 \
         while (dma->control & 0x80000000)                                    \
             ;                                                                \
     }
 
-/* Fills size bytes with one tile number.  The fill helpers are inline
- * functions: each call loads both arguments, the tile and the size, before
- * the tile is stored to the stack (0x0801AFC4-0x0801AFCA, 0x0801AFFA-0x0801B000
- * and the two calls for the second layer). */
 static inline void dma_fill16(u16 value, void *destination, u16 size)
 {
     u16 fill = value;
@@ -81,9 +48,6 @@ static inline void cpu_fill16(u16 value, void *destination, u16 size)
     CpuSet(&fill, destination, 0x01000000 | (size / 2));
 }
 
-/* Copies height rows of width tiles from a 64-tile-wide map buffer to a
- * 32-tile-wide screen block, the row loop of src/08020BA0.c's copy_rows.
- * The ROM has six copies of each loop. */
 static inline void dma_copy_rows(const u16 *source, u8 *destination, u16 row_tile_count, u16 row_count)
 {
     u16 i;
@@ -109,151 +73,150 @@ static inline void cpu_copy_rows(const u16 *source, u8 *destination, u16 row_til
 #define COPY_ROWS(source, destination)                      \
     {                                                       \
         if (use_dma)                                        \
-            dma_copy_rows(source, destination, copy_columns, copy_rows); \
+            dma_copy_rows(source, destination, columns, rows); \
         else                                                \
-            cpu_copy_rows(source, destination, copy_columns, copy_rows); \
+            cpu_copy_rows(source, destination, columns, rows); \
     }
 
 #define FILL(destination)                                                       \
     {                                                                           \
         if (use_dma)                                                            \
-            dma_fill16(state->fill_tile, destination, state->screen_block_byte_count);     \
+            dma_fill16(layout->empty_tile, destination, layout->tilemap_bytes);     \
         else                                                                    \
-            cpu_fill16(state->fill_tile, destination, state->screen_block_byte_count);     \
+            cpu_fill16(layout->empty_tile, destination, layout->tilemap_bytes);     \
     }
 
-void DrawMapTilemap(MapTilemapRedrawStateView *state, u8 *first_screen_blocks, u8 *second_screen_blocks, u16 *first_tilemap,
-                   u16 *second_tilemap, u8 use_dma);
-
-void DrawMapTilemap(MapTilemapRedrawStateView *state, u8 *first_screen_blocks, u8 *second_screen_blocks, u16 *first_tilemap,
-                   u16 *second_tilemap, u8 use_dma)
+/* The tilemap in VRAM holds 32 or 64 by 32 or 64 tiles around the screen. front and back are
+ * the ones of the whole map. */
+void DrawMapTilemap(MapTilemapLayout *layout, u8 *front_vram, u8 *back_vram, u16 *front,
+                    u16 *back, u8 use_dma)
 {
-    u16 source_tile_x;
-    u16 source_tile_y;
+    u16 from_x;
+    u16 from_y;
     u8 outside_edges = 0;
     s16 outside_x;
     s16 outside_y;
-    u16 copy_columns;
-    u16 copy_rows;
-    u16 destination_tile_x;
-    u16 destination_tile_y;
-    u16 source_tile_offset;
-    u16 destination_byte_offset;
+    u16 columns;
+    u16 rows;
+    u16 to_x;
+    u16 to_y;
+    u16 from_index;
+    u16 to_offset;
 
-    outside_x = -state->scroll_x;
+    outside_x = -layout->origin_x;
     if (outside_x > 0)
-        outside_edges |= MAP_REDRAW_OUTSIDE_LEFT;
+        outside_edges |= OUTSIDE_LEFT;
     else {
-        outside_x = state->scroll_x + (state->map_width - 0x200);
+        outside_x = layout->origin_x + (layout->tilemap_width - 0x200);
         if (outside_x > 0)
-            outside_edges |= MAP_REDRAW_OUTSIDE_RIGHT;
+            outside_edges |= OUTSIDE_RIGHT;
         else
             outside_x = 0;
     }
-    outside_y = -state->scroll_y;
+    outside_y = -layout->origin_y;
     if (outside_y > 0)
-        outside_edges |= MAP_REDRAW_OUTSIDE_TOP;
+        outside_edges |= OUTSIDE_TOP;
     else {
-        outside_y = state->scroll_y + (state->map_height - 0x200);
+        outside_y = layout->origin_y + (layout->tilemap_height - 0x200);
         if (outside_y > 0)
-            outside_edges |= MAP_REDRAW_OUTSIDE_BOTTOM;
+            outside_edges |= OUTSIDE_BOTTOM;
         else
             outside_y = 0;
     }
 
     if (outside_edges) {
         if (HasFrontMapLayer())
-            FILL(first_screen_blocks);
+            FILL(front_vram);
         if (HasBackMapLayer())
-            FILL(second_screen_blocks);
+            FILL(back_vram);
     }
 
-    if (outside_x > state->map_width)
+    if (outside_x > layout->tilemap_width)
         return;
-    if (outside_y > state->map_height)
+    if (outside_y > layout->tilemap_height)
         return;
 
     outside_x = outside_x >> 3;
     outside_y = outside_y >> 3;
-    copy_columns = 32;
-    copy_rows = state->map_height >> 3;
-    source_tile_x = state->scroll_x >> 3;
-    source_tile_y = state->scroll_y >> 3;
-    destination_tile_x = 0;
-    destination_tile_y = 0;
+    columns = 32;
+    rows = layout->tilemap_height >> 3;
+    from_x = layout->origin_x >> 3;
+    from_y = layout->origin_y >> 3;
+    to_x = 0;
+    to_y = 0;
 
-    if (state->map_width == 256) {
-        if (outside_edges & (MAP_REDRAW_OUTSIDE_LEFT | MAP_REDRAW_OUTSIDE_RIGHT)) {
-            copy_columns -= outside_x;
-            if (outside_edges & MAP_REDRAW_OUTSIDE_LEFT) {
-                source_tile_x = 0;
-                destination_tile_x = outside_x * 2;
+    if (layout->tilemap_width == 256) {
+        if (outside_edges & (OUTSIDE_LEFT | OUTSIDE_RIGHT)) {
+            columns -= outside_x;
+            if (outside_edges & OUTSIDE_LEFT) {
+                from_x = 0;
+                to_x = outside_x * 2;
             }
         }
-        if (outside_edges & (MAP_REDRAW_OUTSIDE_TOP | MAP_REDRAW_OUTSIDE_BOTTOM)) {
-            copy_rows -= outside_y;
-            if (outside_edges & MAP_REDRAW_OUTSIDE_TOP) {
-                source_tile_y = 0;
-                destination_tile_y = outside_y;
+        if (outside_edges & (OUTSIDE_TOP | OUTSIDE_BOTTOM)) {
+            rows -= outside_y;
+            if (outside_edges & OUTSIDE_TOP) {
+                from_y = 0;
+                to_y = outside_y;
             }
         }
-        source_tile_offset = source_tile_x + source_tile_y * 64;
-        destination_byte_offset = destination_tile_x + destination_tile_y * 64;
+        from_index = from_x + from_y * 64;
+        to_offset = to_x + to_y * 64;
         if (HasFrontMapLayer())
-            COPY_ROWS(first_tilemap + source_tile_offset, first_screen_blocks + destination_byte_offset);
+            COPY_ROWS(front + from_index, front_vram + to_offset);
         if (HasBackMapLayer())
-            COPY_ROWS(second_tilemap + source_tile_offset, second_screen_blocks + destination_byte_offset);
+            COPY_ROWS(back + from_index, back_vram + to_offset);
     } else {
-        copy_rows = 32;
-        if (outside_edges & (MAP_REDRAW_OUTSIDE_TOP | MAP_REDRAW_OUTSIDE_BOTTOM)) {
-            copy_rows -= outside_y;
-            if (outside_edges & MAP_REDRAW_OUTSIDE_TOP) {
-                source_tile_y = 0;
-                destination_tile_y = outside_y;
+        rows = 32;
+        if (outside_edges & (OUTSIDE_TOP | OUTSIDE_BOTTOM)) {
+            rows -= outside_y;
+            if (outside_edges & OUTSIDE_TOP) {
+                from_y = 0;
+                to_y = outside_y;
             }
         }
 
-        copy_columns = 32;
-        source_tile_x = state->scroll_x >> 3;
-        if (outside_x < 32 || (outside_edges & MAP_REDRAW_OUTSIDE_RIGHT)) {
-            if (outside_edges & MAP_REDRAW_OUTSIDE_LEFT) {
-                source_tile_x = 0;
-                copy_columns -= outside_x;
-                destination_tile_x = outside_x;
-            } else if (outside_edges & MAP_REDRAW_OUTSIDE_RIGHT) {
+        columns = 32;
+        from_x = layout->origin_x >> 3;
+        if (outside_x < 32 || (outside_edges & OUTSIDE_RIGHT)) {
+            if (outside_edges & OUTSIDE_LEFT) {
+                from_x = 0;
+                columns -= outside_x;
+                to_x = outside_x;
+            } else if (outside_edges & OUTSIDE_RIGHT) {
                 if (outside_x > 32)
-                    copy_columns -= outside_x - 32;
+                    columns -= outside_x - 32;
             }
-            source_tile_offset = source_tile_x + source_tile_y * 64;
-            destination_byte_offset = destination_tile_y * 64 + destination_tile_x * 2;
+            from_index = from_x + from_y * 64;
+            to_offset = to_y * 64 + to_x * 2;
             if (HasFrontMapLayer())
-                COPY_ROWS(first_tilemap + source_tile_offset, first_screen_blocks + destination_byte_offset);
+                COPY_ROWS(front + from_index, front_vram + to_offset);
             if (HasBackMapLayer())
-                COPY_ROWS(second_tilemap + source_tile_offset, second_screen_blocks + destination_byte_offset);
+                COPY_ROWS(back + from_index, back_vram + to_offset);
         }
 
-        copy_columns = 32;
-        source_tile_x = (state->scroll_x >> 3) + 32;
-        destination_tile_x = 0;
-        if (outside_x < 32 || (outside_edges & MAP_REDRAW_OUTSIDE_LEFT)) {
-            if (outside_edges & MAP_REDRAW_OUTSIDE_RIGHT) {
-                copy_columns -= outside_x;
-            } else if (outside_edges & MAP_REDRAW_OUTSIDE_LEFT) {
+        columns = 32;
+        from_x = (layout->origin_x >> 3) + 32;
+        to_x = 0;
+        if (outside_x < 32 || (outside_edges & OUTSIDE_LEFT)) {
+            if (outside_edges & OUTSIDE_RIGHT) {
+                columns -= outside_x;
+            } else if (outside_edges & OUTSIDE_LEFT) {
                 if (outside_x > 32) {
-                    source_tile_x = 0;
-                    copy_columns -= outside_x - 32;
-                    destination_tile_x = outside_x - 32;
+                    from_x = 0;
+                    columns -= outside_x - 32;
+                    to_x = outside_x - 32;
                 } else {
-                    source_tile_x = 32 - outside_x;
+                    from_x = 32 - outside_x;
                 }
             }
-            source_tile_offset = source_tile_x + source_tile_y * 64;
-            destination_byte_offset = destination_tile_y * 64 + destination_tile_x * 2 + 0x800;
+            from_index = from_x + from_y * 64;
+            to_offset = to_y * 64 + to_x * 2 + 0x800;
             if (HasFrontMapLayer())
-                COPY_ROWS(first_tilemap + source_tile_offset, first_screen_blocks + destination_byte_offset);
+                COPY_ROWS(front + from_index, front_vram + to_offset);
             if (HasBackMapLayer())
-                COPY_ROWS(second_tilemap + source_tile_offset, second_screen_blocks + destination_byte_offset);
+                COPY_ROWS(back + from_index, back_vram + to_offset);
         }
     }
-    state->flags &= ~1;
+    layout->flags &= ~MAP_REDRAW;
 }

@@ -6,17 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801DC18 GetBackdrop */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[0x12];
-    u16 selector;
-} TransferState0801DC18;
-
-extern TransferState0801DC18 gMapGrid;
-
-/* Complete [0x0801DC18, 0x0801DC24): 12 bytes, 3 instructions. */
 u16 GetBackdrop(void)
 {
-    return gMapGrid.selector;
+    return gMapGrid.backdrop.number;
 }

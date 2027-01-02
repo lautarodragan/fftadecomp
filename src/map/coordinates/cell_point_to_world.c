@@ -6,33 +6,29 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801CA98 CellPointToWorld */
+#include "map/map.h"
 
 typedef struct {
-    s8 x;
+    s8 column;
     s8 height;
-    s8 y;
-} TilePosition0801CA98;
+    s8 row;
+} CellPoint;
 
 typedef struct {
     s16 x;
-    s16 height;
     s16 y;
-} WorldPosition0801CA98;
+    s16 z;
+} WorldPoint;
 
-/* The conversion of src/0801CAB8.c. */
-static inline void tile_to_world(s16 x, s16 height, s16 y,
-                          s16 *world_x, s16 *world_height, s16 *world_y)
+static inline void ToWorld(s16 column, s16 height, s16 row, s16 *x, s16 *y, s16 *z)
 {
-    *world_x = x * 32 + 16;
-    *world_height = height * 16;
-    *world_y = y * 32 + 16;
+    *x = column * CELL_UNITS + CELL_UNITS / 2;
+    *y = height * HEIGHT_UNITS;
+    *z = row * CELL_UNITS + CELL_UNITS / 2;
 }
 
-/* Complete [0x0801CA98, 0x0801CAB8): 32 bytes, 16 instructions. */
-void CellPointToWorld(const TilePosition0801CA98 *tile,
-                   WorldPosition0801CA98 *world)
+void CellPointToWorld(const CellPoint *cell, WorldPoint *point)
 {
-    tile_to_world(tile->x, tile->height, tile->y,
-                  &world->x, &world->height, &world->y);
+    ToWorld(cell->column, cell->height, cell->row, &point->x, &point->y, &point->z);
 }

@@ -5,22 +5,13 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta/types.h"
+/* 0x08013910 CopyGlyphColumn */
+#include "text/text.h"
 
-/* 0x08013910..0x080139B8: 168 bytes, 84 instructions. */
-enum { TEXT_COLUMN_ROW_COUNT = 16, TEXT_ROW_COLUMN_COUNT = 8 };
-
-typedef struct {
-    u8 unknown_00[16];
-    u32 rows[TEXT_COLUMN_ROW_COUNT][TEXT_ROW_COLUMN_COUNT];
-} TextColumnMatrixView;
-
-void CopyGlyphColumn(TextColumnMatrixView *matrix, u32 destination_index, u32 source_index);
-
-void CopyGlyphColumn(TextColumnMatrixView *matrix, u32 destination_index, u32 source_index)
+void CopyGlyphColumn(TextPen *pen, u32 destination_column, u32 source_column)
 {
-    u32 *source = &matrix->rows[0][source_index];
-    u32 *destination = &matrix->rows[0][destination_index];
+    u32 *source = &pen->columns[0][source_column];
+    u32 *destination = &pen->columns[0][destination_column];
 
     destination[0] = source[0];
     destination[8] = source[8];

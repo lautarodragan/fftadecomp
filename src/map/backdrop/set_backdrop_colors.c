@@ -5,35 +5,23 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801DCB8 SetBackdropColors */
+#include "map/map.h"
 
-typedef struct TransferState {
-    u8 unknown_00[0x10];
-    u8 enabled;
-    u8 unknown_11;
-    u16 selector;
-    u8 unknown_14[2];
-    u8 pending;
-    u8 unknown_17;
-    const u16 *source;
-} TransferState;
+extern u16 gPaletteBuffer[];
+extern void CpuSet(const void *source, void *destination, u32 control);
 
-extern TransferState gMapGrid;
-extern u16 gPaletteBuffer;
-extern u16 gBackdropColors[161];
-extern void CpuSet(const void *source, void *destination, u32 count);
-
-/* 0801DCB8..0801DD00: 72 bytes, 29 instructions. */
-void SetBackdropColors(const u16 *source)
+/* colors: 161, which stay where they are until the next VBlank. */
+void SetBackdropColors(const u16 *colors)
 {
-    if (gMapGrid.selector == 0xFF)
+    if (gMapGrid.backdrop.number == 0xFF)
         return;
-    if (gMapGrid.enabled) {
-        gMapGrid.pending = 1;
-        gMapGrid.source = source;
-        gPaletteBuffer = source[0];
+    if (gMapGrid.backdrop.running) {
+        gMapGrid.backdrop.changed = 1;
+        gMapGrid.backdrop.source = colors;
+        gPaletteBuffer[0] = colors[0];
     } else {
-        CpuSet(source, gBackdropColors, 161);
+        CpuSet(colors, gBackdropColors, 161);
         gBackdropColors[160] = gBackdropColors[0];
     }
 }

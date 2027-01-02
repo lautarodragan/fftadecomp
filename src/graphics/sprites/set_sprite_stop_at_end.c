@@ -5,21 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x08011248 SetSpriteStopAtEnd */
+#include "graphics/sprite.h"
 
-struct State08011248 {
-    u8 unknown_00[0x14];
-    u16 flags;
-};
-
-/* 0x08011248..0x08011280 - 56 bytes: select one of two state flags. */
-void SetSpriteStopAtEnd(struct State08011248 *state, u8 enabled)
+void SetSpriteStopAtEnd(Sprite *sprite, u8 enabled)
 {
     if (enabled) {
-        state->flags |= 0x400;
-        state->flags &= ~0x800;
+        sprite->flags |= SPRITE_STOP_AT_END;
+        sprite->flags &= ~SPRITE_REPEAT;
     } else {
-        state->flags &= ~0x400;
-        state->flags |= 0x800;
+        sprite->flags &= ~SPRITE_STOP_AT_END;
+        sprite->flags |= SPRITE_REPEAT;
     }
 }

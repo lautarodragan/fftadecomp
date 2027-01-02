@@ -5,41 +5,28 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
  */
-#include "ffta.h"
+/* 0x0801A100 SelectMap */
+#include "map/map.h"
 
-typedef struct {
-    u16 index;
-    u16 field_02;
-    u8 unknown_04[0xC];
-    u8 enabled;
-    u8 unknown_11;
-    u16 selector;
-    u8 unknown_14[0x14];
-    u8 field_28;
-    u8 field_29;
-} State0801A100;
+extern u8 GetMapBackdrop(s16 map);
+extern void LoadBackdropNow(u16 backdrop);
 
-extern State0801A100 gMapGrid;
-extern u8 GetMapBackdrop(s16 index);
-extern void LoadBackdropNow(u16 index);
-
-/* Target [0x0801A100, 0x0801A15C), 92 complete bytes:
- */
-void SelectMap(u16 index, u8 value)
+/* number: from 1, 0: none. Before UpdateMap, which loads it. */
+void SelectMap(u16 number, u8 variant)
 {
-    if (index == 0)
-        index = 0xFF;
+    if (number == 0)
+        number = MAP_NONE;
     else
-        index--;
-    gMapGrid.index = index;
-    if (index == 0xFF)
-        gMapGrid.selector = 0xFF;
+        number--;
+    gMapGrid.map = number;
+    if (number == MAP_NONE)
+        gMapGrid.backdrop.number = 0xFF;
     else
-        gMapGrid.selector = GetMapBackdrop((s16)index);
-    if (gMapGrid.selector != 0xFF)
-        LoadBackdropNow(gMapGrid.selector);
-    gMapGrid.enabled = 0;
-    gMapGrid.field_02 = 0xFFFF;
-    gMapGrid.field_29 = value;
-    gMapGrid.field_28 = 0;
+        gMapGrid.backdrop.number = GetMapBackdrop((s16)number);
+    if (gMapGrid.backdrop.number != 0xFF)
+        LoadBackdropNow(gMapGrid.backdrop.number);
+    gMapGrid.backdrop.running = 0;
+    gMapGrid.unknown_02 = 0xFFFF;
+    gMapGrid.variant = variant;
+    gMapGrid.unknown_28 = 0;
 }

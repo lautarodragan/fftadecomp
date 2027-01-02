@@ -6,19 +6,11 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E558 SetMapPriorities */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[2];
-    u8 first_mode;
-    u8 second_mode;
-} LayerState0801E558;
-
-extern LayerState0801E558 gMapView;
-
-/* Complete [0x0801E558, 0x0801E564): 12 bytes, 4 instructions. */
-void SetMapPriorities(u8 first_mode, u8 second_mode)
+void SetMapPriorities(u8 front, u8 back)
 {
-    gMapView.first_mode = first_mode;
-    gMapView.second_mode = second_mode;
+    gMapView.front_priority = front;
+    gMapView.back_priority = back;
 }

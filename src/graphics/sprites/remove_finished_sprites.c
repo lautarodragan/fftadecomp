@@ -5,71 +5,29 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08010E64 RemoveFinishedSprites */
+#include "graphics/sprite_list.h"
 
-typedef struct Node08010E64 {
-    u8 state;
-    u8 unknown_01[0x1b];
-    u8 list;
-    u8 unknown_1d[0x1b];
-    struct Node08010E64 *previous;
-    struct Node08010E64 *next;
-} Node08010E64;
-
-extern Node08010E64 *gDrawnSprites[4];
-
-static inline u8 is_finished(Node08010E64 *node)
+static inline u8 HasFinished(Sprite *sprite)
 {
-    if (node->state == 2)
+    if (sprite->state == SPRITE_FINISHED)
         return 1;
     return 0;
 }
 
-static inline void remove_node(Node08010E64 *node)
-{
-    Node08010E64 **head = 0;
-    Node08010E64 *previous;
-    Node08010E64 *next;
-
-    switch (node->list) {
-    case 0:
-        head = &gDrawnSprites[1];
-        break;
-    case 1:
-        head = &gDrawnSprites[2];
-        break;
-    case 2:
-        head = &gDrawnSprites[0];
-        break;
-    case 3:
-        head = &gDrawnSprites[3];
-        break;
-    }
-    previous = node->previous;
-    next = node->next;
-    if (previous != 0)
-        previous->next = next;
-    else
-        *head = next;
-    if (next != 0)
-        next->previous = previous;
-    node->state = 0;
-}
-
-/* 0x08010E64 - 204 bytes, including literal pools. */
-s16 RemoveFinishedSprites(Node08010E64 **nodes, u16 count)
+s16 RemoveFinishedSprites(Sprite **sprites, u16 count)
 {
     s16 i = 0;
-    s16 available = 0;
+    s16 free = 0;
 
     for (; i < count; i++) {
-        if (nodes[i] == 0) {
-            available++;
-        } else if (is_finished(nodes[i])) {
-            remove_node(nodes[i]);
-            nodes[i] = 0;
-            available++;
+        if (sprites[i] == 0) {
+            free++;
+        } else if (HasFinished(sprites[i])) {
+            FreeSpriteOfArray(sprites[i]);
+            sprites[i] = 0;
+            free++;
         }
     }
-    return available;
+    return free;
 }

@@ -1,32 +1,31 @@
 /* 0x08017DB4 InitializeScrollArrows */
-#include "ffta/unsigned_types.h"
-struct SelectionData { u8 unknown_00[19]; u8 width_units, height_units; };
-struct SecondarySelectionWidget {
-    void *callback; struct SelectionData *data;
-    u16 width, height, x, y; u8 flags, counter, state;
-};
-extern void (*const gClearBytes)(void *, u32);
-extern u32 GetListWidth(struct SelectionData *);
-extern void UpdateScrollArrowFlags(struct SecondarySelectionWidget *);
-void InitializeScrollArrows(struct SecondarySelectionWidget *widget,
-                                         struct SelectionData *data, void *callback, u8 flags)
+#include "windows/window.h"
+
+extern void (*const gClearBytes)(void *destination, u32 size);
+extern u8 GetListWidth(const List *list);
+extern void UpdateScrollArrowFlags(ListCursor *arrows);
+
+/* draw: DrawScrollArrows. flags 0x20: 8 pixels further left. */
+void InitializeScrollArrows(ListCursor *arrows, List *list, void (*draw)(ListCursor *arrows),
+                            u32 flags_arg)
 {
-    if (callback == 0) {
-        gClearBytes(widget, 20);
+    u8 flags = flags_arg;
+
+    if (draw == 0) {
+        gClearBytes(arrows, sizeof(*arrows));
     } else {
-        u32 width;
-        widget->callback = callback;
-        widget->data = data;
-        widget->flags = flags == 0 ? 17 : flags;
-        widget->state = 0;
-        widget->y = 0;
-        width = ((u8)GetListWidth(data) + data->width_units) << 3;
-        widget->width = width;
-        if (widget->flags & 32) widget->width = width - 8;
-        widget->height = ((u32)data->height_units << 3) - 4;
-        widget->counter = 0;
-        widget->x = 0;
-        widget->y = 0;
-        UpdateScrollArrowFlags(widget);
+        arrows->draw = draw;
+        arrows->data = list;
+        arrows->flags = flags == 0 ? 0x11 : flags;
+        arrows->phase = 0;
+        arrows->row_y = 0;
+        arrows->x = (GetListWidth(list) + list->x) << 3;
+        if (arrows->flags & 0x20)
+            arrows->x -= 8;
+        arrows->y = (list->y << 3) - 4;
+        arrows->row = 0;
+        arrows->timer = 0;
+        arrows->row_y = 0;
+        UpdateScrollArrowFlags(arrows);
     }
 }

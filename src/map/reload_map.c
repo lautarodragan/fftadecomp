@@ -5,17 +5,10 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801AE20 ReloadMap */
+#include "map/map.h"
 
-struct State0801AE20 {
-    u16 unknown_00[22];
-    u16 flags : 16;
-};
-
-extern struct State0801AE20 gMapView;
-
-/* 0x0801AE20..0x0801AE34: 20 bytes. */
 void ReloadMap(void)
 {
-    gMapView.flags |= 0x100;
+    gMapView.flags |= MAP_RELOAD;
 }

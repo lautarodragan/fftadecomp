@@ -6,17 +6,10 @@
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  */
-#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+/* 0x0801E668 GetMapTilemapSize */
+#include "map/map.h"
 
-typedef struct {
-    u8 unknown_00[4];
-    u8 format;
-} State0801E668;
-
-extern State0801E668 gMapView;
-
-/* Complete [0x0801E668, 0x0801E674): 12 bytes, 3 instructions. */
 u8 GetMapTilemapSize(void)
 {
-    return gMapView.format;
+    return gMapView.tilemap_size;
 }

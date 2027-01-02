@@ -5,18 +5,16 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801B814 GetMapTile */
+#include "map/map.h"
 
-/* 0x0801B814..0x0801B848: 52 bytes. */
-extern u16 *GetMapTilemap(u8 layer);
-
-u16 GetMapTile(u8 layer, u16 x, u16 y)
+/* x and y in tiles. Outside: 0xFFFF. */
+u16 GetMapTile(u8 back, u16 x, u16 y)
 {
-    u16 *tiles = GetMapTilemap(layer);
+    u16 *tiles = GetMapTilemap(back);
 
-    if (x >= 64 || y >= 64) {
+    if (x >= MAP_TILES || y >= MAP_TILES)
         return 0xFFFF;
-    }
-    tiles += y * 64 + x;
+    tiles += y * MAP_TILES + x;
     return *tiles;
 }

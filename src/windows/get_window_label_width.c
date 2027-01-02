@@ -1,10 +1,9 @@
 /* 0x080185B8 GetWindowLabelWidth */
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct NativeWindowDescriptor {u8 span,unknown01[3];};
-extern const struct NativeWindowDescriptor *GetWindowLabel(u32);
-u32 GetWindowLabelWidth(u32);
-u32 GetWindowLabelWidth(u32 index)
+#include "windows/window_label.h"
+
+extern const WindowLabel *GetWindowLabel(u32 label);
+
+u32 GetWindowLabelWidth(u32 label)
 {
-    return GetWindowLabel((u8)index)->span;
+    return GetWindowLabel((u8)label)->width;
 }

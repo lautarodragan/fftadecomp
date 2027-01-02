@@ -5,16 +5,16 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x08011710 FindNullPointer */
+#include "ffta/types.h"
 
-/* 08011710..08011744: 52 bytes. */
-s16 FindNullPointer(void *const *entries, u16 count)
+s16 FindNullPointer(void *const *pointers, u16 count)
 {
-    s16 index;
+    s16 i;
 
-    for (index = 0; index < count; index++) {
-        if (entries[index] == 0)
-            return index;
+    for (i = 0; i < count; i++) {
+        if (pointers[i] == 0)
+            return i;
     }
     return -1;
 }

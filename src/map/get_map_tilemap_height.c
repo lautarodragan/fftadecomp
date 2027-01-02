@@ -5,17 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801E680 GetMapTilemapHeight */
+#include "map/map.h"
 
-typedef struct State02007F40 {
-    u8 unknown_00[0x0A];
-    u16 value;
-} State02007F40;
-
-extern State02007F40 gMapView;
-
-/* 0801E680..0801E68C: 12 bytes, 3 instructions. */
 u16 GetMapTilemapHeight(void)
 {
-    return gMapView.value;
+    return gMapView.tilemap_height;
 }

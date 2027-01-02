@@ -5,85 +5,46 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x0801BB94 MoveCameraEased */
+#include "map/map.h"
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 end_x;
-    s32 end_y;
-    s32 step_x;
-    s32 step_y;
-    s32 delta_x;
-    s32 delta_y;
-    s32 accumulator;
-    s32 error;
-    s32 remaining;
-} LineState;
+extern void InitializeLine(MapLine *line, s32 x, s32 y, s32 end_x, s32 end_y);
+extern u16 Sqrt(u32 number);
 
-typedef struct {
-    u8 active;
-    u8 moving;
-    u16 target_x;
-    u16 target_y;
-    u16 unknown_06;
-    LineState horizontal;
-    LineState vertical;
-    u8 mode;
-    u8 effect;
-    u8 option;
-    u8 initial_mode;
-    u32 midpoint;
-    u8 elapsed;
-} ViewportTransition;
-
-typedef struct {
-    u8 unknown_00[0x24];
-    s16 focus_x;
-    s16 focus_y;
-    u8 unknown_28[0xc];
-    ViewportTransition transition;
-} ViewportState;
-
-extern ViewportState gMapView;
-extern u16 Sqrt(u32 value);
-extern void InitializeLine(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
-
-/* Complete target: [0x0801BB94, 0x0801BC94), 256 bytes. */
-u8 MoveCameraEased(u16 x, u16 y, u8 mode, u8 effect, u8 option)
+/* The speed starts at minimum_speed, grows by step to the middle of the way and falls after
+ * it. maximum_speed is stored and never read. */
+u8 MoveCameraEased(u16 x, u16 y, u8 minimum_speed, u8 maximum_speed, u8 step)
 {
-    ViewportTransition *transition = &gMapView.transition;
-    ViewportState *state;
+    CameraMotion *motion = &gMapView.motion;
+    MapView *view;
     s16 target_x;
     s16 target_y;
-    s16 delta_x;
-    s16 delta_y;
+    s16 distance_x;
+    s16 distance_y;
     u16 distance;
-    u16 duration;
+    u16 pixels;
 
-    if ((s16)x == gMapView.focus_x && (s16)y == gMapView.focus_y)
+    if ((s16)x == gMapView.camera_x && (s16)y == gMapView.camera_y)
         return 0;
 
-    state = &gMapView;
+    view = &gMapView;
     target_x = x;
     target_y = y;
-    delta_x = target_x - state->focus_x;
-    delta_y = target_y - state->focus_y;
-    distance = Sqrt((delta_x * delta_x + delta_y * delta_y) << 8);
-    duration = distance >> 4;
-
-    transition->target_x = x;
-    transition->target_y = y;
-    transition->mode = mode;
-    transition->effect = effect;
-    transition->option = option;
-    transition->initial_mode = mode;
-    transition->midpoint = distance >> 5;
-    transition->elapsed = 0;
-
-    InitializeLine(&transition->horizontal, state->focus_x, 0, target_x, duration);
-    InitializeLine(&transition->vertical, state->focus_y, 0, target_y, duration);
-    transition->active = 1;
-    transition->moving = 1;
+    distance_x = target_x - view->camera_x;
+    distance_y = target_y - view->camera_y;
+    distance = Sqrt((distance_x * distance_x + distance_y * distance_y) << 8);
+    pixels = distance >> 4;
+    motion->target_x = x;
+    motion->target_y = y;
+    motion->minimum_speed = minimum_speed;
+    motion->maximum_speed = maximum_speed;
+    motion->speed_step = step;
+    motion->current_speed = minimum_speed;
+    motion->half_distance = distance >> 5;
+    motion->slowing = 0;
+    InitializeLine(&motion->line_x, view->camera_x, 0, target_x, pixels);
+    InitializeLine(&motion->line_y, view->camera_y, 0, target_y, pixels);
+    motion->active = 1;
+    motion->eased = 1;
     return 1;
 }

@@ -1,5 +1,3 @@
-#define RESOURCE_ENTRY_OFFSET_MASK 0x0FFFFFFF
-
 /* Imported from https://github.com/shubshub/fftadecomp
  * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
  * Original file: src/0801F6C0.c
@@ -7,71 +5,63 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x0801F6C0 DrawTilemapPatch */
+#include "map/map_runs.h"
 
-// 0x0801F6C0..0x0801F80C: 332 bytes, 146 instructions.
-typedef struct {
-    u8 unknown_00[0x1E];
-    u16 fill_color;
-} ResourceState;
-
-extern ResourceState gMapView;
-extern u8 data_02003CB0[];
-extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void LZ77UnCompWram(const void *source, void *destination);
-extern void *WriteTilemapRuns(const void *source, void *relocation_base, u8 flags,
-                         void *first, void *second, u32 x, u32 y, u32 attributes);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern u8 gDecompressionBuffer[] __asm__("data_02003CB0");
 
-void DrawTilemapPatch(const u32 *resource, u16 index, u16 x, u16 y,
-                   void *first, void *second, u8 clear)
+enum { DICTIONARY_OFFSET = 0x0FFFFFFF, LONG_INDICES = 0x40000000, SHORT_ENTRIES = 0x80000000 };
+
+/* front and back: screens of 32 by 32 tiles that show the map from x, y in tiles. 0: not that
+ * layer. */
+void DrawTilemapPatch(const u32 *table, u16 step, u16 x, u16 y, void *front, void *back, u8 clear)
 {
-    const u32 *header = resource;
-    u16 first_index;
-    const u8 *source;
-    const u8 *relocation_base;
+    const u32 *entry = table;
+    u16 last;
+    const u8 *runs;
+    const u8 *dictionary;
     u8 flags;
     u32 fill_a;
     u32 fill_b;
 
-    while (!*header) {
-        header++;
-    }
-    first_index = (*header - 4) >> 2;
-    if (!resource[index]) {
-        if (first) {
-            fill_a = gMapView.fill_color | (gMapView.fill_color << 16);
-            CpuFastSet(&fill_a, first, 0x01000200);
+    while (!*entry)
+        entry++;
+    last = (*entry - 4) >> 2;
+    if (!table[step]) {
+        if (front) {
+            fill_a = gMapView.empty_tile | (gMapView.empty_tile << 16);
+            CpuFastSet(&fill_a, front, 0x01000200);
         }
-        if (second) {
-            fill_b = gMapView.fill_color | (gMapView.fill_color << 16);
-            CpuFastSet(&fill_b, second, 0x01000200);
+        if (back) {
+            fill_b = gMapView.empty_tile | (gMapView.empty_tile << 16);
+            CpuFastSet(&fill_b, back, 0x01000200);
         }
         return;
     }
-    source = (const u8 *)resource + resource[index];
-    if (*source == 0x10) {
-        LZ77UnCompWram(source, data_02003CB0);
-        source = data_02003CB0;
+    runs = (const u8 *)table + table[step];
+    if (*runs == MAP_DATA_LZ77) {
+        LZ77UnCompWram(runs, gDecompressionBuffer);
+        runs = gDecompressionBuffer;
     } else {
-        source += 4;
+        runs += 4;
     }
-    relocation_base = (const u8 *)resource + (resource[first_index] & RESOURCE_ENTRY_OFFSET_MASK);
+    dictionary = (const u8 *)table + (table[last] & DICTIONARY_OFFSET);
     if (clear) {
-        if (first) {
-            fill_b = gMapView.fill_color | (gMapView.fill_color << 16);
-            CpuFastSet(&fill_b, first, 0x01000200);
+        if (front) {
+            fill_b = gMapView.empty_tile | (gMapView.empty_tile << 16);
+            CpuFastSet(&fill_b, front, 0x01000200);
         }
-        if (second) {
-            fill_a = gMapView.fill_color | (gMapView.fill_color << 16);
-            CpuFastSet(&fill_a, second, 0x01000200);
+        if (back) {
+            fill_a = gMapView.empty_tile | (gMapView.empty_tile << 16);
+            CpuFastSet(&fill_a, back, 0x01000200);
         }
     }
     flags = 0;
-    if (resource[first_index] & 0x80000000) {
-        flags = 1;
-    }
-    if (resource[first_index] & 0x40000000) {
-        flags |= 2;
-    }
-    WriteTilemapRuns(source, (void *)relocation_base, flags, first, second, x, y, 0);
+    if (table[last] & SHORT_ENTRIES)
+        flags = RUNS_SHORT_ENTRIES;
+    if (table[last] & LONG_INDICES)
+        flags |= RUNS_LONG_INDICES;
+    WriteTilemapRuns(runs, (void *)dictionary, flags, front, back, x, y, 0);
 }

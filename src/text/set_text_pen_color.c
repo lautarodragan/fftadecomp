@@ -5,28 +5,28 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-#include "abi/interfaces/08001fec_bindings.h"
+/* 0x080137C0 SetTextPenColor */
+#include "text/text.h"
 
-typedef struct PaletteState080137C0 {
-    u8 unknown_00[0xA];
-    u8 mode;
-} PaletteState080137C0;
-
-extern u16 GetTextColor(u8 selection);
 extern u16 gPaletteBuffer[];
-extern u16 data_0500018C;
+extern u16 gTextColorRegister __asm__("data_0500018C");
+extern u16 GetTextColor(u8 color);
 
-/* Complete [0x080137C0, 0x080137FE): 62 bytes, 25 instructions. */
-void SetTextPenColor(PaletteState080137C0 *state, u8 selection)
+enum { TEXT_COLOR_PALETTE_ENTRY = 0xC6 };
+
+/* All four colours use the same entry of the palette: the last one wins on the whole
+ * screen. */
+void SetTextPenColor(TextPen *pen, u8 color)
 {
-    if (selection) {
-        state->mode = 3;
-        if (selection <= 4) {
-            u16 color = GetTextColor(selection);
-            gPaletteBuffer[0xC6] = color;
-            data_0500018C = color;
+    if (color) {
+        pen->color = 3;
+        if (color <= 4) {
+            u16 value = GetTextColor(color);
+
+            gPaletteBuffer[TEXT_COLOR_PALETTE_ENTRY] = value;
+            gTextColorRegister = value;
         }
     } else {
-        state->mode = 0;
+        pen->color = 0;
     }
 }

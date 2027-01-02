@@ -6,44 +6,28 @@
  * No additional license grant is inferred.
  * Local adaptation: hex dump removed from a comment.
  */
-#include "abi/upstream/shubshub/ffta.h"
+/* 0x080116DC SkipFixedOrderSprites */
+#include "graphics/sprite.h"
 
-/* 080116DC..08011710: complete 52-byte target, 26 instructions.
- */
-typedef struct Entry080116DC Entry080116DC;
-struct Entry080116DC {
-    u8 unknown_00[0x14];
-    u16 field_14;
-    u8 unknown_16[7];
-    u8 field_1D;
-    u8 unknown_1E[0x1E];
-    Entry080116DC *next;
-};
-
-typedef struct {
-    Entry080116DC **source;
-    Entry080116DC *value;
-} Snapshot080116DC;
-
-static inline u8 should_skip(Entry080116DC *entry)
+static inline u8 HasFixedOrder(Sprite *sprite)
 {
-    if (entry->field_1D == 0)
+    if (sprite->attributes.space == SPRITE_SPACE_SCREEN)
         return 1;
-    if (entry->field_1D == 1)
+    if (sprite->attributes.space == SPRITE_SPACE_MAP)
         return 1;
-    if (entry->field_14 & 0x80)
+    if (sprite->flags & SPRITE_FIXED_ORDER)
         return 1;
     return 0;
 }
 
-void SkipFixedOrderSprites(Snapshot080116DC *snapshot)
+void SkipFixedOrderSprites(SpriteIterator *iterator)
 {
-    Entry080116DC *entry = *snapshot->source;
+    Sprite *sprite = *iterator->head;
 
-    while (should_skip(entry)) {
-        entry = entry->next;
-        if (entry == 0)
+    while (HasFixedOrder(sprite)) {
+        sprite = sprite->next;
+        if (sprite == 0)
             break;
     }
-    snapshot->value = entry;
+    iterator->next = sprite;
 }
