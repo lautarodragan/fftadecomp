@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5549,
-      "bytes": 1337592
+      "modules": 5554,
+      "bytes": 1341738
     },
     "constrained": {
-      "modules": 6,
-      "bytes": 4774
+      "modules": 1,
+      "bytes": 628
     },
     "inline_asm": {
       "modules": 48,
@@ -29,12 +29,7 @@
   },
   "not_built_bytes": 376,
   "constrained_sources": [
-    "src/battle/abilities/0807d96c.c",
-    "src/engine/tasks/080207f4.c",
-    "src/jobs/08026580.c",
-    "src/unknown/0800c804.c",
-    "src/unknown/08085820.c",
-    "src/unknown/080a39f8.c"
+    "src/engine/tasks/080207f4.c"
   ],
   "inline_asm_sources": [
     "src/audio/081448dc.c",

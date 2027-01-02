@@ -1,6 +1,3 @@
-#ifndef FFTA_BATTLE_RECORD_C03B_H
-#define FFTA_BATTLE_RECORD_C03B_H
-
 #include "ffta/types.h"
 
 extern u32 RetailCall_0809d6bc(s32 coordinate_delta_x, s32 coordinate_delta_y);
@@ -44,11 +41,6 @@ extern void (* volatile gCopyRecordMemory)(void *destination,
                                             const void *source,
                                             u32 byte_count);
 
-
-
-#endif
-
-
 typedef struct UnitCoordinates {
     u8 unknown_0[246];
     u8 x, y, facing;
@@ -73,7 +65,9 @@ typedef struct TargetRecord {
     u16 point_x, point_height, point_y;
     u8 unknown_26[2];
     u8 marker;
-    u8 unknown_29[675];
+    u8 unknown_29[3];
+    TargetRow rows[15];
+    u8 unknown_692[12];
     u8 row_count;
 } TargetRecord;
 
@@ -83,8 +77,6 @@ typedef struct CoordinateQuery {
     u16 action, equipment;
 } CoordinateQuery;
 
-/* The consumer reads six bytes. The native producer preserves the unused
- * upper halfword of the second word while updating these packed fields. */
 typedef struct TargetPoint {
     unsigned int x : 16;
     unsigned int height : 16;
@@ -102,83 +94,48 @@ typedef char TargetCountOffset[((u32)&((TargetRecord *)0)->row_count == 704) ? 1
 typedef char QuerySize[(sizeof(CoordinateQuery) == 12) ? 1 : -1];
 typedef char PointSize[(sizeof(TargetPoint) == 8) ? 1 : -1];
 
-#define READ_ROW_COUNT(record) ((record)->row_count)
-#define RECORD_ROWS(record) ((TargetRow *)((u8 *)(record) + 32))
-#define APPEND_ROW(record, target) do { \
-    u32 row_offset = READ_ROW_COUNT(record) * 44; \
-    u8 *row_base; \
-    row_base = (u8 *)(record) + 32; \
-    ((TargetRow *)(row_base + row_offset))->context = (target); \
-    (record)->row_count = READ_ROW_COUNT(record) + 1; \
-} while (0)
+#define APPEND_ROW(record, target) \
+    ((record)->rows[(record)->row_count].context = (target), (record)->row_count++)
 
 u32 ResolveActionTargets(TargetRecord *record,
     UnitContext *required_context, u32 lookup_context, UnitContext *source,
-    u32 requested_x_word, u32 requested_y_word, u32 action_word,
-    u32 equipment_word, u32 mode_word,
+    u8 requested_x, u8 requested_y, u16 action,
+    u16 equipment, u8 mode,
     UnitContext *override_context, const CandidateCoordinate *coordinates,
-    u32 flag_word) asm("ActionDependency_000A39F8");
+    u8 flag) asm("ActionDependency_000A39F8");
 
 u32 ResolveActionTargets(TargetRecord *record,
     UnitContext *required_context, u32 lookup_context, UnitContext *source,
-    u32 requested_x_word, u32 requested_y_word, u32 action_word,
-    u32 equipment_word, u32 mode_word,
+    u8 requested_x, u8 requested_y, u16 action,
+    u16 equipment, u8 mode,
     UnitContext *override_context, const CandidateCoordinate *coordinates,
-    u32 flag_word)
+    u8 flag)
 {
     CoordinateQuery query;
-    u32 scratch[192];
+    u32 mode3_scratch[96], scratch[96];
     u32 mode3_context, mode3_value, selected_context_output, selected_value;
     TargetPoint source_point, target_point;
-    u32 requested_x = (u8)requested_x_word;
-    u32 requested_y = (u8)requested_y_word;
-    u32 action = (u16)action_word;
-    u32 equipment = (u16)equipment_word;
-    u32 mode = (u8)mode_word;
-    u32 flag = (u8)flag_word;
-    u32 original_action;
+    u16 original_action;
     u32 enable_second_processor = 1;
-    s32 signed_requested_x, signed_requested_y;
-    s32 requested_x_shift, requested_y_shift;
-    s32 lookup_x_shift, lookup_y_shift;
     u16 flags;
-    s32 index;
+    s32 x, y;
 
     original_action = action;
-    if (action == 223)
+    if (original_action == 223)
         action = 0;
-    requested_x_shift = (u32)requested_x << 24;
-    signed_requested_x = requested_x_shift >> 24;
-    requested_y_shift = (u32)requested_y << 24;
-    signed_requested_y = requested_y_shift >> 24;
+    x = (s8)requested_x;
+    y = (s8)requested_y;
     record->source = source;
     record->action = action;
     record->equipment = equipment;
-    record->x = signed_requested_x;
-    record->y = signed_requested_y;
+    record->x = x;
+    record->y = y;
     record->mode = mode;
     record->marker = 255;
-
-    lookup_y_shift = requested_y_shift;
-    {
-        s32 phase_x_input = requested_x_shift;
-        asm("" : "=r"(lookup_x_shift), "+g"(lookup_y_shift)
-                : "0"(phase_x_input));
-    }
     if (source) {
-        UnitCoordinates *unit = source->unit;
-        u32 unit_x = unit->x;
-        UnitCoordinates *facing_unit = unit;
-        /* Separate actual facing root survives the coordinate comparisons. */
-        if ((signed_requested_x == unit_x && signed_requested_y == unit->y)
-            || mode == 12) {
-            UnitCoordinates *facing_read = facing_unit;
-            record->classification = facing_read->facing;
-        } else {
-            record->classification = RetailCall_0809d6bc(
-                (s8)(signed_requested_x - unit_x),
-                (s8)(signed_requested_y - unit->y));
-        }
+        record->classification = (x == source->unit->x && y == source->unit->y) || mode == 12
+            ? source->unit->facing
+            : RetailCall_0809d6bc((s8)(x - source->unit->x), (s8)(y - source->unit->y));
     }
     flags = record->flags;
     if (flag)
@@ -186,269 +143,168 @@ u32 ResolveActionTargets(TargetRecord *record,
     record->flags = flags;
 
     if (mode == 12) {
-        /* This branch deliberately appends a null source as well. */
-        {
-            u32 row_offset = READ_ROW_COUNT(record) * 44;
-            u8 *row_base;
-            /* Native multiply is complete before materializing the +32 base. */
-            row_base = (u8 *)record + 32;
-            ((TargetRow *)(row_base + row_offset))->context = source;
-            record->row_count = READ_ROW_COUNT(record) + 1;
-        }
+        APPEND_ROW(record, source);
         record->action = original_action;
         return 1;
     }
     if (mode == 3) {
-        UnitContext *mode3_target;
-        u32 radius = (u8)RetailCall_080b7dc8((u32)record->source->unit,
-            action, equipment, 0);
-        u32 found_context = RetailCall_08099644(lookup_context,
-            lookup_x_shift >> 24, lookup_y_shift >> 24);
         u32 result;
-        mode3_context = found_context;
-        result = RetailCall_080a12fc((u32)scratch, (u32)source,
-            found_context, (s8)source->unit->x, (s8)source->unit->y,
+        u8 radius = RetailCall_080b7dc8((u32)record->source->unit, action, equipment, 0);
+
+        mode3_context = RetailCall_08099644(lookup_context, (s8)requested_x, (s8)requested_y);
+        result = RetailCall_080a12fc((u32)mode3_scratch, (u32)source,
+            mode3_context, (s8)source->unit->x, (s8)source->unit->y,
             (s8)radius, 1024, &mode3_context, &mode3_value,
             (u32)&record->point_x, 1, 0);
         record->value = mode3_value;
         record->result = result;
-        mode3_target = (UnitContext *)mode3_context;
-        if (mode3_target)
-            APPEND_ROW(record, mode3_target);
+        if (mode3_context)
+            APPEND_ROW(record, (UnitContext *)mode3_context);
         record->action = original_action;
         return 1;
     }
 
     {
         u32 tag = (u8)RetailCall_0812ee98((u32)source->unit, equipment);
-        if (action == 0) {
-            if (tag >= 13 && tag <= 14) {
-                u32 radius = (u8)RetailCall_080b7dc8((u32)source->unit,
-                    0, equipment, 0);
-                UnitContext *found = (UnitContext *)RetailCall_08099644(
-                    lookup_context, lookup_x_shift >> 24, lookup_y_shift >> 24);
-                u32 result = RetailCall_080a12fc((u32)(scratch + 96),
-                    (u32)source, (u32)found,
-                    (s8)source->unit->x, (s8)source->unit->y,
-                    (s8)radius, mode == 2 ? 2304 : 1024,
-                    &selected_context_output, &selected_value,
-                    (u32)&record->point_x, 0, mode == 2 ? 1 : 0);
-                record->value = selected_value;
-                record->result = result;
-                if (mode != 2)
-                    found = (UnitContext *)selected_context_output;
-                if (override_context)
-                    found = override_context;
-                if (found)
-                    APPEND_ROW(record, found);
-                goto common_processors;
+
+        if (action == 0 && (tag == 13 || tag == 14)) {
+            UnitContext *target;
+            u32 result;
+            u8 radius = RetailCall_080b7dc8((u32)source->unit, 0, equipment, 0);
+
+            target = (UnitContext *)RetailCall_08099644(lookup_context, (s8)requested_x, (s8)requested_y);
+            result = RetailCall_080a12fc((u32)scratch,
+                (u32)source, (u32)target,
+                (s8)source->unit->x, (s8)source->unit->y,
+                (s8)radius, mode == 2 ? 2304 : 1024,
+                &selected_context_output, &selected_value,
+                (u32)&record->point_x, 0, mode == 2 ? 1 : 0);
+            record->value = selected_value;
+            record->result = result;
+            if (mode != 2)
+                target = (UnitContext *)selected_context_output;
+            if (override_context)
+                target = override_context;
+            if (target)
+                APPEND_ROW(record, target);
+        } else if (action == 0 && tag == 19) {
+            UnitContext *target = (UnitContext *)RetailCall_08099644(lookup_context, (s8)requested_x, (s8)requested_y);
+
+            if (mode != 2) {
+                u8 *source_x_address = &source->unit->x;
+                s32 source_y = (s8)source->unit->y;
+                u16 *output = &record->point_x;
+                s32 source_x = (s8)*source_x_address;
+
+                source_point.x = source_x * 32 + 16;
+                source_point.y = source_y * 32 + 16;
+                source_point.height = (RetailCall_08099c1c((u32)source, source_x, source_y) << 4) + 24;
+                target_point.x = target->unit->x * 32 + 16;
+                target_point.y = target->unit->y * 32 + 16;
+                target_point.height = ((u8)RetailCall_0801cc18(target->unit->x, target->unit->y) << 4) + 24;
+                target = (UnitContext *)RetailCall_080a05c4((u32)source,
+                    &source_point, &target_point, (u32)output);
+            } else {
+                record->point_x = target->unit->x * 32 + 16;
+                record->point_height = ((u8)RetailCall_0801cc18(target->unit->x, target->unit->y) << 4) + 16;
+                record->point_y = target->unit->y * 32 + 16;
             }
-            if (tag == 19) {
-                UnitContext *projected_target;
-                projected_target = (UnitContext *)RetailCall_08099644(lookup_context,
-                    lookup_x_shift >> 24, lookup_y_shift >> 24);
-                if (mode != 2) {
-                    u8 *source_x_address = &source->unit->x;
-                    s32 source_y = (s8)source->unit->y;
-                    u32 projected_output = (u32)&record->point_x;
-                    s32 source_x;
-                    source_x = (s8)*source_x_address;
-                    source_point.x = source_x * 32 + 16;
-                    source_point.y = source_y * 32 + 16;
-                    source_point.height =
-                        (RetailCall_08099c1c((u32)source, source_x, source_y)
-                            << 4) + 24;
-                    target_point.x = projected_target->unit->x * 32 + 16;
-                    target_point.y = projected_target->unit->y * 32 + 16;
-                    target_point.height =
-                        ((u8)RetailCall_0801cc18(projected_target->unit->x,
-                                               projected_target->unit->y) << 4) + 24;
-                    projected_target = (UnitContext *)RetailCall_080a05c4((u32)source,
-                        &source_point, &target_point, projected_output);
+            if (target)
+                APPEND_ROW(record, target);
+        } else if ((RetailCall_080b7c50((u32)source->unit, action, equipment, 0) & 15) == 4) {
+            UnitContext **contexts;
+            s32 index, count;
+
+            contexts = (UnitContext **)scratch;
+            count = RetailCall_08099d08(lookup_context, (u32 *)contexts);
+            for (index = 0; index < count; index++) {
+                if (action == 301 && (u8)RetailCall_080c8280((u32)contexts[index]->unit))
+                    continue;
+                if ((u8)RetailCall_080cdcec((u32)contexts[index]->unit))
+                    continue;
+                APPEND_ROW(record, contexts[index]);
+            }
+            contexts = (UnitContext **)scratch;
+            count = RetailCall_08099d34(lookup_context, (u32 *)contexts);
+            for (index = 0; index < count; index++) {
+                if (action == 301 && (u8)RetailCall_080c8280((u32)contexts[index]->unit))
+                    continue;
+                if ((u8)RetailCall_080cdcec((u32)contexts[index]->unit))
+                    continue;
+                APPEND_ROW(record, contexts[index]);
+            }
+            if (action == 301) {
+                s32 selected = RetailCall_08142950((s16)RetailCall_08002804(), record->row_count);
+                if (selected != 0)
+                    gCopyRecordMemory(&record->rows[0], &record->rows[selected], 44);
+                record->row_count = 1;
+            }
+        } else {
+            s32 index, count;
+
+            query.unit = source->unit;
+            query.unit_x = source->unit->x;
+            query.unit_y = source->unit->y;
+            query.requested_x = requested_x;
+            query.requested_y = requested_y;
+            query.action = action;
+            query.equipment = equipment;
+            count = RetailCall_080b4a1c(&query, record->classification, 1, (u32)coordinates);
+            if (count == 1)
+                enable_second_processor = 0;
+            if (mode == 2) {
+                UnitContext *target = (UnitContext *)RetailCall_08099644(lookup_context, (s8)requested_x, (s8)requested_y);
+                if (target && (u8)RetailCall_080b4c90((u32)source->unit, (u32)target->unit, 0, equipment)) {
+                    APPEND_ROW(record, target);
                 } else {
-                    record->point_x = projected_target->unit->x * 32 + 16;
-                    record->point_height =
-                        ((u8)RetailCall_0801cc18(projected_target->unit->x,
-                                               projected_target->unit->y) << 4) + 16;
-                    record->point_y = projected_target->unit->y * 32 + 16;
+                    for (index = 0; index < count; index++) {
+                        UnitContext *target = (UnitContext *)RetailCall_08099644(
+                            lookup_context, coordinates[index].x, coordinates[index].y);
+                        if (!target)
+                            continue;
+                        if ((u8)RetailCall_080c8298((u32)target->unit))
+                            continue;
+                        if (action == 0 && override_context != target &&
+                            (u8)RetailCall_0812e470((u32)target->unit) == 0)
+                            continue;
+                        APPEND_ROW(record, target);
+                        record->x = record->rows[0].context->unit->x;
+                        record->y = record->rows[0].context->unit->y;
+                        break;
+                    }
                 }
-                if (projected_target)
-                    APPEND_ROW(record, projected_target);
-                goto common_processors;
-            }
-        }
-    }
-
-    if ((RetailCall_080b7c50((u32)source->unit, action, equipment, 0) & 15) == 4) {
-        {
-            UnitContext **first_cursor = (UnitContext **)(scratch + 96);
-            s32 first_count;
-            register s32 saved_first_count asm("r8");
-            first_count = RetailCall_08099d08(lookup_context, (u32 *)first_cursor);
-            saved_first_count = first_count;
-            if (first_count > 0) {
-                u32 first_special_action = 301;
-                u8 *first_count_address = &record->row_count;
-                register s32 remaining asm("r5") = saved_first_count;
-                do {
-                    if (action == first_special_action &&
-                        (u8)RetailCall_080c8280((u32)(*first_cursor)->unit))
-                        goto next_first_context;
-                    if ((u8)RetailCall_080cdcec((u32)(*first_cursor)->unit))
-                        goto next_first_context;
-                    {
-                        u32 row_offset = *first_count_address * 44;
-                        u8 *row_base = (u8 *)record + 32;
-                        ((TargetRow *)(row_base + row_offset))->context = *first_cursor;
-                        *first_count_address = *first_count_address + 1;
-                    }
-next_first_context:
-                    first_cursor++;
-                } while (--remaining != 0);
-            }
-        }
-        {
-            UnitContext **second_cursor = (UnitContext **)(scratch + 96);
-            s32 second_count =
-                RetailCall_08099d34(lookup_context, (u32 *)second_cursor);
-            s32 second_index = 0;
-            if (second_index < second_count) {
-                u32 second_special_action = 301;
-                register u8 *second_count_address asm("r6") = &record->row_count;
-                do {
-                    if (action == second_special_action &&
-                        (u8)RetailCall_080c8280((u32)(*second_cursor)->unit))
-                        goto next_second_context;
-                    if ((u8)RetailCall_080cdcec((u32)(*second_cursor)->unit))
-                        goto next_second_context;
-                    {
-                        u32 row_offset = *second_count_address * 44;
-                        u8 *row_base = (u8 *)record + 32;
-                        ((TargetRow *)(row_base + row_offset))->context = *second_cursor;
-                        *second_count_address = *second_count_address + 1;
-                    }
-next_second_context:
-                    second_cursor++;
-                    second_index++;
-                } while (second_index < second_count);
-            }
-        }
-        if (action == 301) {
-            s32 selected_row = RetailCall_08142950(
-                (s16)RetailCall_08002804(), READ_ROW_COUNT(record));
-            if (selected_row != 0)
-                gCopyRecordMemory(RECORD_ROWS(record),
-                    RECORD_ROWS(record) + selected_row, 44);
-            record->row_count = 1;
-        }
-        goto common_processors;
-    }
-
-    {
-        s32 query_count;
-        UnitCoordinates *query_unit = source->unit;
-        query.unit = query_unit;
-        query.unit_x = query_unit->x;
-        query.unit_y = query_unit->y;
-        query.requested_x = requested_x;
-        query.requested_y = requested_y;
-        query.action = action;
-        query.equipment = equipment;
-        query_count = RetailCall_080b4a1c(&query, record->classification, 1,
-                                        (u32)coordinates);
-        if (query_count == 1)
-            enable_second_processor = 0;
-        if (mode == 2) {
-            UnitContext *direct_target = (UnitContext *)RetailCall_08099644(
-                lookup_context, lookup_x_shift >> 24, lookup_y_shift >> 24);
-            s32 fallback_index;
-            if (direct_target &&
-                (u8)RetailCall_080b4c90((u32)source->unit,
-                                      (u32)direct_target->unit, 0, equipment)) {
-                APPEND_ROW(record, direct_target);
-                goto common_processors;
-            }
-            fallback_index = 0;
-            if (fallback_index < query_count) {
-                u8 *fallback_count_address = &record->row_count;
-                const CandidateCoordinate *fallback_cursor = coordinates;
-                do {
-                    UnitContext *fallback_target = (UnitContext *)RetailCall_08099644(
-                        lookup_context, fallback_cursor->x, fallback_cursor->y);
-                    UnitContext *first_row;
-                    if (!fallback_target)
-                        goto next_fallback;
-                    if ((u8)RetailCall_080c8298((u32)fallback_target->unit))
-                        goto next_fallback;
-                    if (action == 0 && override_context != fallback_target &&
-                        (u8)RetailCall_0812e470((u32)fallback_target->unit) == 0)
-                        goto next_fallback;
-                    {
-                        u32 row_offset = *fallback_count_address * 44;
-                        u8 *row_base = (u8 *)record + 32;
-                        ((TargetRow *)(row_base + row_offset))->context = fallback_target;
-                        *fallback_count_address = *fallback_count_address + 1;
-                    }
-                    first_row = RECORD_ROWS(record)[0].context;
-                    record->x = first_row->unit->x;
-                    record->y = first_row->unit->y;
-                    goto common_processors;
-next_fallback:
-                    fallback_cursor++;
-                    fallback_index++;
-                } while (fallback_index < query_count);
-            }
-        } else if (query_count > 0) {
-            register u8 *all_count_address asm("r6") = &record->row_count;
-            const CandidateCoordinate *all_cursor = coordinates;
-            s32 remaining = query_count;
-            do {
-                UnitContext *admitted_target = (UnitContext *)RetailCall_08099644(
-                    lookup_context, all_cursor->x, all_cursor->y);
-                if (!admitted_target)
-                    goto next_coordinate;
-                if ((u8)RetailCall_080c8298((u32)admitted_target->unit))
-                    goto next_coordinate;
-                if (action == 0 && override_context != admitted_target &&
-                    (u8)RetailCall_0812e470((u32)admitted_target->unit) == 0)
-                    goto next_coordinate;
-                {
-                    u32 row_offset = *all_count_address * 44;
-                    u8 *row_base = (u8 *)record + 32;
-                    ((TargetRow *)(row_base + row_offset))->context = admitted_target;
-                    *all_count_address = *all_count_address + 1;
+            } else {
+                for (index = 0; index < count; index++) {
+                    UnitContext *target = (UnitContext *)RetailCall_08099644(
+                        lookup_context, coordinates[index].x, coordinates[index].y);
+                    if (!target)
+                        continue;
+                    if ((u8)RetailCall_080c8298((u32)target->unit))
+                        continue;
+                    if (action == 0 && override_context != target &&
+                        (u8)RetailCall_0812e470((u32)target->unit) == 0)
+                        continue;
+                    APPEND_ROW(record, target);
                 }
-next_coordinate:
-                all_cursor++;
-            } while (--remaining != 0);
+            }
         }
     }
 
-common_processors:
-    /* The same live action gate controls both processors. */
     if (record->action != 0 && record->action != 301) {
         RetailCall_080a3778((u32)record, lookup_context, flag);
         if (mode != 9 && enable_second_processor)
             RetailCall_080a3848((u32)record, lookup_context, flag);
     }
     if (required_context && (mode == 4 || mode == 6)) {
-        s32 membership_sample;
-        TargetRow *row;
-        if (*(volatile u8 *)&record->row_count == 0)
-            return 0; /* This original exit deliberately leaves action normalized. */
-        index = 0;
-        membership_sample = *(volatile u8 *)&record->row_count;
-        if (index < membership_sample) {
-            s32 membership_count = membership_sample;
-            row = RECORD_ROWS(record);
-            do {
-                if (row->context == required_context) {
-                    record->action = original_action;
-                    return 1;
-                }
-                row++;
-                index++;
-            } while (index < membership_count);
+        s32 index;
+
+        if (record->row_count == 0)
+            return 0; /* ORIGINAL BUG: action is not restored */
+        for (index = 0; index < record->row_count; index++) {
+            if (record->rows[index].context == required_context) {
+                record->action = original_action;
+                return 1;
+            }
         }
         record->action = original_action;
         return 0;
@@ -456,6 +312,3 @@ common_processors:
     record->action = original_action;
     return 1;
 }
-
-#undef APPEND_ROW
-#undef RECORD_ROWS

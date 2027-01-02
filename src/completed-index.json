@@ -4815,7 +4815,7 @@
       "original_bytes": 480,
       "kind": "c",
       "source": "src/unknown/0800c804.c",
-      "source_sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
+      "source_sha256": "d0f38ec90abcf79ab26e20c16ec523680b5ebf024d8887e2fa41a1c665e831ae"
     },
     {
       "name": "func_0800C9E4",
@@ -13413,7 +13413,7 @@
       "original_bytes": 620,
       "kind": "c",
       "source": "src/jobs/08026580.c",
-      "source_sha256": "1b60cde387cd8d5ac98f83d9c27216d1db05bbe53b5fd7e2058feebfda764597"
+      "source_sha256": "3195ee07c66d83fcaaa36deac69fb46fe16e0ea450dc617706c1bb95ba7a3947"
     },
     {
       "name": "Source52_000267EC",
@@ -26307,7 +26307,7 @@
       "original_bytes": 696,
       "kind": "c",
       "source": "src/battle/abilities/0807d96c.c",
-      "source_sha256": "b3a3cff61ba314313cd93d7ce0ff4c5fb8480142aad9f878ecd701147945dc91",
+      "source_sha256": "6843a5de3f30631e308513cf4666bdf51eb23de16768d0a5b6649b07f10d021c",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -27074,7 +27074,7 @@
       "original_bytes": 646,
       "kind": "c",
       "source": "src/unknown/08085820.c",
-      "source_sha256": "5d0e268be40762aacace8d1e8fc8f25a8b98a72ccbc459cbd15b9125942816b9"
+      "source_sha256": "a198f822a9517b4d9efa0233ac5dc87b0c64eab2407bdfa43bf73190e913986d"
     },
     {
       "name": "CoreRegistration33_00085AA8",
@@ -32070,7 +32070,7 @@
       "original_bytes": 1704,
       "kind": "c",
       "source": "src/unknown/080a39f8.c",
-      "source_sha256": "2aaf5ea647522ef417b8154f3c16d065cd27e8de1c37269ed408b505330a0e26"
+      "source_sha256": "94e92708f9032351906893a973326951ba965feda37ec8e542504ef415155463"
     },
     {
       "name": "CoreFrontier_000A40A0",
@@ -76164,7 +76164,7 @@
     },
     {
       "path": "src/battle/abilities/0807d96c.c",
-      "sha256": "b3a3cff61ba314313cd93d7ce0ff4c5fb8480142aad9f878ecd701147945dc91"
+      "sha256": "6843a5de3f30631e308513cf4666bdf51eb23de16768d0a5b6649b07f10d021c"
     },
     {
       "path": "src/battle/abilities/0812dba8.c",
@@ -78464,7 +78464,7 @@
     },
     {
       "path": "src/jobs/08026580.c",
-      "sha256": "1b60cde387cd8d5ac98f83d9c27216d1db05bbe53b5fd7e2058feebfda764597"
+      "sha256": "3195ee07c66d83fcaaa36deac69fb46fe16e0ea450dc617706c1bb95ba7a3947"
     },
     {
       "path": "src/jobs/08026ab8.c",
@@ -81900,7 +81900,7 @@
     },
     {
       "path": "src/unknown/0800c804.c",
-      "sha256": "6f63a51c3a4372b1320970c5c1b268319d7e76e590c39914db7e62eadfb2066d"
+      "sha256": "d0f38ec90abcf79ab26e20c16ec523680b5ebf024d8887e2fa41a1c665e831ae"
     },
     {
       "path": "src/unknown/0800c9e4.c",
@@ -87624,7 +87624,7 @@
     },
     {
       "path": "src/unknown/08085820.c",
-      "sha256": "5d0e268be40762aacace8d1e8fc8f25a8b98a72ccbc459cbd15b9125942816b9"
+      "sha256": "a198f822a9517b4d9efa0233ac5dc87b0c64eab2407bdfa43bf73190e913986d"
     },
     {
       "path": "src/unknown/08087000.c",
@@ -89040,7 +89040,7 @@
     },
     {
       "path": "src/unknown/080a39f8.c",
-      "sha256": "2aaf5ea647522ef417b8154f3c16d065cd27e8de1c37269ed408b505330a0e26"
+      "sha256": "94e92708f9032351906893a973326951ba965feda37ec8e542504ef415155463"
     },
     {
       "path": "src/unknown/080a52d4.c",

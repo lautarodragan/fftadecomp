@@ -75,3 +75,22 @@ original does set is a reconstruction error, not an original bug.
   instructions, and 0x080CA1E6 then loads from 0x712345A0, and later from
   0x0BADF408, a mirror of unused cartridge space.
 - **Likely intended code:** return before the two loops when the result is 0.
+
+## 0x080A39F8: one exit forgets to restore the action, and a missing target is read
+
+- **Source:** `src/unknown/080a39f8.c`, `ResolveActionTargets`.
+- **What happens:** the function works with action 0 in place of action 223 and
+  writes the original action back into the record before it returns. The exit for
+  "modes 4 and 6, a required target, and no target found" returns 0 without doing
+  that. Separately, for weapon tag 19 it looks up the unit at the requested tile
+  and reads its position at once; only afterwards does it test the result for 0.
+- **When it shows:** the record keeps action 0 instead of 223 on that exit.
+  Whether a caller uses the action after a result of 0 is not established. In the
+  tag 19 case an empty tile makes the code read through address 0; whether any
+  caller asks for an empty tile is not established either.
+- **Evidence:** 0x080A404A sets the result and jumps to the epilogue, while the
+  other exits store `[sp + 868]` to `record + 16` first. The lookup result is
+  kept in r10 at 0x080A3C74, read through on both paths, and compared with 0 at
+  0x080A3D68.
+- **Likely intended code:** the same store on the early exit, and a test of the
+  lookup result before its position is read.
