@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5544,
-      "bytes": 1334152
+      "modules": 5545,
+      "bytes": 1335232
     },
     "constrained": {
-      "modules": 11,
-      "bytes": 8214
+      "modules": 10,
+      "bytes": 7134
     },
     "inline_asm": {
       "modules": 48,
@@ -34,7 +34,6 @@
     "src/engine/tasks/080207f4.c",
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
-    "src/missions/08119d74.c",
     "src/unknown/08007c84.c",
     "src/unknown/0800c804.c",
     "src/unknown/0802c270.c",
