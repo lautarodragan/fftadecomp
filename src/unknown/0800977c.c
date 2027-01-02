@@ -1,18 +1,33 @@
-#define ADDRESS_02000080 0x02000080
-
-#ifndef GAMEPLAY_INITIALIZATION_INTERFACES_H
-#define GAMEPLAY_INITIALIZATION_INTERFACES_H
 #include "ffta/unsigned_types.h"
+typedef signed int s32;
 typedef void (*ClearBytesFunction)(void *, u32);
 struct InitialRosterDefinition {
     u8 preceding[0x438];
     u16 count;
     u16 alignment;
-    const u8 *records;
+    const struct InitialUnitDefinition *records;
 };
-extern u8 gInitialSaveImage[0x3ca8];
+struct InitialUnit {
+    u8 unknown_00[264];
+};
+struct InitialUnitDefinition {
+    u8 unknown_00[48];
+};
+struct SaveImage {
+    u8 unknown_0000[0x80];
+    struct InitialUnit units[24];
+    u8 unknown_1940[0x1f64 - 0x1940];
+    u32 gold;
+    u8 unknown_1f68[0x2185 - 0x1f68];
+    u8 started;
+    u8 unknown_2186[0x21b4 - 0x2186];
+    u8 enabled[9][2];
+    u8 unknown_21c6[0x2fc0 - 0x21c6];
+    u8 signature[4];
+    u8 unknown_2fc4[0x3ca8 - 0x2fc4];
+};
+extern struct SaveImage gInitialSaveImage;
 extern u8 gInitialSecondaryRegion[0x4000];
-extern u8 gInitialUnitRecords[];
 extern const u8 gInitialSaveTemplate[4];
 extern const struct InitialRosterDefinition gInitialRosterDefinition;
 extern ClearBytesFunction gClearBytesFunction;
@@ -29,91 +44,35 @@ extern int AddInventoryItem(u16 item, u8 quantity);
 
 typedef char initial_definition_count_offset[((u32)&((struct InitialRosterDefinition *)0)->count==0x438)?1:-1];
 typedef char initial_definition_records_offset[((u32)&((struct InitialRosterDefinition *)0)->records==0x43c)?1:-1];
-#endif
 
 
 void InitializeGameplayState(void)
 {
+    s32 i;
     u32 count;
-    u32 ordinal;
-    u32 unit_offset;
-    const u8 *initial_definition;
-    u32 zero;
+    const struct InitialUnitDefinition *definitions;
 
-    {
-        ClearBytesFunction *clear = &gClearBytesFunction;
-        u8 *save;
-        /* Two original object definitions; both are consumed by the clears. */
-        save = gInitialSaveImage;
-        (*clear)(save, 0x3ca8);
-        (*clear)(gInitialSecondaryRegion, 0x4000);
-        SeedRandom(1);
-        save += 0x2fc0;
-        CopyBytes(save, gInitialSaveTemplate, 4);
-    }
+    gClearBytesFunction(&gInitialSaveImage, sizeof(gInitialSaveImage));
+    gClearBytesFunction(gInitialSecondaryRegion, 0x4000);
+    SeedRandom(1);
+    CopyBytes(gInitialSaveImage.signature, gInitialSaveTemplate, 4);
     EnableFixedJobFlags();
     InitializePersistentFields099C4();
 
     count = gInitialRosterDefinition.count;
-    {
-        const u8 *records = gInitialRosterDefinition.records;
-        initial_definition = records;
-    }
-    ordinal = 0;
-    if (ordinal < count) {
-        const u8 *definition = initial_definition;
-        /* The template cursor starts only after the empty-roster guard. */
-        unit_offset = 0;
-        do {
-            register u32 unit_address asm("r0") = ADDRESS_02000080;
-            u32 stride;
-            asm("" : "+r"(unit_address));
-            unit_address = unit_offset + unit_address;
-            /* Numeric byte-address phase precedes its pointer consumption. */
-            ConstructInitialUnit((u8 *)unit_address, definition, 0);
-            definition += 48;
-            stride = 264;
-            unit_offset += stride;
-            ++ordinal;
-        } while (ordinal < count);
-    }
+    definitions = gInitialRosterDefinition.records;
+    for (i = 0; i < count; ++i)
+        ConstructInitialUnit(&gInitialSaveImage.units[i], &definitions[i], 0);
     InitializeValuationCategoryPairs();
 
-    {
-        u32 enabled = 1;
-        u8 *save;
-        register int remaining asm("r5");
-        u32 field_offset;
-        u8 *flag;
-        /* Reconstruct the fresh persistent base and actual descending stores. */
-        save = gInitialSaveImage;
-        remaining = 8;
-        field_offset = 0x21c4;
-        flag = save + field_offset;
-        do {
-            *flag = enabled;
-            flag -= 2;
-            --remaining;
-        } while (remaining >= 0);
-
-        zero = 0;
-        {
-            u32 resource_offset = 0x1f64;
-            u32 *resource;
-            resource = (u32 *)(save + resource_offset);
-            *resource = 5000;
-        }
-        AddInventoryItem(362, 10);
-        AddInventoryItem(367, 4);
-        AddInventoryItem(373, 4);
-        AddInventoryItem(375, 2);
-        gInitializationByte284C = zero;
-        gInitializationByte280C = zero;
-        {
-            u32 final_offset = 0x2185;
-            u8 *final_flag;
-            final_flag = save + final_offset;
-            *final_flag = 1;
-        }
-    }
+    for (i = 0; i < 9; ++i)
+        gInitialSaveImage.enabled[i][0] = 1;
+    gInitialSaveImage.gold = 5000;
+    AddInventoryItem(362, 10);
+    AddInventoryItem(367, 4);
+    AddInventoryItem(373, 4);
+    AddInventoryItem(375, 2);
+    gInitializationByte284C = 0;
+    gInitializationByte280C = 0;
+    gInitialSaveImage.started = 1;
 }

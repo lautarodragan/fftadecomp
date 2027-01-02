@@ -1,105 +1,69 @@
-#define ADDRESS_02003CB0 0x02003cb0
-
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
-struct ItemTextRow { u16 name;u8 other[30]; };
-struct DisplayState { u8 prefix[328];void *first,*second;u8 gap[8];u8 x,y; };
-extern u8 *volatile gEquipmentMenuOwner;
-extern struct DisplayState gEquipmentDisplay;
-extern const struct ItemTextRow gItemTextRows[];
-extern const void *const gItemNames[];
-extern void ClearPreviewArea(void*,u32,u32,u32,u32,u32,u32);
-extern void FillPreviewArea(void*,u32,u32,u32,u32,u32,u32);
-extern u16 *ResolvePreviewTilemap(u32,u32,u32,u32);
-extern u32 DecodePreviewResource(void*,u32,u32);
-extern void TransferPreviewResource(u32,u16*,u32,u32);
-extern u32 ReadItemPreviewVariant(u32);
-extern void DecodeItemPreview(void*,u32);
-extern void CopyItemPreview(const void*,void*,u32);
-extern void DrawPreviewTiles(u32,u32,u32,u32,u32,u32,u32);
-extern void DrawPreviewName(void*,const void*,u32,u32);
 
-void RenderEquipmentItemLabels(const u8 *) __asm__("CoreScene34_00074908");
-void RenderEquipmentItemLabels(const u8 *record)
+typedef struct {
+    u8 unknown_00[14];
+    u16 first_tile;
+    u8 unknown_10[8];
+    u16 *first_plane;
+    u16 *second_plane;
+    u8 unknown_20[8];
+    u8 stride;
+    u8 height;
+    u8 unknown_2a[0x4C - 0x2A];
+} TileRenderer;
+struct ItemTextRow { u16 name; u8 other[30]; };
+typedef struct {
+    u8 unknown_0000[0xBF5];
+    u8 ready;
+} State;
+typedef struct {
+    u8 unknown_00[42];
+    u16 items[5];
+} ItemRecord;
+
+extern u8 data_02003CB0[];
+extern State *gEquipmentMenuOwner;
+extern TileRenderer gEquipmentDisplay[];
+extern const struct ItemTextRow gItemTextRows[];
+extern const u8 *const gItemNames[];
+extern void ClearPreviewArea(u16 *destination, u8 width, u8 height,
+    u16 flags, u8 stride, u16 tile, u8 palette);
+extern void FillPreviewArea(u16 *destination, u8 width, u8 height,
+    u16 flags, u8 stride, u16 tile, u8 palette);
+extern u16 *ResolvePreviewTilemap(u32 index, u32 plane, s32 x, s32 y);
+extern u32 DecodePreviewResource(u8 *buffer, u16 tile, u8 variant);
+extern void TransferPreviewResource(u16 value, u16 *destination, u32 count, u16 step);
+extern u32 ReadItemPreviewVariant(u16 item);
+extern void DecodeItemPreview(void *buffer, u16 item);
+extern void CopyItemPreview(const void *source, void *destination, u32 control);
+extern void DrawPreviewTiles(u32 index, u16 tile, u16 attributes,
+    u8 x, u8 y, u8 width, u8 height);
+extern void DrawPreviewName(void *destination, const u8 *text, u16 count, u32 mode);
+
+void CoreScene34_00074908(const ItemRecord *record)
 {
- u32 shared_x,decoded;
- u16 *tilemap;
- u32 transfer_tag;
- register s32 index __asm__("r8");
- register s32 test_index __asm__("r2");
- register u32 texture_offset __asm__("r9");
- register u8 *name_destination __asm__("r10");
- /* The original incoming full pointer has an addressable SP12 snapshot. */
- *(u8*)(gEquipmentMenuOwner+0xbf5)=2;
- {
-  void *surface=gEquipmentDisplay.second;
-  shared_x=gEquipmentDisplay.x;
-  ClearPreviewArea(surface,shared_x,gEquipmentDisplay.y,192,shared_x,5,12);
- }
- FillPreviewArea(gEquipmentDisplay.first,14,13,192,14,1,12);
- transfer_tag=0xc03e;
- tilemap=ResolvePreviewTilemap(4,1,1,1);
- decoded=DecodePreviewResource((void*)ADDRESS_02003CB0,62,28);
- TransferPreviewResource(transfer_tag,tilemap,decoded,1);
- {
-  u32 zero=0;
-  register u8 *name_work __asm__("r3");
-  index=zero;
-  name_work=(u8*)0x0600b560;
-  __asm__("" : "+r"(name_work));
-  name_destination=name_work;
-  texture_offset=zero;
- }
- do {
-  register u32 low_index __asm__("r0")=index;
-  u32 row_offset;
-  register u32 item __asm__("r5");
-  u32 name_index;
-  u8 *texture_destination;
-  u32 variant;
-  /* Only final full text capture; no R7 arithmetic, guard or stack carrier. */
-  register const void *text __asm__("r7");
-  __asm__("" : "+r"(low_index));
-  row_offset=low_index*2;
-  {
-   const u8 *row_record=record;
-   row_record+=42;
-   row_record+=row_offset;
-   item=*(const u16*)row_record;
-  }
-  name_index=gItemTextRows[item].name;
-  texture_destination=(u8*)0x0600b4e0+texture_offset;
-  {
-   u32 tile_flags;
-   register u32 variant_base __asm__("r1");
-   tile_flags=ReadItemPreviewVariant(item);
-   tile_flags<<=28;
-   variant_base=0xd0000000u;
-   __asm__("" : "+r"(variant_base));
-   tile_flags+=variant_base;
-   tile_flags>>=16;
-   DrawPreviewTiles(4,(u16)((u32)index*26+0x1a7),
-       tile_flags,1,(u8)(row_offset+2),2,2);
-  }
-  {
-   void *decode_scratch=(void*)ADDRESS_02003CB0;
-   __asm__("" : "+r"(decode_scratch));
-   DecodeItemPreview(decode_scratch,item);
-  }
-  {
-   const void *copy_scratch=(const void*)ADDRESS_02003CB0;
-   CopyItemPreview(copy_scratch,texture_destination,64);
-  }
-  text=gItemNames[name_index];
-  DrawPreviewName(name_destination,text,13,0);
-  name_destination+=832;
-  texture_offset+=832;
-  {
-   register s32 step __asm__("r1")=1;
-   __asm__("" : "+r"(step));
-   index+=step;
-   test_index=index;
-   __asm__("" : "+r"(test_index));
-  }
- } while(test_index<=4);
+    u8 *buffer = data_02003CB0;
+    s32 i;
+
+    gEquipmentMenuOwner->ready = 2;
+    ClearPreviewArea(gEquipmentDisplay[4].second_plane,
+        gEquipmentDisplay[4].stride, gEquipmentDisplay[4].height,
+        0xC0, gEquipmentDisplay[4].stride, 5, 12);
+    FillPreviewArea(gEquipmentDisplay[4].first_plane, 14, 13, 0xC0, 14, 1, 12);
+    TransferPreviewResource(0xC03E, ResolvePreviewTilemap(4, 1, 1, 1),
+        DecodePreviewResource(buffer, 0x3E, 28), 1);
+
+    for (i = 0; i <= 4; i++) {
+        u32 item = record->items[i];
+        u16 name_id = gItemTextRows[item].name;
+        const u8 *data = (u8 *)0x0600B4E0 + i * 832;
+
+        DrawPreviewTiles(4, i * 26 + 0x1A7, (ReadItemPreviewVariant(item) << 12) + 0xD000,
+            1, i * 2 + 2, 2, 2);
+        DecodeItemPreview(buffer, item);
+        CopyItemPreview(buffer, (void *)data, 64);
+        data = gItemNames[name_id];
+        DrawPreviewName((u8 *)0x0600B560 + i * 832, data, 13, 0);
+    }
 }

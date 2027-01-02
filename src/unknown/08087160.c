@@ -1,11 +1,4 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define ADDRESS_03003860 0x03003860
-#define ADDRESS_030027F0 0x030027f0
-#define ADDRESS_03000EB0 0x03000eb0
-#define ADDRESS_03000E60 0x03000e60
-#define ADDRESS_03000E80 0x03000e80
-#define ADDRESS_030008B0 0x030008b0
-#define ADDRESS_03000990 0x03000990
 struct BackgroundLayer {
  u32 unknown_00;
  u32 scroll_y;
@@ -18,9 +11,11 @@ typedef char LayerSize24[(sizeof(struct BackgroundLayer) == 24) ? 1 : -1];
 typedef char LayerTilesAt16[((u32)&((struct BackgroundLayer *)0)->tiles == 16) ? 1 : -1];
 typedef char LayerMapAt20[((u32)&((struct BackgroundLayer *)0)->map == 20) ? 1 : -1];
 extern void RetailCall_0814186c(const void *source, void *destination, u32 control);
+extern struct BackgroundLayer data_03000E60, data_03000E80, data_030008B0, data_03000990;
+extern u16 data_03003860[];
 #define SHADOW g_control_flags_03000940
 #define INITIALIZE_LAYER(layer, map_address, width_value) \
- (layer)->tiles = tile_base; \
+ (layer)->tiles = 0x06008000; \
  (layer)->map = (map_address); \
  (layer)->scroll_x = 0; \
  (layer)->scroll_y = 0; \
@@ -28,24 +23,12 @@ extern void RetailCall_0814186c(const void *source, void *destination, u32 contr
  (layer)->height = 32
 void CoreScene34_00087160(void)
 {
- u16 first_zero;
- u32 tile_base;
- u32 wide_width;
- u32 fill_zero;
- u16 *fill_source;
- u16 *palette_work;
- u32 fill_mode;
- u16 second_zero;
- fill_source = &first_zero;
- fill_zero = 0;
- asm("" : "+r"(fill_zero));
- *fill_source = fill_zero;
- palette_work = (u16 *)ADDRESS_03003860;
- fill_mode = 0x01000100;
- RetailCall_0814186c(fill_source, palette_work, fill_mode);
- second_zero = fill_zero;
- palette_work += 256;
- RetailCall_0814186c(&second_zero, palette_work, fill_mode);
+ volatile u16 first_zero;
+ volatile u16 second_zero;
+ first_zero = 0;
+ RetailCall_0814186c((const void *)&first_zero, data_03003860, 0x01000100);
+ second_zero = 0;
+ RetailCall_0814186c((const void *)&second_zero, data_03003860 + 256, 0x01000100);
  SHADOW.bg1vofs = 4;
  SHADOW.bg0vofs = SHADOW.bg1vofs;
  SHADOW.bg1hofs = 0;
@@ -60,48 +43,24 @@ void CoreScene34_00087160(void)
  SHADOW.bg3cnt = 0x2a08;
  SHADOW.bldcnt_lo = 0x44;
  SHADOW.bldcnt_hi = 0x11;
- *(volatile u16 *)ADDRESS_030027F0 = 0x1144;
- *(volatile u16 *)ADDRESS_03000EB0 = 0x1144;
- SHADOW.bldy_lo = fill_zero;
+ *(volatile u16 *)0x030027f0 = 0x1144;
+ *(volatile u16 *)0x03000eb0 = 0x1144;
+ SHADOW.bldy_lo = 0;
  SHADOW.bldalpha_lo = 11;
  SHADOW.bldalpha_hi = 8;
- SHADOW.win0v_lo = fill_zero;
+ SHADOW.win0v_lo = 0;
  SHADOW.win0v_hi = SHADOW.win0v_lo;
  SHADOW.win0h_lo = SHADOW.win0v_hi;
  SHADOW.win0h_hi = SHADOW.win0h_lo;
- SHADOW.win1v_hi = fill_zero;
+ SHADOW.win1v_hi = 0;
  SHADOW.win1v_lo = SHADOW.win1v_hi;
  SHADOW.win1h_hi = SHADOW.win1v_lo;
  SHADOW.win1h_lo = SHADOW.win1h_hi;
  SHADOW.display = 0x1f40;
  SHADOW.winout_lo = 0x3f;
- SHADOW.winout_hi = fill_zero;
- {
-  struct BackgroundLayer *first;
-  first = (struct BackgroundLayer *)ADDRESS_03000E60;
-  tile_base = 0x06008000;
-  first->tiles = tile_base;
-  first->map = 0x06007000;
-  first->scroll_x = 0;
-  first->scroll_y = 0;
-  wide_width = 64;
-  first->width = wide_width;
-  first->height = 32;
- }
- {
-  struct BackgroundLayer *second;
-  second = (struct BackgroundLayer *)ADDRESS_03000E80;
-  INITIALIZE_LAYER(second, 0x06006000, wide_width);
- }
- {
-  struct BackgroundLayer *third;
-  third = (struct BackgroundLayer *)ADDRESS_030008B0;
-  asm("" : "+r"(third));
-  INITIALIZE_LAYER(third, 0x06005800, 32);
- }
- {
-  struct BackgroundLayer *fourth;
-  fourth = (struct BackgroundLayer *)ADDRESS_03000990;
-  INITIALIZE_LAYER(fourth, 0x06005000, 32);
- }
+ SHADOW.winout_hi = 0;
+ INITIALIZE_LAYER(&data_03000E60, 0x06007000, 64);
+ INITIALIZE_LAYER(&data_03000E80, 0x06006000, 64);
+ INITIALIZE_LAYER(&data_030008B0, 0x06005800, 32);
+ INITIALIZE_LAYER(&data_03000990, 0x06005000, 32);
 }

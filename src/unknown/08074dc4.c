@@ -1,197 +1,93 @@
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
-extern u8 *SceneDisplayRoot;
-extern u8 PanelBufferState[];
-extern u8 PanelLayouts[];
+
+typedef struct {
+    u8 unknown_00;
+    u8 unknown_01;
+    u8 unknown_02[12];
+    u16 first_tile;
+    u8 unknown_10[8];
+    u16 *first_plane;
+    u16 *second_plane;
+    u8 unknown_20[8];
+    u8 stride;
+    u8 height;
+    u8 unknown_2a[0x34 - 0x2A];
+    u8 columns;
+    u8 rows;
+    u8 unknown_36[0x48 - 0x36];
+    u8 row;
+    u8 column;
+    u8 width;
+    u8 circular_rows;
+} TileRenderer;
+typedef struct {
+    u8 unknown_000[20];
+    void *context_20;
+    void *context_24;
+    u8 unknown_01c[0x68C - 28];
+    u8 text_state[0xBF5 - 0x68C];
+    u8 ready;
+} State;
+typedef struct {
+    u8 unknown_00[16];
+    u8 *buffer;
+} PanelBuffers;
+
+extern State *SceneDisplayRoot;
+extern PanelBuffers PanelBufferState;
+extern TileRenderer PanelLayouts[];
 extern u8 ResourceScratch[];
-extern const u8 UnitMenuLabels[];
-extern u8 LabelTileBuffer[];
+extern const u8 *const UnitMenuLabels[];
 extern void *ConfigureUnitPanel(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void NativeCpuSet(const void *,void *,u32);
-extern u16 *GetWindowCell(u32,u32,u32,u32);
-extern void DrawWindowTileRun(u32,u16 *,u32,u32,u32);
-extern void DrawUnitMenuLabel(u8 *,u8 *,const u8 *,u32,u32);
-extern void RenderUnitPanelFrame(u16 *,u32,u32,u32,u32,u32,u32);
-extern void FillUnitPanelRows(u16 *,u32,u32,u32,u32,u32,u32);
-extern u32 LoadUnitPanelResource(void *,u32,u32);
-extern void WriteUnitPanelTiles(u32,u16 *,u32,u32);
-asm("\n\n\n\n\n.global LabelTileBuffer\n.set LabelTileBuffer,0x0600b4e0\n\n\n\n\n\n\n\n\n");
-void InitializeUnitFourRowPanel(void) __asm__("CoreScene34_00074DC4");
-void InitializeUnitFourRowPanel(void)
+extern void NativeCpuSet(const void *source, void *destination, u32 control);
+extern u16 *GetWindowCell(u32 index, u32 plane, s32 x, s32 y);
+extern void DrawWindowTileRun(u32 index, u16 *cell, u16 tile, u8 count, u16 flags);
+extern void DrawUnitMenuLabel(u8 *state, u8 *destination, const u8 *label, u32 style, u32 mode);
+extern void RenderUnitPanelFrame(u16 *destination, u8 width, u8 height,
+    u16 flags, u8 stride, u16 tile, u8 palette);
+extern void FillUnitPanelRows(u16 *destination, u8 width, u8 height,
+    u16 flags, u8 stride, u16 tile, u8 palette);
+extern u32 LoadUnitPanelResource(u8 *buffer, u16 tile, u8 variant);
+extern void WriteUnitPanelTiles(u16 value, u16 *destination, u32 count, u16 step);
+
+void CoreScene34_00074DC4(void)
 {
     u8 *scratch = ResourceScratch;
-    u8 **root_cell;
-    register u8 *flag_address __asm__("r0");
-    u32 flag_offset;
-    register u32 initial_zero __asm__("r3");
-    u32 zero_value;
-    u32 initial_one;
-    u32 one;
-    u32 flag_value;
-    u32 saved_width;
-    u32 saved_rows;
-    u32 saved_height;
-    u8 *owner;
-    void *context24;
-    void *context20;
-    u8 *buffer_state;
-    u8 *buffer;
-    u8 *layout_init;
-    u8 *layout_final;
     u16 zero;
-    u16 *fill_source;
-    register u32 fill_zero __asm__("r2");
-    u8 *fill_destination;
-    u32 fill_control;
-    s32 index;
-    u32 columns;
-    u32 rows;
-    u32 final_one;
-    u32 tile_flags;
-    u16 *tail_cell;
-    u32 resource;
-    root_cell = &SceneDisplayRoot;
-    flag_address = *root_cell;
-    flag_offset = 0xBF5;
-    __asm__("" : "+r"(flag_offset));
-    flag_address += flag_offset;
-    initial_zero = 0;
-    __asm__("" : "+r"(initial_zero));
-    zero_value = initial_zero;
-    initial_one = 1;
-    __asm__("" : "+r"(initial_one));
-    one = initial_one;
-    __asm__("" : "+r"(one));
-    flag_value = one;
-    *flag_address = (u8)flag_value;
-    owner = *root_cell;
-    context24 = *(void **)(owner+24);
-    context20 = *(void **)(owner+20);
-    buffer_state = PanelBufferState;
-    buffer = *(u8 **)(buffer_state+16);
-    ConfigureUnitPanel(4,12,context24,context20,buffer,buffer+264,zero_value,zero_value,
-        (saved_width=17),(saved_rows=8),12,(saved_height=11),17,8,12,11,12,11);
-    layout_init = PanelLayouts;
-    __asm__("" : "+r"(layout_init));
-    {
-        u32 offset1 = 356;
-        u32 offset3;
-        u32 offset0;
-        u8 *address0;
-        register u16 *half_address __asm__("r3");
-        u32 cleared;
-        register u32 continued_offset __asm__("r1");
-        u32 stored_one;
-        address0 = layout_init + offset1;
-        *address0 = (u8)saved_width;
-        offset3 = 357;
-        address0 = layout_init + offset3;
-        *address0 = (u8)saved_rows;
-        offset0 = 318;
-        half_address = (u16 *)(layout_init + offset0);
-        cleared = 0;
-        offset0 += 105;
-        *half_address = (u16)offset0;
-        offset3 = 305;
-        address0 = layout_init + offset3;
-        *address0 = (u8)cleared;
-        continued_offset = 376;
-        address0 = layout_init + continued_offset;
-        stored_one = one;
-        *address0 = (u8)stored_one;
-        continued_offset += 1;
-        address0 = layout_init + continued_offset;
-        *address0 = (u8)stored_one;
-        offset3 = 378;
-        address0 = layout_init + offset3;
-        *address0 = (u8)saved_height;
-        continued_offset += 2;
-        address0 = layout_init + continued_offset;
-        *address0 = (u8)saved_rows;
-    }
-    fill_source = &zero;
-    fill_zero = zero_value;
-    *fill_source = (u16)fill_zero;
-    fill_destination = LabelTileBuffer;
-    fill_control = 0x01000580;
-    NativeCpuSet(fill_source,fill_destination,fill_control);
-    index = 0;
-    do {
-        s32 next = index+2;
-        u16 *row;
-        register u32 tile_id __asm__("r2");
-        register u32 tile_bias __asm__("r3");
-        u16 *cell;
-        register u32 tile_word __asm__("r2");
-        register u32 stored_tile __asm__("r1");
-        row = GetWindowCell(4,1,1,next);
-        tile_id = 11*index;
-        tile_bias = 423;
-        __asm__("" : "+r"(tile_bias));
-        tile_id += tile_bias;
-        tile_id = (u16)tile_id;
-        DrawWindowTileRun(4,row,tile_id,11,0xC000);
-        cell = GetWindowCell(4,1,0,index+3);
-        tile_word = 0xD00C;
-        __asm__("" : "+r"(tile_word));
-        stored_tile = tile_word;
-        *cell = (u16)stored_tile;
-        if (index <= 4) {
-            const u8 *label_base = UnitMenuLabels;
-            u32 label_index;
-            const u8 *label;
-            u8 *font;
-            register u32 offset __asm__("r3");
-            u8 *destination;
-            u32 row_byte_offset;
-            u8 *tile_base;
-            label_index = (index>>1)+49;
-            label = *(const u8 **)(label_base+4*label_index);
-            font = SceneDisplayRoot;
-            offset = 0x68C;
-            __asm__("" : "+r"(offset));
-            font += offset;
-            row_byte_offset = 352*index;
-            tile_base = LabelTileBuffer;
-            row_byte_offset += (u32)tile_base;
-            destination = (u8 *)row_byte_offset;
-            DrawUnitMenuLabel(font,destination,label,0,1);
+    s32 i;
+
+    SceneDisplayRoot->ready = 1;
+    ConfigureUnitPanel(4, 12, SceneDisplayRoot->context_24, SceneDisplayRoot->context_20,
+        PanelBufferState.buffer, PanelBufferState.buffer + 264,
+        0, 0, 17, 8, 12, 11, 17, 8, 12, 11, 12, 11);
+    PanelLayouts[4].columns = 17;
+    PanelLayouts[4].rows = 8;
+    PanelLayouts[4].first_tile = 423;
+    PanelLayouts[4].unknown_01 = 0;
+    PanelLayouts[4].row = 1;
+    PanelLayouts[4].column = 1;
+    PanelLayouts[4].width = 11;
+    PanelLayouts[4].circular_rows = 8;
+    zero = 0;
+    NativeCpuSet(&zero, (void *)0x0600B4E0, 0x01000580);
+
+    for (i = 0; i <= 7; i += 2) {
+        DrawWindowTileRun(4, GetWindowCell(4, 1, 1, i + 2), i * 11 + 423, 11, 0xC000);
+        *GetWindowCell(4, 1, 0, i + 3) = 0xD00C;
+        if (i <= 4) {
+            const u8 *label = UnitMenuLabels[(i >> 1) + 49];
+
+            DrawUnitMenuLabel(SceneDisplayRoot->text_state, (u8 *)0x0600B4E0 + i * 352,
+                label, 0, 1);
         }
-        index = next;
-    } while (index <= 7);
-    layout_final = PanelLayouts;
-    {
-        u32 frame_offset = 332;
-        u16 *frame;
-        u8 *frame_address;
-        u32 column_offset;
-        u8 *column_address;
-        u8 *row_address;
-        u32 row_offset;
-        frame_address = layout_final+frame_offset;
-        frame = *(u16 **)frame_address;
-        column_offset = 344;
-        column_address = layout_final+column_offset;
-        columns = *column_address;
-        row_offset = 345;
-        row_address = layout_final+row_offset;
-        rows = *row_address;
-        RenderUnitPanelFrame(frame,columns,rows,192,columns,5,12);
     }
-    {
-        u32 fill_offset = 328;
-        u16 *fill_surface;
-        u8 *fill_address;
-        fill_address = layout_final+fill_offset;
-        fill_surface = *(u16 **)fill_address;
-        FillUnitPanelRows(fill_surface,12,11,192,12,(final_one = 1),12);
-    }
-    tile_flags = 0xC03E;
-    tail_cell = GetWindowCell(4,1,1,1);
-    resource = LoadUnitPanelResource(scratch,62,3);
-    WriteUnitPanelTiles(tile_flags,tail_cell,resource,1);
-    flag_address = SceneDisplayRoot;
-    flag_offset = 0xBF5;
-    flag_address += flag_offset;
-    *flag_address = final_one;
+
+    RenderUnitPanelFrame(PanelLayouts[4].second_plane,
+        PanelLayouts[4].stride, PanelLayouts[4].height,
+        0xC0, PanelLayouts[4].stride, 5, 12);
+    FillUnitPanelRows(PanelLayouts[4].first_plane, 12, 11, 0xC0, 12, 1, 12);
+    WriteUnitPanelTiles(0xC03E, GetWindowCell(4, 1, 1, 1),
+        LoadUnitPanelResource(scratch, 0x3E, 3), 1);
+    SceneDisplayRoot->ready = 1;
 }

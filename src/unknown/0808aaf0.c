@@ -24,86 +24,57 @@ typedef char FirstBufferAt32[((u32)&((struct Window *)0)->first_buffer == 32) ? 
 extern struct Window gWindows8AAF0[];
 extern void RetailCall_08000f48(const void *, void *, u16 count);
 extern void RetailCall_0814186c(const void *, void *, u32 control);
-static inline s32 TileOffset(s32 x, s32 y)
-{
- register s32 row asm("r0") = y * 32;
- register s32 offset asm("r1");
- offset = x + row;
- asm("" : : "r"(offset));
- return offset;
-}
-static inline u16 *OffsetSecondTiles(u16 *base, s32 offset)
-{
- register u16 *loaded asm("r0") = base;
- return loaded + offset;
-}
+/* Restores the window's saved tile rectangle from its two buffers, or clears the
+ * current rectangle of both tilemaps when nothing was saved. */
 void CoreRegion_0008AAF0(u32 index)
 {
- const u16 *initial_buffer;
- const u16 *buffer_test;
- buffer_test = gWindows8AAF0[index].first_buffer;
- initial_buffer = buffer_test;
- if (buffer_test != 0) {
-  s32 x = gWindows8AAF0[index].saved.left;
-  s32 y = gWindows8AAF0[index].saved.top;
-  s32 offset = TileOffset(x, y);
-  register u16 *first asm("r8") = gWindows8AAF0[index].first_tiles + offset;
-  register u16 *second asm("r6") = OffsetSecondTiles(gWindows8AAF0[index].second_tiles, offset);
-  const u16 *first_buffer = initial_buffer;
+ s32 offset;
+ u16 *first;
+ u16 *second;
+ const u16 *saved_tiles = gWindows8AAF0[index].first_buffer;
+
+ if (saved_tiles != 0) {
+  s32 x, y, width, height;
+  const u16 *first_buffer;
   const u16 *second_buffer;
-  s32 width;
-  s32 height;
+
+  x = gWindows8AAF0[index].saved.left;
+  y = gWindows8AAF0[index].saved.top;
+  offset = x + y * 32;
+  first = gWindows8AAF0[index].first_tiles + offset;
+  second = gWindows8AAF0[index].second_tiles + offset;
+  first_buffer = saved_tiles;
   second_buffer = gWindows8AAF0[index].second_buffer;
   width = gWindows8AAF0[index].saved.right - x;
   height = gWindows8AAF0[index].saved.bottom - y;
-  while (height != 0) {
+  for (; height != 0; --height) {
    RetailCall_08000f48(first_buffer, first, width);
    first += 32;
    first_buffer += width;
    RetailCall_08000f48(second_buffer, second, width);
    second += 32;
    second_buffer += width;
-   --height;
   }
  } else {
-  s32 x = gWindows8AAF0[index].current.left;
-  s32 y = gWindows8AAF0[index].current.top;
-  s32 offset = TileOffset(x, y);
-  u16 *first = gWindows8AAF0[index].first_tiles + offset;
-  register u16 *second asm("r6") = OffsetSecondTiles(gWindows8AAF0[index].second_tiles, offset);
-  s32 width = gWindows8AAF0[index].current.right - x;
-  s32 height = gWindows8AAF0[index].current.bottom - y;
-  u16 first_zero;
-  u16 second_zero;
-  u16 *first_fill;
-  u32 second_fill_address;
-  u16 *second_fill;
-  u32 fill_zero;
-  u32 control;
-  if (height != 0) {
-   first_fill = &first_zero;
-   fill_zero = 0;
-   control = 0x01000000 | (width & 0x1fffff);
-   second_fill_address = (u32)&second_zero;
-   second_fill = (u16 *)second_fill_address;
-   do {
-   {
-    u32 store_value = fill_zero;
-    *first_fill = store_value;
-   }
-   RetailCall_0814186c(&first_zero, first, control);
-   {
-    u32 row_bytes = 64;
-    first = (u16 *)((u8 *)first + row_bytes);
-   }
-   {
-    u32 store_value = fill_zero;
-    *second_fill = store_value;
-   }
-   RetailCall_0814186c(second_fill, second, control);
+  s32 x, y, width, height;
+
+  x = gWindows8AAF0[index].current.left;
+  y = gWindows8AAF0[index].current.top;
+  offset = x + y * 32;
+  first = gWindows8AAF0[index].first_tiles + offset;
+  second = gWindows8AAF0[index].second_tiles + offset;
+  width = gWindows8AAF0[index].current.right - x;
+  height = gWindows8AAF0[index].current.bottom - y;
+  for (; height != 0; --height) {
+   volatile u16 first_zero;
+   volatile u16 second_zero;
+
+   first_zero = 0;
+   RetailCall_0814186c((void *)&first_zero, first, 0x01000000 | (width & 0x1fffff));
+   first += 32;
+   second_zero = 0;
+   RetailCall_0814186c((void *)&second_zero, second, 0x01000000 | (width & 0x1fffff));
    second += 32;
-   --height;
-   } while (height != 0);
   }
  }
 }

@@ -1,11 +1,6 @@
-#define ADDRESS_0200F3D4 0x0200f3d4
-#define ADDRESS_0836D4B8 0x0836d4b8
-#define ADDRESS_03003860 0x03003860
-#define ADDRESS_0200F390 0x0200f390
 /* Scale the two original RGB555 palette banks during the retained transition.
  * The curve has 22 active bytes and 24 bytes of target ABI storage; the runtime
- * palette pointer is asserted at +92. Empty operands preserve initialized
- * argument, address, mask and product phases and emit no instructions.
+ * palette pointer is asserted at +92.
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -32,49 +27,42 @@ extern s32 RetailCall_08007a60(u32);
 extern void RetailCall_0801db3c(void);
 extern void RetailCall_0801db78(void);
 extern void RetailCall_08022e58(void);
-extern void RetailCall_0814224c(u16 *, u32, PaletteCallback);
-extern s32 RetailCall_081426b8(s32, s32);
 
-static inline u16 ScalePaletteColor(u16 color, s32 scale, u32 red_mask, u32 component_mask)
+extern struct TransitionState data_0200F3D4;
+extern struct PaletteRuntime g_state_0200F390;
+extern const PaletteCallback g_callbacks_0836D4B8[];
+extern u16 data_03003860[];
+
+/* Halfword-sized, so that a loaded color is not already a zero-extended word. */
+struct HalfColor { u16 value; } __attribute__((packed, aligned(2)));
+
+/* An RGB555 color with each component scaled by scale / 32. */
+#define SCALE_COMPONENT(shift, scale) \
+    ((((color.value >> (shift)) & 31) * (scale) >> 5) << (shift))
+#define SCALED_COLOR(scale) \
+    (SCALE_COMPONENT(0, scale) | SCALE_COMPONENT(5, scale) | SCALE_COMPONENT(10, scale))
+
+static inline u16 *OffsetColors(u16 *colors, u32 bytes)
 {
-    s32 component;
-    u32 red_field = red_mask;
-    s32 red_product;
-    u32 packed;
-    u32 shifted_color;
-    red_field &= color;
-    red_product = (s32)red_field * scale;
-    packed = (u32)(red_product >> 5);
-    shifted_color = (u32)color << 16;
-    component = ((shifted_color >> 21) & component_mask) * scale;
-    packed |= (u32)(component >> 5) << 5;
-    component = ((shifted_color >> 26) & component_mask) * scale;
-    packed |= (u32)(component >> 5) << 10;
-    return packed;
+    return (u16 *)((u32)colors + bytes);
 }
 
 u32 CoreGlobal36_00022F00(u8 mode)
 {
-    register struct TransitionState *curve asm("r5") =
-        (struct TransitionState *)ADDRESS_0200F3D4;
+    struct TransitionState *curve = &data_0200F3D4;
     const u16 *first;
     const u16 *second;
     u16 *first_output;
-    register u16 *second_output asm("r8");
-    register u32 second_output_address asm("r2");
-    register u32 bank_bytes asm("r0");
+    u16 *second_output;
     u16 distance;
-    s32 sample;
-    s32 scale;
-    int remaining;
-    u32 red_mask;
-    u32 component_mask;
+    s32 remaining;
+    struct HalfColor color;
+
     switch (mode) {
     case 15: {
-        struct PaletteRuntime *owner =
-            (struct PaletteRuntime *)((u8 *)curve - 68);
-        --owner->mode_counter;
-        if (owner->mode_counter == 255)
+        struct PaletteRuntime *owner = (struct PaletteRuntime *)((u8 *)curve - 68);
+
+        if (--owner->mode_counter == 255)
             RetailCall_0801db3c();
         if (RetailCall_08007894(curve) != 0) {
             RetailCall_08022e58();
@@ -83,51 +71,28 @@ u32 CoreGlobal36_00022F00(u8 mode)
         break;
     }
     case 16: {
-        struct PaletteRuntime *owner =
-            (struct PaletteRuntime *)((u8 *)curve - 68);
-        --owner->mode_counter;
-        if (owner->mode_counter == 255)
+        struct PaletteRuntime *owner = (struct PaletteRuntime *)((u8 *)curve - 68);
+
+        if (--owner->mode_counter == 255)
             RetailCall_0801db78();
         if (RetailCall_08007894(curve) != 0) {
-            PaletteCallback *callback_slot =
-                (PaletteCallback *)ADDRESS_0836D4B8;
-            u16 *callback_buffer = (u16 *)ADDRESS_03003860;
-            u32 callback_bytes = 1024;
-            RetailCall_0814224c(callback_buffer, callback_bytes, *callback_slot);
+            g_callbacks_0836D4B8[0](data_03003860, 1024);
             return 1;
         }
         break;
     }
     }
     RetailCall_080076f4(curve);
-    first = ((struct PaletteRuntime *)ADDRESS_0200F390)->palette;
-    bank_bytes = 512;
-    second = (const u16 *)((u32)first + bank_bytes);
-    first_output = (u16 *)ADDRESS_03003860;
-    second_output_address = bank_bytes;
-    asm("" : "+r"(second_output_address));
-    second_output_address += (u32)first_output;
-    second_output = (u16 *)second_output_address;
-    sample = RetailCall_081426b8(64, (s16)curve->target_second);
-    sample *= (s16)curve->first;
-    sample = (s16)RetailCall_08007a60((u8)sample);
-    distance = 32 - (sample >> 3);
-    remaining = 255;
-    component_mask = 31;
-    asm("" : "+r"(component_mask));
-    red_mask = 31;
-    scale = 32 - distance;
-    do {
-        *first_output++ = ScalePaletteColor(*first, scale, red_mask, component_mask);
-        *second_output = ScalePaletteColor(*second, scale, red_mask, component_mask);
-        {
-            register u32 output_step asm("r2") = 2;
-            asm("" : "+r"(output_step));
-            second_output = (u16 *)((u32)second_output + output_step);
-        }
-        --remaining;
-        ++first;
-        ++second;
-    } while (remaining >= 0);
+    first = g_state_0200F390.palette;
+    second = first + 256;
+    first_output = data_03003860;
+    second_output = OffsetColors(first_output, 512);
+    distance = 32 - ((s16)RetailCall_08007a60((u8)(64 / (s16)curve->target_second * (s16)curve->first)) >> 3);
+    for (remaining = 255; remaining >= 0; --remaining, ++first, ++second) {
+        color = *(const struct HalfColor *)first;
+        *first_output++ = SCALED_COLOR(32 - distance);
+        color = *(const struct HalfColor *)second;
+        *second_output++ = SCALED_COLOR(32 - distance);
+    }
     return 0;
 }

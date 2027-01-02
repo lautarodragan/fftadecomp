@@ -12,14 +12,14 @@
 .set PortraitVariantRows08087C5C, 0x08393f0c
 .global ReadUnitRecordPropertyAndSlot
 .thumb_set ReadUnitRecordPropertyAndSlot, 0x08022239
-.global SignedModulo
-.thumb_set SignedModulo, 0x08142951
 .global ThresholdRows08087C5C
 .set ThresholdRows08087C5C, 0x085273d8
 .global UnitAreaInitializers
 .set UnitAreaInitializers, 0x0836d4b8
 .global UnitField01AboveOne
 .thumb_set UnitField01AboveOne, 0x080c817d
+.global __modsi3
+.thumb_set __modsi3, 0x08142951
 .global _call_via_r2
 .thumb_set _call_via_r2, 0x0814224d
 .global data_02003CB0

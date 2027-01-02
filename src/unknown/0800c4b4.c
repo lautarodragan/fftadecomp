@@ -1,8 +1,3 @@
-#define ADDRESS_02009148 0x02009148
-#define ADDRESS_03000940 0x03000940
-#define ADDRESS_03000942 0x03000942
-#define ADDRESS_03003860 0x03003860
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -22,74 +17,63 @@ typedef struct BufferState {
     BufferRecord *records[4];
     s16 channels[4];
 } BufferState;
-extern BufferRecord *gBufferedTransferRecords[4];
+extern BufferState data_02009148;
+extern u16 g_control_flags_03000940[];
+extern u16 data_03000942[];
+extern u16 data_03003860[];
 extern void CopyHalfwords(const void *, void *, u32) asm("RetailCall_0814186c");
 extern void CancelChannel(u32) asm("RetailCall_08000d90");
 extern int StageTransfer(u32, u32, u32) asm("RetailCall_080009ac");
-void UpdateBufferedTransfers(void) asm("CoreFrontier_0000C4B4");
-void UpdateBufferedTransfers(void)
+static inline u8 *IdleBuffer(const BufferRecord *record)
 {
-    BufferState *state;
-    BufferRecord **first_table;
+    u8 *buffer;
+
+    if (record->buffer_index == 0)
+        buffer = record->buffers[1];
+    else
+        buffer = record->buffers[0];
+    return buffer;
+}
+
+void CoreFrontier_0000C4B4(void)
+{
     BufferRecord *record;
     u8 *buffer;
-    u8 *selected_buffer;
-    void *parameter;
-    u16 parameter_enabled;
     int i;
-    int channel;
     u32 destination;
-    i = 0;
-    first_table = (BufferRecord **)ADDRESS_02009148;
-    for (; i < 4; i++) {
-        record = first_table[i];
+
+    for (i = 0; i < 4; i++) {
+        record = data_02009148.records[i];
         if (!record || (record->flags & 2) || !record->update || !(record->flags & 5))
             continue;
         record->flags &= 0xfffe;
-        if (record->buffer_index == 0)
-            selected_buffer = record->buffers[1];
-        else
-            selected_buffer = record->buffers[0];
-        buffer = selected_buffer;
-        parameter_enabled = record->parameter_enabled;
-        parameter = 0;
-        if (parameter_enabled)
-            parameter = record->parameter;
-        record->update(parameter, buffer);
-        CopyHalfwords(buffer, buffer + ((u32)record->byte_count << 7) + ((u32)record->byte_count << 5), record->byte_count >> 1);
+        buffer = IdleBuffer(record);
+        record->update(record->parameter_enabled ? record->parameter : 0, buffer);
+        CopyHalfwords(buffer, buffer + record->byte_count * 128 + record->byte_count * 32, record->byte_count >> 1);
         record->buffer_index = record->buffer_index == 0;
-        first_table = (BufferRecord **)ADDRESS_02009148;
     }
-    i = 0;
-    state = (BufferState *)ADDRESS_02009148;
-    for (; i < 4; i++) {
-        u32 channel_offset = (u32)i << 1;
-        s16 *channel_slot;
-        u32 channel_base;
-        channel_base = (u32)&state->channels[0];
-        channel_slot = (s16 *)(channel_offset + channel_base);
-        if (*channel_slot != -1)
-            CancelChannel(*channel_slot);
-        record = state->records[i];
+    for (i = 0; i < 4; i++) {
+        if (data_02009148.channels[i] != -1)
+            CancelChannel(data_02009148.channels[i]);
+        record = data_02009148.records[i];
         if (!record || (record->flags & 2))
             continue;
         buffer = record->buffers[record->buffer_index];
-        channel = StageTransfer((u32)(buffer + record->byte_count), record->destination, record->control);
-        *channel_slot = channel;
-        if ((s16)channel == -1)
+        data_02009148.channels[i] = StageTransfer((u32)(buffer + record->byte_count), record->destination, record->control);
+        if (data_02009148.channels[i] == -1)
             continue;
         destination = record->destination;
         if (destination == 0x04000000)
-            *(u16 *)ADDRESS_03000940 = *(u16 *)buffer;
+            g_control_flags_03000940[0] = *(u16 *)buffer;
         else if (destination - 0x04000008 <= 75) {
-            u32 shadow_base = ADDRESS_03000942;
-            u32 adjusted_shadow_base;
-            asm("" : "+r"(shadow_base));
-            adjusted_shadow_base = shadow_base - 0x04000008;
-            shadow_base = destination + adjusted_shadow_base;
-            CopyHalfwords(buffer, (void *)shadow_base, record->byte_count >> 1);
+            /* The destination is an I/O register: write its shadow copy. */
+            u32 shadow = (u32)data_03000942;
+            u32 bias = shadow - 0x04000008;
+
+            shadow = destination + bias;
+            CopyHalfwords(buffer, (void *)shadow, record->byte_count >> 1);
         }
         else if (destination - 0x05000000 <= 0x3ff)
-            *(u16 *)ADDRESS_03003860 = *(u16 *)buffer;
+            data_03003860[0] = *(u16 *)buffer;
     }
 }

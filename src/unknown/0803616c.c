@@ -2,52 +2,39 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed short s16;
 struct MenuTarget {u8 x,y;u8 opaque[18];};
-extern u8 *gTargetContext;
+struct TargetContext {
+    u8 unknown_000[0x67c];
+    struct MenuTarget *targets;
+    u8 unknown_680[0xf3c-0x680];
+    u8 dwell;
+};
+extern struct TargetContext *gTargetContext;
 extern u8 gTargetFeatures;
 
-unsigned SnapMenuTarget(s16 *,s16 *) asm("CoreRegion_0003616C");
-unsigned SnapMenuTarget(s16 *x,s16 *y)
+static inline u8 HasFirstRegion(const u8 *features) { return *features&1; }
+
+/* Finds the menu target whose box holds (x, y), moves the position one step
+ * towards the target and returns its number, or 0. */
+unsigned CoreRegion_0003616C(s16 *x,s16 *y)
 {
     int i;
-    register u8 **root_cell __asm__("r10");
-    register u8 *features __asm__("r9");
-    unsigned ordinal;
-    i=0;
-    root_cell=&gTargetContext;
-    features=&gTargetFeatures;
-    ordinal=1;
-    for(;i<30;++ordinal,++i) {
-        u8 **working_root=root_cell;
-        struct MenuTarget *target;
-        int tx;
+
+    for(i=0;i<30;++i) {
+        int tx=gTargetContext->targets[i].x*8;
         int ty;
-        /* Retained cell and actual low read base are separate values. */
-        target=(struct MenuTarget *)((u32)i*sizeof(struct MenuTarget)
-               +(u32)*(struct MenuTarget **)((*working_root)+0x67c));
-        /* Both real address values survive through the indexed consumer. */
-        __asm__("" : : "r"(working_root), "r"(target));
-        tx=target->x*8;
         if(*x<tx-4 || *x>tx+20) continue;
-        ty=target->y*8;
+        ty=gTargetContext->targets[i].y*8;
         if(*y<ty-8 || *y>ty+16) continue;
-        if(!(*features&1) && i==8) return 0;
-        {
-            register u8 *working_features __asm__("r2")=features;
-            if(!(*working_features&2) && i==27) return 0;
-        }
+        if(!HasFirstRegion(&gTargetFeatures) && i==8) return 0;
+        if(!(gTargetFeatures&2) && i==27) return 0;
         if(*x==tx+8 && *y==ty+8) {
-            register u8 **counter_cell __asm__("r1")=root_cell;
-            u8 *counter;
-            counter=(*counter_cell)+0xf3c;
-            if(*counter<=29) ++*counter;
-        } else {
-            register u8 **dwell_cell __asm__("r1")=root_cell;
-            if(*((*dwell_cell)+0xf3c)==0) {
-                if(*x<tx+8) ++*x;else if(*x>tx+8) --*x;
-                if(*y<ty+8) ++*y;else if(*y>ty+8) --*y;
-            }
+            if(gTargetContext->dwell<=29) ++gTargetContext->dwell;
+            return i+1;
+        } else if(gTargetContext->dwell==0) {
+            if(*x<tx+8) ++*x;else if(*x>tx+8) --*x;
+            if(*y<ty+8) ++*y;else if(*y>ty+8) --*y;
         }
-        return ordinal;
+        return i+1;
     }
     return 0;
 }

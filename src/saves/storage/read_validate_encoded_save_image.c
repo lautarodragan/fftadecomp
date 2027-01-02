@@ -32,6 +32,7 @@ u32 ReadValidateEncodedSaveImage(u8 slot,u8 *image)
     struct EncodedSaveHeaderView *header;
     u32 last_sector_bytes;
     u16 attempt;
+    u32 valid;
     if (slot <= 1)
         length = SAVE_STANDARD_IMAGE_BYTES;
     header = (struct EncodedSaveHeaderView *)image;
@@ -40,8 +41,8 @@ u32 ReadValidateEncodedSaveImage(u8 slot,u8 *image)
     if ((u8)GetSlotSectors(slot,&sectors) != 4)
         return 0;
     last_sector_bytes = length - ((((length + SAVE_SECTOR_BYTE_MASK) >> 12) - 1) << 12);
-    attempt = 0;
-    do {
+    valid = 0;
+    for (attempt = 0; attempt <= SAVE_READ_LAST_RETRY; ++attempt) {
         u16 sector_index;
         for (sector_index = 0; sector_index < sectors.count; ++sector_index) {
             u8 sector = sectors.sectors[sector_index];
@@ -60,22 +61,15 @@ u32 ReadValidateEncodedSaveImage(u8 slot,u8 *image)
             header->unknown22 = 0;
             if (CalculateSaveImageChecksum(image,length,0) == expected_checksum) {
                 header->checksum = expected_checksum;
-                goto verified;
+                valid = 1;
+                break;
             }
         }
-        ++attempt;
-    } while (attempt <= SAVE_READ_LAST_RETRY);
-    {
-        u32 failed_status = 0;
-        /* Preserve the native numeric failed-validation result before its test. */
-        asm("" : "+r" (failed_status));
-        if (failed_status == 0)
-            goto failed;
     }
-verified:
-    if (slot <= 1)
-        LastReadSaveSlot = slot;
-    return 1;
-failed:
+    if (valid) {
+        if (slot <= 1)
+            LastReadSaveSlot = slot;
+        return 1;
+    }
     return 0;
 }
