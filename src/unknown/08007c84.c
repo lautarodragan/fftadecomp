@@ -2,6 +2,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
+/* Walks a path of points and writes eight samples per segment, interpolated
+ * with the uniform cubic B-spline. Phase 0 tabulates the four basis
+ * polynomials, phase 1 handles one segment per call, phase 2 is finished. */
 struct PathInterpolationState {
     const double *first_points;
     const double *second_points;
@@ -11,125 +14,72 @@ struct PathInterpolationState {
     s32 current_index;
     s32 first_index;
     s32 end_index;
-    double coefficients[32];
+    double basis[4][8];
 };
 typedef char StateSize[sizeof(struct PathInterpolationState) == 284 ? 1 : -1];
 
-/* Existing numeric runtime interface; argument order is observable in the native ABI. */
-extern double __muldf3(double scale, double ordinal) __attribute__((const));
+/* One coordinate of the spline between two points of the segment. */
+#define SPLINE(points) \
+    ((points)[state->current_index + 2] * state->basis[0][sample] \
+        + (points)[state->current_index + 1] * state->basis[1][sample] \
+        + (points)[state->current_index] * state->basis[2][sample] \
+        + (points)[state->current_index - 1] * state->basis[3][sample])
 
 u32 AdvancePathInterpolation(struct PathInterpolationState *state,
     double *first_output, double *second_output)
 {
-    s32 sample_index;
-    double fraction, square, cube;
-    const double *first_current, *first_previous;
-    const double *second_current, *second_previous;
-    s32 first_index;
-    const double *first_points;
-    s32 end_index;
-    const double *second_points;
-    s32 current_index;
-    double *second_sample, *first_sample;
-    s32 point_count;
-    struct PathInterpolationState *coefficient;
-    double first_value, second_value;
-    const double *lower_coefficients, *upper_coefficients;
-    u32 point_byte_offset, output_byte_offset;
+    s32 sample;
+    double t;
+    double square;
+    double cube;
 
     switch (state->phase) {
-    case 0:
+    case 0: {
+        s32 point_count;
+
         state->current_index = 0;
         point_count = state->point_count;
-        do {
-            {
-                register double produced asm("r0") = __muldf3(0.125, (double)state->current_index);
-                fraction = produced;
-            }
-            /* State-relative address view: only the four coefficient lanes are accessed. */
-            coefficient = (struct PathInterpolationState *)((u8 *)state
-                + state->current_index * sizeof(double));
-            {
-                register double produced asm("r0") = fraction * fraction;
-                square = produced;
-            }
-            {
-                register double produced asm("r0") = square * fraction;
-                cube = produced;
-            }
-            coefficient->coefficients[0] = cube / 6.0;
-            coefficient->coefficients[8] =
-                (((-cube + square) + fraction) * 3.0 + 1.0) / 6.0;
-            coefficient->coefficients[16] =
-                ((cube * 3.0 - square * 6.0) + 4.0) / 6.0;
-            coefficient->coefficients[24] =
-                (((square - fraction) * 3.0 - cube) + 1.0) / 6.0;
-            ++state->current_index;
-        } while (state->current_index <= 7);
+        for (; state->current_index <= 7; ++state->current_index) {
+            /* A variable keeps the constant the first factor. */
+            double step = 0.125;
+
+            t = step * state->current_index;
+            state->basis[0][state->current_index] =
+                (cube = (square = t * t) * t) / 6.0;
+            state->basis[1][state->current_index] = ((-cube + square + t) * 3.0 + 1.0) / 6.0;
+            state->basis[2][state->current_index] = (cube * 3.0 - square * 6.0 + 4.0) / 6.0;
+            state->basis[3][state->current_index] = ((square - t) * 3.0 - cube + 1.0) / 6.0;
+        }
         state->first_index = 2;
         state->end_index = point_count + 1;
         state->current_index = 2;
         state->phase = 1;
         break;
-    case 1:
-        current_index = state->current_index;
-        end_index = state->end_index;
-        if (current_index >= end_index) {
+    }
+    case 1: {
+        s32 output;
+
+        if (state->current_index >= state->end_index) {
             state->phase = 2;
             return 0;
         }
-        sample_index = 0;
-        first_points = state->first_points;
-        second_points = state->second_points;
-        first_index = state->first_index;
-        point_byte_offset = (u32)current_index * sizeof(double);
-        first_current = (const double *)(point_byte_offset + (u32)first_points);
-        first_previous = first_current - 1;
-        second_current = (const double *)(point_byte_offset + (u32)second_points);
-        second_previous = second_current - 1;
-        output_byte_offset = ((u32)current_index - (u32)first_index)
-            * 8 * sizeof(double);
-        second_sample = (double *)(output_byte_offset + (u32)second_output);
-        first_sample = (double *)(output_byte_offset + (u32)first_output);
-        upper_coefficients = state->coefficients + 16;
-        lower_coefficients = state->coefficients;
-        /* Preserve the actual initialized embedded bases consumed across runtime calls. */
-        do {
-            first_value = first_current[2] * lower_coefficients[0];
-            first_value += first_current[1] * lower_coefficients[8];
-            first_value += first_current[0] * upper_coefficients[0];
-            first_value += first_previous[0] * upper_coefficients[8];
-            second_value = second_current[2] * lower_coefficients[0];
-            second_value += second_current[1] * lower_coefficients[8];
-            second_value += second_current[0] * upper_coefficients[0];
-            second_value += second_previous[0] * upper_coefficients[8];
-            *first_sample++ = first_value;
-            *second_sample++ = second_value;
-            ++upper_coefficients;
-            ++lower_coefficients;
-            ++sample_index;
-            /* The initialized ascending sample number is the real loop-test input. */
-            asm("" : "+r" (sample_index));
-        } while (sample_index <= 7);
-        /* The endpoint address is formed in the post-sample phase. */
-        {
-            s32 endpoint_index = end_index;
-            asm volatile("" : "+r" (endpoint_index));
-            first_output[(endpoint_index - first_index) * 8] = first_points[endpoint_index];
-            second_output[(endpoint_index - first_index) * 8] = second_points[endpoint_index];
+        for (sample = 0; sample <= 7; ++sample) {
+            double first_value = SPLINE(state->first_points);
+            double second_value = SPLINE(state->second_points);
+
+            output = (state->current_index - state->first_index) * 8 + sample;
+            first_output[output] = first_value;
+            second_output[output] = second_value;
         }
-        /* Preserve the actual current index until its post-output increment. */
-        {
-            s32 next_index = current_index;
-            asm volatile("" : "+r" (next_index));
-            current_index = next_index + 1;
-        }
-        state->current_index = current_index;
-        if (current_index >= end_index) {
+        output = (state->end_index - state->first_index) * 8;
+        first_output[output] = state->first_points[state->end_index];
+        second_output[output] = state->second_points[state->end_index];
+        if (++state->current_index >= state->end_index) {
             state->phase = 2;
             return 0;
         }
         break;
+    }
     }
     return 1;
 }

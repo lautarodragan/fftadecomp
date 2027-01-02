@@ -18,3 +18,7 @@
 .thumb_set Split, 0x0802beb1
 .global TemplateCopy
 .thumb_set TemplateCopy, 0x0802c009
+.global gGame
+.set gGame, 0x020020d0
+.global gResources
+.set gResources, 0x0200f440

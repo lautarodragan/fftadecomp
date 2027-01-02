@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5545,
-      "bytes": 1335232
+      "modules": 5548,
+      "bytes": 1336658
     },
     "constrained": {
-      "modules": 10,
-      "bytes": 7134
+      "modules": 7,
+      "bytes": 5708
     },
     "inline_asm": {
       "modules": 48,
@@ -30,13 +30,10 @@
   "not_built_bytes": 376,
   "constrained_sources": [
     "src/battle/abilities/0807d96c.c",
-    "src/engine/resources/dictionary/decode_entry_to_active_buffer.c",
     "src/engine/tasks/080207f4.c",
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
-    "src/unknown/08007c84.c",
     "src/unknown/0800c804.c",
-    "src/unknown/0802c270.c",
     "src/unknown/08085820.c",
     "src/unknown/080a39f8.c"
   ],

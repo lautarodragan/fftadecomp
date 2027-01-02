@@ -1,63 +1,66 @@
-#define ADDRESS_020020D0 0x020020D0
-#define ADDRESS_0200F440 0x0200F440
-
 #include "ffta/unsigned_types.h"
+
+struct StatusUnit {
+    u8 unknown_00[9];
+    u8 level;
+    u8 unknown_0a[16];
+    u16 first_total;
+    u8 unknown_1c[2];
+    u16 second_total;
+    u8 unknown_20[182];
+    u16 points;
+};
+struct StatusView {
+    u8 unknown_00[12];
+    struct StatusUnit *unit;
+    u16 flags;
+};
+struct Game {
+    u8 unknown_00[181];
+    u8 alternate_layout;
+};
+extern struct Game gGame;
+extern u8 *gResources;
 extern void Decimal(u8 *, u32, u32);
 extern void Labeled(u8 *, u32, u32);
 extern void Split(u8 *, u32, u32, u32, u32);
-extern void QueryCounts(u8 *, u8 *, u16 *, u16 *);
-extern void Indicators(u8 *);
+extern void QueryCounts(void *, void *, u16 *, u16 *);
+extern void Indicators(void *);
 extern void TemplateCopy(u32, u32);
 extern void *NextRequest(void);
 extern void QueueCopy32(void *, const void *, void *, u16);
 extern void QueueFill32(void *, u32, void *, u16);
 
-void TaskConstructor45_0002C270(u8 *view)
+void TaskConstructor45_0002C270(struct StatusView *view)
 {
-    register u32 guard_word __asm__("r1") = *(u16 *)(view + 16);
-    u32 guard_mask;
-    u32 suppressed;
     u16 current;
     u16 total;
-    /* Preserve the original halfword-read, masked-left-shift and normalization. */
-    guard_mask = 16;
-    guard_mask = (guard_mask & guard_word) << 16;
-    suppressed = guard_mask >> 16;
-    if (suppressed != 0)
+    u32 second_tile;
+    u16 suppressed = view->flags & 16;
+
+    if (suppressed)
         return;
-    Decimal(view + 1000, *(u16 *)(*(u8 **)(view + 12) + 214), 608);
-    QueryCounts(view, *(u8 **)(view + 12), &current, &total);
-    Labeled(view + 1128, current, 928);
-    Decimal(view + 1192, total, 1216);
-    {
-    u8 *mode_base = (u8 *)ADDRESS_020020D0;
-    /* Preserve the original base-plus-byte-offset phase and literal identity. */
-    __asm__("" : "+r"(mode_base));
-    if (mode_base[181] == 0) {
-        void *request = NextRequest();
-        u8 *context = *(u8 **)ADDRESS_0200F440;
-        QueueCopy32(request, context + 0xBDC, (void *)0x060139C0, 16);
-        {
-            u32 tile_offset = 1024;
-            /* This site's third argument is constructed before its first two. */
-            Decimal(view + 1064, (*(u8 **)(view + 12))[9], tile_offset);
-        }
+    Decimal((u8 *)view + 1000, view->unit->points, 608);
+    QueryCounts(view, view->unit, &current, &total);
+    Labeled((u8 *)view + 1128, current, 928);
+    Decimal((u8 *)view + 1192, total, 1216);
+    /* Set before the branch: a constant whose only use is in another block is
+     * moved to that use, here after the fifth argument's store. */
+    second_tile = 1088;
+    if (gGame.alternate_layout == 0) {
+        u32 tile;
+
+        QueueCopy32(NextRequest(), gResources + 0xBDC, (void *)0x060139C0, 16);
+        tile = 1024;
+        Decimal((u8 *)view + 1064, view->unit->level, tile);
         QueueFill32(NextRequest(), 0, (void *)0x060139A0, 8);
         QueueFill32(NextRequest(), 0, (void *)0x06013AA0, 24);
         QueueFill32(NextRequest(), 0, (void *)0x06013D40, 8);
     } else {
         TemplateCopy(992, 160);
         TemplateCopy(992, 416);
-        Split(view + 1256, *(u16 *)(*(u8 **)(view + 12) + 26), 192, 1024, suppressed);
-        {
-            register u8 *target __asm__("r0") = view + 1384;
-            register u32 value __asm__("r1") = *(u16 *)(*(u8 **)(view + 12) + 30);
-            register u32 first_offset __asm__("r2") = 448;
-            u32 compact = 1;
-            /* Preserve the true fifth argument until its outgoing stack store. */
-            Split(target, value, first_offset, 1088, compact);
-        }
+        Split((u8 *)view + 1256, view->unit->first_total, 192, 1024, 0);
+        Split((u8 *)view + 1384, view->unit->second_total, 448, second_tile, 1);
     }
-    }
-    Indicators(*(u8 **)(view + 12));
+    Indicators(view->unit);
 }
