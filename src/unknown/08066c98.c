@@ -1,6 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed int s32;
 typedef struct NativeLayerWorkspace {u8 unknown00[16];u8 *buffer;} NativeLayerWorkspace;
+struct MenuHead { u8 unknown_00[10]; u16 offset; u8 first; u8 second; u8 third; };
 typedef void (*NativeDescriptorCopyFunction)(u8 *,const u8 *,s32);
 extern NativeDescriptorCopyFunction NativeDescriptorCopy;
 extern u8 NativeMenuAssetScratch[];
@@ -20,8 +21,6 @@ void InitializeNativeDescriptorMenu(u8 *context)
     u8 *descriptor=context+24;
     u8 *window=context+40;
     u8 *asset=NativeMenuAssetScratch;
-    u32 zero_byte;
-    u32 zero_halfword;
     DecodeNativeMenuAsset(asset,NativeMenuAssetBank);
     CopyNativeMenuHalfwords(asset+6272,NativeMenuLayer.buffer+17920,496);
     asset += 5888;
@@ -34,11 +33,10 @@ void InitializeNativeDescriptorMenu(u8 *context)
     BindNativeMenuWindowBuffers(window,context+192);
     ClearNativeMenuWindowText(NativeMenuLayer.buffer+
         (((u32)*(u16 *)(descriptor+14)+256)<<5),104);
-    zero_byte=0;
-    zero_halfword=0;
-    asm("" : "+r"(zero_byte), "+r"(zero_halfword));
-    *(u16 *)(context+10)=zero_halfword;
-    context[14]=zero_byte;
-    context[13]=zero_byte;
-    context[12]=zero_byte;
+    {
+        struct MenuHead *head=(struct MenuHead *)context;
+
+        head->offset=0;
+        head->first=head->second=head->third=0;
+    }
 }

@@ -38,8 +38,8 @@ integrated build are listed in [unmatched C candidates](undone/index.json)
 | Known original code | Modules | Bytes | Share |
 | --- | ---: | ---: | ---: |
 | **Exact, recovered as C (all three rows below)** | 5,603 | 1,349,394 | 99.784% |
-| Plain C: no register pins, barriers or asm statements | 5,481 | 1,306,958 | 96.646% |
-| C with register pins or empty asm barriers | 75 | 35,410 | 2.618% |
+| Plain C: no register pins, barriers or asm statements | 5,485 | 1,307,790 | 96.707% |
+| C with register pins or empty asm barriers | 71 | 34,578 | 2.557% |
 | C mixed with inline asm instructions | 47 | 7,026 | 0.520% |
 | Exact, original library assembly (not counted as C) | 4 | 2,548 | 0.188% |
 | Not built | | 376 | 0.028% |

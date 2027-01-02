@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5481,
-      "bytes": 1306958
+      "modules": 5485,
+      "bytes": 1307790
     },
     "constrained": {
-      "modules": 75,
-      "bytes": 35410
+      "modules": 71,
+      "bytes": 34578
     },
     "inline_asm": {
       "modules": 47,
@@ -59,12 +59,10 @@
     "src/unknown/08007c84.c",
     "src/unknown/0800977c.c",
     "src/unknown/0800c4b4.c",
-    "src/unknown/0800c720.c",
     "src/unknown/0800c804.c",
     "src/unknown/08016e88.c",
     "src/unknown/08022f00.c",
     "src/unknown/08023dbc.c",
-    "src/unknown/080254a0.c",
     "src/unknown/080280f4.c",
     "src/unknown/0802c270.c",
     "src/unknown/080301b0.c",
@@ -73,7 +71,6 @@
     "src/unknown/08038524.c",
     "src/unknown/080503e4.c",
     "src/unknown/08066ad0.c",
-    "src/unknown/08066c98.c",
     "src/unknown/080725b8.c",
     "src/unknown/08074908.c",
     "src/unknown/08074dc4.c",
@@ -83,7 +80,6 @@
     "src/unknown/08087b30.c",
     "src/unknown/0808aaf0.c",
     "src/unknown/0808c630.c",
-    "src/unknown/080922cc.c",
     "src/unknown/0809b6d0.c",
     "src/unknown/080a39f8.c",
     "src/unknown/080a9d18.c",

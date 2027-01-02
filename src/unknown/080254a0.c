@@ -18,7 +18,6 @@ struct SelectionStatus {
 extern struct ActiveSelection *gActiveSelection;
 extern struct SelectionStatus gSelectionStatus;
 
-
 typedef char selection_value_offset[
     ((u32)&((struct ActiveSelection *)0)->selected_value == 20) ? 1 : -1];
 typedef char selection_codes_offset[
@@ -53,16 +52,9 @@ u32 ResolveBattleSelectionValue(void)
     case 8:
     case 13:
     case 14:
-        {
-            u32 selected_value = gActiveSelection->selected_value;
-            /* This original case-owned loaded value has a distinct return phase. */
-            asm("" : "+r"(selected_value));
-            return selected_value;
-        }
+        return gActiveSelection->selected_value;
     case 15:
-        if ((gSelectionStatus.flags & 0x20) == 0)
-            return gActiveSelection->selected_value;
-        return 33;
+        return (gSelectionStatus.flags & 0x20) ? 33 : gActiveSelection->selected_value;
     }
     return 0;
 }

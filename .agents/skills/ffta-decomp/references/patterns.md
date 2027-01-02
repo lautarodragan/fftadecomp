@@ -985,3 +985,8 @@ by struct fields, array indexing, early returns and one complete body per
 - A key shifted left in one local and shifted down inside the compare leaves room for the other operand's load between the two shifts.
 - At `-O0` an assignment in its own block (`{ dma = DMA0; while (...) {} }`, the shape of a wait macro) restarts the reload register choice (0x08000718).
 - A tail kept in a callee-saved register and copied to r0 (`lsr r4; mov r0, r4`): the exceptional case returns early and the main path returns one reused local (0x0813158C).
+- A zero stored to a halfword and to neighbouring bytes uses two registers when the fields are struct members (the byte and halfword constants are separate), one when they are cast offsets (0x08066C98).
+- A step whose outputs are u16 locals passed by address belongs in an inline with its own locals: the inline's frame block is rounded to a word, so the next locals start aligned (0x080922CC).
+- An update chain `low = x & 0xff; store; high = x >> 8; store` with u32 temporaries keeps the mask and the order; direct bitfield stores drop the mask (0x0800C720).
+- `largest = ABS(x)` and `largest = ABS(y)` in the two arms (jump2 merges the tails) gives the allocation that a shared "chosen" local does not (0x0809CAF4).
+- `a = b = 0` for two fields of one record reads the record pointer once; two statements read it twice.

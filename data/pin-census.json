@@ -292,12 +292,6 @@
    "barriers": 1
   },
   {
-   "source": "src/unknown/0800c720.c",
-   "remaining": 15,
-   "pins": 10,
-   "barriers": 5
-  },
-  {
    "source": "src/unknown/0800c804.c",
    "remaining": 29,
    "pins": 23,
@@ -320,12 +314,6 @@
    "remaining": 3,
    "pins": 0,
    "barriers": 3
-  },
-  {
-   "source": "src/unknown/080254a0.c",
-   "remaining": 1,
-   "pins": 0,
-   "barriers": 1
   },
   {
    "source": "src/unknown/080280f4.c",
@@ -374,12 +362,6 @@
    "remaining": 8,
    "pins": 4,
    "barriers": 4
-  },
-  {
-   "source": "src/unknown/08066c98.c",
-   "remaining": 1,
-   "pins": 0,
-   "barriers": 1
   },
   {
    "source": "src/unknown/080725b8.c",
@@ -434,12 +416,6 @@
    "remaining": 1,
    "pins": 0,
    "barriers": 1
-  },
-  {
-   "source": "src/unknown/080922cc.c",
-   "remaining": 4,
-   "pins": 1,
-   "barriers": 3
   },
   {
    "source": "src/unknown/0809b6d0.c",

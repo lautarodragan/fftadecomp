@@ -4806,7 +4806,7 @@
       "original_bytes": 226,
       "kind": "c",
       "source": "src/unknown/0800c720.c",
-      "source_sha256": "a1fc896316e13202ca0d3e296dd5bb1100368cbab3042fde1614b51b703a58d7"
+      "source_sha256": "11e5fd4076af7df429573b7f77f6bb2808219b7d2848ee38f4ce9fcba1eddca5"
     },
     {
       "name": "Buffer55_0000C804",
@@ -13198,7 +13198,7 @@
       "original_bytes": 192,
       "kind": "c",
       "source": "src/unknown/080254a0.c",
-      "source_sha256": "70fb5ed0e059c991cb6327748fa12a291a36608f7a9804cc540209f1f5f6c150"
+      "source_sha256": "6d37a885a55f3370165a4c1a0808d19c0f23c51915eca7f2cc0a8196d4c39925"
     },
     {
       "name": "CoreFrontier_00025560",
@@ -24104,7 +24104,7 @@
       "original_bytes": 220,
       "kind": "c",
       "source": "src/unknown/08066c98.c",
-      "source_sha256": "faa8f8af738c602be042f8ee4b97e36ccc5e2b97a71fb3258d0cb79ce3f78095"
+      "source_sha256": "60b2d0c3ed2fd0e138aedbe7b29a9af6ecf10d897e1700c5f9c3c8dc22ac88c4"
     },
     {
       "name": "func_08066D74",
@@ -28994,7 +28994,7 @@
       "original_bytes": 194,
       "kind": "c",
       "source": "src/unknown/080922cc.c",
-      "source_sha256": "e9ff8d060f948a630865f5a25834bf99ceb26801f35c579db53a10d72727e3c0"
+      "source_sha256": "f769683077a142b7a0730fb7571e1334354af89c54e4dbac45419549c2e71b1c"
     },
     {
       "name": "CoreContinuation_00092390",
@@ -81624,7 +81624,7 @@
     },
     {
       "path": "src/unknown/0800c720.c",
-      "sha256": "a1fc896316e13202ca0d3e296dd5bb1100368cbab3042fde1614b51b703a58d7"
+      "sha256": "11e5fd4076af7df429573b7f77f6bb2808219b7d2848ee38f4ce9fcba1eddca5"
     },
     {
       "path": "src/unknown/0800c804.c",
@@ -83836,7 +83836,7 @@
     },
     {
       "path": "src/unknown/080254a0.c",
-      "sha256": "70fb5ed0e059c991cb6327748fa12a291a36608f7a9804cc540209f1f5f6c150"
+      "sha256": "6d37a885a55f3370165a4c1a0808d19c0f23c51915eca7f2cc0a8196d4c39925"
     },
     {
       "path": "src/unknown/08025560.c",
@@ -86728,7 +86728,7 @@
     },
     {
       "path": "src/unknown/08066c98.c",
-      "sha256": "faa8f8af738c602be042f8ee4b97e36ccc5e2b97a71fb3258d0cb79ce3f78095"
+      "sha256": "60b2d0c3ed2fd0e138aedbe7b29a9af6ecf10d897e1700c5f9c3c8dc22ac88c4"
     },
     {
       "path": "src/unknown/08066d74.c",
@@ -88032,7 +88032,7 @@
     },
     {
       "path": "src/unknown/080922cc.c",
-      "sha256": "e9ff8d060f948a630865f5a25834bf99ceb26801f35c579db53a10d72727e3c0"
+      "sha256": "f769683077a142b7a0730fb7571e1334354af89c54e4dbac45419549c2e71b1c"
     },
     {
       "path": "src/unknown/08092390.c",
