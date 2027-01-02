@@ -1,4 +1,4 @@
-/* 0x08019758 WriteMissionBonusName */
+/* 0x08019758 WriteMissionPlaceName */
 #include "ffta/unsigned_types.h"
 
 typedef struct __attribute__((packed)) {
@@ -31,9 +31,9 @@ extern const u8 *const ContentTextPointers[] __asm__("gJobContentPointers");
 extern u16 CopyText(u8 *output, const u8 *source);
 
 /* Property 60 meaning is unresolved; retain its row-index mapping. */
-u32 WriteMissionBonusName(u8 *output);
+u32 WriteMissionPlaceName(u8 *output);
 
-u32 WriteMissionBonusName(u8 *output)
+u32 WriteMissionPlaceName(u8 *output)
 {
     volatile MissionContentContext *context = MISSION_CONTENT_CONTEXT;
     const u8 *selected_record = context->selected_record;

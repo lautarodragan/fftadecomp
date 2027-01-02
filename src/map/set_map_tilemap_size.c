@@ -20,18 +20,18 @@ typedef struct {
 } State0801E098;
 
 extern State0801E098 gMapView;
-extern u16 data_0836DA94[];
-extern u16 data_0836DA9C[];
-extern u16 data_0836DA8C[];
+extern u16 gTilemapWidths[];
+extern u16 gTilemapHeights[];
+extern u16 gTilemapBytes[];
 
 /* Target 0801E098..0801E0DC: 68 bytes.
  */
 void SetMapTilemapSize(u8 index)
 {
     gMapView.field_04 = index;
-    gMapView.field_08 = data_0836DA94[index];
-    gMapView.field_0A = data_0836DA9C[index];
-    gMapView.field_06 = data_0836DA8C[index];
+    gMapView.field_08 = gTilemapWidths[index];
+    gMapView.field_0A = gTilemapHeights[index];
+    gMapView.field_06 = gTilemapBytes[index];
     gMapView.field_0C = (gMapView.field_08 - 240) >> 1;
     gMapView.field_0E = (gMapView.field_0A - 160) >> 1;
 }

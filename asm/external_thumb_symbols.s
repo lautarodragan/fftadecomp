@@ -6833,9 +6833,9 @@
 .global WriteThreeDigitArgument
 .thumb_set WriteThreeDigitArgument, 0x08019741
 .endif
-.ifndef OMIT_WriteMissionBonusName
-.global WriteMissionBonusName
-.thumb_set WriteMissionBonusName, 0x08019759
+.ifndef OMIT_WriteMissionPlaceName
+.global WriteMissionPlaceName
+.thumb_set WriteMissionPlaceName, 0x08019759
 .endif
 .ifndef OMIT_WriteRewardName
 .global WriteRewardName
@@ -17409,8 +17409,10 @@
 .set data_02004270, 0x02004270
 .global data_02004EB0
 .set data_02004EB0, 0x02004eb0
-.global data_020078B0
-.set data_020078B0, 0x020078b0
+.ifndef OMIT_gMissionVariableText
+.global gMissionVariableText
+.set gMissionVariableText, 0x020078b0
+.endif
 .ifndef OMIT_gMapCells
 .global gMapCells
 .set gMapCells, 0x02007cb0
@@ -17429,8 +17431,10 @@
 .global gMapShake
 .set gMapShake, 0x02008158
 .endif
-.global data_0200815C
-.set data_0200815C, 0x0200815c
+.ifndef OMIT_gMapShakeY
+.global gMapShakeY
+.set gMapShakeY, 0x0200815c
+.endif
 .ifndef OMIT_gRangeOverlay
 .global gRangeOverlay
 .set gRangeOverlay, 0x02008168
@@ -17493,8 +17497,10 @@
 .endif
 .global data_0200D1A0
 .set data_0200D1A0, 0x0200d1a0
-.global data_0200F1D0
-.set data_0200F1D0, 0x0200f1d0
+.ifndef OMIT_gCornerQuery
+.global gCornerQuery
+.set gCornerQuery, 0x0200f1d0
+.endif
 .global data_0200F1D8
 .set data_0200F1D8, 0x0200f1d8
 .global data_0200F23A
@@ -17933,12 +17939,18 @@
 .global gFillBytes
 .set gFillBytes, 0x0836d4c0
 .endif
-.global data_0836D62C
-.set data_0836D62C, 0x0836d62c
-.global data_0836D6E4
-.set data_0836D6E4, 0x0836d6e4
-.global data_0836D768
-.set data_0836D768, 0x0836d768
+.ifndef OMIT_gDialogMarkDurations
+.global gDialogMarkDurations
+.set gDialogMarkDurations, 0x0836d62c
+.endif
+.ifndef OMIT_gWindowLabels
+.global gWindowLabels
+.set gWindowLabels, 0x0836d6e4
+.endif
+.ifndef OMIT_gTextVariables
+.global gTextVariables
+.set gTextVariables, 0x0836d768
+.endif
 .ifndef OMIT_gHelpTextRanges
 .global gHelpTextRanges
 .set gHelpTextRanges, 0x0836da1c
@@ -19035,8 +19047,10 @@
 .global gBackdrops
 .set gBackdrops, 0x08425104
 .endif
-.global data_08433330
-.set data_08433330, 0x08433330
+.ifndef OMIT_gGlyphs
+.global gGlyphs
+.set gGlyphs, 0x08433330
+.endif
 .ifndef OMIT_gGlyphWidths
 .global gGlyphWidths
 .set gGlyphWidths, 0x084966b0
@@ -19087,12 +19101,18 @@
 .set data_08509094, 0x08509094
 .global data_0850939C
 .set data_0850939C, 0x0850939c
-.global data_0851BA52
-.set data_0851BA52, 0x0851ba52
-.global data_0851BA5A
-.set data_0851BA5A, 0x0851ba5a
-.global data_0851BA62
-.set data_0851BA62, 0x0851ba62
+.ifndef OMIT_gListHandImage
+.global gListHandImage
+.set gListHandImage, 0x0851ba52
+.endif
+.ifndef OMIT_gListMarkImage
+.global gListMarkImage
+.set gListMarkImage, 0x0851ba5a
+.endif
+.ifndef OMIT_gScrollArrowImage
+.global gScrollArrowImage
+.set gScrollArrowImage, 0x0851ba62
+.endif
 .global data_0851BA72
 .set data_0851BA72, 0x0851ba72
 .global data_0851BA7A
@@ -19121,8 +19141,10 @@
 .set data_08553E70, 0x08553e70
 .global data_085668B0
 .set data_085668B0, 0x085668b0
-.global data_08569034
-.set data_08569034, 0x08569034
+.ifndef OMIT_gClanTitles
+.global gClanTitles
+.set gClanTitles, 0x08569034
+.endif
 .ifndef OMIT_gMapResources
 .global gMapResources
 .set gMapResources, 0x08569104
@@ -19631,8 +19653,10 @@
 .set data_0836D30C, 0x836d30c
 .global data_0836D480
 .set data_0836D480, 0x836d480
-.global data_0836D634
-.set data_0836D634, 0x836d634
+.ifndef OMIT_gBubbleEndTiles
+.global gBubbleEndTiles
+.set gBubbleEndTiles, 0x836d634
+.endif
 .global data_08391448
 .set data_08391448, 0x8391448
 .global data_08391784
@@ -19889,8 +19913,10 @@
 .set g_table_0854CD54, 0x854cd54
 .global g_table_0854CD7C
 .set g_table_0854CD7C, 0x854cd7c
-.global g_table_085516D0
-.set g_table_085516D0, 0x85516d0
+.ifndef OMIT_gCharacterNames
+.global gCharacterNames
+.set gCharacterNames, 0x85516d0
+.endif
 .global g_table_085567F0
 .set g_table_085567F0, 0x85567f0
 .global g_table_085573F4

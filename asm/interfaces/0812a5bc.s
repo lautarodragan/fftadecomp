@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global PrimaryDefaultNames
-.set PrimaryDefaultNames, 0x085516d0
 .global PrimaryLiveName
 .set PrimaryLiveName, 0x02001f1c
 .global ResetNameReference

@@ -21325,7 +21325,7 @@
       "offset": 101648,
       "padding_bytes": 2,
       "size": 20,
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "binary_sha256": "783e23b28298bbd10692744e67a07bbb06eb1a424e2469bc28d52e64ee5d1bea"
     },
     {
@@ -21350,7 +21350,7 @@
       "offset": 101668,
       "padding_bytes": 2,
       "size": 20,
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "binary_sha256": "83c50535610596ca37ab5900576ae738d8b7d72ba1c4ba148cbdcf173254a162"
     },
     {
@@ -21904,7 +21904,7 @@
       "offset": 103420,
       "padding_bytes": 0,
       "size": 52,
-      "source": "src/text/080193fc.c",
+      "source": "src/text/variables/write_progress_count.c",
       "binary_sha256": "59ce07bb0bb439b9148b18e4b30c7df44405f98340974841a7c49e6c35758f5c"
     },
     {
@@ -21929,7 +21929,7 @@
       "offset": 103472,
       "padding_bytes": 0,
       "size": 78,
-      "source": "src/text/080193fc.c",
+      "source": "src/text/variables/write_progress_count.c",
       "trailing_alignment_bytes": 2,
       "binary_sha256": "b5dea81c3c74e4f6d715cb43c70b91eb7291b190ded7b2f2dba31142de4933cc"
     },
@@ -21980,7 +21980,7 @@
       "offset": 103572,
       "padding_bytes": 2,
       "size": 20,
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "binary_sha256": "53b7893d35987934f7f8d92efde0e4ef272b11e26681e1391cf917a342c7ace5"
     },
     {
@@ -22088,7 +22088,7 @@
       "offset": 103924,
       "padding_bytes": 2,
       "size": 20,
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "binary_sha256": "5193bb5a9f0129b6354428d526729890b2d38feff69185121b6c67a19af2f28c"
     },
     {
@@ -22113,7 +22113,7 @@
       "offset": 103944,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "binary_sha256": "3c89c4067cc010f0a2a15d0d3d0c7bb7e1c476dbb225d26b374922a47f447240",
       "external_exclude_symbols": [
         "WriteOtherClanLevel"
@@ -22169,7 +22169,7 @@
       "offset": 104064,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "binary_sha256": "6fd405d491ba5a0c4843cc4ee8fabc7824594caa83af7b089617613b24fb6788",
       "external_exclude_symbols": [
         "WriteOtherClanJointWins"
@@ -22197,7 +22197,7 @@
       "offset": 104112,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "binary_sha256": "1492e0143325f13861100379f53651888d5abcfe1fb95cf8ba8e1ba5d442da7e",
       "external_exclude_symbols": [
         "WriteOtherClanJointLosses"
@@ -22225,7 +22225,7 @@
       "offset": 104160,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "binary_sha256": "c9890dff40fe88caad1518be92e2f5019712ea26ab8d63b09d5f62987525cda6",
       "external_exclude_symbols": [
         "WriteOtherClanWins"
@@ -22253,7 +22253,7 @@
       "offset": 104208,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "binary_sha256": "02ea70fa1549aa32fc201e51b689208a041439e3e3886dfa1ef9bf809d9fd540",
       "external_exclude_symbols": [
         "WriteOtherClanLosses"
@@ -22295,7 +22295,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "WriteMissionBonusName",
+          "name": "WriteMissionPlaceName",
           "offset": 104280,
           "size": 100
         }
@@ -22304,15 +22304,15 @@
       "kind": "c",
       "literal_bytes": 20,
       "match_policy": "exact",
-      "name": "WriteMissionBonusName",
+      "name": "WriteMissionPlaceName",
       "offset": 104280,
       "padding_bytes": 2,
       "size": 100,
-      "source": "src/text/variables/write_mission_bonus_name.c",
+      "source": "src/text/variables/write_mission_place_name.c",
       "external_symbol_supplement": "asm/interfaces/08019758.s",
       "binary_sha256": "227583b961f5ca476e102bcf72a530443ddb52e03efc712e847908a0567f276b",
       "external_exclude_symbols": [
-        "WriteMissionBonusName"
+        "WriteMissionPlaceName"
       ]
     },
     {
@@ -22914,7 +22914,7 @@
       "offset": 109852,
       "padding_bytes": 4,
       "size": 56,
-      "source": "src/world/maps/0801ad1c.c",
+      "source": "src/map/get_map_buffers.c",
       "binary_sha256": "d0ced86e95f012d7e2e80307c299fad3f0bf9188ce876e88b7e3f06ba0c0ab6c"
     },
     {

@@ -35,12 +35,12 @@ typedef struct {
 } Camera;
 
 extern Camera gMapView;
-extern const u8 data_08149914[];
-extern const u8 data_0814991C[];
+extern const u8 gTilemapSizeBits[];
+extern const u8 gPriorityBits[];
 typedef struct { Layer *v[4]; } Layers;
-extern const Layers data_08149924;
-extern const u16 data_0836DA94[];
-extern const u16 data_0836DA9C[];
+extern const Layers gBackgroundInfos;
+extern const u16 gTilemapWidths[];
+extern const u16 gTilemapHeights[];
 extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void SetBackgroundControl(u16 control, u8 layer);
 extern void SetBackgroundScrollX(s16 offset, u8 layer);
@@ -55,9 +55,9 @@ static inline void place(u8 layer, u8 index, u8 offset, s16 x, s16 y, u32 a, u32
     Layers layers;
     Layer *l;
 
-    memcpy(sizes, data_08149914, sizeof(sizes));
-    memcpy(modes, data_0814991C, sizeof(modes));
-    layers = data_08149924;
+    memcpy(sizes, gTilemapSizeBits, sizeof(sizes));
+    memcpy(modes, gPriorityBits, sizeof(modes));
+    layers = gBackgroundInfos;
     {
     u32 p = GetMapBaseBits(b);
     u32 q = GetTileBaseBits(a);
@@ -70,8 +70,8 @@ static inline void place(u8 layer, u8 index, u8 offset, s16 x, s16 y, u32 a, u32
     SetBackgroundScrollX(x, layer);
     SetBackgroundScrollY(y, layer);
     l = layers.v[layer];
-    l->tile_x = data_0836DA94[index] >> 3;
-    l->tile_y = data_0836DA9C[index] >> 3;
+    l->tile_x = gTilemapWidths[index] >> 3;
+    l->tile_y = gTilemapHeights[index] >> 3;
     l->source_a = a;
     l->source_b = b;
 }

@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/0801B630/0801B630.c; original notices retained, no additional license grant. */
 
 // 0x0801B630..0x0801B6C8: 152 bytes, 140 bytes of Thumb code and four
-// literal words (data_0836DA74, data_0836DA7C, data_0836DA84, gMapView).
+// literal words (gScreenTilemapBytes, gScreenTilemapWidths, gScreenTilemapHeights, gMapView).
 // Builds a 0x30-byte descriptor on the stack and hands it to DrawMapTilemap
 // together with the two tile-map layer buffers.
 
@@ -28,9 +28,9 @@ typedef struct {
 } MapFillTileStateView;
 
 extern MapFillTileStateView gMapView;
-extern u16 MapScreenBlockByteCounts[] __asm__("data_0836DA74");
-extern u16 MapPixelWidths[] __asm__("data_0836DA7C");
-extern u16 MapPixelHeights[] __asm__("data_0836DA84");
+extern u16 gScreenTilemapBytes[];
+extern u16 gScreenTilemapWidths[];
+extern u16 gScreenTilemapHeights[];
 
 extern u16 *GetMapTilemap(u8 layer);
 extern void DrawMapTilemap(MapTilemapRedrawDescriptorView *descriptor, u32 first_screen_block_address, u32 second_screen_block_address, u16 *first_tilemap, u16 *second_tilemap, u32 use_dma);
@@ -43,9 +43,9 @@ void DrawMapTilemapAt(u16 scroll_tile_x, u16 scroll_tile_y, u8 screen_layout_kin
     u16 *first_tilemap;
 
     descriptor.screen_layout_kind = screen_layout_kind;
-    descriptor.screen_block_byte_count = MapScreenBlockByteCounts[screen_layout_kind];
-    descriptor.map_width = MapPixelWidths[screen_layout_kind];
-    descriptor.map_height = MapPixelHeights[screen_layout_kind];
+    descriptor.screen_block_byte_count = gScreenTilemapBytes[screen_layout_kind];
+    descriptor.map_width = gScreenTilemapWidths[screen_layout_kind];
+    descriptor.map_height = gScreenTilemapHeights[screen_layout_kind];
     descriptor.flags_a = 0;
     descriptor.flags_b = 0;
     if (first_screen_block_address == 0)

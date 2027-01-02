@@ -50,7 +50,7 @@ typedef char FlagsOffset[(FIELD_OFFSET(TextContext, flags) == 58) ? 1 : -1];
 typedef char MissionModeOffset[(FIELD_OFFSET(MissionTextContext, mode) == 18) ? 1 : -1];
 typedef char EnabledOffset[(FIELD_OFFSET(MissionTextContext, enabled) == 180) ? 1 : -1];
 
-extern const u8 *gFixedTextPointers[];
+extern const u8 *gDialogTexts[];
 extern MissionTextContext gTextContext;
 extern u8 gEwramTextState[];
 extern const u8 *GetStoryTextBank(u32 code);
@@ -72,7 +72,7 @@ const u8 *SetUpDialogKind(TextContext *output, u32 selector_arg,
     u32 save_choice;
 
     *reset_output = (u32)text;
-    text = gFixedTextPointers[selector];
+    text = gDialogTexts[selector];
     switch (selector) {
     case 1: case 2:
         output->columns = 13;

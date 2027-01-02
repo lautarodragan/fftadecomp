@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CursorGraphic
-.set CursorGraphic, 0x0851ba52
 .global InputState
 .set InputState, 0x03000000
 .global RowWidths

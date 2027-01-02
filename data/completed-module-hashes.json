@@ -4659,7 +4659,7 @@
       "sha256": "96dc5dc95e6c08f808b4fe602d8bd6eef736bb97abcf61e2d4a850d9509fb24e"
     },
     {
-      "name": "WriteMissionBonusName",
+      "name": "WriteMissionPlaceName",
       "rom_offset": 104280,
       "original_bytes": 100,
       "sha256": "227583b961f5ca476e102bcf72a530443ddb52e03efc712e847908a0567f276b"

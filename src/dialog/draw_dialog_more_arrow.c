@@ -21,8 +21,8 @@ typedef struct {
 } State08012FD8;
 
 extern State08012FD8 *gDialog;
-extern const u8 data_0836D60C[];
-extern const u8 data_0851BA6A[];
+extern const u8 gDialogArrowBounce[];
+extern const u8 gDialogArrowImage[];
 
 void DrawFrontSprite(const void *source, s32 first, s32 second, u8 mode,
                   u8 first_flag, u8 second_flag, u8 third_flag, u8 fourth_flag,
@@ -32,11 +32,11 @@ void DrawFrontSprite(const void *source, s32 first, s32 second, u8 mode,
 void DrawDialogMoreArrow(void)
 {
     if (gDialog->flags_3A & 1) {
-        s8 offset = data_0836D60C[gDialog->phase++] + 10;
+        s8 offset = gDialogArrowBounce[gDialog->phase++] + 10;
 
         if (gDialog->flags_0C & 0x20)
             offset -= 4;
-        DrawFrontSprite(data_0851BA6A, gDialog->x,
+        DrawFrontSprite(gDialogArrowImage, gDialog->x,
                      (s8)offset + gDialog->y, 0,
                      0, 0, 0, 0, gDialog->value, 0, 0);
         gDialog->phase &= 0x1F;

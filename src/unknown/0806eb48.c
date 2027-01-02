@@ -25,7 +25,7 @@ typedef struct {
 } Cursor;
 
 extern CursorState *data_0200F428;
-extern const u8 data_0851BA52[];
+extern const u8 gListHandImage[];
 extern void DrawFrontSprite(const void *, s32, s32, u8, u8, u8, u8,
                           u8, u32, u8, u32);
 
@@ -45,7 +45,7 @@ void func_0806EB48(Cursor *cursor)
         frame = 0;
     }
     offset = (cursor->flags & 8) ? 24 : 0;
-    DrawFrontSprite(data_0851BA52, cursor->x + offset + frame,
+    DrawFrontSprite(gListHandImage, cursor->x + offset + frame,
                   cursor->y + cursor->y_offset, 0, 0, 0,
                   (cursor->flags >> 3) & 1, 0, 0, 0, 0);
 }

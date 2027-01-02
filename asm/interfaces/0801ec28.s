@@ -2,5 +2,5 @@
 .thumb
 .global GetMapPriorityAt
 .thumb_set GetMapPriorityAt, 0x0801e711
-.global MapCornerQueryGate
-.set MapCornerQueryGate, 0x0200f1d0
+.global gCornerQuery
+.set gCornerQuery, 0x0200f1d0

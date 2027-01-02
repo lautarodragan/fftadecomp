@@ -6664,18 +6664,18 @@
     {
       "name": "WritePlayerName",
       "entry": "0x08018D10",
-      "source": "src/text/08018d10.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_stored_name.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08018d10.c",
       "previous_source_sha256": "9069d78b3a36f24a1c8a4d31f8f6f246179a75ff369676468fb324b891af8030"
     },
     {
       "name": "WriteClanName",
       "entry": "0x08018D24",
-      "source": "src/text/08018d10.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_stored_name.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08018d10.c",
       "previous_source_sha256": "9069d78b3a36f24a1c8a4d31f8f6f246179a75ff369676468fb324b891af8030"
     },
@@ -6853,18 +6853,18 @@
     {
       "name": "WriteFreedAreaCount",
       "entry": "0x080193FC",
-      "source": "src/text/080193fc.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_progress_count.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/080193fc.c",
       "previous_source_sha256": "67bc80ab7b3af413bf72b03f6ca4b2aef739d9b2610118a9c48e6606a1312c42"
     },
     {
       "name": "WriteMissionCount",
       "entry": "0x08019430",
-      "source": "src/text/080193fc.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_progress_count.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/080193fc.c",
       "previous_source_sha256": "67bc80ab7b3af413bf72b03f6ca4b2aef739d9b2610118a9c48e6606a1312c42"
     },
@@ -6880,9 +6880,9 @@
     {
       "name": "WriteNameArgument",
       "entry": "0x08019494",
-      "source": "src/text/08018d10.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_stored_name.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08018d10.c",
       "previous_source_sha256": "9069d78b3a36f24a1c8a4d31f8f6f246179a75ff369676468fb324b891af8030"
     },
@@ -6916,18 +6916,18 @@
     {
       "name": "WriteOtherClanName",
       "entry": "0x080195F4",
-      "source": "src/text/08018d10.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_stored_name.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08018d10.c",
       "previous_source_sha256": "9069d78b3a36f24a1c8a4d31f8f6f246179a75ff369676468fb324b891af8030"
     },
     {
       "name": "WriteOtherClanLevel",
       "entry": "0x08019608",
-      "source": "src/text/08019608.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_other_clan_number.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019608.c",
       "previous_source_sha256": "5e274b708c93f9848abff3500b4addb75cdbcc60b6b44eccd369efcc294690a7"
     },
@@ -6943,36 +6943,36 @@
     {
       "name": "WriteOtherClanJointWins",
       "entry": "0x08019680",
-      "source": "src/text/08019608.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_other_clan_number.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019608.c",
       "previous_source_sha256": "5e274b708c93f9848abff3500b4addb75cdbcc60b6b44eccd369efcc294690a7"
     },
     {
       "name": "WriteOtherClanJointLosses",
       "entry": "0x080196B0",
-      "source": "src/text/08019608.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_other_clan_number.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019608.c",
       "previous_source_sha256": "5e274b708c93f9848abff3500b4addb75cdbcc60b6b44eccd369efcc294690a7"
     },
     {
       "name": "WriteOtherClanWins",
       "entry": "0x080196E0",
-      "source": "src/text/08019608.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_other_clan_number.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019608.c",
       "previous_source_sha256": "5e274b708c93f9848abff3500b4addb75cdbcc60b6b44eccd369efcc294690a7"
     },
     {
       "name": "WriteOtherClanLosses",
       "entry": "0x08019710",
-      "source": "src/text/08019608.c",
-      "domain": "text",
-      "basis": "existing_declared_component:text",
+      "source": "src/text/variables/write_other_clan_number.c",
+      "domain": "text/variables",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019608.c",
       "previous_source_sha256": "5e274b708c93f9848abff3500b4addb75cdbcc60b6b44eccd369efcc294690a7"
     },
@@ -6986,9 +6986,9 @@
       "previous_source_sha256": "3eecffb1a579f6520f201df7b4b1881e4d422f36e3727786ea518dff383565e8"
     },
     {
-      "name": "WriteMissionBonusName",
+      "name": "WriteMissionPlaceName",
       "entry": "0x08019758",
-      "source": "src/text/variables/write_mission_bonus_name.c",
+      "source": "src/text/variables/write_mission_place_name.c",
       "domain": "text/variables",
       "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/text/08019758.c",
@@ -7177,9 +7177,9 @@
     {
       "name": "SelectMapLayoutBuffers",
       "entry": "0x0801AD1C",
-      "source": "src/world/maps/0801ad1c.c",
-      "domain": "world/maps",
-      "basis": "existing_declared_component:maps",
+      "source": "src/map/get_map_buffers.c",
+      "domain": "map",
+      "basis": "caller_and_sibling_evidence",
       "previous_source": "reconstruction/src/world/maps/0801ad1c.c",
       "previous_source_sha256": "063ca82f34e4cf2720aac1f972f54456ffa4f9a366f4f30b6848a99e722e6ed1"
     },

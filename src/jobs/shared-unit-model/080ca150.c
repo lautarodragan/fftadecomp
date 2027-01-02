@@ -12,7 +12,7 @@ typedef struct {
 } __attribute__((packed)) PackedKey;
 
 extern const u32 g_table_085680DC[];
-extern const u32 g_table_085516D0[];
+extern const u32 gCharacterNames[];
 
 u32 func_080CA150(const PackedKey *key)
 {
@@ -24,7 +24,7 @@ u32 func_080CA150(const PackedKey *key)
             return i;
     }
     for (i = 0; i < 107; i++) {
-        if (g_table_085516D0[i] ==
+        if (gCharacterNames[i] ==
             key->value)
             return i | 0x8000;
     }

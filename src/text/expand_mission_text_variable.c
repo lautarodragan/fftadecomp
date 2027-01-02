@@ -39,7 +39,7 @@ typedef struct {
 extern TextSubstitutionSelectionView gTextContext;
 extern u8 TextSubstitutionRuntimeBytes[] __asm__("g_state_02000000");
 extern const TextSubstitutionCategoryRecordView TextSubstitutionCategoryRecords[] __asm__("g_table_0854CD54");
-extern u8 TextSubstitutionBuffer[] __asm__("data_020078B0");
+extern u8 gMissionVariableText[];
 extern const u8 FixedSubstitutionCodeBank[] __asm__("data_084EF3F4");
 extern const u8 SelectedIdTextBankExtended[] __asm__("data_084AADFC");
 extern const u8 SelectedIdTextBankFirst200[] __asm__("data_084A002C");
@@ -62,8 +62,8 @@ u16 ExpandMissionTextVariable(u8 code)
 
     switch (code) {
     case TEXT_SUBSTITUTION_FIXED_BANK_FIRST_CODE ... TEXT_SUBSTITUTION_FIXED_BANK_LAST_CODE:
-        result = LoadText(TextSubstitutionBuffer, FixedSubstitutionCodeBank,
-                               TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET,
+        result = LoadText(gMissionVariableText, FixedSubstitutionCodeBank,
+                               gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET,
                                (u16)(code - TEXT_SUBSTITUTION_FIXED_BANK_FIRST_CODE), 0, 0);
         break;
 
@@ -83,8 +83,8 @@ u16 ExpandMissionTextVariable(u8 code)
             } else {
                 table = SelectedIdTextBankFirst200;
             }
-            result = LoadText(TextSubstitutionBuffer, table,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, table,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
 
@@ -98,8 +98,8 @@ u16 ExpandMissionTextVariable(u8 code)
 
             if ((gTextContext.current->flags & 0x1C) == 0 && index != 0)
                 index += 4;
-            result = LoadText(TextSubstitutionBuffer, ContextSubstitutionTextBank,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, ContextSubstitutionTextBank,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
 
@@ -118,8 +118,8 @@ u16 ExpandMissionTextVariable(u8 code)
                 else
                     index = 9;
             }
-            result = LoadText(TextSubstitutionBuffer, ContextSubstitutionTextBank,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, ContextSubstitutionTextBank,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
 
@@ -130,8 +130,8 @@ u16 ExpandMissionTextVariable(u8 code)
 
             id = SELECTED_TEXT_MISSION_ID;
             index = ReadMissionPropertyWideSelector(id, 0x12) + 11;
-            result = LoadText(TextSubstitutionBuffer, ContextSubstitutionTextBank,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, ContextSubstitutionTextBank,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
 
@@ -156,8 +156,8 @@ u16 ExpandMissionTextVariable(u8 code)
                 index = 17;
                 break;
             }
-            result = LoadText(TextSubstitutionBuffer, ContextSubstitutionTextBank,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, ContextSubstitutionTextBank,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
 
@@ -178,8 +178,8 @@ u16 ExpandMissionTextVariable(u8 code)
                 result = TEXT_SUBSTITUTION_RESULT_BIAS;
                 break;
             }
-            result = LoadText(TextSubstitutionBuffer, ContextSubstitutionTextBank,
-                                   TextSubstitutionBuffer + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
+            result = LoadText(gMissionVariableText, ContextSubstitutionTextBank,
+                                   gMissionVariableText + TEXT_SUBSTITUTION_SCRATCH_BYTE_OFFSET, index, 0, 0);
         }
         break;
     }

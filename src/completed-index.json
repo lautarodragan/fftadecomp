@@ -3254,7 +3254,7 @@
       "original_bytes": 80,
       "kind": "c",
       "source": "src/game/set_default_names.c",
-      "source_sha256": "4283a85e56face3a64bf3324b8ae5c85a15787e3b65114bb5233c030e85a8d9f"
+      "source_sha256": "01a6162a19948400fec2abe10b43e64122fb731c6da0a3a349df1319b838fb2c"
     },
     {
       "name": "GetStorySceneInfo",
@@ -7061,7 +7061,7 @@
       "original_bytes": 136,
       "kind": "c",
       "source": "src/dialog/draw_dialog_more_arrow.c",
-      "source_sha256": "9810938a4ecfc1a563d487dcdda1bb89b7d6fa6b104744ceaca8128cf3b3a189",
+      "source_sha256": "8f2e735f1ab563197f285e8c5cdfaebb90fc2d32c76e2ce7a5c8c6502ec1ce11",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -7075,7 +7075,7 @@
       "original_bytes": 168,
       "kind": "c",
       "source": "src/dialog/draw_dialog_choice_cursor.c",
-      "source_sha256": "348c8120afbe4e57bab3772f68de8f287fb7278573933d096abe43a326aafaab",
+      "source_sha256": "f2d82a5169e65a8dda979f6142ce7b6ee8f0e4807a054b87550201631cc01c7c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -7206,7 +7206,7 @@
       "original_bytes": 64,
       "kind": "c",
       "source": "src/text/load_glyph.c",
-      "source_sha256": "920ed1ad4e57cfe16f0bd18071e1ca947aa6791ba116e1d946b64de0e314c4c9"
+      "source_sha256": "da4fea3cd4bd6daffaeb59b6f40a021852eee12917d79141ce2c9c392b2438cb"
     },
     {
       "name": "LoadGlyphInColor",
@@ -7298,7 +7298,7 @@
       "original_bytes": 44,
       "kind": "c",
       "source": "src/text/get_text_color.c",
-      "source_sha256": "36d8e02bbb9f352c9c63026861a57877eb9cba3c8c9754c72715ec1c43f43796",
+      "source_sha256": "0a3c34912e0fe49c04a52408bed229afc587b87daf9a1a6baa14ef947214f81a",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -7487,7 +7487,7 @@
       "original_bytes": 636,
       "kind": "c",
       "source": "src/text/expand_mission_text_variable.c",
-      "source_sha256": "1f79e33495b7587ddfeedc8041ebd4d5c633ebcd823e9323f4f210aa261b0d3c",
+      "source_sha256": "2c92d6321c27a940aa8277ac45bbd102879a67f48465a4a4b5fc39d002adbd3e",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -7510,7 +7510,7 @@
       "original_bytes": 346,
       "kind": "c",
       "source": "src/text/expand_compact_text.c",
-      "source_sha256": "9512245a1ce308c480452e4b6c52155324d1d790d7b8ce7c54e41064ffc4471e",
+      "source_sha256": "9a85d550d4d48ffa912fe76a17c311937e21ebf35ad5aa558447cadd55fd16a2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "b787571731c1d91846a29da77a5dae50e217db45",
@@ -7524,7 +7524,7 @@
       "original_bytes": 606,
       "kind": "c",
       "source": "src/text/expand_text.c",
-      "source_sha256": "ca16f2b211054a7159b594e264fe7021c5366d184de8184ad6ebc031736015dc"
+      "source_sha256": "6da002d1ca3e26a6d1fade96c3fecb6c1273a1befd36c0a0b171b2c5a7bc37a3"
     },
     {
       "name": "WriteZeroPaddedNumber",
@@ -7692,7 +7692,7 @@
       "original_bytes": 218,
       "kind": "c",
       "source": "src/text/draw_choice_text.c",
-      "source_sha256": "9422bd041c3700de26109bb0bef4b3947ff6bb009450296911eb13f8b38cdd5a",
+      "source_sha256": "fbe8239f426690f3983a5f5998caa96102f3dbcca53745f349c2a7ca73ed269f",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -7836,7 +7836,7 @@
       "original_bytes": 28,
       "kind": "c",
       "source": "src/text/write_character_name.c",
-      "source_sha256": "821aa08881c8c07e5a95a7d4389968af08cadfd9d80821d7c638d525f353f1f5"
+      "source_sha256": "0b0b415c30a13fbc3da72e7f1fecf05da2ddf401697003f0acaf812b71c7be9b"
     },
     {
       "name": "DrawWindow",
@@ -7887,7 +7887,7 @@
       "original_bytes": 570,
       "kind": "c",
       "source": "src/windows/draw_speech_bubble.c",
-      "source_sha256": "f651fb3340769079f2350f16aa7c4442a5c9dca9a0c8da3fdd9892050b31f792",
+      "source_sha256": "9023325c5b2f3a3b776ffc49fcd4bea7b80490dd9d46d4eab5500e3ec62e4098",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -8371,7 +8371,7 @@
       "original_bytes": 176,
       "kind": "c",
       "source": "src/windows/update_list_cursor.c",
-      "source_sha256": "534a50437f1b2aa7dfec3ba72aca827a506074d1cad24423f2d8a64ad6edda3f"
+      "source_sha256": "04851792e69c4948c26da8150d2f45a6f15988901e0d8cfe6a3725bbe7a5bda8"
     },
     {
       "name": "SetListCursorFlags",
@@ -8407,7 +8407,7 @@
       "original_bytes": 132,
       "kind": "c",
       "source": "src/windows/draw_list_cursor.c",
-      "source_sha256": "8514ad517c76ec53785f36dd707c63ae1cb57d9b33ca83738ae2a3fff88f473d"
+      "source_sha256": "b260edda505f454b58b09fa981ee2a8f593dda6bc25c0863e66fe9e0b28230f2"
     },
     {
       "name": "DrawScrollArrows",
@@ -8416,7 +8416,7 @@
       "original_bytes": 164,
       "kind": "c",
       "source": "src/windows/draw_scroll_arrows.c",
-      "source_sha256": "2d7be55516232d6740fa42917311591edc51d0d872ba69ad3f8d25669a78cc32"
+      "source_sha256": "5ccc9b63e98f1e9d90cc0d06d1e2b9e7528cff9c1be52f74e6a18d6386e4515a"
     },
     {
       "name": "SetCursorSprite",
@@ -8495,7 +8495,7 @@
       "original_bytes": 676,
       "kind": "c",
       "source": "src/dialog/set_up_dialog_kind.c",
-      "source_sha256": "1f265593f573d45976fd256393c481209f68959b3c511a12f5d1c5ed50849de3"
+      "source_sha256": "44b864b12224716b6c6e1f020a182eee7348a3e9ba30bd1979d85d8b0b458cbe"
     },
     {
       "name": "SetUpDialogKindForChange",
@@ -8504,7 +8504,7 @@
       "original_bytes": 368,
       "kind": "c",
       "source": "src/dialog/set_up_dialog_kind_for_change.c",
-      "source_sha256": "ddd94dda2a678fb3e4c281420ed894dc76ca65ae31aa22ee03d9d1c1dfec1283"
+      "source_sha256": "06a2cec9b5233695e75b2fa54bf0572bbf4177563021e70a2d23394dbe127a44"
     },
     {
       "name": "IsSpeechDialog",
@@ -8549,7 +8549,7 @@
       "original_bytes": 12,
       "kind": "c",
       "source": "src/windows/get_window_label.c",
-      "source_sha256": "41fba279817093e32e3771f6f1e52c085853dfbd1599595346722c592bb8ab70"
+      "source_sha256": "78d556ed5ac0eb9f50c0affb2e992a0beac0dc1fc9ccbf8623eb2cb05cad6cb7"
     },
     {
       "name": "LoadWindowLabelTiles",
@@ -8558,7 +8558,7 @@
       "original_bytes": 148,
       "kind": "c",
       "source": "src/windows/load_window_label_tiles.c",
-      "source_sha256": "fcac17b61fe9bcb3cbfd814540d5d3c5d49026d7c9c01551b6efa32bd1af522b",
+      "source_sha256": "f530e379a704d48df40300d87b9ce072a205b96b7153d71287e4652ec95800de",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -8719,7 +8719,7 @@
       "original_bytes": 36,
       "kind": "c",
       "source": "src/text/write_text_variable.c",
-      "source_sha256": "ebcf0630adb376a8b5b04f31770cdb51d2f4fd75ef6bdacbce5528b73ead4eea",
+      "source_sha256": "f7e6a8b0c0ac5101a3f25109e0182106eb0a0872a00ad81adef9647a8ac1b64d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -8732,7 +8732,7 @@
       "rom_offset": 101648,
       "original_bytes": 20,
       "kind": "c",
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "source_sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
     },
     {
@@ -8741,7 +8741,7 @@
       "rom_offset": 101668,
       "original_bytes": 20,
       "kind": "c",
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "source_sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
     },
     {
@@ -8936,7 +8936,7 @@
       "original_bytes": 52,
       "kind": "c",
       "source": "src/text/variables/write_clan_title.c",
-      "source_sha256": "34ac6971aead75220c289af93013ce5d52749c2f4f63dc21a305c5644d95fbf1",
+      "source_sha256": "104be81913bfc94084b6481394f2ea4f101c1aa79b00060496ebba0c6286a6e6",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -8986,7 +8986,7 @@
       "rom_offset": 103420,
       "original_bytes": 52,
       "kind": "c",
-      "source": "src/text/080193fc.c",
+      "source": "src/text/variables/write_progress_count.c",
       "source_sha256": "3f838dd7a46bfb4912d83dc4de1c4e4783d321a9193e363fbdd92a3eca2cab7f"
     },
     {
@@ -8995,7 +8995,7 @@
       "rom_offset": 103472,
       "original_bytes": 78,
       "kind": "c",
-      "source": "src/text/080193fc.c",
+      "source": "src/text/variables/write_progress_count.c",
       "source_sha256": "3f838dd7a46bfb4912d83dc4de1c4e4783d321a9193e363fbdd92a3eca2cab7f"
     },
     {
@@ -9013,7 +9013,7 @@
       "rom_offset": 103572,
       "original_bytes": 20,
       "kind": "c",
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "source_sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
     },
     {
@@ -9059,7 +9059,7 @@
       "rom_offset": 103924,
       "original_bytes": 20,
       "kind": "c",
-      "source": "src/text/08018d10.c",
+      "source": "src/text/variables/write_stored_name.c",
       "source_sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
     },
     {
@@ -9068,7 +9068,7 @@
       "rom_offset": 103944,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "source_sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
     },
     {
@@ -9091,7 +9091,7 @@
       "rom_offset": 104064,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "source_sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
     },
     {
@@ -9100,7 +9100,7 @@
       "rom_offset": 104112,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "source_sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
     },
     {
@@ -9109,7 +9109,7 @@
       "rom_offset": 104160,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "source_sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
     },
     {
@@ -9118,7 +9118,7 @@
       "rom_offset": 104208,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/text/08019608.c",
+      "source": "src/text/variables/write_other_clan_number.c",
       "source_sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
     },
     {
@@ -9131,13 +9131,13 @@
       "source_sha256": "fd9bd0867cb336f7dbcdff9233bb8a05b25d23e943e49e20a14290026493d9bc"
     },
     {
-      "name": "WriteMissionBonusName",
+      "name": "WriteMissionPlaceName",
       "entry": "0x08019758",
       "rom_offset": 104280,
       "original_bytes": 100,
       "kind": "c",
-      "source": "src/text/variables/write_mission_bonus_name.c",
-      "source_sha256": "ae60a6572b51b77ea8116cd0d5980d3f875a89c1226c72fd76ed303bd905734e"
+      "source": "src/text/variables/write_mission_place_name.c",
+      "source_sha256": "d178b4a1003c68e7e0bb7da0d757bc8ad8f361e7fa5a8fd22846b6fc954c3e8e"
     },
     {
       "name": "WriteRewardName",
@@ -9374,7 +9374,7 @@
       "original_bytes": 1888,
       "kind": "c",
       "source": "src/map/update_map.c",
-      "source_sha256": "3a3be225882546b5c2598b63b1da4d1a35fb10db1c5de33709d07b1ca74386a9",
+      "source_sha256": "4f641ea82b19d950918730325b1b220dd1481db5819ed20877feeca7d8f42520",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -9401,7 +9401,7 @@
       "rom_offset": 109852,
       "original_bytes": 56,
       "kind": "c",
-      "source": "src/world/maps/0801ad1c.c",
+      "source": "src/map/get_map_buffers.c",
       "source_sha256": "fc9f1bdfc787af8945bd7ec835562a7872ba387d745db2fdee426cd7a3ee01e8"
     },
     {
@@ -9599,7 +9599,7 @@
       "original_bytes": 152,
       "kind": "c",
       "source": "src/map/draw_map_tilemap_at.c",
-      "source_sha256": "f368800d6937a127cb6cc8923594bb709759b208598291e17b3778fef99ccc8e",
+      "source_sha256": "25bbc1dcf5f3aefa64c2cebd96ec8bb09a7ff1555d3cbdba939316f2613c75b6",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -10128,7 +10128,7 @@
       "original_bytes": 164,
       "kind": "c",
       "source": "src/map/range/update_range_overlay.c",
-      "source_sha256": "e83e5f4487b1aaecb9f7fc9772fdd1375a971bbb9eeaf52a75e4c0901f65fb43",
+      "source_sha256": "5e779d6296d7d4e619b3dbff801364404dc54fb9905f01eefadfceb67532886a",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10510,7 +10510,7 @@
       "original_bytes": 108,
       "kind": "c",
       "source": "src/map/camera/start_map_shake.c",
-      "source_sha256": "5a80d942c10b2feb36d031f2189f0ad0d96407862097a06c096801c283c67f48",
+      "source_sha256": "d5434d6f7ab55cf82c3739b1e2329441f6c2e9a25bda405b6241982b2d4f02c2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -10539,7 +10539,7 @@
       "original_bytes": 260,
       "kind": "c",
       "source": "src/map/camera/update_map_shake.c",
-      "source_sha256": "12c5e9f90ac71a3fee1c3764a8e8bcb96a5f3dee7f57722950c7e0b841b9d971",
+      "source_sha256": "46c49dec2774ce41fe1607d36599808afb72ba0a0edbd64242a937bb5a553666",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -10567,7 +10567,7 @@
       "original_bytes": 92,
       "kind": "c",
       "source": "src/map/camera/change_map_shake.c",
-      "source_sha256": "9b1b2ed07cf6cc7d1c32411d35452a89356e8b329a664ce9d383742c53a05d49",
+      "source_sha256": "bf82f59f36ddb5bba353d112067a31c30aae90fa55d0c79f36badf1ff18fc067",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10581,7 +10581,7 @@
       "original_bytes": 96,
       "kind": "c",
       "source": "src/map/camera/get_map_shake.c",
-      "source_sha256": "767242c433da9fcdee31140e0230a099a333d9dce9f5665bcff4190e9f994df8",
+      "source_sha256": "8210e26812d3073d62172180bd516818b5354d5503cfce5952cf534961ae07a7",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10595,7 +10595,7 @@
       "original_bytes": 68,
       "kind": "c",
       "source": "src/map/set_map_tilemap_size.c",
-      "source_sha256": "5d106d95b37cc3a4536d539811a26a7d1c50704adb89b6348021aa9c8318569f",
+      "source_sha256": "4954d5da9ac2c714cf62bc815c0134b997f3cb9c6e8484f167d69f547126d123",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10665,7 +10665,7 @@
       "original_bytes": 436,
       "kind": "c",
       "source": "src/map/show_map_layers.c",
-      "source_sha256": "0aeab057644dd84fc21d7d0e2daa9bad458d3e0b363f423da01ab6bfddae1dbb",
+      "source_sha256": "c2a5a5284afb474441b3e1cca6e20114137524b5b81be6ba8b9e03951e856cee",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10679,7 +10679,7 @@
       "original_bytes": 244,
       "kind": "c",
       "source": "src/graphics/set_up_background.c",
-      "source_sha256": "39c2e8174b5a9165e880eaad9dac3f1d7c60cca173172d37491dd22642f07d8c",
+      "source_sha256": "18ffc9d757881c708c79e6879fbd6da2477e280f281578e34219f894865fa04b",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -10963,7 +10963,7 @@
       "original_bytes": 578,
       "kind": "c",
       "source": "src/map/priority/get_map_priority_at.c",
-      "source_sha256": "6f4eb7eedb1fc45e9e6ae1cd5e0a648417658684fe7570ebc65a66762a5b8940",
+      "source_sha256": "a03faed7d3b4049136247b851e3e526bdc995cb0a4a55f7715ba4955f3aeb9fb",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -10977,7 +10977,7 @@
       "original_bytes": 724,
       "kind": "c",
       "source": "src/map/priority/get_sprite_part_priority.c",
-      "source_sha256": "023fd69fdea06cbea5be89dd1d8551568a2418783ff4d7b4c270976427cb8ad1",
+      "source_sha256": "24710f69c6b2decf5e7add665787a4a4f59dafbf21260678d030f36029d817d9",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
@@ -10991,7 +10991,7 @@
       "original_bytes": 80,
       "kind": "c",
       "source": "src/map/priority/get_corner_priority.c",
-      "source_sha256": "1390f72e8e50eba9e69e3903980df417585cf2698a415c06cf62c9529f9212d2"
+      "source_sha256": "2b436cc1a4cbd335dbb1786d34cecd9e802d1d1d1f65f9e0e6766c05f8854b7b"
     },
     {
       "name": "GetSpritePriorities",
@@ -11135,7 +11135,7 @@
       "original_bytes": 1706,
       "kind": "c",
       "source": "src/map/update_map_change.c",
-      "source_sha256": "b7ee95fcf789833e485a8df0da7c61229abfe31831273d3ad885001ddc4553f5",
+      "source_sha256": "026e43c1a7ff937e3cf4bfa4c2016c69df747161784fd700433eab60cabe36ca",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -25049,7 +25049,7 @@
       "original_bytes": 176,
       "kind": "c",
       "source": "src/unknown/0806eb48.c",
-      "source_sha256": "5a9153437c302e6481f92f643472faea9496e6bc2ecca963362476209911767d",
+      "source_sha256": "972621feef880f37a67ba513c62cc5c22eea3ebea94d8ef7cd3019b58b0ab036",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -26508,7 +26508,7 @@
       "original_bytes": 276,
       "kind": "c",
       "source": "src/unknown/08081078.c",
-      "source_sha256": "8db627037f75c40cace3bc84ef59284aabc581e079240400cd32e3c6cc2663c1",
+      "source_sha256": "db299f342f198abe85f77d62e4139169e558b902eccea3fb5f52f6f57929d6e1",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -26522,7 +26522,7 @@
       "original_bytes": 348,
       "kind": "c",
       "source": "src/unknown/0808118c.c",
-      "source_sha256": "71ede3ce34f1bcabf3b1a1777d9eb758736ae39fdab8171b033d31e422579203",
+      "source_sha256": "f9fb7f75f643b90c87d29c4790d9216a7511a81192e07f23af1a2524fad33278",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -36905,7 +36905,7 @@
       "original_bytes": 1352,
       "kind": "c",
       "source": "src/jobs/shared-unit-model/080c9644.c",
-      "source_sha256": "c8fc90020c25e2c7c7d5d9b3c0e7d3409a9f0107e4bbe256a18e073d17d2ab66",
+      "source_sha256": "6e0a16a49fa620af19af1a9edcaa6f0e904ee5b3e2ece8e39a8e64ae6b594a69",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -36975,7 +36975,7 @@
       "original_bytes": 60,
       "kind": "c",
       "source": "src/unknown/080ca0bc.c",
-      "source_sha256": "999f9fedd4cec0d6614b6a00f76243a068143ab1bec4538b49615d0501050b06",
+      "source_sha256": "38cb31bc3d38674f732c28f4978cd01b5a3e7092389efd57129e6a5914f1f22c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -36989,7 +36989,7 @@
       "original_bytes": 88,
       "kind": "c",
       "source": "src/unknown/080ca0f8.c",
-      "source_sha256": "7835cd95e31533a19a4b484693dbed9a0ae3beefbdae852f27645347adb26cc9",
+      "source_sha256": "f6d56e48cec493a76aa118382ccfbe18a62f4c416a3a77b53e4d7835a2562e92",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -37003,7 +37003,7 @@
       "original_bytes": 108,
       "kind": "c",
       "source": "src/jobs/shared-unit-model/080ca150.c",
-      "source_sha256": "77852a30000fb15c4c8f1c5a9e544cf8f86ae168af54193eca8f2d6a1d88da87",
+      "source_sha256": "ffe0e038b2098408c83aa9947b6400d8105365228c9e672b0488336dd76712f5",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -37026,7 +37026,7 @@
       "original_bytes": 60,
       "kind": "c",
       "source": "src/jobs/080ca1f0.c",
-      "source_sha256": "fd15acb5b1ef24dcbb23a6c34887aa669068bc6c40f422c7c065511c7156aefd",
+      "source_sha256": "a853487b3fbab4f26129f2eacff3234ab4d94d3c972e5c80f2f4728bdf85a38a",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -39847,7 +39847,7 @@
       "original_bytes": 1462,
       "kind": "c",
       "source": "src/unknown/080d241c.c",
-      "source_sha256": "652bb0b90a91326d66559232d4987d548e73df0e387761a7b8deee814bfe8f40",
+      "source_sha256": "20b24f213fb17efd744bc9f7417bb976262a45ac05ba36e2e271cae7e29f9d63",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -53208,7 +53208,7 @@
       "original_bytes": 92,
       "kind": "c",
       "source": "src/story/scenes/clear_scene_layer.c",
-      "source_sha256": "5a439d90a9870e567b625e18c45d1037808212f9b844289d1c6667a8324ed552",
+      "source_sha256": "64ca40436de520b59bb4ebef629d21609a392af39350d4ff3c220371159c91fb",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -53933,7 +53933,7 @@
       "original_bytes": 602,
       "kind": "c",
       "source": "src/menus/name-entry/update_name_question.c",
-      "source_sha256": "7ce730c6534088752ff84c858c67924b4c2239cf33c6a4ce33658105fb42576b",
+      "source_sha256": "febfe39e2a1d9cc62091b879f80085f82116ace6f55140f45e28036c4378c9fd",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -53966,7 +53966,7 @@
       "original_bytes": 428,
       "kind": "c",
       "source": "src/menus/name-entry/move_name_cursor.c",
-      "source_sha256": "964aa1187193b228bf8871326d2a88cde3e435b6289ae2106d2ec6ae97b98574",
+      "source_sha256": "0775bc47d164d3295f23d12a16be036108cd69b8014d8319327255cfca6c8daa",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -54208,7 +54208,7 @@
       "original_bytes": 52,
       "kind": "c",
       "source": "src/menus/name-entry/draw_name_caret.c",
-      "source_sha256": "98598f78dcfcf15a99bd711b92438c8891bb1dddc813ff604f43bcdaf09494e7"
+      "source_sha256": "e0cc3e356c0a99d5c34ca57da7565cd45a0e7287b9e568144c75355ab2b3f724"
     },
     {
       "name": "GetKeyboardLetter",
@@ -62832,7 +62832,7 @@
   "files": [
     {
       "path": "asm/external_thumb_symbols.s",
-      "sha256": "4e35ed307f47f6df9246631cad9f7b7a1c8cdb333beb92539f2351ad9c6bda56"
+      "sha256": "12b8203dfed09dd33cfd36dcd71c630509b649086ce43a7196f5c8e74d42dab0"
     },
     {
       "path": "asm/interfaces/080000c0.s",
@@ -63196,7 +63196,7 @@
     },
     {
       "path": "asm/interfaces/080099c4.s",
-      "sha256": "06b76cadc55ad22a07270d07686b4b7033087af08577713c81012b596eceb8dd"
+      "sha256": "244dd5b80a378d4781d5678dc9f54d4cd82dde0ad456c52313c718f1bc345a7b"
     },
     {
       "path": "asm/interfaces/08009a14.s",
@@ -63524,7 +63524,7 @@
     },
     {
       "path": "asm/interfaces/08012fd8.s",
-      "sha256": "673d30caf0ded381f96058e0a8a734ce14ea4caa0444ba68b0b3284189776861"
+      "sha256": "918fb3dcde15f7e37b871ca0e1331ab5684dc61dd0480ef8ff95c2090dc571bc"
     },
     {
       "path": "asm/interfaces/08013108.s",
@@ -63564,7 +63564,7 @@
     },
     {
       "path": "asm/interfaces/0801344c.s",
-      "sha256": "4ae063ffbf168ac16cf17abe1730031dc67c3738a85788ea87d71f9bf44afbe7"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/0801360c.s",
@@ -63572,7 +63572,7 @@
     },
     {
       "path": "asm/interfaces/08013794.s",
-      "sha256": "c371d1765b3a48a9d017ecfcba7cecaf6ff9c1272fdffe7a923d02596e8e8078"
+      "sha256": "e1d72065b3dfa8e6a1aa8b71ef26039d4a61a0ade69629c103a1f1f4b7e818bd"
     },
     {
       "path": "asm/interfaces/08013a88.s",
@@ -63600,7 +63600,7 @@
     },
     {
       "path": "asm/interfaces/0801407c.s",
-      "sha256": "8b1489b558081c95d32e902d0efd2645373c63464a7f47960448369ce2adba69"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/080142dc.s",
@@ -63616,7 +63616,7 @@
     },
     {
       "path": "asm/interfaces/080153fc.s",
-      "sha256": "9287123d00e4b692ed5e49bfd53c5621946acc7661a299814453b9b0d8bacbf9"
+      "sha256": "b47450a3f539e6087816f10aa9d457e56d93acd6d43df52bf7cb6b04a01a1119"
     },
     {
       "path": "asm/interfaces/080154d8.s",
@@ -63644,7 +63644,7 @@
     },
     {
       "path": "asm/interfaces/0801624c.s",
-      "sha256": "d231914583fe275007dca95fcbe1ddd7e0c7d6f203d7ba207079fd84cd5977fd"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08016e4c.s",
@@ -63696,7 +63696,7 @@
     },
     {
       "path": "asm/interfaces/08017c68.s",
-      "sha256": "5051527747140db2be8b2b1c439e06bcaddfd404494338a93f221df16bf29509"
+      "sha256": "5aeb1d7c715731050d2beb22fd54914a37b44f02f7fa0fd63d2da879003c7b38"
     },
     {
       "path": "asm/interfaces/08017d18.s",
@@ -63712,11 +63712,11 @@
     },
     {
       "path": "asm/interfaces/08017e80.s",
-      "sha256": "f074f354ce26622d33b0ba11426f2deea1b54a02eea220f8a1eba3c520604f29"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08017f04.s",
-      "sha256": "cb3190e27fc7b8ca5917276663a0c8fe680731dca7d66899bea72ee306310917"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08017fe8.s",
@@ -63724,11 +63724,11 @@
     },
     {
       "path": "asm/interfaces/08018028.s",
-      "sha256": "bdacc52a1aa4f2fbff6edb60464cf2b5d95d64e247e3e8670243d9f4cb871134"
+      "sha256": "46ac052c2a66476710b57a197c82ee77bc029f6d7f4e160e80d3019d0860b4d7"
     },
     {
       "path": "asm/interfaces/080182cc.s",
-      "sha256": "b0885836d97e6c4095ee5db43179df81e3cdd3dab9cb72f6e9ca15dd2f1b2f4b"
+      "sha256": "8935468c0571c0edb9ed94117684184506194203c278ca83d400ccecb6a0d042"
     },
     {
       "path": "asm/interfaces/08018484.s",
@@ -63736,11 +63736,11 @@
     },
     {
       "path": "asm/interfaces/08018518.s",
-      "sha256": "682e3a7869692417468357ca9cbc5df65658f33a2d84a58b187cbb46d412e45a"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08018524.s",
-      "sha256": "c9ec15870f0408d4fca593c68c5c8f1b8f75deb1b94c0316dc732eb0c8e069c2"
+      "sha256": "e8ce728d815eb97eaa485dd35b2c35184226e6a73d002189b928703ba36e706e"
     },
     {
       "path": "asm/interfaces/080185b8.s",
@@ -63816,7 +63816,7 @@
     },
     {
       "path": "asm/interfaces/0801a518.s",
-      "sha256": "a48ea40295265946c4626e21a719e50d97803afbc475c6279802f8f6478fb560"
+      "sha256": "16a0832f3ddb923f4428eb2fdc965d9151bc84710d2d5fd52f6938dc9174dde9"
     },
     {
       "path": "asm/interfaces/0801aecc.s",
@@ -63824,7 +63824,7 @@
     },
     {
       "path": "asm/interfaces/0801b630.s",
-      "sha256": "fa7249880e781a4ae3ed1fce4b6bae1370d6402309a4cf31b7986db7773daa8a"
+      "sha256": "3643c8706e5f7883d2690816355c46379c7a8c5aa8daec45380ee553a165ef8b"
     },
     {
       "path": "asm/interfaces/0801b878.s",
@@ -63872,7 +63872,7 @@
     },
     {
       "path": "asm/interfaces/0801ce6c.s",
-      "sha256": "09c3c58bf7867a98bbc313d1a141d492befae03655a479814d6df917a3e4e598"
+      "sha256": "0e350e7e87297f08df031082bf55686c9c6c14d67480b5fc788c4e29f5d34390"
     },
     {
       "path": "asm/interfaces/0801d130.s",
@@ -63904,7 +63904,7 @@
     },
     {
       "path": "asm/interfaces/0801e098.s",
-      "sha256": "1735575463614890a6e39f4ab098b9d94a2ce0f0ac7c9ce4aa5e034f627e1252"
+      "sha256": "18ba17f22af33ab7e0a483b98c8c7339495e8485ee7f87037a55c4a933e41fc5"
     },
     {
       "path": "asm/interfaces/0801e204.s",
@@ -63912,11 +63912,11 @@
     },
     {
       "path": "asm/interfaces/0801e2a4.s",
-      "sha256": "3ae68d9a52d5cb2b214e8f180bdbd2af4b95074a38eae7b4f5ee59d63e4542a3"
+      "sha256": "a0b299c174a92ea8a3d273c3f5636f03fe83fdf01804077c5b23643ccdabea64"
     },
     {
       "path": "asm/interfaces/0801e458.s",
-      "sha256": "3ae68d9a52d5cb2b214e8f180bdbd2af4b95074a38eae7b4f5ee59d63e4542a3"
+      "sha256": "a0b299c174a92ea8a3d273c3f5636f03fe83fdf01804077c5b23643ccdabea64"
     },
     {
       "path": "asm/interfaces/0801e5e0.s",
@@ -63940,15 +63940,15 @@
     },
     {
       "path": "asm/interfaces/0801e710.s",
-      "sha256": "afd216458da3918d8a638d4f93f5bb90dd7db6518ddc7bc70728ffd01255172f"
+      "sha256": "efde6e4d47ca281c05e85beb53bde6f8bb2722252c3adcce04207d1ffe7681c8"
     },
     {
       "path": "asm/interfaces/0801e954.s",
-      "sha256": "a0f4ccbefc9e79a62c1534819a3e2e49202e40ce3906465d4b3290ec1189be85"
+      "sha256": "113b3a4d82a2ee69e61e4211b15deca2115e82a5a3a0f1fd715c517524562c58"
     },
     {
       "path": "asm/interfaces/0801ec28.s",
-      "sha256": "d53c1b48c204f32e95c1e544cbc93518e6ca9fa3c513e3aa5e2d3834a30ef800"
+      "sha256": "771921ca69e4ce68e9148821a5b473b3a909c1741e69fd9052ddeba7b07d63d2"
     },
     {
       "path": "asm/interfaces/0801ec78.s",
@@ -63964,7 +63964,7 @@
     },
     {
       "path": "asm/interfaces/0801f80c.s",
-      "sha256": "63c11dbe145fc97ecdf4a03a98b95655a172a6e50ca3f26882a10eb65dd8885e"
+      "sha256": "ec95b51d6022f1cb205cf587b556dcb0b6bf64c32244a0d00a696904016db03f"
     },
     {
       "path": "asm/interfaces/0801feb8.s",
@@ -69372,7 +69372,7 @@
     },
     {
       "path": "asm/interfaces/080d241c.s",
-      "sha256": "98af4e072a8bb0c4cd7e3865294eddbe933dd522bbfb5282b581325c75c2f849"
+      "sha256": "79e367767c11c2a4d0a716b1babd002df0e052c13596205163ba835105117f36"
     },
     {
       "path": "asm/interfaces/080d29d4.s",
@@ -72120,7 +72120,7 @@
     },
     {
       "path": "asm/interfaces/08125938.s",
-      "sha256": "09c3c58bf7867a98bbc313d1a141d492befae03655a479814d6df917a3e4e598"
+      "sha256": "0e350e7e87297f08df031082bf55686c9c6c14d67480b5fc788c4e29f5d34390"
     },
     {
       "path": "asm/interfaces/08125994.s",
@@ -72336,11 +72336,11 @@
     },
     {
       "path": "asm/interfaces/0812a5bc.s",
-      "sha256": "7422af2b834d991941fd0d7300da6f0e1a3063488631d92904131f5510096ab9"
+      "sha256": "f2272afb1494533f172941c102215935531aeb52ee7a7c2ab1652c28fad95e6c"
     },
     {
       "path": "asm/interfaces/0812a91c.s",
-      "sha256": "02c7ad81b24e0bb717a0d1729bfd23da1d68bc61a5e3785e10bed73a643571ef"
+      "sha256": "96e4f5df6c5075f80ae41bdf57c1643e321d0f08fabe0386dc9b332aeb80ed7b"
     },
     {
       "path": "asm/interfaces/0812aac8.s",
@@ -72392,7 +72392,7 @@
     },
     {
       "path": "asm/interfaces/0812b504.s",
-      "sha256": "2177f71b64f94273b6c3463fa093f65b0e4d595cde874245ea36831338ad4494"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/0812b59c.s",
@@ -73772,7 +73772,7 @@
     },
     {
       "path": "config/symbols.ld",
-      "sha256": "1d6f998dbe210ed6571fcf80fab900d69d4a9fc4c3fcce5c20ef72f4383a897a"
+      "sha256": "de1532b7affeec9b5f79b9e3a83f24b0225cea8b4ad2a620f33d08989af4d8aa"
     },
     {
       "path": "include/abi/battle/modified_battle_amount.h",
@@ -77048,11 +77048,11 @@
     },
     {
       "path": "src/dialog/draw_dialog_choice_cursor.c",
-      "sha256": "348c8120afbe4e57bab3772f68de8f287fb7278573933d096abe43a326aafaab"
+      "sha256": "f2d82a5169e65a8dda979f6142ce7b6ee8f0e4807a054b87550201631cc01c7c"
     },
     {
       "path": "src/dialog/draw_dialog_more_arrow.c",
-      "sha256": "9810938a4ecfc1a563d487dcdda1bb89b7d6fa6b104744ceaca8128cf3b3a189"
+      "sha256": "8f2e735f1ab563197f285e8c5cdfaebb90fc2d32c76e2ce7a5c8c6502ec1ce11"
     },
     {
       "path": "src/dialog/draw_dialog_portrait.c",
@@ -77168,11 +77168,11 @@
     },
     {
       "path": "src/dialog/set_up_dialog_kind.c",
-      "sha256": "1f265593f573d45976fd256393c481209f68959b3c511a12f5d1c5ed50849de3"
+      "sha256": "44b864b12224716b6c6e1f020a182eee7348a3e9ba30bd1979d85d8b0b458cbe"
     },
     {
       "path": "src/dialog/set_up_dialog_kind_for_change.c",
-      "sha256": "ddd94dda2a678fb3e4c281420ed894dc76ca65ae31aa22ee03d9d1c1dfec1283"
+      "sha256": "06a2cec9b5233695e75b2fa54bf0572bbf4177563021e70a2d23394dbe127a44"
     },
     {
       "path": "src/dialog/show_previous_dialog_page.c",
@@ -78164,7 +78164,7 @@
     },
     {
       "path": "src/game/set_default_names.c",
-      "sha256": "4283a85e56face3a64bf3324b8ae5c85a15787e3b65114bb5233c030e85a8d9f"
+      "sha256": "01a6162a19948400fec2abe10b43e64122fb731c6da0a3a349df1319b838fb2c"
     },
     {
       "path": "src/graphics/0800de70.c",
@@ -78880,7 +78880,7 @@
     },
     {
       "path": "src/graphics/set_up_background.c",
-      "sha256": "39c2e8174b5a9165e880eaad9dac3f1d7c60cca173172d37491dd22642f07d8c"
+      "sha256": "18ffc9d757881c708c79e6879fbd6da2477e280f281578e34219f894865fa04b"
     },
     {
       "path": "src/graphics/sprites/append_sprite_parts.c",
@@ -79836,7 +79836,7 @@
     },
     {
       "path": "src/jobs/080ca1f0.c",
-      "sha256": "fd15acb5b1ef24dcbb23a6c34887aa669068bc6c40f422c7c065511c7156aefd"
+      "sha256": "a853487b3fbab4f26129f2eacff3234ab4d94d3c972e5c80f2f4728bdf85a38a"
     },
     {
       "path": "src/jobs/080ca268.c",
@@ -79956,11 +79956,11 @@
     },
     {
       "path": "src/jobs/shared-unit-model/080c9644.c",
-      "sha256": "c8fc90020c25e2c7c7d5d9b3c0e7d3409a9f0107e4bbe256a18e073d17d2ab66"
+      "sha256": "6e0a16a49fa620af19af1a9edcaa6f0e904ee5b3e2ece8e39a8e64ae6b594a69"
     },
     {
       "path": "src/jobs/shared-unit-model/080ca150.c",
-      "sha256": "77852a30000fb15c4c8f1c5a9e544cf8f86ae168af54193eca8f2d6a1d88da87"
+      "sha256": "ffe0e038b2098408c83aa9947b6400d8105365228c9e672b0488336dd76712f5"
     },
     {
       "path": "src/jobs/shared-unit-model/080ca2e8.c",
@@ -80876,7 +80876,7 @@
     },
     {
       "path": "src/map/camera/change_map_shake.c",
-      "sha256": "9b1b2ed07cf6cc7d1c32411d35452a89356e8b329a664ce9d383742c53a05d49"
+      "sha256": "bf82f59f36ddb5bba353d112067a31c30aae90fa55d0c79f36badf1ff18fc067"
     },
     {
       "path": "src/map/camera/get_camera.c",
@@ -80884,7 +80884,7 @@
     },
     {
       "path": "src/map/camera/get_map_shake.c",
-      "sha256": "767242c433da9fcdee31140e0230a099a333d9dce9f5665bcff4190e9f994df8"
+      "sha256": "8210e26812d3073d62172180bd516818b5354d5503cfce5952cf534961ae07a7"
     },
     {
       "path": "src/map/camera/is_camera_moving.c",
@@ -80940,7 +80940,7 @@
     },
     {
       "path": "src/map/camera/start_map_shake.c",
-      "sha256": "5a80d942c10b2feb36d031f2189f0ad0d96407862097a06c096801c283c67f48"
+      "sha256": "d5434d6f7ab55cf82c3739b1e2329441f6c2e9a25bda405b6241982b2d4f02c2"
     },
     {
       "path": "src/map/camera/stop_map_shake.c",
@@ -80960,7 +80960,7 @@
     },
     {
       "path": "src/map/camera/update_map_shake.c",
-      "sha256": "12c5e9f90ac71a3fee1c3764a8e8bcb96a5f3dee7f57722950c7e0b841b9d971"
+      "sha256": "46c49dec2774ce41fe1607d36599808afb72ba0a0edbd64242a937bb5a553666"
     },
     {
       "path": "src/map/clear_map_rectangle.c",
@@ -81036,7 +81036,7 @@
     },
     {
       "path": "src/map/draw_map_tilemap_at.c",
-      "sha256": "f368800d6937a127cb6cc8923594bb709759b208598291e17b3778fef99ccc8e"
+      "sha256": "25bbc1dcf5f3aefa64c2cebd96ec8bb09a7ff1555d3cbdba939316f2613c75b6"
     },
     {
       "path": "src/map/draw_map_tilemap_by_dma.c",
@@ -81069,6 +81069,10 @@
     {
       "path": "src/map/get_map_backgrounds.c",
       "sha256": "319f61abb8ca2fcaf462d973a25636dd8e27d6b8b0fb084d4d84ba2176cb8ec4"
+    },
+    {
+      "path": "src/map/get_map_buffers.c",
+      "sha256": "fc9f1bdfc787af8945bd7ec835562a7872ba387d745db2fdee426cd7a3ee01e8"
     },
     {
       "path": "src/map/get_map_index.c",
@@ -81180,15 +81184,15 @@
     },
     {
       "path": "src/map/priority/get_corner_priority.c",
-      "sha256": "1390f72e8e50eba9e69e3903980df417585cf2698a415c06cf62c9529f9212d2"
+      "sha256": "2b436cc1a4cbd335dbb1786d34cecd9e802d1d1d1f65f9e0e6766c05f8854b7b"
     },
     {
       "path": "src/map/priority/get_map_priority_at.c",
-      "sha256": "6f4eb7eedb1fc45e9e6ae1cd5e0a648417658684fe7570ebc65a66762a5b8940"
+      "sha256": "a03faed7d3b4049136247b851e3e526bdc995cb0a4a55f7715ba4955f3aeb9fb"
     },
     {
       "path": "src/map/priority/get_sprite_part_priority.c",
-      "sha256": "023fd69fdea06cbea5be89dd1d8551568a2418783ff4d7b4c270976427cb8ad1"
+      "sha256": "24710f69c6b2decf5e7add665787a4a4f59dafbf21260678d030f36029d817d9"
     },
     {
       "path": "src/map/priority/get_sprite_priorities.c",
@@ -81256,7 +81260,7 @@
     },
     {
       "path": "src/map/range/update_range_overlay.c",
-      "sha256": "e83e5f4487b1aaecb9f7fc9772fdd1375a971bbb9eeaf52a75e4c0901f65fb43"
+      "sha256": "5e779d6296d7d4e619b3dbff801364404dc54fb9905f01eefadfceb67532886a"
     },
     {
       "path": "src/map/range/write_range_corner.c",
@@ -81316,7 +81320,7 @@
     },
     {
       "path": "src/map/set_map_tilemap_size.c",
-      "sha256": "5d106d95b37cc3a4536d539811a26a7d1c50704adb89b6348021aa9c8318569f"
+      "sha256": "4954d5da9ac2c714cf62bc815c0134b997f3cb9c6e8484f167d69f547126d123"
     },
     {
       "path": "src/map/set_map_variant.c",
@@ -81332,7 +81336,7 @@
     },
     {
       "path": "src/map/show_map_layers.c",
-      "sha256": "0aeab057644dd84fc21d7d0e2daa9bad458d3e0b363f423da01ab6bfddae1dbb"
+      "sha256": "c2a5a5284afb474441b3e1cca6e20114137524b5b81be6ba8b9e03951e856cee"
     },
     {
       "path": "src/map/start_map_change_at_camera.c",
@@ -81396,11 +81400,11 @@
     },
     {
       "path": "src/map/update_map.c",
-      "sha256": "3a3be225882546b5c2598b63b1da4d1a35fb10db1c5de33709d07b1ca74386a9"
+      "sha256": "4f641ea82b19d950918730325b1b220dd1481db5819ed20877feeca7d8f42520"
     },
     {
       "path": "src/map/update_map_change.c",
-      "sha256": "b7ee95fcf789833e485a8df0da7c61229abfe31831273d3ad885001ddc4553f5"
+      "sha256": "026e43c1a7ff937e3cf4bfa4c2016c69df747161784fd700433eab60cabe36ca"
     },
     {
       "path": "src/map/update_map_in_v_blank.c",
@@ -81512,7 +81516,7 @@
     },
     {
       "path": "src/menus/name-entry/draw_name_caret.c",
-      "sha256": "98598f78dcfcf15a99bd711b92438c8891bb1dddc813ff604f43bcdaf09494e7"
+      "sha256": "e0cc3e356c0a99d5c34ca57da7565cd45a0e7287b9e568144c75355ab2b3f724"
     },
     {
       "path": "src/menus/name-entry/draw_name_entry.c",
@@ -81564,7 +81568,7 @@
     },
     {
       "path": "src/menus/name-entry/move_name_cursor.c",
-      "sha256": "964aa1187193b228bf8871326d2a88cde3e435b6289ae2106d2ec6ae97b98574"
+      "sha256": "0775bc47d164d3295f23d12a16be036108cd69b8014d8319327255cfca6c8daa"
     },
     {
       "path": "src/menus/name-entry/pad_name.c",
@@ -81612,7 +81616,7 @@
     },
     {
       "path": "src/menus/name-entry/update_name_question.c",
-      "sha256": "7ce730c6534088752ff84c858c67924b4c2239cf33c6a4ce33658105fb42576b"
+      "sha256": "febfe39e2a1d9cc62091b879f80085f82116ace6f55140f45e28036c4378c9fd"
     },
     {
       "path": "src/menus/navigation/08029f7c.c",
@@ -83680,7 +83684,7 @@
     },
     {
       "path": "src/story/scenes/clear_scene_layer.c",
-      "sha256": "5a439d90a9870e567b625e18c45d1037808212f9b844289d1c6667a8324ed552"
+      "sha256": "64ca40436de520b59bb4ebef629d21609a392af39350d4ff3c220371159c91fb"
     },
     {
       "path": "src/story/scenes/create_scene.c",
@@ -83879,18 +83883,6 @@
       "sha256": "306285a0fb213e66f7c71a9ab943cc4054b7fa2c8ce7baa8ff88fe1e31171734"
     },
     {
-      "path": "src/text/08018d10.c",
-      "sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
-    },
-    {
-      "path": "src/text/080193fc.c",
-      "sha256": "3f838dd7a46bfb4912d83dc4de1c4e4783d321a9193e363fbdd92a3eca2cab7f"
-    },
-    {
-      "path": "src/text/08019608.c",
-      "sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
-    },
-    {
       "path": "src/text/clear_glyph_column.c",
       "sha256": "2b56882e06e5d4ac8be2b265652b42bad6ee19e342fd169090e5776bb88c453f"
     },
@@ -83920,7 +83912,7 @@
     },
     {
       "path": "src/text/draw_choice_text.c",
-      "sha256": "9422bd041c3700de26109bb0bef4b3947ff6bb009450296911eb13f8b38cdd5a"
+      "sha256": "fbe8239f426690f3983a5f5998caa96102f3dbcca53745f349c2a7ca73ed269f"
     },
     {
       "path": "src/text/draw_glyph.c",
@@ -83948,15 +83940,15 @@
     },
     {
       "path": "src/text/expand_compact_text.c",
-      "sha256": "9512245a1ce308c480452e4b6c52155324d1d790d7b8ce7c54e41064ffc4471e"
+      "sha256": "9a85d550d4d48ffa912fe76a17c311937e21ebf35ad5aa558447cadd55fd16a2"
     },
     {
       "path": "src/text/expand_mission_text_variable.c",
-      "sha256": "1f79e33495b7587ddfeedc8041ebd4d5c633ebcd823e9323f4f210aa261b0d3c"
+      "sha256": "2c92d6321c27a940aa8277ac45bbd102879a67f48465a4a4b5fc39d002adbd3e"
     },
     {
       "path": "src/text/expand_text.c",
-      "sha256": "ca16f2b211054a7159b594e264fe7021c5366d184de8184ad6ebc031736015dc"
+      "sha256": "6da002d1ca3e26a6d1fade96c3fecb6c1273a1befd36c0a0b171b2c5a7bc37a3"
     },
     {
       "path": "src/text/find_text_control.c",
@@ -83976,7 +83968,7 @@
     },
     {
       "path": "src/text/get_text_color.c",
-      "sha256": "36d8e02bbb9f352c9c63026861a57877eb9cba3c8c9754c72715ec1c43f43796"
+      "sha256": "0a3c34912e0fe49c04a52408bed229afc587b87daf9a1a6baa14ef947214f81a"
     },
     {
       "path": "src/text/get_text_control_parameter.c",
@@ -83996,7 +83988,7 @@
     },
     {
       "path": "src/text/load_glyph.c",
-      "sha256": "920ed1ad4e57cfe16f0bd18071e1ca947aa6791ba116e1d946b64de0e314c4c9"
+      "sha256": "da4fea3cd4bd6daffaeb59b6f40a021852eee12917d79141ce2c9c392b2438cb"
     },
     {
       "path": "src/text/load_glyph_in_color.c",
@@ -84072,7 +84064,7 @@
     },
     {
       "path": "src/text/variables/write_clan_title.c",
-      "sha256": "34ac6971aead75220c289af93013ce5d52749c2f4f63dc21a305c5644d95fbf1"
+      "sha256": "104be81913bfc94084b6481394f2ea4f101c1aa79b00060496ebba0c6286a6e6"
     },
     {
       "path": "src/text/variables/write_dispatched_unit_name.c",
@@ -84097,10 +84089,6 @@
     {
       "path": "src/text/variables/write_item_argument_name.c",
       "sha256": "a8a04b43de33af2484891b3d20a2967f8f6dff3b1837e36f9bbb7ccab31a0658"
-    },
-    {
-      "path": "src/text/variables/write_mission_bonus_name.c",
-      "sha256": "ae60a6572b51b77ea8116cd0d5980d3f875a89c1226c72fd76ed303bd905734e"
     },
     {
       "path": "src/text/variables/write_mission_days_available.c",
@@ -84131,6 +84119,10 @@
       "sha256": "a349fe118c9846d2e339d9c90d93de1d4d403b66eb327a13422fc3ec660e82f3"
     },
     {
+      "path": "src/text/variables/write_mission_place_name.c",
+      "sha256": "d178b4a1003c68e7e0bb7da0d757bc8ad8f361e7fa5a8fd22846b6fc954c3e8e"
+    },
+    {
       "path": "src/text/variables/write_mission_reward_card_name.c",
       "sha256": "68bbc5f04d071bc04e60d4bacf2a327917d905e00e04058d3c0dd293c75fbadd"
     },
@@ -84145,6 +84137,14 @@
     {
       "path": "src/text/variables/write_other_clan_joint_mission_count.c",
       "sha256": "627a0c03ba458db165b16db0af6118cabf27f2115c07c2817650d2a833ae147c"
+    },
+    {
+      "path": "src/text/variables/write_other_clan_number.c",
+      "sha256": "1cbdff6ddd185b437a9121b9895476adfd5655baddb0fb91b27869b79c53d468"
+    },
+    {
+      "path": "src/text/variables/write_progress_count.c",
+      "sha256": "3f838dd7a46bfb4912d83dc4de1c4e4783d321a9193e363fbdd92a3eca2cab7f"
     },
     {
       "path": "src/text/variables/write_required_job_name.c",
@@ -84167,6 +84167,10 @@
       "sha256": "02b1485b6a540e68d55216645b2d4070ae5a14e74aeb71114a42f4205f3639b0"
     },
     {
+      "path": "src/text/variables/write_stored_name.c",
+      "sha256": "b3a86c1da8c16aa124485a3cde7e6fd729872a6176ddca9b732862ac7b9856d3"
+    },
+    {
       "path": "src/text/variables/write_three_digit_argument.c",
       "sha256": "fd9bd0867cb336f7dbcdff9233bb8a05b25d23e943e49e20a14290026493d9bc"
     },
@@ -84184,7 +84188,7 @@
     },
     {
       "path": "src/text/write_character_name.c",
-      "sha256": "821aa08881c8c07e5a95a7d4389968af08cadfd9d80821d7c638d525f353f1f5"
+      "sha256": "0b0b415c30a13fbc3da72e7f1fecf05da2ddf401697003f0acaf812b71c7be9b"
     },
     {
       "path": "src/text/write_glyph_column.c",
@@ -84204,7 +84208,7 @@
     },
     {
       "path": "src/text/write_text_variable.c",
-      "sha256": "ebcf0630adb376a8b5b04f31770cdb51d2f4fd75ef6bdacbce5528b73ead4eea"
+      "sha256": "f7e6a8b0c0ac5101a3f25109e0182106eb0a0872a00ad81adef9647a8ac1b64d"
     },
     {
       "path": "src/text/write_zero_padded_number.c",
@@ -88960,7 +88964,7 @@
     },
     {
       "path": "src/unknown/0806eb48.c",
-      "sha256": "5a9153437c302e6481f92f643472faea9496e6bc2ecca963362476209911767d"
+      "sha256": "972621feef880f37a67ba513c62cc5c22eea3ebea94d8ef7cd3019b58b0ab036"
     },
     {
       "path": "src/unknown/0806ebf8.c",
@@ -89312,11 +89316,11 @@
     },
     {
       "path": "src/unknown/08081078.c",
-      "sha256": "8db627037f75c40cace3bc84ef59284aabc581e079240400cd32e3c6cc2663c1"
+      "sha256": "db299f342f198abe85f77d62e4139169e558b902eccea3fb5f52f6f57929d6e1"
     },
     {
       "path": "src/unknown/0808118c.c",
-      "sha256": "71ede3ce34f1bcabf3b1a1777d9eb758736ae39fdab8171b033d31e422579203"
+      "sha256": "f9fb7f75f643b90c87d29c4790d9216a7511a81192e07f23af1a2524fad33278"
     },
     {
       "path": "src/unknown/0808136c.c",
@@ -92204,11 +92208,11 @@
     },
     {
       "path": "src/unknown/080ca0bc.c",
-      "sha256": "999f9fedd4cec0d6614b6a00f76243a068143ab1bec4538b49615d0501050b06"
+      "sha256": "38cb31bc3d38674f732c28f4978cd01b5a3e7092389efd57129e6a5914f1f22c"
     },
     {
       "path": "src/unknown/080ca0f8.c",
-      "sha256": "7835cd95e31533a19a4b484693dbed9a0ae3beefbdae852f27645347adb26cc9"
+      "sha256": "f6d56e48cec493a76aa118382ccfbe18a62f4c416a3a77b53e4d7835a2562e92"
     },
     {
       "path": "src/unknown/080ca1bc.c",
@@ -92568,7 +92572,7 @@
     },
     {
       "path": "src/unknown/080d241c.c",
-      "sha256": "652bb0b90a91326d66559232d4987d548e73df0e387761a7b8deee814bfe8f40"
+      "sha256": "20b24f213fb17efd744bc9f7417bb976262a45ac05ba36e2e271cae7e29f9d63"
     },
     {
       "path": "src/unknown/080d29d4.c",
@@ -96888,7 +96892,7 @@
     },
     {
       "path": "src/windows/draw_list_cursor.c",
-      "sha256": "8514ad517c76ec53785f36dd707c63ae1cb57d9b33ca83738ae2a3fff88f473d"
+      "sha256": "b260edda505f454b58b09fa981ee2a8f593dda6bc25c0863e66fe9e0b28230f2"
     },
     {
       "path": "src/windows/draw_list_row.c",
@@ -96900,11 +96904,11 @@
     },
     {
       "path": "src/windows/draw_scroll_arrows.c",
-      "sha256": "2d7be55516232d6740fa42917311591edc51d0d872ba69ad3f8d25669a78cc32"
+      "sha256": "5ccc9b63e98f1e9d90cc0d06d1e2b9e7528cff9c1be52f74e6a18d6386e4515a"
     },
     {
       "path": "src/windows/draw_speech_bubble.c",
-      "sha256": "f651fb3340769079f2350f16aa7c4442a5c9dca9a0c8da3fdd9892050b31f792"
+      "sha256": "9023325c5b2f3a3b776ffc49fcd4bea7b80490dd9d46d4eab5500e3ec62e4098"
     },
     {
       "path": "src/windows/draw_window.c",
@@ -96964,7 +96968,7 @@
     },
     {
       "path": "src/windows/get_window_label.c",
-      "sha256": "41fba279817093e32e3771f6f1e52c085853dfbd1599595346722c592bb8ab70"
+      "sha256": "78d556ed5ac0eb9f50c0affb2e992a0beac0dc1fc9ccbf8623eb2cb05cad6cb7"
     },
     {
       "path": "src/windows/get_window_label_width.c",
@@ -97012,7 +97016,7 @@
     },
     {
       "path": "src/windows/load_window_label_tiles.c",
-      "sha256": "fcac17b61fe9bcb3cbfd814540d5d3c5d49026d7c9c01551b6efa32bd1af522b"
+      "sha256": "f530e379a704d48df40300d87b9ce072a205b96b7153d71287e4652ec95800de"
     },
     {
       "path": "src/windows/open_window.c",
@@ -97096,7 +97100,7 @@
     },
     {
       "path": "src/windows/update_list_cursor.c",
-      "sha256": "534a50437f1b2aa7dfec3ba72aca827a506074d1cad24423f2d8a64ad6edda3f"
+      "sha256": "04851792e69c4948c26da8150d2f45a6f15988901e0d8cfe6a3725bbe7a5bda8"
     },
     {
       "path": "src/windows/update_menu_cursors.c",
@@ -97109,10 +97113,6 @@
     {
       "path": "src/windows/update_window.c",
       "sha256": "533740d9ee8fb251f90481829be49d288bcabb6f7cf840d4df6c9145fc8fc270"
-    },
-    {
-      "path": "src/world/maps/0801ad1c.c",
-      "sha256": "fc9f1bdfc787af8945bd7ec835562a7872ba387d745db2fdee426cd7a3ee01e8"
     },
     {
       "path": "src/world/maps/0803a958.c",

@@ -5,7 +5,7 @@
 /* Complete 0x0801F80C..0x0801FEB6: 1706 bytes, 733 instructions.
  * The per-frame step of the layer request that StartMapChangeAtCamera starts: scroll
  * the camera to the request's target, rebuild the two tilemap layers in
- * MapLayerTilemapBuffer, fade the new graphics in and queue the tilemap copies. */
+ * gChangeScreens, fade the new graphics in and queue the tilemap copies. */
 
 typedef struct MapLayerDmaRequestView {
     u8 status;
@@ -94,7 +94,7 @@ enum {
 };
 
 extern MapLayerTransferOwnerView gMapView;
-extern u16 MapLayerTilemapBuffer[] __asm__("data_02006CB0");
+extern u16 gChangeScreens[];
 extern u8 MapLayerResourceScratch[] __asm__("data_02003CB0");
 
 extern void GetCamera(u16 *x, u16 *y);
@@ -269,7 +269,7 @@ u32 UpdateMapChange(void)
         break;
     }
     case MAP_LAYER_PREPARE_BUFFER:
-        request->buffer = MapLayerTilemapBuffer;
+        request->buffer = gChangeScreens;
         {
             /* The SDK's CpuFastFill (pret include/gba/macro.h, as
              * src/0801A15C.c defines it), written out.  The temporary's
@@ -278,7 +278,7 @@ u32 UpdateMapChange(void)
              * declaration. */
             volatile u32 fill = 0;
 
-            CpuFastSet((const void *)&fill, MapLayerTilemapBuffer, 0x01000400);
+            CpuFastSet((const void *)&fill, gChangeScreens, 0x01000400);
         }
         if (HasFrontMapLayer()) {
             DrawMapTilemapAt(request->tile_x, request->tile_y, 0, request->buffer, 0);

@@ -32,7 +32,7 @@ typedef struct RequestNode {
 } RequestNode;
 
 extern State0801CE6C gRangeOverlay;
-extern RequestNode data_02007EB0[];
+extern RequestNode gMapDmaRequests[];
 extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void QueueDmaFill32(RequestNode *entry, u32 first, void *second, u16 count);
 extern u16 GetBackgroundDisplayBit(u8 layer);
@@ -48,7 +48,7 @@ void UpdateRangeOverlay(void)
         u32 word = fill;
 
         CpuFastSet(&word, state->destination, 0x01000800);
-        QueueDmaFill32(&data_02007EB0[0], fill, state->first_request, 0x200);
+        QueueDmaFill32(&gMapDmaRequests[0], fill, state->first_request, 0x200);
         state->mode = 1;
         break;
     }
@@ -57,7 +57,7 @@ void UpdateRangeOverlay(void)
         u32 word = fill;
 
         CpuFastSet(&word, state->destination + 0x2000, 0x01000800);
-        QueueDmaFill32(&data_02007EB0[1], fill, state->second_request, 0x200);
+        QueueDmaFill32(&gMapDmaRequests[1], fill, state->second_request, 0x200);
         state->mode = 2;
         break;
     }

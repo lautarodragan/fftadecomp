@@ -286,7 +286,7 @@
     "0x36d974": "WriteMissionRewardItemName",
     "0x36d978": "WriteMissionRewardCardName",
     "0x36d97c": "WriteMissionRewardCardName",
-    "0x36d988": "WriteMissionBonusName"
+    "0x36d988": "WriteMissionPlaceName"
    }
   },
   {

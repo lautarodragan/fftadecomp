@@ -8,7 +8,7 @@
 #include "abi/upstream/shubshub/ffta.h"
 
 extern u8 gMapShake[];
-extern u8 data_0200815C[];
+extern u8 gMapShakeY[];
 
 /* Complete target: 0x0801DFDC..0x0801E038, 92 bytes. */
 void ChangeMapShake(u8 mode, u8 first, u8 second, u8 third)
@@ -26,7 +26,7 @@ void ChangeMapShake(u8 mode, u8 first, u8 second, u8 third)
             values[2] = third;
     }
     if (mode == 2 || mode == 3) {
-        values = data_0200815C;
+        values = gMapShakeY;
 
         if (first)
             values[0] = first;

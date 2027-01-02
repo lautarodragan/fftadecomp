@@ -9,7 +9,7 @@ struct SceneFlags {u8 unknown00[0x2fc0];u8 mode_flags;};
 typedef char RuntimeModeOffset[(u32)&((struct MissionMenuRuntime*)0)->mode==18?1:-1];
 typedef char RuntimeAvailableOffset[(u32)&((struct MissionMenuRuntime*)0)->available==180?1:-1];
 typedef char MenuFlagsOffset[(u32)&((struct MenuContext*)0)->flags40==40?1:-1];
-extern const u8 *const gMenuText[];
+extern const u8 *const gDialogTexts[];
 extern struct MissionMenuRuntime gTextContext;
 extern struct SceneFlags gSceneFlags;
 extern u32 GetMissionProperty(u16,u8);
@@ -19,7 +19,7 @@ extern u32 CanUseCurrentContent(u8);
 const u8 *SetUpDialogKindForChange(struct MenuContext *menu,u8 kind,u16 *option);
 const u8 *SetUpDialogKindForChange(struct MenuContext *menu,u8 kind,u16 *option)
 {
-    const u8 *text=gMenuText[kind];
+    const u8 *text=gDialogTexts[kind];
     switch(kind) {
     case 1: case 2:
         menu->mask22=0x1000;

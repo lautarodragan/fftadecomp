@@ -29,7 +29,7 @@ struct Control0801DDB4 {
 };
 
 extern struct State0801DDB4 gMapShake;
-extern struct Parameters0801DDB4 data_0200815C;
+extern struct Parameters0801DDB4 gMapShakeY;
 extern struct Control0801DDB4 gMapView;
 
 void StartMapShake(u8 mode, u8 value0, u8 value1, u8 value2)
@@ -47,7 +47,7 @@ void StartMapShake(u8 mode, u8 value0, u8 value1, u8 value2)
         changed = 1;
     }
     if (mode == 2 || mode == 3) {
-        struct Parameters0801DDB4 *second = &data_0200815C;
+        struct Parameters0801DDB4 *second = &gMapShakeY;
 
         second->value0 = value0;
         second->value1 = value1;

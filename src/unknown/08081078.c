@@ -35,7 +35,7 @@ typedef struct {
 extern Context *data_03002818;
 extern RenderObject data_030009E0[];
 extern const u8 data_08393C6A[];
-extern const u8 data_0851BA52[];
+extern const u8 gListHandImage[];
 extern void DrawSprite(const void *graphic, s32 x, s32 y, u32 a4,
                           u32 a5, u32 a6, u32 a7, u32 a8, u32 a9,
                           u32 layer, u32 a11);
@@ -53,7 +53,7 @@ void func_08081078(u32 index, void *geometry)
                 (data_030009E0[index].y + data_030009E0[index].y_offset - 1) * 8,
             0, 0, 0, 0, 0, 0, data_030009E0[index].layer, 0);
     } else if (index != 7) {
-        DrawSprite(data_0851BA52,
+        DrawSprite(gListHandImage,
             rect->x + rect->x_offset +
                 (data_030009E0[index].x + data_030009E0[index].x_offset - 1) * 8,
             rect->y + rect->y_offset +

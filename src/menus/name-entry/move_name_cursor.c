@@ -28,7 +28,7 @@ typedef struct {
 
 extern InputState gKeys;
 extern const u8 data_083A8320[];
-extern const u8 data_0851BA52[];
+extern const u8 gListHandImage[];
 
 void CancelKeyRepeat(void *input);
 void PlaySound(u32 sound);
@@ -80,7 +80,7 @@ void MoveNameCursor(CursorState *state)
     x = (u8)state->index * 16;
     y = (u8)state->position * 16 + 36;
     state->timer += 6;
-    DrawFrontSprite(data_0851BA52, x - ((state->timer & 0x7F) >> 5), y,
+    DrawFrontSprite(gListHandImage, x - ((state->timer & 0x7F) >> 5), y,
                    0, 0, 0, 0, 0, 0, 0, 0);
     TypeNameLetter(state);
 }

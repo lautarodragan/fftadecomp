@@ -14,7 +14,7 @@ typedef struct {
 } KeyedObject080CA0BC;
 
 extern u8 data_02001F1C[];
-extern const u32 g_table_085516D0[];
+extern const u32 gCharacterNames[];
 
 /* Complete [0x080CA0BC, 0x080CA0F8): 60 bytes, 25 instructions. */
 void func_080CA0BC(KeyedObject080CA0BC *object, u8 index)
@@ -23,7 +23,7 @@ void func_080CA0BC(KeyedObject080CA0BC *object, u8 index)
         object->key = (u32)data_02001F1C;
         object->table = 2;
     } else {
-        object->key = g_table_085516D0[index];
+        object->key = gCharacterNames[index];
         object->table = 1;
     }
 }

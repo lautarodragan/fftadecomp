@@ -38,7 +38,7 @@ struct Control0801DE88 {
 };
 
 extern struct State0801DE88 gMapShake;
-extern struct Second0801DE88 data_0200815C;
+extern struct Second0801DE88 gMapShakeY;
 extern struct Control0801DE88 gMapView;
 extern s16 NextRandom(void);
 
@@ -65,7 +65,7 @@ void UpdateMapShake(void)
         state->current[0] = first->value1;
         gMapView.flags |= 0x200;
     }
-    second = &data_0200815C;
+    second = &gMapShakeY;
     if (second->parameters.value0 != 0 && --state->current[1] == 0) {
         if (state->active[1] == 0) {
             state->active[1] = 1;

@@ -1,11 +1,15 @@
 kind,address,name,old,file,confidence,evidence
 data,0x020020D0,gTextContext,ChoiceView CurrentMission Menu286_8D50_UnknownBase MessageState MissionChoice MissionHead NativeTextState SelectionDrawingState SelectionPhaseDrawingState data_020020D0 gContentIndices gContentSelection gContentState gContext gCurrentContentState gDialogSharedFields gGame gGameContext gLiveSelection gMissionMenu gMissionMessage gMissionTextContext gRosterPanelMode gSavedOptionsCloseFields gSceneContent gScenePopulationContext gSceneSelection gSceneTransaction gSelectionContext gStoryCleanup gTextState gUnitSelection gUnitSelectionState gView g_state_020020D0 message_state mission_context state transaction,,sure,"What the '@%' codes of a text refer to: mission, item, unit, number. Decoded texts show which code reads which field"
+data,0x02006CB0,gChangeScreens,data_02006CB0,,likely,"Two tilemaps of 32 by 32 tiles, front and back, that UpdateMapChange builds for a step"
+data,0x020078B0,gMissionVariableText,data_020078B0 gReplacementText,,likely,"ExpandMissionTextVariable writes here, and ExpandText and ExpandCompactText copy from here"
 data,0x02007CB0,gMapCells,data_02007CB0 gMapTerrainCells,,sure,16 by 16 cells of two bytes: height and flags. A script decodes the same from the ROM for all 162 maps
+data,0x02007EB0,gMapDmaRequests,data_02007EB0,,likely,Requests that the map's loader and the range overlay queue
 data,0x02007F10,gMapGrid,data_02007F10,,sure,"Selected map, address and size of the cells, and their used part. LoadMapCells writes it from the terrain of the map"
 data,0x02007F20,gMapBackdrop,data_02007F20,,likely,"The backdrop, inside gMapGrid at 0x10"
-data,0x02007F40,gMapView,CoordinateState CoordinateTransition MapCornerState MapRenderState gBattleScreenGridBounds gCoordinateMotion gCoordinateState gDefinitionRuntimeState gPreviousChannels gRelativeCoordinateState gSharedPhaseState gSharedUpdateState g_state_02007F40,,likely,"Backgrounds, size, camera and requests of the map that is shown"
-data,0x02008158,gMapShake,data_02008158,,likely,Inside gMapView at 0x218
-data,0x02008168,gRangeOverlay,CurrentTransfer data_02008168 gContinuationState,,likely,"The marked cells, inside gMapView at 0x228"
+data,0x02007F40,gMapView,CoordinateState CoordinateTransition MapCornerState MapRenderState gBattleScreenGridBounds gCoordinateMotion gCoordinateState gDefinitionRuntimeState gPreviousChannels gRelativeCoordinateState gSharedPhaseState gSharedUpdateState g_state_02007F40,,sure,"Backgrounds, size, camera and requests of the map that is shown. Emulator: camera_x and the flag for scrolling move the map"
+data,0x02008158,gMapShake,data_02008158,,sure,"Inside gMapView at 0x218. Emulator: written by hand, the map shakes"
+data,0x0200815C,gMapShakeY,data_0200815C,,likely,The vertical half of gMapShake
+data,0x02008168,gRangeOverlay,CurrentTransfer data_02008168 gContinuationState,,sure,"The marked cells, inside gMapView at 0x228. Emulator: one marked cell of Move or Action for each set entry"
 data,0x02008390,gBackdropColors,data_02008390,,likely,"One colour for each of the 160 lines, and the first once more; source of the DMA at HBlank"
 data,0x02009168,gSpriteHeap,data_02009168,,likely,Heap that InitializeSprites stores
 data,0x02009170,gSpritePool,data_02009170,,likely,"Number of slots, four list heads and the slots; written by InitializeSprites"
@@ -16,6 +20,9 @@ data,0x02009180,gSpriteList3,data_02009180 gDefinitionObjectList3,,likely,The sa
 data,0x0200918C,gDialog,ActiveMenuLayout DialogCell ManagedDialogContextCell ManagedDialogObject NativeDialogueRoot data_0200918C gActiveTextContext gActiveTextState gDialogTextContext gNativeTextAttachmentContext gProgressState,,sure,"The open dialog, 0 when none. Emulator: written when a speech bubble opens"
 data,0x02009190,gCaption,data_02009190 gNativeDialogContext gNativeDialogWindow,,likely,"The open caption, 0 when none"
 data,0x020091A0,gMapTilemaps,data_020091A0,,sure,Two layers of 64 by 64 tiles for the whole map
+data,0x0200F1A0,gCellsBehind,data_0200F1A0,,likely,The cell of a unit and its two neighbours towards the back; GetSpritePartPriority fills it
+data,0x0200F1B8,gCellsInFront,data_0200F1B8,,likely,The three neighbours towards the front; GetSpritePartPriority fills it
+data,0x0200F1D0,gCornerQuery,MapCornerQueryGate data_0200F1D0,,likely,1 only while GetCornerPriority calls GetMapPriorityAt
 function,0x08010D2C,SelectSpriteFrame,RetailCall_08010d2c SelectObjectAnimationFrame SelectObjectAnimationStepCell func_08010D2C,src/graphics/sprites/select_sprite_frame.c,likely,"Looks up the cell of the current animation step, mirrored when the animation runs backwards, and stores the address of its frame in the sprite"
 function,0x08010DD0,UpdateSprites,CoreFrontier_00010DD0 func_08010DD0,src/graphics/sprites/update_sprites.c,likely,"Once per frame for all slots: advances the animation with func_08010AFC, removes the sprite when that returns 0, selects the next frame"
 function,0x08010E64,RemoveFinishedSprites,func_08010E64,src/graphics/sprites/remove_finished_sprites.c,likely,"Removes the finished ones of an array of sprites, clears their entries and returns how many entries are free"
@@ -238,8 +245,8 @@ function,0x08018C24,CopyText,CopyActionText_08018C24 CopyEncodedText CopyEncoded
 function,0x08018C94,WriteTextColor,WriteTextControlMarker func_08018C94,src/text/write_text_color.c,sure,Writes '@l' with colour 3 or 0
 function,0x08018CB8,WriteTextSpace,WriteActionPrefix_08018CB8 WriteNumericPrefix func_08018CB8,src/text/write_text_space.c,sure,Writes '@<' or '@>' with a number of pixels
 function,0x08018CEC,WriteTextVariable,DispatchTextCallback TextRoutine_08018CEC func_08018CEC,src/text/write_text_variable.c,sure,Calls the function of an '@%' code
-function,0x08018D10,WritePlayerName,WriteConfirmedPlayerName,,sure,'@%00': the name at 0x02001F1C. The texts with the code address the player
-function,0x08018D24,WriteClanName,WriteSecondaryStoredText,,sure,'@%03': the texts have it after the word Clan
+function,0x08018D10,WritePlayerName,WriteConfirmedPlayerName,src/text/variables/write_stored_name.c,sure,'@%00': the name at 0x02001F1C. The texts with the code address the player
+function,0x08018D24,WriteClanName,WriteSecondaryStoredText,src/text/variables/write_stored_name.c,sure,'@%03': the texts have it after the word Clan
 function,0x08018D38,WriteNumberArgument,WriteContextWord08AsNumber,src/text/variables/write_number_argument.c,sure,"'@%04', 0A, 0E, 10, 11, 3A: a number that the caller stored, such as a price"
 function,0x08018D4C,WriteTradeGoodName,WriteMappedContentTextFromContextIndex func_08018D4C,src/text/variables/write_trade_good_name.c,sure,"'@%05': the name of a trade good, before it is identified"
 function,0x08018D80,WriteIdentifiedItemName,WriteItemPropertyContentText func_08018D80,src/text/variables/write_identified_item_name.c,sure,'@%06': the item that the trade good turned out to be
@@ -259,23 +266,23 @@ function,0x0801928C,WriteClanTitle,WriteContextIndexedPointerText func_0801928C,
 function,0x080192C0,WriteBroughtMissionItemName,WriteMissionPropertyMappedText func_080192C0,src/text/variables/write_brought_mission_item_name.c,sure,"'@%22' and 23, labelled Items: what the party took on the mission"
 function,0x08019398,WriteClanSkillLevel,WriteIndexedByteNumberText func_08019398,src/text/variables/write_clan_skill_level.c,sure,'@%26' to 2D: the eight clan skills after their icons
 function,0x080193CC,WriteClanPoints,WriteStoredByteNumberText func_080193CC,src/text/variables/write_clan_points.c,sure,"'@%2E', labelled Clan Points"
-function,0x080193FC,WriteFreedAreaCount,WriteStatusRecordCountAsNumber,,sure,"'@%2F', labelled Freed Areas; empty for 30"
-function,0x08019430,WriteMissionCount,WriteDistinctSelectedFlagCountAsNumber,,sure,"'@%30', labelled Missions; empty when complete"
+function,0x080193FC,WriteFreedAreaCount,WriteStatusRecordCountAsNumber,src/text/variables/write_progress_count.c,sure,"'@%2F', labelled Freed Areas; empty for 30"
+function,0x08019430,WriteMissionCount,WriteDistinctSelectedFlagCountAsNumber,src/text/variables/write_progress_count.c,sure,"'@%30', labelled Missions; empty when complete"
 function,0x08019480,WriteMissionNumber,WriteContextMissionIdAsNumber,src/text/variables/write_mission_number.c,likely,'@%40': the number of the mission
-function,0x08019494,WriteNameArgument,WriteContextSecondaryText,,likely,'@%20' and 41: a text whose address the caller stored
+function,0x08019494,WriteNameArgument,WriteContextSecondaryText,src/text/variables/write_stored_name.c,likely,'@%20' and 41: a text whose address the caller stored
 function,0x080194A8,WriteMissionGil,WriteSelectedMissionProperty30AsNumber func_080194A8,src/text/variables/write_mission_gil.c,sure,"'@%81', before the word Gil: the reward"
 function,0x080194E4,WriteMissionRewardItemName,WriteContextPropertyIndexedText WriteSelectedMissionItemPairText func_080194E4,src/text/variables/write_mission_reward_item_name.c,sure,"'@%82' and 83, labelled Reward: the two items"
 function,0x08019574,WriteMissionRewardCardName,WriteSelectedMissionMappedBytePairText func_08019574,src/text/variables/write_mission_reward_card_name.c,sure,"'@%84' and 85: the two law cards, only once cards are in use"
-function,0x080195F4,WriteOtherClanName,WriteContextPrimaryText,,sure,'@%33': the clan that helps with a mission
-function,0x08019608,WriteOtherClanLevel,WriteRecordByte20AsNumber func_08019608,,sure,"'@%34', after Lvl."
+function,0x080195F4,WriteOtherClanName,WriteContextPrimaryText,src/text/variables/write_stored_name.c,sure,'@%33': the clan that helps with a mission
+function,0x08019608,WriteOtherClanLevel,WriteRecordByte20AsNumber func_08019608,src/text/variables/write_other_clan_number.c,sure,"'@%34', after Lvl."
 function,0x08019638,WriteOtherClanJointMissionCount,WriteSelectedFlagCountText func_08019638,src/text/variables/write_other_clan_joint_mission_count.c,sure,"'@%35', labelled Joined mission success: counts bits"
-function,0x08019680,WriteOtherClanJointWins,WriteRecordByte22AsNumber func_08019680,,sure,"'@%36', labelled Joined Battle Success"
-function,0x080196B0,WriteOtherClanJointLosses,WriteRecordByte23AsNumber func_080196B0,,sure,"'@%37', labelled Joined Battle Failure"
-function,0x080196E0,WriteOtherClanWins,WriteRecordByte24AsNumber func_080196E0,,sure,"'@%42', labelled Record Wins"
-function,0x08019710,WriteOtherClanLosses,WriteRecordByte25AsNumber func_08019710,,sure,"'@%43', labelled Record Losses"
+function,0x08019680,WriteOtherClanJointWins,WriteRecordByte22AsNumber func_08019680,src/text/variables/write_other_clan_number.c,sure,"'@%36', labelled Joined Battle Success"
+function,0x080196B0,WriteOtherClanJointLosses,WriteRecordByte23AsNumber func_080196B0,src/text/variables/write_other_clan_number.c,sure,"'@%37', labelled Joined Battle Failure"
+function,0x080196E0,WriteOtherClanWins,WriteRecordByte24AsNumber func_080196E0,src/text/variables/write_other_clan_number.c,sure,"'@%42', labelled Record Wins"
+function,0x08019710,WriteOtherClanLosses,WriteRecordByte25AsNumber func_08019710,src/text/variables/write_other_clan_number.c,sure,"'@%43', labelled Record Losses"
 function,0x08019740,WriteThreeDigitArgument,WriteContextHalfwordWithThreeDigitWidth WriteSelectedRecordHalfword14WithMode3 func_08019740,src/text/variables/write_three_digit_argument.c,likely,'@%44': the halfword at 0x0E with leading zeros
-function,0x08019758,WriteMissionBonusName,WriteMissionProperty60ContentName WriteMissionProperty60MappedText func_08019758,src/text/variables/write_mission_bonus_name.c,sure,'@%21' of another table; the words are kinds of bonus such as Gil Fine
-function,0x080197BC,WriteRewardName,WriteContextCategorySelectedText func_080197BC,src/text/variables/write_reward_name.c,sure,"'@%45', 46 and 47: an item, a mission item or a law card, by the kind in the upper half"
+function,0x08019758,WriteMissionPlaceName,WriteMissionBonusName WriteMissionProperty60ContentName WriteMissionProperty60MappedText func_08019758,src/text/variables/write_mission_place_name.c,sure,"'@%88', labelled Engage Location: the decoded names are the towns and regions of the map"
+function,0x080197BC,WriteRewardName,WriteContextCategorySelectedText func_080197BC,src/text/variables/write_reward_name.c,sure,"'@%21', 45, 46 and 47: an item, a mission item or a law card, by the kind in the upper half"
 function,0x08019814,WriteUnitRecordName,func_08019814,src/text/variables/write_unit_record_name.c,sure,'@%48': the name of a unit by its record; a text says that it joined the clan
 function,0x0801984C,WriteForgedWeaponElements,WriteSelectedRecordFlagListText func_0801984C,src/text/variables/write_forged_weapon_elements.c,sure,'@%49' and 4E: list of elements
 function,0x080198D4,WriteForgedWeaponGrade,func_080198D4,src/text/variables/write_forged_weapon_grade.c,sure,"'@%4A' to 4D, 4F to 52, labelled Weapon Atk, Def, Magic Pow, Res: one of six grades"
@@ -286,7 +293,7 @@ function,0x08019AE4,OpenHelpDialogAtRow,C19AE4 NOpenDetail OpenNativeDialogRecor
 function,0x08019B48,ApplyCameraScroll,TaskConstructor45_00019B48 func_08019B48,src/map/camera/apply_camera_scroll.c,likely,"Writes camera minus tilemap origin, plus the shaking, to the scroll registers of the map's two backgrounds"
 function,0x08019C74,ApplyRangeScroll,TaskConstructor45_00019C74 func_08019C74,src/map/camera/apply_range_scroll.c,likely,The same for the two backgrounds of the movement range
 function,0x08019D18,LoadMapCells,func_08019D18,src/map/load_map_cells.c,likely,"Loads terrain, front cells and tilemaps, and finds the used part of the grid"
-function,0x08019E84,UpdateMapScroll,RefreshCoordinateState func_08019E84,src/map/camera/update_map_scroll.c,likely,"When the camera leaves the part of the map that the tilemap holds, moves the origin and asks for a redraw; otherwise only scrolls"
+function,0x08019E84,UpdateMapScroll,RefreshCoordinateState func_08019E84,src/map/camera/update_map_scroll.c,sure,"When the camera leaves the part of the map that the tilemap holds, moves the origin and asks for a redraw; otherwise only scrolls. Emulator: the map moves when camera_x and MAP_SCROLL are written"
 function,0x08019FC8,CreateMapAnimation,func_08019FC8,src/map/create_map_animation.c,likely,One of up to four tile animations of the map
 function,0x0801A060,ResetMapView,func_0801A060,src/map/reset_map_view.c,likely,"Clears the map's state except the camera, and sets the default layers"
 function,0x0801A100,SelectMap,CoreGlobal36_0001A100 InitializeScene func_0801A100,src/map/select_map.c,likely,"Map number from 1, 0: none; also its variant and its backdrop"
@@ -295,8 +302,8 @@ function,0x0801A320,LoadMapPalette,ParityUpstream_0801A320 func_0801A320,src/map
 function,0x0801A42C,CopyMapPalette,ApplyScenePaletteBank CoreFrontier_0001A42C RetailCall_0801A42C func_0801A42C,src/map/copy_map_palette.c,likely,The same to any address and for any map
 function,0x0801A518,UpdateMap,CallbackA Registered39_0001A518 UpdateSelectedMapLoadingTask func_0801A518,src/map/update_map.c,likely,"State machine of the map: loads it in steps, then camera, shaking, changes and range every frame, and closes it"
 function,0x0801AC78,UpdateMapInVBlank,func_0801AC78,src/map/update_map_in_v_blank.c,likely,Callback that UpdateMap registers: draws what was asked for and scrolls
-function,0x0801AD1C,GetMapTilemap,RetailCall_0801ad1c SelectMapArrangementBuffer SelectMapBank func_0801AD1C,,sure,"The tiles of the whole map, 64 by 64, front or back"
-function,0x0801AD38,GetFrontCells,SelectMapClippingBuffer func_0801AD38,,likely,"Array that tells for 16 by 8 pixels of the map which cell is visible there, as column, height and row of 5 bits each; GetMapPriorityAt reads it"
+function,0x0801AD1C,GetMapTilemap,RetailCall_0801ad1c SelectMapArrangementBuffer SelectMapBank func_0801AD1C,src/map/get_map_buffers.c,sure,"The tiles of the whole map, 64 by 64, front or back"
+function,0x0801AD38,GetFrontCells,SelectMapClippingBuffer func_0801AD38,src/map/get_map_buffers.c,likely,"Array that tells for 16 by 8 pixels of the map which cell is visible there, as column, height and row of 5 bits each; GetMapPriorityAt reads it"
 function,0x0801AD54,SetMapVariant,func_0801AD54,src/map/set_map_variant.c,likely,Variant that UpdateMap applies after loading; no callers
 function,0x0801AD60,PauseMapAnimations,func_0801AD60,src/map/pause_map_animations.c,likely,Sets or clears flag 2 of all tile animations
 function,0x0801ADA4,RemoveMapAnimations,func_0801ADA4,src/map/remove_map_animations.c,likely,Ends all tile animations; no callers
@@ -334,23 +341,23 @@ function,0x0801BD68,MoveCameraFromInFrames,func_0801BD68,src/map/camera/move_cam
 function,0x0801BDA4,SetCameraSpeed,func_0801BDA4,src/map/camera/set_camera_speed.c,likely,Writes the speed that MoveCamera reads; no callers
 function,0x0801BDB0,IsCameraMoving,CameraBusy CoreFrontier_0001BDB0 ReadDefinitionReadiness ReadDefinitionReadinessByte func_0801BDB0,src/map/camera/is_camera_moving.c,likely,The byte that the Move functions set and UpdateCamera clears
 function,0x0801BDBC,SlideAlongCells,func_0801BDBC,src/map/terrain/slide_along_cells.c,likely,Movement of a point with a size in world units: pushes it out of cells that are too high and lets it fall on lower ones. No callers: battles move from cell to cell
-function,0x0801C918,WorldToMap,ComputePoint CoreFrontier_0001C918 MapCellToScreenCoordinates ProjectBattleCoordinate ProjectBattlePoint ProjectScenePosition RetailCall_0801c918 func_0801C918,src/map/coordinates/world_to_map.c,sure,"x/2 - z/2, x/4 + z/4 - y/2 and the place of the map: the pixel on the map, and the depth x + z"
+function,0x0801C918,WorldToMap,ComputePoint CoreFrontier_0001C918 MapCellToScreenCoordinates ProjectBattleCoordinate ProjectBattlePoint ProjectScenePosition RetailCall_0801c918 func_0801C918,src/map/coordinates/world_to_map.c,sure,"x/2 - z/2, x/4 + z/4 - y/2 and the place of the map: the pixel on the map, and the depth x + z. Emulator: the same, and both are checked against the drawn map"
 function,0x0801C960,MapToScreen,CoreFrontier_0001C960 GetRelativeBattleCoordinates ProjectPoint RetailCall_0801C960 RetailCall_0801c960 func_0801C960,src/map/coordinates/map_to_screen.c,likely,Subtracts the camera
 function,0x0801C984,WorldToScreen,CoreFrontier_0001C984 DirectionProjectCoordinates Project ProjectDefinitionCoordinates ProjectDirectionCoordinates ProjectPosition ProjectRecord ProjectVisualTrajectory RetailCall_0801c984 func_0801C984,src/map/coordinates/world_to_screen.c,likely,WorldToMap and MapToScreen in one
 function,0x0801C9F0,WorldToCell,Source52_0001C9F0 func_0801C9F0,src/map/coordinates/world_to_cell.c,sure,"Divides by 32, 16 and 32, the sizes of a cell and of a step of height"
 function,0x0801CA10,WorldPointToCell,ParityUpstream_0801CA10 func_0801CA10,src/map/coordinates/world_point_to_cell.c,sure,The same with structures; no callers
 function,0x0801CA48,WorldPointToColumnAndRow,func_0801CA48,src/map/coordinates/world_point_to_column_and_row.c,sure,The same without height; no callers
-function,0x0801CA78,CellToWorld,ConvertEffectGridToWorld ProjectMapCellCoordinates ProjectMapPosition ReadMapCellPosition RetailCall_0801ca78 func_0801CA78 sub_0801CA78,src/map/coordinates/cell_to_world.c,sure,"Centre of a cell: 32 * n + 16, height * 16"
+function,0x0801CA78,CellToWorld,ConvertEffectGridToWorld ProjectMapCellCoordinates ProjectMapPosition ReadMapCellPosition RetailCall_0801ca78 func_0801CA78 sub_0801CA78,src/map/coordinates/cell_to_world.c,sure,"Centre of a cell: 32 * n + 16, height * 16. Emulator: the marked cells follow a height written to gMapCells"
 function,0x0801CA98,CellPointToWorld,func_0801CA98,src/map/coordinates/cell_point_to_world.c,sure,The same with structures; no callers
 function,0x0801CAB8,ColumnAndRowToWorld,func_0801CAB8,src/map/coordinates/column_and_row_to_world.c,sure,The same without height; no callers
 function,0x0801CAE0,GetMapPixelBounds,CoreDependency29_0001CAE0 ReadBattleScreenBounds func_0801CAE0,src/map/coordinates/get_map_pixel_bounds.c,likely,"Left, top, right, bottom, width and height of the drawn part of the map"
 function,0x0801CB20,GetMapCenterOnMap,UpstreamEntry_01CB20 func_0801CB20,src/map/coordinates/get_map_center_on_map.c,likely,Centre of the used cells as a pixel of the map; no callers
 function,0x0801CBE8,GetGridSize,Upstream351_0801CBE8 func_0801CBE8,src/map/terrain/get_grid_size.c,likely,"Width and height of the array, 16 and 16; no callers"
 function,0x0801CBF8,GetMapCell,func_0801CBF8,src/map/terrain/get_map_cell.c,sure,Address of the two bytes of a cell
-function,0x0801CC18,GetCellHeight,EntityHelper_0801CC18 PlacementHelper_0801CC18 QueryTargetHeight ReadCellHeight ReadGridHeight ReadMapCellKind ReadMapCellPrimaryByte ReadPositionHeight ReadSceneTileElevation RetailCall_0801cc18 SelectionCall_0801CC18 func_0801CC18,src/map/terrain/get_cell_height.c,sure,First byte of a cell. The decoded terrain of map 1 has the heights that the picture shows
+function,0x0801CC18,GetCellHeight,EntityHelper_0801CC18 PlacementHelper_0801CC18 QueryTargetHeight ReadCellHeight ReadGridHeight ReadMapCellKind ReadMapCellPrimaryByte ReadPositionHeight ReadSceneTileElevation RetailCall_0801cc18 SelectionCall_0801CC18 func_0801CC18,src/map/terrain/get_cell_height.c,sure,First byte of a cell. The decoded terrain of map 1 has the heights that the picture shows. Emulator: with other heights in gMapCells the units and the marked cells are drawn higher or lower
 function,0x0801CC38,GetCellSurfaceHeight,func_0801CC38,src/map/terrain/get_cell_surface_height.c,likely,"One less in water, unless the caller does not want that"
 function,0x0801CC7C,IsMapCell,IsBattleCellPresent IsBattleCoordinateWithinMap IsBattleGridCellPopulated IsGridCellPopulated QueryCellPayload RetailCall_0801cc7c func_0801CC7C,src/map/terrain/is_map_cell.c,sure,Inside the used part of the grid and height not 0
-function,0x0801CD08,GetCellFlags,GetBattleCoordinateFlags ReadBattleGridCellHighByte ReadCellFlags ReadGridFlags RetailCall_0801cd08 func_0801CD08,src/map/terrain/get_cell_flags.c,sure,Second byte of a cell: enum MapCellFlag
+function,0x0801CD08,GetCellFlags,GetBattleCoordinateFlags ReadBattleGridCellHighByte ReadCellFlags ReadGridFlags RetailCall_0801cd08 func_0801CD08,src/map/terrain/get_cell_flags.c,sure,"Second byte of a cell: enum MapCellFlag. Emulator: flags 1, 4 and 8 written to all cells leave no cell to move to, 2 does"
 function,0x0801CD28,SetCellFlags,Upstream351_0801CD28,src/map/terrain/set_cell_flags.c,sure,Writes it; no callers
 function,0x0801CD4C,GetMapBounds,ReadBattleGridBounds func_0801CD4C,src/map/terrain/get_map_bounds.c,sure,"Used part of the grid: width, depth and the first column and row"
 function,0x0801CD6C,GetMapHeightRange,Upstream351_0801CD6C func_0801CD6C,src/map/terrain/get_map_height_range.c,likely,Highest and lowest cell; no callers
@@ -359,10 +366,10 @@ function,0x0801CDA4,GetMapCenter,ReadCurrentPosition Source52_0001CDA4 func_0801
 function,0x0801CE6C,UpdateRangeOverlay,Registered39_0001CE6C func_0801CE6C,src/map/range/update_range_overlay.c,likely,"Three frames: clears the two tilemaps and their VRAM, then shows the backgrounds"
 function,0x0801CF10,WriteRangeCorner,func_0801CF10,src/map/range/write_range_corner.c,likely,"Two tiles of one corner of a marked cell, depending on whether the neighbour is marked and on the same height"
 function,0x0801D130,MarkRangeCorners,ResolveMapCellCornerSelection Source52_0001D130 func_0801D130,src/map/range/mark_range_corners.c,likely,Stores the kind of the four corners and draws them
-function,0x0801D2B8,OpenRangeOverlay,CoreFrontier_0001D2B8 func_0801D2B8,src/map/range/open_range_overlay.c,likely,Moves the map to backgrounds 2 and 3 and uses 0 and 1 for the marked cells
-function,0x0801D494,CloseRangeOverlay,RestoreDisplayLayerState func_0801D494,src/map/range/close_range_overlay.c,likely,Gives the backgrounds back to the map
+function,0x0801D2B8,OpenRangeOverlay,CoreFrontier_0001D2B8 func_0801D2B8,src/map/range/open_range_overlay.c,sure,Moves the map to backgrounds 2 and 3 and uses 0 and 1 for the marked cells. Emulator: open and the map on backgrounds 2 and 3 while cells for Move are marked
+function,0x0801D494,CloseRangeOverlay,RestoreDisplayLayerState func_0801D494,src/map/range/close_range_overlay.c,sure,Gives the backgrounds back to the map. Emulator: and back on 0 and 1 after it
 function,0x0801D58C,GetRangeCell,func_0801D58C,src/map/range/get_range_cell.c,likely,"Kind of a marked cell, 0 if not marked; no callers"
-function,0x0801D624,MarkRangeCell,EvaluateCellCorners EvaluateMapCellCorners MapCellCornerConsumer RetailCall_0801d624 func_0801D624,src/map/range/mark_range_cell.c,likely,"Marks one cell: finds for each corner whether the map hides it, and then uses the background behind. Called for the cells where a unit can go or reach"
+function,0x0801D624,MarkRangeCell,EvaluateCellCorners EvaluateMapCellCorners MapCellCornerConsumer RetailCall_0801d624 func_0801D624,src/map/range/mark_range_cell.c,sure,"Marks one cell: finds for each corner whether the map hides it, and then uses the background behind. Called for the cells where a unit can go or reach. Emulator: kind 1 is the blue of Move, 2 the green of Action"
 function,0x0801D818,DrawRangeOverlay,TaskConstructor45_0001D818 func_0801D818,src/map/range/draw_range_overlay.c,likely,Copies the visible part of the marked cells to VRAM
 function,0x0801D880,IsRangeOverlayOpen,func_0801D880,src/map/range/is_range_overlay_open.c,likely,First byte of the overlay
 function,0x0801D890,GetRangeBackgrounds,func_0801D890,src/map/range/get_range_backgrounds.c,likely,"1 and 0, or 0xFF when closed; no callers"
@@ -386,9 +393,9 @@ function,0x0801DCB8,SetBackdropColors,ApplySequenceRegion func_0801DCB8,src/map/
 function,0x0801DD00,GetBackdropRange,func_0801DD00,src/map/backdrop/get_backdrop_range.c,likely,"Number of colours, camera range and address"
 function,0x0801DD34,SetBackdropRange,func_0801DD34,src/map/backdrop/set_backdrop_range.c,likely,Writes them
 function,0x0801DD68,UpdateBackdropInVBlank,func_0801DD68,src/map/backdrop/update_backdrop_in_v_blank.c,likely,Copies what SetBackdropColors asked for
-function,0x0801DDB4,StartMapShake,func_0801DDB4,src/map/camera/start_map_shake.c,likely,"Axes (1 horizontal, 2 vertical, 3 both), pixels, frames between two changes, random drift"
+function,0x0801DDB4,StartMapShake,func_0801DDB4,src/map/camera/start_map_shake.c,sure,"Axes (1 horizontal, 2 vertical, 3 both), pixels, frames between two changes, random jitter. Emulator: writing what it stores shakes the map"
 function,0x0801DE20,StopMapShake,Scene51_0001DE20 func_0801DE20,src/map/camera/stop_map_shake.c,likely,Turns off the axes and the shaking flag
-function,0x0801DE88,UpdateMapShake,Registered39_0001DE88 func_0801DE88,src/map/camera/update_map_shake.c,likely,Called every frame by UpdateMap; changes the sign of the offset when the interval is over
+function,0x0801DE88,UpdateMapShake,Registered39_0001DE88 func_0801DE88,src/map/camera/update_map_shake.c,sure,Called every frame by UpdateMap; changes the sign of the offset when the interval is over. Emulator: the map shakes when gMapShake and MAP_SHAKING are written
 function,0x0801DF8C,IsMapShaking,func_0801DF8C,src/map/camera/is_map_shaking.c,likely,Tests the same axes; no callers
 function,0x0801DFDC,ChangeMapShake,func_0801DFDC,src/map/camera/change_map_shake.c,likely,Replaces values that are not 0; no callers
 function,0x0801E038,GetMapShake,func_0801E038,src/map/camera/get_map_shake.c,likely,Reads them; no callers
@@ -439,8 +446,37 @@ function,0x0801F6C0,DrawTilemapPatch,Registered39_0001F6C0 func_0801F6C0,src/map
 function,0x0801F80C,UpdateMapChange,AdvanceMapLayerRequest Registered39_0001F80C func_0801F80C,src/map/update_map_change.c,likely,"State machine of a map that changes while it is shown: waits for the camera, fades each step in, then changes tilemap, front cells and terrain"
 function,0x0801FEB8,StartMapChangeAtCamera,StartMapLayerRequestAtCurrentCamera UpstreamEntry_01FEB8 func_0801FEB8,src/map/start_map_change_at_camera.c,likely,Starts it where the camera is
 function,0x0802A290,CloseMenu,C2A290 CloseWindow NSetWindowVisible RetailCall_0802a290 SceneTaskDependency_0002A290 SetSelectionModeAndResetRequests func_0802A290,src/windows/close_menu.c,likely,"CloseWindow for the window of a menu, and both of its cursors off. Listed here because its callers' name for it was the one of 08017508; belongs to part 9"
+data,0x08149868,gChoiceMark,data_08149868,,likely,"The one glyph that DrawChoiceText puts behind an answer, as a shadow for the hand"
+data,0x08149914,gTilemapSizeBits,data_08149914,,likely,The four sizes as bits of a background's control register
+data,0x0814991C,gPriorityBits,data_0814991C,,likely,"The four priorities, 0 to 3"
+data,0x08149924,gBackgroundInfos,data_08149924,,likely,Addresses of what the display code keeps for each background
+data,0x08149934,gMapSpriteSizesLog2,data_08149934,,likely,"Width and height of each shape and size of a hardware sprite, in tiles as powers of two"
+data,0x08149964,gMapSpriteSizes,data_08149964,,likely,The same in pixels
+data,0x0836D60C,gDialogArrowBounce,data_0836D60C,,likely,32 signed pixels for the arrow of a waiting dialog
+data,0x0836D62C,gDialogMarkDurations,data_0836D62C,,likely,Frames of the three pictures next to an answer
 data,0x0836D630,gSpeechLineOffsets,gDialogRowFieldValues,,likely,Vertical offset in pixels of each line of a speech bubble
+data,0x0836D634,gBubbleEndTiles,data_0836D634,,likely,Four by four tiles of the pointed end of a speech bubble
+data,0x0836D644,gListCursorSteps,SelectionPhaseSteps,,likely,48 signed pixels that UpdateListCursor adds to the hand
+data,0x0836D674,gListMarkDurations,SelectionPhaseDurations,,likely,Frames of the three pictures of the mark
+data,0x0836D678,gDialogTexts,gFixedTextPointers gMenuText,,sure,Text table of each kind of dialog; SetUpDialogKind uses the kind as index and the decoded tables fit
+data,0x0836D6E4,gWindowLabels,data_0836D6E4 gNativeWindowDescriptors,,likely,"Width, place and picture of each label; GetWindowLabel uses the number as index"
+data,0x0836D768,gTextVariables,data_0836D768,,sure,Function of each '@%' code; WriteTextVariable uses the code as index
 data,0x0836DA1C,gHelpTextRanges,DialogRecordRanges data_0836DA1C,,sure,"Kind of dialog, first and last number of the help texts; read by FindHelpText only"
+data,0x0836DA74,gScreenTilemapBytes,data_0836DA74,,likely,"A second copy of gTilemapBytes, for DrawMapTilemapAt"
+data,0x0836DA7C,gScreenTilemapWidths,data_0836DA7C,,likely,The same for gTilemapWidths
+data,0x0836DA84,gScreenTilemapHeights,data_0836DA84,,likely,The same for gTilemapHeights
+data,0x0836DA8C,gTilemapBytes,data_0836DA8C,,sure,"0x800, 0x1000, 0x1000, 0x2000: the same in bytes of tilemap"
+data,0x0836DA94,gTilemapWidths,data_0836DA94,,sure,"256, 512, 256, 512: the sizes of a GBA background in pixels"
+data,0x0836DA9C,gTilemapHeights,data_0836DA9C,,sure,"256, 256, 512, 512"
+data,0x083D5070,gWindowLabelImages,data_083D5070,,likely,Packed pictures of the labels; LoadWindowLabelTiles reads them
+data,0x0841A840,gTextColors,data_0841A840,,likely,Four colours for each setting of the palette option; read by GetTextColor only
 data,0x08425104,gBackdrops,data_08425104,,likely,"Halfword offsets, then first line, range and the colours"
+data,0x08433330,gGlyphs,NativeGlyphBitmaps data_08433330,,sure,The font: 128 bytes for each glyph of 16 by 16 pixels. tools/font_codec.py reads the same
 data,0x084966B0,gGlyphWidths,NativeGlyphWidths data_084966B0,,sure,Pixels for each glyph; texts measured with it have the widths that the codes expect
+data,0x0851BA52,gListHandImage,CursorGraphic SelectionPhaseTransformedSprite data_0851BA52,,likely,Drawn by DrawListCursor
+data,0x0851BA5A,gListMarkImage,SelectionPhasePlainSprite data_0851BA5A,,likely,"Drawn by DrawListCursor with LIST_CURSOR_MARK, and next to the two answers of a dialog"
+data,0x0851BA62,gScrollArrowImage,SceneSpriteTemplate SelectionBlinkSprite data_0851BA62,,likely,"Drawn by DrawScrollArrows, upside down for the lower arrow"
+data,0x0851BA6A,gDialogArrowImage,data_0851BA6A,,likely,Drawn by DrawDialogMoreArrow
+data,0x085516D0,gCharacterNames,NativeReferenceTextTable PrimaryDefaultNames gPrimaryDefaultNames gRewardTemplatePointers g_table_085516D0,,sure,"Names of '@r'; decoded, they are the characters of the story"
+data,0x08569034,gClanTitles,data_08569034,,sure,"Decoded: words such as Loser, Explorer, Master; index is the byte at 0x020021C6"
 data,0x08569104,gMapResources,MapResourceRecords data_08569104 gAuthoredMapRecords,,sure,"A row of 0x58 bytes for each map, with offsets from the table: tiles, tilemap, front cells, palette, terrain, animations. tools/extract_map_table.py reads the same"

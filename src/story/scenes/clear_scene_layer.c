@@ -35,7 +35,7 @@ typedef struct {
 } DisplayControl;
 
 extern DisplayControl data_03003920;
-extern RequestNode data_02007EB0;
+extern RequestNode gMapDmaRequests;
 extern void CpuSet(const void *source, void *destination, u32 control);
 extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
 
@@ -52,6 +52,6 @@ void ClearSceneLayer(void)
     source = &fill_value;
     *source = 0x1111;
     CpuSet(source, gBackground1.tiles + 0x7FE0, 0x01000010);
-    QueueDmaFill16(&data_02007EB0, 0x63FF,
+    QueueDmaFill16(&gMapDmaRequests, 0x63FF,
                   (u32)gBackground1.destination, 0x400);
 }

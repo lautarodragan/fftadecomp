@@ -8,7 +8,7 @@
 #include "abi/upstream/shubshub/ffta.h"
 
 extern u8 gMapShake[];
-extern u8 data_0200815C[];
+extern u8 gMapShakeY[];
 
 /* 0801E038..0801E098: 96 bytes, 43 instructions. */
 void GetMapShake(u8 mode, u8 *first, u8 *second, u8 *third)
@@ -26,7 +26,7 @@ void GetMapShake(u8 mode, u8 *first, u8 *second, u8 *third)
             *third = values[2];
     }
     if (mode == 2 || mode == 3) {
-        values = data_0200815C;
+        values = gMapShakeY;
 
         if (first)
             *first = values[0];

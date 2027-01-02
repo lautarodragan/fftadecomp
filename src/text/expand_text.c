@@ -2,7 +2,7 @@
 #include "ffta/unsigned_types.h"
 typedef void (*CopyBytesFn)(u8 *, const u8 *, u32);
 extern CopyBytesFn const gCopyBytes;
-extern const u8 gReplacementText[];
+extern const u8 gMissionVariableText[];
 extern u8 IsMissionTextVariable(u32);
 extern u32 ExpandMissionTextVariable(u32);
 u16 ExpandText(u8 *, const u8 *);
@@ -22,7 +22,7 @@ u16 ExpandText(u8 *destination, const u8 *source)
                     destination--;
                     if (length) {
                         CopyBytesFn const *copy_slot = &gCopyBytes;
-                        const u8 *replacement = gReplacementText;
+                        const u8 *replacement = gMissionVariableText;
                         (*copy_slot)(destination, replacement, length);
                     }
                     destination += length;

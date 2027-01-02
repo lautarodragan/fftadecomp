@@ -15,7 +15,7 @@ typedef struct {
 } KeyedObject;
 
 extern const u32 g_table_085680DC[];
-extern const u32 g_table_085516D0[];
+extern const u32 gCharacterNames[];
 
 u32 func_080CA0F8(const KeyedObject *object)
 {
@@ -30,7 +30,7 @@ u32 func_080CA0F8(const KeyedObject *object)
         /* An unmatched primary entry also searches the secondary table. */
     case 1:
         for (i = 0; i < 107; i++) {
-            if (g_table_085516D0[i] == object->key) {
+            if (gCharacterNames[i] == object->key) {
                 return i;
             }
         }

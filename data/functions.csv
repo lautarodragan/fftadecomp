@@ -734,7 +734,7 @@ US-000196B0-000030,WriteOtherClanJointLosses,104112,0x080196B0,,0x080196E0,48,un
 US-000196E0-000030,WriteOtherClanWins,104160,0x080196E0,,0x08019710,48,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-00019710-000030,WriteOtherClanLosses,104208,0x08019710,,0x08019740,48,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-00019740-000018,WriteThreeDigitArgument,104256,0x08019740,,0x08019758,24,unknown,declared_function,unclassified,unclassified,c,published_exact,
-US-00019758-000064,WriteMissionBonusName,104280,0x08019758,,0x080197BC,100,unknown,declared_function,unclassified,unclassified,c,published_exact,
+US-00019758-000064,WriteMissionPlaceName,104280,0x08019758,,0x080197BC,100,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-000197BC-000056,WriteRewardName,104380,0x080197BC,,0x08019812,86,unknown,declared_function,unclassified,unclassified,c,published_exact,
 US-00019814-000038,WriteUnitRecordName,104468,0x08019814,,0x0801984C,56,unknown,declared_function,unclassified,unclassified,c,unassessed,
 US-0001984C-000070,WriteForgedWeaponElements,104524,0x0801984C,,0x080198BC,112,unknown,declared_function,unclassified,unclassified,c,unassessed,

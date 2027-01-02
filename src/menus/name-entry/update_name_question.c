@@ -33,7 +33,7 @@ typedef struct {
 
 extern u8 data_02001F1C[];
 extern u8 g_state_020021A0[];
-extern const void *const g_table_085516D0[];
+extern const void *const gCharacterNames[];
 extern const void *const g_table_08565F14[];
 extern const u8 data_083A8284[];
 extern u8 gBackground2[];
@@ -63,7 +63,7 @@ void UpdateNameQuestion(Task0812A5BC *task, State0812A5BC *state)
         state->alternate = 0;
         if (state->variant != 0) {
             if (IsNameBlank(state->text)) {
-                CopyText(data_02001F1C, g_table_085516D0[2]);
+                CopyText(data_02001F1C, gCharacterNames[2]);
                 CpuSet(data_02001F1C, state->text, 10);
                 state->length = strlen(state->text) >> 1;
                 PadName(state->text);

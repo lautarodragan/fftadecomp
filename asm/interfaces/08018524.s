@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global data_083D5070
-.set data_083D5070, 0x083d5070
+.global gWindowLabelImages
+.set gWindowLabelImages, 0x083d5070

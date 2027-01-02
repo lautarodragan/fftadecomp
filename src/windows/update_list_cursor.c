@@ -16,8 +16,8 @@ struct SelectionWidget {
     u8 unknown_13;
 };
 
-extern const u8 SelectionPhaseDurations[];
-extern const u8 SelectionPhaseSteps[];
+extern const u8 gListMarkDurations[];
+extern const u8 gListCursorSteps[];
 extern u32 SelectionWidgetUnsignedRemainder(u32, u32);
 extern void DispatchSelectionWidget(struct SelectionWidget *, void *);
 
@@ -36,7 +36,7 @@ void UpdateListCursor(struct SelectionWidget *widget)
         }
         if (animation_enabled != 0) {
             if ((flags & 4) != 0) {
-                if (widget->counter++ >= (u32)SelectionPhaseDurations[widget->phase]) {
+                if (widget->counter++ >= (u32)gListMarkDurations[widget->phase]) {
                     if ((u32)++widget->phase > 2)
                         widget->phase = 0;
                     widget->counter = 0;
@@ -48,7 +48,7 @@ void UpdateListCursor(struct SelectionWidget *widget)
                     u8 phase;
                     s32 step;
                     {
-                        const s8 *base = (const s8 *)SelectionPhaseSteps;
+                        const s8 *base = (const s8 *)gListCursorSteps;
                         steps = base;
                     }
                     phase = widget->phase++;
@@ -64,7 +64,7 @@ void UpdateListCursor(struct SelectionWidget *widget)
                     u8 phase;
                     u32 positioned_step;
                     {
-                        const u8 *base = SelectionPhaseSteps;
+                        const u8 *base = gListCursorSteps;
                         steps = base;
                     }
                     phase = widget->phase++;

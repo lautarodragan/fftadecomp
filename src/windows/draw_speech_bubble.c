@@ -2,13 +2,13 @@
 
 enum { TEXT_FRAME_SHAPED_END_LEFT = 0x10 };
 
-extern const s8 TextFrameEndTileOffsets[][4] __asm__("data_0836D634");
+extern const s8 gBubbleEndTiles[][4];
 
 // 0x080165C4 .. 0x080167FE: 570 bytes, including two literal pools.
 // Draw one end of an eight-row frame.  When width > 4 the plain columns
 // (4 .. width - 1 if flags & TEXT_FRAME_SHAPED_END_LEFT, else 0 .. width - 5) get border_tile on
 // the first row, its vertical flip on the last and fill_tile in between.
-// The shaped end columns come from the 4x4 offset table data_0836D634,
+// The shaped end columns come from the 4x4 offset table gBubbleEndTiles,
 // rows 4..7 mirroring rows 3..0 with the vertical-flip bit: at the left
 // end (flags & TEXT_FRAME_SHAPED_END_LEFT) with the horizontal-flip bit, otherwise mirrored at
 // the right.  An entry of -1 is fill_tile; other negative entries leave
@@ -67,9 +67,9 @@ void DrawSpeechBubble(void *destination, u8 width, u8 height, u16 flags,
                 s32 value;
 
                 if (y <= 3)
-                    value = TextFrameEndTileOffsets[y][x];
+                    value = gBubbleEndTiles[y][x];
                 else
-                    value = TextFrameEndTileOffsets[height - 1 - y][x];
+                    value = gBubbleEndTiles[height - 1 - y][x];
                 if (value >= 0) {
                     s32 result = tile + value;
 
@@ -95,9 +95,9 @@ void DrawSpeechBubble(void *destination, u8 width, u8 height, u16 flags,
                 s32 value;
 
                 if (y <= 3)
-                    value = TextFrameEndTileOffsets[y][x];
+                    value = gBubbleEndTiles[y][x];
                 else
-                    value = TextFrameEndTileOffsets[height - 1 - y][x];
+                    value = gBubbleEndTiles[height - 1 - y][x];
                 if (value >= 0) {
                     s32 result = tile + value;
 

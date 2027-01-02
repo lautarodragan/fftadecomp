@@ -11,7 +11,7 @@ extern u8 IsMissionTextVariable(u8);
 extern u16 ExpandMissionTextVariable(u8);
 extern u8 GetCompactTextControl(u8);
 extern void (*gCopyBytes)(void *, const void *, u32);
-extern const u8 data_020078B0[];
+extern const u8 gMissionVariableText[];
 
 u16 ExpandCompactText(u8 *destination, const u8 *source)
 {
@@ -41,7 +41,7 @@ u16 ExpandCompactText(u8 *destination, const u8 *source)
 
                     destination--;
                     if (count != 0)
-                        gCopyBytes(destination, data_020078B0, count);
+                        gCopyBytes(destination, gMissionVariableText, count);
                     destination += count;
                     source += 2;
                     length += count;

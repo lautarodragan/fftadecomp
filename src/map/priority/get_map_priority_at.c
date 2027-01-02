@@ -15,9 +15,9 @@ typedef struct {
     s16 unknown_06;
 } Position0801E710;
 
-extern u8 data_0200F1D0;
-extern Position0801E710 data_0200F1A0[3];
-extern Position0801E710 data_0200F1B8[3];
+extern u8 gCornerQuery;
+extern Position0801E710 gCellsBehind[3];
+extern Position0801E710 gCellsInFront[3];
 extern u16 *GetFrontCells(int);
 extern u8 GetFrontMapPriority(void);
 extern u8 HasFrontMapLayer(void);
@@ -71,28 +71,28 @@ u8 GetMapPriorityAt(u16 x, u16 z, u16 height, u8 minimum, u8 width, u8 depth)
                          &out_x, &out_z, &out_height);
             if (out_height < (s16)height || minimum >= py)
                 continue;
-            if (data_0200F1D0 == 0) {
+            if (gCornerQuery == 0) {
                 if (out_height == (s16)height) {
-                    if (data_0200F1A0[2].x != px || data_0200F1A0[2].z != pz) {
+                    if (gCellsBehind[2].x != px || gCellsBehind[2].z != pz) {
                         for (i = 0; i <= 1; i++) {
-                            dx = data_0200F1A0[i].x - px;
+                            dx = gCellsBehind[i].x - px;
                             if (dx < 0)
                                 dx = -dx;
-                            dz = data_0200F1A0[i].z - pz;
+                            dz = gCellsBehind[i].z - pz;
                             if (dz < 0)
                                 dz = -dz;
-                            if (dx + dz <= 1 && data_0200F1A0[i].height >= data_0200F1A0[2].height)
+                            if (dx + dz <= 1 && gCellsBehind[i].height >= gCellsBehind[2].height)
                                 return result;
                         }
                     }
                 }
                 for (i = 0; i <= 2; i++) {
-                    if (data_0200F1B8[i].height > data_0200F1A0[2].height)
+                    if (gCellsInFront[i].height > gCellsBehind[2].height)
                         goto found;
                 }
                 for (i = 0; i <= 1; i++) {
-                    if (data_0200F1A0[i].x == px && data_0200F1A0[i].z == pz &&
-                        data_0200F1A0[i].height > data_0200F1A0[2].height)
+                    if (gCellsBehind[i].x == px && gCellsBehind[i].z == pz &&
+                        gCellsBehind[i].height > gCellsBehind[2].height)
                         return result;
                 }
             }

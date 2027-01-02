@@ -15,8 +15,8 @@ struct PackedSpriteAttributePairView {
 } __attribute__((packed));
 
 /* One entry per OBJ shape (square, horizontal, vertical) and size (0-3):
- * data_08149964 holds the GBA OBJ dimensions in pixels (8x8 ... 64x64,
- * 16x8 ... 64x32, 8x16 ... 32x64), data_08149934 their log2 in tiles. */
+ * gMapSpriteSizes holds the GBA OBJ dimensions in pixels (8x8 ... 64x64,
+ * 16x8 ... 64x32, 8x16 ... 32x64), gMapSpriteSizesLog2 their log2 in tiles. */
 typedef struct {
     u8 x;
     u8 z;
@@ -24,11 +24,11 @@ typedef struct {
     u8 unknown_03;
 } SpriteExtentTableEntry;
 
-extern u8 MapCellQueryControlByte __asm__("data_0200F1D0");
-extern MapCellNeighborView NegativeMapCellNeighbors[3] __asm__("data_0200F1A0");
-extern MapCellNeighborView PositiveMapCellNeighbors[3] __asm__("data_0200F1B8");
-extern const SpriteExtentTableEntry SpriteExtentTileLog2[3][4] __asm__("data_08149934");
-extern const SpriteExtentTableEntry SpriteExtentPixels[3][4] __asm__("data_08149964");
+extern u8 gCornerQuery;
+extern MapCellNeighborView gCellsBehind[3];
+extern MapCellNeighborView gCellsInFront[3];
+extern const SpriteExtentTableEntry gMapSpriteSizesLog2[3][4];
+extern const SpriteExtentTableEntry gMapSpriteSizes[3][4];
 extern void (*gClearBytes[])(void *destination, u32 size);
 extern void WorldToMap(s16 world_x, s16 world_height, s16 world_z, s16 *first_output,
                           s16 *second_output, s16 *third_output);
@@ -57,10 +57,10 @@ u8 GetSpritePartPriority(s16 world_x, s16 world_height, s16 world_z, s16 screen_
     oam_attribute_pair = entry->oam_attribute_pair;
     size = oam_attribute_pair >> 30;
     shape = (oam_attribute_pair & 0xC000) >> 14;
-    width = SpriteExtentTileLog2[shape][size].x;
-    depth = SpriteExtentTileLog2[shape][size].z;
-    pixel_width = SpriteExtentPixels[shape][size].x;
-    pixel_height = SpriteExtentPixels[shape][size].z;
+    width = gMapSpriteSizesLog2[shape][size].x;
+    depth = gMapSpriteSizesLog2[shape][size].z;
+    pixel_width = gMapSpriteSizes[shape][size].x;
+    pixel_height = gMapSpriteSizes[shape][size].z;
     offset = (oam_attribute_pair >> 16) & 0x1FF;
     if (offset & 0x100)
         offset |= 0xFF00;
@@ -83,51 +83,51 @@ u8 GetSpritePartPriority(s16 world_x, s16 world_height, s16 world_z, s16 screen_
     {
         int column, row;
 
-        gClearBytes[0](NegativeMapCellNeighbors, sizeof(NegativeMapCellNeighbors));
+        gClearBytes[0](gCellsBehind, sizeof(gCellsBehind));
         column = world_x >> 5;
         row = world_z >> 5;
 
         if (column - 1 >= 0 && IsMapCell(column - 1, row)) {
-            NegativeMapCellNeighbors[0].x = column - 1;
-            NegativeMapCellNeighbors[0].z = row;
-            NegativeMapCellNeighbors[0].height = GetCellHeight(NegativeMapCellNeighbors[0].x, NegativeMapCellNeighbors[0].z);
+            gCellsBehind[0].x = column - 1;
+            gCellsBehind[0].z = row;
+            gCellsBehind[0].height = GetCellHeight(gCellsBehind[0].x, gCellsBehind[0].z);
         }
         if (row - 1 >= 0 && IsMapCell(column, row - 1)) {
-            NegativeMapCellNeighbors[1].x = column;
-            NegativeMapCellNeighbors[1].z = row - 1;
-            NegativeMapCellNeighbors[1].height = GetCellHeight(NegativeMapCellNeighbors[1].x, NegativeMapCellNeighbors[1].z);
+            gCellsBehind[1].x = column;
+            gCellsBehind[1].z = row - 1;
+            gCellsBehind[1].height = GetCellHeight(gCellsBehind[1].x, gCellsBehind[1].z);
         }
-        NegativeMapCellNeighbors[2].x = column;
-        NegativeMapCellNeighbors[2].z = row;
-        NegativeMapCellNeighbors[2].height = GetCellHeight(NegativeMapCellNeighbors[2].x, NegativeMapCellNeighbors[2].z);
+        gCellsBehind[2].x = column;
+        gCellsBehind[2].z = row;
+        gCellsBehind[2].height = GetCellHeight(gCellsBehind[2].x, gCellsBehind[2].z);
     }
-    MapCellQueryControlByte = 0;
+    gCornerQuery = 0;
 
     {
         int column, row;
         u8 has_x, has_z;
 
-        gClearBytes[0](PositiveMapCellNeighbors, sizeof(PositiveMapCellNeighbors));
+        gClearBytes[0](gCellsInFront, sizeof(gCellsInFront));
         column = world_x >> 5;
         row = world_z >> 5;
 
         has_x = 0;
         if (column + 1 <= 15 && IsMapCell(column + 1, row)) {
-            PositiveMapCellNeighbors[0].x = column + 1;
-            PositiveMapCellNeighbors[0].z = row;
-            PositiveMapCellNeighbors[0].height = GetCellHeight(PositiveMapCellNeighbors[0].x, PositiveMapCellNeighbors[0].z);
+            gCellsInFront[0].x = column + 1;
+            gCellsInFront[0].z = row;
+            gCellsInFront[0].height = GetCellHeight(gCellsInFront[0].x, gCellsInFront[0].z);
             has_x = 1;
         }
         has_z = 0;
         if (row + 1 <= 15 && IsMapCell(column, row + 1)) {
-            PositiveMapCellNeighbors[1].x = column;
-            PositiveMapCellNeighbors[1].z = row + 1;
-            PositiveMapCellNeighbors[1].height = GetCellHeight(PositiveMapCellNeighbors[1].x, PositiveMapCellNeighbors[1].z);
+            gCellsInFront[1].x = column;
+            gCellsInFront[1].z = row + 1;
+            gCellsInFront[1].height = GetCellHeight(gCellsInFront[1].x, gCellsInFront[1].z);
             has_z = 1;
         }
         if (has_x && has_z) {
-            PositiveMapCellNeighbors[2].x = column + 1;
-            PositiveMapCellNeighbors[2].z = row + 1;
+            gCellsInFront[2].x = column + 1;
+            gCellsInFront[2].z = row + 1;
             /* BUG: the diagonal cell's height is looked up at entry 1's
              * cell (column, row + 1): ldrb r0, [r4, #8]; ldrb r1, [r4, #0xc]
              * at 0x0801EBCC, where entry 2 sits at +0x10/+0x14.  So
@@ -139,9 +139,9 @@ u8 GetSpritePartPriority(s16 world_x, s16 world_height, s16 world_z, s16 screen_
              * between them (bgt at 0x0801E8F8) is never taken for the
              * entries this function stores.  See docs/bugs/0801E954. */
 #ifdef BUGFIX
-            PositiveMapCellNeighbors[2].height = GetCellHeight(PositiveMapCellNeighbors[2].x, PositiveMapCellNeighbors[2].z);
+            gCellsInFront[2].height = GetCellHeight(gCellsInFront[2].x, gCellsInFront[2].z);
 #else
-            PositiveMapCellNeighbors[2].height = GetCellHeight(PositiveMapCellNeighbors[1].x, PositiveMapCellNeighbors[1].z);
+            gCellsInFront[2].height = GetCellHeight(gCellsInFront[1].x, gCellsInFront[1].z);
 #endif
         }
     }

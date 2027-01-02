@@ -11,7 +11,7 @@
 // Target: 080153FC, complete 218-byte Thumb function
 // [0x080153FC, 0x080154D6), literal pool word 0x08149868 at 0x08015484.
 
-extern const u8 data_08149868[];
+extern const u8 gChoiceMark[];
 extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void MoveTextPen(void *cursor, s16 amount);
 extern u16 DrawTextLine(void *drawing, const void *source,
@@ -24,7 +24,7 @@ u16 DrawChoiceText(void *drawing, u32 unused, const u8 *text, u8 palette)
     u8 single = 1;
     u8 kind;
 
-    memcpy(mark, data_08149868, sizeof(mark));
+    memcpy(mark, gChoiceMark, sizeof(mark));
     kind = text[2] & 0xF0;
     if (kind != 0)
         single = kind != 0x10;

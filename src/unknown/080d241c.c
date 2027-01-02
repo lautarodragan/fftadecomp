@@ -36,7 +36,7 @@
  * the weight; the party count loop runs upwards (agbcc reverses its
  * counter); abilities go through a signed (id - 1) / 32 helper.
  * Bindings: gClearBytes 0x0836D4B8, gGameState 0x02000000, gMissionRewardRows
- * 0x08529764, gRewardTemplatePointers 0x085516D0 (asm/interfaces/080d241c.s);
+ * 0x08529764, gCharacterNames 0x085516D0 (asm/interfaces/080d241c.s);
  * callees by name in asm/external_thumb_symbols.s. */
 #include "ffta/types.h"
 
@@ -86,7 +86,7 @@ typedef struct {
     PartyUnit units[PARTY_UNITS];
 } GameState;
 extern GameState gGameState;
-extern const void *const gRewardTemplatePointers[];
+extern const void *const gCharacterNames[];
 
 extern u8 GetMissionProperty(u16 mission_id, u16 selector);
 extern u32 SelectMissionRewardGroupRoot(u32 mission_id);
@@ -283,7 +283,7 @@ static inline u32 DrawRewardUnit(u32 mission_id, u8 *output, u8 group, s32 bonus
             if (d->template != 0) {
                 for (k = 0; k < PARTY_UNITS; k++)
                     if (gGameState.units[k].job != 0
-                        && gGameState.units[k].template == gRewardTemplatePointers[d->template])
+                        && gGameState.units[k].template == gCharacterNames[d->template])
                         return 0;
             }
             break;

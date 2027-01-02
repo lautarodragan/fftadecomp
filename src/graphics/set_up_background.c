@@ -23,11 +23,11 @@ typedef struct {
     Layer0801E458 *layers[4];
 } Layers0801E458;
 
-extern const u16 data_08149914[];
-extern const u16 data_0814991C[];
-extern const Layers0801E458 data_08149924;
-extern u16 data_0836DA94[];
-extern u16 data_0836DA9C[];
+extern const u16 gTilemapSizeBits[];
+extern const u16 gPriorityBits[];
+extern const Layers0801E458 gBackgroundInfos;
+extern u16 gTilemapWidths[];
+extern u16 gTilemapHeights[];
 extern void *memcpy(void *destination, const void *source, u32 byte_count);
 extern u32 GetMapBaseBits(u32 packed);
 extern u32 GetTileBaseBits(u32 packed);
@@ -45,9 +45,9 @@ void SetUpBackground(u8 layer, u8 size, u8 priority, s16 x, s16 y,
     u32 attributes;
     u32 character;
 
-    memcpy(sizes, data_08149914, sizeof(sizes));
-    memcpy(priorities, data_0814991C, sizeof(priorities));
-    layers = data_08149924;
+    memcpy(sizes, gTilemapSizeBits, sizeof(sizes));
+    memcpy(priorities, gPriorityBits, sizeof(priorities));
+    layers = gBackgroundInfos;
     attributes = GetMapBaseBits(palette);
     character = GetTileBaseBits(tiles);
     attributes |= sizes[size];
@@ -55,8 +55,8 @@ void SetUpBackground(u8 layer, u8 size, u8 priority, s16 x, s16 y,
     SetBackgroundScrollX(x, layer);
     SetBackgroundScrollY(y, layer);
     state = layers.layers[layer];
-    state->width = data_0836DA94[size] >> 3;
-    state->height = data_0836DA9C[size] >> 3;
+    state->width = gTilemapWidths[size] >> 3;
+    state->height = gTilemapHeights[size] >> 3;
     state->tiles = tiles;
     state->palette = palette;
 }

@@ -1,7 +1,7 @@
 .syntax unified
 .thumb
-.global data_02006CB0
-.set data_02006CB0, 0x02006cb0
+.global gChangeScreens
+.set gChangeScreens, 0x02006cb0
 .global GetMapTileVram
 .thumb_set GetMapTileVram, 0x0801e6a9
 .global DrawTilemapPatch

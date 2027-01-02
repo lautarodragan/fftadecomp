@@ -74,7 +74,7 @@ typedef void (*BufferInitializer)(void *destination, u32 size);
 
 extern BufferInitializer gClearBytes[];
 extern const KindEntry g_table_085273D8[];
-extern const u32 g_table_085516D0[];
+extern const u32 gCharacterNames[];
 
 extern s32 func_080CA7A4(u16 entry, u8 selector);
 extern u32 func_080C92F0(void *object, u32 selector);
@@ -242,7 +242,7 @@ void func_080C9644(Unit *unit, UnitSource *source, u8 level)
     else
         func_080C9E00(unit);
     if (source->unknown_2C) {
-        unit->value = g_table_085516D0[source->unknown_2C];
+        unit->value = gCharacterNames[source->unknown_2C];
         unit->unknown_106 = 1;
     }
     if (!IsStorySceneRunning_Maybe() && !func_080C8240(unit) && !func_080C8260(unit)

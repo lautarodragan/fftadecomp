@@ -16,12 +16,12 @@ typedef struct {
 } TextPaletteGroupStateView;
 
 extern TextPaletteGroupStateView TextPaletteState __asm__("g_state_02000000");
-extern const u16 TextStyleColors[] __asm__("data_0841A840");
+extern const u16 gTextColors[];
 
 /* 08013794..080137C0: 44 bytes, 16 instructions. */
 u16 GetTextColor(u8 style);
 
 u16 GetTextColor(u8 style)
 {
-    return TextStyleColors[(u16)(TextPaletteState.palette_group * TEXT_STYLE_COLORS_PER_GROUP + style - 1)];
+    return gTextColors[(u16)(TextPaletteState.palette_group * TEXT_STYLE_COLORS_PER_GROUP + style - 1)];
 }

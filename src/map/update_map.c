@@ -94,7 +94,7 @@ typedef struct {
 
 extern MapSelection gMapGrid;
 extern MapState gMapView;
-extern MapDmaRequestView MapDmaRequests[] __asm__("data_02007EB0");
+extern MapDmaRequestView gMapDmaRequests[];
 extern u16 gMapCells[];
 extern u16 gMapTilemaps[];
 extern u16 gPaletteBuffer[];
@@ -158,7 +158,7 @@ void UpdateMap(u8 index, u8 *state)
 
         GetMapVram(&tile_destination_address, &second, &third);
         if (gMapGrid.index == MAP_SELECTION_NONE) {
-            QueueDmaFill32(&MapDmaRequests[0], 0, tile_destination_address, 0x13F8);
+            QueueDmaFill32(&gMapDmaRequests[0], 0, tile_destination_address, 0x13F8);
         } else {
             const PackedMapResourceHeader *header = (const PackedMapResourceHeader *)
                 ((const u8 *)gMapResources
@@ -201,19 +201,19 @@ void UpdateMap(u8 index, u8 *state)
 
             /* The ROM keeps both wrapped arms: 0x0801A678 and 0x0801A6A4. */
             if (type == MAP_RESOURCE_OFFSET_LZ77) {
-                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&gMapDmaRequests[0], gMapTilemaps,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_BYTE_STREAM) {
-                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&gMapDmaRequests[0], gMapTilemaps,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_RAW) {
-                QueueDmaCopy32(&MapDmaRequests[0], inner + 1,
+                QueueDmaCopy32(&gMapDmaRequests[0], inner + 1,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_LZ77 || type == MAP_RESOURCE_BYTE_STREAM) {
-                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&gMapDmaRequests[0], gMapTilemaps,
                               (void *)tile_destination_address, tile_byte_count >> 3);
             } else {
-                QueueDmaCopy32(&MapDmaRequests[0], inner,
+                QueueDmaCopy32(&gMapDmaRequests[0], inner,
                               (void *)tile_destination_address, tile_byte_count >> 3);
             }
         }
@@ -238,26 +238,26 @@ void UpdateMap(u8 index, u8 *state)
 
             /* The ROM keeps both wrapped arms: 0x0801A76A and 0x0801A7A0. */
             if (type == MAP_RESOURCE_OFFSET_LZ77) {
-                QueueDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&gMapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_BYTE_STREAM) {
-                QueueDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&gMapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_RAW) {
-                QueueDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&gMapDmaRequests[1],
                               (const u8 *)(inner + 1) + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_LZ77 || type == MAP_RESOURCE_BYTE_STREAM) {
-                QueueDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&gMapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (tile_byte_count >> 1),
                               (void *)(tile_destination_address + (tile_byte_count >> 1)), tile_byte_count >> 3);
             } else {
-                QueueDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&gMapDmaRequests[1],
                               (const u8 *)inner + (tile_byte_count >> 1),
                               (void *)(tile_destination_address + (tile_byte_count >> 1)), tile_byte_count >> 3);
             }
@@ -273,7 +273,7 @@ void UpdateMap(u8 index, u8 *state)
         u32 third;
 
         GetMapVram(&tile_destination_address, &second, &third);
-        QueueDmaFill32(&MapDmaRequests[2], 0, tile_destination_address + (tile & 0x3FF) * 32, 8);
+        QueueDmaFill32(&gMapDmaRequests[2], 0, tile_destination_address + (tile & 0x3FF) * 32, 8);
         if (gMapGrid.index == MAP_SELECTION_NONE) {
             u8 first_palette_bank;
             u8 palette_bank_count;
@@ -306,7 +306,7 @@ void UpdateMap(u8 index, u8 *state)
                 const u8 *source = base + record->animation_source;
                 void *destination = (void *)record->animation_destination_address;
 
-                QueueDmaCopy32(&MapDmaRequests[0], source, destination,
+                QueueDmaCopy32(&gMapDmaRequests[0], source, destination,
                               header->byte_count >> 2);
             }
         }

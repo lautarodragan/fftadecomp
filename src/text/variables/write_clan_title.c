@@ -13,7 +13,7 @@ typedef struct IndexedTextStateView {
 } IndexedTextStateView;
 
 extern IndexedTextStateView IndexedTextState __asm__("g_state_02000000");
-extern const u8 *const ContextIndexedTextPointers[] __asm__("data_08569034");
+extern const u8 *const gClanTitles[];
 extern u16 CopyText(u8 *destination, const u8 *source);
 
 /* 0801928C..080192C0: 52 bytes, 18 instructions. */
@@ -22,6 +22,6 @@ u32 WriteClanTitle(u8 *destination);
 u32 WriteClanTitle(u8 *destination)
 {
     if (IndexedTextState.text_index != 0)
-        CopyText(destination, ContextIndexedTextPointers[IndexedTextState.text_index]);
+        CopyText(destination, gClanTitles[IndexedTextState.text_index]);
     return 0;
 }

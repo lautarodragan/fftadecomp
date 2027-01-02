@@ -23,8 +23,8 @@ struct Context08013060 {
 };
 
 extern struct Context08013060 *gDialog;
-extern const u8 data_0836D62C[];
-extern const u8 data_0851BA5A[];
+extern const u8 gDialogMarkDurations[];
+extern const u8 gListMarkImage[];
 extern void DrawFrontSprite(const u8 *, u32, u16, u32,
                           u32, u32, u32, u32, s32, u32, u32);
 
@@ -32,13 +32,13 @@ extern void DrawFrontSprite(const u8 *, u32, u16, u32,
 void DrawDialogChoiceCursor(void)
 {
     if (gDialog->flags & 1) {
-        if (gDialog->timer++ >= data_0836D62C[gDialog->phase]) {
+        if (gDialog->timer++ >= gDialogMarkDurations[gDialog->phase]) {
             gDialog->phase++;
             if (gDialog->phase > 2)
                 gDialog->phase = 0;
             gDialog->timer = 0;
         }
-        DrawFrontSprite(data_0851BA5A,
+        DrawFrontSprite(gListMarkImage,
                        gDialog->stride * (gDialog->count + 11) +
                            gDialog->first_offset,
                        gDialog->second_offset, 0, 0, 0, 0, 0,
