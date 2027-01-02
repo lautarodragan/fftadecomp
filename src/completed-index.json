@@ -58982,7 +58982,7 @@
       "original_bytes": 252,
       "kind": "c",
       "source": "src/saves/save-image-policy/0813b480.c",
-      "source_sha256": "a5c0257606d771ef13f8bc2c45b30b1f6c8915d5c5f7aa6c5f02912ce4c6ecdc",
+      "source_sha256": "215a609d8a0d524d9ec4cc54b8676a46d6e092f2a2a9d80ad3f5f155e619bf77",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -59462,7 +59462,7 @@
       "name": "func_0813EBB4",
       "entry": "0x0813EBB4",
       "rom_offset": 1305524,
-      "original_bytes": 10,
+      "original_bytes": 12,
       "kind": "c",
       "source": "src/unknown/0813ebb4.c",
       "source_sha256": "0210b050a18f7855834e982270198e81dc549e7c8ab07c51bce4455ae31961c3",
@@ -80080,7 +80080,7 @@
     },
     {
       "path": "src/saves/save-image-policy/0813b480.c",
-      "sha256": "a5c0257606d771ef13f8bc2c45b30b1f6c8915d5c5f7aa6c5f02912ce4c6ecdc"
+      "sha256": "215a609d8a0d524d9ec4cc54b8676a46d6e092f2a2a9d80ad3f5f155e619bf77"
     },
     {
       "path": "src/saves/storage/read_validate_encoded_save_image.c",

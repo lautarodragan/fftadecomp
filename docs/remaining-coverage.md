@@ -8,9 +8,9 @@ catalogue ranges, its verified extensions and every built module span.
 | Measure | Bytes |
 | --- | ---: |
 | Known original code (denominator) | 1,352,316 |
-| Built and byte-exact (all kinds) | 1,351,940 |
+| Built and byte-exact (all kinds) | 1,351,942 |
 | of which original assembly modules (not counted as recovered C) | 2,548 |
-| **Official (exact C)** | 1,349,392 (99.784%) |
+| **Official (exact C)** | 1,349,394 (99.784%) |
 | Not built at all | 376 |
 | WIP C inside the denominator (compiles and links) | 64 |
 | **Neither exact C nor WIP C** (including the 2,548 B of original assembly) | **2,860** |

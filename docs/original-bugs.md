@@ -57,3 +57,21 @@ original does set is a reconstruction error, not an original bug.
   only through the two addresses formed for the average, on the path where the
   group has another member, and loads both unconditionally in the tile loop.
 - **Likely intended code:** the same early return as for the secondary group.
+
+## 0x0813B480: the records of a save are converted although reading it failed
+
+- **Source:** `src/saves/save-image-policy/0813b480.c`, `ReadDecodedGameImage`.
+- **What happens:** the function reads a save image into a buffer and keeps the
+  result. It then converts the unit references in the buffer from table indexes to
+  pointers without looking at the result, which it only returns. If the slot does
+  not exist, `ReadValidateEncodedSaveImage` returns 0 before it writes to the
+  buffer, so the "indexes" are leftovers of whatever used that memory before. Each
+  one is multiplied by 4, added to the unit table and read.
+- **When it shows:** nothing is visible; the buffer is discarded with the failed
+  read. The reads go to arbitrary addresses, inside or outside the cartridge.
+- **Evidence:** the original keeps the result in r10 (0x0813B4A2) and goes straight
+  into the loop. Seen with the retail ROM in an emulator when the load menu looks
+  for a suspended battle (slot 2) and there is none: the read returns 0 after 229
+  instructions, and 0x080CA1E6 then loads from 0x712345A0, and later from
+  0x0BADF408, a mirror of unused cartridge space.
+- **Likely intended code:** return before the two loops when the result is 0.

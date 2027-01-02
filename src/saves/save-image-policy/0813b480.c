@@ -61,6 +61,9 @@ u32 ReadDecodedGameImage(u8 mode, void *data)
 
     data_03000ED0.enabled = 0;
     result = ReadValidateEncodedSaveImage(mode, data);
+    /* ORIGINAL BUG: result is not tested before the records are converted, so
+     * after a failed read this works on whatever the buffer held. See
+     * docs/original-bugs.md. */
     for (i = 0; i < SAVE_UNIT_RECORD_COUNT; i++)
     {
         if (set->records[i].active)

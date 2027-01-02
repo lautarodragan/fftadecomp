@@ -141521,7 +141521,7 @@
       "name": "func_0813EBB4",
       "kind": "c",
       "offset": 1305524,
-      "size": 10,
+      "size": 12,
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -141530,15 +141530,14 @@
       "origin": "collaborative_native_reconstruction",
       "match_policy": "exact",
       "external_symbols": true,
-      "trailing_alignment_bytes": 2,
       "functions": [
         {
           "name": "func_0813EBB4",
           "offset": 1305524,
-          "size": 10
+          "size": 12
         }
       ],
-      "binary_sha256": "182627a52dbc445a4190f1f4374532e268e61ebedb66f490e4fccc54fdb76028"
+      "binary_sha256": "c1cc068c8cbde4ed2654915da3ec9e397d5961a4d98c5723232b2e3efd12b523"
     },
     {
       "name": "func_0813EBC0",

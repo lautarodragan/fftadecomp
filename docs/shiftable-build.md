@@ -78,11 +78,10 @@ if read as pointers sit in sample, graphics and coordinate data.
 
 The original game did read one word of it in the test run below: `0x0BADF408`, a
 mirror of ROM offset `0xADF408`. `ReadDecodedGameImage`
-(`src/saves/save-image-policy/0813b480.c`) converts the unit indexes of a save
-image before it looks at whether the image was valid, so an invalid image gives a
-garbage index into the unit pointer table. The address depends on the save data
-and can be anywhere in the cartridge. The moved ROM reads another value there. The
-run went on identically, presumably because such an image is then rejected.
+converts the records of a save image even when reading it failed, so it uses
+leftover memory as indexes ([original bugs](original-bugs.md)). The address can be
+anywhere. The moved ROM reads another value there, which is discarded with the
+failed read.
 
 ## How references are resolved
 

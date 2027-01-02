@@ -1,14 +1,14 @@
 {
   "schema": "source-purity-v1",
   "tool": "tools/source_purity.py",
-  "known_original_code_bytes": 1352316,
-  "exact_c_bytes": 1349392,
-  "exact_c_percent": 99.78377834766431,
+  "known_original_code_bytes": 1352318,
+  "exact_c_bytes": 1349394,
+  "exact_c_percent": 99.7837786674436,
   "modules": 5607,
   "classes": {
     "plain": {
       "modules": 5438,
-      "bytes": 1298124
+      "bytes": 1298126
     },
     "constrained": {
       "modules": 118,
