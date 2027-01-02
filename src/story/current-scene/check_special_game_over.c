@@ -6,7 +6,7 @@ struct Unit {u8 gap[4];u8 active;};
 struct Game {u8 gap[0x2190];u8 mode;u8 gap2[0x2fc4-0x2191];struct Unit unit;u8 gap3[0x3c24-0x2fc4-sizeof(struct Unit)];u32 flags;u8 gap4[2];u8 scene;};
 extern struct Game gGame;
 extern u8 GetGameFlag(u32);
-extern struct Unit * FindUnit(int);
+extern struct Unit * FindSceneUnit(int);
 extern u8 Check8348(struct Unit *);
 extern u8 Check8364(struct Unit *);
 extern void QueueStoryScene(int);
@@ -21,7 +21,7 @@ u8 CheckSpecialGameOver(void)
     if (GetGameFlag(64)) goto unavailable;
     game = &gGame;
     if (game->mode == 8) {
-        unit = FindUnit(10);
+        unit = FindSceneUnit(10);
         if (!Check8348(unit) && !Check8364(unit)) goto unavailable;
         QueueStoryScene(170);
         game->flags |= 4;

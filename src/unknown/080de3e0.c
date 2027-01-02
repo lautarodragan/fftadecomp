@@ -174,14 +174,14 @@ typedef struct {
 
 
 
-void *func_0800A654(u32 size);
-void func_0800A668(void *object);
+void *AllocateForAnimation(u32 size);
+void FreeForAnimation(void *object);
 u32 func_080DCD08(u8 selector, void *list, void *arg);
 void func_0809A570(void *object, u32 clear, u32 set);
 
 void func_080DE3E0(u8 selector, s8 flag, void *skip, void *arg)
 {
-    void **list = func_0800A654(0x60);
+    void **list = AllocateForAnimation(0x60);
     u8 count = func_080DCD08(selector, list, arg);
     void *object;
     u8 index;
@@ -195,5 +195,5 @@ void func_080DE3E0(u8 selector, s8 flag, void *skip, void *arg)
         else
             func_0809A570(object, 0x100, 0);
     }
-    func_0800A668(list);
+    FreeForAnimation(list);
 }

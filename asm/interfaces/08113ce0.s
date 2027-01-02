@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_0800a654
-.thumb_set RetailCall_0800a654, 0x0800a655
-.global RetailCall_0800a668
-.thumb_set RetailCall_0800a668, 0x0800a669
 .global StartBackdrop
 .thumb_set StartBackdrop, 0x0801db3d
 .global ShowMapLayers

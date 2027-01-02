@@ -14,7 +14,7 @@ struct Unit {
     u8 direction;
 };
 
-s32 func_0812C7F4(struct Unit *source, struct Unit *target, u16 entry,
+s32 GetPhysicalHitChance(struct Unit *source, struct Unit *target, u16 entry,
                   s8 source_x, s8 source_y, s8 target_x, s8 target_y,
                   s8 direction, u32 check_position, u8 option);
 u8 func_080CDA64(const struct Unit *unit);

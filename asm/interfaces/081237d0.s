@@ -1,9 +1,9 @@
 .syntax unified
 .thumb
-.global PopulateSceneUnitBank
-.thumb_set PopulateSceneUnitBank, 0x081256d5
-.global PopulateSceneUnitsAtUniquePositions
-.thumb_set PopulateSceneUnitsAtUniquePositions, 0x08124bb5
+.global PlaceMissionUnits
+.thumb_set PlaceMissionUnits, 0x081256d5
+.global PlaceMissionUnitsAtRandom
+.thumb_set PlaceMissionUnitsAtRandom, 0x08124bb5
 .global GetCurrentMission
 .thumb_set GetCurrentMission, 0x0800a019
 .global ReadSaveByte

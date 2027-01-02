@@ -14,8 +14,8 @@
 .thumb_set StartTransitionDisplay, 0x0808f74d
 .global TransitionPrimaryCallback
 .thumb_set TransitionPrimaryCallback, 0x080231d9
-.global TransitionSecondaryCallback
-.thumb_set TransitionSecondaryCallback, 0x08121909
+.global UpdateStoryScene
+.thumb_set UpdateStoryScene, 0x08121909
 .global gTransitionGroup
 .set gTransitionGroup, 0x03002710
 .global gTransitionNode

@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_0800a654
-.thumb_set RetailCall_0800a654, 0x0800a655
-.global RetailCall_0800a668
-.thumb_set RetailCall_0800a668, 0x0800a669
 .global GetMapTileVram
 .thumb_set GetMapTileVram, 0x0801e6a9
 .global GetEmptyMapTile

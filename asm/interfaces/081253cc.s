@@ -6,8 +6,6 @@
 .thumb_set ResolveContentConsumerSelection, 0x08099561
 .global SetUnitStateEDBit7
 .thumb_set SetUnitStateEDBit7, 0x080ce381
-.global UpdateSceneEntityActions
-.thumb_set UpdateSceneEntityActions, 0x081247b5
 .global gSceneContentDefinitions
 .set gSceneContentDefinitions, 0x08563a70
 .global gSceneContentSave

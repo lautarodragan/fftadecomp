@@ -1,23 +1,15 @@
 .syntax unified
 .thumb
-.global AllocateSceneTaskBytes
-.thumb_set AllocateSceneTaskBytes, 0x08121b65
 .global ContainsSceneWorkKey
 .thumb_set ContainsSceneWorkKey, 0x0809d96d
-.global FillScenePathWords
-.thumb_set FillScenePathWords, 0x08126ed9
+.global CopyScenePaths
+.thumb_set CopyScenePaths, 0x08126ed9
 .global FindPrimaryBattleActor
 .thumb_set FindPrimaryBattleActor, 0x08099561
 .global GetContentConsumerContext
 .thumb_set GetContentConsumerContext, 0x08096d7d
-.global GetSceneBattleWorkBuffer
-.thumb_set GetSceneBattleWorkBuffer, 0x08121be9
-.global LoadSceneCoordinatePath
-.thumb_set LoadSceneCoordinatePath, 0x08124df1
-.global ReleaseSceneTaskAllocation
-.thumb_set ReleaseSceneTaskAllocation, 0x08121b79
-.global ResolveSceneCommandActor
-.thumb_set ResolveSceneCommandActor, 0x08125579
+.global GetSceneWalkers
+.thumb_set GetSceneWalkers, 0x08121be9
 .global SubmitSceneWorkPaths
 .thumb_set SubmitSceneWorkPaths, 0x0809d129
 .global WriteSceneWorkOwnedByte

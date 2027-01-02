@@ -10,8 +10,6 @@
 .thumb_set CheckD8CC, 0x080cd8cd
 .global CheckD92C
 .thumb_set CheckD92C, 0x080cd92d
-.global FindUnit
-.thumb_set FindUnit, 0x08125579
 .global GetGameFlag
 .thumb_set GetGameFlag, 0x080c9541
 .global gGame

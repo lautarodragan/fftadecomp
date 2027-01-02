@@ -1,0 +1,340 @@
+kind,address,name,old,file,confidence,evidence
+function,0x0800A210,BattleEventQueueScene,IsolatedCore57_0000A210 func_0800A210,src/story/battle-events/battle_event_queue_scene.c,sure,Command 5: puts a scene in the queue that UpdateStoryScene empties; the battle then shows it
+function,0x0800A244,BattleEventJumpIfUnitFit,BranchNestedScriptOnUnitEligibility CoreScript94_0000A244 func_0800A244,src/story/battle-events/battle_event_jump_if_unit_fit.c,sure,"Command 6: on the field, and not knocked out, petrified, a frog, a zombie or concealed. 0x80 is the leader of the other side"
+function,0x0800A2F0,BattleEventJumpIfUnitTurn,BranchNestedScriptOnCurrentUnitValue CoreScript94_0000A2F0 func_0800A2F0,src/story/battle-events/battle_event_jump_if_unit_turn.c,sure,"Command 7: the unit that had the turn is this one and has had so many turns (Unit + 0x101, one more at each turn, 0 when a battle begins)"
+function,0x0800A330,BattleEventJumpIfMission,IsolatedCore57_0000A330 func_0800A330,src/story/battle-events/battle_event_jump_if_mission.c,sure,Command 8: gBattle.mission
+function,0x0800A36C,BattleEventJumpIfHpAtLeast,Script94_0000A36C func_0800A36C,src/story/battle-events/battle_event_jump_if_hp_at_least.c,sure,"Command 9: up to 9 is HP, above is per cent of max_hp; no jump without the unit"
+function,0x0800A3E4,BattleEventJumpIfInClan,IsolatedCore57_0000A3E4 func_0800A3E4,src/story/battle-events/battle_event_jump_if_in_clan.c,sure,Command 10: the character exists and is neither a guest nor of the other side
+function,0x0800A420,BattleEventJumpIfTurnsTotal,Script94_0000A420,src/story/battle-events/battle_event_jump_if_turns_total.c,sure,Command 11: turns of all units but the judge
+function,0x0800A490,BattleEventJumpIfInArea,CoreScript94_0000A490 TestSceneSlotAndSkip func_0800A490,src/story/battle-events/battle_event_jump_if_in_area.c,sure,"Command 12: number of the area where the clan is; 0: one of the six towns, areas 1 to 6"
+function,0x0800A4EC,BattleEventJumpIfInAreaAgain,OriginalOpcode309_0000A4EC func_0800A4EC,src/story/battle-events/battle_event_jump_if_in_area_again.c,sure,"Command 13: calls command 12. The scripts for the choice of a mission use this one, those for the arrival the other"
+function,0x0800A4F8,BattleEventJumpIfRememberedLeaderOut,AdvanceScriptForSelectedUnitCondition CoreScript94_0000A4F8 func_0800A4F8,src/story/battle-events/battle_event_jump_if_remembered_leader_out.c,sure,"Command 14: the unit that SceneCommandRememberUnit stored in place 0 is gone, sent off, or no leader"
+function,0x0800A564,BattleEventJumpIfAbility320,CoreScript94_0000A564 func_0800A564,src/story/battle-events/battle_event_jump_if_ability320.c,likely,"Command 15: Llednar (character 13) is there and the last ability in the save block is 320. Used once, in story phase 26"
+function,0x0800A5A0,BattleEventJumpIfNoSpecialActor_Maybe,BranchNestedScriptWhenNoEligibleUnits CoreScript94_0000A5A0 func_0800A5A0,src/story/battle-events/battle_event_jump_if_no_special_actor_maybe.c,guess,Command 16: func_0809A... counts actors of the battle; what it counts is not known. No script uses it
+function,0x0800A5C8,RunBattleEventsAtMoment,CoreFrontier_0000A5C8 ResolveBattleNestedGroup RetailCall_0800a5c8 func_0800A5C8,src/story/battle-events/run_battle_events_at_moment.c,sure,"Called by the battle with the moment: 3 a turn, 4 an ability, 5 and 6 the end of an action"
+function,0x0800A5D4,RunBattleEventsAtArrival,CoreDependency29_0000A5D4 ResolveMissionEventGroupPolicy func_0800A5D4,src/story/battle-events/run_battle_events_at_arrival.c,sure,Called when the clan arrives (0) and when the map looks for a mission there (1)
+function,0x0800A5EC,RunBattleEventsAtMissionReport,Call_0800A5EC SceneRegisteredRoot_0000A5EC func_0800A5EC,src/story/battle-events/run_battle_events_at_mission_report.c,likely,Group 2: its script asks only for mission numbers; called when a mission is reported in the pub and when a battle of a link ends
+function,0x08121908,UpdateStoryScene,Registered39_00121908 TransitionSecondaryCallback func_08121908,src/story/scenes/update_story_scene.c,sure,"Task: takes the next scene from the queue, starts it, runs its tasks until gStoryScene->end_action is set, then ends it. Watched in the emulator"
+function,0x081219F4,StartGameOverScene,CoreFrontier_001219F4 ResumeScene171FromContentFlag func_081219F4,src/story/scenes/start_game_over_scene.c,sure,"Runs scene 171, whose script only fades the sound and calls SceneCommandGameOver"
+function,0x08121A48,FinishStoryScene,ApplyQueuedSceneState CoreRegion_00121A48 func_08121A48,src/story/scenes/finish_story_scene.c,sure,"What comes after a scene: enum SceneEnd. Values and followers of all scripts agree: battle, world map, back to the battle, next scene"
+function,0x08121B64,AllocateForScene,Allocate AllocateSceneTaskBytes CoreRegion_00121B64 CreateWindow EntityHelper_08121B64 RetailCall_08121b64 func_08121B64,src/story/scenes/allocate_for_scene.c,sure,"From gSceneHeap, which exists while a scene runs"
+function,0x08121B78,FreeForScene,CoreRegion_00121B78 DestroyWindow EntityHelper_08121B78 Release ReleaseSceneTaskAllocation RetailCall_08121b78 func_08121B78,src/story/scenes/free_for_scene.c,sure,As AllocateForScene
+function,0x08121B8C,AddSceneTask,Create CreateActorSlotTask CreateMissionNoticeTask CreateSceneAction CreateSceneCommandTask CreateSceneGroup CreateSceneTask CreateUnitTransitionTask InitializeOpaqueSceneContext SceneActionDependency_00121B8C SceneHelper_08121B8C create func_08121B8C,src/story/scenes/add_scene_task.c,sure,CreateTask in the task list of the scene: every script thread and every slow command is one
+function,0x08121BB8,RemoveSceneTask,CoreRegion_00121BB8 ReleaseSceneHandle func_08121BB8,src/story/scenes/remove_scene_task.c,sure,The reverse
+function,0x08121BD0,GetSceneEnd,func_08121BD0,src/story/scenes/get_scene_end.c,sure,Reads gStoryScene->end_action; no caller
+function,0x08121BDC,SetSceneEnd,SetSceneRuntimeControlByte,src/story/scenes/set_scene_end.c,sure,"gStoryScene->end_action, from SceneCommandEndScene; UpdateStoryScene waits for it"
+function,0x08121BE8,GetSceneWalkers,CoreRegion_00121BE8 GetSceneBattleWorkBuffer func_08121BE8,src/story/scenes/get_scene_walkers.c,sure,"The object that moves units along paths, as in a battle"
+function,0x08121BF4,CreateSceneWalkers,BattleActivationCall_08121BF4 CoreRegion_00121BF4 EnsureSceneBattleWorkBuffer EnsureSceneRestoreActor EnsureSceneRuntimeObject func_08121BF4,src/story/scenes/create_scene_walkers.c,sure,Made at the first use
+function,0x08121C18,ReleaseSceneWalkers,ClearSceneBattleWorkBuffer CoreRegion_00121C18 ReleaseSceneRecordHandle func_08121C18,src/story/scenes/release_scene_walkers.c,sure,At the end of a scene
+function,0x08121C38,UpdateSceneWalkers,CoreRegion_00121C38 PollSceneBattleWorkset PollSceneRecordHandle func_08121C38,src/story/scenes/update_scene_walkers.c,sure,Once per frame of a scene
+function,0x08121C58,GetScenePath,EntityHelper_08121C58 GetScenePathBuffer RetailCall_08121c58 func_08121C58,src/story/scenes/get_scene_path.c,sure,One of 16 lists of up to 32 tiles in gStoryScene
+function,0x08121C70,GetSceneActorSlot,CoreRegion_00121C70 GetSceneIndexedAssociation GetSceneReference NSpecialRef PlacementHelper_08121C70 func_08121C70,src/story/scenes/get_scene_actor_slot.c,sure,gStoryScene->actors: which unit the numbers 0x80 and up mean
+function,0x08121C98,GetScenePaletteSlot,CoreRegion_00121C98 GetActorPaletteSlotEntry Slot func_08121C98,src/story/scenes/get_scene_palette_slot.c,sure,gStoryScene->palettes: sprite palettes 12 down to 6 lent to units whose colors change
+function,0x08121CB4,FindNumberedUnit,EntityHelper_08121CB4 NFindSpecial PlacementHelper_08121CB4 ResolveSceneUnit ResolveSceneUnitByEncodedId ResolveSceneUnitIdentifier func_08121CB4,src/story/scenes/find_numbered_unit.c,sure,Unit of a number from 0x80 on; outside of a scene the unit in gGame that SceneCommandRememberUnit stored
+function,0x08121D0C,GetSceneThread,ReadSceneHandle ReadSceneHandleSlot SceneHelper_08121D0C func_08121D0C,src/story/scenes/get_scene_thread.c,sure,One of 16 running threads of the script
+function,0x08121D20,SetSceneThread,WriteSceneHandle WriteSceneHandleSlot func_08121D20,src/story/scenes/set_scene_thread.c,sure,As GetSceneThread
+function,0x08121D34,GetSceneVolume,CoreRegion_00121D34 func_08121D34,src/story/scenes/get_scene_volume.c,sure,"Four volumes in one word: music, two sound channels, unused; in per cent"
+function,0x08121D40,SetSceneVolume,ClearSelectedSceneRuntimeBytes SetSceneRuntimeModeField UpdateSceneRuntimeByteLanes func_08121D40,src/story/scenes/set_scene_volume.c,sure,Only the bytes named by the mask
+function,0x08121D80,SetSceneMusic,SetSceneRuntimeCommandByte func_08121D80,src/story/scenes/set_scene_music.c,sure,"Song that plays, also in save byte 20"
+function,0x08121D9C,GetSceneMusic,ResolveSceneCommandSelector func_08121D9C,src/story/scenes/get_scene_music.c,sure,As SetSceneMusic
+function,0x08121DA8,SetSceneEffect,SceneHelper_08121DA8 SetSceneCommandTaskContext func_08121DA8,src/story/scenes/set_scene_effect.c,sure,Task of the effect that SceneCommandPlayEffect started
+function,0x08121DBC,GetSceneEffect,GetSceneCommandTaskContext SceneHelper_08121DBC func_08121DBC,src/story/scenes/get_scene_effect.c,sure,As SetSceneEffect
+function,0x08121DD0,SetSceneEffectActor,SetCurrentSceneEntityRecord func_08121DD0,src/story/scenes/set_scene_effect_actor.c,sure,From SceneCommandSetEffectUnit; effects of kind 5 get it
+function,0x08121DE4,GetSceneEffectActor,CoreRegion_00121DE4 func_08121DE4,src/story/scenes/get_scene_effect_actor.c,sure,As SetSceneEffectActor
+function,0x08121DF8,GetSceneEffectActors,CoreRegion_00121DF8 func_08121DF8,src/story/scenes/get_scene_effect_actors.c,sure,List of up to 13 actors that an effect works on
+function,0x08121E08,SetSceneLinkWork,PlacementHelper_08121E08 PublishSceneUnitRecordGroup Remaining38_00121E08 func_08121E08,src/story/scenes/set_scene_link_work.c,likely,State of the exchange of units at the start of a link battle
+function,0x08121E1C,GetSceneLinkWork,ReadSceneEventField8D4 SceneActionDependency_00121E1C SceneHelper_08121E1C func_08121E1C,src/story/scenes/get_scene_link_work.c,likely,As SetSceneLinkWork
+function,0x08121E30,SetSceneBrightness,CoreRegion_00121E30 func_08121E30,src/story/scenes/set_scene_brightness.c,sure,"Per cent, kept between two SceneCommandFade. Seen in the emulator"
+function,0x08121E3C,GetSceneBrightness,CoreRegion_00121E3C func_08121E3C,src/story/scenes/get_scene_brightness.c,sure,As SetSceneBrightness
+function,0x08121E48,CreateSceneHeap,CoreRegion_00121E48 CreateScenePool CreateSceneTaskPool func_08121E48,src/story/scenes/create_scene_heap.c,sure,20480 bytes
+function,0x08121E74,ReleaseSceneHeap,CoreRegion_00121E74 DestroyScenePool ReleaseSceneTaskPool func_08121E74,src/story/scenes/release_scene_heap.c,sure,The reverse
+function,0x08121E9C,CreateScene,InitializeSceneState InitializeSceneState_08121E9C func_08121E9C,src/story/scenes/create_scene.c,sure,Allocates gStoryScene and the task list
+function,0x08121EF0,ReleaseScene,DestroySceneState DestroySceneState_08121EF0 func_08121EF0,src/story/scenes/release_scene.c,sure,The reverse
+function,0x08121F38,TakeNextScene,ShiftSceneContentQueue func_08121F38,src/story/scenes/take_next_scene.c,sure,Drops the first scene of the queue; 1 if another one follows
+function,0x08121F80,RemoveAllSceneThreads,ClearSceneHandles ClearSceneHandles_08121F80 func_08121F80,src/story/scenes/remove_all_scene_threads.c,sure,At the end of a scene
+function,0x08121FB8,UpdateSceneThread,SceneTaskCallback_08121FB8 func_08121FB8,src/story/scenes/update_scene_thread.c,sure,"One thread of a script: runs commands until one has to wait, then waits for what the command said. Watched in the emulator"
+function,0x08122160,UpdateSceneScreen,AdvanceSceneCommandTransition AdvanceSceneState_08122160_RetailAssembly AdvanceSceneTransition_08122160 func_08122160,src/story/scenes/update_scene_screen.c,sure,"The screens of SceneCommandRunScreen that are not tasks of their own: placing units, victory, defeat, recruit"
+function,0x0812237C,StartScene,CreateSceneScriptTask CreateSceneScriptTask_0812237C ParityUpstream_0812237C func_0812237C,src/story/scenes/start_scene.c,sure,First thread of a scene: script from gScenes and gSceneScripts
+function,0x081223C8,ForkSceneThread,CreateSceneContextEntry ParityUpstream_081223C8 func_081223C8,src/story/scenes/fork_scene_thread.c,sure,Another thread of the same script
+function,0x08122404,AddSceneThread,TryRegisterSceneHandle func_08122404,src/story/scenes/add_scene_thread.c,sure,"Not twice with one number, but 0x80 and 0xFF may repeat"
+function,0x08122454,DropSceneThread,ReleaseSceneHandle func_08122454,src/story/scenes/drop_scene_thread.c,sure,When a thread ends
+function,0x08122484,IsSceneThreadRunning,HasSceneHandle func_08122484,src/story/scenes/is_scene_thread_running.c,sure,0xFF: any
+function,0x08122ABC,RunSceneCommands,RunSceneCommandLoop_08122ABC func_08122ABC,src/story/scenes/run_scene_commands.c,sure,Until a command returns something else than SCENE_CONTINUE
+function,0x08122B14,SceneCommandFork,func_08122B14,src/story/scene-commands/scene_command_fork.c,sure,Command 0x00.
+function,0x08122B50,SceneCommandForkAnonymous,CreateSceneEntryFromCommand func_08122B50,src/story/scene-commands/scene_command_fork_anonymous.c,sure,"Command 0x01. Thread number 0x80, which SceneCommandWaitThread is not used for"
+function,0x08122B8C,SceneCommandEndThread,ReleaseSceneContextHandle,src/story/scene-commands/scene_command_end_thread.c,sure,Command 0x02.
+function,0x08122BA4,SceneCommandWaitThread,SelectSceneHandleFromCommand func_08122BA4,src/story/scene-commands/scene_command_wait_thread.c,sure,Command 0x03.
+function,0x08122BC8,SceneCommandWaitAllThreads,SetSceneHandleWildcardAndCheckActivity func_08122BC8,src/story/scene-commands/scene_command_wait_all_threads.c,sure,"Command 0x04. Only the first thread of a scene can use it: it has no place in the list of threads, others would wait for themselves"
+function,0x08122BEC,SceneCommandStopAllThreads,HandleSceneOpcode5 Scene51_00122BEC,src/story/scene-commands/scene_command_stop_all_threads.c,sure,Command 0x05.
+function,0x08122BFC,SceneCommandFade,ProcessSceneCommandWhenStateAllows func_08122BFC,src/story/scene-commands/scene_command_fade.c,sure,"Command 0x06. Seen in the emulator: 0x13 from black, 0x31 to black, 0x12 from white, 0x21 to white. Skipped after a lost battle"
+function,0x08122C28,SceneCommandFadeIn,ProcessSceneCommandWithDefaultMode,src/story/scene-commands/scene_command_fade_in.c,sure,"Command 0x07. From black in 16 frames, with the fade of the menus. Seen"
+function,0x08122C3C,SceneCommandPrepareBlend,InitializeSceneDisplayShadow,src/story/scene-commands/scene_command_prepare_blend.c,sure,"Command 0x08. Blending on, sprites and layers still opaque. Seen"
+function,0x08122C6C,SceneCommandEndBlend,Scene51_00122C6C func_08122C6C,src/story/scene-commands/scene_command_end_blend.c,sure,Command 0x09.
+function,0x08122CA8,SceneCommandSetUnitBlend,func_08122CA8,src/story/scene-commands/scene_command_set_unit_blend.c,sure,Command 0x0A. Sprite mode: 1 mixes with the map. Seen
+function,0x08122D04,SceneCommandBlend,ApplySceneThreeBytesFromCommand func_08122D04,src/story/scene-commands/scene_command_blend.c,sure,Command 0x0B. Seen: a translucent unit
+function,0x08122D20,SceneCommandLoadMap,SetSceneCommandValueFromCurrentRecord,src/story/scene-commands/scene_command_load_map.c,sure,Command 0x0C. 0: the map of the mission. Seen
+function,0x08122D64,SceneCommandCloseMap,SetSceneRuntimeByteAt0200F390,src/story/scene-commands/scene_command_close_map.c,sure,Command 0x0D. Every scene has it at its end
+function,0x08122D74,SceneCommandShowMap,SetBackgroundLayersFromCommand,src/story/scene-commands/scene_command_show_map.c,likely,Command 0x0E. Both map layers on or off
+function,0x08122DAC,SceneCommandTalk,CreateSceneEventFromCommand,src/story/scene-commands/scene_command_talk.c,sure,"Command 0x0F. Seen: text, portrait, and place of the balloon"
+function,0x08122DBC,SceneCommandSetTalkTime,SetSceneStateHalfwordFromCommand,src/story/scene-commands/scene_command_set_talk_time.c,sure,Command 0x10. With game flag 594 the next balloon closes by itself after so many frames. Seen
+function,0x08122DD4,SceneCommandShowCaption,ApplySceneValueFromCommand,src/story/scene-commands/scene_command_show_caption.c,sure,Command 0x11. Text without a window. Seen
+function,0x08122DE8,SceneCommandShowNotice,ApplySignedSceneValueFromCommand,src/story/scene-commands/scene_command_show_notice.c,sure,"Command 0x12. Window Notice, or from 0x80 on the other kind. Seen"
+function,0x08122E1C,SceneCommandGameOver,ApplySceneContextFromCommand,src/story/scene-commands/scene_command_game_over.c,sure,Command 0x13. Only in scene 171
+function,0x08122E2C,SceneCommandWaitOperation,ContinueSceneCommand,src/story/scene-commands/scene_command_wait_operation.c,likely,Command 0x14. Waits for an operation that nothing started; no script uses it
+function,0x08122E34,SceneCommandWait,SetSceneContextWord04FromCommandByte,src/story/scene-commands/scene_command_wait.c,sure,Command 0x15. Frames. Seen
+function,0x08122E40,SceneCommandWaitLong,SetSceneContextWord04FromCommandHalfword,src/story/scene-commands/scene_command_wait_long.c,sure,"Command 0x16. Frames, 16 bits"
+function,0x08122E50,SceneCommandEndScene,SelectSceneRuntimeModeFromCommand,src/story/scene-commands/scene_command_end_scene.c,sure,Command 0x17. enum SceneEnd
+function,0x081224B8,SceneCommandRunScreen,UpdateSceneContextModeFromCommand func_081224B8,src/story/scene-commands/scene_command_run_screen.c,sure,Command 0x18. enum SceneScreen. 3 seen: units are placed for the battle
+function,0x08122E7C,SceneCommandJump,AddSceneContextWord00FromCommandHalfword,src/story/scene-commands/scene_command_jump.c,sure,Command 0x19.
+function,0x08122E90,SceneCommandSetFlag,SetSceneFlagFromCommand func_08122E90,src/story/scene-commands/scene_command_set_flag.c,sure,Command 0x1A. SetGameFlag
+function,0x08122EA8,SceneCommandSetSaveByte,SetIndexedSceneValueFromCommand func_08122EA8,src/story/scene-commands/scene_command_set_save_byte.c,sure,Command 0x1B. WriteSaveByte; no script uses it
+function,0x08122EC0,SceneCommandQueueScene,AppendSceneHalfwordFromCommand func_08122EC0,src/story/scene-commands/scene_command_queue_scene.c,sure,Command 0x1C.
+function,0x08122EF8,SceneCommandSetStoryPhase,SetSceneBytePairFromCommand func_08122EF8,src/story/scene-commands/scene_command_set_story_phase.c,sure,Command 0x1D. gGame.story_phase; the 33 uses count up with the story
+function,0x08122F24,SceneCommandGoToArea,ResolveSceneSelectorFromCommand func_08122F24,src/story/scene-commands/scene_command_go_to_area.c,sure,"Command 0x1E. gGame.area. Used once, in scene 59"
+function,0x08122F58,SceneCommandCreateUnit,ApplyScenePackedActionFromCommand func_08122F58,src/story/scene-commands/scene_command_create_unit.c,sure,Command 0x1F. Seen. A unit that is not in the clan gets the looks and numbers of gCharacters
+function,0x08122F8C,SceneCommandPlaceUnit,ProcessSceneActionRecordFromCommand func_08122F8C,src/story/scene-commands/scene_command_place_unit.c,sure,Command 0x20. Seen. The unit must exist
+function,0x08122FB8,SceneCommandPlaceClanUnit,ApplySceneBytePairFromCommand func_08122FB8,src/story/scene-commands/scene_command_place_clan_unit.c,sure,Command 0x21. On a start tile of the mission
+function,0x08122FCC,SceneCommandRemoveUnit,SelectSceneRoutineFromCommand func_08122FCC,src/story/scene-commands/scene_command_remove_unit.c,sure,Command 0x22. 0: all
+function,0x08122FE8,SceneCommandShowUnit,ProcessSceneCommandByteWithMode func_08122FE8,src/story/scene-commands/scene_command_show_unit.c,sure,Command 0x23. Seen
+function,0x08122FFC,SceneCommandHideUnit,ProcessSceneCommandByteWithAlternateMode func_08122FFC,src/story/scene-commands/scene_command_hide_unit.c,sure,Command 0x24. Seen
+function,0x08123010,SceneCommandTurnUnit,CreateSceneActionFromParameters func_08123010,src/story/scene-commands/scene_command_turn_unit.c,sure,Command 0x25. Over the corner if it is half a turn. Seen
+function,0x0812302C,SceneCommandFaceUnit,CreateSceneActionFromCommandHandles func_0812302C,src/story/scene-commands/scene_command_face_unit.c,sure,Command 0x26.
+function,0x08123044,SceneCommandAnimateUnit,CreateSceneActionFromCommand func_08123044,src/story/scene-commands/scene_command_animate_unit.c,sure,Command 0x27. Seen. Waits for the end of the animation unless it goes on
+function,0x08123064,SceneCommandResetUnitPose,ReapplySceneEntityStateFromCommand func_08123064,src/story/scene-commands/scene_command_reset_unit_pose.c,sure,Command 0x28. Seen
+function,0x08123080,SceneCommandSetUnitSpriteFacing,SetSceneEntityField1fFromCommand func_08123080,src/story/scene-commands/scene_command_set_unit_sprite_facing.c,sure,"Command 0x29. The sprite only, for a walk or animation that follows"
+function,0x08123098,SceneCommandHealUnit,ProcessSceneCommandValueFromCommand func_08123098,src/story/scene-commands/scene_command_heal_unit.c,sure,"Command 0x2A. HP, MP and all statuses; the unit stands up"
+function,0x081230A8,SceneCommandFadeUnitColors,ProcessSceneCommandFieldsFromCommand func_081230A8,src/story/scene-commands/scene_command_fade_unit_colors.c,sure,"Command 0x2B. Per cent: 0 black, 100 as usual, 200 white. Seen"
+function,0x081230C4,SceneCommandTurnUnitToStone,ApplySceneByteTripleFromCommand func_081230C4,src/story/scene-commands/scene_command_turn_unit_to_stone.c,sure,"Command 0x2C. Gray, and back. Seen. The unit is not petrified"
+function,0x081230DC,SceneCommandSetUnitStatus,SetSceneEntityStateFromCommand func_081230DC,src/story/scene-commands/scene_command_set_unit_status.c,sure,Command 0x2D. SetUnitStatus; status 0 sets HP and MP to 0
+function,0x0812310C,SceneCommandNudgeUnit,AddSceneEntityFieldsFromCommand func_0812310C,src/story/scene-commands/scene_command_nudge_unit.c,sure,Command 0x2E. By 1/32 tile
+function,0x08122598,SceneCommandMoveUnitToTile,SetSceneEntityCoordinatesFromCommand,src/story/scene-commands/scene_command_move_unit_to_tile.c,sure,Command 0x2F. 0xFF keeps a coordinate: after a slide it makes the place official
+function,0x0812314C,SceneCommandSetUnitSpriteFlag,UpdateSceneEntityStateFromCommand func_0812314C,src/story/scene-commands/scene_command_set_unit_sprite_flag.c,likely,Command 0x30. What 0 and 1 change is not known; nearly every slide is between two of them
+function,0x081231B0,SceneCommandSetUnitPose,ReplaceSceneEntityActionFromCommand func_081231B0,src/story/scene-commands/scene_command_set_unit_pose.c,sure,Command 0x31. One picture of an animation
+function,0x081231FC,SceneCommandResetUnitColors,RefreshSelectedActorUnitSlot Scene51_001231FC func_081231FC,src/story/scene-commands/scene_command_reset_unit_colors.c,sure,Command 0x32.
+function,0x08123224,SceneCommandSpawnUnit,Scene51_00123224 SpawnEntityFromScriptDescriptor func_08123224,src/story/scene-commands/scene_command_spawn_unit.c,sure,"Command 0x33. On the first free of three tiles, looking at another unit, hidden"
+function,0x0812260C,SceneCommandRememberUnit,Scene51_0012260C,src/story/scene-commands/scene_command_remember_unit.c,sure,"Command 0x34. 0xFE, 0xFF: choose the speaker of the clan; else keep a unit of the other side for later scenes of the battle"
+function,0x08123234,SceneCommandRecallUnit,Scene51_00123234 SetSceneReferenceFromSavedSelection func_08123234,src/story/scene-commands/scene_command_recall_unit.c,sure,Command 0x35. Gives a remembered unit a number
+function,0x08123294,SceneCommandOfferRecruit,SetSceneResultStateFromCommand_08123294 func_08123294,src/story/scene-commands/scene_command_offer_recruit.c,sure,Command 0x36. Seen: the screen of somebody who wants to join
+function,0x081232A4,SceneCommandMarkUnitGone,SetSceneCommandTargetFlagFromCommand func_081232A4,src/story/scene-commands/scene_command_mark_unit_gone.c,sure,Command 0x37. UNIT_FLAG_GONE
+function,0x081232C8,SceneCommandRaiseUnit,func_081232C8,src/story/scene-commands/scene_command_raise_unit.c,sure,"Command 0x38. Change of the height, in 1/32 tile"
+function,0x08123320,SceneCommandSlideUnit,func_08123320,src/story/scene-commands/scene_command_slide_unit.c,sure,Command 0x39. Seen in scene 1: moves without an animation of its own
+function,0x08123398,SceneCommandSlideUnitToTile,Scene51_00123398,src/story/scene-commands/scene_command_slide_unit_to_tile.c,sure,Command 0x3A. -1 keeps a coordinate
+function,0x081233F8,SceneCommandNothing3B,ParityUpstream_081233F8 func_081233F8,src/story/scene-commands/scene_command_nothing3_b.c,sure,Command 0x3B. Skips its 7 operands; no script uses it
+function,0x08123400,SceneCommandNothing3C,ParityUpstream_08123400 func_08123400,src/story/scene-commands/scene_command_nothing3_c.c,sure,Command 0x3C. Skips its 5 operands; no script uses it
+function,0x08122770,SceneCommandWalkUnit,ApplySceneSelectionFromCoordinateCommand func_08122770,src/story/scene-commands/scene_command_walk_unit.c,sure,"Command 0x3D. With walking, turns and jumps over the map"
+function,0x08123408,SceneCommandWalkUnitToTile,ApplySceneSelectionFromCommand func_08123408,src/story/scene-commands/scene_command_walk_unit_to_tile.c,sure,Command 0x3E.
+function,0x08123474,SceneCommandMakePath,ParityUpstream_08123474 func_08123474,src/story/scene-commands/scene_command_make_path.c,sure,Command 0x3F. Straight line of tiles
+function,0x081234B4,SceneCommandMakePathFromUnit,func_081234B4,src/story/scene-commands/scene_command_make_path_from_unit.c,sure,Command 0x40.
+function,0x081234FC,SceneCommandFollowPath,ApplySceneCommandFromPackedOperands func_081234FC,src/story/scene-commands/scene_command_follow_path.c,sure,Command 0x41.
+function,0x0812352C,SceneCommandFollowPaths,Scene51_0012352C func_0812352C,src/story/scene-commands/scene_command_follow_paths.c,sure,Command 0x42.
+function,0x08123564,SceneCommandJoinPaths,Scene51_00123564 func_08123564,src/story/scene-commands/scene_command_join_paths.c,sure,Command 0x43.
+function,0x08123580,SceneCommandFollowStoredPath,Scene51_00123580 func_08123580,src/story/scene-commands/scene_command_follow_stored_path.c,sure,Command 0x44. Path from the ROM
+function,0x081235A8,SceneCommandLoadPath,LoadScenePathFromCommand Scene51_001235A8 func_081235A8,src/story/scene-commands/scene_command_load_path.c,sure,Command 0x45. The operand is read from 3 bytes of a command that is 4 long
+function,0x081227F8,SceneCommandCameraToUnit,SelectSceneTargetFromEntityPosition func_081227F8,src/story/scene-commands/scene_command_camera_to_unit.c,sure,Command 0x46. Seen
+function,0x081228D4,SceneCommandCameraTo,func_081228D4,src/story/scene-commands/scene_command_camera_to.c,sure,Command 0x47. Seen
+function,0x081235C0,SceneCommandSetMapMode,ProcessSceneActionSelectorFromCommand func_081235C0,src/story/scene-commands/scene_command_set_map_mode.c,sure,Command 0x48. enum SceneMapMode
+function,0x081235E4,SceneCommandEndBattle,FinishSceneAndApplyPendingRosterCleanup Scene51_001235E4 func_081235E4,src/story/scene-commands/scene_command_end_battle.c,sure,Command 0x49. Takes down the cursor and the battle before the map is closed
+function,0x08123670,SceneCommandLoadMissionUnits,ApplyCurrentSelectionToSceneContext Scene51_00123670 func_08123670,src/story/scene-commands/scene_command_load_mission_units.c,likely,"Command 0x4A. Like PlaceMissionUnits, without numbers for the other side. Only in scene 161, the link battle"
+function,0x08123694,SceneCommandPlayMusic,SelectSceneCommandValueFromCommand func_08123694,src/story/scene-commands/scene_command_play_music.c,sure,Command 0x4B. 255: song of the mission
+function,0x08123770,SceneCommandPlaySound,ConfigureAndApplySceneCommandFromBytes func_08123770,src/story/scene-commands/scene_command_play_sound.c,sure,Command 0x4C.
+function,0x08123714,SceneCommandFadeVolume,ApplySelectedSceneCommandBytes func_08123714,src/story/scene-commands/scene_command_fade_volume.c,sure,Command 0x4D.
+function,0x081237D0,SceneCommandPlaceMissionUnits,HandleSceneUnitPopulation Scene51_001237D0 func_081237D0,src/story/scene-commands/scene_command_place_mission_units.c,sure,Command 0x4E. Seen. Units of gBattle from the placement of the mission
+function,0x08123814,SceneCommandSetTeamReady,Scene51_00123814 func_08123814,src/story/scene-commands/scene_command_set_team_ready.c,likely,"Command 0x4F. Battle stance, animation 10, for one side; or back"
+function,0x08123834,SceneCommandShowMissionTitle,Scene51_00123834 func_08123834,src/story/scene-commands/scene_command_show_mission_title.c,sure,"Command 0x50. Seen: Engage with, and the mission"
+function,0x08123848,SceneCommandPauseBattle,Scene51_00123848 func_08123848,src/story/scene-commands/scene_command_pause_battle.c,sure,Command 0x51. Every scene inside or after a battle begins with it
+function,0x08123860,SceneCommandCleanUpAfterBattle,ClearSceneStoryUnitState Scene51_00123860,src/story/scene-commands/scene_command_clean_up_after_battle.c,sure,"Command 0x52. Card marks, HP, MP and statuses of the clan"
+function,0x08123898,SceneCommandSetMissionOfScene,func_08123898,src/story/scene-commands/scene_command_set_mission_of_scene.c,sure,Command 0x53. Looks up the row of gMissionPlaces by the number of the scene
+function,0x08123900,SceneCommandSetWeather,ApplyAndStoreSceneCommandValue Scene51_00123900 func_08123900,src/story/scene-commands/scene_command_set_weather.c,sure,"Command 0x54. Seen: 0 none, 1 rain, 2 snow"
+function,0x0812391C,SceneCommandShakeMap,Scene51_0012391C func_0812391C,src/story/scene-commands/scene_command_shake_map.c,sure,Command 0x55. StartMapShake
+function,0x08123938,SceneCommandStopShake,Scene51_00123938 func_08123938,src/story/scene-commands/scene_command_stop_shake.c,sure,Command 0x56.
+function,0x08123948,SceneCommandOpenEffects,StartSceneCommandTaskFromCommand func_08123948,src/story/scene-commands/scene_command_open_effects.c,sure,Command 0x57. The tasks for effects of abilities
+function,0x08123958,SceneCommandCloseEffects,ClearSceneCommandTaskStateFromCommand func_08123958,src/story/scene-commands/scene_command_close_effects.c,sure,Command 0x58.
+function,0x08123968,SceneCommandSetEffectUnit,SetCurrentSceneEntityFromCommand func_08123968,src/story/scene-commands/scene_command_set_effect_unit.c,sure,Command 0x59. For PlayEffect 49 and the like
+function,0x0812397C,SceneCommandPlayEffect,ProcessSceneCommandHandleIndexFromCommand func_0812397C,src/story/scene-commands/scene_command_play_effect.c,sure,"Command 0x5A. 45, 46 and 49 seen"
+function,0x08123994,SceneCommandWaitEffect,WaitForSceneCommandTaskCompletion func_08123994,src/story/scene-commands/scene_command_wait_effect.c,sure,Command 0x5B.
+function,0x081239C4,SceneCommandPlayGateOpening,ApplySceneWordFromCommand func_081239C4,src/story/scene-commands/scene_command_play_gate_opening.c,sure,Command 0x5C. Seen: a big golden gate opens. Scene 95 only
+function,0x081239DC,SceneCommandSetJudgePlace,SetSceneContentBytesA6A7 func_081239DC,src/story/scene-commands/scene_command_set_judge_place.c,sure,"Command 0x5D. Used with game flag 595, which GetStartTile asks for"
+function,0x081239F8,SceneCommandSummonJudge,ProcessSceneState5E func_081239F8,src/story/scene-commands/scene_command_summon_judge.c,sure,Command 0x5E.
+function,0x08123A08,SceneCommandWarpUnit,ApplySceneByte5F func_08123A08,src/story/scene-commands/scene_command_warp_unit.c,sure,"Command 0x5F. Seen: rings of light, and the unit is gone. Needs OpenEffects"
+function,0x08123A1C,SceneCommandLoseKnockedOutUnits,ProcessSceneState60 func_08123A1C,src/story/scene-commands/scene_command_lose_knocked_out_units.c,sure,Command 0x60. In a jagd: each unit still knocked out disappears with a notice and is UNIT_FLAG_GONE
+function,0x08123A2C,SceneCommandLeaveLinkBattle,ConsumeSceneSaveFlagFromCommand func_08123A2C,src/story/scene-commands/scene_command_leave_link_battle.c,sure,Command 0x61. Save byte 13 is 1 in a link battle
+function,0x08123A60,SceneCommandShowPicture,QueueSceneAction108FromCommand func_08123A60,src/story/scene-commands/scene_command_show_picture.c,sure,Command 0x62. Full screen pictures of the ending
+function,0x08123A7C,SceneCommandClearScreenLayer,ResetSceneViewFromCommand func_08123A7C,src/story/scene-commands/scene_command_clear_screen_layer.c,likely,Command 0x63.
+function,0x08123A8C,SceneCommandJumpIfInClan,AdvanceSceneCounterForUsableUnit func_08123A8C,src/story/scene-commands/scene_command_jump_if_in_clan.c,sure,Command 0x64. The unit exists and is neither a guest nor of the other side
+function,0x08123ACC,SceneCommandJumpIfFlag,AddSceneContextDeltaWhenFlagIsSet func_08123ACC,src/story/scene-commands/scene_command_jump_if_flag.c,sure,Command 0x65. GetGameFlag
+function,0x08123AFC,SceneCommandJumpIfUnitFlag,AddSceneContextValueWhenTargetFlagSet func_08123AFC,src/story/scene-commands/scene_command_jump_if_unit_flag.c,sure,"Command 0x66. Bit number of Unit.flags; the scripts ask for 0 and 7, on the field now or at the start"
+function,0x08123B34,SceneCommandJumpIfClanLevelAbove,AdvanceSceneCounterBeforeContentLimit func_08123B34,src/story/scene-commands/scene_command_jump_if_clan_level_above.c,sure,Command 0x67. gGame.clan.skills[0]
+function,0x08123B68,SceneCommandJumpIfInArea,AddSceneContextDeltaWhenSelectorMatches func_08123B68,src/story/scene-commands/scene_command_jump_if_in_area.c,sure,Command 0x68. As BattleEventJumpIfInArea
+function,0x08123BC8,SceneCommandJumpIfPlaceFlag1,AddSceneOffsetWhenDefinitionFlag1 Scene51_00123BC8 func_08123BC8,src/story/scene-commands/scene_command_jump_if_place_flag1.c,sure,Command 0x69. Bit 0 of MissionPlace.flags: the battle is one of a clan on the map
+function,0x08123C0C,SceneCommandJumpIfNotPlaceFlag2,Scene51_00123C0C SkipSceneBytesForRegionFlags func_08123C0C,src/story/scene-commands/scene_command_jump_if_not_place_flag2.c,sure,Command 0x6A. Bit 1 of MissionPlace.flags
+function,0x08123C50,SceneCommandNothing6B,ContinueSceneCounterCommand func_08123C50,src/story/scene-commands/scene_command_nothing6_b.c,sure,Command 0x6B. Skips its 2 operands; no script uses it
+function,0x08123C58,SceneCommandJumpIfUnitCanTalk,AdvanceSceneCounterForAvailableUnit func_08123C58,src/story/scene-commands/scene_command_jump_if_unit_can_talk.c,sure,"Command 0x6C. Not sent off, petrified, a frog, a zombie or concealed"
+function,0x08123CC0,SceneCommandJumpIfGoalIsLeader,AdvanceSceneCounterWhenContentRecordClear func_08123CC0,src/story/scene-commands/scene_command_jump_if_goal_is_leader.c,likely,"Command 0x6D. Goal 0 of the mission, MissionBattle + 0x22"
+function,0x08123CFC,SceneCommandJumpIfLinkBattle,AdvanceSceneCounterWhenSaveFlagSet func_08123CFC,src/story/scene-commands/scene_command_jump_if_link_battle.c,sure,Command 0x6E. Save byte 13 is 1
+function,0x08122984,SceneCommandJumpIfHpAbove,AddSceneContextDeltaWhenCommandThresholdIsExceeded func_08122984,src/story/scene-commands/scene_command_jump_if_hp_above.c,sure,"Command 0x6F. Up to 9 is HP, above is per cent of max_hp"
+function,0x08122A00,SceneCommandJumpIfNobodyCanTalk,BranchWhenNoUnexcludedUnitRemains Scene51_00122A00,src/story/scene-commands/scene_command_jump_if_nobody_can_talk.c,sure,Command 0x70. No clan member without a name of its own can talk
+function,0x08123D28,SceneCommandJumpIfYes,BranchOnFirstStoryChoice Scene51_00123D28 func_08123D28,src/story/scene-commands/scene_command_jump_if_yes.c,sure,Command 0x71. First answer of the last balloon with a choice
+function,0x08123D50,RestoreBattle,ActivateBattleSceneModeSeven CoreRegion_00123D50 RestorePreviousSceneMode func_08123D50,src/story/scenes/restore_battle.c,likely,"Mode 7 of SetUpMap: scene 172 uses it instead of placing units, so the battle comes from the save"
+function,0x08123E00,SetUpMap,ProcessSceneActionSelector SceneActionDependency_00123E00 func_08123E00,src/story/scenes/set_up_map.c,sure,"The operand of SceneCommandSetMapMode: what runs on the map that was loaded, a scene, a battle, shop, pub, prison, card trader"
+function,0x08124F24,PrepareClanForBattle,ApplySceneModeFourProgression CoreMutationDependency_00124F24 HandleSceneRuntimeModeFour,src/story/scenes/prepare_clan_for_battle.c,sure,"On SCENE_END_BATTLE: counts gGame.battles, new cards for the trader, one battle less in prison, turns of all units 0"
+function,0x081253CC,StartUnitPlacementScreen,BeginSceneEntityTransition_081253CC SceneHelper_081253CC func_081253CC,src/story/scenes/start_unit_placement_screen.c,sure,"Screen 3, seen in the emulator"
+function,0x081258AC,FinishUnitPlacementScreen,FinishSceneEntityTransition_081258AC SceneHelper_081258AC func_081258AC,src/story/scenes/finish_unit_placement_screen.c,likely,After it
+function,0x08125560,ReleaseBattleAfterScene,CoreRegion_00125560 EnterSceneMode ReleaseBattleSceneAndFinishTasks func_08125560,src/story/scenes/release_battle_after_scene.c,sure,"On SCENE_END_NEXT: cursor, battle and its tasks"
+function,0x08125938,ClearSceneLayer,Remaining38_00125938 ResetSceneViewState func_08125938,src/story/scenes/clear_scene_layer.c,likely,Of SceneCommandClearScreenLayer
+function,0x08124238,FindLeaderOfOtherSide,CoreRegion_00124238 FindSceneUnitByStatusPriority func_08124238,src/story/scene-units/find_leader_of_other_side.c,sure,Or the first of the other side
+function,0x081242A0,CreateSceneUnit,ApplyScenePackedAction PlacementHelper_081242A0 SceneActionDependency_001242A0 func_081242A0,src/story/scene-units/create_scene_unit.c,sure,"Of SceneCommandCreateUnit: placement from gCharacters or a default, unit, and actor on the map"
+function,0x08124480,PlaceSceneUnit,ConfigureSceneUnitPositionAndFacing ProcessSceneActionRecordSelection func_08124480,src/story/scene-units/place_scene_unit.c,sure,Of SceneCommandPlaceUnit
+function,0x08124560,PlaceSceneUnitOnStartTile,ApplySceneCommandBytePair SceneActionDependency_00124560 func_08124560,src/story/scene-units/place_scene_unit_on_start_tile.c,sure,Of SceneCommandPlaceClanUnit: looks at the leader of the other side
+function,0x08124648,RemoveAllSceneUnits,HandleSceneCommandZero func_08124648,src/story/scene-units/remove_all_scene_units.c,sure,Actors of the clan and the other side; the other side is cleared
+function,0x08124710,SetActorFacing,ApplySceneEntityState NFinishActor PlacementHelper_08124710 ReapplySceneActorDirection ReapplySceneActorState UpdateSceneActorFacingAndHandleFlags func_08124710,src/story/scene-units/set_actor_facing.c,sure,And the standing picture; monsters and things keep their animation running
+function,0x081247B4,SetTeamStance,UpdateSceneEntityActions UpdateSceneEntityActions_081247B4 func_081247B4,src/story/scene-units/set_team_stance.c,likely,Animation 10 for the actors of a side
+function,0x08124850,EndTeamStance,FilterSceneEntitiesForTransition FilterSceneEntitiesForTransition_08124850 func_08124850,src/story/scene-units/end_team_stance.c,likely,Lets the actors that can fight move again
+function,0x08124974,MakeScenePath,BuildAxisAlignedScenePath_08124974 ProcessSceneNibblePair func_08124974,src/story/scene-units/make_scene_path.c,sure,Of SceneCommandMakePath
+function,0x08124ACC,GetFacingTo,DetermineSceneFacing DetermineSceneFacing_08124ACC func_08124ACC,src/story/scene-units/get_facing_to.c,sure,"0 to 3: toward larger y, smaller x, smaller y, larger x"
+function,0x08124BB4,PlaceMissionUnitsAtRandom,PopulateSceneUnitsAtUniquePositions PopulateSceneUnitsAtUniquePositions_08124BB4 func_08124BB4,src/story/scene-units/place_mission_units_at_random.c,sure,Units of one mission on the start tiles of another
+function,0x08124CE8,ShowMissionUnits,RefreshSceneUnitPlacement_08124CE8 SceneHelper_08124CE8 func_08124CE8,src/story/scene-units/show_mission_units.c,sure,"Gives actors to the units of gBattle, and the numbers 0x80 and up to those of the other side"
+function,0x08124D58,HealSceneUnit,ProcessSceneCommandValue RestoreSceneEntity_08124D58 func_08124D58,src/story/scene-units/heal_scene_unit.c,sure,Of SceneCommandHealUnit
+function,0x08124DF0,LoadScenePath,LoadSceneCoordinatePath func_08124DF0,src/story/scene-units/load_scene_path.c,sure,From gStoredPaths
+function,0x08124E74,GetWayToTile,ComputeSceneEntityDeltas_08124E74 ResolveSceneGridPosition func_08124E74,src/story/scene-units/get_way_to_tile.c,sure,Distance from an actor to the middle of a tile
+function,0x08124FD0,PlaySceneEffect,ProcessSceneCommandHandleIndex Remaining38_00124FD0 StartIndexedSceneActorTask func_08124FD0,src/story/scene-units/play_scene_effect.c,sure,Of SceneCommandPlayEffect: gSceneEffects says which units the effect gets
+function,0x08125444,SpawnSceneUnit,InstantiateSceneDescriptor InstantiateSceneDescriptor_08125444 func_08125444,src/story/scene-units/spawn_scene_unit.c,sure,Of SceneCommandSpawnUnit
+function,0x08125578,FindSceneUnit,CoreFrontier_00125578 FindUnit NResolveUnit ResolveOverrideUnit ResolveSceneCommandActor ResolveSceneCommandHandle ResolveSceneUnit ResolveScriptUnit Unit func_08125578,src/story/scene-units/find_scene_unit.c,sure,"Unit of a script: 0xFF the speaker, from 0x80 on numbered units, else a character"
+function,0x081255C8,FindSceneActor,ResolveCommandActor ResolveSceneEntity ResolveSceneEntityHandle SceneActionDependency_001255C8 func_081255C8,src/story/scene-units/find_scene_actor.c,sure,Its actor on the map
+function,0x08125624,RemoveSceneUnit,RemoveSelectedSceneUnitReference ResolveSceneHandleValue SceneActionDependency_00125624 func_08125624,src/story/scene-units/remove_scene_unit.c,sure,Of SceneCommandRemoveUnit
+function,0x081256BC,SetAllTeamsStance,BattleActivationCall_081256BC ContinueSceneMode CoreRegion_001256BC UpdateAllSceneEntityActions func_081256BC,src/story/scene-units/set_all_teams_stance.c,likely,SetTeamStance for everybody
+function,0x081256C8,EndAllTeamsStance,ResetSceneEntityTransition_081256C8 SceneHelper_081256C8 func_081256C8,src/story/scene-units/end_all_teams_stance.c,likely,EndTeamStance for everybody
+function,0x081256D4,PlaceMissionUnits,PopulateSceneUnitBank PopulateSceneUnitBank_081256D4 func_081256D4,src/story/scene-units/place_mission_units.c,sure,All units of a mission's placement
+function,0x08125760,ChangeSceneUnitFlags,ProcessSceneCommandByte func_08125760,src/story/scene-units/change_scene_unit_flags.c,sure,Of SceneCommandShowUnit and HideUnit: bit 0 of the actor's flags
+function,0x08125884,StopAllSceneThreads,ClearSceneHandles Scene51_00125884,src/story/scene-units/stop_all_scene_threads.c,sure,"Of SceneCommandStopAllThreads, which the first thread survives"
+function,0x081257D0,JoinScenePaths,MergeScenePaths_081257D0 func_081257D0,src/story/scene-units/join_scene_paths.c,sure,Of SceneCommandJoinPaths
+function,0x081258CC,RemoveUnitsGone,ClearFlaggedSceneUnits PrepareSceneModeNine Remaining38_001258CC func_081258CC,src/story/scene-units/remove_units_gone.c,sure,"Clan units with UNIT_FLAG_GONE are deleted for good, before the sentences"
+function,0x08125994,GetTalkVariant,ClassifyFlaggedUnitRule CoreRegion_00125994 func_08125994,src/story/scene-units/get_talk_variant.c,sure,"Added to the number of the text when the speaker of the clan talks: by race, and five characters have their own"
+function,0x08125A5C,UpdateSceneTalk,CoreRegion_00125A5C StepSceneManagedDialog func_08125A5C,src/story/scene-screens/update_scene_talk.c,sure,"Task of SceneCommandTalk, seen"
+function,0x08125DE8,UpdateSceneCaption,CoreRegion_00125DE8 StepSceneModeFiveDialog,src/story/scene-screens/update_scene_caption.c,sure,"Task of SceneCommandShowCaption, seen"
+function,0x08125FA8,UpdateSceneNotice,CoreRegion_00125FA8 SceneDialogCallback func_08125FA8,src/story/scene-screens/update_scene_notice.c,sure,"Task of SceneCommandShowNotice, seen"
+function,0x08126118,UpdateGameOver,CoreRegion_00126118 SceneOpcode13Callback func_08126118,src/story/scene-screens/update_game_over.c,sure,"Task of SceneCommandGameOver: a last notice, then a reset"
+function,0x0812638C,StartSceneTalk,CreateSceneEventRecord SceneActionDependency_0012638C,src/story/scene-screens/start_scene_talk.c,sure,Creates the task of UpdateSceneTalk with the operands of the command
+function,0x081263B0,StartSceneCaption,ApplySceneCommandValue SceneActionDependency_001263B0,src/story/scene-screens/start_scene_caption.c,sure,Creates the task of UpdateSceneCaption with the operands of the command
+function,0x081263DC,StartSceneNotice,ApplySceneCommandModeValue SceneActionDependency_001263DC StartSceneOpcode12Dialog,src/story/scene-screens/start_scene_notice.c,sure,Creates the task of UpdateSceneNotice with the operands of the command
+function,0x0812640C,StartGameOver,ApplySceneCommandContext SceneActionDependency_0012640C StartSceneOpcode13,src/story/scene-screens/start_game_over.c,sure,Creates the task of UpdateGameOver with the operands of the command
+function,0x0812803C,UpdateMissionTitle,AdvanceSelectedMissionNotice CoreRegion_0012803C,src/story/scene-screens/update_mission_title.c,sure,"Task of SceneCommandShowMissionTitle, seen"
+function,0x081286DC,StartMissionTitle,BeginSelectedMissionNotice Scene51_001286DC func_081286DC,src/story/scene-screens/start_mission_title.c,sure,Creates the task of UpdateMissionTitle with the operands of the command
+function,0x0812B980,UpdateLostUnits,Callback CoreRegion_0012B980 func_0812B980,src/story/scene-screens/update_lost_units.c,sure,Task of SceneCommandLoseKnockedOutUnits
+function,0x0812BD0C,StartLostUnits,QueueSceneAction08 Remaining38_0012BD0C func_0812BD0C,src/story/scene-screens/start_lost_units.c,sure,Creates the task of UpdateLostUnits with the operands of the command
+function,0x0812BD4C,UpdateScenePicture,CoreRegion_0012BD4C SceneDisplayCommandCallback func_0812BD4C,src/story/scene-screens/update_scene_picture.c,sure,Task of SceneCommandShowPicture
+function,0x0812C4E4,StartScenePicture,QueueSceneAction108 Remaining38_0012C4E4 StartSceneDisplayCommand func_0812C4E4,src/story/scene-screens/start_scene_picture.c,sure,Creates the task of UpdateScenePicture with the operands of the command
+function,0x0812C2B8,UpdateEndOfGame,CoreRegion_0012C2B8 GameImageTransitionCallback func_0812C2B8,src/story/scene-screens/update_end_of_game.c,sure,Task of screen 14: saves the finished game and resets
+function,0x0812C510,StartEndOfGame,Remaining38_0012C510 RunSceneModeFourteen StartGameImageTransition func_0812C510,src/story/scene-screens/start_end_of_game.c,sure,Creates the task of UpdateEndOfGame with the operands of the command
+function,0x0812C170,PrepareSaveAfterEnding,CoreRegion_0012C170 PrepareTransitionGameImage func_0812C170,src/story/scene-screens/prepare_save_after_ending.c,likely,"Sets flag 0x36 in the save and takes seven missions off the list, so that the clan can go on"
+function,0x0812C030,DetachMission,CoreRegion_0012C030 SaveCall_12C030 func_0812C030,src/story/scene-screens/detach_mission.c,sure,"Before a mission is removed: its items, the unit that was sent, the clan on the map"
+function,0x0812C530,FindTakenMission,func_0812C530,src/story/scene-screens/find_taken_mission.c,sure,In the list of missions by number
+function,0x08126430,PrepareSceneFade,CoreRegion_00126430 func_08126430,src/story/scene-effects/prepare_scene_fade.c,sure,Registers and first brightness for UpdateSceneFade
+function,0x081264B8,UpdateSceneFade,CoreRegion_001264B8 func_081264B8,src/story/scene-effects/update_scene_fade.c,sure,"Task of SceneCommandFade, seen"
+function,0x08126AA8,StartSceneFade,ProcessSceneCommandWithMode Remaining38_00126AA8 func_08126AA8,src/story/scene-effects/start_scene_fade.c,sure,Creates the task of UpdateSceneFade with the operands of the command
+function,0x08126B9C,UpdateSceneFadeIn,AdvanceSceneMode15Handoff CoreRegion_00126B9C func_08126B9C,src/story/scene-effects/update_scene_fade_in.c,sure,"Task of SceneCommandFadeIn, seen"
+function,0x081265B8,StartUnitColorFade,ConfigureActorPaletteOverride CoreRegion_001265B8 func_081265B8,src/story/scene-effects/start_unit_color_fade.c,sure,"Colors at both ends, for UpdateUnitColorFade"
+function,0x0812682C,UpdateUnitColorFade,CoreRegion_0012682C ProcessActorPaletteOverride,src/story/scene-effects/update_unit_color_fade.c,sure,"Task of SceneCommandFadeUnitColors, seen"
+function,0x08126B08,StartSceneUnitColorFade,ProcessSceneCommandFields Remaining38_00126B08 StartActorSlotOverride func_08126B08,src/story/scene-effects/start_scene_unit_color_fade.c,sure,Creates the task of UpdateUnitColorFade with the operands of the command
+function,0x08126764,StartStoneColors,CoreRegion_00126764 Prepare func_08126764,src/story/scene-effects/start_stone_colors.c,sure,"Gray palette 15 of the menus and back, for UpdateStoneColors"
+function,0x08126910,UpdateStoneColors,Callback CoreRegion_00126910 func_08126910,src/story/scene-effects/update_stone_colors.c,sure,"Task of SceneCommandTurnUnitToStone, seen"
+function,0x08126B3C,StartSceneUnitStoneColors,ApplySceneCommandByteTriple Remaining38_00126B3C func_08126B3C,src/story/scene-effects/start_scene_unit_stone_colors.c,sure,Creates the task of UpdateStoneColors with the operands of the command
+function,0x081269E4,UpdateSceneBlend,CoreRegion_001269E4 func_081269E4,src/story/scene-effects/update_scene_blend.c,sure,"Task of SceneCommandBlend, seen"
+function,0x08126B6C,StartSceneBlend,ApplySceneThreeByteCommand Remaining38_00126B6C f_target func_08126B6C,src/story/scene-effects/start_scene_blend.c,sure,"Does not clear SceneThread.done, as most others do"
+function,0x0812B5F8,UpdateGateOpening,CoreRegion_0012B5F8 SceneOpcode5CCallback func_0812B5F8,src/story/scene-effects/update_gate_opening.c,sure,"Task of SceneCommandPlayGateOpening, seen"
+function,0x0812B7D0,StartGateOpening,QueueSceneActionB0WithWord Remaining38_0012B7D0 StartSceneOpcode5C func_0812B7D0,src/story/scene-effects/start_gate_opening.c,sure,Creates the task of UpdateGateOpening with the operands of the command
+function,0x0812B7F0,UpdateUnitWarp,CoreRegion_0012B7F0 SceneActorEffectCallback func_0812B7F0,src/story/scene-effects/update_unit_warp.c,sure,"Task of SceneCommandWarpUnit, seen"
+function,0x0812BCE4,StartUnitWarp,QueueSceneAction44WithByte Remaining38_0012BCE4 func_0812BCE4,src/story/scene-effects/start_unit_warp.c,sure,Creates the task of UpdateUnitWarp with the operands of the command
+function,0x0812BA08,UpdateJudgeArrival,AdvanceContentActorEntrance CoreRegion_0012BA08 ProcessSceneAction44,src/story/scene-effects/update_judge_arrival.c,sure,"Task of SceneCommandSummonJudge: makes a unit from MissionBattle.judge, if there is none, and lowers it onto the map"
+function,0x0812BD2C,StartJudgeArrival,QueueSceneAction44 Remaining38_0012BD2C func_0812BD2C,src/story/scene-effects/start_judge_arrival.c,sure,Creates the task of UpdateJudgeArrival with the operands of the command
+function,0x08127D0C,UpdateSceneVolumeFade,func_08127D0C,src/story/scene-effects/update_scene_volume_fade.c,sure,Task of SceneCommandFadeVolume
+function,0x0812800C,StartSceneVolumeFade,ApplySceneCommandMask Remaining38_0012800C func_0812800C,src/story/scene-effects/start_scene_volume_fade.c,sure,Creates the task of UpdateSceneVolumeFade with the operands of the command
+function,0x08126BFC,UpdateUnitTurn,CoreRegion_00126BFC ProcessSceneActorDirectionTransition facing func_08126BFC,src/story/scene-movement/update_unit_turn.c,sure,"Task of SceneCommandTurnUnit, seen"
+function,0x08126D34,UpdateUnitAnimation,UnitActionCallback func_08126D34,src/story/scene-movement/update_unit_animation.c,sure,"Task of SceneCommandAnimateUnit, seen"
+function,0x08126DFC,StartUnitTurn,CreateSceneCommandActionRecord SceneActionDependency_00126DFC func_08126DFC,src/story/scene-movement/start_unit_turn.c,sure,Creates the task of UpdateUnitTurn with the operands of the command
+function,0x08126E34,StartUnitFacingUnit,CreateSceneActionFromEntityPair CreateSceneActorFacingRequest SceneActionDependency_00126E34 func_08126E34,src/story/scene-movement/start_unit_facing_unit.c,sure,Creates the task of UpdateUnitTurn with the operands of the command
+function,0x08126EA4,StartUnitAnimation,CreateSceneActionRecord SceneActionDependency_00126EA4 StartUnitSceneAction func_08126EA4,src/story/scene-movement/start_unit_animation.c,sure,Creates the task of UpdateUnitAnimation with the operands of the command
+function,0x08126ED8,CopyScenePaths,CopySceneSequence CoreRegion_00126ED8 FillScenePathWords func_08126ED8,src/story/scene-movement/copy_scene_paths.c,sure,"Several paths one after the other, or backwards"
+function,0x08126FCC,UpdateFollowPath,CoreRegion_00126FCC ProcessScenePathCommand func_08126FCC,src/story/scene-movement/update_follow_path.c,sure,Task of SceneCommandFollowPath
+function,0x08127124,UpdateFollowStoredPath,CoreRegion_00127124 ProcessSceneCoordinateCommand,src/story/scene-movement/update_follow_stored_path.c,sure,Task of SceneCommandFollowStoredPath
+function,0x08127AF8,StartFollowPath,ApplySceneCommandOperands CreateScenePathRequest Remaining38_00127AF8 func_08127AF8,src/story/scene-movement/start_follow_path.c,sure,Creates the task of UpdateFollowPath with the operands of the command
+function,0x08127B40,StartFollowStoredPath,CreateSceneCoordinateRequest Scene51_00127B40 func_08127B40,src/story/scene-movement/start_follow_stored_path.c,sure,Creates the task of UpdateFollowStoredPath with the operands of the command
+function,0x08127228,UpdateUnitSlide,CoreRegion_00127228 ProcessSceneActorCoordinateTransition,src/story/scene-movement/update_unit_slide.c,sure,"Task of SceneCommandSlideUnit, seen"
+function,0x08127B80,StartUnitSlide,QueueSceneCommandWithPackedArguments Scene51_00127B80 StartUnitCoordinateTransitionByDuration func_08127B80,src/story/scene-movement/start_unit_slide.c,sure,Creates the task of UpdateUnitSlide with the operands of the command
+function,0x08127A1C,UpdateUnitRaise,CoreRegion_00127A1C ProcessSceneActorHeightTransition func_08127A1C,src/story/scene-movement/update_unit_raise.c,sure,Task of SceneCommandRaiseUnit
+function,0x08127C54,StartUnitRaise,Remaining38_00127C54 func_08127C54,src/story/scene-movement/start_unit_raise.c,sure,Creates the task of UpdateUnitRaise with the operands of the command
+function,0x08127380,GetWalkPicture,CoreRegion_00127380 SelectSceneUnitModeByDistance func_08127380,src/story/scene-movement/get_walk_picture.c,sure,"Which of four pictures of the walk, by the place on the tile"
+function,0x08127458,BeginUnitWalk,CoreRegion_00127458 InitializeBattleObjectPlanarMotion func_08127458,src/story/scene-movement/begin_unit_walk.c,sure,"Target, speed and direction"
+function,0x08127594,StepUnitWalk,CoreRegion_00127594 func_08127594,src/story/scene-movement/step_unit_walk.c,sure,Over flat ground; starts a jump when the next tile has another height
+function,0x081276D8,StepUnitWalkJump,CoreRegion_001276D8 func_081276D8,src/story/scene-movement/step_unit_walk_jump.c,sure,Height from the curve until the next tile is reached
+function,0x081277C8,BeginUnitWalkJump,CoreRegion_001277C8 InitializeSceneHeightProfile func_081277C8,src/story/scene-movement/begin_unit_walk_jump.c,sure,Curve of the height
+function,0x08127C94,StepJumpCurve,AdvanceSceneHeightSample func_08127C94,src/story/scene-movement/step_jump_curve.c,sure,One step along the heights of BeginUnitWalkJump
+function,0x08127990,UpdateUnitWalk,AdvanceUnitCoordinateTransition func_08127990,src/story/scene-movement/update_unit_walk.c,sure,Task of SceneCommandWalkUnit
+function,0x08127BC4,StartUnitWalkAtSpeed,ApplySceneSelectionAtPosition Remaining38_00127BC4 StartUnitCoordinateTransitionBySpeed func_08127BC4,src/story/scene-movement/start_unit_walk_at_speed.c,sure,Creates the task of UpdateUnitWalk with the operands of the command
+function,0x08127C10,StartUnitWalkInFrames,ApplySceneSelectionAtGridPosition Remaining38_00127C10 StartUnitCoordinateTransitionByDuration func_08127C10,src/story/scene-movement/start_unit_walk_in_frames.c,sure,Creates the task of UpdateUnitWalk with the operands of the command
+function,0x08128708,StepCameraGlide,CoreRegion_00128708 RetailCall_08128708 func_08128708,src/story/scene-movement/step_camera_glide.c,sure,One frame of UpdateCameraGlide
+function,0x081287C4,UpdateCameraGlide,CoreRegion_001287C4,src/story/scene-movement/update_camera_glide.c,sure,Task of the camera commands with how = 3: starts and stops softly
+function,0x08128898,StartCameraGlide,QueueSceneCommandAtPosition Remaining38_00128898 f_target func_08128898,src/story/scene-movement/start_camera_glide.c,sure,Creates the task of UpdateCameraGlide with the operands of the command
+function,0x0812A084,UpdateNameEntry,AdvanceSaveNameEditor CoreRegion_0012A084 func_0812A084,src/menus/name-entry/update_name_entry.c,sure,Task of the screen that asks for the name of Marche or of the clan
+function,0x0812B208,StartPlayerNameEntry,Remaining38_0012B208 RunSceneModeTen StartPrimaryNameEditor func_0812B208,src/menus/name-entry/start_player_name_entry.c,sure,Screen 10 of SceneCommandRunScreen: gGame.entered_name
+function,0x0812B230,StartClanNameEntry,Remaining38_0012B230 RunSceneModeEleven func_0812B230,src/menus/name-entry/start_clan_name_entry.c,sure,Screen 11
+function,0x0812A440,DrawNameEntry,CoreRegion_0012A440 DrawEditor RenderFullSceneTextAndMarker func_0812A440,src/menus/name-entry/draw_name_entry.c,sure,Everything but the keyboard
+function,0x0812A52C,DrawNameEntryBehindQuestion,CoreRegion_0012A52C DrawEditorConfirmation RenderSceneTextAndMarker,src/menus/name-entry/draw_name_entry_behind_question.c,sure,"The same without the help, while the question is open"
+function,0x0812A5BC,UpdateNameQuestion,AdvanceSaveNameCommit CoreRegion_0012A5BC func_0812A5BC,src/menus/name-entry/update_name_question.c,sure,"Is the name right; an empty name becomes the usual one, one certain name is refused"
+function,0x0812A818,IsName,IsSamePaddedName func_0812A818,src/menus/name-entry/is_name.c,sure,The entered name against another one
+function,0x0812A878,StoreEnteredName,CopyNormalizedEditedName func_0812A878,src/menus/name-entry/store_entered_name.c,sure,Without blanks at both ends
+function,0x0812A91C,MoveNameCursor,CoreRegion_0012A91C UpdateEditorInput func_0812A91C,src/menus/name-entry/move_name_cursor.c,sure,"Direction keys on the keyboard of letters, with the sound of a cursor"
+function,0x0812AAC8,TypeNameLetter,HandleNameEditorButtons ParityUpstream_0812AAC8 func_0812AAC8,src/menus/name-entry/type_name_letter.c,sure,"A adds a letter if it fits in 87 pixels, B takes one away"
+function,0x0812AC08,ChangeNameKeyboard,CoreRegion_0012AC08 UpdateEditorSelection func_0812AC08,src/menus/name-entry/change_name_keyboard.c,sure,L and R; two pages
+function,0x0812AD14,LoadNameKeyboard,CoreRegion_0012AD14 PrepareEditorPage func_0812AD14,src/menus/name-entry/load_name_keyboard.c,sure,"Letters of a page, from a text"
+function,0x0812B468,DrawNameKeyboard,LoadEditorPage func_0812B468,src/menus/name-entry/draw_name_keyboard.c,sure,Draws the letters of LoadNameKeyboard
+function,0x0812ADDC,DrawName,CoreRegion_0012ADDC RenderEncodedSprites func_0812ADDC,src/menus/name-entry/draw_name.c,sure,"Nine letters, each as wide as the font says"
+function,0x0812AE8C,RefreshName,CoreRegion_0012AE8C RedrawEditedName RefreshNativeNameEditorNameTiles UpdateEditor UpdateSaveNameEditor func_0812AE8C,src/menus/name-entry/refresh_name.c,sure,After a letter was typed or taken away
+function,0x0812AF1C,SlideInNameEntry,PollEditorOpen func_0812AF1C,src/menus/name-entry/slide_in_name_entry.c,sure,30 frames
+function,0x0812B094,SlideOutNameEntry,PollEditorClose func_0812B094,src/menus/name-entry/slide_out_name_entry.c,sure,"As SlideInNameEntry, at the end"
+function,0x0812B384,EaseOut,CoreRegion_0012B384 func_0812B384,src/menus/name-entry/ease_out.c,sure,"Fast, then slow: sine of a quarter turn"
+function,0x0812B3CC,EaseIn,CoreRegion_0012B3CC func_0812B3CC,src/menus/name-entry/ease_in.c,sure,"Slow, then fast: 1 - cosine"
+function,0x0812B184,MeasureName,CoreRegion_0012B184 MeasureEditedNameWidth MeasureSceneEncodedPairs func_0812B184,src/menus/name-entry/measure_name.c,sure,Pixels
+function,0x0812B258,LoadNameEntryGraphics,ConfigureEditor CoreRegion_0012B258 InitializeNativeNameEditorResources,src/menus/name-entry/load_name_entry_graphics.c,sure,"Tiles, map and palettes at the start of the screen"
+function,0x0812B2EC,LoadNameEntryPortrait,ActivateNameResource CoreRegion_0012B2EC UploadOriginalNamePage,src/menus/name-entry/load_name_entry_portrait.c,likely,Graphics and palette of one picture
+function,0x0812B340,SetUpNameEntryLayers,CoreRegion_0012B340 InitializeEditor InitializeNameEditorBackgrounds,src/menus/name-entry/set_up_name_entry_layers.c,sure,"Backgrounds 2 and 3, moved 208 pixels to the side for the slide"
+function,0x0812B41C,CopyKeyboardTitle,CopyEditorPage func_0812B41C,src/menus/name-entry/copy_keyboard_title.c,likely,"Graphics by page, after L or R"
+function,0x0812B44C,CopyKeyboardLetters,CopyEditorTiles func_0812B44C,src/menus/name-entry/copy_keyboard_letters.c,sure,"Graphics by page, after L or R"
+function,0x0812B4E0,TakeNameEntryTransfer,GetEditorPage RetailCall_0812b4e0 func_0812B4E0 sub_0812B4E0,src/menus/name-entry/take_name_entry_transfer.c,sure,Next of three DMA requests
+function,0x0812B504,DrawNameCaret,CoreRegion_0012B504 DrawSceneWidthPositionedSprite UpdateEditorCursor,src/menus/name-entry/draw_name_caret.c,sure,Behind the last letter
+function,0x0812B538,GetKeyboardLetter,ReadNameKeyboardToken func_0812B538,src/menus/name-entry/get_keyboard_letter.c,sure,The two bytes at the cursor
+function,0x0812B570,IsNameBlank,IsNameBufferBlank func_0812B570,src/menus/name-entry/is_name_blank.c,sure,Nine times the code of a space
+function,0x0812B59C,PadName,CoreRegion_0012B59C PadEditedName PadEditedSaveName func_0812B59C,src/menus/name-entry/pad_name.c,sure,With blanks up to nine letters
+function,0x0812B5D4,CountNameLetters,CountNameTextTokens func_0812B5D4,src/menus/name-entry/count_name_letters.c,sure,"Two bytes each, up to 0"
+function,0x0812C56C,CanEvade,CanTargetEvade CoreRegion_0012C56C IsUnitEligibleForRuleValue UnitPassesEffectStateGates func_0812C56C,src/battle/hit-chance/can_evade.c,sure,"HP left, and not petrified, hibernating, stopped, asleep or in Expert Guard; otherwise the chance to hit is 100"
+function,0x0812C5CC,AvoidsByReaction,CheckAbilityAvoidance CoreRegion_0012C5CC UnitItemClassPassesRule func_0812C5CC,src/battle/hit-chance/avoids_by_reaction.c,likely,"Reactions 5 and 7, and 6 against weapons of class 13 and 14: the attack cannot hit"
+function,0x0812C610,GetEvasionCutBySupport,CoreRegion_0012C610 ReadAbilitySlotBRuleAdjustment ReadSourceAbilityAdjustment func_0812C610,src/battle/hit-chance/get_evasion_cut_by_support.c,likely,"-50 for support ability 13 of the attacker, -15 for 4"
+function,0x0812C634,GetStatusEvasion,CoreRegion_0012C634 DeriveStatePairAdjustment ReadPairAvoidanceAdjustment func_0812C634,src/battle/hit-chance/get_status_evasion.c,sure,"Blind target -20, confused target -10, blind attacker +50"
+function,0x0812C670,LimitEvasion,ClampAvoidance ClampBattleAvoidance CoreRegion_0012C670 func_0812C670,src/battle/hit-chance/limit_evasion.c,sure,5 to 95
+function,0x0812C684,IsInQuarter,CoreRegion_0012C684 IsBattleDirectionWedgeAccepted func_0812C684,src/battle/hit-chance/is_in_quarter.c,likely,Quarter of the map that lies in one direction of a tile
+function,0x0812C700,GetAttackSide,ClassifyRelativeFacing ClassifyRelativePosition CoreRegion_0012C700 func_0812C700,src/battle/hit-chance/get_attack_side.c,likely,"0 front, 1 and 2 sides, 3 back: the evasion is divided by 1, 2, 2 and 4"
+function,0x0812C7B8,GetEvasion,ClampUnitProperty32WithEquipment15 CoreRegion_0012C7B8 ReadTargetAvoidance func_0812C7B8,src/battle/hit-chance/get_evasion.c,likely,"Of the job and the equipment, 0 to 100"
+function,0x0812C7F4,GetPhysicalHitChance,CoreRegion_0012C7F4 RetailCall_0812c7f4 func_0812C7F4,src/battle/hit-chance/get_physical_hit_chance.c,likely,"100 minus the evasion by side, with statuses"
+function,0x0800A5F8,InitializeAnimationHeap,SceneRegisteredRoot_0000A5F8 func_0800A5F8,src/graphics/animation-layers/initialize_animation_heap.c,sure,"gAnimationHeap and the layers, scanline effects and sprites that live in it"
+function,0x0800A61C,ReleaseAnimationHeap,SceneRegisteredRoot_0000A61C func_0800A61C,src/graphics/animation-layers/release_animation_heap.c,sure,The reverse
+function,0x0800A640,UpdateAnimationGraphics,SceneRegisteredRoot_0000A640 func_0800A640,src/graphics/animation-layers/update_animation_graphics.c,sure,"Once per frame: layers, scanline effects, sprites"
+function,0x0800A654,AllocateForAnimation,AllocateCurrentGamePool AllocateRecordScratch AllocateRecordWorkspace AllocateSequenceBuffer AllocateWorkspace CoreGlobal36_0000A654 RetailCall_0800a654 func_0800A654,src/graphics/animation-layers/allocate_for_animation.c,sure,From gAnimationHeap; the animations of abilities use it
+function,0x0800A668,FreeForAnimation,CoreGlobal36_0000A668 FreeCurrentGamePool FreeRecordScratch FreeRecordWorkspace FreeSequenceBuffer FreeWorkspace ReleaseCurrentSceneResource RetailCall_0800a668 func_0800A668,src/graphics/animation-layers/free_for_animation.c,sure,As AllocateForAnimation
+function,0x0800A67C,GetLayerClip,func_0800A67C,src/graphics/animation-layers/get_layer_clip.c,sure,Tiles of a layer that are on the screen
+function,0x0800A71C,DrawLayerPicture,CoreFrontier_0000A71C func_0800A71C,src/graphics/animation-layers/draw_layer_picture.c,sure,"Into a tilemap of 16-bit entries: flips, offsets, packed runs"
+function,0x0800AA54,DrawRotatedLayerPicture,CoreFrontier_0000AA54 func_0800AA54,src/graphics/animation-layers/draw_rotated_layer_picture.c,likely,The same for the one-byte maps of rotating layers
+function,0x0800ACA8,GetLayerStep,func_0800ACA8,src/graphics/animation-layers/get_layer_step.c,sure,"Picture, frames and offset of one step of an animation"
+function,0x0800ADD8,GetLayerPicture,CoreFrontier_0000ADD8 func_0800ADD8,src/graphics/animation-layers/get_layer_picture.c,sure,Size and origin of a picture
+function,0x0800AEA0,GetLayerStepNumber,func_0800AEA0,src/graphics/animation-layers/get_layer_step_number.c,sure,Counted from the end if the animation runs backwards
+function,0x0800AF04,AdvanceLayerStep,CoreFrontier_0000AF04 func_0800AF04,src/graphics/animation-layers/advance_layer_step.c,sure,999 frames mean: go to the start of the loop
+function,0x0800AF8C,CountLayerSteps,Source52_0000AF8C func_0800AF8C,src/graphics/animation-layers/count_layer_steps.c,sure,"First number of the step list, in all four formats"
+function,0x0800AFAC,SetUpAnimationLayer,Source52_0000AFAC func_0800AFAC,src/graphics/animation-layers/set_up_animation_layer.c,sure,Size and memory of one of the two layers
+data,0x020159CC,gStoryScene,data_020159CC gScene171Root gSceneAssociationContext gSceneBattleWork gSceneEventRoot gSceneLifecycle gSceneOwner gSceneRoot gSceneUnitContext,,sure,"The running scene, 0 if there is none; struct Scene"
+data,0x020159C4,gSceneHeap,data_020159C4 gSceneTaskPool,,sure,CreateSceneHeap
+data,0x020159C8,gSceneHeapMemory,data_020159C8 gSceneTaskPoolBacking,,sure,CreateSceneHeap
+data,0x083A7EE4,gSceneCommands,data_083A7EE4 gSceneCommandDefinitionTable gSceneCommandDescriptors,,sure,"114 records: length of the command, function"
+data,0x089A5D54,gSceneScripts,g_table_089A5D54,,sure,"Offsets of 62 banks, each with offsets of its scripts"
+data,0x08A19970,gScenes,SceneScriptRecordTable g_table_08A19970,,sure,"4 bytes for each scene: bank, script, bank of texts"
+data,0x08A19D18,gStoredPaths,data_08A19D18,,sure,Offsets of paths for SceneCommandFollowStoredPath and LoadPath
+data,0x083A8194,gSceneEffects,data_083A8194,,sure,"For each effect: kind of its arguments, and three unit numbers"
+data,0x083A8190,gCameraSpeeds,SceneSelectionTypeByIndex g_table_083A8190,,sure,Speeds 1 to 3 of the camera commands
+data,0x02008FF4,gAnimationHeap,gCurrentResourceContext,,sure,InitializeAnimationHeap

@@ -5,7 +5,7 @@ extern void PrepareMenuTransition(void);
 extern void InitializeRoutines(void *,void *,void *,u32);
 extern void SetRoutine(void *,u32,void *);
 extern void TransitionPrimaryCallback(void);
-extern void TransitionSecondaryCallback(void);
+extern void UpdateStoryScene(void);
 extern void CpuSet(const void *,void *,u32);
 extern void StartTransitionDisplay(void);
 extern void PollMenuTransition(void);
@@ -27,7 +27,7 @@ void AdvanceMenuTransition(void *task,u8 *state)
   PrepareMenuTransition();
   InitializeRoutines(gTransitionGroup,gTransitionWorkspace,gTransitionNode,9);
   SetRoutine(gTransitionGroup,0,TransitionPrimaryCallback);
-  SetRoutine(gTransitionGroup,1,TransitionSecondaryCallback);
+  SetRoutine(gTransitionGroup,1,UpdateStoryScene);
   mode_address=&gTitleResult;
   clear_value=0;
   *mode_address=9;

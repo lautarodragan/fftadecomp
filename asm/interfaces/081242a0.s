@@ -10,14 +10,8 @@
 .thumb_set NFindActor, 0x08099561
 .global NFindEmpty
 .thumb_set NFindEmpty, 0x080c83a5
-.global NFindSpecial
-.thumb_set NFindSpecial, 0x08121cb5
 .global NFindUnit
 .thumb_set NFindUnit, 0x080c83cd
-.global NFinishActor
-.thumb_set NFinishActor, 0x08124711
-.global NSpecialRef
-.thumb_set NSpecialRef, 0x08121c71
 .global gDefaultTemplate
 .set gDefaultTemplate, 0x0852324c
 .global gTemplateTables

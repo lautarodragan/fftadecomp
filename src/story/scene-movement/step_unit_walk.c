@@ -1,0 +1,114 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/08127594.c
+ * Original SHA-256: 4a01935e265da4b3332da59fa4d99b9a6c36b872b96e66d2a22acbf96c03c6b1
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* 0x08127594..0x081276D6: 322 bytes, including the literal pool. */
+typedef struct {
+    s16 current;
+    s16 unknown_02;
+    s16 target;
+    u8 unknown_06[0x12];
+} MovementAxis;
+
+typedef struct {
+    u8 unknown_00[6];
+    u8 finished;
+} MovementOwner;
+
+typedef struct {
+    u8 unknown_00[8];
+    s16 x;
+    s16 height;
+    s16 y;
+} MovingEntity;
+
+typedef struct {
+    MovementOwner *owner;
+    MovingEntity *entity;
+    u8 unknown_08[7];
+    u8 facing;
+    s8 direction_x;
+    s8 direction_y;
+    s16 tile_x;
+    s16 tile_height;
+    s16 tile_y;
+    MovementAxis x;
+    MovementAxis y;
+} MovementState;
+
+extern void StepLine16(MovementAxis *);
+extern u32 IsLineDone16(const void *);
+extern u8 GetCellHeight(u8, u8);
+extern int GetWalkPicture(MovementState *);
+extern void BeginUnitWalkJump(MovementState *, s32 height);
+extern void func_0809A530(void *, u32);
+extern void func_0809A570(void *, u32, u32);
+
+static inline u8 update_facing(MovementState *state)
+{
+    int facing = GetWalkPicture(state);
+    if (facing != state->facing) {
+        state->facing = facing;
+        return 1;
+    }
+    return 0;
+}
+
+u32 StepUnitWalk(MovementState *state)
+{
+    u32 result = 0x101;
+    int old_x;
+    int old_y;
+    int delta_x;
+    int delta_y;
+    int done_x;
+    int done_y;
+    s32 height;
+
+    StepLine16(&state->x);
+    old_x = state->entity->x;
+    StepLine16(&state->y);
+    old_y = state->entity->y;
+    state->entity->x = state->x.current;
+    state->entity->y = state->y.current;
+    delta_x = state->entity->x - old_x + state->direction_x * 15;
+    delta_y = state->entity->y - old_y + state->direction_y * 15;
+    if ((old_x >> 5) == (state->x.target >> 5))
+        delta_x = 0;
+    if ((old_y >> 5) == (state->y.target >> 5))
+        delta_y = 0;
+    state->tile_x = (old_x + delta_x) >> 5;
+    state->tile_y = (old_y + delta_y) >> 5;
+    if (state->tile_x < 0)
+        state->tile_x = 0;
+    if (state->tile_y < 0)
+        state->tile_y = 0;
+    state->tile_height = GetCellHeight(state->tile_x, state->tile_y);
+    height = state->tile_height * 16;
+    if (state->entity->height == height) {
+        if (update_facing(state))
+            func_0809A530(state->entity, state->facing);
+    } else {
+        BeginUnitWalkJump(state, height);
+        result = 0x102;
+    }
+
+    done_x = IsLineDone16(&state->x);
+    done_y = IsLineDone16(&state->y);
+    if (done_x && done_y) {
+        state->entity->height = GetCellHeight(state->entity->x >> 5,
+                                           state->entity->y >> 5) * 16;
+        func_0809A570(state->entity, 0, 0x100);
+        state->owner->finished = 1;
+        result = 3;
+    }
+    return result;
+}

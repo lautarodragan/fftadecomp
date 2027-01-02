@@ -1,9 +1,9 @@
 .syntax unified
 .thumb
-.global ActivateNameResource
-.thumb_set ActivateNameResource, 0x0812b2ed
-.global AdvanceSaveNameCommit
-.thumb_set AdvanceSaveNameCommit, 0x0812a5bd
+.global LoadNameEntryPortrait
+.thumb_set LoadNameEntryPortrait, 0x0812b2ed
+.global UpdateNameQuestion
+.thumb_set UpdateNameQuestion, 0x0812a5bd
 .global Allocate
 .thumb_set Allocate, 0x08022841
 .global CpuSet
@@ -12,46 +12,46 @@
 .thumb_set SetUpBackground, 0x0801e459
 .global PlaceTextTiles
 .thumb_set PlaceTextTiles, 0x080157a9
-.global ConfigureEditor
-.thumb_set ConfigureEditor, 0x0812b259
-.global CopyEditorPage
-.thumb_set CopyEditorPage, 0x0812b41d
-.global CopyEditorTiles
-.thumb_set CopyEditorTiles, 0x0812b44d
-.global CreateWindow
-.thumb_set CreateWindow, 0x08121b65
-.global DestroyWindow
-.thumb_set DestroyWindow, 0x08121b79
+.global LoadNameEntryGraphics
+.thumb_set LoadNameEntryGraphics, 0x0812b259
+.global CopyKeyboardTitle
+.thumb_set CopyKeyboardTitle, 0x0812b41d
+.global CopyKeyboardLetters
+.thumb_set CopyKeyboardLetters, 0x0812b44d
+.global AllocateForScene
+.thumb_set AllocateForScene, 0x08121b65
+.global FreeForScene
+.thumb_set FreeForScene, 0x08121b79
 .global gBackground2
 .set gBackground2, 0x030008b0
 .global gBackground3
 .set gBackground3, 0x03000990
-.global DrawEditor
-.thumb_set DrawEditor, 0x0812a441
-.global DrawEditorConfirmation
-.thumb_set DrawEditorConfirmation, 0x0812a52d
+.global DrawNameEntry
+.thumb_set DrawNameEntry, 0x0812a441
+.global DrawNameEntryBehindQuestion
+.thumb_set DrawNameEntryBehindQuestion, 0x0812a52d
 .global Free
 .thumb_set Free, 0x08022855
-.global GetEditorPage
-.thumb_set GetEditorPage, 0x0812b4e1
+.global TakeNameEntryTransfer
+.thumb_set TakeNameEntryTransfer, 0x0812b4e1
 .global GetEditorResource
 .thumb_set GetEditorResource, 0x080cb929
-.global InitializeEditor
-.thumb_set InitializeEditor, 0x0812b341
+.global SetUpNameEntryLayers
+.thumb_set SetUpNameEntryLayers, 0x0812b341
 .global gKeys
 .set gKeys, 0x03000000
-.global LoadEditorPage
-.thumb_set LoadEditorPage, 0x0812b469
+.global DrawNameKeyboard
+.thumb_set DrawNameKeyboard, 0x0812b469
 .global strlen
 .thumb_set strlen, 0x081444b9
-.global PadEditedSaveName
-.thumb_set PadEditedSaveName, 0x0812b59d
-.global PollEditorClose
-.thumb_set PollEditorClose, 0x0812b095
-.global PollEditorOpen
-.thumb_set PollEditorOpen, 0x0812af1d
-.global PrepareEditorPage
-.thumb_set PrepareEditorPage, 0x0812ad15
+.global PadName
+.thumb_set PadName, 0x0812b59d
+.global SlideOutNameEntry
+.thumb_set SlideOutNameEntry, 0x0812b095
+.global SlideInNameEntry
+.thumb_set SlideInNameEntry, 0x0812af1d
+.global LoadNameKeyboard
+.thumb_set LoadNameKeyboard, 0x0812ad15
 .global PrimaryLiveName
 .set PrimaryLiveName, 0x02001f1c
 .global RestoreDisplay
@@ -64,11 +64,11 @@
 .thumb_set SelectNameResource, 0x080c83cd
 .global UnsignedModulo
 .thumb_set UnsignedModulo, 0x08142b29
-.global UpdateEditor
-.thumb_set UpdateEditor, 0x0812ae8d
-.global UpdateEditorCursor
-.thumb_set UpdateEditorCursor, 0x0812b505
-.global UpdateEditorInput
-.thumb_set UpdateEditorInput, 0x0812a91d
-.global UpdateEditorSelection
-.thumb_set UpdateEditorSelection, 0x0812ac09
+.global RefreshName
+.thumb_set RefreshName, 0x0812ae8d
+.global DrawNameCaret
+.thumb_set DrawNameCaret, 0x0812b505
+.global MoveNameCursor
+.thumb_set MoveNameCursor, 0x0812a91d
+.global ChangeNameKeyboard
+.thumb_set ChangeNameKeyboard, 0x0812ac09

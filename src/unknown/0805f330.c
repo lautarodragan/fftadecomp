@@ -12,7 +12,7 @@ u32 SceneRegisteredRoot_0005F330(void)
     goto state_default;
 
 state_zero:
-    if (Call_0800A5EC() == 0) {
+    if (RunBattleEventsAtMissionReport() == 0) {
         gMissionSelection->state_1199 = 11;
         return 2;
     }

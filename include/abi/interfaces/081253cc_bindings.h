@@ -16,4 +16,4 @@ extern struct Unit *FindUnitPoolRecordById(u32);
 extern void *GetContentConsumerContext(void);
 extern void *ResolveContentConsumerSelection(void *,struct Unit *);
 extern void SetUnitStateEDBit7(struct Unit *,u8);
-extern void UpdateSceneEntityActions(u8);
+extern void SetTeamStance(u8);

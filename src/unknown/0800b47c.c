@@ -45,7 +45,7 @@ typedef struct {
 extern void *data_02008FF8;
 extern NodeTableRecord g_records_02009000[];
 extern void *AllocateMemory(void *pool, u32 size);
-extern u16 func_0800AF8C(Node *node);
+extern u16 CountLayerSteps(Node *node);
 
 /* Target: complete [0x0800B47C, 0x0800B568), 236 bytes. */
 Node *func_0800B47C(u8 index, s32 x, s32 y, u8 selector, u8 variant)
@@ -73,7 +73,7 @@ Node *func_0800B47C(u8 index, s32 x, s32 y, u8 selector, u8 variant)
     node->x = x;
     node->y = y;
     node->next = 0;
-    node->counter = func_0800AF8C(node) - 1;
+    node->counter = CountLayerSteps(node) - 1;
     node->field_1C = 0;
     node->field_1D = 0;
 

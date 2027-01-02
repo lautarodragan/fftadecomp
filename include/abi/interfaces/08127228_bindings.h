@@ -18,7 +18,7 @@ typedef char StepSize[sizeof(struct SceneStep)==24?1:-1];
 typedef char XStepOffset[(u32)&(((struct SceneCoordinateState *)0)->x_step)==24?1:-1];
 typedef char YStepOffset[(u32)&(((struct SceneCoordinateState *)0)->y_step)==48?1:-1];
 struct BattleActionRegistry;
-extern void *ResolveSceneUnit(u8 selector);
+extern void *FindSceneUnit(u8 selector);
 extern struct BattleActionRegistry *GetBattleActionRegistry(void);
 extern struct MovingSceneActor *FindPrimaryActor(struct BattleActionRegistry *, void *unit);
 extern u32 Sqrt(u32 value);

@@ -13,7 +13,7 @@ struct NestedUnitBranchCommand {
 typedef char NestedBranchPcOffset[((u32)&((struct NestedUnitBranchContext *)0)->script_pc == 2) ? 1 : -1];
 typedef char NestedBranchScriptOffset[((u32)&((struct NestedUnitBranchContext *)0)->script == 4) ? 1 : -1];
 typedef char NestedUnitBranchCommandSize[(sizeof(struct NestedUnitBranchCommand) == 4) ? 1 : -1];
-extern u8 *ResolveScriptUnit(u8 selector);
+extern u8 *FindSceneUnit(u8 selector);
 extern int UnitField27HasBit5(const void *unit);
 extern int UnitField27HasBit8(const void *unit);
 extern int UnitField27HasBit15(const void *unit);

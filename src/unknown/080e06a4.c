@@ -10,8 +10,8 @@
  */
 #include "ffta.h"
 
-void *func_0800A654(u32 size);
-void func_0800A668(void *object);
+void *AllocateForAnimation(u32 size);
+void FreeForAnimation(void *object);
 void SolveFixedSpline(s32 count, const signed long long *coordinates,
                   const signed long long *values, signed long long *result,
                   signed long long *workspace);
@@ -30,7 +30,7 @@ void func_080E06A4(u16 knots, const signed long long *coordinates,
 
     buffer_bytes = knots * sizeof(signed long long);
     workspace_bytes = 2 * buffer_bytes;
-    coefficients = func_0800A654(buffer_bytes + workspace_bytes);
+    coefficients = AllocateForAnimation(buffer_bytes + workspace_bytes);
     SolveFixedSpline(knots, coordinates, values, coefficients,
                   (signed long long *)((u8 *)coefficients + buffer_bytes));
     index = 0;
@@ -39,5 +39,5 @@ void func_080E06A4(u16 knots, const signed long long *coordinates,
                                     coordinates, values, coefficients) >> 16;
         index++;
     } while (index < samples);
-    func_0800A668(coefficients);
+    FreeForAnimation(coefficients);
 }

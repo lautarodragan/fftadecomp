@@ -1,0 +1,67 @@
+/* 0x0812682C UpdateUnitColorFade */
+typedef unsigned char u8;
+typedef unsigned short u16;
+struct PaletteActor {void *unit;u8 unknown4[26];u8 palette_slot;};
+struct ActorPaletteContext {struct PaletteActor *actor;u8 delay,slot,first,condition;u8 unknown8[64];};
+struct PaletteSlotEntry {u8 unknown0;u8 slot;u8 unknown2[6];};
+extern void *FindSceneUnit(unsigned);
+extern void *GetOverrideActorRegistry(void);
+extern struct PaletteActor *FindOverrideActor(void *,void *);
+extern void *StartUnitColorFade(struct ActorPaletteContext *);
+extern void FreePaletteEffectWhenDone(void *);
+extern unsigned OverrideUnsignedRemainder(unsigned,unsigned);
+extern struct PaletteSlotEntry *GetScenePaletteSlot(unsigned);
+extern u16 ReadOverrideUnitPropertyAndSlot(void *,u8 *);
+unsigned UpdateUnitColorFade(void *ignored,u16 *state,struct ActorPaletteContext *ctx) {
+ unsigned next_state;
+ switch(*state) {
+ case 0: {
+  void *unit;
+  void *registry;
+  ctx->first=state[10];
+  ctx->condition=state[11];
+  ctx->delay=state[12];
+  unit=FindSceneUnit(((u8 *)state)[8]);
+  registry=GetOverrideActorRegistry();
+  ctx->actor=FindOverrideActor(registry,unit);
+  break;
+ }
+ case 256: {
+  void *handle=StartUnitColorFade(ctx);
+  ctx->actor->palette_slot=ctx->slot;
+  if(handle) FreePaletteEffectWhenDone(handle);
+  next_state=257;
+  *state=next_state;
+  break;
+ }
+ case 257:
+  if(ctx->delay) {
+   ctx->delay--;
+   if(ctx->delay) break;
+  }
+  if((u8)OverrideUnsignedRemainder(ctx->condition,100)==0) {
+   u8 slot=ctx->actor->palette_slot;
+   int index=0;
+   do {
+    struct PaletteSlotEntry *entry=GetScenePaletteSlot((u8)index);
+    if(entry->slot && entry->slot==slot) {
+     entry->slot=0;
+     break;
+    }
+    index++;
+   } while(index<=6);
+  }
+  if(ctx->condition==100) {
+   u8 slot;
+   ReadOverrideUnitPropertyAndSlot(ctx->actor->unit,&slot);
+   ctx->actor->palette_slot=slot;
+  }
+  next_state=258;
+  *state=next_state;
+  break;
+ case 258:
+  *state=3;
+  break;
+ }
+ return 0;
+}

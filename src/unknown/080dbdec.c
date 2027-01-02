@@ -23,8 +23,8 @@ typedef struct CoordinateObject080DBDEC {
     s16 z;
 } CoordinateObject080DBDEC;
 
-extern void *func_0800A654(u32 size);
-extern void func_0800A668(void *object);
+extern void *AllocateForAnimation(u32 size);
+extern void FreeForAnimation(void *object);
 extern u32 func_080DCD08(u8 selector, void **destination, void **argument);
 extern void WorldToMap(s16 first, s16 second, s16 third,
                         s16 *first_output, s16 *second_output,
@@ -44,7 +44,7 @@ void func_080DBDEC(u8 selector, void **argument, s16 *first_output,
     s32 second_sum;
     s32 third_sum;
 
-    list = func_0800A654(0x60);
+    list = AllocateForAnimation(0x60);
     count = func_080DCD08(selector, list, argument);
     first_sum = 0;
     second_sum = 0;
@@ -57,7 +57,7 @@ void func_080DBDEC(u8 selector, void **argument, s16 *first_output,
         second_sum += second;
         third_sum += third;
     }
-    func_0800A668(list);
+    FreeForAnimation(list);
     first_sum = Div(first_sum, count);
     second_sum = Div(second_sum, count);
     third_sum = Div(third_sum, count);

@@ -1,3 +1,4 @@
+/* 0x0800977C InitializeGame */
 #include "ffta/types.h"
 #include "game/state.h"
 

@@ -44,7 +44,7 @@ extern const ItemMetadata g_table_0855AE4C[];
 extern void (*gClearBytes[])(void *, u32);
 extern u8 func_080C9540(u16 bitIndex);
 extern void func_080CFCD0(u8 initialize);
-extern u32 func_0800A5D4(u8 enabled);
+extern u32 RunBattleEventsAtArrival(u8 enabled);
 
 /* An inlined copy of func_080D2FB8 (src/080D2FB8.c). */
 static inline u32 inlined_080D2FB8(u16 id)
@@ -77,7 +77,7 @@ u32 func_080D1A18(u8 *kind_out)
     ItemNode *cursor;
 
     func_080CFCD0(0);
-    if (func_0800A5D4(0) != 0) {
+    if (RunBattleEventsAtArrival(0) != 0) {
         *kind_out = 1;
         for (cursor = g_state_02000000.head; cursor != 0; cursor = cursor->next) {
             Item *item = cursor->item;

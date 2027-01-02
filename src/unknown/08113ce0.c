@@ -26,8 +26,8 @@ extern void *Fade(u32, u32, void *) __asm__("RetailCall_080dfd68");
 extern void *CreateSetup(void *, const void *, u32, u32, u32, void *) __asm__("RetailCall_080e03f8");
 extern void GetCamera(s16 *, s16 *);
 extern void SetupPhaseOne(void) __asm__("RetailCall_080d38b4");
-extern void *Allocate(u32) __asm__("RetailCall_0800a654");
-extern void Free(void *) __asm__("RetailCall_0800a668");
+extern void *AllocateForAnimation(u32);
+extern void FreeForAnimation(void *);
 extern void CpuSet(const void *, void *, u32);
 extern const void *PaletteAddress(void) __asm__("RetailCall_080d3904");
 extern void ShowMapLayers(void);
@@ -98,7 +98,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         work->child_a = PollChild(work->child_a);
         if (work->child_a)
             break;
-        work->palette_backup = Allocate(192);
+        work->palette_backup = AllocateForAnimation(192);
         CpuSet(PaletteShadow, work->palette_backup, 95);
         CpuSet(PaletteAddress(), PaletteShadow, 95);
         event_b.x = work->selected_x;
@@ -153,7 +153,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         SetCamera(work->x, work->y);
         RequestMapRedraw();
         CpuSet(work->palette_backup, PaletteShadow, 95);
-        Free(work->palette_backup);
+        FreeForAnimation(work->palette_backup);
         FinishActor(work->actor);
         StartBackdrop();
         work->fade = Fade(0, 30, task);

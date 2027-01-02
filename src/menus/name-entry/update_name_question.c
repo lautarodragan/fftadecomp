@@ -1,0 +1,131 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ee15e50544c499f1d3c7656af3908184ba3c83e1
+ * Original file: src/0812A5BC.c
+ * Original SHA-256: 38494ec705977add2c7f7b6debb66b381354f02cf3c664b67ec470a19fdf1f48
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * It replaces a local reconstruction that needed register asm pins or empty
+ * asm barriers.
+ */
+#include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
+
+/* Target: complete [0x0812A5BC, 0x0812A816), 602 bytes, 230 instructions.
+ * These local views describe observed offsets, not complete object extents. */
+typedef struct {
+    u16 phase;
+} Task0812A5BC;
+
+typedef struct {
+    u8 unknown_00[6];
+    u16 variant;
+    u8 unknown_08[0x30a];
+    u8 text[18];
+    u8 position;
+    u8 index;
+    u8 length;
+    u8 unknown_327;
+    u8 alternate;
+    u8 unknown_329[3];
+    void *window;
+    u8 stage;
+} State0812A5BC;
+
+extern u8 data_02001F1C[];
+extern u8 g_state_020021A0[];
+extern const void *const g_table_085516D0[];
+extern const void *const g_table_08565F14[];
+extern const u8 data_083A8284[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
+
+extern u8 IsNameBlank(const u8 *);
+extern void CopyText(void *, const void *);
+extern void CpuSet(const void *, void *, u32);
+extern u32 strlen(const void *);
+extern void PadName(u8 *);
+extern u8 IsName(const u8 *, const u8 *);
+extern void StoreEnteredName(State0812A5BC *, void *);
+extern void RefreshName(State0812A5BC *);
+extern void StartDialog(void *, u32, u32, void *, void *, u32, u32,
+                          u32, u32, u32);
+extern void SetDialogConfirmKeys(u16);
+extern u16 UpdateDialog(void);
+extern s8 GetDialogChoice(void);
+extern void PlaySoundOn(u32, u32);
+extern void EraseAllSaves(void);
+extern void PlaySound(u32);
+
+void UpdateNameQuestion(Task0812A5BC *task, State0812A5BC *state)
+{
+    switch (state->stage) {
+    case 0:
+        state->alternate = 0;
+        if (state->variant != 0) {
+            if (IsNameBlank(state->text)) {
+                CopyText(data_02001F1C, g_table_085516D0[2]);
+                CpuSet(data_02001F1C, state->text, 10);
+                state->length = strlen(state->text) >> 1;
+                PadName(state->text);
+                state->position = 0;
+                state->index = 0;
+                RefreshName(state);
+            } else {
+                if (IsName(state->text, data_083A8284))
+                    state->alternate = 1;
+                else
+                    StoreEnteredName(state, data_02001F1C);
+            }
+        } else {
+            if (IsNameBlank(state->text)) {
+                CopyText(g_state_020021A0, g_table_08565F14[0]);
+                CpuSet(g_state_020021A0, state->text, 10);
+                state->length = strlen(state->text) >> 1;
+                PadName(state->text);
+                state->position = 0;
+                state->index = 0;
+                RefreshName(state);
+            } else {
+                StoreEnteredName(state, g_state_020021A0);
+            }
+        }
+        if (state->alternate) {
+            StartDialog(state->window, 1, 0x2c, gBackground2,
+                          gBackground3, 5, 5, 0x13, 4, 0x3a0);
+            SetDialogConfirmKeys(2);
+        } else {
+            StartDialog(state->window, 1, 8, gBackground2,
+                          gBackground3, 5, 5, 0x13, 4, 0x3a0);
+            SetDialogConfirmKeys(2);
+        }
+        state->stage = 1;
+        break;
+    case 1:
+        if (UpdateDialog()) {
+            if (GetDialogChoice()) {
+                task->phase = 0x104;
+            } else {
+                if (state->alternate) {
+                    PlaySoundOn(1, 0x88);
+                    EraseAllSaves();
+                    state->stage = 2;
+                } else {
+                    task->phase = 0x107;
+                }
+            }
+        }
+        break;
+    case 2:
+        StartDialog(state->window, 1, 0x2e, gBackground2,
+                      gBackground3, 4, 5, 0x15, 4, 0x3a0);
+        SetDialogConfirmKeys(2);
+        state->stage = 3;
+        break;
+    case 3:
+        if (UpdateDialog()) {
+            PlaySound(100);
+            task->phase = 0x104;
+        }
+        break;
+    }
+}

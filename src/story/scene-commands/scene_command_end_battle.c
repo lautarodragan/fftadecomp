@@ -1,0 +1,24 @@
+#include "jobs/interfaces/081235e4_bindings.h"
+u32 SceneCommandEndBattle(void *unused,const u8 *command)
+{
+    if(command[1]!=0) {
+        u8 *buffer;
+        DestroySceneRestoreChild(&gSceneRestoreChild);
+        ReleaseCurrentSceneState();
+        RefreshSceneRestoreResources();
+        buffer=gSceneRestoreBuffer;
+        DecompressLz(buffer,gSceneRestoreResource);
+        CpuFastSet(buffer,gSceneRestoreVram,1088);
+        if((u8)ReadSceneRestoreFlag(64)!=0) {
+            UpdateCurrentContentFlag(0);
+            RefreshSceneRestoreDisplay();
+        }
+        if(gSceneSaveBlock.pending_operations&8) {
+            CompactSavedUnitRoster();
+            gSceneSaveBlock.pending_operations&=~8;
+        }
+    } else {
+        CreateSceneWalkers();
+    }
+    return 0x110;
+}

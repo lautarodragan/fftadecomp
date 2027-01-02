@@ -14,9 +14,9 @@ extern void *data_020159C0;
 
 extern void *func_08022840(u32 byte_count);
 extern void func_08022854(u8 *allocation);
-extern void func_0800A5F8(u8 *storage, u32 byte_count);
-extern void func_0800A640(void);
-extern void func_0800A61C(void);
+extern void InitializeAnimationHeap(u8 *storage, u32 byte_count);
+extern void UpdateAnimationGraphics(void);
+extern void ReleaseAnimationHeap(void);
 extern void *CreateTaskList(void *storage, u32 byte_count);
 extern void UpdateTasks(void *manager);
 extern void *GetTaskData(void *task);
@@ -29,7 +29,7 @@ static inline void initialize_storage(u8 *storage, u32 storage_size)
     u8 **workspace = &data_020159BC;
 
     *workspace = storage + storage_size;
-    func_0800A5F8(storage, storage_size);
+    InitializeAnimationHeap(storage, storage_size);
     data_0200F430 = CreateTaskList(*workspace, 0x4000);
 }
 
@@ -48,7 +48,7 @@ void func_080D36B0(void *context, u8 *state)
     }
     case 1:
         UpdateTasks(data_0200F430);
-        func_0800A640();
+        UpdateAnimationGraphics();
         if (data_020159C0 != 0)
             func_080D3024((u8 *)GetTaskData(data_020159C0) + 0x8D0);
         break;
@@ -56,7 +56,7 @@ void func_080D36B0(void *context, u8 *state)
         if (data_0200F430 != 0) {
             DestroyFirstTask(data_0200F430);
             DestroyTaskList(data_0200F430);
-            func_0800A61C();
+            ReleaseAnimationHeap();
             func_08022854(data_020159B8);
             data_0200F430 = 0;
         }

@@ -16,7 +16,7 @@ extern s32 func_0812F0D8(const void *unit, u16 *entries);
 static inline s32 positioned_chance(struct Unit *source, struct Unit *target, u16 entry,
                                     u8 mode, u8 option)
 {
-    s32 result = func_0812C7F4(source, target, entry, (s8)source->x, (s8)source->y,
+    s32 result = GetPhysicalHitChance(source, target, entry, (s8)source->x, (s8)source->y,
                                (s8)target->x, (s8)target->y, (s8)target->direction,
                                mode, option);
 

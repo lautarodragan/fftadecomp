@@ -1,6 +1,6 @@
 .syntax unified
 .thumb
-.global func_08121E30
-.thumb_set func_08121E30, 0x08121e31
-.global func_08121E3C
-.thumb_set func_08121E3C, 0x08121e3d
+.global SetSceneBrightness
+.thumb_set SetSceneBrightness, 0x08121e31
+.global GetSceneBrightness
+.thumb_set GetSceneBrightness, 0x08121e3d

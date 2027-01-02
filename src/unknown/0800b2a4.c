@@ -55,7 +55,7 @@ typedef struct {
 extern void *data_02008FF8;
 extern Record0800B2A4 g_records_02009000[];
 extern void *AllocateMemory(void *, u32);
-extern u32 func_0800AF8C(Node0800B2A4 *);
+extern u32 CountLayerSteps(Node0800B2A4 *);
 
 Node0800B2A4 *func_0800B2A4(u8 index, u32 value_14, u32 value_18,
                            u8 width, u8 height)
@@ -83,7 +83,7 @@ Node0800B2A4 *func_0800B2A4(u8 index, u32 value_14, u32 value_18,
     node->value_14 = value_14;
     node->value_18 = value_18;
     node->next = 0;
-    node->field_0c = func_0800AF8C(node) - 1;
+    node->field_0c = CountLayerSteps(node) - 1;
     node->field_1c = 0;
     node->field_1d = 0;
 

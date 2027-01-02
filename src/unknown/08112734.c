@@ -79,8 +79,8 @@ extern void func_08115ACC(void *);
 extern void func_080D38B4(void);
 extern void *func_080D3904(void);
 extern void GetCamera(s16 *first, s16 *second);
-extern void *func_0800A654(u32 size);
-extern void func_0800A668(void *allocation);
+extern void *AllocateForAnimation(u32 size);
+extern void FreeForAnimation(void *allocation);
 extern void CpuSet(const void *source, void *destination, u32 control);
 extern void ShowMapLayers(void);
 extern void GetMapBackgrounds(u8 *first, u8 *second);
@@ -168,7 +168,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
     case 0x105:
         state->task3 = func_080E051C(state->task3);
         if (state->task3 == 0) {
-            state->buffer = func_0800A654(0xC0);
+            state->buffer = AllocateForAnimation(0xC0);
             CpuSet(data_03003862, state->buffer, 0x5F);
             CpuSet(func_080D3904(), data_03003862, 0x5F);
             state->task4 = CreateTask(func_08112360, 0x30, &d4, owner);
@@ -206,7 +206,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
             func_08115ACC(state->argument);
             state->fade = func_080DFD68(0, 30, owner);
             CpuSet(state->buffer, data_03003862, 0x5F);
-            func_0800A668(state->buffer);
+            FreeForAnimation(state->buffer);
             request->phase++;
         }
         break;

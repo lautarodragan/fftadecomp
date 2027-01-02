@@ -27,8 +27,6 @@ extern ScenePlacementUnit gUnitPoolA[12];
 void *GetSceneActionContextBase(void);
 ScenePlacementEntity *ResolvePlacementEntity(void *, ScenePlacementUnit *)
     __asm__("PlacementHelper_08092440");
-void ApplyPlacementState(ScenePlacementEntity *, u32, u32)
-    __asm__("PlacementHelper_08124710");
+void SetActorFacing(ScenePlacementEntity *, u32, u32);
 int UnitField27HasBit15(const ScenePlacementUnit *);
-ScriptActorBinding *ResolveScriptActorBinding(u32)
-    __asm__("PlacementHelper_08121C70");
+ScriptActorBinding *GetSceneActorSlot(u32);

@@ -94,8 +94,8 @@ extern const UnitEventAbilityEntry *GetAbilityListEntry(u8 ability_list, u8 abil
 extern void SetAbilityAvailable(UnitEventUnitView *unit, u8 ability_index) __asm__("func_080CD544");
 extern void SyncPairedAbilityState(UnitEventUnitView *unit, u8 ability_index) __asm__("func_080CD620");
 extern void ClearMatchingAbilitySlot(UnitEventUnitView *unit, u8 value) __asm__("func_080CD654");
-extern void *AllocateSceneTaskBytes(u32 size) __asm__("func_08121B64");
-extern void ReleaseSceneTaskAllocation(u8 *object) __asm__("func_08121B78");
+extern void *AllocateForScene(u32 size);
+extern void FreeForScene(u8 *object);
 extern u8 ReduceUnitStat(UnitEventContext *state, u8 stat_selection);
 extern void LoseRandomLawCards(u8 count);
 extern const u8 *LoseCapturedMonster(u8 mode);
@@ -112,7 +112,7 @@ static inline u8 PickAbilityWithProgress(UnitEventUnitView *unit)
     s32 n;
     s32 i;
 
-    eligible_indices = AllocateSceneTaskBytes(abilities->count);
+    eligible_indices = AllocateForScene(abilities->count);
     gClearBytes[0](eligible_indices, abilities->count);
     selected = 0;
     for (i = 1, n = 0; i < abilities->count; i++) {
@@ -121,7 +121,7 @@ static inline u8 PickAbilityWithProgress(UnitEventUnitView *unit)
     }
     if (n != 0)
         selected = eligible_indices[(s16)NextRandom() % n];
-    ReleaseSceneTaskAllocation(eligible_indices);
+    FreeForScene(eligible_indices);
     return selected;
 }
 

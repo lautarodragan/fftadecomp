@@ -76,14 +76,14 @@ extern u8 data_02009050;
 extern Transfer data_02009058[];
 
 extern void CpuFastSet(const void *source, void *destination, u32 control);
-extern u16 func_0800AEA0(Node *node);
-extern void func_0800ACA8(Node *node, s16 index, u16 *first, u16 *second,
+extern u16 GetLayerStepNumber(Node *node);
+extern void GetLayerStep(Node *node, s16 index, u16 *first, u16 *second,
                           u16 *third, u16 *fourth);
-extern void func_0800ADD8(Node *node, u16 index, u32 *offset, u16 *first,
+extern void GetLayerPicture(Node *node, u16 index, u32 *offset, u16 *first,
                           u16 *second, u16 *third, u16 *fourth);
-extern void func_0800A71C(const u8 *layout, Node *node, u8 x, u8 y, u16 flip);
-extern void func_0800AA54(const u8 *layout, Node *node, u8 x, u8 y);
-extern u8 func_0800AF04(Node *node, u16 delay);
+extern void DrawLayerPicture(const u8 *layout, Node *node, u8 x, u8 y, u16 flip);
+extern void DrawRotatedLayerPicture(const u8 *layout, Node *node, u8 x, u8 y);
+extern u8 AdvanceLayerStep(Node *node, u16 delay);
 extern void FreeMemory(void *owner, u8 *object);
 extern void QueueDmaCopy32(Transfer *transfer, const void *source,
                           void *destination, u16 words);
@@ -149,9 +149,9 @@ static inline void update_offset(Node *node)
     s32 flip_y;
     Record02009000 *record;
 
-    func_0800ACA8(node, func_0800AEA0(node), (u16 *)&entry, &delay, &offset_x,
+    GetLayerStep(node, GetLayerStepNumber(node), (u16 *)&entry, &delay, &offset_x,
                   &offset_y);
-    func_0800ADD8(node, entry & 0x3FFF, &offset, &width, &height, &origin_x,
+    GetLayerPicture(node, entry & 0x3FFF, &offset, &width, &height, &origin_x,
                   &origin_y);
     flip = 0;
     flip_x = 0;
@@ -184,17 +184,17 @@ static inline void update_offset(Node *node)
                 g_records_02009000[node->index].scroll_y = origin_y - offset_y;
         }
         if (record->flags & 0x10)
-            func_0800A71C(node->frames + offset, node, node->x, node->y, flip);
+            DrawLayerPicture(node->frames + offset, node, node->x, node->y, flip);
     } else {
         if (node->flags | 0x200) {
             g_records_02009000[node->index].scroll_x = origin_x - offset_x;
             g_records_02009000[node->index].scroll_y = origin_y - offset_y;
         }
         if (record->flags & 0x10)
-            func_0800AA54(node->frames + offset, node, node->x, node->y);
+            DrawRotatedLayerPicture(node->frames + offset, node, node->x, node->y);
     }
     record->flags &= 0xFFEF;
-    if (func_0800AF04(node, delay))
+    if (AdvanceLayerStep(node, delay))
         record->flags |= 0x10;
 }
 
@@ -217,9 +217,9 @@ static inline void update_plain(Node *node)
     s32 flip_y;
     Record02009000 *record;
 
-    func_0800ACA8(node, func_0800AEA0(node), (u16 *)&entry, &delay, &offset_x,
+    GetLayerStep(node, GetLayerStepNumber(node), (u16 *)&entry, &delay, &offset_x,
                   &offset_y);
-    func_0800ADD8(node, entry & 0x3FFF, &offset, &width, &height, &origin_x,
+    GetLayerPicture(node, entry & 0x3FFF, &offset, &width, &height, &origin_x,
                   &origin_y);
     flip = 0;
     flip_x = 0;
@@ -250,7 +250,7 @@ static inline void update_plain(Node *node)
 
                 for (y = node->y; y < bottom; y += height)
                     for (x = node->x; x < right; x += width)
-                        func_0800A71C(layout, node, x, y, flip);
+                        DrawLayerPicture(layout, node, x, y, flip);
             }
         } else {
             if (node->flags | 0x200) {
@@ -266,7 +266,7 @@ static inline void update_plain(Node *node)
                     g_records_02009000[node->index].scroll_y = origin_y;
             }
             if (record->flags & 0x10)
-                func_0800A71C(layout, node, node->x, node->y, flip);
+                DrawLayerPicture(layout, node, node->x, node->y, flip);
         }
     } else {
         if (node->flags | 0x200) {
@@ -274,10 +274,10 @@ static inline void update_plain(Node *node)
             g_records_02009000[node->index].scroll_y = origin_y;
         }
         if (record->flags & 0x10)
-            func_0800AA54(node->frames + offset, node, node->x, node->y);
+            DrawRotatedLayerPicture(node->frames + offset, node, node->x, node->y);
     }
     record->flags &= 0xFFEF;
-    if (func_0800AF04(node, delay))
+    if (AdvanceLayerStep(node, delay))
         record->flags |= 0x10;
 }
 

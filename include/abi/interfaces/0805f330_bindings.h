@@ -43,7 +43,7 @@ typedef char MissionTitleOffset[((u32)&((struct MissionSelectionContext *)0)->ti
 
 
 /* Raw helper contracts pinned from original call widths; semantics stay neutral. */
-extern u32 Call_0800A5EC(void);
+extern u32 RunBattleEventsAtMissionReport(void);
 extern void ContinueDialog(void);
 extern u32 UpdateDialog(void);
 extern void ClearMissionTaskState_0802A2C0(u8, u8, u8, u8);

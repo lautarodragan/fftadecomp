@@ -55,8 +55,8 @@ struct GraphicsTransferWork {
 extern struct Scheduler *GraphicsTransferScheduler __asm__("data_0200F430");
 extern void *AllocateTaskMemoryIn(struct Scheduler *scheduler, u32 size);
 extern void FreeTaskMemoryIn(struct Scheduler *scheduler, void *allocation);
-extern void *AllocateGraphicsTransferOutput(u32 size) __asm__("func_0800A654");
-extern void FreeGraphicsTransferOutput(void *allocation) __asm__("func_0800A668");
+extern void *AllocateForAnimation(u32 size);
+extern void FreeForAnimation(void *allocation);
 extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u8 DecodeGraphicsTransferSource(struct GraphicsTransferWork *effect) __asm__("func_080D758C");
 extern u8 PrepareGraphicsTransferOutput(struct GraphicsTransferWork *effect) __asm__("func_080D7798");
@@ -82,7 +82,7 @@ int UpdateGraphicsResourceTransferBatch(struct Task *task, struct GraphicsTransf
         effect->entries = request->data;
         effect->entry_count = request->entry_count;
         effect->scratch_buffer = AllocateTaskMemoryIn(GraphicsTransferScheduler, GRAPHICS_TRANSFER_SCRATCH_BYTES);
-        effect->output_buffer = AllocateGraphicsTransferOutput(GRAPHICS_TRANSFER_OUTPUT_BYTES);
+        effect->output_buffer = AllocateForAnimation(GRAPHICS_TRANSFER_OUTPUT_BYTES);
         break;
     case GRAPHICS_BATCH_NOOP_EVENT:
         break;
@@ -140,7 +140,7 @@ int UpdateGraphicsResourceTransferBatch(struct Task *task, struct GraphicsTransf
         if (--effect->release_delay == 0) {
             FreeTaskMemoryIn(GraphicsTransferScheduler, effect->scratch_buffer);
             effect->scratch_buffer = 0;
-            FreeGraphicsTransferOutput(effect->output_buffer);
+            FreeForAnimation(effect->output_buffer);
             effect->output_buffer = 0;
             request->state = GRAPHICS_BATCH_COMPLETE;
         }

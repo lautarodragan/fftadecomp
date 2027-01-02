@@ -1,12 +1,12 @@
 /* 0x08009A14 GetStorySceneInfo */
 #include "ffta/unsigned_types.h"
 
-extern const u8 SceneScriptRecordTable[];
+extern const u8 gScenes[];
 
 u8 *GetStorySceneInfo(u32 index)
 {
     u32 byte_offset = ((u32)(u16)index) << 16;
-    const u8 *table_base = SceneScriptRecordTable;
+    const u8 *table_base = gScenes;
     byte_offset >>= 14;
     return (u8 *)(table_base + byte_offset);
 }

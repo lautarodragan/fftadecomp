@@ -220,7 +220,7 @@
    "barriers": 9
   },
   {
-   "source": "src/missions/0812260c.c",
+   "source": "src/story/scene-commands/scene_command_remember_unit.c",
    "remaining": 2,
    "pins": 1,
    "barriers": 1
@@ -436,13 +436,13 @@
    "barriers": 2
   },
   {
-   "source": "src/unknown/08122b50.c",
+   "source": "src/story/scene-commands/scene_command_fork_anonymous.c",
    "remaining": 2,
    "pins": 2,
    "barriers": 0
   },
   {
-   "source": "src/unknown/081242a0.c",
+   "source": "src/story/scene-units/create_scene_unit.c",
    "remaining": 4,
    "pins": 3,
    "barriers": 1

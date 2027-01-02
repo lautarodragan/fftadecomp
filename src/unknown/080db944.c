@@ -2,8 +2,8 @@
 typedef signed short s16;
 typedef signed int s32;
 struct ScenePositionRecord { u8 prefix[8]; s16 x, height, y; };
-extern void *AllocateCurrentGamePool(u32 bytes);
-extern void FreeCurrentGamePool(void *allocation);
+extern void *AllocateForAnimation(u32 bytes);
+extern void FreeForAnimation(void *allocation);
 extern u32 CollectSceneGroupObjects(u8 selector, struct ScenePositionRecord **objects, void *context);
 extern void WorldToMap(s16 x, s16 height, s16 y, u16 *, u16 *, u16 *);
 extern s32 Div(s32 numerator, s32 denominator);
@@ -18,7 +18,7 @@ static inline void AverageProjectedSceneGroup(u8 selector, void *context,
     s16 projected_x, projected_y, projected_depth;
     s32 sum_x, sum_y, sum_depth;
     u8 count, index;
-    objects = AllocateCurrentGamePool(96);
+    objects = AllocateForAnimation(96);
     count = CollectSceneGroupObjects(selector, objects, context);
     sum_x = 0;
     sum_y = 0;
@@ -34,7 +34,7 @@ static inline void AverageProjectedSceneGroup(u8 selector, void *context,
         sum_y += *y;
         sum_depth += *depth;
     }
-    FreeCurrentGamePool(objects);
+    FreeForAnimation(objects);
     sum_x = Div(sum_x, count);
     sum_y = Div(sum_y, count);
     sum_depth = Div(sum_depth, count);

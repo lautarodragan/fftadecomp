@@ -5,9 +5,9 @@ struct Actor {struct Unit *unit;u8 prefix[44];u32 flags;};
 struct SpecialRef {u32 unknown;struct Unit *unit;};
 extern const u8 *gTemplateTables[];extern const struct Template gDefaultTemplate;extern struct Unit gUnitPool[24];
 extern void (*gCopyBytes)(void*,const void*,u32);
-extern struct Unit *NFindSpecial(u8),*NFindUnit(u8),*NFindEmpty(u8);
-extern struct SpecialRef *NSpecialRef(u8);
-extern void NConstruct(struct Unit*,const struct Template*,u8),NFinishActor(struct Actor*,u8,u8);
+extern struct Unit *FindNumberedUnit(u8),*NFindUnit(u8),*NFindEmpty(u8);
+extern struct SpecialRef *GetSceneActorSlot(u8);
+extern void NConstruct(struct Unit*,const struct Template*,u8),SetActorFacing(struct Actor*,u8,u8);
 extern void *NActorSystem(void);extern struct Actor *NFindActor(void*,struct Unit*),*NCreateActor(void*,struct Unit*);
 
 

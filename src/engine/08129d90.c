@@ -55,8 +55,8 @@ extern u8 *func_080CB868(u8 *buffer, Unit *unit);
 extern u8 func_080CB7C0(Unit *unit, u8 selector);
 extern void func_080CB8D4(void *object, u8 index);
 extern u32 func_08022080(u32 count);
-extern u8 *func_08121B64(u32 size);
-extern void func_08121B78(u8 *storage);
+extern u8 *AllocateForScene(u32 size);
+extern void FreeForScene(u8 *storage);
 extern u8 *InitializeHeap(u8 *storage, u32 byte_count);
 extern void DisposeHeap(u8 *heap);
 extern ListOwner *func_08021A3C(void *allocator, u16 first, u16 second,
@@ -92,7 +92,7 @@ static inline void create_sprite(PortraitTask *portrait)
 {
     u16 size = func_08022080(1);
 
-    portrait->storage = func_08121B64(size);
+    portrait->storage = AllocateForScene(size);
     portrait->heap = InitializeHeap(portrait->storage, size);
     portrait->owner = func_08021A3C(portrait->heap, 0x2C0, 0x2E0, 0, 0);
     portrait->resource = func_08021B1C(portrait->owner);
@@ -106,7 +106,7 @@ static inline void destroy_sprite(PortraitTask *portrait)
         func_08021B54(portrait->resource);
         func_08021AD0(portrait->owner);
         DisposeHeap(portrait->heap);
-        func_08121B78(portrait->storage);
+        FreeForScene(portrait->storage);
         portrait->storage = 0;
     }
 }

@@ -4,8 +4,6 @@
 .thumb_set CompactSavedUnitRoster, 0x080891bd
 .global DestroySceneRestoreChild
 .thumb_set DestroySceneRestoreChild, 0x080247fd
-.global EnsureSceneRestoreActor
-.thumb_set EnsureSceneRestoreActor, 0x08121bf5
 .global ReadSceneRestoreFlag
 .thumb_set ReadSceneRestoreFlag, 0x080c9541
 .global RefreshSceneRestoreDisplay

@@ -29,12 +29,12 @@ typedef struct {
 extern Graphics0812949C gBackground2;
 extern u16 CarryOutSentence(State0812949C *state);
 extern void ClearTextTiles(void *destination, u16 count);
-extern void *func_08121B64(u32 size);
+extern void *AllocateForScene(u32 size);
 extern void func_080CB980(void *object, u32 value);
 extern u8 func_080CB99C(u16 index);
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern void CpuSet(const void *source, void *destination, u32 control);
-extern void func_08121B78(u8 *object);
+extern void FreeForScene(u8 *object);
 extern u16 DrawTextLine(void *state, void *buffer, const u8 *text,
                          u8 style, u8 mode);
 extern u16 DrawTextCentered(void *state, void *buffer, const u8 *text,
@@ -61,7 +61,7 @@ u32 ShowSentenceResult(State0812949C *state)
     tiles = gBackground2.tiles + 0x3600;
     ClearTextTiles(tiles, 28);
     if (code) {
-        icon = func_08121B64(0x80);
+        icon = AllocateForScene(0x80);
         switch (code & 0xf000) {
         case 0x2000:
             func_080CB980(icon, 0x188);
@@ -80,7 +80,7 @@ u32 ShowSentenceResult(State0812949C *state)
         tilemap[33] = 0x1b3 | (palette << 12);
         CpuSet(icon, tiles, 0x40);
         tiles += 0x80;
-        func_08121B78(icon);
+        FreeForScene(icon);
         DrawTextLine(state->text, tiles, state->line, 0, 1);
     } else {
         DrawTextCentered(state->text, tiles, state->line, 0, 14);

@@ -89,9 +89,9 @@ extern CopyFunction gCopyBytes[];
 extern const u8 *const g_table_085567F0[];
 
 extern u32 UpdateSentencedUnitPortrait(void *task, void *request, void *payload);
-extern void *func_08121B64(u32 size);
-extern void func_08121B78(void *allocation);
-extern void *func_08121B8C(TaskCallback callback, u16 payload_size,
+extern void *AllocateForScene(u32 size);
+extern void FreeForScene(void *allocation);
+extern void *AddSceneTask(TaskCallback callback, u16 payload_size,
                           void *request, void *parent);
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
@@ -154,12 +154,12 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
     case 1:
         if (state->blank)
         {
-            func_08121B78(state->blank);
+            FreeForScene(state->blank);
             state->blank = 0;
         }
         if (state->tilemap)
         {
-            func_08121B78(state->tilemap);
+            FreeForScene(state->tilemap);
             state->tilemap = 0;
         }
         break;
@@ -176,8 +176,8 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         state->next_transfer = 0;
         state->delay = 0;
         state->index = 0;
-        state->blank = func_08121B64(0x260);
-        state->tilemap = func_08121B64(0x260);
+        state->blank = AllocateForScene(0x260);
+        state->tilemap = AllocateForScene(0x260);
         gClearBytes[0](state->blank, 0x260);
         gCopyBytes[0](data_03003960, func_080CBABC(18), 0x40);
         gCopyBytes[0](&data_03003960[0x20], func_080CBA84(10), 0x20);
@@ -190,7 +190,7 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
 
         LoadSentenceScreenGraphics(state);
         child.object = state;
-        state->task = func_08121B8C(UpdateSentencedUnitPortrait, 0x98, &child, task);
+        state->task = AddSceneTask(UpdateSentencedUnitPortrait, 0x98, &child, task);
         state->mode = 1;
         state->count = CountSentences();
         request->phase = 0x10D;
@@ -342,9 +342,9 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
     case 0x102:
         SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
         SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
-        func_08121B78(state->blank);
+        FreeForScene(state->blank);
         state->blank = 0;
-        func_08121B78(state->tilemap);
+        FreeForScene(state->tilemap);
         state->tilemap = 0;
         state->context->complete = 1;
         request->phase = 3;

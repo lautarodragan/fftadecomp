@@ -22,7 +22,7 @@ typedef struct {
 
 extern Record02009000 g_records_02009000[];
 
-/* 0x0800C008..0x0800C020, 24 bytes. func_0800AFAC installs this layer format. */
+/* 0x0800C008..0x0800C020, 24 bytes. SetUpAnimationLayer installs this layer format. */
 u16 func_0800C008(u8 index)
 {
     return g_records_02009000[index].format;

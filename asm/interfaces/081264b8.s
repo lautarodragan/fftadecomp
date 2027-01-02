@@ -1,6 +1,6 @@
 .syntax unified
 .thumb
-.global func_08121E30
-.thumb_set func_08121E30, 0x08121e31
-.global func_08126430
-.thumb_set func_08126430, 0x08126431
+.global SetSceneBrightness
+.thumb_set SetSceneBrightness, 0x08121e31
+.global PrepareSceneFade
+.thumb_set PrepareSceneFade, 0x08126431

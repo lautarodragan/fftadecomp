@@ -6,12 +6,8 @@
 .thumb_set FindUnitById, 0x080c83cd
 .global GetContentContext
 .thumb_set GetContentContext, 0x08096d7d
-.global GetSceneReference
-.thumb_set GetSceneReference, 0x08121c71
 .global RemoveRecord
 .thumb_set RemoveRecord, 0x080995c1
-.global ResolveSceneUnit
-.thumb_set ResolveSceneUnit, 0x08121cb5
 .global gSecondary
 .set gSecondary, 0x02002fc4
 .global gUnits

@@ -171,7 +171,7 @@ extern void StopLink(void), ResetLinkPhrase(void), StartQueuedStoryScene(void);
 extern void QueueStoryScene(u16);
 extern u8 IsStorySceneRunning_Maybe(void);
 extern u16 GetCurrentMission(void), GetCurrentMissionOrVariant(void), UpdateDialog(void);
-extern u32 func_0800A5C8(u32);
+extern u32 RunBattleEventsAtMoment(u32);
 extern s8 GetDialogChoice(void);
 extern u8 GetCellHeight(u8,u8), IsMapCell(u8,u8), IsRangeOverlayReady(void);
 extern void MarkRangeCell(u8,u8,u8),RequestRangeRedraw(void),ClearRangeOverlay(void);
@@ -282,7 +282,7 @@ extern void func_080C9574(u16,u32),func_080C95C0(u16,u32);
 extern s32 func_080CA3EC(const void *);
 extern u32 func_080CCD50(u16,u8),func_080CD584(void *);
 extern u8 func_080CD944(void *),func_080CD95C(void *),func_080CDA7C(void *),func_080CDB54(void *),func_080CDB6C(void *),func_080CDB9C(void *),func_080CDBB4(void *);
-extern void func_080CDEA4(void *,u8),func_081219F4(void);
+extern void func_080CDEA4(void *,u8),StartGameOverScene(void);
 extern u8 func_0812E4A8(void *),func_0812F1AC(u16),GiveCardAtTurnEnd(void *),JudgeAction(void *,u8,u8),BreaksTurnEndLaw(void *);
 extern void PlaySound(u16);
 extern u32 IsPathSearchDone(void *);
@@ -337,7 +337,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         if (!(s->flags & 0x2000)) {
             if (s->flags & 0x1000) {
                 StopLink();
-                func_081219F4();
+                StartGameOverScene();
                 s->flags |= 0x6000;
             }
         }
@@ -458,7 +458,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 6:
         if (!func_080A9588())
             break;
-        if (!func_0800A5C8(s->sound)) {
+        if (!RunBattleEventsAtMoment(s->sound)) {
             POP_STATE();
             break;
         }

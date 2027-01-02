@@ -25,8 +25,8 @@ extern struct TransferContext *RetailCall_080d3af8(void);
 extern void QueueDmaCopy16(struct TransferContext*,const void*,void*,u32);
 extern void QueueDmaCopy32(struct TransferContext*,const void*,void*,u32);
 extern void QueueDmaFill32(struct TransferContext*,u32,void*,u32);
-extern u8 *RetailCall_0800a654(u32);
-extern void RetailCall_0800a668(u8*);
+extern u8 *AllocateForAnimation(u32);
+extern void FreeForAnimation(u8*);
 extern u8 *AllocateTaskMemory(u32);
 extern void FreeTaskMemory(u8*);
 extern const u8 *GetMapTileVram(void);
@@ -213,7 +213,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
             fill |= fill << 8;
         source = fill | (fill << 16);
         CpuFastSet((const void *)&source, work->map_scratch, 0x01000200U);
-        work->bank0 = RetailCall_0800a654(0x4000);
+        work->bank0 = AllocateForAnimation(0x4000);
         work->bank1 = AllocateTaskMemory(0x1000);
         work->tile_source = GetMapTileVram();
         work->x = work->x_begin;
@@ -358,7 +358,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
         break;
     case 0x104:
         if (--work->delay == 0) {
-            RetailCall_0800a668(work->bank0);
+            FreeForAnimation(work->bank0);
             FreeTaskMemory(work->bank1);
             event->phase = 2;
         }

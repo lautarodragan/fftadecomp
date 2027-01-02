@@ -1,3 +1,4 @@
+/* 0x080099C4 SetDefaultNames */
 #include "game/state.h"
 
 extern const u8 *const gPlayerNames[] __asm__("gPrimaryDefaultNames");

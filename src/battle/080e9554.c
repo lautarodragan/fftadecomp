@@ -49,8 +49,8 @@ extern const u8 gPreservedEffectAuxiliaryDefinition[] __asm__("data_0894D69C");
 extern void CpuSet(const void *source, void *destination, u32 control);
 extern void CopyDefinitionPaletteRows(const void *resource, u8 first, u8 second,
                           u8 third, u8 fourth) __asm__("func_080D45D0");
-extern void *AllocateCurrentSceneResource(u32 size) __asm__("func_0800A654");
-extern void ReleaseCurrentSceneResource(void *pointer) __asm__("func_0800A668");
+extern void *AllocateForAnimation(u32 size);
+extern void FreeForAnimation(void *pointer);
 extern void *NextManagedTaskTransferRequest(void) __asm__("func_080D3AF8");
 extern void QueueDmaCopy16(void *record, const void *source,
                           void *destination, u16 count);
@@ -119,7 +119,7 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
         *fill_source = 0;
         CpuSet(fill_source, gPreservedEffectPaletteRow, 0x01000010);
         CopyDefinitionPaletteRows(gPreservedEffectPaletteDefinition, 9, 1, 0, 1);
-        payload->saved_tiles = AllocateCurrentSceneResource(0x800);
+        payload->saved_tiles = AllocateForAnimation(0x800);
         QueueDmaCopy16(NextManagedTaskTransferRequest(), gPreservedEffectTileRegion, payload->saved_tiles, 0x400);
         if (payload->uses_direct_actor == 0)
             QueryRecordPositionBoundary(payload->definition_record);
@@ -179,7 +179,7 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
     case PRESERVED_EFFECT_RESTORE_PALETTES:
         CpuSet(payload->saved_palette_row, gPreservedEffectPaletteRow, 16);
         CpuSet(payload->saved_secondary_palette_row, gPreservedEffectPaletteRow + 0x100, 16);
-        ReleaseCurrentSceneResource(payload->saved_tiles);
+        FreeForAnimation(payload->saved_tiles);
         payload->saved_tiles = 0;
         descriptor->phase = PRESERVED_EFFECT_COMPLETE;
         break;

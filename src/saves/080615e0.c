@@ -53,7 +53,7 @@ extern u8 func_08061804(void);
 extern void func_08022874(void);
 extern void func_08022B24(void);
 extern void func_08066168(u32 value);
-extern u32 func_0800A5EC(void);
+extern u32 RunBattleEventsAtMissionReport(void);
 extern void func_080C9574(u16 index, u16 enabled);
 extern void QueueStoryScene(u16 event);
 extern void StartQueuedStoryScene(void);
@@ -99,7 +99,7 @@ void func_080615E0(void *context, u8 *state)
         break;
     case 3:
         gSystem[5] = 1;
-        if (func_0800A5EC() == 0) {
+        if (RunBattleEventsAtMissionReport() == 0) {
             func_080C9574(0x40, 0);
             QueueStoryScene(0xA7);
             StartQueuedStoryScene();

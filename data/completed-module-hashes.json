@@ -1857,175 +1857,175 @@
       "sha256": "205c44985e1faead4f97bc8ab02d6fc5b1642dee9ed26dd7a48691b4771696d2"
     },
     {
-      "name": "IsolatedCore57_0000A210",
+      "name": "BattleEventQueueScene",
       "rom_offset": 41488,
       "original_bytes": 52,
       "sha256": "69b7d364fc57b2c35ed57e6b6f415d512790b12fa3f4f7ac60095954c2261070"
     },
     {
-      "name": "CoreScript94_0000A244",
+      "name": "BattleEventJumpIfUnitFit",
       "rom_offset": 41540,
       "original_bytes": 170,
       "sha256": "787afde988881c0a129caf549eae72bec3370518e8dbeae7eedbb1f3158a1e7c"
     },
     {
-      "name": "CoreScript94_0000A2F0",
+      "name": "BattleEventJumpIfUnitTurn",
       "rom_offset": 41712,
       "original_bytes": 64,
       "sha256": "51531e25654f056a81d106ed5f6549e20e6c6f6dd4ab1b16155c6495515f8d04"
     },
     {
-      "name": "IsolatedCore57_0000A330",
+      "name": "BattleEventJumpIfMission",
       "rom_offset": 41776,
       "original_bytes": 60,
       "sha256": "a7d00c54939bfc474c9a39d28f6b29e5d75e3dec6b1809da51b7b7b14cab7e66"
     },
     {
-      "name": "Script94_0000A36C",
+      "name": "BattleEventJumpIfHpAtLeast",
       "rom_offset": 41836,
       "original_bytes": 118,
       "sha256": "d375127774cd4b1617b760fa7cebbc96b1965aa9c2cb9d98d94ec3f4be1c8c9f"
     },
     {
-      "name": "IsolatedCore57_0000A3E4",
+      "name": "BattleEventJumpIfInClan",
       "rom_offset": 41956,
       "original_bytes": 60,
       "sha256": "ef8e71e772f2d518872462c75b96f36d487a2ba31add119224ca2e341327e40d"
     },
     {
-      "name": "Script94_0000A420",
+      "name": "BattleEventJumpIfTurnsTotal",
       "rom_offset": 42016,
       "original_bytes": 112,
       "sha256": "060cbb3096460373f51a055a762b41c3786d3d176fd889aca1fbf9cd747b2c8b"
     },
     {
-      "name": "CoreScript94_0000A490",
+      "name": "BattleEventJumpIfInArea",
       "rom_offset": 42128,
       "original_bytes": 90,
       "sha256": "96b51288687baea60d054e05426abb6605468cec5110468f7e3c5919eb6b3bc7"
     },
     {
-      "name": "OriginalOpcode309_0000A4EC",
+      "name": "BattleEventJumpIfInAreaAgain",
       "rom_offset": 42220,
       "original_bytes": 10,
       "sha256": "629fd049b6714687179571b0c57e93e914fb05f2cc282a44563fc7ac3f77ff5f"
     },
     {
-      "name": "CoreScript94_0000A4F8",
+      "name": "BattleEventJumpIfRememberedLeaderOut",
       "rom_offset": 42232,
       "original_bytes": 108,
       "sha256": "8205e63f4865583453b7e378631dd18baaf1f58b7c0252030793aa016a1f356f"
     },
     {
-      "name": "CoreScript94_0000A564",
+      "name": "BattleEventJumpIfAbility320",
       "rom_offset": 42340,
       "original_bytes": 60,
       "sha256": "6c6012847efae6590ab790258dc727917e0aebbc15a99ec88d676ac4e2484849"
     },
     {
-      "name": "CoreScript94_0000A5A0",
+      "name": "BattleEventJumpIfNoSpecialActor_Maybe",
       "rom_offset": 42400,
       "original_bytes": 40,
       "sha256": "f0a62ef83e4035df8e5f19366bd221b992522e0778faf7cdbf952a770a18b14d"
     },
     {
-      "name": "CoreFrontier_0000A5C8",
+      "name": "RunBattleEventsAtMoment",
       "rom_offset": 42440,
       "original_bytes": 10,
       "sha256": "9ec2cb7d3a0a925c77c8a68e2489ba33f08f641d6b671dcba4810a6e587effa3"
     },
     {
-      "name": "CoreDependency29_0000A5D4",
+      "name": "RunBattleEventsAtArrival",
       "rom_offset": 42452,
       "original_bytes": 22,
       "sha256": "d7201b0253bf6e199a101283546a21e234a0d027733aab314f6e3cb3e959cfce"
     },
     {
-      "name": "SceneRegisteredRoot_0000A5EC",
+      "name": "RunBattleEventsAtMissionReport",
       "rom_offset": 42476,
       "original_bytes": 12,
       "sha256": "5e79498828210e56f0146a5991a72883319508b326b4bb0b32632f4d073a24b1"
     },
     {
-      "name": "SceneRegisteredRoot_0000A5F8",
+      "name": "InitializeAnimationHeap",
       "rom_offset": 42488,
       "original_bytes": 36,
       "sha256": "845153fa47c7dabfdbf469c02749c64d501d38ee0e767fccb6d346e7fd0f291b"
     },
     {
-      "name": "SceneRegisteredRoot_0000A61C",
+      "name": "ReleaseAnimationHeap",
       "rom_offset": 42524,
       "original_bytes": 36,
       "sha256": "1e8d6b086c096d1c67f6ef3d1d250e6db84f4cd4b057c1089f4fe616921f50b9"
     },
     {
-      "name": "SceneRegisteredRoot_0000A640",
+      "name": "UpdateAnimationGraphics",
       "rom_offset": 42560,
       "original_bytes": 18,
       "sha256": "de05784b78f2014a09b57caf7a381fad80d0c3c25ea76f41487b35be1fc3e2ba"
     },
     {
-      "name": "CoreGlobal36_0000A654",
+      "name": "AllocateForAnimation",
       "rom_offset": 42580,
       "original_bytes": 20,
       "sha256": "899006f3d22975b9cfce22a5cbbd1369cc70c354364069e466fab35bf72684f8"
     },
     {
-      "name": "CoreGlobal36_0000A668",
+      "name": "FreeForAnimation",
       "rom_offset": 42600,
       "original_bytes": 20,
       "sha256": "172bd45801de6ffc426ea2642a81a10c38d47565c12f0f56b67a68ca632b8802"
     },
     {
-      "name": "func_0800A67C",
+      "name": "GetLayerClip",
       "rom_offset": 42620,
       "original_bytes": 160,
       "sha256": "880da228d62bf7aa9925c4513e87698b8dbc8496912f012f605f8b6d164c9ac1"
     },
     {
-      "name": "CoreFrontier_0000A71C",
+      "name": "DrawLayerPicture",
       "rom_offset": 42780,
       "original_bytes": 822,
       "sha256": "980d3c5b381d2da8b7555d4201cee0dbabccd93ceef4116f4d205eee35005ee1"
     },
     {
-      "name": "CoreFrontier_0000AA54",
+      "name": "DrawRotatedLayerPicture",
       "rom_offset": 43604,
       "original_bytes": 596,
       "sha256": "a26bef82b23c5479f087abbf6f38b87f8d45a17bf5e48ed43c93e9852607f509"
     },
     {
-      "name": "func_0800ACA8",
+      "name": "GetLayerStep",
       "rom_offset": 44200,
       "original_bytes": 304,
       "sha256": "dfac3a61a73750bebe14252661547e674187812eee932019dba94afca32081f1"
     },
     {
-      "name": "CoreFrontier_0000ADD8",
+      "name": "GetLayerPicture",
       "rom_offset": 44504,
       "original_bytes": 198,
       "sha256": "7ed10f1fbe0fb795ecbb8b43d56d45bbe88867daab4d326506678acb6a7d12e9"
     },
     {
-      "name": "func_0800AEA0",
+      "name": "GetLayerStepNumber",
       "rom_offset": 44704,
       "original_bytes": 100,
       "sha256": "6ca6db339589ae582aa45dd6e672bd435db1ab62b262de13e15a4f0f4e3747d5"
     },
     {
-      "name": "CoreFrontier_0000AF04",
+      "name": "AdvanceLayerStep",
       "rom_offset": 44804,
       "original_bytes": 134,
       "sha256": "bae52a7c0f1660492b42c8ebc34f38b98f85ad1ea522c9a704de8c157302988e"
     },
     {
-      "name": "Source52_0000AF8C",
+      "name": "CountLayerSteps",
       "rom_offset": 44940,
       "original_bytes": 30,
       "sha256": "ad20ed3c21f22d8c164b9ee3f5d76a45a0e79fdfc68e8047da713a705e4dfb13"
     },
     {
-      "name": "Source52_0000AFAC",
+      "name": "SetUpAnimationLayer",
       "rom_offset": 44972,
       "original_bytes": 256,
       "sha256": "da73d77d3d36dd5b911a9ae505aaae23fd181d8880361133595bf99519f86447"
@@ -27201,1471 +27201,1471 @@
       "sha256": "bb664cdc2652fd837a4a4a2dcf4e6bbcb611c70f9ce3d22d6286abb2a9602400"
     },
     {
-      "name": "Registered39_00121908",
+      "name": "UpdateStoryScene",
       "rom_offset": 1186056,
       "original_bytes": 236,
       "sha256": "d9d8b7a4ac2bd4e80952c1bca9f828975177b96309b576ec64346bea48ec30bb"
     },
     {
-      "name": "CoreFrontier_001219F4",
+      "name": "StartGameOverScene",
       "rom_offset": 1186292,
       "original_bytes": 84,
       "sha256": "298b25bdc266dd4d5ce98d94b989a4b856cf7accfa908c946325d797424b9149"
     },
     {
-      "name": "CoreRegion_00121A48",
+      "name": "FinishStoryScene",
       "rom_offset": 1186376,
       "original_bytes": 284,
       "sha256": "3eab28647d6816b0a58d2417f781e7374266a219e806ff50a5b6138514dae945"
     },
     {
-      "name": "CoreRegion_00121B64",
+      "name": "AllocateForScene",
       "rom_offset": 1186660,
       "original_bytes": 20,
       "sha256": "e4dca5a5fcb2fbfe03f95d2990fa70b2d269af946dd0e707d17d292a7e747cc6"
     },
     {
-      "name": "CoreRegion_00121B78",
+      "name": "FreeForScene",
       "rom_offset": 1186680,
       "original_bytes": 20,
       "sha256": "f71864d0aecc45e7c85ff32c193e1a44fc97a4f87bd736e324496adf69d04dcc"
     },
     {
-      "name": "SceneActionDependency_00121B8C",
+      "name": "AddSceneTask",
       "rom_offset": 1186700,
       "original_bytes": 44,
       "sha256": "6646f8955088430fdcc363b15cb3555c12a6ae52ec775c4a4aba44e43a7e292f"
     },
     {
-      "name": "CoreRegion_00121BB8",
+      "name": "RemoveSceneTask",
       "rom_offset": 1186744,
       "original_bytes": 24,
       "sha256": "d2101f6534d49f3285d05730ce9bce9c751e165ae7906d211f29ac45a605d0c3"
     },
     {
-      "name": "func_08121BD0",
+      "name": "GetSceneEnd",
       "rom_offset": 1186768,
       "original_bytes": 12,
       "sha256": "062975a56085cb14d7b8c22190d7057c841399ce1207baab53527f3539389417"
     },
     {
-      "name": "SetSceneRuntimeControlByte",
+      "name": "SetSceneEnd",
       "rom_offset": 1186780,
       "original_bytes": 12,
       "sha256": "6c6a1c8a5298ff92d0b3cdd830f5b32461747550500a62142965d1ae498cf23f"
     },
     {
-      "name": "CoreRegion_00121BE8",
+      "name": "GetSceneWalkers",
       "rom_offset": 1186792,
       "original_bytes": 12,
       "sha256": "a106dd4b3a56669e4ffb75ccc6f5599fa9bb99942fa42a1484c9308967b97abd"
     },
     {
-      "name": "CoreRegion_00121BF4",
+      "name": "CreateSceneWalkers",
       "rom_offset": 1186804,
       "original_bytes": 36,
       "sha256": "aa37aad46aef7417d87f312f663fa26dd7c4d4b5039449d091fb1260d3bc856c"
     },
     {
-      "name": "CoreRegion_00121C18",
+      "name": "ReleaseSceneWalkers",
       "rom_offset": 1186840,
       "original_bytes": 32,
       "sha256": "b54d7ce6da76d51e99cc69ffa4e1f042e7ed29ef93b4ef5076e01b5c9761e144"
     },
     {
-      "name": "CoreRegion_00121C38",
+      "name": "UpdateSceneWalkers",
       "rom_offset": 1186872,
       "original_bytes": 32,
       "sha256": "f6a98a0ab24dce161552ba3c2432668e8e1adb539c790c69604e1d7e9cb49c9c"
     },
     {
-      "name": "GetScenePathBuffer",
+      "name": "GetScenePath",
       "rom_offset": 1186904,
       "original_bytes": 24,
       "sha256": "cb56e627e1dc109bbacacbc3d8920f2a881fc9a2e26341e76d677d005927680a"
     },
     {
-      "name": "CoreRegion_00121C70",
+      "name": "GetSceneActorSlot",
       "rom_offset": 1186928,
       "original_bytes": 38,
       "sha256": "a844f50b50c708045d64ae29f079d39ebd03453839764bbae7b877b6a286c49c"
     },
     {
-      "name": "CoreRegion_00121C98",
+      "name": "GetScenePaletteSlot",
       "rom_offset": 1186968,
       "original_bytes": 28,
       "sha256": "04c6a3b662d74008ca28cddf3c7083a4472714fa8095dfeb78b5e90d56aeade9"
     },
     {
-      "name": "ResolveSceneUnitByEncodedId",
+      "name": "FindNumberedUnit",
       "rom_offset": 1186996,
       "original_bytes": 86,
       "sha256": "c63d787d8f31f66a060a7740433a43b2887284c17bdb71e4358261934907fe0c"
     },
     {
-      "name": "ReadSceneHandleSlot",
+      "name": "GetSceneThread",
       "rom_offset": 1187084,
       "original_bytes": 20,
       "sha256": "ce3e92817d7821a23c6d9163a2e2e3dc1b2a27668f747eee166b9bca3583d654"
     },
     {
-      "name": "WriteSceneHandleSlot",
+      "name": "SetSceneThread",
       "rom_offset": 1187104,
       "original_bytes": 20,
       "sha256": "d4503dad5da8253336e40a726f17476e761cdd275b6f6104a5e405c872e223ec"
     },
     {
-      "name": "CoreRegion_00121D34",
+      "name": "GetSceneVolume",
       "rom_offset": 1187124,
       "original_bytes": 12,
       "sha256": "cf6366368776bcd6a60d1699427e5d42ded56fab601be07e4d5a481c6484aba0"
     },
     {
-      "name": "UpdateSceneRuntimeByteLanes",
+      "name": "SetSceneVolume",
       "rom_offset": 1187136,
       "original_bytes": 64,
       "sha256": "5cc7ddaf0eb669f8a9b28a6fdd4ca0dbfe0da3a059bdd952ba835847270bd46f"
     },
     {
-      "name": "SetSceneRuntimeCommandByte",
+      "name": "SetSceneMusic",
       "rom_offset": 1187200,
       "original_bytes": 28,
       "sha256": "b8388c1f8adc0435baf9404b5d1afbe928b9016466ebd00fd17053ccbc141cb2"
     },
     {
-      "name": "ResolveSceneCommandSelector",
+      "name": "GetSceneMusic",
       "rom_offset": 1187228,
       "original_bytes": 12,
       "sha256": "d15cfb51f94491987b2754318e9348b3ea3fa27080381aee99361fd38f5cbd75"
     },
     {
-      "name": "SetSceneCommandTaskContext",
+      "name": "SetSceneEffect",
       "rom_offset": 1187240,
       "original_bytes": 20,
       "sha256": "938a6b4f0ae0cbb91764f9e44ef2fd06a01f66691d7d9dec99e3f063e8703d16"
     },
     {
-      "name": "GetSceneCommandTaskContext",
+      "name": "GetSceneEffect",
       "rom_offset": 1187260,
       "original_bytes": 20,
       "sha256": "9283e69619e175b3c339236c95a29b122d46fd59f14a2e8044395b901a2dd548"
     },
     {
-      "name": "SetCurrentSceneEntityRecord",
+      "name": "SetSceneEffectActor",
       "rom_offset": 1187280,
       "original_bytes": 20,
       "sha256": "8aafdf48d865577e8817691fc25f95b12db7911cd797f9ba83b2a25e9a1b0587"
     },
     {
-      "name": "CoreRegion_00121DE4",
+      "name": "GetSceneEffectActor",
       "rom_offset": 1187300,
       "original_bytes": 20,
       "sha256": "8db14f277e41f9f431ea29d207f01bcb0d740df9ad1787e619c255715a33efed"
     },
     {
-      "name": "CoreRegion_00121DF8",
+      "name": "GetSceneEffectActors",
       "rom_offset": 1187320,
       "original_bytes": 16,
       "sha256": "72b605faac7c0c87c359d76937d90e26f4e234495a02a6f5566d410052781050"
     },
     {
-      "name": "Remaining38_00121E08",
+      "name": "SetSceneLinkWork",
       "rom_offset": 1187336,
       "original_bytes": 20,
       "sha256": "e8f188f75d312c88dca43f239733161fbb531719aac09ad808c1786718a77a6e"
     },
     {
-      "name": "SceneActionDependency_00121E1C",
+      "name": "GetSceneLinkWork",
       "rom_offset": 1187356,
       "original_bytes": 20,
       "sha256": "b125cf92a36e68ea5f1b84689dfbb4e581bbe1fae11cd4f7c751e755c66a222b"
     },
     {
-      "name": "CoreRegion_00121E30",
+      "name": "SetSceneBrightness",
       "rom_offset": 1187376,
       "original_bytes": 12,
       "sha256": "b141d8bb2be8951e3dcd4639eacacf8722d7c89422491e640b76706abb36c984"
     },
     {
-      "name": "CoreRegion_00121E3C",
+      "name": "GetSceneBrightness",
       "rom_offset": 1187388,
       "original_bytes": 12,
       "sha256": "a0ddc8de3dd73e509ec1e346bc5696538ee90dbe1a0548df19e6c2c004d774aa"
     },
     {
-      "name": "CoreRegion_00121E48",
+      "name": "CreateSceneHeap",
       "rom_offset": 1187400,
       "original_bytes": 44,
       "sha256": "bc2a06f60919567544839c88a1cc841c03b69afb62bdc66fde153e406b7aa876"
     },
     {
-      "name": "CoreRegion_00121E74",
+      "name": "ReleaseSceneHeap",
       "rom_offset": 1187444,
       "original_bytes": 40,
       "sha256": "672345e31ff4176499d94de8e64ccf6dfb13950bc354a95f0c58540bd4094a49"
     },
     {
-      "name": "InitializeSceneState_08121E9C",
+      "name": "CreateScene",
       "rom_offset": 1187484,
       "original_bytes": 84,
       "sha256": "7a4453c973dd9a6fd476005fdc2cf462c4340e97dcdeb3a72009e17962ad4a30"
     },
     {
-      "name": "DestroySceneState_08121EF0",
+      "name": "ReleaseScene",
       "rom_offset": 1187568,
       "original_bytes": 72,
       "sha256": "a056dd12b605e085f810baf533a720997a5e132e85c649aebebc0ca1f5b3c6f7"
     },
     {
-      "name": "func_08121F38",
+      "name": "TakeNextScene",
       "rom_offset": 1187640,
       "original_bytes": 70,
       "sha256": "64bf37db7e8a935018c88bce566b32384fe0cddfd29a24cb8a8045625e51a0d5"
     },
     {
-      "name": "ClearSceneHandles_08121F80",
+      "name": "RemoveAllSceneThreads",
       "rom_offset": 1187712,
       "original_bytes": 56,
       "sha256": "cd40ff3758c428b17be3a2cfdae0f71c05cfe3e3899418b9f7779ba7e91ab730"
     },
     {
-      "name": "func_08121FB8",
+      "name": "UpdateSceneThread",
       "rom_offset": 1187768,
       "original_bytes": 424,
       "sha256": "2c31de79fded98557d4aa2649c9dc3fb933dbc45bec736fefac6c504db72b478"
     },
     {
-      "name": "AdvanceSceneState_08122160_RetailAssembly",
+      "name": "UpdateSceneScreen",
       "rom_offset": 1188192,
       "original_bytes": 538,
       "sha256": "bb7abf8b67df56e3ee161c32a919a13150fa3b65b4eb82562245f4c924d7660f"
     },
     {
-      "name": "ParityUpstream_0812237C",
+      "name": "StartScene",
       "rom_offset": 1188732,
       "original_bytes": 76,
       "sha256": "f4dd79bd16fe9dafea929e11a6c446324b92fe0f4432f27e6a40da4c9ea08c29"
     },
     {
-      "name": "ParityUpstream_081223C8",
+      "name": "ForkSceneThread",
       "rom_offset": 1188808,
       "original_bytes": 60,
       "sha256": "6c00d5e0a96c66737b9b478f69f6d452063a2820b7a87a788e5930fb279d78fa"
     },
     {
-      "name": "TryRegisterSceneHandle",
+      "name": "AddSceneThread",
       "rom_offset": 1188868,
       "original_bytes": 78,
       "sha256": "6e2cf71f16d9bbe6ff0c778e431f931d3df1a06a8a214ea7d921ccd31147084a"
     },
     {
-      "name": "ReleaseSceneHandle",
+      "name": "DropSceneThread",
       "rom_offset": 1188948,
       "original_bytes": 46,
       "sha256": "e46c8e026bd79859c52e51db1ac47abf4d195b111fe7168bd52a3a107376b0c8"
     },
     {
-      "name": "HasSceneHandle",
+      "name": "IsSceneThreadRunning",
       "rom_offset": 1188996,
       "original_bytes": 52,
       "sha256": "791420ac894850311c6bbe7ba7490628cd8ad6488fb8fc5ac44728d48828fc2f"
     },
     {
-      "name": "UpdateSceneContextModeFromCommand",
+      "name": "SceneCommandRunScreen",
       "rom_offset": 1189048,
       "original_bytes": 222,
       "sha256": "e15400f8991b74cbe568358236a94cb816094d966bdac1e7998d88483882b353"
     },
     {
-      "name": "SetSceneEntityCoordinatesFromCommand",
+      "name": "SceneCommandMoveUnitToTile",
       "rom_offset": 1189272,
       "original_bytes": 114,
       "sha256": "3d1bbd408f4e8528a8e105644170838fe29e88cdecc494fd7c27b7807c8137dd"
     },
     {
-      "name": "Scene51_0012260C",
+      "name": "SceneCommandRememberUnit",
       "rom_offset": 1189388,
       "original_bytes": 354,
       "sha256": "55e27ddc2cc396dd8cba92692d0db0a04250d10df359c5a5fbb28e3ce3958342"
     },
     {
-      "name": "ApplySceneSelectionFromCoordinateCommand",
+      "name": "SceneCommandWalkUnit",
       "rom_offset": 1189744,
       "original_bytes": 136,
       "sha256": "143563c231cc31aa37c60c383f265fada076e59d174e145feaf53989885e298d"
     },
     {
-      "name": "SelectSceneTargetFromEntityPosition",
+      "name": "SceneCommandCameraToUnit",
       "rom_offset": 1189880,
       "original_bytes": 220,
       "sha256": "4d446bc6e6dba92f9aa3f69d626fe6918ba4c079fbc0b7e501c77464d64ee2bb"
     },
     {
-      "name": "func_081228D4",
+      "name": "SceneCommandCameraTo",
       "rom_offset": 1190100,
       "original_bytes": 176,
       "sha256": "4967d36ca1d6d606cd8b9e9fabec69744a23ba5e50f8fe93d68223fd89fe224c"
     },
     {
-      "name": "AddSceneContextDeltaWhenCommandThresholdIsExceeded",
+      "name": "SceneCommandJumpIfHpAbove",
       "rom_offset": 1190276,
       "original_bytes": 122,
       "sha256": "0f006b113b1fb1d682974dc33e3e0b468467952d9c8b6497b185a8ff43759230"
     },
     {
-      "name": "Scene51_00122A00",
+      "name": "SceneCommandJumpIfNobodyCanTalk",
       "rom_offset": 1190400,
       "original_bytes": 188,
       "sha256": "a607b72d3cef758aabc766fe53322f55b9c95c2fc0a05e7bbbf1e62c5618813c"
     },
     {
-      "name": "RunSceneCommandLoop_08122ABC",
+      "name": "RunSceneCommands",
       "rom_offset": 1190588,
       "original_bytes": 88,
       "sha256": "810e4a4665e2028ce85e18c9f554a2b18fc0109c503a23e73c032df33801cbe8"
     },
     {
-      "name": "func_08122B14",
+      "name": "SceneCommandFork",
       "rom_offset": 1190676,
       "original_bytes": 60,
       "sha256": "5f815bb0b7e4109497f7cf095705ee50f506aeefdcde1bd9157489c7af33d45a"
     },
     {
-      "name": "CreateSceneEntryFromCommand",
+      "name": "SceneCommandForkAnonymous",
       "rom_offset": 1190736,
       "original_bytes": 60,
       "sha256": "6d99eed290ef63fa908f81747aad2bb1496944b3c44685261dce49f1927eefde"
     },
     {
-      "name": "ReleaseSceneContextHandle",
+      "name": "SceneCommandEndThread",
       "rom_offset": 1190796,
       "original_bytes": 24,
       "sha256": "135a49406abe2dc69f9f6963bf201d6c0f68f1b00f51d179213fcb7046a3d08c"
     },
     {
-      "name": "SelectSceneHandleFromCommand",
+      "name": "SceneCommandWaitThread",
       "rom_offset": 1190820,
       "original_bytes": 36,
       "sha256": "4542dc7abb479de84b303bc0c350ea1daa100b042bba02e41533f86b0653698e"
     },
     {
-      "name": "SetSceneHandleWildcardAndCheckActivity",
+      "name": "SceneCommandWaitAllThreads",
       "rom_offset": 1190856,
       "original_bytes": 36,
       "sha256": "a81dc1a1f905a5003cdec8b06c2eec7aca149c988428cabe1e39c33cfa1b025b"
     },
     {
-      "name": "Scene51_00122BEC",
+      "name": "SceneCommandStopAllThreads",
       "rom_offset": 1190892,
       "original_bytes": 14,
       "sha256": "7fa0c2420a7d10c640087ce811c999bc3f59d7c161114aca585edd745efdd85f"
     },
     {
-      "name": "ProcessSceneCommandWhenStateAllows",
+      "name": "SceneCommandFade",
       "rom_offset": 1190908,
       "original_bytes": 44,
       "sha256": "200ef70fe2e3c6fc73e3dc0029b98adb505f3630440aaa61441bea33eaec5838"
     },
     {
-      "name": "ProcessSceneCommandWithDefaultMode",
+      "name": "SceneCommandFadeIn",
       "rom_offset": 1190952,
       "original_bytes": 20,
       "sha256": "84bce3fe5825479c5d2614a0cb435ec5f8cd79cffbb99d9b441f889c1c1a5cf6"
     },
     {
-      "name": "InitializeSceneDisplayShadow",
+      "name": "SceneCommandPrepareBlend",
       "rom_offset": 1190972,
       "original_bytes": 48,
       "sha256": "a3e73db0e8ddd97927af345083653f9f916477286732d8275b05b5ef68e1a8ce"
     },
     {
-      "name": "Scene51_00122C6C",
+      "name": "SceneCommandEndBlend",
       "rom_offset": 1191020,
       "original_bytes": 60,
       "sha256": "fb8e16bbba59272b53aa07e4240b6caeddda0f912409613d6ee02f3129b6adf9"
     },
     {
-      "name": "func_08122CA8",
+      "name": "SceneCommandSetUnitBlend",
       "rom_offset": 1191080,
       "original_bytes": 92,
       "sha256": "920e8d588a8eac787324a5d43d63460ab8da0c60c1536bfa3ab49567afc065ac"
     },
     {
-      "name": "ApplySceneThreeBytesFromCommand",
+      "name": "SceneCommandBlend",
       "rom_offset": 1191172,
       "original_bytes": 28,
       "sha256": "a6975f9a340822a879402a2e7ded8aa46c34f07cff011b02118bdec86cbf16e7"
     },
     {
-      "name": "SetSceneCommandValueFromCurrentRecord",
+      "name": "SceneCommandLoadMap",
       "rom_offset": 1191200,
       "original_bytes": 68,
       "sha256": "2a391fbc6581fa1a4676134ccc8121162862ffef2841f67ddfc29f8e2e8269f2"
     },
     {
-      "name": "SetSceneRuntimeByteAt0200F390",
+      "name": "SceneCommandCloseMap",
       "rom_offset": 1191268,
       "original_bytes": 16,
       "sha256": "fde984f56f791bd02898ed59f4f900b45ab8bc3de7d05828ac0aec214c948861"
     },
     {
-      "name": "SetBackgroundLayersFromCommand",
+      "name": "SceneCommandShowMap",
       "rom_offset": 1191284,
       "original_bytes": 56,
       "sha256": "b7524af99a939a43d69baca69f29828c6775b677f60f4c338bc87f4273c91ad9"
     },
     {
-      "name": "CreateSceneEventFromCommand",
+      "name": "SceneCommandTalk",
       "rom_offset": 1191340,
       "original_bytes": 16,
       "sha256": "c2f76ffee1016747a15ac7b93522a1a4be3354b7c05484115fe57e015a71a7c8"
     },
     {
-      "name": "SetSceneStateHalfwordFromCommand",
+      "name": "SceneCommandSetTalkTime",
       "rom_offset": 1191356,
       "original_bytes": 24,
       "sha256": "e606fe8990788078360bb84b5ad25c66c314d389a500f00d924d156e847dd26f"
     },
     {
-      "name": "ApplySceneValueFromCommand",
+      "name": "SceneCommandShowCaption",
       "rom_offset": 1191380,
       "original_bytes": 20,
       "sha256": "ac3fac2d526d8cb8804f993dd24607083e988c84ba38bcfaa2289ff7f9eb139c"
     },
     {
-      "name": "ApplySignedSceneValueFromCommand",
+      "name": "SceneCommandShowNotice",
       "rom_offset": 1191400,
       "original_bytes": 52,
       "sha256": "0592e990ddb0c9e0e3f8d38a09ba5376057ec3cee1485c258ea95e786a1e3fa0"
     },
     {
-      "name": "ApplySceneContextFromCommand",
+      "name": "SceneCommandGameOver",
       "rom_offset": 1191452,
       "original_bytes": 16,
       "sha256": "152da13725bc33561549bc517aaf5a0ac149814b667522e8f301c6fed444e095"
     },
     {
-      "name": "ContinueSceneCommand",
+      "name": "SceneCommandWaitOperation",
       "rom_offset": 1191468,
       "original_bytes": 8,
       "sha256": "24ca5d0701409bba6e967b02ad12cd4325596730210ebe24348de299389b435e"
     },
     {
-      "name": "SetSceneContextWord04FromCommandByte",
+      "name": "SceneCommandWait",
       "rom_offset": 1191476,
       "original_bytes": 10,
       "sha256": "85499f68e8fb6e39ca4509bdf1d5c679201069a35137d73be3d0455e00d57f94"
     },
     {
-      "name": "SetSceneContextWord04FromCommandHalfword",
+      "name": "SceneCommandWaitLong",
       "rom_offset": 1191488,
       "original_bytes": 16,
       "sha256": "02ef1e0a5c15851e30f30669f41a7cc82252af8b7f039f96a0fe1e2b0c657b72"
     },
     {
-      "name": "SelectSceneRuntimeModeFromCommand",
+      "name": "SceneCommandEndScene",
       "rom_offset": 1191504,
       "original_bytes": 44,
       "sha256": "264ca1288cc341ef0f0fabf5db63d2d4caf0194803dc1880996c79b04cef6b11"
     },
     {
-      "name": "AddSceneContextWord00FromCommandHalfword",
+      "name": "SceneCommandJump",
       "rom_offset": 1191548,
       "original_bytes": 20,
       "sha256": "32f0bf10bd2490d0ec86090728b839dfdff010607d65b72d2031a95e97b5969e"
     },
     {
-      "name": "SetSceneFlagFromCommand",
+      "name": "SceneCommandSetFlag",
       "rom_offset": 1191568,
       "original_bytes": 24,
       "sha256": "fbaf979275020d6f82c5c748a061e94eeadb3666277ae07b4ca4907641d126ef"
     },
     {
-      "name": "SetIndexedSceneValueFromCommand",
+      "name": "SceneCommandSetSaveByte",
       "rom_offset": 1191592,
       "original_bytes": 24,
       "sha256": "db097ba0d0d5d3fbb1b3b02573165758e7e089031ea18fd9ee76af1b288ca3ed"
     },
     {
-      "name": "AppendSceneHalfwordFromCommand",
+      "name": "SceneCommandQueueScene",
       "rom_offset": 1191616,
       "original_bytes": 56,
       "sha256": "c30df4aaf63f40f00a7ebfa56319f1afd0e9929a8a11fabd6a907199c1485f80"
     },
     {
-      "name": "SetSceneBytePairFromCommand",
+      "name": "SceneCommandSetStoryPhase",
       "rom_offset": 1191672,
       "original_bytes": 44,
       "sha256": "d3c5b7e344e4db1c701911f19ab54b7bf104b0856f57fb208c20dee9fe14f90a"
     },
     {
-      "name": "ResolveSceneSelectorFromCommand",
+      "name": "SceneCommandGoToArea",
       "rom_offset": 1191716,
       "original_bytes": 52,
       "sha256": "c4304aaff5b2d3696301bdf6c64be33dd33bb9f0574fdee9c27c1e934157cef2"
     },
     {
-      "name": "ApplyScenePackedActionFromCommand",
+      "name": "SceneCommandCreateUnit",
       "rom_offset": 1191768,
       "original_bytes": 52,
       "sha256": "27a2a43341190fc37f20da8fdb64e0409764b9058b09a8febbcdc218f5239266"
     },
     {
-      "name": "ProcessSceneActionRecordFromCommand",
+      "name": "SceneCommandPlaceUnit",
       "rom_offset": 1191820,
       "original_bytes": 42,
       "sha256": "a49fdaecd3daf180b5b5fbcd35663099e3e98f58ba35e5f176d71b4e8676a166"
     },
     {
-      "name": "ApplySceneBytePairFromCommand",
+      "name": "SceneCommandPlaceClanUnit",
       "rom_offset": 1191864,
       "original_bytes": 18,
       "sha256": "42c19aa9023a568583444e52099a9152fab2a65fb427ded5cb5fb97f25dc0f16"
     },
     {
-      "name": "SelectSceneRoutineFromCommand",
+      "name": "SceneCommandRemoveUnit",
       "rom_offset": 1191884,
       "original_bytes": 28,
       "sha256": "e4da8dae7ca473223964ed62ea7f2ff67090ad69404c3e58bc3f93ffd3c5e910"
     },
     {
-      "name": "ProcessSceneCommandByteWithMode",
+      "name": "SceneCommandShowUnit",
       "rom_offset": 1191912,
       "original_bytes": 20,
       "sha256": "4ea594c20b544bf93a72c41ae65027c26b8132fd6d8248ef435461a5fb778bdb"
     },
     {
-      "name": "ProcessSceneCommandByteWithAlternateMode",
+      "name": "SceneCommandHideUnit",
       "rom_offset": 1191932,
       "original_bytes": 20,
       "sha256": "a7daed3f39fe23a7abf2ada4ecf20d4cb07a3ebd733a5a17c97b25efd4c855ee"
     },
     {
-      "name": "CreateSceneActionFromParameters",
+      "name": "SceneCommandTurnUnit",
       "rom_offset": 1191952,
       "original_bytes": 28,
       "sha256": "a730b0ebdaeb4fda24e342d1b87d866b8ad4e71a681ad0c056a398315818263f"
     },
     {
-      "name": "CreateSceneActionFromCommandHandles",
+      "name": "SceneCommandFaceUnit",
       "rom_offset": 1191980,
       "original_bytes": 24,
       "sha256": "b595578aa81e6b6c4369bfe419440eb229368c748be08c3f726bc7dc0d143b15"
     },
     {
-      "name": "CreateSceneActionFromCommand",
+      "name": "SceneCommandAnimateUnit",
       "rom_offset": 1192004,
       "original_bytes": 32,
       "sha256": "efb9c097dcfc39cd87dee76426b1e420a62cea9beb75abba57d579f9807157dd"
     },
     {
-      "name": "ReapplySceneEntityStateFromCommand",
+      "name": "SceneCommandResetUnitPose",
       "rom_offset": 1192036,
       "original_bytes": 28,
       "sha256": "2af02b7bcbdf7d3f7e5744e90b5fe8ba3c7b8c07ad889eee475568d0484311fb"
     },
     {
-      "name": "SetSceneEntityField1fFromCommand",
+      "name": "SceneCommandSetUnitSpriteFacing",
       "rom_offset": 1192064,
       "original_bytes": 24,
       "sha256": "4c5c3cac1e61d1bf1ab9a5adf846fb0748328b267e9f54bab2641595af2ec6f6"
     },
     {
-      "name": "ProcessSceneCommandValueFromCommand",
+      "name": "SceneCommandHealUnit",
       "rom_offset": 1192088,
       "original_bytes": 16,
       "sha256": "0afd61efbf3a9efdfa8259c98799bf7df36492fe9898025a481612bbeb3d6049"
     },
     {
-      "name": "ProcessSceneCommandFieldsFromCommand",
+      "name": "SceneCommandFadeUnitColors",
       "rom_offset": 1192104,
       "original_bytes": 28,
       "sha256": "935add043aaa6eb8bfcb85ab908894174d238d0ed5d9e69d094616ee7b0fb6f4"
     },
     {
-      "name": "ApplySceneByteTripleFromCommand",
+      "name": "SceneCommandTurnUnitToStone",
       "rom_offset": 1192132,
       "original_bytes": 22,
       "sha256": "176caea4c03ed06584e6f09b9bb02860fdb39f5f5091b6c8e5a6607336d7864b"
     },
     {
-      "name": "SetSceneEntityStateFromCommand",
+      "name": "SceneCommandSetUnitStatus",
       "rom_offset": 1192156,
       "original_bytes": 46,
       "sha256": "e6809c68cb19bb6348b89c3d09b67b4e4e75dc123a3e3481cd3f673c4a1ffa6e"
     },
     {
-      "name": "AddSceneEntityFieldsFromCommand",
+      "name": "SceneCommandNudgeUnit",
       "rom_offset": 1192204,
       "original_bytes": 64,
       "sha256": "3c57957cf5ff996410f8689eb4290a5ef553215e7d6c45ba16bf6395b1d46a85"
     },
     {
-      "name": "UpdateSceneEntityStateFromCommand",
+      "name": "SceneCommandSetUnitSpriteFlag",
       "rom_offset": 1192268,
       "original_bytes": 98,
       "sha256": "15b31fdf6936f9af90005ac47b9d6202fb84319721501793e84ff92bc060e5cc"
     },
     {
-      "name": "ReplaceSceneEntityActionFromCommand",
+      "name": "SceneCommandSetUnitPose",
       "rom_offset": 1192368,
       "original_bytes": 76,
       "sha256": "8a864b493b9247506dccafcedf76018057436f78c2d0a037e49d35330552aa93"
     },
     {
-      "name": "Scene51_001231FC",
+      "name": "SceneCommandResetUnitColors",
       "rom_offset": 1192444,
       "original_bytes": 38,
       "sha256": "17c1b07942463101d60181826c6bb71ea49e27315485a3e3caa1fc2b0fbd6928"
     },
     {
-      "name": "Scene51_00123224",
+      "name": "SceneCommandSpawnUnit",
       "rom_offset": 1192484,
       "original_bytes": 16,
       "sha256": "acda4386e8a8f853fa7fa7d79ea8d2e4cce5cf5421b75a73d8ca1a2e9ac15f6a"
     },
     {
-      "name": "Scene51_00123234",
+      "name": "SceneCommandRecallUnit",
       "rom_offset": 1192500,
       "original_bytes": 96,
       "sha256": "ffc4db26fddbef45a02758c36e8b643cf485c124ff3ddf99de37ff4282206072"
     },
     {
-      "name": "SetSceneResultStateFromCommand_08123294",
+      "name": "SceneCommandOfferRecruit",
       "rom_offset": 1192596,
       "original_bytes": 16,
       "sha256": "acc7513a4bbe426747102a7d31896efda58b2c98c274803cca8cd3f4138b472a"
     },
     {
-      "name": "SetSceneCommandTargetFlagFromCommand",
+      "name": "SceneCommandMarkUnitGone",
       "rom_offset": 1192612,
       "original_bytes": 36,
       "sha256": "da0cf0109afb21cf98c6d083a4f1b277cacc100f37cacec879776fcf8206484e"
     },
     {
-      "name": "func_081232C8",
+      "name": "SceneCommandRaiseUnit",
       "rom_offset": 1192648,
       "original_bytes": 88,
       "sha256": "5824d3b09913b7fbaa78e8dbda5fbe4f64823090d81d8e3ab5c0c47233160585"
     },
     {
-      "name": "func_08123320",
+      "name": "SceneCommandSlideUnit",
       "rom_offset": 1192736,
       "original_bytes": 120,
       "sha256": "caaa81bbc3c314e9861f5d278372184be3b446cb677159fba175f6ed28b6318e"
     },
     {
-      "name": "Scene51_00123398",
+      "name": "SceneCommandSlideUnitToTile",
       "rom_offset": 1192856,
       "original_bytes": 96,
       "sha256": "70622af84b4851aedd5b5cfef65bf6b9c9bdb19076742da693eee592fd84ae5d"
     },
     {
-      "name": "ParityUpstream_081233F8",
+      "name": "SceneCommandNothing3B",
       "rom_offset": 1192952,
       "original_bytes": 6,
       "sha256": "af2e028a2a24f0ce7ed080aff5dd33f86e95cddf58fb29edce930f4f016a1e07"
     },
     {
-      "name": "ParityUpstream_08123400",
+      "name": "SceneCommandNothing3C",
       "rom_offset": 1192960,
       "original_bytes": 6,
       "sha256": "af2e028a2a24f0ce7ed080aff5dd33f86e95cddf58fb29edce930f4f016a1e07"
     },
     {
-      "name": "ApplySceneSelectionFromCommand",
+      "name": "SceneCommandWalkUnitToTile",
       "rom_offset": 1192968,
       "original_bytes": 108,
       "sha256": "28e9749f4b1437e444bed0fecb834cce58748b73c794e6494f23e5d2581ef153"
     },
     {
-      "name": "ParityUpstream_08123474",
+      "name": "SceneCommandMakePath",
       "rom_offset": 1193076,
       "original_bytes": 64,
       "sha256": "9ece9dda24747c63a59dd4058714bcca11e49ebb33076622a69b3b82f28fcaa1"
     },
     {
-      "name": "func_081234B4",
+      "name": "SceneCommandMakePathFromUnit",
       "rom_offset": 1193140,
       "original_bytes": 72,
       "sha256": "26dd9bfd356f0208613d81615d5ca30e3b0e65916a73f90f8961ca88f77a342e"
     },
     {
-      "name": "ApplySceneCommandFromPackedOperands",
+      "name": "SceneCommandFollowPath",
       "rom_offset": 1193212,
       "original_bytes": 48,
       "sha256": "ed3af65886a5a4737edfb02e2ae4abef2c3de380104bd35f13a0a9ed3c9dffb6"
     },
     {
-      "name": "Scene51_0012352C",
+      "name": "SceneCommandFollowPaths",
       "rom_offset": 1193260,
       "original_bytes": 56,
       "sha256": "13cd29dd690dd3bfa21f7f3f2a670edf9b477fd3c74103cb44ff3f5cb9d7d382"
     },
     {
-      "name": "Scene51_00123564",
+      "name": "SceneCommandJoinPaths",
       "rom_offset": 1193316,
       "original_bytes": 26,
       "sha256": "22f3cd7455d5ae95629df5fc998f44ccd472f79a4150b60c62df927950a0fe82"
     },
     {
-      "name": "Scene51_00123580",
+      "name": "SceneCommandFollowStoredPath",
       "rom_offset": 1193344,
       "original_bytes": 40,
       "sha256": "b0be4d11723bf76efd398f167cb621ccda96cf080264cf4feb5d72c62ccd1af4"
     },
     {
-      "name": "Scene51_001235A8",
+      "name": "SceneCommandLoadPath",
       "rom_offset": 1193384,
       "original_bytes": 24,
       "sha256": "3d854e4c0ce26b12f677d692f5d41a34f4be592461ee5602c3b2ae4d2e120572"
     },
     {
-      "name": "ProcessSceneActionSelectorFromCommand",
+      "name": "SceneCommandSetMapMode",
       "rom_offset": 1193408,
       "original_bytes": 34,
       "sha256": "bbb7701d1ac261fab59ba47de8d76d89c1b959210cc9d88d09ce64813486b5de"
     },
     {
-      "name": "Scene51_001235E4",
+      "name": "SceneCommandEndBattle",
       "rom_offset": 1193444,
       "original_bytes": 138,
       "sha256": "3dc6687582b37a9a469adcf6492a16ab0d10bcf2c904d82f026998b76f941806"
     },
     {
-      "name": "Scene51_00123670",
+      "name": "SceneCommandLoadMissionUnits",
       "rom_offset": 1193584,
       "original_bytes": 34,
       "sha256": "c8f7e0dda4b69b6df7e4df232c63e8dcc58a342d53d64478f6fb1c3121938c67"
     },
     {
-      "name": "SelectSceneCommandValueFromCommand",
+      "name": "SceneCommandPlayMusic",
       "rom_offset": 1193620,
       "original_bytes": 126,
       "sha256": "c168e6e405f4c8e034f933cff094b3bd9394486b1cbd7d4562893db0fa7aee51"
     },
     {
-      "name": "ApplySelectedSceneCommandBytes",
+      "name": "SceneCommandFadeVolume",
       "rom_offset": 1193748,
       "original_bytes": 92,
       "sha256": "e06738d5223427f241abd70a319d6a9b9939ca16fe82fc3861821d013cd672bd"
     },
     {
-      "name": "ConfigureAndApplySceneCommandFromBytes",
+      "name": "SceneCommandPlaySound",
       "rom_offset": 1193840,
       "original_bytes": 96,
       "sha256": "119720cbd35078878bd9cf2a8fa324202fb8c9d921658e686c119980c216aae6"
     },
     {
-      "name": "Scene51_001237D0",
+      "name": "SceneCommandPlaceMissionUnits",
       "rom_offset": 1193936,
       "original_bytes": 66,
       "sha256": "e62027c0bebd0729431fe94704acd13452fba8e65e198ae23d9140e731ea0941"
     },
     {
-      "name": "Scene51_00123814",
+      "name": "SceneCommandSetTeamReady",
       "rom_offset": 1194004,
       "original_bytes": 30,
       "sha256": "1b50f2401f517a15f06975c6a059692887540ac2205873b0918b1c90ff1023f4"
     },
     {
-      "name": "Scene51_00123834",
+      "name": "SceneCommandShowMissionTitle",
       "rom_offset": 1194036,
       "original_bytes": 20,
       "sha256": "3154a947fd93524dbe672463ca297fc2700e1e0e300d2d6f7cdb7f75b9c52f25"
     },
     {
-      "name": "Scene51_00123848",
+      "name": "SceneCommandPauseBattle",
       "rom_offset": 1194056,
       "original_bytes": 24,
       "sha256": "7f5378d4e70f931972371dee7612f1682811dec1e9ff2715e0900393c7b88af7"
     },
     {
-      "name": "Scene51_00123860",
+      "name": "SceneCommandCleanUpAfterBattle",
       "rom_offset": 1194080,
       "original_bytes": 56,
       "sha256": "4efc64a28a40f6ac4bd0197e51a6867d665e5b7e788b785b7f884b1e3da2664e"
     },
     {
-      "name": "func_08123898",
+      "name": "SceneCommandSetMissionOfScene",
       "rom_offset": 1194136,
       "original_bytes": 104,
       "sha256": "fd74f1cf6aed4de42a1b376123bf925b0dd950c64539143e7645ede21e3a15da"
     },
     {
-      "name": "Scene51_00123900",
+      "name": "SceneCommandSetWeather",
       "rom_offset": 1194240,
       "original_bytes": 28,
       "sha256": "2e82db6a7399e80d79ec51031203ced27ec002a58dae21334001380d746a3536"
     },
     {
-      "name": "Scene51_0012391C",
+      "name": "SceneCommandShakeMap",
       "rom_offset": 1194268,
       "original_bytes": 26,
       "sha256": "51a3be64826562576988b22f54107e3b6b33632a39858d83efade255ae48c1f8"
     },
     {
-      "name": "Scene51_00123938",
+      "name": "SceneCommandStopShake",
       "rom_offset": 1194296,
       "original_bytes": 16,
       "sha256": "889baae5b51366b6d0d3b43d55455ac353b705829fd06f97d3c7ca0d4b422c24"
     },
     {
-      "name": "StartSceneCommandTaskFromCommand",
+      "name": "SceneCommandOpenEffects",
       "rom_offset": 1194312,
       "original_bytes": 16,
       "sha256": "49e924e7f0e86db1171af4533e8189050fbedf26a2499ad5f02fad2a66a9a67e"
     },
     {
-      "name": "ClearSceneCommandTaskStateFromCommand",
+      "name": "SceneCommandCloseEffects",
       "rom_offset": 1194328,
       "original_bytes": 16,
       "sha256": "c2ceddccbe3fbaea53e03516e9454d28a817630189298a5a03415667e1b53a4f"
     },
     {
-      "name": "SetCurrentSceneEntityFromCommand",
+      "name": "SceneCommandSetEffectUnit",
       "rom_offset": 1194344,
       "original_bytes": 20,
       "sha256": "7949819332a6e9a8c426fb65fa6aac63fb0c1bdc7391433fe6bb60d55a33e36d"
     },
     {
-      "name": "ProcessSceneCommandHandleIndexFromCommand",
+      "name": "SceneCommandPlayEffect",
       "rom_offset": 1194364,
       "original_bytes": 24,
       "sha256": "fdb19738ff60fb2de0620c3f2068a15fdb134dc41d41788d8ecd30f0721d1e61"
     },
     {
-      "name": "WaitForSceneCommandTaskCompletion",
+      "name": "SceneCommandWaitEffect",
       "rom_offset": 1194388,
       "original_bytes": 48,
       "sha256": "ae2a718925c3cccd719fa9df56bf14d4fe468fe85d748d403e1351918adf7c85"
     },
     {
-      "name": "ApplySceneWordFromCommand",
+      "name": "SceneCommandPlayGateOpening",
       "rom_offset": 1194436,
       "original_bytes": 24,
       "sha256": "803ff9907cc959ec95a1c2ffcec07786285fc4b40711528805095add4d43d3a0"
     },
     {
-      "name": "SetSceneContentBytesA6A7",
+      "name": "SceneCommandSetJudgePlace",
       "rom_offset": 1194460,
       "original_bytes": 28,
       "sha256": "9d70e9e51409c6afb2fe83d58361b2f8cc54d9f53d36f5500f6b74decce6bdfa"
     },
     {
-      "name": "ProcessSceneState5E",
+      "name": "SceneCommandSummonJudge",
       "rom_offset": 1194488,
       "original_bytes": 16,
       "sha256": "b13e23b21908a7d2b10a52dcb42d5394a11398800bb71541633d384dfbefb4ea"
     },
     {
-      "name": "ApplySceneByte5F",
+      "name": "SceneCommandWarpUnit",
       "rom_offset": 1194504,
       "original_bytes": 20,
       "sha256": "76d224403e72ea664d75fc0a8b6011975eb7d7b71485f9e07e5996a9f404a5f6"
     },
     {
-      "name": "ProcessSceneState60",
+      "name": "SceneCommandLoseKnockedOutUnits",
       "rom_offset": 1194524,
       "original_bytes": 16,
       "sha256": "473d3afb0a2e528b43b733cf78fb2fc0a0bc1b442e7d4eeefd73710a0c95c163"
     },
     {
-      "name": "ConsumeSceneSaveFlagFromCommand",
+      "name": "SceneCommandLeaveLinkBattle",
       "rom_offset": 1194540,
       "original_bytes": 52,
       "sha256": "9bf034937f160e3541ddc93666557e0dc979fed19e1d7dc2bc4e125a51f50a63"
     },
     {
-      "name": "QueueSceneAction108FromCommand",
+      "name": "SceneCommandShowPicture",
       "rom_offset": 1194592,
       "original_bytes": 28,
       "sha256": "ef1ea3e1c15379739fbc44706ac6ca314292500a34bdee99db298f39871b7ddb"
     },
     {
-      "name": "ResetSceneViewFromCommand",
+      "name": "SceneCommandClearScreenLayer",
       "rom_offset": 1194620,
       "original_bytes": 14,
       "sha256": "b5b2433b4b241c6ffbc2b334f0975c76fc3f55abbca7796db98110f8bc130550"
     },
     {
-      "name": "AdvanceSceneCounterForUsableUnit",
+      "name": "SceneCommandJumpIfInClan",
       "rom_offset": 1194636,
       "original_bytes": 64,
       "sha256": "b5271104af31e2b2f0e417855e9ed8595d2b324405851d82b5c76e81cfe929b3"
     },
     {
-      "name": "AddSceneContextDeltaWhenFlagIsSet",
+      "name": "SceneCommandJumpIfFlag",
       "rom_offset": 1194700,
       "original_bytes": 48,
       "sha256": "dd333c92f97069fc65d6a2a2293bea3d851444b1f640af496ebf18d8800828b2"
     },
     {
-      "name": "AddSceneContextValueWhenTargetFlagSet",
+      "name": "SceneCommandJumpIfUnitFlag",
       "rom_offset": 1194748,
       "original_bytes": 56,
       "sha256": "669c5e9bce688d1994ad2d0cbf5b0a0d3ea45b5bbeb5578f3ddf3e4db642b824"
     },
     {
-      "name": "AdvanceSceneCounterBeforeContentLimit",
+      "name": "SceneCommandJumpIfClanLevelAbove",
       "rom_offset": 1194804,
       "original_bytes": 52,
       "sha256": "9b90890494daf6b8ffc4adcc883d591db4640f015b6457a1727418af4c69d92a"
     },
     {
-      "name": "AddSceneContextDeltaWhenSelectorMatches",
+      "name": "SceneCommandJumpIfInArea",
       "rom_offset": 1194856,
       "original_bytes": 94,
       "sha256": "c7709d1102b58f944529bb6a4d2b2a87f382f5d60c92135f2c520c91f33f157d"
     },
     {
-      "name": "Scene51_00123BC8",
+      "name": "SceneCommandJumpIfPlaceFlag1",
       "rom_offset": 1194952,
       "original_bytes": 68,
       "sha256": "944fa38f15d2a6fb6cfe0a8467330f25fadd61af7942e70d35f951a72fda0fea"
     },
     {
-      "name": "Scene51_00123C0C",
+      "name": "SceneCommandJumpIfNotPlaceFlag2",
       "rom_offset": 1195020,
       "original_bytes": 68,
       "sha256": "cb7fa920e40cf31060243d79110405a6cb530a97800a73cb2d6e18f4e20b3086"
     },
     {
-      "name": "ContinueSceneCounterCommand",
+      "name": "SceneCommandNothing6B",
       "rom_offset": 1195088,
       "original_bytes": 6,
       "sha256": "af2e028a2a24f0ce7ed080aff5dd33f86e95cddf58fb29edce930f4f016a1e07"
     },
     {
-      "name": "AdvanceSceneCounterForAvailableUnit",
+      "name": "SceneCommandJumpIfUnitCanTalk",
       "rom_offset": 1195096,
       "original_bytes": 102,
       "sha256": "8b804fe5d451c87b8e9eeeb12defc5037e2c8eb66097182212f70ecbb680a776"
     },
     {
-      "name": "AdvanceSceneCounterWhenContentRecordClear",
+      "name": "SceneCommandJumpIfGoalIsLeader",
       "rom_offset": 1195200,
       "original_bytes": 60,
       "sha256": "791ac2dcbb07e00eb111acb414f3093644c70925a8806b059ad7154587ad4bd6"
     },
     {
-      "name": "AdvanceSceneCounterWhenSaveFlagSet",
+      "name": "SceneCommandJumpIfLinkBattle",
       "rom_offset": 1195260,
       "original_bytes": 44,
       "sha256": "842c39913938b142f92a822e8e0ea12f17ec2e69a457b1a30c623bb10c2c8f50"
     },
     {
-      "name": "Scene51_00123D28",
+      "name": "SceneCommandJumpIfYes",
       "rom_offset": 1195304,
       "original_bytes": 40,
       "sha256": "c9baf6e762c97899d6505ea19463520206f8b556ac95ebc5d35a981e26e55e14"
     },
     {
-      "name": "CoreRegion_00123D50",
+      "name": "RestoreBattle",
       "rom_offset": 1195344,
       "original_bytes": 176,
       "sha256": "b785a20cfb849694df47892bd20a6a0a9ddbb14d495f59009c84b816efc17913"
     },
     {
-      "name": "SceneActionDependency_00123E00",
+      "name": "SetUpMap",
       "rom_offset": 1195520,
       "original_bytes": 1080,
       "sha256": "67ed4ef095a21a08f121ad33f1e6a49a7c7cee94e9444898ff577441c45e3f9e"
     },
     {
-      "name": "CoreRegion_00124238",
+      "name": "FindLeaderOfOtherSide",
       "rom_offset": 1196600,
       "original_bytes": 102,
       "sha256": "9aea5519ded3d8ee6fb785f5bf5cf7f241d3d4115156edf3ba2f3ba641046253"
     },
     {
-      "name": "SceneActionDependency_001242A0",
+      "name": "CreateSceneUnit",
       "rom_offset": 1196704,
       "original_bytes": 478,
       "sha256": "6fd4a221dd61aca7cc0d250d9a5441f8c09652afe224a45f4267f8186f399db0"
     },
     {
-      "name": "ProcessSceneActionRecordSelection",
+      "name": "PlaceSceneUnit",
       "rom_offset": 1197184,
       "original_bytes": 224,
       "sha256": "532e95a37bbec1c87e1ba6e5315d4a90d520742f9fea8d5377370bdb53bd17d7"
     },
     {
-      "name": "SceneActionDependency_00124560",
+      "name": "PlaceSceneUnitOnStartTile",
       "rom_offset": 1197408,
       "original_bytes": 232,
       "sha256": "b5701d50f7af6f962c45dc36e3622735c25bc76a01e9f47cf7aff07f17974d71"
     },
     {
-      "name": "func_08124648",
+      "name": "RemoveAllSceneUnits",
       "rom_offset": 1197640,
       "original_bytes": 200,
       "sha256": "8dd8783a7a75c71c2d521c6d0a705277883d6a4fb16f708871e65c752c0fb3ad"
     },
     {
-      "name": "func_08124710",
+      "name": "SetActorFacing",
       "rom_offset": 1197840,
       "original_bytes": 162,
       "sha256": "7b34a4bffdb7d26a50b869f48defc05b2a74beadbeb6f04549bc62856f823751"
     },
     {
-      "name": "UpdateSceneEntityActions_081247B4",
+      "name": "SetTeamStance",
       "rom_offset": 1198004,
       "original_bytes": 154,
       "sha256": "cefb7991b4be51313e5e752f4ec083b91f8e39136e8abb1432b0f95c8c50ab2f"
     },
     {
-      "name": "FilterSceneEntitiesForTransition_08124850",
+      "name": "EndTeamStance",
       "rom_offset": 1198160,
       "original_bytes": 290,
       "sha256": "e1890be5c97f57333e75147502fdb5b7f7ec50bdb7b6cad7f81528e2167f6d6f"
     },
     {
-      "name": "BuildAxisAlignedScenePath_08124974",
+      "name": "MakeScenePath",
       "rom_offset": 1198452,
       "original_bytes": 344,
       "sha256": "e424e8a925757d195d111a7a450899cd363a0367e4e0193b3cdf747a84756574"
     },
     {
-      "name": "DetermineSceneFacing_08124ACC",
+      "name": "GetFacingTo",
       "rom_offset": 1198796,
       "original_bytes": 232,
       "sha256": "385fc1149d832227b876f20f97c7d2bf9431ffb67353e59b9667db09caa19f0b"
     },
     {
-      "name": "PopulateSceneUnitsAtUniquePositions_08124BB4",
+      "name": "PlaceMissionUnitsAtRandom",
       "rom_offset": 1199028,
       "original_bytes": 308,
       "sha256": "7acf827eb40adc2cb23fbab85cb0d63c79e72f043128ad5d002b1b7cb833cc3c"
     },
     {
-      "name": "RefreshSceneUnitPlacement_08124CE8",
+      "name": "ShowMissionUnits",
       "rom_offset": 1199336,
       "original_bytes": 112,
       "sha256": "4c35c2a921c28ef081cb610594fb9c0fcfc8fa382d4502c6f9a442d0deb17cf1"
     },
     {
-      "name": "RestoreSceneEntity_08124D58",
+      "name": "HealSceneUnit",
       "rom_offset": 1199448,
       "original_bytes": 152,
       "sha256": "308a6a3806d6ffe5466cb86821f0812a7821b8f90512d9008fcf070d4732b8c8"
     },
     {
-      "name": "func_08124DF0",
+      "name": "LoadScenePath",
       "rom_offset": 1199600,
       "original_bytes": 132,
       "sha256": "3ae556e3641ae6c72ea94a45fd1d38ad6e27c68ca41272c7dd74efbcbe88c904"
     },
     {
-      "name": "ComputeSceneEntityDeltas_08124E74",
+      "name": "GetWayToTile",
       "rom_offset": 1199732,
       "original_bytes": 174,
       "sha256": "3b6b5c00306faf0e182b8ce39781dd72b59a00a8f6e8b536cd5331fdba4c866f"
     },
     {
-      "name": "CoreMutationDependency_00124F24",
+      "name": "PrepareClanForBattle",
       "rom_offset": 1199908,
       "original_bytes": 172,
       "sha256": "000176639ca970061df1550b5ed5071cdfeddbfe9a757cdeda225451940db3cc"
     },
     {
-      "name": "Remaining38_00124FD0",
+      "name": "PlaySceneEffect",
       "rom_offset": 1200080,
       "original_bytes": 1020,
       "sha256": "d6875cf2f2919f6d0258c2e70c14a947dde3d16667c9239d3e135d63b2bf283b"
     },
     {
-      "name": "BeginSceneEntityTransition_081253CC",
+      "name": "StartUnitPlacementScreen",
       "rom_offset": 1201100,
       "original_bytes": 120,
       "sha256": "e4ec014680b6bdf7f36eb352668465ab17159063f3eb8d848d439d7149e54e79"
     },
     {
-      "name": "InstantiateSceneDescriptor_08125444",
+      "name": "SpawnSceneUnit",
       "rom_offset": 1201220,
       "original_bytes": 284,
       "sha256": "914751fc0d1fce24eaa26c7d3629d07a2f608011c9b6c8f99e803ca016a602fb"
     },
     {
-      "name": "CoreRegion_00125560",
+      "name": "ReleaseBattleAfterScene",
       "rom_offset": 1201504,
       "original_bytes": 24,
       "sha256": "8ad19958b6834e7c07be52b0e9e973d27c1e0ae9f413d3bb6e2e97a31a133be5"
     },
     {
-      "name": "CoreFrontier_00125578",
+      "name": "FindSceneUnit",
       "rom_offset": 1201528,
       "original_bytes": 78,
       "sha256": "aae534243b3fd043f17ea75af67931b4df89c146628e263929db4f82c0dcc882"
     },
     {
-      "name": "SceneActionDependency_001255C8",
+      "name": "FindSceneActor",
       "rom_offset": 1201608,
       "original_bytes": 90,
       "sha256": "1dc0d7bf715f3d94de71adcdff11a5f9c9d163c8b4f40a75476b4cf0b83101ad"
     },
     {
-      "name": "SceneActionDependency_00125624",
+      "name": "RemoveSceneUnit",
       "rom_offset": 1201700,
       "original_bytes": 152,
       "sha256": "0d11423c29c47b1a972c9bf1f444d837350adbf587ae3400be13143b011f0b08"
     },
     {
-      "name": "CoreRegion_001256BC",
+      "name": "SetAllTeamsStance",
       "rom_offset": 1201852,
       "original_bytes": 12,
       "sha256": "1894f953feaab95567db4c833d43cf963a1b7d53c33528f67041dfc83fc14750"
     },
     {
-      "name": "ResetSceneEntityTransition_081256C8",
+      "name": "EndAllTeamsStance",
       "rom_offset": 1201864,
       "original_bytes": 12,
       "sha256": "e3be6ab0650c2e730a24552dcea7fa869c075bbff2d2760272f63226a9dbff19"
     },
     {
-      "name": "PopulateSceneUnitBank_081256D4",
+      "name": "PlaceMissionUnits",
       "rom_offset": 1201876,
       "original_bytes": 138,
       "sha256": "110f29ecbf29d8eb7b795868aec7136deaf467ff1670641ffaa298f4eb85a290"
     },
     {
-      "name": "func_08125760",
+      "name": "ChangeSceneUnitFlags",
       "rom_offset": 1202016,
       "original_bytes": 112,
       "sha256": "8226d6e301f65996813288d2130cc0e4ff7e7c80231a970319593dbc95e2d7d4"
     },
     {
-      "name": "func_081257D0",
+      "name": "JoinScenePaths",
       "rom_offset": 1202128,
       "original_bytes": 180,
       "sha256": "7a2ea309cd3473a790ba2260c9db40c0040fedc0b422221b7ffc3b585a1057f5"
     },
     {
-      "name": "Scene51_00125884",
+      "name": "StopAllSceneThreads",
       "rom_offset": 1202308,
       "original_bytes": 38,
       "sha256": "3f260633b7e9ffd77de86da82392c97413938c4fa21c4818013fbf3f65f80aab"
     },
     {
-      "name": "FinishSceneEntityTransition_081258AC",
+      "name": "FinishUnitPlacementScreen",
       "rom_offset": 1202348,
       "original_bytes": 32,
       "sha256": "420e532127b1001fcda42e383855be803e7120b8c39e95635744c176108be58b"
     },
     {
-      "name": "Remaining38_001258CC",
+      "name": "RemoveUnitsGone",
       "rom_offset": 1202380,
       "original_bytes": 108,
       "sha256": "4791727477bdd52848808bb9b975feecb46a7d6fa5b004a85800759858b5c755"
     },
     {
-      "name": "Remaining38_00125938",
+      "name": "ClearSceneLayer",
       "rom_offset": 1202488,
       "original_bytes": 92,
       "sha256": "5aa205995b42ae53b3008594d1902feb87cb650480aeaa7bdd967f7f7899981e"
     },
     {
-      "name": "CoreRegion_00125994",
+      "name": "GetTalkVariant",
       "rom_offset": 1202580,
       "original_bytes": 200,
       "sha256": "e846b4ff8fac2f781136d599fa655e3a7e5c03a0d1a5c65cb563ea6cdc67369b"
     },
     {
-      "name": "CoreRegion_00125A5C",
+      "name": "UpdateSceneTalk",
       "rom_offset": 1202780,
       "original_bytes": 908,
       "sha256": "6227e5a05dbcabacf7f24bc5ebfe5bf08b90a07b93d1d35cda0de49a12574758"
     },
     {
-      "name": "CoreRegion_00125DE8",
+      "name": "UpdateSceneCaption",
       "rom_offset": 1203688,
       "original_bytes": 448,
       "sha256": "682b20b8dbd1e4d10634173e1022f8fe55641af5486c7f487d97ef65335f3a20"
     },
     {
-      "name": "CoreRegion_00125FA8",
+      "name": "UpdateSceneNotice",
       "rom_offset": 1204136,
       "original_bytes": 368,
       "sha256": "a7fff9987131fc50aa93c455ef7e1b5c00b888c66f8a3ae2122c1727743aa05b"
     },
     {
-      "name": "CoreRegion_00126118",
+      "name": "UpdateGameOver",
       "rom_offset": 1204504,
       "original_bytes": 628,
       "sha256": "00c02913aa170e6e16c56f51533a6e23774a7f268656766016669ee992c8a195"
     },
     {
-      "name": "SceneActionDependency_0012638C",
+      "name": "StartSceneTalk",
       "rom_offset": 1205132,
       "original_bytes": 36,
       "sha256": "21f385f60b003eba7e865bd59801a2c773dfdad93519704fde4ebafc5d90df3d"
     },
     {
-      "name": "SceneActionDependency_001263B0",
+      "name": "StartSceneCaption",
       "rom_offset": 1205168,
       "original_bytes": 44,
       "sha256": "f527b3efb483b800a8df68572acbddbcc8ae82c80db19efcd1a4637d9a57a66e"
     },
     {
-      "name": "SceneActionDependency_001263DC",
+      "name": "StartSceneNotice",
       "rom_offset": 1205212,
       "original_bytes": 48,
       "sha256": "2f2789f28cab0193baaf0c4e0be186d8b6ac16d8c5efb4db43f239df272fe773"
     },
     {
-      "name": "SceneActionDependency_0012640C",
+      "name": "StartGameOver",
       "rom_offset": 1205260,
       "original_bytes": 36,
       "sha256": "31e4045fdba3421c1ae840a50287c5e74d7f8d15918ae020477de03d1531f7ad"
     },
     {
-      "name": "CoreRegion_00126430",
+      "name": "PrepareSceneFade",
       "rom_offset": 1205296,
       "original_bytes": 136,
       "sha256": "1d548a73c4f21c5d13d83e9c3ddd723c18776bc52ad967206943d5ce44a5383a"
     },
     {
-      "name": "CoreRegion_001264B8",
+      "name": "UpdateSceneFade",
       "rom_offset": 1205432,
       "original_bytes": 256,
       "sha256": "f4d2df0318516565bc07e3c58568a0be3a060ed2b17b3c9f1fbd865adbc8ac17"
     },
     {
-      "name": "CoreRegion_001265B8",
+      "name": "StartUnitColorFade",
       "rom_offset": 1205688,
       "original_bytes": 428,
       "sha256": "6abdc26e690c6a5ac3514c16382cf83b3b8d306c6e8bb6d9245c516add0e111c"
     },
     {
-      "name": "CoreRegion_00126764",
+      "name": "StartStoneColors",
       "rom_offset": 1206116,
       "original_bytes": 200,
       "sha256": "5850b5b439d770093637dbc6a5304b75078d51d1a93ebc68b66bc211c205a049"
     },
     {
-      "name": "CoreRegion_0012682C",
+      "name": "UpdateUnitColorFade",
       "rom_offset": 1206316,
       "original_bytes": 228,
       "sha256": "b4335488f78fd17f5c667a58959eb85bda92a2f38a2389c705e84113a9e2f13e"
     },
     {
-      "name": "CoreRegion_00126910",
+      "name": "UpdateStoneColors",
       "rom_offset": 1206544,
       "original_bytes": 210,
       "sha256": "dcc796d27e33ba15d8f33fb2411609cc1fef6f752012cd259542c7b29f6fb027"
     },
     {
-      "name": "CoreRegion_001269E4",
+      "name": "UpdateSceneBlend",
       "rom_offset": 1206756,
       "original_bytes": 196,
       "sha256": "dc2b846e8f220563e227964346d58c47b95265bf56cdc6b46b61623becbb83b8"
     },
     {
-      "name": "Remaining38_00126AA8",
+      "name": "StartSceneFade",
       "rom_offset": 1206952,
       "original_bytes": 96,
       "sha256": "96fb438d3fe6055b001efa9098e02fad9c424fa49a470f8af9669cfbf9527406"
     },
     {
-      "name": "Remaining38_00126B08",
+      "name": "StartSceneUnitColorFade",
       "rom_offset": 1207048,
       "original_bytes": 52,
       "sha256": "7babe622b9ca48d907dba921bdcf8bb64b82674feffc5cec5c8dd9437664bb60"
     },
     {
-      "name": "Remaining38_00126B3C",
+      "name": "StartSceneUnitStoneColors",
       "rom_offset": 1207100,
       "original_bytes": 48,
       "sha256": "0961212fd02e6643046c0ecdec7dce3b3857637abf65a2868c79d49196f8019b"
     },
     {
-      "name": "Remaining38_00126B6C",
+      "name": "StartSceneBlend",
       "rom_offset": 1207148,
       "original_bytes": 48,
       "sha256": "a68aac4961668596a08d7209f00f746befe2f80c5b1c0015fa7ca7d693e5ae2b"
     },
     {
-      "name": "CoreRegion_00126B9C",
+      "name": "UpdateSceneFadeIn",
       "rom_offset": 1207196,
       "original_bytes": 96,
       "sha256": "6e54b22e45fd6e8599a39686a6bd6ef7737a1455dc8457954fca45558ae06077"
     },
     {
-      "name": "CoreRegion_00126BFC",
+      "name": "UpdateUnitTurn",
       "rom_offset": 1207292,
       "original_bytes": 310,
       "sha256": "6e573708d74764e358289a28569488ac44d099645e35a0f22f5a960a65cce7a7"
     },
     {
-      "name": "func_08126D34",
+      "name": "UpdateUnitAnimation",
       "rom_offset": 1207604,
       "original_bytes": 198,
       "sha256": "33d02b4117cdb8b8470b2b0817e72bd2de905d062c57a5805eae016edea5da38"
     },
     {
-      "name": "SceneActionDependency_00126DFC",
+      "name": "StartUnitTurn",
       "rom_offset": 1207804,
       "original_bytes": 56,
       "sha256": "ec0f3a36d90a451537d2dacfcde6d2231b7a57c707e05d2311cc273f6c715f61"
     },
     {
-      "name": "SceneActionDependency_00126E34",
+      "name": "StartUnitFacingUnit",
       "rom_offset": 1207860,
       "original_bytes": 112,
       "sha256": "dd433add4fd9a0e1dffb48efbfe6e590ac7d8fa8eb898a4845ec6bbfe4bc5b16"
     },
     {
-      "name": "SceneActionDependency_00126EA4",
+      "name": "StartUnitAnimation",
       "rom_offset": 1207972,
       "original_bytes": 52,
       "sha256": "27842a08f1a4e41da3d265b6f9c6a7e898e345cdc10c30b9a31e66cf6bac61cc"
     },
     {
-      "name": "CoreRegion_00126ED8",
+      "name": "CopyScenePaths",
       "rom_offset": 1208024,
       "original_bytes": 244,
       "sha256": "d9d03185960faf951f91254da66141788a329e33c716d3323c9635aba973da42"
     },
     {
-      "name": "CoreRegion_00126FCC",
+      "name": "UpdateFollowPath",
       "rom_offset": 1208268,
       "original_bytes": 344,
       "sha256": "7534c05d787765a02be27eb7dad68cfc8e0cbe949e8b7ed7b0e9b7861f19f0e4"
     },
     {
-      "name": "CoreRegion_00127124",
+      "name": "UpdateFollowStoredPath",
       "rom_offset": 1208612,
       "original_bytes": 260,
       "sha256": "fa12c1729b37093874c00677ac82302987e7c1df5f7630c60b19746975dced7c"
     },
     {
-      "name": "CoreRegion_00127228",
+      "name": "UpdateUnitSlide",
       "rom_offset": 1208872,
       "original_bytes": 342,
       "sha256": "135b774cb85308ee598e2f07e5238b0dbbe2bc8bd9335ca5275c2fbf9d9e8a17"
     },
     {
-      "name": "CoreRegion_00127380",
+      "name": "GetWalkPicture",
       "rom_offset": 1209216,
       "original_bytes": 216,
       "sha256": "3b18ae0c2bcbfd04f152e634fdaea66059670f62c41edfee8b28d3b67fee6ca5"
     },
     {
-      "name": "CoreRegion_00127458",
+      "name": "BeginUnitWalk",
       "rom_offset": 1209432,
       "original_bytes": 314,
       "sha256": "c8d47ef776f97a660c229e3e434970f94e2faeaebcaf5f127a56a10419eda0d3"
     },
     {
-      "name": "CoreRegion_00127594",
+      "name": "StepUnitWalk",
       "rom_offset": 1209748,
       "original_bytes": 322,
       "sha256": "12bbb5a81d5d966d5a155b26b0902f8a803c95ac4f855fbb98b53411d8ba262d"
     },
     {
-      "name": "CoreRegion_001276D8",
+      "name": "StepUnitWalkJump",
       "rom_offset": 1210072,
       "original_bytes": 240,
       "sha256": "5c1b9cf1d94d0c38b4525bc9323abc668a1510acdb90da9343bcdf7bc2e89cb0"
     },
     {
-      "name": "CoreRegion_001277C8",
+      "name": "BeginUnitWalkJump",
       "rom_offset": 1210312,
       "original_bytes": 456,
       "sha256": "b5c243743efd9870fd71d0b259367d6644686d2e1e55d44d44cb2b62c2baa4d6"
     },
     {
-      "name": "func_08127990",
+      "name": "UpdateUnitWalk",
       "rom_offset": 1210768,
       "original_bytes": 138,
       "sha256": "31b74e3955a1b522f932822f6fac36f75978ff1713d9a1aecdd32ef9e35f1761"
     },
     {
-      "name": "CoreRegion_00127A1C",
+      "name": "UpdateUnitRaise",
       "rom_offset": 1210908,
       "original_bytes": 218,
       "sha256": "e4e1fb30ced3412b5972273f6ea0c8cfdd8ebf196f624b301682e72d631ee044"
     },
     {
-      "name": "Remaining38_00127AF8",
+      "name": "StartFollowPath",
       "rom_offset": 1211128,
       "original_bytes": 72,
       "sha256": "66b33cc79dc733042811c81f8caa9bab161a354a7b06cba286b38e93ae894ade"
     },
     {
-      "name": "Scene51_00127B40",
+      "name": "StartFollowStoredPath",
       "rom_offset": 1211200,
       "original_bytes": 64,
       "sha256": "e68ba095fd3d09e4a829d116b63e387e07de4918753e50e2017cc18a00ace0ca"
     },
     {
-      "name": "Scene51_00127B80",
+      "name": "StartUnitSlide",
       "rom_offset": 1211264,
       "original_bytes": 68,
       "sha256": "35e85658e67baf7439b9bb42ab659b23c245b0577aba6bf1cfc21826091d2053"
     },
     {
-      "name": "Remaining38_00127BC4",
+      "name": "StartUnitWalkAtSpeed",
       "rom_offset": 1211332,
       "original_bytes": 76,
       "sha256": "1461c38142798abe03f0fb95a02a1f086f720de6f1d912b90b52f209893f97e9"
     },
     {
-      "name": "Remaining38_00127C10",
+      "name": "StartUnitWalkInFrames",
       "rom_offset": 1211408,
       "original_bytes": 68,
       "sha256": "040f5731f8068c10d5a96d1ea63c7723b344e336bfe4f104695932ecac32d2d5"
     },
     {
-      "name": "Remaining38_00127C54",
+      "name": "StartUnitRaise",
       "rom_offset": 1211476,
       "original_bytes": 64,
       "sha256": "784a531542556e61f373e5a5430175e9531a987679efb3f9ff86e2660f29250e"
     },
     {
-      "name": "func_08127C94",
+      "name": "StepJumpCurve",
       "rom_offset": 1211540,
       "original_bytes": 120,
       "sha256": "9588adb6bb3f7c8a433d35eb2e67962cbe3159d6a43fee6d4b5b88f97930521b"
     },
     {
-      "name": "func_08127D0C",
+      "name": "UpdateSceneVolumeFade",
       "rom_offset": 1211660,
       "original_bytes": 768,
       "sha256": "f03c50aff5ce3183e23bbe9ad2f578e17137a2fb9641b466a3346b6021d3046d"
     },
     {
-      "name": "Remaining38_0012800C",
+      "name": "StartSceneVolumeFade",
       "rom_offset": 1212428,
       "original_bytes": 48,
       "sha256": "0300418e161e5524859716ab5f505cf3e8bc55f43b875d0d4002f8501c5ca5a2"
     },
     {
-      "name": "CoreRegion_0012803C",
+      "name": "UpdateMissionTitle",
       "rom_offset": 1212476,
       "original_bytes": 1694,
       "sha256": "d642873042737ec50f64f15a6dd65bfd305eaa7c2eef53e31383aadae3f33b40"
     },
     {
-      "name": "Scene51_001286DC",
+      "name": "StartMissionTitle",
       "rom_offset": 1214172,
       "original_bytes": 44,
       "sha256": "cfe09d6e5d9862fc313f3cde10edcfa6a92b78c92dc1ff0fd625ccacfae67684"
     },
     {
-      "name": "CoreRegion_00128708",
+      "name": "StepCameraGlide",
       "rom_offset": 1214216,
       "original_bytes": 186,
       "sha256": "78b8277a8e868940e578504d8a6e65a063f70dab36fc9a5153112eb1ab6ab565"
     },
     {
-      "name": "CoreRegion_001287C4",
+      "name": "UpdateCameraGlide",
       "rom_offset": 1214404,
       "original_bytes": 212,
       "sha256": "1c660b8f9a5630730c88a4f094af6e8f77e7e13df4e2716fef785f142ebb9375"
     },
     {
-      "name": "Remaining38_00128898",
+      "name": "StartCameraGlide",
       "rom_offset": 1214616,
       "original_bytes": 48,
       "sha256": "8ba1d156480360700a2859b0d24221da7215180b7ff00da654fcb5dc3c0cbfd9"
@@ -28737,331 +28737,331 @@
       "sha256": "85bb5a155443e358ba0ab52b7cac6028a82a74c3435d2cf3729d7efa7b77ad10"
     },
     {
-      "name": "CoreRegion_0012A084",
+      "name": "UpdateNameEntry",
       "rom_offset": 1220740,
       "original_bytes": 956,
       "sha256": "2fa3c8270d25b3cbb58521a4b4c5d2f8ff27bd4a43b040bbede8bedeea582ff4"
     },
     {
-      "name": "CoreRegion_0012A440",
+      "name": "DrawNameEntry",
       "rom_offset": 1221696,
       "original_bytes": 236,
       "sha256": "7631340f47a70d5b8b704bcb8a9f36d84aedba37b30b07e6d61cfc60855ad50e"
     },
     {
-      "name": "CoreRegion_0012A52C",
+      "name": "DrawNameEntryBehindQuestion",
       "rom_offset": 1221932,
       "original_bytes": 144,
       "sha256": "a2f8a2697d8ae9e771bfa923978fc55587b97cb6ab225f46c163d108c28d79d3"
     },
     {
-      "name": "CoreRegion_0012A5BC",
+      "name": "UpdateNameQuestion",
       "rom_offset": 1222076,
       "original_bytes": 602,
       "sha256": "b950cfbac63a18502258cff955c133b95876214158874a7912cb089fafc4866c"
     },
     {
-      "name": "IsSamePaddedName",
+      "name": "IsName",
       "rom_offset": 1222680,
       "original_bytes": 94,
       "sha256": "d86fe2c49e7482be608170553233104929ba5f21a84bc45ebb67960c50ae7cf4"
     },
     {
-      "name": "CopyNormalizedEditedName",
+      "name": "StoreEnteredName",
       "rom_offset": 1222776,
       "original_bytes": 164,
       "sha256": "f6baf2666a38dce0a7d0255884fdce79d79207a1628c9e1ac8aafe7705b1fd16"
     },
     {
-      "name": "CoreRegion_0012A91C",
+      "name": "MoveNameCursor",
       "rom_offset": 1222940,
       "original_bytes": 428,
       "sha256": "89c92eda0d9285366f42ea9c55c5da7ac925fe7bdb26b9d02d635baa9ace8fa8"
     },
     {
-      "name": "ParityUpstream_0812AAC8",
+      "name": "TypeNameLetter",
       "rom_offset": 1223368,
       "original_bytes": 320,
       "sha256": "b7f886b9039b93e3fafaa11dfa66be1c4153e7a54c5877d28b015859649433eb"
     },
     {
-      "name": "CoreRegion_0012AC08",
+      "name": "ChangeNameKeyboard",
       "rom_offset": 1223688,
       "original_bytes": 268,
       "sha256": "feb5406dcc31d3a8628cc1c83b3182b30a25c6eac85142b478d61ca43289bd56"
     },
     {
-      "name": "CoreRegion_0012AD14",
+      "name": "LoadNameKeyboard",
       "rom_offset": 1223956,
       "original_bytes": 200,
       "sha256": "a6fd27010f61f81a7a6fe3148b33473aa5e0ea1d2d7668cebe6998272cde90a4"
     },
     {
-      "name": "CoreRegion_0012ADDC",
+      "name": "DrawName",
       "rom_offset": 1224156,
       "original_bytes": 176,
       "sha256": "439bd3e92c2dfc92e625de0a9935b9ede68499266d5efea96e2d736a67784490"
     },
     {
-      "name": "CoreRegion_0012AE8C",
+      "name": "RefreshName",
       "rom_offset": 1224332,
       "original_bytes": 144,
       "sha256": "c211deaccccfb8292ce06227547d3b665284545cca4aafa65f0a69dfe9a0049a"
     },
     {
-      "name": "func_0812AF1C",
+      "name": "SlideInNameEntry",
       "rom_offset": 1224476,
       "original_bytes": 376,
       "sha256": "b69dc5a09e330811f3deab815c67a8ed2921de2940b6a14dc45c4c5239e6ea9a"
     },
     {
-      "name": "func_0812B094",
+      "name": "SlideOutNameEntry",
       "rom_offset": 1224852,
       "original_bytes": 240,
       "sha256": "b3c42abaca9f0bffb9f120e3538161b61bbb92bc5c5f479443c01c6aa40e95d2"
     },
     {
-      "name": "CoreRegion_0012B184",
+      "name": "MeasureName",
       "rom_offset": 1225092,
       "original_bytes": 132,
       "sha256": "619f46be0b51c62cc7fc6926364c651fc0d0aedeb8d1e729eabc4e64f21b70f5"
     },
     {
-      "name": "Remaining38_0012B208",
+      "name": "StartPlayerNameEntry",
       "rom_offset": 1225224,
       "original_bytes": 40,
       "sha256": "4f965de15e837665d85d0604f9a76ea84ad1081aaa089a0045dd61e5815f63f6"
     },
     {
-      "name": "Remaining38_0012B230",
+      "name": "StartClanNameEntry",
       "rom_offset": 1225264,
       "original_bytes": 40,
       "sha256": "d493edcf864ebc656ffb3a2d88977d4d5994af8090d512ec418e2aacdeb6fe7d"
     },
     {
-      "name": "CoreRegion_0012B258",
+      "name": "LoadNameEntryGraphics",
       "rom_offset": 1225304,
       "original_bytes": 148,
       "sha256": "23556a178ed3891d80758f404126868bccde90a33e9fbcfc334d631ff40dc2cf"
     },
     {
-      "name": "CoreRegion_0012B2EC",
+      "name": "LoadNameEntryPortrait",
       "rom_offset": 1225452,
       "original_bytes": 84,
       "sha256": "3a876a2a1f79e938a24ce5ee3a37b73a20d32f6cf63ff55ed96cdd37efb78c83"
     },
     {
-      "name": "CoreRegion_0012B340",
+      "name": "SetUpNameEntryLayers",
       "rom_offset": 1225536,
       "original_bytes": 68,
       "sha256": "7151cfc70fec5d587efe669b1aef0e89d490c8efa7c4df74bcfdc9f73384b08f"
     },
     {
-      "name": "CoreRegion_0012B384",
+      "name": "EaseOut",
       "rom_offset": 1225604,
       "original_bytes": 72,
       "sha256": "10d9c67197628e84dbf066dc38e9b5491b086b6d191e36f85461b60446aa1de2"
     },
     {
-      "name": "CoreRegion_0012B3CC",
+      "name": "EaseIn",
       "rom_offset": 1225676,
       "original_bytes": 78,
       "sha256": "e7f380e3841e0151ca4d765f2aed3d17d7181d7139294397ecacffecec57ab3e"
     },
     {
-      "name": "func_0812B41C",
+      "name": "CopyKeyboardTitle",
       "rom_offset": 1225756,
       "original_bytes": 48,
       "sha256": "21004575c850b8ab4b7ff88b698737160e39ec2d727d0bdc421612dfddfe0370"
     },
     {
-      "name": "func_0812B44C",
+      "name": "CopyKeyboardLetters",
       "rom_offset": 1225804,
       "original_bytes": 28,
       "sha256": "2a418372663ded4db29b759f99f8fd092c37d20e6b1f2dda0a261f51b4197f3e"
     },
     {
-      "name": "func_0812B468",
+      "name": "DrawNameKeyboard",
       "rom_offset": 1225832,
       "original_bytes": 120,
       "sha256": "dcb5574e6a41d2f89bde90623bae409efbe8b0f281a10633be2dd2484670c58c"
     },
     {
-      "name": "sub_0812B4E0",
+      "name": "TakeNameEntryTransfer",
       "rom_offset": 1225952,
       "original_bytes": 34,
       "sha256": "42c3b3641999a127e69055dc92a55bfb28ff31e163802cff2cf5ba43ff0cd2e6"
     },
     {
-      "name": "CoreRegion_0012B504",
+      "name": "DrawNameCaret",
       "rom_offset": 1225988,
       "original_bytes": 52,
       "sha256": "3fea95adc016265e2ba9a52f1b5ad497805d29f54468bddd394fbbcddb13ac2d"
     },
     {
-      "name": "ReadNameKeyboardToken",
+      "name": "GetKeyboardLetter",
       "rom_offset": 1226040,
       "original_bytes": 54,
       "sha256": "018cabbc158c8ade104b7d22e9000d5020b620ed8ea210b125aed5484ac3bbbe"
     },
     {
-      "name": "IsNameBufferBlank",
+      "name": "IsNameBlank",
       "rom_offset": 1226096,
       "original_bytes": 42,
       "sha256": "f77746af0e38e6e374cc6c99cc86749f2c816d2e08141199dfb5536f6fad26f7"
     },
     {
-      "name": "CoreRegion_0012B59C",
+      "name": "PadName",
       "rom_offset": 1226140,
       "original_bytes": 56,
       "sha256": "f16dbb7240dfca8af521dc5520b9091b5bcfd421d573289b241577f84391f33a"
     },
     {
-      "name": "CountNameTextTokens",
+      "name": "CountNameLetters",
       "rom_offset": 1226196,
       "original_bytes": 34,
       "sha256": "682aff15b14d4aa2a5d86bad814b405f604cfb0131ab1b5b69786ec1a45413c2"
     },
     {
-      "name": "CoreRegion_0012B5F8",
+      "name": "UpdateGateOpening",
       "rom_offset": 1226232,
       "original_bytes": 472,
       "sha256": "3da25af226562af7e7c4a1a588fcac242f420cce5609cda3cb0af73355d9114d"
     },
     {
-      "name": "Remaining38_0012B7D0",
+      "name": "StartGateOpening",
       "rom_offset": 1226704,
       "original_bytes": 32,
       "sha256": "b6b45d25ab9a3f81e597c71e331c5723b628f7e17ca7580457d9eab12f3f4588"
     },
     {
-      "name": "CoreRegion_0012B7F0",
+      "name": "UpdateUnitWarp",
       "rom_offset": 1226736,
       "original_bytes": 400,
       "sha256": "c7eb073982b055a2f10ddb9388856cd1dee11b3821ae304bbad807a44ee3b2af"
     },
     {
-      "name": "CoreRegion_0012B980",
+      "name": "UpdateLostUnits",
       "rom_offset": 1227136,
       "original_bytes": 134,
       "sha256": "5163bcee92c4c7f28fb3f5838d75f1c319fa48c6a52a1f2e3e23c781b5381ba8"
     },
     {
-      "name": "CoreRegion_0012BA08",
+      "name": "UpdateJudgeArrival",
       "rom_offset": 1227272,
       "original_bytes": 732,
       "sha256": "706baacbecf84d54ea61bf8aaa13faa84c5f92997c5c21065d5232d83cf5c12f"
     },
     {
-      "name": "Remaining38_0012BCE4",
+      "name": "StartUnitWarp",
       "rom_offset": 1228004,
       "original_bytes": 40,
       "sha256": "8dddeaf62f1a172e524643f75aad3cba2d1db19a4fdf05fbac2314093acf6234"
     },
     {
-      "name": "Remaining38_0012BD0C",
+      "name": "StartLostUnits",
       "rom_offset": 1228044,
       "original_bytes": 32,
       "sha256": "e7f26710170476c2758ff4a3ec8b2c809990d14501618e7ee2b8fc93bfd0f8a2"
     },
     {
-      "name": "Remaining38_0012BD2C",
+      "name": "StartJudgeArrival",
       "rom_offset": 1228076,
       "original_bytes": 32,
       "sha256": "f511d534fc879d8f91f2b086d56809cc929b23cb12342ab2bb3fd4f6af4cafce"
     },
     {
-      "name": "CoreRegion_0012BD4C",
+      "name": "UpdateScenePicture",
       "rom_offset": 1228108,
       "original_bytes": 740,
       "sha256": "64de233eaeb490c50cb53e1ddc6188654e27575625a6e1403d3fbcf2d5294f46"
     },
     {
-      "name": "CoreRegion_0012C030",
+      "name": "DetachMission",
       "rom_offset": 1228848,
       "original_bytes": 320,
       "sha256": "8821c4106387384a156b9e0f280cc335bb1e4ea5fce5f6fe045f09d2635787db"
     },
     {
-      "name": "CoreRegion_0012C170",
+      "name": "PrepareSaveAfterEnding",
       "rom_offset": 1229168,
       "original_bytes": 328,
       "sha256": "e13b76cdf88cffeea3b5e3031caf13f10a3c440717f0cd57898bd22582de800d"
     },
     {
-      "name": "CoreRegion_0012C2B8",
+      "name": "UpdateEndOfGame",
       "rom_offset": 1229496,
       "original_bytes": 556,
       "sha256": "28c41c9932b4580ce10477c20d3034f1d33018e11ba10ecdbbd4047c1ad1c063"
     },
     {
-      "name": "Remaining38_0012C4E4",
+      "name": "StartScenePicture",
       "rom_offset": 1230052,
       "original_bytes": 44,
       "sha256": "c5419a4143918165c15784da985dcf7b1481d24fe6effc93dea47a59ff6d293c"
     },
     {
-      "name": "Remaining38_0012C510",
+      "name": "StartEndOfGame",
       "rom_offset": 1230096,
       "original_bytes": 32,
       "sha256": "6f842141d1e8f591c071d23fce0546ff3b04de10b8a799e892db7eb218fb6c1e"
     },
     {
-      "name": "func_0812C530",
+      "name": "FindTakenMission",
       "rom_offset": 1230128,
       "original_bytes": 58,
       "sha256": "e4d14a2f52e49152fd36915cf722d3b8736450b2691c85a80778e19e785e75b2"
     },
     {
-      "name": "CoreRegion_0012C56C",
+      "name": "CanEvade",
       "rom_offset": 1230188,
       "original_bytes": 94,
       "sha256": "e3e0fe4b6258819226ef8c4e04c230358a01e9bb5af13b48d18317384349de38"
     },
     {
-      "name": "CoreRegion_0012C5CC",
+      "name": "AvoidsByReaction",
       "rom_offset": 1230284,
       "original_bytes": 66,
       "sha256": "40c81de3281a55987c43eacd56c0a653f1695eb4d6dad2e67e272a2f644d49fa"
     },
     {
-      "name": "CoreRegion_0012C610",
+      "name": "GetEvasionCutBySupport",
       "rom_offset": 1230352,
       "original_bytes": 36,
       "sha256": "54fdf11d5c8ebba0f0f0c83744ce9b3e188cc138a11b3726f8155ea0b5bf1b7c"
     },
     {
-      "name": "CoreRegion_0012C634",
+      "name": "GetStatusEvasion",
       "rom_offset": 1230388,
       "original_bytes": 58,
       "sha256": "2804ef5dfc87a05b7ca2d4ba833232816b26459899f2f09522db270a50053f09"
     },
     {
-      "name": "CoreRegion_0012C670",
+      "name": "LimitEvasion",
       "rom_offset": 1230448,
       "original_bytes": 20,
       "sha256": "6ca8e57f3ecbd568e7abf77be0d9e350998fc298b6fa22c35837f34bb88363e9"
     },
     {
-      "name": "CoreRegion_0012C684",
+      "name": "IsInQuarter",
       "rom_offset": 1230468,
       "original_bytes": 122,
       "sha256": "c0a0fb1ff403aa772b8f8b6842938bee331885d6a83019e7855c578375237075"
     },
     {
-      "name": "CoreRegion_0012C700",
+      "name": "GetAttackSide",
       "rom_offset": 1230592,
       "original_bytes": 184,
       "sha256": "151d9b171a0c95cbacb13c673c69dc0d8f5333950d17eb1cbb3e532c53b836fd"
     },
     {
-      "name": "CoreRegion_0012C7B8",
+      "name": "GetEvasion",
       "rom_offset": 1230776,
       "original_bytes": 58,
       "sha256": "8635c9054e93a7ddb27b82ab4b922f260ceba247e08acdaed0d543db3e0fdb9a"
     },
     {
-      "name": "CoreRegion_0012C7F4",
+      "name": "GetPhysicalHitChance",
       "rom_offset": 1230836,
       "original_bytes": 232,
       "sha256": "bb2454bbeccd62042b1108cf0d8fc49bdc5c65ad31e8939b144eae75891a702b"
@@ -33645,8 +33645,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "c7d7fa2bcf4a7e8c7770d0ff3c9025a363dc10983dbff1c1a6a2b42da7acec18",
-  "function_table_sha256": "e1c8e35f1002a03f8aeddecc58a27c2c9439c25706d0a4c9573bc6ba50c128d7",
+  "module_set_sha256": "85e420e303da6b7381dd5a34fee1c4bd8eddf81ee1556e1bba9984bb6b433a11",
+  "function_table_sha256": "b4456e4569da257aba114ac7458a2ff050bcb942f62c4514962e16ea246ee6ec",
   "function_range_count": 5893,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

@@ -1,3 +1,4 @@
+/* 0x08009920 SetCursorSpeed */
 #include "engine/keys.h"
 
 void SetCursorSpeed(u8 speed)

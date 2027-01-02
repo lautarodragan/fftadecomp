@@ -14,9 +14,5 @@
 .thumb_set func_0802292C, 0x0802292d
 .global func_080231C0
 .thumb_set func_080231C0, 0x080231c1
-.global func_08121B64
-.thumb_set func_08121B64, 0x08121b65
-.global func_08121B78
-.thumb_set func_08121B78, 0x08121b79
 .global func_0814224C
 .thumb_set func_0814224C, 0x0814224d

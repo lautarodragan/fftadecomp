@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Record {u8 unknown0[48];u32 flags;};
-extern void *AllocateWorkspace(u32);
-extern void FreeWorkspace(void *);
+extern void *AllocateForAnimation(u32);
+extern void FreeForAnimation(void *);
 extern u32 CollectRecords(u8,struct Record **,u32);
 void RemainingBand43_000DBED4(u8 selector,u8 mode,struct Record *exclude,u32 parameter)
 {
-    struct Record **records=AllocateWorkspace(96);
+    struct Record **records=AllocateForAnimation(96);
     u8 count=CollectRecords(selector,records,parameter);
     u8 index;
     for(index=0;index<count;index++) {
@@ -16,5 +16,5 @@ void RemainingBand43_000DBED4(u8 selector,u8 mode,struct Record *exclude,u32 par
         if(mode)record->flags &= ~1u;
         else record->flags |= 1;
     }
-    FreeWorkspace(records);
+    FreeForAnimation(records);
 }

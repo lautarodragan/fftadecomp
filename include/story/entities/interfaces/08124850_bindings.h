@@ -30,5 +30,5 @@ extern u32 EntityHelper_0801CC18(u32,u32);
 extern void (*const gClearMemory)(void *,u32);
 extern void (*gCopyRecordMemory)(void *,const void *,u32);
 void UpdateSceneEntityActions_081247B4(u32);
-void FilterSceneEntitiesForTransition_08124850(u8);
+void EndTeamStance(u8);
 #endif

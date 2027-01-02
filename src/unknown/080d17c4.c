@@ -65,7 +65,7 @@ extern ItemListState g_state_02000000;
 extern const ItemMetadata g_table_0855AE4C[];
 extern void (*gClearBytes[])(void *, u32);
 extern u8 func_080C9540(u16 bitIndex);
-extern u32 func_0800A5D4(u8 enabled);
+extern u32 RunBattleEventsAtArrival(u8 enabled);
 
 /* An inlined copy of func_080D2FB8 (src/080D2FB8.c). */
 static inline u32 inlined_080D2FB8(u16 id)
@@ -110,7 +110,7 @@ u32 func_080D17C4(u32 filter, u8 selection, u8 *kind_out)
         }
     }
     flag = func_080C9540(0x36);
-    if (func_0800A5D4(1) != 0) {
+    if (RunBattleEventsAtArrival(1) != 0) {
         *kind_out = 1;
         for (cursor = g_state_02000000.head; cursor != 0; cursor = cursor->next) {
             item = cursor->item;

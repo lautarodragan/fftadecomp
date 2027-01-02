@@ -20,7 +20,7 @@ extern const u16 BackgroundFormatFlags[] __asm__("data_08149AA0");
 extern const BackgroundPriorityTableView BackgroundPriorityValues __asm__("data_08149AA4");
 
 extern void *memcpy(void *destination, const void *source, u32 bytes);
-extern void InitializeBackgroundMapRecordNarrowArgsView(u32 screen_address, u16 format_index, u32 size_bits, u8 record_index, u32 record_field14) __asm__("func_0800AFAC");
+extern void SetUpAnimationLayer(u32 screen_address, u16 format_index, u32 size_bits, u8 record_index, u32 record_field14);
 extern void AssignBackgroundRecordLayerWideEnableView(u8 record_index, u32 enable, u8 background_layer) __asm__("func_0800BC90");
 extern void SetBackgroundRecordFlag8WideEnableView(u8 record_index, u32 enable) __asm__("func_0800BCE0");
 extern void SetBackgroundRecordFlag20WideEnableView(u8 record_index, u32 enable) __asm__("func_0800BD24");
@@ -51,7 +51,7 @@ void ConfigureBackgroundRecordAndLayer(u8 record_index, u8 background_layer, u16
     memcpy(format_flags, BackgroundFormatFlags, sizeof(format_flags));
     priority_values = BackgroundPriorityValues;
 
-    InitializeBackgroundMapRecordNarrowArgsView(record_screen_addresses.values[record_index], format_index, 0, record_index, record_field14_values.values[format_index]);
+    SetUpAnimationLayer(record_screen_addresses.values[record_index], format_index, 0, record_index, record_field14_values.values[format_index]);
     AssignBackgroundRecordLayerWideEnableView(record_index, 1, background_layer);
     SetBackgroundRecordPosition(record_index, (s16)x, (s16)y);
     SetBackgroundRecordFlag8WideEnableView(record_index, 1);

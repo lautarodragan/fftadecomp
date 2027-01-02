@@ -12,9 +12,9 @@ struct ResourceTable0800C0AC {
     u8 kind;
 };
 
-extern void func_0800ACA8(const struct ResourceTable0800C0AC *table, s16 index,
+extern void GetLayerStep(const struct ResourceTable0800C0AC *table, s16 index,
                         u16 *first, u16 *second, u16 *third, u16 *fourth);
-extern void func_0800ADD8(const struct ResourceTable0800C0AC *table, u16 index,
+extern void GetLayerPicture(const struct ResourceTable0800C0AC *table, u16 index,
                         u32 *offset, u16 *first, u16 *second,
                         u16 *third, u16 *fourth);
 
@@ -25,8 +25,8 @@ static inline void frame_displacement(const struct ResourceTable0800C0AC *table,
     u16 current_x, current_y;
     u16 origin_x, origin_y;
 
-    func_0800ACA8(table, -1, &entry, 0, &current_x, &current_y);
-    func_0800ADD8(table, entry & 0x3FFF, 0, 0, 0, &origin_x, &origin_y);
+    GetLayerStep(table, -1, &entry, 0, &current_x, &current_y);
+    GetLayerPicture(table, entry & 0x3FFF, 0, 0, 0, &origin_x, &origin_y);
     *x = current_x - origin_x;
     *y = current_y - origin_y;
 }

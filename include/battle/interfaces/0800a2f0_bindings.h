@@ -16,5 +16,5 @@ struct CurrentScriptUnit {
 };
 typedef char UnitValuePcOffset[((u32)&((struct NestedUnitValueContext *)0)->script_pc == 2) ? 1 : -1];
 typedef char UnitValueCommandSize[(sizeof(struct NestedUnitValueCommand) == 5) ? 1 : -1];
-extern u8 *ResolveScriptUnit(u8 selector);
+extern u8 *FindSceneUnit(u8 selector);
 extern struct CurrentScriptUnit *GetContentContextPointerAt4(void);

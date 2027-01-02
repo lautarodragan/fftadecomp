@@ -16,6 +16,6 @@ extern u32 ReadSceneRestoreFlag(u32 flag);
 extern void UpdateCurrentContentFlag(u32 enabled);
 extern void RefreshSceneRestoreDisplay(void);
 extern void CompactSavedUnitRoster(void);
-extern void EnsureSceneRestoreActor(void);
+extern void CreateSceneWalkers(void);
 
 #endif

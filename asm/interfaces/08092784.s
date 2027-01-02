@@ -148,5 +148,3 @@
 .thumb_set func_080C7668, 0x080c7669
 .global func_080C76C4
 .thumb_set func_080C76C4, 0x080c76c5
-.global func_081219F4
-.thumb_set func_081219F4, 0x081219f5

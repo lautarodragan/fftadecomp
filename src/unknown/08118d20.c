@@ -43,11 +43,11 @@ extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
 extern void SelectActorFlag256(void *,u8);
 extern const u16 *GetDefinitionValues(void);
-extern u16 *AllocateSequenceBuffer(u32);
+extern u16 *AllocateForAnimation(u32);
 extern void DarkenColors(const u16 *,u16 *,u16,u8);
 extern struct RangeRequestNode *FadePaletteToColors(u32,u32,u32,const u16 *);
 extern struct RangeRequestNode *FreeFinishedPaletteEffect(struct RangeRequestNode *);
-extern void FreeSequenceBuffer(void *);
+extern void FreeForAnimation(void *);
 extern void *GetDefinitionTarget(void *,u8);
 extern void *ReadOptionalTargetObject(void *);
 extern u32 SelectObjectViewport(void *);
@@ -152,7 +152,7 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
         u16 *saved;
         SelectActorFlag256(work->record,0);
         source=GetDefinitionValues();
-        saved=AllocateSequenceBuffer(192);
+        saved=AllocateForAnimation(192);
         work->saved_values=saved;
         DarkenColors(source,saved,95,8);
         work->range=FadePaletteToColors(1,95,30,work->saved_values);
@@ -162,7 +162,7 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
     case 266:
         work->range=FreeFinishedPaletteEffect(work->range);
         if(work->range!=0) break;
-        FreeSequenceBuffer(work->saved_values);
+        FreeForAnimation(work->saved_values);
         work->delay=1;
         ++event->phase;
         break;

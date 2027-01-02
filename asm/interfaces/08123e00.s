@@ -10,8 +10,6 @@
 .thumb_set ClearSceneObject, 0x08024759
 .global CollectionSceneCallback
 .thumb_set CollectionSceneCallback, 0x0805873d
-.global EnsureSceneRuntimeObject
-.thumb_set EnsureSceneRuntimeObject, 0x08121bf5
 .global InitializeSceneObject
 .thumb_set InitializeSceneObject, 0x08024abd
 .global MissionSceneCallback
@@ -22,8 +20,6 @@
 .thumb_set ReadSceneGameFlag, 0x080c9541
 .global ResetSceneUnits
 .thumb_set ResetSceneUnits, 0x08096ba1
-.global RestorePreviousSceneMode
-.thumb_set RestorePreviousSceneMode, 0x08123d51
 .global SaveSceneCallback
 .thumb_set SaveSceneCallback, 0x08068ae1
 .global SceneAuxiliaryCallback

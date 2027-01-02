@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global AllocateSequenceBuffer
-.thumb_set AllocateSequenceBuffer, 0x0800a655
 .global CleanupDefinitionInputs
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global CreateNestedRecordTask
@@ -14,8 +12,6 @@
 .thumb_set CreateSequenceStage, 0x080dfd8d
 .global CreateTargetMotion
 .thumb_set CreateTargetMotion, 0x080dcfe5
-.global FreeSequenceBuffer
-.thumb_set FreeSequenceBuffer, 0x0800a669
 .global GetActorNestedRecord
 .thumb_set GetActorNestedRecord, 0x080dd47d
 .global GetDefinitionTarget

@@ -1,0 +1,10 @@
+/* 0x08121BE8 GetSceneWalkers */
+typedef unsigned char u8;
+typedef unsigned int u32;
+struct SceneOwnerWorkView { u8 prefix[84]; void *work; };
+typedef char WorkOffset[(u32)&(((struct SceneOwnerWorkView *)0)->work)==84?1:-1];
+extern struct SceneOwnerWorkView *gStoryScene;
+void *GetSceneWalkers(void)
+{
+    return gStoryScene->work;
+}

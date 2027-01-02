@@ -9,10 +9,10 @@
 
 struct ResourceTable0800C15C;
 
-extern u32 func_0800AEA0(const struct ResourceTable0800C15C *table);
-extern void func_0800ACA8(const struct ResourceTable0800C15C *table, s16 index,
+extern u32 GetLayerStepNumber(const struct ResourceTable0800C15C *table);
+extern void GetLayerStep(const struct ResourceTable0800C15C *table, s16 index,
                         u16 *first, u16 *second, u16 *third, u16 *fourth);
-extern void func_0800ADD8(const struct ResourceTable0800C15C *table, u16 index,
+extern void GetLayerPicture(const struct ResourceTable0800C15C *table, u16 index,
                         u32 *offset, u16 *first, u16 *second,
                         u16 *third, u16 *fourth);
 
@@ -21,8 +21,8 @@ void func_0800C15C(const struct ResourceTable0800C15C *table,
                    u16 *first, u16 *second)
 {
     u16 entry;
-    u8 index = func_0800AEA0(table);
+    u8 index = GetLayerStepNumber(table);
 
-    func_0800ACA8(table, index, &entry, 0, 0, 0);
-    func_0800ADD8(table, entry & 0x3FFF, 0, first, second, 0, 0);
+    GetLayerStep(table, index, &entry, 0, 0, 0);
+    GetLayerPicture(table, entry & 0x3FFF, 0, first, second, 0, 0);
 }
