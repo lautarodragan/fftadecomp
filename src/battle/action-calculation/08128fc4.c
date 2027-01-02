@@ -36,15 +36,15 @@ typedef struct {
 typedef struct {
     u8 unknown_00;
     u8 unknown_01_0 : 4;
-    u8 effect_kind : 4;
-    u8 variant_index : 3;
+    u8 sentence : 4;
+    u8 severity : 3;
     u8 unknown_02_3 : 5;
 } __attribute__((packed)) UnitEventKey;
 
 typedef struct {
     u8 unknown_00[8];
     UnitEventUnitView *unit;
-    UnitEventKey *event_key;
+    UnitEventKey *violation;
     u8 unknown_10[0x3A8 - 0x10];
     u8 line[0];
 } UnitEventContext;
@@ -87,7 +87,7 @@ extern s32 SubtractInventoryQuantity(u16 identifier, u8 quantity) __asm__("func_
 extern void ReplaceUnitEquipmentSlot(UnitEventUnitView *unit, u16 entry, u8 slot) __asm__("func_080CAF78");
 extern u8 GetInventoryAvailableQuantity(u32 identifier) __asm__("func_080CB2B4");
 extern u8 ScanEquipmentMask81(void *object, u8 enabled) __asm__("func_080CB54C");
-extern u8 CountPendingHalfwordRecords(void) __asm__("func_080CCA80");
+extern u8 CountLawCards(void);
 extern u32 GetAbilityProperty(u16 ability_id, u8 selector) __asm__("func_080CCD50");
 extern u8 UnitHasEquippedAbilityGrant(const UnitEventUnitView *unit, u8 value) __asm__("func_080CD1FC");
 extern const UnitEventAbilityEntry *GetAbilityListEntry(u8 ability_list, u8 ability_index) __asm__("func_080CD480");
@@ -96,9 +96,9 @@ extern void SyncPairedAbilityState(UnitEventUnitView *unit, u8 ability_index) __
 extern void ClearMatchingAbilitySlot(UnitEventUnitView *unit, u8 value) __asm__("func_080CD654");
 extern void *AllocateSceneTaskBytes(u32 size) __asm__("func_08121B64");
 extern void ReleaseSceneTaskAllocation(u8 *object) __asm__("func_08121B78");
-extern u8 ApplyUnitValueReduction(UnitEventContext *state, u8 stat_selection) __asm__("func_08128C3C");
-extern void RemoveRandomPendingRecords(u8 count) __asm__("func_08128E40");
-extern const u8 *ConsumeSelectedUnitTemplateRecord(u8 mode) __asm__("func_08128EE0");
+extern u8 ReduceUnitStat(UnitEventContext *state, u8 stat_selection);
+extern void LoseRandomLawCards(u8 count);
+extern const u8 *LoseCapturedMonster(u8 mode);
 
 /* Draws one of the unit's abilities that holds AP (ability index 1 up), or 0 when none
  * does.  The ROM spills the draw to [sp, #0x10] and moves it into r5 only
@@ -159,19 +159,19 @@ static inline void RemoveEquipmentForUnitEvent(UnitEventUnitView *unit, u16 item
 }
 
 /* Complete [0x08128FC4, 0x0812949C): 1240 bytes, 486 instructions.
- * Applies one event effect to the unit, selected by the event_key's effect_kind, and writes
+ * Applies one event effect to the unit, selected by the violation's sentence, and writes
  * its message at state->line.  Returns 0, an item number tagged 0x1000 (the
  * caller draws its icon) or 0x2000 (gil). */
-u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state) __asm__("func_08128FC4");
-u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
+u16 CarryOutSentence(UnitEventContext *state);
+u16 CarryOutSentence(UnitEventContext *state)
 {
     UnitEventUnitView *unit = state->unit;
     u16 result = 0;
-    u8 variant_index = state->event_key->variant_index;
+    u8 severity = state->violation->severity;
     u8 *line = state->line;
     const u8 *text;
 
-    switch (state->event_key->effect_kind) {
+    switch (state->violation->sentence) {
     case UNIT_EVENT_REDUCE_UNIT_VALUE: {
         u8 stat = (s16)NextRandom15() % 7;
 
@@ -179,11 +179,11 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
         line += WriteNumericWidthPrefix(line, 5);
         *line++ = 0x81;
         *line++ = 0x0E;
-        WriteUnsignedNumberText(line, ApplyUnitValueReduction(state, stat));
+        WriteUnsignedNumberText(line, ReduceUnitStat(state, stat));
         break;
     }
     case UNIT_EVENT_CONSUME_UNIT_TEMPLATE:
-        CopyEncodedTextToBuffer(line, ConsumeSelectedUnitTemplateRecord(variant_index));
+        CopyEncodedTextToBuffer(line, LoseCapturedMonster(severity));
         break;
     case UNIT_EVENT_REMOVE_INVENTORY_ITEM: {
         const u16 *items;
@@ -193,10 +193,10 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
         s32 i;
         u16 item;
 
-        if (variant_index == 2) {
+        if (severity == 2) {
             count = 5;
             items = gUnitEventVariant2ItemChoices;
-        } else if (variant_index == 3) {
+        } else if (severity == 3) {
             items = gUnitEventVariant3ItemChoices;
             count = 3;
         } else {
@@ -219,11 +219,11 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
         break;
     }
     case UNIT_EVENT_REMOVE_PENDING_RECORDS:
-        if (CountPendingHalfwordRecords() == 0) {
+        if (CountLawCards() == 0) {
             text = gUnitEventMessagePointers[737];
         } else {
-            RemoveRandomPendingRecords(gUnitEventPendingRemovalCounts[variant_index]);
-            text = gUnitEventMessagePointers[variant_index + 0x2E2];
+            LoseRandomLawCards(gUnitEventPendingRemovalCounts[severity]);
+            text = gUnitEventMessagePointers[severity + 0x2E2];
         }
         CopyEncodedTextToBuffer(line, text);
         break;
@@ -238,7 +238,7 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
             u8 remaining_ap;
 
             text = gUnitEventMessagePointers[info->name];
-            if (variant_index == 0) {
+            if (severity == 0) {
                 remaining_ap = unit->abilities.ability_states[ability] & 0x7F;
                 if (remaining_ap < info->required_points / 2) {
                     if (remaining_ap & 1)
@@ -275,7 +275,7 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
             if (unit->equipment[i] != 0)
                 equipped[n++] = unit->equipment[i];
         }
-        if (variant_index == 3) {
+        if (severity == 3) {
             n = 1;
             picked = 0;
             text = gUnitEventMessagePointers[736];
@@ -295,10 +295,10 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
     case UNIT_EVENT_RAISE_SAVE_BYTE12: {
         u8 save_value = ReadSaveByte(12);
 
-        if (variant_index == 0) {
+        if (severity == 0) {
             if (save_value <= 1)
                 save_value = 1;
-        } else if (variant_index == 1) {
+        } else if (severity == 1) {
             if (save_value <= 2)
                 save_value = 2;
         } else {
@@ -316,7 +316,7 @@ u16 ApplyUnitEventEffectAndWriteMessage(UnitEventContext *state)
         break;
     }
     case UNIT_EVENT_REMOVE_GIL: {
-        u16 amount = 20000 / gUnitEventReductionDivisors[variant_index];
+        u16 amount = 20000 / gUnitEventReductionDivisors[severity];
 
         if (gUnitEventCurrency.gil <= amount)
             amount = gUnitEventCurrency.gil;

@@ -8,8 +8,8 @@
 .thumb_set RunInventorySelection, 0x0803ae81
 .global RunRemovalStaging
 .thumb_set RunRemovalStaging, 0x0803e3b5
-.global RunRequest39424
-.thumb_set RunRequest39424, 0x08039425
+.global UpdateLawListScreen
+.thumb_set UpdateLawListScreen, 0x08039425
 .global RunRequest3A07C
 .thumb_set RunRequest3A07C, 0x0803a07d
 .global RunRequest3BAE8

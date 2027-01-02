@@ -1,3 +1,4 @@
+/* 0x08128C3C ReduceUnitStat */
 /* Method-local interface declarations from the frozen build. */
 #include "jobs/unit_property_access.h"
 #include "ffta/unsigned_types.h"
@@ -48,7 +49,7 @@ extern s32 DivideSigned(s32, s32);
 /* Apply one source-selected unit reduction; the return is only its low byte.
  * Quotients wrap to 16 bits before signed zero/upper-limit comparisons.
  * Unit field roles beyond the paired current/maximum relation are provisional. */
-u8 ApplyUnitValueReduction(ReductionContext *context, u8 selection)
+u8 ReduceUnitStat(ReductionContext *context, u8 selection)
 {
     UnitValues *unit = context->unit;
     s16 amount = 0;

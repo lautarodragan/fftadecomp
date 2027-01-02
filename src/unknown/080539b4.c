@@ -30,7 +30,7 @@ typedef struct {
 } MenuState080539B4;
 
 extern u8 func_080CB99C(u16);
-extern u8 func_080CCA20(u16);
+extern u8 GetLawCardGrade(u16);
 extern void func_08054314(TileRun080539B4 *, void *, u8, u16, u32);
 extern void func_0802AB64(TileRun080539B4 *, u16, u16, u8, u8, u16, u8);
 extern void func_0802ACA0(u16 *, u16, u8, u8);
@@ -53,6 +53,6 @@ void func_080539B4(MenuState080539B4 *state, void *text, u16 entry)
                   state->run.count - 2, state->run.palette, 1);
     func_0802ACA0(&state->run.tiles[state->width * 3 + 4], 0x81, 13, 4);
     func_08029730(&state->run.tiles[state->width * 3 + 8], 1,
-                  func_080CCA20(entry));
+                  GetLawCardGrade(entry));
     func_0802AC14(state, state->run.tiles, state->x, state->y, state->height - 1);
 }

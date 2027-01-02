@@ -60,7 +60,7 @@ void func_08053E4C(ListState *state, void *context, u16 item,
 void func_08053568(u8 *count, u8 *total);
 void func_08053C74(Menu *menu, void *context, u8 first, u8 second,
                    u8 rebuild);
-u8 func_080CC218(u16 item);
+u8 GetLawCardTradeValue(u16 item);
 
 /* Complete target: [0x080530A0, 0x080531F0), 336 bytes. */
 void func_080530A0(u8 *command)
@@ -90,6 +90,6 @@ void func_080530A0(u8 *command)
     func_08053568(&count, &total);
     func_08053C74((Menu *)((u8 *)data_0200F428 + 0x1114),
                   (u8 *)data_0200F428 + 0x1A60, count, total, 0);
-    if (func_080CC218(g_state_02000000.item_types[data_0200F428->item_index]) <= total)
+    if (GetLawCardTradeValue(g_state_02000000.item_types[data_0200F428->item_index]) <= total)
         *command = 100;
 }

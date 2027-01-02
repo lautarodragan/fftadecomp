@@ -32,4 +32,4 @@ extern void SelectInitialProgressRegion(void);
 extern void ResetRegionRecords(void);
 extern void ClearMissionWorkingRecords(void);
 extern void ResetMissionRecordMode(void);
-extern void RefreshProgressionState(void);
+extern void UpdateLawSetAndDay(void);

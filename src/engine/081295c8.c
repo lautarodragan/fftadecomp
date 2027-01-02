@@ -88,7 +88,7 @@ extern ClearFunction g_callbacks_0836D4B8[];
 extern CopyFunction data_0836D4BC[];
 extern const u8 *const g_table_085567F0[];
 
-extern u32 func_08129D90(void *task, void *request, void *payload);
+extern u32 UpdateSentencedUnitPortrait(void *task, void *request, void *payload);
 extern void *func_08121B64(u32 size);
 extern void func_08121B78(void *allocation);
 extern void *func_08121B8C(TaskCallback callback, u16 payload_size,
@@ -97,13 +97,13 @@ extern void func_0801E458(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
 extern const void *func_080CBABC(u32 index);
 extern const void *func_080CBA84(u32 index);
-extern void func_081288C8(PanelState *state);
-extern void func_08128968(PanelState *state);
-extern u8 func_08128B4C(PanelState *state);
-extern u8 func_0812949C(PanelState *state);
-extern u8 func_0802DD58(void);
-extern Key *func_0802FF84(u8 index);
-extern void *func_0802DE10(Key *key);
+extern void LoadSentenceScreenGraphics(PanelState *state);
+extern void DrawSentencedUnit(PanelState *state);
+extern u8 StepSentenceTitle(PanelState *state);
+extern u8 ShowSentenceResult(PanelState *state);
+extern u8 CountSentences(void);
+extern Key *GetSentence(u8 index);
+extern void *FindSentencedUnit(Key *key);
 extern void func_08007620(Ramp *ramp, u16 first, u16 second, u16 target,
                           s16 duration);
 extern void func_080076F4(Ramp *ramp);
@@ -147,7 +147,7 @@ static inline void set_pose(PanelState *state, u16 pose)
 }
 
 /* Target [0x081295C8, 0x08129D90): 1992 bytes, 823 instructions. */
-u32 func_081295C8(void *task, TaskRequest *request, PanelState *state)
+u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
 {
     switch (request->phase)
     {
@@ -188,11 +188,11 @@ u32 func_081295C8(void *task, TaskRequest *request, PanelState *state)
     {
         TaskRequest child;
 
-        func_081288C8(state);
+        LoadSentenceScreenGraphics(state);
         child.object = state;
-        state->task = func_08121B8C(func_08129D90, 0x98, &child, task);
+        state->task = func_08121B8C(UpdateSentencedUnitPortrait, 0x98, &child, task);
         state->mode = 1;
-        state->count = func_0802DD58();
+        state->count = CountSentences();
         request->phase = 0x10D;
         break;
     }
@@ -205,14 +205,14 @@ u32 func_081295C8(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x105:
-        state->key = func_0802FF84(state->index);
-        state->unit = func_0802DE10(state->key);
+        state->key = GetSentence(state->index);
+        state->unit = FindSentencedUnit(state->key);
         state->mode = 2;
         request->phase = 0x106;
         break;
 
     case 0x106:
-        func_08128968(state);
+        DrawSentencedUnit(state);
         request->phase = 0x103;
         break;
 
@@ -275,7 +275,7 @@ u32 func_081295C8(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x108:
-        if (func_08128B4C(state))
+        if (StepSentenceTitle(state))
         {
             state->delay = 32;
             request->phase = 0x109;
@@ -283,7 +283,7 @@ u32 func_081295C8(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x109:
-        if (func_0812949C(state))
+        if (ShowSentenceResult(state))
         {
             state->delay = 48;
             request->phase = 0x10A;

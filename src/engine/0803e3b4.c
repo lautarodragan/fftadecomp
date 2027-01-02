@@ -140,8 +140,8 @@ extern void func_080359E4(s32 index, u8 value);
 extern void func_08035C48(void);
 extern s32 func_080385A8(u16 value, s32 limit);
 extern s32 func_080385E4(u16 value);
-extern s32 func_080386C8(u16 value, s32 limit);
-extern u32 func_08038704(u16 value);
+extern s32 RemoveLawCards(u16 value, s32 limit);
+extern u32 CountLawCardsOfKind(u16 value);
 extern void func_08038820(void);
 extern s32 func_08038858(u16 id, u8 kind, u16 quantity);
 extern s32 func_0803890C(void);
@@ -230,9 +230,9 @@ void func_0803E3B4(u32 index)
              * masks its id (ands r5, r1 at 0x0803EA5C). */
             id = row->item;
             id &= 0x7FFF;
-            count = func_08038704(id);
+            count = CountLawCardsOfKind(id);
             if (count >= row->count) {
-                /* BUG: count is still the number held, so func_080386C8
+                /* BUG: count is still the number held, so RemoveLawCards
                  * clears every copy instead of the row's count, which the
                  * message below reports and the plain-item branch removes
                  * (func_080CA9E8); only a row asking for none is changed to
@@ -243,7 +243,7 @@ void func_0803E3B4(u32 index)
 #endif
                 if (row->count == 0)
                     count = 1;
-                func_080386C8(id, count);
+                RemoveLawCards(id, count);
                 func_08031708(0x77);
                 func_08013364();
                 func_0803E078(0);

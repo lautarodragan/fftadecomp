@@ -6,7 +6,7 @@
  * One step of the ranked-object sequence: the camera visits the source_actor and
  * then every entry, each entry gets an effect, and on the way out every
  * entry's weight is added to its unit's counter at +0xD6 (capped at 10).
- * State 12, which func_080BB5C4 stores when it fills the list with bit 7 of
+ * State 12, which CollectJudgePointAwards stores when it fills the list with bit 7 of
  * the global flags set, adds the ranks at once and finishes.  Returns 0 once
  * the sequence has finished. */
 

@@ -3168,7 +3168,7 @@
       "original_bytes": 268,
       "kind": "c",
       "source": "src/unknown/0800977c.c",
-      "source_sha256": "72bb9c60d1af87ed9312fab7e8b8d73db93756f34be8e2b9e38a4ba28d467b73"
+      "source_sha256": "035f3db8dfd57e49637f072e6879c259d988e4e4df6f68603f37334c0e39752e"
     },
     {
       "name": "func_08009888",
@@ -12878,7 +12878,7 @@
       "original_bytes": 306,
       "kind": "c",
       "source": "src/missions/0802326c.c",
-      "source_sha256": "bcfc03ab61fc3cb7eee8a8dc437c5406eac1b337aaf16dfdf56195ce835cdbaf"
+      "source_sha256": "b584ef349b9a08253c4c07efa939f492611bccc63c998b4b1692e81d00b87c4d"
     },
     {
       "name": "SceneRegisteredRoot_000233A0",
@@ -12931,13 +12931,13 @@
       "source_sha256": "9104007e050fa26c3a9627dc60960db2a4eda3e2e50fd548cf716d7089e2b442"
     },
     {
-      "name": "SceneRegisteredRoot_00023AA0",
+      "name": "StepBattleLawWindow",
       "entry": "0x08023AA0",
       "rom_offset": 146080,
       "original_bytes": 84,
       "kind": "c",
       "source": "src/battle/08023aa0.c",
-      "source_sha256": "bbec3b3e08c1e0b65aa29cd0014fd6907bffbfa4bb76b073f82bfcd1bc6da696",
+      "source_sha256": "f9761ce1e0885e3407ed98920641d3be4b29ec5dce51d50bcde541535a8d97d9",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -13558,13 +13558,13 @@
       "source_sha256": "823527904b5cc1fb2ffcc7f5598d4262d9862b9f6bf724c2a49b11c9fb82f243"
     },
     {
-      "name": "Source52_0002755C",
+      "name": "BuildLawCardList",
       "entry": "0x0802755C",
       "rom_offset": 161116,
       "original_bytes": 500,
       "kind": "c",
-      "source": "src/unknown/0802755c.c",
-      "source_sha256": "a73f165356bc5621f47c33ff08001e771a3951883653cddeede8a3f87aa77f09",
+      "source": "src/laws/cards/build_law_card_list.c",
+      "source_sha256": "1070d617f0eca65ba753969299e60a8194150050f779357c8ce3bc7cc0f41c5f",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -13647,7 +13647,7 @@
       "original_bytes": 620,
       "kind": "c",
       "source": "src/battle/08027da0.c",
-      "source_sha256": "fc2164cb4ac0f2296eed2086b5024b628b26f8eca32fc50c3efd553968c7253e",
+      "source_sha256": "ee2ef4f24318aa95f8d2e23b5228d459a8d6d963666bb9f5a73b9d7c1524611a",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15150,22 +15150,22 @@
       "origin": "collaborative_native_reconstruction"
     },
     {
-      "name": "CoreFrontier_0002D764",
+      "name": "CountActiveLaws",
       "entry": "0x0802D764",
       "rom_offset": 186212,
       "original_bytes": 60,
       "kind": "c",
-      "source": "src/unknown/0802d764.c",
-      "source_sha256": "74561b7cda247b2392cfbdd8be102f89262a3b7a730db8079eeb8e1a60bf231f"
+      "source": "src/laws/count_active_laws.c",
+      "source_sha256": "231cef4d19ba02efe3c0d6434e2f7b952314069f0c5f8ebb59c6eb0be19a672d"
     },
     {
-      "name": "CoreFrontier_0002D7A0",
+      "name": "CompactActiveLaws",
       "entry": "0x0802D7A0",
       "rom_offset": 186272,
       "original_bytes": 130,
       "kind": "c",
-      "source": "src/unknown/0802d7a0.c",
-      "source_sha256": "d72f1d11eca5d235b9126f233e00ab1b62d874301d3402e0256ab0d3c01a4649",
+      "source": "src/laws/compact_active_laws.c",
+      "source_sha256": "93cf0bfeabbd0f4222b94ba112045c705e22dc742fc4424fb2f4cffd47abccca",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -15191,13 +15191,13 @@
       "source_sha256": "928a75a5a6313e805147ec5eb85be0b4ba6493b0eaba84aa3282dae0f051aeec"
     },
     {
-      "name": "EffectDirect_0002DA00",
+      "name": "SetLawsOfTheDay",
       "entry": "0x0802DA00",
       "rom_offset": 186880,
       "original_bytes": 416,
       "kind": "c",
-      "source": "src/missions/0802da00.c",
-      "source_sha256": "40b03b29f9374133e624438f377f0eb443e34654d59a41580a27a24fa2c00953",
+      "source": "src/laws/set_laws_of_the_day.c",
+      "source_sha256": "5fa8200b3e1ea667f8095b791ed98203f398559970d177116999fdbe81cd96a7",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -15205,13 +15205,13 @@
       "upstream_source_sha256": "6d7ead173bd611a86a09f72cff94ea8aafcc9452b3ff72c6023d1d0c0da5c58a"
     },
     {
-      "name": "CoreMutationDependency_0002DBA0",
+      "name": "InitializeBattleLaws",
       "entry": "0x0802DBA0",
       "rom_offset": 187296,
       "original_bytes": 192,
       "kind": "c",
-      "source": "src/saves/0802dba0.c",
-      "source_sha256": "0f9217f6ec23a2883515b6b4cb1fd06a80ceeae3fe2cdf4ca641fd9eaf6e7060",
+      "source": "src/laws/initialize_battle_laws.c",
+      "source_sha256": "7fbc71ed8f092b5e189c05f05d606cf02665d2bd0832025eaa5868c3d7aaaff9",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15219,13 +15219,13 @@
       "upstream_source_sha256": "b59c794b0be5f74b714f131058fca3e3b41243c9199a841ca0d02c86f5023741"
     },
     {
-      "name": "EffectDirect_0002DC60",
+      "name": "RecordLawViolation",
       "entry": "0x0802DC60",
       "rom_offset": 187488,
       "original_bytes": 248,
       "kind": "c",
-      "source": "src/unknown/0802dc60.c",
-      "source_sha256": "5435dc0e1d999726bdefefa2c4593055cb3f8d85e941b5355cd1d7003534a2d6",
+      "source": "src/laws/judge/record_law_violation.c",
+      "source_sha256": "10bd1a145cde77270556b66c2ef6166cfcd511e97bbb2d2088855dad15e1251c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -15233,13 +15233,13 @@
       "upstream_source_sha256": "4712f99e7e0b5849af113fa3e6b6b9a73f5f38633c5823550f083c559a22d0d5"
     },
     {
-      "name": "func_0802DD58",
+      "name": "CountSentences",
       "entry": "0x0802DD58",
       "rom_offset": 187736,
       "original_bytes": 184,
       "kind": "c",
-      "source": "src/jobs/0802dd58.c",
-      "source_sha256": "69b93fb440f7a0b08059c4eb013f071bdf8c006899c22b72305505480e2fb8bd",
+      "source": "src/laws/sentence/count_sentences.c",
+      "source_sha256": "ea6dd1e29a598cf0100e1bcf08128f963030b1cc6a24e4919bc0fe1ee4cbb49d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15247,13 +15247,13 @@
       "upstream_source_sha256": "1a8216e9729be6e9228dde1a49ce5dfe5a64be1ea2521991446ebf6d96f68a26"
     },
     {
-      "name": "func_0802DE10",
+      "name": "FindSentencedUnit",
       "entry": "0x0802DE10",
       "rom_offset": 187920,
       "original_bytes": 72,
       "kind": "c",
-      "source": "src/jobs/0802de10.c",
-      "source_sha256": "13161053ed4883d1b2061cf71899c6222af3dc908e42835a445e492c00bed145",
+      "source": "src/laws/sentence/find_sentenced_unit.c",
+      "source_sha256": "2787b0affdb80da6f15b4f2cf89923cc91ba473d7d5c1cf9d3553e329b6bfdc3",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15261,22 +15261,22 @@
       "upstream_source_sha256": "f112da8e0a31495b81fd4522f59705103316629efa62fdde80e588a451de92ce"
     },
     {
-      "name": "CoreContinuation_0002DE58",
+      "name": "FindViolator",
       "entry": "0x0802DE58",
       "rom_offset": 187992,
       "original_bytes": 184,
       "kind": "c",
-      "source": "src/saves/0802de58.c",
-      "source_sha256": "ae9d91e2f2079af2a811497f64171896521e1e6c4673827e5733f85c205de3aa"
+      "source": "src/laws/judge/find_violator.c",
+      "source_sha256": "d5c52c8a80895f90d9e222604ce8901b09935b7fb37179528ff08a7845f176fe"
     },
     {
-      "name": "func_0802DF10",
+      "name": "CountUnitViolations",
       "entry": "0x0802DF10",
       "rom_offset": 188176,
       "original_bytes": 64,
       "kind": "c",
-      "source": "src/unknown/0802df10.c",
-      "source_sha256": "48cb73e63bfbcbd0a71b5c3370ffc76edd268039848ad6050e397570c491ddc3",
+      "source": "src/laws/judge/count_unit_violations.c",
+      "source_sha256": "066f8ab2e98267424c09407312b7392f2781da118e432d2320ee9ec88f0c0e92",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15284,13 +15284,13 @@
       "upstream_source_sha256": "edfcfa4ee51becf0194146e9a49edb30719562ddfb45516161cb5086c5356701"
     },
     {
-      "name": "func_0802DF50",
+      "name": "NewLawViolation",
       "entry": "0x0802DF50",
       "rom_offset": 188240,
       "original_bytes": 64,
       "kind": "c",
-      "source": "src/unknown/0802df50.c",
-      "source_sha256": "19a01949cfbc39f1c1e2fb61fc14b5ed5e0993b4b0297e70b3e579a68b138d71",
+      "source": "src/laws/judge/new_law_violation.c",
+      "source_sha256": "ad434b589f8cc8da7f7bd14d91485999527c7f8ea4f12e4c5c08c40a9ed36e9c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15298,58 +15298,58 @@
       "upstream_source_sha256": "2d9effcc4e8ea26ffd3b53d86ea5ba570457781e2aebbac49e82ff7e5ebac4e8"
     },
     {
-      "name": "CoreContinuation_0002DF90",
+      "name": "GetSentenceSeverity",
       "entry": "0x0802DF90",
       "rom_offset": 188304,
       "original_bytes": 58,
       "kind": "c",
-      "source": "src/unknown/0802df90.c",
-      "source_sha256": "0f08c697526c07d5d29c31618a80ebd0c18143cf5194021495c002f2dba2e50a"
+      "source": "src/laws/sentence/get_sentence_severity.c",
+      "source_sha256": "11cfc770b3814fce10d8eb656f872be00855c239e0d67d4e4dbafe432b5ff0b8"
     },
     {
-      "name": "CoreFrontier_0002DFCC",
+      "name": "NextLawWindowTransfer",
       "entry": "0x0802DFCC",
       "rom_offset": 188364,
       "original_bytes": 60,
       "kind": "c",
-      "source": "src/unknown/0802dfcc.c",
-      "source_sha256": "282407bbd48ff0b854b9d03778a469c0f0850139ae7c92e93e32000b05642b5d"
+      "source": "src/laws/window/next_law_window_transfer.c",
+      "source_sha256": "3ca457f003a0710c795a3e0ff2ee3887c907595471cea16c54caa27b84e0e44e"
     },
     {
-      "name": "CoreFrontier_0002E008",
+      "name": "StartLawWindowOpening",
       "entry": "0x0802E008",
       "rom_offset": 188424,
       "original_bytes": 104,
       "kind": "c",
-      "source": "src/unknown/0802e008.c",
-      "source_sha256": "f1ecbb5871fdeb25c4efcf30e8e0871ce93e6074e2d6be33c8ed414f4f8b3c60"
+      "source": "src/laws/window/start_law_window_opening.c",
+      "source_sha256": "c53661b9b475d36cbe691b711c2d79cd144d7497fa58cc6ad0a14f3b8569da3d"
     },
     {
-      "name": "CoreFrontier_0002E070",
+      "name": "StartLawWindowClosing",
       "entry": "0x0802E070",
       "rom_offset": 188528,
       "original_bytes": 28,
       "kind": "c",
-      "source": "src/unknown/0802e070.c",
-      "source_sha256": "a0794ba03d2f40caa69e9c54bb3bf29111984c35b93684676833c4210448191c"
+      "source": "src/laws/window/start_law_window_closing.c",
+      "source_sha256": "4309e576148b759ed343699085bc78e080197afa1f61f79bb90b958c31e5c27c"
     },
     {
-      "name": "CoreFrontier_0002E08C",
+      "name": "SetLawRowIcon",
       "entry": "0x0802E08C",
       "rom_offset": 188556,
       "original_bytes": 80,
       "kind": "c",
-      "source": "src/unknown/0802e08c.c",
-      "source_sha256": "7a8db80871db79d464af0e2361eb3793479a659ad1af46c0bd70f4a2eaba7ac2"
+      "source": "src/laws/window/set_law_row_icon.c",
+      "source_sha256": "e5e6142c544ee59b3a85611f3be0dd4d9848177251b919137401b8899661f98f"
     },
     {
-      "name": "func_0802E0DC",
+      "name": "DrawLawRowIcons",
       "entry": "0x0802E0DC",
       "rom_offset": 188636,
       "original_bytes": 132,
       "kind": "c",
-      "source": "src/unknown/0802e0dc.c",
-      "source_sha256": "14b60d7111afbff0c5dccd6d09deea3438ca6bd92b2adea8b6d8a82f420a9dc9",
+      "source": "src/laws/window/draw_law_row_icons.c",
+      "source_sha256": "83d36ddba7b0742265bc547759c9ed361f3dc2e067fed2feb8c8c5c2b5e512d6",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15357,31 +15357,31 @@
       "upstream_source_sha256": "fb1ce16821510cefdde9abd11b1a7f7f6a54baae951f04fe216ce319a72e8e1e"
     },
     {
-      "name": "CoreFrontier_0002E160",
+      "name": "DrawLawWindowText",
       "entry": "0x0802E160",
       "rom_offset": 188768,
       "original_bytes": 472,
       "kind": "c",
-      "source": "src/unknown/0802e160.c",
-      "source_sha256": "7cbeb80b2bdc141397ac12c085be474fa95e8bd8245241baf8d1522070dd7e5e"
+      "source": "src/laws/window/draw_law_window_text.c",
+      "source_sha256": "7f494d007ca5d615c8a7d271c11c170414abba7a8ed34e4c7674d43026660f44"
     },
     {
-      "name": "CoreFrontier_0002E338",
+      "name": "CountUsableLawCards",
       "entry": "0x0802E338",
       "rom_offset": 189240,
       "original_bytes": 168,
       "kind": "c",
-      "source": "src/jobs/0802e338.c",
-      "source_sha256": "ce96c6ba615b4621d5663aff03c5189b9ab97a2b8a1c96a8d26cd0e1c99b15bc"
+      "source": "src/laws/cards/count_usable_law_cards.c",
+      "source_sha256": "f89e404d7334080b209928bf67ba1a15e5f801aee290c55f6135baccdfd3cfe3"
     },
     {
-      "name": "CoreFrontier_0002E3E0",
+      "name": "StepLawWindowOpening",
       "entry": "0x0802E3E0",
       "rom_offset": 189408,
       "original_bytes": 320,
       "kind": "c",
-      "source": "src/unknown/0802e3e0.c",
-      "source_sha256": "32ef08fd20546c0217b90c811260720927691f2d502bace158e3f688cbbc4c39",
+      "source": "src/laws/window/step_law_window_opening.c",
+      "source_sha256": "26ed3458ff8b77d028ef91f988c31a20f43ae0a8b0700d6b923962da5ac0a531",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -15389,13 +15389,13 @@
       "upstream_source_sha256": "a0aad9a948d4d753a03b0174a06913a8888ea918f93895bb02d35a57ed266bea"
     },
     {
-      "name": "func_0802E520",
+      "name": "StepLawWindowClosing",
       "entry": "0x0802E520",
       "rom_offset": 189728,
       "original_bytes": 364,
       "kind": "c",
-      "source": "src/unknown/0802e520.c",
-      "source_sha256": "1fd52a77e8a94a7fe53f9ea1e01c59f6b5407c8d19af3e70f13be81f1ad085eb",
+      "source": "src/laws/window/step_law_window_closing.c",
+      "source_sha256": "b75b66fdc5e808161d59b331764f63cf003ede55ddd5868f9a969cd691df2108",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15403,13 +15403,13 @@
       "upstream_source_sha256": "8129a73e9798de30efde605797233bb4a0582862d5babb96bc07af30bb5552c6"
     },
     {
-      "name": "CoreFrontier_0002E68C",
+      "name": "StepLawWindowWidening",
       "entry": "0x0802E68C",
       "rom_offset": 190092,
       "original_bytes": 516,
       "kind": "c",
-      "source": "src/engine/0802e68c.c",
-      "source_sha256": "2fc8bdb6b0bd8e91861acf2df235bdcc4a7819208d0e0c63d038b97509a4ed58",
+      "source": "src/laws/window/step_law_window_widening.c",
+      "source_sha256": "40370c6f35699f68a4877338575f4bd5174428210e317f98a9a0dc3805118d4d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -15417,13 +15417,13 @@
       "upstream_source_sha256": "5caab2cda5ca66af93323c67f222927288bd7de191b332af65a14adfdbbfa4d8"
     },
     {
-      "name": "func_0802E890",
+      "name": "StepLawWindowNarrowing",
       "entry": "0x0802E890",
       "rom_offset": 190608,
       "original_bytes": 592,
       "kind": "c",
-      "source": "src/unknown/0802e890.c",
-      "source_sha256": "e7f10ce34938241b92222b0a88953e42126c2788198cbd098f480cef9450a2f1",
+      "source": "src/laws/window/step_law_window_narrowing.c",
+      "source_sha256": "31124bae9d96500e1ba2092dcdd18df192c4dc28e6fded7565a267a199d68c85",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15431,13 +15431,13 @@
       "upstream_source_sha256": "247829aba23954dd66dbc4dc7cea23f3b8c93a6312c97140b54336ccd27d46a0"
     },
     {
-      "name": "func_0802EAE0",
+      "name": "ArrangeAddedLawNameTiles",
       "entry": "0x0802EAE0",
       "rom_offset": 191200,
       "original_bytes": 120,
       "kind": "c",
-      "source": "src/unknown/0802eae0.c",
-      "source_sha256": "697a0d38a544b2f4a90019f618a74187d2c11f94205f7b89c398225645ac18f8",
+      "source": "src/laws/window/arrange_added_law_name_tiles.c",
+      "source_sha256": "38d4f9e2cff0f474a581f44619aa5bdf00a912870641f8ec6c2198a7f96d1b7b",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15445,13 +15445,13 @@
       "upstream_source_sha256": "703fc7de2a5ab8d5d586d417080d7ed9156497ce0f0ddb572ddac19e258ff267"
     },
     {
-      "name": "func_0802EB58",
+      "name": "DrawAddedLawName",
       "entry": "0x0802EB58",
       "rom_offset": 191320,
       "original_bytes": 204,
       "kind": "c",
-      "source": "src/unknown/0802eb58.c",
-      "source_sha256": "22d4d4c57bec3dd58704c4022ec953af55b8d41f3c2defaa9a4d55a5cd62abee",
+      "source": "src/laws/window/draw_added_law_name.c",
+      "source_sha256": "c4a24383550acdbb9212522d1b6d5a3e6616ff56cbc37ff05a2f1f3772cc53e8",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15459,13 +15459,13 @@
       "upstream_source_sha256": "7416b32b2160a48d5dae78297314124af52ea5a6b8ff03efa53524db77728bb8"
     },
     {
-      "name": "CoreFrontier_0002EC24",
+      "name": "LoadAddedLawName",
       "entry": "0x0802EC24",
       "rom_offset": 191524,
       "original_bytes": 200,
       "kind": "c",
-      "source": "src/battle/0802ec24.c",
-      "source_sha256": "34d6e7f544284057455deed7bc4629532ffe49957c79deda7f5c7852d0a379c8",
+      "source": "src/laws/window/load_added_law_name.c",
+      "source_sha256": "4f55554a1e506a2c3e44c329b36b05721e70fcd413fd03af1baf0ea52fa87bd1",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15473,13 +15473,13 @@
       "upstream_source_sha256": "7974092f8209534416bde0807c3d5351322d04399daf15b9a6cf01797d0ae6ca"
     },
     {
-      "name": "CoreFrontier_0002ECEC",
+      "name": "MarkLawsRemovedByCard",
       "entry": "0x0802ECEC",
       "rom_offset": 191724,
       "original_bytes": 156,
       "kind": "c",
-      "source": "src/unknown/0802ecec.c",
-      "source_sha256": "c4edd4caa7296c83c88d9b7b56d5bfdcfa1a5e7f860d9c0ba9dc6b30f615c341",
+      "source": "src/laws/cards/mark_laws_removed_by_card.c",
+      "source_sha256": "ddf8d10acde6c3ecaa8d3c03faf68db4320ca341c3cb683e3282645764fa2be4",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -15487,13 +15487,13 @@
       "upstream_source_sha256": "df992b9acfa2d51c56e660952fecb92ff88eb8299e2b151941ef8adf835b2f61"
     },
     {
-      "name": "CoreFrontier_0002ED88",
+      "name": "ShowMarkedLawsRemoved",
       "entry": "0x0802ED88",
       "rom_offset": 191880,
       "original_bytes": 368,
       "kind": "c",
-      "source": "src/engine/0802ed88.c",
-      "source_sha256": "9154ec172a033f12a4e0a98f83f0f394930aa181235e369fbff2c365f40dd3ae",
+      "source": "src/laws/window/show_marked_laws_removed.c",
+      "source_sha256": "e552cabe883ea86ed3fdfec9341d9b45b9f6705baa3aa4467de3a5f4ff1a61ef",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -15501,13 +15501,13 @@
       "upstream_source_sha256": "c080e1079bcd49b50dd146cffa3a0511c43b6e5975efe15de049c73a41d94363"
     },
     {
-      "name": "CoreFrontier_0002EEF8",
+      "name": "RestoreMarkedLaws",
       "entry": "0x0802EEF8",
       "rom_offset": 192248,
       "original_bytes": 328,
       "kind": "c",
-      "source": "src/unknown/0802eef8.c",
-      "source_sha256": "c67c1598ad49a3b5cf3d2acf1f7dbda6be1c766af919f5c8e7ae9d0f83abe568",
+      "source": "src/laws/window/restore_marked_laws.c",
+      "source_sha256": "aa348eaefcad0abf587fe8fd5183b073cb095ca8c07fad92b17229e0b31accd2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15515,13 +15515,13 @@
       "upstream_source_sha256": "0b260949c063bddcd3eae1ff69757524f9eeed2b862dd42fcca9df543afa74c1"
     },
     {
-      "name": "CoreFrontier_0002F040",
+      "name": "UseLawCard",
       "entry": "0x0802F040",
       "rom_offset": 192576,
       "original_bytes": 192,
       "kind": "c",
-      "source": "src/items/0802f040.c",
-      "source_sha256": "bff029667f44904845c9a2b11e3bdde5dafd87a876ea8bb7de556e07a2e85e12",
+      "source": "src/laws/cards/use_law_card.c",
+      "source_sha256": "0c97c17237a5b0c68204c58dd6bad1017a6959ef85932b289aa3948d714f04a9",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "43f7f78cfe893ab4d99d2004e0740459589bfb5c",
@@ -15530,49 +15530,49 @@
       "upstream_pr": "https://github.com/shubshub/fftadecomp/pull/20"
     },
     {
-      "name": "CoreFrontier_0002F100",
+      "name": "DrawAddedLawRecommendation",
       "entry": "0x0802F100",
       "rom_offset": 192768,
       "original_bytes": 208,
       "kind": "c",
-      "source": "src/unknown/0802f100.c",
-      "source_sha256": "ca53c2969e467e83919bb9e9e13af4d7b00a01d435b7678a1f88d099b6e4d948"
+      "source": "src/laws/window/draw_added_law_recommendation.c",
+      "source_sha256": "f56ecac39c422302bf0475515592b50de4d2bb23b5ee1bf05654fcf502229c37"
     },
     {
-      "name": "CoreFrontier_0002F1D0",
+      "name": "ClearAddedLawRecommendation",
       "entry": "0x0802F1D0",
       "rom_offset": 192976,
       "original_bytes": 132,
       "kind": "c",
-      "source": "src/unknown/0802f1d0.c",
-      "source_sha256": "4436bc9e3a96cef5a2f23688ef6640925c2f1fc86b1b70a067b1f817cb1b1c1c"
+      "source": "src/laws/window/clear_added_law_recommendation.c",
+      "source_sha256": "9cd2f22eb55e2fcea4efade39fd79c10200810a2cde616440c9b775dfd4d23f2"
     },
     {
-      "name": "IsolatedCore57_0002F254",
+      "name": "OpenLawHelpFrame",
       "entry": "0x0802F254",
       "rom_offset": 193108,
       "original_bytes": 18,
       "kind": "c",
-      "source": "src/unknown/0802f254.c",
-      "source_sha256": "c934c5d0f5ffdfeb98d83f057d4cdcbe046908876807da5fe8e2f74999616d11"
+      "source": "src/laws/window/open_law_help_frame.c",
+      "source_sha256": "421bfa5be451e0c96cfda3243670cee1ea8281d37f8d16cf794a2c3ee6294707"
     },
     {
-      "name": "IsolatedCore57_0002F268",
+      "name": "CloseLawHelpFrame",
       "entry": "0x0802F268",
       "rom_offset": 193128,
       "original_bytes": 18,
       "kind": "c",
-      "source": "src/unknown/0802f268.c",
-      "source_sha256": "1cd6071068a28aeff75437a2ec4617f882eb23a4af3cec5577556ff351291543"
+      "source": "src/laws/window/close_law_help_frame.c",
+      "source_sha256": "7008277d8e886bbd522725daddebdc8a202e97352ca78c8385f4b00dd4a5031b"
     },
     {
-      "name": "CoreFrontier_0002F27C",
+      "name": "LoadLawWindowGraphics",
       "entry": "0x0802F27C",
       "rom_offset": 193148,
       "original_bytes": 224,
       "kind": "c",
-      "source": "src/graphics/0802f27c.c",
-      "source_sha256": "882a4b557138552be5b9f487130476e9c4c10bae431c59e4d52c10909e610e49",
+      "source": "src/laws/window/load_law_window_graphics.c",
+      "source_sha256": "0c412761f6bb32d0aee48f1fdf10101e90726a910eacc7b6ae4e01ee70eb67ef",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -15580,40 +15580,40 @@
       "upstream_source_sha256": "fa824af3133891b1c0fb91c8f94a98bf789ab927a422f496e799e31f72b71796"
     },
     {
-      "name": "CoreFrontier_0002F35C",
+      "name": "DrawLawWindowCursor",
       "entry": "0x0802F35C",
       "rom_offset": 193372,
       "original_bytes": 164,
       "kind": "c",
-      "source": "src/unknown/0802f35c.c",
-      "source_sha256": "62df7e3fcb0e0efdd0992aa1c5fc713048689fb160b729d4730894a903617a86"
+      "source": "src/laws/window/draw_law_window_cursor.c",
+      "source_sha256": "d431c282eb2422b24cb04b77f205101c7255540ae7b578c8ee7d086f91059c3d"
     },
     {
-      "name": "CoreFrontier_0002F400",
+      "name": "OpenBattleLawWindow",
       "entry": "0x0802F400",
       "rom_offset": 193536,
       "original_bytes": 244,
       "kind": "c",
-      "source": "src/unknown/0802f400.c",
-      "source_sha256": "45f26fe9667f806effc1eb0ab0fda6f8a26ad4216d4836c9bd5ca834a5aad0c0"
+      "source": "src/laws/window/open_battle_law_window.c",
+      "source_sha256": "ca8411ccf5bdf9ca1a27ff6f039908e29685b15bade83e15a20bec712db69327"
     },
     {
-      "name": "CoreFrontier_0002F4F4",
+      "name": "CloseLawWindow",
       "entry": "0x0802F4F4",
       "rom_offset": 193780,
       "original_bytes": 108,
       "kind": "c",
-      "source": "src/unknown/0802f4f4.c",
-      "source_sha256": "08cc7efc0606f25a45e333598e1b915b5d64f4bb5ba435eec044fbf7ea2dd56b"
+      "source": "src/laws/window/close_law_window.c",
+      "source_sha256": "a203126e168b3e0933e66d948f0278f5ab494f00c5718a8fb01171ff90311115"
     },
     {
-      "name": "CoreFrontier_0002F560",
+      "name": "UpdateBattleLawWindow",
       "entry": "0x0802F560",
       "rom_offset": 193888,
       "original_bytes": 1540,
       "kind": "c",
-      "source": "src/inventory/0802f560.c",
-      "source_sha256": "9d7d34e97526c7a648f54d5c5551f9fa16d6edcdecaf430f98292621e71dfd7a",
+      "source": "src/laws/window/update_battle_law_window.c",
+      "source_sha256": "1a13b36114d37c22d51c75b04e33cf21bdf5c2cb970b292e63bb0a75cc390670",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -15621,40 +15621,40 @@
       "upstream_source_sha256": "02437c7d9f4313aec88330263ae562a058f802b09bdb00a6609dcf42df8c822d"
     },
     {
-      "name": "Source52_0002FB64",
+      "name": "CanOpenLawWindow",
       "entry": "0x0802FB64",
       "rom_offset": 195428,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/unknown/0802fb64.c",
-      "source_sha256": "d96fab520bc2e73223fd8fdfadedb91e3fb726f57779fc5ef909e88c7b2142b8"
+      "source": "src/laws/window/can_open_law_window.c",
+      "source_sha256": "a144652a8b43d8feed29e3c2e639291a7a2683e088918eac6b8d916341eee7ba"
     },
     {
-      "name": "Source52_0002FB94",
+      "name": "OpenLawWindowBeforeBattle",
       "entry": "0x0802FB94",
       "rom_offset": 195476,
       "original_bytes": 224,
       "kind": "c",
-      "source": "src/unknown/0802fb94.c",
-      "source_sha256": "239509f970596f92828aefa0a848ef3c0d7fa7e4fbb08c09e598577117058a69"
+      "source": "src/laws/window/open_law_window_before_battle.c",
+      "source_sha256": "2f218ecf3ab9ffedcae5ce2a649886dba5f3c5ba3133426767fb11dc67348033"
     },
     {
-      "name": "Source52_0002FC74",
+      "name": "UpdateLawWindowBeforeBattle",
       "entry": "0x0802FC74",
       "rom_offset": 195700,
       "original_bytes": 784,
       "kind": "c",
-      "source": "src/unknown/0802fc74.c",
-      "source_sha256": "90499921f8a4b349eef4cc31fb7693b41ab6b164f0ed1f1ff00ba06a79cc07e7"
+      "source": "src/laws/window/update_law_window_before_battle.c",
+      "source_sha256": "375ec1fee7fab38bf1811fd1bd05ad1fb74ae6680d09f705d546b8d959dec8d7"
     },
     {
-      "name": "func_0802FF84",
+      "name": "GetSentence",
       "entry": "0x0802FF84",
       "rom_offset": 196484,
       "original_bytes": 192,
       "kind": "c",
-      "source": "src/jobs/0802ff84.c",
-      "source_sha256": "8dce771715641ac2bc02d6f3eb99afad47bb8bf5a7e7becfb0d574f42ca85eb9",
+      "source": "src/laws/sentence/get_sentence.c",
+      "source_sha256": "cb1843c7f18649e328fbf578ca1b5cdb6477ae898189d330ac2e41479666715d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -15677,7 +15677,7 @@
       "original_bytes": 224,
       "kind": "c",
       "source": "src/unknown/08030088.c",
-      "source_sha256": "a6a2cbbd6dcfbd7499c99d5384f9d885ff05ff8f968122f9851ed652c4ed2ad8"
+      "source_sha256": "128860ed2309291b1293fba91b79ca2d9cb3e323ff2f160ec2904052ad985ecd"
     },
     {
       "name": "CoreRegion_00030168",
@@ -16017,7 +16017,7 @@
       "original_bytes": 13080,
       "kind": "c",
       "source": "src/unknown/0803197c.c",
-      "source_sha256": "ebbc4e9ce1398f43441249f1d9e0da9d6828c4da4157bff555d324a772b2fb75",
+      "source_sha256": "cfa5ee030218c9ec1559c203d89d2e8664f9235df4e5c3bc7215639a848b3d31",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -16055,7 +16055,7 @@
       "original_bytes": 364,
       "kind": "c",
       "source": "src/unknown/08034e88.c",
-      "source_sha256": "9fc29e99c6f72c017a04e313371dc7b03526b7ddf361eabad0e0319084f9fc94"
+      "source_sha256": "ab7a4c37a2d51f6efb154730c0e1b8426b6f40c148f9ee9d1d587e0e6afe1ae1"
     },
     {
       "name": "func_08034FF4",
@@ -16368,13 +16368,13 @@
       "source_sha256": "2d63ea2935f4f543f741fbb16cd723a6f57ec9ee72698b2c6bb9aee0ed4105a5"
     },
     {
-      "name": "CoreRegion_00035E04",
+      "name": "UpdateLawSetAndDay",
       "entry": "0x08035E04",
       "rom_offset": 220676,
       "original_bytes": 392,
       "kind": "c",
-      "source": "src/missions/08035e04.c",
-      "source_sha256": "a16503ba8b52abe2e65618203827c82da3f5ab6f0a2d8d2b58cabeac3572342a"
+      "source": "src/laws/update_law_set_and_day.c",
+      "source_sha256": "543c341bbe9be7c1d23fa247986ad5aa2b8395aee51d3150a953d29d2e4eeb66"
     },
     {
       "name": "CoreRegion_00035F8C",
@@ -16419,7 +16419,7 @@
       "original_bytes": 116,
       "kind": "c",
       "source": "src/missions/080360f8.c",
-      "source_sha256": "f15f5827e9fcf5d75ff0700a594b9e84e1b26ea1ad7b0334a5d01a4f24601873"
+      "source_sha256": "ca9175f33428539042536ce7ab8a7d7a927d86fceb740c80db9be3ee0f99e8f6"
     },
     {
       "name": "CoreRegion_0003616C",
@@ -16925,7 +16925,7 @@
       "original_bytes": 28,
       "kind": "c",
       "source": "src/unknown/08038524.c",
-      "source_sha256": "417f4f37779cf16445101c4d2aef0b6779e9bb037804c3de7cff45087f6a7b06"
+      "source_sha256": "b4b090901d28efebd5be2b75bf447567de57e895c3b02a694f28a33bf2ea374f"
     },
     {
       "name": "func_08038540",
@@ -16976,58 +16976,58 @@
       "source_sha256": "42ec499b85151e7bc396c151de262b45f4ba8e1d971295fdceff6ebfcc31a13a"
     },
     {
-      "name": "CoreRegion_00038628",
+      "name": "TakeLawCard",
       "entry": "0x08038628",
       "rom_offset": 230952,
       "original_bytes": 52,
       "kind": "c",
-      "source": "src/unknown/08038628.c",
-      "source_sha256": "5bad458c8b19f7d5ca0c76343e9ff02810699444000a6c629913798856b174fd"
+      "source": "src/laws/cards/take_law_card.c",
+      "source_sha256": "c124b0f5b3deaf74365a26d22ab9950a297641daf58d17bd33a61fb15b78cc75"
     },
     {
-      "name": "CoreRegion_0003865C",
+      "name": "ReplaceLawCardAt",
       "entry": "0x0803865C",
       "rom_offset": 231004,
       "original_bytes": 28,
       "kind": "c",
-      "source": "src/unknown/0803865c.c",
-      "source_sha256": "fe28ea282dc887ea61c3fb366df69e95a9aeafc56915503d62310faad0aaf6cf"
+      "source": "src/laws/cards/replace_law_card_at.c",
+      "source_sha256": "4f420b16c6d4d2fad61c7ada22b826bde189d884d24fe6c26b2c957ade0597e0"
     },
     {
-      "name": "CoreFrontier_00038678",
+      "name": "RemoveLawCardAt",
       "entry": "0x08038678",
       "rom_offset": 231032,
       "original_bytes": 28,
       "kind": "c",
-      "source": "src/unknown/08038678.c",
-      "source_sha256": "bd3394ee5ea1f0dbd8abdb103b0eb0aa0686a726273afd801c15d7d0f54d0666"
+      "source": "src/laws/cards/remove_law_card_at.c",
+      "source_sha256": "e19cec3df5a22a8d652265227819d499d5556ec8af8c42073e2f4d112e3e4d3d"
     },
     {
-      "name": "CoreRegion_00038694",
+      "name": "RemoveLawCard",
       "entry": "0x08038694",
       "rom_offset": 231060,
       "original_bytes": 52,
       "kind": "c",
-      "source": "src/unknown/08038694.c",
-      "source_sha256": "b652cc91f32e32203bab63edc226d10492bd82d2fd6b8d7440a6323517810500"
+      "source": "src/laws/cards/remove_law_card.c",
+      "source_sha256": "28df80ae09646dab8e0edacbc23aecf1aec44ee4c9244310cc944c017f2476d8"
     },
     {
-      "name": "CoreRegion_000386C8",
+      "name": "RemoveLawCards",
       "entry": "0x080386C8",
       "rom_offset": 231112,
       "original_bytes": 60,
       "kind": "c",
-      "source": "src/unknown/080386c8.c",
-      "source_sha256": "631867b7eb5572e1adf2ea884afff35c1760967f7b08a3f1b12ad8404d4dd8e3"
+      "source": "src/laws/cards/remove_law_cards.c",
+      "source_sha256": "afc146a98456c3dd2f4c60db629382782f1eaab85fe36acf5d3e74ac2892c662"
     },
     {
-      "name": "CoreRegion_00038704",
+      "name": "CountLawCardsOfKind",
       "entry": "0x08038704",
       "rom_offset": 231172,
       "original_bytes": 48,
       "kind": "c",
-      "source": "src/unknown/08038704.c",
-      "source_sha256": "c8419eac7b1fed6f2c12520a94bb981fad6445468b6d5aa1f9d8a88a76b0f86e"
+      "source": "src/laws/cards/count_law_cards_of_kind.c",
+      "source_sha256": "88437a07aa624dca792e92d1c486508f1719ca8a1ea61439c69a663f67f89541"
     },
     {
       "name": "func_08038734",
@@ -17103,7 +17103,7 @@
       "original_bytes": 498,
       "kind": "c",
       "source": "src/items/acquisition-and-inventory-commit/0803890c.c",
-      "source_sha256": "7a7954a8ca8a8096b55887c3d98226ebc2c9f3d19cf542ac49b428c10d6788f1",
+      "source_sha256": "f5754f00868407f84dc88cf6c5614c43d4c5478e585329e72620cf93ffdd222c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -17258,13 +17258,13 @@
       "source_sha256": "2eab5a284732d731b8dc3bb8e7cdadf696e828293a7c787576b25f16027c9d88"
     },
     {
-      "name": "CoreRegion_00039424",
+      "name": "UpdateLawListScreen",
       "entry": "0x08039424",
       "rom_offset": 234532,
       "original_bytes": 2294,
       "kind": "c",
       "source": "src/engine/08039424.c",
-      "source_sha256": "75e9e1de44bc8100ff6e01b55587733399c9fa73905431310791192201c70860",
+      "source_sha256": "0b182457612a0a9480351879ec3b92ac038df8d65398f52a8101db3be87dfa21",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -17614,7 +17614,7 @@
       "original_bytes": 4764,
       "kind": "c",
       "source": "src/engine/0803e3b4.c",
-      "source_sha256": "f88b224b6d11a97c0f9fa1b29fcb51b6ec5ca7a5b8c532e3d7d8c20fe6601b36",
+      "source_sha256": "5c99e3796be53a18c1c19d75bb61def725593be548f2edf48763f417ff7b2dbe",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -18676,7 +18676,7 @@
       "original_bytes": 992,
       "kind": "c",
       "source": "src/missions/rewards-and-live-record-outcomes/08045df4.c",
-      "source_sha256": "1b16404641741f6745d04aafae7b21c771630da2dadb0294a5319e518ef1b532",
+      "source_sha256": "eb1890737afe0f24ef9ee107fde4178fef8f1807dd6a1e44da5d7f1f849388eb",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -18732,7 +18732,7 @@
       "original_bytes": 12756,
       "kind": "c",
       "source": "src/missions/08046a4c.c",
-      "source_sha256": "279f9e96244fa40fd7a606d6523d264e27e2060c9e7ccc939f3314f31c5b19d9",
+      "source_sha256": "b8752b7b02f20a71d9d8c137fd78ea45ef6552c5d293489f802ee7bf7d1020ea",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -18919,7 +18919,7 @@
       "original_bytes": 2054,
       "kind": "c",
       "source": "src/inventory/0804afe0.c",
-      "source_sha256": "9325dcf259f7d94385744a57bf41c5e94c616c29e5b35777bc7e3a2f2b065799",
+      "source_sha256": "e7b47f080c425a24a365b87c6e4e889a8531af56539a9fa11739bbd76e068e55",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -19468,7 +19468,7 @@
       "original_bytes": 2552,
       "kind": "c",
       "source": "src/missions/0804cbb4.c",
-      "source_sha256": "976c1b02d7c1a4b04e93c0de9a6a24ca6746cb3f6f8be1b30d6f1bc831aa0746",
+      "source_sha256": "3c2981d5608eb44b462bf5079812e2a5e40504821ee8f05ca41d1c6b9db2ebb0",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -19541,7 +19541,7 @@
       "original_bytes": 44,
       "kind": "c",
       "source": "src/unknown/0804d840.c",
-      "source_sha256": "42312af010e09e9e6a0698f3114353a5799e5b32647b2b357397f86f794a2300"
+      "source_sha256": "4a74caa417fcbfc44961ee4d539a61b4eb1630ce85face2206f35c56b91ed07a"
     },
     {
       "name": "CoreRegion_0004D86C",
@@ -19745,7 +19745,7 @@
       "original_bytes": 98,
       "kind": "c",
       "source": "src/menus/navigation/0804e358.c",
-      "source_sha256": "90cdd625314627018b9318f57d4fb1af380744700b37542a011896a8d8fa8cfe",
+      "source_sha256": "695d1d996cc016fedca5e4fddf00c909d74e9d160ba1c0434f66825f2715b865",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -20626,13 +20626,13 @@
       "source_sha256": "d43268f37c598e06e07b041fb5fec1244342a4a2fa1297677974db1a3b5bd1cb"
     },
     {
-      "name": "SceneRegisteredRoot_00050F1C",
+      "name": "UpdateCardTraderScene",
       "entry": "0x08050F1C",
       "rom_offset": 331548,
       "original_bytes": 300,
       "kind": "c",
-      "source": "src/missions/08050f1c.c",
-      "source_sha256": "bb626383d42489ffa26c77dc20c594d21f591007a61b81153fcd679e281a7e8a"
+      "source": "src/laws/trader/update_card_trader_scene.c",
+      "source_sha256": "1998084f1ccb304af57b7a24118c95303be1c6e34eafefe771bb2665763c3078"
     },
     {
       "name": "CoreClosure31_00051048",
@@ -20641,7 +20641,7 @@
       "original_bytes": 60,
       "kind": "c",
       "source": "src/items/08051048.c",
-      "source_sha256": "ebb294d8743c99473c92f81a102b3f2213e691f47bc3f27912df53030ce0767e"
+      "source_sha256": "ff3245613e9fcc3ae35764d8f5f808369292c81e14cc3c104072901cfb0b8744"
     },
     {
       "name": "CoreClosure31_00051084",
@@ -20653,13 +20653,13 @@
       "source_sha256": "4f6865916705a53faac3667174577291457578579f8d609decff4d2f099314ba"
     },
     {
-      "name": "SceneNestedTask_000510B0",
+      "name": "UpdateCardTraderMenu",
       "entry": "0x080510B0",
       "rom_offset": 331952,
       "original_bytes": 3232,
       "kind": "c",
       "source": "src/menus/collection/080510b0.c",
-      "source_sha256": "5482c0ddc70f3f9eab7eb8186fcf13a9aaaa9d76b3ab2bf273d55f7b980facbd",
+      "source_sha256": "9632bc3e3a3086294511c2e4b466e0c6a133d625aa09d59c1363b90118215eea",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -20672,13 +20672,13 @@
       "source_sha256": "8a0545dd5f420ac025a7b91fcbdc92395df1d5571ef7198cb120b19fef1115eb"
     },
     {
-      "name": "SceneNestedState_00051DB4",
+      "name": "UpdateCardTradeStart_Maybe",
       "entry": "0x08051DB4",
       "rom_offset": 335284,
       "original_bytes": 1804,
       "kind": "c",
       "source": "src/inventory/08051db4.c",
-      "source_sha256": "c4fdc9adac286b0d249f4f1bd33af0bf47626cd6f5eecfe2bf5e17cec0028c82",
+      "source_sha256": "bf294834cd424e6c64a58c8c3390200a2a47fe5c4b70eeb004d52d490c11c620",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -20715,7 +20715,7 @@
       "original_bytes": 356,
       "kind": "c",
       "source": "src/inventory/0805262c.c",
-      "source_sha256": "a56e003116f5ce1899bb1e60211346c9a690954879cb031bfb532ae5c041490b",
+      "source_sha256": "140449d497880880a6bc203d052469b73ea455f0b6be6f07d766a5e3b47d509c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -20746,13 +20746,13 @@
       "upstream_source_sha256": "a8ef2e2f8a2fdb5cf4fc97b210b12d98af4b4a798577bdf57d50bc2d120d04ca"
     },
     {
-      "name": "CoreClosure31_00052870",
+      "name": "UpdateCardTradeScreen",
       "entry": "0x08052870",
       "rom_offset": 338032,
       "original_bytes": 2096,
       "kind": "c",
       "source": "src/inventory/08052870.c",
-      "source_sha256": "34391480a693ee53fa2099115ccc5c5169694c83eac46daab95f5be54464e672",
+      "source_sha256": "4a992eecf87250923378ad32763a601537422f47754e2ea82dee7742f52de5aa",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -20766,7 +20766,7 @@
       "original_bytes": 336,
       "kind": "c",
       "source": "src/items/080530a0.c",
-      "source_sha256": "11a42030613eaa593dcd68fb95a256a7421ef16e28ade987589d87bbb23dea74",
+      "source_sha256": "b30a153cc43f7d3f3ec6b731317b70febdbacafd50cffac1b6f574dece4e668e",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -20794,7 +20794,7 @@
       "original_bytes": 428,
       "kind": "c",
       "source": "src/unknown/08053348.c",
-      "source_sha256": "00e31a9ae6ab8fa249d546da2e445375d6ca8d85e2ad6ac234dce3a0a59d5ed5",
+      "source_sha256": "3df80b424622af172b1fde4923297bb4c93b15f26748a4f196a4a63b004f2d46",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -20817,7 +20817,7 @@
       "original_bytes": 84,
       "kind": "c",
       "source": "src/unknown/08053568.c",
-      "source_sha256": "221a6c00ef846a15d557c66ee8cb3bd5b2456bd934b6943237866389d8bbc09e"
+      "source_sha256": "c236079401d7b1a752e8712b68e8e0260a7e7bc70268d9b02c4367ef99323245"
     },
     {
       "name": "CoreClosure31_000535BC",
@@ -20898,7 +20898,7 @@
       "original_bytes": 236,
       "kind": "c",
       "source": "src/unknown/080539b4.c",
-      "source_sha256": "88054d162de8bcd44791145c822e0ce0600d539f80daeb011f61cd4e4bcc6c94",
+      "source_sha256": "694efbd32cd881a1cec0a83a72cef2c235624da4b94a46dd3914f06c69f6e096",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -20976,7 +20976,7 @@
       "original_bytes": 216,
       "kind": "c",
       "source": "src/unknown/08053f08.c",
-      "source_sha256": "3d8d283e95efae3de0251010057074a56f342f099f7318db2782e8d0b495c15c",
+      "source_sha256": "3ae6acdaced39ccd44bfcddf7b2b7348a15853722b15c6b37256c4bafd79ca7b",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -21066,22 +21066,22 @@
       "source_sha256": "87432eafc2a72157d52a508a2340d7ad5a704b1c650a6961f20fa34e1a44c545"
     },
     {
-      "name": "SceneRegisteredRoot_000543EC",
+      "name": "UpdatePrisonScene",
       "entry": "0x080543EC",
       "rom_offset": 345068,
       "original_bytes": 304,
       "kind": "c",
-      "source": "src/missions/080543ec.c",
-      "source_sha256": "5ce6cddc761ae4f2fa161512c68b7e07a3312c478470942485580655ca83a47a"
+      "source": "src/laws/prison/update_prison_scene.c",
+      "source_sha256": "e1c8eff2462fdf47688d8738cc5e74e7591f694c4193ac4a5cbf1a589c2cdddd"
     },
     {
-      "name": "SceneTaskDependency_0005451C",
+      "name": "ListBailCandidates",
       "entry": "0x0805451C",
       "rom_offset": 345372,
       "original_bytes": 128,
       "kind": "c",
-      "source": "src/ui/unit-selection/0805451c.c",
-      "source_sha256": "01f2820423f1f33ba734f16ef55f7d6275a792a3ee6041cfada5936b9788db0c",
+      "source": "src/laws/prison/list_bail_candidates.c",
+      "source_sha256": "80d256d9574454dd197e287bb5f045bea83638e5664283b07e5b18f9198bfc2a",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -21089,13 +21089,13 @@
       "upstream_source_sha256": "a576d05c3f389a234483bf032261381bc8aae67ed22f1287ad746a55d7957e77"
     },
     {
-      "name": "SceneTaskDependency_0005459C",
+      "name": "ListPardonCandidates",
       "entry": "0x0805459C",
       "rom_offset": 345500,
       "original_bytes": 160,
       "kind": "c",
-      "source": "src/ui/unit-selection/0805459c.c",
-      "source_sha256": "459bcbab5d55cb36e542924256031cbcda304705bf54dea0adecf263a08fab4a",
+      "source": "src/laws/prison/list_pardon_candidates.c",
+      "source_sha256": "70a36c4176ed9631aca2cdcf929104cfcf3aa09b4ff77e00fd064742339dc744",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -21112,13 +21112,13 @@
       "source_sha256": "e7945bc0c97d827545271ad478f34d447314d6a73bd166deeeacdf4c25e5f4ae"
     },
     {
-      "name": "SceneNestedTask_00054664",
+      "name": "UpdatePrisonMenu",
       "entry": "0x08054664",
       "rom_offset": 345700,
       "original_bytes": 1860,
       "kind": "c",
       "source": "src/missions/08054664.c",
-      "source_sha256": "69c5ec998bc68dd80cf1b9cbd508edb798af07ad853c13388ae197bd874be761"
+      "source_sha256": "2baf969ea15d91884f3462bf6accebad68f586b60bb83e0343c246501a11e65d"
     },
     {
       "name": "CoreClosure31_00054DA8",
@@ -21130,13 +21130,13 @@
       "source_sha256": "5b5675cd619f14e424691ee4d21e717bd02931c28ab85be22df96b5c248abe6f"
     },
     {
-      "name": "SceneNestedState_00054E14",
+      "name": "UpdateBailScreen",
       "entry": "0x08054E14",
       "rom_offset": 347668,
       "original_bytes": 3620,
       "kind": "c",
       "source": "src/engine/08054e14.c",
-      "source_sha256": "d1f144055f1977354c884cdea6a88abbfe61fbb841281bd40a2ead6e4e09483d",
+      "source_sha256": "8d974cacf1bb7aaed40713e63a9843051ed1a7848efdf571b38e7f7a8800f3a9",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -21150,7 +21150,7 @@
       "original_bytes": 396,
       "kind": "c",
       "source": "src/unknown/08055c38.c",
-      "source_sha256": "9ac028e3ca8ec3467d185c546a385acc4d80a41363b5e2c46a52469f12dde369",
+      "source_sha256": "52001401296e92c4114655462ff5ee616ce91d366771e93befedca151f13b3a3",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -21186,13 +21186,13 @@
       "upstream_source_sha256": "1f1763607e936fbfd2361aa1d6fd56bdd7d54765543bdc28f4203d955652885d"
     },
     {
-      "name": "SceneNestedState_00055F10",
+      "name": "UpdatePardonScreen",
       "entry": "0x08055F10",
       "rom_offset": 352016,
       "original_bytes": 4552,
       "kind": "c",
       "source": "src/inventory/08055f10.c",
-      "source_sha256": "280bac0331e4900ec0ca0ee9d00e0bde7c89cab5fb043133bf43235b0d000e3b",
+      "source_sha256": "37863306b928df809cbcc8e2880ada479c5888e646df61d5019d11106e51fbf2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -21206,7 +21206,7 @@
       "original_bytes": 408,
       "kind": "c",
       "source": "src/graphics/windows/080570d8.c",
-      "source_sha256": "79ae7afbaab90b3bfd7c856180abf7b99a7b5f8491091a0d7c642f287ad01ab9",
+      "source_sha256": "43f1051d00c9755accdeaa709678b73a6af78900ff98bd745517f55e3841dbc8",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -21289,7 +21289,7 @@
       "original_bytes": 1560,
       "kind": "c",
       "source": "src/missions/08057578.c",
-      "source_sha256": "6c69677e1f1b4f81be7cd488eae4f647014a3d534743fe1b386d224df11f24e8",
+      "source_sha256": "5c7e3d43fe7de0df47b5e465b56430d80a953b397cade92fa4e6441d60c423ea",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -22997,7 +22997,7 @@
       "original_bytes": 158,
       "kind": "c",
       "source": "src/saves/08061dd0.c",
-      "source_sha256": "c6548e1e4ae760d832d0fb7ba6c3a852d440f4ad1016cd0e6c90c49db3634009"
+      "source_sha256": "030d65fec6e8805b08734a02e04dcf4e8153611a97ace79c39559cfbd1e4ba45"
     },
     {
       "name": "RemainingCore48_00061E70",
@@ -23006,7 +23006,7 @@
       "original_bytes": 226,
       "kind": "c",
       "source": "src/items/08061e70.c",
-      "source_sha256": "ad3f50880156d177076266f0f390bf92216c3eaae546da03a00ff2211ceb3a45",
+      "source_sha256": "cd8cd661ffe65031eb20511e40c16a1364c69ba9c0f1754dda22d5355d39ecfe",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "c803ae6c4b19755e65d4b2e8202e99b71973da43",
@@ -23171,7 +23171,7 @@
       "original_bytes": 164,
       "kind": "c",
       "source": "src/saves/08062ca4.c",
-      "source_sha256": "bacecc8130cc3593229f7e79e8357367fded850c120281a8c264e8abca1f15e7"
+      "source_sha256": "46efcbda50b3ca50c9c2ba3504f1ffb5b7dcb7a29d6092fe07f1064bb201e566"
     },
     {
       "name": "RemainingCore48_00062D48",
@@ -24412,7 +24412,7 @@
       "original_bytes": 76,
       "kind": "c",
       "source": "src/unknown/08067fb0.c",
-      "source_sha256": "938c64c1d20f7dee6dc78299ff95d7b92c55c3a75eaeac2aa2760b185030ee7b",
+      "source_sha256": "62279db895b9e8ba21c75bc97444f625951ba748cf3e8dc7d694506d6e447fb2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -24458,7 +24458,7 @@
       "original_bytes": 22,
       "kind": "c",
       "source": "src/unknown/080680f8.c",
-      "source_sha256": "71cf0ffd7e2522de844ef5866761273afe54e5f1402f014bda0a6626a0931496",
+      "source_sha256": "c0e577e2d599199a24736555bff4e9254fd03d31fada49ca49928109e79a8caa",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -29063,7 +29063,7 @@
       "original_bytes": 17320,
       "kind": "c",
       "source": "src/engine/08092784.c",
-      "source_sha256": "1656fd29a7b95e30705a993f355027476372dd0524ffa52f1bb38cfa7af69bca",
+      "source_sha256": "5db171bba0a35800ad17ae3157b4506c142bebcaf46e8b6d0e63c220badea9f1",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -33897,7 +33897,7 @@
       "original_bytes": 8790,
       "kind": "c",
       "source": "src/battle/080b8414.c",
-      "source_sha256": "2cc2bec2e394d0d659ac23121a1bce59b927311372d4298e8777ac48bb9a534b",
+      "source_sha256": "e5bc9b805afaf37472969ee22038b748e74b2be93183f5eb0fc6fc3a058adcc9",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -34111,13 +34111,13 @@
       "upstream_source_sha256": "603218658bf8804076b990be76ecadb92f8f4e19c1b4612725019dec10467bcd"
     },
     {
-      "name": "CoreFrontier_000BB5C4",
+      "name": "CollectJudgePointAwards",
       "entry": "0x080BB5C4",
       "rom_offset": 767428,
       "original_bytes": 488,
       "kind": "c",
       "source": "src/jobs/080bb5c4.c",
-      "source_sha256": "d79ab60660969538003a1af0206734b0c0fbc51576746d0b2998fad15b73d14c"
+      "source_sha256": "11f71103a56101a84829390a9d2a1f263b23105649def7000bda85ae205fa732"
     },
     {
       "name": "CoreFrontier_000BB7AC",
@@ -34126,7 +34126,7 @@
       "original_bytes": 1028,
       "kind": "c",
       "source": "src/missions/080bb7ac.c",
-      "source_sha256": "58d198a70eaca877cfd561610abd2dea3e7c1c822f8da56f8c456617151c6a0f",
+      "source_sha256": "ca5026a2d9fa7ce89cfda782a7ae41d9e83b52b8b1662a2c7172b7b8c4823841",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -34277,7 +34277,7 @@
       "original_bytes": 104,
       "kind": "c",
       "source": "src/battle/080bc810.c",
-      "source_sha256": "b2cc4d5528af619268929467bc74eec2a1e30510b5c152767fa6f115ba40cd5e"
+      "source_sha256": "b72ddc5b0108047701f44ad392e16ac7e125f1a1255b52dc34f4d22ea314947e"
     },
     {
       "name": "CoreFrontier_000BC878",
@@ -34286,7 +34286,7 @@
       "original_bytes": 76,
       "kind": "c",
       "source": "src/unknown/080bc878.c",
-      "source_sha256": "66536bda8b90c8de47bd4c5d4194b148676b10eda460b45aa982ac7a028d84ad"
+      "source_sha256": "90a95ad104e4a6f094f0d2b4ca2282c92c7a7ac49fe70821718336ce1299bde6"
     },
     {
       "name": "CoreFrontier_000BC8C4",
@@ -34304,7 +34304,7 @@
       "original_bytes": 24,
       "kind": "c",
       "source": "src/unknown/080bc8e8.c",
-      "source_sha256": "08958b4d9fb2fb33c10a64f2b4df40a8074e8d9b809d58362707bacfb44093c1"
+      "source_sha256": "9a38d16d6ff389db876c99a3c7c005da7e89c50fa5ae37ba82e22eb58f51e5c9"
     },
     {
       "name": "CoreFrontier_000BC900",
@@ -35526,7 +35526,7 @@
       "original_bytes": 212,
       "kind": "c",
       "source": "src/battle/080c2618.c",
-      "source_sha256": "5e28675f8ca8811683e671e5c901b70c55976cad77fca8d85ca2bbeb2623c3b9"
+      "source_sha256": "a4a89ccb61d68f74f9b6898a6833397bc59b0843cbab820081e81aefcc39d7b7"
     },
     {
       "name": "CoreRegion30_000C26EC",
@@ -37367,13 +37367,13 @@
       "source_sha256": "7c4d0b6a55921537977bb97b16ad8fab7cb2b0bbc2bf3b97ba331b9e5f03550c"
     },
     {
-      "name": "CompactPendingHalfwordRecordsAndDispatch",
+      "name": "SortLawCards",
       "entry": "0x080CB27C",
       "rom_offset": 832124,
       "original_bytes": 56,
       "kind": "c",
-      "source": "src/unknown/080cb27c.c",
-      "source_sha256": "c086672b7da4ccab8940bbf339a8ee5b9ecca8fa3ac74642c7567a2f44154057"
+      "source": "src/laws/cards/sort_law_cards.c",
+      "source_sha256": "15a2042e46053b8ab0dc9733866ea621c03f0f3e78add77162bcb9d6cab62a5d"
     },
     {
       "name": "GetInventoryAvailableQuantity",
@@ -37734,7 +37734,7 @@
       "original_bytes": 84,
       "kind": "c",
       "source": "src/inventory/080cbce0.c",
-      "source_sha256": "0229a211bbc6e3b6cb0eed1ca3d0379ef38ce470e2dc93faf5f5cdac940fd15c",
+      "source_sha256": "bba05b5b8550f6a984d968492cc7a1321c97ee70c0dae31f485c9143e2127ebd",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -37765,13 +37765,13 @@
       "upstream_source_sha256": "8bdf49d829b8e6b2086c0d15c45f4af292324cc3800851b0a81f661e13eb42f0"
     },
     {
-      "name": "CoreConsumer_000CBF34",
+      "name": "RestockCardTrader",
       "entry": "0x080CBF34",
       "rom_offset": 835380,
       "original_bytes": 424,
       "kind": "c",
-      "source": "src/engine/080cbf34.c",
-      "source_sha256": "8979560320dfd546206ec203d5d141c00da775083a1a1898834cbecb713fe0c5",
+      "source": "src/laws/trader/restock_card_trader.c",
+      "source_sha256": "6ed55f5126b360e5dc377cb2c5c94b129636e72bd0eedc84b302be962b2d8cc8",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -37779,13 +37779,13 @@
       "upstream_source_sha256": "8b2e6399a6b5c64df85e808b4d83c3bec12e6aa3c9df58268e6930696e1ccc4e"
     },
     {
-      "name": "CoreConsumer_000CC0DC",
+      "name": "InitializeCardTraderLikes",
       "entry": "0x080CC0DC",
       "rom_offset": 835804,
       "original_bytes": 188,
       "kind": "c",
-      "source": "src/items/categories/initialize_active_and_upcoming_pairs.c",
-      "source_sha256": "626f3b341e99d182093880f21e1cd3d3e1a8f1bcd70d1c65ba2ae68a72926e96",
+      "source": "src/laws/trader/initialize_card_trader_likes.c",
+      "source_sha256": "c79c4d7be4dd6b3f102194fcc690764733767cda37e6a3c463202f39a6216929",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -37793,22 +37793,22 @@
       "upstream_source_sha256": "63b8f6064e7d66d06b14ad4ceb4252cae255a64c1c9172f627d869673fa40e2b"
     },
     {
-      "name": "CoreDependency29_000CC198",
+      "name": "RotateCardTraderLikes",
       "entry": "0x080CC198",
       "rom_offset": 835992,
       "original_bytes": 128,
       "kind": "c",
-      "source": "src/items/categories/rotate_active_category_pair.c",
-      "source_sha256": "64127b6ecfef127fb5804bc1528287be56077c2da149198e49b8da0cebf6c65a"
+      "source": "src/laws/trader/rotate_card_trader_likes.c",
+      "source_sha256": "883ca29aa6cea4a5e55caaf89db7ba5fc23fe42e0cd44dc11f466d10674de4a5"
     },
     {
-      "name": "SceneTaskDependency_000CC218",
+      "name": "GetLawCardTradeValue",
       "entry": "0x080CC218",
       "rom_offset": 836120,
       "original_bytes": 156,
       "kind": "c",
-      "source": "src/unknown/080cc218.c",
-      "source_sha256": "a6f153124081c70858468e736cdde00673e5e0bae0fd47faea094ffbd8ce9a26",
+      "source": "src/laws/trader/get_law_card_trade_value.c",
+      "source_sha256": "3f69996934b3ec9d5ebd438297a82f86f4bc1db68d015689bbeb8a8cbd3b318d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -37816,13 +37816,13 @@
       "upstream_source_sha256": "a4d1d24e65f043af0ade73cec8665d3bf5e5165865da68ebd1140e829ba0b3e4"
     },
     {
-      "name": "CompactPendingHalfwordRecords",
+      "name": "CompactLawCards",
       "entry": "0x080CC2B4",
       "rom_offset": 836276,
       "original_bytes": 76,
       "kind": "c",
-      "source": "src/unknown/080cc2b4.c",
-      "source_sha256": "8553449d5ecc7d05f97b8414bad2f9c17e8274ec1eeab0115afe69017782c8d2",
+      "source": "src/laws/cards/compact_law_cards.c",
+      "source_sha256": "f7a09441c15e63d608d3e2646ab2e0fa5bfe49da55e135d6bcb202dd710c83c2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -37830,13 +37830,13 @@
       "upstream_source_sha256": "c514904d06c22513adebc7137e914e29c0ca8d4f833e5520d3829669d91a539d"
     },
     {
-      "name": "CoreClosure31_000CC300",
+      "name": "CompactCardTraderStock",
       "entry": "0x080CC300",
       "rom_offset": 836352,
       "original_bytes": 72,
       "kind": "c",
-      "source": "src/unknown/080cc300.c",
-      "source_sha256": "0f9a72352c78bf41eec63e37c26de7559088352b6dd77194fd1638706979fbd5",
+      "source": "src/laws/trader/compact_card_trader_stock.c",
+      "source_sha256": "56599cc77e055e11eb5010e022248e00b4049b6118f232f893e22cfbbf8b37cb",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -37876,13 +37876,13 @@
       "source_sha256": "cb19b35510f1705b1d5e1e986b62bf7fd146d70d0a67e9ab4ebc669ff56b029c"
     },
     {
-      "name": "SceneTaskDependency_000CC598",
+      "name": "GetPardonTerms",
       "entry": "0x080CC598",
       "rom_offset": 837016,
       "original_bytes": 196,
       "kind": "c",
-      "source": "src/unknown/080cc598.c",
-      "source_sha256": "d8b6f5a3f271ef6a2c2b139b827df529fd7e5209a4e7329605c43bb7ab60b73b",
+      "source": "src/laws/prison/get_pardon_terms.c",
+      "source_sha256": "f6b184628e20eb31ddee47a3b3821f92269608292cd709a04812ff17fc500597",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -37890,22 +37890,22 @@
       "upstream_source_sha256": "011f24fcfbeb713070d2041ba4d7a65f111d22614cd73004fbd35e4e480f3ecf"
     },
     {
-      "name": "ProcessSelectedPoolUnit",
+      "name": "ReleaseFromPrison",
       "entry": "0x080CC65C",
       "rom_offset": 837212,
       "original_bytes": 148,
       "kind": "c",
-      "source": "src/unknown/080cc65c.c",
-      "source_sha256": "e65c5ae70cd096ff077c8d3c035f22175993f5aead1903b74b21683746a5909c"
+      "source": "src/laws/prison/release_from_prison.c",
+      "source_sha256": "a18830bd567c67ce58c13b51d1e1ea1d628803a0f2c32339e92f2dde06111c07"
     },
     {
-      "name": "SetSelectedPoolUnitState",
+      "name": "StartPardon",
       "entry": "0x080CC6F0",
       "rom_offset": 837360,
       "original_bytes": 152,
       "kind": "c",
-      "source": "src/unknown/080cc6f0.c",
-      "source_sha256": "4b5c50fa5327d089fb30499ab76105cc008550e80e767fe86b4f24e14fbc8ed7"
+      "source": "src/laws/prison/start_pardon.c",
+      "source_sha256": "6d71a5f4c78c052b1ba5c5ffa0b4ecb79cd419ed71a1015f6be653bc673f28ff"
     },
     {
       "name": "SceneTaskDependency_000CC788",
@@ -37994,13 +37994,13 @@
       "source_sha256": "a8e82205fe201bb9b40cc6d9b75f5e341fab3d4ce6932072d8464b62e7ba83d9"
     },
     {
-      "name": "SceneTaskDependency_000CCA20",
+      "name": "GetLawCardGrade",
       "entry": "0x080CCA20",
       "rom_offset": 838176,
       "original_bytes": 52,
       "kind": "c",
-      "source": "src/unknown/080cca20.c",
-      "source_sha256": "369fe193e9b646e5e4cd0c663fdd14870032c72990e602924ed45358092c97c4",
+      "source": "src/laws/cards/get_law_card_grade.c",
+      "source_sha256": "955721c7137ac604d62c850883e79a401abd9c66225a8dfa85654602bb22a87d",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -38008,31 +38008,31 @@
       "upstream_source_sha256": "adf35db48d547605cae23e25c11c7f2a797e52658df920fb1dc1a5e0b4c8ae19"
     },
     {
-      "name": "CountCollectionBytes",
+      "name": "CountCardTraderStock",
       "entry": "0x080CCA54",
       "rom_offset": 838228,
       "original_bytes": 44,
       "kind": "c",
-      "source": "src/unknown/080cca54.c",
-      "source_sha256": "030c49fff175223ff627a2a1bd108bb600301b847e3c3f06ec369c19bbd0675a"
+      "source": "src/laws/trader/count_card_trader_stock.c",
+      "source_sha256": "3a80493b5f608b7dae55066bcb8bdcc5756ec10b87d53e3d019207bc22eb77d0"
     },
     {
-      "name": "CountPendingHalfwordRecords",
+      "name": "CountLawCards",
       "entry": "0x080CCA80",
       "rom_offset": 838272,
       "original_bytes": 44,
       "kind": "c",
-      "source": "src/unknown/080cca80.c",
-      "source_sha256": "438b7278abe09b5ac3160a62b9ba337735ad8f71cd9b522b851f65a9ecdd0f52"
+      "source": "src/laws/cards/count_law_cards.c",
+      "source_sha256": "e09f89afb8b381cd06fed62b6853fc63d87e042421faa7a02948c23580824e9d"
     },
     {
-      "name": "AddCollectionHalfword",
+      "name": "AddLawCard",
       "entry": "0x080CCAAC",
       "rom_offset": 838316,
       "original_bytes": 44,
       "kind": "c",
-      "source": "src/unknown/080ccaac.c",
-      "source_sha256": "e0545579d62d53b9778affb27e81ecc24908817114dc0bdb3743648f11a21582"
+      "source": "src/laws/cards/add_law_card.c",
+      "source_sha256": "573cc78381eaf767d03e80463ed304fc2c103d96f81b73339605e6daf6944144"
     },
     {
       "name": "MappedJobAccessors",
@@ -38062,22 +38062,22 @@
       "source_sha256": "e2c0549385cd756ece41e8e85418a6d255b971be433c6a4de04c6fcb9bbe6123"
     },
     {
-      "name": "CalculateUnitByteAmount",
+      "name": "GetBailPrice",
       "entry": "0x080CCC6C",
       "rom_offset": 838764,
       "original_bytes": 52,
       "kind": "c",
-      "source": "src/unknown/080ccc6c.c",
-      "source_sha256": "059df1bb750869bccc2bb441821510fd22db4ddb7161b3482d31dcb88b434392"
+      "source": "src/laws/prison/get_bail_price.c",
+      "source_sha256": "0fc58a787db8eda3f86e1d099c3d627557689b36b963fcfde61c834f31e79495"
     },
     {
-      "name": "ProcessSelectedPoolUnits",
+      "name": "ReleaseServedPrisoners",
       "entry": "0x080CCCA0",
       "rom_offset": 838816,
       "original_bytes": 80,
       "kind": "c",
-      "source": "src/unknown/080ccca0.c",
-      "source_sha256": "b83d272bea15ecc1540d5aa09e94fb791c9fac234495e54d2b2d557b09fedf3d"
+      "source": "src/laws/prison/release_served_prisoners.c",
+      "source_sha256": "2c2d3f7be460def7505cde3b57ffacd8092a04a526daba28585258b662d27733"
     },
     {
       "name": "GetItemAdjustmentRecord",
@@ -39638,7 +39638,7 @@
       "original_bytes": 2240,
       "kind": "c",
       "source": "src/vendor/shubshub/080cfcd0.c",
-      "source_sha256": "50966dcf76290902154668b3c9bf9e42a41148b01b02ef0d1e334841baeeb546",
+      "source_sha256": "f271209e2d47b3c45e302ef26c9457a0b4f6894821a12973b3e3ff25cc8eaf27",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
@@ -39799,13 +39799,13 @@
       "source_sha256": "882c924724a41456d60d6202820fcf3b21b22c6a4060cc8971375f6bc8a54699"
     },
     {
-      "name": "CoreFrontier_000D21A8",
+      "name": "PickRandomLawCard",
       "entry": "0x080D21A8",
       "rom_offset": 860584,
       "original_bytes": 344,
       "kind": "c",
-      "source": "src/menu/selection/080d21a8.c",
-      "source_sha256": "3df5630f05c02c155ec1f0a7b7deaa56261843b6b5007a0395cb1ccdb9b0a243",
+      "source": "src/laws/cards/pick_random_law_card.c",
+      "source_sha256": "5c9d8d410585804e3b909699748e4347fad6acc79cdf5b85b3a7c03217d24e28",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -39991,13 +39991,13 @@
       "source_sha256": "179a29dd99d406f2b62f76e0e62db023f20cd8fe326894b1079c5c33b4ce3e93"
     },
     {
-      "name": "CoreFrontier_000D2F0C",
+      "name": "GetSentenceBattles",
       "entry": "0x080D2F0C",
       "rom_offset": 864012,
       "original_bytes": 32,
       "kind": "c",
-      "source": "src/unknown/080d2f0c.c",
-      "source_sha256": "94780da6ed71e22cd2a6ae65f23396eb27175f9f0c5fc6cffda6fde8446f2ea5",
+      "source": "src/laws/prison/get_sentence_battles.c",
+      "source_sha256": "69f5a3ef9e050864daa5c528481ce0b397dbdfdc1e62398b8f9e549ac8a5c405",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -51728,7 +51728,7 @@
       "original_bytes": 222,
       "kind": "c",
       "source": "src/unknown/081224b8.c",
-      "source_sha256": "06afab7a34154d5cee2b323362cde064e7e0d5a66ebbc2595f2580a4c1bb2ce0",
+      "source_sha256": "aa3e33786fd9e67099007f3e431c3ea9cb106cfe8f97f43c0493d3c46937a97a",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
@@ -52864,7 +52864,7 @@
       "original_bytes": 1080,
       "kind": "c",
       "source": "src/unknown/08123e00.c",
-      "source_sha256": "7259e5dd328f56f7b3ca414e4d56ce4c6034cb759c8da8afe0bc83c098e396c7"
+      "source_sha256": "dd5480c345599a88196b9ba65011e833c904d85fcbf1bc7ddf35d987f0ae334b"
     },
     {
       "name": "CoreRegion_00124238",
@@ -53043,7 +53043,7 @@
       "original_bytes": 172,
       "kind": "c",
       "source": "src/saves/08124f24.c",
-      "source_sha256": "febb58997b4f820fb169bdf9e8b37b854227f7fde1fe9823659dc86e80f5083d"
+      "source_sha256": "cae829bf4eb16d29a99a7126421f0f9629876fb4e2ae92fcb49080e37d7ccd3b"
     },
     {
       "name": "Remaining38_00124FD0",
@@ -53769,13 +53769,13 @@
       "contributor": "gg"
     },
     {
-      "name": "func_081288C8",
+      "name": "LoadSentenceScreenGraphics",
       "entry": "0x081288C8",
       "rom_offset": 1214664,
       "original_bytes": 160,
       "kind": "c",
-      "source": "src/unknown/081288c8.c",
-      "source_sha256": "2950627854d3cf01a4ac091023f7bb3fac9db96a0705bcaf73dd4aac9bd9b95a",
+      "source": "src/laws/sentence/load_sentence_screen_graphics.c",
+      "source_sha256": "ff10ce8eb1b15ebac72ac7315fe2ac84b3637837bf280e0a1d66cb390c33c81b",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ece7856b4816550174d46a7e6e9b246a5a70a54c",
@@ -53783,13 +53783,13 @@
       "upstream_source_sha256": "73a8a50e5d104884a603978cbf67a5f154a27ccd7dbeee5046fea606cdbbfeb6"
     },
     {
-      "name": "CoreRegion_00128968",
+      "name": "DrawSentencedUnit",
       "entry": "0x08128968",
       "rom_offset": 1214824,
       "original_bytes": 484,
       "kind": "c",
-      "source": "src/unknown/08128968.c",
-      "source_sha256": "01ed14141b67ec1f0266495625fde562b81a7021c0a50f7bc91eb770c307746d",
+      "source": "src/laws/sentence/draw_sentenced_unit.c",
+      "source_sha256": "5124faf842f4fe43b81ee8735035200d5e916c73a03adf566ee7dd9cc4454ddb",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -53797,41 +53797,41 @@
       "upstream_source_sha256": "38745648d483d45c7f2da87d059b3fb07d9936c8bfded216f50304ad9a775676"
     },
     {
-      "name": "Remaining47_00128B4C",
+      "name": "StepSentenceTitle",
       "entry": "0x08128B4C",
       "rom_offset": 1215308,
       "original_bytes": 240,
       "kind": "c",
-      "source": "src/unknown/08128b4c.c",
-      "source_sha256": "f77f01c51ac45fadb24243441163a9e87b5f9e43c1893ed60b34f2aa9fa2d54b",
+      "source": "src/laws/sentence/step_sentence_title.c",
+      "source_sha256": "39f5abe43ada303ba7da5b11efa3be067255917c0597db82183359fca2224c95",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
-      "name": "CoreRegion_00128C3C",
+      "name": "ReduceUnitStat",
       "entry": "0x08128C3C",
       "rom_offset": 1215548,
       "original_bytes": 514,
       "kind": "c",
       "source": "src/jobs/shared-unit-model/08128c3c.c",
-      "source_sha256": "dce6748613859e77a66f422b2ef10f9f10702569c820f89419222e6465d51f61"
+      "source_sha256": "cdebde76a1a9f3688c3978ff653c8175c4fc1f98811cae2e244398a10f305444"
     },
     {
-      "name": "CoreRegion_00128E40",
+      "name": "LoseRandomLawCards",
       "entry": "0x08128E40",
       "rom_offset": 1216064,
       "original_bytes": 160,
       "kind": "c",
-      "source": "src/items/08128e40.c",
-      "source_sha256": "b70883e1783277b7886d26aecc4f76706ea1db8213cddcde252479e5e19729a0"
+      "source": "src/laws/sentence/lose_random_law_cards.c",
+      "source_sha256": "e9259c1ec66dc2b5aacca829124b61878a25f2a3bc9426f54cf71480e6ae40c5"
     },
     {
-      "name": "CoreRegion_00128EE0",
+      "name": "LoseCapturedMonster",
       "entry": "0x08128EE0",
       "rom_offset": 1216224,
       "original_bytes": 228,
       "kind": "c",
       "source": "src/battle/units/08128ee0.c",
-      "source_sha256": "38478b78e20e3ebb902d9824524c2697fc98765a938c3f1c2ca5f1d817cfcdfb",
+      "source_sha256": "b376903fdcd8daccd6ece91ad0c2e1ccdb2eb1eef56b2c290a842fdca1e2bf99",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -53839,13 +53839,13 @@
       "upstream_source_sha256": "f4de5b4fb0d874496999dbefbae806aa69656c50c36a5ef30aeb23f6726260f1"
     },
     {
-      "name": "CoreRegion_00128FC4",
+      "name": "CarryOutSentence",
       "entry": "0x08128FC4",
       "rom_offset": 1216452,
       "original_bytes": 1240,
       "kind": "c",
       "source": "src/battle/action-calculation/08128fc4.c",
-      "source_sha256": "c35a920d981cdd0d503b909815bbbd27a62656f6a016bdede9221b0fadb70b77",
+      "source_sha256": "b19c7b357d52ddf0308792cc7802e48f0123e291d0bf3fae1e4c31a376416671",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "f6df61ff17768901c47265fab4b261ca541e802c",
@@ -53853,23 +53853,23 @@
       "upstream_source_sha256": "2df4d82542962849f8d1d9516eccc6cbcdb5380d0d0b3baf2aeac26e96cfa12a"
     },
     {
-      "name": "CoreRegion_0012949C",
+      "name": "ShowSentenceResult",
       "entry": "0x0812949C",
       "rom_offset": 1217692,
       "original_bytes": 300,
       "kind": "c",
-      "source": "src/unknown/0812949c.c",
-      "source_sha256": "6a49e53783946e761ac1f5dc204dde137595eafd786c8ebb64eef628cfb05ac1",
+      "source": "src/laws/sentence/show_sentence_result.c",
+      "source_sha256": "613db5d40c5b0b7d0dbe2f834bc6f5f2199c82f1ccbd70d1b3ba1f017c06c287",
       "origin": "upstream_import_with_local_adaptation"
     },
     {
-      "name": "CoreRegion_001295C8",
+      "name": "UpdateSentenceScreen",
       "entry": "0x081295C8",
       "rom_offset": 1217992,
       "original_bytes": 1992,
       "kind": "c",
       "source": "src/engine/081295c8.c",
-      "source_sha256": "c077460c200b2d0163f0ac6df927309bd718df533a54eb812266a8a2cae83128",
+      "source_sha256": "71a430f0c87299439739753cb3b615291fd146d3e0abc723dada58a7d6a16664",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -53877,13 +53877,13 @@
       "upstream_source_sha256": "849098e735947b530b3484bacd747d54508446aeef7032fb6268156f80e01727"
     },
     {
-      "name": "CoreRegion_00129D90",
+      "name": "UpdateSentencedUnitPortrait",
       "entry": "0x08129D90",
       "rom_offset": 1219984,
       "original_bytes": 720,
       "kind": "c",
       "source": "src/engine/08129d90.c",
-      "source_sha256": "d0ce5cf3e8dc5b8f41bb752891b313fcb427e97766720be4102331e64228c896",
+      "source_sha256": "3a89f5c51913fbd1f1dee1aa4cb3a34a59dbaacdc29eaff420b05ed453f558c2",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -53891,13 +53891,13 @@
       "upstream_source_sha256": "f15f13bf7138865deec80a3889548801b4010942f1fdf2240a1212ec2da2287f"
     },
     {
-      "name": "Remaining38_0012A060",
+      "name": "StartSentenceScreen",
       "entry": "0x0812A060",
       "rom_offset": 1220704,
       "original_bytes": 36,
       "kind": "c",
       "source": "src/unknown/0812a060.c",
-      "source_sha256": "8fafad9a8f687141bc535100479faa5d15af7ea395d06dfd7a5f8f90d91528a7"
+      "source_sha256": "32c91d0e05ef0b2317e86df616bb2f598230b2824353ed29060a434874724d0b"
     },
     {
       "name": "CoreRegion_0012A084",
@@ -57030,7 +57030,7 @@
       "original_bytes": 138,
       "kind": "c",
       "source": "src/unknown/081322b0.c",
-      "source_sha256": "8c1d7d895205bfcfc22a2e11efa3929f3719107d37d45a7f0038737113289d28"
+      "source_sha256": "18b25cc0570831d1035d8e223dda52cc184084fdafceec06bbb55b107524877a"
     },
     {
       "name": "EffectCallback_0013233C",
@@ -57171,7 +57171,7 @@
       "original_bytes": 552,
       "kind": "c",
       "source": "src/unknown/081326ac.c",
-      "source_sha256": "686ef08169bed0e2266036945edd07313ded3d6787bfbd43e927e2f78b088702"
+      "source_sha256": "8624bc316627641fb323e6024d017a736cff1f39007a76ad04efd7d4619797d7"
     },
     {
       "name": "EffectCallback_001328D4",
@@ -57577,13 +57577,13 @@
       "source_sha256": "ac3adeae5a79450bc352a5458f18be442932c6988ac13adb1bae3a6c2a6a99d5"
     },
     {
-      "name": "EffectCallback_00133598",
+      "name": "EffectChangeLaws",
       "entry": "0x08133598",
       "rom_offset": 1258904,
       "original_bytes": 38,
       "kind": "c",
-      "source": "src/unknown/08133598.c",
-      "source_sha256": "6e87402057b76fb9b948fb49aa99aca4d8527d7a8de401d991c59b7fda5621df"
+      "source": "src/laws/effects/effect_change_laws.c",
+      "source_sha256": "70097765424c97120e99513a864b744de1c9c993c23a4004bdd0592d537ccca4"
     },
     {
       "name": "EffectCallback_001335C0",
@@ -57658,13 +57658,13 @@
       "source_sha256": "5ca2f20558a277580738243fce26154ffe403b14830b9a2721fb1487cac7c339"
     },
     {
-      "name": "EffectCallback_00133758",
+      "name": "EffectRemoveYellowCard",
       "entry": "0x08133758",
       "rom_offset": 1259352,
       "original_bytes": 154,
       "kind": "c",
-      "source": "src/graphics/effects/08133758.c",
-      "source_sha256": "6101a77dc23caec5bc63be951a044f6b8176a1a8ec85c77f563853f8a83919fc",
+      "source": "src/laws/effects/effect_remove_yellow_card.c",
+      "source_sha256": "8e8d3e864b363ad3a6d612cb7b3bdc3fdcdf7d9747ed69602466546aa7e1ddd0",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -57672,13 +57672,13 @@
       "upstream_source_sha256": "9096119236e32fe522b503e001e978ce39a5e0e883814c430faeab7fe213c576"
     },
     {
-      "name": "EffectCallback_001337F4",
+      "name": "EffectGiveYellowCard",
       "entry": "0x081337F4",
       "rom_offset": 1259508,
       "original_bytes": 152,
       "kind": "c",
-      "source": "src/battle/effect-application/081337f4.c",
-      "source_sha256": "6ed241992505d7ff9cd415321b2286504a162407a8b3bacc4e17c9a439d622be"
+      "source": "src/laws/effects/effect_give_yellow_card.c",
+      "source_sha256": "036a422743515faf78b2affccc0842b0a7fac68c3cbaeb4412202d986af30c24"
     },
     {
       "name": "ActionDependency_0013388C",
@@ -58005,59 +58005,59 @@
       "upstream_source_sha256": "9998a58b4271907c52e8ca12f3dd65d878460530caa9d0b6e57546e344635e78"
     },
     {
-      "name": "CoreFrontier_001343C8",
+      "name": "ActionMatchesLaw",
       "entry": "0x081343C8",
       "rom_offset": 1262536,
       "original_bytes": 1606,
       "kind": "c",
       "source": "src/battle/abilities/081343c8.c",
-      "source_sha256": "9b9aceebc6b1fb054dfca305df670ff165399ce111520739e54759f7a67da315",
+      "source_sha256": "a089ecb964e572db2bdf08ed741dc2c62dbf6858670f4a3f04d5a38e6225ca10",
       "origin": "collaborative_native_reconstruction"
     },
     {
-      "name": "CoreFrontier_00134A10",
+      "name": "GiveCard",
       "entry": "0x08134A10",
       "rom_offset": 1264144,
       "original_bytes": 236,
       "kind": "c",
-      "source": "src/battle/action-result-consumption/08134a10.c",
-      "source_sha256": "2a4e4b417a5a8f2be4940b592ccb0ae75dc2e5644f342cd69cf7c820e6da0502"
+      "source": "src/laws/judge/give_card.c",
+      "source_sha256": "0ab63d293998c0334dda9eac7ffc955ca44de3a3d8a1f82e00c3fdcb75abf406"
     },
     {
-      "name": "CoreFrontier_00134AFC",
+      "name": "GiveCardForAction",
       "entry": "0x08134AFC",
       "rom_offset": 1264380,
       "original_bytes": 60,
       "kind": "c",
-      "source": "src/unknown/08134afc.c",
-      "source_sha256": "38b8157b186983578c51c6276b0941ad489ce8050b7a2dacee58e68fdea7be3a"
+      "source": "src/laws/judge/give_card_for_action.c",
+      "source_sha256": "218b55068bdb4853638ff9e8aebd0ab518656f6a65c6b710df2ad3ba9e7e23dc"
     },
     {
-      "name": "CoreFrontier_00134B38",
+      "name": "GiveCardAtTurnEnd",
       "entry": "0x08134B38",
       "rom_offset": 1264440,
       "original_bytes": 36,
       "kind": "c",
-      "source": "src/unknown/08134b38.c",
-      "source_sha256": "026df20e8895ef0d7a4a2c87a4a9f1ee57a15cac16fb2707c3a6f1d91d645301"
+      "source": "src/laws/judge/give_card_at_turn_end.c",
+      "source_sha256": "7f766d059315496efcf025245ec5a3fc6749ce61aaa232643ae765ed39a1f908"
     },
     {
-      "name": "CoreFrontier_00134B5C",
+      "name": "KeepWorseViolation",
       "entry": "0x08134B5C",
       "rom_offset": 1264476,
       "original_bytes": 44,
       "kind": "c",
-      "source": "src/unknown/08134b5c.c",
-      "source_sha256": "05a0046898ea43bc980d4cbeafdb71b3b980ad9eba1278bc1b0425395de6ec7a"
+      "source": "src/laws/judge/keep_worse_violation.c",
+      "source_sha256": "3d8d298a317b765632d7d518ea2cd89c3f9285cc241f815ab4a75943cebf65cf"
     },
     {
-      "name": "CoreFrontier_00134B88",
+      "name": "JudgeAction",
       "entry": "0x08134B88",
       "rom_offset": 1264520,
       "original_bytes": 1616,
       "kind": "c",
       "source": "src/battle/abilities/08134b88.c",
-      "source_sha256": "9e61cf99810a6babf44b202e5721e4ff1446d6f1a1121ee399890d9c7f7fe883",
+      "source_sha256": "8ae4eefe80f2bf10d32808659cb987903aefac3cd6d03cd486c76476fba3abe0",
       "origin": "collaborative_native_reconstruction"
     },
     {
@@ -58075,22 +58075,22 @@
       "upstream_source_sha256": "080d247e8a11144340ce2b3784235a74b69802268590fd129c095230def437d4"
     },
     {
-      "name": "CoreFrontier_0013522C",
+      "name": "FindFollowedRecommendation",
       "entry": "0x0813522C",
       "rom_offset": 1266220,
       "original_bytes": 160,
       "kind": "c",
-      "source": "src/unknown/0813522c.c",
-      "source_sha256": "044e0d39257dd46b590fb77599a4cc8379eba8db50158fb094dc0dffa60f5b0e"
+      "source": "src/laws/judge/find_followed_recommendation.c",
+      "source_sha256": "d46076ab95a33d35fe20d0f79a1263408ea90331399b6793c9f499311d01704a"
     },
     {
-      "name": "CoreFrontier_001352CC",
+      "name": "ActionFollowsRecommendation",
       "entry": "0x081352CC",
       "rom_offset": 1266380,
       "original_bytes": 642,
       "kind": "c",
-      "source": "src/battle/081352cc.c",
-      "source_sha256": "623b4ba502a7ca70d831ddc045b057d5faa7f9e27a6dc217c2aa7db6e4e477a1",
+      "source": "src/laws/judge/action_follows_recommendation.c",
+      "source_sha256": "07a7852d23e56fdf0902bd38e58660fb31a2193d5db4a58d4a620be908c2a306",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -58098,13 +58098,13 @@
       "upstream_source_sha256": "43fb6cf513de55591f16b0a4d73f4613d3b12644ca5bbc5cf955bbd1f629522d"
     },
     {
-      "name": "func_08135550",
+      "name": "GetCardForViolation",
       "entry": "0x08135550",
       "rom_offset": 1267024,
       "original_bytes": 212,
       "kind": "c",
-      "source": "src/unknown/08135550.c",
-      "source_sha256": "84fd874c5ee469dedb71162d00c741a2ba8e13294576a737bbaea16d2a1fc01e",
+      "source": "src/laws/judge/get_card_for_violation.c",
+      "source_sha256": "80e3771ac5f8f11e6a4a62315436a2d779a79f12384c5f59bd5475a132743ec7",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -58112,22 +58112,22 @@
       "upstream_source_sha256": "1fed4410f3906d422d924522a2fe0d9b7824255317a7852f0e09979dfd0a5127"
     },
     {
-      "name": "CoreFrontier_00135624",
+      "name": "BreaksTurnEndLaw",
       "entry": "0x08135624",
       "rom_offset": 1267236,
       "original_bytes": 120,
       "kind": "c",
-      "source": "src/unknown/08135624.c",
-      "source_sha256": "ed640af2ad5aa67842101fd7bbcf701bf4225ffc880af3246702c84f2d86a5aa"
+      "source": "src/laws/judge/breaks_turn_end_law.c",
+      "source_sha256": "0da20c85240081c5260c8362792c87cddc3979d52a61f1eae72de933532f8c21"
     },
     {
-      "name": "CoreRegion30_0013569C",
+      "name": "PredictBrokenLaw",
       "entry": "0x0813569C",
       "rom_offset": 1267356,
       "original_bytes": 180,
       "kind": "c",
-      "source": "src/engine/0813569c.c",
-      "source_sha256": "25f7fa555690545bf8857d5b2bdfa54dc65195aa443c131ff4c187e781cc1813",
+      "source": "src/laws/judge/predict_broken_law.c",
+      "source_sha256": "686ea7eba2985017b2d74a5173609f1d778697a1dbf53822207cf19b7ef973f6",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -58135,13 +58135,13 @@
       "upstream_source_sha256": "c7023d2371594c31ce12668b6b7fccd18ad237472738c8f68fd687bb464466ea"
     },
     {
-      "name": "func_08135750",
+      "name": "FindBrokenLaw",
       "entry": "0x08135750",
       "rom_offset": 1267536,
       "original_bytes": 152,
       "kind": "c",
-      "source": "src/unknown/08135750.c",
-      "source_sha256": "3e18bb23d2eafd7b837c2a2887d3855ca9b64d3fb46a351afb1968ab74d7d9c2",
+      "source": "src/laws/judge/find_broken_law.c",
+      "source_sha256": "5ba622dd628a46729a6b4b5daec49e3e4a3e086f1abacb82fd4d16f46ff57ef4",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -62832,7 +62832,7 @@
   "files": [
     {
       "path": "asm/external_thumb_symbols.s",
-      "sha256": "eb679abd52a90212ea9744a5c00d3b161311c55d4f03b50dabb521da7da17f42"
+      "sha256": "e01b0c0903347f9e884cad00b4cdd59146eb658e1722483e5fe9ec5808d46d85"
     },
     {
       "path": "asm/interfaces/080000c0.s",
@@ -63176,7 +63176,7 @@
     },
     {
       "path": "asm/interfaces/0800977c.s",
-      "sha256": "92a645c98bec79a5402f413f162a924ecfc8897d24359159eb85f46c55866232"
+      "sha256": "da23dd18fe9f14764c5818da6cb73ee93da56683ceb18aa7797fb77b8d22bd5a"
     },
     {
       "path": "asm/interfaces/080098c4.s",
@@ -64156,7 +64156,7 @@
     },
     {
       "path": "asm/interfaces/0802326c.s",
-      "sha256": "87123db41d15e71b0b62d5a82aa22c94aa67794fe7697fb45554b76dc8997b85"
+      "sha256": "5738449b511af460390304d7cf7827a1ca893900518730b86829daa34cf9ddbe"
     },
     {
       "path": "asm/interfaces/080233a0.s",
@@ -64180,7 +64180,7 @@
     },
     {
       "path": "asm/interfaces/08023aa0.s",
-      "sha256": "cef5217639d84971ebae62c4aa745b080f54cfc81a5a587b1120b3f13317f5ea"
+      "sha256": "13bcb9cda6c84dc6b432f42db5e379013b6608e6f5e44a4e9c8611dca1fef6f5"
     },
     {
       "path": "asm/interfaces/08023af4.s",
@@ -64348,7 +64348,7 @@
     },
     {
       "path": "asm/interfaces/08027da0.s",
-      "sha256": "77b70f6a00179eeb4bd350168c035bef602580ef9a9520d0f714e740ec090747"
+      "sha256": "b1032e1f53b6891e7b21ed4464a551c0ef21698c770a5463ec713c38a6f4c151"
     },
     {
       "path": "asm/interfaces/0802800c.s",
@@ -64752,7 +64752,7 @@
     },
     {
       "path": "asm/interfaces/0802dc60.s",
-      "sha256": "e385a4f448d47fbaa4c236c9686dcc71a7b051ed914fc60c4644577718591a04"
+      "sha256": "9c5327edd436ef63583016e9235b03402ee8edefc1b3ff53784674937ce4b03e"
     },
     {
       "path": "asm/interfaces/0802de58.s",
@@ -64760,27 +64760,27 @@
     },
     {
       "path": "asm/interfaces/0802dfcc.s",
-      "sha256": "1af277aea84bc77405c08c99296be427de6f68964e7e5b299a763b0bdac0e0cc"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/0802e008.s",
-      "sha256": "aff2071053de2052818542022ab67432826b6be0da789ae5e615277437ed73af"
+      "sha256": "c9eec589354b9d19afc265786f52aad773b0103697a6723f898a26727754c5c9"
     },
     {
       "path": "asm/interfaces/0802e070.s",
-      "sha256": "17294cbe9b9556a9409b9c3139fe319ca5f8288e620cac2bba4f4c513b649146"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/0802e08c.s",
-      "sha256": "e98b8a0573c33f91c2fe0c85088b77d7f5be2acccad89e2e3e86c271a279b263"
+      "sha256": "1354a689efc912ab5d805211b0d968832c637069158388e8999f8c245dbfe657"
     },
     {
       "path": "asm/interfaces/0802e160.s",
-      "sha256": "99e2484231c4070c6fc133d858bf08dce79ba466d5094185779f0cd015a4510d"
+      "sha256": "c118432a43eca41b7ca93c4011b5a1c169f6c7d1c84b3a48781e9f8b6cc8d2f9"
     },
     {
       "path": "asm/interfaces/0802e338.s",
-      "sha256": "38533e974db2318770d66604a9fb5327cb1a6e19fd5fa6d53f20e778fadc1ec7"
+      "sha256": "48b3284ecc50d95286b388db9e11ba7e1503124a6a7c93a5f9d62d661c5df1ed"
     },
     {
       "path": "asm/interfaces/0802e68c.s",
@@ -64796,15 +64796,15 @@
     },
     {
       "path": "asm/interfaces/0802f040.s",
-      "sha256": "87222a886bd04046679e1fd3eb9d225a064f67bd4f5df36dbd909e155365c59b"
+      "sha256": "ee2475252b781452ce82b90dc54f3d128c8acf2f6e0413f6e8a7918048fdd4ab"
     },
     {
       "path": "asm/interfaces/0802f100.s",
-      "sha256": "862cc2cf20df85ac456d321536f1fefa86261c270651936e0632bb4c381a7b36"
+      "sha256": "60197c0237db41a6ec87d93cbdf1569952a81fc518a43ed58ec3c70036b2c077"
     },
     {
       "path": "asm/interfaces/0802f1d0.s",
-      "sha256": "9fbc08d627e7f4fc2ad926eee16c4732bf13ea66e18ec27695384184899ff94e"
+      "sha256": "534601a02b7daa0765b4a088c46364131ba091b85e91650014cec87432534168"
     },
     {
       "path": "asm/interfaces/0802f254.s",
@@ -64820,19 +64820,19 @@
     },
     {
       "path": "asm/interfaces/0802f35c.s",
-      "sha256": "abb2aae8596c641a8bdacfe276af0c23b0862d3ed509c1caeb517b1fb0d75bd3"
+      "sha256": "058dd14c3578ffc4165add55b1198035b7c946b28020a1269ed6a802118623d5"
     },
     {
       "path": "asm/interfaces/0802f400.s",
-      "sha256": "4b5f3c541a2a03301bf6cb79644ec4fc06dcddb4bdd0425c6c13b9c752df6a4f"
+      "sha256": "6bd23a7e9f50fef9d8efee6b9fd61158ae90a6e03dd3054db9acba8d4ef70474"
     },
     {
       "path": "asm/interfaces/0802f4f4.s",
-      "sha256": "a4a322a995274c92685f36026a063e2792488f56b31621832a0c732f31b2a505"
+      "sha256": "06078766318304561e46d79cfd278865e6460b34ac2f3a3329f34150a51e190d"
     },
     {
       "path": "asm/interfaces/0802f560.s",
-      "sha256": "16c52713549fe34a292c56f66d582554fbf55723b9418f3e939797c9bb7e27bc"
+      "sha256": "c2f9947dfcf2ecb94438a55a202f8f33908681b3e57b91a293ed8a34c0d21af3"
     },
     {
       "path": "asm/interfaces/0802fb64.s",
@@ -64840,11 +64840,11 @@
     },
     {
       "path": "asm/interfaces/0802fb94.s",
-      "sha256": "ffe9789211537c36e1b66dfc7f2c2cf813985af4a838b8ad24952ebcdc92636d"
+      "sha256": "514b1d7bebc1bf7f723070bf27730cb9ca9bb71a10c1aaaefa95a2ed7fd35f3c"
     },
     {
       "path": "asm/interfaces/0802fc74.s",
-      "sha256": "768ef11db5d4c77b8c9e570c6d5801c00c7a46961362dc23a180ce6a6106d5ec"
+      "sha256": "31bec76f972f3b18ece457ad54661e4b70d45291ec45008ae16e12929309c52a"
     },
     {
       "path": "asm/interfaces/08030044.s",
@@ -64852,7 +64852,7 @@
     },
     {
       "path": "asm/interfaces/08030088.s",
-      "sha256": "cda8f1e9a410846e8fdcf99b7b35ebe1db8a5a63789a0ae8055ddfa644a66f2f"
+      "sha256": "0dc132eaa7b9b8dae7c2bef82240bffba4a81ffbb8e25f7d69cb8fbb1d85926d"
     },
     {
       "path": "asm/interfaces/08030168.s",
@@ -64896,7 +64896,7 @@
     },
     {
       "path": "asm/interfaces/08034e88.s",
-      "sha256": "6681a55db236d0acd2fc39cbcec75ae082974c98939e2dc0466f7372f480086b"
+      "sha256": "f2e17e98985f42611c5fe41a36bf08fc2b0372f658babee48860452c05f491d7"
     },
     {
       "path": "asm/interfaces/08035174.s",
@@ -64952,7 +64952,7 @@
     },
     {
       "path": "asm/interfaces/08035e04.s",
-      "sha256": "ef78cff779a490b73167d16227ac61dff299c302187c5b7cbd5e4c9584461a2e"
+      "sha256": "e48e8ea82f9d753f2200198a2a455c5b1c0bb6a8d55029db4721bdcbded22fff"
     },
     {
       "path": "asm/interfaces/08035f8c.s",
@@ -64972,7 +64972,7 @@
     },
     {
       "path": "asm/interfaces/080360f8.s",
-      "sha256": "7b61218182514415c062fdfbebea01a8eb7babfa5963209dc2a7ddc9d0c370ef"
+      "sha256": "bae498dd9d67d28e6f25986b90f52dd32b10776632b7a081d0dc377d18fe11c1"
     },
     {
       "path": "asm/interfaces/0803616c.s",
@@ -65208,7 +65208,7 @@
     },
     {
       "path": "asm/interfaces/0803e3b4.s",
-      "sha256": "a47384283af6dafe42f7a0d3f37a225fa7729b4ec0c7a9302fc6f0d7153caf55"
+      "sha256": "1dfbf4608e4a898f48c7c32c5dfd32cf153842ca26399d01717e2e084e9b1d88"
     },
     {
       "path": "asm/interfaces/0803f6f8.s",
@@ -65368,7 +65368,7 @@
     },
     {
       "path": "asm/interfaces/0804afe0.s",
-      "sha256": "7482532ce4121b3542a53a148e9ec420cd14876548cad4bada74907210c1eea9"
+      "sha256": "eb0388a1e5deae0aa98c420d875ccfae03e83065c50331dc4973c6703293b5c9"
     },
     {
       "path": "asm/interfaces/0804bb10.s",
@@ -65440,7 +65440,7 @@
     },
     {
       "path": "asm/interfaces/0804d840.s",
-      "sha256": "c463d86f03f2ad66b0243e9641d6285a53c55b3651d170d1466a7f05ad8eece2"
+      "sha256": "9c3615c560d8bf94eee0dbccde985188b1ccda2fb1f500743bf5e38d1b46e6e3"
     },
     {
       "path": "asm/interfaces/0804d86c.s",
@@ -65632,11 +65632,11 @@
     },
     {
       "path": "asm/interfaces/08050f1c.s",
-      "sha256": "317cde390f0fdaff022c006bdaae411dafc9fe51ad3f84c8a7c1173c36e2c69d"
+      "sha256": "79b5b1e84c9355f90b5c31d76ed7e8ad3d314e0b4c927b8610132a511bb2a316"
     },
     {
       "path": "asm/interfaces/08051048.s",
-      "sha256": "bbb948bd51476e0d64b8dcc11543e4c3e0f67e63df6215449bdca196fe264bc6"
+      "sha256": "dd2fc9b4484f673ed96b9566eb5d814c6456007e61e81ab0a80e9950852d28ce"
     },
     {
       "path": "asm/interfaces/08051084.s",
@@ -65644,7 +65644,7 @@
     },
     {
       "path": "asm/interfaces/080510b0.s",
-      "sha256": "992ceff709b5304dc6c6328d3817add82d697e665d816c236fa492158e8f9358"
+      "sha256": "ecc62d4ca58338589abee9d455c46ddd458821383b7a7f805902d80d37c34087"
     },
     {
       "path": "asm/interfaces/08051d50.s",
@@ -65652,7 +65652,7 @@
     },
     {
       "path": "asm/interfaces/08051db4.s",
-      "sha256": "d5a2744a8c656204d70b70ab48776173889b0ffece01dc07c68b36a603a052f0"
+      "sha256": "d540996dddcb6d563773b047f189ceda58d7cc8f9ca342cb87f878344dac07fe"
     },
     {
       "path": "asm/interfaces/080524c0.s",
@@ -65668,11 +65668,11 @@
     },
     {
       "path": "asm/interfaces/08052870.s",
-      "sha256": "71abe180ff5f6163e9265a718fd085286db476a3bde45cf8bde1ba5b7fe8d48a"
+      "sha256": "597bb9b86f65cb343813c1b1d2f83f049ee9bb667d4d8e1d3a9b59fcf68b5b40"
     },
     {
       "path": "asm/interfaces/080530a0.s",
-      "sha256": "64d1aa0bbebec9f67a82350c17b37adf9476b84ad8e457fc6e4343ad68386380"
+      "sha256": "8c8175f8be846754ddd83b1079d9f385ed113c720cf200597e437d3d22f127b8"
     },
     {
       "path": "asm/interfaces/08053348.s",
@@ -65684,7 +65684,7 @@
     },
     {
       "path": "asm/interfaces/08053568.s",
-      "sha256": "6d815695756cefbf36e6e19aed77b3d6d2b96dc9273787654d1dd56d01cf849c"
+      "sha256": "3c383577d0624efac2236998fc63799e4030faee94f7c25485099efb6d8c728c"
     },
     {
       "path": "asm/interfaces/080535bc.s",
@@ -65732,7 +65732,7 @@
     },
     {
       "path": "asm/interfaces/080543ec.s",
-      "sha256": "7ffc6fa517f56d1347c3cc6300ebcb989b05b1cb30676dd23a005aeca7d42ec5"
+      "sha256": "79b5b1e84c9355f90b5c31d76ed7e8ad3d314e0b4c927b8610132a511bb2a316"
     },
     {
       "path": "asm/interfaces/0805463c.s",
@@ -65740,7 +65740,7 @@
     },
     {
       "path": "asm/interfaces/08054664.s",
-      "sha256": "6897d1f6bb82a58d0993e84f1dd0336c2b4a2d100c660a056fd1166ad78be90c"
+      "sha256": "a3f290a82abaa2369ff5d33e097502411f032a088446228a5702d811866ef1aa"
     },
     {
       "path": "asm/interfaces/08054da8.s",
@@ -65748,19 +65748,19 @@
     },
     {
       "path": "asm/interfaces/08054e14.s",
-      "sha256": "d8fd235bc68762503edd918800241e2c8098144fae1383c1d2ef54f59a6581b8"
+      "sha256": "b3a82f84ac7f81c6af3bb381f2ce0098de701a5039a3ec8c9862c1d638dbd697"
     },
     {
       "path": "asm/interfaces/08055c38.s",
-      "sha256": "4aa6ba4e49cb75559774191dcd02541ed1978ae3d4a9321d3a9e34f3f2e618c3"
+      "sha256": "b36722cb597a4c04ca3710f38481a73da0f87a0c2f3b4bbd50c764c9701f607e"
     },
     {
       "path": "asm/interfaces/08055f10.s",
-      "sha256": "bc89377be1de904148257fb1cedd71115bdd9032c9ffa89c860fc804cc34d0ca"
+      "sha256": "13550c2ed1f1febee5a6da07c370ae6db6ce559c5f2584ef26b00239412e41e5"
     },
     {
       "path": "asm/interfaces/080570d8.s",
-      "sha256": "de0358336ba5c9a6fa3042e9fcb4261e94ef2069a6fd63dd01b4e1845bec2826"
+      "sha256": "69e45b555cc2fe184d8a7eabbfbd3cbfdf4c5ed42230e40d95938fbe89c1cdfa"
     },
     {
       "path": "asm/interfaces/08057270.s",
@@ -65784,7 +65784,7 @@
     },
     {
       "path": "asm/interfaces/08057578.s",
-      "sha256": "f9855541fa3e9462a7c0c1c68adb5fe79dd9a2b63fe42987ce4107ff5f91dc4f"
+      "sha256": "18bfa294673636cd337763b45a500051c2fcf7e987f90f62cd83031e3ca341f6"
     },
     {
       "path": "asm/interfaces/08057bec.s",
@@ -66204,7 +66204,7 @@
     },
     {
       "path": "asm/interfaces/08061dd0.s",
-      "sha256": "e5b9a2e6b6562242f71ef621954fdd3be8ff2abbda2d9253015ecdbf7989db47"
+      "sha256": "990a29179b78e299099750bc89d47dd8a27408c3bb44f37321ca547a3449327a"
     },
     {
       "path": "asm/interfaces/0806216c.s",
@@ -66244,7 +66244,7 @@
     },
     {
       "path": "asm/interfaces/08062ca4.s",
-      "sha256": "9812684165bfa5a72e671615672518fc962c446e58907ece5d0d74bd8f6d2dbe"
+      "sha256": "db632eba198fafb91a5c750da3aa3f1fd2761ed61c2551318d5f85d36bbd4596"
     },
     {
       "path": "asm/interfaces/08062d48.s",
@@ -67472,7 +67472,7 @@
     },
     {
       "path": "asm/interfaces/08092784.s",
-      "sha256": "fb84f590dc7e44f90864bf8f98e0609b84d3f7466e6635a492f64de2ba98e517"
+      "sha256": "72da26669e9fda44df57668633bb6fa1ba0b268f8980243dcd7de0678a88697d"
     },
     {
       "path": "asm/interfaces/08096b2c.s",
@@ -68480,7 +68480,7 @@
     },
     {
       "path": "asm/interfaces/080b8414.s",
-      "sha256": "11adcbb6d3173ea87a12420b4752326cd38dd6a646ca1ab9060fc7a50801e289"
+      "sha256": "e1c5350dc606cf88d47ca135f9c80f92f29e102039749f19619c0d8761ca79d7"
     },
     {
       "path": "asm/interfaces/080ba66c.s",
@@ -68516,7 +68516,7 @@
     },
     {
       "path": "asm/interfaces/080bb5c4.s",
-      "sha256": "7f936582ba18e49cbf9928a881f67cde64151b995766aa6507abef5a35e917ab"
+      "sha256": "1681b9e25845e0dcb3a8fe9c1b9f9cc7d1ea3642ea4fab2917f070ff91c56370"
     },
     {
       "path": "asm/interfaces/080bb7ac.s",
@@ -68556,11 +68556,11 @@
     },
     {
       "path": "asm/interfaces/080bc810.s",
-      "sha256": "0640b3f54710e782a309b553763e0699895b96dbc57f85150cd4013becb9f099"
+      "sha256": "ed6f55bcfb3ceb6c9fc4fe2bd3eb45b083f62a4819fa16c7d1adf33c4be9a499"
     },
     {
       "path": "asm/interfaces/080bc878.s",
-      "sha256": "d50b45b11103ab21eea793e91ef7aa5deb1836d435d0559eeec297d5860693de"
+      "sha256": "c3ce2951a3d4ac34d9c4cc08f748b9d7f5a18f863b124009196c330675d5abca"
     },
     {
       "path": "asm/interfaces/080bc8c4.s",
@@ -68568,7 +68568,7 @@
     },
     {
       "path": "asm/interfaces/080bc8e8.s",
-      "sha256": "d8b3352411c311f67203bc0bb72f7ff8d774e7f0c11f9f41fb6bb41ee0505da1"
+      "sha256": "4a6b8f3112661c2ebbf58e62e5e316f2332e30b392e0408aa9501bf3f1bd5b33"
     },
     {
       "path": "asm/interfaces/080bc900.s",
@@ -68884,7 +68884,7 @@
     },
     {
       "path": "asm/interfaces/080c2618.s",
-      "sha256": "a379937aa38594523eb95fdfdc1a4f7133d20d1a044fa8dff272ba49e289c227"
+      "sha256": "e7046ee3066c36dda5c8b2bca177b2a5efcd4ec5540a0b902613b8d3e8ea565f"
     },
     {
       "path": "asm/interfaces/080c26ec.s",
@@ -69236,7 +69236,7 @@
     },
     {
       "path": "asm/interfaces/080cbf34.s",
-      "sha256": "5d385fdc98a922c3bbb2025dbae4b33c3c72a558e5b56b19c3e9470efb92316e"
+      "sha256": "7826bbedd35e485f3a960e48bef485fa6e894a24c09e7fc362150fd45cd58484"
     },
     {
       "path": "asm/interfaces/080cc198.s",
@@ -69264,11 +69264,11 @@
     },
     {
       "path": "asm/interfaces/080cca54.s",
-      "sha256": "683f9927d0e8c4c782c57e1f106e273c02e60b2fabc996e34e332f7e71531cea"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/080ccaac.s",
-      "sha256": "e42fda8bb37cdc8459667a99efa5e94909c1189a0e3ccd2070e73d5396c2b0c5"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/080ccad8.s",
@@ -69336,7 +69336,7 @@
     },
     {
       "path": "asm/interfaces/080cfcd0.s",
-      "sha256": "cf4a215ecb19b59b938ed021ca81317b101867ec39558b3756fea0a1ff4c1bd7"
+      "sha256": "8f43a74483d9f77485e1346fb093ed50db0f71613c66246fdde7eafb646e243a"
     },
     {
       "path": "asm/interfaces/080d0b48.s",
@@ -71916,7 +71916,7 @@
     },
     {
       "path": "asm/interfaces/081224b8.s",
-      "sha256": "867cdf0f50c47c199a6afd5dbb427f31ed2ff3a3c92a12e17c38c76d750ab336"
+      "sha256": "94909b9d62224a399bbd773fd4877563c692c093a3a56e300b37a15443e7b787"
     },
     {
       "path": "asm/interfaces/08122598.s",
@@ -72040,7 +72040,7 @@
     },
     {
       "path": "asm/interfaces/08123e00.s",
-      "sha256": "c067d01d2f601eb606930164eecea10ff9567bd3c44ecf70e0db8db5de89029a"
+      "sha256": "9980b65b4810652df60cea769786bd4d9dbea15024329c96c3d8b572f9c8c567"
     },
     {
       "path": "asm/interfaces/08124238.s",
@@ -72076,7 +72076,7 @@
     },
     {
       "path": "asm/interfaces/08124f24.s",
-      "sha256": "e024f0f68572e4d9ccadfad0656dd9f4e1a9476dd3323e4ada6c6ffaf9ca0655"
+      "sha256": "220d22ebcfad47304757f75175bef8206b08b616902da0d65cd5aa0e48fd9c0d"
     },
     {
       "path": "asm/interfaces/08124fd0.s",
@@ -72296,7 +72296,7 @@
     },
     {
       "path": "asm/interfaces/08128e40.s",
-      "sha256": "3123fc56dc85d190fc6c9528891d1a271e4b1be59306ad8cbb11bf0366b8d173"
+      "sha256": "23ccbc3dce2c864b8e730e46414d97a00edd24c12c6ddd56193aa71923b5e501"
     },
     {
       "path": "asm/interfaces/08128ee0.s",
@@ -72304,15 +72304,15 @@
     },
     {
       "path": "asm/interfaces/08128fc4.s",
-      "sha256": "8c9283aca8dbf350b9319e0527ce93ecb09dc871ae0cc6be99d7a95719260b45"
+      "sha256": "6d8f8d7ff011e68f38e8fcdbea01970ac5672f75d1e6520e3e41ac226747fb85"
     },
     {
       "path": "asm/interfaces/0812949c.s",
-      "sha256": "b9b63cbfcd015ebfe67a4299a6a33b865bea40f0cc11659b74bf46e0d831cb74"
+      "sha256": "38c43f4711b5c9eaf737ba5514d8cbf173ff6436b43fd7455a0e32d9dc7fa426"
     },
     {
       "path": "asm/interfaces/081295c8.s",
-      "sha256": "45034118fcbff1041826d26733a194f21b4bd999d4e3c3e6921888dbbdef00b3"
+      "sha256": "8b86586c734aa7c1be7c308bd7e356e3b8424997ed454b0147c51c8281c77cd0"
     },
     {
       "path": "asm/interfaces/08129d90.s",
@@ -72320,7 +72320,7 @@
     },
     {
       "path": "asm/interfaces/0812a060.s",
-      "sha256": "94b750cb92ab1c7969ed63e4665d2ecea558cc1463aa873d0708373bb7606d03"
+      "sha256": "fbb3259f2c157aeea153a335286866edf7854a2f8bd4bb1117a1bcd11eccfc81"
     },
     {
       "path": "asm/interfaces/0812a084.s",
@@ -73048,15 +73048,15 @@
     },
     {
       "path": "asm/interfaces/08134a10.s",
-      "sha256": "227b77b34d5d60b0d751ac0ae66d71fa614e12dcdab38ad65a4d0f6b13f97abb"
+      "sha256": "1f8e5fb6151279ece3c39c4bfb02d13a83f548c69a3c07edec2ba995997552d8"
     },
     {
       "path": "asm/interfaces/08134afc.s",
-      "sha256": "a0fbdb1e8e70d048f5db9ee033a00ef9cfefe77406c7e203962ede7830031b46"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08134b38.s",
-      "sha256": "a0fbdb1e8e70d048f5db9ee033a00ef9cfefe77406c7e203962ede7830031b46"
+      "sha256": "400465c12f3b6667b0a3a41a2ea99fbbd4531af9dbf91ab40d6cd1d299907f05"
     },
     {
       "path": "asm/interfaces/08134b5c.s",
@@ -73064,11 +73064,11 @@
     },
     {
       "path": "asm/interfaces/08134b88.s",
-      "sha256": "4ca23264abcba24a992848030e74809b9557661a9b3705a1f91dbcad39f34546"
+      "sha256": "7e4255a419a8b88d49206cb117f8481637ff67bbb1449e4fdd51b6372054d0a4"
     },
     {
       "path": "asm/interfaces/0813522c.s",
-      "sha256": "263b98f054cc880e07ebf53a3c988dd62a8dc92f5268e590d64fba422da58f14"
+      "sha256": "7e6772a54fda59218980cfcba8e09d4f2af097f0e6f18e18957ab81714737648"
     },
     {
       "path": "asm/interfaces/081352cc.s",
@@ -73076,7 +73076,7 @@
     },
     {
       "path": "asm/interfaces/08135624.s",
-      "sha256": "f3b78efc2edc7b91b00aafd4230749b32e6108ed0e5a18e26a56c353e75ba519"
+      "sha256": "0e4ea742afc1b75bffc98a5373c18a5dea492b087644911d94a9a23295d7358b"
     },
     {
       "path": "asm/interfaces/0813569c.s",
@@ -73772,7 +73772,7 @@
     },
     {
       "path": "config/symbols.ld",
-      "sha256": "de1f0065253e01f5e47e404ebeb51b3599ddf0abe0bec52835c3bde466b7bccf"
+      "sha256": "b95589767c44235cb0d27bea64c5bc2b49e05fbc5e42c6cd19933d4885287c37"
     },
     {
       "path": "include/abi/battle/modified_battle_amount.h",
@@ -73804,11 +73804,11 @@
     },
     {
       "path": "include/abi/interfaces/08030088_bindings.h",
-      "sha256": "939ae7f794a81e5d8f0c5d0b901ae0c13c2cbf02d513c543340359b93d10c2b8"
+      "sha256": "c34d3dc32479ed379eb97f716f84171ce9c2aa49fd6239e230b16e1933afc8c4"
     },
     {
       "path": "include/abi/interfaces/08034e88_bindings.h",
-      "sha256": "eaf909a9598202df0485e8f6796c886b5ce6f830fb4bbdfa9a3f927401a440c4"
+      "sha256": "09d4d014b7aa7f8b4d93c0039ec4aafeaf1c9a07a2e18b7b120240ce6a5af5f7"
     },
     {
       "path": "include/abi/interfaces/080384f0_bindings.h",
@@ -73916,7 +73916,7 @@
     },
     {
       "path": "include/abi/interfaces/080bc878_bindings.h",
-      "sha256": "6b10d7500c007cac3c06d2ab7c8e0e579372e2e8a844e0376e661e5fb5feb693"
+      "sha256": "140a82679287b042b9e9f86bb8805da2bc9329899a530e297485b3ad9801595f"
     },
     {
       "path": "include/abi/interfaces/080c4964_bindings.h",
@@ -74012,7 +74012,7 @@
     },
     {
       "path": "include/abi/interfaces/08123e00_bindings.h",
-      "sha256": "71aa1ac27cad9b066e802ee4186136987932eae10e117c2e2a3020ac52f7fb75"
+      "sha256": "9c8a185750192652860947e16721464c7c89da69bf6b768e8bab7d3fb530caca"
     },
     {
       "path": "include/abi/interfaces/08124d58_bindings.h",
@@ -74164,7 +74164,7 @@
     },
     {
       "path": "include/abi/interfaces/08131dec_bindings.h",
-      "sha256": "31d4ba23ec9a17aa5fbf97aaaced6504581218921bee6ea9d2bd5c1410176748"
+      "sha256": "a41ffa26b5bbb7fe7633ef890c89342b986f73055916711bf5da72d04f5e90f3"
     },
     {
       "path": "include/abi/interfaces/08131df0_effect_context.h",
@@ -74304,11 +74304,11 @@
     },
     {
       "path": "include/abi/interfaces/08134afc_bindings.h",
-      "sha256": "1822dd855b942ed9bd515c552f444cdb68d8bfbd2254fd16a534b3b788733e31"
+      "sha256": "4273e0d83ffbd17461dcad6610c4d42cb3db799aa24f3077b4eb0dfe7c05fe85"
     },
     {
       "path": "include/abi/interfaces/0813522c_bindings.h",
-      "sha256": "1a3d30d877576c4e46393f6268ae7582cb30167cf9534a3c31d4cbab95590e82"
+      "sha256": "de15abeca9f53a837ba2b6078ef2c0ace9787857c1a7e5952cbba0dd2ed1e056"
     },
     {
       "path": "include/abi/interfaces/map_layer_dependencies.h",
@@ -74612,7 +74612,7 @@
     },
     {
       "path": "include/battle/effect-application/interfaces/081337f4_effect_92_exact_types.h",
-      "sha256": "bbfea93f064022cd03c9c9049484478df50896e0a84020300ed4cc912bd658f9"
+      "sha256": "aa6154b166929b768cb10d70e193a79e6e6d262d908693e8dcfd57252cfbaf0c"
     },
     {
       "path": "include/battle/effect-application/interfaces/0813388c_apply_effect_descriptor_exact_types.h",
@@ -74799,6 +74799,14 @@
       "sha256": "ea78e0f580a58a2cad91b161483a92c2bff2daae9c96a09aca7af3909a4ed8de"
     },
     {
+      "path": "include/game/state.h",
+      "sha256": "33f61f3394c607035731952a416e7ac2f702fe75098720eae074ef8fb4e914b3"
+    },
+    {
+      "path": "include/game/unit.h",
+      "sha256": "a0096a059e3149c5ebd8baca75c138aba5506d547e243f8293b3726249d838f0"
+    },
+    {
       "path": "include/graphics/actor_sprite_selection.h",
       "sha256": "39e896b5d83879ed780f296f70c6b50f643ce185ed76e0689d628b3f0659d1be"
     },
@@ -74868,7 +74876,7 @@
     },
     {
       "path": "include/graphics/paired_graphics_resources.h",
-      "sha256": "f4dade930f9be35d20c935eb8053c3b93c7dfa31ca42e5a398abca6faf0d1321"
+      "sha256": "7fdc9008bdec6c74f14871b25f5444db824b9172dc2481299f13e4165a2064c7"
     },
     {
       "path": "include/graphics/sprite_program_instance.h",
@@ -74880,11 +74888,11 @@
     },
     {
       "path": "include/items/interfaces/08046a4c_bindings.h",
-      "sha256": "62e993fd17fc9bb277afa0115d4232a409985aac1631bb6ac2624832a63f3338"
+      "sha256": "bfb950ce1286ada1b393347461922112509e09a6caab9bfacc16418fa9a63bb8"
     },
     {
       "path": "include/items/interfaces/08051048_bindings.h",
-      "sha256": "47eb81bf5c9afeee4007b1152b66fae6729f43d3e1011c409ab7f3d3dc621421"
+      "sha256": "e234b5c09ff02cbd3df0e549b1a26dca7af7fc965c2c55b8063b85a59812f784"
     },
     {
       "path": "include/items/interfaces/08061720_bindings.h",
@@ -74920,7 +74928,7 @@
     },
     {
       "path": "include/items/interfaces/08128e40_bindings.h",
-      "sha256": "d0d882e169d9dcce6c0f57c14703ee5173c059995b8b8485d916afed2aaa5bb6"
+      "sha256": "e2b29cc747f19937178fd1ae504d0a818d5412e1dedd8f0e177c7d2805209989"
     },
     {
       "path": "include/items/interfaces/0812d07c_bindings.h",
@@ -74968,7 +74976,7 @@
     },
     {
       "path": "include/jobs/interfaces/080bb5c4_bindings.h",
-      "sha256": "6e494c09880fd87fadb593651e5346fe555412590b9668820748c85ae9748f5a"
+      "sha256": "ddd3d8791267fe4583628ca7f29a76c50765c238bb5e82d17777140f9c54fb26"
     },
     {
       "path": "include/jobs/interfaces/081235e4_bindings.h",
@@ -75005,6 +75013,18 @@
     {
       "path": "include/jobs/unit_property_access.h",
       "sha256": "5637107b2d277e382c5414d753c99ca03704f1deaecb54658070c7dd8db11132"
+    },
+    {
+      "path": "include/laws/functions.h",
+      "sha256": "c839909e6efc5a015a3655756451e1bf92ef5243337d5473eee5213092533a39"
+    },
+    {
+      "path": "include/laws/law.h",
+      "sha256": "314e495bcc3d07ba4a28bed11ea160eba3be27dbc3e099ee2a67ab5fbf84b51d"
+    },
+    {
+      "path": "include/laws/law_window.h",
+      "sha256": "e63c991eeec8d6ee712447449545863e2d816ec9ca8ac6ca82b9b80b682fad36"
     },
     {
       "path": "include/libraries/audio/dma.h",
@@ -75072,7 +75092,7 @@
     },
     {
       "path": "include/missions/interfaces/080360f8_bindings.h",
-      "sha256": "433555a5edf94f1ce423f3c392bcd793c4bae38b8412657bd96eb83ca35680b6"
+      "sha256": "22a8a1c7fa61923c770ef4fec3ce8dcd16fb3a76ebb7329f505091a142911d67"
     },
     {
       "path": "include/missions/interfaces/0804d7e8_bindings.h",
@@ -75088,15 +75108,15 @@
     },
     {
       "path": "include/missions/interfaces/08050f1c_bindings.h",
-      "sha256": "00d13b6f544082f4c491655965c10fb01a2cd859289813a55f3a13b42d8fb0a6"
+      "sha256": "fe55bc4e6081396394d8f655d0bae8ba6ee5d1aa6076394021e6fb47cbc69dcc"
     },
     {
       "path": "include/missions/interfaces/080543ec_bindings.h",
-      "sha256": "4437d61186d4fde2be08eddfbac5d29eedf0b58c2dd372e5f87322bcdced34bb"
+      "sha256": "2c83c9c4fa172f3fbeacd245a69f402db3ca1347a9a4464bbeb0248e26817cb1"
     },
     {
       "path": "include/missions/interfaces/08054664_bindings.h",
-      "sha256": "adbe858b74fbadeb5f7fed1ea964262d7f1c0938b82fa5a81393df92b4e48ce2"
+      "sha256": "e3197ebc3d5b68503a4d3dda9d162b2a22844233113e17d05d68fb8bb47a800a"
     },
     {
       "path": "include/missions/interfaces/0805873c_bindings.h",
@@ -75213,6 +75233,10 @@
     {
       "path": "include/missions/mission-queue-and-reward-selection/interfaces/080cedc8_mission_helpers.h",
       "sha256": "46cf5c2341e156777304abc56a1fe06b060d404482b053cb29dacfea80b5d685"
+    },
+    {
+      "path": "include/missions/mission_ids.h",
+      "sha256": "de11ebb3720a5558646a823bdc268654c432613a0faf15cdf316b8b3c0c5a32d"
     },
     {
       "path": "include/platform/gba/bios.h",
@@ -75484,7 +75508,7 @@
     },
     {
       "path": "src/battle/08023aa0.c",
-      "sha256": "bbec3b3e08c1e0b65aa29cd0014fd6907bffbfa4bb76b073f82bfcd1bc6da696"
+      "sha256": "f9761ce1e0885e3407ed98920641d3be4b29ec5dce51d50bcde541535a8d97d9"
     },
     {
       "path": "src/battle/08024814.c",
@@ -75512,7 +75536,7 @@
     },
     {
       "path": "src/battle/08027da0.c",
-      "sha256": "fc2164cb4ac0f2296eed2086b5024b628b26f8eca32fc50c3efd553968c7253e"
+      "sha256": "ee2ef4f24318aa95f8d2e23b5228d459a8d6d963666bb9f5a73b9d7c1524611a"
     },
     {
       "path": "src/battle/08028de0.c",
@@ -75525,10 +75549,6 @@
     {
       "path": "src/battle/0802c72c.c",
       "sha256": "90e258a63c98d61e997f1a6524ea5e4a37ff81a7bf179fdbc961ba008319ecef"
-    },
-    {
-      "path": "src/battle/0802ec24.c",
-      "sha256": "34d6e7f544284057455deed7bc4629532ffe49957c79deda7f5c7852d0a379c8"
     },
     {
       "path": "src/battle/08059454.c",
@@ -75736,7 +75756,7 @@
     },
     {
       "path": "src/battle/080b8414.c",
-      "sha256": "2cc2bec2e394d0d659ac23121a1bce59b927311372d4298e8777ac48bb9a534b"
+      "sha256": "e5bc9b805afaf37472969ee22038b748e74b2be93183f5eb0fc6fc3a058adcc9"
     },
     {
       "path": "src/battle/080ba818.c",
@@ -75748,7 +75768,7 @@
     },
     {
       "path": "src/battle/080bc810.c",
-      "sha256": "b2cc4d5528af619268929467bc74eec2a1e30510b5c152767fa6f115ba40cd5e"
+      "sha256": "b72ddc5b0108047701f44ad392e16ac7e125f1a1255b52dc34f4d22ea314947e"
     },
     {
       "path": "src/battle/080bd35c.c",
@@ -75788,7 +75808,7 @@
     },
     {
       "path": "src/battle/080c2618.c",
-      "sha256": "5e28675f8ca8811683e671e5c901b70c55976cad77fca8d85ca2bbeb2623c3b9"
+      "sha256": "a4a89ccb61d68f74f9b6898a6833397bc59b0843cbab820081e81aefcc39d7b7"
     },
     {
       "path": "src/battle/080c2940.c",
@@ -76143,10 +76163,6 @@
       "sha256": "08d92c53e7c70c8e8ca2687de2c22204a2289955230d4b5815ad32627cc52619"
     },
     {
-      "path": "src/battle/081352cc.c",
-      "sha256": "623b4ba502a7ca70d831ddc045b057d5faa7f9e27a6dc217c2aa7db6e4e477a1"
-    },
-    {
       "path": "src/battle/abilities/0807d96c.c",
       "sha256": "b3a3cff61ba314313cd93d7ce0ff4c5fb8480142aad9f878ecd701147945dc91"
     },
@@ -76156,11 +76172,11 @@
     },
     {
       "path": "src/battle/abilities/081343c8.c",
-      "sha256": "9b9aceebc6b1fb054dfca305df670ff165399ce111520739e54759f7a67da315"
+      "sha256": "a089ecb964e572db2bdf08ed741dc2c62dbf6858670f4a3f04d5a38e6225ca10"
     },
     {
       "path": "src/battle/abilities/08134b88.c",
-      "sha256": "9e61cf99810a6babf44b202e5721e4ff1446d6f1a1121ee399890d9c7f7fe883"
+      "sha256": "8ae4eefe80f2bf10d32808659cb987903aefac3cd6d03cd486c76476fba3abe0"
     },
     {
       "path": "src/battle/action-calculation/080c4a40.c",
@@ -76168,7 +76184,7 @@
     },
     {
       "path": "src/battle/action-calculation/08128fc4.c",
-      "sha256": "c35a920d981cdd0d503b909815bbbd27a62656f6a016bdede9221b0fadb70b77"
+      "sha256": "b19c7b357d52ddf0308792cc7802e48f0123e291d0bf3fae1e4c31a376416671"
     },
     {
       "path": "src/battle/action-calculation/0812c5cc.c",
@@ -76297,10 +76313,6 @@
     {
       "path": "src/battle/action-result-consumption/080c26ec.c",
       "sha256": "af9ba93d00aef5e38fbb8edaffe309bf24fb2f23eeeaad7dbb2c302026cf828c"
-    },
-    {
-      "path": "src/battle/action-result-consumption/08134a10.c",
-      "sha256": "2a4e4b417a5a8f2be4940b592ccb0ae75dc2e5644f342cd69cf7c820e6da0502"
     },
     {
       "path": "src/battle/action-values/080bdecc.c",
@@ -76533,10 +76545,6 @@
     {
       "path": "src/battle/effect-application/08133540.c",
       "sha256": "ac3adeae5a79450bc352a5458f18be442932c6988ac13adb1bae3a6c2a6a99d5"
-    },
-    {
-      "path": "src/battle/effect-application/081337f4.c",
-      "sha256": "6ed241992505d7ff9cd415321b2286504a162407a8b3bacc4e17c9a439d622be"
     },
     {
       "path": "src/battle/effect-application/0813388c.c",
@@ -76956,7 +76964,7 @@
     },
     {
       "path": "src/battle/units/08128ee0.c",
-      "sha256": "38478b78e20e3ebb902d9824524c2697fc98765a938c3f1c2ca5f1d817cfcdfb"
+      "sha256": "b376903fdcd8daccd6ece91ad0c2e1ccdb2eb1eef56b2c290a842fdca1e2bf99"
     },
     {
       "path": "src/battle/workspace/080a8bc4.c",
@@ -77027,14 +77035,6 @@
       "sha256": "878520c2afea07e3f33086a77834b62968f517635ef2d1f00cd7381073649717"
     },
     {
-      "path": "src/engine/0802e68c.c",
-      "sha256": "2fc8bdb6b0bd8e91861acf2df235bdcc4a7819208d0e0c63d038b97509a4ed58"
-    },
-    {
-      "path": "src/engine/0802ed88.c",
-      "sha256": "9154ec172a033f12a4e0a98f83f0f394930aa181235e369fbff2c365f40dd3ae"
-    },
-    {
       "path": "src/engine/08030e50.c",
       "sha256": "c2ceb648a5134e318451fe5f106e4fd038f58a8be0da4549016d92099704007f"
     },
@@ -77052,7 +77052,7 @@
     },
     {
       "path": "src/engine/08039424.c",
-      "sha256": "75e9e1de44bc8100ff6e01b55587733399c9fa73905431310791192201c70860"
+      "sha256": "0b182457612a0a9480351879ec3b92ac038df8d65398f52a8101db3be87dfa21"
     },
     {
       "path": "src/engine/08039df4.c",
@@ -77076,7 +77076,7 @@
     },
     {
       "path": "src/engine/0803e3b4.c",
-      "sha256": "f88b224b6d11a97c0f9fa1b29fcb51b6ec5ca7a5b8c532e3d7d8c20fe6601b36"
+      "sha256": "5c99e3796be53a18c1c19d75bb61def725593be548f2edf48763f417ff7b2dbe"
     },
     {
       "path": "src/engine/08040388.c",
@@ -77112,7 +77112,7 @@
     },
     {
       "path": "src/engine/08054e14.c",
-      "sha256": "d1f144055f1977354c884cdea6a88abbfe61fbb841281bd40a2ead6e4e09483d"
+      "sha256": "8d974cacf1bb7aaed40713e63a9843051ed1a7848efdf571b38e7f7a8800f3a9"
     },
     {
       "path": "src/engine/08057500.c",
@@ -77212,7 +77212,7 @@
     },
     {
       "path": "src/engine/08092784.c",
-      "sha256": "1656fd29a7b95e30705a993f355027476372dd0524ffa52f1bb38cfa7af69bca"
+      "sha256": "5db171bba0a35800ad17ae3157b4506c142bebcaf46e8b6d0e63c220badea9f1"
     },
     {
       "path": "src/engine/08097504.c",
@@ -77281,10 +77281,6 @@
     {
       "path": "src/engine/080c7c48.c",
       "sha256": "01356044b978abd3845496d7701dec14eff00344042a30c99465f68cf7ef9d83"
-    },
-    {
-      "path": "src/engine/080cbf34.c",
-      "sha256": "8979560320dfd546206ec203d5d141c00da775083a1a1898834cbecb713fe0c5"
     },
     {
       "path": "src/engine/080d1218.c",
@@ -77452,11 +77448,11 @@
     },
     {
       "path": "src/engine/081295c8.c",
-      "sha256": "c077460c200b2d0163f0ac6df927309bd718df533a54eb812266a8a2cae83128"
+      "sha256": "71a430f0c87299439739753cb3b615291fd146d3e0abc723dada58a7d6a16664"
     },
     {
       "path": "src/engine/08129d90.c",
-      "sha256": "d0ce5cf3e8dc5b8f41bb752891b313fcb427e97766720be4102331e64228c896"
+      "sha256": "3a89f5c51913fbd1f1dee1aa4cb3a34a59dbaacdc29eaff420b05ed453f558c2"
     },
     {
       "path": "src/engine/0812a878.c",
@@ -77485,10 +77481,6 @@
     {
       "path": "src/engine/08133e18.c",
       "sha256": "d51306e0b7e938a9af4e5c674f9489f2c4ea0c8f4149c67b311d56158fbfb8b1"
-    },
-    {
-      "path": "src/engine/0813569c.c",
-      "sha256": "25f7fa555690545bf8857d5b2bdfa54dc65195aa443c131ff4c187e781cc1813"
     },
     {
       "path": "src/engine/08135984.c",
@@ -77749,10 +77741,6 @@
     {
       "path": "src/graphics/0801121c.c",
       "sha256": "18feb1489e814fed08d5069b03ced87fa4c486f8ebf49a3dba837d41f644dfd8"
-    },
-    {
-      "path": "src/graphics/0802f27c.c",
-      "sha256": "882a4b557138552be5b9f487130476e9c4c10bae431c59e4d52c10909e610e49"
     },
     {
       "path": "src/graphics/0804d9d0.c",
@@ -78027,10 +78015,6 @@
       "sha256": "f1e42efe69324beb3d600b8e46361ff29ccedf0ce7361393a692617f201c16be"
     },
     {
-      "path": "src/graphics/effects/08133758.c",
-      "sha256": "6101a77dc23caec5bc63be951a044f6b8176a1a8ec85c77f563853f8a83919fc"
-    },
-    {
       "path": "src/graphics/motion/0805ca7c.c",
       "sha256": "9741dd1a54c9dde7c78472f2a7c2fcae9a65566cb1e8f48e4269c17a11318a00"
     },
@@ -78168,35 +78152,31 @@
     },
     {
       "path": "src/graphics/windows/080570d8.c",
-      "sha256": "79ae7afbaab90b3bfd7c856180abf7b99a7b5f8491091a0d7c642f287ad01ab9"
+      "sha256": "43f1051d00c9755accdeaa709678b73a6af78900ff98bd745517f55e3841dbc8"
     },
     {
       "path": "src/graphics/windows/0806fb50.c",
       "sha256": "0dada36313abc615a1fa8aae2e6d53081a7c9787f3e9e7091e5291c866e7a80b"
     },
     {
-      "path": "src/inventory/0802f560.c",
-      "sha256": "9d7d34e97526c7a648f54d5c5551f9fa16d6edcdecaf430f98292621e71dfd7a"
-    },
-    {
       "path": "src/inventory/0804afe0.c",
-      "sha256": "9325dcf259f7d94385744a57bf41c5e94c616c29e5b35777bc7e3a2f2b065799"
+      "sha256": "e7b47f080c425a24a365b87c6e4e889a8531af56539a9fa11739bbd76e068e55"
     },
     {
       "path": "src/inventory/08051db4.c",
-      "sha256": "c4fdc9adac286b0d249f4f1bd33af0bf47626cd6f5eecfe2bf5e17cec0028c82"
+      "sha256": "bf294834cd424e6c64a58c8c3390200a2a47fe5c4b70eeb004d52d490c11c620"
     },
     {
       "path": "src/inventory/0805262c.c",
-      "sha256": "a56e003116f5ce1899bb1e60211346c9a690954879cb031bfb532ae5c041490b"
+      "sha256": "140449d497880880a6bc203d052469b73ea455f0b6be6f07d766a5e3b47d509c"
     },
     {
       "path": "src/inventory/08052870.c",
-      "sha256": "34391480a693ee53fa2099115ccc5c5169694c83eac46daab95f5be54464e672"
+      "sha256": "4a992eecf87250923378ad32763a601537422f47754e2ea82dee7742f52de5aa"
     },
     {
       "path": "src/inventory/08055f10.c",
-      "sha256": "280bac0331e4900ec0ca0ee9d00e0bde7c89cab5fb043133bf43235b0d000e3b"
+      "sha256": "37863306b928df809cbcc8e2880ada479c5888e646df61d5019d11106e51fbf2"
     },
     {
       "path": "src/inventory/08058908.c",
@@ -78252,7 +78232,7 @@
     },
     {
       "path": "src/inventory/080cbce0.c",
-      "sha256": "0229a211bbc6e3b6cb0eed1ca3d0379ef38ce470e2dc93faf5f5cdac940fd15c"
+      "sha256": "bba05b5b8550f6a984d968492cc7a1321c97ee70c0dae31f485c9143e2127ebd"
     },
     {
       "path": "src/inventory/080cbdc0.c",
@@ -78275,16 +78255,12 @@
       "sha256": "1f54f55a2e83460a3a158cd3b77bf34fddac5552a9eb5130a6a1ab707bed6f75"
     },
     {
-      "path": "src/items/0802f040.c",
-      "sha256": "bff029667f44904845c9a2b11e3bdde5dafd87a876ea8bb7de556e07a2e85e12"
-    },
-    {
       "path": "src/items/08051048.c",
-      "sha256": "ebb294d8743c99473c92f81a102b3f2213e691f47bc3f27912df53030ce0767e"
+      "sha256": "ff3245613e9fcc3ae35764d8f5f808369292c81e14cc3c104072901cfb0b8744"
     },
     {
       "path": "src/items/080530a0.c",
-      "sha256": "11a42030613eaa593dcd68fb95a256a7421ef16e28ade987589d87bbb23dea74"
+      "sha256": "b30a153cc43f7d3f3ec6b731317b70febdbacafd50cffac1b6f574dece4e668e"
     },
     {
       "path": "src/items/08058c0c.c",
@@ -78308,7 +78284,7 @@
     },
     {
       "path": "src/items/08061e70.c",
-      "sha256": "ad3f50880156d177076266f0f390bf92216c3eaae546da03a00ff2211ceb3a45"
+      "sha256": "cd8cd661ffe65031eb20511e40c16a1364c69ba9c0f1754dda22d5355d39ecfe"
     },
     {
       "path": "src/items/08063208.c",
@@ -78439,10 +78415,6 @@
       "sha256": "a8891f4fa7cd067f1cd30783aebf0771c784390d32737c98f7e1ff6867fd41f4"
     },
     {
-      "path": "src/items/08128e40.c",
-      "sha256": "b70883e1783277b7886d26aecc4f76706ea1db8213cddcde252479e5e19729a0"
-    },
-    {
       "path": "src/items/0812d07c.c",
       "sha256": "504f5a41dee240a73f66bb3794c501959b39eebded6f483758f2ea53fc439dab"
     },
@@ -78460,15 +78432,7 @@
     },
     {
       "path": "src/items/acquisition-and-inventory-commit/0803890c.c",
-      "sha256": "7a7954a8ca8a8096b55887c3d98226ebc2c9f3d19cf542ac49b428c10d6788f1"
-    },
-    {
-      "path": "src/items/categories/initialize_active_and_upcoming_pairs.c",
-      "sha256": "626f3b341e99d182093880f21e1cd3d3e1a8f1bcd70d1c65ba2ae68a72926e96"
-    },
-    {
-      "path": "src/items/categories/rotate_active_category_pair.c",
-      "sha256": "64127b6ecfef127fb5804bc1528287be56077c2da149198e49b8da0cebf6c65a"
+      "sha256": "f5754f00868407f84dc88cf6c5614c43d4c5478e585329e72620cf93ffdd222c"
     },
     {
       "path": "src/items/equipment/replace_unit_equipment_slot.c",
@@ -78541,22 +78505,6 @@
     {
       "path": "src/jobs/0802d824.c",
       "sha256": "00e4fab7432f193584dc67f6a68c9b9ef6b992d526f8050163c922b57ca416fe"
-    },
-    {
-      "path": "src/jobs/0802dd58.c",
-      "sha256": "69b93fb440f7a0b08059c4eb013f071bdf8c006899c22b72305505480e2fb8bd"
-    },
-    {
-      "path": "src/jobs/0802de10.c",
-      "sha256": "13161053ed4883d1b2061cf71899c6222af3dc908e42835a445e492c00bed145"
-    },
-    {
-      "path": "src/jobs/0802e338.c",
-      "sha256": "ce96c6ba615b4621d5663aff03c5189b9ab97a2b8a1c96a8d26cd0e1c99b15bc"
-    },
-    {
-      "path": "src/jobs/0802ff84.c",
-      "sha256": "8dce771715641ac2bc02d6f3eb99afad47bb8bf5a7e7becfb0d574f42ca85eb9"
     },
     {
       "path": "src/jobs/0805abb0.c",
@@ -78676,7 +78624,7 @@
     },
     {
       "path": "src/jobs/080bb5c4.c",
-      "sha256": "d79ab60660969538003a1af0206734b0c0fbc51576746d0b2998fad15b73d14c"
+      "sha256": "11f71103a56101a84829390a9d2a1f263b23105649def7000bda85ae205fa732"
     },
     {
       "path": "src/jobs/080bc4bc.c",
@@ -78904,7 +78852,7 @@
     },
     {
       "path": "src/jobs/shared-unit-model/08128c3c.c",
-      "sha256": "dce6748613859e77a66f422b2ef10f9f10702569c820f89419222e6465d51f61"
+      "sha256": "cdebde76a1a9f3688c3978ff653c8175c4fc1f98811cae2e244398a10f305444"
     },
     {
       "path": "src/jobs/shared-unit-model/0812c56c.c",
@@ -78953,6 +78901,366 @@
     {
       "path": "src/jobs/shared-unit-model/read_unit_move_scaled10.c",
       "sha256": "ba717f31b26f4a9f0b8c7de3b04600d1810d9e7ef82c5aa7c1a442ed99b0712e"
+    },
+    {
+      "path": "src/laws/cards/add_law_card.c",
+      "sha256": "573cc78381eaf767d03e80463ed304fc2c103d96f81b73339605e6daf6944144"
+    },
+    {
+      "path": "src/laws/cards/build_law_card_list.c",
+      "sha256": "1070d617f0eca65ba753969299e60a8194150050f779357c8ce3bc7cc0f41c5f"
+    },
+    {
+      "path": "src/laws/cards/compact_law_cards.c",
+      "sha256": "f7a09441c15e63d608d3e2646ab2e0fa5bfe49da55e135d6bcb202dd710c83c2"
+    },
+    {
+      "path": "src/laws/cards/count_law_cards.c",
+      "sha256": "e09f89afb8b381cd06fed62b6853fc63d87e042421faa7a02948c23580824e9d"
+    },
+    {
+      "path": "src/laws/cards/count_law_cards_of_kind.c",
+      "sha256": "88437a07aa624dca792e92d1c486508f1719ca8a1ea61439c69a663f67f89541"
+    },
+    {
+      "path": "src/laws/cards/count_usable_law_cards.c",
+      "sha256": "f89e404d7334080b209928bf67ba1a15e5f801aee290c55f6135baccdfd3cfe3"
+    },
+    {
+      "path": "src/laws/cards/get_law_card_grade.c",
+      "sha256": "955721c7137ac604d62c850883e79a401abd9c66225a8dfa85654602bb22a87d"
+    },
+    {
+      "path": "src/laws/cards/mark_laws_removed_by_card.c",
+      "sha256": "ddf8d10acde6c3ecaa8d3c03faf68db4320ca341c3cb683e3282645764fa2be4"
+    },
+    {
+      "path": "src/laws/cards/pick_random_law_card.c",
+      "sha256": "5c9d8d410585804e3b909699748e4347fad6acc79cdf5b85b3a7c03217d24e28"
+    },
+    {
+      "path": "src/laws/cards/remove_law_card.c",
+      "sha256": "28df80ae09646dab8e0edacbc23aecf1aec44ee4c9244310cc944c017f2476d8"
+    },
+    {
+      "path": "src/laws/cards/remove_law_card_at.c",
+      "sha256": "e19cec3df5a22a8d652265227819d499d5556ec8af8c42073e2f4d112e3e4d3d"
+    },
+    {
+      "path": "src/laws/cards/remove_law_cards.c",
+      "sha256": "afc146a98456c3dd2f4c60db629382782f1eaab85fe36acf5d3e74ac2892c662"
+    },
+    {
+      "path": "src/laws/cards/replace_law_card_at.c",
+      "sha256": "4f420b16c6d4d2fad61c7ada22b826bde189d884d24fe6c26b2c957ade0597e0"
+    },
+    {
+      "path": "src/laws/cards/sort_law_cards.c",
+      "sha256": "15a2042e46053b8ab0dc9733866ea621c03f0f3e78add77162bcb9d6cab62a5d"
+    },
+    {
+      "path": "src/laws/cards/take_law_card.c",
+      "sha256": "c124b0f5b3deaf74365a26d22ab9950a297641daf58d17bd33a61fb15b78cc75"
+    },
+    {
+      "path": "src/laws/cards/use_law_card.c",
+      "sha256": "0c97c17237a5b0c68204c58dd6bad1017a6959ef85932b289aa3948d714f04a9"
+    },
+    {
+      "path": "src/laws/compact_active_laws.c",
+      "sha256": "93cf0bfeabbd0f4222b94ba112045c705e22dc742fc4424fb2f4cffd47abccca"
+    },
+    {
+      "path": "src/laws/count_active_laws.c",
+      "sha256": "231cef4d19ba02efe3c0d6434e2f7b952314069f0c5f8ebb59c6eb0be19a672d"
+    },
+    {
+      "path": "src/laws/effects/effect_change_laws.c",
+      "sha256": "70097765424c97120e99513a864b744de1c9c993c23a4004bdd0592d537ccca4"
+    },
+    {
+      "path": "src/laws/effects/effect_give_yellow_card.c",
+      "sha256": "036a422743515faf78b2affccc0842b0a7fac68c3cbaeb4412202d986af30c24"
+    },
+    {
+      "path": "src/laws/effects/effect_remove_yellow_card.c",
+      "sha256": "8e8d3e864b363ad3a6d612cb7b3bdc3fdcdf7d9747ed69602466546aa7e1ddd0"
+    },
+    {
+      "path": "src/laws/initialize_battle_laws.c",
+      "sha256": "7fbc71ed8f092b5e189c05f05d606cf02665d2bd0832025eaa5868c3d7aaaff9"
+    },
+    {
+      "path": "src/laws/judge/action_follows_recommendation.c",
+      "sha256": "07a7852d23e56fdf0902bd38e58660fb31a2193d5db4a58d4a620be908c2a306"
+    },
+    {
+      "path": "src/laws/judge/breaks_turn_end_law.c",
+      "sha256": "0da20c85240081c5260c8362792c87cddc3979d52a61f1eae72de933532f8c21"
+    },
+    {
+      "path": "src/laws/judge/count_unit_violations.c",
+      "sha256": "066f8ab2e98267424c09407312b7392f2781da118e432d2320ee9ec88f0c0e92"
+    },
+    {
+      "path": "src/laws/judge/find_broken_law.c",
+      "sha256": "5ba622dd628a46729a6b4b5daec49e3e4a3e086f1abacb82fd4d16f46ff57ef4"
+    },
+    {
+      "path": "src/laws/judge/find_followed_recommendation.c",
+      "sha256": "d46076ab95a33d35fe20d0f79a1263408ea90331399b6793c9f499311d01704a"
+    },
+    {
+      "path": "src/laws/judge/find_violator.c",
+      "sha256": "d5c52c8a80895f90d9e222604ce8901b09935b7fb37179528ff08a7845f176fe"
+    },
+    {
+      "path": "src/laws/judge/get_card_for_violation.c",
+      "sha256": "80e3771ac5f8f11e6a4a62315436a2d779a79f12384c5f59bd5475a132743ec7"
+    },
+    {
+      "path": "src/laws/judge/give_card.c",
+      "sha256": "0ab63d293998c0334dda9eac7ffc955ca44de3a3d8a1f82e00c3fdcb75abf406"
+    },
+    {
+      "path": "src/laws/judge/give_card_at_turn_end.c",
+      "sha256": "7f766d059315496efcf025245ec5a3fc6749ce61aaa232643ae765ed39a1f908"
+    },
+    {
+      "path": "src/laws/judge/give_card_for_action.c",
+      "sha256": "218b55068bdb4853638ff9e8aebd0ab518656f6a65c6b710df2ad3ba9e7e23dc"
+    },
+    {
+      "path": "src/laws/judge/keep_worse_violation.c",
+      "sha256": "3d8d298a317b765632d7d518ea2cd89c3f9285cc241f815ab4a75943cebf65cf"
+    },
+    {
+      "path": "src/laws/judge/new_law_violation.c",
+      "sha256": "ad434b589f8cc8da7f7bd14d91485999527c7f8ea4f12e4c5c08c40a9ed36e9c"
+    },
+    {
+      "path": "src/laws/judge/predict_broken_law.c",
+      "sha256": "686ea7eba2985017b2d74a5173609f1d778697a1dbf53822207cf19b7ef973f6"
+    },
+    {
+      "path": "src/laws/judge/record_law_violation.c",
+      "sha256": "10bd1a145cde77270556b66c2ef6166cfcd511e97bbb2d2088855dad15e1251c"
+    },
+    {
+      "path": "src/laws/prison/get_bail_price.c",
+      "sha256": "0fc58a787db8eda3f86e1d099c3d627557689b36b963fcfde61c834f31e79495"
+    },
+    {
+      "path": "src/laws/prison/get_pardon_terms.c",
+      "sha256": "f6b184628e20eb31ddee47a3b3821f92269608292cd709a04812ff17fc500597"
+    },
+    {
+      "path": "src/laws/prison/get_sentence_battles.c",
+      "sha256": "69f5a3ef9e050864daa5c528481ce0b397dbdfdc1e62398b8f9e549ac8a5c405"
+    },
+    {
+      "path": "src/laws/prison/list_bail_candidates.c",
+      "sha256": "80d256d9574454dd197e287bb5f045bea83638e5664283b07e5b18f9198bfc2a"
+    },
+    {
+      "path": "src/laws/prison/list_pardon_candidates.c",
+      "sha256": "70a36c4176ed9631aca2cdcf929104cfcf3aa09b4ff77e00fd064742339dc744"
+    },
+    {
+      "path": "src/laws/prison/release_from_prison.c",
+      "sha256": "a18830bd567c67ce58c13b51d1e1ea1d628803a0f2c32339e92f2dde06111c07"
+    },
+    {
+      "path": "src/laws/prison/release_served_prisoners.c",
+      "sha256": "2c2d3f7be460def7505cde3b57ffacd8092a04a526daba28585258b662d27733"
+    },
+    {
+      "path": "src/laws/prison/start_pardon.c",
+      "sha256": "6d71a5f4c78c052b1ba5c5ffa0b4ecb79cd419ed71a1015f6be653bc673f28ff"
+    },
+    {
+      "path": "src/laws/prison/update_prison_scene.c",
+      "sha256": "e1c8eff2462fdf47688d8738cc5e74e7591f694c4193ac4a5cbf1a589c2cdddd"
+    },
+    {
+      "path": "src/laws/sentence/count_sentences.c",
+      "sha256": "ea6dd1e29a598cf0100e1bcf08128f963030b1cc6a24e4919bc0fe1ee4cbb49d"
+    },
+    {
+      "path": "src/laws/sentence/draw_sentenced_unit.c",
+      "sha256": "5124faf842f4fe43b81ee8735035200d5e916c73a03adf566ee7dd9cc4454ddb"
+    },
+    {
+      "path": "src/laws/sentence/find_sentenced_unit.c",
+      "sha256": "2787b0affdb80da6f15b4f2cf89923cc91ba473d7d5c1cf9d3553e329b6bfdc3"
+    },
+    {
+      "path": "src/laws/sentence/get_sentence.c",
+      "sha256": "cb1843c7f18649e328fbf578ca1b5cdb6477ae898189d330ac2e41479666715d"
+    },
+    {
+      "path": "src/laws/sentence/get_sentence_severity.c",
+      "sha256": "11cfc770b3814fce10d8eb656f872be00855c239e0d67d4e4dbafe432b5ff0b8"
+    },
+    {
+      "path": "src/laws/sentence/load_sentence_screen_graphics.c",
+      "sha256": "ff10ce8eb1b15ebac72ac7315fe2ac84b3637837bf280e0a1d66cb390c33c81b"
+    },
+    {
+      "path": "src/laws/sentence/lose_random_law_cards.c",
+      "sha256": "e9259c1ec66dc2b5aacca829124b61878a25f2a3bc9426f54cf71480e6ae40c5"
+    },
+    {
+      "path": "src/laws/sentence/show_sentence_result.c",
+      "sha256": "613db5d40c5b0b7d0dbe2f834bc6f5f2199c82f1ccbd70d1b3ba1f017c06c287"
+    },
+    {
+      "path": "src/laws/sentence/step_sentence_title.c",
+      "sha256": "39f5abe43ada303ba7da5b11efa3be067255917c0597db82183359fca2224c95"
+    },
+    {
+      "path": "src/laws/set_laws_of_the_day.c",
+      "sha256": "5fa8200b3e1ea667f8095b791ed98203f398559970d177116999fdbe81cd96a7"
+    },
+    {
+      "path": "src/laws/trader/compact_card_trader_stock.c",
+      "sha256": "56599cc77e055e11eb5010e022248e00b4049b6118f232f893e22cfbbf8b37cb"
+    },
+    {
+      "path": "src/laws/trader/count_card_trader_stock.c",
+      "sha256": "3a80493b5f608b7dae55066bcb8bdcc5756ec10b87d53e3d019207bc22eb77d0"
+    },
+    {
+      "path": "src/laws/trader/get_law_card_trade_value.c",
+      "sha256": "3f69996934b3ec9d5ebd438297a82f86f4bc1db68d015689bbeb8a8cbd3b318d"
+    },
+    {
+      "path": "src/laws/trader/initialize_card_trader_likes.c",
+      "sha256": "c79c4d7be4dd6b3f102194fcc690764733767cda37e6a3c463202f39a6216929"
+    },
+    {
+      "path": "src/laws/trader/restock_card_trader.c",
+      "sha256": "6ed55f5126b360e5dc377cb2c5c94b129636e72bd0eedc84b302be962b2d8cc8"
+    },
+    {
+      "path": "src/laws/trader/rotate_card_trader_likes.c",
+      "sha256": "883ca29aa6cea4a5e55caaf89db7ba5fc23fe42e0cd44dc11f466d10674de4a5"
+    },
+    {
+      "path": "src/laws/trader/update_card_trader_scene.c",
+      "sha256": "1998084f1ccb304af57b7a24118c95303be1c6e34eafefe771bb2665763c3078"
+    },
+    {
+      "path": "src/laws/update_law_set_and_day.c",
+      "sha256": "543c341bbe9be7c1d23fa247986ad5aa2b8395aee51d3150a953d29d2e4eeb66"
+    },
+    {
+      "path": "src/laws/window/arrange_added_law_name_tiles.c",
+      "sha256": "38d4f9e2cff0f474a581f44619aa5bdf00a912870641f8ec6c2198a7f96d1b7b"
+    },
+    {
+      "path": "src/laws/window/can_open_law_window.c",
+      "sha256": "a144652a8b43d8feed29e3c2e639291a7a2683e088918eac6b8d916341eee7ba"
+    },
+    {
+      "path": "src/laws/window/clear_added_law_recommendation.c",
+      "sha256": "9cd2f22eb55e2fcea4efade39fd79c10200810a2cde616440c9b775dfd4d23f2"
+    },
+    {
+      "path": "src/laws/window/close_law_help_frame.c",
+      "sha256": "7008277d8e886bbd522725daddebdc8a202e97352ca78c8385f4b00dd4a5031b"
+    },
+    {
+      "path": "src/laws/window/close_law_window.c",
+      "sha256": "a203126e168b3e0933e66d948f0278f5ab494f00c5718a8fb01171ff90311115"
+    },
+    {
+      "path": "src/laws/window/draw_added_law_name.c",
+      "sha256": "c4a24383550acdbb9212522d1b6d5a3e6616ff56cbc37ff05a2f1f3772cc53e8"
+    },
+    {
+      "path": "src/laws/window/draw_added_law_recommendation.c",
+      "sha256": "f56ecac39c422302bf0475515592b50de4d2bb23b5ee1bf05654fcf502229c37"
+    },
+    {
+      "path": "src/laws/window/draw_law_row_icons.c",
+      "sha256": "83d36ddba7b0742265bc547759c9ed361f3dc2e067fed2feb8c8c5c2b5e512d6"
+    },
+    {
+      "path": "src/laws/window/draw_law_window_cursor.c",
+      "sha256": "d431c282eb2422b24cb04b77f205101c7255540ae7b578c8ee7d086f91059c3d"
+    },
+    {
+      "path": "src/laws/window/draw_law_window_text.c",
+      "sha256": "7f494d007ca5d615c8a7d271c11c170414abba7a8ed34e4c7674d43026660f44"
+    },
+    {
+      "path": "src/laws/window/load_added_law_name.c",
+      "sha256": "4f55554a1e506a2c3e44c329b36b05721e70fcd413fd03af1baf0ea52fa87bd1"
+    },
+    {
+      "path": "src/laws/window/load_law_window_graphics.c",
+      "sha256": "0c412761f6bb32d0aee48f1fdf10101e90726a910eacc7b6ae4e01ee70eb67ef"
+    },
+    {
+      "path": "src/laws/window/next_law_window_transfer.c",
+      "sha256": "3ca457f003a0710c795a3e0ff2ee3887c907595471cea16c54caa27b84e0e44e"
+    },
+    {
+      "path": "src/laws/window/open_battle_law_window.c",
+      "sha256": "ca8411ccf5bdf9ca1a27ff6f039908e29685b15bade83e15a20bec712db69327"
+    },
+    {
+      "path": "src/laws/window/open_law_help_frame.c",
+      "sha256": "421bfa5be451e0c96cfda3243670cee1ea8281d37f8d16cf794a2c3ee6294707"
+    },
+    {
+      "path": "src/laws/window/open_law_window_before_battle.c",
+      "sha256": "2f218ecf3ab9ffedcae5ce2a649886dba5f3c5ba3133426767fb11dc67348033"
+    },
+    {
+      "path": "src/laws/window/restore_marked_laws.c",
+      "sha256": "aa348eaefcad0abf587fe8fd5183b073cb095ca8c07fad92b17229e0b31accd2"
+    },
+    {
+      "path": "src/laws/window/set_law_row_icon.c",
+      "sha256": "e5e6142c544ee59b3a85611f3be0dd4d9848177251b919137401b8899661f98f"
+    },
+    {
+      "path": "src/laws/window/show_marked_laws_removed.c",
+      "sha256": "e552cabe883ea86ed3fdfec9341d9b45b9f6705baa3aa4467de3a5f4ff1a61ef"
+    },
+    {
+      "path": "src/laws/window/start_law_window_closing.c",
+      "sha256": "4309e576148b759ed343699085bc78e080197afa1f61f79bb90b958c31e5c27c"
+    },
+    {
+      "path": "src/laws/window/start_law_window_opening.c",
+      "sha256": "c53661b9b475d36cbe691b711c2d79cd144d7497fa58cc6ad0a14f3b8569da3d"
+    },
+    {
+      "path": "src/laws/window/step_law_window_closing.c",
+      "sha256": "b75b66fdc5e808161d59b331764f63cf003ede55ddd5868f9a969cd691df2108"
+    },
+    {
+      "path": "src/laws/window/step_law_window_narrowing.c",
+      "sha256": "31124bae9d96500e1ba2092dcdd18df192c4dc28e6fded7565a267a199d68c85"
+    },
+    {
+      "path": "src/laws/window/step_law_window_opening.c",
+      "sha256": "26ed3458ff8b77d028ef91f988c31a20f43ae0a8b0700d6b923962da5ac0a531"
+    },
+    {
+      "path": "src/laws/window/step_law_window_widening.c",
+      "sha256": "40370c6f35699f68a4877338575f4bd5174428210e317f98a9a0dc3805118d4d"
+    },
+    {
+      "path": "src/laws/window/update_battle_law_window.c",
+      "sha256": "1a13b36114d37c22d51c75b04e33cf21bdf5c2cb970b292e63bb0a75cc390670"
+    },
+    {
+      "path": "src/laws/window/update_law_window_before_battle.c",
+      "sha256": "375ec1fee7fab38bf1811fd1bd05ad1fb74ae6680d09f705d546b8d959dec8d7"
     },
     {
       "path": "src/libraries/ascii/character_classes_and_case.c",
@@ -79017,10 +79325,6 @@
     {
       "path": "src/link/serial/08004ec8.c",
       "sha256": "50359ee298a86cf4db608d778fc882325b39b60e3f9c58124ac84d5ab231d102"
-    },
-    {
-      "path": "src/menu/selection/080d21a8.c",
-      "sha256": "3df5630f05c02c155ec1f0a7b7deaa56261843b6b5007a0395cb1ccdb9b0a243"
     },
     {
       "path": "src/menus/08009a24.c",
@@ -79104,7 +79408,7 @@
     },
     {
       "path": "src/menus/collection/080510b0.c",
-      "sha256": "5482c0ddc70f3f9eab7eb8186fcf13a9aaaa9d76b3ab2bf273d55f7b980facbd"
+      "sha256": "9632bc3e3a3086294511c2e4b466e0c6a133d625aa09d59c1363b90118215eea"
     },
     {
       "path": "src/menus/content/0803c21c.c",
@@ -79148,7 +79452,7 @@
     },
     {
       "path": "src/menus/navigation/0804e358.c",
-      "sha256": "90cdd625314627018b9318f57d4fb1af380744700b37542a011896a8d8fa8cfe"
+      "sha256": "695d1d996cc016fedca5e4fddf00c909d74e9d160ba1c0434f66825f2715b865"
     },
     {
       "path": "src/menus/records/081386bc.c",
@@ -79224,7 +79528,7 @@
     },
     {
       "path": "src/missions/0802326c.c",
-      "sha256": "bcfc03ab61fc3cb7eee8a8dc437c5406eac1b337aaf16dfdf56195ce835cdbaf"
+      "sha256": "b584ef349b9a08253c4c07efa939f492611bccc63c998b4b1692e81d00b87c4d"
     },
     {
       "path": "src/missions/08023488.c",
@@ -79251,10 +79555,6 @@
       "sha256": "6007a1bc6cf94fbd1fd6d1e09dd7c9ebd3c39acfc1e4ae00cd345afaa6ecf33d"
     },
     {
-      "path": "src/missions/0802da00.c",
-      "sha256": "40b03b29f9374133e624438f377f0eb443e34654d59a41580a27a24fa2c00953"
-    },
-    {
       "path": "src/missions/08030168.c",
       "sha256": "f12d4e32d3df3c60022ed493f5fd60ce4d3a5ac4e2305adc994909a68393b2f4"
     },
@@ -79267,12 +79567,8 @@
       "sha256": "7c59fa12de2080c390b6b36cecb0f9be1e7b8c6290f3e15744c27ee87e7fa9ae"
     },
     {
-      "path": "src/missions/08035e04.c",
-      "sha256": "a16503ba8b52abe2e65618203827c82da3f5ab6f0a2d8d2b58cabeac3572342a"
-    },
-    {
       "path": "src/missions/080360f8.c",
-      "sha256": "f15f5827e9fcf5d75ff0700a594b9e84e1b26ea1ad7b0334a5d01a4f24601873"
+      "sha256": "ca9175f33428539042536ce7ab8a7d7a927d86fceb740c80db9be3ee0f99e8f6"
     },
     {
       "path": "src/missions/0803cef8.c",
@@ -79288,7 +79584,7 @@
     },
     {
       "path": "src/missions/08046a4c.c",
-      "sha256": "279f9e96244fa40fd7a606d6523d264e27e2060c9e7ccc939f3314f31c5b19d9"
+      "sha256": "b8752b7b02f20a71d9d8c137fd78ea45ef6552c5d293489f802ee7bf7d1020ea"
     },
     {
       "path": "src/missions/08049ed0.c",
@@ -79296,7 +79592,7 @@
     },
     {
       "path": "src/missions/0804cbb4.c",
-      "sha256": "976c1b02d7c1a4b04e93c0de9a6a24ca6746cb3f6f8be1b30d6f1bc831aa0746"
+      "sha256": "3c2981d5608eb44b462bf5079812e2a5e40504821ee8f05ca41d1c6b9db2ebb0"
     },
     {
       "path": "src/missions/0804d6b0.c",
@@ -79335,20 +79631,12 @@
       "sha256": "b91acc2ea86ed13fa5e36e9b293b582cf2c547ad6c934d89947cf2c28e0a5bd1"
     },
     {
-      "path": "src/missions/08050f1c.c",
-      "sha256": "bb626383d42489ffa26c77dc20c594d21f591007a61b81153fcd679e281a7e8a"
-    },
-    {
-      "path": "src/missions/080543ec.c",
-      "sha256": "5ce6cddc761ae4f2fa161512c68b7e07a3312c478470942485580655ca83a47a"
-    },
-    {
       "path": "src/missions/08054664.c",
-      "sha256": "69c5ec998bc68dd80cf1b9cbd508edb798af07ad853c13388ae197bd874be761"
+      "sha256": "2baf969ea15d91884f3462bf6accebad68f586b60bb83e0343c246501a11e65d"
     },
     {
       "path": "src/missions/08057578.c",
-      "sha256": "6c69677e1f1b4f81be7cd488eae4f647014a3d534743fe1b386d224df11f24e8"
+      "sha256": "5c7e3d43fe7de0df47b5e465b56430d80a953b397cade92fa4e6441d60c423ea"
     },
     {
       "path": "src/missions/0805873c.c",
@@ -79584,7 +79872,7 @@
     },
     {
       "path": "src/missions/080bb7ac.c",
-      "sha256": "58d198a70eaca877cfd561610abd2dea3e7c1c822f8da56f8c456617151c6a0f"
+      "sha256": "ca5026a2d9fa7ce89cfda782a7ae41d9e83b52b8b1662a2c7172b7b8c4823841"
     },
     {
       "path": "src/missions/080cbbc4.c",
@@ -79812,7 +80100,7 @@
     },
     {
       "path": "src/missions/rewards-and-live-record-outcomes/08045df4.c",
-      "sha256": "1b16404641741f6745d04aafae7b21c771630da2dadb0294a5319e518ef1b532"
+      "sha256": "eb1890737afe0f24ef9ee107fde4178fef8f1807dd6a1e44da5d7f1f849388eb"
     },
     {
       "path": "src/missions/rewards-and-live-record-outcomes/080d1e70.c",
@@ -79911,14 +80199,6 @@
       "sha256": "b1ae58b897601cfff4be826de10b4b8f8439d51dff15791d0c44b09ad4fcd74e"
     },
     {
-      "path": "src/saves/0802dba0.c",
-      "sha256": "0f9217f6ec23a2883515b6b4cb1fd06a80ceeae3fe2cdf4ca641fd9eaf6e7060"
-    },
-    {
-      "path": "src/saves/0802de58.c",
-      "sha256": "ae9d91e2f2079af2a811497f64171896521e1e6c4673827e5733f85c205de3aa"
-    },
-    {
       "path": "src/saves/080469f8.c",
       "sha256": "293b2fa2b00e7ebca1da897ceddcda6b6d48e3f17b261d15ee3141412e05d4f7"
     },
@@ -79928,7 +80208,7 @@
     },
     {
       "path": "src/saves/08061dd0.c",
-      "sha256": "c6548e1e4ae760d832d0fb7ba6c3a852d440f4ad1016cd0e6c90c49db3634009"
+      "sha256": "030d65fec6e8805b08734a02e04dcf4e8153611a97ace79c39559cfbd1e4ba45"
     },
     {
       "path": "src/saves/08062248.c",
@@ -79964,7 +80244,7 @@
     },
     {
       "path": "src/saves/08062ca4.c",
-      "sha256": "bacecc8130cc3593229f7e79e8357367fded850c120281a8c264e8abca1f15e7"
+      "sha256": "46efcbda50b3ca50c9c2ba3504f1ffb5b7dcb7a29d6092fe07f1064bb201e566"
     },
     {
       "path": "src/saves/08062d48.c",
@@ -80076,7 +80356,7 @@
     },
     {
       "path": "src/saves/08124f24.c",
-      "sha256": "febb58997b4f820fb169bdf9e8b37b854227f7fde1fe9823659dc86e80f5083d"
+      "sha256": "cae829bf4eb16d29a99a7126421f0f9629876fb4e2ae92fcb49080e37d7ccd3b"
     },
     {
       "path": "src/saves/0813bb04.c",
@@ -80533,14 +80813,6 @@
     {
       "path": "src/ui/menu/0804fdf4.c",
       "sha256": "16b1ae01d3bfb94a21bbc4442b728097e0b1435e33e212c49c3d228f8eb8aec8"
-    },
-    {
-      "path": "src/ui/unit-selection/0805451c.c",
-      "sha256": "01f2820423f1f33ba734f16ef55f7d6275a792a3ee6041cfada5936b9788db0c"
-    },
-    {
-      "path": "src/ui/unit-selection/0805459c.c",
-      "sha256": "459bcbab5d55cb36e542924256031cbcda304705bf54dea0adecf263a08fab4a"
     },
     {
       "path": "src/ui/windows/08043468.c",
@@ -81212,7 +81484,7 @@
     },
     {
       "path": "src/unknown/0800977c.c",
-      "sha256": "72bb9c60d1af87ed9312fab7e8b8d73db93756f34be8e2b9e38a4ba28d467b73"
+      "sha256": "035f3db8dfd57e49637f072e6879c259d988e4e4df6f68603f37334c0e39752e"
     },
     {
       "path": "src/unknown/08009888.c",
@@ -83899,10 +84171,6 @@
       "sha256": "823527904b5cc1fb2ffcc7f5598d4262d9862b9f6bf724c2a49b11c9fb82f243"
     },
     {
-      "path": "src/unknown/0802755c.c",
-      "sha256": "a73f165356bc5621f47c33ff08001e771a3951883653cddeede8a3f87aa77f09"
-    },
-    {
       "path": "src/unknown/08027d10.c",
       "sha256": "7011922aa18a65e9eaa2dc2ff6437c73f1b0aaa2ade28b249b8eae13dc490f50"
     },
@@ -84431,128 +84699,12 @@
       "sha256": "cba6be65853e7a1a754ddd63b4abf5b3a93aa24a8f87efa6caf56c87c735f684"
     },
     {
-      "path": "src/unknown/0802d764.c",
-      "sha256": "74561b7cda247b2392cfbdd8be102f89262a3b7a730db8079eeb8e1a60bf231f"
-    },
-    {
-      "path": "src/unknown/0802d7a0.c",
-      "sha256": "d72f1d11eca5d235b9126f233e00ab1b62d874301d3402e0256ab0d3c01a4649"
-    },
-    {
-      "path": "src/unknown/0802dc60.c",
-      "sha256": "5435dc0e1d999726bdefefa2c4593055cb3f8d85e941b5355cd1d7003534a2d6"
-    },
-    {
-      "path": "src/unknown/0802df10.c",
-      "sha256": "48cb73e63bfbcbd0a71b5c3370ffc76edd268039848ad6050e397570c491ddc3"
-    },
-    {
-      "path": "src/unknown/0802df50.c",
-      "sha256": "19a01949cfbc39f1c1e2fb61fc14b5ed5e0993b4b0297e70b3e579a68b138d71"
-    },
-    {
-      "path": "src/unknown/0802df90.c",
-      "sha256": "0f08c697526c07d5d29c31618a80ebd0c18143cf5194021495c002f2dba2e50a"
-    },
-    {
-      "path": "src/unknown/0802dfcc.c",
-      "sha256": "282407bbd48ff0b854b9d03778a469c0f0850139ae7c92e93e32000b05642b5d"
-    },
-    {
-      "path": "src/unknown/0802e008.c",
-      "sha256": "f1ecbb5871fdeb25c4efcf30e8e0871ce93e6074e2d6be33c8ed414f4f8b3c60"
-    },
-    {
-      "path": "src/unknown/0802e070.c",
-      "sha256": "a0794ba03d2f40caa69e9c54bb3bf29111984c35b93684676833c4210448191c"
-    },
-    {
-      "path": "src/unknown/0802e08c.c",
-      "sha256": "7a8db80871db79d464af0e2361eb3793479a659ad1af46c0bd70f4a2eaba7ac2"
-    },
-    {
-      "path": "src/unknown/0802e0dc.c",
-      "sha256": "14b60d7111afbff0c5dccd6d09deea3438ca6bd92b2adea8b6d8a82f420a9dc9"
-    },
-    {
-      "path": "src/unknown/0802e160.c",
-      "sha256": "7cbeb80b2bdc141397ac12c085be474fa95e8bd8245241baf8d1522070dd7e5e"
-    },
-    {
-      "path": "src/unknown/0802e3e0.c",
-      "sha256": "32ef08fd20546c0217b90c811260720927691f2d502bace158e3f688cbbc4c39"
-    },
-    {
-      "path": "src/unknown/0802e520.c",
-      "sha256": "1fd52a77e8a94a7fe53f9ea1e01c59f6b5407c8d19af3e70f13be81f1ad085eb"
-    },
-    {
-      "path": "src/unknown/0802e890.c",
-      "sha256": "e7f10ce34938241b92222b0a88953e42126c2788198cbd098f480cef9450a2f1"
-    },
-    {
-      "path": "src/unknown/0802eae0.c",
-      "sha256": "697a0d38a544b2f4a90019f618a74187d2c11f94205f7b89c398225645ac18f8"
-    },
-    {
-      "path": "src/unknown/0802eb58.c",
-      "sha256": "22d4d4c57bec3dd58704c4022ec953af55b8d41f3c2defaa9a4d55a5cd62abee"
-    },
-    {
-      "path": "src/unknown/0802ecec.c",
-      "sha256": "c4edd4caa7296c83c88d9b7b56d5bfdcfa1a5e7f860d9c0ba9dc6b30f615c341"
-    },
-    {
-      "path": "src/unknown/0802eef8.c",
-      "sha256": "c67c1598ad49a3b5cf3d2acf1f7dbda6be1c766af919f5c8e7ae9d0f83abe568"
-    },
-    {
-      "path": "src/unknown/0802f100.c",
-      "sha256": "ca53c2969e467e83919bb9e9e13af4d7b00a01d435b7678a1f88d099b6e4d948"
-    },
-    {
-      "path": "src/unknown/0802f1d0.c",
-      "sha256": "4436bc9e3a96cef5a2f23688ef6640925c2f1fc86b1b70a067b1f817cb1b1c1c"
-    },
-    {
-      "path": "src/unknown/0802f254.c",
-      "sha256": "c934c5d0f5ffdfeb98d83f057d4cdcbe046908876807da5fe8e2f74999616d11"
-    },
-    {
-      "path": "src/unknown/0802f268.c",
-      "sha256": "1cd6071068a28aeff75437a2ec4617f882eb23a4af3cec5577556ff351291543"
-    },
-    {
-      "path": "src/unknown/0802f35c.c",
-      "sha256": "62df7e3fcb0e0efdd0992aa1c5fc713048689fb160b729d4730894a903617a86"
-    },
-    {
-      "path": "src/unknown/0802f400.c",
-      "sha256": "45f26fe9667f806effc1eb0ab0fda6f8a26ad4216d4836c9bd5ca834a5aad0c0"
-    },
-    {
-      "path": "src/unknown/0802f4f4.c",
-      "sha256": "08cc7efc0606f25a45e333598e1b915b5d64f4bb5ba435eec044fbf7ea2dd56b"
-    },
-    {
-      "path": "src/unknown/0802fb64.c",
-      "sha256": "d96fab520bc2e73223fd8fdfadedb91e3fb726f57779fc5ef909e88c7b2142b8"
-    },
-    {
-      "path": "src/unknown/0802fb94.c",
-      "sha256": "239509f970596f92828aefa0a848ef3c0d7fa7e4fbb08c09e598577117058a69"
-    },
-    {
-      "path": "src/unknown/0802fc74.c",
-      "sha256": "90499921f8a4b349eef4cc31fb7693b41ab6b164f0ed1f1ff00ba06a79cc07e7"
-    },
-    {
       "path": "src/unknown/08030044.c",
       "sha256": "4ae6187951ae4f418e8532240cc9d8da4815be3d63a8abd10a5eb7596a20f0b8"
     },
     {
       "path": "src/unknown/08030088.c",
-      "sha256": "a6a2cbbd6dcfbd7499c99d5384f9d885ff05ff8f968122f9851ed652c4ed2ad8"
+      "sha256": "128860ed2309291b1293fba91b79ca2d9cb3e323ff2f160ec2904052ad985ecd"
     },
     {
       "path": "src/unknown/080301b0.c",
@@ -84636,7 +84788,7 @@
     },
     {
       "path": "src/unknown/0803197c.c",
-      "sha256": "ebbc4e9ce1398f43441249f1d9e0da9d6828c4da4157bff555d324a772b2fb75"
+      "sha256": "cfa5ee030218c9ec1559c203d89d2e8664f9235df4e5c3bc7215639a848b3d31"
     },
     {
       "path": "src/unknown/08034c94.c",
@@ -84648,7 +84800,7 @@
     },
     {
       "path": "src/unknown/08034e88.c",
-      "sha256": "9fc29e99c6f72c017a04e313371dc7b03526b7ddf361eabad0e0319084f9fc94"
+      "sha256": "ab7a4c37a2d51f6efb154730c0e1b8426b6f40c148f9ee9d1d587e0e6afe1ae1"
     },
     {
       "path": "src/unknown/08034ff4.c",
@@ -84928,7 +85080,7 @@
     },
     {
       "path": "src/unknown/08038524.c",
-      "sha256": "417f4f37779cf16445101c4d2aef0b6779e9bb037804c3de7cff45087f6a7b06"
+      "sha256": "b4b090901d28efebd5be2b75bf447567de57e895c3b02a694f28a33bf2ea374f"
     },
     {
       "path": "src/unknown/08038540.c",
@@ -84945,30 +85097,6 @@
     {
       "path": "src/unknown/080385e4.c",
       "sha256": "42ec499b85151e7bc396c151de262b45f4ba8e1d971295fdceff6ebfcc31a13a"
-    },
-    {
-      "path": "src/unknown/08038628.c",
-      "sha256": "5bad458c8b19f7d5ca0c76343e9ff02810699444000a6c629913798856b174fd"
-    },
-    {
-      "path": "src/unknown/0803865c.c",
-      "sha256": "fe28ea282dc887ea61c3fb366df69e95a9aeafc56915503d62310faad0aaf6cf"
-    },
-    {
-      "path": "src/unknown/08038678.c",
-      "sha256": "bd3394ee5ea1f0dbd8abdb103b0eb0aa0686a726273afd801c15d7d0f54d0666"
-    },
-    {
-      "path": "src/unknown/08038694.c",
-      "sha256": "b652cc91f32e32203bab63edc226d10492bd82d2fd6b8d7440a6323517810500"
-    },
-    {
-      "path": "src/unknown/080386c8.c",
-      "sha256": "631867b7eb5572e1adf2ea884afff35c1760967f7b08a3f1b12ad8404d4dd8e3"
-    },
-    {
-      "path": "src/unknown/08038704.c",
-      "sha256": "c8419eac7b1fed6f2c12520a94bb981fad6445468b6d5aa1f9d8a88a76b0f86e"
     },
     {
       "path": "src/unknown/08038734.c",
@@ -85616,7 +85744,7 @@
     },
     {
       "path": "src/unknown/0804d840.c",
-      "sha256": "42312af010e09e9e6a0698f3114353a5799e5b32647b2b357397f86f794a2300"
+      "sha256": "4a74caa417fcbfc44961ee4d539a61b4eb1630ce85face2206f35c56b91ed07a"
     },
     {
       "path": "src/unknown/0804d86c.c",
@@ -85980,7 +86108,7 @@
     },
     {
       "path": "src/unknown/08053348.c",
-      "sha256": "00e31a9ae6ab8fa249d546da2e445375d6ca8d85e2ad6ac234dce3a0a59d5ed5"
+      "sha256": "3df80b424622af172b1fde4923297bb4c93b15f26748a4f196a4a63b004f2d46"
     },
     {
       "path": "src/unknown/080534f4.c",
@@ -85988,7 +86116,7 @@
     },
     {
       "path": "src/unknown/08053568.c",
-      "sha256": "221a6c00ef846a15d557c66ee8cb3bd5b2456bd934b6943237866389d8bbc09e"
+      "sha256": "c236079401d7b1a752e8712b68e8e0260a7e7bc70268d9b02c4367ef99323245"
     },
     {
       "path": "src/unknown/080535bc.c",
@@ -86020,7 +86148,7 @@
     },
     {
       "path": "src/unknown/080539b4.c",
-      "sha256": "88054d162de8bcd44791145c822e0ce0600d539f80daeb011f61cd4e4bcc6c94"
+      "sha256": "694efbd32cd881a1cec0a83a72cef2c235624da4b94a46dd3914f06c69f6e096"
     },
     {
       "path": "src/unknown/08053aa0.c",
@@ -86044,7 +86172,7 @@
     },
     {
       "path": "src/unknown/08053f08.c",
-      "sha256": "3d8d283e95efae3de0251010057074a56f342f099f7318db2782e8d0b495c15c"
+      "sha256": "3ae6acdaced39ccd44bfcddf7b2b7348a15853722b15c6b37256c4bafd79ca7b"
     },
     {
       "path": "src/unknown/08053fe0.c",
@@ -86084,7 +86212,7 @@
     },
     {
       "path": "src/unknown/08055c38.c",
-      "sha256": "9ac028e3ca8ec3467d185c546a385acc4d80a41363b5e2c46a52469f12dde369"
+      "sha256": "52001401296e92c4114655462ff5ee616ce91d366771e93befedca151f13b3a3"
     },
     {
       "path": "src/unknown/08055dc4.c",
@@ -86824,7 +86952,7 @@
     },
     {
       "path": "src/unknown/08067fb0.c",
-      "sha256": "938c64c1d20f7dee6dc78299ff95d7b92c55c3a75eaeac2aa2760b185030ee7b"
+      "sha256": "62279db895b9e8ba21c75bc97444f625951ba748cf3e8dc7d694506d6e447fb2"
     },
     {
       "path": "src/unknown/080680e0.c",
@@ -86832,7 +86960,7 @@
     },
     {
       "path": "src/unknown/080680f8.c",
-      "sha256": "71cf0ffd7e2522de844ef5866761273afe54e5f1402f014bda0a6626a0931496"
+      "sha256": "c0e577e2d599199a24736555bff4e9254fd03d31fada49ca49928109e79a8caa"
     },
     {
       "path": "src/unknown/08068158.c",
@@ -89440,7 +89568,7 @@
     },
     {
       "path": "src/unknown/080bc878.c",
-      "sha256": "66536bda8b90c8de47bd4c5d4194b148676b10eda460b45aa982ac7a028d84ad"
+      "sha256": "90a95ad104e4a6f094f0d2b4ca2282c92c7a7ac49fe70821718336ce1299bde6"
     },
     {
       "path": "src/unknown/080bc8c4.c",
@@ -89448,7 +89576,7 @@
     },
     {
       "path": "src/unknown/080bc8e8.c",
-      "sha256": "08958b4d9fb2fb33c10a64f2b4df40a8074e8d9b809d58362707bacfb44093c1"
+      "sha256": "9a38d16d6ff389db876c99a3c7c005da7e89c50fa5ae37ba82e22eb58f51e5c9"
     },
     {
       "path": "src/unknown/080bc900.c",
@@ -90299,10 +90427,6 @@
       "sha256": "7c4d0b6a55921537977bb97b16ad8fab7cb2b0bbc2bf3b97ba331b9e5f03550c"
     },
     {
-      "path": "src/unknown/080cb27c.c",
-      "sha256": "c086672b7da4ccab8940bbf339a8ee5b9ecca8fa3ac74642c7567a2f44154057"
-    },
-    {
       "path": "src/unknown/080cb2b4.c",
       "sha256": "da1851abe8fdeeea88898ae31817653cd053a79b6bd616b024714e39de9cebbf"
     },
@@ -90435,36 +90559,12 @@
       "sha256": "22db5ae6f1d1c4d631234bba503fd232475c45c1a56cd8b65db7b1371bb62cac"
     },
     {
-      "path": "src/unknown/080cc218.c",
-      "sha256": "a6f153124081c70858468e736cdde00673e5e0bae0fd47faea094ffbd8ce9a26"
-    },
-    {
-      "path": "src/unknown/080cc2b4.c",
-      "sha256": "8553449d5ecc7d05f97b8414bad2f9c17e8274ec1eeab0115afe69017782c8d2"
-    },
-    {
-      "path": "src/unknown/080cc300.c",
-      "sha256": "0f9a72352c78bf41eec63e37c26de7559088352b6dd77194fd1638706979fbd5"
-    },
-    {
       "path": "src/unknown/080cc348.c",
       "sha256": "d1faaf3f0dcf2866630dae79d338b25f62261e5e7f73b9c07889c80e8c3b5bf2"
     },
     {
       "path": "src/unknown/080cc3c8.c",
       "sha256": "541ebedae66e70cb2302305bb14c81d404a9f872f74c023202e02e5b39c87902"
-    },
-    {
-      "path": "src/unknown/080cc598.c",
-      "sha256": "d8b6f5a3f271ef6a2c2b139b827df529fd7e5209a4e7329605c43bb7ab60b73b"
-    },
-    {
-      "path": "src/unknown/080cc65c.c",
-      "sha256": "e65c5ae70cd096ff077c8d3c035f22175993f5aead1903b74b21683746a5909c"
-    },
-    {
-      "path": "src/unknown/080cc6f0.c",
-      "sha256": "4b5c50fa5327d089fb30499ab76105cc008550e80e767fe86b4f24e14fbc8ed7"
     },
     {
       "path": "src/unknown/080cc7cc.c",
@@ -90495,22 +90595,6 @@
       "sha256": "a8e82205fe201bb9b40cc6d9b75f5e341fab3d4ce6932072d8464b62e7ba83d9"
     },
     {
-      "path": "src/unknown/080cca20.c",
-      "sha256": "369fe193e9b646e5e4cd0c663fdd14870032c72990e602924ed45358092c97c4"
-    },
-    {
-      "path": "src/unknown/080cca54.c",
-      "sha256": "030c49fff175223ff627a2a1bd108bb600301b847e3c3f06ec369c19bbd0675a"
-    },
-    {
-      "path": "src/unknown/080cca80.c",
-      "sha256": "438b7278abe09b5ac3160a62b9ba337735ad8f71cd9b522b851f65a9ecdd0f52"
-    },
-    {
-      "path": "src/unknown/080ccaac.c",
-      "sha256": "e0545579d62d53b9778affb27e81ecc24908817114dc0bdb3743648f11a21582"
-    },
-    {
       "path": "src/unknown/080ccad8.c",
       "sha256": "6656e1194f6b15ca970c03e6f8acb9b6e3a410baeb9a55bc9473e81b91fcae7e"
     },
@@ -90521,14 +90605,6 @@
     {
       "path": "src/unknown/080ccc1c.c",
       "sha256": "e2c0549385cd756ece41e8e85418a6d255b971be433c6a4de04c6fcb9bbe6123"
-    },
-    {
-      "path": "src/unknown/080ccc6c.c",
-      "sha256": "059df1bb750869bccc2bb441821510fd22db4ddb7161b3482d31dcb88b434392"
-    },
-    {
-      "path": "src/unknown/080ccca0.c",
-      "sha256": "b83d272bea15ecc1540d5aa09e94fb791c9fac234495e54d2b2d557b09fedf3d"
     },
     {
       "path": "src/unknown/080cccf0.c",
@@ -90697,10 +90773,6 @@
     {
       "path": "src/unknown/080d2f08.c",
       "sha256": "179a29dd99d406f2b62f76e0e62db023f20cd8fe326894b1079c5c33b4ce3e93"
-    },
-    {
-      "path": "src/unknown/080d2f0c.c",
-      "sha256": "94780da6ed71e22cd2a6ae65f23396eb27175f9f0c5fc6cffda6fde8446f2ea5"
     },
     {
       "path": "src/unknown/080d2f78.c",
@@ -94180,7 +94252,7 @@
     },
     {
       "path": "src/unknown/081224b8.c",
-      "sha256": "06afab7a34154d5cee2b323362cde064e7e0d5a66ebbc2595f2580a4c1bb2ce0"
+      "sha256": "aa3e33786fd9e67099007f3e431c3ea9cb106cfe8f97f43c0493d3c46937a97a"
     },
     {
       "path": "src/unknown/08122598.c",
@@ -94576,7 +94648,7 @@
     },
     {
       "path": "src/unknown/08123e00.c",
-      "sha256": "7259e5dd328f56f7b3ca414e4d56ce4c6034cb759c8da8afe0bc83c098e396c7"
+      "sha256": "dd5480c345599a88196b9ba65011e833c904d85fcbf1bc7ddf35d987f0ae334b"
     },
     {
       "path": "src/unknown/081242a0.c",
@@ -94799,24 +94871,8 @@
       "sha256": "cace084b1098cb55188c1d532a2d0275bf742c052d3b69e64bbc7aadfa1c35f1"
     },
     {
-      "path": "src/unknown/081288c8.c",
-      "sha256": "2950627854d3cf01a4ac091023f7bb3fac9db96a0705bcaf73dd4aac9bd9b95a"
-    },
-    {
-      "path": "src/unknown/08128968.c",
-      "sha256": "01ed14141b67ec1f0266495625fde562b81a7021c0a50f7bc91eb770c307746d"
-    },
-    {
-      "path": "src/unknown/08128b4c.c",
-      "sha256": "f77f01c51ac45fadb24243441163a9e87b5f9e43c1893ed60b34f2aa9fa2d54b"
-    },
-    {
-      "path": "src/unknown/0812949c.c",
-      "sha256": "6a49e53783946e761ac1f5dc204dde137595eafd786c8ebb64eef628cfb05ac1"
-    },
-    {
       "path": "src/unknown/0812a060.c",
-      "sha256": "8fafad9a8f687141bc535100479faa5d15af7ea395d06dfd7a5f8f90d91528a7"
+      "sha256": "32c91d0e05ef0b2317e86df616bb2f598230b2824353ed29060a434874724d0b"
     },
     {
       "path": "src/unknown/0812a084.c",
@@ -95324,7 +95380,7 @@
     },
     {
       "path": "src/unknown/081322b0.c",
-      "sha256": "8c1d7d895205bfcfc22a2e11efa3929f3719107d37d45a7f0038737113289d28"
+      "sha256": "18b25cc0570831d1035d8e223dda52cc184084fdafceec06bbb55b107524877a"
     },
     {
       "path": "src/unknown/08132450.c",
@@ -95348,7 +95404,7 @@
     },
     {
       "path": "src/unknown/081326ac.c",
-      "sha256": "686ef08169bed0e2266036945edd07313ded3d6787bfbd43e927e2f78b088702"
+      "sha256": "8624bc316627641fb323e6024d017a736cff1f39007a76ad04efd7d4619797d7"
     },
     {
       "path": "src/unknown/081328d4.c",
@@ -95417,10 +95473,6 @@
     {
       "path": "src/unknown/08133518.c",
       "sha256": "11e8ff6048d75565877bed0a6ab62eb4c90d56a3f6dc6553bbffd0c39af49a80"
-    },
-    {
-      "path": "src/unknown/08133598.c",
-      "sha256": "6e87402057b76fb9b948fb49aa99aca4d8527d7a8de401d991c59b7fda5621df"
     },
     {
       "path": "src/unknown/081335c0.c",
@@ -95539,36 +95591,8 @@
       "sha256": "29398d8d569e89f4109a8ac82b9c3906f6f021ecb85d868c00c38b709d4aeb2d"
     },
     {
-      "path": "src/unknown/08134afc.c",
-      "sha256": "38b8157b186983578c51c6276b0941ad489ce8050b7a2dacee58e68fdea7be3a"
-    },
-    {
-      "path": "src/unknown/08134b38.c",
-      "sha256": "026df20e8895ef0d7a4a2c87a4a9f1ee57a15cac16fb2707c3a6f1d91d645301"
-    },
-    {
-      "path": "src/unknown/08134b5c.c",
-      "sha256": "05a0046898ea43bc980d4cbeafdb71b3b980ad9eba1278bc1b0425395de6ec7a"
-    },
-    {
       "path": "src/unknown/081351d8.c",
       "sha256": "339c69f1a87c76b55891ab24a6fc3fff81e091fe513026026cdb7789541ea3d9"
-    },
-    {
-      "path": "src/unknown/0813522c.c",
-      "sha256": "044e0d39257dd46b590fb77599a4cc8379eba8db50158fb094dc0dffa60f5b0e"
-    },
-    {
-      "path": "src/unknown/08135550.c",
-      "sha256": "84fd874c5ee469dedb71162d00c741a2ba8e13294576a737bbaea16d2a1fc01e"
-    },
-    {
-      "path": "src/unknown/08135624.c",
-      "sha256": "ed640af2ad5aa67842101fd7bbcf701bf4225ffc880af3246702c84f2d86a5aa"
-    },
-    {
-      "path": "src/unknown/08135750.c",
-      "sha256": "3e18bb23d2eafd7b837c2a2887d3855ca9b64d3fb46a351afb1968ab74d7d9c2"
     },
     {
       "path": "src/unknown/081357e8.c",
@@ -96948,7 +96972,7 @@
     },
     {
       "path": "src/vendor/shubshub/080cfcd0.c",
-      "sha256": "50966dcf76290902154668b3c9bf9e42a41148b01b02ef0d1e334841baeeb546"
+      "sha256": "f271209e2d47b3c45e302ef26c9457a0b4f6894821a12973b3e3ff25cc8eaf27"
     },
     {
       "path": "src/vendor/shubshub/080d2380.c",

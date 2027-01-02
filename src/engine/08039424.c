@@ -137,8 +137,8 @@ extern u8 data_030008B0[];
 extern u8 data_06009960[];
 extern const u16 data_08955EB8[];
 extern const u16 data_08955F24[];
-extern const u16 g_table_08528E1C[][20];
-extern const Info08039424 g_table_08528F34[];
+extern const u16 gDayLaws[][20];
+extern const Info08039424 gLaws[];
 
 extern void func_08031674(void);
 extern void func_08141540(u16 song_id);
@@ -171,7 +171,7 @@ extern u16 func_08011860(void);
 extern void func_08031714(void);
 extern void func_080358B0(u32 enabled);
 
-void func_08039424(u32 index)
+void UpdateLawListScreen(u32 index)
 {
     switch (g_state_03002810->slots[index].state) {
     case 0: {
@@ -215,12 +215,12 @@ void func_08039424(u32 index)
         for (i = 0; i < 20; i++) {
             slot = (i + (g_state_02000000.field_2FBB - 1)) % 20;
             g_state_03002810->records[i].kind = 0;
-            id = g_table_08528E1C[g_state_03002810->row][slot];
+            id = gDayLaws[g_state_03002810->row][slot];
             g_state_03002810->records[i].id = id;
             g_state_03002810->records[i].first_tile = id + 0x4B8;
             g_state_03002810->records[i].first = func_080CB4E0(id);
             g_state_03002810->records[i].second =
-                func_080CB4E0(g_table_08528F34[id].linked_index);
+                func_080CB4E0(gLaws[id].linked_index);
             g_state_03002810->records[i].second_tile = id + 0x5BE;
         }
         if (g_state_03002810->window->count) {

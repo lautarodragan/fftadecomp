@@ -12,7 +12,7 @@ extern const struct InventoryRecord SecondInventoryRecords[] asm("data_02001EE4"
 
 #define ACTIVE_CONTEXT gCapacitySelectionContext
 extern s32 RetailCall_080caa74(void);
-extern u32 RetailCall_080cca80(void);
+extern u32 CountLawCards(void);
 
 
 
@@ -41,7 +41,7 @@ u32 SelectedCategoryAtCapacity(void)
     case 1:
         return RetailCall_080caa74() == 64;
     case 2:
-        return (u8)RetailCall_080cca80() == 20;
+        return (u8)CountLawCards() == 20;
     }
     return 0;
 }

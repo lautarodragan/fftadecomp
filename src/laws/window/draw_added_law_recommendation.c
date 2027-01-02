@@ -1,0 +1,54 @@
+/* 0x0802F100 DrawAddedLawRecommendation */
+#include "ffta/unsigned_types.h"
+typedef signed short s16;
+typedef signed int s32;
+struct NativePairCopyRequest;
+struct NativePairLayer {u8 unknown00[16];u8 *buffer;};
+typedef void (*NativePairClearFunction)(u8 *,s32);
+extern NativePairClearFunction NativePairClear;
+extern u8 NativeSelectionMemory[];
+extern const u8 gLaws[];
+extern const u8 *const NativePairTextCatalog[];
+extern u8 *gLawWindow;
+extern u8 NativePairWindowScratch[];
+extern struct NativePairLayer NativePairWindowLayer;
+extern u8 *ResolveNativePairText(u32) asm("RetailCall_080cb4e0");
+extern u32 RenderNativePairText(void *,u32,const u8 *,u32,u32) asm("RetailCall_08015110");
+extern struct NativePairCopyRequest *NextLawWindowTransfer(void);
+extern void QueueNativePairWindowCopy(struct NativePairCopyRequest *,u32,u32,u16) asm("RetailCall_08000adc");
+extern void DrawAddedLawName(void);
+void DrawAddedLawRecommendation(void);
+void DrawAddedLawRecommendation(void)
+{
+    const u8 *selection_base=NativeSelectionMemory;
+    u8 *initial_state;
+    u8 *queue_state;
+    struct NativePairLayer *queue_layer;
+    const u8 *record;
+    u8 *buffer;
+    u8 selector;
+    s32 selection_offset;
+    const u8 *selection_byte;
+    struct NativePairCopyRequest *request;
+    u8 *destination;
+    initial_state=gLawWindow;
+    selection_offset=2*(s32)*(s16 *)(initial_state+12);
+    selection_base += 0x1F3C;
+    selection_byte=(const u8 *)((u32)selection_offset+(u32)selection_base);
+    record=gLaws+16*(*selection_byte);
+    buffer=NativePairWindowScratch+704*(initial_state[7]+initial_state[8]);
+    selector=record[1];
+    NativePairClear(buffer,704);
+    if (selector!=0) {
+        const u8 *text=ResolveNativePairText(selector);
+        RenderNativePairText(gLawWindow+16,(u32)buffer,text,0,1);
+    } else {
+        RenderNativePairText(gLawWindow+16,(u32)buffer,NativePairTextCatalog[0],0,1);
+    }
+    request=NextLawWindowTransfer();
+    queue_layer=&NativePairWindowLayer;
+    queue_state=gLawWindow;
+    destination=queue_layer->buffer+8640+704*(queue_state[7]+queue_state[8]);
+    QueueNativePairWindowCopy(request,(u32)buffer,(u32)destination,176);
+    DrawAddedLawName();
+}

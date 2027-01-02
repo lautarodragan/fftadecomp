@@ -8,11 +8,11 @@
 .thumb_set func_08051084, 0x08051085
 .global func_0805262C
 .thumb_set func_0805262C, 0x0805262d
-.global func_08052870
-.thumb_set func_08052870, 0x08052871
+.global UpdateCardTradeScreen
+.thumb_set UpdateCardTradeScreen, 0x08052871
 .global func_08053714
 .thumb_set func_08053714, 0x08053715
 .global func_080537A8
 .thumb_set func_080537A8, 0x080537a9
-.global func_080CC218
-.thumb_set func_080CC218, 0x080cc219
+.global GetLawCardTradeValue
+.thumb_set GetLawCardTradeValue, 0x080cc219

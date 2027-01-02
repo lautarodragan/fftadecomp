@@ -51,7 +51,7 @@ void SceneActionDependency_00123E00(u8 mode)
         }
         for (index = 544; index <= 550; ++index)
             SetSceneGameFlag((u16)index, 0);
-        FinishSceneUnitReset();
+        InitializeBattleLaws();
         AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
         AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
         AttachSceneContinuation(&gSceneTaskGroup, 5, SceneAuxiliaryCallback);
@@ -98,7 +98,7 @@ void SceneActionDependency_00123E00(u8 mode)
         gSceneSave.mode_marker = 0;
         AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
         AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, GameControllerCallback);
+        AttachSceneContinuation(&gSceneTaskGroup, 5, UpdatePrisonScene);
         AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     case 6:
@@ -107,7 +107,7 @@ void SceneActionDependency_00123E00(u8 mode)
         gSceneSave.mode_marker = 0;
         AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
         AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, ScenePolicyCallback);
+        AttachSceneContinuation(&gSceneTaskGroup, 5, UpdateCardTraderScene);
         AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     }

@@ -4,23 +4,23 @@
 .thumb_set func_08025464, 0x08025465
 .global func_080294F0
 .thumb_set func_080294F0, 0x080294f1
-.global func_0802E160
-.thumb_set func_0802E160, 0x0802e161
-.global func_0802E3E0
-.thumb_set func_0802E3E0, 0x0802e3e1
-.global func_0802E68C
-.thumb_set func_0802E68C, 0x0802e68d
-.global func_0802EC24
-.thumb_set func_0802EC24, 0x0802ec25
-.global func_0802ECEC
-.thumb_set func_0802ECEC, 0x0802eced
-.global func_0802ED88
-.thumb_set func_0802ED88, 0x0802ed89
-.global func_0802EEF8
-.thumb_set func_0802EEF8, 0x0802eef9
-.global func_0802F040
-.thumb_set func_0802F040, 0x0802f041
-.global func_0802F35C
-.thumb_set func_0802F35C, 0x0802f35d
-.global func_0802F4F4
-.thumb_set func_0802F4F4, 0x0802f4f5
+.global DrawLawWindowText
+.thumb_set DrawLawWindowText, 0x0802e161
+.global StepLawWindowOpening
+.thumb_set StepLawWindowOpening, 0x0802e3e1
+.global StepLawWindowWidening
+.thumb_set StepLawWindowWidening, 0x0802e68d
+.global LoadAddedLawName
+.thumb_set LoadAddedLawName, 0x0802ec25
+.global MarkLawsRemovedByCard
+.thumb_set MarkLawsRemovedByCard, 0x0802eced
+.global ShowMarkedLawsRemoved
+.thumb_set ShowMarkedLawsRemoved, 0x0802ed89
+.global RestoreMarkedLaws
+.thumb_set RestoreMarkedLaws, 0x0802eef9
+.global UseLawCard
+.thumb_set UseLawCard, 0x0802f041
+.global DrawLawWindowCursor
+.thumb_set DrawLawWindowCursor, 0x0802f35d
+.global CloseLawWindow
+.thumb_set CloseLawWindow, 0x0802f4f5

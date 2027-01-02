@@ -27,7 +27,7 @@ extern void FreeContent167Flow(void*);
 extern void ConfigureContent167Tasks(struct TaskGroup*,TaskCallback*,u8*,u32);
 extern void AttachContent167Task(struct TaskGroup*,u8,TaskCallback);
 extern void RunContent167Tasks(struct TaskGroup*,u8);
-extern void StepContent167Choice(u8,u8*);
+extern void UpdatePrisonMenu(u8,u8*);
 extern void ConfigureContent167Window(void*,void*,void*,s16,s16,u8);
 extern void SetContent167Transition(u8*,u8);
 extern void TickContent167Transition(u8*);

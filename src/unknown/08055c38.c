@@ -66,7 +66,7 @@ extern State *data_0200F428;
 extern Graphics data_030008B0;
 extern u8 data_0600C000[];
 extern void func_0814186C(const void *source, void *dest, u32 control);
-extern u8 func_0805451C(void);
+extern u8 ListBailCandidates(void);
 extern void func_08016210(void *window, const void *content, u16 first, u16 second);
 extern void func_08057CDC(List *list, void *text, u8 entry, u8 row, u8 mode);
 extern void func_08057E24(List *list, const u8 *entries, u8 mode);
@@ -90,7 +90,7 @@ void func_08055C38(u8 position, u8 direction)
     *fillSource = 0;
     func_0814186C(fillSource, list->source,
                  0x01000000 | (list->width * list->columns * 2));
-    data_0200F428->count = func_0805451C();
+    data_0200F428->count = ListBailCandidates();
     func_08016210(&data_0200F428->window, data_0200F428->content,
                  (data_0600C000 - data_030008B0.tiles) / 32,
                  data_0200F428->count);

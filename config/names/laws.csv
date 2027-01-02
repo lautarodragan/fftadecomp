@@ -1,0 +1,136 @@
+kind,address,name,old,file,confidence,evidence
+function,0x08023AA0,StepBattleLawWindow,AdvanceScene20 SceneRegisteredRoot_00023AA0 StepPairedRecordSelectionPanel func_08023AA0,,sure,Opens the window in state 0 and then calls UpdateBattleLawWindow until it returns a result
+function,0x0802755C,BuildLawCardList,Source52_0002755C func_0802755C,src/laws/cards/build_law_card_list.c,sure,"Rows of the card list; a card is greyed out when all slots are full, the law already holds, or its antilaw finds nothing to remove"
+function,0x0802D764,CountActiveLaws,CoreFrontier_0002D764 CountOccupiedSelectionRecordIds CountPairUnitRecords_0802D764 func_0802D764,src/laws/count_active_laws.c,sure,Counts the filled entries among the first law_slots of gBattle.laws
+function,0x0802D7A0,CompactActiveLaws,CoreFrontier_0002D7A0 func_0802D7A0,src/laws/compact_active_laws.c,sure,Moves later laws into free slots; called after an antilaw card cleared some
+function,0x0802DA00,SetLawsOfTheDay,BuildSceneSelectionEntryList EffectApplicationCall_0802DA00 EffectDirect_0002DA00 PrepareContentChoice func_0802DA00,src/laws/set_laws_of_the_day.c,sure,"Fills gBattle.laws from gDayLaws[law_set][day], or fixed laws for the tourney missions. Emulator: with law_day 18 the battle has law Fight and attacking gives a yellow card; a mod that stores LAW_FIGHT here has that law every day"
+function,0x0802DBA0,InitializeBattleLaws,BattleActivationCall_0802DBA0 CoreMutationDependency_0002DBA0 FinishSceneUnitReset func_0802DBA0,src/laws/initialize_battle_laws.c,sure,"Start of a battle: clears the card marks of all units, sets the laws of the day, clears gBattle.violations. Emulator: seen before the first turn"
+function,0x0802DC60,RecordLawViolation,EffectApplicationCall_0802DC60 EffectDirect_0002DC60 UpdatePairRecord func_0802DC60,src/laws/judge/record_law_violation.c,sure,"Adds an entry with unit, law, red or yellow, and the sentence. Emulator: the entry appears with the card"
+function,0x0802DD58,CountSentences,IsSceneModeNineReady func_0802DD58,src/laws/sentence/count_sentences.c,sure,Violations of clan units that will be sentenced after the battle
+function,0x0802DE10,FindSentencedUnit,func_0802DE10,src/laws/sentence/find_sentenced_unit.c,sure,Clan unit of a violation
+function,0x0802DE58,FindViolator,CoreContinuation_0002DE58 func_0802DE58,src/laws/judge/find_violator.c,sure,"The unit with violation_id equal to the entry, on either side"
+function,0x0802DF10,CountUnitViolations,func_0802DF10,src/laws/judge/count_unit_violations.c,sure,Entries of one unit. Not called
+function,0x0802DF50,NewLawViolation,func_0802DF50,src/laws/judge/new_law_violation.c,sure,"First free entry of gBattle.violations, cleared"
+function,0x0802DF90,GetSentenceSeverity,ClassifyEffectCounterTotal CoreContinuation_0002DF90 func_0802DF90,src/laws/sentence/get_sentence_severity.c,sure,0-3 from red cards * 2 + yellow cards on record; stored in LawViolation.severity
+function,0x0802DFCC,NextLawWindowTransfer,Call_0802DFCC CoreFrontier_0002DFCC RetailCall_0802dfcc TakePairRequest func_0802DFCC,src/laws/window/next_law_window_transfer.c,sure,Returns the next of 16 DMA request slots inside the law window object
+function,0x0802E008,StartLawWindowOpening,CoreFrontier_0002E008 InitializePairMarker,src/laws/window/start_law_window_opening.c,sure,Sets the row counters that StepLawWindowOpening advances and draws the top border
+function,0x0802E070,StartLawWindowClosing,Call_0802E070 CoreFrontier_0002E070 func_0802E070,src/laws/window/start_law_window_closing.c,sure,Resets the counter that StepLawWindowClosing runs down; called on A and B
+function,0x0802E08C,SetLawRowIcon,CoreFrontier_0002E08C func_0802E08C,src/laws/window/set_law_row_icon.c,sure,Chooses one of two sprites for the icon left of a law row. Emulator: input script law-cards
+function,0x0802E0DC,DrawLawRowIcons,func_0802E0DC,src/laws/window/draw_law_row_icons.c,sure,Draws the icon of each of the law_slots rows
+function,0x0802E160,DrawLawWindowText,Call_0802E160 CoreFrontier_0002E160 func_0802E160,src/laws/window/draw_law_window_text.c,sure,Two columns per row: the law name and the name of gLaws[law].recommended. Emulator: text of both law windows
+function,0x0802E338,CountUsableLawCards,CoreFrontier_0002E338 GetPolicyAllowedSelection func_0802E338,src/laws/cards/count_usable_law_cards.c,sure,"Number of carried cards, or 0 when cards are not unlocked (flag 0x207), law 0x53 Law Cards holds, or this unit may not use one"
+function,0x0802E3E0,StepLawWindowOpening,Call_0802E3E0 CoreFrontier_0002E3E0 func_0802E3E0,src/laws/window/step_law_window_opening.c,sure,Copies one more row of the window per call; true when complete
+function,0x0802E520,StepLawWindowClosing,Call_0802E520 func_0802E520,src/laws/window/step_law_window_closing.c,sure,Removes one row of the window per call; true when gone
+function,0x0802E68C,StepLawWindowWidening,CoreFrontier_0002E68C func_0802E68C,src/laws/window/step_law_window_widening.c,sure,State 6 of the battle law window: brings the right column back after the card list. Emulator: input script law-cards
+function,0x0802E890,StepLawWindowNarrowing,func_0802E890,src/laws/window/step_law_window_narrowing.c,sure,State 7: removes the right column to make room for the card list. Emulator: input script law-cards
+function,0x0802EAE0,ArrangeAddedLawNameTiles,func_0802EAE0,src/laws/window/arrange_added_law_name_tiles.c,sure,Reorders rendered text into the tile order of three 32x16 sprites. Emulator: input script law-cards
+function,0x0802EB58,DrawAddedLawName,RetailCall_0802eb58 func_0802EB58,src/laws/window/draw_added_law_name.c,sure,Draws the sliding sprite name of the law a card will add. Emulator: input script law-cards
+function,0x0802EC24,LoadAddedLawName,CoreFrontier_0002EC24 func_0802EC24,src/laws/window/load_added_law_name.c,sure,Renders the name of a card 1-0x55 into sprite tiles and places it on the first free row. Emulator: input script law-cards
+function,0x0802ECEC,MarkLawsRemovedByCard,CoreFrontier_0002ECEC func_0802ECEC,src/laws/cards/mark_laws_removed_by_card.c,sure,"Bit per row: laws equal to card - 0x55, of grade card - 0xAA, or all"
+function,0x0802ED88,ShowMarkedLawsRemoved,CoreFrontier_0002ED88 func_0802ED88,src/laws/window/show_marked_laws_removed.c,sure,Redraws the marked rows in the other palette and icon before the card is confirmed. Emulator: input script law-cards
+function,0x0802EEF8,RestoreMarkedLaws,CoreFrontier_0002EEF8 func_0802EEF8,src/laws/window/restore_marked_laws.c,sure,Undoes ShowMarkedLawsRemoved when the card is not used. Emulator: input script law-cards
+function,0x0802F040,UseLawCard,CoreFrontier_0002F040 func_0802F040,src/laws/cards/use_law_card.c,sure,Card above 0x55: clears the marked laws and compacts; else stores the law in the first free slot. Then removes the card and recounts. Emulator: input script law-cards
+function,0x0802F100,DrawAddedLawRecommendation,CoreFrontier_0002F100 RenderSelectedNativePairRecord func_0802F100,src/laws/window/draw_added_law_recommendation.c,sure,Renders gLaws[card].recommended in the row that the new law will take. Emulator: input script law-cards
+function,0x0802F1D0,ClearAddedLawRecommendation,CoreFrontier_0002F1D0 RenderNativeDefaultWindowRow func_0802F1D0,src/laws/window/clear_added_law_recommendation.c,sure,"Renders the ""none"" text in the same row. Emulator: input script law-cards"
+function,0x0802F254,OpenLawHelpFrame,IsolatedCore57_0002F254 func_0802F254,src/laws/window/open_law_help_frame.c,likely,Callback given to the help text opened with SELECT on a law row
+function,0x0802F268,CloseLawHelpFrame,IsolatedCore57_0002F268 func_0802F268,src/laws/window/close_law_help_frame.c,likely,Its closing counterpart: the same call with an empty rectangle
+function,0x0802F27C,LoadLawWindowGraphics,CoreFrontier_0002F27C LoadPairedGraphicsAndPaletteResources SetupPairDisplay_0802F27C func_0802F27C,src/laws/window/load_law_window_graphics.c,sure,Palettes and tiles of the law window; called by both of its constructors
+function,0x0802F35C,DrawLawWindowCursor,Call_0802F35C CoreFrontier_0002F35C func_0802F35C,src/laws/window/draw_law_window_cursor.c,sure,"Animates and draws the cursor, and the sign that cards can be used"
+function,0x0802F400,OpenBattleLawWindow,CoreFrontier_0002F400 func_0802F400,src/laws/window/open_battle_law_window.c,sure,SYSTEM > Laws in battle: allocates gLawWindow with one row per law slot. Emulator: picture laws-in-battle
+function,0x0802F4F4,CloseLawWindow,Call_0802F4F4 CoreFrontier_0002F4F4 func_0802F4F4,src/laws/window/close_law_window.c,sure,Frees gLawWindow and resets the display windows
+function,0x0802F560,UpdateBattleLawWindow,CoreFrontier_0002F560 func_0802F560,src/laws/window/update_battle_law_window.c,sure,"State machine of SYSTEM > Laws: rows, help text, card list, confirmation, UseLawCard"
+function,0x0802FB64,CanOpenLawWindow,IsContentActionGateOpen SelectionCall_0802FB64 Source52_0002FB64 func_0802FB64,src/laws/window/can_open_law_window.c,sure,Tested when SELECT is pressed before the battle; refuses in a link battle and without laws. Emulator: laws-before-battle
+function,0x0802FB94,OpenLawWindowBeforeBattle,InitializeBattlePairSelectionContext SelectionCall_0802FB94 Source52_0002FB94 func_0802FB94,src/laws/window/open_law_window_before_battle.c,sure,As OpenBattleLawWindow with one row less: the free slot for a card is not shown. Emulator: laws-before-battle
+function,0x0802FC74,UpdateLawWindowBeforeBattle,SelectionCall_0802FC74 Source52_0002FC74 func_0802FC74,src/laws/window/update_law_window_before_battle.c,sure,As UpdateBattleLawWindow without the card states
+function,0x0802FF84,GetSentence,func_0802FF84,src/laws/sentence/get_sentence.c,sure,The n-th violation that CountSentences counts
+function,0x08035E04,UpdateLawSetAndDay,CoreRegion_00035E04 MissionEventCall_08035E04 NRefresh RefreshProgressionState UpdateFlagDrivenContentTier func_08035E04,src/laws/update_law_set_and_day.c,sure,Chooses law_set from seven story flags and sets law_day = (day - 1) % 20; the only writer besides the new game and link battles
+function,0x08038628,TakeLawCard,CoreRegion_00038628 InsertCollectionRecordHalfword func_08038628,src/laws/cards/take_law_card.c,sure,Puts a card in the first free of 20 places; true if there was one
+function,0x0803865C,ReplaceLawCardAt,CoreRegion_0003865C ExchangePendingIdentifier func_0803865C,src/laws/cards/replace_law_card_at.c,sure,Stores a card at a place and returns the old one
+function,0x08038678,RemoveLawCardAt,ClearSavedCategorySlot ClearSavedInventorySlot CoreFrontier_00038678 func_08038678,src/laws/cards/remove_law_card_at.c,sure,Clears one place of gGame.law_cards; UseLawCard calls it
+function,0x08038694,RemoveLawCard,CoreRegion_00038694 RemoveFirstPendingIdentifier func_08038694,src/laws/cards/remove_law_card.c,sure,Clears the first place with this card
+function,0x080386C8,RemoveLawCards,CoreRegion_000386C8 IT03_RemoveCategoryTwo func_080386C8,src/laws/cards/remove_law_cards.c,sure,Clears up to a number of places with this card
+function,0x08038704,CountLawCardsOfKind,CoreRegion_00038704 IT03_ReadCategoryTwoCount func_08038704,src/laws/cards/count_law_cards_of_kind.c,sure,How many of one card are carried
+function,0x08039424,UpdateLawListScreen,CoreRegion_00039424 RunRequest39424 func_08039424,,likely,"World map screen: 20 rows from today on, each the law and its recommended action from gDayLaws and gLaws"
+function,0x08050F1C,UpdateCardTraderScene,ScenePolicyCallback SceneRegisteredRoot_00050F1C UpdateContent167Flow func_08050F1C,src/laws/trader/update_card_trader_scene.c,likely,Owner of the card trader menus below
+function,0x080510B0,UpdateCardTraderMenu,SceneNestedTask_000510B0 StepContent167Choice func_080510B0,,likely,"Trade, hear which cards he wants (card_trader_likes), leave"
+function,0x08051DB4,UpdateCardTradeStart_Maybe,Child_08051db4 SceneNestedState_00051DB4 func_08051DB4,,guess,Child of the card trader menu; calls UpdateCardTradeScreen
+function,0x08052870,UpdateCardTradeScreen,CoreClosure31_00052870 func_08052870,,likely,Exchanges rows of law_cards for rows of card_trader_stock by GetLawCardTradeValue
+function,0x080543EC,UpdatePrisonScene,GameControllerCallback SceneRegisteredRoot_000543EC UpdateContent167Flow func_080543EC,src/laws/prison/update_prison_scene.c,likely,Owner of the prison menus below
+function,0x0805451C,ListBailCandidates,SceneTaskDependency_0005451C func_0805451C,src/laws/prison/list_bail_candidates.c,sure,"Clan units with a running sentence, without two characters"
+function,0x0805459C,ListPardonCandidates,SceneTaskDependency_0005459C func_0805459C,src/laws/prison/list_pardon_candidates.c,sure,Clan units with cards on record that are not in prison; the game explains that a pardon erases a past record and costs a prison term
+function,0x08054664,UpdatePrisonMenu,SceneNestedTask_00054664 StepContent167Choice StepSelectedUnitProcessingInterface func_08054664,,sure,Chooses between the bail and the pardon screen
+function,0x08054E14,UpdateBailScreen,SceneNestedState_00054E14 func_08054E14,,sure,Lists ListBailCandidates; charges and calls ReleaseFromPrison
+function,0x08055F10,UpdatePardonScreen,SceneNestedState_00055F10 func_08055F10,,sure,"Lists ListPardonCandidates; shows GetPardonTerms, charges and calls StartPardon"
+function,0x080BB5C4,CollectJudgePointAwards,ApplyRecordToWorkspace CoreFrontier_000BB5C4 InitializeBattleCallbackContextBody PopulateScratch func_080BB5C4,,sure,"Who earns judge points for an action: 1 for a followed recommendation or a knock-out, 10 for operation 184. Emulator: a knock-out adds 1 to Unit.judge_points"
+function,0x080CB27C,SortLawCards,CompactPendingHalfwordRecordsAndDispatch CompactPendingHalfwordsAndDispatch RetailCall_080cb27c func_080CB27C,src/laws/cards/sort_law_cards.c,sure,"Compacts, then sorts with a 16-bit comparison"
+function,0x080CBF34,RestockCardTrader,CoreConsumer_000CBF34 Import_08035E04_RegenerateTierContent RefreshProgressionContentPool func_080CBF34,src/laws/trader/restock_card_trader.c,sure,10 to 20 cards drawn from the row of the current law set; called when the set changes
+function,0x080CC0DC,InitializeCardTraderLikes,CoreConsumer_000CC0DC InitializeActiveAndUpcomingCategoryPairs InitializeValuationCategoryPairs func_080CC0DC,src/laws/trader/initialize_card_trader_likes.c,sure,New game: two categories for now and two for next time
+function,0x080CC198,RotateCardTraderLikes,CoreDependency29_000CC198 NWrap RotateActiveCategoryPair func_080CC198,src/laws/trader/rotate_card_trader_likes.c,sure,The next two become current and two new ones are drawn
+function,0x080CC218,GetLawCardTradeValue,SceneTaskDependency_000CC218 func_080CC218,src/laws/trader/get_law_card_trade_value.c,sure,"Grade * 2, doubled for the first category he likes and halved for the second"
+function,0x080CC2B4,CompactLawCards,CompactPendingHalfwordRecords CompactPendingRecords_080CC2B4 func_080CC2B4,src/laws/cards/compact_law_cards.c,sure,Moves later cards into free places
+function,0x080CC300,CompactCardTraderStock,CoreClosure31_000CC300 func_080CC300,src/laws/trader/compact_card_trader_stock.c,sure,As CompactLawCards for the 20 bytes of stock
+function,0x080CC598,GetPardonTerms,SceneTaskDependency_000CC598 func_080CC598,src/laws/prison/get_pardon_terms.c,sure,Price and battles to clear a record: price grows with the cards on record
+function,0x080CC65C,ReleaseFromPrison,ProcessSelectedPoolUnit ProcessSelectedPoolUnitEntry func_080CC65C,src/laws/prison/release_from_prison.c,sure,"Clears sentence_battles and the two prison flags, and the story flags of five characters"
+function,0x080CC6F0,StartPardon,SetSelectedPoolUnitState func_080CC6F0,src/laws/prison/start_pardon.c,sure,"Sets sentence_battles, clears both card counts and sets the prison and pardon flags"
+function,0x080CCA20,GetLawCardGrade,ReadOfferNominalValue SceneTaskDependency_000CCA20 func_080CCA20,src/laws/cards/get_law_card_grade.c,sure,"Law.grade of the law that a card adds or removes, or the value of a grade card"
+function,0x080CCA54,CountCardTraderStock,CountCollectionBytes func_080CCA54,src/laws/trader/count_card_trader_stock.c,sure,Filled places of the stock
+function,0x080CCA80,CountLawCards,CountPendingHalfwordRecords CountPendingRecords_080CCA80 RetailCall_080cca80 func_080CCA80,src/laws/cards/count_law_cards.c,sure,Filled places of gGame.law_cards
+function,0x080CCAAC,AddLawCard,AddCollectionHalfword func_080CCAAC,src/laws/cards/add_law_card.c,sure,As TakeLawCard without a result; used by trades
+function,0x080CCC6C,GetBailPrice,CalculateUnitByteAmount func_080CCC6C,src/laws/prison/get_bail_price.c,sure,"(level / 10 * 2 + 1) * sentence_battles * 1000, at most 99999"
+function,0x080CCCA0,ReleaseServedPrisoners,NProcessSelectedPoolUnits ProcessSelectedPoolUnits,src/laws/prison/release_served_prisoners.c,sure,Releases every clan unit in prison whose sentence_battles is 0
+function,0x080D21A8,PickRandomLawCard,CoreFrontier_000D21A8 IP03_ReadStageSecondary MR04_SelectRandomReward func_080D21A8,src/laws/cards/pick_random_law_card.c,sure,Any card that exists for the laws of the sets reached in the story
+function,0x080D2F0C,GetSentenceBattles,CoreFrontier_000D2F0C DeriveUnitCounterValue func_080D2F0C,src/laws/prison/get_sentence_battles.c,sure,"(red * 2 + yellow) / 2 + 1, stored in Unit.sentence_battles by GiveCard"
+function,0x081288C8,LoadSentenceScreenGraphics,func_081288C8,src/laws/sentence/load_sentence_screen_graphics.c,sure,Tiles and palette of that screen
+function,0x08128968,DrawSentencedUnit,CoreRegion_00128968 func_08128968,src/laws/sentence/draw_sentenced_unit.c,sure,"Law, name, job and level of the unit; yellow or red palette"
+function,0x08128B4C,StepSentenceTitle,Remaining47_00128B4C func_08128B4C,src/laws/sentence/step_sentence_title.c,likely,Prints the name of the sentence one glyph at a time with a sound
+function,0x08128C3C,ReduceUnitStat,ApplyUnitValueReduction CoreRegion_00128C3C func_08128C3C,,sure,SENTENCE_STAT: one of seven permanent values goes down by a share of the job base value
+function,0x08128E40,LoseRandomLawCards,CoreRegion_00128E40 func_08128E40,src/laws/sentence/lose_random_law_cards.c,sure,SENTENCE_LAW_CARDS: shuffles the carried cards and removes some
+function,0x08128EE0,LoseCapturedMonster,ConsumeSelectedUnitTemplateRecord CoreRegion_00128EE0 func_08128EE0,,sure,SENTENCE_CAPTURED_MONSTER: picks one of 20 records by severity and erases it
+function,0x08128FC4,CarryOutSentence,ApplyUnitEventEffectAndWriteMessage CoreRegion_00128FC4 RetailCall_08128fc4 func_08128FC4,,sure,Switch over LawViolation.sentence. The case numbers agree with the titles that the game prints for them
+function,0x0812949C,ShowSentenceResult,CoreRegion_0012949C func_0812949C,src/laws/sentence/show_sentence_result.c,sure,Calls CarryOutSentence and prints its message and icon
+function,0x081295C8,UpdateSentenceScreen,CoreRegion_001295C8 SceneModeNineCallback func_081295C8,,sure,"After the battle: one page per violation with law, unit, card and what is lost"
+function,0x08129D90,UpdateSentencedUnitPortrait,CoreRegion_00129D90 func_08129D90,,likely,Child task of the sentence screen: loads and draws the sprite of the unit
+function,0x0812A060,StartSentenceScreen,Remaining38_0012A060 RunSceneModeNine StartSceneModeNine func_0812A060,,sure,Starts UpdateSentenceScreen; the script command calls it only when CountSentences is not 0
+function,0x08133598,EffectChangeLaws,ApplyRandomTwentyWayEvent EffectCallback_00133598 func_08133598,src/laws/effects/effect_change_laws.c,sure,Ability effect: SetLawsOfTheDay with a random day
+function,0x08133758,EffectRemoveYellowCard,EffectCallback_00133758,src/laws/effects/effect_remove_yellow_card.c,sure,"Ability effect: clears the yellow mark, its record and the count"
+function,0x081337F4,EffectGiveYellowCard,AttachRandomRecordAndIncrementByte103 EffectCallback_001337F4,src/laws/effects/effect_give_yellow_card.c,sure,Ability effect: yellow card for a random active law; fails when there is none
+function,0x081343C8,ActionMatchesLaw,AcceptAbilityRule CheckUnitAbility CoreFrontier_001343C8 EvaluateDefinitionRule func_081343C8,,sure,"Switch over Law.condition with Law.parameters: skill set, element, weapon, damage, status, race and so on. Each case agrees with the names of the laws that use it"
+function,0x08134A10,GiveCard,CoreFrontier_00134A10 UpdateUnitPairCounters func_08134A10,src/laws/judge/give_card.c,sure,"Yellow (1) or red: second yellow is red, records the violation, takes all judge points, raises the count on record, and for red sets the prison flags. Emulator: memory read after a yellow and after a red card (input script red-card)"
+function,0x08134AFC,GiveCardForAction,ApplyAbilityRule CoreFrontier_00134AFC ForwardUnitPairCounterUpdate func_08134AFC,src/laws/judge/give_card_for_action.c,sure,GiveCard with the argument order of JudgeAction
+function,0x08134B38,GiveCardAtTurnEnd,CoreFrontier_00134B38 InvokeDefaultUnitPairState RetailCall_08134b38 func_08134B38,src/laws/judge/give_card_at_turn_end.c,likely,"Called when BreaksTurnEndLaw is true, but passes law slot 0, for which GiveCard does nothing"
+function,0x08134B5C,KeepWorseViolation,CoreFrontier_00134B5C KeepHigherPriority RetainHigherRankEffectRecord func_08134B5C,src/laws/judge/keep_worse_violation.c,sure,Replaces the best candidate of JudgeAction by one with a higher card
+function,0x08134B88,JudgeAction,CoreFrontier_00134B88 RetailCall_08134b88 func_08134B88,,sure,Looks for the worst violation in the result of an action and gives the card. Emulator: runs when the law Fight is broken
+function,0x0813522C,FindFollowedRecommendation,CoreFrontier_0013522C FindFirstMatchingDefinitionRule func_0813522C,src/laws/judge/find_followed_recommendation.c,sure,"As FindBrokenLaw, with gLaws[gLaws[law].recommended] in place of the law"
+function,0x081352CC,ActionFollowsRecommendation,BattleTargetsHaveMatchingDefinitionRule CoreFrontier_001352CC HasEligibleFrame func_081352CC,src/laws/judge/action_follows_recommendation.c,sure,"The walk of JudgeAction over all targets, for recommendations"
+function,0x08135550,GetCardForViolation,func_08135550,src/laws/judge/get_card_for_violation.c,sure,"1 yellow or 3 red, from Law.red_card_rule and a knocked-out target. Not called; JudgeAction has an inlined copy"
+function,0x08135624,BreaksTurnEndLaw,CoreFrontier_00135624 RetailCall_08135624 func_08135624,src/laws/judge/breaks_turn_end_law.c,sure,ActionMatchesLaw in the phase that only LAW_CONDITION_HP_AT_TURN_END accepts
+function,0x0813569C,PredictBrokenLaw,CoreRegion30_0013569C TestInteraction func_0813569C,src/laws/judge/predict_broken_law.c,sure,As FindBrokenLaw with an estimated amount; used while the computer compares actions
+function,0x08135750,FindBrokenLaw,func_08135750,src/laws/judge/find_broken_law.c,sure,"First active law that an action matches, as slot + 1. Not called; JudgeAction has an inlined copy"
+data,0x08528F34,gLaws,Definitions EligibilityRecords NativePairRecordTable gAbilityDescriptors gRuleDefinitions gRules g_table_08528F34,,sure,"86 rows of 16 bytes, indexed by every law number in the code; the names of the laws agree with condition and parameters"
+data,0x08528E1C,gDayLaws,g_table_08528E1C,,sure,"7 rows of 20 law numbers, indexed with law_set and the day"
+data,0x08528C86,gCardTraderPool,data_08528C86,,sure,"7 rows of 58 card numbers, indexed with law_set; RestockCardTrader draws from it"
+data,0x0839475C,gGradeCards,data_0839475C,,sure,4 bytes per card from 0xAB on; the first is the grade used for its value
+data,0x0200F444,gLawWindow,BattlePairContextCell NativeDefaultRowState NativePairWindowState PairContext PairSelectionCell data_0200F444 gSelectionSlot_0200F444,,sure,Pointer to the open law window; only the functions of the law window use it
+data,0x02001F3C,gLawCards,data_02001F3C gOfferStock gPendingCollectionHalfwords gPendingOfferIds,,sure,gGame.law_cards by its own address
+data,0x02002E64,gCardTraderStock,data_02002E64 gCollectionByteFlags,,sure,gGame.card_trader_stock by its own address
+data,0x02003C3C,gLawViolations,data_02003C3C,,sure,gBattle.violations by its own address
+local,0x0802F560,laws,items,,sure,"gGame.battle.laws, see include/game/state.h"
+local,0x0802F560,law_cards,selections,,sure,gGame.law_cards
+local,0x0802F560,row,selected,,sure,as LawWindow.row
+local,0x0802F560,column,page,,sure,as LawWindow.column
+local,0x0802F560,cards_usable,visible,,sure,as LawWindow.cards_usable: set from CountUsableLawCards
+local,0x0802F560,width_step,unknown_0B,,sure,as LawWindow.width_step: counted by the widening and narrowing steps
+local,0x0802F560,card_list_open,unknown_0E,,sure,as LawWindow.card_list_open
+local,0x0802F560,added_name_visible,cursor_active,,sure,as LawWindow.added_name_visible
+local,0x0802F560,recommended,text,,sure,as Law.recommended
+local,0x0802755C,law_slots,capacity,,sure,gBattle.law_slots
+local,0x0802755C,unknown_09c,unknown_9c,,sure,same spelling as its neighbours
+local,0x0802FC74,laws,pairs,,sure,gGame.battle.laws
+local,0x0802FC74,row,selected,,sure,as LawWindow.row
+local,0x0802FC74,recommended,blocked,,sure,as Law.recommended: no help text when there is none
+local,0x0802E160,recommended,secondary,,sure,as Law.recommended
+local,0x0802E160,law_bytes,pair_bytes,,sure,gGame.battle.laws as bytes; law numbers fit in one
+local,0x08134B88,ask_only,presence_only,,sure,returns the card without giving it
+local,0x08128FC4,violation,event_key,,sure,points at a LawViolation
+local,0x08128FC4,sentence,effect_kind,,sure,as LawViolation.sentence
+local,0x08128FC4,severity,variant_index,,sure,as LawViolation.severity

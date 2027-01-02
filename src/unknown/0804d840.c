@@ -1,9 +1,9 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u32 ReadCurrentSelectionWord(void);
-extern int RemoveFirstPendingIdentifier(u16 identifier);
+extern int RemoveLawCard(u16 identifier);
 extern void *AllocateOperationContext(u32 byte_length);
-extern void CompactPendingHalfwordsAndDispatch(void *context);
+extern void SortLawCards(void *context);
 extern void FreeOperationContext(void *context);
 extern void RefreshPendingIdentifierList(unsigned char mode);
 
@@ -14,9 +14,9 @@ extern void RefreshPendingIdentifierList(unsigned char mode);
 void IsolatedCore57_0004D840(void)
 {
     void *context;
-    RemoveFirstPendingIdentifier((u16)ReadCurrentSelectionWord());
+    RemoveLawCard((u16)ReadCurrentSelectionWord());
     context = AllocateOperationContext(98);
-    CompactPendingHalfwordsAndDispatch(context);
+    SortLawCards(context);
     FreeOperationContext(context);
     RefreshPendingIdentifierList(5);
 }

@@ -67,7 +67,7 @@ extern void func_080261D8(Menu08027DA0 *menu);
 extern void func_08027208(Menu08027DA0 *menu);
 extern void func_080273DC(Menu08027DA0 *menu);
 extern void func_08027528(Menu08027DA0 *menu);
-extern void func_0802755C(Menu08027DA0 *menu);
+extern void BuildLawCardList(Menu08027DA0 *menu);
 extern void func_08027750(Menu08027DA0 *menu);
 extern void func_08027800(Menu08027DA0 *menu);
 extern void func_08027918(Menu08027DA0 *menu);
@@ -151,7 +151,7 @@ void InitializeBattleMenuLayoutAndBuffers(Menu08027DA0 *menu)
         func_08027528(menu);
         break;
     case 3:
-        func_0802755C(menu);
+        BuildLawCardList(menu);
         break;
     case 13:
         func_08027750(menu);

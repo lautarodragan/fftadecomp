@@ -37,8 +37,10 @@
 .global ReplaceEquipmentSlotForScan
 .thumb_set ReplaceEquipmentSlotForScan, 0x080caf79
 .endif
-.global ProcessSelectedPoolUnitEntry
-.thumb_set ProcessSelectedPoolUnitEntry, 0x080cc65d
+.ifndef OMIT_ReleaseFromPrison
+.global ReleaseFromPrison
+.thumb_set ReleaseFromPrison, 0x080cc65d
+.endif
 .global UnsignedDivide
 .thumb_set UnsignedDivide, 0x08142ab1
 .global gBucketRandomHalfwords
@@ -586,10 +588,14 @@
 .thumb_set InitializeSceneModeThree, 0x0802b8e9
 .global PrepareSceneModeNine
 .thumb_set PrepareSceneModeNine, 0x081258cd
-.global IsSceneModeNineReady
-.thumb_set IsSceneModeNineReady, 0x0802dd59
-.global RunSceneModeNine
-.thumb_set RunSceneModeNine, 0x0812a061
+.ifndef OMIT_CountSentences
+.global CountSentences
+.thumb_set CountSentences, 0x0802dd59
+.endif
+.ifndef OMIT_StartSentenceScreen
+.global StartSentenceScreen
+.thumb_set StartSentenceScreen, 0x0812a061
+.endif
 .global RunSceneModeTen
 .thumb_set RunSceneModeTen, 0x0812b209
 .global RunSceneModeEleven
@@ -1020,12 +1026,14 @@
 .thumb_set GetMissionProperty, 0x080ce4dd
 .endif
 
-.ifndef OMIT_CountPendingHalfwordRecords
-.global CountPendingHalfwordRecords
-.thumb_set CountPendingHalfwordRecords, 0x080cca80
+.ifndef OMIT_CountLawCards
+.global CountLawCards
+.thumb_set CountLawCards, 0x080cca81
 .endif
-.global CompactPendingHalfwordRecords
-.thumb_set CompactPendingHalfwordRecords, 0x080cc2b4
+.ifndef OMIT_CompactLawCards
+.global CompactLawCards
+.thumb_set CompactLawCards, 0x080cc2b5
+.endif
 .global GetBattleObjectOwner
 .thumb_set GetBattleObjectOwner, 0x08021c3c
 .global SetBattleObjectFlag
@@ -2304,9 +2312,9 @@
 .global RetailCall_080bc878
 .thumb_set RetailCall_080bc878, 0x080bc879
 .endif
-.ifndef OMIT_RetailCall_08134b88
-.global RetailCall_08134b88
-.thumb_set RetailCall_08134b88, 0x08134b89
+.ifndef OMIT_JudgeAction
+.global JudgeAction
+.thumb_set JudgeAction, 0x08134b89
 .endif
 .ifndef OMIT_RetailCall_080a80c8
 .global RetailCall_080a80c8
@@ -2322,13 +2330,13 @@
 .global InsertCollectionRecordByte
 .thumb_set InsertCollectionRecordByte, 0x080384f1
 .endif
-.ifndef OMIT_InsertCollectionRecordHalfword
-.global InsertCollectionRecordHalfword
-.thumb_set InsertCollectionRecordHalfword, 0x08038629
+.ifndef OMIT_TakeLawCard
+.global TakeLawCard
+.thumb_set TakeLawCard, 0x08038629
 .endif
-.ifndef OMIT_CompactPendingHalfwordRecordsAndDispatch
-.global CompactPendingHalfwordRecordsAndDispatch
-.thumb_set CompactPendingHalfwordRecordsAndDispatch, 0x080cb27d
+.ifndef OMIT_SortLawCards
+.global SortLawCards
+.thumb_set SortLawCards, 0x080cb27d
 .endif
 
 /* Acquisition dialog transaction interfaces. */
@@ -2508,17 +2516,17 @@
 .global IT03_ReadCategoryOneCount
 .thumb_set IT03_ReadCategoryOneCount, 0x080385e5
 .endif
-.ifndef OMIT_IT03_ReadCategoryTwoCount
-.global IT03_ReadCategoryTwoCount
-.thumb_set IT03_ReadCategoryTwoCount, 0x08038705
+.ifndef OMIT_CountLawCardsOfKind
+.global CountLawCardsOfKind
+.thumb_set CountLawCardsOfKind, 0x08038705
 .endif
 .ifndef OMIT_IT03_RemoveCategoryOne
 .global IT03_RemoveCategoryOne
 .thumb_set IT03_RemoveCategoryOne, 0x080385a9
 .endif
-.ifndef OMIT_IT03_RemoveCategoryTwo
-.global IT03_RemoveCategoryTwo
-.thumb_set IT03_RemoveCategoryTwo, 0x080386c9
+.ifndef OMIT_RemoveLawCards
+.global RemoveLawCards
+.thumb_set RemoveLawCards, 0x080386c9
 .endif
 .ifndef OMIT_IT03_ReadItemCount
 .global IT03_ReadItemCount
@@ -2602,9 +2610,9 @@
 .global IP03_ReadStagePrimary
 .thumb_set IP03_ReadStagePrimary, 0x080d2115
 .endif
-.ifndef OMIT_IP03_ReadStageSecondary
-.global IP03_ReadStageSecondary
-.thumb_set IP03_ReadStageSecondary, 0x080d21a9
+.ifndef OMIT_PickRandomLawCard
+.global PickRandomLawCard
+.thumb_set PickRandomLawCard, 0x080d21a9
 .endif
 .ifndef OMIT_IP03_ReadStageAmount
 .global IP03_ReadStageAmount
@@ -2920,14 +2928,14 @@
 .thumb_set RetailCall_08099a70, 0x08099a71
 .endif
 
-.ifndef OMIT_RetailCall_08135624
-.global RetailCall_08135624
-.thumb_set RetailCall_08135624, 0x08135625
+.ifndef OMIT_BreaksTurnEndLaw
+.global BreaksTurnEndLaw
+.thumb_set BreaksTurnEndLaw, 0x08135625
 .endif
 
-.ifndef OMIT_RetailCall_08134b38
-.global RetailCall_08134b38
-.thumb_set RetailCall_08134b38, 0x08134b39
+.ifndef OMIT_GiveCardAtTurnEnd
+.global GiveCardAtTurnEnd
+.thumb_set GiveCardAtTurnEnd, 0x08134b39
 .endif
 
 .ifndef OMIT_RetailCall_080bc7d4
@@ -3637,10 +3645,6 @@
 .thumb_set MR04_UpdateRecordOutcome, 0x080cf119
 .endif
 
-.ifndef OMIT_MR04_SelectRandomReward
-.global MR04_SelectRandomReward
-.thumb_set MR04_SelectRandomReward, 0x080d21a9
-.endif
 
 /* Equipment transaction controller interfaces, verified against selected entries. */
 .ifndef OMIT_EquipmentCall_74CE8
@@ -4148,13 +4152,13 @@
 .endif
 
 /* Effect application interfaces: verified exact Thumb targets. */
-.ifndef OWN_EffectApplicationCall_0802DA00
-.global EffectApplicationCall_0802DA00
-.thumb_set EffectApplicationCall_0802DA00, 0x0802da01
+.ifndef OMIT_SetLawsOfTheDay
+.global SetLawsOfTheDay
+.thumb_set SetLawsOfTheDay, 0x0802da01
 .endif
-.ifndef OWN_EffectApplicationCall_0802DC60
-.global EffectApplicationCall_0802DC60
-.thumb_set EffectApplicationCall_0802DC60, 0x0802dc61
+.ifndef OMIT_RecordLawViolation
+.global RecordLawViolation
+.thumb_set RecordLawViolation, 0x0802dc61
 .endif
 .ifndef OWN_EffectApplicationCall_08098E7C
 .global EffectApplicationCall_08098E7C
@@ -4320,9 +4324,9 @@
 .global MissionEventCall_08035D00
 .thumb_set MissionEventCall_08035D00, 0x08035d01
 .endif
-.ifndef OWN_MissionEventCall_08035E04
-.global MissionEventCall_08035E04
-.thumb_set MissionEventCall_08035E04, 0x08035e05
+.ifndef OMIT_UpdateLawSetAndDay
+.global UpdateLawSetAndDay
+.thumb_set UpdateLawSetAndDay, 0x08035e05
 .endif
 .ifndef OWN_MissionEventCall_080365B8
 .global MissionEventCall_080365B8
@@ -4448,9 +4452,9 @@
 .thumb_set BattleActivationCall_08121BF4, 0x08121bf5
 .endif
 
-.ifndef OMIT_BattleActivationCall_0802DBA0
-.global BattleActivationCall_0802DBA0
-.thumb_set BattleActivationCall_0802DBA0, 0x0802dba1
+.ifndef OMIT_InitializeBattleLaws
+.global InitializeBattleLaws
+.thumb_set InitializeBattleLaws, 0x0802dba1
 .endif
 
 .ifndef OMIT_ActivateBattleSceneModeSeven
@@ -4543,19 +4547,19 @@
 .thumb_set SelectionCall_0802D72C, 0x802d72d
 .endif
 
-.ifndef OMIT_SelectionCall_0802FB64
-.global SelectionCall_0802FB64
-.thumb_set SelectionCall_0802FB64, 0x802fb65
+.ifndef OMIT_CanOpenLawWindow
+.global CanOpenLawWindow
+.thumb_set CanOpenLawWindow, 0x0802fb65
 .endif
 
-.ifndef OMIT_SelectionCall_0802FB94
-.global SelectionCall_0802FB94
-.thumb_set SelectionCall_0802FB94, 0x802fb95
+.ifndef OMIT_OpenLawWindowBeforeBattle
+.global OpenLawWindowBeforeBattle
+.thumb_set OpenLawWindowBeforeBattle, 0x0802fb95
 .endif
 
-.ifndef OMIT_SelectionCall_0802FC74
-.global SelectionCall_0802FC74
-.thumb_set SelectionCall_0802FC74, 0x802fc75
+.ifndef OMIT_UpdateLawWindowBeforeBattle
+.global UpdateLawWindowBeforeBattle
+.thumb_set UpdateLawWindowBeforeBattle, 0x0802fc75
 .endif
 
 .ifndef OMIT_SelectionCall_08092440
@@ -8097,9 +8101,9 @@
 .global func_08023A40
 .thumb_set func_08023A40, 0x08023a41
 .endif
-.ifndef OMIT_func_08023AA0
-.global func_08023AA0
-.thumb_set func_08023AA0, 0x08023aa1
+.ifndef OMIT_StepBattleLawWindow
+.global StepBattleLawWindow
+.thumb_set StepBattleLawWindow, 0x08023aa1
 .endif
 .ifndef OMIT_func_08023AF4
 .global func_08023AF4
@@ -8561,9 +8565,9 @@
 .global func_0802D72C
 .thumb_set func_0802D72C, 0x0802d72d
 .endif
-.ifndef OMIT_func_0802D764
-.global func_0802D764
-.thumb_set func_0802D764, 0x0802d765
+.ifndef OMIT_CountActiveLaws
+.global CountActiveLaws
+.thumb_set CountActiveLaws, 0x0802d765
 .endif
 .ifndef OMIT_func_0802D824
 .global func_0802D824
@@ -8573,89 +8577,77 @@
 .global func_0802D934
 .thumb_set func_0802D934, 0x0802d935
 .endif
-.ifndef OMIT_func_0802DA00
-.global func_0802DA00
-.thumb_set func_0802DA00, 0x0802da01
+.ifndef OMIT_FindSentencedUnit
+.global FindSentencedUnit
+.thumb_set FindSentencedUnit, 0x0802de11
 .endif
-.ifndef OMIT_func_0802DC60
-.global func_0802DC60
-.thumb_set func_0802DC60, 0x0802dc61
+.ifndef OMIT_CountUnitViolations
+.global CountUnitViolations
+.thumb_set CountUnitViolations, 0x0802df11
 .endif
-.ifndef OMIT_func_0802DD58
-.global func_0802DD58
-.thumb_set func_0802DD58, 0x0802dd59
+.ifndef OMIT_NewLawViolation
+.global NewLawViolation
+.thumb_set NewLawViolation, 0x0802df51
 .endif
-.ifndef OMIT_func_0802DE10
-.global func_0802DE10
-.thumb_set func_0802DE10, 0x0802de11
+.ifndef OMIT_GetSentenceSeverity
+.global GetSentenceSeverity
+.thumb_set GetSentenceSeverity, 0x0802df91
 .endif
-.ifndef OMIT_func_0802DF10
-.global func_0802DF10
-.thumb_set func_0802DF10, 0x0802df11
+.ifndef OMIT_NextLawWindowTransfer
+.global NextLawWindowTransfer
+.thumb_set NextLawWindowTransfer, 0x0802dfcd
 .endif
-.ifndef OMIT_func_0802DF50
-.global func_0802DF50
-.thumb_set func_0802DF50, 0x0802df51
+.ifndef OMIT_StartLawWindowClosing
+.global StartLawWindowClosing
+.thumb_set StartLawWindowClosing, 0x0802e071
 .endif
-.ifndef OMIT_func_0802DF90
-.global func_0802DF90
-.thumb_set func_0802DF90, 0x0802df91
+.ifndef OMIT_SetLawRowIcon
+.global SetLawRowIcon
+.thumb_set SetLawRowIcon, 0x0802e08d
 .endif
-.ifndef OMIT_func_0802DFCC
-.global func_0802DFCC
-.thumb_set func_0802DFCC, 0x0802dfcd
+.ifndef OMIT_DrawLawRowIcons
+.global DrawLawRowIcons
+.thumb_set DrawLawRowIcons, 0x0802e0dd
 .endif
-.ifndef OMIT_func_0802E070
-.global func_0802E070
-.thumb_set func_0802E070, 0x0802e071
+.ifndef OMIT_CountUsableLawCards
+.global CountUsableLawCards
+.thumb_set CountUsableLawCards, 0x0802e339
 .endif
-.ifndef OMIT_func_0802E08C
-.global func_0802E08C
-.thumb_set func_0802E08C, 0x0802e08d
+.ifndef OMIT_StepLawWindowClosing
+.global StepLawWindowClosing
+.thumb_set StepLawWindowClosing, 0x0802e521
 .endif
-.ifndef OMIT_func_0802E0DC
-.global func_0802E0DC
-.thumb_set func_0802E0DC, 0x0802e0dd
+.ifndef OMIT_StepLawWindowNarrowing
+.global StepLawWindowNarrowing
+.thumb_set StepLawWindowNarrowing, 0x0802e891
 .endif
-.ifndef OMIT_func_0802E338
-.global func_0802E338
-.thumb_set func_0802E338, 0x0802e339
+.ifndef OMIT_ArrangeAddedLawNameTiles
+.global ArrangeAddedLawNameTiles
+.thumb_set ArrangeAddedLawNameTiles, 0x0802eae1
 .endif
-.ifndef OMIT_func_0802E520
-.global func_0802E520
-.thumb_set func_0802E520, 0x0802e521
+.ifndef OMIT_DrawAddedLawName
+.global DrawAddedLawName
+.thumb_set DrawAddedLawName, 0x0802eb59
 .endif
-.ifndef OMIT_func_0802E890
-.global func_0802E890
-.thumb_set func_0802E890, 0x0802e891
+.ifndef OMIT_DrawAddedLawRecommendation
+.global DrawAddedLawRecommendation
+.thumb_set DrawAddedLawRecommendation, 0x0802f101
 .endif
-.ifndef OMIT_func_0802EAE0
-.global func_0802EAE0
-.thumb_set func_0802EAE0, 0x0802eae1
+.ifndef OMIT_ClearAddedLawRecommendation
+.global ClearAddedLawRecommendation
+.thumb_set ClearAddedLawRecommendation, 0x0802f1d1
 .endif
-.ifndef OMIT_func_0802EB58
-.global func_0802EB58
-.thumb_set func_0802EB58, 0x0802eb59
+.ifndef OMIT_OpenLawHelpFrame
+.global OpenLawHelpFrame
+.thumb_set OpenLawHelpFrame, 0x0802f255
 .endif
-.ifndef OMIT_func_0802F100
-.global func_0802F100
-.thumb_set func_0802F100, 0x0802f101
+.ifndef OMIT_CloseLawHelpFrame
+.global CloseLawHelpFrame
+.thumb_set CloseLawHelpFrame, 0x0802f269
 .endif
-.ifndef OMIT_func_0802F1D0
-.global func_0802F1D0
-.thumb_set func_0802F1D0, 0x0802f1d1
-.endif
-.ifndef OMIT_func_0802F254
-.global func_0802F254
-.thumb_set func_0802F254, 0x0802f255
-.endif
-.ifndef OMIT_func_0802F268
-.global func_0802F268
-.thumb_set func_0802F268, 0x0802f269
-.endif
-.ifndef OMIT_func_0802FF84
-.global func_0802FF84
-.thumb_set func_0802FF84, 0x0802ff85
+.ifndef OMIT_GetSentence
+.global GetSentence
+.thumb_set GetSentence, 0x0802ff85
 .endif
 .ifndef OMIT_func_08030044
 .global func_08030044
@@ -8760,10 +8752,6 @@
 .ifndef OMIT_func_08035C80
 .global func_08035C80
 .thumb_set func_08035C80, 0x08035c81
-.endif
-.ifndef OMIT_func_08035E04
-.global func_08035E04
-.thumb_set func_08035E04, 0x08035e05
 .endif
 .ifndef OMIT_func_08035F8C
 .global func_08035F8C
@@ -8889,13 +8877,9 @@
 .global func_080384F0
 .thumb_set func_080384F0, 0x080384f1
 .endif
-.ifndef OMIT_func_08038628
-.global func_08038628
-.thumb_set func_08038628, 0x08038629
-.endif
-.ifndef OMIT_func_08038694
-.global func_08038694
-.thumb_set func_08038694, 0x08038695
+.ifndef OMIT_RemoveLawCard
+.global RemoveLawCard
+.thumb_set RemoveLawCard, 0x08038695
 .endif
 .ifndef OMIT_func_08038734
 .global func_08038734
@@ -9669,13 +9653,13 @@
 .global func_08050EFC
 .thumb_set func_08050EFC, 0x08050efd
 .endif
-.ifndef OMIT_func_08050F1C
-.global func_08050F1C
-.thumb_set func_08050F1C, 0x08050f1d
+.ifndef OMIT_UpdateCardTraderScene
+.global UpdateCardTraderScene
+.thumb_set UpdateCardTraderScene, 0x08050f1d
 .endif
-.ifndef OMIT_func_080510B0
-.global func_080510B0
-.thumb_set func_080510B0, 0x080510b1
+.ifndef OMIT_UpdateCardTraderMenu
+.global UpdateCardTraderMenu
+.thumb_set UpdateCardTraderMenu, 0x080510b1
 .endif
 .ifndef OMIT_func_080524C0
 .global func_080524C0
@@ -9769,17 +9753,17 @@
 .global func_080543DC
 .thumb_set func_080543DC, 0x080543dd
 .endif
-.ifndef OMIT_func_080543EC
-.global func_080543EC
-.thumb_set func_080543EC, 0x080543ed
+.ifndef OMIT_UpdatePrisonScene
+.global UpdatePrisonScene
+.thumb_set UpdatePrisonScene, 0x080543ed
 .endif
 .ifndef OMIT_func_0805463C
 .global func_0805463C
 .thumb_set func_0805463C, 0x0805463d
 .endif
-.ifndef OMIT_func_08054664
-.global func_08054664
-.thumb_set func_08054664, 0x08054665
+.ifndef OMIT_UpdatePrisonMenu
+.global UpdatePrisonMenu
+.thumb_set UpdatePrisonMenu, 0x08054665
 .endif
 .ifndef OMIT_func_08055DC4
 .global func_08055DC4
@@ -12121,9 +12105,9 @@
 .global func_080BB4F8
 .thumb_set func_080BB4F8, 0x080bb4f9
 .endif
-.ifndef OMIT_func_080BB5C4
-.global func_080BB5C4
-.thumb_set func_080BB5C4, 0x080bb5c5
+.ifndef OMIT_CollectJudgePointAwards
+.global CollectJudgePointAwards
+.thumb_set CollectJudgePointAwards, 0x080bb5c5
 .endif
 .ifndef OMIT_func_080BBBB0
 .global func_080BBBB0
@@ -13001,10 +12985,6 @@
 .global func_080CB24C
 .thumb_set func_080CB24C, 0x080cb24d
 .endif
-.ifndef OMIT_func_080CB27C
-.global func_080CB27C
-.thumb_set func_080CB27C, 0x080cb27d
-.endif
 .ifndef OMIT_func_080CB2B4
 .global func_080CB2B4
 .thumb_set func_080CB2B4, 0x080cb2b5
@@ -13149,13 +13129,13 @@
 .global func_080CBD34
 .thumb_set func_080CBD34, 0x080cbd35
 .endif
-.ifndef OMIT_func_080CC198
-.global func_080CC198
-.thumb_set func_080CC198, 0x080cc199
+.ifndef OMIT_RotateCardTraderLikes
+.global RotateCardTraderLikes
+.thumb_set RotateCardTraderLikes, 0x080cc199
 .endif
-.ifndef OMIT_func_080CC6F0
-.global func_080CC6F0
-.thumb_set func_080CC6F0, 0x080cc6f1
+.ifndef OMIT_StartPardon
+.global StartPardon
+.thumb_set StartPardon, 0x080cc6f1
 .endif
 .ifndef OMIT_func_080CC7CC
 .global func_080CC7CC
@@ -13181,21 +13161,17 @@
 .global func_080CC9F0
 .thumb_set func_080CC9F0, 0x080cc9f1
 .endif
-.ifndef OMIT_func_080CCA20
-.global func_080CCA20
-.thumb_set func_080CCA20, 0x080cca21
+.ifndef OMIT_GetLawCardGrade
+.global GetLawCardGrade
+.thumb_set GetLawCardGrade, 0x080cca21
 .endif
-.ifndef OMIT_func_080CCA54
-.global func_080CCA54
-.thumb_set func_080CCA54, 0x080cca55
+.ifndef OMIT_CountCardTraderStock
+.global CountCardTraderStock
+.thumb_set CountCardTraderStock, 0x080cca55
 .endif
-.ifndef OMIT_func_080CCA80
-.global func_080CCA80
-.thumb_set func_080CCA80, 0x080cca81
-.endif
-.ifndef OMIT_func_080CCAAC
-.global func_080CCAAC
-.thumb_set func_080CCAAC, 0x080ccaad
+.ifndef OMIT_AddLawCard
+.global AddLawCard
+.thumb_set AddLawCard, 0x080ccaad
 .endif
 .ifndef OMIT_func_080CCAD8
 .global func_080CCAD8
@@ -13229,9 +13205,9 @@
 .global func_080CCC1C
 .thumb_set func_080CCC1C, 0x080ccc1d
 .endif
-.ifndef OMIT_func_080CCC6C
-.global func_080CCC6C
-.thumb_set func_080CCC6C, 0x080ccc6d
+.ifndef OMIT_GetBailPrice
+.global GetBailPrice
+.thumb_set GetBailPrice, 0x080ccc6d
 .endif
 .ifndef OMIT_func_080CCCF0
 .global func_080CCCF0
@@ -13869,9 +13845,9 @@
 .global func_080D2EB4
 .thumb_set func_080D2EB4, 0x080d2eb5
 .endif
-.ifndef OMIT_func_080D2F0C
-.global func_080D2F0C
-.thumb_set func_080D2F0C, 0x080d2f0d
+.ifndef OMIT_GetSentenceBattles
+.global GetSentenceBattles
+.thumb_set GetSentenceBattles, 0x080d2f0d
 .endif
 .ifndef OMIT_func_080D2FB8
 .global func_080D2FB8
@@ -16429,9 +16405,9 @@
 .global func_08128898
 .thumb_set func_08128898, 0x08128899
 .endif
-.ifndef OMIT_func_081288C8
-.global func_081288C8
-.thumb_set func_081288C8, 0x081288c9
+.ifndef OMIT_LoadSentenceScreenGraphics
+.global LoadSentenceScreenGraphics
+.thumb_set LoadSentenceScreenGraphics, 0x081288c9
 .endif
 .ifndef OMIT_func_0812A440
 .global func_0812A440
@@ -17173,9 +17149,9 @@
 .global func_0813325C
 .thumb_set func_0813325C, 0x0813325d
 .endif
-.ifndef OMIT_func_08133598
-.global func_08133598
-.thumb_set func_08133598, 0x08133599
+.ifndef OMIT_EffectChangeLaws
+.global EffectChangeLaws
+.thumb_set EffectChangeLaws, 0x08133599
 .endif
 .ifndef OMIT_func_0813363C
 .global func_0813363C
@@ -17285,41 +17261,37 @@
 .global func_081342C0
 .thumb_set func_081342C0, 0x081342c1
 .endif
-.ifndef OMIT_func_081343C8
-.global func_081343C8
-.thumb_set func_081343C8, 0x081343c9
+.ifndef OMIT_ActionMatchesLaw
+.global ActionMatchesLaw
+.thumb_set ActionMatchesLaw, 0x081343c9
 .endif
-.ifndef OMIT_func_08134A10
-.global func_08134A10
-.thumb_set func_08134A10, 0x08134a11
+.ifndef OMIT_GiveCard
+.global GiveCard
+.thumb_set GiveCard, 0x08134a11
 .endif
-.ifndef OMIT_func_08134AFC
-.global func_08134AFC
-.thumb_set func_08134AFC, 0x08134afd
+.ifndef OMIT_GiveCardForAction
+.global GiveCardForAction
+.thumb_set GiveCardForAction, 0x08134afd
 .endif
-.ifndef OMIT_func_08134B38
-.global func_08134B38
-.thumb_set func_08134B38, 0x08134b39
+.ifndef OMIT_KeepWorseViolation
+.global KeepWorseViolation
+.thumb_set KeepWorseViolation, 0x08134b5d
 .endif
-.ifndef OMIT_func_08134B5C
-.global func_08134B5C
-.thumb_set func_08134B5C, 0x08134b5d
+.ifndef OMIT_FindFollowedRecommendation
+.global FindFollowedRecommendation
+.thumb_set FindFollowedRecommendation, 0x0813522d
 .endif
-.ifndef OMIT_func_0813522C
-.global func_0813522C
-.thumb_set func_0813522C, 0x0813522d
+.ifndef OMIT_GetCardForViolation
+.global GetCardForViolation
+.thumb_set GetCardForViolation, 0x08135551
 .endif
-.ifndef OMIT_func_08135550
-.global func_08135550
-.thumb_set func_08135550, 0x08135551
+.ifndef OMIT_PredictBrokenLaw
+.global PredictBrokenLaw
+.thumb_set PredictBrokenLaw, 0x0813569d
 .endif
-.ifndef OMIT_func_0813569C
-.global func_0813569C
-.thumb_set func_0813569C, 0x0813569d
-.endif
-.ifndef OMIT_func_08135750
-.global func_08135750
-.thumb_set func_08135750, 0x08135751
+.ifndef OMIT_FindBrokenLaw
+.global FindBrokenLaw
+.thumb_set FindBrokenLaw, 0x08135751
 .endif
 .ifndef OMIT_func_081357E8
 .global func_081357E8
@@ -18147,8 +18119,10 @@
 .set data_02001F1C, 0x02001f1c
 .global data_02001F30
 .set data_02001F30, 0x02001f30
-.global data_02001F3C
-.set data_02001F3C, 0x02001f3c
+.ifndef OMIT_gLawCards
+.global gLawCards
+.set gLawCards, 0x02001f3c
+.endif
 .global data_0200216A
 .set data_0200216A, 0x0200216a
 .global data_02002190
@@ -18159,12 +18133,16 @@
 .set data_020021B4, 0x020021b4
 .global data_02002948
 .set data_02002948, 0x02002948
-.global data_02002E64
-.set data_02002E64, 0x02002e64
+.ifndef OMIT_gCardTraderStock
+.global gCardTraderStock
+.set gCardTraderStock, 0x02002e64
+.endif
 .global data_02002E78
 .set data_02002E78, 0x02002e78
-.global data_02003C3C
-.set data_02003C3C, 0x02003c3c
+.ifndef OMIT_gLawViolations
+.global gLawViolations
+.set gLawViolations, 0x02003c3c
+.endif
 .global data_02003CB0
 .set data_02003CB0, 0x02003cb0
 .global data_02004270
@@ -18267,8 +18245,10 @@
 .set data_0200F438, 0x0200f438
 .global data_0200F440
 .set data_0200F440, 0x0200f440
-.global data_0200F444
-.set data_0200F444, 0x0200f444
+.ifndef OMIT_gLawWindow
+.global gLawWindow
+.set gLawWindow, 0x0200f444
+.endif
 .global data_0200F448
 .set data_0200F448, 0x0200f448
 .global data_0200F44C
@@ -20255,8 +20235,10 @@
 .set data_08394352, 0x8394352
 .global data_083943BC
 .set data_083943BC, 0x83943bc
-.global data_0839475C
-.set data_0839475C, 0x839475c
+.ifndef OMIT_gGradeCards
+.global gGradeCards
+.set gGradeCards, 0x839475c
+.endif
 .global data_08395544
 .set data_08395544, 0x8395544
 .global data_08395548
@@ -20457,10 +20439,14 @@
 .set g_table_08528556, 0x8528556
 .global g_table_08528984
 .set g_table_08528984, 0x8528984
-.global g_table_08528E1C
-.set g_table_08528E1C, 0x8528e1c
-.global g_table_08528F34
-.set g_table_08528F34, 0x8528f34
+.ifndef OMIT_gDayLaws
+.global gDayLaws
+.set gDayLaws, 0x8528e1c
+.endif
+.ifndef OMIT_gLaws
+.global gLaws
+.set gLaws, 0x8528f34
+.endif
 .global g_table_08529EE4
 .set g_table_08529EE4, 0x8529ee4
 .global g_table_0854CD54

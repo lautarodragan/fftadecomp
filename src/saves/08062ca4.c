@@ -4,14 +4,14 @@ struct Selection {u16 state,depth;u16 stack[38];u8 unknown80,pending;u8 gap[6];u
 struct Game {u8 gap[0x1f6b];u8 active_slot;u8 gap2[0x3c28-0x1f6c];u16 content_choice;};
 extern struct Selection *gSelection;
 extern struct Game gGame;
-extern void PrepareContentChoice(u8);
+extern void SetLawsOfTheDay(u8);
 
 
 void PrepareContentSelectionContinuation(void)
 {
     struct Selection *selection;
     gGame.content_choice = 0;
-    PrepareContentChoice(gGame.active_slot);
+    SetLawsOfTheDay(gGame.active_slot);
     gSelection->choice = 1;
     gSelection->pending = 16;
     selection = gSelection;

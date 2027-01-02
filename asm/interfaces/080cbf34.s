@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global data_08528C86
-.set data_08528C86, 0x08528c86
+.global gCardTraderPool
+.set gCardTraderPool, 0x08528c86

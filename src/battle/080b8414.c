@@ -146,7 +146,7 @@ extern u8 func_080C95A8(u16 condition);
 extern u8 func_0801CC18(u8 x, u8 y);
 extern void func_08096F3C(s16 x, s16 z, s16 y);
 extern MenuSceneObject *func_08099560(void *parent, MenuUnit *unit);
-extern u8 func_0802FB64(void);
+extern u8 CanOpenLawWindow(void);
 extern void func_08029544(u32 mode);
 extern u16 func_08011860(void);
 extern void func_0802966C(void);
@@ -155,8 +155,8 @@ extern s32 func_08099D08(void *parent, MenuSceneObject **list);
 extern u8 func_08133BC4(MenuUnit *unit);
 extern void *func_0802B70C(MenuUnit *unit, u32 flags);
 extern void func_08141570(u32 player, u16 song);
-extern u16 func_0802FC74(void);
-extern void func_0802FB94(void);
+extern u16 UpdateLawWindowBeforeBattle(void);
+extern void OpenLawWindowBeforeBattle(void);
 extern void func_08141540(u16 sound);
 extern void *func_0802D72C(u8 side);
 extern void func_0802D704(void *handle);
@@ -454,7 +454,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         break;
     }
     case 5:
-        if (func_0802FB64())
+        if (CanOpenLawWindow())
             func_08029544(1);
         else
             func_08029544(2);
@@ -525,7 +525,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         s32 index;
 
         if (first & 4) {
-            if (!func_0802FB64()) {
+            if (!CanOpenLawWindow()) {
                 func_08141570(1, 107);
                 break;
             }
@@ -533,7 +533,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
                 menu->flags |= 0x40;
                 menu->saved_view = g_state_0200F390.cursor.view;
                 func_08024ABC(CURSOR, 0);
-                func_0802FB94();
+                OpenLawWindowBeforeBattle();
                 SLIDE_PANELS_OUT();
                 break;
             }
@@ -541,7 +541,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         }
         if (menu->flags & 0x40) {
         restore:
-            if (!func_0802FC74())
+            if (!UpdateLawWindowBeforeBattle())
                 break;
             func_08024ABC(CURSOR, menu->saved_view);
             menu->flags = (menu->flags & ~0x40) | 0x20;

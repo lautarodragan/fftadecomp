@@ -1694,7 +1694,7 @@ of src/unknown/080a96b0.c). Rules in patterns.md (lane 59).
 
 ## Lane 63 (2027-01-01)
 
-0x08134B88 (CoreFrontier_00134B88, the three-pass ability rule candidate
+0x08134B88 (JudgeAction, the three-pass ability rule candidate
 selection) is exact in plain C (src/battle/abilities/08134b88.c, 1,616
 bytes, no pad). Lane 60's plain-C candidate stood at 26 off, one r8/r9
 swap: the row pointer (46 weighted refs over 461 insns, priority 4989) was
@@ -1711,8 +1711,8 @@ flags read before a plain `row = first` moves the copy after the load (4
 off); `row = first` plus the one-trip loop is canonicalised back by cse
 (26); the zero term without the loop is undone by regmove (26); `>> 8`
 instead of `& ~0xFF` is not folded by combine (156). With the tree's
-prototypes the ability must be u16 throughout (AcceptAbilityRule u16/u8/u8,
-InitializeEffect u16/u16/u8, ApplyAbilityRule u16/u8/s16/u8/u8); a u32
-ability gets truncated at each call (101-628 off). AcceptAbilityRule's
+prototypes the ability must be u16 throughout (ActionMatchesLaw u16/u8/u8,
+InitializeEffect u16/u16/u8, GiveCardForAction u16/u8/s16/u8/u8); a u32
+ability gets truncated at each call (101-628 off). ActionMatchesLaw's
 definition (0x081343C8) now declares the amount s16 like 0x0813522C's
 binding; its bytes are unchanged.

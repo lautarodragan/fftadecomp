@@ -27,8 +27,8 @@ extern void func_080C95C0(u32, u32);
 extern void func_080CA900(u32, u32);
 extern void func_080C9574(u32, u32);
 extern s32 func_080384F0(u32);
-extern s32 func_08038628(u32);
-extern void func_080CB27C(u8 *);
+extern s32 TakeLawCard(u32);
+extern void SortLawCards(u8 *);
 
 /* Target: [0x0803890C, 0x08038AFE), 498 bytes, 202 instructions. */
 s32 func_0803890C(void)
@@ -99,8 +99,8 @@ s32 func_0803890C(void)
                     g_state_03002810->entries[i].id = 0;
                 break;
             case 2:
-                if (func_08038628(g_state_03002810->entries[i].id)) {
-                    func_080CB27C(data_02003CB0);
+                if (TakeLawCard(g_state_03002810->entries[i].id)) {
+                    SortLawCards(data_02003CB0);
                     g_state_03002810->entries[i].id = 0;
                 }
                 break;

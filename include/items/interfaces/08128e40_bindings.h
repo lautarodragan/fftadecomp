@@ -6,5 +6,5 @@ typedef char SavedSlotsOffset[((u32)&((SavedInventoryView*)0)->slots==0x1f3c)?1:
 extern SavedInventoryView gSaveData;
 extern u32 NextRandom15(void);
 extern s32 SignedModulo(s32 dividend, s32 divisor);
-extern void ClearSavedInventorySlot(u32 slot);
-extern void CompactPendingHalfwordRecords(void);
+extern void RemoveLawCardAt(u32 slot);
+extern void CompactLawCards(void);

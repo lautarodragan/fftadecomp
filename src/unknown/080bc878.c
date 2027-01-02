@@ -22,7 +22,7 @@ void InitializeBattleRecordCallbackContext(void *current_node,
     context = (u8 *)gBattleNodeWorkspace;
 
     (*clear_callback_cell)(context, 192);
-    InitializeBattleCallbackContextBody(
+    CollectJudgePointAwards(
         context, selected_record, (u32)state_byte, (u32)option_byte);
     *(void **)(context + 116) = current_node;
 }

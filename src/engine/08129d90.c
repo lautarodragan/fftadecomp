@@ -135,7 +135,7 @@ static inline void draw_image(PortraitTask *portrait)
 }
 
 /* Complete [0x08129D90, 0x0812A060): 720 bytes, 308 instructions. */
-u32 func_08129D90(void *task, TaskRequest *request, PortraitTask *portrait)
+u32 UpdateSentencedUnitPortrait(void *task, TaskRequest *request, PortraitTask *portrait)
 {
     switch (request->phase)
     {

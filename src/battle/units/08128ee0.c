@@ -25,8 +25,8 @@ extern u32 NextRandom15(void) __asm__("func_08002804");
 extern void EraseConfirmedCollectionRecord(u8 index) __asm__("func_080CC510");
 extern u32 ReadTemplateMappedDefinitionWord(u8 index) __asm__("func_080CCB68");
 
-u32 ConsumeSelectedUnitTemplateRecord(u8 mode) __asm__("func_08128EE0");
-u32 ConsumeSelectedUnitTemplateRecord(u8 mode)
+u32 LoseCapturedMonster(u8 mode);
+u32 LoseCapturedMonster(u8 mode)
 {
     u8 active[UNIT_TEMPLATE_COUNT];
     u8 selected = 0;

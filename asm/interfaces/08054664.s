@@ -38,8 +38,8 @@
 .thumb_set NOpenListWindow, 0x0802a1fd
 .global NPrintTexture
 .thumb_set NPrintTexture, 0x080161d5
-.global NProcessSelectedPoolUnits
-.thumb_set NProcessSelectedPoolUnits, 0x080ccca1
+.global ReleaseServedPrisoners
+.thumb_set ReleaseServedPrisoners, 0x080ccca1
 .global NRefreshList
 .thumb_set NRefreshList, 0x08017ad9
 .global NRegisterTask

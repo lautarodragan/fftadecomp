@@ -4,13 +4,13 @@
  * the literal pool.
  *
  * Compacts the five-entry halfword table at 0x02001F30 the way
- * func_080CC2B4 compacts the 20-entry table at 0x02001F3C: each zero slot
+ * CompactLawCards compacts the 20-entry table at 0x02001F3C: each zero slot
  * takes the first non-zero entry after it, and that entry is cleared.  It
  * then returns func_080CC7CC's count of the non-zero entries, narrowed to a
  * byte.
  *
  * The slot address is taken at the top of the inner loop body, as in
- * func_080CC2B4: the ROM forms it in the inner loop's preheader from the
+ * CompactLawCards: the ROM forms it in the inner loop's preheader from the
  * inner loop's own load of the table address (r4), not from the outer one
  * (r7).  Indexing the slot inside the `if` reuses the outer base instead and
  * compiles to 88 bytes.

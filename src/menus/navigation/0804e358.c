@@ -57,7 +57,7 @@ void func_0804E358(u8 group)
        (subs r0, r3, #1 at 0x0804E3A6, strh at 0x0804E3A8).  It is reached
        when the menu removes the only entry of list 4 (func_0804D7E8 zeroes
        it, then calls this with group 4) or of list 5 (func_0804D840, through
-       func_08038694, with group 5).  The category menu still offers the
+       RemoveLawCard, with group 5).  The category menu still offers the
        empty list (func_0804D6B0), and func_0804F948 restores the row
        without a check: the low byte, read as s8 (ldrsb at 0x0804FA46), goes
        to func_08017AF4 as -1 (bl at 0x0804FA4C) and, as 0xFF, to

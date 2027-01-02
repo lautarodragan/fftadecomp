@@ -15,7 +15,7 @@ extern void WriteSaveByte(u16 index, u8 value);
 extern void IP03_ApplyMissionProgress(u32 index);
 extern void MR04_UpdateRecordOutcome(void *record, u8 outcome);
 extern int IT01_QueuePending(u16 id, u8 category, u16 quantity);
-extern u32 MR04_SelectRandomReward(void);
+extern u32 PickRandomLawCard(void);
 extern u16 WriteHalfwordTextWithMode(void *output, u32 value, u32 width);
 extern u32 TextRoutine_08015110(void *context, const void *destination,
                               const u8 *text, u32 control, u32 mode);
@@ -178,7 +178,7 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
         reward = fallback_rewards[2];
     if (reward != 0) {
         if (reward > 254)
-            reward = (u16)MR04_SelectRandomReward();
+            reward = (u16)PickRandomLawCard();
         IT01_QueuePending(reward, 2, 1);
         MR04_DrawRewardRow(5, PANEL_TILES, 12, 2U * visible_rows,
                           reward, 0, 2, 0, 0);
@@ -190,7 +190,7 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
         reward = fallback_rewards[3];
     if (reward != 0) {
         if (reward > 254)
-            reward = (u16)MR04_SelectRandomReward();
+            reward = (u16)PickRandomLawCard();
         IT01_QueuePending(reward, 2, 1);
         MR04_DrawRewardRow(5, PANEL_TILES, 12, 2U * visible_rows,
                           reward, 0, 2, 0, 0);

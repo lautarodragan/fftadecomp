@@ -8,8 +8,8 @@
 .thumb_set Callback_08051084, 0x08051085
 .global Callback_08051d50
 .thumb_set Callback_08051d50, 0x08051d51
-.global Child_08051db4
-.thumb_set Child_08051db4, 0x08051db5
+.global UpdateCardTradeStart_Maybe
+.thumb_set UpdateCardTradeStart_Maybe, 0x08051db5
 .global Game
 .set Game, 0x02000000
 .global Gfx
@@ -84,8 +84,6 @@
 .thumb_set RetailCall_080c9540, 0x080c9541
 .global RetailCall_080c9574
 .thumb_set RetailCall_080c9574, 0x080c9575
-.global RetailCall_080cb27c
-.thumb_set RetailCall_080cb27c, 0x080cb27d
 .global Scene
 .set Scene, 0x0200f428
 .global Selection

@@ -10,8 +10,8 @@
 .thumb_set func_08027208, 0x08027209
 .global func_08027528
 .thumb_set func_08027528, 0x08027529
-.global func_0802755C
-.thumb_set func_0802755C, 0x0802755d
+.global BuildLawCardList
+.thumb_set BuildLawCardList, 0x0802755d
 .global func_08027750
 .thumb_set func_08027750, 0x08027751
 .global func_08027800

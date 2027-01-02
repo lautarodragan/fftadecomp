@@ -14,5 +14,3 @@
 .thumb_set Predicate8260, 0x080c8261
 .global gMission
 .set gMission, 0x02000000
-.global gSelectionSlot_0200F444
-.set gSelectionSlot_0200F444, 0x0200f444

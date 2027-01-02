@@ -12,6 +12,6 @@ extern struct Relation *GetFrameRelation(void *,int);
 extern int GetRelationCount(void *);
 extern u32 GetRelationFlag(struct Relation *,u8);
 extern u8 GetFrameCount(void *);
-extern u32 HasEligibleFrame(void *,int,u8);
+extern u32 ActionFollowsRecommendation(void *,int,u8);
 extern int UnitHasExclusionFlag(const void *);
 typedef char EntrySize8[(sizeof(struct WeightedEntry)==8)?1:-1];

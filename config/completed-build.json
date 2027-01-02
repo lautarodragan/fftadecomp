@@ -29691,7 +29691,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_08023AA0",
+          "name": "StepBattleLawWindow",
           "offset": 146080,
           "size": 84
         }
@@ -29700,7 +29700,7 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "SceneRegisteredRoot_00023AA0",
+      "name": "StepBattleLawWindow",
       "offset": 146080,
       "padding_bytes": 2,
       "size": 84,
@@ -29711,7 +29711,7 @@
       "upstream_source": "src/08023AA0.c",
       "upstream_source_sha256": "30a66305aa54e9f295650ad622552e08da899bafe9e9083e089487d56af2cc55",
       "external_exclude_symbols": [
-        "func_08023AA0"
+        "StepBattleLawWindow"
       ],
       "external_symbol_supplement": "asm/interfaces/08023aa0.s",
       "binary_sha256": "f3172f84b48185caafd487d0f0ddd0e56b9578ae2fdc241645bf362e2f6563b8"
@@ -31292,7 +31292,7 @@
       "binary_sha256": "616a8f4cd73e47389ef97ba691384dc4fc4be12dcbd073cf8980a937118f7efc"
     },
     {
-      "name": "Source52_0002755C",
+      "name": "BuildLawCardList",
       "kind": "c",
       "offset": 161116,
       "size": 500,
@@ -31300,7 +31300,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0802755c.c",
+      "source": "src/laws/cards/build_law_card_list.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -31309,7 +31309,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802755C",
+          "name": "BuildLawCardList",
           "offset": 161116,
           "size": 500
         }
@@ -35324,7 +35324,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CountOccupiedSelectionRecordIds",
+          "name": "CountActiveLaws",
           "offset": 186212,
           "size": 60
         }
@@ -35333,16 +35333,19 @@
       "kind": "c",
       "literal_bytes": 12,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002D764",
+      "name": "CountActiveLaws",
       "offset": 186212,
       "padding_bytes": 0,
       "size": 60,
-      "source": "src/unknown/0802d764.c",
+      "source": "src/laws/count_active_laws.c",
       "external_symbol_supplement": "asm/interfaces/0802d764.s",
-      "binary_sha256": "8066c3af434bc878b75fdbca89b44070fb6c82291e66566e91704e25d8988de8"
+      "binary_sha256": "8066c3af434bc878b75fdbca89b44070fb6c82291e66566e91704e25d8988de8",
+      "external_exclude_symbols": [
+        "CountActiveLaws"
+      ]
     },
     {
-      "name": "CoreFrontier_0002D7A0",
+      "name": "CompactActiveLaws",
       "kind": "c",
       "offset": 186272,
       "size": 130,
@@ -35350,7 +35353,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0802d7a0.c",
+      "source": "src/laws/compact_active_laws.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -35360,7 +35363,7 @@
       "trailing_alignment_bytes": 2,
       "functions": [
         {
-          "name": "func_0802D7A0",
+          "name": "CompactActiveLaws",
           "offset": 186272,
           "size": 130
         }
@@ -35426,7 +35429,7 @@
       "binary_sha256": "ca73ab6ada3ba6bfa7feff4713dd552617a95f68c3148a3dbf59cf93ddda5bd1"
     },
     {
-      "name": "EffectDirect_0002DA00",
+      "name": "SetLawsOfTheDay",
       "kind": "c",
       "offset": 186880,
       "size": 416,
@@ -35434,7 +35437,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/missions/0802da00.c",
+      "source": "src/laws/set_laws_of_the_day.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -35442,11 +35445,11 @@
       "upstream_source_sha256": "6d7ead173bd611a86a09f72cff94ea8aafcc9452b3ff72c6023d1d0c0da5c58a",
       "external_symbols": true,
       "external_exclude_symbols": [
-        "func_0802DA00"
+        "SetLawsOfTheDay"
       ],
       "functions": [
         {
-          "name": "func_0802DA00",
+          "name": "SetLawsOfTheDay",
           "offset": 186880,
           "size": 416
         }
@@ -35454,7 +35457,7 @@
       "binary_sha256": "6481c2d6e8bdc1741445ed1331faa5a3d8ae48453534587de3eaf72b92de6c78"
     },
     {
-      "name": "CoreMutationDependency_0002DBA0",
+      "name": "InitializeBattleLaws",
       "kind": "c",
       "offset": 187296,
       "size": 192,
@@ -35462,7 +35465,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/saves/0802dba0.c",
+      "source": "src/laws/initialize_battle_laws.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -35472,15 +35475,18 @@
       "external_symbol_supplement": "asm/interfaces/0802dba0.s",
       "functions": [
         {
-          "name": "func_0802DBA0",
+          "name": "InitializeBattleLaws",
           "offset": 187296,
           "size": 192
         }
       ],
-      "binary_sha256": "a465b3662919bff1c47a7200628f17d95a7865bb1071be5e1a119cba51e20940"
+      "binary_sha256": "a465b3662919bff1c47a7200628f17d95a7865bb1071be5e1a119cba51e20940",
+      "external_exclude_symbols": [
+        "InitializeBattleLaws"
+      ]
     },
     {
-      "name": "EffectDirect_0002DC60",
+      "name": "RecordLawViolation",
       "kind": "c",
       "offset": 187488,
       "size": 248,
@@ -35488,7 +35494,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0802dc60.c",
+      "source": "src/laws/judge/record_law_violation.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -35496,12 +35502,12 @@
       "upstream_source_sha256": "4712f99e7e0b5849af113fa3e6b6b9a73f5f38633c5823550f083c559a22d0d5",
       "external_symbols": true,
       "external_exclude_symbols": [
-        "func_0802DC60"
+        "RecordLawViolation"
       ],
       "external_symbol_supplement": "asm/interfaces/0802dc60.s",
       "functions": [
         {
-          "name": "func_0802DC60",
+          "name": "RecordLawViolation",
           "offset": 187488,
           "size": 248
         }
@@ -35509,11 +35515,11 @@
       "binary_sha256": "00cad058bf35ab9168291931f58a899999a67528c74de2d1a5ead9286a809d2d"
     },
     {
-      "name": "func_0802DD58",
+      "name": "CountSentences",
       "kind": "c",
       "offset": 187736,
       "size": 184,
-      "source": "src/jobs/0802dd58.c",
+      "source": "src/laws/sentence/count_sentences.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35521,7 +35527,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802DD58",
+          "name": "CountSentences",
           "offset": 187736,
           "size": 184
         }
@@ -35532,16 +35538,16 @@
       "upstream_source": "src/0802DD58.c",
       "upstream_source_sha256": "1a8216e9729be6e9228dde1a49ce5dfe5a64be1ea2521991446ebf6d96f68a26",
       "external_exclude_symbols": [
-        "func_0802DD58"
+        "CountSentences"
       ],
       "binary_sha256": "51f32250ebfe170a0bf5550df6160bbf018f612c062640a7b9ee38b440dc83a8"
     },
     {
-      "name": "func_0802DE10",
+      "name": "FindSentencedUnit",
       "kind": "c",
       "offset": 187920,
       "size": 72,
-      "source": "src/jobs/0802de10.c",
+      "source": "src/laws/sentence/find_sentenced_unit.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35549,7 +35555,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802DE10",
+          "name": "FindSentencedUnit",
           "offset": 187920,
           "size": 72
         }
@@ -35560,7 +35566,7 @@
       "upstream_source": "src/0802DE10.c",
       "upstream_source_sha256": "f112da8e0a31495b81fd4522f59705103316629efa62fdde80e588a451de92ce",
       "external_exclude_symbols": [
-        "func_0802DE10"
+        "FindSentencedUnit"
       ],
       "binary_sha256": "366c77805261aa5b326229715b1bf3faee18971dae2d6f6c23a0e04904632905"
     },
@@ -35572,17 +35578,17 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreContinuation_0002DE58",
+          "name": "FindViolator",
           "offset": 187992,
           "size": 184
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreContinuation_0002DE58",
+      "name": "FindViolator",
       "offset": 187992,
       "size": 184,
-      "source": "src/saves/0802de58.c",
+      "source": "src/laws/judge/find_violator.c",
       "instructions_bytes": 174,
       "literal_bytes": 8,
       "padding_bytes": 2,
@@ -35594,11 +35600,11 @@
       "binary_sha256": "4dc1deb70c8ae7b9402b8cac355205d9708b64cf9b626c45be694db659108339"
     },
     {
-      "name": "func_0802DF10",
+      "name": "CountUnitViolations",
       "kind": "c",
       "offset": 188176,
       "size": 64,
-      "source": "src/unknown/0802df10.c",
+      "source": "src/laws/judge/count_unit_violations.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35606,7 +35612,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802DF10",
+          "name": "CountUnitViolations",
           "offset": 188176,
           "size": 64
         }
@@ -35617,16 +35623,16 @@
       "upstream_source": "src/0802DF10.c",
       "upstream_source_sha256": "edfcfa4ee51becf0194146e9a49edb30719562ddfb45516161cb5086c5356701",
       "external_exclude_symbols": [
-        "func_0802DF10"
+        "CountUnitViolations"
       ],
       "binary_sha256": "b6df941809e1367488bf5ac63c9f79680a5419736e7afca06de3ea4094bbe698"
     },
     {
-      "name": "func_0802DF50",
+      "name": "NewLawViolation",
       "kind": "c",
       "offset": 188240,
       "size": 64,
-      "source": "src/unknown/0802df50.c",
+      "source": "src/laws/judge/new_law_violation.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35634,7 +35640,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802DF50",
+          "name": "NewLawViolation",
           "offset": 188240,
           "size": 64
         }
@@ -35645,7 +35651,7 @@
       "upstream_source": "src/0802DF50.c",
       "upstream_source_sha256": "2d9effcc4e8ea26ffd3b53d86ea5ba570457781e2aebbac49e82ff7e5ebac4e8",
       "external_exclude_symbols": [
-        "func_0802DF50"
+        "NewLawViolation"
       ],
       "binary_sha256": "4ccba005842facf80975a2595749aa90ed67ce16178d1b4e6a30d62fea7228b8"
     },
@@ -35658,7 +35664,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "ClassifyEffectCounterTotal",
+          "name": "GetSentenceSeverity",
           "offset": 188304,
           "size": 58
         }
@@ -35667,13 +35673,16 @@
       "kind": "c",
       "literal_bytes": 4,
       "match_policy": "exact",
-      "name": "CoreContinuation_0002DF90",
+      "name": "GetSentenceSeverity",
       "offset": 188304,
       "padding_bytes": 0,
       "size": 58,
-      "source": "src/unknown/0802df90.c",
+      "source": "src/laws/sentence/get_sentence_severity.c",
       "trailing_alignment_bytes": 2,
-      "binary_sha256": "71d50f55e285d03e07aae38635e0290b887cbb9c023d51ba60850da78e0bc812"
+      "binary_sha256": "71d50f55e285d03e07aae38635e0290b887cbb9c023d51ba60850da78e0bc812",
+      "external_exclude_symbols": [
+        "GetSentenceSeverity"
+      ]
     },
     {
       "compiler_flags": [
@@ -35684,7 +35693,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002DFCC",
+          "name": "NextLawWindowTransfer",
           "offset": 188364,
           "size": 60
         }
@@ -35693,13 +35702,16 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002DFCC",
+      "name": "NextLawWindowTransfer",
       "offset": 188364,
       "padding_bytes": 0,
       "size": 60,
-      "source": "src/unknown/0802dfcc.c",
+      "source": "src/laws/window/next_law_window_transfer.c",
       "external_symbol_supplement": "asm/interfaces/0802dfcc.s",
-      "binary_sha256": "f0f8948c234244a12a51b5c4e312fb72d71c370df4f34a09141a745017374bae"
+      "binary_sha256": "f0f8948c234244a12a51b5c4e312fb72d71c370df4f34a09141a745017374bae",
+      "external_exclude_symbols": [
+        "NextLawWindowTransfer"
+      ]
     },
     {
       "compiler_flags": [
@@ -35710,7 +35722,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002E008",
+          "name": "StartLawWindowOpening",
           "offset": 188424,
           "size": 104
         }
@@ -35719,11 +35731,11 @@
       "kind": "c",
       "literal_bytes": 20,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E008",
+      "name": "StartLawWindowOpening",
       "offset": 188424,
       "padding_bytes": 0,
       "size": 104,
-      "source": "src/unknown/0802e008.c",
+      "source": "src/laws/window/start_law_window_opening.c",
       "external_symbol_supplement": "asm/interfaces/0802e008.s",
       "binary_sha256": "860a7fa15b2df5e51d39c6c9804e8d011e4408b5d97f460b43319a033792a335"
     },
@@ -35736,7 +35748,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002E070",
+          "name": "StartLawWindowClosing",
           "offset": 188528,
           "size": 28
         }
@@ -35745,13 +35757,16 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E070",
+      "name": "StartLawWindowClosing",
       "offset": 188528,
       "padding_bytes": 2,
       "size": 28,
-      "source": "src/unknown/0802e070.c",
+      "source": "src/laws/window/start_law_window_closing.c",
       "external_symbol_supplement": "asm/interfaces/0802e070.s",
-      "binary_sha256": "7db8647212c7ea72028f72bc843fc547693715924cce38c42121a7588bc6208f"
+      "binary_sha256": "7db8647212c7ea72028f72bc843fc547693715924cce38c42121a7588bc6208f",
+      "external_exclude_symbols": [
+        "StartLawWindowClosing"
+      ]
     },
     {
       "compiler_flags": [
@@ -35762,7 +35777,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002E08C",
+          "name": "SetLawRowIcon",
           "offset": 188556,
           "size": 80
         }
@@ -35771,20 +35786,23 @@
       "kind": "c",
       "literal_bytes": 16,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E08C",
+      "name": "SetLawRowIcon",
       "offset": 188556,
       "padding_bytes": 4,
       "size": 80,
-      "source": "src/unknown/0802e08c.c",
+      "source": "src/laws/window/set_law_row_icon.c",
       "external_symbol_supplement": "asm/interfaces/0802e08c.s",
-      "binary_sha256": "7d386efbbff92ad18ed7e8d4cb0ccde61a9c6a7daac53ed31155afef9507dbe7"
+      "binary_sha256": "7d386efbbff92ad18ed7e8d4cb0ccde61a9c6a7daac53ed31155afef9507dbe7",
+      "external_exclude_symbols": [
+        "SetLawRowIcon"
+      ]
     },
     {
-      "name": "func_0802E0DC",
+      "name": "DrawLawRowIcons",
       "kind": "c",
       "offset": 188636,
       "size": 132,
-      "source": "src/unknown/0802e0dc.c",
+      "source": "src/laws/window/draw_law_row_icons.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35792,7 +35810,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802E0DC",
+          "name": "DrawLawRowIcons",
           "offset": 188636,
           "size": 132
         }
@@ -35803,7 +35821,7 @@
       "upstream_source": "src/0802E0DC.c",
       "upstream_source_sha256": "fb1ce16821510cefdde9abd11b1a7f7f6a54baae951f04fe216ce319a72e8e1e",
       "external_exclude_symbols": [
-        "func_0802E0DC"
+        "DrawLawRowIcons"
       ],
       "binary_sha256": "ad20da9e46320f26243c059d27cfe6e167d479f7e43d910ab0902e0a4523393f"
     },
@@ -35815,17 +35833,17 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002E160",
+          "name": "DrawLawWindowText",
           "offset": 188768,
           "size": 472
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E160",
+      "name": "DrawLawWindowText",
       "offset": 188768,
       "size": 472,
-      "source": "src/unknown/0802e160.c",
+      "source": "src/laws/window/draw_law_window_text.c",
       "external_symbol_supplement": "asm/interfaces/0802e160.s",
       "binary_sha256": "0c4b6619e96816293bc3ab339db88daf8a79938ea268e50a25c2c064a019500f"
     },
@@ -35838,7 +35856,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "GetPolicyAllowedSelection",
+          "name": "CountUsableLawCards",
           "offset": 189240,
           "size": 168
         }
@@ -35847,13 +35865,16 @@
       "kind": "c",
       "literal_bytes": 20,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E338",
+      "name": "CountUsableLawCards",
       "offset": 189240,
       "padding_bytes": 0,
       "size": 168,
-      "source": "src/jobs/0802e338.c",
+      "source": "src/laws/cards/count_usable_law_cards.c",
       "external_symbol_supplement": "asm/interfaces/0802e338.s",
-      "binary_sha256": "98429670e4cde5b79d528ffb27400ce51bcc7d607313c2a7ccfea0d38bb42b33"
+      "binary_sha256": "98429670e4cde5b79d528ffb27400ce51bcc7d607313c2a7ccfea0d38bb42b33",
+      "external_exclude_symbols": [
+        "CountUsableLawCards"
+      ]
     },
     {
       "compiler_flags": [
@@ -35863,17 +35884,17 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802E3E0",
+          "name": "StepLawWindowOpening",
           "offset": 189408,
           "size": 320
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreFrontier_0002E3E0",
+      "name": "StepLawWindowOpening",
       "offset": 189408,
       "size": 320,
-      "source": "src/unknown/0802e3e0.c",
+      "source": "src/laws/window/step_law_window_opening.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "11946243ba373da48154ed04cb3bb31e52dad97b",
@@ -35882,11 +35903,11 @@
       "binary_sha256": "982767eb7a017c37a388f59250f0d2da38a0cf5ebdc7fb345ba4c991fd2d816a"
     },
     {
-      "name": "func_0802E520",
+      "name": "StepLawWindowClosing",
       "kind": "c",
       "offset": 189728,
       "size": 364,
-      "source": "src/unknown/0802e520.c",
+      "source": "src/laws/window/step_law_window_closing.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35894,7 +35915,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802E520",
+          "name": "StepLawWindowClosing",
           "offset": 189728,
           "size": 364
         }
@@ -35905,12 +35926,12 @@
       "upstream_source": "src/0802E520.c",
       "upstream_source_sha256": "8129a73e9798de30efde605797233bb4a0582862d5babb96bc07af30bb5552c6",
       "external_exclude_symbols": [
-        "func_0802E520"
+        "StepLawWindowClosing"
       ],
       "binary_sha256": "bc4839a53be8e6a48f840e24cd6e3103ed262f759db743b8ec56d0203653e859"
     },
     {
-      "name": "CoreFrontier_0002E68C",
+      "name": "StepLawWindowWidening",
       "kind": "c",
       "offset": 190092,
       "size": 516,
@@ -35918,7 +35939,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/engine/0802e68c.c",
+      "source": "src/laws/window/step_law_window_widening.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -35928,7 +35949,7 @@
       "external_symbol_supplement": "asm/interfaces/0802e68c.s",
       "functions": [
         {
-          "name": "func_0802E68C",
+          "name": "StepLawWindowWidening",
           "offset": 190092,
           "size": 516
         }
@@ -35936,11 +35957,11 @@
       "binary_sha256": "83deea0f79b2174886d140abe73a8a9e25b80b861924d1d0b586cb46b9986507"
     },
     {
-      "name": "func_0802E890",
+      "name": "StepLawWindowNarrowing",
       "kind": "c",
       "offset": 190608,
       "size": 592,
-      "source": "src/unknown/0802e890.c",
+      "source": "src/laws/window/step_law_window_narrowing.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35948,7 +35969,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802E890",
+          "name": "StepLawWindowNarrowing",
           "offset": 190608,
           "size": 592
         }
@@ -35959,16 +35980,16 @@
       "upstream_source": "src/0802E890.c",
       "upstream_source_sha256": "247829aba23954dd66dbc4dc7cea23f3b8c93a6312c97140b54336ccd27d46a0",
       "external_exclude_symbols": [
-        "func_0802E890"
+        "StepLawWindowNarrowing"
       ],
       "binary_sha256": "96ad9f3cf7f46e9a7bc99ab71e263f0063e0bc2128a88ded49c025998a4eca80"
     },
     {
-      "name": "func_0802EAE0",
+      "name": "ArrangeAddedLawNameTiles",
       "kind": "c",
       "offset": 191200,
       "size": 120,
-      "source": "src/unknown/0802eae0.c",
+      "source": "src/laws/window/arrange_added_law_name_tiles.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -35976,7 +35997,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802EAE0",
+          "name": "ArrangeAddedLawNameTiles",
           "offset": 191200,
           "size": 120
         }
@@ -35987,16 +36008,16 @@
       "upstream_source": "src/0802EAE0.c",
       "upstream_source_sha256": "703fc7de2a5ab8d5d586d417080d7ed9156497ce0f0ddb572ddac19e258ff267",
       "external_exclude_symbols": [
-        "func_0802EAE0"
+        "ArrangeAddedLawNameTiles"
       ],
       "binary_sha256": "d1dea37fdd9fd250d111064125973f1cca03f6a6327f1f601d16971f93202c32"
     },
     {
-      "name": "func_0802EB58",
+      "name": "DrawAddedLawName",
       "kind": "c",
       "offset": 191320,
       "size": 204,
-      "source": "src/unknown/0802eb58.c",
+      "source": "src/laws/window/draw_added_law_name.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -36004,7 +36025,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802EB58",
+          "name": "DrawAddedLawName",
           "offset": 191320,
           "size": 204
         }
@@ -36015,7 +36036,7 @@
       "upstream_source": "src/0802EB58.c",
       "upstream_source_sha256": "7416b32b2160a48d5dae78297314124af52ea5a6b8ff03efa53524db77728bb8",
       "external_exclude_symbols": [
-        "func_0802EB58"
+        "DrawAddedLawName"
       ],
       "binary_sha256": "269a767e9b1a8ae1bd4427da4c46a2bf325d6b5f8e4b388cb6e998a25625e267"
     },
@@ -36028,7 +36049,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802EC24",
+          "name": "LoadAddedLawName",
           "offset": 191524,
           "size": 200
         }
@@ -36037,11 +36058,11 @@
       "kind": "c",
       "literal_bytes": 32,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002EC24",
+      "name": "LoadAddedLawName",
       "offset": 191524,
       "padding_bytes": 4,
       "size": 200,
-      "source": "src/battle/0802ec24.c",
+      "source": "src/laws/window/load_added_law_name.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -36051,7 +36072,7 @@
       "binary_sha256": "9cf801e3a38816f669555bbbf6b9a8f9565e5c415fd26c1659649dd9e73195df"
     },
     {
-      "name": "CoreFrontier_0002ECEC",
+      "name": "MarkLawsRemovedByCard",
       "kind": "c",
       "offset": 191724,
       "size": 156,
@@ -36059,7 +36080,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0802ecec.c",
+      "source": "src/laws/cards/mark_laws_removed_by_card.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -36068,7 +36089,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802ECEC",
+          "name": "MarkLawsRemovedByCard",
           "offset": 191724,
           "size": 156
         }
@@ -36076,7 +36097,7 @@
       "binary_sha256": "225c48cf6733cc6ddd4efeca9e238368a90e105dc1c07d2eb300dd03ad74fdd8"
     },
     {
-      "name": "CoreFrontier_0002ED88",
+      "name": "ShowMarkedLawsRemoved",
       "kind": "c",
       "offset": 191880,
       "size": 368,
@@ -36084,7 +36105,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/engine/0802ed88.c",
+      "source": "src/laws/window/show_marked_laws_removed.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -36094,7 +36115,7 @@
       "external_symbol_supplement": "asm/interfaces/0802ed88.s",
       "functions": [
         {
-          "name": "func_0802ED88",
+          "name": "ShowMarkedLawsRemoved",
           "offset": 191880,
           "size": 368
         }
@@ -36102,7 +36123,7 @@
       "binary_sha256": "d9d3485f283ea0f579c57bb7ecb08d1383f7fe7d816774ae975551d86f1dfa07"
     },
     {
-      "name": "CoreFrontier_0002EEF8",
+      "name": "RestoreMarkedLaws",
       "kind": "c",
       "offset": 192248,
       "size": 328,
@@ -36110,7 +36131,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0802eef8.c",
+      "source": "src/laws/window/restore_marked_laws.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -36119,7 +36140,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802EEF8",
+          "name": "RestoreMarkedLaws",
           "offset": 192248,
           "size": 328
         }
@@ -36127,9 +36148,9 @@
       "binary_sha256": "32c72d1416d9074677e222ac8a312d35ad64d77a77c3af90429d33bbedb9af6b"
     },
     {
-      "name": "CoreFrontier_0002F040",
+      "name": "UseLawCard",
       "kind": "c",
-      "source": "src/items/0802f040.c",
+      "source": "src/laws/cards/use_law_card.c",
       "offset": 192576,
       "size": 192,
       "match_policy": "exact",
@@ -36140,7 +36161,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802F040",
+          "name": "UseLawCard",
           "offset": 192576,
           "size": 192
         }
@@ -36161,23 +36182,26 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002F100",
+          "name": "DrawAddedLawRecommendation",
           "offset": 192768,
           "size": 208
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F100",
+      "name": "DrawAddedLawRecommendation",
       "offset": 192768,
       "size": 208,
-      "source": "src/unknown/0802f100.c",
+      "source": "src/laws/window/draw_added_law_recommendation.c",
       "instructions_bytes": 172,
       "literal_bytes": 36,
       "padding_bytes": 0,
       "dispatch_table_bytes": 0,
       "external_symbol_supplement": "asm/interfaces/0802f100.s",
-      "binary_sha256": "7ac58f0dc34ad4c6f43f903de60e924a2c75a5102a14d81c8befb4f08e8a21f7"
+      "binary_sha256": "7ac58f0dc34ad4c6f43f903de60e924a2c75a5102a14d81c8befb4f08e8a21f7",
+      "external_exclude_symbols": [
+        "DrawAddedLawRecommendation"
+      ]
     },
     {
       "compiler_flags": [
@@ -36187,23 +36211,26 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002F1D0",
+          "name": "ClearAddedLawRecommendation",
           "offset": 192976,
           "size": 132
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F1D0",
+      "name": "ClearAddedLawRecommendation",
       "offset": 192976,
       "size": 132,
-      "source": "src/unknown/0802f1d0.c",
+      "source": "src/laws/window/clear_added_law_recommendation.c",
       "instructions_bytes": 112,
       "literal_bytes": 20,
       "padding_bytes": 0,
       "dispatch_table_bytes": 0,
       "external_symbol_supplement": "asm/interfaces/0802f1d0.s",
-      "binary_sha256": "1b2b4861d31a641acb5290c15bace44363547f110c202728ea79dd98185c7e7b"
+      "binary_sha256": "1b2b4861d31a641acb5290c15bace44363547f110c202728ea79dd98185c7e7b",
+      "external_exclude_symbols": [
+        "ClearAddedLawRecommendation"
+      ]
     },
     {
       "compiler_flags": [
@@ -36214,7 +36241,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "IsolatedCore57_0002F254",
+          "name": "OpenLawHelpFrame",
           "offset": 193108,
           "size": 18
         }
@@ -36223,14 +36250,17 @@
       "kind": "c",
       "literal_bytes": 0,
       "match_policy": "exact",
-      "name": "IsolatedCore57_0002F254",
+      "name": "OpenLawHelpFrame",
       "offset": 193108,
       "padding_bytes": 0,
       "size": 18,
-      "source": "src/unknown/0802f254.c",
+      "source": "src/laws/window/open_law_help_frame.c",
       "external_symbol_supplement": "asm/interfaces/0802f254.s",
       "trailing_alignment_bytes": 2,
-      "binary_sha256": "d3b28077bc34dfd6ef885bc4f8bea2c957998e459e4ad686bf765c14eec2fd8b"
+      "binary_sha256": "d3b28077bc34dfd6ef885bc4f8bea2c957998e459e4ad686bf765c14eec2fd8b",
+      "external_exclude_symbols": [
+        "OpenLawHelpFrame"
+      ]
     },
     {
       "compiler_flags": [
@@ -36241,7 +36271,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "IsolatedCore57_0002F268",
+          "name": "CloseLawHelpFrame",
           "offset": 193128,
           "size": 18
         }
@@ -36250,14 +36280,17 @@
       "kind": "c",
       "literal_bytes": 0,
       "match_policy": "exact",
-      "name": "IsolatedCore57_0002F268",
+      "name": "CloseLawHelpFrame",
       "offset": 193128,
       "padding_bytes": 0,
       "size": 18,
-      "source": "src/unknown/0802f268.c",
+      "source": "src/laws/window/close_law_help_frame.c",
       "external_symbol_supplement": "asm/interfaces/0802f268.s",
       "trailing_alignment_bytes": 2,
-      "binary_sha256": "cb1756b48f60fa742206c18c57ab08e3b67626d81aee9c73b723afa36c8504b6"
+      "binary_sha256": "cb1756b48f60fa742206c18c57ab08e3b67626d81aee9c73b723afa36c8504b6",
+      "external_exclude_symbols": [
+        "CloseLawHelpFrame"
+      ]
     },
     {
       "compiler_flags": [
@@ -36268,7 +36301,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802F27C",
+          "name": "LoadLawWindowGraphics",
           "offset": 193148,
           "size": 224
         }
@@ -36277,11 +36310,11 @@
       "kind": "c",
       "literal_bytes": 44,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F27C",
+      "name": "LoadLawWindowGraphics",
       "offset": 193148,
       "padding_bytes": 2,
       "size": 224,
-      "source": "src/graphics/0802f27c.c",
+      "source": "src/laws/window/load_law_window_graphics.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -36299,7 +36332,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002F35C",
+          "name": "DrawLawWindowCursor",
           "offset": 193372,
           "size": 164
         }
@@ -36308,11 +36341,11 @@
       "kind": "c",
       "literal_bytes": 28,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F35C",
+      "name": "DrawLawWindowCursor",
       "offset": 193372,
       "padding_bytes": 2,
       "size": 164,
-      "source": "src/unknown/0802f35c.c",
+      "source": "src/laws/window/draw_law_window_cursor.c",
       "external_symbol_supplement": "asm/interfaces/0802f35c.s",
       "binary_sha256": "09f0e3166fd0c78984f61d73aba176cd709e9074b20aba6d32629f549f501266"
     },
@@ -36325,7 +36358,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002F400",
+          "name": "OpenBattleLawWindow",
           "offset": 193536,
           "size": 244
         }
@@ -36334,11 +36367,11 @@
       "kind": "c",
       "literal_bytes": 48,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F400",
+      "name": "OpenBattleLawWindow",
       "offset": 193536,
       "padding_bytes": 0,
       "size": 244,
-      "source": "src/unknown/0802f400.c",
+      "source": "src/laws/window/open_battle_law_window.c",
       "external_symbol_supplement": "asm/interfaces/0802f400.s",
       "binary_sha256": "9916ce79025cfd54643b0c3104084611dc62c5b2d42ab143e32619df60ed5d80"
     },
@@ -36351,7 +36384,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0002F4F4",
+          "name": "CloseLawWindow",
           "offset": 193780,
           "size": 108
         }
@@ -36360,16 +36393,16 @@
       "kind": "c",
       "literal_bytes": 12,
       "match_policy": "exact",
-      "name": "CoreFrontier_0002F4F4",
+      "name": "CloseLawWindow",
       "offset": 193780,
       "padding_bytes": 2,
       "size": 108,
-      "source": "src/unknown/0802f4f4.c",
+      "source": "src/laws/window/close_law_window.c",
       "external_symbol_supplement": "asm/interfaces/0802f4f4.s",
       "binary_sha256": "eab9e85d34091877e65094c026105d4fdacda3d06be04357dcbb01a01b60f63a"
     },
     {
-      "name": "CoreFrontier_0002F560",
+      "name": "UpdateBattleLawWindow",
       "kind": "c",
       "offset": 193888,
       "size": 1540,
@@ -36377,7 +36410,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/inventory/0802f560.c",
+      "source": "src/laws/window/update_battle_law_window.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -36387,7 +36420,7 @@
       "external_symbol_supplement": "asm/interfaces/0802f560.s",
       "functions": [
         {
-          "name": "func_0802F560",
+          "name": "UpdateBattleLawWindow",
           "offset": 193888,
           "size": 1540
         }
@@ -36403,7 +36436,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "IsContentActionGateOpen",
+          "name": "CanOpenLawWindow",
           "offset": 195428,
           "size": 48
         }
@@ -36412,13 +36445,16 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "Source52_0002FB64",
+      "name": "CanOpenLawWindow",
       "offset": 195428,
       "padding_bytes": 0,
       "size": 48,
-      "source": "src/unknown/0802fb64.c",
+      "source": "src/laws/window/can_open_law_window.c",
       "external_symbol_supplement": "asm/interfaces/0802fb64.s",
-      "binary_sha256": "ccb691682b7be1f87f9eab039f7f03eed0e95c4e411ba9fd2f8a71d14411c2c3"
+      "binary_sha256": "ccb691682b7be1f87f9eab039f7f03eed0e95c4e411ba9fd2f8a71d14411c2c3",
+      "external_exclude_symbols": [
+        "CanOpenLawWindow"
+      ]
     },
     {
       "compiler_flags": [
@@ -36429,7 +36465,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "InitializeBattlePairSelectionContext",
+          "name": "OpenLawWindowBeforeBattle",
           "offset": 195476,
           "size": 224
         }
@@ -36438,13 +36474,16 @@
       "kind": "c",
       "literal_bytes": 44,
       "match_policy": "exact",
-      "name": "Source52_0002FB94",
+      "name": "OpenLawWindowBeforeBattle",
       "offset": 195476,
       "padding_bytes": 0,
       "size": 224,
-      "source": "src/unknown/0802fb94.c",
+      "source": "src/laws/window/open_law_window_before_battle.c",
       "external_symbol_supplement": "asm/interfaces/0802fb94.s",
-      "binary_sha256": "6181fd1d50acf61e87d22b5e4842c1057b65731e72f92792b3aa28c89c049fb1"
+      "binary_sha256": "6181fd1d50acf61e87d22b5e4842c1057b65731e72f92792b3aa28c89c049fb1",
+      "external_exclude_symbols": [
+        "OpenLawWindowBeforeBattle"
+      ]
     },
     {
       "compiler_flags": [
@@ -36455,7 +36494,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "Source52_0002FC74",
+          "name": "UpdateLawWindowBeforeBattle",
           "offset": 195700,
           "size": 784
         }
@@ -36464,20 +36503,23 @@
       "kind": "c",
       "literal_bytes": 188,
       "match_policy": "exact",
-      "name": "Source52_0002FC74",
+      "name": "UpdateLawWindowBeforeBattle",
       "offset": 195700,
       "padding_bytes": 20,
       "size": 784,
-      "source": "src/unknown/0802fc74.c",
+      "source": "src/laws/window/update_law_window_before_battle.c",
       "external_symbol_supplement": "asm/interfaces/0802fc74.s",
-      "binary_sha256": "1dd7125927c77947400ea3c489e4a7ee58ee8714bfa78563dc5a330d5cd58afe"
+      "binary_sha256": "1dd7125927c77947400ea3c489e4a7ee58ee8714bfa78563dc5a330d5cd58afe",
+      "external_exclude_symbols": [
+        "UpdateLawWindowBeforeBattle"
+      ]
     },
     {
-      "name": "func_0802FF84",
+      "name": "GetSentence",
       "kind": "c",
       "offset": 196484,
       "size": 192,
-      "source": "src/jobs/0802ff84.c",
+      "source": "src/laws/sentence/get_sentence.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -36485,7 +36527,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0802FF84",
+          "name": "GetSentence",
           "offset": 196484,
           "size": 192
         }
@@ -36496,7 +36538,7 @@
       "upstream_source": "src/0802FF84.c",
       "upstream_source_sha256": "29c57ddaa8a8b299370ea6ba41141f4aca238f7dfbec2c2a330bb243c724e481",
       "external_exclude_symbols": [
-        "func_0802FF84"
+        "GetSentence"
       ],
       "binary_sha256": "81b413c138fbbf71aa2174a9ebc1d67c2622f3af4624a4bd6ecb241ca32c1a69"
     },
@@ -38075,7 +38117,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "UpdateFlagDrivenContentTier",
+          "name": "UpdateLawSetAndDay",
           "offset": 220676,
           "size": 392
         }
@@ -38084,13 +38126,16 @@
       "kind": "c",
       "literal_bytes": 120,
       "match_policy": "exact",
-      "name": "CoreRegion_00035E04",
+      "name": "UpdateLawSetAndDay",
       "offset": 220676,
       "padding_bytes": 12,
       "size": 392,
-      "source": "src/missions/08035e04.c",
+      "source": "src/laws/update_law_set_and_day.c",
       "external_symbol_supplement": "asm/interfaces/08035e04.s",
-      "binary_sha256": "0e2fe4c2ab7ddfe6a6f9785298f81b46963a0e1680a3be3e2353649b769853f2"
+      "binary_sha256": "0e2fe4c2ab7ddfe6a6f9785298f81b46963a0e1680a3be3e2353649b769853f2",
+      "external_exclude_symbols": [
+        "UpdateLawSetAndDay"
+      ]
     },
     {
       "compiler_flags": [
@@ -39500,26 +39545,29 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreRegion_00038628",
+          "name": "TakeLawCard",
           "offset": 230952,
           "size": 52
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreRegion_00038628",
+      "name": "TakeLawCard",
       "offset": 230952,
       "size": 52,
-      "source": "src/unknown/08038628.c",
+      "source": "src/laws/cards/take_law_card.c",
       "external_symbol_supplement": "asm/interfaces/08038628.s",
-      "binary_sha256": "e77c7d2b0042a9b84d6438598e70a6653a6dc4ea82ef76611c7462bdd324b41a"
+      "binary_sha256": "e77c7d2b0042a9b84d6438598e70a6653a6dc4ea82ef76611c7462bdd324b41a",
+      "external_exclude_symbols": [
+        "TakeLawCard"
+      ]
     },
     {
       "dispatch_table_bytes": 0,
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreRegion_0003865C",
+          "name": "ReplaceLawCardAt",
           "offset": 231004,
           "size": 28
         }
@@ -39527,11 +39575,11 @@
       "instructions_bytes": 20,
       "kind": "c",
       "literal_bytes": 8,
-      "name": "CoreRegion_0003865C",
+      "name": "ReplaceLawCardAt",
       "offset": 231004,
       "padding_bytes": 0,
       "size": 28,
-      "source": "src/unknown/0803865c.c",
+      "source": "src/laws/cards/replace_law_card_at.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -39545,7 +39593,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_00038678",
+          "name": "RemoveLawCardAt",
           "offset": 231032,
           "size": 28
         }
@@ -39553,11 +39601,11 @@
       "instructions_bytes": 18,
       "kind": "c",
       "literal_bytes": 8,
-      "name": "CoreFrontier_00038678",
+      "name": "RemoveLawCardAt",
       "offset": 231032,
       "padding_bytes": 2,
       "size": 28,
-      "source": "src/unknown/08038678.c",
+      "source": "src/laws/cards/remove_law_card_at.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -39574,7 +39622,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreRegion_00038694",
+          "name": "RemoveLawCard",
           "offset": 231060,
           "size": 52
         }
@@ -39583,13 +39631,16 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "CoreRegion_00038694",
+      "name": "RemoveLawCard",
       "offset": 231060,
       "padding_bytes": 0,
       "size": 52,
-      "source": "src/unknown/08038694.c",
+      "source": "src/laws/cards/remove_law_card.c",
       "external_symbol_supplement": "asm/interfaces/08038694.s",
-      "binary_sha256": "0c6b47bbdf8d8ce32e92eafe45bbf620ced9c298e6f2eb72a7455ce8ea5c558f"
+      "binary_sha256": "0c6b47bbdf8d8ce32e92eafe45bbf620ced9c298e6f2eb72a7455ce8ea5c558f",
+      "external_exclude_symbols": [
+        "RemoveLawCard"
+      ]
     },
     {
       "compiler_flags": [
@@ -39599,19 +39650,22 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreRegion_000386C8",
+          "name": "RemoveLawCards",
           "offset": 231112,
           "size": 60
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreRegion_000386C8",
+      "name": "RemoveLawCards",
       "offset": 231112,
       "size": 60,
-      "source": "src/unknown/080386c8.c",
+      "source": "src/laws/cards/remove_law_cards.c",
       "external_symbol_supplement": "asm/interfaces/080386c8.s",
-      "binary_sha256": "0daf4e8e3d80ab288abb7a11eff81a402d133d441cebfc5a6ec9606d589f06d3"
+      "binary_sha256": "0daf4e8e3d80ab288abb7a11eff81a402d133d441cebfc5a6ec9606d589f06d3",
+      "external_exclude_symbols": [
+        "RemoveLawCards"
+      ]
     },
     {
       "compiler_flags": [
@@ -39621,19 +39675,22 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreRegion_00038704",
+          "name": "CountLawCardsOfKind",
           "offset": 231172,
           "size": 48
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreRegion_00038704",
+      "name": "CountLawCardsOfKind",
       "offset": 231172,
       "size": 48,
-      "source": "src/unknown/08038704.c",
+      "source": "src/laws/cards/count_law_cards_of_kind.c",
       "external_symbol_supplement": "asm/interfaces/08038704.s",
-      "binary_sha256": "709bdd22fc34f93ad3134ed7a9aca095b00637429dc44eea4d733cf8d5f0c06e"
+      "binary_sha256": "709bdd22fc34f93ad3134ed7a9aca095b00637429dc44eea4d733cf8d5f0c06e",
+      "external_exclude_symbols": [
+        "CountLawCardsOfKind"
+      ]
     },
     {
       "name": "func_08038734",
@@ -40141,7 +40198,7 @@
       "binary_sha256": "26b3227d6616e48c08c8cebc7680339099655756c015f6a1db1db167b6245344"
     },
     {
-      "name": "CoreRegion_00039424",
+      "name": "UpdateLawListScreen",
       "kind": "c",
       "offset": 234532,
       "size": 2294,
@@ -40160,7 +40217,7 @@
       "trailing_alignment_bytes": 2,
       "functions": [
         {
-          "name": "func_08039424",
+          "name": "UpdateLawListScreen",
           "offset": 234532,
           "size": 2294
         }
@@ -47581,7 +47638,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "SceneRegisteredRoot_00050F1C",
+          "name": "UpdateCardTraderScene",
           "offset": 331548,
           "size": 300
         }
@@ -47590,13 +47647,16 @@
       "kind": "c",
       "literal_bytes": 64,
       "match_policy": "exact",
-      "name": "SceneRegisteredRoot_00050F1C",
+      "name": "UpdateCardTraderScene",
       "offset": 331548,
       "padding_bytes": 6,
       "size": 300,
-      "source": "src/missions/08050f1c.c",
+      "source": "src/laws/trader/update_card_trader_scene.c",
       "external_symbol_supplement": "asm/interfaces/08050f1c.s",
-      "binary_sha256": "6674a40f78da94566378babe2ba78dd519607e5414f2da70ebd6f0793e77644c"
+      "binary_sha256": "6674a40f78da94566378babe2ba78dd519607e5414f2da70ebd6f0793e77644c",
+      "external_exclude_symbols": [
+        "UpdateCardTraderScene"
+      ]
     },
     {
       "compiler_flags": [
@@ -47651,7 +47711,7 @@
       "binary_sha256": "3c9a4952f907fe520b4bb331def1cfe8332c74fc7fee12c2311f9b635309f3fc"
     },
     {
-      "name": "SceneNestedTask_000510B0",
+      "name": "UpdateCardTraderMenu",
       "kind": "c",
       "offset": 331952,
       "size": 3232,
@@ -47665,12 +47725,15 @@
       "external_symbol_supplement": "asm/interfaces/080510b0.s",
       "functions": [
         {
-          "name": "SceneNestedTask_000510B0",
+          "name": "UpdateCardTraderMenu",
           "offset": 331952,
           "size": 3232
         }
       ],
-      "binary_sha256": "5c6e59297934d6dcd1ca16427b9bf095f1554bff8af1e592f3815b9ab3da2201"
+      "binary_sha256": "5c6e59297934d6dcd1ca16427b9bf095f1554bff8af1e592f3815b9ab3da2201",
+      "external_exclude_symbols": [
+        "UpdateCardTraderMenu"
+      ]
     },
     {
       "compiler_flags": [
@@ -47700,7 +47763,7 @@
       "binary_sha256": "7aa6a62c4077e9d997304b82fc15224afe9cf6b319647d17d177dac1df9364c1"
     },
     {
-      "name": "SceneNestedState_00051DB4",
+      "name": "UpdateCardTradeStart_Maybe",
       "kind": "c",
       "offset": 335284,
       "size": 1804,
@@ -47718,7 +47781,7 @@
       "external_symbol_supplement": "asm/interfaces/08051db4.s",
       "functions": [
         {
-          "name": "func_08051DB4",
+          "name": "UpdateCardTradeStart_Maybe",
           "offset": 335284,
           "size": 1804
         }
@@ -47860,7 +47923,7 @@
       "binary_sha256": "a139c0e554e952c9a2e8c82b0205f5d7a6a58b5311a26cad4f6a497e6e22af1a"
     },
     {
-      "name": "CoreClosure31_00052870",
+      "name": "UpdateCardTradeScreen",
       "kind": "c",
       "offset": 338032,
       "size": 2096,
@@ -47878,7 +47941,7 @@
       "external_symbol_supplement": "asm/interfaces/08052870.s",
       "functions": [
         {
-          "name": "func_08052870",
+          "name": "UpdateCardTradeScreen",
           "offset": 338032,
           "size": 2096
         }
@@ -48631,7 +48694,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "SceneRegisteredRoot_000543EC",
+          "name": "UpdatePrisonScene",
           "offset": 345068,
           "size": 304
         }
@@ -48640,16 +48703,19 @@
       "kind": "c",
       "literal_bytes": 72,
       "match_policy": "exact",
-      "name": "SceneRegisteredRoot_000543EC",
+      "name": "UpdatePrisonScene",
       "offset": 345068,
       "padding_bytes": 6,
       "size": 304,
-      "source": "src/missions/080543ec.c",
+      "source": "src/laws/prison/update_prison_scene.c",
       "external_symbol_supplement": "asm/interfaces/080543ec.s",
-      "binary_sha256": "ead6412ce2685fc3d0958edb6eb9bf1118a3d03ab7e0493589f5b376a9a51c4f"
+      "binary_sha256": "ead6412ce2685fc3d0958edb6eb9bf1118a3d03ab7e0493589f5b376a9a51c4f",
+      "external_exclude_symbols": [
+        "UpdatePrisonScene"
+      ]
     },
     {
-      "name": "SceneTaskDependency_0005451C",
+      "name": "ListBailCandidates",
       "kind": "c",
       "offset": 345372,
       "size": 128,
@@ -48657,7 +48723,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/ui/unit-selection/0805451c.c",
+      "source": "src/laws/prison/list_bail_candidates.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -48666,7 +48732,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0805451C",
+          "name": "ListBailCandidates",
           "offset": 345372,
           "size": 128
         }
@@ -48674,7 +48740,7 @@
       "binary_sha256": "d86d2a25445a362ca8594bc4110a4e70e3b0babb89efc3d5c646b1fb6c0bc6e3"
     },
     {
-      "name": "SceneTaskDependency_0005459C",
+      "name": "ListPardonCandidates",
       "kind": "c",
       "offset": 345500,
       "size": 160,
@@ -48682,7 +48748,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/ui/unit-selection/0805459c.c",
+      "source": "src/laws/prison/list_pardon_candidates.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -48691,7 +48757,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_0805459C",
+          "name": "ListPardonCandidates",
           "offset": 345500,
           "size": 160
         }
@@ -48733,7 +48799,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "SceneNestedTask_00054664",
+          "name": "UpdatePrisonMenu",
           "offset": 345700,
           "size": 1860
         }
@@ -48742,13 +48808,16 @@
       "kind": "c",
       "literal_bytes": 372,
       "match_policy": "exact",
-      "name": "SceneNestedTask_00054664",
+      "name": "UpdatePrisonMenu",
       "offset": 345700,
       "padding_bytes": 18,
       "size": 1860,
       "source": "src/missions/08054664.c",
       "external_symbol_supplement": "asm/interfaces/08054664.s",
-      "binary_sha256": "45271278d793a2b639c3f4183db8ff811d795e860c92dfcb86984bb33920cc48"
+      "binary_sha256": "45271278d793a2b639c3f4183db8ff811d795e860c92dfcb86984bb33920cc48",
+      "external_exclude_symbols": [
+        "UpdatePrisonMenu"
+      ]
     },
     {
       "compiler_flags": [
@@ -48777,7 +48846,7 @@
       "binary_sha256": "e191c8d9009f9e775b7df3a92b8434ab21d57f2e3c1361a41a119550a1d35dc1"
     },
     {
-      "name": "SceneNestedState_00054E14",
+      "name": "UpdateBailScreen",
       "kind": "c",
       "offset": 347668,
       "size": 3620,
@@ -48795,7 +48864,7 @@
       "external_symbol_supplement": "asm/interfaces/08054e14.s",
       "functions": [
         {
-          "name": "func_08054E14",
+          "name": "UpdateBailScreen",
           "offset": 347668,
           "size": 3620
         }
@@ -48887,7 +48956,7 @@
       "binary_sha256": "a237fdeced721f7dedadc22b41c9a3f2d099da4aa7fc6892c1d584687f7b5d03"
     },
     {
-      "name": "SceneNestedState_00055F10",
+      "name": "UpdatePardonScreen",
       "kind": "c",
       "offset": 352016,
       "size": 4552,
@@ -48905,7 +48974,7 @@
       "external_symbol_supplement": "asm/interfaces/08055f10.s",
       "functions": [
         {
-          "name": "func_08055F10",
+          "name": "UpdatePardonScreen",
           "offset": 352016,
           "size": 4552
         }
@@ -79674,14 +79743,14 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_000BB5C4",
+          "name": "CollectJudgePointAwards",
           "offset": 767428,
           "size": 488
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CoreFrontier_000BB5C4",
+      "name": "CollectJudgePointAwards",
       "offset": 767428,
       "size": 488,
       "source": "src/jobs/080bb5c4.c",
@@ -79690,7 +79759,10 @@
       "padding_bytes": 4,
       "dispatch_table_bytes": 0,
       "external_symbol_supplement": "asm/interfaces/080bb5c4.s",
-      "binary_sha256": "717e333fd58bf9665446ff244e0d9d283f250e2766e8ec7115e19b22bbf9c8c4"
+      "binary_sha256": "717e333fd58bf9665446ff244e0d9d283f250e2766e8ec7115e19b22bbf9c8c4",
+      "external_exclude_symbols": [
+        "CollectJudgePointAwards"
+      ]
     },
     {
       "name": "CoreFrontier_000BB7AC",
@@ -88054,19 +88126,19 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CompactPendingHalfwordRecordsAndDispatch",
+          "name": "SortLawCards",
           "offset": 832124,
           "size": 56
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CompactPendingHalfwordRecordsAndDispatch",
+      "name": "SortLawCards",
       "offset": 832124,
       "size": 56,
-      "source": "src/unknown/080cb27c.c",
+      "source": "src/laws/cards/sort_law_cards.c",
       "external_exclude_symbols": [
-        "CompactPendingHalfwordRecordsAndDispatch"
+        "SortLawCards"
       ],
       "binary_sha256": "56fc72659f93b6362cc93d2309de6502a263d166e3831cde99d1c65d2bd04bc8"
     },
@@ -89073,7 +89145,7 @@
       "binary_sha256": "5c4045878b1b386c70a8bfa561788a54de48f504832a574663351f28c1be2519"
     },
     {
-      "name": "CoreConsumer_000CBF34",
+      "name": "RestockCardTrader",
       "kind": "c",
       "offset": 835380,
       "size": 424,
@@ -89081,7 +89153,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/engine/080cbf34.c",
+      "source": "src/laws/trader/restock_card_trader.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -89091,7 +89163,7 @@
       "external_symbol_supplement": "asm/interfaces/080cbf34.s",
       "functions": [
         {
-          "name": "func_080CBF34",
+          "name": "RestockCardTrader",
           "offset": 835380,
           "size": 424
         }
@@ -89099,7 +89171,7 @@
       "binary_sha256": "27d925f2a0984c3fba8d4dad402ed5ee84830cb9139352669489142cd80f060c"
     },
     {
-      "name": "CoreConsumer_000CC0DC",
+      "name": "InitializeCardTraderLikes",
       "kind": "c",
       "offset": 835804,
       "size": 188,
@@ -89107,7 +89179,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/items/categories/initialize_active_and_upcoming_pairs.c",
+      "source": "src/laws/trader/initialize_card_trader_likes.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -89116,7 +89188,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_080CC0DC",
+          "name": "InitializeCardTraderLikes",
           "offset": 835804,
           "size": 188
         }
@@ -89132,7 +89204,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreDependency29_000CC198",
+          "name": "RotateCardTraderLikes",
           "offset": 835992,
           "size": 128
         }
@@ -89141,16 +89213,19 @@
       "kind": "c",
       "literal_bytes": 20,
       "match_policy": "exact",
-      "name": "CoreDependency29_000CC198",
+      "name": "RotateCardTraderLikes",
       "offset": 835992,
       "padding_bytes": 2,
       "size": 128,
-      "source": "src/items/categories/rotate_active_category_pair.c",
+      "source": "src/laws/trader/rotate_card_trader_likes.c",
       "external_symbol_supplement": "asm/interfaces/080cc198.s",
-      "binary_sha256": "94a5815770d9905449e09fa21cee469963e9beb5071fdc2f433a3fc1f8e54015"
+      "binary_sha256": "94a5815770d9905449e09fa21cee469963e9beb5071fdc2f433a3fc1f8e54015",
+      "external_exclude_symbols": [
+        "RotateCardTraderLikes"
+      ]
     },
     {
-      "name": "SceneTaskDependency_000CC218",
+      "name": "GetLawCardTradeValue",
       "kind": "c",
       "offset": 836120,
       "size": 156,
@@ -89158,7 +89233,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080cc218.c",
+      "source": "src/laws/trader/get_law_card_trade_value.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -89167,7 +89242,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_080CC218",
+          "name": "GetLawCardTradeValue",
           "offset": 836120,
           "size": 156
         }
@@ -89175,7 +89250,7 @@
       "binary_sha256": "f331b185735c07efe82a80278949f8c896745a26dd30f272d1fe3ffbced05425"
     },
     {
-      "name": "CompactPendingHalfwordRecords",
+      "name": "CompactLawCards",
       "kind": "c",
       "offset": 836276,
       "size": 76,
@@ -89183,7 +89258,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080cc2b4.c",
+      "source": "src/laws/cards/compact_law_cards.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -89192,15 +89267,18 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_080CC2B4",
+          "name": "CompactLawCards",
           "offset": 836276,
           "size": 76
         }
       ],
-      "binary_sha256": "2859691f1842c539ecd1e345ec5b62c2a4d3a65f811d5aeea86b9d66a26f6578"
+      "binary_sha256": "2859691f1842c539ecd1e345ec5b62c2a4d3a65f811d5aeea86b9d66a26f6578",
+      "external_exclude_symbols": [
+        "CompactLawCards"
+      ]
     },
     {
-      "name": "CoreClosure31_000CC300",
+      "name": "CompactCardTraderStock",
       "kind": "c",
       "offset": 836352,
       "size": 72,
@@ -89208,7 +89286,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080cc300.c",
+      "source": "src/laws/trader/compact_card_trader_stock.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -89217,7 +89295,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_080CC300",
+          "name": "CompactCardTraderStock",
           "offset": 836352,
           "size": 72
         }
@@ -89304,7 +89382,7 @@
       "binary_sha256": "ddd60dc2ad22466dc64ae79fc25bdc48b045b204c07d7279082112191c110f2d"
     },
     {
-      "name": "SceneTaskDependency_000CC598",
+      "name": "GetPardonTerms",
       "kind": "c",
       "offset": 837016,
       "size": 196,
@@ -89312,7 +89390,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080cc598.c",
+      "source": "src/laws/prison/get_pardon_terms.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -89322,7 +89400,7 @@
       "external_symbol_supplement": "asm/interfaces/080cc598.s",
       "functions": [
         {
-          "name": "func_080CC598",
+          "name": "GetPardonTerms",
           "offset": 837016,
           "size": 196
         }
@@ -89337,7 +89415,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "ProcessSelectedPoolUnit",
+          "name": "ReleaseFromPrison",
           "offset": 837212,
           "size": 140
         },
@@ -89349,11 +89427,14 @@
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "ProcessSelectedPoolUnit",
+      "name": "ReleaseFromPrison",
       "offset": 837212,
       "size": 148,
-      "source": "src/unknown/080cc65c.c",
-      "binary_sha256": "2b5bde86cea08dc458e52aaf568cbce2ca802aeeeb11704c629d8e56914178e5"
+      "source": "src/laws/prison/release_from_prison.c",
+      "binary_sha256": "2b5bde86cea08dc458e52aaf568cbce2ca802aeeeb11704c629d8e56914178e5",
+      "external_exclude_symbols": [
+        "ReleaseFromPrison"
+      ]
     },
     {
       "compiler_flags": [
@@ -89363,18 +89444,21 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "SetSelectedPoolUnitState",
+          "name": "StartPardon",
           "offset": 837360,
           "size": 152
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "SetSelectedPoolUnitState",
+      "name": "StartPardon",
       "offset": 837360,
       "size": 152,
-      "source": "src/unknown/080cc6f0.c",
-      "binary_sha256": "67db27f64d6fe36b7fd938146e323ac83af5cb1b1e136647f4731294445825ca"
+      "source": "src/laws/prison/start_pardon.c",
+      "binary_sha256": "67db27f64d6fe36b7fd938146e323ac83af5cb1b1e136647f4731294445825ca",
+      "external_exclude_symbols": [
+        "StartPardon"
+      ]
     },
     {
       "compiler_flags": [
@@ -89591,7 +89675,7 @@
       "binary_sha256": "02b91d8122fca84c5982edb0b1d7b464cc87b36195318e3bd19cd0482bccb7ba"
     },
     {
-      "name": "SceneTaskDependency_000CCA20",
+      "name": "GetLawCardGrade",
       "kind": "c",
       "offset": 838176,
       "size": 52,
@@ -89599,7 +89683,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080cca20.c",
+      "source": "src/laws/cards/get_law_card_grade.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "e1149cf7e771448e8d531abeded13923916237fc",
@@ -89607,11 +89691,11 @@
       "upstream_source_sha256": "adf35db48d547605cae23e25c11c7f2a797e52658df920fb1dc1a5e0b4c8ae19",
       "external_symbols": true,
       "external_exclude_symbols": [
-        "func_080CCA20"
+        "GetLawCardGrade"
       ],
       "functions": [
         {
-          "name": "func_080CCA20",
+          "name": "GetLawCardGrade",
           "offset": 838176,
           "size": 52
         }
@@ -89626,7 +89710,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CountCollectionBytes",
+          "name": "CountCardTraderStock",
           "offset": 838228,
           "size": 44
         }
@@ -89635,13 +89719,16 @@
       "kind": "c",
       "literal_bytes": 4,
       "match_policy": "exact",
-      "name": "CountCollectionBytes",
+      "name": "CountCardTraderStock",
       "offset": 838228,
       "padding_bytes": 2,
       "size": 44,
-      "source": "src/unknown/080cca54.c",
+      "source": "src/laws/trader/count_card_trader_stock.c",
       "external_symbol_supplement": "asm/interfaces/080cca54.s",
-      "binary_sha256": "1cbe019696b64fd9f5790937c07ffaacb80551016ce36c379ba9718e28a6134a"
+      "binary_sha256": "1cbe019696b64fd9f5790937c07ffaacb80551016ce36c379ba9718e28a6134a",
+      "external_exclude_symbols": [
+        "CountCardTraderStock"
+      ]
     },
     {
       "compiler_flags": [
@@ -89651,7 +89738,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CountPendingHalfwordRecords",
+          "name": "CountLawCards",
           "offset": 838272,
           "size": 40
         },
@@ -89663,12 +89750,12 @@
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CountPendingHalfwordRecords",
+      "name": "CountLawCards",
       "offset": 838272,
       "size": 44,
-      "source": "src/unknown/080cca80.c",
+      "source": "src/laws/cards/count_law_cards.c",
       "external_exclude_symbols": [
-        "CountPendingHalfwordRecords"
+        "CountLawCards"
       ],
       "binary_sha256": "19e682d2d44541437118cbbf12daa841f8623d583c25c22689840d13542848d1"
     },
@@ -89680,7 +89767,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "AddCollectionHalfword",
+          "name": "AddLawCard",
           "offset": 838316,
           "size": 44
         }
@@ -89689,13 +89776,16 @@
       "kind": "c",
       "literal_bytes": 4,
       "match_policy": "exact",
-      "name": "AddCollectionHalfword",
+      "name": "AddLawCard",
       "offset": 838316,
       "padding_bytes": 0,
       "size": 44,
-      "source": "src/unknown/080ccaac.c",
+      "source": "src/laws/cards/add_law_card.c",
       "external_symbol_supplement": "asm/interfaces/080ccaac.s",
-      "binary_sha256": "c521eab6706c3137063108b3290c484ab40ffc9665439486d87eb21e26d8ba96"
+      "binary_sha256": "c521eab6706c3137063108b3290c484ab40ffc9665439486d87eb21e26d8ba96",
+      "external_exclude_symbols": [
+        "AddLawCard"
+      ]
     },
     {
       "compiler_flags": [
@@ -89821,18 +89911,21 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CalculateUnitByteAmount",
+          "name": "GetBailPrice",
           "offset": 838764,
           "size": 52
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "CalculateUnitByteAmount",
+      "name": "GetBailPrice",
       "offset": 838764,
       "size": 52,
-      "source": "src/unknown/080ccc6c.c",
-      "binary_sha256": "41a14db352186926c8f2aedd31ea14c4511011ea18ab71cac9daa66f09bb3d47"
+      "source": "src/laws/prison/get_bail_price.c",
+      "binary_sha256": "41a14db352186926c8f2aedd31ea14c4511011ea18ab71cac9daa66f09bb3d47",
+      "external_exclude_symbols": [
+        "GetBailPrice"
+      ]
     },
     {
       "compiler_flags": [
@@ -89842,17 +89935,17 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "ProcessSelectedPoolUnits",
+          "name": "ReleaseServedPrisoners",
           "offset": 838816,
           "size": 80
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "ProcessSelectedPoolUnits",
+      "name": "ReleaseServedPrisoners",
       "offset": 838816,
       "size": 80,
-      "source": "src/unknown/080ccca0.c",
+      "source": "src/laws/prison/release_served_prisoners.c",
       "binary_sha256": "0e065dd89cf94f66f2bdc8bfdb5b607aa65cb00c5b973c550d6a946e96e57acc"
     },
     {
@@ -94382,7 +94475,7 @@
       "binary_sha256": "8a1f2754379576cfbcd33c7dd4d33b382f1b35354f8de2aea0150b0f70effe49"
     },
     {
-      "name": "CoreFrontier_000D21A8",
+      "name": "PickRandomLawCard",
       "kind": "c",
       "offset": 860584,
       "size": 344,
@@ -94390,7 +94483,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/menu/selection/080d21a8.c",
+      "source": "src/laws/cards/pick_random_law_card.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "a36df49823c136dff16ff4dca748caa6d83a113d",
@@ -94399,12 +94492,15 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_080D21A8",
+          "name": "PickRandomLawCard",
           "offset": 860584,
           "size": 344
         }
       ],
-      "binary_sha256": "15bdcf4a445fe98764c51003b35e692975d9a936f67876cc12ba20f2a4a6a0ca"
+      "binary_sha256": "15bdcf4a445fe98764c51003b35e692975d9a936f67876cc12ba20f2a4a6a0ca",
+      "external_exclude_symbols": [
+        "PickRandomLawCard"
+      ]
     },
     {
       "name": "GetMissionRewardWeightBonus",
@@ -94824,7 +94920,7 @@
       "binary_sha256": "8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40"
     },
     {
-      "name": "CoreFrontier_000D2F0C",
+      "name": "GetSentenceBattles",
       "kind": "c",
       "offset": 864012,
       "size": 32,
@@ -94832,7 +94928,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/080d2f0c.c",
+      "source": "src/laws/prison/get_sentence_battles.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -94840,11 +94936,11 @@
       "upstream_source_sha256": "17570c17ed59dfb5cf30d929a86967245b598ac32ec4f6af7e5e8ce278129e8c",
       "external_symbols": true,
       "external_exclude_symbols": [
-        "func_080D2F0C"
+        "GetSentenceBattles"
       ],
       "functions": [
         {
-          "name": "func_080D2F0C",
+          "name": "GetSentenceBattles",
           "offset": 864012,
           "size": 32
         }
@@ -127617,11 +127713,11 @@
       "origin": "gg_contribution"
     },
     {
-      "name": "func_081288C8",
+      "name": "LoadSentenceScreenGraphics",
       "kind": "c",
       "offset": 1214664,
       "size": 160,
-      "source": "src/unknown/081288c8.c",
+      "source": "src/laws/sentence/load_sentence_screen_graphics.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -127629,7 +127725,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_081288C8",
+          "name": "LoadSentenceScreenGraphics",
           "offset": 1214664,
           "size": 160
         }
@@ -127640,12 +127736,12 @@
       "upstream_source": "src/081288C8.c",
       "upstream_source_sha256": "73a8a50e5d104884a603978cbf67a5f154a27ccd7dbeee5046fea606cdbbfeb6",
       "external_exclude_symbols": [
-        "func_081288C8"
+        "LoadSentenceScreenGraphics"
       ],
       "binary_sha256": "9495c5f54f2ee41cb7a46d432fcc7a1c48b9f6c029190a84fa1c6670bcf7ad29"
     },
     {
-      "name": "CoreRegion_00128968",
+      "name": "DrawSentencedUnit",
       "kind": "c",
       "offset": 1214824,
       "size": 484,
@@ -127653,7 +127749,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/08128968.c",
+      "source": "src/laws/sentence/draw_sentenced_unit.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "6b07e0a673d4ac15c5c45abb51cefd2b6be73f94",
@@ -127663,7 +127759,7 @@
       "external_symbol_supplement": "asm/interfaces/08128968.s",
       "functions": [
         {
-          "name": "func_08128968",
+          "name": "DrawSentencedUnit",
           "offset": 1214824,
           "size": 484
         }
@@ -127671,7 +127767,7 @@
       "binary_sha256": "76d4720cd5914a7446267ef71b9083b7cbff321b8b70c3a73f5924006586ec56"
     },
     {
-      "name": "Remaining47_00128B4C",
+      "name": "StepSentenceTitle",
       "kind": "c",
       "offset": 1215308,
       "size": 240,
@@ -127679,14 +127775,14 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/08128b4c.c",
+      "source": "src/laws/sentence/step_sentence_title.c",
       "origin": "upstream_import_with_local_adaptation",
       "match_policy": "exact",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08128b4c.s",
       "functions": [
         {
-          "name": "func_08128B4C",
+          "name": "StepSentenceTitle",
           "offset": 1215308,
           "size": 240
         }
@@ -127707,7 +127803,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "ApplyUnitValueReduction",
+          "name": "ReduceUnitStat",
           "offset": 1215548,
           "size": 514
         }
@@ -127716,7 +127812,7 @@
       "kind": "c",
       "literal_bytes": 36,
       "match_policy": "exact",
-      "name": "CoreRegion_00128C3C",
+      "name": "ReduceUnitStat",
       "offset": 1215548,
       "padding_bytes": 0,
       "size": 514,
@@ -127737,7 +127833,7 @@
       "external_symbols": false,
       "functions": [
         {
-          "name": "CoreRegion_00128E40",
+          "name": "LoseRandomLawCards",
           "offset": 1216064,
           "size": 160
         }
@@ -127746,16 +127842,16 @@
       "kind": "c",
       "literal_bytes": 8,
       "match_policy": "exact",
-      "name": "CoreRegion_00128E40",
+      "name": "LoseRandomLawCards",
       "offset": 1216064,
       "padding_bytes": 2,
       "size": 160,
-      "source": "src/items/08128e40.c",
+      "source": "src/laws/sentence/lose_random_law_cards.c",
       "external_symbol_supplement": "asm/interfaces/08128e40.s",
       "binary_sha256": "41a7ee344d2fbc4d489b718aa01691b9893dfa307c8c047f7986019af2733fb8"
     },
     {
-      "name": "CoreRegion_00128EE0",
+      "name": "LoseCapturedMonster",
       "kind": "c",
       "offset": 1216224,
       "size": 228,
@@ -127773,7 +127869,7 @@
       "external_symbol_supplement": "asm/interfaces/08128ee0.s",
       "functions": [
         {
-          "name": "func_08128EE0",
+          "name": "LoseCapturedMonster",
           "offset": 1216224,
           "size": 228
         }
@@ -127781,7 +127877,7 @@
       "binary_sha256": "2658472e1ac6a3e372c198345355406ac2e9ebac23a7b2a4ebf5fe24f71a2e3f"
     },
     {
-      "name": "CoreRegion_00128FC4",
+      "name": "CarryOutSentence",
       "kind": "c",
       "offset": 1216452,
       "size": 1240,
@@ -127799,7 +127895,7 @@
       "external_symbol_supplement": "asm/interfaces/08128fc4.s",
       "functions": [
         {
-          "name": "func_08128FC4",
+          "name": "CarryOutSentence",
           "offset": 1216452,
           "size": 1240
         }
@@ -127807,7 +127903,7 @@
       "binary_sha256": "b0ade7291376e4139b6ee6e11c6b93d7a7785fb4ce6b07c4ea34c574e18b2bf1"
     },
     {
-      "name": "CoreRegion_0012949C",
+      "name": "ShowSentenceResult",
       "kind": "c",
       "offset": 1217692,
       "size": 300,
@@ -127815,14 +127911,14 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/unknown/0812949c.c",
+      "source": "src/laws/sentence/show_sentence_result.c",
       "origin": "upstream_import_with_local_adaptation",
       "match_policy": "exact",
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/0812949c.s",
       "functions": [
         {
-          "name": "func_0812949C",
+          "name": "ShowSentenceResult",
           "offset": 1217692,
           "size": 300
         }
@@ -127835,7 +127931,7 @@
       "binary_sha256": "e3707091a676bdbbbc2239975224e4443134b4a8d3448d41fc62ed9af1caacc5"
     },
     {
-      "name": "CoreRegion_001295C8",
+      "name": "UpdateSentenceScreen",
       "kind": "c",
       "offset": 1217992,
       "size": 1992,
@@ -127853,7 +127949,7 @@
       "external_symbol_supplement": "asm/interfaces/081295c8.s",
       "functions": [
         {
-          "name": "func_081295C8",
+          "name": "UpdateSentenceScreen",
           "offset": 1217992,
           "size": 1992
         }
@@ -127861,7 +127957,7 @@
       "binary_sha256": "ca9089a48e1d22f0fe93f40565dc43128c60fa5b1a4e61eda1ba43ef7e4eec8b"
     },
     {
-      "name": "CoreRegion_00129D90",
+      "name": "UpdateSentencedUnitPortrait",
       "kind": "c",
       "offset": 1219984,
       "size": 720,
@@ -127879,7 +127975,7 @@
       "external_symbol_supplement": "asm/interfaces/08129d90.s",
       "functions": [
         {
-          "name": "func_08129D90",
+          "name": "UpdateSentencedUnitPortrait",
           "offset": 1219984,
           "size": 720
         }
@@ -127894,14 +127990,14 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "Remaining38_0012A060",
+          "name": "StartSentenceScreen",
           "offset": 1220704,
           "size": 36
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "Remaining38_0012A060",
+      "name": "StartSentenceScreen",
       "offset": 1220704,
       "size": 36,
       "source": "src/unknown/0812a060.c",
@@ -127910,7 +128006,10 @@
       "padding_bytes": 2,
       "dispatch_table_bytes": 0,
       "external_symbol_supplement": "asm/interfaces/0812a060.s",
-      "binary_sha256": "85bb5a155443e358ba0ab52b7cac6028a82a74c3435d2cf3729d7efa7b77ad10"
+      "binary_sha256": "85bb5a155443e358ba0ab52b7cac6028a82a74c3435d2cf3729d7efa7b77ad10",
+      "external_exclude_symbols": [
+        "StartSentenceScreen"
+      ]
     },
     {
       "compiler_flags": [
@@ -137230,19 +137329,22 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "ApplyRandomTwentyWayEvent",
+          "name": "EffectChangeLaws",
           "offset": 1258904,
           "size": 38
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "EffectCallback_00133598",
+      "name": "EffectChangeLaws",
       "offset": 1258904,
       "size": 38,
-      "source": "src/unknown/08133598.c",
+      "source": "src/laws/effects/effect_change_laws.c",
       "trailing_alignment_bytes": 2,
-      "binary_sha256": "fb23781a2717301a091a9264a8d14306500879d96f0a66027e456aa4fe366033"
+      "binary_sha256": "fb23781a2717301a091a9264a8d14306500879d96f0a66027e456aa4fe366033",
+      "external_exclude_symbols": [
+        "EffectChangeLaws"
+      ]
     },
     {
       "compiler_flags": [
@@ -137435,7 +137537,7 @@
       "binary_sha256": "cb6012446b886dc83269c32c4777132b2cd061dd1477c5c35954247ffb3456c2"
     },
     {
-      "name": "EffectCallback_00133758",
+      "name": "EffectRemoveYellowCard",
       "kind": "c",
       "offset": 1259352,
       "size": 154,
@@ -137443,7 +137545,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/graphics/effects/08133758.c",
+      "source": "src/laws/effects/effect_remove_yellow_card.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "aac1e1343862fc1cfc96148120ca2c6e1336334b",
@@ -137453,7 +137555,7 @@
       "trailing_alignment_bytes": 2,
       "functions": [
         {
-          "name": "EffectCallback_00133758",
+          "name": "EffectRemoveYellowCard",
           "offset": 1259352,
           "size": 154
         }
@@ -137468,17 +137570,17 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "AttachRandomRecordAndIncrementByte103",
+          "name": "EffectGiveYellowCard",
           "offset": 1259508,
           "size": 152
         }
       ],
       "kind": "c",
       "match_policy": "exact",
-      "name": "EffectCallback_001337F4",
+      "name": "EffectGiveYellowCard",
       "offset": 1259508,
       "size": 152,
-      "source": "src/battle/effect-application/081337f4.c",
+      "source": "src/laws/effects/effect_give_yellow_card.c",
       "external_symbol_supplement": "asm/interfaces/081337f4.s",
       "binary_sha256": "8703f1c1e7f521c117276d8f59eb264455a4bcd6c344dbf9e457eca28ff51254"
     },
@@ -138305,7 +138407,7 @@
       "binary_sha256": "a3b3760dd09c1e5a8b29ac215f8510055c8734b04f815cc169c8e696578248dc"
     },
     {
-      "name": "CoreFrontier_001343C8",
+      "name": "ActionMatchesLaw",
       "kind": "c",
       "offset": 1262536,
       "size": 1606,
@@ -138321,7 +138423,7 @@
       "trailing_alignment_bytes": 2,
       "functions": [
         {
-          "name": "CoreFrontier_001343C8",
+          "name": "ActionMatchesLaw",
           "offset": 1262536,
           "size": 1606
         }
@@ -138337,7 +138439,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "UpdateUnitPairCounters",
+          "name": "GiveCard",
           "offset": 1264144,
           "size": 236
         }
@@ -138346,13 +138448,16 @@
       "kind": "c",
       "literal_bytes": 12,
       "match_policy": "exact",
-      "name": "CoreFrontier_00134A10",
+      "name": "GiveCard",
       "offset": 1264144,
       "padding_bytes": 4,
       "size": 236,
-      "source": "src/battle/action-result-consumption/08134a10.c",
+      "source": "src/laws/judge/give_card.c",
       "external_symbol_supplement": "asm/interfaces/08134a10.s",
-      "binary_sha256": "7fd07524f1698a68d433700b49fdc1b9f68a5d24ce200f62540566dd8e14a0d3"
+      "binary_sha256": "7fd07524f1698a68d433700b49fdc1b9f68a5d24ce200f62540566dd8e14a0d3",
+      "external_exclude_symbols": [
+        "GiveCard"
+      ]
     },
     {
       "compiler_flags": [
@@ -138363,7 +138468,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_00134AFC",
+          "name": "GiveCardForAction",
           "offset": 1264380,
           "size": 60
         }
@@ -138372,13 +138477,16 @@
       "kind": "c",
       "literal_bytes": 0,
       "match_policy": "exact",
-      "name": "CoreFrontier_00134AFC",
+      "name": "GiveCardForAction",
       "offset": 1264380,
       "padding_bytes": 0,
       "size": 60,
-      "source": "src/unknown/08134afc.c",
+      "source": "src/laws/judge/give_card_for_action.c",
       "external_symbol_supplement": "asm/interfaces/08134afc.s",
-      "binary_sha256": "ee8f37f9f4db6ea7386ba31898eaca334f98206197f939efcb660fb41b262e1d"
+      "binary_sha256": "ee8f37f9f4db6ea7386ba31898eaca334f98206197f939efcb660fb41b262e1d",
+      "external_exclude_symbols": [
+        "GiveCardForAction"
+      ]
     },
     {
       "compiler_flags": [
@@ -138389,7 +138497,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_00134B38",
+          "name": "GiveCardAtTurnEnd",
           "offset": 1264440,
           "size": 36
         }
@@ -138398,13 +138506,16 @@
       "kind": "c",
       "literal_bytes": 0,
       "match_policy": "exact",
-      "name": "CoreFrontier_00134B38",
+      "name": "GiveCardAtTurnEnd",
       "offset": 1264440,
       "padding_bytes": 0,
       "size": 36,
-      "source": "src/unknown/08134b38.c",
+      "source": "src/laws/judge/give_card_at_turn_end.c",
       "external_symbol_supplement": "asm/interfaces/08134b38.s",
-      "binary_sha256": "7c5af7083c57a2bbb12419b0d6b4e325ef39b8415b7dff4724a967b8d0f3323e"
+      "binary_sha256": "7c5af7083c57a2bbb12419b0d6b4e325ef39b8415b7dff4724a967b8d0f3323e",
+      "external_exclude_symbols": [
+        "GiveCardAtTurnEnd"
+      ]
     },
     {
       "compiler_flags": [
@@ -138415,7 +138526,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "RetainHigherRankEffectRecord",
+          "name": "KeepWorseViolation",
           "offset": 1264476,
           "size": 44
         }
@@ -138424,16 +138535,19 @@
       "kind": "c",
       "literal_bytes": 4,
       "match_policy": "exact",
-      "name": "CoreFrontier_00134B5C",
+      "name": "KeepWorseViolation",
       "offset": 1264476,
       "padding_bytes": 2,
       "size": 44,
-      "source": "src/unknown/08134b5c.c",
+      "source": "src/laws/judge/keep_worse_violation.c",
       "external_symbol_supplement": "asm/interfaces/08134b5c.s",
-      "binary_sha256": "4eb95a631664cb052b1d56399b0a3110c2a72f864c44a98ca2317d1aa67c4aa1"
+      "binary_sha256": "4eb95a631664cb052b1d56399b0a3110c2a72f864c44a98ca2317d1aa67c4aa1",
+      "external_exclude_symbols": [
+        "KeepWorseViolation"
+      ]
     },
     {
-      "name": "CoreFrontier_00134B88",
+      "name": "JudgeAction",
       "kind": "c",
       "offset": 1264520,
       "size": 1616,
@@ -138447,11 +138561,12 @@
       "external_symbols": true,
       "external_symbol_supplement": "asm/interfaces/08134b88.s",
       "external_exclude_symbols": [
-        "CoreFrontier_00134B88"
+        "CoreFrontier_00134B88",
+        "JudgeAction"
       ],
       "functions": [
         {
-          "name": "CoreFrontier_00134B88",
+          "name": "JudgeAction",
           "offset": 1264520,
           "size": 1616
         }
@@ -138492,7 +138607,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_0013522C",
+          "name": "FindFollowedRecommendation",
           "offset": 1266220,
           "size": 160
         }
@@ -138501,16 +138616,19 @@
       "kind": "c",
       "literal_bytes": 20,
       "match_policy": "exact",
-      "name": "CoreFrontier_0013522C",
+      "name": "FindFollowedRecommendation",
       "offset": 1266220,
       "padding_bytes": 0,
       "size": 160,
-      "source": "src/unknown/0813522c.c",
+      "source": "src/laws/judge/find_followed_recommendation.c",
       "external_symbol_supplement": "asm/interfaces/0813522c.s",
-      "binary_sha256": "154da0029a5ed4e8b45e072e160912da747388d89946b7827a72cdbca66a1dce"
+      "binary_sha256": "154da0029a5ed4e8b45e072e160912da747388d89946b7827a72cdbca66a1dce",
+      "external_exclude_symbols": [
+        "FindFollowedRecommendation"
+      ]
     },
     {
-      "name": "CoreFrontier_001352CC",
+      "name": "ActionFollowsRecommendation",
       "kind": "c",
       "offset": 1266380,
       "size": 642,
@@ -138518,7 +138636,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/battle/081352cc.c",
+      "source": "src/laws/judge/action_follows_recommendation.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -138529,7 +138647,7 @@
       "trailing_alignment_bytes": 2,
       "functions": [
         {
-          "name": "func_081352CC",
+          "name": "ActionFollowsRecommendation",
           "offset": 1266380,
           "size": 642
         }
@@ -138537,11 +138655,11 @@
       "binary_sha256": "408a0640acf836bc19b0be9a7e32e84cb546a08bc79812241575f20ce9aa2267"
     },
     {
-      "name": "func_08135550",
+      "name": "GetCardForViolation",
       "kind": "c",
       "offset": 1267024,
       "size": 212,
-      "source": "src/unknown/08135550.c",
+      "source": "src/laws/judge/get_card_for_violation.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -138549,7 +138667,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_08135550",
+          "name": "GetCardForViolation",
           "offset": 1267024,
           "size": 212
         }
@@ -138560,7 +138678,7 @@
       "upstream_source": "src/08135550.c",
       "upstream_source_sha256": "1fed4410f3906d422d924522a2fe0d9b7824255317a7852f0e09979dfd0a5127",
       "external_exclude_symbols": [
-        "func_08135550"
+        "GetCardForViolation"
       ],
       "binary_sha256": "9bf65957510bee4e7fc774abb34db3363a0b076b15249325de1583e25a49fd08"
     },
@@ -138573,7 +138691,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "CoreFrontier_00135624",
+          "name": "BreaksTurnEndLaw",
           "offset": 1267236,
           "size": 120
         }
@@ -138582,16 +138700,19 @@
       "kind": "c",
       "literal_bytes": 16,
       "match_policy": "exact",
-      "name": "CoreFrontier_00135624",
+      "name": "BreaksTurnEndLaw",
       "offset": 1267236,
       "padding_bytes": 0,
       "size": 120,
-      "source": "src/unknown/08135624.c",
+      "source": "src/laws/judge/breaks_turn_end_law.c",
       "external_symbol_supplement": "asm/interfaces/08135624.s",
-      "binary_sha256": "ad2465bbf100d20b50419d0fa35a3a83160200319dc0476a1cc5f9c2c36e5e9a"
+      "binary_sha256": "ad2465bbf100d20b50419d0fa35a3a83160200319dc0476a1cc5f9c2c36e5e9a",
+      "external_exclude_symbols": [
+        "BreaksTurnEndLaw"
+      ]
     },
     {
-      "name": "CoreRegion30_0013569C",
+      "name": "PredictBrokenLaw",
       "kind": "c",
       "offset": 1267356,
       "size": 180,
@@ -138599,7 +138720,7 @@
         "-O2",
         "-mthumb-interwork"
       ],
-      "source": "src/engine/0813569c.c",
+      "source": "src/laws/judge/predict_broken_law.c",
       "origin": "upstream_import",
       "upstream_repository": "https://github.com/shubshub/fftadecomp",
       "upstream_commit": "ce9961e68f9b1895829cf0e982d911f5959c1cd2",
@@ -138607,12 +138728,12 @@
       "upstream_source_sha256": "c7023d2371594c31ce12668b6b7fccd18ad237472738c8f68fd687bb464466ea",
       "external_symbols": true,
       "external_exclude_symbols": [
-        "func_0813569C"
+        "PredictBrokenLaw"
       ],
       "external_symbol_supplement": "asm/interfaces/0813569c.s",
       "functions": [
         {
-          "name": "func_0813569C",
+          "name": "PredictBrokenLaw",
           "offset": 1267356,
           "size": 180
         }
@@ -138620,11 +138741,11 @@
       "binary_sha256": "b740e12d8aa8daab183d276bace4e0f76113a1039ac32af4cbca852498b3152e"
     },
     {
-      "name": "func_08135750",
+      "name": "FindBrokenLaw",
       "kind": "c",
       "offset": 1267536,
       "size": 152,
-      "source": "src/unknown/08135750.c",
+      "source": "src/laws/judge/find_broken_law.c",
       "compiler_flags": [
         "-O2",
         "-mthumb-interwork"
@@ -138632,7 +138753,7 @@
       "external_symbols": true,
       "functions": [
         {
-          "name": "func_08135750",
+          "name": "FindBrokenLaw",
           "offset": 1267536,
           "size": 152
         }
@@ -138643,7 +138764,7 @@
       "upstream_source": "src/08135750.c",
       "upstream_source_sha256": "0f54dbe0060fb9cd051bd0203f881e2f357e6c7b06295f2a448308edbdb5e0cb",
       "external_exclude_symbols": [
-        "func_08135750"
+        "FindBrokenLaw"
       ],
       "binary_sha256": "ae2b50667e8140f43eaf96924f590520d3a8173772f7d2218f5b7aa84f268c29"
     },

@@ -51,7 +51,7 @@ static inline int BestRelationWeight(void *frame)
     return best;
 }
 
-void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_first,u8 mode)
+void CollectJudgePointAwards(struct WeightedList *list,void *frames,u8 exclude_first,u8 mode)
 {
     int frame_count,index;
     u32 weight;
@@ -67,8 +67,8 @@ void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_fir
         ignored=header->record;
     } else {
         u8 allowed;
-        if (mode) allowed=HasEligibleFrame(frames,0,1);
-        else allowed=HasEligibleFrame(frames,0,0);
+        if (mode) allowed=ActionFollowsRecommendation(frames,0,1);
+        else allowed=ActionFollowsRecommendation(frames,0,0);
         if (allowed) {
         struct WeightedEntry *entry;
 

@@ -8,9 +8,9 @@ void CoreRegion_000360F8(void)
         if(gProgressionData.outer_counter<=4) ++gProgressionData.outer_counter;
         else gProgressionData.outer_counter=1;
     }
-    NRefresh();
+    UpdateLawSetAndDay();
     if (gProgressionData.flags.cycle>2) {
         gProgressionData.flags.cycle=0;
-        NWrap();
+        RotateCardTraderLikes();
     } else ++gProgressionData.flags.cycle;
 }

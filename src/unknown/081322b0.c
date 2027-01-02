@@ -39,8 +39,8 @@ typedef struct {
 u32 IP03_RandomWord(void);
 void * RetailCall_08022840(u32 bytes);
 void RetailCall_08022854(void *allocation);
-void EffectApplicationCall_0802DA00(u32 choice);
-void EffectApplicationCall_0802DC60(u32 owner, u32 value, u32 mode);
+void SetLawsOfTheDay(u32 choice);
+void RecordLawViolation(u32 owner, u32 value, u32 mode);
 void * RetailCall_08096d7c(void);
 void ResetBattleUnitTransientState(void *unit);
 u32 EffectApplicationCall_08098E7C(void *state, void *actor, void *previous, void *reference, u8 *x, u8 *y);

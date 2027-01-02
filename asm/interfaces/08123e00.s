@@ -14,10 +14,6 @@
 .thumb_set CollectionSceneCallback, 0x0805873d
 .global EnsureSceneRuntimeObject
 .thumb_set EnsureSceneRuntimeObject, 0x08121bf5
-.global FinishSceneUnitReset
-.thumb_set FinishSceneUnitReset, 0x0802dba1
-.global GameControllerCallback
-.thumb_set GameControllerCallback, 0x080543ed
 .global InitializeSceneObject
 .thumb_set InitializeSceneObject, 0x08024abd
 .global MissionSceneCallback
@@ -38,8 +34,6 @@
 .thumb_set SceneCoreCallback, 0x080231e9
 .global SceneFinishCallback
 .thumb_set SceneFinishCallback, 0x080231f5
-.global ScenePolicyCallback
-.thumb_set ScenePolicyCallback, 0x08050f1d
 .global SetSceneGameFlag
 .thumb_set SetSceneGameFlag, 0x080c9575
 .global UnitSelectionCallback

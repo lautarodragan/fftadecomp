@@ -7,7 +7,7 @@ typedef struct {u8 unknown00[0x3c33];u8 choice_count;u8 choice_bytes[0];} Effect
 extern EffectRuntime Runtime __asm__("gEwramBase");
 u32 RandomWord(void) __asm__("IP03_RandomWord");
 s32 SignedRemainder(s32,s32) __asm__("IT03_SignedRemainder");
-void SetChoice(u32,u32,u32) __asm__("EffectApplicationCall_0802DC60");
+void RecordLawViolation(u32,u32,u32);
 u32 ReadProgression(u32) __asm__("IP03_ReadProgressionField");
 typedef char CheckCounter[((u32)&((EffectUnit *)0)->counter103==259)?1:-1];
 typedef char CheckCount[((u32)&((EffectRuntime *)0)->choice_count==0x3c33)?1:-1];

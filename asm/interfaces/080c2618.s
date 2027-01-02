@@ -10,8 +10,6 @@
 .thumb_set ReadRecordByte16, 0x0813413d
 .global TestContentRecord
 .thumb_set TestContentRecord, 0x0812e4a9
-.global TestInteraction
-.thumb_set TestInteraction, 0x0813569d
 .global TestUnitState
 .thumb_set TestUnitState, 0x080c82b9
 .global UnitStateE8HasBit7

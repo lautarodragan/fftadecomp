@@ -4,8 +4,6 @@
 .thumb_set ClearMissionWorkingRecords, 0x080d2e25
 .global InitializeSceneSlot
 .thumb_set InitializeSceneSlot, 0x08030045
-.global RefreshProgressionState
-.thumb_set RefreshProgressionState, 0x08035e05
 .global ResetMissionRecordMode
 .thumb_set ResetMissionRecordMode, 0x080d2e61
 .global ResetRegionRecords

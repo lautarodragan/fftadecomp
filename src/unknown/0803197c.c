@@ -296,7 +296,7 @@ extern void func_08045390(u8 index);
 extern void func_080376F4(u8 index, u8 state);
 extern void func_08035C48(void);
 extern void func_08035D00(s32 refresh);
-extern void func_08035E04(void);
+extern void UpdateLawSetAndDay(void);
 extern void func_08034E88(void);
 extern void func_0804C044(void);
 extern void func_080447B4(void);
@@ -429,7 +429,7 @@ void func_0803197C(void *unused, u8 *state)
         }
         func_08035C48();
         func_08035D00(1);
-        func_08035E04();
+        UpdateLawSetAndDay();
         func_08006ADC(&data_03002720, 2, (u32)func_08034E88);
         func_08006ADC(&data_03002720, 3, (u32)func_0804C044);
         *state = 1;

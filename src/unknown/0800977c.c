@@ -38,7 +38,7 @@ extern void CopyBytes(void *destination, const void *source, u32 bytes);
 extern void EnableFixedJobFlags(void);
 extern void InitializePersistentFields099C4(void);
 extern void ConstructInitialUnit(void *destination, const void *source, u8 level);
-extern void InitializeValuationCategoryPairs(void);
+extern void InitializeCardTraderLikes(void);
 extern int AddInventoryItem(u16 item, u8 quantity);
 /* Link existing implementations and real objects; no helper bodies or stubs. */
 
@@ -63,7 +63,7 @@ void InitializeGameplayState(void)
     definitions = gInitialRosterDefinition.records;
     for (i = 0; i < count; ++i)
         ConstructInitialUnit(&gInitialSaveImage.units[i], &definitions[i], 0);
-    InitializeValuationCategoryPairs();
+    InitializeCardTraderLikes();
 
     for (i = 0; i < 9; ++i)
         gInitialSaveImage.enabled[i][0] = 1;

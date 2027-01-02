@@ -12,9 +12,9 @@
 .set data_083A827E, 0x083a827e
 .global func_080CD544
 .thumb_set func_080CD544, 0x080cd545
-.global func_08128C3C
-.thumb_set func_08128C3C, 0x08128c3d
-.global func_08128E40
-.thumb_set func_08128E40, 0x08128e41
-.global func_08128EE0
-.thumb_set func_08128EE0, 0x08128ee1
+.global ReduceUnitStat
+.thumb_set ReduceUnitStat, 0x08128c3d
+.global LoseRandomLawCards
+.thumb_set LoseRandomLawCards, 0x08128e41
+.global LoseCapturedMonster
+.thumb_set LoseCapturedMonster, 0x08128ee1

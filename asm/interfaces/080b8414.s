@@ -12,12 +12,6 @@
 .thumb_set func_080294BC, 0x80294bd
 .global func_080294E4
 .thumb_set func_080294E4, 0x80294e5
-.global func_0802FB64
-.thumb_set func_0802FB64, 0x802fb65
-.global func_0802FB94
-.thumb_set func_0802FB94, 0x802fb95
-.global func_0802FC74
-.thumb_set func_0802FC74, 0x802fc75
 .global func_08096F7C
 .thumb_set func_08096F7C, 0x8096f7d
 .global func_0809A6C4

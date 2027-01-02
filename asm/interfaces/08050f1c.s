@@ -18,8 +18,6 @@
 .thumb_set RunContent167Tasks, 0x080069f5
 .global SetContent167Transition
 .thumb_set SetContent167Transition, 0x0802b53d
-.global StepContent167Choice
-.thumb_set StepContent167Choice, 0x080510b1
 .global TickContent167Transition
 .thumb_set TickContent167Transition, 0x0802ad55
 .global gContent167Clear

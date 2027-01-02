@@ -17,7 +17,7 @@ typedef struct {
     void *window;        /* +0x28 */
 } CommandState0804CBB4;
 
-/* The record at 0x020020D0, in the same view as func_08054E14's (which
+/* The record at 0x020020D0, in the same view as UpdateBailScreen's (which
  * stores the word at +0x08).  Neither shared type fits: include/ffta.h's
  * Record names +0x00, +0x04 and +0x0C as here but ends at +0x0E, and this
  * function also writes the byte at +0x12 (0x0804CD86, 0x0804CE74); include/
@@ -88,7 +88,7 @@ extern void func_08141540(u16 song_id);
 
 /* Every access to the 0x020020D0 record loads the record's own address from
  * the pool (0x0804CD82, 0x0804CE70, 0x0804CF8C, 0x0804D290) and applies the
- * member offset in the store; func_08054E14 forms the same address from its
+ * member offset in the store; UpdateBailScreen forms the same address from its
  * unit array base. */
 #define SELECTION (&g_state_02000000.selection)
 

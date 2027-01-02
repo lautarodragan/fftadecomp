@@ -90,7 +90,7 @@ extern ItemNode *func_080CEF78(u8 mode, u16 status);
 extern void func_080CF51C(void);
 extern void func_080CF690(void);
 extern void func_080CF7F4(void);
-extern u16 func_080D21A8(void);
+extern u16 PickRandomLawCard(void);
 extern s32 func_08142950(s32 first, s32 second);
 
 /* The array search of find_free_item for one id (src/080D2DE0.c walks the
@@ -294,11 +294,11 @@ void func_080CFCD0(u8 initialize)
         else
             item->unknown_0A = metadata->unknown_24;
         if (metadata->unknown_26 == 0xFF)
-            item->unknown_0C = func_080D21A8();
+            item->unknown_0C = PickRandomLawCard();
         else
             item->unknown_0C = metadata->unknown_26;
         if (metadata->unknown_28 == 0xFF)
-            item->unknown_0E = func_080D21A8();
+            item->unknown_0E = PickRandomLawCard();
         else
             item->unknown_0E = metadata->unknown_28;
         if (metadata->unknown_02_low == 4 || metadata->unknown_02_low == 5)

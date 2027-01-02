@@ -8,8 +8,6 @@
 .thumb_set AdvanceScene18, 0x08023989
 .global AdvanceScene19
 .thumb_set AdvanceScene19, 0x08023a41
-.global AdvanceScene20
-.thumb_set AdvanceScene20, 0x08023aa1
 .global AdvanceScene21
 .thumb_set AdvanceScene21, 0x08023af5
 .global HandleSceneRequest

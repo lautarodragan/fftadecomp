@@ -29,8 +29,8 @@ extern ScriptState081224B8 g_state_0200F390;
 extern void func_0802B8E8(void);
 extern u8 func_080C9540(u16 bit_index);
 extern void func_081258CC(void);
-extern u32 func_0802DD58(void);
-extern void func_0812A060(CommandState *state);
+extern u32 CountSentences(void);
+extern void StartSentenceScreen(CommandState *state);
 extern void func_0812B208(CommandState *state);
 extern void func_0812B230(CommandState *state);
 extern void func_0812C510(CommandState *state);
@@ -54,9 +54,9 @@ u32 func_081224B8(CommandState *state, const u8 *instruction)
         if (g_state_0200F390.mode == 3 || func_080C9540(0x40))
             return 0x110;
         func_081258CC();
-        if (func_0802DD58() == 0)
+        if (CountSentences() == 0)
             return 0x110;
-        func_0812A060(state);
+        StartSentenceScreen(state);
         return 0x115;
     case 10:
         func_0812B208(state);

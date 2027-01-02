@@ -9,7 +9,7 @@ typedef char CounterOffset[((u32)&((struct SaveProgressionView*)0)->counter==0x1
 extern void WriteSaveByte(u16,u8);
 extern void SetGameFlag(u16,u16);
 extern u8 ReadSaveByte(u16);
-extern void RefreshProgressionContentPool(void);
+extern void RestockCardTrader(void);
 
 
 
@@ -29,7 +29,7 @@ void ApplySceneModeFourProgression(void)
             ++gSaveProgression.counter;
         if (gSaveProgression.counter == 10 || gSaveProgression.counter == 20)
             SetGameFlag(59, 1);
-        RefreshProgressionContentPool();
+        RestockCardTrader();
         unit = SceneProgressionUnitBytes;
         for (index = 0; index < 24; index++, unit += 264) {
             if (unit[4] != 0) {

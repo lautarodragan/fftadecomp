@@ -13,8 +13,8 @@ extern u32 FindContentEntryWithUnitFlag12(u32 content_context) __asm__("FindCont
 extern u32 CanBattleUnitTakeTurn(u32 unit) __asm__("TestContentRecord");
 extern u32 UnitStateE8HasBit7(u32 unit);
 extern u32 UnitField27HasBit14(u32 unit) __asm__("TestUnitState");
-extern u32 FindMatchingSelectionRuleIndex(u32 first_unit, u32 second_unit,
-                           u32 first_value, u32 zero) __asm__("TestInteraction");
+extern u32 PredictBrokenLaw(u32 first_unit, u32 second_unit,
+                           u32 first_value, u32 zero);
 
 /* The result keeps the original three halfword kind outputs and two scalar
  * halfword outputs; the helper receives their actual record addresses. */
@@ -79,7 +79,7 @@ void BuildUnitInteractionRecord(struct UnitInteractionRecord *output,
         return;
     if ((u8)UnitField27HasBit14((u32)first_context->unit) != 0)
         return;
-    if ((u8)FindMatchingSelectionRuleIndex((u32)first_context->unit,
+    if ((u8)PredictBrokenLaw((u32)first_context->unit,
                             (u32)second_context->unit, first_value, 0) != 0)
         output->flags |= 2;
 }

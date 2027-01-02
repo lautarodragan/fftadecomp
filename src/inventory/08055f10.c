@@ -2,10 +2,10 @@
 
 /* Complete [0x08055F10, 0x080570D8): 4552 bytes, 1245 instructions,
  * including the 256-entry jump table at 0x08055F34 and the literal pools.
- * A task callback (its address is a literal of func_08054664 at 0x08054CDC
+ * A task callback (its address is a literal of UpdatePrisonMenu at 0x08054CDC
  * and of func_08057578 at 0x08057B8C) that runs a unit list menu: pick a
- * unit, quote a cost and a rank (func_080CC598), confirm, pay from the money
- * word at 0x02001F64 and apply func_080CC6F0.  The twin of func_08054E14
+ * unit, quote a cost and a rank (GetPardonTerms), confirm, pay from the money
+ * word at 0x02001F64 and apply StartPardon.  The twin of UpdateBailScreen
  * (src/08054E14.c), whose context layout and CURSOR_ROW accessor it shares:
  * the case bodies reach the shared `*state = r0` store (0x080570AA) and the
  * exit (0x080570AC) through agbcc's long same-function BL jumps. */
@@ -103,7 +103,7 @@ typedef struct {
     u8 control_flags[0x50];
 } MenuContext;
 
-/* The unit record: +0x04 is the kind func_080CC598 tests against 2 and 15,
+/* The unit record: +0x04 is the kind GetPardonTerms tests against 2 and 15,
  * +0x102 and +0x103 the counts it weights into the cost. */
 typedef struct {
     u8 unknown_000[4];
@@ -139,7 +139,7 @@ extern void func_08029D20(void *control, u8 mode);
 extern u8 func_08029D2C(void *control);
 extern void func_08029CD8(void *control, u8 first, u8 second);
 extern void func_0802995C(void *control);
-extern u8 func_0805459C(void);
+extern u8 ListPardonCandidates(void);
 extern void func_0802B53C(void *message, u8 value);
 extern u8 func_0802B548(void *message);
 extern void func_0802B554(void *message, u8 value);
@@ -152,7 +152,7 @@ extern void func_0802A290(Window *window, u8 appearance);
 extern void func_08016234(Window *window);
 extern void func_080570D8(u8 position, u8 direction);
 extern void func_0805463C(const ByteStore *store);
-extern void func_08054664(u8 index, u8 *state);
+extern void UpdatePrisonMenu(u8 index, u8 *state);
 extern void func_08057578(u8 index, u8 *state);
 extern void func_08057270(u8 *state);
 extern void func_08057298(void);
@@ -173,7 +173,7 @@ extern void func_08017424(Window *window, u16 *first, u16 *second, u8 x, u8 y,
                           u8 width, u8 height, u16 value14, u8 value16,
                           u16 value18, u16 value1A, u8 value17);
 extern void func_08016C90(Window *window, u8 mode);
-extern void func_080CC598(Unit *unit, u32 *out_value, u8 *out_rank);
+extern void GetPardonTerms(Unit *unit, u32 *out_value, u8 *out_rank);
 extern void func_0802ACA0(u16 *destination, u16 tile, u8 palette, u16 count);
 extern void func_08016210(Window *window, const void *content, u16 first,
                           u16 second);
@@ -182,7 +182,7 @@ extern void func_0805843C(MenuList *list, u8 *detail, u32 value, u8 rank,
 extern void func_08017AD8(MenuList *list);
 extern s8 func_08013380(void);
 extern void func_080CCBFC(void);
-extern void func_080CC6F0(Unit *unit, u8 mode);
+extern void StartPardon(Unit *unit, u8 mode);
 extern void func_08029F18(u32 offset, void *window, u16 *buffer, u16 x, u16 y);
 extern void *func_081443FC(void *destination, const void *source, u32 size);
 extern void *func_08022840(u32 size);
@@ -195,7 +195,7 @@ extern void func_08022E90(u16 duration, u8 mode);
  * and loads [base, #0x11] next, as in src/08054E14.c. */
 #define CURSOR_ROW(controls) ((controls)->row)
 
-void func_08055F10(u8 index, u8 *state)
+void UpdatePardonScreen(u8 index, u8 *state)
 {
     u8 moved;
     u8 row;
@@ -211,7 +211,7 @@ void func_08055F10(u8 index, u8 *state)
     switch (*state) {
     case 0:
         func_08029D20(data_0200F428->control, 4);
-        data_0200F428->count = func_0805459C();
+        data_0200F428->count = ListPardonCandidates();
         if (data_0200F428->count == 0) {
             *state = 1;
         } else {
@@ -374,7 +374,7 @@ void func_08055F10(u8 index, u8 *state)
         break;
     case 255:
         func_0802A370(0, 0, 0, 0);
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)func_08054664);
+        func_08006ADC(&data_0200F428->tasks, 0, (u32)UpdatePrisonMenu);
         data_0200F428->task_state = 20;
         break;
     case 120:
@@ -395,7 +395,7 @@ void func_08055F10(u8 index, u8 *state)
         break;
     case 121:
         if (func_08017180(&data_0200F428->window)) {
-            func_080CC598(&g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]],
+            GetPardonTerms(&g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]],
                           &data_0200F428->cost, &data_0200F428->rank);
             func_0802ACA0(&data_03000990.map[data_0200F428->window.y * 32
                                              + data_0200F428->window.x + 1],
@@ -442,9 +442,9 @@ void func_08055F10(u8 index, u8 *state)
                     *state = 125;
                 }
                 func_080CCBFC();
-                func_080CC6F0(&g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]],
+                StartPardon(&g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]],
                               data_0200F428->rank);
-                data_0200F428->count = func_0805459C();
+                data_0200F428->count = ListPardonCandidates();
                 g_state_02000000.money -= data_0200F428->cost;
                 func_08029F18(0, &data_030008B0, 0, 0x14, 0x11);
             } else {

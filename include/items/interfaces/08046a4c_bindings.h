@@ -39,7 +39,7 @@ extern u32 IP03_ReadRecordProperty(); /* 0x08045484 */
 extern u32 IP03_ReadStageAmount(); /* 0x080D2EE8 */
 extern u32 IP03_ReadStageCount(); /* 0x080D2F08 */
 extern u32 IP03_ReadStagePrimary(); /* 0x080D2114 */
-extern u32 IP03_ReadStageSecondary(); /* 0x080D21A8 */
+extern u32 PickRandomLawCard(); /* 0x080D21A8 */
 extern u32 IP03_RefreshProgressionPanel(); /* 0x0804A2E4 */
 extern u32 IP03_RefreshProgressionRules(); /* 0x080CBBC4 */
 extern u32 IP03_RefreshSelectionRecord(); /* 0x08045668 */

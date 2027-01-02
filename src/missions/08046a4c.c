@@ -391,7 +391,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
         }                                                                                                      \
     } else if (state == 12) {                                                                                  \
         outcome[0] = IP03_ReadStagePrimary();                                                                  \
-        outcome[2] = IP03_ReadStageSecondary();                                                                \
+        outcome[2] = PickRandomLawCard();                                                                \
         REWARD_AMOUNT = (u16)IP03_ReadStageAmount();                                                           \
         {                                                                                                      \
             u32 count12 = IP03_ReadStageCount();                                                               \

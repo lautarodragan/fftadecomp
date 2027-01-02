@@ -7,7 +7,7 @@ extern void UpdateInventoryRequestInput(void);
 extern void RunRequest43468(u32 phase);
 extern void RunInventorySelection(u32 phase);
 extern void RunRequest3BAE8(u32 phase);
-extern void RunRequest39424(u32 phase);
+extern void UpdateLawListScreen(u32 phase);
 extern void RunRequest3A07C(u32 phase);
 extern void RunRemovalStaging(u32 phase);
 extern void RunInventoryProgression(u32 phase);

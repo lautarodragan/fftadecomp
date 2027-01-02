@@ -49,8 +49,8 @@ typedef void (*MenuCallback)(void *);
 extern MenuState *data_0200F428;
 extern GraphicsState data_030008B0;
 extern u8 data_0600B400[];
-extern u16 data_02001F3C[];
-extern u32 func_080CCA80(void);
+extern u16 gLawCards[];
+extern u32 CountLawCards(void);
 extern void func_0814186C(const void *, void *, u32);
 extern void func_08016210(void *, const void *, u16, u16);
 extern void func_08053E4C(MenuList *, void *, u16, u8, u8);
@@ -79,7 +79,7 @@ void func_08053348(u16 position, u16 row)
     *source = 0;
     func_0814186C(source, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
-    data_0200F428->count = func_080CCA80();
+    data_0200F428->count = CountLawCards();
     state = data_0200F428;
     window = state->window;
     resource = (u8 *)state + 0xD64;
@@ -87,16 +87,16 @@ void func_08053348(u16 position, u16 row)
                   (s32)((u32)data_0600B400 - (u32)data_030008B0.tiles) / 32,
                   state->count);
     list->position = position;
-    count = (u8)func_080CCA80() <= 4 ? (u8)func_080CCA80() : 4;
+    count = (u8)CountLawCards() <= 4 ? (u8)CountLawCards() : 4;
     for (i = 0, item = (u8)list->position; i < count; i++, item++) {
         if (data_0200F428->active[item] == 0)
             func_08053E4C(list, data_0200F428->content,
-                          data_02001F3C[item], i, 0);
+                          gLawCards[item], i, 0);
         else
             func_08053E4C(list, data_0200F428->content,
-                          data_02001F3C[item], i, 1);
+                          gLawCards[item], i, 1);
     }
-    func_08053DE8(list, data_02001F3C);
+    func_08053DE8(list, gLawCards);
     data_0200F428->selected = func_080543CC(&data_0200F428->list, row);
     if (data_0200F428->count <= 4)
         func_08015D58(data_0200F428->window, func_08017E80, 0);

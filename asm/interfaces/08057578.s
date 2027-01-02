@@ -4,8 +4,8 @@
 .set data_0839380E, 0x0839380e
 .global func_0802B548
 .thumb_set func_0802B548, 0x0802b549
-.global func_08055F10
-.thumb_set func_08055F10, 0x08055f11
+.global UpdatePardonScreen
+.thumb_set UpdatePardonScreen, 0x08055f11
 .global func_0805862C
 .thumb_set func_0805862C, 0x0805862d
 .global func_0805868C

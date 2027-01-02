@@ -9,7 +9,7 @@ extern u8 CheckUnitEligibility(const void *unit);
 extern u8 *AllocateScratch(u32 size);
 extern void FreeScratch(void *scratch);
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
-extern void PopulateScratch(u8 *scratch, const void *value, u8 first, u8 second);
+extern void CollectJudgePointAwards(u8 *scratch, const void *value, u8 first, u8 second);
 
 
 u32 EvaluateSelectedUnitScratchRule(const void *value, u8 first, u8 second)
@@ -21,7 +21,7 @@ u32 EvaluateSelectedUnitScratchRule(const void *value, u8 first, u8 second)
         return 0;
     scratch = AllocateScratch(192);
     CallR2Trampoline(scratch, 192, gClearMemory);
-    PopulateScratch(scratch, value, first, second);
+    CollectJudgePointAwards(scratch, value, first, second);
     result = scratch[110] != 0;
     FreeScratch(scratch);
     return result;

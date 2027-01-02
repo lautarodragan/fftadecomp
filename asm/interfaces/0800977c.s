@@ -8,8 +8,8 @@
 .thumb_set EnableFixedJobFlags, 0x080c9341
 .global InitializePersistentFields099C4
 .thumb_set InitializePersistentFields099C4, 0x080099c5
-.global InitializeValuationCategoryPairs
-.thumb_set InitializeValuationCategoryPairs, 0x080cc0dd
+.global InitializeCardTraderLikes
+.thumb_set InitializeCardTraderLikes, 0x080cc0dd
 .global SeedRandom
 .thumb_set SeedRandom, 0x08002825
 .global gClearBytesFunction

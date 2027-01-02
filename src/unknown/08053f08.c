@@ -22,7 +22,7 @@ typedef struct {
 
 extern u8 func_080543CC(TileRun08053F08 *, u8);
 extern u8 func_080CB99C(u16);
-extern u8 func_080CCA20(u16);
+extern u8 GetLawCardGrade(u16);
 extern void func_0802AB64(TileRun08053F08 *, u16, u16, u8, u8, u16, u8);
 extern void func_0802ACA0(u16 *, u16, u8, u16);
 extern void func_08029730(u16 *, u32, u8);
@@ -46,5 +46,5 @@ void func_08053F08(TileRun08053F08 *state, u8 row, u16 entry)
                   (u8)(state->width - 2), state->palette, 1);
     func_0802ACA0(&state->tiles[first + state->width * 2 + 3], 0x81, 13, 4);
     func_08029730(&state->tiles[first + state->width * 2 + 7], 1,
-                  func_080CCA20(entry));
+                  GetLawCardGrade(entry));
 }

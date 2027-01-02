@@ -15,7 +15,7 @@ typedef struct {
 extern EntryState08067FB0 g_state_02000000;
 extern void *func_08022840(u32 size);
 extern void func_08022854(u8 *object);
-extern void func_080CB27C(u8 *buffer);
+extern void SortLawCards(u8 *buffer);
 
 /* 08067FB0..08067FFC: 76 bytes, 30 reachable instructions. */
 u32 func_08067FB0(u32 *output)
@@ -27,7 +27,7 @@ u32 func_08067FB0(u32 *output)
     u32 *destination;
     s32 remaining;
 
-    func_080CB27C(buffer);
+    SortLawCards(buffer);
     count = 0;
     state_address = (u32)&g_state_02000000;
     entry = (const u16 *)(state_address + 0x1F3C);

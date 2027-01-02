@@ -28,7 +28,7 @@ extern void NSetTexturePalette(void*,int);
 extern void NPrintTexture(void*,void*,void*,u8,int,int,int);
 extern void NRefreshList(void*);
 extern void NSetWindowVisible(void*,int);
-extern void NProcessSelectedPoolUnits(void);
+extern void ReleaseServedPrisoners(void);
 extern void NOpenListWindow(void*,int,int,int,int,int,int);
 extern void NBindList(void*,void*,int,int);
 extern u16 NGetListCount(void*);

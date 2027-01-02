@@ -283,7 +283,7 @@ extern s32 func_080CA3EC(const void *);
 extern u32 func_080CCD50(u16,u8),func_080CD584(void *);
 extern u8 func_080CD944(void *),func_080CD95C(void *),func_080CDA7C(void *),func_080CDB54(void *),func_080CDB6C(void *),func_080CDB9C(void *),func_080CDBB4(void *);
 extern void func_080CDEA4(void *,u8),func_081219F4(void);
-extern u8 func_0812E4A8(void *),func_0812F1AC(u16),func_08134B38(void *),func_08134B88(void *,u8,u8),func_08135624(void *);
+extern u8 func_0812E4A8(void *),func_0812F1AC(u16),GiveCardAtTurnEnd(void *),JudgeAction(void *,u8,u8),BreaksTurnEndLaw(void *);
 extern void func_08141540(u16);
 extern u32 func_08149368(void *);
 extern u8 func_0808FA98(void *,u16,u16);
@@ -577,8 +577,8 @@ u32 func_08092784(void *object, u16 first, u16 second)
         }
         SAVE_STATE(); s->phase.current = 20;
         s->auxiliary = 0;
-        if (s->tracking && s->tracking != s->current && func_08135624(s->current->record)) {
-            s->auxiliary = func_08134B38(s->current->record);
+        if (s->tracking && s->tracking != s->current && BreaksTurnEndLaw(s->current->record)) {
+            s->auxiliary = GiveCardAtTurnEnd(s->current->record);
             SAVE_STATE(); s->phase.current = 17;
         }
         SAVE_STATE(); s->phase.current = 111;
@@ -1891,11 +1891,11 @@ u32 func_08092784(void *object, u16 first, u16 second)
         s->auxiliary = 0;
         if (s->tracking && func_0812E4A8(s->tracking->record)) {
             if (s->ability == 0x21) {
-                i = func_08134B88(s->chain_effects[0], 1, 1);
-                if (i >= func_08134B88(s->chain_effects[1], 1, 1))
-                    s->auxiliary = func_08134B88(s->chain_effects[0], 0, 1);
+                i = JudgeAction(s->chain_effects[0], 1, 1);
+                if (i >= JudgeAction(s->chain_effects[1], 1, 1))
+                    s->auxiliary = JudgeAction(s->chain_effects[0], 0, 1);
                 else
-                    s->auxiliary = func_08134B88(s->chain_effects[1], 0, 1);
+                    s->auxiliary = JudgeAction(s->chain_effects[1], 0, 1);
                 if (s->auxiliary)
                     s->flags |= 0x100;
                 func_080BC8C4(s->tracking);
@@ -1906,7 +1906,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                     }
                 }
             } else {
-                s->auxiliary = func_08134B88(s->ability_effect, 0, 0);
+                s->auxiliary = JudgeAction(s->ability_effect, 0, 0);
                 if (s->auxiliary)
                     s->flags |= 0x100;
                 if (func_080BC810(s->ability_effect, s->auxiliary, 0)) {

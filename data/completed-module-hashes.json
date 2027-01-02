@@ -6555,7 +6555,7 @@
       "sha256": "ca2998784a7f9d74e9ae2218432fa624ced61e112a6590f722dbb16ecf0b5153"
     },
     {
-      "name": "SceneRegisteredRoot_00023AA0",
+      "name": "StepBattleLawWindow",
       "rom_offset": 146080,
       "original_bytes": 84,
       "sha256": "f3172f84b48185caafd487d0f0ddd0e56b9578ae2fdc241645bf362e2f6563b8"
@@ -6915,7 +6915,7 @@
       "sha256": "616a8f4cd73e47389ef97ba691384dc4fc4be12dcbd073cf8980a937118f7efc"
     },
     {
-      "name": "Source52_0002755C",
+      "name": "BuildLawCardList",
       "rom_offset": 161116,
       "original_bytes": 500,
       "sha256": "63828cfa3e0d4f1ac589a3dc6bf5b258c00e55306dc1a776b9f11d41e40016ca"
@@ -7839,13 +7839,13 @@
       "sha256": "2caa6f0366424d1ef858cc42aa652df565d3d6e1be2d8344909b787aeb18fae4"
     },
     {
-      "name": "CoreFrontier_0002D764",
+      "name": "CountActiveLaws",
       "rom_offset": 186212,
       "original_bytes": 60,
       "sha256": "8066c3af434bc878b75fdbca89b44070fb6c82291e66566e91704e25d8988de8"
     },
     {
-      "name": "CoreFrontier_0002D7A0",
+      "name": "CompactActiveLaws",
       "rom_offset": 186272,
       "original_bytes": 130,
       "sha256": "bacfa700cd1f3187b74bfa2a1341f4bd3bcb963dd85feecf290fa08e1510f0b8"
@@ -7863,241 +7863,241 @@
       "sha256": "ca73ab6ada3ba6bfa7feff4713dd552617a95f68c3148a3dbf59cf93ddda5bd1"
     },
     {
-      "name": "EffectDirect_0002DA00",
+      "name": "SetLawsOfTheDay",
       "rom_offset": 186880,
       "original_bytes": 416,
       "sha256": "6481c2d6e8bdc1741445ed1331faa5a3d8ae48453534587de3eaf72b92de6c78"
     },
     {
-      "name": "CoreMutationDependency_0002DBA0",
+      "name": "InitializeBattleLaws",
       "rom_offset": 187296,
       "original_bytes": 192,
       "sha256": "a465b3662919bff1c47a7200628f17d95a7865bb1071be5e1a119cba51e20940"
     },
     {
-      "name": "EffectDirect_0002DC60",
+      "name": "RecordLawViolation",
       "rom_offset": 187488,
       "original_bytes": 248,
       "sha256": "00cad058bf35ab9168291931f58a899999a67528c74de2d1a5ead9286a809d2d"
     },
     {
-      "name": "func_0802DD58",
+      "name": "CountSentences",
       "rom_offset": 187736,
       "original_bytes": 184,
       "sha256": "51f32250ebfe170a0bf5550df6160bbf018f612c062640a7b9ee38b440dc83a8"
     },
     {
-      "name": "func_0802DE10",
+      "name": "FindSentencedUnit",
       "rom_offset": 187920,
       "original_bytes": 72,
       "sha256": "366c77805261aa5b326229715b1bf3faee18971dae2d6f6c23a0e04904632905"
     },
     {
-      "name": "CoreContinuation_0002DE58",
+      "name": "FindViolator",
       "rom_offset": 187992,
       "original_bytes": 184,
       "sha256": "4dc1deb70c8ae7b9402b8cac355205d9708b64cf9b626c45be694db659108339"
     },
     {
-      "name": "func_0802DF10",
+      "name": "CountUnitViolations",
       "rom_offset": 188176,
       "original_bytes": 64,
       "sha256": "b6df941809e1367488bf5ac63c9f79680a5419736e7afca06de3ea4094bbe698"
     },
     {
-      "name": "func_0802DF50",
+      "name": "NewLawViolation",
       "rom_offset": 188240,
       "original_bytes": 64,
       "sha256": "4ccba005842facf80975a2595749aa90ed67ce16178d1b4e6a30d62fea7228b8"
     },
     {
-      "name": "CoreContinuation_0002DF90",
+      "name": "GetSentenceSeverity",
       "rom_offset": 188304,
       "original_bytes": 58,
       "sha256": "71d50f55e285d03e07aae38635e0290b887cbb9c023d51ba60850da78e0bc812"
     },
     {
-      "name": "CoreFrontier_0002DFCC",
+      "name": "NextLawWindowTransfer",
       "rom_offset": 188364,
       "original_bytes": 60,
       "sha256": "f0f8948c234244a12a51b5c4e312fb72d71c370df4f34a09141a745017374bae"
     },
     {
-      "name": "CoreFrontier_0002E008",
+      "name": "StartLawWindowOpening",
       "rom_offset": 188424,
       "original_bytes": 104,
       "sha256": "860a7fa15b2df5e51d39c6c9804e8d011e4408b5d97f460b43319a033792a335"
     },
     {
-      "name": "CoreFrontier_0002E070",
+      "name": "StartLawWindowClosing",
       "rom_offset": 188528,
       "original_bytes": 28,
       "sha256": "7db8647212c7ea72028f72bc843fc547693715924cce38c42121a7588bc6208f"
     },
     {
-      "name": "CoreFrontier_0002E08C",
+      "name": "SetLawRowIcon",
       "rom_offset": 188556,
       "original_bytes": 80,
       "sha256": "7d386efbbff92ad18ed7e8d4cb0ccde61a9c6a7daac53ed31155afef9507dbe7"
     },
     {
-      "name": "func_0802E0DC",
+      "name": "DrawLawRowIcons",
       "rom_offset": 188636,
       "original_bytes": 132,
       "sha256": "ad20da9e46320f26243c059d27cfe6e167d479f7e43d910ab0902e0a4523393f"
     },
     {
-      "name": "CoreFrontier_0002E160",
+      "name": "DrawLawWindowText",
       "rom_offset": 188768,
       "original_bytes": 472,
       "sha256": "0c4b6619e96816293bc3ab339db88daf8a79938ea268e50a25c2c064a019500f"
     },
     {
-      "name": "CoreFrontier_0002E338",
+      "name": "CountUsableLawCards",
       "rom_offset": 189240,
       "original_bytes": 168,
       "sha256": "98429670e4cde5b79d528ffb27400ce51bcc7d607313c2a7ccfea0d38bb42b33"
     },
     {
-      "name": "CoreFrontier_0002E3E0",
+      "name": "StepLawWindowOpening",
       "rom_offset": 189408,
       "original_bytes": 320,
       "sha256": "982767eb7a017c37a388f59250f0d2da38a0cf5ebdc7fb345ba4c991fd2d816a"
     },
     {
-      "name": "func_0802E520",
+      "name": "StepLawWindowClosing",
       "rom_offset": 189728,
       "original_bytes": 364,
       "sha256": "bc4839a53be8e6a48f840e24cd6e3103ed262f759db743b8ec56d0203653e859"
     },
     {
-      "name": "CoreFrontier_0002E68C",
+      "name": "StepLawWindowWidening",
       "rom_offset": 190092,
       "original_bytes": 516,
       "sha256": "83deea0f79b2174886d140abe73a8a9e25b80b861924d1d0b586cb46b9986507"
     },
     {
-      "name": "func_0802E890",
+      "name": "StepLawWindowNarrowing",
       "rom_offset": 190608,
       "original_bytes": 592,
       "sha256": "96ad9f3cf7f46e9a7bc99ab71e263f0063e0bc2128a88ded49c025998a4eca80"
     },
     {
-      "name": "func_0802EAE0",
+      "name": "ArrangeAddedLawNameTiles",
       "rom_offset": 191200,
       "original_bytes": 120,
       "sha256": "d1dea37fdd9fd250d111064125973f1cca03f6a6327f1f601d16971f93202c32"
     },
     {
-      "name": "func_0802EB58",
+      "name": "DrawAddedLawName",
       "rom_offset": 191320,
       "original_bytes": 204,
       "sha256": "269a767e9b1a8ae1bd4427da4c46a2bf325d6b5f8e4b388cb6e998a25625e267"
     },
     {
-      "name": "CoreFrontier_0002EC24",
+      "name": "LoadAddedLawName",
       "rom_offset": 191524,
       "original_bytes": 200,
       "sha256": "9cf801e3a38816f669555bbbf6b9a8f9565e5c415fd26c1659649dd9e73195df"
     },
     {
-      "name": "CoreFrontier_0002ECEC",
+      "name": "MarkLawsRemovedByCard",
       "rom_offset": 191724,
       "original_bytes": 156,
       "sha256": "225c48cf6733cc6ddd4efeca9e238368a90e105dc1c07d2eb300dd03ad74fdd8"
     },
     {
-      "name": "CoreFrontier_0002ED88",
+      "name": "ShowMarkedLawsRemoved",
       "rom_offset": 191880,
       "original_bytes": 368,
       "sha256": "d9d3485f283ea0f579c57bb7ecb08d1383f7fe7d816774ae975551d86f1dfa07"
     },
     {
-      "name": "CoreFrontier_0002EEF8",
+      "name": "RestoreMarkedLaws",
       "rom_offset": 192248,
       "original_bytes": 328,
       "sha256": "32c72d1416d9074677e222ac8a312d35ad64d77a77c3af90429d33bbedb9af6b"
     },
     {
-      "name": "CoreFrontier_0002F040",
+      "name": "UseLawCard",
       "rom_offset": 192576,
       "original_bytes": 192,
       "sha256": "21edda527c26d75fafb0eeff22e161b979d2e77ae618250098ff5f7f03349d9d"
     },
     {
-      "name": "CoreFrontier_0002F100",
+      "name": "DrawAddedLawRecommendation",
       "rom_offset": 192768,
       "original_bytes": 208,
       "sha256": "7ac58f0dc34ad4c6f43f903de60e924a2c75a5102a14d81c8befb4f08e8a21f7"
     },
     {
-      "name": "CoreFrontier_0002F1D0",
+      "name": "ClearAddedLawRecommendation",
       "rom_offset": 192976,
       "original_bytes": 132,
       "sha256": "1b2b4861d31a641acb5290c15bace44363547f110c202728ea79dd98185c7e7b"
     },
     {
-      "name": "IsolatedCore57_0002F254",
+      "name": "OpenLawHelpFrame",
       "rom_offset": 193108,
       "original_bytes": 18,
       "sha256": "d3b28077bc34dfd6ef885bc4f8bea2c957998e459e4ad686bf765c14eec2fd8b"
     },
     {
-      "name": "IsolatedCore57_0002F268",
+      "name": "CloseLawHelpFrame",
       "rom_offset": 193128,
       "original_bytes": 18,
       "sha256": "cb1756b48f60fa742206c18c57ab08e3b67626d81aee9c73b723afa36c8504b6"
     },
     {
-      "name": "CoreFrontier_0002F27C",
+      "name": "LoadLawWindowGraphics",
       "rom_offset": 193148,
       "original_bytes": 224,
       "sha256": "57d1b51fe9312ffba5febe64b61a42969f8b46118a6fa1a1c11cd979b111b1a3"
     },
     {
-      "name": "CoreFrontier_0002F35C",
+      "name": "DrawLawWindowCursor",
       "rom_offset": 193372,
       "original_bytes": 164,
       "sha256": "09f0e3166fd0c78984f61d73aba176cd709e9074b20aba6d32629f549f501266"
     },
     {
-      "name": "CoreFrontier_0002F400",
+      "name": "OpenBattleLawWindow",
       "rom_offset": 193536,
       "original_bytes": 244,
       "sha256": "9916ce79025cfd54643b0c3104084611dc62c5b2d42ab143e32619df60ed5d80"
     },
     {
-      "name": "CoreFrontier_0002F4F4",
+      "name": "CloseLawWindow",
       "rom_offset": 193780,
       "original_bytes": 108,
       "sha256": "eab9e85d34091877e65094c026105d4fdacda3d06be04357dcbb01a01b60f63a"
     },
     {
-      "name": "CoreFrontier_0002F560",
+      "name": "UpdateBattleLawWindow",
       "rom_offset": 193888,
       "original_bytes": 1540,
       "sha256": "3d97405ea5e14a05293e2c14a5f9aceab7c4d21436f6f6f45d0e77ec3bbca936"
     },
     {
-      "name": "Source52_0002FB64",
+      "name": "CanOpenLawWindow",
       "rom_offset": 195428,
       "original_bytes": 48,
       "sha256": "ccb691682b7be1f87f9eab039f7f03eed0e95c4e411ba9fd2f8a71d14411c2c3"
     },
     {
-      "name": "Source52_0002FB94",
+      "name": "OpenLawWindowBeforeBattle",
       "rom_offset": 195476,
       "original_bytes": 224,
       "sha256": "6181fd1d50acf61e87d22b5e4842c1057b65731e72f92792b3aa28c89c049fb1"
     },
     {
-      "name": "Source52_0002FC74",
+      "name": "UpdateLawWindowBeforeBattle",
       "rom_offset": 195700,
       "original_bytes": 784,
       "sha256": "1dd7125927c77947400ea3c489e4a7ee58ee8714bfa78563dc5a330d5cd58afe"
     },
     {
-      "name": "func_0802FF84",
+      "name": "GetSentence",
       "rom_offset": 196484,
       "original_bytes": 192,
       "sha256": "81b413c138fbbf71aa2174a9ebc1d67c2622f3af4624a4bd6ecb241ca32c1a69"
@@ -8463,7 +8463,7 @@
       "sha256": "13292e32d42b73b39164434c689927da757e9bb25660ea7190e82c87fb398cc2"
     },
     {
-      "name": "CoreRegion_00035E04",
+      "name": "UpdateLawSetAndDay",
       "rom_offset": 220676,
       "original_bytes": 392,
       "sha256": "0e2fe4c2ab7ddfe6a6f9785298f81b46963a0e1680a3be3e2353649b769853f2"
@@ -8793,37 +8793,37 @@
       "sha256": "db9c3cba43c372a5d9f0b8b9ac67695200d6175ddb9b2b16d4219e69f9783653"
     },
     {
-      "name": "CoreRegion_00038628",
+      "name": "TakeLawCard",
       "rom_offset": 230952,
       "original_bytes": 52,
       "sha256": "e77c7d2b0042a9b84d6438598e70a6653a6dc4ea82ef76611c7462bdd324b41a"
     },
     {
-      "name": "CoreRegion_0003865C",
+      "name": "ReplaceLawCardAt",
       "rom_offset": 231004,
       "original_bytes": 28,
       "sha256": "eae89e5a4f713ef059a04218385b479b82bcc8c6007986d6d61491c61ae70123"
     },
     {
-      "name": "CoreFrontier_00038678",
+      "name": "RemoveLawCardAt",
       "rom_offset": 231032,
       "original_bytes": 28,
       "sha256": "19c49eac819bd292fcf4f756abc9155dc6cc0e658a0fa5206dfa8974c3bc18d9"
     },
     {
-      "name": "CoreRegion_00038694",
+      "name": "RemoveLawCard",
       "rom_offset": 231060,
       "original_bytes": 52,
       "sha256": "0c6b47bbdf8d8ce32e92eafe45bbf620ced9c298e6f2eb72a7455ce8ea5c558f"
     },
     {
-      "name": "CoreRegion_000386C8",
+      "name": "RemoveLawCards",
       "rom_offset": 231112,
       "original_bytes": 60,
       "sha256": "0daf4e8e3d80ab288abb7a11eff81a402d133d441cebfc5a6ec9606d589f06d3"
     },
     {
-      "name": "CoreRegion_00038704",
+      "name": "CountLawCardsOfKind",
       "rom_offset": 231172,
       "original_bytes": 48,
       "sha256": "709bdd22fc34f93ad3134ed7a9aca095b00637429dc44eea4d733cf8d5f0c06e"
@@ -8943,7 +8943,7 @@
       "sha256": "26b3227d6616e48c08c8cebc7680339099655756c015f6a1db1db167b6245344"
     },
     {
-      "name": "CoreRegion_00039424",
+      "name": "UpdateLawListScreen",
       "rom_offset": 234532,
       "original_bytes": 2294,
       "sha256": "07f089cf6b6d1e96dfc900132b10ca17e09231f16cc34b71ef8dbb8a25670845"
@@ -10611,7 +10611,7 @@
       "sha256": "0f72d16df69c5d998dc2c80b41a537a42a09a8a81f8e2be0bd3e6458470a83fe"
     },
     {
-      "name": "SceneRegisteredRoot_00050F1C",
+      "name": "UpdateCardTraderScene",
       "rom_offset": 331548,
       "original_bytes": 300,
       "sha256": "6674a40f78da94566378babe2ba78dd519607e5414f2da70ebd6f0793e77644c"
@@ -10629,7 +10629,7 @@
       "sha256": "3c9a4952f907fe520b4bb331def1cfe8332c74fc7fee12c2311f9b635309f3fc"
     },
     {
-      "name": "SceneNestedTask_000510B0",
+      "name": "UpdateCardTraderMenu",
       "rom_offset": 331952,
       "original_bytes": 3232,
       "sha256": "5c6e59297934d6dcd1ca16427b9bf095f1554bff8af1e592f3815b9ab3da2201"
@@ -10641,7 +10641,7 @@
       "sha256": "7aa6a62c4077e9d997304b82fc15224afe9cf6b319647d17d177dac1df9364c1"
     },
     {
-      "name": "SceneNestedState_00051DB4",
+      "name": "UpdateCardTradeStart_Maybe",
       "rom_offset": 335284,
       "original_bytes": 1804,
       "sha256": "188de87274d5b94bc173f0a2e05602f793ee0ba1f77276f9b149daac7ffc6ca7"
@@ -10677,7 +10677,7 @@
       "sha256": "a139c0e554e952c9a2e8c82b0205f5d7a6a58b5311a26cad4f6a497e6e22af1a"
     },
     {
-      "name": "CoreClosure31_00052870",
+      "name": "UpdateCardTradeScreen",
       "rom_offset": 338032,
       "original_bytes": 2096,
       "sha256": "17566c70ba3a91800a46a77743949bbfd092886e9e4ab3aca2a0fbc427220745"
@@ -10851,19 +10851,19 @@
       "sha256": "6f723fbadb1105f1ea5fd51a9882ff583a1725851155b5c46e59d53ea9bb87ae"
     },
     {
-      "name": "SceneRegisteredRoot_000543EC",
+      "name": "UpdatePrisonScene",
       "rom_offset": 345068,
       "original_bytes": 304,
       "sha256": "ead6412ce2685fc3d0958edb6eb9bf1118a3d03ab7e0493589f5b376a9a51c4f"
     },
     {
-      "name": "SceneTaskDependency_0005451C",
+      "name": "ListBailCandidates",
       "rom_offset": 345372,
       "original_bytes": 128,
       "sha256": "d86d2a25445a362ca8594bc4110a4e70e3b0babb89efc3d5c646b1fb6c0bc6e3"
     },
     {
-      "name": "SceneTaskDependency_0005459C",
+      "name": "ListPardonCandidates",
       "rom_offset": 345500,
       "original_bytes": 160,
       "sha256": "a4b7692442bf9762f6a4cfd42103319e40df46dbc95d3395d836f23ed436621a"
@@ -10875,7 +10875,7 @@
       "sha256": "15deb8b47693fa51c8f310598983d98d50e34096a2444d85a73341ef67c9ca9e"
     },
     {
-      "name": "SceneNestedTask_00054664",
+      "name": "UpdatePrisonMenu",
       "rom_offset": 345700,
       "original_bytes": 1860,
       "sha256": "45271278d793a2b639c3f4183db8ff811d795e860c92dfcb86984bb33920cc48"
@@ -10887,7 +10887,7 @@
       "sha256": "e191c8d9009f9e775b7df3a92b8434ab21d57f2e3c1361a41a119550a1d35dc1"
     },
     {
-      "name": "SceneNestedState_00054E14",
+      "name": "UpdateBailScreen",
       "rom_offset": 347668,
       "original_bytes": 3620,
       "sha256": "940d82a7703f9cc839cfb1e05eda1f3fa9f16eab73cc9d8a930c6a161ada20fc"
@@ -10911,7 +10911,7 @@
       "sha256": "a237fdeced721f7dedadc22b41c9a3f2d099da4aa7fc6892c1d584687f7b5d03"
     },
     {
-      "name": "SceneNestedState_00055F10",
+      "name": "UpdatePardonScreen",
       "rom_offset": 352016,
       "original_bytes": 4552,
       "sha256": "43829b78be1130a1d59fe5ec21f5d1d246cb9d8a6e4d8b1978e037355c6ed2ea"
@@ -17847,7 +17847,7 @@
       "sha256": "e1ea0a6212c0da446369f17a5c30efebb6e8c3efc8bf7219fb4c0d5195629622"
     },
     {
-      "name": "CoreFrontier_000BB5C4",
+      "name": "CollectJudgePointAwards",
       "rom_offset": 767428,
       "original_bytes": 488,
       "sha256": "717e333fd58bf9665446ff244e0d9d283f250e2766e8ec7115e19b22bbf9c8c4"
@@ -19737,7 +19737,7 @@
       "sha256": "3697108f3d86b1eb3ce033958fe7b02c83ec43db4220821137312fea60c5cb6b"
     },
     {
-      "name": "CompactPendingHalfwordRecordsAndDispatch",
+      "name": "SortLawCards",
       "rom_offset": 832124,
       "original_bytes": 56,
       "sha256": "56fc72659f93b6362cc93d2309de6502a263d166e3831cde99d1c65d2bd04bc8"
@@ -19965,37 +19965,37 @@
       "sha256": "5c4045878b1b386c70a8bfa561788a54de48f504832a574663351f28c1be2519"
     },
     {
-      "name": "CoreConsumer_000CBF34",
+      "name": "RestockCardTrader",
       "rom_offset": 835380,
       "original_bytes": 424,
       "sha256": "27d925f2a0984c3fba8d4dad402ed5ee84830cb9139352669489142cd80f060c"
     },
     {
-      "name": "CoreConsumer_000CC0DC",
+      "name": "InitializeCardTraderLikes",
       "rom_offset": 835804,
       "original_bytes": 188,
       "sha256": "7de2a0decfdf53c37cd80935532b030d53e7d77dfcf7428768fd514622badc50"
     },
     {
-      "name": "CoreDependency29_000CC198",
+      "name": "RotateCardTraderLikes",
       "rom_offset": 835992,
       "original_bytes": 128,
       "sha256": "94a5815770d9905449e09fa21cee469963e9beb5071fdc2f433a3fc1f8e54015"
     },
     {
-      "name": "SceneTaskDependency_000CC218",
+      "name": "GetLawCardTradeValue",
       "rom_offset": 836120,
       "original_bytes": 156,
       "sha256": "f331b185735c07efe82a80278949f8c896745a26dd30f272d1fe3ffbced05425"
     },
     {
-      "name": "CompactPendingHalfwordRecords",
+      "name": "CompactLawCards",
       "rom_offset": 836276,
       "original_bytes": 76,
       "sha256": "2859691f1842c539ecd1e345ec5b62c2a4d3a65f811d5aeea86b9d66a26f6578"
     },
     {
-      "name": "CoreClosure31_000CC300",
+      "name": "CompactCardTraderStock",
       "rom_offset": 836352,
       "original_bytes": 72,
       "sha256": "b6e3fb6b4f8d341a2fd1b2cb8ff42dd46aa44aa62042936ee9f9a4887f961199"
@@ -20019,19 +20019,19 @@
       "sha256": "ddd60dc2ad22466dc64ae79fc25bdc48b045b204c07d7279082112191c110f2d"
     },
     {
-      "name": "SceneTaskDependency_000CC598",
+      "name": "GetPardonTerms",
       "rom_offset": 837016,
       "original_bytes": 196,
       "sha256": "c8793d71e51655470034a003c7fb0328bb457c207eb007775c1c65fcc1c69613"
     },
     {
-      "name": "ProcessSelectedPoolUnit",
+      "name": "ReleaseFromPrison",
       "rom_offset": 837212,
       "original_bytes": 148,
       "sha256": "2b5bde86cea08dc458e52aaf568cbce2ca802aeeeb11704c629d8e56914178e5"
     },
     {
-      "name": "SetSelectedPoolUnitState",
+      "name": "StartPardon",
       "rom_offset": 837360,
       "original_bytes": 152,
       "sha256": "67db27f64d6fe36b7fd938146e323ac83af5cb1b1e136647f4731294445825ca"
@@ -20091,25 +20091,25 @@
       "sha256": "02b91d8122fca84c5982edb0b1d7b464cc87b36195318e3bd19cd0482bccb7ba"
     },
     {
-      "name": "SceneTaskDependency_000CCA20",
+      "name": "GetLawCardGrade",
       "rom_offset": 838176,
       "original_bytes": 52,
       "sha256": "4d971cabd9c535c92dac4a3264594ee0e7de7475898554caed890a44dc187b40"
     },
     {
-      "name": "CountCollectionBytes",
+      "name": "CountCardTraderStock",
       "rom_offset": 838228,
       "original_bytes": 44,
       "sha256": "1cbe019696b64fd9f5790937c07ffaacb80551016ce36c379ba9718e28a6134a"
     },
     {
-      "name": "CountPendingHalfwordRecords",
+      "name": "CountLawCards",
       "rom_offset": 838272,
       "original_bytes": 44,
       "sha256": "19e682d2d44541437118cbbf12daa841f8623d583c25c22689840d13542848d1"
     },
     {
-      "name": "AddCollectionHalfword",
+      "name": "AddLawCard",
       "rom_offset": 838316,
       "original_bytes": 44,
       "sha256": "c521eab6706c3137063108b3290c484ab40ffc9665439486d87eb21e26d8ba96"
@@ -20133,13 +20133,13 @@
       "sha256": "24b3f930e0a02412c3087d19b4b35df326a3b40cbf7262e7b472ac22ecb2773c"
     },
     {
-      "name": "CalculateUnitByteAmount",
+      "name": "GetBailPrice",
       "rom_offset": 838764,
       "original_bytes": 52,
       "sha256": "41a14db352186926c8f2aedd31ea14c4511011ea18ab71cac9daa66f09bb3d47"
     },
     {
-      "name": "ProcessSelectedPoolUnits",
+      "name": "ReleaseServedPrisoners",
       "rom_offset": 838816,
       "original_bytes": 80,
       "sha256": "0e065dd89cf94f66f2bdc8bfdb5b607aa65cb00c5b973c550d6a946e96e57acc"
@@ -21207,7 +21207,7 @@
       "sha256": "8a1f2754379576cfbcd33c7dd4d33b382f1b35354f8de2aea0150b0f70effe49"
     },
     {
-      "name": "CoreFrontier_000D21A8",
+      "name": "PickRandomLawCard",
       "rom_offset": 860584,
       "original_bytes": 344,
       "sha256": "15bdcf4a445fe98764c51003b35e692975d9a936f67876cc12ba20f2a4a6a0ca"
@@ -21309,7 +21309,7 @@
       "sha256": "8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40"
     },
     {
-      "name": "CoreFrontier_000D2F0C",
+      "name": "GetSentenceBattles",
       "rom_offset": 864012,
       "original_bytes": 32,
       "sha256": "03e18af284c15075cd73eb3923a29a9e0e69c959d992a9b0ae4c113ba70a8b02"
@@ -28671,67 +28671,67 @@
       "sha256": "8ba1d156480360700a2859b0d24221da7215180b7ff00da654fcb5dc3c0cbfd9"
     },
     {
-      "name": "func_081288C8",
+      "name": "LoadSentenceScreenGraphics",
       "rom_offset": 1214664,
       "original_bytes": 160,
       "sha256": "9495c5f54f2ee41cb7a46d432fcc7a1c48b9f6c029190a84fa1c6670bcf7ad29"
     },
     {
-      "name": "CoreRegion_00128968",
+      "name": "DrawSentencedUnit",
       "rom_offset": 1214824,
       "original_bytes": 484,
       "sha256": "76d4720cd5914a7446267ef71b9083b7cbff321b8b70c3a73f5924006586ec56"
     },
     {
-      "name": "Remaining47_00128B4C",
+      "name": "StepSentenceTitle",
       "rom_offset": 1215308,
       "original_bytes": 240,
       "sha256": "89f2ef943f8a1d9b746de6a3b12cf67dd2be2c981f778db621bc3a9dc46cc7db"
     },
     {
-      "name": "CoreRegion_00128C3C",
+      "name": "ReduceUnitStat",
       "rom_offset": 1215548,
       "original_bytes": 514,
       "sha256": "be2a80f6e99d48319262c8305a89da1692d78b9e23303abb4b24b82ff3cf4fee"
     },
     {
-      "name": "CoreRegion_00128E40",
+      "name": "LoseRandomLawCards",
       "rom_offset": 1216064,
       "original_bytes": 160,
       "sha256": "41a7ee344d2fbc4d489b718aa01691b9893dfa307c8c047f7986019af2733fb8"
     },
     {
-      "name": "CoreRegion_00128EE0",
+      "name": "LoseCapturedMonster",
       "rom_offset": 1216224,
       "original_bytes": 228,
       "sha256": "2658472e1ac6a3e372c198345355406ac2e9ebac23a7b2a4ebf5fe24f71a2e3f"
     },
     {
-      "name": "CoreRegion_00128FC4",
+      "name": "CarryOutSentence",
       "rom_offset": 1216452,
       "original_bytes": 1240,
       "sha256": "b0ade7291376e4139b6ee6e11c6b93d7a7785fb4ce6b07c4ea34c574e18b2bf1"
     },
     {
-      "name": "CoreRegion_0012949C",
+      "name": "ShowSentenceResult",
       "rom_offset": 1217692,
       "original_bytes": 300,
       "sha256": "e3707091a676bdbbbc2239975224e4443134b4a8d3448d41fc62ed9af1caacc5"
     },
     {
-      "name": "CoreRegion_001295C8",
+      "name": "UpdateSentenceScreen",
       "rom_offset": 1217992,
       "original_bytes": 1992,
       "sha256": "ca9089a48e1d22f0fe93f40565dc43128c60fa5b1a4e61eda1ba43ef7e4eec8b"
     },
     {
-      "name": "CoreRegion_00129D90",
+      "name": "UpdateSentencedUnitPortrait",
       "rom_offset": 1219984,
       "original_bytes": 720,
       "sha256": "e494635bdbe579bd5b5e3baea97440f0967045a2df263f5bf24218f11f16a7cf"
     },
     {
-      "name": "Remaining38_0012A060",
+      "name": "StartSentenceScreen",
       "rom_offset": 1220704,
       "original_bytes": 36,
       "sha256": "85bb5a155443e358ba0ab52b7cac6028a82a74c3435d2cf3729d7efa7b77ad10"
@@ -30999,7 +30999,7 @@
       "sha256": "eafbb2a3866a9e8c8dfb8f47cc3895bbad8281fa6a2601cea9d8e7ab1ebdd7d7"
     },
     {
-      "name": "EffectCallback_00133598",
+      "name": "EffectChangeLaws",
       "rom_offset": 1258904,
       "original_bytes": 38,
       "sha256": "fb23781a2717301a091a9264a8d14306500879d96f0a66027e456aa4fe366033"
@@ -31053,13 +31053,13 @@
       "sha256": "cb6012446b886dc83269c32c4777132b2cd061dd1477c5c35954247ffb3456c2"
     },
     {
-      "name": "EffectCallback_00133758",
+      "name": "EffectRemoveYellowCard",
       "rom_offset": 1259352,
       "original_bytes": 154,
       "sha256": "2abddea69da52186fec246bc116bbaf8ddbf851809aca096eea58978135332ad"
     },
     {
-      "name": "EffectCallback_001337F4",
+      "name": "EffectGiveYellowCard",
       "rom_offset": 1259508,
       "original_bytes": 152,
       "sha256": "8703f1c1e7f521c117276d8f59eb264455a4bcd6c344dbf9e457eca28ff51254"
@@ -31257,37 +31257,37 @@
       "sha256": "a3b3760dd09c1e5a8b29ac215f8510055c8734b04f815cc169c8e696578248dc"
     },
     {
-      "name": "CoreFrontier_001343C8",
+      "name": "ActionMatchesLaw",
       "rom_offset": 1262536,
       "original_bytes": 1606,
       "sha256": "57fe221ccbbaea2eaaa1baa6e3266242bcc731786d7a81560332157eef8f2605"
     },
     {
-      "name": "CoreFrontier_00134A10",
+      "name": "GiveCard",
       "rom_offset": 1264144,
       "original_bytes": 236,
       "sha256": "7fd07524f1698a68d433700b49fdc1b9f68a5d24ce200f62540566dd8e14a0d3"
     },
     {
-      "name": "CoreFrontier_00134AFC",
+      "name": "GiveCardForAction",
       "rom_offset": 1264380,
       "original_bytes": 60,
       "sha256": "ee8f37f9f4db6ea7386ba31898eaca334f98206197f939efcb660fb41b262e1d"
     },
     {
-      "name": "CoreFrontier_00134B38",
+      "name": "GiveCardAtTurnEnd",
       "rom_offset": 1264440,
       "original_bytes": 36,
       "sha256": "7c5af7083c57a2bbb12419b0d6b4e325ef39b8415b7dff4724a967b8d0f3323e"
     },
     {
-      "name": "CoreFrontier_00134B5C",
+      "name": "KeepWorseViolation",
       "rom_offset": 1264476,
       "original_bytes": 44,
       "sha256": "4eb95a631664cb052b1d56399b0a3110c2a72f864c44a98ca2317d1aa67c4aa1"
     },
     {
-      "name": "CoreFrontier_00134B88",
+      "name": "JudgeAction",
       "rom_offset": 1264520,
       "original_bytes": 1616,
       "sha256": "8170000adb10fd5dbdb63ef7e3e69605abe553e420ec44ec23b1decd951e103f"
@@ -31299,37 +31299,37 @@
       "sha256": "8e88950f0c22c4bae3d5fdbcfd077de2f1447dad644a7eb8f17a1399da67d513"
     },
     {
-      "name": "CoreFrontier_0013522C",
+      "name": "FindFollowedRecommendation",
       "rom_offset": 1266220,
       "original_bytes": 160,
       "sha256": "154da0029a5ed4e8b45e072e160912da747388d89946b7827a72cdbca66a1dce"
     },
     {
-      "name": "CoreFrontier_001352CC",
+      "name": "ActionFollowsRecommendation",
       "rom_offset": 1266380,
       "original_bytes": 642,
       "sha256": "408a0640acf836bc19b0be9a7e32e84cb546a08bc79812241575f20ce9aa2267"
     },
     {
-      "name": "func_08135550",
+      "name": "GetCardForViolation",
       "rom_offset": 1267024,
       "original_bytes": 212,
       "sha256": "9bf65957510bee4e7fc774abb34db3363a0b076b15249325de1583e25a49fd08"
     },
     {
-      "name": "CoreFrontier_00135624",
+      "name": "BreaksTurnEndLaw",
       "rom_offset": 1267236,
       "original_bytes": 120,
       "sha256": "ad2465bbf100d20b50419d0fa35a3a83160200319dc0476a1cc5f9c2c36e5e9a"
     },
     {
-      "name": "CoreRegion30_0013569C",
+      "name": "PredictBrokenLaw",
       "rom_offset": 1267356,
       "original_bytes": 180,
       "sha256": "b740e12d8aa8daab183d276bace4e0f76113a1039ac32af4cbca852498b3152e"
     },
     {
-      "name": "func_08135750",
+      "name": "FindBrokenLaw",
       "rom_offset": 1267536,
       "original_bytes": 152,
       "sha256": "ae2b50667e8140f43eaf96924f590520d3a8173772f7d2218f5b7aa84f268c29"
@@ -33645,8 +33645,8 @@
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "8e9bd0eec1101cd46228515c1df2f77865c33d3e396905dc36d0e6f6e00a72bc",
-  "function_table_sha256": "0cc7bfde4d9ffe9ad9a81a058d473b200c78397f30c460f12a10f3a011cff7f8",
+  "module_set_sha256": "b1794dd50cf56bc52a063ea3598e0da46b2b6cb564c2d3ed123a0e2c9d7b710b",
+  "function_table_sha256": "07fae4ce7ae0261258f8be1c5f143db87a2a6f66346863ecb6809d0ea7bf77c1",
   "function_range_count": 5893,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

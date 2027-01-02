@@ -8,9 +8,9 @@
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x080680F8..0x0806810E: 22 bytes. */
-extern u32 func_080CCA80(void);
+extern u32 CountLawCards(void);
 
 u8 func_080680F8(void)
 {
-    return (u8)func_080CCA80() != 0;
+    return (u8)CountLawCards() != 0;
 }

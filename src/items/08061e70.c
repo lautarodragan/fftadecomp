@@ -25,12 +25,12 @@ extern Entry08061E70 g_state_02002B08[64];
 extern s32 func_080CA9E8(u16, u8);
 extern s32 func_080CA900(u16, u8);
 extern void func_080C9574(u16, u16);
-extern u8 func_08038694(u16);
-extern void func_080CCAAC(u16);
+extern u8 RemoveLawCard(u16);
+extern void AddLawCard(u16);
 extern void *func_08022840(u32);
 extern void func_08022854(u8 *);
 extern void func_080CB24C(void **);
-extern void func_080CB27C(u8 *);
+extern void SortLawCards(u8 *);
 
 /* 0x08061E70..0x08061F52: 226 bytes, 92 instructions. */
 void func_08061E70(u8 add)
@@ -66,9 +66,9 @@ void func_08061E70(u8 add)
             func_08022854(message);
             break;
         case 2:
-            func_08038694(remove_id);
+            RemoveLawCard(remove_id);
             message = func_08022840(98);
-            func_080CB27C(message);
+            SortLawCards(message);
             func_08022854(message);
             break;
         }
@@ -93,9 +93,9 @@ void func_08061E70(u8 add)
             func_08022854(message);
             break;
         case 2:
-            func_080CCAAC(add_id);
+            AddLawCard(add_id);
             message = func_08022840(98);
-            func_080CB27C(message);
+            SortLawCards(message);
             func_08022854(message);
             break;
         }

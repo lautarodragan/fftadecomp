@@ -1247,7 +1247,7 @@
     "0x3a8b58": "EffectCallback_00133518",
     "0x3a8b64": "NoUnitEffectSlot79",
     "0x3a8b70": "ApplyStatusAndThreeCountSlot80",
-    "0x3a8b7c": "ApplyRandomTwentyWayEvent",
+    "0x3a8b7c": "EffectChangeLaws",
     "0x3a8b88": "EffectCallback_001335C0",
     "0x3a8b94": "EffectCallback_001335EC",
     "0x3a8ba0": "EffectCallback_00133618",
@@ -1257,8 +1257,8 @@
     "0x3a8bd0": "EffectCallback_00133694",
     "0x3a8bdc": "EffectCallback_001336B8",
     "0x3a8be8": "EffectCallback_00133724",
-    "0x3a8bf4": "EffectCallback_00133758",
-    "0x3a8c00": "AttachRandomRecordAndIncrementByte103"
+    "0x3a8bf4": "EffectRemoveYellowCard",
+    "0x3a8c00": "EffectGiveYellowCard"
    }
   },
   {

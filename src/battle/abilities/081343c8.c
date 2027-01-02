@@ -1,17 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+/* 0x081343C8 ActionMatchesLaw */
+#include "laws/law.h"
+
 typedef signed short s16;
 typedef signed int s32;
 
-/* Definition records are 16 bytes at the observed caller. Only these fields
- * participate in this predicate; the remaining fields keep neutral names. */
-typedef struct AbilityRule {
-    u8 field_00[4];
-    u8 kind;
-    u8 parameters[7];
-    u8 field_0c[4];
-} AbilityRule;
 typedef struct BattleActionMemory {
     u8 field_0000[0x3c24];
     u32 flags;
@@ -20,7 +12,7 @@ typedef struct BattleActionMemory {
 } BattleActionMemory;
 extern BattleActionMemory gBattleActionMemory;
 extern const u8 gSimulatedStatusIds[21];
-extern const AbilityRule gSpecialTargetClassRule;
+extern const Law gSpecialTargetClassRule;
 extern void (*gCopyBytes)(void *, const void *, u32);
 extern int UnitField19IsZero(const u8 *);
 extern u8 UnitStateE8HasBit6(const u8 *);
@@ -34,7 +26,6 @@ extern u8 UnitField03InRange6To18(const u8 *);
 extern u8 *AllocateBattleMemory(u32);
 extern void FreeBattleMemory(void *);
 extern u8 EvaluateCopiedUnitStatus(u8 *, u8 *, u16, u16, s32, u8);
-typedef char AbilityRuleSize[(sizeof(AbilityRule)==16)?1:-1];
 typedef char ActionFlagsOffset[((u32)&((BattleActionMemory *)0)->flags==0x3c24)?1:-1];
 typedef char ActionAbilityOffset[((u32)&((BattleActionMemory *)0)->ability==0x3c2e)?1:-1];
 
@@ -47,14 +38,14 @@ static inline u8 TestRuleStatusBit(const u8 *bits, s32 bit)
     return (bits[byte_index] >> bit_index) & 1;
 }
 
-/* Seven alternatives share the rule kind. Most kinds accept on the first
- * matching parameter; kind 20 instead rejects a match and accepts exhaustion.
+/* Seven alternatives share the condition. Most conditions accept on the first
+ * matching parameter; LAW_CONDITION_NOT_ABILITY_SET instead rejects a match and accepts exhaustion.
  * Simulated effects run on fresh copies, retaining the original copy/free order.
- * signed_amount is s16, as its callers 0x0813522C and 0x08134B88 pass it
+ * amount is s16, as its callers 0x0813522C and 0x08134B88 pass it
  * sign-extended. */
-u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
-                         u8 action_flag, u8 phase, s16 signed_amount,
-                         const u8 *status_mask, const AbilityRule *rule)
+u8 ActionMatchesLaw(const u8 *actor, const u8 *target, u16 ability,
+                         u8 reaction, u8 at_turn_end, s16 amount,
+                         const u8 *statuses, const Law *law)
 {
     u8 alternative;
 
@@ -63,16 +54,16 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
     if (UnitStateE8HasBit6(actor))
         return 0;
     for (alternative = 0; alternative <= 6; ++alternative) {
-        switch (rule->kind) {
-        case 1:
-        case 20: {
+        switch (law->condition) {
+        case LAW_CONDITION_ABILITY_SET:
+        case LAW_CONDITION_NOT_ABILITY_SET: {
             u32 group;
-            if (phase)
+            if (at_turn_end)
                 return 0;
             if (!ability) {
                 group = 65535;
             } else {
-                if (!rule->parameters[alternative])
+                if (!law->parameters[alternative])
                     break;
                 ReadUnitField(actor, 4);
                 GetUnitProperty(actor, 12);
@@ -80,28 +71,28 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
                 if (!group)
                     group = 65535;
             }
-            if (group != rule->parameters[alternative])
+            if (group != law->parameters[alternative])
                 break;
-            if (rule->kind == 1)
+            if (law->condition == LAW_CONDITION_ABILITY_SET)
                 return 1;
             return 0;
         }
-        case 2:
-            if (phase)
+        case LAW_CONDITION_ELEMENT:
+            if (at_turn_end)
                 return 0;
             if (!ability)
                 break;
-            if (!rule->parameters[alternative])
+            if (!law->parameters[alternative])
                 break;
-            if (GetAbilityProperty(ability, 1) == rule->parameters[alternative])
+            if (GetAbilityProperty(ability, 1) == law->parameters[alternative])
                 return 1;
             break;
-        case 3:
-            if (phase)
+        case LAW_CONDITION_PROPERTY_12_TO_15:
+            if (at_turn_end)
                 return 0;
             if (!ability)
                 break;
-            switch (rule->parameters[alternative]) {
+            switch (law->parameters[alternative]) {
             case 1:
                 if (GetAbilityProperty(ability, 12))
                     return 1;
@@ -120,61 +111,61 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
                 break;
             }
             break;
-        case 4:
-            if (phase)
+        case LAW_CONDITION_GANGING_UP:
+            if (at_turn_end)
                 return 0;
-            if (action_flag)
+            if (reaction)
                 return 1;
             return 0;
-        case 5: {
+        case LAW_CONDITION_HP_AT_TURN_END: {
             u32 threshold;
-            if (!phase)
+            if (!at_turn_end)
                 return 0;
-            if (!rule->parameters[alternative])
+            if (!law->parameters[alternative])
                 break;
-            threshold = ReadUnitField(actor, 20) * rule->parameters[alternative] / 100;
+            threshold = ReadUnitField(actor, 20) * law->parameters[alternative] / 100;
             if (ReadUnitField(actor, 19) >= threshold)
                 return 1;
             return 0;
         }
-        case 6:
-            if (phase)
+        case LAW_CONDITION_COPYCAT:
+            if (at_turn_end)
                 return 0;
-            if (action_flag != ((gBattleActionMemory.flags >> 1) & 1))
+            if (reaction != ((gBattleActionMemory.flags >> 1) & 1))
                 return 0;
             if (ability == gBattleActionMemory.ability)
                 return 1;
             return 0;
-        case 7:
-            if (phase)
+        case LAW_CONDITION_FIGHT:
+            if (at_turn_end)
                 return 0;
-            if (action_flag)
+            if (reaction)
                 return 0;
             if (ability == 0)
                 return 1;
             return 0;
-        case 8:
-            if (phase)
+        case LAW_CONDITION_TARGET_AREA:
+            if (at_turn_end)
                 return 0;
             if (!ability)
                 return 0;
             if ((GetAbilityProperty(ability, 7) & ~64u) > 1)
                 return 1;
             return 0;
-        case 9:
-            if (phase)
+        case LAW_CONDITION_TARGET_ALL:
+            if (at_turn_end)
                 return 0;
             if (!ability)
                 return 0;
             if (GetAbilityProperty(ability, 7) & 64)
                 return 1;
             return 0;
-        case 10: {
+        case LAW_CONDITION_WEAPON: {
             u16 equipment[2];
             s32 equipment_count, index;
-            if (phase)
+            if (at_turn_end)
                 return 0;
-            if (!rule->parameters[alternative])
+            if (!law->parameters[alternative])
                 break;
             if (ability && !GetAbilityProperty(ability, 3))
                 break;
@@ -182,52 +173,52 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
             if (!equipment_count)
                 return 0;
             for (index = 0; index < equipment_count; ++index)
-                if (GetItemProperty(equipment[index], 3) == rule->parameters[alternative])
+                if (GetItemProperty(equipment[index], 3) == law->parameters[alternative])
                     return 1;
             break;
         }
-        case 11:
-            if (phase || signed_amount <= 0)
+        case LAW_CONDITION_DAMAGE_BELOW:
+            if (at_turn_end || amount <= 0)
                 return 0;
-            if (rule->parameters[alternative] > signed_amount)
+            if (law->parameters[alternative] > amount)
                 return 1;
             return 0;
-        case 12:
-            if (phase || signed_amount <= 0)
+        case LAW_CONDITION_DAMAGE_ABOVE:
+            if (at_turn_end || amount <= 0)
                 return 0;
-            if (rule->parameters[alternative] < signed_amount)
+            if (law->parameters[alternative] < amount)
                 return 1;
             return 0;
-        case 13:
-            if (phase || signed_amount >= 0)
+        case LAW_CONDITION_HEALING_BELOW:
+            if (at_turn_end || amount >= 0)
                 return 0;
-            if (rule->parameters[alternative] > -signed_amount)
+            if (law->parameters[alternative] > -amount)
                 return 1;
             return 0;
-        case 14:
-            if (phase || signed_amount >= 0)
+        case LAW_CONDITION_HEALING_ABOVE:
+            if (at_turn_end || amount >= 0)
                 return 0;
-            if (rule->parameters[alternative] < -signed_amount)
+            if (law->parameters[alternative] < -amount)
                 return 1;
             return 0;
-        case 15: {
+        case LAW_CONDITION_STATUS: {
             u16 equipment[2];
             u32 status_index;
             u8 status_found;
             u8 result;
             u8 *actor_copy, *target_copy;
 
-            if (phase || !ability)
+            if (at_turn_end || !ability)
                 return 0;
-            if (!rule->parameters[alternative])
+            if (!law->parameters[alternative])
                 break;
             status_found = 0;
             for (status_index = 0; status_index <= 20; ++status_index)
-                status_found |= gSimulatedStatusIds[status_index] == rule->parameters[alternative];
+                status_found |= gSimulatedStatusIds[status_index] == law->parameters[alternative];
             if (status_found && actor == target)
                 break;
-            if (status_mask) {
-                if (TestRuleStatusBit(status_mask, rule->parameters[alternative]))
+            if (statuses) {
+                if (TestRuleStatusBit(statuses, law->parameters[alternative]))
                     return 1;
                 break;
             }
@@ -238,24 +229,24 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
             gCopyBytes(actor_copy, actor, 264);
             gCopyBytes(target_copy, target, 264);
             result = EvaluateCopiedUnitStatus(actor_copy, target_copy, ability,
-                        equipment[0], rule->parameters[alternative], 0);
+                        equipment[0], law->parameters[alternative], 0);
             FreeBattleMemory(target_copy);
             FreeBattleMemory(actor_copy);
             if (result)
                 return 1;
             break;
         }
-        case 16: {
+        case LAW_CONDITION_ANY_STATUS: {
             u16 equipment[2];
             u32 status_index, simulation_index;
             u8 result;
             u8 *actor_copy, *target_copy;
 
-            if (phase || !ability)
+            if (at_turn_end || !ability)
                 return 0;
-            if (status_mask) {
+            if (statuses) {
                 for (status_index = 0; status_index <= 20; ++status_index) {
-                    if (TestRuleStatusBit(status_mask, gSimulatedStatusIds[status_index]))
+                    if (TestRuleStatusBit(statuses, gSimulatedStatusIds[status_index]))
                         return 1;
                 }
                 return 0;
@@ -278,18 +269,18 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
                 return 1;
             return 0;
         }
-        case 17: {
+        case LAW_CONDITION_TARGET_RACE: {
             u8 target_class;
-            if (phase || actor == target || signed_amount < 0)
+            if (at_turn_end || actor == target || amount < 0)
                 return 0;
             if (ability && !GetAbilityProperty(ability, 16))
                 return 0;
-            if (rule == &gSpecialTargetClassRule) {
+            if (law == &gSpecialTargetClassRule) {
                 if (UnitField03InRange6To18(target))
                     return 1;
                 return 0;
             }
-            if (!rule->parameters[alternative])
+            if (!law->parameters[alternative])
                 break;
             target_class = ReadUnitField(target, 3);
             switch (ReadUnitField(target, 1)) {
@@ -298,17 +289,17 @@ u8 CoreFrontier_001343C8(const u8 *actor, const u8 *target, u16 ability,
             case 9: case 10: target_class = 3; break;
             case 12: target_class = 4; break;
             }
-            if (target_class == rule->parameters[alternative])
+            if (target_class == law->parameters[alternative])
                 return 1;
             break;
         }
         case 19:
-            if (phase)
+            if (at_turn_end)
                 return 0;
             break;
         }
     }
-    if (rule->kind == 20)
+    if (law->condition == 20)
         return 1;
     return 0;
 }

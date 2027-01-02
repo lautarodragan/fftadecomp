@@ -3,8 +3,8 @@
 /* Complete [0x08054E14, 0x08055C38): 3620 bytes, 910 instructions,
  * including the 256-entry jump table at 0x08054E38 and the literal pools.
  * A task callback (registered through func_08006ADC at 0x08054CCC) that runs
- * the unit list menu: pick a unit, quote its cost (func_080CCC6C), confirm,
- * pay from the money word at 0x02001F64 and apply func_080CC65C.  The case
+ * the unit list menu: pick a unit, quote its cost (GetBailPrice), confirm,
+ * pay from the money word at 0x02001F64 and apply ReleaseFromPrison.  The case
  * bodies reach the shared `*state = r0` store (0x08055C0E) and the exit
  * (0x08055C10) through agbcc's long same-function BL jumps. */
 
@@ -127,7 +127,7 @@ extern void func_08029D20(void *control, u8 mode);
 extern u8 func_08029D2C(void *control);
 extern void func_08029CD8(void *control, u8 first, u8 second);
 extern void func_0802995C(void *control);
-extern u8 func_0805451C(void);
+extern u8 ListBailCandidates(void);
 extern void func_0802B53C(void *message, u8 enabled);
 extern u8 func_0802B548(void *message);
 extern void func_0802B554(void *message, u8 id);
@@ -140,7 +140,7 @@ extern void func_0802A290(Window *window, u8 appearance);
 extern void func_08016234(Window *window);
 extern void func_08055C38(u8 position, u8 direction);
 extern void func_0805463C(const Update *update);
-extern void func_08054664(u8 index, u8 *state);
+extern void UpdatePrisonMenu(u8 index, u8 *state);
 extern void func_08055DC4(void);
 extern void func_0802B460(void *grid, u8 x, u8 y);
 extern void func_0802B2E8(void *tilemap, u8 x, u8 y, u8 width, u8 height);
@@ -155,8 +155,8 @@ extern void func_080581AC(Window *window, void (*changed)(void), void *context,
                           u8 visible_count, const Action *actions,
                           u8 action_count);
 extern void func_080583FC(Controls *arrows, Controls *cursor);
-extern u32 func_080CCC6C(Unit *unit);
-extern void func_080CC65C(Unit *unit);
+extern u32 GetBailPrice(Unit *unit);
+extern void ReleaseFromPrison(Unit *unit);
 extern s8 func_08013380(void);
 extern void func_08029F18(u32 offset, void *window, u16 *buffer, u16 x, u16 y);
 extern void *func_081443FC(void *destination, const void *source, u32 size);
@@ -176,7 +176,7 @@ extern void func_08022E90(u16 duration, u8 mode);
  * 0x2050 to the unit array base and 0x08055746 stores at [base, #8]. */
 #define SELECTION (&g_state_02000000.selection)
 
-void func_08054E14(u8 index, u8 *state)
+void UpdateBailScreen(u8 index, u8 *state)
 {
     u8 moved;
     u8 row;
@@ -187,7 +187,7 @@ void func_08054E14(u8 index, u8 *state)
     switch (*state) {
     case 0:
         func_08029D20(data_0200F428->control, 4);
-        data_0200F428->count = func_0805451C();
+        data_0200F428->count = ListBailCandidates();
         if (data_0200F428->count == 0) {
             *state = 1;
         } else {
@@ -327,7 +327,7 @@ void func_08054E14(u8 index, u8 *state)
             *state = 255;
         break;
     case 255:
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)func_08054664);
+        func_08006ADC(&data_0200F428->tasks, 0, (u32)UpdatePrisonMenu);
         data_0200F428->task_state = 20;
         break;
     case 100:
@@ -338,7 +338,7 @@ void func_08054E14(u8 index, u8 *state)
         func_0802B53C(data_0200F428->message, 1);
         func_0802B554(data_0200F428->message, 0x5E);
         func_0802B2E8(data_030008B0, 0x1A, 2, 3, 2);
-        data_0200F428->cost = func_080CCC6C(
+        data_0200F428->cost = GetBailPrice(
             &g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]]);
         SELECTION->cost = data_0200F428->cost;
         *state = 102;
@@ -356,9 +356,9 @@ void func_08054E14(u8 index, u8 *state)
             g_state_02000000.money -= data_0200F428->cost;
             func_08029F18(0, data_030008B0, 0, 0x14, 0x11);
             func_08029CD8(data_0200F428->control, 0x18, 1);
-            func_080CC65C(
+            ReleaseFromPrison(
                 &g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]]);
-            data_0200F428->count = func_0805451C();
+            data_0200F428->count = ListBailCandidates();
             func_0802B554(data_0200F428->message, 0x60);
             *state = 104;
         } else if (func_08013380() == 1) {

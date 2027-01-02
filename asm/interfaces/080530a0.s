@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global func_080CC218
-.thumb_set func_080CC218, 0x080cc219
+.global GetLawCardTradeValue
+.thumb_set GetLawCardTradeValue, 0x080cc219

@@ -7,7 +7,7 @@ void DispatchInventoryRequestControllers(void)
     case 1: RunRequest43468(0); break;
     case 3: RunInventorySelection(0); break;
     case 4: RunRequest3BAE8(0); break;
-    case 5: RunRequest39424(0); break;
+    case 5: UpdateLawListScreen(0); break;
     case 6: RunRequest3A07C(0); break;
     case 7: RunRemovalStaging(0); break;
     case 8: RunInventoryProgression(0); break;

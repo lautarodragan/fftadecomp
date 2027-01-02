@@ -81,7 +81,7 @@ extern void func_08141540(u16 sound);
 extern void func_08029E48(void *graphics, void *source, const u16 *scratch,
                           s16 column, s16 row, u8 enabled);
 extern void func_08000D90(u32 handle);
-extern void func_08055F10(u8 index, u8 *state);
+extern void UpdatePardonScreen(u8 index, u8 *state);
 
 /* Complete target: [0x08057578, 0x08057B90), 1560 bytes, 599 instructions. */
 void func_08057578(u8 index, u8 *state)
@@ -204,7 +204,7 @@ void func_08057578(u8 index, u8 *state)
             *state = 0xFF;
         break;
     case 0xFF:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_08055F10);
+        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdatePardonScreen);
         break;
     }
 }

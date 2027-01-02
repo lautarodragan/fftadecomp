@@ -61,7 +61,7 @@ extern State *data_0200F428;
 extern Graphics data_030008B0;
 extern u8 data_0600C000[];
 extern void func_0814186C(const void *source, void *dest, u32 control);
-extern u8 func_0805459C(void);
+extern u8 ListPardonCandidates(void);
 extern void func_08016210(void *window, const void *content, u16 first, u16 second);
 extern void func_08057CDC(List *list, void *text, u8 entry, u8 row, u8 mode);
 extern void func_08057E24(List *list, const u8 *entries, u8 mode);
@@ -89,7 +89,7 @@ void SceneTaskDependency_000570D8(u8 position, u8 direction)
     u16 row;
     u16 entry;
 
-    data_0200F428->count = func_0805459C();
+    data_0200F428->count = ListPardonCandidates();
     list = &data_0200F428->window.list;
     fill = 0;
     func_0814186C(&fill, list->source,

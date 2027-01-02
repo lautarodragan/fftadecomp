@@ -40,5 +40,5 @@ void InitializeSceneProgress(u32 retain_existing)
     ResetRegionRecords();
     ClearMissionWorkingRecords();
     ResetMissionRecordMode();
-    RefreshProgressionState();
+    UpdateLawSetAndDay();
 }

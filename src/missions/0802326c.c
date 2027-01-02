@@ -8,7 +8,7 @@ extern const struct Definition gDefinitions[];
 extern const u8 *const gTexts[];
 extern void InitializeSceneRequests(u32),InitializeSceneObjects(u32),ReleaseSceneObjects(void),ReleaseSceneRequests(void),SetSceneRequest(u8);
 extern u8 ReadSceneRequest(void);
-extern u32 HandleSceneRequest(u8),AdvanceModal(void),AdvanceScene17(void),AdvanceScene18(void),AdvanceScene19(void),AdvanceScene20(void),AdvanceScene21(void);
+extern u32 HandleSceneRequest(u8),AdvanceModal(void),AdvanceScene17(void),AdvanceScene18(void),AdvanceScene19(void),StepBattleLawWindow(void),AdvanceScene21(void);
 
 void AdvanceSceneRequestOwner(void *unused,u8 *state)
 {
@@ -58,7 +58,7 @@ void AdvanceSceneRequestOwner(void *unused,u8 *state)
     case 17:*state=AdvanceScene17();break;
     case 18:*state=AdvanceScene18();break;
     case 19:*state=AdvanceScene19();break;
-    case 20:*state=AdvanceScene20();break;
+    case 20:*state=StepBattleLawWindow();break;
     case 21:*state=AdvanceScene21();break;
     }
 }

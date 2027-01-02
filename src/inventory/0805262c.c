@@ -54,7 +54,7 @@ typedef struct {
 } ValueState;
 
 extern ValueState g_state_02000000;
-extern u32 func_080CCA54(void);
+extern u32 CountCardTraderStock(void);
 extern void func_0814186C(const void *, void *, u32);
 extern void func_08016210(void *, const void *, u16, u16);
 extern void func_08054314(MenuList *list, u8 *buffer, u8 row, u8 value, u32 mode);
@@ -85,7 +85,7 @@ void func_0805262C(u16 position, u16 row)
     *source = 0;
     func_0814186C(source, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
-    data_0200F428->count = func_080CCA54();
+    data_0200F428->count = CountCardTraderStock();
     state = data_0200F428;
     window = state->window;
     resource = (u8 *)state + 0xD64;
@@ -93,7 +93,7 @@ void func_0805262C(u16 position, u16 row)
                   (s32)((u32)data_0600B400 - (u32)data_030008B0.tiles) / 32,
                   state->count);
     list->position = position;
-    count = (u8)func_080CCA54() <= 7 ? (u8)func_080CCA54() : 7;
+    count = (u8)CountCardTraderStock() <= 7 ? (u8)CountCardTraderStock() : 7;
     for (i = 0, item = (u8)list->position; i < count; i++, item++) {
         func_08054314(list, data_0200F428->buffer, i,
                       g_state_02000000.values[item], 0);

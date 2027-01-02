@@ -111,7 +111,7 @@ extern const u16 data_0852A212[];
 extern const u8 data_08422764[];
 extern const u8 data_0841CE18[];
 
-extern u8 func_080CCA80(void);
+extern u8 CountLawCards(void);
 extern u8 func_0802B548(void *window);
 extern void func_0802B53C(void *window, u8 mode);
 extern void func_0802B554(void *window, u8 message);
@@ -127,7 +127,7 @@ extern void func_08053BE0(TotalWindow *window, u8 *buffer, u16 tile,
 extern void func_0802A424(u8 x, u8 y, u8 width, u8 height);
 extern u8 func_08017180(void *window);
 extern void func_080539B4(InfoWindow *window, u8 *text_state, u16 item);
-extern u8 func_080CC218(u16 item);
+extern u8 GetLawCardTradeValue(u16 item);
 extern void func_08053B34(InfoWindow *window, u8 *text_state, u8 quantity);
 extern void func_080535BC(void);
 extern void func_08053568(u8 *count, u8 *total);
@@ -159,14 +159,14 @@ extern void func_08016234(void *window);
 extern s8 func_08013380(void);
 extern void func_08141570(s32 player, u16 sound);
 extern void func_08051048(void);
-extern void func_080CC2B4(void);
-extern void func_080CCAAC(u16 item);
-extern void func_080CC300(void);
+extern void CompactLawCards(void);
+extern void AddLawCard(u16 item);
+extern void CompactCardTraderStock(void);
 extern void func_0802A290(void *window, u8 close);
 extern u16 func_08011860(void);
-extern void func_08051DB4(u8 index, u8 *state);
+extern void UpdateCardTradeStart_Maybe(u8 index, u8 *state);
 
-void func_08052870(u8 index, u8 *state)
+void UpdateCardTradeScreen(u8 index, u8 *state)
 {
     u8 count;
     u8 total;
@@ -175,7 +175,7 @@ void func_08052870(u8 index, u8 *state)
 
     switch (*state) {
     case 0:
-        if (func_080CCA80() == 0) {
+        if (CountLawCards() == 0) {
             func_0802B53C(data_0200F428->message, 1);
             func_0802B554(data_0200F428->message, 0x70);
             *state = 1;
@@ -210,7 +210,7 @@ void func_08052870(u8 index, u8 *state)
                           g_state_02000000.item_types[data_0200F428->item_index]);
             func_08053B34(&data_0200F428->quantity,
                           data_0200F428->text_state,
-                          func_080CC218(g_state_02000000.item_types[data_0200F428->item_index]));
+                          GetLawCardTradeValue(g_state_02000000.item_types[data_0200F428->item_index]));
             func_080535BC();
             func_08053568(&count, &total);
             func_08053C74(&data_0200F428->totals, data_0200F428->text_state,
@@ -346,10 +346,10 @@ void func_08052870(u8 index, u8 *state)
             if (func_08013380() == 0) {
                 func_08141570(1, 0x88);
                 func_08051048();
-                func_080CC2B4();
-                func_080CCAAC(g_state_02000000.item_types[data_0200F428->item_index]);
+                CompactLawCards();
+                AddLawCard(g_state_02000000.item_types[data_0200F428->item_index]);
                 g_state_02000000.item_types[data_0200F428->item_index] = 0;
-                func_080CC300();
+                CompactCardTraderStock();
                 func_0802B53C(data_0200F428->message, 4);
                 func_0802B554(data_0200F428->message, 0x72);
                 *state = 104;
@@ -394,7 +394,7 @@ void func_08052870(u8 index, u8 *state)
         }
         break;
     case 255:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_08051DB4);
+        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdateCardTradeStart_Maybe);
         break;
     }
 }

@@ -10,8 +10,8 @@
 .thumb_set func_08051048, 0x08051049
 .global func_08051084
 .thumb_set func_08051084, 0x08051085
-.global func_08051DB4
-.thumb_set func_08051DB4, 0x08051db5
+.global UpdateCardTradeStart_Maybe
+.thumb_set UpdateCardTradeStart_Maybe, 0x08051db5
 .global func_080530A0
 .thumb_set func_080530A0, 0x080530a1
 .global func_08053348
@@ -22,9 +22,7 @@
 .thumb_set func_08053AA0, 0x08053aa1
 .global func_08053BE0
 .thumb_set func_08053BE0, 0x08053be1
-.global func_080CC218
-.thumb_set func_080CC218, 0x080cc219
-.global func_080CC2B4
-.thumb_set func_080CC2B4, 0x080cc2b5
-.global func_080CC300
-.thumb_set func_080CC300, 0x080cc301
+.global GetLawCardTradeValue
+.thumb_set GetLawCardTradeValue, 0x080cc219
+.global CompactCardTraderStock
+.thumb_set CompactCardTraderStock, 0x080cc301

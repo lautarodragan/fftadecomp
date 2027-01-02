@@ -100,10 +100,10 @@ extern void func_080359E4(u32 index, u32 mode);
 extern void func_08019A8C(void *buffer, u16 text, void *a2, void *a3);
 extern void func_08013428(s32 offset);
 extern u16 func_08038524(u16 id, u16 value);
-extern u16 func_0803865C(u16 id, u16 value);
+extern u16 ReplaceLawCardAt(u16 id, u16 value);
 extern void func_0804AD44(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 extern void func_0804AA20(u32 count);
-extern void func_080CB27C(void *buffer);
+extern void SortLawCards(void *buffer);
 extern void func_0803578C(void);
 
 /* Complete target: [0x0804AFE0, 0x0804B7E6), 2054 bytes, 773 instructions. */
@@ -244,7 +244,7 @@ void func_0804AFE0(s32 index)
                                  g_state_03002810->region.slots[index + 1].value);
             else if (g_state_03002810->region.slots[index + 1].kind == 2)
                 g_state_03002810->choices[g_state_03002810->region.tail.cursor].id =
-                    func_0803865C(g_state_03002810->choices[g_state_03002810->region.tail.cursor].id,
+                    ReplaceLawCardAt(g_state_03002810->choices[g_state_03002810->region.tail.cursor].id,
                                  g_state_03002810->region.slots[index + 1].value);
         }
         else
@@ -335,7 +335,7 @@ void func_0804AFE0(s32 index)
         func_08011860();
         if (data_030009E0[data_0201F537].active == 0)
         {
-            func_080CB27C(data_02003CB0);
+            SortLawCards(data_02003CB0);
             g_state_03002810->region.slots[index].stage = 0xFF;
         }
         break;

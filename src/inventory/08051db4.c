@@ -96,7 +96,7 @@ extern const u16 data_0852A212[];
 extern u8 func_0802B548(void *window);
 extern void func_0802B53C(void *window, u8 mode);
 extern void func_0802B554(void *window, u8 message);
-extern u8 func_080CCA54(void);
+extern u8 CountCardTraderStock(void);
 extern void func_0802A1FC(void *window, u8 x, u8 y, u8 width, u8 height,
                           u16 tile, u8 enabled);
 extern void func_0802B368(void *window, u8 *text, u8 first, u8 second);
@@ -105,8 +105,8 @@ extern void func_08053714(DetailWindow *window, u8 *buffer, u16 tile,
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern u8 func_08017180(void *window);
 extern void func_0805262C(u16 scroll, u16 row);
-extern u8 func_080CC218(u16 entry);
-extern u8 func_080CCA20(u16 entry);
+extern u8 GetLawCardTradeValue(u16 entry);
+extern u8 GetLawCardGrade(u16 entry);
 extern void func_080537A8(DetailWindow *window, u8 *text_state, u8 first,
                           u8 second, u8 rebuild);
 extern void func_08051084(TransitionRequest *request);
@@ -128,13 +128,13 @@ extern void func_080524E8(void);
 extern void func_08016234(void *window);
 extern void func_0802A290(void *window, u8 close);
 extern u16 func_08011860(void);
-extern void func_08052870(u8 index, u8 *state);
-extern void func_080510B0(u8 index, u8 *state);
+extern void UpdateCardTradeScreen(u8 index, u8 *state);
+extern void UpdateCardTraderMenu(u8 index, u8 *state);
 
 /* plausible: LCD display control; 0x0805242A clears its window 1 enable. */
 #define REG_DISPCNT (*(volatile u16 *)0x04000000)
 
-void func_08051DB4(u8 index, u8 *state)
+void UpdateCardTradeStart_Maybe(u8 index, u8 *state)
 {
     u8 changed;
     s8 item;
@@ -145,7 +145,7 @@ void func_08051DB4(u8 index, u8 *state)
             func_0802B53C(data_0200F428->message, 1);
         else
             func_0802B53C(data_0200F428->message, 4);
-        if (func_080CCA54() == 0) {
+        if (CountCardTraderStock() == 0) {
             func_0802B554(data_0200F428->message, 0x6F);
             *state = 1;
         } else {
@@ -175,8 +175,8 @@ void func_08051DB4(u8 index, u8 *state)
             func_08017180(&data_0200F428->detail)) {
             func_0805262C(0, 0);
             func_080537A8(&data_0200F428->detail, data_0200F428->text_state,
-                          func_080CC218(g_state_02000000.values[data_0200F428->selected]),
-                          func_080CCA20(g_state_02000000.values[data_0200F428->selected]),
+                          GetLawCardTradeValue(g_state_02000000.values[data_0200F428->selected]),
+                          GetLawCardGrade(g_state_02000000.values[data_0200F428->selected]),
                           1);
             data_0200F428->deferred.count = 2;
             data_0200F428->deferred.handler = func_08051084;
@@ -235,8 +235,8 @@ void func_08051DB4(u8 index, u8 *state)
                         func_08017B68(&data_0200F428->menu.list, controls->row);
                 }
                 func_080537A8(&data_0200F428->detail, data_0200F428->text_state,
-                              func_080CC218(g_state_02000000.values[data_0200F428->selected]),
-                              func_080CCA20(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardTradeValue(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardGrade(g_state_02000000.values[data_0200F428->selected]),
                               0);
             }
         } else if ((data_03000000.held & 0x200) &&
@@ -278,8 +278,8 @@ void func_08051DB4(u8 index, u8 *state)
                         func_08017B68(&data_0200F428->menu.list, controls->row);
                 }
                 func_080537A8(&data_0200F428->detail, data_0200F428->text_state,
-                              func_080CC218(g_state_02000000.values[data_0200F428->selected]),
-                              func_080CCA20(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardTradeValue(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardGrade(g_state_02000000.values[data_0200F428->selected]),
                               0);
             }
         } else {
@@ -300,8 +300,8 @@ void func_08051DB4(u8 index, u8 *state)
                 func_0802B108(&data_0200F428->menu.list);
                 data_0200F428->selected = item;
                 func_080537A8(&data_0200F428->detail, data_0200F428->text_state,
-                              func_080CC218(g_state_02000000.values[data_0200F428->selected]),
-                              func_080CCA20(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardTradeValue(g_state_02000000.values[data_0200F428->selected]),
+                              GetLawCardGrade(g_state_02000000.values[data_0200F428->selected]),
                               0);
             }
         }
@@ -326,10 +326,10 @@ void func_08051DB4(u8 index, u8 *state)
         }
         break;
     case 254:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_08052870);
+        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdateCardTradeScreen);
         break;
     case 255:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_080510B0);
+        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdateCardTraderMenu);
         data_0200F428->handler_flags[0] = 20;
         break;
     }

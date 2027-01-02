@@ -29,8 +29,8 @@ enum SelectedUnitCallbackAddress {
 };
 
 /* Shared task frame: selected-unit processing and its notification/choice continuation. */
-void StepSelectedUnitProcessingInterface(void *unused, u8 *state) __asm__("SceneNestedTask_00054664");
-void StepSelectedUnitProcessingInterface(void *unused, u8 *state)
+void UpdatePrisonMenu(void *unused, u8 *state);
+void UpdatePrisonMenu(void *unused, u8 *state)
 {
     u8 tiles[512], palette[512];
     u8 phase = *state;
@@ -78,7 +78,7 @@ void StepSelectedUnitProcessingInterface(void *unused, u8 *state)
         if (BYTE(0x2db0)<=19) ++BYTE(0x2db0);
         /* A requires the minimum display delay; B bypasses it. */
         if (!((gKeys.pressed&1) && BYTE(0x2db0)>19) && !(gKeys.pressed&2)) break;
-        NSetWindowVisible(AT(0x1490),1); NProcessSelectedPoolUnits(); *state=UNIT_POOL_WAIT_NOTICE_CLOSE; break;
+        NSetWindowVisible(AT(0x1490),1); ReleaseServedPrisoners(); *state=UNIT_POOL_WAIT_NOTICE_CLOSE; break;
     }
     case UNIT_POOL_WAIT_NOTICE_CLOSE:
         if (!NWindowReady(AT(0x1490))) break;

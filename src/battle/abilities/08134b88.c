@@ -1,9 +1,9 @@
-/* CoreFrontier_00134B88 (0x08134B88, 1,616 bytes): plain C, no asm, no
+/* JudgeAction (0x08134B88, 1,616 bytes): plain C, no asm, no
  * register pins, exact with agbcc -O2 -mthumb-interwork.
- * Three passes over the action list pick the best ability rule candidate:
+ * Three passes over the action list pick the best violation:
  * kind-2 actions first, then the first action's rows (ability 0/223, with
  * an optional second action for the same actor), then every matching
- * action's rows. Levers, all plain C: FindAcceptedRule keeps its result in
+ * action's rows. Levers, all plain C: FindBrokenLawInline keeps its result in
  * a local with one return (the original's r0 join copied into r7); the
  * accumulated amount goes through an int temporary so the (s16) extension
  * survives; `status` is an int so the bit test stays an arithmetic shift;
@@ -12,11 +12,11 @@
  * known-zero register CSE picks; GCSE numbers the loop-increment copies in
  * hash-bucket order, (13773 + regno) mod table size, and the low regno of
  * the pass-1 index puts its copy between pass 2's and pass 3's as in the
- * original's sp+92..104); RuleType reads the rule through a pointer local:
- * its gRules load then sits next to the use, the movable loop.c combines
+ * original's sp+92..104); RedCardRuleOf reads the rule through a pointer local:
+ * its gLaws load then sits next to the use, the movable loop.c combines
  * with the search loop's load has lifetime 2 and stays in the action loop
  * instead of becoming a spilled function-wide pseudo, so the reload
- * registers rotate as in the original; RulePriority keeps the rule type and
+ * registers rotate as in the original; CardForViolation keeps the rule type and
  * the status byte in one local, so once the status byte is loaded cse2
  * no longer knows a register equal to 1 for the bit test and the AND gets
  * its own `movs r1, #1`. Pass 1 reads the first row's flags through the
@@ -30,21 +30,18 @@
  * in the original. A plain `row = first` is canonicalised back (26 off);
  * the zero term without the loop is undone by regmove (26 off).
  * Prototypes follow the callee definitions in the tree; the ability is a
- * u16 throughout (AcceptAbilityRule takes u16/u8/u8/s16 as in 0x0813522C's
+ * u16 throughout (ActionMatchesLaw takes u16/u8/u8/s16 as in 0x0813522C's
  * view, and a u32 ability would be truncated at each call). */
 #ifndef ACTION_RULE_SELECTION_INTERFACES_H
 #define ACTION_RULE_SELECTION_INTERFACES_H
-typedef unsigned char u8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32;
-struct Unit;
-struct UnitNode { struct Unit *unit; };
+#include "game/state.h"
+
+typedef signed short s16;
+struct UnitNode { Unit *unit; };
 struct Action { struct UnitNode *node; u16 flags; u8 unknown6[3]; u8 kind; u8 unknown10[6]; u16 ability; };
 struct TargetRow { struct UnitNode *node; u8 unknown4[8]; u16 flags; u8 unknown14[6]; u8 states[8]; u16 unknown28; u16 amount; u8 unknown32[12]; };
-struct Candidate { u8 priority, rule_index; u16 unknown2; struct TargetRow *row; struct Unit *actor; u16 amount, unknown14; };
-struct Rule { u8 data[12]; u8 priority_type; u8 unknown13[3]; };
-struct RuleState { u8 unknown0[0x3c33]; u8 count; u16 rules[0]; };
-struct EffectState { struct Unit *actor, *target; u8 unknown8[30]; u16 flags; u8 unknown40[8]; const u8 *effect; };
-extern struct RuleState gRuleState;
-extern const struct Rule gRules[];
+struct Candidate { u8 priority, rule_index; u16 unknown2; struct TargetRow *row; Unit *actor; u16 amount, unknown14; };
+struct EffectState { Unit *actor, *target; u8 unknown8[30]; u16 flags; u8 unknown40[8]; const u8 *effect; };
 extern struct EffectState gEffectState;
 extern void (*const ClearRuleCandidate)(void *,u32);
 extern u32 CountActions(void *);
@@ -52,10 +49,10 @@ extern struct Action *GetAction(void *,u32);
 extern struct Action *GetActionHeader(struct Action *);
 extern struct TargetRow *GetTargetRow(struct Action *,int);
 extern u32 CountTargetRows(struct Action *);
-extern u8 AcceptAbilityRule(struct Unit *,struct Unit *,u16,u8,u8,s16,const u8 *,const struct Rule *);
-extern void KeepHigherPriority(struct Candidate *,const struct Candidate *);
-extern u8 ApplyAbilityRule(struct Unit *,u32,u16,u8,s16,u32,u8,u8);
-extern int UnitField19IsZero(struct Unit *);
+extern u8 ActionMatchesLaw(Unit *,Unit *,u16,u8,u8,s16,const u8 *,const Law *);
+extern void KeepWorseViolation(struct Candidate *,const struct Candidate *);
+extern u8 GiveCardForAction(Unit *,u32,u16,u8,s16,u32,u8,u8);
+extern int UnitField19IsZero(Unit *);
 extern void InitializeEffect(u16,u16,u8);
 extern void SelectEffectSlot(u8);
 extern u32 EffectPredicate(void);
@@ -64,16 +61,15 @@ extern void SetEffectTarget(u32);
 extern void MarkEffectSlot(u32);
 typedef char check_candidate16[sizeof(struct Candidate)==16?1:-1];
 typedef char check_row44[sizeof(struct TargetRow)==44?1:-1];
-typedef char check_rule16[sizeof(struct Rule)==16?1:-1];
 #endif
 
-static inline u32 FindAcceptedRule(struct Unit *actor, struct Unit *target, u16 ability, u8 mode,
+static inline u32 FindBrokenLawInline(Unit *actor, Unit *target, u16 ability, u8 mode,
                                    s16 amount, const u8 *states)
 {
     int i;
     u32 result;
-    for (i = 0; i < gRuleState.count; i++) {
-        if (AcceptAbilityRule(actor, target, ability, mode, 0, amount, states, &gRules[gRuleState.rules[i]])) {
+    for (i = 0; i < gGame.battle.law_count; i++) {
+        if (ActionMatchesLaw(actor, target, ability, mode, 0, amount, states, &gLaws[gGame.battle.laws[i]])) {
             result = i + 1;
             goto done;
         }
@@ -83,17 +79,17 @@ done:
     return result;
 }
 
-static inline u8 RuleType(u32 rule)
+static inline u8 RedCardRuleOf(u32 rule)
 {
-    const struct Rule *r = &gRules[gRuleState.rules[rule - 1]];
-    return r->priority_type;
+    const Law *r = &gLaws[gGame.battle.laws[rule - 1]];
+    return r->red_card_rule;
 }
 
-static inline u8 RulePriority(u32 rule, struct Unit *actor, struct Unit *target, u16 ability, const u8 *states)
+static inline u8 CardForViolation(u32 rule, Unit *actor, Unit *target, u16 ability, const u8 *states)
 {
     int slot;
     int status;
-    status = RuleType(rule);
+    status = RedCardRuleOf(rule);
     switch (status) {
     case 2:
     case 3:
@@ -119,19 +115,19 @@ static inline u8 RulePriority(u32 rule, struct Unit *actor, struct Unit *target,
     return 1;
 }
 
-u8 CoreFrontier_00134B88(void *actions, u8 presence_only, u8 force_ability33)
+u8 JudgeAction(void *actions, u8 ask_only, u8 force_ability33)
 {
     struct Candidate best, candidate;
     int i;
     int action_count;
     u16 amount;
     u16 ability;
-    struct Unit *actor;
+    Unit *actor;
     struct Action *action;
     struct Action *second;
     struct Action *header;
     struct TargetRow *row, *row2;
-    struct Unit *target;
+    Unit *target;
     u32 found;
     int applicable;
     int sum;
@@ -158,19 +154,19 @@ u8 CoreFrontier_00134B88(void *actions, u8 presence_only, u8 force_ability33)
         if (header->kind != 2) continue;
         actor = header->node->unit;
         target = row->node->unit;
-        found = FindAcceptedRule(actor, target, 0, 1, amount, row->states);
+        found = FindBrokenLawInline(actor, target, 0, 1, amount, row->states);
         if (!found) continue;
-        candidate.priority = RulePriority(found, actor, target, 0, row->states);
+        candidate.priority = CardForViolation(found, actor, target, 0, row->states);
         candidate.rule_index = found;
         candidate.row = row;
         candidate.amount = amount;
         candidate.actor = actor;
-        KeepHigherPriority(&best, &candidate);
+        KeepWorseViolation(&best, &candidate);
     }
     }
     if (best.priority) {
-        if (presence_only) return best.priority;
-        return ApplyAbilityRule(best.actor, (u32)best.row->node->unit, 0, 1, (s16)best.amount,
+        if (ask_only) return best.priority;
+        return GiveCardForAction(best.actor, (u32)best.row->node->unit, 0, 1, (s16)best.amount,
                                 (u32)best.row->states, best.priority, best.rule_index);
     }
 
@@ -210,18 +206,18 @@ u8 CoreFrontier_00134B88(void *actions, u8 presence_only, u8 force_ability33)
                 }
             }
             if (!applicable) continue;
-            found = FindAcceptedRule(actor, target, ability, 0, amount, row->states);
+            found = FindBrokenLawInline(actor, target, ability, 0, amount, row->states);
             if (!found) continue;
-            candidate.priority = RulePriority(found, actor, target, ability, row->states);
+            candidate.priority = CardForViolation(found, actor, target, ability, row->states);
             candidate.rule_index = found;
             candidate.row = row;
             candidate.amount = amount;
             candidate.actor = actor;
-            KeepHigherPriority(&best, &candidate);
+            KeepWorseViolation(&best, &candidate);
         }
         if (best.priority) {
-            if (presence_only) return best.priority;
-            return ApplyAbilityRule(best.actor, (u32)best.row->node->unit, ability, 0, (s16)best.amount,
+            if (ask_only) return best.priority;
+            return GiveCardForAction(best.actor, (u32)best.row->node->unit, ability, 0, (s16)best.amount,
                                     (u32)best.row->states, best.priority, best.rule_index);
         }
         return 0;
@@ -246,20 +242,20 @@ u8 CoreFrontier_00134B88(void *actions, u8 presence_only, u8 force_ability33)
                 if (!(row->flags & 128)) continue;
                 amount = 0;
                 if (row->flags & 1) amount = row->amount;
-                found = FindAcceptedRule(actor, target, ability, 0, amount, row->states);
+                found = FindBrokenLawInline(actor, target, ability, 0, amount, row->states);
                 if (!found) continue;
-                candidate.priority = RulePriority(found, actor, target, ability, row->states);
+                candidate.priority = CardForViolation(found, actor, target, ability, row->states);
                 candidate.rule_index = found;
                 candidate.row = row;
                 candidate.amount = amount;
                 candidate.actor = actor;
-                KeepHigherPriority(&best, &candidate);
+                KeepWorseViolation(&best, &candidate);
             }
         }
     }
     if (best.priority) {
-        if (presence_only) return best.priority;
-        return ApplyAbilityRule(best.actor, (u32)best.row->node->unit, ability, 0, (s16)best.amount,
+        if (ask_only) return best.priority;
+        return GiveCardForAction(best.actor, (u32)best.row->node->unit, ability, 0, (s16)best.amount,
                                 (u32)best.row->states, best.priority, best.rule_index);
     }
     return 0;
