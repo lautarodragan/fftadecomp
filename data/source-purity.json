@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5487,
-      "bytes": 1308346
+      "modules": 5488,
+      "bytes": 1308834
     },
     "constrained": {
-      "modules": 69,
-      "bytes": 34022
+      "modules": 68,
+      "bytes": 33534
     },
     "inline_asm": {
       "modules": 47,
@@ -43,7 +43,6 @@
     "src/jobs/08026580.c",
     "src/jobs/08026d44.c",
     "src/jobs/08087c5c.c",
-    "src/jobs/080bb5c4.c",
     "src/libraries/ascii/character_classes_and_case.c",
     "src/menus/08054314.c",
     "src/menus/08135b40.c",

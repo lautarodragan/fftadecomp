@@ -995,3 +995,4 @@ by struct fields, array indexing, early returns and one complete body per
 - Registers of the display shadow: use the shared volatile bitfield header (abi/.../control_flags.h); every halfword and byte store then loads the same member first.
 - One function-scope local reused by two exclusive blocks (`weight` in 0x080BB5C4) allocates differently from two block locals; try it when two callee-saved registers are swapped.
 - A loop that fills through the pointer it is about to reassign (`tile = map + 21; for (...) tile[i] = ...; tile = map + cell`) keeps the address compare as the loop test (0x080503E4).
+- In long functions whose loops repeat the same roles, declare `menu`, `y`, `row` once at function scope: in 0x08085820 that alone took the distance from 206 to 110.

@@ -1,109 +1,100 @@
 #include "jobs/interfaces/080bb5c4_bindings.h"
 
-
 static inline struct WeightedEntry *FindOrAppend(struct WeightedList *list,struct Record *record)
 {
     struct Record *sought=record;
+    struct WeightedEntry *entry;
     int index=0;
-    int count;
-    struct WeightedEntry *cursor;
-    count=list->count;
+    int count=list->count;
+
     if (index<count) {
-        int retained_bound=count;
-        cursor=list->entries;
+        int bound=count;
+
+        entry=list->entries;
         do {
-            if (cursor->record==sought) goto found;
-            ++cursor;
+            if (entry->record==sought) goto found;
+            ++entry;
             ++index;
-        } while (index<retained_bound);
+        } while (index<bound);
     }
-    cursor=0;
+    entry=0;
 found:
-    if (!cursor) {
-        u32 old_count=list->count;
-        asm("" : "+r"(old_count));
-        list->count=old_count+1;
-        old_count=(u32)(u8)old_count*8;
-        {
-            u8 *append_base=(u8 *)list;
-            cursor=(struct WeightedEntry *)(append_base+old_count);
-        }
+    if (!entry) entry=&list->entries[list->count++];
+    return entry;
+}
+
+static inline int RelationWeight(struct Header *header,struct Relation *relation)
+{
+    int weight;
+
+    if (!header->record || header->record==relation->record || !(u8)GetRelationFlag(relation,3))
+        weight=0;
+    else if (header->operation==184)
+        return 10;
+    else
+        weight=1;
+    return weight;
+}
+
+static inline int BestRelationWeight(void *frame)
+{
+    int best=0;
+    int relations=GetRelationCount(frame);
+    struct Header *header=GetFrameHeader(frame);
+    int relation;
+
+    for (relation=0;relation<relations;++relation) {
+        int weight=RelationWeight(header,GetFrameRelation(frame,relation));
+
+        if (weight>best) best=weight;
     }
-    return cursor;
+    return best;
 }
 
 void CoreFrontier_000BB5C4(struct WeightedList *list,void *frames,u8 exclude_first,u8 mode)
 {
     int frame_count,index;
+    u32 weight;
     struct Record *ignored;
-    register void *frame asm("r5");
-    void *produced_frame;
+    void *frame;
     struct Header *header;
+
     if (gGame.blocked==1) return;
     ignored=0;
     if (exclude_first) {
-        register struct Record *loaded_ignored asm("r1");
-        produced_frame=GetFrame(frames,0);
-        frame=produced_frame;
-        asm("" : : "r"(frame), "r"(produced_frame));
-        loaded_ignored=GetFrameHeader(produced_frame)->record;
-        asm("" : "+r"(loaded_ignored));
-        ignored=loaded_ignored;
+        frame=GetFrame(frames,0);
+        header=GetFrameHeader(frame);
+        ignored=header->record;
     } else {
         u8 allowed;
         if (mode) allowed=HasEligibleFrame(frames,0,1);
         else allowed=HasEligibleFrame(frames,0,0);
         if (allowed) {
-            u32 weight=1;
-            struct WeightedEntry *entry;
-            produced_frame=GetFrame(frames,0);
-        frame=produced_frame;
-        asm("" : : "r"(frame), "r"(produced_frame));
-            header=GetFrameHeader(produced_frame);
-            entry=FindOrAppend(list,header->record);
-            if (entry->record) {
-                u32 old_weight=entry->weight;
-                if (old_weight>=weight) weight=old_weight;
-            }
-            entry->record=header->record;
-            entry->weight=weight;
-        }
+        struct WeightedEntry *entry;
+
+        weight=1;
+        frame=GetFrame(frames,0);
+        header=GetFrameHeader(frame);
+        entry=FindOrAppend(list,header->record);
+        if (entry->record && entry->weight>=weight) weight=entry->weight;
+        entry->record=header->record;
+        entry->weight=weight;
+    }
     }
     frame_count=GetFrameCount(frames);
     for (index=0;index<frame_count;++index) {
-        produced_frame=GetFrame(frames,index);
-        frame=produced_frame;
-        header=GetFrameHeader(produced_frame);
+        frame=GetFrame(frames,index);
+        header=GetFrameHeader(frame);
         if (header->record && header->record!=ignored &&
             !(u8)UnitHasExclusionFlag(header->record->unit)) {
-            int best=0;
-            int relations=GetRelationCount(frame);
-            struct Header *current=GetFrameHeader(frame);
-            int relation;
-            for (relation=0;relation<relations;++relation) {
-                struct Relation *candidate=GetFrameRelation(frame,relation);
-                int weight;
-                if (!current->record || current->record==candidate->record ||
-                    !(u8)GetRelationFlag(candidate,3)) {
-                    weight=0;
-                } else if (current->operation==184) {
-                    weight=10;
-                    asm("" : "+r"(weight));
-                } else {
-                    weight=1;
-                }
-                if (weight>best) best=weight;
-            }
-            {
-                /* Native post-relation copy: signed max becomes the unsigned
-                 * selected byte weight, separate from the signed accumulator. */
-                u32 selected_weight=(u32)best;
-                if (selected_weight) {
-                    struct WeightedEntry *entry=FindOrAppend(list,header->record);
-                    if (!entry->record || (u32)entry->weight<selected_weight) {
-                        entry->record=header->record;
-                        entry->weight=selected_weight;
-                    }
+            weight=BestRelationWeight(frame);
+
+            if (weight) {
+                struct WeightedEntry *entry=FindOrAppend(list,header->record);
+
+                if (!entry->record || entry->weight<weight) {
+                    entry->record=header->record;
+                    entry->weight=weight;
                 }
             }
         }

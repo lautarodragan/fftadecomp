@@ -178,12 +178,6 @@
    "barriers": 2
   },
   {
-   "source": "src/jobs/080bb5c4.c",
-   "remaining": 7,
-   "pins": 2,
-   "barriers": 5
-  },
-  {
    "source": "src/libraries/ascii/character_classes_and_case.c",
    "remaining": 5,
    "pins": 2,
