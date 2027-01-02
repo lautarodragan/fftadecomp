@@ -1,188 +1,167 @@
-/* First fixed-O2 draft mapped from original Thumb 080261d8..0802657e. */
 #include "ffta/unsigned_types.h"
 
 extern u32 Call_08096d7c(u32);
-extern u32 Call_080970e8(u32, u8 *);
-extern u32 Call_080c7ea4(u8 *, u32);
+extern u32 Call_080970e8(u32, void *);
+extern u32 Call_080c7ea4(void *, u32);
 extern u32 Call_080c9540(u32);
 extern u32 Call_08025fdc(u32);
 extern u32 Call_08025f8c(u32);
 extern u32 Call_080c95a8(u32);
-extern u32 Call_080161bc(u32);
-extern u32 Call_080260e0(u8 *, u16 *);
-extern u32 Call_080c8240(u8 *);
-extern u32 Call_080cd4c0(u8 *);
+extern u32 Call_080161bc(const void *);
+extern u32 Call_080260e0(void *, u16 *);
+extern u32 Call_080c8240(void *);
+extern u32 Call_080cd4c0(void *);
 
+struct MenuScene {
+    u8 unknown_000[24];
+    void *unit;
+    u8 unknown_01c[1152 - 28];
+    u8 entry_types[16];
+};
+struct MenuSummary {
+    u8 left;
+    u8 top;
+    u8 width;
+    u8 rows;
+    u16 entries;
+    u8 unknown_06[3];
+    u8 flags;
+};
+struct MenuContext {
+    u8 unknown_00[11];
+    u8 column;
+    u8 unknown_0c[116];
+    struct MenuSummary summary;
+    u8 unknown_8c[8];
+    u32 *labels;
+    u8 *usable;
+};
+struct __attribute__((packed)) PropertyRow {
+    u16 name;
+    u16 value;
+};
+extern struct MenuScene *gContextSlot_0200F438;
+extern const void *const gItemWords_085567F0[];
+extern const struct PropertyRow gPropertyBytes_08527244[];
 
-
-
-
-
-
-
-
-
-
-
-
-extern u8 *gContextSlot_0200F438;
-extern const u32 gItemWords_085567F0[];
-extern const u8 gPropertyBytes_08527244[];
-
-#define ROOT (gContextSlot_0200F438)
-#define LIVE_UNIT ((u8 *)WORD(ROOT, 24))
-#define HALF(base, off) (*(u16 *)((base) + (off)))
-#define WORD(base, off) (*(u32 *)((base) + (off)))
-
-/* The ROM row is accessed as two individual bytes in the original. */
+#define SCENE gContextSlot_0200F438
 #define UPDATE_MAXIMUM(number) \
     { \
-        const u32 *item_bank = gItemWords_085567F0; \
-        register const u8 *property_row asm("r0"); \
-        register u32 index asm("r0"); \
-        u32 item, result; \
-        property_row = (gPropertyBytes_08527244 + 4 * (number)); \
-        index = property_row[0] | ((u32)property_row[1] << 8); \
-        asm("" : "+r"(index)); \
-        item = item_bank[index]; \
-        result = (u16)Call_080161bc(item); \
-        if (result > maximum) maximum = result; \
+        u32 width = (u16)Call_080161bc(gItemWords_085567F0[ \
+            ((const struct PropertyRow *)(4 * (number) + (u32)gPropertyBytes_08527244))->name]); \
+        if (width > maximum) \
+            maximum = width; \
     }
 
-void Source52_000261D8(u8 *context)
+/* The sum goes through a halfword, as an extra step before the byte. */
+#define NEXT_SLOT() \
+    { \
+        u16 next = slot + 1; \
+        slot = next; \
+    }
+
+void Source52_000261D8(struct MenuContext *context)
 {
-    u8 *summary = context + 128;
+    struct MenuSummary *summary = &context->summary;
     u8 *descriptor;
-    u8 *unit;
-    u8 *type_bytes;
-    u32 slot = 0;
+    u8 slot = 0;
     u32 maximum = 6;
-    register u32 status asm("r8");
-    u32 gate_status;
-    u32 first_type;
-    u32 value;
-    u32 enabled;
-    u16 output_half;
+    u8 disabled;
+    u8 enabled;
+    u16 label;
 
-    {
-    u32 initial_result = Call_08096d7c(6);
-    if (Call_080970e8(initial_result, LIVE_UNIT) != 0 &&
-        Call_080c7ea4(LIVE_UNIT, 3) == 13) {
-        HALF(summary, 4)--;
+    if (Call_080970e8(Call_08096d7c(6), SCENE->unit) != 0 && Call_080c7ea4(SCENE->unit, 3) == 13) {
+        summary->entries--;
     } else {
-        u8 *first_destination = ROOT + 1152;
-        first_destination += slot;
-        first_type = 12;
-        *first_destination = first_type;
-        if ((u8)Call_080c9540(2) != 0) {
-            summary[2] -= 4;
-            summary[0] += 4;
-            ((u32 *)WORD(context, 148))[slot] = 13;
+        SCENE->entry_types[slot] = 12;
+        if ((u8)Call_080c9540(2)) {
+            summary->width -= 4;
+            summary->left += 4;
+            context->labels[slot] = 13;
         } else {
-            ((u32 *)WORD(context, 148))[slot] = first_type;
+            context->labels[slot] = 12;
         }
-        { u16 next_slot = slot + 1; slot = (u8)next_slot; }
+        NEXT_SLOT();
     }
 
-    }
-
-    descriptor = (u8 *)Call_080c7ea4(LIVE_UNIT, 34);
-    gate_status = (u8)Call_080c9540(2);
-    status = gate_status;
-    if (gate_status != 0) {
-        HALF(summary, 4)--;
+    descriptor = (u8 *)Call_080c7ea4(SCENE->unit, 34);
+    disabled = Call_080c9540(2);
+    if (disabled) {
+        summary->entries--;
     } else {
-        u8 *phase_destination = ROOT + 1152;
-        phase_destination += slot;
-        *phase_destination = 13;
-        ((u32 *)WORD(context, 148))[slot] = descriptor[1];
-        if ((u8)Call_08025fdc(6) == 0 ||
-            (u8)Call_08025f8c(descriptor[1]) == 0 ||
-            ((u8)Call_080c95a8(13) == 1 && descriptor[1] == 30))
-            ((u8 *)WORD(context, 152))[slot] = status;
+        SCENE->entry_types[slot] = 13;
+        context->labels[slot] = descriptor[1];
+        if (!(u8)Call_08025fdc(6) || !(u8)Call_08025f8c(descriptor[1])
+            || ((u8)Call_080c95a8(13) == 1 && descriptor[1] == 30))
+            context->usable[slot] = disabled;
         UPDATE_MAXIMUM(descriptor[1]);
-        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
+        NEXT_SLOT();
     }
 
     if (descriptor[2] == 0) {
-        HALF(summary, 4)--;
+        summary->entries--;
     } else {
-        u32 disabled14;
-        u8 *type_destination;
-        type_destination = ROOT + 1152;
-        type_destination += slot;
-        disabled14 = 0;
-        asm("" : "+r"(disabled14) : "r"(type_destination));
-        *type_destination = 14;
-        ((u32 *)WORD(context, 148))[slot] = descriptor[2];
-        if ((u8)Call_08025fdc(7) == 0 ||
-            (u8)Call_08025f8c(descriptor[2]) == 0 ||
-            ((u8)Call_080c95a8(13) == 1 && descriptor[2] == 30))
-            ((u8 *)WORD(context, 152))[slot] = disabled14;
+        u8 *type = gContextSlot_0200F438->entry_types;
+
+        type += slot;
+        disabled = 0;
+        *type = 14;
+        context->labels[slot] = descriptor[2];
+        if (!(u8)Call_08025fdc(7) || !(u8)Call_08025f8c(descriptor[2])
+            || ((u8)Call_080c95a8(13) == 1 && descriptor[2] == 30))
+            context->usable[slot] = disabled;
         UPDATE_MAXIMUM(descriptor[2]);
-        { u32 next_slot = slot + 1; slot = (u8)next_slot; }
+        NEXT_SLOT();
     }
 
     if (descriptor[3] == 0) {
-        HALF(summary, 4)--;
+        summary->entries--;
     } else {
-        u32 disabled15;
-        u8 *type_destination;
-        type_destination = ROOT + 1152;
-        type_destination += slot;
-        disabled15 = 0;
-        asm("" : "+r"(disabled15) : "r"(type_destination));
-        *type_destination = 15;
-        ((u32 *)WORD(context, 148))[slot] = descriptor[3];
-        if ((u8)Call_08025f8c(descriptor[3]) == 0 ||
-            ((u8)Call_080c95a8(13) == 1 && descriptor[3] == 30))
-            ((u8 *)WORD(context, 152))[slot] = disabled15;
+        u8 *type = gContextSlot_0200F438->entry_types;
+
+        type += slot;
+        disabled = 0;
+        *type = 15;
+        context->labels[slot] = descriptor[3];
+        if (!(u8)Call_08025f8c(descriptor[3])
+            || ((u8)Call_080c95a8(13) == 1 && descriptor[3] == 30))
+            context->usable[slot] = disabled;
         UPDATE_MAXIMUM(descriptor[3]);
-        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
+        NEXT_SLOT();
     }
 
-    unit = LIVE_UNIT;
-    enabled = (u8)Call_080c7ea4(unit, 38);
-    if ((u8)Call_080260e0(LIVE_UNIT, &output_half) == 0) {
-        HALF(summary, 4)--;
+    enabled = Call_080c7ea4(SCENE->unit, 38);
+    if (!(u8)Call_080260e0(SCENE->unit, &label)) {
+        summary->entries--;
     } else {
-        u8 *phase_destination = ROOT + 1152;
-        phase_destination += slot;
-        *phase_destination = 16;
-        ((u32 *)WORD(context, 148))[slot] = output_half;
-        if ((u8)Call_08025f8c(0) == 0)
-            ((u8 *)WORD(context, 152))[slot] = 0;
-        { register u32 next_slot asm("r0") = slot + 1; slot = (u8)next_slot; }
+        SCENE->entry_types[slot] = 16;
+        context->labels[slot] = label;
+        if (!(u8)Call_08025f8c(0))
+            context->usable[slot] = 0;
+        NEXT_SLOT();
     }
 
-    if ((u8)Call_080c9540(2) != 0 ||
-        enabled == 0 ||
-        (u8)Call_080c8240(LIVE_UNIT) != 0 ||
-        (u8)Call_080cd4c0(LIVE_UNIT) == 0) {
-        HALF(summary, 4)--;
+    if ((u8)Call_080c9540(2) || !enabled || (u8)Call_080c8240(SCENE->unit) || !(u8)Call_080cd4c0(SCENE->unit)) {
+        summary->entries--;
     } else {
-        u8 *phase_destination = ROOT + 1152;
-        phase_destination += slot;
-        *phase_destination = 17;
-        ((u32 *)WORD(context, 148))[slot] = 15;
-        if ((u8)Call_08025f8c(0) == 0)
-            ((u8 *)WORD(context, 152))[slot] = 0;
+        SCENE->entry_types[slot] = 17;
+        context->labels[slot] = 15;
+        if (!(u8)Call_08025f8c(0))
+            context->usable[slot] = 0;
     }
 
-    {
-        u32 raw_count = HALF(summary, 4);
-        value = raw_count;
-        asm("" : "+r"(raw_count) : "r"(value));
-        summary[3] = (u8)raw_count;
-        if ((u16)raw_count <= 5)
-            summary[1] += 2 * (6 - value);
-    }
-    summary[2] = (u8)maximum;
-    summary[0] = (u8)(28 - maximum);
+    summary->rows = summary->entries;
+    if (summary->entries <= 5)
+        /* The byte cast makes this read a halfword one, the same expression as
+         * the first: gcse then keeps the first read in a second register. */
+        summary->top += (u8)(6 - summary->entries) << 1;
+    summary->width = maximum;
+    summary->left = 28 - maximum;
     if ((u8)maximum > 10) {
         u32 increment = maximum + 245;
-        /* Actual full-word displacement precedes the fresh byte read. */
-        context[11] = increment + context[11];
-    } else
-        summary[9] &= 0xef;
+
+        context->column = increment + context->column;
+    } else {
+        summary->flags &= ~16;
+    }
 }

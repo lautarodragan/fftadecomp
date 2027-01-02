@@ -1063,3 +1063,14 @@ C, and one decision closed each of them.
 | --- | --- | --- |
 | A file stops matching when its private struct is replaced by the shared one | Same base? `gGame.battle.x`, `gBattle.x` and an own symbol load different literals. Then: one pointer variable for each original load, and the widths of parameters and results in the shared prototype ([naming](../../../../docs/naming.md#shared-types)) | Fifty law functions matched with shared types; `RestockCardTrader` bases on a member in the middle and keeps a local view |
 | Are the registers different because of a symbol's name? | Almost certainly not. GCSE does hash the text (`hash_expr_1`, case SYMBOL_REF), but random names for 3,500 symbols left all 5,261 modules that use them unchanged | A `compiler_data_policy` pins the hash of the compiler's output and fails after a rename; `tools/names.py` updates it |
+
+| `ldrh r0, [r4, #4]; adds r1, r0, #0; strb r0, [r4, #3]; lsls r0, #16; lsrs r0, #16; cmp r0, #5; bhi; ...; subs r0, r0, r1`: the loaded halfword is copied before its first use, and the copy is used after the branch (0x080261D8) | The `adds` is gcse's PRE copy. Read the field three times and no local: `s->rows = s->entries; if (s->entries <= 5) s->top += (u8)(6 - s->entries) << 1;`. The byte cast narrows the subtraction, so the last read is a halfword load like the first and PRE can replace it; a `redundant insn` line in the `.gcse` dump confirms it | `2 * (6 - s->entries)`: the last read is a zero extension, another expression, and stays a second `ldrh`. A local gives `lsrs r1, r0, #16` and no copy. About 5,000 variants with locals, casts and inline helpers never got the copy |
+
+Still open: 0x080207F4 is 45 instructions off in plain C, all register names.
+The target gives the second row loop r4, r5, r6 for the row, the DMA base and
+the width, and r3 to the control word; plain C gives r3, r4, r5 and r6. The
+other differences follow from it (r6 joins the reload rotation). The poll mask,
+allocated first, avoids r3 in the target, so some later pseudo of that loop probably
+has r3 as a preference (`regs_someone_prefers` in global.c). 4,000 generated
+variants of the block (types, field reads, shared locals, loop shapes) kept the
+same permutation, so look for the preference outside the loop's own shape.
