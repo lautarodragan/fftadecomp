@@ -13679,7 +13679,7 @@
       "original_bytes": 432,
       "kind": "c",
       "source": "src/unknown/080280f4.c",
-      "source_sha256": "77cbbea67cbda70932066009f48c96931ab2ac7ad84ec37dd45b11c54c025707"
+      "source_sha256": "5c987ebc2adff9cf675dacdc4929965449650e74134af1fb264655ab2784813b"
     },
     {
       "name": "TaskConstructor45_000282A4",
@@ -59213,7 +59213,7 @@
       "original_bytes": 5044,
       "kind": "c",
       "source": "src/unknown/0813c0ec.c",
-      "source_sha256": "c63abe75910d7fbd62dd9fe814292329b473034fa8a78ab58a1fab11b4c60643"
+      "source_sha256": "4c827c1528a4d56a73f229b805930721fd2d3f45f43e69485f094ff5f30ba76d"
     },
     {
       "name": "func_0813D4A0",
@@ -59867,7 +59867,7 @@
       "original_bytes": 460,
       "kind": "c",
       "source": "src/graphics/display/0813f438.c",
-      "source_sha256": "4a3af3c8e42b57044645ed584a8ae3682a36f2931092957aa267313ee15e84e3"
+      "source_sha256": "216d62f8c9a0f6b581ddafdb97250b2adfa7a555b88d779de2db7b128d61ea08"
     },
     {
       "name": "CoreRegistered40_0013F604",
@@ -77944,7 +77944,7 @@
     },
     {
       "path": "src/graphics/display/0813f438.c",
-      "sha256": "4a3af3c8e42b57044645ed584a8ae3682a36f2931092957aa267313ee15e84e3"
+      "sha256": "216d62f8c9a0f6b581ddafdb97250b2adfa7a555b88d779de2db7b128d61ea08"
     },
     {
       "path": "src/graphics/dma/080007c8.c",
@@ -83916,7 +83916,7 @@
     },
     {
       "path": "src/unknown/080280f4.c",
-      "sha256": "77cbbea67cbda70932066009f48c96931ab2ac7ad84ec37dd45b11c54c025707"
+      "sha256": "5c987ebc2adff9cf675dacdc4929965449650e74134af1fb264655ab2784813b"
     },
     {
       "path": "src/unknown/080282a4.c",
@@ -95832,7 +95832,7 @@
     },
     {
       "path": "src/unknown/0813c0ec.c",
-      "sha256": "c63abe75910d7fbd62dd9fe814292329b473034fa8a78ab58a1fab11b4c60643"
+      "sha256": "4c827c1528a4d56a73f229b805930721fd2d3f45f43e69485f094ff5f30ba76d"
     },
     {
       "path": "src/unknown/0813d4a0.c",

@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5538,
-      "bytes": 1326158
+      "modules": 5541,
+      "bytes": 1332094
     },
     "constrained": {
-      "modules": 17,
-      "bytes": 16208
+      "modules": 14,
+      "bytes": 10272
     },
     "inline_asm": {
       "modules": 48,
@@ -34,18 +34,15 @@
     "src/engine/resources/dictionary/decode_entry_to_active_buffer.c",
     "src/engine/tasks/080207f4.c",
     "src/graphics/display/080d9f60.c",
-    "src/graphics/display/0813f438.c",
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
     "src/missions/08119d74.c",
     "src/unknown/08007c84.c",
     "src/unknown/0800c804.c",
-    "src/unknown/080280f4.c",
     "src/unknown/0802c270.c",
     "src/unknown/08085820.c",
     "src/unknown/0808c630.c",
-    "src/unknown/080a39f8.c",
-    "src/unknown/0813c0ec.c"
+    "src/unknown/080a39f8.c"
   ],
   "inline_asm_sources": [
     "src/audio/081448dc.c",

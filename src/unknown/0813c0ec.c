@@ -18,27 +18,56 @@
 #define ADDRESS_083A9050 0x083A9050
 
 /* Original5044B authored timeline. Raw helper declarations retain each physical caller argument. */
-#include "ffta/unsigned_types.h"
-typedef signed char s8;
-typedef signed short s16;
-typedef signed int s32;
+#include "abi/upstream/shubshub/control_flags.h"
 struct Rectangle {u16 left,top,right,bottom;};
-#define BYTE_AT(p,o) (*(u8 *)((u8 *)(p)+(o)))
-#define HALF_AT(p,o) (*(u16 *)((u8 *)(p)+(o)))
-#define WORD_AT(p,o) (*(u32 *)((u8 *)(p)+(o)))
-struct DisplayShadow {u8 gap0[10];volatile u16 h10,h12;u8 gap14[52];volatile u8 b66,b67;u8 gap68[10];volatile u8 b78;};
-#define SHADOW ((struct DisplayShadow *)ADDRESS_03000940)
-#define SHADOW_B(o) SHADOW->b##o
-#define SHADOW_H(o) SHADOW->h##o
+struct Counted { u8 unknown_0000[0x510]; };
+struct CueObject { u8 unknown_00[0x4C]; };
+struct SceneOwner { u8 unknown_0000[0x11BC]; };
+struct CueDefinition {
+    s32 start;
+    s32 stop;
+    u32 first;
+    u32 second;
+    u8 kind;
+    u8 mode;
+    u16 duration;
+};
+struct SceneWorkspace {
+    u8 unknown_0000[0x8364];
+    struct Counted first_group;
+    u8 second_group[0x2F8];
+    u8 unknown_8b6c[0x14];
+    u16 skip_timer;
+    u8 unknown_8b82[2];
+    u8 transition[8];
+    u8 rectangles[2][0x24];
+    u8 unknown_8bd4[6];
+    u8 saved_8bda[0x1DE];
+    u8 saved_8db8[0x1E];
+    u8 saved_8dd6[0x202];
+    s32 tick;
+    s32 counters[100];
+    u8 cues[100];
+    u8 flags[100];
+    u8 skipping;
+    u8 unknown_9235[3];
+    void *skip_transition;
+    u8 unknown_923c[0x284];
+    struct SceneOwner owners[3];
+    struct CueObject cue_objects[5];
+};
+#define SHADOW g_control_flags_03000940
+#define W scene_workspace
 struct SceneBufferGlobals { u8 prefix[20]; void *first; u8 between[28]; void *second; };
 extern struct SceneBufferGlobals scene_buffers __asm__("scene_buffers");
 extern struct SceneBufferGlobals scene_buffers_second __asm__("scene_buffers_second");
-extern u8 *scene_workspace;
+extern struct SceneWorkspace *scene_workspace;
 extern void *clear_callback;
 extern u8 scene_mode,local_exit_flag;
 struct SceneInputState { u16 prior; u16 pressed; };
 extern struct SceneInputState scene_input_state __asm__("scene_input_state");
-extern const u8 cue_table[],cue_selectors[];
+extern const struct CueDefinition cue_table[];
+extern const u8 cue_selectors[];
 extern u8 scene_palette_buffer[];
 extern const u32 cue_timestamps[];
 void AdvanceAuthoredSceneTimeline(void *,u8 *) asm("CoreRegistered40_0013C0EC");
@@ -97,578 +126,381 @@ extern void SceneOperation_13f934(void);
 extern void SceneOperation_13f9f8(void);
 extern void SceneOperation_13faa0(void);
 
-void AdvanceAuthoredSceneTimeline(void *unused, u8 *state) {
+/* A clear through the callback cell, whose address is taken first. */
+#define CLEAR_ONE(target, bytes) { \
+        void *const *cell = (void *const *)&clear_callback; \
+        CallClearViaR2((target), (bytes), *cell); \
+    }
+/* The same as one statement, for the runs of clears. */
+#define CLEAR_RANGE(target, bytes) do CLEAR_ONE(target, bytes) while (0)
+
+void AdvanceAuthoredSceneTimeline(void *unused, u8 *state)
+{
     u16 first_fill;
     u16 second_fill;
+    volatile u16 *fill;
     struct Rectangle rectangle;
-    u8 *state_slot;
-    s32 first_tick;
-    s32 cue_tick;
-    s32 timer_snapshot;
-    s32 cue_offset;
-    u32 skip_delay;
-    u8 flag_value;
-    u8 connected;
-    u8 entry_phase;
-    u8 cue_index;
-    u32 stop_index;
-    u8 init_index;
-    register u32 event_index __asm__("r6");
-    u8 *snapshot_0;
-    u8 *snapshot_1;
-    u8 *snapshot_3;
-    u8 *snapshot_4;
-    u8 *snapshot_5;
-    u8 *snapshot_6;
-    u8 *snapshot_7;
-    u8 *snapshot_8;
-    u8 *snapshot_9;
-    u8 *snapshot_10;
-    u8 *snapshot_11;
-    u8 *snapshot_12;
-    u8 *snapshot_13;
-    u8 *snapshot_15;
-    u8 *snapshot_16;
-    u8 *snapshot_17;
-    u8 *snapshot_18;
-    u8 *snapshot_19;
-    u8 *snapshot_20;
-    u8 *snapshot_21;
-    u8 *snapshot_22;
-    u8 *snapshot_23;
-    u8 *snapshot_14;
-    u8 *snapshot_24;
-    u8 *snapshot_25;
-    u8 *snapshot_26;
-    u8 *snapshot_27;
-    u8 *snapshot_28;
-    u8 *snapshot_29;
-    u8 *snapshot_30;
-    u8 *snapshot_31;
-    u8 *snapshot_32;
-    u8 *snapshot_33;
-    u8 *snapshot_34;
-    u8 *snapshot_35;
-    u8 *snapshot_37;
-    u8 *snapshot_38;
-    u8 *snapshot_39;
-    u8 *snapshot_40;
-    u8 *snapshot_41;
-    u8 *snapshot_42;
-    u8 *snapshot_45;
-    u8 *snapshot_46;
-    u8 *snapshot_47;
-    const u8 *cue_descriptor;
-    void *skip_transition;
+    u8 i;
 
-    state_slot = state;
-    entry_phase = *state;
-    switch (entry_phase) {                              /* irregular */
-    case 0x0:{
-        register u8 **workspace_cell __asm__("r5");
-        register u32 cue_stride __asm__("r4");
+    switch (*state) {
+    case 0x0:
         Cue(0x31A);
-        workspace_cell=&scene_workspace;
-        snapshot_0 = RequestSceneWorkspace(0xCB70);
-        *workspace_cell = snapshot_0;
-        CallClearViaR2(snapshot_0, 0xCB70, clear_callback);
-        CallClearViaR2((*workspace_cell) + 0x8FDC, 0x190, clear_callback);
-        CallClearViaR2((*workspace_cell) + 0x916C, 0x64, clear_callback);
-        CallClearViaR2((*workspace_cell) + 0x91D0, 0x64, clear_callback);
-        InitializeTransition((*workspace_cell) + 0x8B84);
+        W = RequestSceneWorkspace(0xCB70);
+        CLEAR_ONE(W, 0xCB70);
+        CLEAR_RANGE(W->counters, 0x190);
+        CLEAR_RANGE(W->cues, 0x64);
+        CLEAR_RANGE(W->flags, 0x64);
+        InitializeTransition(&W->transition);
         SceneOperation_1457fc();
         SceneOperation_13f22c();
         SceneOperation_13f604();
-        SetOwnerActive((*workspace_cell) + 0x94C0, 0);
-        SetOwnerActive((*workspace_cell) + 0xA67C, 0);
-        SetOwnerActive((*workspace_cell) + 0xB838, 0);
-        InitializeRectangle((*workspace_cell) + 0x8B8C, (const void *)ADDRESS_083A9008, 0, 0);
-        InitializeRectangle((*workspace_cell) + 0x8BB0, (const void *)ADDRESS_083A9008, 1, 0);
-        BindRectangle((*workspace_cell) + 0x8B8C, 0, 0);
-        SHADOW_H(10) = 0xFFB0U;
-        SHADOW_H(12) = 0xFFF8U;
-        WORD_AT((*workspace_cell), 0x8FD8) = (s32) entry_phase;
-        *state_slot = 1;
-        init_index = 0;
-        cue_stride = 0x4C;
-        do {
-            InitializeCueObject((*workspace_cell) + ((init_index * cue_stride) + 0xC9F4));
-            init_index += 1;
-        } while ((u32) init_index <= 4U);
-        break;}
+        SetOwnerActive(&W->owners[0], 0);
+        SetOwnerActive(&W->owners[1], 0);
+        SetOwnerActive(&W->owners[2], 0);
+        InitializeRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9008, 0, 0);
+        InitializeRectangle(&W->rectangles[1], (const void *)ADDRESS_083A9008, 1, 0);
+        BindRectangle(&W->rectangles[0], 0, 0);
+        SHADOW.bg0hofs = 0xFFB0;
+        SHADOW.bg0vofs = 0xFFF8;
+        W->tick = 0;
+        *state = 1;
+        for (i = 0; i < 5; i++)
+            InitializeCueObject(&W->cue_objects[i]);
+        break;
     case 0x1:
-        snapshot_3 = scene_workspace;
-        if ((WORD_AT(snapshot_3, 0x8FD8) == 0x3C) && (BYTE_AT(snapshot_3, 0x9234) == 0) && ((ReadSceneFlag(0x44) << 0x18) == 0)) {
-            BYTE_AT((scene_workspace), 0x91D0) = entry_phase;
-        }
-        snapshot_31 = scene_workspace;
-        timer_snapshot = WORD_AT(snapshot_31, 0x8FD8);
-        if (timer_snapshot == 1) {
-            if (BYTE_AT(snapshot_31, 0x9234) == 0) {
-                BYTE_AT(snapshot_31, 0x91D1) = (u8) timer_snapshot;
-            }
-            snapshot_14 = scene_workspace;
-            first_tick = WORD_AT(snapshot_14, 0x8FD8);
-            if ((first_tick == 1) && (BYTE_AT(snapshot_14, 0x9234) == 0)) {
-                BYTE_AT(snapshot_14, 0x91D2) = (u8) first_tick;
-            }
-        }
-        snapshot_24 = scene_workspace;
-        if ((WORD_AT(snapshot_24, 0x8FD8) == 0x3C) && (BYTE_AT(snapshot_24, 0x9234) == 0)) {
-            BYTE_AT(snapshot_24, 0x91D3) = 1U;
-        }
-        snapshot_25 = scene_workspace;
-        if ((WORD_AT(snapshot_25, 0x8FD8) == 0xF0) && (BYTE_AT(snapshot_25, 0x9234) == 0)) {
-            BYTE_AT(snapshot_25, 0x91D4) = 1U;
-        }
-        snapshot_37 = scene_workspace;
-        if ((WORD_AT(snapshot_37, 0x8FD8) == 0x14A) && (BYTE_AT(snapshot_37, 0x9234) == 0)) {
-            BYTE_AT(snapshot_37, 0x91D5) = 1U;
-        }
-        snapshot_38 = scene_workspace;
-        if ((WORD_AT(snapshot_38, 0x8FD8) == 0x14E) && (BYTE_AT(snapshot_38, 0x9234) == 0)) {
-            BYTE_AT(snapshot_38, 0x91D6) = 1U;
-        }
-        snapshot_39 = scene_workspace;
-        if ((WORD_AT(snapshot_39, 0x8FD8) == 0x14F) && (BYTE_AT(snapshot_39, 0x9234) == 0)) {
-            BYTE_AT(snapshot_39, 0x91D7) = 1U;
-        }
-        snapshot_40 = scene_workspace;
-        if ((WORD_AT(snapshot_40, 0x8FD8) == 0x1FE) && (BYTE_AT(snapshot_40, 0x9234) == 0)) {
-            BYTE_AT(snapshot_40, 0x91D8) = 1U;
-        }
-        snapshot_41 = scene_workspace;
-        if ((WORD_AT(snapshot_41, 0x8FD8) == 0x294) && (BYTE_AT(snapshot_41, 0x9234) == 0)) {
-            BYTE_AT(snapshot_41, 0x91D9) = 1U;
-        }
-        snapshot_42 = scene_workspace;
-        if (WORD_AT(snapshot_42, 0x8FD8) == 0x2D0) {
-            if (BYTE_AT(snapshot_42, 0x9234) == 0) {
-                BYTE_AT(snapshot_42, 0x91DA) = 1U;
-                goto block_51;
-            }
-        } else {
-block_51:
-            if (BYTE_AT((scene_workspace), 0x9234) == 0) {
-                u32 cue_object_stride;
-                cue_index = 0;
-                do {
-                    u32 entry_time;
-                    const u32 *tick_address;
-                    cue_offset = cue_index * 0x14;
-                    cue_descriptor = cue_table + cue_offset;
-                    snapshot_45 = scene_workspace;
-                    /* One real stride working definition feeds all three
-                     * original object-address MULs. Keep known ROM field
-                     * roots independent; no ASM operand creates this value. */
-                    cue_object_stride = 0x4C;
-                    tick_address = (const u32 *)(snapshot_45 + 0x8FD8);
-                    entry_time = WORD_AT(cue_table, cue_offset);
-                    cue_tick = *tick_address;
-                    if (entry_time == cue_tick) {
-                        u32 begin_offset = cue_index;
-                        /* Original copy/MUL has its own destructive value;
-                         * the loop ordinal survives the callback. */
-                        begin_offset *= cue_object_stride;
-                        BeginCueObject(snapshot_45 + (begin_offset + 0xC9F4), BYTE_AT(cue_descriptor, 0x10), WORD_AT(cue_table, cue_offset + 8), WORD_AT(cue_table, cue_offset + 12), (s32) HALF_AT(cue_descriptor, 0x12), (s32) BYTE_AT(cue_descriptor, 0x11));
-                    } else if (WORD_AT(cue_table, cue_offset + 4) == cue_tick) {
-                        u32 stop_offset = cue_index;
-                        stop_offset *= cue_object_stride;
-                        StopCueObject(snapshot_45 + (stop_offset + 0xC9F4));
-                    }
-                    {
-                        u32 advance_offset = cue_index;
-                        __asm__("" : "+r"(advance_offset));
-                        advance_offset *= cue_object_stride;
-                        AdvanceCueObject(scene_workspace + (advance_offset + 0xC9F4));
-                    }
-                    cue_index += 1;
-                } while ((u32) cue_index <= 4U);
+        if (W->tick == 0x3C && W->skipping == 0 && (u8)ReadSceneFlag(0x44) == 0)
+            W->flags[0] = 1;
+        if (W->tick == 1 && W->skipping == 0)
+            W->flags[1] = 1;
+        if (W->tick == 1 && W->skipping == 0)
+            W->flags[2] = 1;
+        if (W->tick == 0x3C && W->skipping == 0)
+            W->flags[3] = 1;
+        if (W->tick == 0xF0 && W->skipping == 0)
+            W->flags[4] = 1;
+        if (W->tick == 0x14A && W->skipping == 0)
+            W->flags[5] = 1;
+        if (W->tick == 0x14E && W->skipping == 0)
+            W->flags[6] = 1;
+        if (W->tick == 0x14F && W->skipping == 0)
+            W->flags[7] = 1;
+        if (W->tick == 0x1FE && W->skipping == 0)
+            W->flags[8] = 1;
+        if (W->tick == 0x294 && W->skipping == 0)
+            W->flags[9] = 1;
+        if (W->tick == 0x2D0 && W->skipping == 0)
+            W->flags[10] = 1;
+        if (W->skipping == 0) {
+            for (i = 0; i < 5; i++) {
+                if (cue_table[i].start == W->tick)
+                    BeginCueObject(&W->cue_objects[i], cue_table[i].kind, cue_table[i].first,
+                                   cue_table[i].second, cue_table[i].duration, cue_table[i].mode);
+                else if (cue_table[i].stop == W->tick)
+                    StopCueObject(&W->cue_objects[i]);
+                AdvanceCueObject(&W->cue_objects[i]);
             }
         }
-        snapshot_46 = scene_workspace;
-        if (BYTE_AT(snapshot_46, 0x91D0) != 0) {
-            BYTE_AT((scene_workspace), 0x91D0) = AdvanceSceneCue(snapshot_46 + 0x916C, snapshot_46 + 0x916D, snapshot_46 + 0x8FDC, snapshot_46 + 0x8FE0);
+        if (W->flags[0] != 0) {
+            W->flags[0] = AdvanceSceneCue(W->cues, &W->cues[1], W->counters, &W->counters[1]);
         }
-        snapshot_47 = scene_workspace;
-        if (BYTE_AT(snapshot_47, 0x91D1) != 0) {
-            QueueTransition(BeginSavedTransition(1, 0xEF, 0x1E, snapshot_47 + 0x8BDA));
-            QueueTransition(BeginSavedTransition(0xFF, 1, 0x1E, scene_workspace + 0x8DD6));
-            QueueTransition(BeginSavedTransition(0xF0, 0xF, 0x1E, scene_workspace + 0x8DB8));
-            BYTE_AT((scene_workspace), 0x91D1) = 0U;
+        if (W->flags[1] != 0) {
+            QueueTransition(BeginSavedTransition(1, 0xEF, 0x1E, W->saved_8bda));
+            QueueTransition(BeginSavedTransition(0xFF, 1, 0x1E, W->saved_8dd6));
+            QueueTransition(BeginSavedTransition(0xF0, 0xF, 0x1E, W->saved_8db8));
+            W->flags[1] = 0;
         }
-        snapshot_32 = scene_workspace;
-        if (BYTE_AT(snapshot_32, 0x91D2) != 0) {
-            BYTE_AT((scene_workspace), 0x91D2) = AdvanceCoordinateCue(0, 0x12C, (u16)WORD_AT(snapshot_32, 0x8FE4), -80, -8, -0x50, 0x68);
-            snapshot_26 = scene_workspace;
-            WORD_AT(snapshot_26, 0x8FE4) = (s32) ((s32) WORD_AT(snapshot_26, 0x8FE4) + 1);
+        if (W->flags[2] != 0) {
+            W->flags[2] = AdvanceCoordinateCue(0, 0x12C, (u16)W->counters[2], -80, -8, -0x50, 0x68);
+            W->counters[2]++;
         }
-        if (BYTE_AT((scene_workspace), 0x91D3) != 0) {
-            u32 cleared;
-            u8 *clear_address;
+        if (W->flags[3] != 0) {
             if ((ReadSceneFlag(0x44) << 0x18) == 0) {
                 ShowSceneText(0x2A);
             }
-            clear_address = scene_workspace + 0x91D3;
-            cleared = 0;
-            /* Both actual values first meet at the following store. */
-            *clear_address = cleared;
-            SetOwnerActive(scene_workspace + 0x94C0, 1);
-            InitializeOwner(scene_workspace + 0x94C0, (const void *)ADDRESS_083A8FE0, 0, 0x2BC, 0x19, cleared, cleared, cleared, 2, -1, cleared, cleared);
-            BindOwnerSequence(scene_workspace + 0x94C0, (const void *)ADDRESS_083A8EAC);
+            W->flags[3] = 0;
+            SetOwnerActive(&W->owners[0], 1);
+            InitializeOwner(&W->owners[0], (const void *)ADDRESS_083A8FE0, 0, 0x2BC, 0x19, 0, 0, 0, 2, -1, 0, 0);
+            BindOwnerSequence(&W->owners[0], (const void *)ADDRESS_083A8EAC);
         }
-        if (BYTE_AT((scene_workspace), 0x91D4) != 0) {
+        if (W->flags[4] != 0) {
             QueueTransition(BeginTransition(1, 0xEF, 0x19));
-            BYTE_AT((scene_workspace), 0x91D4) = 0U;
+            W->flags[4] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D5) != 0) {
+        if (W->flags[5] != 0) {
             SceneOperation_13fc24();
-            BYTE_AT((scene_workspace), 0x91D5) = 0U;
+            W->flags[5] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D6) != 0) {
+        if (W->flags[6] != 0) {
             SceneOperation_13fc8c();
-            QueueTransition(BeginSavedTransition(1, 0xEF, 0x19, scene_workspace + 0x8BDA));
-            InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A8FE8, 6, 0x2BC, 0x19, 4, 1, 2, 2, -1, 0, 0);
-            SetOwnerActive(scene_workspace + 0xA67C, 1);
-            BYTE_AT((scene_workspace), 0x91D6) = 0U;
+            QueueTransition(BeginSavedTransition(1, 0xEF, 0x19, W->saved_8bda));
+            InitializeOwner(&W->owners[1], (const void *)ADDRESS_083A8FE8, 6, 0x2BC, 0x19, 4, 1, 2, 2, -1, 0, 0);
+            SetOwnerActive(&W->owners[1], 1);
+            W->flags[6] = 0;
         }
-        snapshot_27 = scene_workspace;
-        if (BYTE_AT(snapshot_27, 0x91D7) != 0) {
-            BYTE_AT((scene_workspace), 0x91D7) = AdvanceCoordinateCue(0, 0xF0, (u16)WORD_AT(snapshot_27, 0x8FE8), -72, -8, -0x48, 0x68);
-            snapshot_28 = scene_workspace;
-            WORD_AT(snapshot_28, 0x8FE8) = (s32) ((s32) WORD_AT(snapshot_28, 0x8FE8) + 1);
+        if (W->flags[7] != 0) {
+            W->flags[7] = AdvanceCoordinateCue(0, 0xF0, (u16)W->counters[3], -72, -8, -0x48, 0x68);
+            W->counters[3]++;
         }
-        snapshot_29 = scene_workspace;
-        if (BYTE_AT(snapshot_29, 0x91D8) != 0) {
-            ConfigureRectangle(snapshot_29 + 0x8B8C, (const void *)ADDRESS_083A9010, 0x32);
-            BYTE_AT((scene_workspace), 0x91D8) = 0U;
+        if (W->flags[8] != 0) {
+            ConfigureRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9010, 0x32);
+            W->flags[8] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D9) != 0) {
-            register u8 **stop_cell __asm__("r5");
-            register u32 stop_stride __asm__("r4");
-            stop_index = 0;
-            stop_cell = &scene_workspace;
-            stop_stride = 0x4C;
-            /* Independent native preheader definitions, all initialized
-             * before their first consumers in the stop loop. */
-            do {
-                StopCueObject((*stop_cell) + ((stop_index * stop_stride) + 0xC9F4));
-                {
-                    u32 next_stop;
-                    next_stop = stop_index + 1;
-                    stop_index = (u8)next_stop;
-                }
-            } while ((u32) stop_index <= 4U);
+        if (W->flags[9] != 0) {
+            for (i = 0; i < 5; i++)
+                StopCueObject(&W->cue_objects[i]);
             ResetSceneResources();
             QueueTransition(BeginTransitionVariant(0x170, 0x50, 0xA));
             QueueTransition(BeginTransitionVariant(1, 0xEF, 0xA));
             QueueTransition(BeginTransitionVariant(0x160, 0x10, 0xA));
-            BYTE_AT((scene_workspace), 0x91D9) = 0U;
+            W->flags[9] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91DA) == 0) {
-
-        } else {
-            u16 *fill_target;
-            u32 fill_zero;
-            fill_target = &first_fill;
-            fill_zero = 0;
-            *fill_target = fill_zero;
-            CopyHalfwords(fill_target, scene_palette_buffer, 0x01000100);
-            second_fill = fill_zero;
+        if (W->flags[10] != 0) {
+            fill = &first_fill;
+            *fill = 0;
+            CopyHalfwords(&first_fill, scene_palette_buffer, 0x01000100);
+            fill = &second_fill;
+            *fill = 0;
             CopyHalfwords(&second_fill, scene_palette_buffer + 512, 0x01000100);
-            SetOwnerActive(scene_workspace + 0x94C0, 0);
-            SetOwnerActive(scene_workspace + 0xA67C, 0);
-            *state_slot = 2;
+            SetOwnerActive(&W->owners[0], 0);
+            SetOwnerActive(&W->owners[1], 0);
+            *state = 2;
         }
         break;
-    case 0x2:{
-        register void **clear_cell __asm__("r4");
-        void *clear_fn;
-        u8 *clear_target;
-        SetRectangleActive(scene_workspace + 0x8B8C, 0);
-        SetRectangleActive(scene_workspace + 0x8BB0, 0);
-        clear_cell=&clear_callback;
-        CallClearViaR2(scene_workspace + 0x8FDC, 0x190, *clear_cell);
-        clear_target = scene_workspace + 0x916C;
-        clear_fn = *clear_cell;
-        CallClearViaR2(clear_target, 0x64, clear_fn);
-        clear_target = scene_workspace + 0x91D0;
-        clear_fn = *clear_cell;
-        CallClearViaR2(clear_target, 0x64, clear_fn);
-        clear_target = scene_workspace + 0x8B6C;
-        clear_fn = *clear_cell;
-        CallClearViaR2(clear_target, 0x14, clear_fn);
+    case 0x2:
+        SetRectangleActive(&W->rectangles[0], 0);
+        SetRectangleActive(&W->rectangles[1], 0);
+        CLEAR_RANGE(W->counters, 0x190);
+        CLEAR_RANGE(W->cues, 0x64);
+        CLEAR_RANGE(W->flags, 0x64);
+        CLEAR_RANGE(W->unknown_8b6c, 0x14);
         ResetSceneResources();
         SceneOperation_13f438();
         SceneOperation_13f794();
-        SetOwnerState(scene_workspace + 0x94C0, 0);
+        SetOwnerState(&W->owners[0], 0);
         Cue(9);
-        InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A9018, 6, 0xFA, 0x32, 4, 1, 1, (s32) entry_phase, -1, 0, 0);
-        ConfigureOwnerMotion(scene_workspace + 0xA67C, 0x64, 0x46, 0x100, 0x10);
-        *state_slot = 3;
-        break;}
+        InitializeOwner(&W->owners[1], (const void *)ADDRESS_083A9018, 6, 0xFA, 0x32, 4, 1, 1, 2, -1, 0, 0);
+        ConfigureOwnerMotion(&W->owners[1], 0x64, 0x46, 0x100, 0x10);
+        *state = 3;
+        break;
     case 0x3:
-        event_index = 0;
-        do {
-            snapshot_33 = scene_workspace;
-            if ((WORD_AT(snapshot_33, 0x8FD8) == cue_timestamps[event_index]) && ((BYTE_AT(snapshot_33, 0x9234) == 0) || (cue_selectors[event_index] == 0))) {
-                u8 *event_flag_base = snapshot_33 + 0x91D0;
-                event_flag_base[event_index] = 1;
-            }
-            {
-                /* Actual native pre-truncation R0 value; no empty template. */
-                register u32 next_event __asm__("r0") = event_index + 1;
-                event_index = (u8) next_event;
-            }
-        } while ((u32) event_index <= 0x27U);
-        snapshot_30 = scene_workspace;
-        if (BYTE_AT(snapshot_30, 0x91D0) != 0) {
-            BindRectangle(snapshot_30 + 0x8B8C, (const void *)ADDRESS_083A9018, 0);
-            SetOwnerActive(scene_workspace + 0xA67C, 1);
-            ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x3C);
-            BYTE_AT((scene_workspace), 0x91D0) = 0U;
+        for (i = 0; i < 40; i++) {
+            if (W->tick == cue_timestamps[i] && (W->skipping == 0 || cue_selectors[i] == 0))
+                W->flags[i] = 1;
         }
-        snapshot_4 = scene_workspace;
-        if (BYTE_AT(snapshot_4, 0x91D1) != 0) {
-            InitializeRectangle(snapshot_4 + 0x8B8C, (const void *)ADDRESS_083A9018, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9020, 0xB4);
-            BYTE_AT((scene_workspace), 0x91D1) = 0U;
+        if (W->flags[0] != 0) {
+            BindRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9018, 0);
+            SetOwnerActive(&W->owners[1], 1);
+            ConfigureTransition(&W->transition, 0x10, 0, 0xD1, 0x3C);
+            W->flags[0] = 0;
         }
-        snapshot_5 = scene_workspace;
-        if (BYTE_AT(snapshot_5, 0x91D3) != 0) {
-            ConfigureTransition(snapshot_5 + 0x8B84, 0, 0x10, 0xD1, 0x28);
-            BYTE_AT((scene_workspace), 0x91D3) = 0U;
+        if (W->flags[1] != 0) {
+            InitializeRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9018, 0, 0);
+            ConfigureRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9020, 0xB4);
+            W->flags[1] = 0;
         }
-        snapshot_6 = scene_workspace;
-        if (BYTE_AT(snapshot_6, 0x91D2) != 0) {
-            ReadRectangle(snapshot_6 + 0x8B8C, &rectangle);
+        if (W->flags[3] != 0) {
+            ConfigureTransition(&W->transition, 0, 0x10, 0xD1, 0x28);
+            W->flags[3] = 0;
+        }
+        if (W->flags[2] != 0) {
+            ReadRectangle(&W->rectangles[0], &rectangle);
             rectangle.left = (u16) (rectangle.left - 0x10);
             rectangle.top = (u16) (rectangle.top - 0x10);
             rectangle.right = (u16) (rectangle.right + 0x10);
             rectangle.bottom = (u16) (rectangle.bottom + 0x10);
-            SetOwnerRectangle(scene_workspace + 0xA67C, &rectangle);
+            SetOwnerRectangle(&W->owners[1], &rectangle);
         }
-        snapshot_7 = scene_workspace;
-        if (BYTE_AT(snapshot_7, 0x91D4) != 0) {
-            void **buffer_callback_cell;
-            u32 cleared_pair;
-            u8 *first_flag;
-            SetOwnerActive(snapshot_7 + 0xA67C, 0);
-            buffer_callback_cell = &clear_callback;
-            CallClearViaR2(scene_buffers.first, 0x800, *buffer_callback_cell);
-            first_flag=scene_workspace + 0x91D4;
-            cleared_pair=0;
-            /* Same actual initialized base/zero consumers; one estimated insn. */
-            *first_flag = cleared_pair;
-            BYTE_AT((scene_workspace), 0x91D2) = cleared_pair;
-            SetRectangleActive(scene_workspace + 0x8B8C, cleared_pair);
+        if (W->flags[4] != 0) {
+            SetOwnerActive(&W->owners[1], 0);
+            CLEAR_ONE(scene_buffers.first, 0x800);
+            W->flags[4] = 0;
+            W->flags[2] = 0;
+            SetRectangleActive(&W->rectangles[0], 0);
         }
-        if (BYTE_AT((scene_workspace), 0x91D5) != 0) {
+        if (W->flags[5] != 0) {
             SetAuthoredSelector(0);
-            BYTE_AT((scene_workspace), 0x91D5) = 0U;
+            W->flags[5] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D6) != 0) {
+        if (W->flags[6] != 0) {
             SetAuthoredSelector(1);
-            BYTE_AT((scene_workspace), 0x91D6) = 0U;
+            W->flags[6] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D7) != 0) {
+        if (W->flags[7] != 0) {
             SetAuthoredSelector(3);
-            BYTE_AT((scene_workspace), 0x91D7) = 0U;
+            W->flags[7] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D8) != 0) {
+        if (W->flags[8] != 0) {
             SetAuthoredSelector(4);
-            BYTE_AT((scene_workspace), 0x91D8) = 0U;
+            W->flags[8] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91D9) != 0) {
+        if (W->flags[9] != 0) {
             SetAuthoredSelector(2);
-            BYTE_AT((scene_workspace), 0x91D9) = 0U;
+            W->flags[9] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91DA) != 0) {
+        if (W->flags[10] != 0) {
             SceneOperation_13fcf0();
             Cue(2);
-            InitializeOwner(scene_workspace + 0xB838, (const void *)ADDRESS_083A8FF0, 6, 0xFA, 0x19, 4, 1, 1, 2, 1, 0x88, 0x10);
-            ConfigureOwnerMotion(scene_workspace + 0xB838, 0x64, 0x46, 0x100, 0xC);
-            SetOwnerActive(scene_workspace + 0xB838, 1);
-            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9028, 1, 0);
-            BindRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9028, 0);
-            ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD2, 0x28);
-            SHADOW_B(66) &= 0xDF;
-            SHADOW_B(67) |= 0x20;
-            BYTE_AT((scene_workspace), 0x91DA) = 0U;
+            InitializeOwner(&W->owners[2], (const void *)ADDRESS_083A8FF0, 6, 0xFA, 0x19, 4, 1, 1, 2, 1, 0x88, 0x10);
+            ConfigureOwnerMotion(&W->owners[2], 0x64, 0x46, 0x100, 0xC);
+            SetOwnerActive(&W->owners[2], 1);
+            InitializeRectangle(&W->rectangles[1], (const void *)ADDRESS_083A9028, 1, 0);
+            BindRectangle(&W->rectangles[1], (const void *)ADDRESS_083A9028, 0);
+            ConfigureTransition(&W->transition, 0x10, 0, 0xD2, 0x28);
+            SHADOW.winin_lo &= ~0x20;
+            SHADOW.winin_hi |= 0x20;
+            W->flags[10] = 0;
         }
-        snapshot_8 = scene_workspace;
-        if (BYTE_AT(snapshot_8, 0x91DB) != 0) {
-            BYTE_AT((scene_workspace), 0x91DB) = AdvanceCoordinateCue(1, 0xB4, (u16)WORD_AT(snapshot_8, 0x8FE0), -0x88, -0x10, -0x60, 0x18);
-            snapshot_9 = scene_workspace;
-            WORD_AT(snapshot_9, 0x8FE0) = (s32) ((s32) WORD_AT(snapshot_9, 0x8FE0) + 1);
+        if (W->flags[11] != 0) {
+            W->flags[11] = AdvanceCoordinateCue(1, 0xB4, (u16)W->counters[1], -0x88, -0x10, -0x60, 0x18);
+            W->counters[1]++;
         }
-        snapshot_10 = scene_workspace;
-        if (BYTE_AT(snapshot_10, 0x91DC) != 0) {
-            ConfigureTransition(snapshot_10 + 0x8B84, 0, 0x10, 0xD2, 0x28);
-            SHADOW_B(66) = (u8) (0xDF & SHADOW_B(66));
-            SHADOW_B(67) = (u8) (0x20 | SHADOW_B(67));
-            BYTE_AT((scene_workspace), 0x91DC) = 0U;
+        if (W->flags[12] != 0) {
+            ConfigureTransition(&W->transition, 0, 0x10, 0xD2, 0x28);
+            SHADOW.winin_lo &= ~0x20;
+            SHADOW.winin_hi |= 0x20;
+            W->flags[12] = 0;
         }
-        snapshot_11 = scene_workspace;
-        if (BYTE_AT(snapshot_11, 0x91DD) != 0) {
-            void **buffer_callback_cell;
-            SetOwnerActive(snapshot_11 + 0xB838, 0);
-            buffer_callback_cell = &clear_callback;
-            CallClearViaR2(scene_buffers_second.first, 0x800, *buffer_callback_cell);
-            BYTE_AT((scene_workspace), 0x91DD) = 0U;
-            SetRectangleActive(scene_workspace + 0x8BB0, 0);
+        if (W->flags[13] != 0) {
+            SetOwnerActive(&W->owners[2], 0);
+            CLEAR_ONE(scene_buffers_second.first, 0x800);
+            W->flags[13] = 0;
+            SetRectangleActive(&W->rectangles[1], 0);
         }
-        if (BYTE_AT((scene_workspace), 0x91DE) != 0) {
+        if (W->flags[14] != 0) {
             SetAuthoredSelector(5);
-            BYTE_AT((scene_workspace), 0x91DE) = 0U;
+            W->flags[14] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91DF) != 0) {
+        if (W->flags[15] != 0) {
             SetAuthoredSelector(6);
-            BYTE_AT((scene_workspace), 0x91DF) = 0U;
+            W->flags[15] = 0;
         }
-        snapshot_12 = scene_workspace;
-        if (BYTE_AT(snapshot_12, 0x91E0) != 0) {
-            SetOwnerMode(snapshot_12 + 0x8364, 2);
-            BYTE_AT((scene_workspace), 0x91E0) = 0U;
+        if (W->flags[16] != 0) {
+            SetOwnerMode(&W->first_group, 2);
+            W->flags[16] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91E1) != 0) {
+        if (W->flags[17] != 0) {
             SceneOperation_13f898();
             Cue(2);
-            InitializeOwner(scene_workspace + 0xA67C, (const void *)ADDRESS_083A8FF8, 6, 0xFA, 0x19, 4, 1, 1, 2, 0, 0x20, 0x28);
-            ConfigureOwnerMotion(scene_workspace + 0xA67C, 0x64, 0x46, 0x100, 0xC);
-            SetOwnerActive(scene_workspace + 0xA67C, 1);
-            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9030, 0, 0);
-            BindRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9030, 0);
-            ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x28);
-            SHADOW_B(67) = (u8) (0xDF & SHADOW_B(67));
-            SHADOW_B(66) = (u8) (0x20 | SHADOW_B(66));
-            BYTE_AT((scene_workspace), 0x91E1) = 0U;
+            InitializeOwner(&W->owners[1], (const void *)ADDRESS_083A8FF8, 6, 0xFA, 0x19, 4, 1, 1, 2, 0, 0x20, 0x28);
+            ConfigureOwnerMotion(&W->owners[1], 0x64, 0x46, 0x100, 0xC);
+            SetOwnerActive(&W->owners[1], 1);
+            InitializeRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9030, 0, 0);
+            BindRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9030, 0);
+            ConfigureTransition(&W->transition, 0x10, 0, 0xD1, 0x28);
+            SHADOW.winin_hi &= ~0x20;
+            SHADOW.winin_lo |= 0x20;
+            W->flags[17] = 0;
         }
-        snapshot_13 = scene_workspace;
-        if (BYTE_AT(snapshot_13, 0x91E2) != 0) {
-            BYTE_AT((scene_workspace), 0x91E2) = AdvanceCoordinateCue(0, 0xF0, (u16)WORD_AT(snapshot_13, 0x8FE4), -32, -0x28, -0x20, 8);
-            snapshot_15 = scene_workspace;
-            WORD_AT(snapshot_15, 0x8FE4) = (s32) ((s32) WORD_AT(snapshot_15, 0x8FE4) + 1);
+        if (W->flags[18] != 0) {
+            W->flags[18] = AdvanceCoordinateCue(0, 0xF0, (u16)W->counters[2], -32, -0x28, -0x20, 8);
+            W->counters[2]++;
         }
-        snapshot_34 = scene_workspace;
-        if (BYTE_AT(snapshot_34, 0x91E3) != 0) {
-            SHADOW_B(67) = (u8) (0xDF & SHADOW_B(67));
-            SHADOW_B(66) = (u8) (SHADOW_B(66) | 0x20);
-            ConfigureTransition(snapshot_34 + 0x8B84, 0, 0x10, 0xD1, 0x28);
-            SHADOW_B(67) = (u8) (SHADOW_B(67) | 0x20);
-            SHADOW_B(66) = (u8) (SHADOW_B(66) | 0x20);
-            BYTE_AT((scene_workspace), 0x91E3) = 0U;
+        if (W->flags[19] != 0) {
+            SHADOW.winin_hi &= ~0x20;
+            SHADOW.winin_lo |= 0x20;
+            ConfigureTransition(&W->transition, 0, 0x10, 0xD1, 0x28);
+            SHADOW.winin_hi |= 0x20;
+            SHADOW.winin_lo |= 0x20;
+            W->flags[19] = 0;
         }
-        snapshot_16 = scene_workspace;
-        if (BYTE_AT(snapshot_16, 0x91E4) != 0) {
-            void **buffer_callback_cell;
-            SetOwnerActive(snapshot_16 + 0xA67C, 0);
-            SetRectangleActive(scene_workspace + 0x8B8C, 0);
-            buffer_callback_cell = &clear_callback;
-            CallClearViaR2(scene_buffers.first, 0x800, *buffer_callback_cell);
-            BYTE_AT((scene_workspace), 0x91E4) = 0U;
+        if (W->flags[20] != 0) {
+            SetOwnerActive(&W->owners[1], 0);
+            SetRectangleActive(&W->rectangles[0], 0);
+            CLEAR_ONE(scene_buffers.first, 0x800);
+            W->flags[20] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91E5) != 0) {
+        if (W->flags[21] != 0) {
             SetAuthoredSelector(7);
-            BYTE_AT((scene_workspace), 0x91E5) = 0U;
+            W->flags[21] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91E6) != 0) {
+        if (W->flags[22] != 0) {
             SetAuthoredSelector(8);
-            BYTE_AT((scene_workspace), 0x91E6) = 0U;
+            W->flags[22] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91E7) != 0) {
+        if (W->flags[23] != 0) {
             SceneOperation_13f934();
             Cue(0xB);
-            InitializeOwner(scene_workspace + 0xB838, (const void *)ADDRESS_083A9000, 6, 0xFA, 0x32, 4, 1, 1, 2, 1, 0x58, 8);
-            ConfigureOwnerMotion(scene_workspace + 0xB838, 0x64, 0x46, 0x100, 0x10);
-            SetOwnerActive(scene_workspace + 0xB838, 1);
-            InitializeRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9038, 1, 0);
-            BindRectangle(scene_workspace + 0x8BB0, (const void *)ADDRESS_083A9038, 0);
-            ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD2, 0x3C);
-            BYTE_AT((scene_workspace), 0x91E7) = 0U;
+            InitializeOwner(&W->owners[2], (const void *)ADDRESS_083A9000, 6, 0xFA, 0x32, 4, 1, 1, 2, 1, 0x58, 8);
+            ConfigureOwnerMotion(&W->owners[2], 0x64, 0x46, 0x100, 0x10);
+            SetOwnerActive(&W->owners[2], 1);
+            InitializeRectangle(&W->rectangles[1], (const void *)ADDRESS_083A9038, 1, 0);
+            BindRectangle(&W->rectangles[1], (const void *)ADDRESS_083A9038, 0);
+            ConfigureTransition(&W->transition, 0x10, 0, 0xD2, 0x3C);
+            W->flags[23] = 0;
         }
-        snapshot_17 = scene_workspace;
-        if (BYTE_AT(snapshot_17, 0x91E8) != 0) {
-            BYTE_AT((scene_workspace), 0x91E8) = AdvanceCoordinateCue(1, 0xF0, (u16)WORD_AT(snapshot_17, 0x8FE8), -0x58, -8, -0x68, -0x20);
-            snapshot_18 = scene_workspace;
-            WORD_AT(snapshot_18, 0x8FE8) = (s32) ((s32) WORD_AT(snapshot_18, 0x8FE8) + 1);
+        if (W->flags[24] != 0) {
+            W->flags[24] = AdvanceCoordinateCue(1, 0xF0, (u16)W->counters[3], -0x58, -8, -0x68, -0x20);
+            W->counters[3]++;
         }
-        snapshot_19 = scene_workspace;
-        if (BYTE_AT(snapshot_19, 0x91E9) != 0) {
-            ConfigureTransition(snapshot_19 + 0x8B84, 0, 0x10, 0xD2, 0x3C);
-            BYTE_AT((scene_workspace), 0x91E9) = 0U;
+        if (W->flags[25] != 0) {
+            ConfigureTransition(&W->transition, 0, 0x10, 0xD2, 0x3C);
+            W->flags[25] = 0;
         }
-        snapshot_20 = scene_workspace;
-        if (BYTE_AT(snapshot_20, 0x91EA) != 0) {
-            void **buffer_callback_cell;
-            SetOwnerActive(snapshot_20 + 0xB838, 0);
-            SetRectangleActive(scene_workspace + 0x8BB0, 0);
-            buffer_callback_cell = &clear_callback;
-            CallClearViaR2(scene_buffers_second.first, 0x800, *buffer_callback_cell);
-            BYTE_AT((scene_workspace), 0x91EA) = 0U;
+        if (W->flags[26] != 0) {
+            SetOwnerActive(&W->owners[2], 0);
+            SetRectangleActive(&W->rectangles[1], 0);
+            CLEAR_ONE(scene_buffers_second.first, 0x800);
+            W->flags[26] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91EB) != 0) {
+        if (W->flags[27] != 0) {
             SetAuthoredSelector(9);
-            BYTE_AT((scene_workspace), 0x91EB) = 0U;
+            W->flags[27] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91EC) != 0) {
+        if (W->flags[28] != 0) {
             SetAuthoredSelector(0xA);
-            BYTE_AT((scene_workspace), 0x91EC) = 0U;
+            W->flags[28] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91ED) != 0) {
+        if (W->flags[29] != 0) {
             SetAuthoredSelector(0xB);
-            BYTE_AT((scene_workspace), 0x91ED) = 0U;
+            W->flags[29] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91EE) != 0) {
+        if (W->flags[30] != 0) {
             SetAuthoredSelector(0xC);
-            BYTE_AT((scene_workspace), 0x91EE) = 0U;
+            W->flags[30] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91EF) != 0) {
+        if (W->flags[31] != 0) {
             SceneOperation_13f9f8();
-            BYTE_AT((scene_workspace), 0x91EF) = 0U;
+            W->flags[31] = 0;
         }
-        snapshot_21 = scene_workspace;
-        if (BYTE_AT(snapshot_21, 0x91F0) != 0) {
-            InitializeRectangle(snapshot_21 + 0x8B8C, (const void *)ADDRESS_083A9040, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9048, 0xB4);
-            ConfigureTransition(scene_workspace + 0x8B84, 0x10, 0, 0xD1, 0x64);
-            BYTE_AT((scene_workspace), 0x91F0) = 0U;
+        if (W->flags[32] != 0) {
+            InitializeRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9040, 0, 0);
+            ConfigureRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9048, 0xB4);
+            ConfigureTransition(&W->transition, 0x10, 0, 0xD1, 0x64);
+            W->flags[32] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91F2) != 0) {
+        if (W->flags[34] != 0) {
             SceneOperation_13faa0();
-            BYTE_AT((scene_workspace), 0x91F2) = 0U;
+            W->flags[34] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91F3) != 0) {
+        if (W->flags[35] != 0) {
             ActivateTransition(BeginTransition(0, 0x60, 0x3C));
             ActivateTransition(BeginTransition(0x100, 0x60, 0x3C));
             ActivateTransition(BeginTransition(0x190, 0x30, 0x3C));
             ActivateTransition(BeginTransition(0xFE, 1, 0x3C));
-            SetOwnerMode(scene_workspace + 0x8874, 2);
-            InitializeRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9048, 0, 0);
-            ConfigureRectangle(scene_workspace + 0x8B8C, (const void *)ADDRESS_083A9050, 0x3C);
-            BYTE_AT((scene_workspace), 0x91F3) = 0U;
+            SetOwnerMode(&W->second_group, 2);
+            InitializeRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9048, 0, 0);
+            ConfigureRectangle(&W->rectangles[0], (const void *)ADDRESS_083A9050, 0x3C);
+            W->flags[35] = 0;
         }
-        snapshot_22 = scene_workspace;
-        if (BYTE_AT(snapshot_22, 0x91F1) != 0) {
-            BYTE_AT((scene_workspace), 0x91F1) = AdvanceCoordinateCue(0, 0xB4, (u16)WORD_AT(snapshot_22, 0x9004), -0xA, -0x28, -0x40, -0x18);
-            snapshot_23 = scene_workspace;
-            WORD_AT(snapshot_23, 0x9004) = (s32) ((s32) WORD_AT(snapshot_23, 0x9004) + 1);
+        if (W->flags[33] != 0) {
+            W->flags[33] = AdvanceCoordinateCue(0, 0xB4, (u16)W->counters[10], -0xA, -0x28, -0x40, -0x18);
+            W->counters[10]++;
         }
-        if (BYTE_AT((scene_workspace), 0x91F4) != 0) {
+        if (W->flags[36] != 0) {
             SetAuthoredSelector(0xD);
-            BYTE_AT((scene_workspace), 0x91F4) = 0U;
+            W->flags[36] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91F6) != 0) {
+        if (W->flags[38] != 0) {
             SetAuthoredSelector(0xF);
-            BYTE_AT((scene_workspace), 0x91F6) = 0U;
+            W->flags[38] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91F5) != 0) {
+        if (W->flags[37] != 0) {
             SetAuthoredSelector(0xE);
-            BYTE_AT((scene_workspace), 0x91F5) = 0U;
+            W->flags[37] = 0;
         }
-        if (BYTE_AT((scene_workspace), 0x91F7) != 0) {
-            *state_slot = 0xFF;
-            BYTE_AT((scene_workspace), 0x91F7) = 0U;
+        if (W->flags[39] != 0) {
+            *state = 0xFF;
+            W->flags[39] = 0;
         }
         break;
     case 0x4:
@@ -689,42 +521,27 @@ block_51:
         ReleaseSceneTask((void *)ADDRESS_0200F3A0);
         break;
     }
-    DrawOwner(scene_workspace + 0x94C0, 0x64, 0x40, 0x100);
-    DrawOwner(scene_workspace + 0xA67C, 0x64, 0x46, 0x100);
-    DrawOwner(scene_workspace + 0xB838, 0x64, 0x46, 0x100);
+    DrawOwner(&W->owners[0], 0x64, 0x40, 0x100);
+    DrawOwner(&W->owners[1], 0x64, 0x46, 0x100);
+    DrawOwner(&W->owners[2], 0x64, 0x46, 0x100);
     RefreshSceneAux();
-    AdvanceRectangle(scene_workspace + 0x8B8C);
-    AdvanceRectangle(scene_workspace + 0x8BB0);
-    snapshot_35 = scene_workspace;
-    WORD_AT(snapshot_35, 0x8FD8) = (s32) (WORD_AT(snapshot_35, 0x8FD8) + 1);
-    if (BYTE_AT(snapshot_35, 0x9234) == 0) {
-        if (8 & scene_input_state.pressed) {
-            connected = ReadSceneConnection();
-            if (connected == 1) {
-                flag_value = ReadSceneFlag(0x44);
-                if (flag_value == 0) {
-                    ResetSceneResources();
-                    skip_transition = BeginTransition(0, 0x200, 8);
-                    WORD_AT(scene_workspace, 0x9238) = (u32)skip_transition;
-                    QueueTransition(skip_transition);
-                    SetTransitionMode(scene_workspace + 0x8B84, 0);
-                    {
-                        struct DisplayShadow *shadow_base = SHADOW;
-                        __asm__("" : "+r"(shadow_base));
-                        shadow_base->b78 = flag_value;
-                    }
-                    snapshot_1 = scene_workspace;
-                    HALF_AT(snapshot_1, 0x8B80) = (u16) flag_value;
-                    BYTE_AT(snapshot_1, 0x9234) = connected;
-                }
-            }
+    AdvanceRectangle(&W->rectangles[0]);
+    AdvanceRectangle(&W->rectangles[1]);
+    W->tick++;
+    if (W->skipping == 0) {
+        if ((scene_input_state.pressed & 8) && (u8)ReadSceneConnection() == 1
+            && (u8)ReadSceneFlag(0x44) == 0) {
+            ResetSceneResources();
+            W->skip_transition = BeginTransition(0, 0x200, 8);
+            QueueTransition(W->skip_transition);
+            SetTransitionMode(&W->transition, 0);
+            SHADOW.bldy_lo = 0;
+            W->skip_timer = 0;
+            W->skipping = 1;
         }
     } else {
-        skip_delay = HALF_AT(snapshot_35, 0x8B80) + 1;
-        HALF_AT(snapshot_35, 0x8B80) = skip_delay;
-        if ((u16) skip_delay > 7U) {
-            *state_slot = 4;
-        }
+        if (++W->skip_timer > 7)
+            *state = 4;
     }
-    AdvanceTransition(scene_workspace + 0x8B84);
+    AdvanceTransition(&W->transition);
 }
