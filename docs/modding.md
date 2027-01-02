@@ -8,21 +8,7 @@ on copies.
 You need the same tools and the same ROM as for the
 [exact build](build-completed-sources.md).
 
-## Build a mod that exists
-
-```sh
-python3 tools/mod.py build hello-world --input /path/ffta-us.gba --output /path/hello.gba
-```
-
-It prints which functions changed. The first build takes a few minutes, later ones
-about ten seconds.
-
-| Mod | What it does |
-| --- | --- |
-| [hello-world](../mods/hello-world/README.md) | A page of text before the first line of the game. The example for added functions |
-| [anarchy](../mods/anarchy/README.md) | No laws in battle. The example for changing a few lines |
-
-## Make your own
+## Steps
 
 ```sh
 python3 tools/mod.py new my-mod       # creates mods/my-mod/README.md
@@ -42,8 +28,28 @@ When it works, store it:
 python3 tools/mod.py save my-mod
 ```
 
-That writes `mods/my-mod/mod.patch` (only the lines you changed) and copies your
+The first build takes a few minutes, later ones about ten seconds. It prints which
+functions changed. Without `--working` it builds what is stored in `mods/my-mod/`,
+also one that you got from somebody else.
+
+`save` writes `mods/my-mod/mod.patch` (only the lines you changed) and copies your
 added files next to it. Say in the README what the mod does.
+
+## Example: no laws in battle
+
+In `src/missions/0802da00.c`, the function that sets the laws of a battle ends by
+copying up to three law numbers from the table of the day. Store 0, "no law",
+instead:
+
+```c
+    selection->entries[0] = 0;
+```
+
+and the same for `entries[1]` and `entries[2]`. That is the whole mod.
+
+Two complete mods used to be in this repository: `mods/anarchy` (this idea) and
+`mods/hello-world`, which adds a function with its own text. Both were played and
+work. They are in the history: `git show 84cc9198:mods/hello-world/README.md`.
 
 ## Rules of thumb
 

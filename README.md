@@ -102,7 +102,7 @@ Use the [skill](.agents/skills/ffta-decomp/SKILL.md) for original boundaries and
 - [`data/source-build-selections.json`](data/source-build-selections.json): new incremental source publications awaiting consolidation into the master selection, checked by the same ROM-free verifier. Changed C sources outside these verified selections fail the PR check.
 - [`tools/verify_completed_rom.py`](tools/verify_completed_rom.py): verify an existing ROM without recompilation or a second output.
 - [`docs/build-completed-sources.md`](docs/build-completed-sources.md): prerequisites, verification and build scope.
-- [`docs/modding.md`](docs/modding.md): make or build a mod; [`mods/`](mods/) has two examples.
+- [`docs/modding.md`](docs/modding.md): make a mod.
 - [`docs/shiftable-build.md`](docs/shiftable-build.md): build a modified ROM whose functions can grow, with the resources in place.
 
 Install Python 3.10+, Clang, Make and `arm-none-eabi` binutils, then:

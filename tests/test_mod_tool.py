@@ -1,5 +1,4 @@
-"""tools/mod.py without a ROM: patches, copies and the published mods."""
-import json
+"""tools/mod.py without a ROM: patches and copies, with a throwaway mod."""
 from pathlib import Path
 import sys
 import tempfile
@@ -64,24 +63,6 @@ class ModTool(unittest.TestCase):
         (edited / "src/a.c").unlink()
         with self.assertRaises(mod.ModError):
             mod.make_patch(self.root, edited)
-
-
-class PublishedMods(unittest.TestCase):
-    def test_every_mod_applies_to_the_current_source(self):
-        config = json.loads((ROOT / "config/completed-build.json").read_text())
-        selected = {m["source"] for m in config["modules"]}
-        mods = sorted(p for p in (ROOT / "mods").iterdir() if p.is_dir())
-        self.assertTrue(mods)
-        for path in mods:
-            with self.subTest(path.name), tempfile.TemporaryDirectory() as tmp:
-                tree = Path(tmp) / "tree"
-                tree.mkdir()
-                self.assertTrue((path / "README.md").is_file())
-                changed = mod.prepare(path.name, tree)
-                self.assertTrue(changed or mod.added_modules(path.name, tree))
-                for name in changed:
-                    if name.endswith(".c"):
-                        self.assertIn(name, selected)
 
 
 if __name__ == "__main__":

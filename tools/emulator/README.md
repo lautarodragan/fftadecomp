@@ -43,8 +43,7 @@ in one run, or run them one by one with the same work directory.
 | `ivalice` | First fight in Ivalice, pub, shop, unit menus, world map | `first-battles` |
 | `save-and-load` | Save, reset, load; writes the save `world` | `ivalice` |
 | `herb-picking` | The first mission with a law | `save-and-load` |
-| `hello-world` | `mods/hello-world` | |
-| `anarchy` | `mods/anarchy`: the law windows, and breaking a law | `save-and-load` |
+| `breaking-a-law` | The law windows before and in a battle, and a yellow card | `save-and-load` |
 
 Commands, one per line, `#` starts a comment:
 

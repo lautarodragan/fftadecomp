@@ -1,6 +1,6 @@
-# For mods/anarchy, against retail. Needs the save "world" that save-and-load
-# writes. Shows the law windows before and in the battle, then breaks the law.
-different-games
+# Needs the save "world" that save-and-load writes. Shows the law windows before
+# and in the battle, then breaks the law. To see a mod that changes laws, put
+# "different-games" on top.
 read-save world
 run 600 -
 press 1 S
